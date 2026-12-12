@@ -22,37 +22,37 @@ Design source: the Claude Design canvas (boards in MVP 1–3 and Next v1). Tick 
 Data sources: ESCO skill and occupation links are fetched from the public ESCO API into `store/data` (no key). O*NET, Adzuna, Lightcast and Coursera need keys; their fields are filled by hand until Stage 2 (B3).
 
 ## Phase 1: MVP 1, Get started
-- [ ] `/` Landing (v2 marketing page with scroll effects)
-- [ ] `/sign-in` Sign in (mock, Google only)
-- [ ] `/profile` Profile and time budget
-- [ ] `/cv` CV upload and skills confirmation
-- [ ] `/roles` Role catalog and role page (`/roles/[id]`)
+- [x] `/` Landing (v2 marketing page with scroll effects)
+- [x] `/sign-in` Sign in (mock, Google only)
+- [x] `/profile` Profile and time budget
+- [x] `/cv` CV upload and skills confirmation
+- [x] `/roles` Role catalog and role page (`/roles/[id]`)
 
 ## Phase 2: MVP 2, Find the gap and learn
-- [ ] `/assessment/check` Integrity notice (FR-22)
-- [ ] `/assessment` Baseline assessment (timer, AI locked)
-- [ ] `/readiness` Readiness score and gap report
-- [ ] `/path` Learning path
-- [ ] `/coach` Socratic coach
-- [ ] `/dashboard` Progress
+- [x] `/assessment/check` Integrity notice (FR-22)
+- [x] `/assessment` Baseline assessment (timer, AI locked)
+- [x] `/readiness` Readiness score and gap report
+- [x] `/path` Learning path
+- [x] `/coach` Socratic coach
+- [x] `/dashboard` Progress
 
 ## Phase 3: MVP 3, Prove it
-- [ ] `/reassess` Re-assessment (form B)
-- [ ] `/uplift` Verified uplift report
-- [ ] `/verify/[id]` Public verification page
-- [ ] `/interview` Text mock interview
-- [ ] `/pivots` Skill distance and pivots
-- [ ] `/settings` Settings and consent
-- [ ] `/docs` and `/docs/architecture` Live documentation
+- [x] `/reassess` Re-assessment (form B)
+- [x] `/uplift` Verified uplift report
+- [x] `/verify/[id]` Public verification page
+- [x] `/interview` Text mock interview
+- [x] `/pivots` Skill distance and pivots
+- [x] `/settings` Settings and consent
+- [x] `/docs` and `/docs/architecture` Live documentation
 
 ## Phase 4: Next (v1), Learner
-- [ ] `/voice-interview` Voice mock interview
-- [ ] `/jobs` Job matches
-- [ ] `/cv-builder` CV builder
-- [ ] `/portfolio` Portfolio
-- [ ] `/reminders` Reminders
-- [ ] `/agent-access` Agent access (MCP)
-- [ ] `/plans` Plans, checkout and purchase history
+- [x] `/voice-interview` Voice mock interview
+- [x] `/jobs` Job matches
+- [x] `/cv-builder` CV builder
+- [x] `/portfolio` Portfolio
+- [x] `/reminders` Reminders
+- [x] `/agent-access` Agent access (MCP)
+- [x] `/plans` Plans, checkout and purchase history
 
 ## Phase 5: Next (v1), Institutions and employers
 Skipped for now (decision: build later). Not part of this build.
