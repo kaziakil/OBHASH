@@ -1,5 +1,5 @@
 "use client";
-import { useEffect, useState } from "react";
+import { useSyncExternalStore } from "react";
 
 // The learner's own working state in Stage 1 (choices and progress), saved in the browser.
 // Stage 2 moves each action to an API mutation; components keep calling the same actions.
@@ -107,9 +107,8 @@ export const useLearnerStore = create<LearnerState>()(
   ),
 );
 
-/** Hydration-safe read: false on the server and first client render */
+const subscribe = () => () => {};
+/** Hydration-safe read: false on the server and during hydration, true after */
 export function useHydrated() {
-  const [h, setH] = useState(false);
-  useEffect(() => setH(true), []);
-  return h;
+  return useSyncExternalStore(subscribe, () => true, () => false);
 }

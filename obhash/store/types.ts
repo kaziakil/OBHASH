@@ -17,6 +17,9 @@ export interface Role {
   title: string;
   summary: string;
   onetCode?: string;
+  /** From the O*NET Web Services demo endpoint */
+  onetTitle?: string;
+  onetSkills?: { name: string; importance: number }[];
   escoUri?: string;
   escoLabel?: string;
   demand: "high" | "steady";

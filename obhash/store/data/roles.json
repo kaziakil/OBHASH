@@ -11,7 +11,30 @@
       8
     ],
     "escoUri": "http://data.europa.eu/esco/occupation/d3edb8f8-3a06-47a0-8fb9-9b212c006aa2",
-    "escoLabel": "data analyst"
+    "escoLabel": "data analyst",
+    "onetTitle": "Business Intelligence Analysts",
+    "onetSkills": [
+      {
+        "name": "Reading Comprehension",
+        "importance": 75
+      },
+      {
+        "name": "Active Learning",
+        "importance": 72
+      },
+      {
+        "name": "Active Listening",
+        "importance": 72
+      },
+      {
+        "name": "Critical Thinking",
+        "importance": 72
+      },
+      {
+        "name": "Speaking",
+        "importance": 72
+      }
+    ]
   },
   {
     "id": "digital-marketing-associate",
@@ -24,7 +47,31 @@
       9
     ],
     "escoUri": "http://data.europa.eu/esco/occupation/4791e217-d607-40d5-9f84-df1d0a071cbc",
-    "escoLabel": "marketeer"
+    "escoLabel": "marketeer",
+    "onetCode": "13-1161.00",
+    "onetTitle": "Market Research Analysts and Marketing Specialists",
+    "onetSkills": [
+      {
+        "name": "Active Listening",
+        "importance": 75
+      },
+      {
+        "name": "Critical Thinking",
+        "importance": 75
+      },
+      {
+        "name": "Reading Comprehension",
+        "importance": 75
+      },
+      {
+        "name": "Writing",
+        "importance": 75
+      },
+      {
+        "name": "Speaking",
+        "importance": 72
+      }
+    ]
   },
   {
     "id": "customer-support-specialist",
@@ -37,6 +84,30 @@
       5
     ],
     "escoUri": "http://data.europa.eu/esco/occupation/b7b75eb6-34bc-462d-b412-eed393cc1397",
-    "escoLabel": "customer contact centre information clerk"
+    "escoLabel": "customer contact centre information clerk",
+    "onetCode": "43-4051.00",
+    "onetTitle": "Customer Service Representatives",
+    "onetSkills": [
+      {
+        "name": "Active Listening",
+        "importance": 75
+      },
+      {
+        "name": "Service Orientation",
+        "importance": 75
+      },
+      {
+        "name": "Speaking",
+        "importance": 72
+      },
+      {
+        "name": "Reading Comprehension",
+        "importance": 60
+      },
+      {
+        "name": "Critical Thinking",
+        "importance": 56
+      }
+    ]
   }
 ]

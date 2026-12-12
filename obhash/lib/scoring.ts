@@ -57,6 +57,7 @@ export function rankGaps(
   bySkill: Record<string, number>,
   skillName: (id: string) => string,
 ): Gap[] {
+  void skillName; // kept for callers; names are shown by the screens
   const have = new Set(cvSkills.map((s) => s.skillId));
   const rows = roleSkills.map((r) => {
     const onCv = have.has(r.skillId);
@@ -71,7 +72,7 @@ export function rankGaps(
     return {
       gap: {
         skillId: r.skillId, importance: r.importance, demandFreq: r.demandFreq, score, onCv, evidence,
-        why: `${r.importance[0].toUpperCase()}${r.importance.slice(1)} skill; in ${pct}% of job posts (${skillName(r.skillId)})`,
+        why: `${r.importance[0].toUpperCase()}${r.importance.slice(1)} skill; in ${pct}% of job posts`,
         priority: "Later" as Gap["priority"],
       },
       rank, score,

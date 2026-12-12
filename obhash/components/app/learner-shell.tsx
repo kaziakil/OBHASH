@@ -20,7 +20,6 @@ export function LearnerShell({ children }: { children: React.ReactNode }) {
   const next = useNextStep();
   const [open, setOpen] = useState(false);
 
-  useEffect(() => setOpen(false), [pathname]);
   useEffect(() => {
     if (hydrated && !signedIn) router.replace("/sign-in");
   }, [hydrated, signedIn, router]);
@@ -72,7 +71,7 @@ export function LearnerShell({ children }: { children: React.ReactNode }) {
   }
 
   const nav = (
-    <nav aria-label="Main" className="flex flex-1 flex-col gap-4 overflow-y-auto p-3">
+    <nav aria-label="Main" onClick={(e) => { if ((e.target as HTMLElement).closest("a")) setOpen(false); }} className="flex flex-1 flex-col gap-4 overflow-y-auto p-3">
       <Link href={next.href} className="block border border-primary/40 bg-primary/5 p-3 text-sm hover:bg-primary/10">
         <span className="block text-xs font-medium uppercase tracking-wide text-primary">Your next step</span>
         <span className="mt-1 block font-medium">{next.label}</span>
