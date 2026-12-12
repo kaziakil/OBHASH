@@ -1,0 +1,58 @@
+import { Bar } from "@/components/app/ui-bits";
+import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
+
+export function fmtDate(iso: string) {
+  return new Date(iso).toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric", timeZone: "UTC" });
+}
+
+export function skillStatus(before: number, after: number) {
+  if (before < 70 && after >= 70) return "Gap closed";
+  if (after >= 80) return "Strong";
+  if (after > before) return "Improving";
+  return "No change";
+}
+
+/** Before and after per skill, with bars. Used on the report and the public page. */
+export function SkillTable({ before, after, skillName }: { before: Record<string, number>; after: Record<string, number>; skillName: (id: string) => string }) {
+  const ids = Object.keys({ ...before, ...after }).sort((a, b) => (after[b] ?? 0) - (before[b] ?? 0) - ((after[a] ?? 0) - (before[a] ?? 0)));
+  return (
+    <div className="border bg-card">
+      <Table>
+        <TableHeader>
+          <TableRow>
+            <TableHead>Skill</TableHead>
+            <TableHead>Before</TableHead>
+            <TableHead>After</TableHead>
+            <TableHead className="hidden sm:table-cell">Change</TableHead>
+            <TableHead className="hidden sm:table-cell">Status</TableHead>
+          </TableRow>
+        </TableHeader>
+        <TableBody>
+          {ids.map((id) => {
+            const b = before[id] ?? 0;
+            const a = after[id] ?? 0;
+            return (
+              <TableRow key={id}>
+                <TableCell className="font-medium">{skillName(id)}</TableCell>
+                <TableCell className="min-w-24">
+                  <div className="text-xs tabular-nums">{b}</div>
+                  <Bar value={b} className="h-1.5 [&>div]:bg-muted-foreground/50" />
+                </TableCell>
+                <TableCell className="min-w-24">
+                  <div className="text-xs tabular-nums">{a}</div>
+                  <Bar value={a} className="h-1.5" />
+                </TableCell>
+                <TableCell className="hidden tabular-nums sm:table-cell">{a - b >= 0 ? "+" : ""}{a - b}</TableCell>
+                <TableCell className="hidden sm:table-cell">{skillStatus(b, a)}</TableCell>
+              </TableRow>
+            );
+          })}
+        </TableBody>
+      </Table>
+    </div>
+  );
+}
+
+export function AiFreeBadge({ children = "AI-free" }: { children?: React.ReactNode }) {
+  return <span className="inline-flex items-center border border-primary/40 bg-primary/10 px-2 py-0.5 text-xs font-medium text-primary">{children}</span>;
+}
