@@ -47,7 +47,7 @@ export default function AgentAccessPage() {
         actions={<DemoBadge>Demo, planned for Stage 2</DemoBadge>}
       />
 
-      <div className="grid gap-6">
+      <div className="grid gap-6 [&>*]:min-w-0">
         <div className="flex items-center justify-between gap-4 border bg-card p-4">
           <div>
             <Label htmlFor="aa-on" className="text-sm font-medium">Allow agents to read my results</Label>

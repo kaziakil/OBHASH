@@ -58,8 +58,14 @@ Data sources: ESCO skill and occupation links are fetched from the public ESCO A
 Skipped for now (decision: build later). Not part of this build.
 
 ## Phase 6: finish
-- [ ] Navigation links all resolve, no dead ends
-- [ ] `npm run lint` and `npm run build` clean
-- [ ] Walk the full loop in a browser: sign in → CV → role → assessment → readiness → path → coach → re-assess → uplift → verify
-- [ ] Mobile check at 390px
-- [ ] Update requirements.md build status
+- [x] Navigation links all resolve, no dead ends
+- [x] `npm run lint` and `npm run build` clean
+- [x] Walk the full loop in a browser: sign in → CV → role → assessment → readiness → path → coach → re-assess → uplift → verify
+- [x] Mobile check at 390px
+- [x] Update requirements.md build status
+
+## Test notes (13 Dec 2026)
+- Walked the full loop in Chrome: sign-in → dashboard → CV (sample) → role → integrity → baseline → readiness (49) → path → coach (question, hint, explanation logged) → re-assessment → uplift (49 → 79). All 28 routes render with no errors.
+- 390px check: no horizontal overflow on any page after fixing agent access.
+- Fixed during testing: sign-in goes straight to the dashboard (no profile step), rubric text no longer shown during the test, gap reasons no longer repeat the skill name, build error on `/verify/[id]` (route params under Suspense).
+- O*NET: role titles, codes and top skills are fetched from the public O*NET demo service into `store/data/roles.json`; ESCO links come from the public ESCO API.

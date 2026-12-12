@@ -236,6 +236,8 @@ Each rubric item, mapped to what earns it in this build. **Feature** = comes fro
 
 ### Stage 1: static frontend (build first)
 
+**Status (13 Dec 2026):** MVP screens (S1 to S3, FR-01 to FR-12, FR-22) and the learner Next screens (FR-16, FR-17, FR-19 to FR-21, FR-23, FR-24) are built as a clickable static demo. Partner screens (FR-13 to FR-15, FR-18, FR-25, FR-26) are not built yet. See [implementation-plan.md](implementation-plan.md) and [user-flow.md](user-flow.md).
+
 Everything runs in the browser from static JSON in the repo. Learner actions (confirming skills, answering assessments, marking modules done) are kept in browser storage, so the full loop can be clicked through and demoed.
 
 | Step | Scope | Data (static JSON) | Proves |
