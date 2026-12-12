@@ -41,6 +41,7 @@ mindmap
       FR-23 Job matches
       FR-24 CV builder
       FR-25 Admin console
+      FR-26 Partner sign-in and invitations
 ```
 
 ---

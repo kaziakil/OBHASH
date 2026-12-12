@@ -44,6 +44,7 @@ Priority: **M** = must (core loop), **S** = should (in MVP if time). Each FR lis
 ### FR-01 Account and learner profile (M)
 - Sign up and sign in with **Google only** (via Better Auth; in Stage 1 a mock sign-in that picks a demo learner from JSON); a profile with education level, current role or status, and a time budget per week.
 - Roles and permissions managed with **CASL** (RBAC): `learner` in the MVP; `institution_admin`, `employer` and `admin` added with the Next features.
+- **One sign-in for everyone.** Learners and partners use the same Better Auth sign-in and user table; the role decides where they land (learner dashboard or partner area). Partner access is by invitation only (FR-26).
 - AC: a new user reaches CV upload in 3 screens or fewer; the profile can be edited; works on a mid-range phone; a learner can read and change only their own data.
 - **Tech note (Stage 2):** database is **Neon** (serverless Postgres, with pgvector for embeddings); authentication is **Better Auth** with the Google provider only; authorization is **CASL**, checked on the server for every API route, server action and MCP tool (UI checks are for display only).
 
@@ -127,6 +128,15 @@ Priority: **M** = must (core loop), **S** = should (in MVP if time). Each FR lis
 | FR-23 | Job matches | See open jobs that fit my verified readiness | Ranked by skill overlap with readiness score; a chat to ask about a job. Adapted from CareerLift job matching |
 | FR-24 | CV builder from verified skills | A CV that shows proven skills, not claims | AI rewrite using confirmed skills, uplift and portfolio; ATS-friendly PDF. Adapted from CareerLift CV generator |
 | FR-25 | Admin console | Keep roles, resources, questions and users correct | `admin` role (CASL): role catalog, resource catalog with link status, assessment item bank (form A/B), users. Adapted from CareerLift admin panel |
+| FR-26 | Partner sign-in and invitations | Institution and employer staff get in safely with their work account | See FR-26 note below |
+
+### FR-26 note: partner sign-in and invitations
+- **Same login system, not a separate one.** Partners sign in through Better Auth like learners. A `/partners` page explains the offer and has its own sign-in button, backed by the same auth.
+- **Invitation only.** An OBHASH `admin` creates the organisation (institution or employer) and invites staff by email with a role (`institution_admin` or `employer`). An invited person who signs in with the invited email gets that role for that organisation. Nobody can make themselves an employer or institution user.
+- **Work accounts.** Learners stay **Google only**. Partner accounts also allow **Microsoft** sign-in (Better Auth provider), because many universities and companies use Microsoft 365 work email. Fallback if needed: email magic link for invited partners only.
+- **Two roles, one account.** A person who is both a learner and a partner gets a workspace switch, not a second account. CASL checks the active organisation on every server call.
+- **Stage 1 (static):** the mock sign-in offers demo users: Nadia (learner), City Skills Institute (institution) and a demo employer, so both areas can be shown.
+- **AC:** an uninvited user can never reach partner pages; an invitation expires after 7 days and can be revoked; every partner role change is logged.
 
 ### What we take from CareerLift (hackathon-winning project)
 CareerLift (React, Express, MySQL, Python services) is a prior winner in this space. We reuse its **feature ideas**, rebuilt on our stack and inside our story:
@@ -153,6 +163,10 @@ Source: UddoktaPay API reference (uddoktapay.readme.io), read 2026-12-13.
 - **Needs a server:** the docs show server-side calls only and do not mention browser (CORS) support. This conflicts with the static Stage 1, so payments need either **one small server route** (create charge and verify) as the only exception in Stage 1, or wait for Stage 2 (B1).
 - **Not documented on the pages read:** the response fields (including the checkout URL to redirect the learner to) and the list of payment methods. Confirm both with a sandbox test call before building the UI.
 - **AC:** a sandbox payment unlocks the plan only after Verify Payment confirms it; a cancelled or failed payment unlocks nothing; the page clearly says "sandbox / demo".
+- **Full access for judging (default).** Pricing is shown, but nothing is locked behind it during the competition: the demo account has **Plus, yearly, full access** so judges can try every feature.
+- **How that access is recorded:** a real order in purchase history, not a hidden flag. Order `OBH-2026-0001`: Plus yearly, full yearly price, coupon `HACKATHON100` (100% off), paid 0, status Active, access 13 Dec 2026 → 13 Dec 2027.
+- **Coupons:** a coupon has a code, a percent off, a plan, an expiry and a usage limit. An order whose total is 0 after the coupon **skips UddoktaPay** (there is nothing to charge) and is marked "paid via coupon"; any total above 0 goes through Create Charge and Verify Payment as above.
+- **Stage 1 (static):** the plan, the coupon and the order live in `store/data` JSON; the Plans page and the sidebar read them through `store/`.
 
 ---
 
@@ -227,7 +241,7 @@ Everything runs in the browser from static JSON in the repo. Learner actions (co
 | Step | Scope | Data (static JSON) | Proves |
 |------|-------|--------------------|--------|
 | **S0: Form and design** | Story for the form, Figma screens, prompt library, links (by Dec 15) | n/a | Form updated before it closes |
-| **S1: Profile and market** | FR-01 (mock sign-in), FR-02 (CV upload screen with pre-extracted skills), FR-03 (role catalog and role pages) | `learners.json`, `skills.json`, `roles.json`, `role-skills.json`, `cv-samples.json` | "We understand your skills and the market" |
+| **S1: Profile and market** | FR-01 (mock sign-in with learner and partner demo users), FR-02 (CV upload screen with pre-extracted skills), FR-03 (role catalog and role pages) | `learners.json`, `skills.json`, `roles.json`, `role-skills.json`, `cv-samples.json` | "We understand your skills and the market" |
 | **S2: Readiness** | FR-04 (assessment flow with timer and coach hidden), FR-05 (score and gap report computed in the browser), FR-06 (learning path), FR-07 (coach with scripted Socratic replies) | `assessments.json` (form A and form B per role), `resources.json`, `paths.json`, `coach-scripts.json` | "We know your gaps and guide you" |
 | **S3: Uplift** | FR-08 (progress), FR-09 (re-assessment, uplift report, public verification page), FR-10 (/docs) | `progress` in browser storage, `demo-uplift.json` | "We prove you improved" |
 | **S4: Should** | FR-11 (scripted mock interview), FR-12 (skill distance from precomputed values), FR-22 (tab, paste and webcam checks in the browser) | `interview-scripts.json`, `skill-distance.json` | Innovation, trust in the AI-free score |

@@ -58,13 +58,60 @@ flowchart LR
     OB -->|demand insights| G
 ```
 
-## 6. Go-to-market
+## 6. Learner prices and why (proposal)
+
+Proposed by the team, not final. These are benchmarks, not a survey of our users; test them with a small group before they go live. Prices are in local currency; the Plans screen shows the actual figures.
+
+| Plan | Proposed price | Reason |
+|---|---|---|
+| Free | 0 | The core loop (gap analysis, baseline, learning path, limited coach) stays free, so cost never blocks the first readiness score |
+| Readiness pass | One-off, about 1.7× the Plus monthly price | Priced just above locally resold certificate passes, a reference point learners already know for "a one-off proof of skill" |
+| Plus | Monthly, plus a yearly option at about 7× monthly ("about two months free") | Matches the monthly and yearly price points of a popular local streaming service, so the amount feels familiar |
+
+**Market basis**
+- **Low incomes.** Entry-level tech salaries are modest, and a 2025 study found many freelancers earn under USD 209 a month. At that income even the Plus monthly price is a stretch, so Plus stays at the lowest familiar price point.
+- **Very price-sensitive buyers.** Software subscriptions are widely resold far below official prices (for example, about one-sixth of the official price for a popular AI chat subscription).
+- **Mobile wallets first.** Mobile wallets with tens of millions of users dominate everyday payments, so the mobile wallet is the default payment method at checkout.
+
+**Still open**
+- **Fees.** The order summary's fee and total are placeholders until the UddoktaPay fee rate is known.
+- **Pass vs Plus.** The one-off pass costs more than one month of Plus, and Plus also includes re-assessments, so a learner could buy one month of Plus instead of the pass. Decide whether the pass should cost less than a month of Plus, or whether Plus should leave out the verified uplift report (the comparison table currently shows "—" for Plus on that row).
+- **Sources.** Check each benchmark against its source before it appears in the pitch.
+- **During judging,** the demo account has Plus, yearly, through a 100% coupon (see [requirements.md](requirements.md), FR-17 note), so prices are shown but nothing is locked.
+
+## 7. Partner screens: institutions and employers (Next)
+
+The learner screens are free. The partner screens (the "Next (v1) · Institutions and employers" row in the design) are for the people who pay.
+
+**Why they exist**
+- **They earn the money.** Learners use OBHASH for free; revenue comes from institutions and employers (section 2). Without partner screens there is no one to charge.
+- **They score Business Model points.** Business Model is 20 of the 100 judging points; a set of free learner screens alone is hard to defend as a business.
+- **They give the verified uplift its value.** An AI-free score matters only if someone else trusts it: institutions use it to prove their courses work, and employers use it to hire people who are actually ready.
+
+**Who uses each page**
+
+| Page | User | What they get | Why they pay |
+|---|---|---|---|
+| Cohorts (FR-13) | University or training centre staff | Combined before-and-after scores for a whole batch | Proof the programme works, for funders, accreditation and marketing |
+| Demand insights (FR-15) | Institutions, government and reskilling agencies | Skills job posts ask for, with a 5-year trend | Plan which courses to run |
+| Verified candidates (FR-14) | Employers and recruiters | Opted-in learners with AI-free scores and work samples | Fewer bad hires than screening AI-polished CVs |
+| API and exports (FR-18) | The institution's IT team | Results flowing into their own learning platform and reports | No manual copying |
+| Admin console (FR-25) | The OBHASH team (`admin` role) | Manage roles, resources, test questions and users | Internal; keeps test forms A and B equal in difficulty |
+
+**Why they come after the MVP**
+- **The challenge asks for "demonstrated job-readiness uplift".** The learner journey alone proves it.
+- **Partner pages need real learner data.** Cohorts and candidates are empty until real learners have scores.
+- **They need Stage 2 backend work:** extra roles (institution admin, employer, admin), consent per employer, and privacy rules such as hiding groups smaller than 10.
+
+**For Congress Day:** show one or two partner screens in the pitch to show who pays, and keep the live demo on the learner journey.
+
+## 8. Go-to-market
 1. **Learners** through the free gap analysis and a shareable readiness score.
 2. **Pilot with 1 to 2 institutions:** run a cohort of learners through baseline and re-assessment and publish the uplift.
 3. **Employers** for hard-to-fill entry roles, using pilot results as evidence.
 4. **Agencies** once the demand data is credible at scale.
 
-## 7. KPIs to show judges
+## 9. KPIs to show judges
 | KPI | Why |
 |-----|-----|
 | Average readiness uplift (after minus before, AI-free) | Direct proof of the challenge's ask |
@@ -74,10 +121,10 @@ flowchart LR
 | Free-to-paid conversion; institution pilots signed | Business viability |
 | Cost to serve per learner | Sustainability |
 
-## 8. Cross-border readiness
+## 10. Cross-border readiness
 Currency, payment methods, language packs and job-data sources are configurable (NFR-12), and the skill backbone uses international taxonomies (NFR-13), so the same product localizes to new regions. A team member based abroad supports cross-border pilots.
 
-## 9. Open questions
+## 11. Open questions
 - Validate willingness to pay with 5 to 10 learners and 1 to 2 institutions.
 - Confirm data terms (job-post APIs, Lightcast) allow commercial use.
 - Set free-tier limits (roles, coach messages, re-assessments).
