@@ -102,6 +102,13 @@ Priority: **M** = must (core loop), **S** = should (in MVP if time). Each FR lis
 - For learners in declining or crowded roles: compute **skill distance** to adjacent roles (skill graph plus embeddings) and suggest the 3 nearest roles with the fewest gaps.
 - AC: each suggestion shows the shared skills and the missing skills.
 
+### FR-22 Assessment integrity checks (S)
+- Backs up the AI-free claim. During the baseline and re-assessment the app records **integrity signals**: leaving the tab or window, paste events, and an optional webcam check that counts faces in the frame (one person, present).
+- Webcam frames are processed **in the browser** (face detection only) and never uploaded; only counts and timestamps are stored. No emotion or "confidence" scoring.
+- Signals are shown to the learner after the test and summarised on the verification page ("2 tab switches, webcam check passed"). They flag, they do not auto-fail.
+- AC: the learner sees what is checked before starting and can take the test without the webcam (marked "webcam not used"); the verification page shows the integrity summary.
+- Idea adapted from the CareerLift project's interview monitoring, scoped down for privacy.
+
 ---
 
 ## 3. Functional requirements: Next (after Congress Day)
@@ -117,6 +124,24 @@ Priority: **M** = must (core loop), **S** = should (in MVP if time). Each FR lis
 | FR-19 | Reminders and nudges | Learners keep going | Email or push, scheduled workflows |
 | FR-20 | Partner agent access via MCP | Other AI agents use OBHASH tools | Read-only, per-user consent |
 | FR-21 | Portfolio of work samples | Show practical evidence to employers | From practice tasks |
+| FR-23 | Job matches | See open jobs that fit my verified readiness | Ranked by skill overlap with readiness score; a chat to ask about a job. Adapted from CareerLift job matching |
+| FR-24 | CV builder from verified skills | A CV that shows proven skills, not claims | AI rewrite using confirmed skills, uplift and portfolio; ATS-friendly PDF. Adapted from CareerLift CV generator |
+| FR-25 | Admin console | Keep roles, resources, questions and users correct | `admin` role (CASL): role catalog, resource catalog with link status, assessment item bank (form A/B), users. Adapted from CareerLift admin panel |
+
+### What we take from CareerLift (hackathon-winning project)
+CareerLift (React, Express, MySQL, Python services) is a prior winner in this space. We reuse its **feature ideas**, rebuilt on our stack and inside our story:
+
+| CareerLift feature | In OBHASH | Change we make |
+|---|---|---|
+| Interview fraud detection (OpenCV, MediaPipe, vision model) | FR-22 integrity checks | In-browser face count only, no frame upload, no emotion scoring; applied to the AI-free assessments where it matters most |
+| Mock interview with AI feedback | FR-11, FR-16 | Recruiter and mentor agents; rubric score |
+| AI roadmaps and roadmap image export | FR-06, FR-05 export | Path grounded in real resources with live-link checks |
+| AI-generated courses | Not adopted | Risk of made-up content; we link real resources instead |
+| Job listings and job matching | FR-23 | Ranked by verified readiness, not just CV keywords |
+| AI CV generator, ATS check | FR-24 | Built from verified skills and uplift |
+| Career chatbot over a knowledge base (FAISS) | FR-07 coach | Socratic, grounded with citations, off during tests |
+| Analytics dashboard | FR-13, FR-15 | Uplift-focused, privacy-protected |
+| Admin panel (jobs, users, resources, courses) | FR-25 | Adds the assessment item bank |
 
 
 ### FR-17 note: demo payments with the UddoktaPay sandbox
@@ -136,7 +161,7 @@ Source: UddoktaPay API reference (uddoktapay.readme.io), read 2026-12-13.
 ### 4.1 Judging criteria (Congress Day, 100)
 | Criterion | Weight | Where we earn it |
 |-----------|-------:|------------------|
-| Innovation | 20 | AI-free verified uplift (FR-04, FR-09); Socratic, progressive coach (FR-07); skill distance (FR-12) |
+| Innovation | 20 | AI-free verified uplift (FR-04, FR-09) backed by integrity checks (FR-22); Socratic, progressive coach (FR-07); skill distance (FR-12) |
 | Technical Execution | 20 | Clear pipeline CV → taxonomy → gap → path; RAG with citations; backend-enforced AI lock; explainable scores |
 | Business Model | 20 | Free for learners, paid by institutions and employers; verification link as an asset ([business-model.md](business-model.md)) |
 | Real-World Impact + Ethics | 20 | Uplift KPIs per learner and cohort; consent, PII minimization, bias checks on scoring |
@@ -205,7 +230,7 @@ Everything runs in the browser from static JSON in the repo. Learner actions (co
 | **S1: Profile and market** | FR-01 (mock sign-in), FR-02 (CV upload screen with pre-extracted skills), FR-03 (role catalog and role pages) | `learners.json`, `skills.json`, `roles.json`, `role-skills.json`, `cv-samples.json` | "We understand your skills and the market" |
 | **S2: Readiness** | FR-04 (assessment flow with timer and coach hidden), FR-05 (score and gap report computed in the browser), FR-06 (learning path), FR-07 (coach with scripted Socratic replies) | `assessments.json` (form A and form B per role), `resources.json`, `paths.json`, `coach-scripts.json` | "We know your gaps and guide you" |
 | **S3: Uplift** | FR-08 (progress), FR-09 (re-assessment, uplift report, public verification page), FR-10 (/docs) | `progress` in browser storage, `demo-uplift.json` | "We prove you improved" |
-| **S4: Should** | FR-11 (scripted mock interview), FR-12 (skill distance from precomputed values) | `interview-scripts.json`, `skill-distance.json` | Innovation |
+| **S4: Should** | FR-11 (scripted mock interview), FR-12 (skill distance from precomputed values), FR-22 (tab, paste and webcam checks in the browser) | `interview-scripts.json`, `skill-distance.json` | Innovation, trust in the AI-free score |
 
 Rules for Stage 1:
 - Keep JSON shapes identical to the future database tables (section 10 of [diagrams.md](diagrams.md)), so Stage 2 swaps the data source without changing screens.
@@ -227,16 +252,6 @@ If time runs short, cut from the bottom: FR-12, then FR-11. Never cut FR-04, FR-
 ### What static-first means for the scores
 - **Judging and Submission Score:** a polished, clickable static demo supports Presentation and Story well, but Technical Execution and the "AI-native" claims need Stage 2 to be real.
 - **Pre-Judgment rubric:** most data-stack and AI items (vector DB, graph DB, RAG, MCP, n8n, Ollama) are earned only once Stage 2 builds them. Until then, describe them in the form as planned, not as built.
-
--------|-------|-------|--------|
-| **M0: Form and design** | Dec 13 to 15 | Rewrite the story; Figma screens for the core loop; prompt library; links | Form updated before it closes |
-| **M1: Core data** | Dec 13 to 17 | FR-01, FR-02, FR-03: Google sign-in (Better Auth) and CASL roles on Neon, CV extraction, taxonomy, role catalog, job-post import, skill graph | "We understand your skills and the market" |
-| **M2: Readiness** | Dec 16 to 20 | FR-04, FR-05, FR-06, FR-07: AI-free baseline, gap report, learning path with RAG, Socratic coach | "We know your gaps and guide you" |
-| **M3: Uplift** | Dec 19 to 22 | FR-08, FR-09, FR-10: progress, re-assessment, uplift report, /docs | "We prove you improved" |
-| **M4: Should and extras** | Dec 21 to 24 | FR-11, FR-12; MCP servers wrapping existing tools; local-model eval; n8n jobs | Innovation and score completeness |
-| Demo | Dec 23 to 25 | Seed a demo learner with a real before/after; video; rehearsal | Presentation |
-
-If time runs short, cut from the bottom: FR-12, then FR-11. Never cut FR-04, FR-05 or FR-09; they are the answer to the challenge's ask.
 
 ---
 

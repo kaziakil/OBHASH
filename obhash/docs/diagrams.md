@@ -27,6 +27,7 @@ mindmap
     MVP should
       FR-11 Text mock interview
       FR-12 Skill distance and pivots
+      FR-22 Assessment integrity checks
     Next
       FR-13 Institution dashboard
       FR-14 Employer view
@@ -37,6 +38,9 @@ mindmap
       FR-19 Reminders
       FR-20 Partner MCP access
       FR-21 Work portfolio
+      FR-23 Job matches
+      FR-24 CV builder
+      FR-25 Admin console
 ```
 
 ---
