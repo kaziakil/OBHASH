@@ -209,7 +209,7 @@ Everything runs in the browser from static JSON in the repo. Learner actions (co
 
 Rules for Stage 1:
 - Keep JSON shapes identical to the future database tables (section 10 of [diagrams.md](diagrams.md)), so Stage 2 swaps the data source without changing screens.
-- Put all data access behind one small data layer (for example `getRoles()`, `getAssessment(roleId, form)`), so moving to the API is one change.
+- All data is centralised in `store/` (see `store/README.md`): static JSON in `store/data`, async access functions in `store/api` (the only code that reads the JSON), TanStack Query hooks in `store/queries` for reading data, and Zustand stores in `store/client` for the learner's own state. Screens never import JSON directly, so Stage 2 swaps `store/api` bodies for API calls without touching screens.
 - Scoring and gap ranking are pure functions, reused later on the server.
 - Anything simulated (sign-in, extraction, coach replies, AI lock) is labeled as a demo in the UI and in the form answers.
 

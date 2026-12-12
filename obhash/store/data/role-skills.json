@@ -1,0 +1,12 @@
+[
+  { "roleId": "junior-data-analyst", "skillId": "sql", "importance": "core", "demandFreq": 0.86 },
+  { "roleId": "junior-data-analyst", "skillId": "excel", "importance": "core", "demandFreq": 0.78 },
+  { "roleId": "junior-data-analyst", "skillId": "data-cleaning", "importance": "core", "demandFreq": 0.64 },
+  { "roleId": "junior-data-analyst", "skillId": "data-visualization", "importance": "core", "demandFreq": 0.61 },
+  { "roleId": "junior-data-analyst", "skillId": "power-bi", "importance": "important", "demandFreq": 0.55 },
+  { "roleId": "junior-data-analyst", "skillId": "statistics", "importance": "important", "demandFreq": 0.47 },
+  { "roleId": "junior-data-analyst", "skillId": "python-pandas", "importance": "important", "demandFreq": 0.42 },
+  { "roleId": "junior-data-analyst", "skillId": "business-communication", "importance": "important", "demandFreq": 0.4 },
+  { "roleId": "junior-data-analyst", "skillId": "critical-thinking", "importance": "important", "demandFreq": 0.36 },
+  { "roleId": "junior-data-analyst", "skillId": "dashboards", "importance": "useful", "demandFreq": 0.31 }
+]

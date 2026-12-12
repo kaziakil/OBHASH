@@ -1,0 +1,14 @@
+[
+  { "id": "sql", "name": "SQL" },
+  { "id": "excel", "name": "Microsoft Excel" },
+  { "id": "data-cleaning", "name": "Data cleaning" },
+  { "id": "data-visualization", "name": "Data visualization" },
+  { "id": "power-bi", "name": "Power BI or Tableau" },
+  { "id": "statistics", "name": "Statistics" },
+  { "id": "python-pandas", "name": "Python (pandas)" },
+  { "id": "business-communication", "name": "Business communication" },
+  { "id": "critical-thinking", "name": "Critical thinking" },
+  { "id": "dashboards", "name": "Dashboards" },
+  { "id": "written-communication", "name": "Written communication" },
+  { "id": "teamwork", "name": "Teamwork" }
+]
