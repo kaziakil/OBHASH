@@ -1,14 +1,72 @@
 [
-  { "id": "sql", "name": "SQL" },
-  { "id": "excel", "name": "Microsoft Excel" },
-  { "id": "data-cleaning", "name": "Data cleaning" },
-  { "id": "data-visualization", "name": "Data visualization" },
-  { "id": "power-bi", "name": "Power BI or Tableau" },
-  { "id": "statistics", "name": "Statistics" },
-  { "id": "python-pandas", "name": "Python (pandas)" },
-  { "id": "business-communication", "name": "Business communication" },
-  { "id": "critical-thinking", "name": "Critical thinking" },
-  { "id": "dashboards", "name": "Dashboards" },
-  { "id": "written-communication", "name": "Written communication" },
-  { "id": "teamwork", "name": "Teamwork" }
+  {
+    "id": "sql",
+    "name": "SQL",
+    "taxonomyRef": "http://data.europa.eu/esco/skill/598de5b0-5b58-4ea7-8058-a4bc4d18c742",
+    "escoLabel": "SQL"
+  },
+  {
+    "id": "excel",
+    "name": "Microsoft Excel",
+    "taxonomyRef": "http://data.europa.eu/esco/skill/1973c966-f236-40c9-b2d4-5d71a89019be",
+    "escoLabel": "use spreadsheets software"
+  },
+  {
+    "id": "data-cleaning",
+    "name": "Data cleaning",
+    "taxonomyRef": "http://data.europa.eu/esco/skill/50b100ea-74fd-4706-99db-3e4ca55e51b8",
+    "escoLabel": "perform data cleansing"
+  },
+  {
+    "id": "data-visualization",
+    "name": "Data visualization",
+    "taxonomyRef": "http://data.europa.eu/esco/skill/c3e36d05-8ae8-447f-bb2b-6f9409f85389",
+    "escoLabel": "deliver visual presentation of data"
+  },
+  {
+    "id": "power-bi",
+    "name": "Power BI or Tableau"
+  },
+  {
+    "id": "statistics",
+    "name": "Statistics",
+    "taxonomyRef": "http://data.europa.eu/esco/skill/7ee4c2ea-b349-4bd2-81a3-ec31475d4833",
+    "escoLabel": "statistics"
+  },
+  {
+    "id": "python-pandas",
+    "name": "Python (pandas)",
+    "taxonomyRef": "http://data.europa.eu/esco/skill/ccd0a1d9-afda-43d9-b901-96344886e14d",
+    "escoLabel": "Python (computer programming)"
+  },
+  {
+    "id": "business-communication",
+    "name": "Business communication",
+    "taxonomyRef": "http://data.europa.eu/esco/skill/15d76317-c71a-4fa2-aadc-2ecc34e627b7",
+    "escoLabel": "communication"
+  },
+  {
+    "id": "critical-thinking",
+    "name": "Critical thinking",
+    "taxonomyRef": "http://data.europa.eu/esco/skill/4707da90-9cfc-46ca-8de0-38a0b7bfb137",
+    "escoLabel": "think analytically"
+  },
+  {
+    "id": "dashboards",
+    "name": "Dashboards",
+    "taxonomyRef": "http://data.europa.eu/esco/skill/c3e36d05-8ae8-447f-bb2b-6f9409f85389",
+    "escoLabel": "deliver visual presentation of data"
+  },
+  {
+    "id": "written-communication",
+    "name": "Written communication",
+    "taxonomyRef": "http://data.europa.eu/esco/skill/be40c4c3-a855-4d67-9ca5-6f4428c34b0d",
+    "escoLabel": "provide written content"
+  },
+  {
+    "id": "teamwork",
+    "name": "Teamwork",
+    "taxonomyRef": "http://data.europa.eu/esco/skill/60c78287-22eb-4103-9c8c-28deaa460da0",
+    "escoLabel": "work in teams"
+  }
 ]

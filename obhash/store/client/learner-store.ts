@@ -1,44 +1,115 @@
 "use client";
+import { useEffect, useState } from "react";
 
 // The learner's own working state in Stage 1 (choices and progress), saved in the browser.
 // Stage 2 moves each action to an API mutation; components keep calling the same actions.
 import { create } from "zustand";
 import { createJSONStorage, persist } from "zustand/middleware";
-import type { LearnerSkill } from "@/store/types";
+import type { AssessmentResult, AssistLevel, LearnerProfile, LearnerSkill } from "@/store/types";
+
+export interface Settings {
+  publicVerification: boolean;
+  employerVisibility: boolean;
+  reminders: boolean;
+  agentAccess: boolean;
+  language: string;
+}
 
 interface LearnerState {
+  signedIn: boolean;
+  profile: Pick<LearnerProfile, "name" | "status" | "education" | "weeklyHours" | "language"> | null;
+  cvConsent: boolean;
   confirmedSkills: LearnerSkill[];
   targetRoleId: string | null;
+  baseline: AssessmentResult | null;
+  reassessment: AssessmentResult | null;
   completedModuleIds: string[];
+  reflections: Record<string, string>;
+  /** Highest coach assistance used per module, for the with-AI vs without-AI record */
+  coachLevels: Record<string, AssistLevel>;
+  minutesSpent: number;
+  settings: Settings;
+  signIn: (profile: NonNullable<LearnerState["profile"]>) => void;
+  signOut: () => void;
+  updateProfile: (p: Partial<NonNullable<LearnerState["profile"]>>) => void;
+  setCvConsent: (v: boolean) => void;
   setConfirmedSkills: (skills: LearnerSkill[]) => void;
+  addSkill: (skill: LearnerSkill) => void;
   removeSkill: (skillId: string) => void;
   setTargetRole: (roleId: string) => void;
-  toggleModule: (moduleId: string) => void;
+  setBaseline: (r: AssessmentResult) => void;
+  setReassessment: (r: AssessmentResult) => void;
+  toggleModule: (moduleId: string, minutes?: number) => void;
+  setReflection: (moduleId: string, text: string) => void;
+  recordCoachLevel: (moduleId: string, level: AssistLevel) => void;
+  setSettings: (s: Partial<Settings>) => void;
+  loadDemoProgress: () => void;
   reset: () => void;
 }
 
+const defaultSettings: Settings = {
+  publicVerification: false, employerVisibility: false, reminders: true, agentAccess: false, language: "en",
+};
+
 const initialState = {
+  signedIn: false,
+  profile: null as LearnerState["profile"],
+  cvConsent: false,
   confirmedSkills: [] as LearnerSkill[],
   targetRoleId: null as string | null,
+  baseline: null as AssessmentResult | null,
+  reassessment: null as AssessmentResult | null,
   completedModuleIds: [] as string[],
+  reflections: {} as Record<string, string>,
+  coachLevels: {} as Record<string, AssistLevel>,
+  minutesSpent: 0,
+  settings: defaultSettings,
 };
+
+const order: AssistLevel[] = ["question", "hint", "explain"];
 
 export const useLearnerStore = create<LearnerState>()(
   persist(
     (set) => ({
       ...initialState,
+      signIn: (profile) => set({ signedIn: true, profile }),
+      signOut: () => set({ ...initialState }),
+      updateProfile: (p) => set((s) => ({ profile: s.profile ? { ...s.profile, ...p } : s.profile })),
+      setCvConsent: (v) => set({ cvConsent: v }),
       setConfirmedSkills: (skills) => set({ confirmedSkills: skills }),
-      removeSkill: (skillId) =>
-        set((state) => ({ confirmedSkills: state.confirmedSkills.filter((s) => s.skillId !== skillId) })),
+      addSkill: (skill) =>
+        set((s) => (s.confirmedSkills.some((x) => x.skillId === skill.skillId) ? s : { confirmedSkills: [...s.confirmedSkills, skill] })),
+      removeSkill: (skillId) => set((s) => ({ confirmedSkills: s.confirmedSkills.filter((x) => x.skillId !== skillId) })),
       setTargetRole: (roleId) => set({ targetRoleId: roleId }),
-      toggleModule: (moduleId) =>
-        set((state) => ({
-          completedModuleIds: state.completedModuleIds.includes(moduleId)
-            ? state.completedModuleIds.filter((id) => id !== moduleId)
-            : [...state.completedModuleIds, moduleId],
-        })),
-      reset: () => set(initialState),
+      setBaseline: (r) => set({ baseline: r }),
+      setReassessment: (r) => set({ reassessment: r }),
+      toggleModule: (id, minutes = 0) =>
+        set((s) => {
+          const done = s.completedModuleIds.includes(id);
+          return {
+            completedModuleIds: done ? s.completedModuleIds.filter((x) => x !== id) : [...s.completedModuleIds, id],
+            minutesSpent: Math.max(0, s.minutesSpent + (done ? -minutes : minutes)),
+          };
+        }),
+      setReflection: (id, text) => set((s) => ({ reflections: { ...s.reflections, [id]: text } })),
+      recordCoachLevel: (id, level) =>
+        set((s) => {
+          const cur = s.coachLevels[id];
+          return cur && order.indexOf(cur) >= order.indexOf(level) ? s : { coachLevels: { ...s.coachLevels, [id]: level } };
+        }),
+      setSettings: (p) => set((s) => ({ settings: { ...s.settings, ...p } })),
+      // Demo helper: lets a judge jump to the learner's state after the learning path.
+      loadDemoProgress: () =>
+        set({ completedModuleIds: ["m1", "m2", "m3", "m4", "m5", "m6", "m7", "m8", "m9", "m10", "m11", "m12"], minutesSpent: 760 }),
+      reset: () => set({ ...initialState }),
     }),
-    { name: "obhash-learner", storage: createJSONStorage(() => localStorage), version: 1 },
+    { name: "obhash-learner", storage: createJSONStorage(() => localStorage), version: 2 },
   ),
 );
+
+/** Hydration-safe read: false on the server and first client render */
+export function useHydrated() {
+  const [h, setH] = useState(false);
+  useEffect(() => setH(true), []);
+  return h;
+}

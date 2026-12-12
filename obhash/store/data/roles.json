@@ -6,7 +6,12 @@
     "onetCode": "15-2051.01",
     "demand": "high",
     "jobPostsAnalysed": 412,
-    "typicalWeeksToReady": [6, 8]
+    "typicalWeeksToReady": [
+      6,
+      8
+    ],
+    "escoUri": "http://data.europa.eu/esco/occupation/d3edb8f8-3a06-47a0-8fb9-9b212c006aa2",
+    "escoLabel": "data analyst"
   },
   {
     "id": "digital-marketing-associate",
@@ -14,7 +19,12 @@
     "summary": "Plans and runs online campaigns and reports on results.",
     "demand": "high",
     "jobPostsAnalysed": 288,
-    "typicalWeeksToReady": [7, 9]
+    "typicalWeeksToReady": [
+      7,
+      9
+    ],
+    "escoUri": "http://data.europa.eu/esco/occupation/4791e217-d607-40d5-9f84-df1d0a071cbc",
+    "escoLabel": "marketeer"
   },
   {
     "id": "customer-support-specialist",
@@ -22,6 +32,11 @@
     "summary": "Solves customer problems by chat, email and phone.",
     "demand": "steady",
     "jobPostsAnalysed": 351,
-    "typicalWeeksToReady": [3, 5]
+    "typicalWeeksToReady": [
+      3,
+      5
+    ],
+    "escoUri": "http://data.europa.eu/esco/occupation/b7b75eb6-34bc-462d-b412-eed393cc1397",
+    "escoLabel": "customer contact centre information clerk"
   }
 ]

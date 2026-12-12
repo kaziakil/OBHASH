@@ -8,6 +8,8 @@ export interface Skill {
   name: string;
   /** ESCO / O*NET / Lightcast reference, when known */
   taxonomyRef?: string;
+  /** Matching ESCO skill title */
+  escoLabel?: string;
 }
 
 export interface Role {
@@ -15,6 +17,8 @@ export interface Role {
   title: string;
   summary: string;
   onetCode?: string;
+  escoUri?: string;
+  escoLabel?: string;
   demand: "high" | "steady";
   jobPostsAnalysed: number;
   typicalWeeksToReady: [number, number];
@@ -44,4 +48,116 @@ export interface LearnerProfile {
   education: string;
   weeklyHours: number;
   language: string;
+}
+
+export type QuestionType = "mcq" | "short" | "practical";
+export interface Question {
+  id: string;
+  skillId: string;
+  type: QuestionType;
+  prompt: string;
+  options?: string[];
+  answerIndex?: number;
+  rubric?: string;
+  points: number;
+}
+export interface AssessmentSet {
+  roleId: string;
+  durationMinutes: number;
+  forms: { A: Question[]; B: Question[] };
+}
+export type AssessmentAnswers = Record<string, string | number>;
+export interface AssessmentResult {
+  form: "A" | "B";
+  takenAt: string;
+  answers: AssessmentAnswers;
+  scorePct: number;
+  bySkill: Record<string, number>;
+  integrity: { tabSwitches: number; pastes: number; webcam: "passed" | "not used" };
+}
+
+export interface PathModule {
+  id: string;
+  week: string;
+  gapSkillId: string;
+  title: string;
+  kind: string;
+  minutes: number;
+  source: string;
+  url: string;
+  free: boolean;
+}
+export interface LearningPath {
+  roleId: string;
+  weeklyHours: number;
+  modules: PathModule[];
+}
+
+export type AssistLevel = "question" | "hint" | "explain";
+export interface CoachStep {
+  level: AssistLevel;
+  text: string;
+}
+export type CoachScripts = Record<string, CoachStep[]>;
+
+export interface InterviewScript {
+  roleId: string;
+  questions: string[];
+  feedback: string[];
+}
+
+export interface UpliftSnapshot {
+  date: string;
+  score: number;
+  skills: Record<string, number>;
+}
+export interface Uplift {
+  id: string;
+  roleId: string;
+  before: UpliftSnapshot;
+  after: UpliftSnapshot;
+  weeksToReady: number;
+  integrity: { tabSwitches: number; pastes: number; webcam: string };
+  aiFree: boolean;
+}
+
+export interface Job {
+  id: string;
+  title: string;
+  company: string;
+  location: string;
+  skills: string[];
+  posted: string;
+}
+export interface Order {
+  id: string;
+  date: string;
+  item: string;
+  listPrice: number;
+  coupon: string;
+  couponPercent: number;
+  paid: number;
+  method: string;
+  status: string;
+  accessFrom: string;
+  accessTo: string;
+}
+export interface PortfolioItem {
+  id: string;
+  title: string;
+  skills: string[];
+  date: string;
+  summary: string;
+  verified: boolean;
+}
+
+export interface Gap {
+  skillId: string;
+  importance: Importance;
+  demandFreq: number;
+  score: number;
+  onCv: boolean;
+  priority: "Start here" | "Next" | "Later";
+  why: string;
+  evidence: string;
 }

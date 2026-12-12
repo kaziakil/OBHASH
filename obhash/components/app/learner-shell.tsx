@@ -1,0 +1,168 @@
+"use client";
+
+import Image from "next/image";
+import Link from "next/link";
+import { usePathname, useRouter } from "next/navigation";
+import { useEffect, useState } from "react";
+import { Check, Menu, X } from "lucide-react";
+import { cn } from "@/lib/utils";
+import { useHydrated, useLearnerStore } from "@/store/client/learner-store";
+import { useNextStep } from "@/lib/use-readiness";
+
+type Item = { href: string; label: string; done?: boolean };
+type Group = { title: string; state?: "done" | "now" | "later"; items: Item[] };
+
+export function LearnerShell({ children }: { children: React.ReactNode }) {
+  const pathname = usePathname();
+  const router = useRouter();
+  const hydrated = useHydrated();
+  const { signedIn, profile, confirmedSkills, targetRoleId, baseline, reassessment, signOut } = useLearnerStore();
+  const next = useNextStep();
+  const [open, setOpen] = useState(false);
+
+  useEffect(() => setOpen(false), [pathname]);
+  useEffect(() => {
+    if (hydrated && !signedIn) router.replace("/sign-in");
+  }, [hydrated, signedIn, router]);
+
+  const groups: Group[] = [
+    { title: "Home", items: [{ href: "/dashboard", label: "Dashboard" }] },
+    {
+      title: "1 · Know where you stand",
+      state: baseline ? "done" : "now",
+      items: [
+        { href: "/cv", label: "My skills", done: confirmedSkills.length > 0 },
+        { href: "/roles", label: "Target role", done: !!targetRoleId },
+        { href: "/assessment/check", label: "Assessments", done: !!baseline },
+        { href: "/readiness", label: "Readiness report", done: !!baseline },
+      ],
+    },
+    {
+      title: "2 · Learn and practise",
+      state: baseline ? "now" : "later",
+      items: [
+        { href: "/path", label: "Learning path" },
+        { href: "/coach", label: "Coach" },
+        { href: "/interview", label: "Mock interview" },
+      ],
+    },
+    {
+      title: "3 · Prove it and apply",
+      state: reassessment ? "now" : "later",
+      items: [
+        { href: "/reassess", label: "Re-assessment", done: !!reassessment },
+        { href: "/uplift", label: "Uplift report" },
+        { href: "/portfolio", label: "Portfolio" },
+        { href: "/cv-builder", label: "CV builder" },
+        { href: "/jobs", label: "Job matches" },
+        { href: "/pivots", label: "Explore roles" },
+      ],
+    },
+    {
+      title: "Account",
+      items: [
+        { href: "/plans", label: "Plans" },
+        { href: "/settings", label: "Settings" },
+      ],
+    },
+  ];
+
+  if (!hydrated || !signedIn) {
+    return <div className="flex min-h-screen items-center justify-center text-sm text-muted-foreground">Loading…</div>;
+  }
+
+  const nav = (
+    <nav aria-label="Main" className="flex flex-1 flex-col gap-4 overflow-y-auto p-3">
+      <Link href={next.href} className="block border border-primary/40 bg-primary/5 p-3 text-sm hover:bg-primary/10">
+        <span className="block text-xs font-medium uppercase tracking-wide text-primary">Your next step</span>
+        <span className="mt-1 block font-medium">{next.label}</span>
+        <span className="mt-0.5 block text-xs text-muted-foreground">{next.hint}</span>
+      </Link>
+      {groups.map((g) => (
+        <div key={g.title}>
+          <div className="mb-1 flex items-center justify-between px-2">
+            <span className="text-xs font-semibold uppercase tracking-wide text-muted-foreground">{g.title}</span>
+            {g.state && (
+              <span
+                className={cn(
+                  "px-1.5 py-0.5 text-[10px] font-medium",
+                  g.state === "done" && "bg-primary text-primary-foreground",
+                  g.state === "now" && "border border-primary text-primary",
+                  g.state === "later" && "bg-muted text-muted-foreground",
+                )}
+              >
+                {g.state === "done" ? "✓ done" : g.state}
+              </span>
+            )}
+          </div>
+          <ul>
+            {g.items.map((it) => {
+              const active = pathname === it.href || (it.href !== "/dashboard" && pathname.startsWith(it.href.split("/").slice(0, 2).join("/")) && it.href.split("/").length === 2);
+              return (
+                <li key={it.href}>
+                  <Link
+                    href={it.href}
+                    aria-current={active ? "page" : undefined}
+                    className={cn(
+                      "flex items-center justify-between px-2 py-1.5 text-sm hover:bg-muted",
+                      active && "bg-primary/10 font-medium text-primary",
+                    )}
+                  >
+                    {it.label}
+                    {it.done && <Check className="size-3.5 text-primary" aria-label="done" />}
+                  </Link>
+                </li>
+              );
+            })}
+          </ul>
+        </div>
+      ))}
+    </nav>
+  );
+
+  const footer = (
+    <div className="border-t p-3 text-sm">
+      <div className="font-medium">{profile?.name}</div>
+      <div className="text-xs text-muted-foreground">Plus · full access</div>
+      <button
+        onClick={() => { signOut(); router.push("/"); }}
+        className="mt-2 text-xs text-muted-foreground underline underline-offset-2 hover:text-foreground"
+      >
+        Sign out
+      </button>
+    </div>
+  );
+
+  return (
+    <div className="flex min-h-screen">
+      <aside className="sticky top-0 hidden h-screen w-64 shrink-0 flex-col border-r bg-sidebar md:flex">
+        <Link href="/dashboard" className="flex h-14 items-center border-b px-4">
+          <Image src="/brand/obhash-logo-primary.svg" alt="OBHASH SkillBridge" width={140} height={28} priority />
+        </Link>
+        {nav}
+        {footer}
+      </aside>
+
+      <div className="flex min-w-0 flex-1 flex-col">
+        <header className="sticky top-0 z-30 flex h-14 items-center justify-between border-b bg-background px-4 md:hidden">
+          <Link href="/dashboard"><Image src="/brand/obhash-logo-primary.svg" alt="OBHASH SkillBridge" width={120} height={24} /></Link>
+          <button aria-label="Open menu" aria-expanded={open} onClick={() => setOpen(true)} className="p-2"><Menu className="size-5" /></button>
+        </header>
+        {open && (
+          <div className="fixed inset-0 z-40 md:hidden">
+            <div className="absolute inset-0 bg-black/40" onClick={() => setOpen(false)} />
+            <aside className="absolute inset-y-0 left-0 flex w-72 max-w-[85vw] flex-col bg-sidebar">
+              <div className="flex h-14 items-center justify-between border-b px-4">
+                <span className="font-heading font-semibold">Menu</span>
+                <button aria-label="Close menu" onClick={() => setOpen(false)} className="p-2"><X className="size-5" /></button>
+              </div>
+              {nav}
+              {footer}
+            </aside>
+          </div>
+        )}
+        <main className="mx-auto w-full max-w-5xl flex-1 p-4 sm:p-6 lg:p-8">{children}</main>
+      </div>
+    </div>
+  );
+}

@@ -6,7 +6,18 @@ import rolesJson from "@/store/data/roles.json";
 import skillsJson from "@/store/data/skills.json";
 import roleSkillsJson from "@/store/data/role-skills.json";
 import demoLearnerJson from "@/store/data/demo-learner.json";
-import type { LearnerProfile, LearnerSkill, Role, RoleSkill, Skill } from "@/store/types";
+import assessmentsJson from "@/store/data/assessments.json";
+import pathJson from "@/store/data/path.json";
+import coachJson from "@/store/data/coach-scripts.json";
+import interviewJson from "@/store/data/interview-scripts.json";
+import upliftJson from "@/store/data/uplift.json";
+import jobsJson from "@/store/data/jobs.json";
+import ordersJson from "@/store/data/orders.json";
+import portfolioJson from "@/store/data/portfolio.json";
+import type {
+  AssessmentSet, CoachScripts, InterviewScript, Job, LearnerProfile, LearnerSkill, LearningPath, Order,
+  PortfolioItem, Role, RoleSkill, Skill, Uplift,
+} from "@/store/types";
 
 const roles = rolesJson as Role[];
 const skills = skillsJson as Skill[];
@@ -40,4 +51,36 @@ export async function getRoleSkills(roleId: string): Promise<RoleSkill[]> {
 /** Stage 1 sign-in picks this demo learner; Stage 2 reads the signed-in user */
 export async function getDemoLearner(): Promise<{ profile: LearnerProfile; skills: LearnerSkill[] }> {
   return clone(demoLearner);
+}
+
+export async function getAssessment(roleId: string): Promise<AssessmentSet | null> {
+  const set = assessmentsJson as AssessmentSet;
+  return set.roleId === roleId ? clone(set) : null;
+}
+export async function getPath(roleId: string): Promise<LearningPath | null> {
+  const p = pathJson as LearningPath;
+  return p.roleId === roleId ? clone(p) : null;
+}
+export async function getCoachScripts(): Promise<CoachScripts> {
+  return clone((coachJson as { modules: CoachScripts }).modules);
+}
+export async function getInterview(roleId: string): Promise<InterviewScript | null> {
+  const i = interviewJson as InterviewScript;
+  return i.roleId === roleId ? clone(i) : null;
+}
+export async function getUplift(id: string): Promise<Uplift | null> {
+  const u = upliftJson as Uplift;
+  return u.id === id ? clone(u) : null;
+}
+export async function getDemoUplift(): Promise<Uplift> {
+  return clone(upliftJson as Uplift);
+}
+export async function getJobs(): Promise<Job[]> {
+  return clone(jobsJson as Job[]);
+}
+export async function getOrders(): Promise<Order[]> {
+  return clone(ordersJson as Order[]);
+}
+export async function getPortfolio(): Promise<PortfolioItem[]> {
+  return clone(portfolioJson as PortfolioItem[]);
 }

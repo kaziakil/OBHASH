@@ -1,0 +1,34 @@
+[
+  {
+    "id": "p1",
+    "title": "SQL: 8 business questions",
+    "skills": [
+      "sql"
+    ],
+    "date": "2027-01-05",
+    "summary": "Orders per city, top customers, monthly revenue.",
+    "verified": true
+  },
+  {
+    "id": "p2",
+    "title": "Cleaned sales export",
+    "skills": [
+      "data-cleaning",
+      "excel"
+    ],
+    "date": "2027-01-14",
+    "summary": "Removed 212 duplicates, fixed dates, documented 9 changes.",
+    "verified": true
+  },
+  {
+    "id": "p3",
+    "title": "Regional sales dashboard",
+    "skills": [
+      "power-bi",
+      "data-visualization"
+    ],
+    "date": "2027-01-20",
+    "summary": "Four visuals with a region slicer.",
+    "verified": false
+  }
+]
