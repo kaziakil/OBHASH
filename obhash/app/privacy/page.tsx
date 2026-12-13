@@ -1,8 +1,9 @@
 import type { Metadata } from "next";
+import { pageMeta } from "@/lib/seo";
 import Link from "next/link";
 import { SimplePage } from "@/components/landing/v4/simple-page";
 
-export const metadata: Metadata = { title: "Privacy" };
+export const metadata: Metadata = pageMeta("Privacy", "What OBHASH SkillBridge collects, why, who can see your results, and how to delete your data.", "/privacy");
 
 export default function Privacy() {
   return (

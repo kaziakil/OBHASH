@@ -1,8 +1,9 @@
 import type { Metadata } from "next";
+import { pageMeta } from "@/lib/seo";
 import Link from "next/link";
 import { SimplePage } from "@/components/landing/v4/simple-page";
 
-export const metadata: Metadata = { title: "Terms" };
+export const metadata: Metadata = pageMeta("Terms", "The terms for using OBHASH SkillBridge, its AI-free assessments and verified results.", "/terms");
 
 export default function Terms() {
   return (
