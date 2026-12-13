@@ -138,7 +138,7 @@ export function LearnerShell({ children }: { children: React.ReactNode }) {
 
   return (
     <div className="flex min-h-screen">
-      <aside className="sticky top-0 hidden h-screen w-64 shrink-0 flex-col border-r bg-sidebar md:flex">
+      <aside className="sticky top-0 hidden h-screen w-64 shrink-0 flex-col border-r bg-sidebar opacity-50 transition-opacity duration-300 hover:opacity-100 focus-within:opacity-100 motion-reduce:transition-none md:flex">
         <Link href="/dashboard" className="flex h-14 items-center border-b px-4">
           <Image src="/brand/obhash-logo-primary.svg" alt="OBHASH SkillBridge" width={140} height={28} priority />
         </Link>
