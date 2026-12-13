@@ -47,7 +47,7 @@ function Gap() {
           { label: "Read your CV", text: "Upload a PDF or a phone photo. Every skill we find points back to the CV line it came from.", visual: <CvVisual /> },
           { label: "Real job demand", text: "Role skills ranked by how often they appear in job posts, with the source and date shown.", visual: <DemandVisual /> },
           { label: "Baseline test", text: "A short test sets your starting score for each skill, before any coaching.",
-            link: <Link href="/sign-in" style={{ fontSize: 16, fontWeight: 500 }}>See the gap report →</Link>, visual: <BaselineVisual /> },
+            link: <Link href="/sign-in" style={{ fontSize: 16, fontWeight: 500 }}>Get your gap report →</Link>, visual: <BaselineVisual /> },
         ]} />
       </div>
     </section>
@@ -101,7 +101,7 @@ function Learn() {
         <Reel items={[
           { label: "Free resources first", text: "A path of free courses and videos, ordered for your gaps, with every link checked.", visual: <PathVisual /> },
           { label: "Hints before answers", text: "The coach asks a question, then gives a hint, then explains. Never the other way round.",
-            link: <Link href="/sign-in" style={{ fontSize: 16, fontWeight: 500, color: "#4ade80" }}>Meet the coach →</Link>, visual: <ChatVisual /> },
+            link: <Link href="/sign-in" style={{ fontSize: 16, fontWeight: 500, color: "#4ade80" }}>Try the coach →</Link>, visual: <ChatVisual /> },
           { label: "Practise out loud", text: "Mock interviews by text or voice, scored against the same skills.", visual: <InterviewVisual /> },
         ]} />
       </div>
@@ -282,8 +282,9 @@ export function SiteFooter() {
             <div style={{ display: "flex", justifyContent: "space-between", alignItems: "flex-start", gap: 48, flexWrap: "wrap", fontSize: 15 }}>
               <p style={{ margin: 0, maxWidth: 360, fontSize: 18, lineHeight: 1.5, color: "#d4d4d4", letterSpacing: "-.01em" }}>From CV to proven job-readiness. AI coaches you, but your score is earned without AI.</p>
               <nav aria-label="Footer" style={{ display: "flex", gap: 72, flexWrap: "wrap" }}>
-                <div style={col}><span style={{ color: "#737373", fontSize: 13 }}>Product</span><Link href="/sign-in" style={fl}>Gap report</Link><Link href="/sign-in" style={fl}>Coach</Link><Link href="/pricing" style={fl}>Pricing</Link></div>
-                <div style={col}><span style={{ color: "#737373", fontSize: 13 }}>Resources</span><Link href="/docs" style={fl}>Docs</Link><Link href="/docs/architecture" style={fl}>Scoring method</Link><Link href="/verify/nadia-jda-1" style={fl}>Verify a result</Link></div>
+                <div style={col}><span style={{ color: "#737373", fontSize: 13 }}>Product</span><Link href="/pricing" style={fl}>Pricing</Link><Link href="/verify" style={fl}>Verify a result</Link><Link href="/sign-in" style={fl}>Sign in</Link></div>
+                <div style={col}><span style={{ color: "#737373", fontSize: 13 }}>Resources</span><Link href="/docs" style={fl}>Docs</Link><Link href="/docs/architecture" style={fl}>Scoring method</Link></div>
+                <div style={col}><span style={{ color: "#737373", fontSize: 13 }}>Company</span><Link href="/contact" style={fl}>Contact</Link><Link href="/privacy" style={fl}>Privacy</Link><Link href="/terms" style={fl}>Terms</Link></div>
               </nav>
             </div>
             <Wordmark text="OBHASH" />

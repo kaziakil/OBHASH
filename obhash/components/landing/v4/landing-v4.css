@@ -71,3 +71,9 @@
 /* 3D space for the depth-zoom on scroll */
 @media (min-width:901px){.lv4 .panel{perspective:1100px;perspective-origin:50% 45%}.lv4 .stage{transform-style:preserve-3d}}
 @media (max-width:900px){.lv4 .sc{grid-template-columns:1fr !important;padding:24px !important}}
+.lv4 .prose-lv4{font-size:18px;line-height:1.7;color:#404040}
+.lv4 .prose-lv4 h2{font-size:28px;color:#0a0a0a;margin:48px 0 12px;letter-spacing:-.02em}
+.lv4 .prose-lv4 h2:first-child{margin-top:0}
+.lv4 .prose-lv4 p{margin:0 0 14px}
+.lv4 .prose-lv4 ul{margin:0 0 14px;padding-left:22px}
+.lv4 .prose-lv4 li{margin:6px 0}
