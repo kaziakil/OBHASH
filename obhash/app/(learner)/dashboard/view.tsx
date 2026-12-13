@@ -104,7 +104,7 @@ export default function DashboardPage() {
         <div className="min-w-0 space-y-6 lg:order-1">
               <section aria-labelledby="rm">
                 <h2 id="rm" className="font-heading text-base font-semibold">Your roadmap</h2>
-                <p className="mb-4 text-sm text-muted-foreground">Filled boxes are done, the outlined one is where you are, dashed ones come next. Click any box to open it.</p>
+                <p className="mb-3 text-xs text-muted-foreground">Filled: done · Outlined: now · Dashed: next. Click a box to open it.</p>
                 {modules.length === 0 ? (
                   <p className="border bg-card p-4 text-sm text-muted-foreground">Pick a target role and take the baseline to see your roadmap.</p>
                 ) : (
