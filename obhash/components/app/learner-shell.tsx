@@ -16,13 +16,14 @@ export function LearnerShell({ children }: { children: React.ReactNode }) {
   const pathname = usePathname();
   const router = useRouter();
   const hydrated = useHydrated();
-  const { signedIn, profile, confirmedSkills, targetRoleId, baseline, reassessment, signOut } = useLearnerStore();
+  const { signedIn, onboarded, profile, confirmedSkills, targetRoleId, baseline, reassessment, signOut } = useLearnerStore();
   const next = useNextStep();
   const [open, setOpen] = useState(false);
 
   useEffect(() => {
     if (hydrated && !signedIn) router.replace("/sign-in");
-  }, [hydrated, signedIn, router]);
+    else if (hydrated && !onboarded) router.replace("/onboarding");
+  }, [hydrated, signedIn, onboarded, router]);
 
   const groups: Group[] = [
     { title: "Home", items: [{ href: "/dashboard", label: "Dashboard" }] },
@@ -66,7 +67,7 @@ export function LearnerShell({ children }: { children: React.ReactNode }) {
     },
   ];
 
-  if (!hydrated || !signedIn) {
+  if (!hydrated || !signedIn || !onboarded) {
     return <div className="flex min-h-screen items-center justify-center text-sm text-muted-foreground">Loading…</div>;
   }
 

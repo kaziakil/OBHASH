@@ -22,8 +22,9 @@ export default function SignInPage() {
 
   function go() {
     if (!demo.data) return;
-    signIn(demo.data.profile);
-    router.push("/dashboard");
+    // Google gives us only the account; the learner fills in the rest on /onboarding.
+    signIn({ ...demo.data.profile, name: "", education: "", weeklyHours: 0 });
+    router.push(useLearnerStore.getState().onboarded ? "/dashboard" : "/onboarding");
   }
 
   return (

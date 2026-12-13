@@ -17,6 +17,8 @@ export interface Settings {
 
 interface LearnerState {
   signedIn: boolean;
+  /** True once the learner has given the basic profile data on /onboarding */
+  onboarded: boolean;
   profile: Pick<LearnerProfile, "name" | "status" | "education" | "weeklyHours" | "language"> | null;
   cvConsent: boolean;
   confirmedSkills: LearnerSkill[];
@@ -31,6 +33,7 @@ interface LearnerState {
   settings: Settings;
   signIn: (profile: NonNullable<LearnerState["profile"]>) => void;
   signOut: () => void;
+  completeOnboarding: (profile: NonNullable<LearnerState["profile"]>, targetRoleId: string) => void;
   updateProfile: (p: Partial<NonNullable<LearnerState["profile"]>>) => void;
   setCvConsent: (v: boolean) => void;
   setConfirmedSkills: (skills: LearnerSkill[]) => void;
@@ -53,6 +56,7 @@ const defaultSettings: Settings = {
 
 const initialState = {
   signedIn: false,
+  onboarded: false,
   profile: null as LearnerState["profile"],
   cvConsent: false,
   confirmedSkills: [] as LearnerSkill[],
@@ -74,6 +78,7 @@ export const useLearnerStore = create<LearnerState>()(
       ...initialState,
       signIn: (profile) => set({ signedIn: true, profile }),
       signOut: () => set({ ...initialState }),
+      completeOnboarding: (profile, targetRoleId) => set({ profile, targetRoleId, onboarded: true }),
       updateProfile: (p) => set((s) => ({ profile: s.profile ? { ...s.profile, ...p } : s.profile })),
       setCvConsent: (v) => set({ cvConsent: v }),
       setConfirmedSkills: (skills) => set({ confirmedSkills: skills }),
@@ -103,7 +108,13 @@ export const useLearnerStore = create<LearnerState>()(
         set({ completedModuleIds: ["m1", "m2", "m3", "m4", "m5", "m6", "m7", "m8", "m9", "m10", "m11", "m12"], minutesSpent: 760 }),
       reset: () => set({ ...initialState }),
     }),
-    { name: "obhash-learner", storage: createJSONStorage(() => localStorage), version: 2 },
+    {
+      name: "obhash-learner",
+      storage: createJSONStorage(() => localStorage),
+      version: 3,
+      // v3 adds onboarding: learners saved before it go through onboarding once.
+      migrate: (old) => ({ ...(old as object), onboarded: false }) as LearnerState,
+    },
   ),
 );
 
