@@ -48,7 +48,7 @@ export default function SettingsPage() {
         <Link href="/profile" className="mt-1 inline-block text-sm text-primary underline">Edit profile</Link>
         <div className="mt-4">
           <label htmlFor="lang" className="text-sm font-medium">Language</label>
-          <Select value={settings.language} onValueChange={(v) => v && setSettings({ language: v } as Partial<Settings>)}>
+          <Select items={LANGS.map((l) => ({ value: l.v, label: l.l }))} value={settings.language} onValueChange={(v) => v && setSettings({ language: v } as Partial<Settings>)}>
             <SelectTrigger id="lang" className="mt-1 w-full sm:w-64"><SelectValue /></SelectTrigger>
             <SelectContent>
               {LANGS.map((l) => <SelectItem key={l.v} value={l.v}>{l.l}</SelectItem>)}
