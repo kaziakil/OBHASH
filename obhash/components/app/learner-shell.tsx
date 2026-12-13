@@ -90,7 +90,7 @@ export function LearnerShell({ children }: { children: React.ReactNode }) {
                   g.state === "later" && "bg-muted text-muted-foreground",
                 )}
               >
-                {g.state === "done" ? "done ✓" : g.state}
+                {g.state === "done" ? "Done ✓" : g.state === "now" ? "Now" : "Later"}
               </span>
             )}
           </div>
