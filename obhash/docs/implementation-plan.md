@@ -69,3 +69,6 @@ Skipped for now (decision: build later). Not part of this build.
 - 390px check: no horizontal overflow on any page after fixing agent access.
 - Fixed during testing: sign-in goes straight to the dashboard (no profile step), rubric text no longer shown during the test, gap reasons no longer repeat the skill name, build error on `/verify/[id]` (route params under Suspense).
 - O*NET: role titles, codes and top skills are fetched from the public O*NET demo service into `store/data/roles.json`; ESCO links come from the public ESCO API.
+- Polish pass (13 Dec 2026): sidebar badges and sub-item indent, one content width on every learner page, custom scrollbars, sidebar active state (no false match on `/cv` vs `/cv-builder`), role skills added for the marketing and support roles so Explore roles ranks correctly.
+- Stage 1 limit: one assessment bank and one learning path (data analyst) are reused for every role. Stage 2 adds one per role.
+- Known dev-only warning: the Next.js dev badge shows "instant navigation" notices for learner pages (the shell waits for the saved sign-in). The production build is clean.
