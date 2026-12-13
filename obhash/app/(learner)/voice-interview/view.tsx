@@ -134,7 +134,7 @@ export default function VoiceInterviewPage() {
           </ul>
           <div className="mt-4 flex flex-wrap gap-2">
             <Button onClick={() => { setIdx(0); setSent([]); setTranscript(""); }}>Practice again</Button>
-            <Button variant="outline" render={<Link href="/path" />}>Back to learning path</Button>
+            <Button variant="outline" nativeButton={false} render={<Link href="/path" />}>Back to learning path</Button>
           </div>
         </section>
       ) : questions.length > 0 && (

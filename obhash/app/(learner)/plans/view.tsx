@@ -103,7 +103,7 @@ export default function PlansPage() {
             <Feature>Verified uplift report and public link</Feature>
             <Feature>No subscription</Feature>
           </ul>
-          <Button className="mt-auto" variant="outline" render={<a href="#pay" />}>Buy the pass</Button>
+          <Button className="mt-auto" variant="outline" nativeButton={false} render={<a href="#pay" />}>Buy the pass</Button>
         </article>
         <article className="flex flex-col gap-3 border-2 border-primary bg-card p-5">
           <h2 className="font-heading font-semibold">Plus</h2>

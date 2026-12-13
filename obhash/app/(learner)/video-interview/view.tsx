@@ -217,7 +217,7 @@ export default function VideoInterviewPage() {
           </ul>
           <div className="mt-4 flex flex-wrap gap-2">
             <Button onClick={restart}><RotateCcwIcon /> Practice again</Button>
-            <Button variant="outline" render={<Link href="/path" />}>Back to learning path</Button>
+            <Button variant="outline" nativeButton={false} render={<Link href="/path" />}>Back to learning path</Button>
           </div>
         </section>
       ) : questions.length > 0 && (
