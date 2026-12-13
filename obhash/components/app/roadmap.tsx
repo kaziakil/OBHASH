@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { Check, Lock } from "lucide-react";
+import { motion, MotionConfig } from "motion/react";
 import { cn } from "@/lib/utils";
 import type { PathModule } from "@/store/types";
 
@@ -42,6 +43,14 @@ function Milestone({ state, href, label, sub }: { state: State; href: string; la
   );
 }
 
+function Reveal({ children, className }: { children: React.ReactNode; className?: string }) {
+  return (
+    <motion.div className={className} initial={{ opacity: 0, y: 24 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, margin: "0px 0px -10% 0px" }} transition={{ duration: 0.45, ease: "easeOut" }}>
+      {children}
+    </motion.div>
+  );
+}
+
 export function Roadmap({ modules, skillNames, completed, hasBaseline, hasReassessment }: RoadmapProps) {
   // Group modules by the gap skill they close, in path order
   const groups: { skillId: string; items: PathModule[] }[] = [];
@@ -61,15 +70,15 @@ export function Roadmap({ modules, skillNames, completed, hasBaseline, hasReasse
   return (
     <div className="relative" role="group" aria-label="Your roadmap">
       <div className="absolute inset-y-0 left-4 w-px bg-border md:left-1/2" aria-hidden />
-      <div className="space-y-8">
-        <Milestone state="done" href="/cv" label="Start: your CV and target role" sub="Skills confirmed" />
-        <Milestone state={hasBaseline ? "done" : "now"} href="/assessment/check" label="Baseline assessment" sub="AI-free, before you learn" />
+      <MotionConfig reducedMotion="user"><div className="space-y-8">
+        <Reveal><Milestone state="done" href="/cv" label="Start: your CV and target role" sub="Skills confirmed" /></Reveal>
+        <Reveal><Milestone state={hasBaseline ? "done" : "now"} href="/assessment/check" label="Baseline assessment" sub="AI-free, before you learn" /></Reveal>
 
         {groups.map((g, i) => {
           const st: State = groupState(g.items) === "done" ? "done" : !hasBaseline || i > firstOpen ? "later" : "now";
           const left = i % 2 === 0;
           return (
-            <div key={g.skillId} className="relative grid grid-cols-[2rem_1fr] gap-x-3 md:grid-cols-[1fr_12rem_1fr] md:gap-x-6">
+            <Reveal key={g.skillId} className="relative grid grid-cols-[2rem_1fr] gap-x-3 md:grid-cols-[1fr_12rem_1fr] md:gap-x-6">
               <div className={cn("order-2 space-y-2 md:order-none", left ? "md:col-start-1 md:row-start-1 md:text-right" : "md:col-start-3 md:row-start-1")}>
                 {g.items.map((m) => {
                   const ms: State = completed.includes(m.id) ? "done" : st === "later" ? "later" : "now";
@@ -87,13 +96,13 @@ export function Roadmap({ modules, skillNames, completed, hasBaseline, hasReasse
                   {skillNames[g.skillId] ?? g.skillId}
                 </Node>
               </div>
-            </div>
+            </Reveal>
           );
         })}
 
-        <Milestone state={hasReassessment ? "done" : allDone ? "now" : "later"} href="/reassess" label="Re-assessment" sub="Same skills, new questions, no AI" />
-        <Milestone state={hasReassessment ? "done" : "later"} href="/uplift" label="Verified uplift report" sub="Share a link employers can check" />
-      </div>
+        <Reveal><Milestone state={hasReassessment ? "done" : allDone ? "now" : "later"} href="/reassess" label="Re-assessment" sub="Same skills, new questions, no AI" /></Reveal>
+        <Reveal><Milestone state={hasReassessment ? "done" : "later"} href="/uplift" label="Verified uplift report" sub="Share a link employers can check" /></Reveal>
+      </div></MotionConfig>
     </div>
   );
 }
