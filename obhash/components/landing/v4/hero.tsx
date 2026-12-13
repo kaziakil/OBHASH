@@ -32,7 +32,7 @@ export function Header() {
   }, []);
   return (
     <motion.header className={`hdr${stuck ? " stuck" : ""}`} initial={{ y: -24, opacity: 0 }} animate={{ y: 0, opacity: 1 }} transition={{ duration: 0.6, ease }}>
-      <div className="wrap" style={{ maxWidth: 1600, height: stuck ? 52 : 60, display: "flex", alignItems: "center", gap: 32, transition: "height .25s" }}>
+      <div className="wrap" style={{ maxWidth: 1600, height: stuck ? 64 : 76, display: "flex", alignItems: "center", gap: 32, transition: "height .25s" }}>
         <Link href="/" aria-label="OBHASH home" style={{ display: "flex", alignItems: "center" }}><Image src="/brand/obhash-logo-primary.svg" alt="OBHASH" width={173} height={32} priority /></Link>
         <nav className="navlinks" aria-label="Main" style={{ display: "flex", gap: 26, marginLeft: "auto", paddingRight: 10, borderRight: "1px solid #e5e5e5", marginRight: -8 }}>
           <Link className="navl" href="/pricing">Pricing</Link>
@@ -40,7 +40,7 @@ export function Header() {
         </nav>
         <div style={{ display: "flex", gap: 14, alignItems: "center" }}>
           <Link className="navl" href="/sign-in">Log in</Link>
-          <motion.span whileHover={{ y: -1 }} whileTap={{ scale: 0.96 }} style={{ display: "inline-flex" }}><Link className="btn btn-w" href="/sign-in" style={{ height: 32, fontSize: 14, padding: "0 12px" }}>Get started</Link></motion.span>
+          <motion.span whileHover={{ y: -1 }} whileTap={{ scale: 0.96 }} style={{ display: "inline-flex" }}><Link className="btn btn-w" href="/sign-in" style={{ height: 40, fontSize: 15, padding: "0 16px" }}>Get started</Link></motion.span>
         </div>
       </div>
     </motion.header>
@@ -51,7 +51,7 @@ const words = "The job-readiness score you earn without AI.".split(" ");
 
 export function Hero() {
   return (
-    <section data-hero style={{ position: "relative", background: "linear-gradient(180deg,#fff 0%,#f6f7f6 100%)", overflow: "hidden", marginTop: -60 }}>
+    <section data-hero style={{ position: "relative", background: "linear-gradient(180deg,#fff 0%,#f6f7f6 100%)", overflow: "hidden", marginTop: -76 }}>
       <div className="hero-art" aria-hidden="true" style={{ position: "absolute", inset: 0, pointerEvents: "none" }}>
         <div className="pillar" data-pillar />
         <div className="scene" data-scene>

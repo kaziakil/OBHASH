@@ -40,7 +40,7 @@ export function PricingPage() {
       <div className="lv4">
         <Header />
         <main id="main">
-          <section style={{ background: "radial-gradient(60% 60% at 50% 0%,#dcfce7 0%,rgba(220,252,231,0) 70%)", padding: "180px 0 40px", marginTop: -60 }}>
+          <section style={{ background: "radial-gradient(60% 60% at 50% 0%,#dcfce7 0%,rgba(220,252,231,0) 70%)", padding: "180px 0 40px", marginTop: -76 }}>
             <div className="wrap" style={{ display: "flex", flexDirection: "column", alignItems: "center", textAlign: "center", gap: 20 }}>
               <motion.h1 initial={{ opacity: 0, y: 24 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.7, ease }} style={{ fontSize: "clamp(44px,4.4vw,84px)", lineHeight: 1.04, maxWidth: 900 }}>Learning is free. Pay only to prove it.</motion.h1>
               <motion.p initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.7, delay: 0.1, ease }} style={{ margin: 0, fontSize: 20, color: "#525252", maxWidth: 560, lineHeight: 1.5 }}>Start with your gap report and a learning path at no cost. Upgrade when you want more practice or a verified score.</motion.p>
