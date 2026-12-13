@@ -72,7 +72,20 @@ export default function ReadinessPage() {
         {r.gaps.length === 0 ? (
           <p className="border bg-card p-4 text-sm">No gaps found. Every skill for this role scored 70 or more.</p>
         ) : (
-          <div className="overflow-x-auto border bg-card">
+          <>
+          <ol className="space-y-2 sm:hidden">
+            {r.gaps.map((g, i) => (
+              <li key={g.skillId} className="border bg-card p-3 text-sm">
+                <div className="flex items-center justify-between gap-2">
+                  <span className="font-medium"><span className="mr-2 text-muted-foreground">{i + 1}</span>{r.skillName(g.skillId)}</span>
+                  <Badge variant={prio(g.priority)}>{g.priority}</Badge>
+                </div>
+                <p className="mt-1.5 text-muted-foreground">{g.why}</p>
+                <p className="mt-1 text-muted-foreground"><span className="font-medium text-foreground">Your evidence: </span>{g.evidence}</p>
+              </li>
+            ))}
+          </ol>
+          <div className="hidden overflow-x-auto border bg-card sm:block">
             <Table>
               <TableHeader>
                 <TableRow>
@@ -92,6 +105,7 @@ export default function ReadinessPage() {
               </TableBody>
             </Table>
           </div>
+          </>
         )}
       </section>
 

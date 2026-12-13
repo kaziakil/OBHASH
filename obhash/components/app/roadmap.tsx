@@ -79,7 +79,7 @@ export function Roadmap({ modules, skillNames, completed, hasBaseline, hasReasse
           const left = i % 2 === 0;
           return (
             <Reveal key={g.skillId} className="relative grid grid-cols-[2rem_1fr] gap-x-3 md:grid-cols-[1fr_12rem_1fr] md:gap-x-6">
-              <div className={cn("order-2 space-y-2 md:order-none", left ? "md:col-start-1 md:row-start-1 md:text-right" : "md:col-start-3 md:row-start-1")}>
+              <div className={cn("order-2 col-start-2 space-y-2 md:order-none", left ? "md:col-start-1 md:row-start-1 md:text-right" : "md:col-start-3 md:row-start-1")}>
                 {g.items.map((m) => {
                   const ms: State = completed.includes(m.id) ? "done" : st === "later" ? "later" : "now";
                   return (
