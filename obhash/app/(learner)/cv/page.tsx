@@ -1,5 +1,6 @@
 "use client";
 
+import { itemMotion, motion, Presence } from "@/components/app/motion";
 import { useRouter } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import { FileText, Upload, X } from "lucide-react";
@@ -119,8 +120,9 @@ export default function CvPage() {
           <h2 id="found-h" className="font-heading text-lg font-semibold">Skills we found ({list.length})</h2>
           {source && <p className="text-xs text-muted-foreground">From: {source}</p>}
           <ul className="mt-3 divide-y border">
+            <Presence>
             {list.map((s) => (
-              <li key={s.skillId} className="flex items-start justify-between gap-3 p-3">
+              <motion.li key={s.skillId} {...itemMotion} className="flex items-start justify-between gap-3 bg-background p-3">
                 <div className="min-w-0">
                   <div className="flex flex-wrap items-center gap-2">
                     <span className="font-medium">{name(s.skillId)}</span>
@@ -129,8 +131,9 @@ export default function CvPage() {
                   <p className="text-sm text-muted-foreground">&ldquo;{s.evidence}&rdquo;</p>
                 </div>
                 <Button variant="outline" size="icon-sm" aria-label={`Remove ${name(s.skillId)}`} onClick={() => setList((l) => l.filter((x) => x.skillId !== s.skillId))}><X /></Button>
-              </li>
+              </motion.li>
             ))}
+            </Presence>
           </ul>
           <p className="mt-2 text-xs text-muted-foreground">&ldquo;Check&rdquo; means we were less sure. Keep it only if it is true; your assessment will test it either way.</p>
         </section>

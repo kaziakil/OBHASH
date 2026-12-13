@@ -1,5 +1,6 @@
 "use client";
 
+import { itemMotion, motion, Presence } from "@/components/app/motion";
 import Link from "next/link";
 import { useState } from "react";
 import { DemoBadge, PageHeader, Stat } from "@/components/app/ui-bits";
@@ -59,8 +60,9 @@ export default function InterviewPage() {
       />
 
       <ol className="space-y-4" aria-live="polite">
+        <Presence>
         {turns.map((t, i) => (
-          <li key={i} className="space-y-2">
+          <motion.li key={i} {...itemMotion} className="space-y-2">
             <Bubble who="Recruiter">{questions[i]}</Bubble>
             <Bubble who="You" align="right">{t.answer}</Bubble>
             <Bubble who="Mentor">
@@ -71,8 +73,9 @@ export default function InterviewPage() {
                 ))}
               </p>
             </Bubble>
-          </li>
+          </motion.li>
         ))}
+        </Presence>
         {!done && (
           <li><Bubble who="Recruiter">{questions[turns.length]}</Bubble></li>
         )}

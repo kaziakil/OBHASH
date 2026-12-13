@@ -1,5 +1,6 @@
 "use client";
 
+import { itemMotion, motion, Presence } from "@/components/app/motion";
 import Link from "next/link";
 import { useMemo, useState } from "react";
 import { DemoBadge, PageHeader } from "@/components/app/ui-bits";
@@ -85,8 +86,9 @@ export default function JobsPage() {
 
       {jobs.isLoading && <p className="text-sm text-muted-foreground">Loading jobs</p>}
       <ul className="grid gap-3">
+        <Presence>
         {ranked.map(({ job, matched, missing, pct }) => (
-          <li key={job.id} className="border bg-card p-4">
+          <motion.li key={job.id} {...itemMotion} className="border bg-card p-4">
             <div className="flex items-start justify-between gap-3">
               <div className="min-w-0">
                 <h2 className="font-heading font-semibold">{job.title}</h2>
@@ -115,8 +117,9 @@ export default function JobsPage() {
                 {missing.length ? ` To close the gap: ${missing.map(mine.name).join(", ")}.` : " Nothing is missing."}
               </p>
             )}
-          </li>
+          </motion.li>
         ))}
+        </Presence>
         {!jobs.isLoading && ranked.length === 0 && <li className="text-sm text-muted-foreground">No jobs for this filter.</li>}
       </ul>
 

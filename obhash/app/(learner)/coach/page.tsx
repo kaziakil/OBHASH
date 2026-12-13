@@ -1,5 +1,6 @@
 "use client";
 
+import { itemMotion, motion, Presence } from "@/components/app/motion";
 import { Suspense, useState } from "react";
 import Link from "next/link";
 import { useSearchParams } from "next/navigation";
@@ -88,12 +89,14 @@ function CoachChat({ moduleId }: { moduleId: string }) {
         <div className="grid gap-4 lg:grid-cols-[1fr_280px]">
           <section className="flex flex-col border bg-card" aria-label="Coach conversation">
             <ol className="flex flex-col gap-3 p-4" aria-live="polite">
+              <Presence>
               {chat.map((m, i) => (
-                <li key={i} className={cn("max-w-[90%] border p-3 text-sm leading-relaxed sm:max-w-[80%]", m.from === "me" ? "self-end bg-muted" : "self-start bg-background")}>
+                <motion.li key={i} {...itemMotion} className={cn("max-w-[90%] border p-3 text-sm leading-relaxed sm:max-w-[80%]", m.from === "me" ? "self-end bg-muted" : "self-start bg-background")}>
                   {m.from === "coach" && <p className="mb-1 text-xs font-semibold uppercase tracking-wide text-primary">{levelName[m.level]} <DemoBadge>Scripted</DemoBadge></p>}
                   {m.text}
-                </li>
+                </motion.li>
               ))}
+              </Presence>
             </ol>
             <div className="border-t p-3">
               <label htmlFor="msg" className="sr-only">Message the coach</label>

@@ -84,7 +84,7 @@ export default function PathPage() {
                   return (
                     <li key={m.id} className="flex flex-wrap items-center justify-between gap-3 border-b px-4 py-3 last:border-b-0">
                       <div className="min-w-0 flex-1 basis-60">
-                        <p className={cn("text-sm font-medium", isDone && "text-muted-foreground line-through")}>{m.title}</p>
+                        <p className={cn("text-sm font-medium transition-colors duration-300", isDone && "text-muted-foreground line-through")}>{m.title}</p>
                         <p className="mt-1 flex flex-wrap items-center gap-2 text-xs text-muted-foreground">
                           <span>{m.kind} · {m.minutes} min</span><span>{m.source}</span>
                           {m.free && <Badge variant="secondary">Free</Badge>}

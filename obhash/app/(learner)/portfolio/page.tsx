@@ -1,5 +1,6 @@
 "use client";
 
+import { itemMotion, motion, Presence } from "@/components/app/motion";
 import { useState } from "react";
 import { BadgeCheckIcon } from "lucide-react";
 import { DemoBadge, PageHeader } from "@/components/app/ui-bits";
@@ -31,7 +32,7 @@ export default function PortfolioPage() {
     e.preventDefault();
     if (!title.trim()) return;
     setAdded((a) => [...a, {
-      id: `local-${a.length + 1}`, title: title.trim(), summary: summary.trim(), verified: false,
+      id: `local-${Date.now()}`, title: title.trim(), summary: summary.trim(), verified: false,
       skills: skills.split(",").map((s) => s.trim()).filter(Boolean), date: new Date().toISOString().slice(0, 10),
     }]);
     setTitle(""); setSummary(""); setSkills(""); setOpen(false);
@@ -56,8 +57,9 @@ export default function PortfolioPage() {
 
       {portfolio.isLoading && <p className="text-sm text-muted-foreground">Loading</p>}
       <ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+        <Presence>
         {all.map((p) => (
-          <li key={p.id} className="flex flex-col gap-2 border bg-card p-4">
+          <motion.li key={p.id} {...itemMotion} className="flex flex-col gap-2 border bg-card p-4">
             <div className="flex items-start justify-between gap-2">
               <h2 className="font-heading font-semibold">{p.title}</h2>
               {p.verified
@@ -66,9 +68,15 @@ export default function PortfolioPage() {
             </div>
             <p className="text-sm text-muted-foreground">{p.summary}</p>
             <div className="flex flex-wrap gap-1.5">{p.skills.map((s) => <SkillChip key={s}>{mine.name(s)}</SkillChip>)}</div>
-            <p className="mt-auto text-xs text-muted-foreground">{p.date}</p>
-          </li>
+            <div className="mt-auto flex items-center justify-between">
+              <p className="text-xs text-muted-foreground">{p.date}</p>
+              {p.id.startsWith("local-") && (
+                <button type="button" onClick={() => setAdded((a) => a.filter((x) => x.id !== p.id))} className="text-xs text-muted-foreground underline underline-offset-2 hover:text-destructive">Remove</button>
+              )}
+            </div>
+          </motion.li>
         ))}
+        </Presence>
       </ul>
 
       <Dialog open={open} onOpenChange={setOpen}>
