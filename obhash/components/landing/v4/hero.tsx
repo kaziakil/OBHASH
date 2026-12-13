@@ -32,15 +32,15 @@ export function Header() {
   }, []);
   return (
     <motion.header className={`hdr${stuck ? " stuck" : ""}`} initial={{ y: -24, opacity: 0 }} animate={{ y: 0, opacity: 1 }} transition={{ duration: 0.6, ease }}>
-      <div className="wrap" style={{ maxWidth: 1600, height: stuck ? 64 : 76, display: "flex", alignItems: "center", gap: 32, transition: "height .25s" }}>
-        <Link href="/" aria-label="OBHASH home" style={{ display: "flex", alignItems: "center" }}><Image src="/brand/obhash-logo-primary.svg" alt="OBHASH" width={173} height={32} priority /></Link>
+      <div className="wrap hdr-in" style={{ maxWidth: 1600, height: stuck ? 64 : 76, display: "flex", alignItems: "center", gap: 32, transition: "height .25s" }}>
+        <Link href="/" aria-label="OBHASH home" style={{ display: "flex", alignItems: "center" }}><Image className="hdr-logo" src="/brand/obhash-logo-primary.svg" alt="OBHASH" width={173} height={32} priority /></Link>
         <nav className="navlinks" aria-label="Main" style={{ display: "flex", gap: 26, marginLeft: "auto", paddingRight: 10, borderRight: "1px solid #e5e5e5", marginRight: -8 }}>
           <Link className="navl" href="/pricing">Pricing</Link>
           <Link className="navl" href="/docs">Docs</Link>
         </nav>
-        <div style={{ display: "flex", gap: 14, alignItems: "center" }}>
-          <Link className="navl" href="/sign-in">Log in</Link>
-          <motion.span whileHover={{ y: -1 }} whileTap={{ scale: 0.96 }} style={{ display: "inline-flex" }}><Link className="btn btn-w" href="/sign-in" style={{ height: 40, fontSize: 15, padding: "0 16px" }}>Get started</Link></motion.span>
+        <div className="hdr-act" style={{ display: "flex", gap: 14, alignItems: "center" }}>
+          <Link className="navl" href="/sign-in" style={{ whiteSpace: "nowrap" }}>Log in</Link>
+          <motion.span whileHover={{ y: -1 }} whileTap={{ scale: 0.96 }} style={{ display: "inline-flex" }}><Link className="btn btn-w hdr-cta" href="/sign-in" style={{ height: 40, fontSize: 15, padding: "0 16px", whiteSpace: "nowrap" }}>Get started</Link></motion.span>
         </div>
       </div>
     </motion.header>
@@ -63,9 +63,9 @@ export function Hero() {
           ))}
         </div>
       </div>
-      <div style={{ height: 60 }} />
+      <div style={{ height: 76 }} />
       <div className="wrap hero-g" style={{ maxWidth: 1600, display: "grid", gridTemplateColumns: "minmax(0,1.35fr) minmax(0,.8fr) minmax(0,.8fr)", minHeight: 780, position: "relative", zIndex: 2 }}>
-        <div style={{ display: "flex", flexDirection: "column", justifyContent: "flex-end", paddingBottom: 120 }}>
+        <div className="hero-h" style={{ display: "flex", flexDirection: "column", justifyContent: "flex-end", paddingBottom: 120 }}>
           <h1 style={{ fontSize: "clamp(44px,3.5vw,72px)", lineHeight: 1.06 }} aria-label="The job-readiness score you earn without AI.">
             {words.map((w, i) => (
               <span key={i} aria-hidden="true" style={{ display: "inline-block", overflow: "hidden", verticalAlign: "top", paddingBottom: "0.08em" }}>
@@ -75,7 +75,7 @@ export function Hero() {
           </h1>
         </div>
         <div />
-        <motion.div style={{ display: "flex", flexDirection: "column", justifyContent: "space-between", padding: "80px 0 120px" }} initial={{ opacity: 0, y: 24 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.8, delay: 0.7, ease }}>
+        <motion.div className="hero-side" style={{ display: "flex", flexDirection: "column", justifyContent: "space-between", padding: "80px 0 120px" }} initial={{ opacity: 0, y: 24 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.8, delay: 0.7, ease }}>
           <p style={{ margin: 0, fontSize: "clamp(22px,1.5vw,30px)", lineHeight: 1.35, letterSpacing: "-.02em" }}>Check your job-readiness using a CV instead of guesswork.</p>
           <div style={{ display: "flex", flexDirection: "column", gap: 16, alignItems: "flex-start" }}>
             <p style={{ margin: 0, fontSize: 17, lineHeight: 1.6, color: "#525252", maxWidth: 300 }}>Your score should prove what you can do, not what your chatbot can do.</p>

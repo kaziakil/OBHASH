@@ -77,3 +77,19 @@
 .lv4 .prose-lv4 p{margin:0 0 14px}
 .lv4 .prose-lv4 ul{margin:0 0 14px;padding-left:22px}
 .lv4 .prose-lv4 li{margin:6px 0}
+/* Header and hero on tablets and phones */
+@media (max-width:900px){
+.lv4 .hdr-act{margin-left:auto}
+.lv4 .hero-h{padding:40px 0 24px !important}
+.lv4 .hero-side{padding:0 0 64px !important;gap:28px}
+.lv4 .hero-g > div:nth-child(2){display:none}
+}
+@media (max-width:560px){
+.lv4 .hdr-in{gap:12px !important;height:64px !important}
+.lv4 .hdr-logo{width:124px !important;height:auto !important}
+.lv4 .hdr-act{gap:10px !important}
+.lv4 .hdr-act .navl{font-size:15px}
+.lv4 .hdr-cta{height:36px !important;font-size:14px !important;padding:0 12px !important}
+.lv4 .hero-h h1{font-size:40px !important}
+}
+@media (max-width:340px){.lv4 .hdr-act .navl{display:none}}
