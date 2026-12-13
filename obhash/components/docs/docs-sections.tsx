@@ -1,0 +1,399 @@
+/* eslint-disable @next/next/no-img-element */
+"use client";
+
+import Link from "next/link";
+import { useState } from "react";
+import roles from "@/store/data/roles.json";
+import skills from "@/store/data/skills.json";
+import roleSkills from "@/store/data/role-skills.json";
+import assessments from "@/store/data/assessments.json";
+import path from "@/store/data/path.json";
+import jobs from "@/store/data/jobs.json";
+import uplift from "@/store/data/uplift.json";
+
+export type Group = "Pitch" | "Technical";
+export type Section = { id: string; group: Group; label: string; title: string; body: React.ReactNode };
+
+/* ---------- live figures, read from the same JSON the app runs on ---------- */
+const items = Object.values(assessments.forms).reduce((n, f) => n + f.length, 0);
+export const live = {
+  roles: roles.length,
+  skills: skills.length,
+  roleSkills: roleSkills.length,
+  items,
+  forms: Object.keys(assessments.forms).length,
+  modules: path.modules.length,
+  jobs: jobs.length,
+  before: uplift.before.score,
+  after: uplift.after.score,
+  weeks: uplift.weeksToReady,
+};
+
+/* ---------- building blocks ---------- */
+const Lead = ({ children }: { children: React.ReactNode }) => <p className="text-lg font-semibold leading-7 text-neutral-900">{children}</p>;
+const List = ({ children }: { children: React.ReactNode }) => <ul className="mt-5 space-y-3 text-[15px] leading-6 text-neutral-600">{children}</ul>;
+const Mark = ({ m, tone, children }: { m: string; tone: string; children: React.ReactNode }) => (
+  <li className="flex gap-3"><span className={`mt-0.5 grid size-5 shrink-0 place-items-center rounded-full text-[11px] font-bold ${tone}`} aria-hidden>{m}</span><span>{children}</span></li>
+);
+const X = ({ children }: { children: React.ReactNode }) => <Mark m="✕" tone="bg-red-50 text-red-600">{children}</Mark>;
+const Ok = ({ children }: { children: React.ReactNode }) => <Mark m="✓" tone="bg-green-50 text-green-700">{children}</Mark>;
+const Go = ({ children }: { children: React.ReactNode }) => <Mark m="→" tone="bg-neutral-100 text-neutral-700">{children}</Mark>;
+const Note = ({ tone = "green", children }: { tone?: "green" | "red" | "grey"; children: React.ReactNode }) => {
+  const c = { green: "border-green-500 bg-green-50 text-green-950", red: "border-red-400 bg-red-50 text-red-900", grey: "border-neutral-300 bg-neutral-50 text-neutral-700" }[tone];
+  return <p className={`mt-6 rounded-lg border-l-4 p-4 text-sm leading-6 ${c}`}>{children}</p>;
+};
+const Table = ({ head, rows }: { head: string[]; rows: React.ReactNode[][] }) => (
+  <div className="mt-5 overflow-x-auto rounded-xl border border-neutral-200">
+    <table className="w-full text-left text-sm">
+      <thead className="bg-neutral-50 text-xs uppercase tracking-wide text-neutral-500"><tr>{head.map((h) => <th key={h} className="px-4 py-3 font-medium">{h}</th>)}</tr></thead>
+      <tbody>{rows.map((r, n) => <tr key={n} className="border-t border-neutral-200 align-top">{r.map((c, i) => <td key={i} className={`px-4 py-3 ${i ? "text-neutral-600" : "font-medium text-neutral-900"}`}>{c}</td>)}</tr>)}</tbody>
+    </table>
+  </div>
+);
+const Steps = ({ items, cols = 2 }: { items: [string, string][]; cols?: 2 | 3 }) => (
+  <ol className={`mt-5 grid gap-3 ${cols === 3 ? "sm:grid-cols-3" : "sm:grid-cols-2"}`}>
+    {items.map(([t, d], i) => (
+      <li key={t} className="rounded-xl border border-neutral-200 p-4">
+        <div className="flex items-center gap-2 text-sm font-semibold text-neutral-900"><span className="grid size-6 place-items-center rounded-full bg-neutral-900 text-xs text-white">{i + 1}</span>{t}</div>
+        <p className="mt-2 text-sm leading-6 text-neutral-600">{d}</p>
+      </li>
+    ))}
+  </ol>
+);
+const Rows = ({ items }: { items: [string, React.ReactNode][] }) => (
+  <dl className="mt-5 divide-y divide-neutral-200 rounded-xl border border-neutral-200">
+    {items.map(([k, v]) => <div key={k} className="flex flex-col gap-1 px-4 py-3 text-sm sm:flex-row sm:gap-6"><dt className="w-48 shrink-0 font-medium text-neutral-900">{k}</dt><dd className="text-neutral-600">{v}</dd></div>)}
+  </dl>
+);
+const Stats = ({ items }: { items: [string | number, string][] }) => (
+  <div className={`mt-5 grid gap-3 ${items.length === 4 ? "grid-cols-2 sm:grid-cols-4" : "sm:grid-cols-3"}`}>
+    {items.map(([v, k]) => <div key={k} className="rounded-xl border border-neutral-200 p-5"><div className="text-3xl font-semibold tracking-tight text-neutral-900">{v}</div><div className="mt-1 text-sm text-neutral-500">{k}</div></div>)}
+  </div>
+);
+const A = ({ href, children }: { href: string; children: React.ReactNode }) => <Link href={href} className="font-medium text-green-700 underline underline-offset-2">{children}</Link>;
+const Pill = ({ s }: { s: "Live" | "Demo" | "Next" | "Later" }) => {
+  const c = { Live: "bg-green-50 text-green-700", Demo: "bg-amber-50 text-amber-700", Next: "bg-blue-50 text-blue-700", Later: "bg-neutral-100 text-neutral-600" }[s];
+  return <span className={`whitespace-nowrap rounded px-1.5 py-0.5 text-[11px] font-semibold ${c}`}>{s}</span>;
+};
+export const LiveTag = () => <span className="ml-2 inline-flex items-center gap-1 rounded bg-green-50 px-1.5 py-0.5 align-middle text-[11px] font-semibold text-green-700"><span className="size-1.5 animate-pulse rounded-full bg-green-500" />from app data</span>;
+
+/* ---------- diagrams (inline SVG) ---------- */
+function Box({ x, y, w, h, t, s, dark }: { x: number; y: number; w: number; h: number; t: string; s?: string; dark?: boolean }) {
+  return (
+    <g>
+      <rect x={x} y={y} width={w} height={h} rx={10} fill={dark ? "#0a0a0a" : "#fff"} stroke={dark ? "#0a0a0a" : "#d4d4d4"} />
+      <text x={x + w / 2} y={y + (s ? h / 2 - 3 : h / 2 + 5)} textAnchor="middle" fontSize={14} fontWeight={600} fill={dark ? "#fff" : "#0a0a0a"}>{t}</text>
+      {s && <text x={x + w / 2} y={y + h / 2 + 15} textAnchor="middle" fontSize={11} fill={dark ? "#a3a3a3" : "#737373"}>{s}</text>}
+    </g>
+  );
+}
+const Arrow = ({ d }: { d: string }) => <path d={d} fill="none" stroke="#16a34a" strokeWidth={1.6} markerEnd="url(#ah)" />;
+const Defs = () => <defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#16a34a" /></marker></defs>;
+
+function ArchitectureDiagram() {
+  return (
+    <svg viewBox="0 0 680 330" className="mt-5 w-full rounded-xl border border-neutral-200 bg-neutral-50" role="img" aria-label="Architecture: UI to query hooks to API layer to services to data">
+      <Defs />
+      <Box x={20} y={30} w={150} h={56} t="UI" s="Next.js screens" dark />
+      <Box x={20} y={140} w={150} h={56} t="Query hooks" s="TanStack Query" />
+      <Box x={20} y={250} w={150} h={56} t="Client store" s="Zustand, learner choices" />
+      <Box x={260} y={140} w={160} h={56} t="API layer" s="store/api functions" dark />
+      <Box x={510} y={30} w={150} h={56} t="Scoring" s="plain rules, no AI" />
+      <Box x={510} y={110} w={150} h={56} t="AI services" s="coach, extraction" />
+      <Box x={510} y={190} w={150} h={56} t="Taxonomy" s="ESCO, O*NET" />
+      <Box x={510} y={270} w={150} h={46} t="Data" s="JSON → Postgres" />
+      <Arrow d="M95 86 V136" /><Arrow d="M95 250 V200" /><Arrow d="M170 168 H256" />
+      <Arrow d="M420 160 C470 160 460 58 506 58" /><Arrow d="M420 165 C470 165 470 138 506 138" />
+      <Arrow d="M420 172 C470 172 470 218 506 218" /><Arrow d="M420 178 C470 178 460 293 506 293" />
+      <text x={300} y={232} textAnchor="middle" fontSize={11} fill="#b91c1c">AI lock: no coach calls during a test</text>
+    </svg>
+  );
+}
+function FlowDiagram() {
+  const n: [string, string][] = [["Input", "CV, chosen role"], ["Processing", "skill extraction, ESCO / O*NET match"], ["Assessment", "AI-free test, rule scoring"], ["AI", "coach, interview, path"], ["Output", "readiness, gaps, uplift"]];
+  return (
+    <svg viewBox="0 0 680 210" className="mt-5 w-full rounded-xl border border-neutral-200 bg-neutral-50" role="img" aria-label="Data flow: input, processing, assessment, AI, output, with a feedback loop">
+      <Defs />
+      {n.map(([t, s], i) => <Box key={t} x={14 + i * 134} y={50} w={116} h={66} t={t} s={s.length > 20 ? s.slice(0, 19) + "…" : s} dark={i === 2} />)}
+      {n.slice(1).map((_, i) => <Arrow key={i} d={`M${130 + i * 134} 83 H${144 + i * 134}`} />)}
+      <Arrow d="M604 116 V160 H340 H80 V120" />
+      <text x={340} y={180} textAnchor="middle" fontSize={12} fill="#15803d">Feedback: re-assessment results re-rank gaps and the learning path</text>
+    </svg>
+  );
+}
+
+/* ---------- team ---------- */
+const AV = "https://tsqgdkytytvunvyguinh.supabase.co/storage/v1/object/public/avatars/";
+const av = (id: string, ts: string) => `${AV}${id}/profiles-${id}-${ts}.jpg`;
+export const team = [
+  { name: "Kazi Akil Ahmed", role: "Team lead", photo: av("45872561-76ca-4093-8de4-7a62f9e43ea5", "1795195969153") },
+  { name: "Mahmudun Nabi Kajal", role: "Full-stack developer", photo: av("58e0593e-e1b7-4ed2-8993-4974f5e66c0a", "1778592443273") },
+  { name: "Md. Mehedi Hasan Nayeem", role: "AI/ML engineer", photo: av("1f4af8f1-2c5c-40a9-9d83-51ba1a79cefd", "1778602596051") },
+  { name: "Zafar Muhammed Akram", role: "Product and UX designer", photo: av("706c8889-20ac-4157-91a6-de26aefd1227", "1793350811833") },
+  { name: "Rafia Anjum", role: "Product and UX designer", photo: av("f3605722-9c4b-4c55-ad0c-3c53cafcd473", "1795173714947") },
+  { name: "Ibrahim Abrar Billah", role: "Domain expert", photo: av("6760f8a1-05d9-4a08-85ba-65c9bd75c058", "1795186092216") },
+] as { name: string; role: string; photo?: string; email?: string }[];
+
+function Avatar({ name, photo }: { name: string; photo?: string }) {
+  const [bad, setBad] = useState(false);
+  const initials = name.replace(/^Md\.\s*/, "").split(" ").slice(0, 2).map((w) => w[0]).join("");
+  return (
+    <div className="mx-auto size-24 overflow-hidden rounded-full bg-green-50 ring-4 ring-white outline outline-1 outline-neutral-200">
+      {photo && !bad
+        ? <img src={photo} alt={name} width={96} height={96} loading="lazy" onError={() => setBad(true)} className="size-full object-cover" />
+        : <div className="grid size-full place-items-center text-2xl font-semibold text-green-700">{initials}</div>}
+    </div>
+  );
+}
+function Team() {
+  return (
+    <>
+      <Lead>Team PastForward. Six people across product, engineering, AI and the domain.</Lead>
+      <div className="mt-6 grid grid-cols-2 gap-3 sm:grid-cols-3">
+        {team.map((m) => (
+          <div key={m.name} className="rounded-xl border border-neutral-200 p-5 text-center">
+            <Avatar name={m.name} photo={m.photo} />
+            <div className="mt-4 text-sm font-semibold text-neutral-900">{m.name}</div>
+            <div className="mt-1 text-xs text-neutral-500">{m.role}</div>
+            {m.email && <a href={`mailto:${m.email}`} className="mt-2 block truncate text-xs text-green-700 underline">{m.email}</a>}
+          </div>
+        ))}
+      </div>
+    </>
+  );
+}
+
+/* ---------- sections ---------- */
+export const sections: Section[] = [
+  /* ----- pitch ----- */
+  { id: "problem", group: "Pitch", label: "Problem", title: "The problem", body: <>
+    <Lead>Learners can&apos;t tell which skills a job needs, and employers can&apos;t tell who really has them.</Lead>
+    <List>
+      <X>Graduates and career switchers don&apos;t know which skills their target role asks for, or which they lack.</X>
+      <X>Free learning is everywhere, but scattered and unranked.</X>
+      <X>AI now writes the CV and the take-home task, so polished work no longer proves ability.</X>
+      <X>Training programs report enrolments, rarely whether a learner became job-ready.</X>
+    </List>
+    <Note tone="red">A certificate shows someone finished a course. It doesn&apos;t show what they can do without help.</Note>
+  </> },
+  { id: "solution", group: "Pitch", label: "Solution", title: "The solution", body: <>
+    <Lead>AI coaches the learner. The score is earned without AI.</Lead>
+    <List>
+      <Ok>Reads the CV, and the learner confirms each skill.</Ok>
+      <Ok>Shows what the target role asks for, with demand from job posts.</Ok>
+      <Ok>Runs a baseline test with AI switched off, then gives a 0–100 readiness score and ranked gaps.</Ok>
+      <Ok>Builds a learning path from free resources first, with a coach that asks before it tells.</Ok>
+      <Ok>Runs a second AI-free test on a parallel form and reports the verified uplift, shared only if the learner opts in.</Ok>
+    </List>
+  </> },
+  { id: "why-now", group: "Pitch", label: "Why now", title: "Why now", body: <>
+    <List>
+      <Go>Generative AI made CVs and assignments cheap to fake, so employers need a signal AI can&apos;t inflate.</Go>
+      <Go>Open skill taxonomies (ESCO, O*NET, Lightcast) are free and machine-readable, so role models no longer need a research team.</Go>
+      <Go>Free courses already cover most entry-level skills. What&apos;s missing is knowing which ones to take and proving they worked.</Go>
+      <Go>Mobile wallets make small one-off payments easy, so a learner can pay for one readiness pass instead of a subscription.</Go>
+    </List>
+  </> },
+  { id: "demo", group: "Pitch", label: "Product demo", title: "Product demo", body: <>
+    <Lead>The full learner journey runs in this build. Try it in about five minutes.</Lead>
+    <Steps cols={3} items={[
+      ["Sign in", "One click loads a sample learner. No account needed."],
+      ["Gap report", "See the readiness score and ranked gaps for the chosen role."],
+      ["Learn", "Open a module and talk to the Socratic coach."],
+      ["Re-assess", "Take form B of the AI-free test."],
+      ["Uplift", "See before and after, skill by skill."],
+      ["Verify", "Open the public verification page."],
+    ]} />
+    <p className="mt-6 text-sm text-neutral-600"><A href="/sign-in">Start the demo</A> · <A href="/verify/nadia-jda-1">Sample verified result</A> · <A href="/verify">Verify a result</A></p>
+  </> },
+  { id: "market", group: "Pitch", label: "Market", title: "Market opportunity", body: <>
+    <Lead>Three groups need proof of readiness, and two of them pay for it.</Lead>
+    <Table head={["Segment", "Need", "Pays?"]} rows={[
+      ["Graduates and career switchers", "Know the gaps, close them, prove it", "Free core, small optional passes"],
+      ["Universities and training centres", "Show that programmes make people job-ready", "Yes, seats per term"],
+      ["Employers hiring for entry roles", "Screen out AI-polished CVs", "Yes, per hire or assessment credit"],
+      ["Workforce and reskilling agencies", "Know which skills to fund", "Later, insights licence"],
+    ]} />
+    <Note tone="grey">We haven&apos;t validated market size figures yet, so this slide shows who buys and why, not a TAM number.</Note>
+  </> },
+  { id: "business", group: "Pitch", label: "Business model", title: "Business model", body: <>
+    <Lead>Free for learners. Paid by the people who benefit from verified readiness.</Lead>
+    <Table head={["Stream", "Who pays", "Price (proposed)"]} rows={[
+      ["Free core", "Nobody", "৳0"],
+      ["Readiness pass", "Learner", "৳499 once"],
+      ["Plus", "Learner", "৳299 / month or ৳1,999 / year"],
+      ["Institution seats", "Universities, training centres", "Per learner per term"],
+      ["Employer access", "Employers", "Per hire or assessment credit"],
+    ]} />
+    <p className="mt-6 text-sm text-neutral-600">Prices are proposals, not tested yet. Full plans on the <A href="/pricing">pricing page</A>.</p>
+  </> },
+  { id: "traction", group: "Pitch", label: "Traction", title: "Traction", body: <>
+    <Lead>Selected as a finalist at the International AI Builders Congress. The full learner loop works end to end.</Lead>
+    <Stats items={[[live.roles, "target roles with skill models"], [live.roleSkills, "role–skill links from ESCO / O*NET"], [live.items, `test items across ${live.forms} parallel forms`], [`+${live.after - live.before}`, "points uplift in the sample case"]]} />
+    <Note tone="grey">These figures come from the build&apos;s own data files <LiveTag />. We have no paying users yet. The sample uplift is a demo learner, not a measurement.</Note>
+  </> },
+  { id: "competition", group: "Pitch", label: "Competition", title: "Competition", body: <>
+    <Table head={["", "Built for", "Per-learner gap", "AI-free proof"]} rows={[
+      ["Guild", "Employers (education benefit)", "✕", "✕"],
+      ["Eightfold AI", "Enterprise recruiting", "Partial", "✕"],
+      ["Cornerstone / SkyHive", "Enterprise HR", "Partial", "✕"],
+      ["Degreed", "Enterprise learning", "Partial", "✕"],
+      ["OBHASH", "Learners, then institutions and employers", "✓", "✓"],
+    ]} />
+    <Note tone="grey">Based on what each company&apos;s public pages showed when we checked on 12 Dec 2026.</Note>
+  </> },
+  { id: "advantage", group: "Pitch", label: "Advantage", title: "Unique advantage", body: <>
+    <List>
+      <Ok><strong className="text-neutral-900">The AI lock.</strong> The coach is cut off during tests by app state, not by a prompt, so a score can&apos;t be inflated with AI help.</Ok>
+      <Ok><strong className="text-neutral-900">Before and after, on parallel forms.</strong> Uplift compares two AI-free tests of equal difficulty, so it measures learning, not memory.</Ok>
+      <Ok><strong className="text-neutral-900">Explainable scores.</strong> Every gap says why it matters: importance, demand and the learner&apos;s own result.</Ok>
+      <Ok><strong className="text-neutral-900">Low cost to serve.</strong> Open taxonomies and existing free courses, so there&apos;s no content to host.</Ok>
+    </List>
+  </> },
+  { id: "gtm", group: "Pitch", label: "Go-to-market", title: "Go-to-market", body: <>
+    <Steps items={[
+      ["Learners", "Free gap report and a shareable readiness score bring people in."],
+      ["Institution pilot", "Run one or two cohorts through both tests and publish the uplift."],
+      ["Employers", "Use pilot results to sell verified candidates for hard-to-fill entry roles."],
+      ["Agencies", "Sell demand insights once job-post data is credible at scale."],
+    ]} />
+  </> },
+  { id: "team", group: "Pitch", label: "Team", title: "Team", body: <Team /> },
+  { id: "vision", group: "Pitch", label: "Vision", title: "Vision", body: <>
+    <Lead>A readiness score that employers trust as much as a degree, earned in weeks instead of years.</Lead>
+    <List>
+      <Go>Every learner knows their exact gaps for any role, and the cheapest way to close them.</Go>
+      <Go>Institutions are judged on uplift, not enrolment.</Go>
+      <Go>Employers hire on verified skills, and an AI-polished CV stops being an advantage.</Go>
+    </List>
+  </> },
+
+  /* ----- technical ----- */
+  { id: "overview", group: "Technical", label: "Product overview", title: "Product overview", body: <>
+    <Rows items={[
+      ["What it does", "Turns a CV and a target role into a readiness score, ranked gaps, a free learning path and a verified before/after uplift."],
+      ["Target users", "Graduates and career switchers first. Institutions and employers next."],
+      ["Core use cases", "Find my gaps · Learn with a coach · Prove readiness · Share a verified result"],
+      ["Rule that shapes everything", "AI may coach and explain. It never decides a score."],
+    ]} />
+  </> },
+  { id: "features", group: "Technical", label: "Feature matrix", title: "Feature matrix", body: <>
+    <Table head={["Feature", "Status", "Where"]} rows={[
+      ["CV intake and skill confirmation", <Pill key="s" s="Demo" />, "/cv"],
+      ["Role catalog with demand", <Pill key="s" s="Live" />, "/roles"],
+      ["Baseline AI-free assessment", <Pill key="s" s="Live" />, "/assessment"],
+      ["Readiness score and ranked gaps", <Pill key="s" s="Live" />, "/readiness"],
+      ["Learning path", <Pill key="s" s="Live" />, "/path"],
+      ["Socratic coach", <Pill key="s" s="Demo" />, "/coach"],
+      ["Re-assessment and uplift", <Pill key="s" s="Live" />, "/reassess, /uplift"],
+      ["Public verification", <Pill key="s" s="Live" />, <A key="l" href="/verify">/verify</A>],
+      ["Mock interview (text and voice)", <Pill key="s" s="Demo" />, "/interview"],
+      ["Job matches, CV builder, portfolio", <Pill key="s" s="Demo" />, "/jobs, /cv-builder"],
+      ["Institution and employer dashboards", <Pill key="s" s="Next" />, "—"],
+      ["Regional demand insights", <Pill key="s" s="Later" />, "—"],
+    ]} />
+    <p className="mt-4 text-xs text-neutral-500"><Pill s="Live" /> works on real rules · <Pill s="Demo" /> scripted, labelled Demo in the app · <Pill s="Next" /> designed, not built · <Pill s="Later" /> planned. Learner pages open after the one-click demo sign-in.</p>
+  </> },
+  { id: "architecture", group: "Technical", label: "Architecture", title: "Architecture", body: <>
+    <Lead>Screens never touch data directly. Everything goes through one API layer.</Lead>
+    <ArchitectureDiagram />
+    <Note><strong>Stage 1 (now):</strong> the API layer is async functions over static JSON. <strong>Stage 2:</strong> the same function names become server routes on Postgres, so screens don&apos;t change.</Note>
+  </> },
+  { id: "dataflow", group: "Technical", label: "Data flow", title: "Data flow", body: <>
+    <FlowDiagram />
+    <Steps items={[
+      ["Input", "CV text and the chosen role. The learner confirms every extracted skill."],
+      ["Processing", "Skills are matched to ESCO and O*NET labels and weighted by demand."],
+      ["Assessment", "An AI-free test, marked by rules and a fixed rubric."],
+      ["AI + output", "The coach, interview and path use the gaps. Scores come only from tests."],
+    ]} />
+  </> },
+  { id: "stack", group: "Technical", label: "Tech stack", title: "Technology stack", body: <>
+    <Rows items={[
+      ["Frontend", "Next.js 16 (App Router), React 19, TypeScript, Tailwind CSS 4, shadcn/ui on Base UI"],
+      ["Motion", "Motion, GSAP ScrollTrigger"],
+      ["State", "TanStack Query for data, Zustand for the learner's own progress"],
+      ["Backend (Stage 2)", "Next.js route handlers, Better Auth (Google), CASL roles"],
+      ["Database (Stage 2)", "Neon Postgres with pgvector"],
+      ["AI (Stage 2)", "Hosted LLM for extraction, coach and interview feedback, retrieval with citations"],
+      ["Infra", "Vercel"],
+    ]} />
+  </> },
+  { id: "data-layer", group: "Technical", label: "Data layer", title: "Data layer", body: <>
+    <Stats items={[[live.skills, "skills in the taxonomy"], [live.roleSkills, "role–skill weights"], [live.jobs, "sample job posts"], [live.modules, "learning modules"]]} />
+    <p className="mt-2 text-xs text-neutral-500">Counts read from <code className="font-mono">store/data</code><LiveTag /></p>
+    <Table head={["Source", "Used for", "Status"]} rows={[
+      ["ESCO", "Skill and occupation labels", "Live (public API)"],
+      ["O*NET Web Services", "Occupation descriptions, skill importance", "Live (public demo service)"],
+      ["Lightcast Open Skills", "Skill taxonomy for matching", "Planned"],
+      ["Public job posts", "How often each skill is asked for", "Sample data now"],
+      ["Open courseware, YouTube", "Free modules, link-checked", "Curated sample now"],
+    ]} />
+    <Note>Privacy: the learner can delete their CV and data at any time. Verification and employer visibility are off until they turn them on.</Note>
+  </> },
+  { id: "ai-layer", group: "Technical", label: "AI layer", title: "AI layer", body: <>
+    <Rows items={[
+      ["CV extraction", "Today: scripted on a sample CV. Next: OCR plus an LLM, with the learner confirming each skill."],
+      ["Coach", "Socratic: it asks first, hints second, answers last. Assistance level is recorded per module."],
+      ["Retrieval", "Next: answers grounded in the module's sources, with citations."],
+      ["Personalisation", "Gaps ranked by importance × demand × the learner's result drive the path order."],
+      ["Explainability", "Each gap shows its reasons. Each score rebuilds from stored answers and the rubric."],
+      ["Hard limit", "No model call can change a score, and none run while a test is open."],
+    ]} />
+  </> },
+  { id: "roadmap", group: "Technical", label: "Roadmap", title: "Product roadmap", body: <>
+    <div className="mt-5 grid gap-3 sm:grid-cols-3">
+      {([["Short term", "Now", ["Full learner loop on static data", "Public verification", "Pricing and demo checkout"]], ["Mid term", "Stage 2", ["Postgres, Better Auth, CASL", "Real extraction and coach with citations", "Server-enforced AI lock"]], ["Long term", "Later", ["Institution cohorts and employer view", "Local-language coach and voice", "Regional demand insights"]]] as const).map(([t, s, l]) => (
+        <div key={t} className="rounded-xl border border-neutral-200 p-4">
+          <div className="text-xs font-semibold uppercase tracking-wider text-green-700">{s}</div>
+          <div className="mt-1 font-semibold text-neutral-900">{t}</div>
+          <ul className="mt-3 space-y-1.5 text-sm text-neutral-600">{l.map((x) => <li key={x}>· {x}</li>)}</ul>
+        </div>
+      ))}
+    </div>
+  </> },
+  { id: "performance", group: "Technical", label: "Performance", title: "Performance and scalability", body: <>
+    <List>
+      <Go>Static pages and JSON today, so every screen is served from the CDN.</Go>
+      <Go>Text-first pages that work on mid-range phones and slow connections.</Go>
+      <Go>Query caching means each data file loads once per session.</Go>
+      <Go>Heavy parts (diagrams, animations) load only on the pages that use them.</Go>
+      <Go>Stage 2: cheap models for routine steps, larger ones only for coach replies.</Go>
+    </List>
+  </> },
+  { id: "security", group: "Technical", label: "Security", title: "Security", body: <>
+    <Rows items={[
+      ["Authentication", "Today: one-click demo learner. Stage 2: Google sign-in with Better Auth."],
+      ["Authorisation", "CASL roles (learner, institution admin, employer, admin), checked on the server for every route."],
+      ["Test integrity", "Tab switches, pastes and an optional in-browser face count are flagged, never auto-failed."],
+      ["Data protection", "Webcam frames never leave the browser. Public links are opt-in and can be turned off."],
+      ["Partner access", "Invitation only, expires after 7 days, every role change logged."],
+    ]} />
+  </> },
+  { id: "analytics", group: "Technical", label: "Analytics", title: "Analytics and KPIs", body: <>
+    <Table head={["KPI", "Why it matters"]} rows={[
+      ["Average readiness uplift (AI-free)", "Direct proof of job-readiness"],
+      ["Gaps closed per learner", "Impact of the path"],
+      ["Time to ready (weeks)", `Efficiency. Sample case: ${live.weeks} weeks`],
+      ["Share of learners reaching re-assessment", "Engagement and product quality"],
+      ["Coach assistance level per module", "How much help learning took"],
+    ]} />
+  </> },
+  { id: "changelog", group: "Technical", label: "Changelog", title: "Changelog", body: <>
+    <ol className="mt-5 space-y-4 border-l border-neutral-200 pl-5">
+      {([
+        ["v1.0", ["New landing page, public pricing, verify lookup, contact, terms and privacy", "This docs page"]],
+        ["v0.4", ["Voice interview, job matches, CV builder, portfolio, reminders, agent access, plans"]],
+        ["v0.3", ["Re-assessment, uplift report, public verification, mock interview, pivots, settings"]],
+        ["v0.2", ["Baseline assessment, readiness score, learning path, coach, dashboard"]],
+        ["v0.1", ["Foundation: data, scoring rules, learner shell, ESCO and O*NET data"]],
+      ] as const).map(([v, l]) => (
+        <li key={v} className="relative">
+          <span className="absolute -left-[25px] top-1.5 size-2.5 rounded-full bg-green-600 ring-4 ring-white" />
+          <div className="flex items-baseline gap-3"><span className="font-mono text-sm font-semibold text-neutral-900">{v}</span></div>
+          <ul className="mt-1 space-y-1 text-sm text-neutral-600">{l.map((x) => <li key={x}>+ {x}</li>)}</ul>
+        </li>
+      ))}
+    </ol>
+  </> },
+];
