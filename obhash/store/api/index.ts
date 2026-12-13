@@ -53,13 +53,16 @@ export async function getDemoLearner(): Promise<{ profile: LearnerProfile; skill
   return clone(demoLearner);
 }
 
+// Stage 1 has one item bank (data analyst). Other roles reuse it so the demo loop still works;
+// Stage 2 adds a bank per role.
 export async function getAssessment(roleId: string): Promise<AssessmentSet | null> {
   const set = assessmentsJson as AssessmentSet;
-  return set.roleId === roleId ? clone(set) : null;
+  return clone({ ...set, roleId });
 }
+// Same Stage 1 note as getAssessment: one sample path, reused for every role.
 export async function getPath(roleId: string): Promise<LearningPath | null> {
   const p = pathJson as LearningPath;
-  return p.roleId === roleId ? clone(p) : null;
+  return clone({ ...p, roleId });
 }
 export async function getCoachScripts(): Promise<CoachScripts> {
   return clone((coachJson as { modules: CoachScripts }).modules);
