@@ -7,6 +7,7 @@ import { sendOnCtrlEnter, ShortcutHint, useScrollToLatest } from "@/components/a
 import { DemoBadge, PageHeader, Stat } from "@/components/app/ui-bits";
 import { Button, buttonVariants } from "@/components/ui/button";
 import { Textarea } from "@/components/ui/textarea";
+import { InterviewModes } from "@/components/app/interview-modes";
 import { useLearnerStore } from "@/store/client/learner-store";
 import { useInterview } from "@/store/queries";
 
@@ -59,7 +60,7 @@ export default function InterviewPage() {
         eyebrow="Mock interview"
         title="Text mock interview"
         intro="Practice only. It does not count toward your AI-free score."
-        actions={<DemoBadge>Demo: scripted agents</DemoBadge>}
+        actions={<div className="flex flex-wrap items-center gap-2"><InterviewModes active="text" /><DemoBadge>Demo: scripted agents</DemoBadge></div>}
       />
 
       <ol className="space-y-4" aria-live="polite">

@@ -98,7 +98,7 @@ export function LearnerShell({ children }: { children: React.ReactNode }) {
           <ul className={g.state ? "ml-3 border-l pl-1" : ""}>
             {g.items.map((it) => {
               const base = it.href === "/assessment/check" ? "/assessment" : it.href;
-              const active = pathname === it.href || pathname === base || pathname.startsWith(base + "/");
+              const active = pathname === it.href || pathname === base || pathname.startsWith(base + "/") || (it.href === "/interview" && /^\/(voice|video)-interview/.test(pathname));
               return (
                 <li key={it.href}>
                   <Link

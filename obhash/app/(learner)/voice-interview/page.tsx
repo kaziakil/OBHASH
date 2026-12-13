@@ -7,6 +7,7 @@ import { DemoBadge, PageHeader } from "@/components/app/ui-bits";
 import { Button } from "@/components/ui/button";
 import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
+import { InterviewModes } from "@/components/app/interview-modes";
 import { useInterview } from "@/store/queries";
 import { ShortcutHint, useScrollToLatest } from "@/components/app/compose";
 
@@ -108,7 +109,7 @@ export default function VoiceInterviewPage() {
         eyebrow="Junior Data Analyst"
         title="Voice mock interview"
         intro="Answer out loud or type. Practice only: it is not part of your AI-free score."
-        actions={<Button variant="outline" render={<Link href="/interview" />}>Use the text interview</Button>}
+        actions={<InterviewModes active="voice" />}
       />
 
       {!supported && (
