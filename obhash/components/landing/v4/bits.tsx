@@ -1,7 +1,7 @@
 "use client";
 
-import { useState, type CSSProperties, type ReactNode } from "react";
-import { AnimatePresence, motion } from "motion/react";
+import { useEffect, useRef, useState, type CSSProperties, type ReactNode } from "react";
+import { AnimatePresence, motion, useMotionValueEvent, useScroll, useSpring, useTransform, type MotionValue } from "motion/react";
 
 export function Ic({ d, size = 14, stroke = "currentColor", sw = 2.4, fill = "none", style }: { d: string | string[]; size?: number; stroke?: string; sw?: number; fill?: string; style?: CSSProperties }) {
   const ds = Array.isArray(d) ? d : [d];
@@ -44,22 +44,47 @@ export function Say({ children }: { children: ReactNode }) {
   );
 }
 
+// Scroll-driven accordion: the section stays pinned while scrolling, one topic opens at a time,
+// and a line fills as you move through the topics. Clicking a topic scrolls to its slot.
 export function Stack({ items, initial, dark }: { items: { label: string; body: ReactNode }[]; initial: number; dark?: boolean }) {
-  const [open, setOpen] = useState(initial);
+  const n = items.length;
+  const track = useRef<HTMLDivElement>(null);
+  const [open, setOpen] = useState(0);
+  const { scrollYProgress } = useScroll({ target: track, offset: ["start 25%", "end 75%"] });
+  const fill = useSpring(scrollYProgress, { stiffness: 120, damping: 26, mass: 0.2 });
+  useMotionValueEvent(scrollYProgress, "change", (v) => setOpen(Math.min(n - 1, Math.max(0, Math.floor(v * n * 0.999)))));
+  const go = (i: number) => {
+    const el = track.current;
+    if (!el) return;
+    const total = el.offsetHeight - window.innerHeight * 0.5;
+    const top = el.getBoundingClientRect().top + window.scrollY - window.innerHeight * 0.25;
+    window.scrollTo({ top: top + (total * (i + 0.5)) / n, behavior: "smooth" });
+  };
+  void initial;
+  const line = dark ? "#262626" : "#e5e5e5";
   return (
-    <div className={`stack${dark ? "" : ""}`} data-reveal>
-      {items.map((it, i) => (
-        <div key={it.label} className={`it${open === i ? " open" : ""}`}>
-          <button className="lb" type="button" aria-expanded={open === i} onClick={() => setOpen(i)}>{it.label}</button>
-          <AnimatePresence initial={false}>
-            {open === i && (
-              <motion.div key="b" initial={{ height: 0, opacity: 0 }} animate={{ height: "auto", opacity: 1 }} exit={{ height: 0, opacity: 0 }} transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }} style={{ overflow: "hidden" }}>
-                <div className="bd">{it.body}</div>
-              </motion.div>
-            )}
-          </AnimatePresence>
+    <div ref={track} style={{ height: `${n * 55 + 45}vh`, position: "relative" }}>
+      <div style={{ position: "sticky", top: "25vh", display: "flex", gap: 28, alignItems: "stretch" }} data-reveal>
+        <div aria-hidden="true" style={{ position: "relative", width: 2, background: line, borderRadius: 2, flex: "none" }}>
+          <motion.span style={{ position: "absolute", inset: 0, background: dark ? "#4ade80" : "#15803d", transformOrigin: "top", scaleY: fill, borderRadius: 2 }} />
         </div>
-      ))}
+        <div className="stack" style={{ flex: 1 }}>
+          {items.map((it, i) => (
+            <div key={it.label} className={`it${open === i ? " open" : ""}`}>
+              <button className="lb" type="button" aria-expanded={open === i} onClick={() => go(i)}>
+                <span>{String(i + 1).padStart(2, "0")} &nbsp; {it.label}</span>
+              </button>
+              <AnimatePresence initial={false}>
+                {open === i && (
+                  <motion.div key="b" initial={{ height: 0, opacity: 0 }} animate={{ height: "auto", opacity: 1 }} exit={{ height: 0, opacity: 0 }} transition={{ duration: 0.4, ease: [0.22, 1, 0.36, 1] }} style={{ overflow: "hidden" }}>
+                    <div className="bd">{it.body}</div>
+                  </motion.div>
+                )}
+              </AnimatePresence>
+            </div>
+          ))}
+        </div>
+      </div>
     </div>
   );
 }
@@ -99,4 +124,132 @@ export function SHead({ icon, children, dark }: { icon: ReactNode; children: Rea
       <h2>{children}</h2>
     </div>
   );
+}
+
+// A second scroll-driven pattern for the dark section: big type on the left, a changing visual on the right,
+// and segmented progress bars on top. Different from the accordion stack used in the other two sections.
+export function Reel({ items }: { items: { label: string; text: string; link?: ReactNode; visual: ReactNode }[] }) {
+  const n = items.length;
+  const track = useRef<HTMLDivElement>(null);
+  const [open, setOpen] = useState(0);
+  const { scrollYProgress } = useScroll({ target: track, offset: ["start 20%", "end 80%"] });
+  useMotionValueEvent(scrollYProgress, "change", (v) => setOpen(Math.min(n - 1, Math.max(0, Math.floor(v * n * 0.999)))));
+  const go = (i: number) => {
+    const el = track.current;
+    if (!el) return;
+    const total = el.offsetHeight - window.innerHeight * 0.6;
+    const top = el.getBoundingClientRect().top + window.scrollY - window.innerHeight * 0.2;
+    window.scrollTo({ top: top + (total * (i + 0.5)) / n, behavior: "smooth" });
+  };
+  return (
+    <div ref={track} style={{ height: `${n * 60 + 40}vh`, position: "relative" }}>
+      <div style={{ position: "sticky", top: "16vh", display: "flex", flexDirection: "column", gap: 44 }}>
+        <div style={{ display: "flex", gap: 10 }} aria-hidden="true">
+          {items.map((_, i) => {
+            const seg = useTransform(scrollYProgress, [i / n, (i + 1) / n], [0, 1], { clamp: true }); // eslint-disable-line react-hooks/rules-of-hooks
+            return (
+              <span key={i} style={{ flex: 1, height: 3, borderRadius: 2, background: "#262626", overflow: "hidden", position: "relative" }}>
+                <motion.span style={{ position: "absolute", inset: 0, background: "#4ade80", transformOrigin: "left", scaleX: seg }} />
+              </span>
+            );
+          })}
+        </div>
+        <div className="g2" style={{ display: "grid", gridTemplateColumns: "minmax(0,1.1fr) minmax(0,.9fr)", gap: 56, alignItems: "center" }}>
+          <div style={{ display: "flex", flexDirection: "column", gap: 10 }}>
+            {items.map((it, i) => (
+              <div key={it.label}>
+                <button type="button" onClick={() => go(i)} aria-expanded={open === i} style={{ all: "unset", cursor: "pointer", display: "flex", alignItems: "baseline", gap: 18, opacity: open === i ? 1 : 0.28, transition: "opacity .4s", fontSize: "clamp(34px,3vw,56px)", letterSpacing: "-.035em", lineHeight: 1.1 }}>
+                  <span style={{ fontSize: 15, letterSpacing: ".08em", color: "#4ade80" }}>{String(i + 1).padStart(2, "0")}</span>{it.label}
+                </button>
+                <AnimatePresence initial={false}>
+                  {open === i && (
+                    <motion.div initial={{ height: 0, opacity: 0 }} animate={{ height: "auto", opacity: 1 }} exit={{ height: 0, opacity: 0 }} transition={{ duration: 0.4, ease: [0.22, 1, 0.36, 1] }} style={{ overflow: "hidden" }}>
+                      <div style={{ padding: "16px 0 14px 48px", display: "flex", flexDirection: "column", gap: 14 }}>
+                        <p style={{ margin: 0, fontSize: 18, lineHeight: 1.6, color: "#a3a3a3", maxWidth: 520 }}>{it.text}</p>
+                        {it.link}
+                      </div>
+                    </motion.div>
+                  )}
+                </AnimatePresence>
+              </div>
+            ))}
+          </div>
+          <div style={{ position: "relative", minHeight: 340 }}>
+            <AnimatePresence mode="wait">
+              <motion.div key={open} initial={{ opacity: 0, y: 30, scale: 0.96, filter: "blur(6px)" }} animate={{ opacity: 1, y: 0, scale: 1, filter: "blur(0px)" }} exit={{ opacity: 0, y: -24, scale: 0.97, filter: "blur(6px)" }} transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
+                style={{ borderRadius: 24, padding: 28, background: "linear-gradient(160deg,#14532d 0%,#0f1a13 70%)", boxShadow: "0 0 0 1px #1f3b2a, 0 40px 80px -40px rgba(74,222,128,.35)", minHeight: 340, display: "flex", flexDirection: "column", justifyContent: "center", gap: 14, fontSize: 16 }}>
+                {items[open].visual}
+              </motion.div>
+            </AnimatePresence>
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+}
+
+// Third scroll pattern: the section pins and a row of large cards slides sideways as you scroll.
+export function Rail({ items }: { items: { label: string; text: string; link?: ReactNode; visual: ReactNode }[] }) {
+  const n = items.length;
+  const track = useRef<HTMLDivElement>(null);
+  const row = useRef<HTMLDivElement>(null);
+  const [shift, setShift] = useState(0);
+  const [cur, setCur] = useState(0);
+  const { scrollYProgress } = useScroll({ target: track, offset: ["start start", "end end"] });
+  const x = useTransform(scrollYProgress, (v) => -v * shift);
+  const bar = useSpring(scrollYProgress, { stiffness: 120, damping: 26, mass: 0.2 });
+  useMotionValueEvent(scrollYProgress, "change", (v) => setCur(Math.min(n - 1, Math.round(v * (n - 1)))));
+  useEffect(() => {
+    const m = () => { if (row.current) setShift(Math.max(0, row.current.scrollWidth - row.current.clientWidth)); };
+    m();
+    window.addEventListener("resize", m);
+    return () => window.removeEventListener("resize", m);
+  }, []);
+  return (
+    <div ref={track} className="rail" style={{ height: `${n * 70 + 30}vh`, position: "relative" }}>
+      <div style={{ position: "sticky", top: 0, height: "100vh", display: "flex", flexDirection: "column", justifyContent: "center", gap: 36, overflow: "hidden", width: "100vw", marginLeft: "calc(50% - 50vw)", ["--pad" as string]: "max(40px, calc((100vw - 1200px) / 2))" }}>
+        <div style={{ display: "flex", alignItems: "center", gap: 18, padding: "0 var(--pad)" }}>
+          <span style={{ fontSize: 15, fontVariantNumeric: "tabular-nums", color: "#15803d", fontWeight: 600 }}>{String(cur + 1).padStart(2, "0")} / {String(n).padStart(2, "0")}</span>
+          <span style={{ flex: 1, height: 2, background: "#e5e5e5", borderRadius: 2, position: "relative", overflow: "hidden" }}>
+            <motion.span style={{ position: "absolute", inset: 0, background: "#15803d", transformOrigin: "left", scaleX: bar }} />
+          </span>
+        </div>
+        <motion.div ref={row} style={{ x, display: "flex", gap: 24, width: "100%", boxSizing: "border-box", padding: "0 var(--pad)" }}>
+          {items.map((it, i) => (
+            <div key={it.label} className="rail-card" style={{ flex: "0 0 min(820px, 78vw)", borderRadius: 28, padding: 36, boxSizing: "border-box", display: "grid", gridTemplateColumns: "minmax(0,1fr) minmax(0,1fr)", gap: 32, alignItems: "center", minHeight: 400, background: i === n - 1 ? "#0a0a0a" : i === 1 ? "linear-gradient(150deg,#f0fdf4,#dcfce7)" : "linear-gradient(150deg,#fefce8,#f0fdf4)", color: i === n - 1 ? "#fafafa" : "#0a0a0a", boxShadow: "0 0 0 1px rgba(0,0,0,.06), 0 40px 80px -50px rgba(10,60,30,.5)", opacity: cur === i ? 1 : 0.55, transition: "opacity .4s" }}>
+              <div style={{ display: "flex", flexDirection: "column", gap: 16 }}>
+                <span style={{ fontSize: 15, letterSpacing: ".08em", color: i === n - 1 ? "#4ade80" : "#15803d" }}>{String(i + 1).padStart(2, "0")}</span>
+                <h3 style={{ fontSize: "clamp(32px,2.6vw,48px)", lineHeight: 1.08 }}>{it.label}</h3>
+                <p style={{ margin: 0, fontSize: 18, lineHeight: 1.6, color: i === n - 1 ? "#a3a3a3" : "#525252" }}>{it.text}</p>
+                {it.link}
+              </div>
+              <div style={{ display: "flex", flexDirection: "column", gap: 12, fontSize: 16 }}>{it.visual}</div>
+            </div>
+          ))}
+          <span aria-hidden="true" style={{ flex: "0 0 var(--pad)" }} />
+        </motion.div>
+      </div>
+    </div>
+  );
+}
+
+// Footer wordmark tied to scroll: letters rise in one by one as you scroll down to it, and sink back as you scroll up.
+export function Wordmark({ text }: { text: string }) {
+  const ref = useRef<HTMLDivElement>(null);
+  const { scrollYProgress } = useScroll({ target: ref, offset: ["start end", "end end"] });
+  const p = useSpring(scrollYProgress, { stiffness: 140, damping: 24, mass: 0.3 });
+  const n = text.length;
+  return (
+    <div ref={ref} aria-hidden="true" style={{ containerType: "inline-size", marginTop: 40 }}>
+      <div style={{ display: "flex", justifyContent: "space-between", fontSize: "23.2cqw", fontWeight: 800, letterSpacing: "-.045em", lineHeight: 0.8, color: "#4ade80", overflow: "hidden", paddingTop: "0.06em" }}>
+        {text.split("").map((ch, i) => <Letter key={i} ch={ch} p={p} from={(i / n) * 0.5} to={(i / n) * 0.5 + 0.5} />)}
+      </div>
+    </div>
+  );
+}
+
+function Letter({ ch, p, from, to }: { ch: string; p: MotionValue<number>; from: number; to: number }) {
+  const y = useTransform(p, [from, to], ["105%", "0%"]);
+  const opacity = useTransform(p, [from, from + (to - from) * 0.4], [0, 1]);
+  return <motion.span style={{ display: "inline-block", y, opacity }}>{ch}</motion.span>;
 }

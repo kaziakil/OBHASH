@@ -37,7 +37,6 @@ export function Header() {
         <nav className="navlinks" aria-label="Main" style={{ display: "flex", gap: 26, margin: "0 auto" }}>
           <a className="navl" href="#gap">Features</a>
           <Link className="navl" href="/plans">Pricing</Link>
-          <Link className="navl" href="/sign-in">Partners<Chev /></Link>
           <Link className="navl" href="/docs">Resources<Chev /></Link>
         </nav>
         <div style={{ display: "flex", gap: 14, alignItems: "center", marginLeft: "auto" }}>

@@ -6,8 +6,7 @@ import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import "./landing-v4.css";
 import { Header, Hero } from "./hero";
-import { Panels } from "./panels";
-import { Part2 } from "./part2";
+import { Panels, Part2 } from "./panels";
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -146,8 +145,7 @@ export function LandingV4() {
         <motion.div aria-hidden="true" style={{ scaleX: progress, transformOrigin: "0 50%", position: "fixed", left: 0, right: 0, top: 0, height: 3, background: "#15803d", zIndex: 60 }} />
         <Header />
         <Hero />
-        <main id="main"><Panels /></main>
-        <Part2 />
+        <main id="main"><Panels /><Part2 /></main>
       </div>
     </MotionConfig>
   );

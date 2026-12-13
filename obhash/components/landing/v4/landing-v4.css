@@ -82,3 +82,6 @@
 .lv4 .say .gt,.lv4 .say .gt-d{background:none;color:inherit}
 .lv4 .say .gt .w{background:linear-gradient(90deg,#15803d,#4ade80);-webkit-background-clip:text;background-clip:text;color:transparent}
 .lv4 .say .gt-d .w{background:linear-gradient(90deg,#4ade80,#bbf7d0);-webkit-background-clip:text;background-clip:text;color:transparent}
+@media (max-width:900px){.lv4 .rail-card{grid-template-columns:1fr !important;flex-basis:86vw !important;padding:24px !important}}
+.lv4 .inl svg{width:.78em;height:.78em;vertical-align:-.08em;margin-right:.3em}
+.lv4{overflow-x:clip}
