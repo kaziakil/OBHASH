@@ -10,6 +10,7 @@ import { useNextStep, useReadiness } from "@/lib/use-readiness";
 import { cn } from "@/lib/utils";
 import { useHydrated, useLearnerStore } from "@/store/client/learner-store";
 import { Roadmap } from "@/components/app/roadmap";
+import { Assistant } from "@/components/app/assistant";
 import { usePath, useSkills } from "@/store/queries";
 
 export default function DashboardPage() {
@@ -54,7 +55,7 @@ export default function DashboardPage() {
 
       <div className="grid items-start gap-6 lg:grid-cols-[minmax(0,7fr)_minmax(0,3fr)]">
         {/* Right column: key details, kept in view while the roadmap scrolls. First on small screens. */}
-        <aside className="space-y-4 lg:sticky lg:top-6 lg:order-2" aria-label="Your progress">
+        <aside className="flex flex-col gap-4 lg:sticky lg:top-6 lg:order-2 lg:h-[calc(100vh-3rem)]" aria-label="Your progress">
               <section className="border border-primary/40 bg-primary/5 p-5" aria-label="Next step">
                 <p className="text-xs font-medium uppercase tracking-wide text-primary">Next step</p>
                 <p className="mt-1 font-heading text-xl font-semibold">{next.label}</p>
@@ -68,6 +69,10 @@ export default function DashboardPage() {
                 <Stat label="Time spent" value={`${total.toFixed(1)} h`} />
                 <Stat label="Weeks in plan" value={weeks || "–"} />
               </div>
+          <Assistant className="h-[28rem] lg:h-auto lg:flex-1" />
+        </aside>
+        <div className="min-w-0 space-y-6 lg:order-1">
+          <div className="grid gap-4 xl:grid-cols-2">
                 <section className="border bg-card p-4" aria-labelledby="wk">
                   <h2 id="wk" className="font-heading text-base font-semibold">Hours per week</h2>
                   <p className="text-xs text-muted-foreground">Goal line at {goal} h</p>
@@ -100,8 +105,7 @@ export default function DashboardPage() {
                     ))}
                   </ol>
                 </section>
-        </aside>
-        <div className="min-w-0 space-y-6 lg:order-1">
+          </div>
               <section aria-labelledby="rm">
                 <h2 id="rm" className="font-heading text-base font-semibold">Your roadmap</h2>
                 <p className="mb-3 text-xs text-muted-foreground">Filled: done · Outlined: now · Dashed: next. Click a box to open it.</p>
