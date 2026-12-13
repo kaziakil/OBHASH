@@ -15,6 +15,25 @@ export interface Settings {
   language: string;
 }
 
+/** Everything a learner does for one target role. Each role keeps its own copy. */
+export interface RoleProgress {
+  baseline: AssessmentResult | null;
+  reassessment: AssessmentResult | null;
+  completedModuleIds: string[];
+  reflections: Record<string, string>;
+  coachLevels: Record<string, AssistLevel>;
+  minutesSpent: number;
+}
+
+const emptyProgress = (): RoleProgress => ({
+  baseline: null, reassessment: null, completedModuleIds: [], reflections: {}, coachLevels: {}, minutesSpent: 0,
+});
+
+const pickProgress = (s: RoleProgress): RoleProgress => ({
+  baseline: s.baseline, reassessment: s.reassessment, completedModuleIds: s.completedModuleIds,
+  reflections: s.reflections, coachLevels: s.coachLevels, minutesSpent: s.minutesSpent,
+});
+
 interface LearnerState {
   signedIn: boolean;
   /** True once the learner has given the basic profile data on /onboarding */
@@ -30,6 +49,11 @@ interface LearnerState {
   /** Highest coach assistance used per module, for the with-AI vs without-AI record */
   coachLevels: Record<string, AssistLevel>;
   minutesSpent: number;
+  /**
+   * Saved progress for the roles that are not the current target.
+   * The fields above (baseline … minutesSpent) always belong to targetRoleId.
+   */
+  progressByRole: Record<string, RoleProgress>;
   settings: Settings;
   signIn: (profile: NonNullable<LearnerState["profile"]>) => void;
   signOut: () => void;
@@ -67,8 +91,19 @@ const initialState = {
   reflections: {} as Record<string, string>,
   coachLevels: {} as Record<string, AssistLevel>,
   minutesSpent: 0,
+  progressByRole: {} as Record<string, RoleProgress>,
   settings: defaultSettings,
 };
+
+/** Files the current role's progress away and loads the next role's (empty the first time). */
+function switchRole(s: LearnerState, roleId: string): Partial<LearnerState> {
+  if (s.targetRoleId === roleId) return {};
+  const byRole = { ...s.progressByRole };
+  if (s.targetRoleId) byRole[s.targetRoleId] = pickProgress(s);
+  const next = byRole[roleId] ?? emptyProgress();
+  delete byRole[roleId];
+  return { targetRoleId: roleId, progressByRole: byRole, ...next };
+}
 
 const order: AssistLevel[] = ["question", "hint", "explain"];
 
@@ -79,14 +114,14 @@ export const useLearnerStore = create<LearnerState>()(
       // A returning learner keeps their saved profile; a new one starts blank and goes through onboarding.
       signIn: (profile) => set((s) => (s.onboarded && s.profile?.name ? { signedIn: true } : { signedIn: true, profile, onboarded: false })),
       signOut: () => set({ ...initialState }),
-      completeOnboarding: (profile, targetRoleId) => set({ profile, targetRoleId, onboarded: true }),
+      completeOnboarding: (profile, targetRoleId) => set((s) => ({ profile, onboarded: true, ...switchRole(s, targetRoleId) })),
       updateProfile: (p) => set((s) => ({ profile: s.profile ? { ...s.profile, ...p } : s.profile })),
       setCvConsent: (v) => set({ cvConsent: v }),
       setConfirmedSkills: (skills) => set({ confirmedSkills: skills }),
       addSkill: (skill) =>
         set((s) => (s.confirmedSkills.some((x) => x.skillId === skill.skillId) ? s : { confirmedSkills: [...s.confirmedSkills, skill] })),
       removeSkill: (skillId) => set((s) => ({ confirmedSkills: s.confirmedSkills.filter((x) => x.skillId !== skillId) })),
-      setTargetRole: (roleId) => set({ targetRoleId: roleId }),
+      setTargetRole: (roleId) => set((s) => switchRole(s, roleId)),
       setBaseline: (r) => set({ baseline: r }),
       setReassessment: (r) => set({ reassessment: r }),
       toggleModule: (id, minutes = 0) =>
@@ -112,9 +147,15 @@ export const useLearnerStore = create<LearnerState>()(
     {
       name: "obhash-learner",
       storage: createJSONStorage(() => localStorage),
-      version: 3,
-      // v3 adds onboarding: learners saved before it go through onboarding once.
-      migrate: (old) => ({ ...(old as object), onboarded: false }) as LearnerState,
+      version: 4,
+      // v3 added onboarding: learners saved before it go through onboarding once.
+      // v4 adds progress per role: existing progress stays with the current target role.
+      migrate: (old, version) => {
+        const s = { ...(old as LearnerState) };
+        if (version < 3) s.onboarded = false;
+        s.progressByRole = s.progressByRole ?? {};
+        return s;
+      },
     },
   ),
 );
