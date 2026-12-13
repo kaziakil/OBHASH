@@ -27,7 +27,7 @@ export function LearnerShell({ children }: { children: React.ReactNode }) {
   const groups: Group[] = [
     { title: "Home", items: [{ href: "/dashboard", label: "Dashboard" }] },
     {
-      title: "1 · Know where you stand",
+      title: "1 · Know your level",
       state: baseline ? "done" : "now",
       items: [
         { href: "/cv", label: "My skills", done: confirmedSkills.length > 0 },
@@ -79,18 +79,18 @@ export function LearnerShell({ children }: { children: React.ReactNode }) {
       </Link>
       {groups.map((g) => (
         <div key={g.title}>
-          <div className="mb-1 flex items-center justify-between px-2">
-            <span className="text-xs font-semibold uppercase tracking-wide text-muted-foreground">{g.title}</span>
+          <div className="mb-1 flex items-center justify-between gap-2 px-2">
+            <span className="min-w-0 text-[11px] font-semibold uppercase tracking-wide text-muted-foreground">{g.title}</span>
             {g.state && (
               <span
                 className={cn(
-                  "px-1.5 py-0.5 text-[10px] font-medium",
+                  "shrink-0 whitespace-nowrap px-1.5 py-0.5 text-[10px] font-medium leading-none",
                   g.state === "done" && "bg-primary text-primary-foreground",
                   g.state === "now" && "border border-primary text-primary",
                   g.state === "later" && "bg-muted text-muted-foreground",
                 )}
               >
-                {g.state === "done" ? "✓ done" : g.state}
+                {g.state === "done" ? "done ✓" : g.state}
               </span>
             )}
           </div>
