@@ -41,7 +41,7 @@ function Gap() {
           <Cursor left={800} top={318} />
         </div>
       </div>
-      <div className="wrap" style={{ paddingTop: 140, paddingBottom: 150, display: "flex", flexDirection: "column", gap: 100 }}>
+      <div className="wrap say-wrap" style={{ paddingTop: 140, paddingBottom: 150, display: "flex", flexDirection: "column", gap: 100 }}>
         <Say>Turn one CV into a clear plan, with every gap ranked by <span className="gt">what employers actually ask for.</span></Say>
         <StackCards items={[
           { label: "Read your CV", text: "Upload a PDF or a phone photo. Every skill we find points back to the CV line it came from.", visual: <CvVisual /> },
@@ -96,7 +96,7 @@ function Learn() {
           </div>
         </div>
       </div>
-      <div className="wrap" style={{ paddingTop: 140, paddingBottom: 150, display: "flex", flexDirection: "column", gap: 100 }}>
+      <div className="wrap say-wrap" style={{ paddingTop: 140, paddingBottom: 150, display: "flex", flexDirection: "column", gap: 100 }}>
         <Say>Learn with a coach that <span className="gt-d">asks before it explains,</span> so the thinking stays yours.</Say>
         <Reel items={[
           { label: "Free resources first", text: "A path of free courses and videos, ordered for your gaps, with every link checked.", visual: <PathVisual /> },
@@ -154,7 +154,7 @@ function Prove() {
           <Cursor left={940} top={372} />
         </div>
       </div>
-      <div className="wrap" style={{ paddingTop: 140, paddingBottom: 150, display: "flex", flexDirection: "column", gap: 100 }}>
+      <div className="wrap say-wrap" style={{ paddingTop: 140, paddingBottom: 150, display: "flex", flexDirection: "column", gap: 100 }}>
         <Say>A score employers can trust. Test again, track the change, and prove it <span className="gt">with AI switched off.</span></Say>
         <Rail items={[
           { label: "Coach locked", text: "A new version of the same test. The coach is unavailable until you submit.",
@@ -214,7 +214,7 @@ const ease = [0.22, 1, 0.36, 1] as const;
 export function Part2() {
   return (
     <>
-      <section style={{ padding: "100px 0 140px", borderTop: "1px solid #ededed" }}>
+      <section className="sec-pad" style={{ padding: "100px 0 140px", borderTop: "1px solid #ededed" }}>
         <div style={{ display: "flex", flexDirection: "column", gap: 72 }}>
           <h3 data-reveal style={{ fontSize: "clamp(40px,3.2vw,64px)", lineHeight: 1.12, textAlign: "center", maxWidth: 680, margin: "0 auto", padding: "0 24px" }}>Open skills data plus the payments people already use.</h3>
           <div style={{ display: "flex", flexDirection: "column", gap: 8 }} role="img" aria-label="Data sources and payment partners: O*NET, ESCO, Lightcast Open Skills, public job posts, open courseware, bKash, Nagad, Rocket, UddoktaPay, card and internet banking">
@@ -232,7 +232,7 @@ export function Part2() {
         </div>
       </section>
 
-      <section style={{ padding: "40px 0 160px" }}>
+      <section className="sec-pad2" style={{ padding: "40px 0 160px" }}>
         <div className="wrap" style={{ display: "flex", flexDirection: "column", alignItems: "center", gap: 40 }}>
           <h3 data-reveal style={{ fontSize: "clamp(32px,2.4vw,48px)" }}>Frequently asked questions</h3>
           <Faq items={faqs} />

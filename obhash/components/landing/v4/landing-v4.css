@@ -100,3 +100,11 @@
 .lv4 [data-dash] [style*="repeat(3,1fr)"]{gap:6px !important}
 }
 @media (max-width:560px){.lv4 .rail > div{--pad:20px !important}.lv4 .rail-card{flex-basis:calc(100vw - 40px) !important}}
+/* Tighter vertical rhythm on tablets and phones */
+@media (max-width:900px){
+.lv4 .shead{padding:72px 0 40px;gap:16px}
+.lv4 .say-wrap{padding-top:64px !important;padding-bottom:72px !important;gap:48px !important}
+.lv4 .sec-pad{padding:56px 0 64px !important}
+.lv4 .sec-pad2{padding:24px 0 72px !important}
+.lv4 .hero-side{padding-bottom:40px !important}
+}
