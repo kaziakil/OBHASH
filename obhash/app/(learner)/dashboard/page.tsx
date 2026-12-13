@@ -9,7 +9,8 @@ import { PageHeader, Stat } from "@/components/app/ui-bits";
 import { useNextStep, useReadiness } from "@/lib/use-readiness";
 import { cn } from "@/lib/utils";
 import { useHydrated, useLearnerStore } from "@/store/client/learner-store";
-import { usePath } from "@/store/queries";
+import { Roadmap } from "@/components/app/roadmap";
+import { usePath, useSkills } from "@/store/queries";
 
 export default function DashboardPage() {
   const hydrated = useHydrated();
@@ -17,6 +18,8 @@ export default function DashboardPage() {
   const next = useNextStep();
   const r = useReadiness();
   const path = usePath(targetRoleId ?? "");
+  const skills = useSkills();
+  const skillNames = Object.fromEntries((skills.data ?? []).map((s) => [s.id, s.name]));
   const [drafts, setDrafts] = useState<Record<string, string>>({});
 
   if (!hydrated) return null;
@@ -97,6 +100,18 @@ export default function DashboardPage() {
           </ol>
         </section>
       </div>
+
+      <section className="mt-6" aria-labelledby="rm">
+        <h2 id="rm" className="font-heading text-base font-semibold">Your roadmap</h2>
+        <p className="mb-4 text-sm text-muted-foreground">Filled boxes are done, the outlined one is where you are, dashed ones come next. Click any box to open it.</p>
+        {modules.length === 0 ? (
+          <p className="border bg-card p-4 text-sm text-muted-foreground">Pick a target role and take the baseline to see your roadmap.</p>
+        ) : (
+          <div className="border bg-card p-4 md:p-6">
+            <Roadmap modules={modules} skillNames={skillNames} completed={completedModuleIds} hasBaseline={!!baseline} hasReassessment={!!reassessment} />
+          </div>
+        )}
+      </section>
 
       <section className="mt-6" aria-labelledby="rf">
         <h2 id="rf" className="font-heading text-base font-semibold">Your latest reflections</h2>

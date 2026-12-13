@@ -1,0 +1,99 @@
+"use client";
+
+import Link from "next/link";
+import { Check, Lock } from "lucide-react";
+import { cn } from "@/lib/utils";
+import type { PathModule } from "@/store/types";
+
+type State = "done" | "now" | "later";
+
+export interface RoadmapProps {
+  modules: PathModule[];
+  skillNames: Record<string, string>;
+  completed: string[];
+  hasBaseline: boolean;
+  hasReassessment: boolean;
+}
+
+const box: Record<State, string> = {
+  done: "border-primary bg-primary text-primary-foreground",
+  now: "border-primary bg-primary/10 text-foreground ring-2 ring-primary/30",
+  later: "border-dashed bg-card text-muted-foreground",
+};
+
+function Node({ state, href, children, className }: { state: State; href: string; children: React.ReactNode; className?: string }) {
+  return (
+    <Link href={href} className={cn("flex items-center gap-2 border px-3 py-2 text-sm font-medium transition-colors hover:border-primary", box[state], className)}>
+      {state === "done" ? <Check className="size-4 shrink-0" aria-hidden /> : state === "later" ? <Lock className="size-3.5 shrink-0 opacity-60" aria-hidden /> : <span className="size-2 shrink-0 animate-pulse bg-primary" aria-hidden />}
+      <span className="min-w-0">{children}</span>
+      <span className="sr-only">{state === "done" ? "Done" : state === "now" ? "In progress" : "Not started"}</span>
+    </Link>
+  );
+}
+
+function Milestone({ state, href, label, sub }: { state: State; href: string; label: string; sub: string }) {
+  return (
+    <div className="relative z-10 flex justify-center">
+      <Node state={state} href={href} className="w-full max-w-72 justify-center text-center">
+        <span className="block">{label}</span>
+        <span className={cn("block text-xs font-normal", state === "done" ? "text-primary-foreground/80" : "text-muted-foreground")}>{sub}</span>
+      </Node>
+    </div>
+  );
+}
+
+export function Roadmap({ modules, skillNames, completed, hasBaseline, hasReassessment }: RoadmapProps) {
+  // Group modules by the gap skill they close, in path order
+  const groups: { skillId: string; items: PathModule[] }[] = [];
+  for (const m of modules) {
+    const g = groups.find((x) => x.skillId === m.gapSkillId);
+    if (g) g.items.push(m);
+    else groups.push({ skillId: m.gapSkillId, items: [m] });
+  }
+  const groupState = (items: PathModule[]): State => {
+    const n = items.filter((m) => completed.includes(m.id)).length;
+    return n === items.length ? "done" : n > 0 || hasBaseline ? "now" : "later";
+  };
+  const allDone = modules.length > 0 && modules.every((m) => completed.includes(m.id));
+  // The first unfinished group is "now", later ones stay locked
+  const firstOpen = groups.findIndex((g) => groupState(g.items) !== "done");
+
+  return (
+    <div className="relative" role="group" aria-label="Your roadmap">
+      <div className="absolute inset-y-0 left-4 w-px bg-border md:left-1/2" aria-hidden />
+      <div className="space-y-8">
+        <Milestone state="done" href="/cv" label="Start: your CV and target role" sub="Skills confirmed" />
+        <Milestone state={hasBaseline ? "done" : "now"} href="/assessment/check" label="Baseline assessment" sub="AI-free, before you learn" />
+
+        {groups.map((g, i) => {
+          const st: State = groupState(g.items) === "done" ? "done" : !hasBaseline || i > firstOpen ? "later" : "now";
+          const left = i % 2 === 0;
+          return (
+            <div key={g.skillId} className="relative grid grid-cols-[2rem_1fr] gap-x-3 md:grid-cols-[1fr_12rem_1fr] md:gap-x-6">
+              <div className={cn("order-2 space-y-2 md:order-none", left ? "md:col-start-1 md:row-start-1 md:text-right" : "md:col-start-3 md:row-start-1")}>
+                {g.items.map((m) => {
+                  const ms: State = completed.includes(m.id) ? "done" : st === "later" ? "later" : "now";
+                  return (
+                    <Link key={m.id} href="/path" className={cn("block border px-3 py-1.5 text-xs transition-colors hover:border-primary", ms === "done" ? "border-primary/50 bg-primary/10 text-foreground" : ms === "now" ? "bg-card" : "border-dashed bg-card text-muted-foreground")}>
+                      {ms === "done" && <Check className="mr-1 inline size-3 text-primary" aria-hidden />}
+                      {m.title}
+                      <span className="ml-1 text-muted-foreground">· {m.minutes} min</span>
+                    </Link>
+                  );
+                })}
+              </div>
+              <div className="relative z-10 order-1 col-start-2 md:order-none md:col-start-2 md:row-start-1">
+                <Node state={st} href="/path" className="justify-center">
+                  {skillNames[g.skillId] ?? g.skillId}
+                </Node>
+              </div>
+            </div>
+          );
+        })}
+
+        <Milestone state={hasReassessment ? "done" : allDone ? "now" : "later"} href="/reassess" label="Re-assessment" sub="Same skills, new questions, no AI" />
+        <Milestone state={hasReassessment ? "done" : "later"} href="/uplift" label="Verified uplift report" sub="Share a link employers can check" />
+      </div>
+    </div>
+  );
+}
