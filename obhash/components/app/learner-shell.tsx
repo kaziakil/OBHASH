@@ -84,9 +84,9 @@ export function LearnerShell({ children }: { children: React.ReactNode }) {
             {g.state && (
               <span
                 className={cn(
-                  "shrink-0 whitespace-nowrap px-1.5 py-0.5 text-[10px] font-medium leading-none",
-                  g.state === "done" && "bg-primary text-primary-foreground",
-                  g.state === "now" && "border border-primary text-primary",
+                  "shrink-0 whitespace-nowrap border border-transparent px-1.5 py-1 text-[10px] font-medium leading-none",
+                  g.state === "done" && "border-primary bg-primary text-primary-foreground",
+                  g.state === "now" && "border-primary text-primary",
                   g.state === "later" && "bg-muted text-muted-foreground",
                 )}
               >
