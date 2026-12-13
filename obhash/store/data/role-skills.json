@@ -1,12 +1,182 @@
 [
-  { "roleId": "junior-data-analyst", "skillId": "sql", "importance": "core", "demandFreq": 0.86 },
-  { "roleId": "junior-data-analyst", "skillId": "excel", "importance": "core", "demandFreq": 0.78 },
-  { "roleId": "junior-data-analyst", "skillId": "data-cleaning", "importance": "core", "demandFreq": 0.64 },
-  { "roleId": "junior-data-analyst", "skillId": "data-visualization", "importance": "core", "demandFreq": 0.61 },
-  { "roleId": "junior-data-analyst", "skillId": "power-bi", "importance": "important", "demandFreq": 0.55 },
-  { "roleId": "junior-data-analyst", "skillId": "statistics", "importance": "important", "demandFreq": 0.47 },
-  { "roleId": "junior-data-analyst", "skillId": "python-pandas", "importance": "important", "demandFreq": 0.42 },
-  { "roleId": "junior-data-analyst", "skillId": "business-communication", "importance": "important", "demandFreq": 0.4 },
-  { "roleId": "junior-data-analyst", "skillId": "critical-thinking", "importance": "important", "demandFreq": 0.36 },
-  { "roleId": "junior-data-analyst", "skillId": "dashboards", "importance": "useful", "demandFreq": 0.31 }
+  {
+    "roleId": "junior-data-analyst",
+    "skillId": "sql",
+    "importance": "core",
+    "demandFreq": 0.86
+  },
+  {
+    "roleId": "junior-data-analyst",
+    "skillId": "excel",
+    "importance": "core",
+    "demandFreq": 0.78
+  },
+  {
+    "roleId": "junior-data-analyst",
+    "skillId": "data-cleaning",
+    "importance": "core",
+    "demandFreq": 0.64
+  },
+  {
+    "roleId": "junior-data-analyst",
+    "skillId": "data-visualization",
+    "importance": "core",
+    "demandFreq": 0.61
+  },
+  {
+    "roleId": "junior-data-analyst",
+    "skillId": "power-bi",
+    "importance": "important",
+    "demandFreq": 0.55
+  },
+  {
+    "roleId": "junior-data-analyst",
+    "skillId": "statistics",
+    "importance": "important",
+    "demandFreq": 0.47
+  },
+  {
+    "roleId": "junior-data-analyst",
+    "skillId": "python-pandas",
+    "importance": "important",
+    "demandFreq": 0.42
+  },
+  {
+    "roleId": "junior-data-analyst",
+    "skillId": "business-communication",
+    "importance": "important",
+    "demandFreq": 0.4
+  },
+  {
+    "roleId": "junior-data-analyst",
+    "skillId": "critical-thinking",
+    "importance": "important",
+    "demandFreq": 0.36
+  },
+  {
+    "roleId": "junior-data-analyst",
+    "skillId": "dashboards",
+    "importance": "useful",
+    "demandFreq": 0.31
+  },
+  {
+    "roleId": "digital-marketing-associate",
+    "skillId": "social-media",
+    "importance": "core",
+    "demandFreq": 0.82
+  },
+  {
+    "roleId": "digital-marketing-associate",
+    "skillId": "content-marketing",
+    "importance": "core",
+    "demandFreq": 0.74
+  },
+  {
+    "roleId": "digital-marketing-associate",
+    "skillId": "campaign-analytics",
+    "importance": "core",
+    "demandFreq": 0.66
+  },
+  {
+    "roleId": "digital-marketing-associate",
+    "skillId": "seo",
+    "importance": "important",
+    "demandFreq": 0.6
+  },
+  {
+    "roleId": "digital-marketing-associate",
+    "skillId": "email-marketing",
+    "importance": "important",
+    "demandFreq": 0.52
+  },
+  {
+    "roleId": "digital-marketing-associate",
+    "skillId": "written-communication",
+    "importance": "important",
+    "demandFreq": 0.5
+  },
+  {
+    "roleId": "digital-marketing-associate",
+    "skillId": "data-visualization",
+    "importance": "useful",
+    "demandFreq": 0.34
+  },
+  {
+    "roleId": "digital-marketing-associate",
+    "skillId": "excel",
+    "importance": "useful",
+    "demandFreq": 0.3
+  },
+  {
+    "roleId": "digital-marketing-associate",
+    "skillId": "teamwork",
+    "importance": "useful",
+    "demandFreq": 0.28
+  },
+  {
+    "roleId": "digital-marketing-associate",
+    "skillId": "critical-thinking",
+    "importance": "useful",
+    "demandFreq": 0.25
+  },
+  {
+    "roleId": "customer-support-specialist",
+    "skillId": "customer-communication",
+    "importance": "core",
+    "demandFreq": 0.9
+  },
+  {
+    "roleId": "customer-support-specialist",
+    "skillId": "empathy",
+    "importance": "core",
+    "demandFreq": 0.8
+  },
+  {
+    "roleId": "customer-support-specialist",
+    "skillId": "ticketing-tools",
+    "importance": "core",
+    "demandFreq": 0.7
+  },
+  {
+    "roleId": "customer-support-specialist",
+    "skillId": "written-communication",
+    "importance": "important",
+    "demandFreq": 0.66
+  },
+  {
+    "roleId": "customer-support-specialist",
+    "skillId": "conflict-resolution",
+    "importance": "important",
+    "demandFreq": 0.58
+  },
+  {
+    "roleId": "customer-support-specialist",
+    "skillId": "product-knowledge",
+    "importance": "important",
+    "demandFreq": 0.5
+  },
+  {
+    "roleId": "customer-support-specialist",
+    "skillId": "teamwork",
+    "importance": "useful",
+    "demandFreq": 0.4
+  },
+  {
+    "roleId": "customer-support-specialist",
+    "skillId": "business-communication",
+    "importance": "useful",
+    "demandFreq": 0.3
+  },
+  {
+    "roleId": "customer-support-specialist",
+    "skillId": "critical-thinking",
+    "importance": "useful",
+    "demandFreq": 0.28
+  },
+  {
+    "roleId": "customer-support-specialist",
+    "skillId": "excel",
+    "importance": "useful",
+    "demandFreq": 0.2
+  }
 ]

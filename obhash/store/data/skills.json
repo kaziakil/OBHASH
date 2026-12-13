@@ -68,5 +68,45 @@
     "name": "Teamwork",
     "taxonomyRef": "http://data.europa.eu/esco/skill/60c78287-22eb-4103-9c8c-28deaa460da0",
     "escoLabel": "work in teams"
+  },
+  {
+    "id": "seo",
+    "name": "Search engine optimisation"
+  },
+  {
+    "id": "content-marketing",
+    "name": "Content marketing"
+  },
+  {
+    "id": "social-media",
+    "name": "Social media management"
+  },
+  {
+    "id": "email-marketing",
+    "name": "Email marketing"
+  },
+  {
+    "id": "campaign-analytics",
+    "name": "Campaign analytics"
+  },
+  {
+    "id": "customer-communication",
+    "name": "Customer communication"
+  },
+  {
+    "id": "ticketing-tools",
+    "name": "Ticketing and help-desk tools"
+  },
+  {
+    "id": "empathy",
+    "name": "Empathy and active listening"
+  },
+  {
+    "id": "conflict-resolution",
+    "name": "Conflict resolution"
+  },
+  {
+    "id": "product-knowledge",
+    "name": "Product knowledge"
   }
 ]
