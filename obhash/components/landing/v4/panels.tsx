@@ -2,18 +2,15 @@
 
 import Link from "next/link";
 import { motion } from "motion/react";
-import { Cursor, Faq, Ic, P, Rail, Reel, SHead, Say, Stack, Wordmark } from "./bits";
+import { Cursor, Faq, Ic, P, Rail, Reel, SHead, Say, StackCards, Wordmark } from "./bits";
 
 const G = "#15803d";
-const mini = (bg: string, icon: React.ReactNode, text: string) => (
-  <div><span className="dot" style={{ background: bg }}>{icon}</span>{text}</div>
-);
 const flex = { display: "flex", alignItems: "center" } as const;
 
 function Gap() {
   return (
     <section id="gap">
-      <SHead icon={<Ic d={P.docS} size={22} stroke="#fff" sw={2.2} />}>Find the gap</SHead>
+      <SHead step={1}>Find the gap</SHead>
       <div className="panel" data-panel style={{ background: "radial-gradient(60% 90% at 0% 0%,#fde68a 0%,rgba(253,230,138,0) 70%),radial-gradient(60% 80% at 100% 100%,#86efac 0%,rgba(134,239,172,0) 70%),linear-gradient(115deg,#fef3c7,#f0fdf4 55%,#dcfce7)" }}>
         <div className="stage" data-stage>
           <div className="ui" style={{ left: 110, top: 30, width: 270 }}>
@@ -36,20 +33,21 @@ function Gap() {
             <span style={{ fontSize: 13, color: "#dcfce7" }}>SQL, Power BI, Excel, Statistics, Python · how often each is asked for</span>
             <span style={{ display: "flex", justifyContent: "space-between", alignItems: "center", background: "#0a0a0a", borderRadius: 10, padding: "11px 12px", fontSize: 14 }}>Start module 1<Ic d={P.arrow} size={16} stroke="#fff" sw={2} /></span>
           </div>
-          <div className="ln" aria-hidden="true" data-line style={{ position: "absolute", left: 705, top: 96, width: 2, height: 330, background: "repeating-linear-gradient(180deg,#15803d 0 6px,transparent 6px 12px)", opacity: 0.35, transformOrigin: "top" }} />
-          <div className="ui" style={{ left: 580, top: 60, width: 250, flexDirection: "row", alignItems: "center" }}><span className="av" style={{ background: "#f5f5f5" }}><Ic d={P.play} size={12} fill="#0a0a0a" stroke="none" /></span><div><div>CV uploaded</div><div className="t">12 skills found</div></div></div>
-          <div className="ui" style={{ left: 580, top: 170, width: 250, flexDirection: "row", alignItems: "center", background: "rgba(10,10,10,.94)", color: "#fff", borderColor: "transparent" }}><span className="av" style={{ background: "#4ade80", color: "#0a0a0a" }}>JD</span><div><div>Target role</div><div style={{ fontSize: 13, color: "#a3a3a3" }}>Junior Data Analyst</div></div></div>
-          <div className="ui" style={{ left: 580, top: 280, width: 250, flexDirection: "row", alignItems: "center" }}><span className="av" style={{ background: "#fef3c7" }}><Ic d={P.alert} stroke="#92400e" /></span><div><div>2 gaps found</div><div className="t">SQL · Power BI</div></div></div>
-          <div className="ui" style={{ left: 580, top: 390, width: 250, flexDirection: "row", alignItems: "center" }}><span className="av" style={{ background: "#dcfce7" }}><Ic d={P.check} stroke={G} sw={2.6} /></span><div><div>Path ready</div><div className="t">About 6 weeks, free resources</div></div></div>
+          <div className="ln" aria-hidden="true" data-line data-depth="1" style={{ position: "absolute", left: 705, top: 96, width: 2, height: 330, background: "repeating-linear-gradient(180deg,#15803d 0 6px,transparent 6px 12px)", opacity: 0.35, transformOrigin: "top" }} />
+          <div className="ui" data-depth="1" style={{ left: 580, top: 60, width: 250, flexDirection: "row", alignItems: "center" }}><span className="av" style={{ background: "#f5f5f5" }}><Ic d={P.play} size={12} fill="#0a0a0a" stroke="none" /></span><div><div>CV uploaded</div><div className="t">12 skills found</div></div></div>
+          <div className="ui" data-depth="1" style={{ left: 580, top: 170, width: 250, flexDirection: "row", alignItems: "center", background: "rgba(10,10,10,.94)", color: "#fff", borderColor: "transparent" }}><span className="av" style={{ background: "#4ade80", color: "#0a0a0a" }}>JD</span><div><div>Target role</div><div style={{ fontSize: 13, color: "#a3a3a3" }}>Junior Data Analyst</div></div></div>
+          <div className="ui" data-depth="1" style={{ left: 580, top: 280, width: 250, flexDirection: "row", alignItems: "center" }}><span className="av" style={{ background: "#fef3c7" }}><Ic d={P.alert} stroke="#92400e" /></span><div><div>2 gaps found</div><div className="t">SQL · Power BI</div></div></div>
+          <div className="ui" data-depth="1" style={{ left: 580, top: 390, width: 250, flexDirection: "row", alignItems: "center" }}><span className="av" style={{ background: "#dcfce7" }}><Ic d={P.check} stroke={G} sw={2.6} /></span><div><div>Path ready</div><div className="t">About 6 weeks, free resources</div></div></div>
           <Cursor left={800} top={318} />
         </div>
       </div>
       <div className="wrap" style={{ paddingTop: 140, paddingBottom: 150, display: "flex", flexDirection: "column", gap: 100 }}>
         <Say>Turn one CV into a clear plan, with every gap ranked by <span className="gt">what employers actually ask for.</span></Say>
-        <Stack initial={2} items={[
-          { label: "Read your CV", body: <p>Upload a PDF or a phone photo. Every skill we find points back to the CV line it came from.</p> },
-          { label: "Real job demand", body: <p>Role skills ranked by how often they appear in job posts, with the source and date shown.</p> },
-          { label: "Baseline test", body: <><p>A short test sets your starting score for each skill, before any coaching.</p><div className="mini">{mini("#dcfce7", <Ic d={P.bars3} stroke={G} />, "Baseline score 48")}{mini("#fef3c7", <Ic d={P.alert} stroke="#92400e" />, "Weakest: SQL 35")}</div><Link href="/sign-in" style={{ fontSize: 15, fontWeight: 500 }}>See the gap report →</Link></> },
+        <StackCards items={[
+          { label: "Read your CV", text: "Upload a PDF or a phone photo. Every skill we find points back to the CV line it came from.", visual: <CvVisual /> },
+          { label: "Real job demand", text: "Role skills ranked by how often they appear in job posts, with the source and date shown.", visual: <DemandVisual /> },
+          { label: "Baseline test", text: "A short test sets your starting score for each skill, before any coaching.",
+            link: <Link href="/sign-in" style={{ fontSize: 16, fontWeight: 500 }}>See the gap report →</Link>, visual: <BaselineVisual /> },
         ]} />
       </div>
     </section>
@@ -60,7 +58,7 @@ const wave = [14, 26, 38, 20, 32, 12, 24, 36, 16, 28, 10, 18, 8];
 function Learn() {
   return (
     <section className="dk" style={{ background: "#0a0a0a", color: "#fafafa" }}>
-      <SHead dark icon={<Ic d={P.chat} size={22} stroke="#0a0a0a" sw={2.2} />}>Learn</SHead>
+      <SHead dark step={2}>Learn</SHead>
       <div className="panel" data-panel style={{ background: "radial-gradient(55% 90% at 0% 100%,#4ade80 0%,rgba(74,222,128,0) 70%),radial-gradient(50% 70% at 100% 0%,#fef3c7 0%,rgba(254,243,199,0) 70%),linear-gradient(115deg,#bbf7d0,#dcfce7 50%,#f0fdf4)" }}>
         <div className="stage" data-stage>
           <div className="ui" style={{ left: 50, top: 60, width: 280 }}>
@@ -101,15 +99,10 @@ function Learn() {
       <div className="wrap" style={{ paddingTop: 140, paddingBottom: 150, display: "flex", flexDirection: "column", gap: 100 }}>
         <Say>Learn with a coach that <span className="gt-d">asks before it explains,</span> so the thinking stays yours.</Say>
         <Reel items={[
-          { label: "Free resources first", text: "A path of free courses and videos, ordered for your gaps, with every link checked.",
-            visual: <>{[["SQL joins in 12 minutes", "Video · 12 min"], ["GROUP BY explained", "Article · 6 min"], ["Power BI basics", "Course · 2 hrs"]].map(([t, m]) => (
-              <div key={t} style={{ display: "flex", alignItems: "center", gap: 14, padding: "14px 16px", borderRadius: 14, background: "rgba(255,255,255,.06)" }}><span className="dot" style={{ background: "#4ade80" }}><Ic d={P.play} fill="#0a0a0a" stroke="none" /></span><div style={{ flex: 1 }}><div style={{ fontWeight: 600 }}>{t}</div><div style={{ fontSize: 13, color: "#a3a3a3" }}>{m}</div></div><span style={{ fontSize: 12, padding: "3px 9px", borderRadius: 99, background: "#dcfce7", color: "#14532d" }}>Free</span></div>))}</> },
+          { label: "Free resources first", text: "A path of free courses and videos, ordered for your gaps, with every link checked.", visual: <PathVisual /> },
           { label: "Hints before answers", text: "The coach asks a question, then gives a hint, then explains. Never the other way round.",
-            link: <Link href="/sign-in" style={{ fontSize: 16, fontWeight: 500, color: "#4ade80" }}>Meet the coach →</Link>,
-            visual: <>{[["Question", "Which table has one row per customer?", G], ["Hint", "Think about which side must keep every row.", "#262626"], ["Explain", "A LEFT JOIN keeps all rows from the left table.", "#262626"]].map(([t, m, bg], i) => (
-              <div key={t} style={{ display: "flex", gap: 14, padding: "14px 16px", borderRadius: 14, background: i === 0 ? "rgba(74,222,128,.14)" : "rgba(255,255,255,.05)", opacity: i === 0 ? 1 : 0.7 }}><span className="dot" style={{ background: bg }}><b style={{ fontSize: 13 }}>{i + 1}</b></span><div><div style={{ fontWeight: 600 }}>{t}</div><div style={{ fontSize: 14, color: "#a3a3a3", lineHeight: 1.45 }}>{m}</div></div></div>))}</> },
-          { label: "Practise out loud", text: "Mock interviews by text or voice, scored against the same skills.",
-            visual: <><div style={{ display: "flex", justifyContent: "space-between" }}><b>Voice mock interview</b><span style={{ color: "#4ade80" }}>02:14</span></div><div aria-hidden="true" style={{ display: "flex", alignItems: "center", gap: 4, height: 90 }}>{[14, 30, 52, 26, 44, 18, 36, 60, 22, 40, 12, 28, 48, 20, 34, 16].map((h, i) => <span key={i} style={{ width: 6, height: h, borderRadius: 3, background: i < 11 ? "#4ade80" : "#525252" }} />)}</div><div style={{ color: "#a3a3a3" }}>“Tell me about a report you built.”</div><div style={{ display: "flex", gap: 8 }}>{["Clarity 78", "Structure 71"].map((c) => <span key={c} style={{ fontSize: 13, padding: "5px 11px", borderRadius: 99, background: "rgba(255,255,255,.08)" }}>{c}</span>)}</div></> },
+            link: <Link href="/sign-in" style={{ fontSize: 16, fontWeight: 500, color: "#4ade80" }}>Meet the coach →</Link>, visual: <ChatVisual /> },
+          { label: "Practise out loud", text: "Mock interviews by text or voice, scored against the same skills.", visual: <InterviewVisual /> },
         ]} />
       </div>
     </section>
@@ -120,7 +113,7 @@ const upl = [["SQL", 35, 68], ["Data cleaning", 40, 72], ["Power BI", 30, 61]] a
 function Prove() {
   return (
     <section>
-      <SHead icon={<Ic d={P.lock} size={22} stroke="#fff" sw={2.2} />}>Prove it</SHead>
+      <SHead step={3}>Prove it</SHead>
       <div className="panel" data-panel style={{ background: "radial-gradient(55% 90% at 100% 0%,#bbf7d0 0%,rgba(187,247,208,0) 70%),radial-gradient(50% 80% at 0% 100%,#fde68a 0%,rgba(253,230,138,0) 65%),linear-gradient(115deg,#f0fdf4,#fafafa 50%,#dcfce7)" }}>
         <div className="stage" data-stage>
           <div className="ui" style={{ left: 40, top: 50, width: 220 }}>
@@ -148,15 +141,17 @@ function Prove() {
             <svg width="86" height="86" viewBox="0 0 80 80" role="img" aria-label="Integrity checks passed"><circle cx="40" cy="40" r="32" fill="none" stroke="#f0f0f0" strokeWidth="8" /><circle data-ring cx="40" cy="40" r="32" fill="none" stroke={G} strokeWidth="8" strokeLinecap="round" strokeDasharray="201 201" transform="rotate(-90 40 40)" /><path data-tick d="M28 41l8 8 16-17" fill="none" stroke={G} strokeWidth="4" strokeLinecap="round" strokeLinejoin="round" /></svg>
             <b style={{ fontWeight: 600 }}>Integrity checks passed</b><span className="t">Tab · paste · webcam</span>
           </div>
-          <div className="ui" style={{ left: 660, top: 360, width: 320, gap: 14, padding: 18 }}>
-            <span className="t">Share your proof</span>
-            <div style={{ display: "flex", gap: 10, alignItems: "center" }}>
-              <span style={{ flex: 1, minWidth: 0, borderRadius: 12, background: "#f5f5f5", padding: "12px 14px", fontSize: 14, color: "#404040", overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>obhash.app/verify/nadia</span>
-              <span style={{ borderRadius: 12, background: "#0a0a0a", color: "#fff", padding: "12px 18px", fontSize: 14, fontWeight: 500, flex: "none" }}>Copy</span>
-            </div>
-            <span style={{ fontSize: 13, color: G, display: "flex", alignItems: "center", gap: 6 }}><Ic d={P.check} size={13} stroke={G} sw={2.8} />Anyone can check this link</span>
+          <div className="ui" style={{ left: 680, top: 340, width: 300, gap: 12, padding: 18 }}>
+            <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center" }}><b style={{ fontWeight: 600 }}>Job matches</b><span className="t">by verified fit</span></div>
+            {([["Junior Data Analyst", 86], ["Reporting Assistant", 81], ["Data Intern", 78]] as const).map(([r, v]) => (
+              <div key={r} style={{ display: "grid", gridTemplateColumns: "1fr 48px 34px", gap: 10, alignItems: "center", fontSize: 14 }}>
+                <span>{r}</span>
+                <span style={{ height: 5, borderRadius: 3, background: "#ededed" }}><span data-fill style={{ display: "block", height: "100%", width: `${v}%`, borderRadius: 3, background: G, transformOrigin: "left" }} /></span>
+                <b style={{ textAlign: "right" }}>{v}%</b>
+              </div>
+            ))}
           </div>
-          <Cursor left={925} top={410} />
+          <Cursor left={940} top={372} />
         </div>
       </div>
       <div className="wrap" style={{ paddingTop: 140, paddingBottom: 150, display: "flex", flexDirection: "column", gap: 100 }}>
@@ -274,12 +269,20 @@ export function Part2() {
             </div>
           </div>
         </div>
+        <SiteFooter />
+      </section>
+    </>
+  );
+}
+
+export function SiteFooter() {
+  return (
         <footer style={{ position: "relative", borderTop: "1px solid #262626" }}>
           <div className="wrap" style={{ maxWidth: 1400, paddingTop: 48, paddingBottom: 32, display: "flex", flexDirection: "column", gap: 40 }}>
             <div style={{ display: "flex", justifyContent: "space-between", alignItems: "flex-start", gap: 48, flexWrap: "wrap", fontSize: 15 }}>
               <p style={{ margin: 0, maxWidth: 360, fontSize: 18, lineHeight: 1.5, color: "#d4d4d4", letterSpacing: "-.01em" }}>From CV to proven job-readiness. AI coaches you, but your score is earned without AI.</p>
               <nav aria-label="Footer" style={{ display: "flex", gap: 72, flexWrap: "wrap" }}>
-                <div style={col}><span style={{ color: "#737373", fontSize: 13 }}>Product</span><Link href="/sign-in" style={fl}>Gap report</Link><Link href="/sign-in" style={fl}>Coach</Link><Link href="/plans" style={fl}>Pricing</Link></div>
+                <div style={col}><span style={{ color: "#737373", fontSize: 13 }}>Product</span><Link href="/sign-in" style={fl}>Gap report</Link><Link href="/sign-in" style={fl}>Coach</Link><Link href="/pricing" style={fl}>Pricing</Link></div>
                 <div style={col}><span style={{ color: "#737373", fontSize: 13 }}>Resources</span><Link href="/docs" style={fl}>Docs</Link><Link href="/docs/architecture" style={fl}>Scoring method</Link><Link href="/verify/nadia-jda-1" style={fl}>Verify a result</Link></div>
               </nav>
             </div>
@@ -289,7 +292,131 @@ export function Part2() {
             </div>
           </div>
         </footer>
-      </section>
+  );
+}
+
+// Right-hand screens for the Learn reel. Plain product UI, no decoration.
+function Bar2({ title, meta }: { title: string; meta: string }) {
+  return <div style={{ display: "flex", justifyContent: "space-between", padding: "14px 18px", borderBottom: "1px solid #262626", fontSize: 14 }}><span style={{ color: "#e5e5e5", fontWeight: 500 }}>{title}</span><span style={{ color: "#737373" }}>{meta}</span></div>;
+}
+
+function PathVisual() {
+  const rows: [string, string, string, "done" | "now" | "next"][] = [
+    ["SELECT and WHERE", "Video", "9 min", "done"],
+    ["GROUP BY", "Article", "6 min", "done"],
+    ["Joins, part 1", "Video", "12 min", "now"],
+    ["Joins, part 2", "Exercise", "15 min", "next"],
+    ["Power BI: first report", "Course", "2 hr", "next"],
+  ];
+  return (
+    <>
+      <Bar2 title="SQL · module 4" meta="Week 2 of 6" />
+      <ol style={{ listStyle: "none", margin: 0, padding: "6px 0" }}>
+        {rows.map(([t, k, m, st]) => (
+          <li key={t} style={{ display: "grid", gridTemplateColumns: "20px 1fr auto auto", gap: 14, alignItems: "center", padding: "12px 18px", color: st === "next" ? "#737373" : "#e5e5e5", background: st === "now" ? "#1c1c1c" : undefined }}>
+            <span style={{ width: 14, height: 14, borderRadius: 4, boxShadow: st === "done" ? "none" : "inset 0 0 0 1.5px #525252", background: st === "done" ? "#15803d" : undefined, display: "flex", alignItems: "center", justifyContent: "center" }}>{st === "done" && <Ic d={P.check} size={10} stroke="#fff" sw={3.2} />}</span>
+            <span>{t}</span><span style={{ color: "#737373", fontSize: 13 }}>{k}</span><span style={{ color: "#737373", fontSize: 13, minWidth: 44, textAlign: "right" }}>{m}</span>
+          </li>
+        ))}
+      </ol>
+      <div style={{ padding: "12px 18px", borderTop: "1px solid #262626", fontSize: 13, color: "#737373" }}>All free · links checked 3 days ago</div>
+    </>
+  );
+}
+
+function ChatVisual() {
+  const me = { alignSelf: "flex-end", background: "#262626", color: "#e5e5e5", borderRadius: "12px 12px 3px 12px", padding: "9px 12px" } as const;
+  const co = { alignSelf: "flex-start", color: "#d4d4d4", maxWidth: "85%", lineHeight: 1.5 } as const;
+  return (
+    <>
+      <Bar2 title="Coach" meta="SQL joins" />
+      <div style={{ display: "flex", flexDirection: "column", gap: 12, padding: 18 }}>
+        <span style={co}>Your query drops customers with no orders. Which join keeps every customer?</span>
+        <span style={me}>INNER JOIN?</span>
+        <span style={{ ...co, borderLeft: "2px solid #4ade80", paddingLeft: 12 }}><span style={{ display: "block", fontSize: 12, color: "#4ade80", marginBottom: 2 }}>Hint 1 of 2</span>An inner join keeps only rows that match on both sides. Which side must stay whole?</span>
+        <span style={me}>The left side, so LEFT JOIN</span>
+        <span style={co}>Right. Rewrite the query and run it.</span>
+      </div>
+      <div style={{ display: "flex", gap: 8, padding: "12px 18px", borderTop: "1px solid #262626", fontSize: 14 }}><span style={{ flex: 1, color: "#525252" }}>Reply to the coach…</span><span style={{ color: "#737373" }}>Hint</span></div>
+    </>
+  );
+}
+
+function InterviewVisual() {
+  const scores: [string, number][] = [["Clarity", 78], ["Structure", 71], ["SQL accuracy", 64]];
+  return (
+    <>
+      <Bar2 title="Mock interview · voice" meta="02:14" />
+      <div style={{ padding: 18, display: "flex", flexDirection: "column", gap: 10, fontSize: 14, lineHeight: 1.5 }}>
+        <div><span style={{ color: "#737373" }}>Interviewer · </span><span style={{ color: "#e5e5e5" }}>Tell me about a report you built.</span></div>
+        <div><span style={{ color: "#737373" }}>You · </span><span style={{ color: "#a3a3a3" }}>I built a monthly sales sheet in Excel that the team used to track targets by region…</span></div>
+      </div>
+      <div style={{ padding: "4px 18px 18px", display: "flex", flexDirection: "column", gap: 12 }}>
+        {scores.map(([k, v]) => (
+          <div key={k} style={{ display: "grid", gridTemplateColumns: "110px 1fr 32px", gap: 12, alignItems: "center", fontSize: 14 }}>
+            <span style={{ color: "#a3a3a3" }}>{k}</span>
+            <span style={{ height: 4, background: "#262626", borderRadius: 2 }}><span style={{ display: "block", height: "100%", width: `${v}%`, background: "#e5e5e5", borderRadius: 2 }} /></span>
+            <span style={{ color: "#e5e5e5", textAlign: "right" }}>{v}</span>
+          </div>
+        ))}
+      </div>
+      <div style={{ padding: "12px 18px", borderTop: "1px solid #262626", fontSize: 13, color: "#737373" }}>Scored on the same skills as your test</div>
+    </>
+  );
+}
+
+// Right-hand screens for the Find the gap cards.
+function LBar({ title, meta }: { title: string; meta: string }) {
+  return <div style={{ display: "flex", justifyContent: "space-between", padding: "14px 18px", borderBottom: "1px solid #ededed", fontSize: 14 }}><span style={{ fontWeight: 500 }}>{title}</span><span style={{ color: "#737373" }}>{meta}</span></div>;
+}
+
+function CvVisual() {
+  const rows: [string, string][] = [["Built monthly sales sheets for 4 regions", "Excel"], ["Course: Business Statistics", "Statistics"], ["Wrote the weekly team report", "Written communication"]];
+  return (
+    <>
+      <LBar title="Sample CV.pdf" meta="12 skills found" />
+      <div style={{ padding: "6px 0" }}>
+        {rows.map(([line, skill]) => (
+          <div key={skill} style={{ display: "grid", gridTemplateColumns: "1fr auto", gap: 16, alignItems: "center", padding: "12px 18px" }}>
+            <span style={{ color: "#525252" }}>“{line}”</span>
+            <span style={{ fontSize: 13, padding: "4px 10px", borderRadius: 99, background: "#dcfce7", color: "#14532d", whiteSpace: "nowrap" }}>{skill}</span>
+          </div>
+        ))}
+      </div>
+    </>
+  );
+}
+
+function DemandVisual() {
+  const rows: [string, number, boolean][] = [["SQL", 82, true], ["Excel", 76, false], ["Power BI", 61, true], ["Statistics", 48, false], ["Python", 34, false]];
+  return (
+    <>
+      <LBar title="Junior Data Analyst" meta="Share of job posts" />
+      <div style={{ padding: 18, display: "flex", flexDirection: "column", gap: 12 }}>
+        {rows.map(([k, v, gap]) => (
+          <div key={k} style={{ display: "grid", gridTemplateColumns: "90px 1fr 40px", gap: 12, alignItems: "center", fontSize: 14 }}>
+            <span>{k}</span>
+            <span style={{ height: 8, background: "#ededed", borderRadius: 4 }}><span style={{ display: "block", height: "100%", width: `${v}%`, borderRadius: 4, background: gap ? "#d97706" : "#15803d" }} /></span>
+            <span style={{ textAlign: "right", color: "#525252" }}>{v}%</span>
+          </div>
+        ))}
+      </div>
+      <div style={{ padding: "12px 18px", borderTop: "1px solid #ededed", fontSize: 13, color: "#737373", display: "flex", gap: 16 }}><span><span style={{ color: "#d97706" }}>■</span> Missing from your CV</span><span>Source: public job posts, Nov 2026</span></div>
+    </>
+  );
+}
+
+function BaselineVisual() {
+  const rows: [string, number][] = [["Excel", 66], ["Statistics", 52], ["SQL", 35], ["Power BI", 30]];
+  return (
+    <>
+      <LBar title="Baseline test" meta="AI-free · 18 min" />
+      <div style={{ padding: 18, display: "flex", alignItems: "baseline", gap: 10 }}><span style={{ fontSize: 48, fontWeight: 600, letterSpacing: "-.04em", lineHeight: 1 }}>48</span><span style={{ color: "#737373" }}>/ 100 overall</span></div>
+      <div style={{ padding: "0 18px 18px", display: "grid", gridTemplateColumns: "1fr 1fr", gap: 8 }}>
+        {rows.map(([k, v]) => (
+          <div key={k} style={{ display: "flex", justifyContent: "space-between", padding: "10px 12px", borderRadius: 10, background: "#fff", boxShadow: "inset 0 0 0 1px #ededed", fontSize: 14 }}><span>{k}</span><b style={{ color: v < 40 ? "#b45309" : "#0a0a0a" }}>{v}</b></div>
+        ))}
+      </div>
     </>
   );
 }

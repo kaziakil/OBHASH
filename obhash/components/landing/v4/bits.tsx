@@ -44,51 +44,6 @@ export function Say({ children }: { children: ReactNode }) {
   );
 }
 
-// Scroll-driven accordion: the section stays pinned while scrolling, one topic opens at a time,
-// and a line fills as you move through the topics. Clicking a topic scrolls to its slot.
-export function Stack({ items, initial, dark }: { items: { label: string; body: ReactNode }[]; initial: number; dark?: boolean }) {
-  const n = items.length;
-  const track = useRef<HTMLDivElement>(null);
-  const [open, setOpen] = useState(0);
-  const { scrollYProgress } = useScroll({ target: track, offset: ["start 25%", "end 75%"] });
-  const fill = useSpring(scrollYProgress, { stiffness: 120, damping: 26, mass: 0.2 });
-  useMotionValueEvent(scrollYProgress, "change", (v) => setOpen(Math.min(n - 1, Math.max(0, Math.floor(v * n * 0.999)))));
-  const go = (i: number) => {
-    const el = track.current;
-    if (!el) return;
-    const total = el.offsetHeight - window.innerHeight * 0.5;
-    const top = el.getBoundingClientRect().top + window.scrollY - window.innerHeight * 0.25;
-    window.scrollTo({ top: top + (total * (i + 0.5)) / n, behavior: "smooth" });
-  };
-  void initial;
-  const line = dark ? "#262626" : "#e5e5e5";
-  return (
-    <div ref={track} style={{ height: `${n * 55 + 45}vh`, position: "relative" }}>
-      <div style={{ position: "sticky", top: "25vh", display: "flex", gap: 28, alignItems: "stretch" }} data-reveal>
-        <div aria-hidden="true" style={{ position: "relative", width: 2, background: line, borderRadius: 2, flex: "none" }}>
-          <motion.span style={{ position: "absolute", inset: 0, background: dark ? "#4ade80" : "#15803d", transformOrigin: "top", scaleY: fill, borderRadius: 2 }} />
-        </div>
-        <div className="stack" style={{ flex: 1 }}>
-          {items.map((it, i) => (
-            <div key={it.label} className={`it${open === i ? " open" : ""}`}>
-              <button className="lb" type="button" aria-expanded={open === i} onClick={() => go(i)}>
-                <span>{String(i + 1).padStart(2, "0")} &nbsp; {it.label}</span>
-              </button>
-              <AnimatePresence initial={false}>
-                {open === i && (
-                  <motion.div key="b" initial={{ height: 0, opacity: 0 }} animate={{ height: "auto", opacity: 1 }} exit={{ height: 0, opacity: 0 }} transition={{ duration: 0.4, ease: [0.22, 1, 0.36, 1] }} style={{ overflow: "hidden" }}>
-                    <div className="bd">{it.body}</div>
-                  </motion.div>
-                )}
-              </AnimatePresence>
-            </div>
-          ))}
-        </div>
-      </div>
-    </div>
-  );
-}
-
 export function Faq({ items }: { items: [string, string][] }) {
   const [open, setOpen] = useState<number | null>(0);
   return (
@@ -117,10 +72,12 @@ export function Cursor({ left, top }: { left: number; top: number }) {
   );
 }
 
-export function SHead({ icon, children, dark }: { icon: ReactNode; children: ReactNode; dark?: boolean }) {
+export function SHead({ step, children, dark }: { step: number; children: ReactNode; dark?: boolean }) {
   return (
     <div className="shead" data-shead>
-      <i aria-hidden="true" style={dark ? { background: "#fafafa" } : undefined}>{icon}</i>
+      <span style={{ display: "inline-flex", alignItems: "center", gap: 8, padding: "6px 14px", borderRadius: 99, fontSize: 14, letterSpacing: ".02em", color: dark ? "#a3a3a3" : "#525252", boxShadow: `inset 0 0 0 1px ${dark ? "#262626" : "#e5e5e5"}` }}>
+        <span aria-hidden="true" style={{ width: 6, height: 6, borderRadius: 99, background: dark ? "#4ade80" : "#15803d" }} />Step {step} of 3
+      </span>
       <h2>{children}</h2>
     </div>
   );
@@ -174,10 +131,10 @@ export function Reel({ items }: { items: { label: string; text: string; link?: R
               </div>
             ))}
           </div>
-          <div style={{ position: "relative", minHeight: 340 }}>
+          <div style={{ position: "relative", minHeight: 360 }}>
             <AnimatePresence mode="wait">
-              <motion.div key={open} initial={{ opacity: 0, y: 30, scale: 0.96, filter: "blur(6px)" }} animate={{ opacity: 1, y: 0, scale: 1, filter: "blur(0px)" }} exit={{ opacity: 0, y: -24, scale: 0.97, filter: "blur(6px)" }} transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
-                style={{ borderRadius: 24, padding: 28, background: "linear-gradient(160deg,#14532d 0%,#0f1a13 70%)", boxShadow: "0 0 0 1px #1f3b2a, 0 40px 80px -40px rgba(74,222,128,.35)", minHeight: 340, display: "flex", flexDirection: "column", justifyContent: "center", gap: 14, fontSize: 16 }}>
+              <motion.div key={open} initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -12 }} transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
+                style={{ borderRadius: 14, background: "#141414", boxShadow: "0 0 0 1px #262626", fontSize: 15, overflow: "hidden" }}>
                 {items[open].visual}
               </motion.div>
             </AnimatePresence>
@@ -252,4 +209,35 @@ function Letter({ ch, p, from, to }: { ch: string; p: MotionValue<number>; from:
   const y = useTransform(p, [from, to], ["105%", "0%"]);
   const opacity = useTransform(p, [from, from + (to - from) * 0.4], [0, 1]);
   return <motion.span style={{ display: "inline-block", y, opacity }}>{ch}</motion.span>;
+}
+
+// Stacking cards: each topic pins a little lower than the last, and covered cards shrink back as the next arrives.
+export function StackCards({ items }: { items: { label: string; text: string; link?: ReactNode; visual: ReactNode }[] }) {
+  const n = items.length;
+  return (
+    <div style={{ display: "flex", flexDirection: "column", gap: "18vh", paddingBottom: "8vh" }}>
+      {items.map((it, i) => <StackCard key={it.label} i={i} n={n} it={it} />)}
+    </div>
+  );
+}
+
+function StackCard({ i, n, it }: { i: number; n: number; it: { label: string; text: string; link?: ReactNode; visual: ReactNode } }) {
+  const ref = useRef<HTMLDivElement>(null);
+  const { scrollYProgress } = useScroll({ target: ref, offset: ["start start", "end start"] });
+  const scale = useTransform(scrollYProgress, [0, 1], [1, 1 - (n - i) * 0.035]);
+  const dim = useTransform(scrollYProgress, [0, 1], [0, i === n - 1 ? 0 : 0.35]);
+  return (
+    <div ref={ref} style={{ position: "sticky", top: `calc(14vh + ${i * 26}px)` }}>
+      <motion.div className="sc g2" style={{ scale, transformOrigin: "50% 0%", position: "relative", borderRadius: 22, background: "#fff", boxShadow: "0 0 0 1px #e5e5e5, 0 -20px 50px -30px rgba(0,0,0,.18)", padding: 40, display: "grid", gridTemplateColumns: "minmax(0,.9fr) minmax(0,1.1fr)", gap: 48, alignItems: "center", minHeight: 380, overflow: "hidden" }}>
+        <div style={{ display: "flex", flexDirection: "column", gap: 16 }}>
+          <span style={{ fontSize: 15, color: "#15803d", letterSpacing: ".08em" }}>{String(i + 1).padStart(2, "0")} / {String(n).padStart(2, "0")}</span>
+          <h3 style={{ fontSize: "clamp(32px,2.6vw,48px)", lineHeight: 1.08 }}>{it.label}</h3>
+          <p style={{ margin: 0, fontSize: 18, lineHeight: 1.6, color: "#525252", maxWidth: 440 }}>{it.text}</p>
+          {it.link}
+        </div>
+        <div style={{ borderRadius: 14, background: "#fafafa", boxShadow: "inset 0 0 0 1px #ededed", fontSize: 15, overflow: "hidden" }}>{it.visual}</div>
+        <motion.span aria-hidden="true" style={{ position: "absolute", inset: 0, background: "#f5f5f5", opacity: dim, pointerEvents: "none" }} />
+      </motion.div>
+    </div>
+  );
 }

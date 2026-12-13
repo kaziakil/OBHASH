@@ -56,7 +56,6 @@ export function LandingV4() {
       // Section heads rise in.
       q("[data-shead]").forEach((el) => {
         gsap.from(el.children, { y: 40, opacity: 0, duration: 0.9, ease: "power3.out", stagger: 0.12, scrollTrigger: { trigger: el, start: "top 85%" } });
-        gsap.from(el.querySelector("i"), { rotate: -90, scale: 0.4, duration: 0.9, ease: "back.out(1.8)", scrollTrigger: { trigger: el, start: "top 85%" } });
       });
 
       // Generic reveals.
@@ -87,10 +86,17 @@ export function LandingV4() {
           part("[data-prog]", { scaleX: 0, ease: "power2.out" }, 0.5);
           part("[data-fill]", { scaleX: 0, stagger: 0.1, ease: "power2.out" }, 0.5);
           if (stage) gsap.fromTo(stage, { "--py": "40px" }, { "--py": "-40px", ease: "none", scrollTrigger: { trigger: panel, start: "top bottom", end: "bottom top", scrub: true } });
-          // Each card moves at its own depth, so the layers separate as the panel scrolls past.
-          ui.forEach((el, i) => {
-            const d = [60, -90, 110, -50, 80][i % 5];
-            gsap.fromTo(el, { y: d }, { y: -d, ease: "none", scrollTrigger: { trigger: panel, start: "top bottom", end: "bottom top", scrub: 0.8 } });
+          // Depth zoom: cards fly in from far away, settle at the centre of the scroll, then rush past the camera.
+          // Each card has its own depth so the layers separate.
+          // Cards marked data-depth share one depth (the connected column), and the dashed line rides just behind them.
+          const depthEls = [...Array.from(ui), ...Array.from(panel.querySelectorAll<HTMLElement>("[data-line]"))];
+          depthEls.forEach((el, i) => {
+            const fixed = (el as HTMLElement).dataset.depth;
+            const d = fixed ? Number(fixed) : [1.35, 0.55, 1.15, 0.8, 1.25][i % 5];
+            const back = (el as HTMLElement).hasAttribute("data-line") ? -6 : 0;
+            gsap.timeline({ scrollTrigger: { trigger: panel, start: "top bottom", end: "bottom top", scrub: 0.8 } })
+              .fromTo(el, { z: -700 * d + back }, { z: back, ease: "power2.out", duration: 0.5 })
+              .to(el, { z: 320 * d + back, ease: "power2.in", duration: 0.5 });
           });
           const bg = panel as HTMLElement;
           gsap.fromTo(bg, { backgroundPositionY: "0%" }, { backgroundPositionY: "100%", ease: "none", scrollTrigger: { trigger: panel, start: "top bottom", end: "bottom top", scrub: true } });

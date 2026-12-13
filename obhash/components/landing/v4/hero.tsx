@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import Link from "next/link";
 import { useEffect, useState } from "react";
 import { motion } from "motion/react";
@@ -11,7 +12,6 @@ const Logo = ({ s = 20 }: { s?: number }) => (
 );
 export { Logo };
 
-const Chev = () => <svg width="8" height="8" viewBox="0 0 10 10" aria-hidden="true"><path d="M1 3l4 4 4-4" fill="none" stroke="currentColor" strokeWidth="1.5" /></svg>;
 
 type CubeDef = { cls: string; style: React.CSSProperties; icon: React.ReactNode; inner?: number; speed: number };
 const cubes: CubeDef[] = [
@@ -33,13 +33,12 @@ export function Header() {
   return (
     <motion.header className={`hdr${stuck ? " stuck" : ""}`} initial={{ y: -24, opacity: 0 }} animate={{ y: 0, opacity: 1 }} transition={{ duration: 0.6, ease }}>
       <div className="wrap" style={{ maxWidth: 1600, height: stuck ? 52 : 60, display: "flex", alignItems: "center", gap: 32, transition: "height .25s" }}>
-        <Link href="/" style={{ display: "flex", alignItems: "center", gap: 8, color: "#0a0a0a", textDecoration: "none" }}><Logo /><span style={{ fontWeight: 600, fontSize: 14, letterSpacing: ".08em" }}>OBHASH</span></Link>
-        <nav className="navlinks" aria-label="Main" style={{ display: "flex", gap: 26, margin: "0 auto" }}>
-          <a className="navl" href="#gap">Features</a>
-          <Link className="navl" href="/plans">Pricing</Link>
-          <Link className="navl" href="/docs">Resources<Chev /></Link>
+        <Link href="/" aria-label="OBHASH home" style={{ display: "flex", alignItems: "center" }}><Image src="/brand/obhash-logo-primary.svg" alt="OBHASH" width={173} height={32} priority /></Link>
+        <nav className="navlinks" aria-label="Main" style={{ display: "flex", gap: 26, marginLeft: "auto", paddingRight: 10, borderRight: "1px solid #e5e5e5", marginRight: -8 }}>
+          <Link className="navl" href="/pricing">Pricing</Link>
+          <Link className="navl" href="/docs">Docs</Link>
         </nav>
-        <div style={{ display: "flex", gap: 14, alignItems: "center", marginLeft: "auto" }}>
+        <div style={{ display: "flex", gap: 14, alignItems: "center" }}>
           <Link className="navl" href="/sign-in">Log in</Link>
           <motion.span whileHover={{ y: -1 }} whileTap={{ scale: 0.96 }} style={{ display: "inline-flex" }}><Link className="btn btn-w" href="/sign-in" style={{ height: 32, fontSize: 14, padding: "0 12px" }}>Get started</Link></motion.span>
         </div>
