@@ -5,7 +5,9 @@ import { isExamRoute, PAGES, tools, type AssistantContext, type AssistantMessage
 export const maxDuration = 30;
 
 // Model through the Vercel AI Gateway. The key is read from AI_GATEWAY_API_KEY.
-const MODEL = "openai/gpt-6-astra";
+// Cheapest tool-calling chat model on the gateway when chosen ($0 per million tokens).
+// Skipped: free models whose terms keep or train on prompts, and tool-selection-only models.
+const MODEL = "meta/muse-ember-1.1";
 
 const SYSTEM = `You are the OBHASH assistant inside a learner's dashboard. OBHASH helps learners find skill gaps for a target job, learn with free resources and a coach, and prove readiness with AI-free assessments.
 
