@@ -94,7 +94,7 @@ export function LearnerShell({ children }: { children: React.ReactNode }) {
               </span>
             )}
           </div>
-          <ul>
+          <ul className={g.state ? "ml-3 border-l pl-1" : ""}>
             {g.items.map((it) => {
               const active = pathname === it.href || (it.href !== "/dashboard" && pathname.startsWith(it.href.split("/").slice(0, 2).join("/")) && it.href.split("/").length === 2);
               return (
