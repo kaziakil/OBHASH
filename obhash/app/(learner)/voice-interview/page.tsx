@@ -8,6 +8,7 @@ import { Button } from "@/components/ui/button";
 import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
 import { useInterview } from "@/store/queries";
+import { ShortcutHint, useScrollToLatest } from "@/components/app/compose";
 
 interface Recognition {
   lang: string; continuous: boolean; interimResults: boolean;
@@ -37,6 +38,7 @@ export default function VoiceInterviewPage() {
   const [transcript, setTranscript] = useState("");
   const [note, setNote] = useState("");
   const [sent, setSent] = useState<Sent[]>([]);
+  const feedbackRef = useScrollToLatest<HTMLElement>(sent.filter(Boolean).length);
   const rec = useRef<Recognition | null>(null);
   const startedAt = useRef(0);
 
@@ -171,18 +173,19 @@ export default function VoiceInterviewPage() {
               <Label htmlFor="vi-answer">Your answer {supported ? "(edit the transcript before sending)" : "(type it here)"}</Label>
               <Textarea
                 id="vi-answer" rows={5} value={current ? current.answer : transcript} disabled={Boolean(current)}
-                onChange={(e) => setTranscript(e.target.value)} placeholder="Your words appear here"
+                onChange={(e) => setTranscript(e.target.value)} onKeyDown={(e) => { if (e.key === "Enter" && (e.ctrlKey || e.metaKey) && !listening) { e.preventDefault(); send(); } }} aria-keyshortcuts="Control+Enter Meta+Enter" placeholder="Your words appear here"
               />
             </div>
             {!current && (
-              <div className="mt-3">
+              <div className="mt-3 flex flex-wrap items-center gap-3">
                 <Button onClick={send} disabled={!transcript.trim() || listening}>Send answer</Button>
+                <ShortcutHint />
               </div>
             )}
           </section>
 
           {current && (
-            <section className="border bg-card p-5" aria-live="polite">
+            <section ref={feedbackRef} className="scroll-mb-6 border bg-card p-5" aria-live="polite">
               <div className="flex items-center justify-between gap-3">
                 <h3 className="font-heading font-semibold">Mentor feedback, answer {idx + 1}</h3>
                 <DemoBadge>Demo, from the script</DemoBadge>

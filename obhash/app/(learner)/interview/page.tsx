@@ -2,7 +2,8 @@
 
 import { itemMotion, motion, Presence } from "@/components/app/motion";
 import Link from "next/link";
-import { useState } from "react";
+import { useRef, useState } from "react";
+import { sendOnCtrlEnter, ShortcutHint, useScrollToLatest } from "@/components/app/compose";
 import { DemoBadge, PageHeader, Stat } from "@/components/app/ui-bits";
 import { Button, buttonVariants } from "@/components/ui/button";
 import { Textarea } from "@/components/ui/textarea";
@@ -34,6 +35,8 @@ export default function InterviewPage() {
   const script = useInterview(targetRoleId ?? "junior-data-analyst");
   const [turns, setTurns] = useState<Turn[]>([]);
   const [draft, setDraft] = useState("");
+  const input = useRef<HTMLTextAreaElement>(null);
+  const bottom = useScrollToLatest<HTMLDivElement>(turns.length, input);
 
   if (!script.data) return <p className="text-sm text-muted-foreground">Loading the interview…</p>;
   const { questions, feedback } = script.data;
@@ -82,13 +85,13 @@ export default function InterviewPage() {
       </ol>
 
       {!done ? (
-        <div className="mt-4">
+        <div ref={bottom} className="mt-4 scroll-mb-6">
           <label htmlFor="answer" className="text-sm font-medium">Your answer (question {turns.length + 1} of {questions.length})</label>
-          <Textarea id="answer" rows={5} value={draft} onChange={(e) => setDraft(e.target.value)} className="mt-1" placeholder="Answer as you would in the interview. Aim for 3 to 5 sentences." />
-          <Button className="mt-2" onClick={submit} disabled={!draft.trim()}>Send answer</Button>
+          <Textarea ref={input} id="answer" rows={5} value={draft} onChange={(e) => setDraft(e.target.value)} onKeyDown={sendOnCtrlEnter(submit)} aria-keyshortcuts="Control+Enter Meta+Enter" className="mt-1" placeholder="Answer as you would in the interview. Aim for 3 to 5 sentences." />
+          <div className="mt-2 flex flex-wrap items-center gap-3"><Button onClick={submit} disabled={!draft.trim()}>Send answer</Button><ShortcutHint /></div>
         </div>
       ) : (
-        <section className="mt-6 space-y-4 border bg-card p-5" aria-labelledby="sum-h">
+        <section ref={bottom as React.RefObject<HTMLElement | null>} className="mt-6 space-y-4 border bg-card p-5" aria-labelledby="sum-h">
           <h2 id="sum-h" className="font-heading text-xl font-semibold">Interview summary</h2>
           <div className="grid gap-3 sm:grid-cols-2">
             <Stat label="Rubric score" value={`${total} / ${questions.length * 5}`} note="average of relevance, structure and evidence per answer" />

@@ -1,7 +1,8 @@
 "use client";
 
 import { itemMotion, motion, Presence } from "@/components/app/motion";
-import { Suspense, useState } from "react";
+import { Suspense, useRef, useState } from "react";
+import { sendOnCtrlEnter, ShortcutHint, useScrollToLatest } from "@/components/app/compose";
 import Link from "next/link";
 import { useSearchParams } from "next/navigation";
 import { Button } from "@/components/ui/button";
@@ -39,6 +40,8 @@ function CoachChat({ moduleId }: { moduleId: string }) {
   const [chat, setChat] = useState<Msg[]>([]);
   const [draft, setDraft] = useState("");
   const [started, setStarted] = useState(false);
+  const input = useRef<HTMLTextAreaElement>(null);
+  const composer = useScrollToLatest<HTMLDivElement>(chat.length, input);
 
   const steps = scripts.data?.[moduleId];
   const mod = path.data?.modules.find((m) => m.id === moduleId);
@@ -98,13 +101,13 @@ function CoachChat({ moduleId }: { moduleId: string }) {
               ))}
               </Presence>
             </ol>
-            <div className="border-t p-3">
+            <div ref={composer} className="scroll-mb-6 border-t p-3">
               <label htmlFor="msg" className="sr-only">Message the coach</label>
-              <Textarea id="msg" rows={3} value={draft} onChange={(e) => setDraft(e.target.value)} placeholder="Type your answer in your own words" />
+              <Textarea ref={input} id="msg" rows={3} value={draft} onChange={(e) => setDraft(e.target.value)} onKeyDown={sendOnCtrlEnter(send)} aria-keyshortcuts="Control+Enter Meta+Enter" placeholder="Type your answer in your own words" />
               <div className="mt-2 flex flex-wrap gap-2">
                 <Button variant="outline" onClick={() => push("hint")}>Give me a hint</Button>
                 <Button variant="outline" onClick={() => push("explain")}>Explain it</Button>
-                <Button className="ml-auto" onClick={send} disabled={!draft.trim()}>Send</Button>
+                <span className="ml-auto flex items-center gap-3"><span className="hidden sm:inline"><ShortcutHint /></span><Button onClick={send} disabled={!draft.trim()}>Send</Button></span>
               </div>
             </div>
           </section>
