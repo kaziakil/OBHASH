@@ -111,7 +111,7 @@ export function LandingV4() {
       q("[data-count]").forEach((el) => {
         const end = Number((el as HTMLElement).dataset.count);
         const o = { v: 0 };
-        gsap.to(o, { v: end, duration: 1.6, ease: "power2.out", scrollTrigger: { trigger: el, start: "top 75%" }, onUpdate: () => { el.textContent = String(Math.round(o.v)); } });
+        gsap.to(o, { v: end, duration: 1.6, ease: "power2.out", scrollTrigger: { trigger: el, start: "top 92%" }, onUpdate: () => { el.textContent = String(Math.round(o.v)); } });
       });
       q("[data-ring]").forEach((el) => {
         gsap.fromTo(el, { strokeDashoffset: 201 }, { strokeDashoffset: 0, duration: 1.4, ease: "power2.inOut", scrollTrigger: { trigger: el, start: "top 80%" } });

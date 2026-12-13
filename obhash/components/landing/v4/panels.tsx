@@ -250,12 +250,12 @@ export function Part2() {
             </div>
           </div>
           <div data-dash style={{ background: "#fff", color: "#0a0a0a", borderRadius: 14, overflow: "hidden", boxShadow: "0 40px 80px -30px rgba(0,0,0,.7)", display: "flex", minHeight: 360, fontSize: 14 }}>
-            <div style={{ width: 160, flex: "none", borderRight: "1px solid #e5e5e5", padding: "16px 12px", display: "flex", flexDirection: "column", gap: 6, background: "#fafafa" }}>
+            <div className="dash-side" style={{ width: 160, flex: "none", borderRight: "1px solid #e5e5e5", padding: "16px 12px", display: "flex", flexDirection: "column", gap: 6, background: "#fafafa" }}>
               <span style={{ fontWeight: 600, fontSize: 13, letterSpacing: ".08em", marginBottom: 8 }}>OBHASH</span>
               {["CV and skills", "Readiness", "Learning path", "Coach", "Uplift report"].map((n) => <span key={n} style={{ padding: "7px 9px", borderRadius: 7, ...(n === "Readiness" ? { background: "#dcfce7", color: "#14532d", fontWeight: 500 } : {}) }}>{n}</span>)}
             </div>
-            <div style={{ flex: 1, padding: 20, display: "flex", flexDirection: "column", gap: 14 }}>
-              <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center" }}><span style={{ fontSize: 17, fontWeight: 600 }}>Readiness · Junior Data Analyst</span><span style={{ padding: "3px 8px", borderRadius: 99, background: "#dcfce7", color: "#14532d" }}>74 / 100</span></div>
+            <div style={{ flex: 1, minWidth: 0, padding: 20, display: "flex", flexDirection: "column", gap: 14 }}>
+              <div style={{ display: "flex", flexWrap: "wrap", gap: 8, justifyContent: "space-between", alignItems: "center" }}><span style={{ fontSize: 17, fontWeight: 600 }}>Readiness · Junior Data Analyst</span><span style={{ padding: "3px 8px", borderRadius: 99, background: "#dcfce7", color: "#14532d" }}>74 / 100</span></div>
               <div style={{ display: "grid", gridTemplateColumns: "repeat(3,1fr)", gap: 10 }}>
                 <div style={{ borderRadius: 10, boxShadow: "inset 0 0 0 1px #e5e5e5", padding: 12 }}><div style={{ color: "#525252" }}>Before</div><div style={{ fontSize: 24, fontWeight: 600 }}>48</div></div>
                 <div style={{ borderRadius: 10, boxShadow: "inset 0 0 0 1px #e5e5e5", padding: 12 }}><div style={{ color: "#525252" }}>After</div><div style={{ fontSize: 24, fontWeight: 600 }}>74</div></div>
@@ -378,7 +378,7 @@ function CvVisual() {
       <LBar title="Sample CV.pdf" meta="12 skills found" />
       <div style={{ padding: "6px 0" }}>
         {rows.map(([line, skill]) => (
-          <div key={skill} style={{ display: "grid", gridTemplateColumns: "1fr auto", gap: 16, alignItems: "center", padding: "12px 18px" }}>
+          <div key={skill} className="cv-row" style={{ display: "grid", gridTemplateColumns: "1fr auto", gap: 16, alignItems: "center", padding: "12px 18px" }}>
             <span style={{ color: "#525252" }}>“{line}”</span>
             <span style={{ fontSize: 13, padding: "4px 10px", borderRadius: 99, background: "#dcfce7", color: "#14532d", whiteSpace: "nowrap" }}>{skill}</span>
           </div>

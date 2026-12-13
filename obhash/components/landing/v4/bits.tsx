@@ -157,10 +157,18 @@ export function Rail({ items }: { items: { label: string; text: string; link?: R
   const bar = useSpring(scrollYProgress, { stiffness: 120, damping: 26, mass: 0.2 });
   useMotionValueEvent(scrollYProgress, "change", (v) => setCur(Math.min(n - 1, Math.round(v * (n - 1)))));
   useEffect(() => {
-    const m = () => { if (row.current) setShift(Math.max(0, row.current.scrollWidth - row.current.clientWidth)); };
+    // Distance that brings the last card's right edge to the row's right padding.
+    const m = () => {
+      const r = row.current, cards = r?.querySelectorAll<HTMLElement>(".rail-card"), last = cards?.[cards.length - 1];
+      if (!r || !last) return;
+      const pad = parseFloat(getComputedStyle(r).paddingRight) || 0;
+      // Both rects move with the current x, so their difference is the true remaining distance.
+      setShift(Math.max(0, last.getBoundingClientRect().right - r.getBoundingClientRect().right + pad));
+    };
     m();
+    const t = setTimeout(m, 600);
     window.addEventListener("resize", m);
-    return () => window.removeEventListener("resize", m);
+    return () => { clearTimeout(t); window.removeEventListener("resize", m); };
   }, []);
   return (
     <div ref={track} className="rail" style={{ height: `${n * 70 + 30}vh`, position: "relative" }}>

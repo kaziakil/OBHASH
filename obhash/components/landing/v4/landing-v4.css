@@ -93,3 +93,10 @@
 .lv4 .hero-h h1{font-size:40px !important}
 }
 @media (max-width:340px){.lv4 .hdr-act .navl{display:none}}
+@media (max-width:560px){
+.lv4 .dash-side{display:none !important}
+.lv4 .cv-row{grid-template-columns:1fr !important;gap:6px !important}
+.lv4 .cv-row > span:last-child{justify-self:start}
+.lv4 [data-dash] [style*="repeat(3,1fr)"]{gap:6px !important}
+}
+@media (max-width:560px){.lv4 .rail > div{--pad:20px !important}.lv4 .rail-card{flex-basis:calc(100vw - 40px) !important}}
