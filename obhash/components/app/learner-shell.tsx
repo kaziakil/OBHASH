@@ -16,8 +16,10 @@ export function LearnerShell({ children }: { children: React.ReactNode }) {
   const pathname = usePathname();
   const router = useRouter();
   const hydrated = useHydrated();
-  const { signedIn, onboarded, profile, confirmedSkills, targetRoleId, baseline, reassessment, signOut } = useLearnerStore();
+  const { signedIn, onboarded: done, profile, confirmedSkills, targetRoleId, baseline, reassessment, signOut } = useLearnerStore();
   const next = useNextStep();
+  // Onboarding counts only once the basic profile is really there.
+  const onboarded = done && !!profile?.name;
   const [open, setOpen] = useState(false);
 
   useEffect(() => {

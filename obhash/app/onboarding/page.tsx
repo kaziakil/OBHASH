@@ -38,7 +38,8 @@ function Choice({ checked, onClick, children }: { checked: boolean; onClick: () 
 export default function OnboardingPage() {
   const router = useRouter();
   const hydrated = useHydrated();
-  const { signedIn, onboarded, profile, completeOnboarding } = useLearnerStore();
+  const { signedIn, onboarded: done, profile, completeOnboarding } = useLearnerStore();
+  const onboarded = done && !!profile?.name;
   const demo = useDemoLearner();
   const roles = useRoles();
 

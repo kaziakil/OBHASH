@@ -76,7 +76,8 @@ export const useLearnerStore = create<LearnerState>()(
   persist(
     (set) => ({
       ...initialState,
-      signIn: (profile) => set({ signedIn: true, profile }),
+      // A returning learner keeps their saved profile; a new one starts blank and goes through onboarding.
+      signIn: (profile) => set((s) => (s.onboarded && s.profile?.name ? { signedIn: true } : { signedIn: true, profile, onboarded: false })),
       signOut: () => set({ ...initialState }),
       completeOnboarding: (profile, targetRoleId) => set({ profile, targetRoleId, onboarded: true }),
       updateProfile: (p) => set((s) => ({ profile: s.profile ? { ...s.profile, ...p } : s.profile })),
