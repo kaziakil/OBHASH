@@ -82,7 +82,7 @@ export default function Home() {
       <LandingStyles />
       <a href="#main" className="sr-only focus:not-sr-only focus:absolute focus:z-50 focus:bg-background focus:p-2">Skip to content</a>
       <header className="lp-hdr sticky top-0 z-40 border-b bg-background/95 backdrop-blur">
-        <div className="mx-auto flex h-16 max-w-6xl items-center justify-between gap-3 px-4">
+        <div className="lp-hdr-in mx-auto flex h-16 max-w-6xl items-center justify-between gap-3 px-4">
           <Link href="/" aria-label="OBHASH SkillBridge home"><Image src="/brand/obhash-logo-primary.svg" alt="OBHASH SkillBridge" width={130} height={26} priority /></Link>
           <nav aria-label="Main" className="hidden items-center gap-6 text-sm md:flex">
             <a href="#how" className="hover:text-primary">Product</a>
