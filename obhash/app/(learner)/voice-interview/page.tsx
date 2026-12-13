@@ -101,7 +101,7 @@ export default function VoiceInterviewPage() {
   function nextQuestion() { setIdx((i) => i + 1); setTranscript(""); setNote(""); startedAt.current = 0; }
 
   return (
-    <div className="mx-auto max-w-3xl">
+    <div className="w-full">
       <PageHeader
         eyebrow="Junior Data Analyst"
         title="Voice mock interview"

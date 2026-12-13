@@ -59,7 +59,7 @@ export default function CvBuilderPage() {
   );
 
   return (
-    <div className="mx-auto max-w-6xl">
+    <div className="w-full">
       {/* Print only the preview: hide everything else on the page */}
       <style>{`@media print{body *{visibility:hidden}#cv-preview,#cv-preview *{visibility:visible}#cv-preview{position:absolute;left:0;top:0;width:100%}}`}</style>
       <div className="print:hidden">

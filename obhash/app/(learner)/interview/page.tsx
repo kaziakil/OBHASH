@@ -50,7 +50,7 @@ export default function InterviewPage() {
     : 0;
 
   return (
-    <div className="max-w-3xl">
+    <div className="w-full">
       <PageHeader
         eyebrow="Mock interview"
         title="Text mock interview"

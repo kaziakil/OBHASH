@@ -45,7 +45,7 @@ export default function ProfilePage() {
   }
 
   return (
-    <div className="mx-auto max-w-2xl">
+    <div className="w-full">
       <p className="mb-2 text-xs text-muted-foreground">Setup, step 1 of 3: About you</p>
       <PageHeader title="Tell us about you" intro="This shapes your learning path and how much it plans for each week." />
       <form onSubmit={save} className="space-y-6">

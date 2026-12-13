@@ -55,7 +55,7 @@ export default function RemindersPage() {
   const channelLabel = prefs.channel === "email" ? "email" : "browser push";
 
   return (
-    <div className="mx-auto max-w-2xl">
+    <div className="w-full">
       <PageHeader eyebrow="Settings" title="Reminders and nudges" intro="A few gentle prompts to keep you on your learning path. At most 3 a week." />
 
       <div className="grid gap-5">

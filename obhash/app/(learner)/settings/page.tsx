@@ -39,7 +39,7 @@ export default function SettingsPage() {
   };
 
   return (
-    <div className="max-w-2xl space-y-6">
+    <div className="space-y-6">
       <PageHeader eyebrow="Account" title="Settings" />
 
       <section className="border bg-card p-4" aria-labelledby="prof-h">

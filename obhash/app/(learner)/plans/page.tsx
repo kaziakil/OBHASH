@@ -62,7 +62,7 @@ export default function PlansPage() {
   }
 
   return (
-    <div className="mx-auto max-w-5xl">
+    <div className="w-full">
       <PageHeader
         eyebrow="Plans"
         title="Plans"

@@ -38,7 +38,7 @@ export default function PortfolioPage() {
   }
 
   return (
-    <div className="mx-auto max-w-5xl">
+    <div className="w-full">
       <PageHeader
         eyebrow="Work samples"
         title="Portfolio"

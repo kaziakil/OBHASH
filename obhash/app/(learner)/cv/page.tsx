@@ -67,7 +67,7 @@ export default function CvPage() {
   const canConfirm = list.length > 0 && cvConsent && !reading;
 
   return (
-    <div className="mx-auto max-w-3xl">
+    <div className="w-full">
       <p className="mb-2 text-xs text-muted-foreground">Setup, step 2 of 3: CV and skills</p>
       <PageHeader title="Your CV and skills" intro="Add your CV, then confirm the skills we found. Skills are matched to standard IDs (ESCO, O*NET), so your report compares fairly with real job posts." />
 

@@ -39,7 +39,7 @@ export default function AgentAccessPage() {
   }
 
   return (
-    <div className="mx-auto max-w-3xl">
+    <div className="w-full">
       <PageHeader
         eyebrow="Settings"
         title="Agent access"

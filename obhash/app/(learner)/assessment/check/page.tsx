@@ -54,7 +54,7 @@ export default function IntegrityCheckPage() {
   if (!hydrated || !targetRoleId || !confirmedSkills.length) return null;
 
   return (
-    <div className="mx-auto max-w-2xl">
+    <div className="w-full">
       <PageHeader
         eyebrow={`Before your baseline${role.data ? ` · ${role.data.title}` : ""}`}
         title="Integrity check"

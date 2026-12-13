@@ -16,9 +16,9 @@ export default function SignInPage() {
   const { signedIn, signIn } = useLearnerStore();
   const demo = useDemoLearner();
 
-  useEffect(() => {
-    if (hydrated && signedIn) router.replace("/dashboard");
-  }, [hydrated, signedIn, router]);
+  // useEffect(() => {
+  //   if (hydrated && signedIn) router.replace("/dashboard");
+  // }, [hydrated, signedIn, router]);
 
   function go() {
     if (!demo.data) return;

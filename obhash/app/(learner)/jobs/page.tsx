@@ -56,7 +56,7 @@ export default function JobsPage() {
   }
 
   return (
-    <div className="mx-auto max-w-4xl">
+    <div className="w-full">
       <PageHeader eyebrow="Jobs" title="Jobs that fit you" intro="Ranked by how many of a job's skills you have or scored 60 or more on." />
 
       <p className="mb-4 border bg-muted/40 p-3 text-sm">
