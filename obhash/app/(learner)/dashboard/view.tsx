@@ -52,90 +52,92 @@ export default function DashboardPage() {
         actions={!targetRoleId && <Link href="/roles" className={buttonVariants({ variant: "outline" })}>Pick a target role</Link>}
       />
 
-      <section className="border border-primary/40 bg-primary/5 p-5" aria-label="Next step">
-        <p className="text-xs font-medium uppercase tracking-wide text-primary">Next step</p>
-        <p className="mt-1 font-heading text-xl font-semibold">{next.label}</p>
-        <p className="text-sm text-muted-foreground">{next.hint}</p>
-        <Link href={next.href} className={`${buttonVariants()} mt-3`}>Continue<ArrowRight aria-hidden /></Link>
-      </section>
+      <div className="grid items-start gap-6 lg:grid-cols-[minmax(0,7fr)_minmax(0,3fr)]">
+        {/* Right column: key details, kept in view while the roadmap scrolls. First on small screens. */}
+        <aside className="space-y-4 lg:sticky lg:top-6 lg:order-2" aria-label="Your progress">
+              <section className="border border-primary/40 bg-primary/5 p-5" aria-label="Next step">
+                <p className="text-xs font-medium uppercase tracking-wide text-primary">Next step</p>
+                <p className="mt-1 font-heading text-xl font-semibold">{next.label}</p>
+                <p className="text-sm text-muted-foreground">{next.hint}</p>
+                <Link href={next.href} className={`${buttonVariants()} mt-3`}>Continue<ArrowRight aria-hidden /></Link>
+              </section>
 
-      <div className="mt-4 grid grid-cols-2 gap-3 md:grid-cols-4">
-        <Stat label="Readiness" value={r.score ?? "Not yet"} note={r.score === null ? "Take the baseline" : "Retest to see your uplift"} />
-        <Stat label="Modules done" value={`${completedModuleIds.length} / ${modules.length || 12}`} />
-        <Stat label="Time spent" value={`${total.toFixed(1)} h`} />
-        <Stat label="Weeks in plan" value={weeks || "–"} />
+              <div className="grid grid-cols-2 gap-3">
+                <Stat label="Readiness" value={r.score ?? "Not yet"} note={r.score === null ? "Take the baseline" : "Retest to see your uplift"} />
+                <Stat label="Modules done" value={`${completedModuleIds.length} / ${modules.length || 12}`} />
+                <Stat label="Time spent" value={`${total.toFixed(1)} h`} />
+                <Stat label="Weeks in plan" value={weeks || "–"} />
+              </div>
+                <section className="border bg-card p-4" aria-labelledby="wk">
+                  <h2 id="wk" className="font-heading text-base font-semibold">Hours per week</h2>
+                  <p className="text-xs text-muted-foreground">Goal line at {goal} h</p>
+                  {weeks === 0 ? (
+                    <p className="mt-4 text-sm text-muted-foreground">Your weekly chart appears once you have a path.</p>
+                  ) : (
+                    <div className="relative mt-4 flex h-28 items-end gap-2 border-b" role="img" aria-label={`Hours per week: ${hours.map((h, i) => `week ${i + 1}, ${h.toFixed(1)}`).join("; ")}. Goal ${goal} hours.`}>
+                      <div className="absolute inset-x-0 border-t border-dashed border-primary" style={{ bottom: `${(goal / maxH) * 100}%` }} aria-hidden />
+                      {hours.map((h, i) => (
+                        <div key={i} className="flex h-full flex-1 flex-col items-center justify-end gap-1">
+                          <span className="text-[10px] text-muted-foreground">{h ? h.toFixed(1) : "–"}</span>
+                          <div className="w-full bg-primary" style={{ height: `${(h / maxH) * 100}%` }} />
+                        </div>
+                      ))}
+                    </div>
+                  )}
+                  <div className="mt-1 flex gap-2 text-center text-xs text-muted-foreground" aria-hidden>
+                    {hours.map((_, i) => <span key={i} className="flex-1">W{i + 1}</span>)}
+                  </div>
+                </section>
+
+                <section className="border bg-card p-4" aria-labelledby="jr">
+                  <h2 id="jr" className="font-heading text-base font-semibold">Your journey</h2>
+                  <ol className="mt-3 space-y-2">
+                    {phases.map((p) => (
+                      <li key={p.title} className={cn("flex items-center justify-between gap-2 border p-3 text-sm", p.state === "now" && "border-primary bg-primary/5", p.state === "later" && "text-muted-foreground")}>
+                        <span>{p.title}</span>
+                        <span className="flex items-center gap-1 text-xs font-medium">{p.state === "done" && <Check className="size-3.5" aria-hidden />}{p.state === "done" ? "Done" : p.state === "now" ? "Now" : "Later"}</span>
+                      </li>
+                    ))}
+                  </ol>
+                </section>
+        </aside>
+        <div className="min-w-0 space-y-6 lg:order-1">
+              <section aria-labelledby="rm">
+                <h2 id="rm" className="font-heading text-base font-semibold">Your roadmap</h2>
+                <p className="mb-4 text-sm text-muted-foreground">Filled boxes are done, the outlined one is where you are, dashed ones come next. Click any box to open it.</p>
+                {modules.length === 0 ? (
+                  <p className="border bg-card p-4 text-sm text-muted-foreground">Pick a target role and take the baseline to see your roadmap.</p>
+                ) : (
+                  <div className="border bg-card p-4 md:p-6">
+                    <Roadmap modules={modules} skillNames={skillNames} completed={completedModuleIds} hasBaseline={!!baseline} hasReassessment={!!reassessment} />
+                  </div>
+                )}
+              </section>
+              <section className="mt-6" aria-labelledby="rf">
+                <h2 id="rf" className="font-heading text-base font-semibold">Your latest reflections</h2>
+                <p className="mb-3 text-sm text-muted-foreground">Two or three sentences on what you learned in each module.</p>
+                {recent.length === 0 ? (
+                  <p className="border bg-card p-4 text-sm text-muted-foreground">Finish a module on your <Link href="/path" className="text-primary underline underline-offset-4">learning path</Link> and write a short reflection here.</p>
+                ) : (
+                  <div className="grid gap-3 xl:grid-cols-2">
+                    {recent.map((m) => {
+                      const saved = reflections[m.id] ?? "";
+                      const val = drafts[m.id] ?? saved;
+                      return (
+                        <div key={m.id} className="border bg-card p-4">
+                          <label htmlFor={`rf-${m.id}`} className="text-sm font-medium">{m.title}</label>
+                          <Textarea id={`rf-${m.id}`} rows={3} className="mt-2" value={val} onChange={(e) => setDrafts((d) => ({ ...d, [m.id]: e.target.value }))} placeholder="What did you learn, in your own words?" />
+                          <Button size="sm" variant="outline" className="mt-2" disabled={val.trim() === saved} onClick={() => setReflection(m.id, val.trim())}>
+                            {saved && val.trim() === saved ? "Saved" : "Save reflection"}
+                          </Button>
+                        </div>
+                      );
+                    })}
+                  </div>
+                )}
+              </section>
+        </div>
       </div>
-
-      <div className="mt-6 grid gap-4 lg:grid-cols-2">
-        <section className="border bg-card p-4" aria-labelledby="wk">
-          <h2 id="wk" className="font-heading text-base font-semibold">Hours per week</h2>
-          <p className="text-xs text-muted-foreground">Goal line at {goal} h</p>
-          {weeks === 0 ? (
-            <p className="mt-4 text-sm text-muted-foreground">Your weekly chart appears once you have a path.</p>
-          ) : (
-            <div className="relative mt-4 flex h-40 items-end gap-2 border-b" role="img" aria-label={`Hours per week: ${hours.map((h, i) => `week ${i + 1}, ${h.toFixed(1)}`).join("; ")}. Goal ${goal} hours.`}>
-              <div className="absolute inset-x-0 border-t border-dashed border-primary" style={{ bottom: `${(goal / maxH) * 100}%` }} aria-hidden />
-              {hours.map((h, i) => (
-                <div key={i} className="flex h-full flex-1 flex-col items-center justify-end gap-1">
-                  <span className="text-[10px] text-muted-foreground">{h ? h.toFixed(1) : "–"}</span>
-                  <div className="w-full bg-primary" style={{ height: `${(h / maxH) * 100}%` }} />
-                </div>
-              ))}
-            </div>
-          )}
-          <div className="mt-1 flex gap-2 text-center text-xs text-muted-foreground" aria-hidden>
-            {hours.map((_, i) => <span key={i} className="flex-1">W{i + 1}</span>)}
-          </div>
-        </section>
-
-        <section className="border bg-card p-4" aria-labelledby="jr">
-          <h2 id="jr" className="font-heading text-base font-semibold">Your journey</h2>
-          <ol className="mt-3 space-y-2">
-            {phases.map((p) => (
-              <li key={p.title} className={cn("flex items-center justify-between gap-2 border p-3 text-sm", p.state === "now" && "border-primary bg-primary/5", p.state === "later" && "text-muted-foreground")}>
-                <span>{p.title}</span>
-                <span className="flex items-center gap-1 text-xs font-medium">{p.state === "done" && <Check className="size-3.5" aria-hidden />}{p.state === "done" ? "Done" : p.state === "now" ? "Now" : "Later"}</span>
-              </li>
-            ))}
-          </ol>
-        </section>
-      </div>
-
-      <section className="mt-6" aria-labelledby="rm">
-        <h2 id="rm" className="font-heading text-base font-semibold">Your roadmap</h2>
-        <p className="mb-4 text-sm text-muted-foreground">Filled boxes are done, the outlined one is where you are, dashed ones come next. Click any box to open it.</p>
-        {modules.length === 0 ? (
-          <p className="border bg-card p-4 text-sm text-muted-foreground">Pick a target role and take the baseline to see your roadmap.</p>
-        ) : (
-          <div className="border bg-card p-4 md:p-6">
-            <Roadmap modules={modules} skillNames={skillNames} completed={completedModuleIds} hasBaseline={!!baseline} hasReassessment={!!reassessment} />
-          </div>
-        )}
-      </section>
-
-      <section className="mt-6" aria-labelledby="rf">
-        <h2 id="rf" className="font-heading text-base font-semibold">Your latest reflections</h2>
-        <p className="mb-3 text-sm text-muted-foreground">Two or three sentences on what you learned in each module.</p>
-        {recent.length === 0 ? (
-          <p className="border bg-card p-4 text-sm text-muted-foreground">Finish a module on your <Link href="/path" className="text-primary underline underline-offset-4">learning path</Link> and write a short reflection here.</p>
-        ) : (
-          <div className="grid gap-3 md:grid-cols-2">
-            {recent.map((m) => {
-              const saved = reflections[m.id] ?? "";
-              const val = drafts[m.id] ?? saved;
-              return (
-                <div key={m.id} className="border bg-card p-4">
-                  <label htmlFor={`rf-${m.id}`} className="text-sm font-medium">{m.title}</label>
-                  <Textarea id={`rf-${m.id}`} rows={3} className="mt-2" value={val} onChange={(e) => setDrafts((d) => ({ ...d, [m.id]: e.target.value }))} placeholder="What did you learn, in your own words?" />
-                  <Button size="sm" variant="outline" className="mt-2" disabled={val.trim() === saved} onClick={() => setReflection(m.id, val.trim())}>
-                    {saved && val.trim() === saved ? "Saved" : "Save reflection"}
-                  </Button>
-                </div>
-              );
-            })}
-          </div>
-        )}
-      </section>
     </div>
   );
 }

@@ -69,7 +69,7 @@ export function Roadmap({ modules, skillNames, completed, hasBaseline, hasReasse
 
   return (
     <div className="relative" role="group" aria-label="Your roadmap">
-      <div className="absolute inset-y-0 left-4 w-px bg-border md:left-1/2" aria-hidden />
+      <div className="absolute inset-y-0 left-4 w-px bg-border 2xl:left-1/2" aria-hidden />
       <MotionConfig reducedMotion="user"><div className="space-y-8">
         <Reveal><Milestone state="done" href="/cv" label="Start: your CV and target role" sub="Skills confirmed" /></Reveal>
         <Reveal><Milestone state={hasBaseline ? "done" : "now"} href="/assessment/check" label="Baseline assessment" sub="AI-free, before you learn" /></Reveal>
@@ -78,8 +78,8 @@ export function Roadmap({ modules, skillNames, completed, hasBaseline, hasReasse
           const st: State = groupState(g.items) === "done" ? "done" : !hasBaseline || i > firstOpen ? "later" : "now";
           const left = i % 2 === 0;
           return (
-            <Reveal key={g.skillId} className="relative grid grid-cols-[2rem_1fr] gap-x-3 md:grid-cols-[1fr_12rem_1fr] md:gap-x-6">
-              <div className={cn("order-2 col-start-2 space-y-2 md:order-none", left ? "md:col-start-1 md:row-start-1 md:text-right" : "md:col-start-3 md:row-start-1")}>
+            <Reveal key={g.skillId} className="relative grid grid-cols-[2rem_1fr] gap-x-3 2xl:grid-cols-[1fr_12rem_1fr] 2xl:gap-x-6">
+              <div className={cn("order-2 col-start-2 space-y-2 2xl:order-none", left ? "2xl:col-start-1 2xl:row-start-1 2xl:text-right" : "2xl:col-start-3 2xl:row-start-1")}>
                 {g.items.map((m) => {
                   const ms: State = completed.includes(m.id) ? "done" : st === "later" ? "later" : "now";
                   return (
@@ -91,7 +91,7 @@ export function Roadmap({ modules, skillNames, completed, hasBaseline, hasReasse
                   );
                 })}
               </div>
-              <div className="relative z-10 order-1 col-start-2 md:order-none md:col-start-2 md:row-start-1">
+              <div className="relative z-10 order-1 col-start-2 2xl:order-none 2xl:col-start-2 2xl:row-start-1">
                 <Node state={st} href="/path" className="justify-center">
                   {skillNames[g.skillId] ?? g.skillId}
                 </Node>
