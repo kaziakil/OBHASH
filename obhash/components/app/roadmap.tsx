@@ -18,7 +18,7 @@ export interface RoadmapProps {
 
 const box: Record<State, string> = {
   done: "border-primary bg-primary text-primary-foreground",
-  now: "border-primary bg-primary/10 text-foreground ring-2 ring-primary/30",
+  now: "border-primary bg-[color-mix(in_oklab,var(--primary)_10%,var(--card))] text-foreground ring-2 ring-primary/30",
   later: "border-dashed bg-card text-muted-foreground",
 };
 
@@ -83,7 +83,7 @@ export function Roadmap({ modules, skillNames, completed, hasBaseline, hasReasse
                 {g.items.map((m) => {
                   const ms: State = completed.includes(m.id) ? "done" : st === "later" ? "later" : "now";
                   return (
-                    <Link key={m.id} href="/path" className={cn("block border px-3 py-1.5 text-xs transition-colors hover:border-primary", ms === "done" ? "border-primary/50 bg-primary/10 text-foreground" : ms === "now" ? "bg-card" : "border-dashed bg-card text-muted-foreground")}>
+                    <Link key={m.id} href="/path" className={cn("block border px-3 py-1.5 text-xs transition-colors hover:border-primary", ms === "done" ? "border-primary/50 bg-[color-mix(in_oklab,var(--primary)_10%,var(--card))] text-foreground" : ms === "now" ? "bg-card" : "border-dashed bg-card text-muted-foreground")}>
                       {ms === "done" && <Check className="mr-1 inline size-3 text-primary" aria-hidden />}
                       {m.title}
                       <span className="ml-1 text-muted-foreground">· {m.minutes} min</span>
