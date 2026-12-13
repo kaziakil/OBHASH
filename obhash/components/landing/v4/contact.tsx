@@ -37,7 +37,7 @@ export function ContactPage() {
         </AnimatePresence>
         <aside style={{ display: "flex", flexDirection: "column", gap: 24, fontSize: 16 }}>
           <div><h2 style={{ fontSize: 20, margin: "0 0 6px" }}>Checking a result?</h2><p style={{ margin: 0 }}>Anyone can check a verified result on the <Link href="/verify">verify page</Link>.</p></div>
-          <div><h2 style={{ fontSize: 20, margin: "0 0 6px" }}>How scores work</h2><p style={{ margin: 0 }}>Read the <Link href="/docs/architecture">scoring method</Link> before you write.</p></div>
+          <div><h2 style={{ fontSize: 20, margin: "0 0 6px" }}>How scores work</h2><p style={{ margin: 0 }}>Read the <Link href="/docs#scoring">scoring method</Link> before you write.</p></div>
           <div><h2 style={{ fontSize: 20, margin: "0 0 6px" }}>Plans and payments</h2><p style={{ margin: 0 }}>Prices are on the <Link href="/pricing">pricing page</Link>.</p></div>
         </aside>
       </div>
