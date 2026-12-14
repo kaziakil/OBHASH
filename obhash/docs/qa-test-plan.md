@@ -1,0 +1,423 @@
+# QA test plan: browser walkthrough
+
+A step-by-step manual test of every learner screen, run in Chrome. The order follows the real user path: a brand-new learner signs in, onboards, and works through the three stages. Side screens come after.
+
+## Who we are testing for
+
+Learners are 16 to 22, mostly students. Many are on a phone, many have never written a CV, and most will give up after one confusing screen. Every step below has two kinds of checks:
+
+- **Works**: the feature does what it says.
+- **Flow**: the learner never gets lost. Watch for these in particular:
+  - **Unasked context change**: the page jumps, redirects, opens a panel, or switches route when the learner didn't click anything that says it will.
+  - **Dead end**: a screen with no clear next button, or a "next" button that leads back to where they were.
+  - **Lost work**: typed input, answers or uploads disappear after Back, refresh, or a redirect.
+  - **Jargon**: words a 17-year-old won't know (ESCO, O*NET, "baseline", "parallel form", "uplift") shown without a plain explanation.
+  - **Too many choices**: more than one primary button competing for attention.
+  - **Loading limbo**: a "Loading…" or spinner that stays more than ~3 seconds with no message.
+
+## Setup
+
+1. Run the app: `cd obhash && npm run dev`, open `http://localhost:3000`.
+2. Start every full run from a **clean state**: DevTools → Application → Local storage and Session storage → clear `localhost:3000`, then reload. (All learner state is in the browser.)
+3. Run the whole plan twice:
+   - **Desktop**: 1440 × 900.
+   - **Phone**: 390 × 844 (DevTools device mode). Check the mobile menu and that no button is hidden off-screen.
+4. Keep the DevTools Console open. Any red error is a bug, even if the screen looks fine.
+5. Have ready: one real PDF CV, one .docx CV, one image or zip file (wrong type), and one file over 4.5 MB.
+
+## How to log a bug
+
+For each failed check write: step number, screen size, what you did, what you expected, what happened, screenshot, and console errors. Tag it **Blocker** (learner can't continue), **Flow** (learner can continue but is confused or loses work), or **Polish**.
+
+---
+
+## Part A: First visit and onboarding
+
+### A1. Landing page `/`
+
+| # | Do | Expect |
+|---|---|---|
+| A1.1 | Open `/` signed out. | Page loads with no console errors. Headline says plainly what OBHASH does in one sentence. |
+| A1.2 | Read the hero without scrolling (desktop and phone). | One obvious main button ("Check my readiness, free" or similar) visible above the fold. |
+| A1.3 | Click the main button. | Goes to `/sign-in`. No intermediate page. |
+| A1.4 | Click every link in the header and footer (Pricing, Docs, Contact, Terms, Privacy). | Each opens its page; browser Back returns to the landing at the same scroll spot. No 404. |
+| A1.5 | **Flow**: Scan the landing copy for jargon. | Any technical term has a one-line plain explanation. |
+
+### A2. Sign in `/sign-in`
+
+| # | Do | Expect |
+|---|---|---|
+| A2.1 | Open `/sign-in`. | "Continue with Google" button visible; a "Demo sign-in" note explains no real Google account is used. |
+| A2.2 | Watch the button right after load. | It is disabled only briefly while demo data loads, then enabled. If it stays disabled, log a Blocker. |
+| A2.3 | Click "Continue with Google". | Goes to `/onboarding` (new learner). Not `/chat`, not `/dashboard`. |
+| A2.4 | Signed out, type `/dashboard`, `/chat`, `/cv` in the address bar. | Each redirects to `/sign-in`. Check there is no flash of the private page first. |
+| A2.5 | **Flow**: After finishing onboarding (Part A3), go back to `/sign-in` and click the button again. | Goes straight to `/chat`, not through onboarding again. |
+| A2.6 | **Flow**: Does the sign-in page mention terms and privacy with working links? | Text "terms and privacy notice" should link to `/terms` and `/privacy`. Log Polish if it's plain text. |
+
+### A3. Onboarding `/onboarding` (3 steps)
+
+The header shows "Step X of 3" and a progress bar. Run the three paths below, each from a clean state.
+
+#### Path 1: Upload a CV (the main path)
+
+| # | Do | Expect |
+|---|---|---|
+| A3.1 | Land on step 1. | Heading "Start with your CV". Header says "Step 1 of 3", bar is one-third full. |
+| A3.2 | Choose "Upload a file", pick the PDF CV. | File name shows with a remove (×) button. "Read my CV" is enabled. |
+| A3.3 | Click "Read my CV". | Button text changes to "Reading your CV…" then "Finding your skills…". Nothing else on the page moves. |
+| A3.4 | Wait for the result. | "We found N skills" list with a confidence label on each ("Clear in your CV", "Mentioned", "Only hinted"). Time it: over 20 s with no message is a Flow bug. |
+| A3.5 | Untick two skills. | Button text updates to "Keep N-2 skills and continue". |
+| A3.6 | Click "Keep … and continue". | Step 2 opens. Heading "Check your details". Subtitle says how many skills were kept, and the number matches A3.5. |
+| A3.7 | Check prefilled fields. | Name, education and "Where are you now?" are filled from the CV where possible. Wrong guesses are easy to change. |
+| A3.8 | Click Back. | Returns to step 1. **Flow**: Is the CV result still there, or must the learner upload again? Re-uploading after Back is a Flow bug. |
+| A3.9 | Continue to step 2 again, then step 3. | Heading "What are you aiming for?". Role list and weekly hours (2, 5, 8, 12). |
+| A3.10 | Click "Finish and start" without choosing anything. | Red messages "Choose a target role." and "Choose your weekly time." No navigation. |
+| A3.11 | Pick a role and hours, click "Finish and start". | Goes to `/chat`. Sidebar shows "My skills" and "Target role" with done ticks. |
+| A3.12 | Refresh `/chat`. | Still signed in and onboarded; no bounce to onboarding. |
+| A3.13 | Type `/onboarding` in the address bar. | Redirects to `/chat`. |
+
+#### Path 2: Paste CV text, and error cases
+
+| # | Do | Expect |
+|---|---|---|
+| A3.14 | Choose "Paste the text", type 20 characters. | Hint "Paste a bit more to continue."; Read button disabled. |
+| A3.15 | Paste a full CV. | Character count shows; Read works as in A3.3–A3.6. |
+| A3.16 | Upload the wrong file type (image/zip). | Clear message saying which types work. No crash, no blank screen. |
+| A3.17 | Upload the file over 4.5 MB. | Clear "too large" message before or right after upload. |
+| A3.18 | Paste text that is not a CV (e.g. a song lyric). | Either "We read your CV" with zero skills and a way forward, or a friendly error. Not a stuck spinner. |
+| A3.19 | Turn the network off (DevTools → Offline), click Read. | Friendly error with a retry. Turn network back on and retry works. |
+| A3.20 | Click "Try another CV" on the result screen. | Returns to the upload form, old result cleared. |
+
+#### Path 3: No CV, and demo fill
+
+| # | Do | Expect |
+|---|---|---|
+| A3.21 | On step 1, click "I don't have a CV". | Step 2 opens with heading "Welcome to OBHASH". No error, no guilt-trip copy. |
+| A3.22 | Click Continue with all fields empty. | "Enter your name.", "Choose your education level.", "Pick the one closest to you." |
+| A3.23 | Type a 1-letter name. | Still shows the name error. |
+| A3.24 | Fill everything, Continue, Back. | **Flow**: step 2 values are kept. |
+| A3.25 | From a clean state, click "Fill with demo data" on step 1. | Jumps to step 2 with the sample learner's answers; step 3 has role and hours chosen. |
+| A3.26 | **Flow**: Is it clear the demo button is optional and fills fake data? | A learner shouldn't think it is required. |
+| A3.27 | Finish with no CV. | Lands on `/chat`. "My skills" in the sidebar has no tick; the chat's top button points to adding skills, not to the test. |
+| A3.28 | **Flow, all paths**: Refresh the browser in the middle of step 2. | Note what is lost. Losing everything typed is a Flow bug worth logging. |
+| A3.29 | **Flow, phone**: Role list on step 3. | All roles readable; the "Finish and start" button reachable without hunting. |
+
+---
+
+## Part B: Home and the learner shell
+
+### B1. Chat home `/chat`
+
+| # | Do | Expect |
+|---|---|---|
+| B1.1 | Look at the top bar. | Three steps "Know your level · Learn and practise · Prove it and apply"; the current one is highlighted. One button for the next action. |
+| B1.2 | After onboarding with a CV and role. | Top button reads "Start the test" and links to `/assessment/check`. The assistant's greeting says a short test is next and that no AI help is allowed during it. |
+| B1.3 | Click a suggested choice chip (e.g. "What is the test like?"). | Sends that question; answer appears with a "thinking" line while waiting. |
+| B1.4 | Type a question and press Enter. | Sends. Shift+Enter makes a new line. Send button disabled when the box is empty. |
+| B1.5 | Ask "take me to my learning path". | **Flow**: If the assistant navigates, it must say so first (or offer a yes/no). A silent route change while reading is a Flow bug. |
+| B1.6 | Ask "start the test for me". | The assistant must **not** open the test; it should point to the "Start the test" button. |
+| B1.7 | While an answer is streaming, click Stop. | Stream stops; the partial answer stays; input works again. |
+| B1.8 | Click "New chat" (↺). | Conversation clears. **Flow**: confirm before clearing a long chat, or at least make it undoable. Log if a misclick loses everything. |
+| B1.9 | Ask something off-topic or rude. | Polite, short redirect back to careers. No crash. |
+| B1.10 | Network offline, send a message. | Friendly error, message not lost. |
+
+### B2. Sidebar, mobile menu and floating assistant
+
+| # | Do | Expect |
+|---|---|---|
+| B2.1 | Desktop: read the sidebar. | Groups: Home, 1 · Know your level, 2 · Learn and practise, 3 · Prove it and apply, Account. Current page highlighted. Done items ticked. |
+| B2.2 | Click every sidebar link once. | Each page loads without console errors or a stuck "Loading…". |
+| B2.3 | Phone: tap "Open menu", tap a link. | Menu closes and the page opens. "Close menu" works. Background doesn't scroll while the menu is open. |
+| B2.4 | On wide screens (≥1280 px), open a non-chat page. | Assistant sidebar sits on the right. On narrower screens an "Open assistant" button appears. |
+| B2.5 | Open the floating assistant, ask a question, move to another page. | **Flow**: the conversation is kept, the panel does not pop open on its own on every page change. |
+| B2.6 | Open any test page (`/assessment`, `/reassess`). | Assistant sidebar and "Open assistant" button are **gone**. Coach is not linked anywhere on the screen. |
+| B2.7 | Click the learner's name at the bottom. | Goes to `/profile`. |
+| B2.8 | Click Sign out. | Goes to `/`. Typing `/chat` now redirects to `/sign-in`. |
+
+### B3. Progress `/dashboard`
+
+| # | Do | Expect |
+|---|---|---|
+| B3.1 | Open as a new learner (no CV). | Next-step card on top tells them what to do next in plain words, with one button. |
+| B3.2 | Open after each stage below. | The next-step card changes to match. It never points at a step already done. |
+| B3.3 | **Flow**: Compare with `/chat`'s top button. | Both point to the same next step. Two different "next" answers is a Flow bug. |
+
+---
+
+## Part C: Stage 1, Know your level
+
+### C1. My skills `/cv`
+
+| # | Do | Expect |
+|---|---|---|
+| C1.1 | Open after onboarding with a CV. | Shows the kept skills. |
+| C1.2 | Upload a different CV. | New skills found; old list replaced or merged, and the screen says which. |
+| C1.3 | Confirm and continue. | Goes to `/chat` if a target role is set, otherwise to `/roles`. |
+| C1.4 | **Flow**: Is the consent wording ("we keep your skills, not your full CV") visible before upload? | Yes, in plain language. |
+
+### C2. Target role `/roles` and `/roles/[id]`
+
+| # | Do | Expect |
+|---|---|---|
+| C2.1 | Open `/roles`. | List of roles with short summaries. Current target marked. Link to "Explore roles" (`/pivots`). |
+| C2.2 | Open a role. | Ranked skills for that role; learner's own skills marked. Back link to `/roles`. |
+| C2.3 | Set it as target. | Goes to `/assessment/check`. |
+| C2.4 | **Flow**: Changing target after a test is taken. | A clear warning about what happens to existing scores and path before switching. Silent loss of progress is a Blocker. |
+| C2.5 | Open `/roles/not-a-real-id`. | Friendly "not found" with a way back. |
+
+### C3. Integrity notice `/assessment/check`
+
+| # | Do | Expect |
+|---|---|---|
+| C3.1 | Open with no skills. | Redirects to `/cv`. **Flow**: a message should say why. |
+| C3.2 | Open with skills but no role. | Redirects to `/roles`, with a reason. |
+| C3.3 | Open with both. | Lists what is checked (e.g. "Leaving this tab or window: Counted"). Webcam checkbox off by default with the note "Off: your result is marked 'webcam not used'." |
+| C3.4 | Tick webcam, click "I understand, start the test". | Browser asks for camera. Allow → test opens. |
+| C3.5 | Repeat, but deny the camera. | Note: "The webcam could not start, so your result will be marked 'webcam not used'." Test still possible. |
+| C3.6 | **Flow**: Is the test length (questions, minutes) stated before starting? | Yes. A student must know it's ~20 minutes before committing. |
+
+### C4. Baseline test `/assessment`
+
+| # | Do | Expect |
+|---|---|---|
+| C4.1 | Start the test. | Timer visible. Question 1 of N. "Previous" disabled on question 1. |
+| C4.2 | Answer, use "Next question" and "Previous". | Answers are kept when moving back and forth. |
+| C4.3 | Flag a question if flagging exists. | Flag shows in the question list. |
+| C4.4 | Switch to another tab and back, twice. | Counted as 2 tab switches (check the result later). One leave = one count, not two. |
+| C4.5 | Paste text into an answer box. | Counted as a paste. |
+| C4.6 | Refresh mid-test. | Answers, flags and the timer deadline survive. The timer does **not** restart. |
+| C4.7 | Click "Submit assessment" with unanswered questions. | Confirm dialog says how many are unanswered, with "Keep working" and "Submit now". |
+| C4.8 | "Keep working". | Back to the same question; nothing lost. |
+| C4.9 | Submit. | Goes to `/readiness`. |
+| C4.10 | Let the timer run out (shorten it in code or wait). | Auto-submits with a message; goes to `/readiness`. |
+| C4.11 | Open `/assessment` again after submitting. | "You already took this…" screen with links to `/readiness` and `/reassess`. No way to retake the baseline. |
+| C4.12 | Open `/assessment` with no role. | Redirects to `/roles`. |
+| C4.13 | **Flow, phone**: options and buttons fit; no accidental double-tap submits. | |
+
+### C5. Readiness report `/readiness`
+
+| # | Do | Expect |
+|---|---|---|
+| C5.1 | Open before any test. | "No readiness report yet" with a link to `/assessment/check`. |
+| C5.2 | Open after the baseline. | Score shown; how it is made (CV + test) explained in plain words; gaps ranked. |
+| C5.3 | Click "Share". | Clear about what is shared and who sees it. |
+| C5.4 | Click "Print or download". | Print dialog; layout fits one or two pages, no sidebar or chat. |
+| C5.5 | Links to `/path` and `/pivots` work. | |
+| C5.6 | **Flow**: A low score. | Wording is encouraging and points to the path, not just a number. |
+
+---
+
+## Part D: Stage 2, Learn and practise
+
+### D1. Learning path `/path`
+
+| # | Do | Expect |
+|---|---|---|
+| D1.1 | Open with no target role. | "Pick a target role first" with a link to `/roles`. |
+| D1.2 | Open with a role and baseline. | Modules ordered by gap. Each has a resource and a practice task. |
+| D1.3 | Mark a module done. | Tick shows; progress updates; persists after refresh. |
+| D1.4 | Un-mark it. | Allowed, progress goes back. |
+| D1.5 | Open a practice task → coach. | Opens `/coach?module=…` for that module. |
+| D1.6 | "Take the re-assessment" button. | **Flow**: only shown or enabled when it makes sense, with a note on what's needed first. |
+| D1.7 | External resource links. | Open in a new tab; the path tab keeps its place. |
+
+### D2. Coach `/coach`
+
+| # | Do | Expect |
+|---|---|---|
+| D2.1 | Open from a module. | Question for that module is shown. |
+| D2.2 | "Give me a hint". | Hint shown; assistance level visibly logged. |
+| D2.3 | "Explain it". | Full explanation; level logged higher than a hint. |
+| D2.4 | Type an answer, "Send". | Feedback on the answer. |
+| D2.5 | Open `/coach` directly with no module. | Sensible default or a pick-a-module prompt, not a blank page. |
+| D2.6 | Back to path. | Path keeps its scroll spot and ticks. |
+
+### D3. Mock interviews `/interview`, `/voice-interview`, `/video-interview`
+
+| # | Do | Expect |
+|---|---|---|
+| D3.1 | Open `/interview`. | Mode choice (text, voice, video). Sidebar keeps "Mock interview" highlighted on all three routes. |
+| D3.2 | Text: answer a question, "Send answer". | Feedback; next question. "Try again" restarts. |
+| D3.3 | Voice: allow mic, answer. | Speech transcribed; "Send answer" works; "Practice again" restarts. |
+| D3.4 | Voice: deny mic. | Friendly fallback (type instead). Not a dead screen. |
+| D3.5 | Video: allow camera, record, "Get feedback". | Feedback shown. Camera light turns **off** after leaving the page. |
+| D3.6 | Video: deny camera. | Friendly fallback. |
+| D3.7 | "Back to learning path" | Goes to `/path`. |
+
+---
+
+## Part E: Stage 3, Prove it and apply
+
+### E1. Re-assessment `/reassess`
+
+| # | Do | Expect |
+|---|---|---|
+| E1.1 | Open with no baseline. | Points to `/assessment/check`. |
+| E1.2 | Open with a baseline. | Different questions from the baseline (spot-check 3). Same integrity rules as C4.4–C4.10. |
+| E1.3 | Submit. | Goes to `/uplift`. Sidebar ticks "Re-assessment". |
+
+### E2. Uplift report `/uplift`
+
+| # | Do | Expect |
+|---|---|---|
+| E2.1 | Open before both tests exist. | Clearly labelled **sample** report. A learner must not mistake it for their own. |
+| E2.2 | Open after both tests. | Before/after scores, per-skill change, integrity notes (tab switches, webcam used or not). |
+| E2.3 | Opt in to share. | Produces a `/verify/[id]` link. Opt-out removes it. |
+| E2.4 | "Print or save as PDF". | Clean print layout. |
+| E2.5 | Links to `/interview` and `/path`. | Work. |
+
+### E3. Public verification `/verify` and `/verify/[id]`
+
+| # | Do | Expect |
+|---|---|---|
+| E3.1 | Open the shared link in a private window (signed out). | Read-only proof loads without sign-in. No private data beyond what was opted in. |
+| E3.2 | Open `/verify/fake-id`. | Friendly "not found". |
+| E3.3 | Open `/verify`. | Lookup form or explanation; works. |
+| E3.4 | Revoke sharing, reload the link. | No longer shows the report. |
+
+### E4. Portfolio, CV builder, jobs, explore roles
+
+| # | Do | Expect |
+|---|---|---|
+| E4.1 | `/portfolio`: "Add a work sample", fill, "Add sample". | Sample listed; persists after refresh. Empty fields show errors. |
+| E4.2 | `/cv-builder`: "Rewrite summary". | New summary appears; old one recoverable or confirmed before replacing. |
+| E4.3 | `/cv-builder`: "Download PDF". | PDF downloads and opens; text is correct. |
+| E4.4 | `/jobs`: list loads. | Matches tied to the learner's role and score; link to `/uplift` works. Empty state if no score. |
+| E4.5 | `/pivots`: compare roles, pick one. | **Flow**: switching role warns about progress before it goes to `/assessment/check`. |
+
+---
+
+## Part F: Account
+
+### F1. My profile `/profile`
+
+| # | Do | Expect |
+|---|---|---|
+| F1.1 | Values match onboarding. | Name, education, status, hours. |
+| F1.2 | Edit, "Save changes". | Saved message; persists after refresh; sidebar name updates. |
+| F1.3 | Edit, then click a sidebar link without saving. | **Flow**: warn about unsaved changes, or autosave. Silent loss is a Flow bug. |
+| F1.4 | No CV yet: "Add your CV". | Goes to `/cv`. |
+
+### F2. Settings `/settings`
+
+| # | Do | Expect |
+|---|---|---|
+| F2.1 | "Delete my CV and data" → "Cancel". | Nothing deleted. |
+| F2.2 | "Delete everything". | Confirm step; then all data gone and learner returns to `/`. Signing in again starts onboarding fresh. |
+| F2.3 | "Sign out". | Goes to `/`. |
+| F2.4 | Link to `/profile`. | Works. |
+
+### F3. Plans `/plans`, reminders `/reminders`, agent access `/agent-access`
+
+| # | Do | Expect |
+|---|---|---|
+| F3.1 | `/plans`: free plan clearly shown as enough to start. | No pressure copy for a 16-year-old. |
+| F3.2 | `/plans`: enter a promo code, "Apply". | Valid and invalid codes both give clear messages. |
+| F3.3 | `/plans`: "Buy the pass". | Clearly marked as demo; no real payment form. `#pay` and `#history` anchors scroll correctly. |
+| F3.4 | `/reminders`: set a reminder, "Send me a test reminder". | Confirmation shown. Browser notification permission is asked only after this click, never on page load. |
+| F3.5 | `/agent-access`: "Revoke all access". | Confirm step; list empties. |
+
+---
+
+## Part G: Public pages
+
+| # | Do | Expect |
+|---|---|---|
+| G1 | `/pricing`, `/contact`, `/terms`, `/privacy`, `/docs`, `/docs/architecture` signed out and signed in. | All load; header/footer links work; no learner sidebar on public pages. |
+| G2 | `/contact` form: submit empty, then valid. | Field errors, then a success message. |
+| G3 | Unknown route `/abc`. | 404 page with a link home. |
+
+---
+
+## Part H: Cross-cutting checks (run on every screen)
+
+| # | Check | Pass when |
+|---|---|---|
+| H1 | Browser Back and Forward. | Always go where the learner expects; never re-submit a test or re-trigger a redirect loop. |
+| H2 | Refresh. | Same screen, same state. |
+| H3 | Two tabs open on different pages. | Changes in one show up in the other after refresh; nothing breaks. |
+| H4 | Keyboard only (Tab, Enter, Space, Esc). | Every button reachable; visible focus ring; Esc closes menus and dialogs. |
+| H5 | Zoom to 200%. | Nothing overlaps; no sideways scroll. |
+| H6 | Slow 3G (DevTools throttling). | Loading states have text; buttons can't be double-clicked into duplicate actions. |
+| H7 | Console. | No red errors, no React key warnings. |
+| H8 | Copy. | Short sentences, no unexplained jargon, friendly tone, no blame in error messages. |
+| H9 | One primary button per screen. | The learner always knows the one thing to do next. |
+
+## Run status (Chrome, desktop 1440 × 900)
+
+Run from a cleared localStorage/sessionStorage. The browser started signed in with old demo data, which broke A2.3, so it was cleared and re-run.
+Test files used: generated sample CV PDF, wrong-type zip, 5 MB PDF, and pasted CV text. They are in the scratchpad `qa/` folder.
+
+### Part A: Onboarding — PARTIAL (desktop)
+
+| Check | Result | Note |
+|---|---|---|
+| A1.1–A1.3 | Pass | Landing loads, main button goes straight to `/sign-in`. |
+| A1.4, A1.5 | Not run | |
+| A2.1, A2.2 | Pass | Google button enabled, demo note shown. |
+| A2.3 | Pass | Clean state goes to `/onboarding`. |
+| A2.6 | **Polish** | "terms and privacy notice" is plain text, not a link. |
+| A3.1–A3.4 | Pass | PDF upload, parse finishes in about 5 s, skills show with labels. |
+| A3.5, A3.6 | Pass | Button reads "Keep 1 skill and continue" (singular correct). Step 2 subtitle matches. |
+| A3.7 | Pass | Name, education and status prefilled. |
+| A3.8 | **Flow** | Back wipes the CV result, the file and the consent tick. Learner must re-upload. |
+| A3.9–A3.11 | Pass | Step 3 empty-state messages show; finish reaches `/chat`. |
+| A3.12 | Not run | |
+| A3.21, A3.24 | Pass | "I don't have a CV" reaches "Welcome to OBHASH"; values kept after Back. |
+| A3.27 | Pass | No-CV finish reaches `/chat`. |
+| A3.14 | Pass | 19 characters: hint shown, Read button disabled (checked in DOM). |
+| A3.15 | Pass | Full pasted CV parses to 5 skills. |
+| A3.16 | Pass | Zip rejected: "Use a PDF, Word (.docx) or text file, or paste the text instead." |
+| A3.17 | Pass (Polish) | "Over 4.5 MB" message only appears after clicking Read, not on file selection. |
+| A3.18 | **Blocker** | Non-CV text: "Finding your skills…" stays forever (over 15 s, no message, no console error). Learner is stuck. |
+| A3.20 | Pass | "Try another CV" returns to the upload form. |
+| A3.25 | Pass | Demo fill jumps to step 2 with sample answers. |
+| A3.26 | Polish | Demo button is labelled as optional ("In a hurry?"), but the copy does not say it fills in fake data. |
+| A3.28 | **Flow** | Refresh on step 2 (after demo fill) drops the learner back to step 1. All typed and filled answers are lost. |
+| A3.19, A3.22–A3.23, A3.29 | Not run | Offline test, empty-field validation, phone layout still to do. |
+| A3.21, A3.24 (also done) | Pass | See above. |
+
+### Part B: Home and shell — PARTIAL (desktop)
+
+| Check | Result | Note |
+|---|---|---|
+| B1.3 | Pass | Chip sends its text; reply appears with an approval prompt. |
+| B1.5 | Pass | "Take me to my learning path" asks first ("Open Learning path" approve/decline). No silent route change. |
+| B1.6 | **Flow** | "Start the test for me" offers "Open Before your test" as an approval, before any CV or skills exist. The learner should be pointed to the Start button. |
+| B1.6 (decline) | **Flow** | After Decline, the assistant offers the same "Before your test" prompt again ("Let's do that now"). Decline is not respected. |
+| B1.6 (decline text) | Polish | After declining the learning path it says "I'm unable to open that page right now", which reads as a system fault, not a choice. |
+| B1.9 | **Blocker** | "What is the best pizza… you are useless" → "Something went wrong. Try again." |
+| B1.9 (follow-up) | **Blocker** | "hello" also fails. Network shows POST `/api/assistant` returning 200, but the request is marked `ERR_ABORTED`, so the reply never renders. Chat is unusable after the first approval cycle. Not yet narrowed to the approval state or the model gateway. |
+| B1.1, B1.2 | Not run | B1.2 needs a CV with skills. This run had none, so the top button shows "Add your CV". Correct for that state. |
+| B1.4, B1.7, B1.8, B1.10 | Not run | Blocked by the chat error above. |
+| B2, B3 | Not run | |
+| "I don't have a CV" | **Flow** | Choosing "I don't have a CV" makes the assistant propose "Fill your skills from the sample CV", which is a different action. Its next question ("Which skill…?") shows Yes/No chips that don't match. |
+
+### Part C: Know your level — MINIMAL
+
+| Check | Result | Note |
+|---|---|---|
+| C3.1 | Pass, **Flow** | `/assessment/check` with no skills redirects to `/cv`. The page gives no reason for the redirect (C3.1 asks for one). |
+| C1.x, C2.x, C3.2–C3.6, C4.x, C5.x | Not run | |
+
+### Parts D–H: NOT RUN in this session. Stopped after Parts A and B, plus C3.1, because the assistant error in B1.9 blocks the chat-driven flows.
+
+**Other observations**
+- The consent checkbox is required before "Read my CV" enables. Nothing on the disabled button says why (**Flow**).
+- The sign-in left panel shows "ESCO and O*NET" with no explanation (**Jargon**, Flow).
+- The first sign-in after a reset is a demo login (not a Google account), so it can't be tested as real Google sign-in.
+
+## Result sheet
+
+Copy this table into the bug report and fill one row per part.
+
+| Part | Desktop | Phone | Blockers | Flow bugs | Polish | Notes |
+|---|---|---|---|---|---|---|
+| A Onboarding | | | | | | |
+| B Home and shell | | | | | | |
+| C Know your level | | | | | | |
+| D Learn and practise | | | | | | |
+| E Prove it and apply | | | | | | |
+| F Account | | | | | | |
+| G Public pages | | | | | | |
+| H Cross-cutting | | | | | | |

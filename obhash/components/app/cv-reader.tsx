@@ -1,10 +1,10 @@
 "use client";
 
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { Check, FileText, Loader2, Upload, X } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
-import { CV_ACCEPT, CvReadError, extractCvText } from "@/lib/cv/extract-text";
+import { CV_ACCEPT, CvReadError, MAX_CV_BYTES, extractCvText } from "@/lib/cv/extract-text";
 import { SKILL_NAMES } from "@/lib/assistant/tools";
 import type { CvResult } from "@/app/api/cv/route";
 import type { CvFile } from "@/store/types";
@@ -39,17 +39,43 @@ export function CvReader({
   const [error, setError] = useState("");
   const [drag, setDrag] = useState(false);
   const input = useRef<HTMLInputElement>(null);
+  const [tick, setTick] = useState(0);
+  const abort = useRef<AbortController | null>(null);
 
+  // While a CV is read, the status line moves on every 2 seconds so the wait never looks stuck.
+  useEffect(() => {
+    if (!busy) return;
+    const t = setInterval(() => setTick((n) => n + 1), 2_000);
+    return () => clearInterval(t);
+  }, [busy]);
+  // Leaving the step (e.g. "I don't have a CV") cancels a read still running in the background.
+  useEffect(() => () => abort.current?.abort(), []);
+
+  /** Checks size as soon as a file is picked, so the learner doesn't wait for "Read" to learn it's too big. */
+  function pick(f: File) {
+    setFile(f);
+    setError(f.size > MAX_CV_BYTES ? "That file is over 4.5 MB. Try a smaller file, or paste the text instead." : "");
+  }
+
+  const hasInput = mode === "file" ? !!file && file.size <= MAX_CV_BYTES : pasted.trim().length >= 40;
   const ready = consent && (mode === "file" ? !!file : pasted.trim().length >= 40) && !busy;
 
   async function read() {
     setError("");
+    setTick(0);
     try {
       setBusy("reading");
       const text = mode === "file" && file ? await extractCvText(file) : pasted.trim();
       setBusy("finding");
       const kept = mode === "file" && file ? keepFile(file, ownerId) : Promise.resolve(null);
-      const res = await fetch("/api/cv", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ text: text.slice(0, 20_000), consent: true }) });
+      abort.current = new AbortController();
+      let res: Response;
+      try {
+        res = await fetch("/api/cv", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ text: text.slice(0, 20_000), consent: true }), signal: AbortSignal.any([abort.current.signal, AbortSignal.timeout(40_000)]) });
+      } catch {
+        if (abort.current?.signal.aborted) return;
+        throw new CvReadError("Reading took too long or the connection dropped. Check your internet and try again, or add skills yourself.");
+      }
       const data = await res.json();
       if (!res.ok) throw new CvReadError(data.error ?? "Something went wrong. Try again.");
       const r = data as CvResult;
@@ -82,7 +108,7 @@ export function CvReader({
       {mode === "file" ? (
         <div
           onDragOver={(e) => { e.preventDefault(); setDrag(true); }} onDragLeave={() => setDrag(false)}
-          onDrop={(e) => { e.preventDefault(); setDrag(false); const f = e.dataTransfer.files[0]; if (f) { setFile(f); setError(""); } }}
+          onDrop={(e) => { e.preventDefault(); setDrag(false); const f = e.dataTransfer.files[0]; if (f) pick(f); }}
           className={cn("flex flex-col items-center gap-2 border border-dashed p-6 text-center", drag && "border-primary bg-primary/5")}
         >
           {file ? (
@@ -98,7 +124,7 @@ export function CvReader({
               <p className="text-xs text-muted-foreground">PDF, Word (.docx) or text, up to 4.5 MB</p>
             </>
           )}
-          <input ref={input} type="file" accept={CV_ACCEPT} className="sr-only" aria-label="CV file" onChange={(e) => { const f = e.target.files?.[0]; if (f) { setFile(f); setError(""); } e.target.value = ""; }} />
+          <input ref={input} type="file" accept={CV_ACCEPT} className="sr-only" aria-label="CV file" onChange={(e) => { const f = e.target.files?.[0]; if (f) pick(f); e.target.value = ""; }} />
           <Button type="button" variant="outline" size="sm" onClick={() => input.current?.click()}>{file ? "Choose another file" : "Choose a file"}</Button>
         </div>
       ) : (
@@ -121,6 +147,8 @@ export function CvReader({
         </span>
       </label>
 
+      {!busy && !error && hasInput && !consent && <p className="text-xs text-muted-foreground">Tick the box above so we can read your CV.</p>}
+      {busy && <ReadProgress tick={tick} />}
       {error && <p role="alert" className="border border-destructive/40 p-3 text-sm text-destructive">{error}</p>}
 
       <div className="flex flex-col-reverse items-stretch gap-3 sm:flex-row sm:items-center">
@@ -151,8 +179,7 @@ export function forgetFile(f: CvFile | null) {
 }
 
 /** Onboarding step: read the CV, then review every skill before anything is saved. */
-export function CvStep({ onDone, onSkip }: { onDone: (r: CvReadResult) => void; onSkip: () => void }) {
-  const [result, setResult] = useState<CvReadResult | null>(null);
+export function CvStep({ onDone, onSkip, result, setResult }: { onDone: (r: CvReadResult) => void; onSkip: () => void; result: CvReadResult | null; setResult: (r: CvReadResult | null) => void }) {
 
   if (result) {
     const kept = result.skills.filter((s) => s.keep).length;
@@ -214,3 +241,25 @@ export function CvStep({ onDone, onSkip }: { onDone: (r: CvReadResult) => void; 
 }
 
 export const confidenceLabel = (c: FoundSkill["confidence"]) => (c === "high" ? "Clear in your CV" : c === "medium" ? "Mentioned" : "Only hinted");
+
+const PROGRESS = [
+  "Opening your CV…",
+  "Reading your education…",
+  "Reading your work and projects…",
+  "Matching your skills to job skill lists…",
+  "Checking how clear each skill is…",
+  "Almost there, putting your list together…",
+  "Still working. Long CVs can take up to 30 seconds…",
+];
+
+/** A status line and bar that move every 2 seconds while the CV is read. */
+function ReadProgress({ tick }: { tick: number }) {
+  const msg = PROGRESS[Math.min(tick, PROGRESS.length - 1)];
+  const pct = Math.min(95, 10 + tick * 7);
+  return (
+    <div role="status" aria-live="polite" className="space-y-1.5">
+      <div className="h-1.5 overflow-hidden bg-muted"><div className="h-full bg-primary transition-[width] duration-700" style={{ width: `${pct}%` }} /></div>
+      <p className="text-xs text-muted-foreground">{msg} <span className="tabular-nums">({tick * 2}s)</span> You can keep reading this page or skip with &ldquo;I don&apos;t have a CV&rdquo;.</p>
+    </div>
+  );
+}

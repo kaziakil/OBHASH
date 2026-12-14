@@ -42,7 +42,7 @@ export default function AssessmentPage() {
   const submitted = useRef(false);
 
   useEffect(() => {
-    if (hydrated && !targetRoleId) router.replace("/roles");
+    if (hydrated && !targetRoleId) router.replace("/roles?from=test");
   }, [hydrated, targetRoleId, router]);
 
   // Restore draft or start the clock

@@ -26,6 +26,14 @@ const educations = ["Higher secondary", "Diploma", "Bachelor's degree", "Master'
 const DEMO_ROLE = "junior-data-analyst";
 const selectCls = "h-11 w-full border border-input bg-background px-3 text-sm outline-none focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/50";
 
+// The draft is kept in this tab's sessionStorage, so a refresh or Back never loses answers.
+const DRAFT_KEY = "obhash-onboarding";
+type Draft = { step: number; cvResult: CvReadResult | null; cvSkills: FoundSkill[]; cvData: CvProfile | null; cvFile: CvReadResult["file"]; name: string; education: string; status: LearnerProfile["status"] | null; roleId: string | null; weeklyHours: number | null };
+function loadDraft(): Partial<Draft> {
+  if (typeof window === "undefined") return {};
+  try { return JSON.parse(sessionStorage.getItem(DRAFT_KEY) ?? "{}"); } catch { return {}; }
+}
+
 function Choice({ checked, onClick, children }: { checked: boolean; onClick: () => void; children: React.ReactNode }) {
   return (
     <button type="button" role="radio" aria-checked={checked} onClick={onClick}
@@ -45,16 +53,24 @@ export default function OnboardingPage() {
   const roles = useRoles();
 
   // Steps: 0 = CV, 1 = about you, 2 = target role
-  const [step, setStep] = useState(0);
-  const [cvSkills, setCvSkills] = useState<FoundSkill[]>([]);
-  const [cvData, setCvData] = useState<CvProfile | null>(null);
-  const [cvFile, setCvFileLocal] = useState<CvReadResult["file"]>(null);
-  const [name, setName] = useState(profile?.name ?? "");
-  const [education, setEducation] = useState(profile?.education ?? "");
-  const [status, setStatus] = useState<LearnerProfile["status"] | null>(null);
-  const [roleId, setRoleId] = useState<string | null>(null);
-  const [weeklyHours, setWeeklyHours] = useState<number | null>(null);
+  const [draft] = useState(loadDraft);
+  const [step, setStep] = useState(draft.step ?? 0);
+  const [cvResult, setCvResult] = useState<CvReadResult | null>(draft.cvResult ?? null);
+  const [cvSkills, setCvSkills] = useState<FoundSkill[]>(draft.cvSkills ?? []);
+  const [cvData, setCvData] = useState<CvProfile | null>(draft.cvData ?? null);
+  const [cvFile, setCvFileLocal] = useState<CvReadResult["file"]>(draft.cvFile ?? null);
+  const [name, setName] = useState(draft.name ?? profile?.name ?? "");
+  const [education, setEducation] = useState(draft.education ?? profile?.education ?? "");
+  const [status, setStatus] = useState<LearnerProfile["status"] | null>(draft.status ?? null);
+  const [roleId, setRoleId] = useState<string | null>(draft.roleId ?? null);
+  const [weeklyHours, setWeeklyHours] = useState<number | null>(draft.weeklyHours ?? null);
   const [tried, setTried] = useState(false);
+
+  useEffect(() => {
+    if (onboarded) return;
+    const d: Draft = { step, cvResult, cvSkills, cvData, cvFile, name, education, status, roleId, weeklyHours };
+    sessionStorage.setItem(DRAFT_KEY, JSON.stringify(d));
+  }, [onboarded, step, cvResult, cvSkills, cvData, cvFile, name, education, status, roleId, weeklyHours]);
 
   useEffect(() => {
     if (!hydrated) return;
@@ -99,6 +115,7 @@ export default function OnboardingPage() {
     if (cvSkills.length || cvData) setCvConsent(true);
     if (cvData) setCvProfile(cvData);
     if (cvFile) { if (oldFile?.pathname !== cvFile.pathname) forgetFile(oldFile); setCvFile(cvFile); }
+    sessionStorage.removeItem(DRAFT_KEY);
     router.replace("/chat");
   }
 
@@ -123,7 +140,7 @@ export default function OnboardingPage() {
           <div className="mb-6 flex flex-col gap-3 border border-dashed bg-background p-4 sm:flex-row sm:items-center sm:justify-between">
             <div className="flex items-start gap-2 text-sm">
               <DemoBadge />
-              <p className="text-muted-foreground">In a hurry? Fill the steps with the sample learner&apos;s answers.</p>
+              <p className="text-muted-foreground">Optional. In a hurry? Fill every step with made-up answers from a sample learner, to look around.</p>
             </div>
             <Button type="button" variant="outline" onClick={fillDemo} disabled={!demo.data} className="h-10 shrink-0"><Sparkles className="size-4" aria-hidden />Fill with demo data</Button>
           </div>
@@ -131,7 +148,7 @@ export default function OnboardingPage() {
           <AnimatePresence mode="wait">
             {step === 0 ? (
               <motion.div key="s0" initial={{ opacity: 0, x: 16 }} animate={{ opacity: 1, x: 0 }} exit={{ opacity: 0, x: -16 }} className="border bg-background p-5 sm:p-8">
-                <CvStep onDone={cvDone} onSkip={() => { setCvSkills([]); setCvData(null); forgetFile(cvFile); setCvFileLocal(null); setStep(1); }} />
+                <CvStep result={cvResult} setResult={setCvResult} onDone={cvDone} onSkip={() => { setCvResult(null); setCvSkills([]); setCvData(null); forgetFile(cvFile); setCvFileLocal(null); setStep(1); }} />
               </motion.div>
             ) : step === 1 ? (
               <motion.form key="s1" onSubmit={next} noValidate initial={{ opacity: 0, x: 16 }} animate={{ opacity: 1, x: 0 }} exit={{ opacity: 0, x: -16 }} className="space-y-6 border bg-background p-5 sm:p-8">

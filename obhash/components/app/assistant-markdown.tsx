@@ -117,7 +117,8 @@ export function AssistantMarkdown({ text, onPick }: { text: string; onPick?: (ch
 
   // A reply that ends with a yes/no question but gives no options still gets buttons, so the learner can click.
   const ask = lines.map((l) => l.trim()).filter(Boolean).at(-1) ?? "";
-  if (onPick && !choicesShown && ask.endsWith("?") && YES_NO.test(ask)) {
+  const lastQ = ask.split(/(?<=[.!])\s+/).at(-1) ?? ask;
+  if (onPick && !choicesShown && lastQ.endsWith("?") && YES_NO.test(lastQ) && !/^\W*(which|what|where|when|who|whose|how|why)\b/i.test(lastQ)) {
     blocks.push(
       <div key={blocks.length} className="flex flex-wrap gap-1.5" role="group" aria-label="Suggested replies">
         {["Yes, please", "No, thanks"].map((r) => (

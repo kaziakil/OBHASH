@@ -29,8 +29,8 @@ export default function IntegrityCheckPage() {
 
   useEffect(() => {
     if (!hydrated) return;
-    if (!targetRoleId) router.replace("/roles");
-    else if (!confirmedSkills.length) router.replace("/cv");
+    if (!targetRoleId) router.replace("/roles?from=test");
+    else if (!confirmedSkills.length) router.replace("/cv?from=test");
   }, [hydrated, targetRoleId, confirmedSkills.length, router]);
 
   async function start() {

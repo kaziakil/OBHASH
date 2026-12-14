@@ -2,7 +2,7 @@
 
 import { itemMotion, motion, Presence } from "@/components/app/motion";
 import { useRouter } from "next/navigation";
-import { useState } from "react";
+import { useState, useSyncExternalStore } from "react";
 import { X } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Label } from "@/components/ui/label";
@@ -30,6 +30,8 @@ export default function CvPage() {
   const [newFile, setNewFile] = useState<CvReadResult["file"]>(null);
   const [adding, setAdding] = useState("");
   const [saved, setSaved] = useState(false);
+  // Set when the test page sent the learner here, so we can say why.
+  const fromTest = useSyncExternalStore(() => () => {}, () => new URLSearchParams(window.location.search).get("from") === "test", () => false);
 
   const name = (id: string) => skills.data?.find((s) => s.id === id)?.name ?? id;
   const edit = (next: LearnerSkill[]) => { setList(next); setSaved(false); };
@@ -75,6 +77,7 @@ export default function CvPage() {
       <p className="mb-2 text-xs font-medium uppercase tracking-wide text-primary">Step 1 · Know your level</p>
       <PageHeader title="Your CV and skills" intro="Add your CV and we'll find the skills you already have. Check them, then save. We match skills to international skill lists, so your report compares fairly with real job posts." />
 
+      {fromTest && <p role="status" className="mb-4 border border-primary/40 bg-primary/5 p-3 text-sm">Before the test, we need your skills. Add your CV or pick at least one skill below, then save.</p>}
       <section className="border bg-card p-4 sm:p-6" aria-label="Read a CV">
         <CvReader onResult={onResult} sample={demo.data ? useSample : undefined} />
       </section>

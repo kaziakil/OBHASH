@@ -123,7 +123,11 @@ export async function POST(req: Request) {
 
   try {
     let best: CvResult | null = null;
+    // Stay inside maxDuration: each model gets what's left of a 25 s budget, and no new try starts in the last 5 s.
+    const deadline = Date.now() + 25_000;
     for (const model of ATTEMPTS) {
+      const left = deadline - Date.now();
+      if (left < 5_000) break;
       try {
         const { toolCalls, finishReason } = await generateText({
           model,
@@ -133,6 +137,7 @@ export async function POST(req: Request) {
           toolChoice: { type: "tool", toolName: "report_cv" },
           reasoning: "none",
           maxOutputTokens: 3000,
+          abortSignal: AbortSignal.timeout(Math.min(left, 15_000)),
         });
         const call = toolCalls.find((c) => c.toolName === "report_cv");
         if (call && !call.dynamic) {
@@ -147,7 +152,7 @@ export async function POST(req: Request) {
       }
     }
     if (best) return Response.json(best);
-    throw new Error("No CV result returned.");
+    return fail("We couldn't find skills or work history in that text. If it's your CV, try again, or add skills yourself.", 422);
   } catch (e) {
     console.error("[cv]", e);
     const detail = process.env.NODE_ENV === "development" ? ` (${(e as Error).message.slice(0, 300)})` : "";

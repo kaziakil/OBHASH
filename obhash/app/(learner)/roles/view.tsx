@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { useState } from "react";
+import { useState, useSyncExternalStore } from "react";
 import { Search } from "lucide-react";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
@@ -14,12 +14,15 @@ export default function RolesPage() {
   const { targetRoleId } = useLearnerStore();
   const roles = useRoles();
   const [q, setQ] = useState("");
+  // Set when the test page sent the learner here, so we can say why.
+  const fromTest = useSyncExternalStore(() => () => {}, () => new URLSearchParams(window.location.search).get("from") === "test", () => false);
   const list = (roles.data ?? []).filter((r) => `${r.title} ${r.summary}`.toLowerCase().includes(q.trim().toLowerCase()));
 
   return (
     <div>
       <p className="mb-2 text-xs font-medium uppercase tracking-wide text-primary">Step 1 · Know your level</p>
       <PageHeader title="Choose your target role" intro="Pick the job you want. We rank its skills by how often employers ask for them." />
+      {fromTest && <p role="status" className="mb-4 border border-primary/40 bg-primary/5 p-3 text-sm">Before the test, choose the job you are aiming for. The test is built for that role.</p>}
       <div className="relative mb-4 max-w-md">
         <Label htmlFor="role-search" className="sr-only">Search roles</Label>
         <Search className="pointer-events-none absolute left-2.5 top-2.5 size-4 text-muted-foreground" aria-hidden />

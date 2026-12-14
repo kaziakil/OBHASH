@@ -37,6 +37,10 @@ function getChat() {
   return chat;
 }
 
+const DECLINED = "The learner declined this action.";
+const SKIPPED = "The learner skipped this and wrote something else.";
+const isPending = (p: AssistantMessage["parts"][number]) => p.type.startsWith("tool-") && "state" in p && (p.state === "input-available" || p.state === "input-streaming");
+
 type ToolPart = Extract<AssistantMessage["parts"][number], { type: `tool-${ToolName}` }>;
 
 const SETTING_LABEL = { reminders: "Study reminders", publicVerification: "Public result page", employerVisibility: "Employer visibility" } as const;
@@ -179,7 +183,7 @@ export function Assistant({ className, onClose, variant = "panel" }: { className
   function decide(p: ToolPart, approve: boolean) {
     const tool = p.type.slice(5) as ToolName;
     if (!approve) {
-      addToolOutput({ tool, toolCallId: p.toolCallId, output: "The learner declined this action." });
+      addToolOutput({ tool, toolCallId: p.toolCallId, output: DECLINED });
       return;
     }
     try {
@@ -189,11 +193,19 @@ export function Assistant({ className, onClose, variant = "panel" }: { className
     }
   }
 
+  /** Sends a message. Any approval card still open is marked skipped first, so the history stays valid. */
+  function send(text: string) {
+    if (messages.some((m) => m.parts.some(isPending))) {
+      setMessages(messages.map((m) => ({ ...m, parts: m.parts.map((p) => (isPending(p) ? { ...p, state: "output-available", output: SKIPPED } as typeof p : p)) })));
+    }
+    sendMessage({ text });
+  }
+
   function submit(e?: React.FormEvent) {
     e?.preventDefault();
     const text = input.trim();
     if (!text || busy) return;
-    sendMessage({ text });
+    send(text);
     setInput("");
     if (box.current) box.current.style.height = "auto";
   }
@@ -231,7 +243,7 @@ export function Assistant({ className, onClose, variant = "panel" }: { className
             </p>
             <div className="flex flex-col items-start gap-1.5">
               {welcome.choices.map((t) => (
-                <button key={t} type="button" onClick={() => sendMessage({ text: t })} className="group flex items-center gap-2 rounded-full border border-primary/30 bg-background px-4 py-1.5 text-left hover:border-primary hover:bg-primary/5">
+                <button key={t} type="button" onClick={() => send(t)} className="group flex items-center gap-2 rounded-full border border-primary/30 bg-background px-4 py-1.5 text-left hover:border-primary hover:bg-primary/5">
                   {t}<ArrowRight aria-hidden className="size-4 shrink-0 text-primary transition-transform group-hover:translate-x-0.5" />
                 </button>
               ))}
@@ -247,7 +259,7 @@ export function Assistant({ className, onClose, variant = "panel" }: { className
                   ? <p key={i} className="max-w-[85%] whitespace-pre-wrap rounded-[18px] rounded-br-[6px] bg-primary px-3.5 py-2 text-primary-foreground">{p.text}</p>
                   : <div key={i} className="max-w-[90%] rounded-[18px] rounded-bl-[6px] bg-muted px-3.5 py-2.5">
                       {/* Choices are clickable only on the latest reply, and not while a reply is streaming. */}
-                      <AssistantMarkdown text={p.text} onPick={m.id === last?.id && !busy ? (t) => sendMessage({ text: t }) : undefined} />
+                      <AssistantMarkdown text={p.text} onPick={m.id === last?.id && !busy ? (t) => send(t) : undefined} />
                     </div>;
               }
               if (!p.type.startsWith("tool-")) return null;
@@ -266,11 +278,11 @@ export function Assistant({ className, onClose, variant = "panel" }: { className
                   </div>
                 );
               }
-              const declined = t.state === "output-available" && t.output === "The learner declined this action.";
+              const declined = t.state === "output-available" && (t.output === DECLINED || t.output === SKIPPED);
               return (
                 <p key={i} className={cn("flex items-center gap-1.5 text-xs", t.state === "output-error" ? "text-destructive" : "text-muted-foreground")}>
                   {t.state === "output-error" ? <X className="size-3.5" aria-hidden /> : declined ? <X className="size-3.5" aria-hidden /> : <Check className="size-3.5 text-primary" aria-hidden />}
-                  {describe(t)}{t.state === "output-error" ? `: ${t.errorText}` : declined ? " (declined)" : ""}
+                  {describe(t)}{t.state === "output-error" ? `: ${t.errorText}` : declined ? (t.output === SKIPPED ? " (not answered)" : " (declined)") : ""}
                 </p>
               );
             })}

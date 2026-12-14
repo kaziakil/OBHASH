@@ -36,7 +36,7 @@ export default function SignInPage() {
           <h2 className="font-heading text-3xl font-bold sm:text-4xl">AI coaches you. Your score is earned without it.</h2>
           <p className="mt-3 max-w-md opacity-90">Your readiness report shows what you can do on your own, so employers and institutions can trust it.</p>
           <ul className="mt-6 space-y-2 text-sm">
-            {["Skills mapped to ESCO and O*NET", "Free learning resources first"].map((t) => (
+            {["Skills matched to international job skill lists (ESCO and O*NET)", "Free learning resources first"].map((t) => (
               <li key={t} className="flex items-center gap-2"><Check className="size-4" aria-hidden />{t}</li>
             ))}
           </ul>
@@ -55,7 +55,7 @@ export default function SignInPage() {
             <p className="text-muted-foreground">Demo sign-in. No Google account is used. You will continue as the demo learner{demo.data ? ` ${demo.data.profile.name}` : ""}.</p>
           </div>
           <p className="mt-4 text-xs text-muted-foreground">We keep your skills, not your full CV, unless you choose to keep it. Free to start. No card needed.</p>
-          <p className="mt-2 text-xs text-muted-foreground">By continuing you agree to the terms and privacy notice.</p>
+          <p className="mt-2 text-xs text-muted-foreground">By continuing you agree to the <Link href="/terms" className="underline underline-offset-2">terms</Link> and <Link href="/privacy" className="underline underline-offset-2">privacy notice</Link>.</p>
         </div>
       </main>
     </div>
