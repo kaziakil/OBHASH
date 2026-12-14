@@ -5,11 +5,9 @@ import { isExamRoute, tools, type AssistantMessage } from "@/lib/assistant/tools
 // Streaming replies can take a while; allow up to 30 seconds.
 export const maxDuration = 30;
 
-// Model through the Vercel AI Gateway. The key is read from AI_GATEWAY_API_KEY.
-// Free-tier tool-calling chat model on the gateway ($0; meta/muse-ember-1.1 needs purchased credit).
-// Skipped: free models whose terms keep or train on prompts, and tool-selection-only models.
+
 const MODEL = "nvidia/nemotron-3.5-lightning-free";
-// Tried in order if the main model errors or is unavailable. Free-tier models only.
+
 const FALLBACKS = ["recursive/flint-v1.1"];
 
 // Sent with every message, so every word costs tokens. Keep it tight; the page list lives in the navigate tool's enum.
