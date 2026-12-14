@@ -7,14 +7,17 @@ import { cn } from "@/lib/utils";
 import { CV_ACCEPT, CvReadError, extractCvText } from "@/lib/cv/extract-text";
 import { SKILL_NAMES } from "@/lib/assistant/tools";
 import type { CvResult } from "@/app/api/cv/route";
+import type { CvFile } from "@/store/types";
+import { useLearnerStore } from "@/store/client/learner-store";
 
 export type FoundSkill = CvResult["skills"][number] & { keep: boolean };
 
-export type CvReadResult = { skills: FoundSkill[]; name: string; education: string | null; status: CvResult["status"] };
+export type CvReadResult = { skills: FoundSkill[]; name: string; education: string | null; status: CvResult["status"]; profile: CvResult["profile"]; file: CvFile | null };
 
 /**
- * Reads a CV: upload (PDF, Word, text) or paste. The file is read in the browser; only its text is sent,
- * after consent, to find skills. Used by onboarding and by the CV page.
+ * Reads a CV: upload (PDF, Word, text) or paste. The file is read in the browser and its text is sent,
+ * after consent, to find skills. An uploaded file is also kept privately (Vercel Blob) so the learner can
+ * download it from their profile; if keeping it fails, reading still works. Used by onboarding and the CV page.
  */
 export function CvReader({
   onResult,
@@ -27,6 +30,7 @@ export function CvReader({
   /** Offer "Use a sample CV" as a third option */
   sample?: () => void;
 }) {
+  const ownerId = useLearnerStore((s) => s.ownerId);
   const [mode, setMode] = useState<"file" | "paste">("file");
   const [file, setFile] = useState<File | null>(null);
   const [pasted, setPasted] = useState("");
@@ -44,12 +48,14 @@ export function CvReader({
       setBusy("reading");
       const text = mode === "file" && file ? await extractCvText(file) : pasted.trim();
       setBusy("finding");
+      const kept = mode === "file" && file ? keepFile(file, ownerId) : Promise.resolve(null);
       const res = await fetch("/api/cv", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ text: text.slice(0, 20_000), consent: true }) });
       const data = await res.json();
       if (!res.ok) throw new CvReadError(data.error ?? "Something went wrong. Try again.");
       const r = data as CvResult;
-      if (!r.skills.length) throw new CvReadError("We didn't find skills from our list in this CV. You can add skills yourself, or tell the assistant what you can do.");
-      onResult({ ...r, skills: r.skills.map((s) => ({ ...s, keep: s.confidence !== "low" })) });
+      const p = r.profile;
+      if (!r.skills.length && !p?.experience.length && !p?.allSkills.length) throw new CvReadError("We couldn't find skills or work history in this CV. You can add skills yourself, or tell the assistant what you can do.");
+      onResult({ ...r, skills: r.skills.map((s) => ({ ...s, keep: s.confidence !== "low" })), file: await kept });
     } catch (e) {
       setError(e instanceof CvReadError ? e.message : "Something went wrong reading the file. Try pasting the text instead.");
     } finally {
@@ -89,7 +95,7 @@ export function CvReader({
             <>
               <Upload className="size-5 text-muted-foreground" aria-hidden />
               <p className="text-sm font-medium">Drop your CV here</p>
-              <p className="text-xs text-muted-foreground">PDF, Word (.docx) or text, up to 5 MB</p>
+              <p className="text-xs text-muted-foreground">PDF, Word (.docx) or text, up to 4.5 MB</p>
             </>
           )}
           <input ref={input} type="file" accept={CV_ACCEPT} className="sr-only" aria-label="CV file" onChange={(e) => { const f = e.target.files?.[0]; if (f) { setFile(f); setError(""); } e.target.value = ""; }} />
@@ -110,8 +116,8 @@ export function CvReader({
       <label className="flex cursor-pointer items-start gap-3 text-sm">
         <input type="checkbox" className="mt-0.5 size-4 accent-[var(--color-primary)]" checked={consent} onChange={(e) => setConsent(e.target.checked)} />
         <span>
-          I agree that OBHASH may read my CV to find my skills.
-          <span className="block text-xs text-muted-foreground">The file stays on your device. Only its text is sent to our AI to find skills, and we keep only the skills you confirm.</span>
+          I agree that OBHASH may read and keep my CV.
+          <span className="block text-xs text-muted-foreground">We read it to fill your profile and find your skills. An uploaded file is stored privately so you can download it; you can delete it from your profile at any time. We never keep your email, phone or address.</span>
         </span>
       </label>
 
@@ -127,6 +133,23 @@ export function CvReader({
   );
 }
 
+/** Uploads the original file to private storage. Never throws: null when it can't be kept. */
+async function keepFile(file: File, ownerId: string): Promise<CvFile | null> {
+  try {
+    const res = await fetch("/api/cv/file", { method: "POST", headers: { "x-cv-consent": "yes", "x-cv-owner": ownerId }, body: file });
+    if (!res.ok) return null;
+    const d = await res.json();
+    return { pathname: d.pathname, name: file.name.slice(0, 120), size: d.size, type: d.type, uploadedAt: d.uploadedAt };
+  } catch {
+    return null;
+  }
+}
+
+/** Removes a kept file. Fire and forget. */
+export function forgetFile(f: CvFile | null) {
+  if (f) fetch(`/api/cv/file?p=${encodeURIComponent(f.pathname)}`, { method: "DELETE" }).catch(() => {});
+}
+
 /** Onboarding step: read the CV, then review every skill before anything is saved. */
 export function CvStep({ onDone, onSkip }: { onDone: (r: CvReadResult) => void; onSkip: () => void }) {
   const [result, setResult] = useState<CvReadResult | null>(null);
@@ -136,8 +159,19 @@ export function CvStep({ onDone, onSkip }: { onDone: (r: CvReadResult) => void; 
     return (
       <div className="space-y-5">
         <div>
-          <h1 className="font-heading text-2xl font-semibold sm:text-3xl">We found {result.skills.length} skill{result.skills.length === 1 ? "" : "s"}</h1>
-          <p className="mt-1 text-sm text-muted-foreground">Untick anything that isn&apos;t right. You can add more later by telling the assistant.</p>
+          <h1 className="font-heading text-2xl font-semibold sm:text-3xl">
+            {result.skills.length ? <>We found {result.skills.length} skill{result.skills.length === 1 ? "" : "s"}</> : "We read your CV"}
+          </h1>
+          <p className="mt-1 text-sm text-muted-foreground">
+            {result.skills.length
+              ? "Untick anything that isn't right. You can add more later by telling the assistant."
+              : "None of your skills match the roles we cover yet. Your work history and skills are saved to your profile."}
+          </p>
+          {result.profile && (result.profile.experience.length > 0 || result.profile.allSkills.length > 0) && (
+            <p className="mt-2 text-xs text-muted-foreground">
+              Also saved to your profile: {result.profile.experience.length} job{result.profile.experience.length === 1 ? "" : "s"}, {result.profile.education.length} education entr{result.profile.education.length === 1 ? "y" : "ies"} and {result.profile.allSkills.length} skill{result.profile.allSkills.length === 1 ? "" : "s"} from your CV.
+            </p>
+          )}
         </div>
         <ul className="space-y-2" aria-label="Skills found in your CV">
           {result.skills.map((s, i) => (
@@ -160,8 +194,8 @@ export function CvStep({ onDone, onSkip }: { onDone: (r: CvReadResult) => void; 
         </ul>
         <div className="flex flex-col-reverse gap-3 sm:flex-row">
           <Button type="button" variant="outline" size="lg" className="h-11" onClick={() => setResult(null)}>Try another CV</Button>
-          <Button type="button" size="lg" className="h-11 sm:px-8" disabled={!kept} onClick={() => onDone(result)}>
-            Keep {kept} skill{kept === 1 ? "" : "s"} and continue
+          <Button type="button" size="lg" className="h-11 sm:px-8" disabled={!kept && result.skills.length > 0} onClick={() => onDone(result)}>
+            {result.skills.length ? <>Keep {kept} skill{kept === 1 ? "" : "s"} and continue</> : "Continue"}
           </Button>
         </div>
       </div>

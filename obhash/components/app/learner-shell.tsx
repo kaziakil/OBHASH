@@ -67,6 +67,7 @@ export function LearnerShell({ children }: { children: React.ReactNode }) {
     {
       title: "Account",
       items: [
+        { href: "/profile", label: "My profile" },
         { href: "/plans", label: "Plans" },
         { href: "/settings", label: "Settings" },
       ],
@@ -124,7 +125,7 @@ export function LearnerShell({ children }: { children: React.ReactNode }) {
 
   const footer = (
     <div className="border-t p-3 text-sm">
-      <div className="font-medium">{profile?.name}</div>
+      <Link href="/profile" className="font-medium hover:underline">{profile?.name}</Link>
       <div className="text-xs text-muted-foreground">Plus · full access</div>
       <button
         onClick={() => { signOut(); router.push("/"); }}

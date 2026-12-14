@@ -1,14 +1,17 @@
 "use client";
 
-import { useRouter } from "next/navigation";
+import Link from "next/link";
 import { useState } from "react";
+import { Briefcase, Check, Download, FileText, GraduationCap, Minus, Plus } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { PageHeader } from "@/components/app/ui-bits";
+import { forgetFile } from "@/components/app/cv-reader";
 import { cn } from "@/lib/utils";
+import { useRole, useRoleSkills, useSkills } from "@/store/queries";
 import { useLearnerStore } from "@/store/client/learner-store";
-import type { LearnerProfile } from "@/store/types";
+import type { LearnerProfile, Skill } from "@/store/types";
 
 const statuses: { id: LearnerProfile["status"]; label: string }[] = [
   { id: "student", label: "Student" },
@@ -18,70 +21,232 @@ const statuses: { id: LearnerProfile["status"]; label: string }[] = [
 ];
 const hours = [2, 5, 8, 12];
 const educations = ["Higher secondary", "Diploma", "Bachelor's degree", "Master's degree"];
-const selectCls = "h-9 w-full border border-input bg-background px-2.5 text-sm outline-none focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/50";
+const selectCls = "h-9 w-full border border-input bg-background px-2.5 text-sm";
 
 function Choice({ checked, onClick, children }: { checked: boolean; onClick: () => void; children: React.ReactNode }) {
   return (
     <button type="button" role="radio" aria-checked={checked} onClick={onClick}
-      className={cn("min-h-11 border px-3 text-left text-sm outline-none focus-visible:ring-3 focus-visible:ring-ring/50", checked ? "border-primary bg-primary/10 font-medium" : "hover:bg-muted")}>
+      className={cn("min-h-11 rounded-[8px] border px-3 text-left text-sm outline-none focus-visible:ring-3 focus-visible:ring-ring/50", checked ? "border-primary bg-primary/10 font-medium" : "hover:bg-muted")}>
       {children}
     </button>
   );
 }
 
+const norm = (s: string) => s.toLowerCase().replace(/[^a-z0-9+#]/g, "");
+/** True when a skill named in the CV is the same as one of ours ("MySQL" → SQL, "Excel" → Microsoft Excel). */
+function sameSkill(cvName: string, s: Skill) {
+  const a = norm(cvName);
+  if (a.length < 2) return false;
+  return [s.name, s.escoLabel ?? ""].map(norm).some((b) => b.length >= 2 && (a === b || (Math.min(a.length, b.length) >= 3 && (a.includes(b) || b.includes(a)))));
+}
+
+function Section({ title, intro, children, action }: { title: string; intro?: string; children: React.ReactNode; action?: React.ReactNode }) {
+  return (
+    <section className="rounded-[12px] border p-5">
+      <div className="mb-4 flex items-start justify-between gap-3">
+        <div>
+          <h2 className="font-heading text-lg font-semibold">{title}</h2>
+          {intro && <p className="mt-0.5 text-sm text-muted-foreground">{intro}</p>}
+        </div>
+        {action}
+      </div>
+      {children}
+    </section>
+  );
+}
+
+const Chip = ({ children, tone = "muted" }: { children: React.ReactNode; tone?: "ok" | "muted" | "miss" }) => (
+  <span className={cn("inline-flex items-center gap-1 rounded-full border px-2.5 py-1 text-xs",
+    tone === "ok" && "border-primary/40 bg-primary/10 text-foreground",
+    tone === "miss" && "border-dashed text-muted-foreground",
+    tone === "muted" && "bg-muted/50")}>
+    {children}
+  </span>
+);
+
 export default function ProfilePage() {
-  const router = useRouter();
-  const { profile, updateProfile } = useLearnerStore();
+  const { profile, updateProfile, cvProfile, setCvProfile, cvFile, setCvFile, confirmedSkills, targetRoleId } = useLearnerStore();
+  const skills = useSkills();
+  const role = useRole(targetRoleId ?? "");
+  const roleSkills = useRoleSkills(targetRoleId ?? "");
   const [name, setName] = useState(profile?.name ?? "");
   const [status, setStatus] = useState<LearnerProfile["status"]>(profile?.status ?? "student");
   const [education, setEducation] = useState(profile?.education ?? "Bachelor's degree");
   const [weeklyHours, setWeeklyHours] = useState(profile?.weeklyHours ?? 5);
   const [language, setLanguage] = useState(profile?.language ?? "en");
+  const [saved, setSaved] = useState(false);
 
   function save(e: React.FormEvent) {
     e.preventDefault();
     updateProfile({ name: name.trim() || profile?.name || "Learner", status, education, weeklyHours, language });
-    router.push("/cv");
+    setSaved(true);
   }
 
+  const all = skills.data ?? [];
+  const skillName = (id: string) => all.find((s) => s.id === id)?.name ?? id;
+  const cvSkills = cvProfile?.allSkills ?? [];
+  const inCv = (s: Skill) => cvSkills.some((c) => sameSkill(c, s));
+  // CV skills that match none of the skills OBHASH tracks.
+  const extra = cvSkills.filter((c) => !all.some((s) => sameSkill(c, s)));
+  const confirmed = new Set(confirmedSkills.map((s) => s.skillId));
+  const needed = [...(roleSkills.data ?? [])].sort((a, b) => b.demandFreq - a.demandFreq);
+
   return (
-    <div className="w-full">
-      <PageHeader title="Tell us about you" intro="This shapes your learning path and how much it plans for each week." />
-      <form onSubmit={save} className="space-y-6">
-        <div className="space-y-2">
-          <Label htmlFor="name">Name</Label>
-          <Input id="name" value={name} onChange={(e) => setName(e.target.value)} autoComplete="name" required />
-        </div>
-        <div className="space-y-2">
-          <Label htmlFor="edu">Highest education</Label>
-          <select id="edu" className={selectCls} value={education} onChange={(e) => setEducation(e.target.value)}>
-            {educations.map((x) => <option key={x}>{x}</option>)}
-          </select>
-        </div>
-        <div className="space-y-2" role="radiogroup" aria-labelledby="status-l">
-          <div id="status-l" className="text-sm font-medium">Where are you now?</div>
-          <div className="grid gap-2 sm:grid-cols-2">
-            {statuses.map((s) => <Choice key={s.id} checked={status === s.id} onClick={() => setStatus(s.id)}>{s.label}</Choice>)}
+    <div className="w-full space-y-6">
+      <PageHeader title="Your profile" intro="What you've told us and what your CV says. We use it to plan your path and to personalise the assistant's advice." />
+
+      {/* What the role needs, compared with the learner's skills and CV */}
+      {targetRoleId && needed.length > 0 && (
+        <Section title={`Skills for ${role.data?.title ?? "your target role"}`} intro="Each skill the role needs, most asked-for first, checked against your skills and your CV.">
+          <ul className="divide-y text-sm">
+            {needed.map((r) => {
+              const s = all.find((x) => x.id === r.skillId);
+              const have = confirmed.has(r.skillId);
+              const cv = s ? inCv(s) : false;
+              return (
+                <li key={r.skillId} className="flex items-center justify-between gap-3 py-2.5">
+                  <span className="flex items-center gap-2">
+                    <span className={cn("grid size-5 place-items-center rounded-full", have ? "bg-primary text-primary-foreground" : cv ? "bg-primary/15 text-primary" : "bg-muted text-muted-foreground")}>
+                      {have || cv ? <Check className="size-3" /> : <Minus className="size-3" />}
+                    </span>
+                    {skillName(r.skillId)}
+                  </span>
+                  <span className="text-xs text-muted-foreground">
+                    {have ? "In your skills" : cv ? "In your CV, not added yet" : "Not yet"} · {Math.round(r.demandFreq * 100)}% of jobs
+                  </span>
+                </li>
+              );
+            })}
+          </ul>
+          {needed.some((r) => !confirmed.has(r.skillId)) && (
+            <p className="mt-3 text-xs text-muted-foreground">
+              Skills marked &quot;Not yet&quot; are what your learning path covers. <Link href="/cv" className="text-primary underline underline-offset-2">Edit your skills</Link>
+            </p>
+          )}
+        </Section>
+      )}
+
+      {/* Everything read from the CV */}
+      {cvProfile ? (
+        <Section
+          title="From your CV"
+          intro={`${[cvProfile.headline, cvProfile.location].filter(Boolean).join(" · ") || "Read from your CV"}. Read ${new Date(cvProfile.readAt).toLocaleDateString()}.`}
+          action={<Link href="/cv" className="shrink-0 text-sm text-primary underline underline-offset-2">Update CV</Link>}
+        >
+          <div className="space-y-6">
+            {cvFile && (
+              <div className="flex items-center gap-3 rounded-[8px] border bg-muted/30 p-3 text-sm">
+                <FileText className="size-5 shrink-0 text-muted-foreground" />
+                <div className="min-w-0 flex-1">
+                  <div className="truncate font-medium">{cvFile.name}</div>
+                  <div className="text-xs text-muted-foreground">{(cvFile.size / 1_000_000).toFixed(1)} MB · uploaded {new Date(cvFile.uploadedAt).toLocaleDateString()}</div>
+                </div>
+                <a href={`/api/cv/file?p=${encodeURIComponent(cvFile.pathname)}`} className="inline-flex items-center gap-1.5 text-primary underline underline-offset-2"><Download className="size-4" />Download</a>
+              </div>
+            )}
+            {cvProfile.experience.length > 0 && (
+              <div>
+                <h3 className="mb-2 flex items-center gap-2 text-sm font-medium"><Briefcase className="size-4 text-muted-foreground" />Work experience</h3>
+                <ol className="space-y-3 border-l pl-4">
+                  {cvProfile.experience.map((j, i) => (
+                    <li key={i} className="text-sm">
+                      <div className="font-medium">{j.title}{j.company && <span className="font-normal text-muted-foreground"> · {j.company}</span>}</div>
+                      {(j.start || j.end) && <div className="text-xs text-muted-foreground">{[j.start, j.end].filter(Boolean).join(" – ")}</div>}
+                      {j.summary && <p className="mt-1 text-muted-foreground">{j.summary}</p>}
+                    </li>
+                  ))}
+                </ol>
+              </div>
+            )}
+
+            {cvProfile.education.length > 0 && (
+              <div>
+                <h3 className="mb-2 flex items-center gap-2 text-sm font-medium"><GraduationCap className="size-4 text-muted-foreground" />Education</h3>
+                <ul className="space-y-1.5 text-sm">
+                  {cvProfile.education.map((e, i) => (
+                    <li key={i}><span className="font-medium">{e.degree}</span>{e.school && <span className="text-muted-foreground"> · {e.school}</span>}{e.year && <span className="text-muted-foreground"> · {e.year}</span>}</li>
+                  ))}
+                </ul>
+              </div>
+            )}
+
+            {cvSkills.length > 0 && (
+              <div className="space-y-3">
+                <h3 className="text-sm font-medium">Skills in your CV</h3>
+                <div className="flex flex-wrap gap-1.5">
+                  {cvSkills.filter((c) => all.some((s) => sameSkill(c, s))).map((c) => <Chip key={c} tone="ok"><Check className="size-3" />{c}</Chip>)}
+                </div>
+                {extra.length > 0 && (
+                  <>
+                    <p className="text-xs text-muted-foreground">Not covered by our skill tests yet. The assistant still takes them into account.</p>
+                    <div className="flex flex-wrap gap-1.5">{extra.map((c) => <Chip key={c}>{c}</Chip>)}</div>
+                  </>
+                )}
+              </div>
+            )}
+
+            {(cvProfile.certifications.length > 0 || cvProfile.languages.length > 0) && (
+              <div className="grid gap-4 sm:grid-cols-2">
+                {cvProfile.certifications.length > 0 && (
+                  <div><h3 className="mb-2 text-sm font-medium">Certifications</h3><ul className="list-disc space-y-1 pl-5 text-sm">{cvProfile.certifications.map((c) => <li key={c}>{c}</li>)}</ul></div>
+                )}
+                {cvProfile.languages.length > 0 && (
+                  <div><h3 className="mb-2 text-sm font-medium">Languages</h3><div className="flex flex-wrap gap-1.5">{cvProfile.languages.map((l) => <Chip key={l}>{l}</Chip>)}</div></div>
+                )}
+              </div>
+            )}
+
+            <div className="flex flex-wrap items-center justify-between gap-2 border-t pt-4 text-xs text-muted-foreground">
+              <span>{cvFile ? "Your file is stored privately; only you can download it." : "Kept only in this browser."} We never keep your email, phone or address.</span>
+              <button type="button" onClick={() => { forgetFile(cvFile); setCvFile(null); setCvProfile(null); }} className="underline underline-offset-2 hover:text-destructive">Delete CV data</button>
+            </div>
           </div>
-        </div>
-        <div className="space-y-2" role="radiogroup" aria-labelledby="hours-l">
-          <div id="hours-l" className="text-sm font-medium">Time you can give each week</div>
-          <div className="grid grid-cols-2 gap-2 sm:grid-cols-4">
-            {hours.map((h) => <Choice key={h} checked={weeklyHours === h} onClick={() => setWeeklyHours(h)}>{h} hours</Choice>)}
+        </Section>
+      ) : (
+        <Section title="From your CV" intro="Add your CV and we'll fill in your work history, education and skills, so advice fits what you've already done.">
+          <Button nativeButton={false} render={<Link href="/cv" />} className="h-10"><Plus className="size-4" />Add your CV</Button>
+        </Section>
+      )}
+
+      <Section title="About you" intro="This shapes your learning path and how much it plans for each week.">
+        <form onSubmit={save} onChange={() => setSaved(false)} className="space-y-6">
+          <div className="grid gap-4 sm:grid-cols-2">
+            <div className="space-y-2">
+              <Label htmlFor="name">Name</Label>
+              <Input id="name" value={name} onChange={(e) => setName(e.target.value)} autoComplete="name" required />
+            </div>
+            <div className="space-y-2">
+              <Label htmlFor="edu">Highest education</Label>
+              <select id="edu" className={selectCls} value={education} onChange={(e) => setEducation(e.target.value)}>
+                {educations.map((x) => <option key={x}>{x}</option>)}
+              </select>
+            </div>
           </div>
-        </div>
-        <div className="space-y-2">
-          <Label htmlFor="lang">Preferred language</Label>
-          <select id="lang" className={selectCls} value={language} onChange={(e) => setLanguage(e.target.value)}>
-            <option value="en">English</option>
-            <option value="local" disabled>Local language (coming soon)</option>
-          </select>
-        </div>
-        <p className="text-xs text-muted-foreground">We use these answers only to plan your path and weekly time. You can change them in Settings and delete them at any time.</p>
-        <div className="flex flex-wrap gap-3">
-          <Button type="submit" size="lg" className="h-11 px-6">Save and continue</Button>
-        </div>
-      </form>
+          <div className="space-y-2" role="radiogroup" aria-labelledby="status-l">
+            <div id="status-l" className="text-sm font-medium">Where are you now?</div>
+            <div className="grid gap-2 sm:grid-cols-4">
+              {statuses.map((s) => <Choice key={s.id} checked={status === s.id} onClick={() => { setStatus(s.id); setSaved(false); }}>{s.label}</Choice>)}
+            </div>
+          </div>
+          <div className="space-y-2" role="radiogroup" aria-labelledby="hours-l">
+            <div id="hours-l" className="text-sm font-medium">Time you can give each week</div>
+            <div className="grid grid-cols-2 gap-2 sm:grid-cols-4">
+              {hours.map((h) => <Choice key={h} checked={weeklyHours === h} onClick={() => { setWeeklyHours(h); setSaved(false); }}>{h} hours</Choice>)}
+            </div>
+          </div>
+          <div className="space-y-2 sm:max-w-xs">
+            <Label htmlFor="lang">Preferred language</Label>
+            <select id="lang" className={selectCls} value={language} onChange={(e) => setLanguage(e.target.value)}>
+              <option value="en">English</option>
+              <option value="local" disabled>Local language (coming soon)</option>
+            </select>
+          </div>
+          <div className="flex flex-wrap items-center gap-3">
+            <Button type="submit" size="lg" className="h-11 px-6">Save changes</Button>
+            {saved && <span role="status" className="text-sm text-muted-foreground">Saved</span>}
+          </div>
+        </form>
+      </Section>
     </div>
   );
 }

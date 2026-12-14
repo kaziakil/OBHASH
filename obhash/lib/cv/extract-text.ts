@@ -6,7 +6,8 @@
  * PDF via pdf.js, Word (.docx) via mammoth, plain text as is. Libraries load only when needed.
  */
 export const CV_ACCEPT = ".pdf,.docx,.txt,application/pdf,application/vnd.openxmlformats-officedocument.wordprocessingml.document,text/plain";
-export const MAX_CV_BYTES = 5 * 1024 * 1024;
+/** 4.5 MB: the most a Vercel Function accepts in one request, so the file can also be kept in Blob storage. */
+export const MAX_CV_BYTES = 4_500_000;
 
 export class CvReadError extends Error {}
 
@@ -18,7 +19,7 @@ const READ_TIMEOUT_MS = 15_000;
  * Only the cleaned text leaves this function.
  */
 export async function extractCvText(file: File): Promise<string> {
-  if (file.size > MAX_CV_BYTES) throw new CvReadError("That file is over 5 MB. Try a smaller file, or paste the text instead.");
+  if (file.size > MAX_CV_BYTES) throw new CvReadError("That file is over 4.5 MB. Try a smaller file, or paste the text instead.");
   if (file.size === 0) throw new CvReadError("That file is empty.");
 
   const kind = await sniff(file);

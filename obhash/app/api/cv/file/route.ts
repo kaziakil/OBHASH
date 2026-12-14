@@ -1,0 +1,92 @@
+import { del, get, put } from "@vercel/blob";
+
+// Keeps the learner's original CV file in a private Vercel Blob store, so it can be downloaded again
+// from the profile. Files are never public: they are read back only through this route.
+// Vercel Functions take at most 4.5 MB per request body, so the file is sent as the raw body (no form
+// wrapper) and capped at 4.5 MB. Needs BLOB_READ_WRITE_TOKEN (or Vercel OIDC with a connected store).
+
+const MAX_FILE_BYTES = 4_500_000;
+const PREFIX = "cvs/";
+
+const fail = (error: string, status: number) => Response.json({ error }, { status });
+const configured = () => !!(process.env.BLOB_READ_WRITE_TOKEN || process.env.BLOB_STORE_ID);
+
+/** The file type from its first bytes, never from the name or the browser's claim. */
+function sniff(b: Uint8Array): { ext: string; type: string } | null {
+  const starts = (...xs: number[]) => xs.every((x, i) => b[i] === x);
+  if (starts(0x25, 0x50, 0x44, 0x46, 0x2d)) return { ext: "pdf", type: "application/pdf" }; // %PDF-
+  if (starts(0x50, 0x4b, 0x03, 0x04)) return { ext: "docx", type: "application/vnd.openxmlformats-officedocument.wordprocessingml.document" };
+  if (!b.subarray(0, 4096).includes(0)) return { ext: "txt", type: "text/plain; charset=utf-8" };
+  return null;
+}
+
+// Only our own CV paths, with a random suffix from put(); no "..", no other folders.
+const validPath = (p: string | null): p is string => !!p && /^cvs\/[a-z0-9-]{8,64}\/cv-[A-Za-z0-9]+\.(pdf|docx|txt)$/.test(p);
+
+/* light per-client rate limit */
+const hits = new Map<string, number[]>();
+function limited(key: string) {
+  const now = Date.now();
+  const recent = (hits.get(key) ?? []).filter((t) => now - t < 60_000);
+  recent.push(now);
+  hits.set(key, recent);
+  if (hits.size > 5_000) hits.clear();
+  return recent.length > 10;
+}
+const ipOf = (req: Request) => req.headers.get("x-forwarded-for")?.split(",")[0]?.trim() || req.headers.get("x-real-ip") || "local";
+
+/** Upload: raw file bytes as the body. Headers: x-cv-consent: yes, x-cv-owner: the learner's browser id. */
+export async function POST(req: Request) {
+  if (!configured()) return fail("File storage is not set up.", 503);
+  if (limited(ipOf(req))) return fail("Too many uploads. Wait a minute and try again.", 429);
+  if (req.headers.get("x-cv-consent") !== "yes") return fail("Consent is needed to keep your CV.", 400);
+  const owner = req.headers.get("x-cv-owner") ?? "";
+  if (!/^[a-z0-9-]{8,64}$/.test(owner)) return fail("Invalid request.", 400);
+  const declared = Number(req.headers.get("content-length") ?? 0);
+  if (declared > MAX_FILE_BYTES) return fail("That file is over 4.5 MB.", 413);
+
+  const bytes = new Uint8Array(await req.arrayBuffer());
+  if (!bytes.length) return fail("That file is empty.", 400);
+  if (bytes.length > MAX_FILE_BYTES) return fail("That file is over 4.5 MB.", 413);
+  const kind = sniff(bytes);
+  if (!kind) return fail("Only PDF, Word (.docx) or text files can be kept.", 415);
+
+  try {
+    const blob = await put(`${PREFIX}${owner}/cv.${kind.ext}`, Buffer.from(bytes), {
+      access: "private",
+      addRandomSuffix: true,
+      contentType: kind.type,
+    });
+    return Response.json({ pathname: blob.pathname, size: bytes.length, type: kind.ext, uploadedAt: new Date().toISOString() });
+  } catch (e) {
+    console.error("[cv-file] upload failed:", (e as Error).message);
+    return fail("We couldn't keep your file. Your skills were still read.", 502);
+  }
+}
+
+/** Download a kept CV. The pathname has a random part only its owner's browser knows. */
+export async function GET(req: Request) {
+  if (!configured()) return fail("File storage is not set up.", 503);
+  const pathname = new URL(req.url).searchParams.get("p");
+  if (!validPath(pathname)) return fail("Not found.", 404);
+  const result = await get(pathname, { access: "private" }).catch(() => null);
+  if (!result || result.statusCode !== 200) return fail("Not found.", 404);
+  const ext = pathname.split(".").pop();
+  return new Response(result.stream, {
+    headers: {
+      "content-type": result.blob.contentType,
+      "content-disposition": `attachment; filename="my-cv.${ext}"`,
+      "x-content-type-options": "nosniff",
+      "cache-control": "private, no-store",
+    },
+  });
+}
+
+/** Delete a kept CV (from "Delete CV data" or when a new CV replaces it). */
+export async function DELETE(req: Request) {
+  if (!configured()) return fail("File storage is not set up.", 503);
+  const pathname = new URL(req.url).searchParams.get("p");
+  if (!validPath(pathname)) return fail("Not found.", 404);
+  await del(pathname).catch((e) => console.error("[cv-file] delete failed:", (e as Error).message));
+  return new Response(null, { status: 204 });
+}

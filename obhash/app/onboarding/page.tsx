@@ -9,11 +9,11 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { DemoBadge } from "@/components/app/ui-bits";
-import { CvStep, type FoundSkill } from "@/components/app/cv-reader";
+import { CvStep, forgetFile, type CvReadResult, type FoundSkill } from "@/components/app/cv-reader";
 import { cn } from "@/lib/utils";
 import { useHydrated, useLearnerStore } from "@/store/client/learner-store";
 import { useDemoLearner, useRoles } from "@/store/queries";
-import type { LearnerProfile } from "@/store/types";
+import type { CvProfile, LearnerProfile } from "@/store/types";
 
 const statuses: { id: LearnerProfile["status"]; label: string }[] = [
   { id: "student", label: "Student" },
@@ -39,7 +39,7 @@ function Choice({ checked, onClick, children }: { checked: boolean; onClick: () 
 export default function OnboardingPage() {
   const router = useRouter();
   const hydrated = useHydrated();
-  const { signedIn, onboarded: done, profile, completeOnboarding, setConfirmedSkills, setCvConsent } = useLearnerStore();
+  const { signedIn, onboarded: done, profile, completeOnboarding, setConfirmedSkills, setCvConsent, setCvProfile, cvFile: oldFile, setCvFile } = useLearnerStore();
   const onboarded = done && !!profile?.name;
   const demo = useDemoLearner();
   const roles = useRoles();
@@ -47,6 +47,8 @@ export default function OnboardingPage() {
   // Steps: 0 = CV, 1 = about you, 2 = target role
   const [step, setStep] = useState(0);
   const [cvSkills, setCvSkills] = useState<FoundSkill[]>([]);
+  const [cvData, setCvData] = useState<CvProfile | null>(null);
+  const [cvFile, setCvFileLocal] = useState<CvReadResult["file"]>(null);
   const [name, setName] = useState(profile?.name ?? "");
   const [education, setEducation] = useState(profile?.education ?? "");
   const [status, setStatus] = useState<LearnerProfile["status"] | null>(null);
@@ -75,8 +77,10 @@ export default function OnboardingPage() {
     if (step === 0) setStep(1);
   }
 
-  function cvDone(r: { skills: FoundSkill[]; name: string; education: string | null; status: LearnerProfile["status"] | null }) {
+  function cvDone(r: CvReadResult) {
     setCvSkills(r.skills.filter((s) => s.keep));
+    setCvData(r.profile ?? null);
+    setCvFileLocal(r.file);
     // Fill "about you" from the CV, without overwriting anything already typed.
     if (!name.trim() && r.name) setName(r.name);
     if (!education && r.education) setEducation(r.education);
@@ -91,8 +95,10 @@ export default function OnboardingPage() {
     completeOnboarding({ name: name.trim(), education, status: status!, weeklyHours: weeklyHours!, language: "en" }, roleId!);
     if (cvSkills.length) {
       setConfirmedSkills(cvSkills.map((s) => ({ skillId: s.id, confidence: s.confidence === "high" ? "high" : "check", evidence: s.evidence })));
-      setCvConsent(true);
     }
+    if (cvSkills.length || cvData) setCvConsent(true);
+    if (cvData) setCvProfile(cvData);
+    if (cvFile) { if (oldFile?.pathname !== cvFile.pathname) forgetFile(oldFile); setCvFile(cvFile); }
     router.replace("/chat");
   }
 
@@ -125,7 +131,7 @@ export default function OnboardingPage() {
           <AnimatePresence mode="wait">
             {step === 0 ? (
               <motion.div key="s0" initial={{ opacity: 0, x: 16 }} animate={{ opacity: 1, x: 0 }} exit={{ opacity: 0, x: -16 }} className="border bg-background p-5 sm:p-8">
-                <CvStep onDone={cvDone} onSkip={() => { setCvSkills([]); setStep(1); }} />
+                <CvStep onDone={cvDone} onSkip={() => { setCvSkills([]); setCvData(null); forgetFile(cvFile); setCvFileLocal(null); setStep(1); }} />
               </motion.div>
             ) : step === 1 ? (
               <motion.form key="s1" onSubmit={next} noValidate initial={{ opacity: 0, x: 16 }} animate={{ opacity: 1, x: 0 }} exit={{ opacity: 0, x: -16 }} className="space-y-6 border bg-background p-5 sm:p-8">

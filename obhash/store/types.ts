@@ -53,6 +53,20 @@ export interface LearnerProfile {
   language: string;
 }
 
+/** Everything else the CV says, kept on the learner's profile to personalise advice. No contact details. */
+export interface CvProfile {
+  headline: string;
+  location: string;
+  experience: { title: string; company: string; start: string; end: string; summary: string }[];
+  education: { degree: string; school: string; year: string }[];
+  allSkills: string[];
+  certifications: string[];
+  languages: string[];
+}
+
+/** The learner's original CV file, kept privately in Blob storage */
+export interface CvFile { pathname: string; name: string; size: number; type: string; uploadedAt: string }
+
 export type QuestionType = "mcq" | "short" | "practical";
 export interface Question {
   id: string;

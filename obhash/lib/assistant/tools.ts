@@ -89,6 +89,8 @@ export interface AssistantContext {
   skills: string[];
   /** The app's own "next step" for this learner, as shown on the dashboard */
   nextStep: string;
+  /** Short summary of the learner's CV and profile, when there is one */
+  background?: { status: string; education: string; headline: string; jobs: string[]; cvSkills: string[] };
   modules: { id: string; title: string; done: boolean }[];
   settings: Record<(typeof SETTINGS)[number], boolean>;
 }

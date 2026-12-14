@@ -69,6 +69,13 @@ export function Assistant({ className, onClose, variant = "panel" }: { className
     cvSkills: store.confirmedSkills.length,
     skills: store.confirmedSkills.map((s) => SKILL_NAMES[s.skillId] ?? s.skillId),
     nextStep: `${next.label} (${next.href})`,
+    background: store.profile ? {
+      status: store.profile.status,
+      education: store.profile.education,
+      headline: store.cvProfile?.headline ?? "",
+      jobs: (store.cvProfile?.experience ?? []).slice(0, 4).map((j) => `${j.title}${j.company ? ` at ${j.company}` : ""}${j.start || j.end ? ` (${[j.start, j.end].filter(Boolean).join("–")})` : ""}`.slice(0, 160)),
+      cvSkills: (store.cvProfile?.allSkills ?? []).slice(0, 25).map((x) => x.slice(0, 40)),
+    } : undefined,
     modules: modules.map((m) => ({ id: m.id, title: m.title, done: store.completedModuleIds.includes(m.id) })),
     settings: { reminders: store.settings.reminders, publicVerification: store.settings.publicVerification, employerVisibility: store.settings.employerVisibility },
   };

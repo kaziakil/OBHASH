@@ -6,7 +6,7 @@ import { useState } from "react";
 import { X } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Label } from "@/components/ui/label";
-import { CvReader, confidenceLabel, type CvReadResult } from "@/components/app/cv-reader";
+import { CvReader, confidenceLabel, forgetFile, type CvReadResult } from "@/components/app/cv-reader";
 import { PageHeader } from "@/components/app/ui-bits";
 import { cn } from "@/lib/utils";
 import { useLearnerStore } from "@/store/client/learner-store";
@@ -20,12 +20,14 @@ const toLearnerSkill = (s: CvReadResult["skills"][number]): LearnerSkill => ({
 
 export default function CvPage() {
   const router = useRouter();
-  const { confirmedSkills, targetRoleId, setCvConsent, setConfirmedSkills } = useLearnerStore();
+  const { confirmedSkills, targetRoleId, setCvConsent, setConfirmedSkills, setCvProfile, cvFile: oldFile, setCvFile } = useLearnerStore();
   const demo = useDemoLearner();
   const skills = useSkills();
   const [list, setList] = useState<LearnerSkill[]>(confirmedSkills);
   const [source, setSource] = useState<string | null>(confirmedSkills.length ? "Your saved skills" : null);
   const [fromCv, setFromCv] = useState(false);
+  const [cvData, setCvData] = useState<CvReadResult["profile"] | null>(null);
+  const [newFile, setNewFile] = useState<CvReadResult["file"]>(null);
   const [adding, setAdding] = useState("");
   const [saved, setSaved] = useState(false);
 
@@ -39,6 +41,9 @@ export default function CvPage() {
     edit([...found, ...manual]);
     setSource("Your CV");
     setFromCv(true);
+    setCvData(r.profile ?? null);
+    if (newFile && newFile.pathname !== r.file?.pathname) forgetFile(newFile); // replaced before saving
+    setNewFile(r.file);
   }
 
   function useSample() {
@@ -58,6 +63,8 @@ export default function CvPage() {
   function save() {
     setConfirmedSkills(list);
     if (fromCv) setCvConsent(true);
+    if (fromCv && cvData) setCvProfile(cvData);
+    if (fromCv && newFile) { if (oldFile?.pathname !== newFile.pathname) forgetFile(oldFile); setCvFile(newFile); }
     setSaved(true);
     // First time through, the next step is choosing a role; after that, back to the chat.
     router.push(targetRoleId ? "/chat" : "/roles");

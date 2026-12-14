@@ -5,7 +5,7 @@ import { useSyncExternalStore } from "react";
 // Stage 2 moves each action to an API mutation; components keep calling the same actions.
 import { create } from "zustand";
 import { createJSONStorage, persist } from "zustand/middleware";
-import type { AssessmentResult, AssistLevel, LearnerProfile, LearnerSkill } from "@/store/types";
+import type { AssessmentResult, AssistLevel, CvFile, CvProfile, LearnerProfile, LearnerSkill } from "@/store/types";
 
 export interface Settings {
   publicVerification: boolean;
@@ -40,6 +40,12 @@ interface LearnerState {
   onboarded: boolean;
   profile: Pick<LearnerProfile, "name" | "status" | "education" | "weeklyHours" | "language"> | null;
   cvConsent: boolean;
+  /** What the learner's CV says (jobs, education, all skills), kept to personalise advice */
+  cvProfile: (CvProfile & { readAt: string }) | null;
+  /** The original file, kept privately in Blob storage */
+  cvFile: CvFile | null;
+  /** Random id for this browser's learner, used to group their stored files */
+  ownerId: string;
   confirmedSkills: LearnerSkill[];
   targetRoleId: string | null;
   baseline: AssessmentResult | null;
@@ -60,6 +66,8 @@ interface LearnerState {
   completeOnboarding: (profile: NonNullable<LearnerState["profile"]>, targetRoleId: string) => void;
   updateProfile: (p: Partial<NonNullable<LearnerState["profile"]>>) => void;
   setCvConsent: (v: boolean) => void;
+  setCvProfile: (p: CvProfile | null) => void;
+  setCvFile: (f: CvFile | null) => void;
   setConfirmedSkills: (skills: LearnerSkill[]) => void;
   addSkill: (skill: LearnerSkill) => void;
   removeSkill: (skillId: string) => void;
@@ -83,6 +91,8 @@ const initialState = {
   onboarded: false,
   profile: null as LearnerState["profile"],
   cvConsent: false,
+  cvProfile: null as LearnerState["cvProfile"],
+  cvFile: null as CvFile | null,
   confirmedSkills: [] as LearnerSkill[],
   targetRoleId: null as string | null,
   baseline: null as AssessmentResult | null,
@@ -105,18 +115,23 @@ function switchRole(s: LearnerState, roleId: string): Partial<LearnerState> {
   return { targetRoleId: roleId, progressByRole: byRole, ...next };
 }
 
+const newOwnerId = () => (typeof crypto !== "undefined" && crypto.randomUUID ? crypto.randomUUID() : `id-${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 12)}`);
+
 const order: AssistLevel[] = ["question", "hint", "explain"];
 
 export const useLearnerStore = create<LearnerState>()(
   persist(
     (set) => ({
       ...initialState,
+      ownerId: newOwnerId(),
       // A returning learner keeps their saved profile; a new one starts blank and goes through onboarding.
       signIn: (profile) => set((s) => (s.onboarded && s.profile?.name ? { signedIn: true } : { signedIn: true, profile, onboarded: false })),
-      signOut: () => set({ ...initialState }),
+      signOut: () => set({ ...initialState, ownerId: newOwnerId() }),
       completeOnboarding: (profile, targetRoleId) => set((s) => ({ profile, onboarded: true, ...switchRole(s, targetRoleId) })),
       updateProfile: (p) => set((s) => ({ profile: s.profile ? { ...s.profile, ...p } : s.profile })),
       setCvConsent: (v) => set({ cvConsent: v }),
+      setCvFile: (f) => set({ cvFile: f }),
+      setCvProfile: (p) => set({ cvProfile: p ? { ...p, readAt: new Date().toISOString() } : null }),
       setConfirmedSkills: (skills) => set({ confirmedSkills: skills }),
       addSkill: (skill) =>
         set((s) => (s.confirmedSkills.some((x) => x.skillId === skill.skillId) ? s : { confirmedSkills: [...s.confirmedSkills, skill] })),
@@ -142,18 +157,22 @@ export const useLearnerStore = create<LearnerState>()(
       // Demo helper: lets a judge jump to the learner's state after the learning path.
       loadDemoProgress: () =>
         set({ completedModuleIds: ["m1", "m2", "m3", "m4", "m5", "m6", "m7", "m8", "m9", "m10", "m11", "m12"], minutesSpent: 760 }),
-      reset: () => set({ ...initialState }),
+      reset: () => set({ ...initialState, ownerId: newOwnerId() }),
     }),
     {
       name: "obhash-learner",
       storage: createJSONStorage(() => localStorage),
-      version: 4,
+      version: 5,
       // v3 added onboarding: learners saved before it go through onboarding once.
       // v4 adds progress per role: existing progress stays with the current target role.
+      // v5 adds the CV profile and the kept CV file.
       migrate: (old, version) => {
         const s = { ...(old as LearnerState) };
         if (version < 3) s.onboarded = false;
         s.progressByRole = s.progressByRole ?? {};
+        s.cvProfile = s.cvProfile ?? null;
+        s.cvFile = s.cvFile ?? null;
+        s.ownerId = s.ownerId ?? newOwnerId();
         return s;
       },
     },
