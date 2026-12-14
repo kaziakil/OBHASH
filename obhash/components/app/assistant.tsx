@@ -73,6 +73,7 @@ export function Assistant({ className, onClose, variant = "panel" }: { className
     targetRole: store.targetRoleId ? roleName(store.targetRoleId) : null,
     baselineScore: store.baseline?.scorePct ?? null,
     readiness: rd.score,
+    cvMatch: Math.round(rd.cv),
     gaps: rd.gaps.slice(0, 5).map((g) => ({ skill: rd.skillName(g.skillId), score: g.score })),
     reassessed: !!store.reassessment,
     cvSkills: store.confirmedSkills.length,
@@ -81,6 +82,7 @@ export function Assistant({ className, onClose, variant = "panel" }: { className
     background: store.profile ? {
       status: store.profile.status,
       education: store.profile.education,
+      weeklyHours: store.profile.weeklyHours || undefined,
       headline: store.cvProfile?.headline ?? "",
       jobs: (store.cvProfile?.experience ?? []).slice(0, 4).map((j) => `${j.title}${j.company ? ` at ${j.company}` : ""}${j.start || j.end ? ` (${[j.start, j.end].filter(Boolean).join("–")})` : ""}`.slice(0, 160)),
       cvSkills: (store.cvProfile?.allSkills ?? []).slice(0, 25).map((x) => x.slice(0, 40)),

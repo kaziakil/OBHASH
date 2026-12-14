@@ -114,6 +114,8 @@ export interface AssistantContext {
   baselineScore: number | null;
   /** Readiness score shown on the report (CV match and test combined), 0-100 */
   readiness: number | null;
+  /** CV skill match for the role, 0-100 (the part that counts 40%) */
+  cvMatch?: number;
   /** Top gaps as shown on the readiness report, most important first */
   gaps: { skill: string; score: number }[];
   reassessed: boolean;
@@ -124,7 +126,7 @@ export interface AssistantContext {
   /** The app's own "next step" for this learner, as shown on the dashboard */
   nextStep: string;
   /** Short summary of the learner's CV and profile, when there is one */
-  background?: { status: string; education: string; headline: string; jobs: string[]; cvSkills: string[] };
+  background?: { status: string; education: string; headline: string; jobs: string[]; cvSkills: string[]; weeklyHours?: number };
   modules: { id: string; title: string; done: boolean }[];
   settings: Record<(typeof SETTINGS)[number], boolean>;
 }
