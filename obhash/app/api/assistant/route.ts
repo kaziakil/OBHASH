@@ -37,7 +37,7 @@ Rules:
 const PAGE_GUIDE: Record<string, string> = {
   "/chat": "Home. The chat with you. A bar at the top shows the 3 steps and the current step, with a button for it.",
   "/dashboard": "Progress page: next-step card, readiness, modules done, time spent, weekly hours chart, journey, roadmap.",
-  "/cv": "My skills (CV) page. Tabs: Upload (drop a CV file), Paste text, Use a sample CV. Below: 'Add a skill' dropdown, a consent checkbox, then 'Confirm skills'.",
+  "/cv": "My skills (CV) page. Tabs: 'Upload a file' (PDF, Word, text) or 'Paste the text', plus 'Use a sample CV'. Tick the consent box, press 'Read my CV'; found skills are listed with the CV line they came from and can be removed. 'Add a skill yourself' dropdown. Nothing is saved until 'Save my skills'.",
   "/roles": "Target role page: pick one of the roles; each shows the skills employers ask for. Link: 'Explore roles near your skills'.",
   "/readiness": "Readiness report: readiness score and skill gaps after the baseline test. Buttons: 'Build my learning path', 'Print or download'.",
   "/path": "Learning path: modules grouped by skill, each with 'Open' (free resource) and 'Mark done'. Practice tasks have 'Practice with coach'.",

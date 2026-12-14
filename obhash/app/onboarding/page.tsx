@@ -9,6 +9,7 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { DemoBadge } from "@/components/app/ui-bits";
+import { CvStep, type FoundSkill } from "@/components/app/cv-reader";
 import { cn } from "@/lib/utils";
 import { useHydrated, useLearnerStore } from "@/store/client/learner-store";
 import { useDemoLearner, useRoles } from "@/store/queries";
@@ -38,12 +39,14 @@ function Choice({ checked, onClick, children }: { checked: boolean; onClick: () 
 export default function OnboardingPage() {
   const router = useRouter();
   const hydrated = useHydrated();
-  const { signedIn, onboarded: done, profile, completeOnboarding } = useLearnerStore();
+  const { signedIn, onboarded: done, profile, completeOnboarding, setConfirmedSkills, setCvConsent } = useLearnerStore();
   const onboarded = done && !!profile?.name;
   const demo = useDemoLearner();
   const roles = useRoles();
 
+  // Steps: 0 = CV, 1 = about you, 2 = target role
   const [step, setStep] = useState(0);
+  const [cvSkills, setCvSkills] = useState<FoundSkill[]>([]);
   const [name, setName] = useState(profile?.name ?? "");
   const [education, setEducation] = useState(profile?.education ?? "");
   const [status, setStatus] = useState<LearnerProfile["status"] | null>(null);
@@ -69,20 +72,34 @@ export default function OnboardingPage() {
     if (!p) return;
     setName(p.name); setEducation(p.education); setStatus(p.status);
     setRoleId(DEMO_ROLE); setWeeklyHours(p.weeklyHours); setTried(false);
+    if (step === 0) setStep(1);
+  }
+
+  function cvDone(r: { skills: FoundSkill[]; name: string; education: string | null; status: LearnerProfile["status"] | null }) {
+    setCvSkills(r.skills.filter((s) => s.keep));
+    // Fill "about you" from the CV, without overwriting anything already typed.
+    if (!name.trim() && r.name) setName(r.name);
+    if (!education && r.education) setEducation(r.education);
+    if (!status && r.status) setStatus(r.status);
+    setStep(1);
   }
 
   function finish(e?: React.FormEvent) {
     e?.preventDefault();
-    if (!step1Ok) { setStep(0); setTried(true); return; }
+    if (!step1Ok) { setStep(1); setTried(true); return; }
     if (!step2Ok) { setTried(true); return; }
     completeOnboarding({ name: name.trim(), education, status: status!, weeklyHours: weeklyHours!, language: "en" }, roleId!);
+    if (cvSkills.length) {
+      setConfirmedSkills(cvSkills.map((s) => ({ skillId: s.id, confidence: s.confidence === "high" ? "high" : "check", evidence: s.evidence })));
+      setCvConsent(true);
+    }
     router.replace("/chat");
   }
 
   function next(e: React.FormEvent) {
     e.preventDefault();
     if (!step1Ok) { setTried(true); return; }
-    setTried(false); setStep(1);
+    setTried(false); setStep(2);
   }
 
   const err = (ok: boolean) => tried && !ok;
@@ -91,26 +108,30 @@ export default function OnboardingPage() {
     <div className="flex min-h-screen flex-col bg-muted/30">
       <header className="flex h-16 items-center justify-between border-b bg-background px-4 sm:px-8">
         <Image src="/brand/obhash-logo-primary.svg" alt="OBHASH SkillBridge" width={130} height={26} priority />
-        <span className="text-sm text-muted-foreground">Step {step + 1} of 2</span>
+        <span className="text-sm text-muted-foreground">Step {step + 1} of 3</span>
       </header>
-      <div className="h-1 bg-muted"><motion.div className="h-full bg-primary" animate={{ width: `${((step + 1) / 2) * 100}%` }} /></div>
+      <div className="h-1 bg-muted"><motion.div className="h-full bg-primary" animate={{ width: `${((step + 1) / 3) * 100}%` }} /></div>
 
       <main className="flex flex-1 justify-center px-4 py-8 sm:py-14">
         <div className="w-full max-w-xl">
           <div className="mb-6 flex flex-col gap-3 border border-dashed bg-background p-4 sm:flex-row sm:items-center sm:justify-between">
             <div className="flex items-start gap-2 text-sm">
               <DemoBadge />
-              <p className="text-muted-foreground">In a hurry? Fill both steps with the sample learner&apos;s answers.</p>
+              <p className="text-muted-foreground">In a hurry? Fill the steps with the sample learner&apos;s answers.</p>
             </div>
             <Button type="button" variant="outline" onClick={fillDemo} disabled={!demo.data} className="h-10 shrink-0"><Sparkles className="size-4" aria-hidden />Fill with demo data</Button>
           </div>
 
           <AnimatePresence mode="wait">
             {step === 0 ? (
+              <motion.div key="s0" initial={{ opacity: 0, x: 16 }} animate={{ opacity: 1, x: 0 }} exit={{ opacity: 0, x: -16 }} className="border bg-background p-5 sm:p-8">
+                <CvStep onDone={cvDone} onSkip={() => { setCvSkills([]); setStep(1); }} />
+              </motion.div>
+            ) : step === 1 ? (
               <motion.form key="s1" onSubmit={next} noValidate initial={{ opacity: 0, x: 16 }} animate={{ opacity: 1, x: 0 }} exit={{ opacity: 0, x: -16 }} className="space-y-6 border bg-background p-5 sm:p-8">
                 <div>
-                  <h1 className="font-heading text-2xl font-semibold sm:text-3xl">Welcome to OBHASH</h1>
-                  <p className="mt-1 text-sm text-muted-foreground">Tell us a little about you. It takes under a minute.</p>
+                  <h1 className="font-heading text-2xl font-semibold sm:text-3xl">{cvSkills.length ? "Check your details" : "Welcome to OBHASH"}</h1>
+                  <p className="mt-1 text-sm text-muted-foreground">{cvSkills.length ? `We filled this from your CV and kept ${cvSkills.length} skills. Fix anything that's wrong.` : "Tell us a little about you. It takes under a minute."}</p>
                 </div>
                 <div className="space-y-2">
                   <Label htmlFor="name">Your name</Label>
@@ -132,7 +153,10 @@ export default function OnboardingPage() {
                   </div>
                   {err(!!status) && <p className="text-xs text-destructive">Pick the one closest to you.</p>}
                 </div>
-                <Button type="submit" size="lg" className="h-11 w-full sm:w-auto sm:px-8">Continue</Button>
+                <div className="flex flex-col-reverse gap-3 sm:flex-row">
+                  <Button type="button" variant="outline" size="lg" className="h-11" onClick={() => { setTried(false); setStep(0); }}>Back</Button>
+                  <Button type="submit" size="lg" className="h-11 sm:px-8">Continue</Button>
+                </div>
               </motion.form>
             ) : (
               <motion.form key="s2" onSubmit={finish} noValidate initial={{ opacity: 0, x: 16 }} animate={{ opacity: 1, x: 0 }} exit={{ opacity: 0, x: -16 }} className="space-y-6 border bg-background p-5 sm:p-8">
@@ -160,7 +184,7 @@ export default function OnboardingPage() {
                 </div>
                 <p className="text-xs text-muted-foreground">We use these answers only to plan your path. Change or delete them any time in Settings.</p>
                 <div className="flex flex-col-reverse gap-3 sm:flex-row">
-                  <Button type="button" variant="outline" size="lg" className="h-11" onClick={() => { setTried(false); setStep(0); }}>Back</Button>
+                  <Button type="button" variant="outline" size="lg" className="h-11" onClick={() => { setTried(false); setStep(1); }}>Back</Button>
                   <Button type="submit" size="lg" className="h-11 sm:px-8">Finish and start</Button>
                 </div>
               </motion.form>
