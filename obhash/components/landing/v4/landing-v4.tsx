@@ -135,9 +135,8 @@ export function LandingV4() {
         },
       });
 
-      // Closing section: glow drifts, dashboard rises.
+      // Closing section: the glow drifts (the steps animate in cta-parallax).
       gsap.to("[data-glow]", { x: 120, ease: "none", scrollTrigger: { trigger: "[data-cta]", start: "top bottom", end: "bottom top", scrub: true } });
-      gsap.from("[data-dash]", { y: 120, scale: 0.94, opacity: 0.2, ease: "none", scrollTrigger: { trigger: "[data-cta]", start: "top 85%", end: "top 25%", scrub: 0.6 } });
     });
 
     const refresh = () => ScrollTrigger.refresh();

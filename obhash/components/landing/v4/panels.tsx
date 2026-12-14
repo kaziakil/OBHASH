@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { motion } from "motion/react";
+import { CtaParallax } from "./cta-parallax";
 import { Cursor, Faq, Ic, P, Rail, Reel, SHead, Say, StackCards, Wordmark } from "./bits";
 
 const G = "#15803d";
@@ -44,7 +45,7 @@ function Gap() {
       <div className="wrap say-wrap" style={{ paddingTop: 140, paddingBottom: 150, display: "flex", flexDirection: "column", gap: 100 }}>
         <Say>Turn one CV into a clear plan, with every gap ranked by <span className="gt">what employers actually ask for.</span></Say>
         <StackCards items={[
-          { label: "Read your CV", text: "Upload a PDF or a phone photo. Every skill we find points back to the CV line it came from.", visual: <CvVisual /> },
+          { label: "Read your CV", text: "Upload a PDF or Word file, or paste the text. Every skill we find points back to the CV line it came from.", visual: <CvVisual /> },
           { label: "Real job demand", text: "Role skills ranked by how often they appear in job posts, with the source and date shown.", visual: <DemandVisual /> },
           { label: "Baseline test", text: "A short test sets your starting score for each skill, before any coaching.",
             link: <Link href="/sign-in" style={{ fontSize: 16, fontWeight: 500 }}>Get your gap report →</Link>, visual: <BaselineVisual /> },
@@ -99,6 +100,7 @@ function Learn() {
       <div className="wrap say-wrap" style={{ paddingTop: 140, paddingBottom: 150, display: "flex", flexDirection: "column", gap: 100 }}>
         <Say>Learn with a coach that <span className="gt-d">asks before it explains,</span> so the thinking stays yours.</Say>
         <Reel items={[
+          { label: "Guide that acts for you", text: "Tell it what you can do or what to change. It shows the change, you approve, it's done. It never helps during tests.", visual: <GuideVisual /> },
           { label: "Free resources first", text: "A path of free courses and videos, ordered for your gaps, with every link checked.", visual: <PathVisual /> },
           { label: "Hints before answers", text: "The coach asks a question, then gives a hint, then explains. Never the other way round.",
             link: <Link href="/sign-in" style={{ fontSize: 16, fontWeight: 500, color: "#4ade80" }}>Try the coach →</Link>, visual: <ChatVisual /> },
@@ -200,7 +202,7 @@ const feats: [string | string[], string][] = [
 ];
 
 const faqs: [string, string][] = [
-  ["What do I need to start?", "One CV, as a PDF or a phone photo, and about 15 minutes. No card needed."],
+  ["What do I need to start?", "One CV, as a PDF or Word file (or pasted text), and about 30 minutes. No card needed."],
   ["Is it really free?", "Learning is free. You pay only for a verified re-assessment (৳499 once) or for Plus (৳299 a month)."],
   ["How do you know the score is AI-free?", "The coach is locked during any test that counts. Tab, paste and optional webcam checks run, and the report states that both tests were AI-free."],
   ["Who can see my results?", "Only people you share your link with, and employers you opt in to. Your data stays yours."],
@@ -209,7 +211,6 @@ const faqs: [string, string][] = [
 
 const fl = { color: "#d4d4d4", textDecoration: "none" } as const;
 const col = { display: "flex", flexDirection: "column", gap: 9 } as const;
-const ease = [0.22, 1, 0.36, 1] as const;
 
 export function Part2() {
   return (
@@ -239,36 +240,9 @@ export function Part2() {
         </div>
       </section>
 
-      <section data-cta style={{ position: "relative", background: "#0a0a0a", color: "#fafafa", overflow: "hidden" }}>
-        <div aria-hidden="true" data-glow style={{ position: "absolute", left: "-10%", top: 0, width: "70%", height: 900, background: "radial-gradient(closest-side,rgba(21,128,61,.5),rgba(21,128,61,0))" }} />
-        <div className="wrap g2" style={{ maxWidth: 1400, position: "relative", display: "grid", gridTemplateColumns: "minmax(0,.8fr) minmax(0,1.2fr)", gap: 48, alignItems: "center", paddingTop: 120, paddingBottom: 120 }}>
-          <div data-reveal style={{ display: "flex", flexDirection: "column", gap: 22 }}>
-            <h4 style={{ fontSize: "clamp(40px,3.1vw,60px)", lineHeight: 1.1 }}>Find out how ready you are today</h4>
-            <div style={{ display: "flex", gap: 10, flexWrap: "wrap" }}>
-              <motion.span whileHover={{ y: -2 }} whileTap={{ scale: 0.96 }} style={{ display: "inline-flex" }}><Link className="btn" href="/sign-in">Get started</Link></motion.span>
-              <motion.span whileHover={{ y: -2 }} whileTap={{ scale: 0.96 }} style={{ display: "inline-flex" }}><Link className="btn btn-k" href="/sign-in" style={{ boxShadow: "inset 0 0 0 1px #404040", color: "#fff" }}>Request a partner demo</Link></motion.span>
-            </div>
-          </div>
-          <div data-dash style={{ background: "#fff", color: "#0a0a0a", borderRadius: 14, overflow: "hidden", boxShadow: "0 40px 80px -30px rgba(0,0,0,.7)", display: "flex", minHeight: 360, fontSize: 14 }}>
-            <div className="dash-side" style={{ width: 160, flex: "none", borderRight: "1px solid #e5e5e5", padding: "16px 12px", display: "flex", flexDirection: "column", gap: 6, background: "#fafafa" }}>
-              <span style={{ fontWeight: 600, fontSize: 13, letterSpacing: ".08em", marginBottom: 8 }}>OBHASH</span>
-              {["CV and skills", "Readiness", "Learning path", "Coach", "Uplift report"].map((n) => <span key={n} style={{ padding: "7px 9px", borderRadius: 7, ...(n === "Readiness" ? { background: "#dcfce7", color: "#14532d", fontWeight: 500 } : {}) }}>{n}</span>)}
-            </div>
-            <div style={{ flex: 1, minWidth: 0, padding: 20, display: "flex", flexDirection: "column", gap: 14 }}>
-              <div style={{ display: "flex", flexWrap: "wrap", gap: 8, justifyContent: "space-between", alignItems: "center" }}><span style={{ fontSize: 17, fontWeight: 600 }}>Readiness · Junior Data Analyst</span><span style={{ padding: "3px 8px", borderRadius: 99, background: "#dcfce7", color: "#14532d" }}>74 / 100</span></div>
-              <div style={{ display: "grid", gridTemplateColumns: "repeat(3,1fr)", gap: 10 }}>
-                <div style={{ borderRadius: 10, boxShadow: "inset 0 0 0 1px #e5e5e5", padding: 12 }}><div style={{ color: "#525252" }}>Before</div><div style={{ fontSize: 24, fontWeight: 600 }}>48</div></div>
-                <div style={{ borderRadius: 10, boxShadow: "inset 0 0 0 1px #e5e5e5", padding: 12 }}><div style={{ color: "#525252" }}>After</div><div style={{ fontSize: 24, fontWeight: 600 }}>74</div></div>
-                <div style={{ borderRadius: 10, background: "#15803d", color: "#fff", padding: 12 }}><div style={{ color: "#dcfce7" }}>Uplift</div><div style={{ fontSize: 24, fontWeight: 600 }}>+26</div></div>
-              </div>
-              <div style={{ display: "flex", flexDirection: "column", gap: 8 }}>
-                {[["Junior Data Analyst", 86], ["Reporting Assistant", 81], ["Data Intern", 78]].map(([n, v], i) => (
-                  <motion.div key={n} initial={{ opacity: 0, x: 20 }} whileInView={{ opacity: 1, x: 0 }} viewport={{ once: true }} transition={{ delay: 0.3 + i * 0.12, duration: 0.5, ease }} style={{ display: "flex", justifyContent: "space-between", padding: "9px 0", borderBottom: i < 2 ? "1px solid #e5e5e5" : 0 }}><span>{n}</span><b>{v}% fit</b></motion.div>
-                ))}
-              </div>
-            </div>
-          </div>
-        </div>
+      <section data-cta style={{ position: "relative", background: "#0a0a0a", color: "#fafafa", overflow: "clip" }}>
+        <div aria-hidden="true" data-glow style={{ position: "absolute", left: "15%", top: 0, width: "70%", height: "100%", maxHeight: 2400, background: "radial-gradient(closest-side,rgba(21,128,61,.4),rgba(21,128,61,0))", pointerEvents: "none" }} />
+        <CtaParallax />
         <SiteFooter />
       </section>
     </>
@@ -343,6 +317,27 @@ function ChatVisual() {
   );
 }
 
+function GuideVisual() {
+  const me = { alignSelf: "flex-end", background: "#262626", color: "#e5e5e5", borderRadius: "12px 12px 3px 12px", padding: "9px 12px" } as const;
+  return (
+    <>
+      <Bar2 title="Your guide" meta="Asks before every action" />
+      <div style={{ display: "flex", flexDirection: "column", gap: 12, padding: 18, fontSize: 14 }}>
+        <span style={me}>I know Excel and customer service. I can study 8 hours a week.</span>
+        <div style={{ border: "1px solid #14532d", background: "rgba(74,222,128,.06)", borderRadius: 12, padding: 12, display: "flex", flexDirection: "column", gap: 8 }}>
+          <span style={{ fontSize: 12, color: "#4ade80", letterSpacing: ".04em", textTransform: "uppercase" }}>Approve this action?</span>
+          <span style={{ color: "#e5e5e5" }}>Add to your skills: Microsoft Excel, Customer communication</span>
+          <div style={{ display: "flex", gap: 8 }}>
+            <span style={{ background: "#16a34a", color: "#fff", borderRadius: 8, padding: "4px 12px" }}>Approve</span>
+            <span style={{ border: "1px solid #404040", color: "#a3a3a3", borderRadius: 8, padding: "4px 12px" }}>Decline</span>
+          </div>
+        </div>
+        <span style={{ color: "#737373" }}>✓ Weekly time set to 8 hours</span>
+      </div>
+    </>
+  );
+}
+
 function InterviewVisual() {
   const scores: [string, number][] = [["Clarity", 78], ["Structure", 71], ["SQL accuracy", 64]];
   return (
@@ -411,7 +406,7 @@ function BaselineVisual() {
   const rows: [string, number][] = [["Excel", 66], ["Statistics", 52], ["SQL", 35], ["Power BI", 30]];
   return (
     <>
-      <LBar title="Baseline test" meta="AI-free · 18 min" />
+      <LBar title="Baseline test" meta="AI-free · 20 min" />
       <div style={{ padding: 18, display: "flex", alignItems: "baseline", gap: 10 }}><span style={{ fontSize: 48, fontWeight: 600, letterSpacing: "-.04em", lineHeight: 1 }}>48</span><span style={{ color: "#737373" }}>/ 100 overall</span></div>
       <div style={{ padding: "0 18px 18px", display: "grid", gridTemplateColumns: "1fr 1fr", gap: 8 }}>
         {rows.map(([k, v]) => (
