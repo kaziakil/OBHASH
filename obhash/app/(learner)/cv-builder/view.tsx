@@ -12,7 +12,7 @@ import { useLearnerStore } from "@/store/client/learner-store";
 import { usePortfolio, useRole } from "@/store/queries";
 
 export default function CvBuilderPage() {
-  const { profile, targetRoleId, confirmedSkills } = useLearnerStore();
+  const { profile, targetRoleId, confirmedSkills, completedModuleIds } = useLearnerStore();
   const role = useRole(targetRoleId ?? "");
   const portfolio = usePortfolio();
   const mine = useMySkills();
@@ -31,9 +31,16 @@ export default function CvBuilderPage() {
   const items = (portfolio.data ?? []).filter((p) => (picked ?? (portfolio.data ?? []).map((x) => x.id)).includes(p.id));
   const education = profile?.education;
 
+  // Only what the data shows: verified skills, finished modules and verified practice projects.
   function rewrite() {
-    const top = verifiedNames.slice(0, 3).join(", ") || "core skills for the role";
-    setSummary(`${roleTitle} candidate whose skills were checked without AI help: ${top}. Has finished a learning path and ${items.length} practice ${items.length === 1 ? "project" : "projects"}, and can show the results to an employer.`);
+    const verifiedProjects = items.filter((p) => p.verified).length;
+    const modulesDone = completedModuleIds.length;
+    const parts = [`${roleTitle} candidate`];
+    if (verifiedNames.length) parts.push(`with verified skills in ${verifiedNames.slice(0, 3).join(", ")}`);
+    const claims: string[] = [];
+    if (modulesDone) claims.push(`completed ${modulesDone} learning ${modulesDone === 1 ? "module" : "modules"}`);
+    if (verifiedProjects) claims.push(`${verifiedProjects} verified practice ${verifiedProjects === 1 ? "project" : "projects"}`);
+    setSummary(`${parts.join(" ")}.${claims.length ? ` Has ${claims.join(" and ")}.` : ""}`);
   }
   function toggle(id: string) {
     const cur = picked ?? (portfolio.data ?? []).map((p) => p.id);

@@ -14,13 +14,11 @@ import { Switch } from "@/components/ui/switch";
 import { Textarea } from "@/components/ui/textarea";
 import { useLearnerStore } from "@/store/client/learner-store";
 import { usePortfolio } from "@/store/queries";
-import type { PortfolioItem } from "@/store/types";
 
 export default function PortfolioPage() {
   const portfolio = usePortfolio();
   const mine = useMySkills();
-  const { settings, setSettings } = useLearnerStore();
-  const [added, setAdded] = useState<PortfolioItem[]>([]);
+  const { settings, setSettings, addedPortfolio: added, addPortfolioItem, removePortfolioItem } = useLearnerStore();
   const [open, setOpen] = useState(false);
   const [title, setTitle] = useState("");
   const [summary, setSummary] = useState("");
@@ -31,10 +29,10 @@ export default function PortfolioPage() {
   function add(e: React.FormEvent) {
     e.preventDefault();
     if (!title.trim()) return;
-    setAdded((a) => [...a, {
+    addPortfolioItem({
       id: `local-${Date.now()}`, title: title.trim(), summary: summary.trim(), verified: false,
       skills: skills.split(",").map((s) => s.trim()).filter(Boolean), date: new Date().toISOString().slice(0, 10),
-    }]);
+    });
     setTitle(""); setSummary(""); setSkills(""); setOpen(false);
   }
 
@@ -71,7 +69,7 @@ export default function PortfolioPage() {
             <div className="mt-auto flex items-center justify-between">
               <p className="text-xs text-muted-foreground">{p.date}</p>
               {p.id.startsWith("local-") && (
-                <button type="button" onClick={() => setAdded((a) => a.filter((x) => x.id !== p.id))} className="text-xs text-muted-foreground underline underline-offset-2 hover:text-destructive">Remove</button>
+                <button type="button" onClick={() => removePortfolioItem(p.id)} className="text-xs text-muted-foreground underline underline-offset-2 hover:text-destructive">Remove</button>
               )}
             </div>
           </motion.li>

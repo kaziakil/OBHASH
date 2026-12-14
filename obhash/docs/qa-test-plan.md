@@ -393,14 +393,138 @@ Test files used: generated sample CV PDF, wrong-type zip, 5 MB PDF, and pasted C
 | B2, B3 | Not run | |
 | "I don't have a CV" | **Flow** | Choosing "I don't have a CV" makes the assistant propose "Fill your skills from the sample CV", which is a different action. Its next question ("Which skill…?") shows Yes/No chips that don't match. |
 
-### Part C: Know your level — MINIMAL
+### Round 2 (after the fixes in commit 108cfd6 and 5b1b592), desktop 1440 × 900
+
+Phone (390 × 844) was not run, per the desktop-only instruction. Items marked "not run" were skipped in this round.
+
+**Re-checks of last round's fixes**
+- A3.18 / CV progress: the 2-second progress line and bar work (C1 run with the sample CV). Non-CV text is not re-tested.
+- C3.1: redirect now shows the reason on `/cv?from=test` and `/roles?from=test`. **Pass.**
+- B1.9: off-topic message gets a short redirect with no error. **Pass.**
+- B1.6 decline: the decline is respected, so the offer is not repeated. **Pass.**
+- B1.6 start-the-test: still shows an "Open Before your test" approval card when the learner asks for it, although the test is ready. Partial.
+- Chat: "I don't have a CV" no longer triggers the sample CV. Not re-tested.
+
+**Part B: Home and shell**
 
 | Check | Result | Note |
 |---|---|---|
-| C3.1 | Pass, **Flow** | `/assessment/check` with no skills redirects to `/cv`. The page gives no reason for the redirect (C3.1 asks for one). |
-| C1.x, C2.x, C3.2–C3.6, C4.x, C5.x | Not run | |
+| B1.2 | Pass | Top button reads "Start the test" with a CV and role, then "Continue your learning path" once the baseline is done (B3.3 consistent). |
+| B1.3 | Pass | Chip answers the question. |
+| B1.5 | Pass | Asks before opening the learning path. |
+| B1.8 | **Flow** | "New chat" clears the whole conversation at once, with no confirm and no undo. |
+| B1.9 | Pass | Short redirect, no error. |
+| B1.4, B1.7, B1.10 | Not run | Shift+Enter, Stop and offline not tested. |
+| B2.6 | Pass | Assistant panel and Open button are hidden on the test page. |
+| B2.1, B2.2, B2.3, B2.4, B2.5, B2.7, B2.8 | Not run | |
+| B3.1, B3.2, B3.3 | Pass | Next-step card matches the top button. |
 
-### Parts D–H: NOT RUN in this session. Stopped after Parts A and B, plus C3.1, because the assistant error in B1.9 blocks the chat-driven flows.
+**Part C: Know your level**
+
+| Check | Result | Note |
+|---|---|---|
+| C1.1–C1.3 | Pass | Upload, 4 skills found, saved, goes to `/chat`. |
+| C1.4 | Not run | |
+| C2.1, C2.2, C2.5 | Pass | Role list, role detail, friendly not-found. |
+| C2.2 | **Polish** | Role page uses unexplained jargon: "Core", "Important", "O*NET", "ESCO". |
+| C2.3 | Not run | |
+| C2.4 / E4.5 | **Flow** | "Set as target" switches role with no warning; it jumps straight to the test check. Progress is kept (switching back restores the report). |
+| C3.1 | Pass | Redirect now gives a reason. |
+| C3.3 | Pass | Check list shows; webcam is off by default with the right note. |
+| C3.6 | **Flow** | Test length is not stated on the check page (the chat says 20–30 min; the timer says 20:00). |
+| C3.4, C3.5 | Not run | Camera permission not tested. |
+| C4.1 | Pass | Timer 20:00, Q1 of 18, shows the mix of question types. |
+| C4.2 | Pass | Answer kept across Next and Previous. |
+| C4.3 | Pass | Question list and "Flag for review" present. |
+| C4.6 | Pass | Refresh keeps the answer and the timer keeps running (19:42 → 19:39). |
+| C4.7 | Pass | Dialog says "17 unanswered… score zero". |
+| C4.8 | Pass | Keep working returns to the same question. |
+| C4.9 | Pass | Submit goes to `/readiness`. |
+| C4.11 | Pass | "You already took this" with links. |
+| C4.4, C4.5, C4.10, C4.12, C4.13 | Not run | Tab-switch and paste counting, timer expiry, no-role redirect not tested. |
+| C5.1 | Not run | Needs a fresh learner without a test. |
+| C5.2 | Pass | Score and how it is made are explained. |
+| C5.3 | **Flow** | Share is a disabled button ("Sharing is not available yet"): a dead control. |
+| C5.4, C5.5 | Not run | |
+| C5.6 | **Flow** | The wording is blunt for a low score ("Roles like this usually hire from about 70"; "Far from this role?"). Not yet encouraging. |
+
+**Part D: Learn and practise**
+
+| Check | Result | Note |
+|---|---|---|
+| D1.2 | Pass | Modules ordered by gap, each with resource and practice. |
+| D1.3, D1.4 | Pass | Mark done updates the count (1 of 12, then back to 0). |
+| D1.5 | Pass | "Practice with coach" opens `/coach?module=m4`. |
+| D1.6 | Pass | Re-assessment locked with "Finish 8 more modules". |
+| D1.7 | Not run | |
+| D1 label | **Polish** | Python module is labelled "Weeks 5-6", the same as Power BI. |
+| D2.1 | Pass | Question for the module shown. |
+| D2.2 | **Polish** | "Give me a hint" shows the hint, but "Assistance used" stays at "None" after it. |
+| D2.3 | Pass | Explanation shown; "Explanation" is highlighted. |
+| D2.4 | Pass | Typed answer gets feedback (generic scripted text). |
+| D2.5 | Pass | `/coach` with no module shows the module list and a default question. |
+| D2.6 | Not run | |
+| D3.1, D3.2 | Pass | Text interview: answer, feedback with scores, next question. |
+| D3.3 | Partial | Voice: "Record answer" starts "Listening". Speech not testable here. |
+| D3.4 | Not run | Mic denial not tested. |
+| D3.5 | Partial | Video: camera turns on and off. Recording and the camera light not checked. |
+| D3.6 | Not run | |
+| D3.7 | Not run | |
+
+**Part E: Prove it and apply**
+
+| Check | Result | Note |
+|---|---|---|
+| E1.2 | Pass | Re-assessment is Form B (different items); "PARALLEL FORM B" is jargon. |
+| E1.1, E1.3 | Not run | E1.3 (submit) not done. |
+| E2.1 | Pass | Labelled as a sample report. |
+| E2.2–E2.5 | Not run | |
+| E3.2, E3.3 | Pass | Fake ID shows "not found" with a way back; `/verify` lookup form works. |
+| E3.1, E3.4 | Not run | Private window and revoke not tested. |
+| E4.1 | **Blocker (data)** | A new portfolio sample appears on the page but is gone after a reload. The list is held in component state, not the saved store. |
+| E4.1 (validation) | Polish | Empty required fields show the browser's own "Please fill out this field." (unstyled). |
+| E4.2 | **Flow + accuracy** | "Rewrite summary" replaces the old summary at once, with no confirm or undo. The new text says the learner "has finished a learning path and 3 practice projects". The data shows 0 of 12 modules done, so the claim is false. The page promises "Nothing is claimed that your scores or portfolio do not show". |
+| E4.3 | Unverified | Download PDF click gives no error; the file itself isn't checked. |
+| E4.4 | Pass | Matches labelled as sample listings and ranked. |
+| E4.5 | **Flow** | See C2.4. |
+
+**Part F: Account**
+
+| Check | Result | Note |
+|---|---|---|
+| F1.1 | Pass | Values match onboarding and the CV. |
+| F1.2 | Pass | "Saved" appears and the sidebar name updates. |
+| F1.3, F1.4 | Not run | |
+| F2.1 | Pass | Cancel leaves data alone. |
+| F2.1 (wording) | **Flow** | The button says "Delete my CV and data", but the confirm dialog deletes skills, scores, progress and settings, and signs out. The button understates the scope. |
+| F2.2–F2.4 | Not run | Delete everything not run (would remove the test learner). |
+| F3.1 | Pass | Free plan is shown; the learner's demo coupon shows as Plus. |
+| F3.2 | Not run | |
+| F3.3 | Pass | Clearly marked as sandbox checkout, no real money. |
+| F3.4, F3.5 | Not run | |
+
+**Part G: Public pages**
+
+| Check | Result | Note |
+|---|---|---|
+| G1 | Pass | `/pricing`, `/terms`, `/privacy`, `/docs` load. Docs has its own sidebar. `/contact` loads. |
+| G2.1 | Pass | Empty submit stops on the first required field (native message). |
+| G2.2 | Pass | Valid message shows "Thanks, we have your message." and says no email is sent in this demo. |
+| G3 | **Polish / Flow** | `/abc` shows the bare default 404 with no link home. |
+
+**Part H: Cross-cutting (desktop)**
+- H7 console: checked only on the pages where I read the console (chat, coach, CV builder). No errors there. Other pages were not checked for console errors.
+- H1, H2: refresh and Back on the test and onboarding pages behave as in Parts A and C.
+- H8/H9: several screens have more than one primary action; the chat top button and the dashboard next step agree.
+- Not run: H3 (two tabs), H4 (keyboard), H5 (zoom 200%), H6 (slow network).
+
+**Still open from the first round (not yet fixed):** the B1.6 start-the-test approval, the chat "New chat" confirm, and the items marked Flow or Blocker above.
+
+**Summary of blockers this round:** E4.1 (portfolio samples are lost on reload) and E4.2 (false claim in the CV builder summary).
+
+**Fixed after round 2 (re-checked in Chrome):**
+- E4.1: added samples are kept in the saved learner store, and Remove works through the store. A sample added, then reloaded, is still listed. **Pass.**
+- E4.2: "Rewrite summary" now uses only what the data shows: verified skills, modules done, and verified practice projects. Test learner result: "Junior Data Analyst candidate. Has 2 verified practice projects." **Pass.** Still no confirm or undo before replacing (Flow, open).
 
 **Other observations**
 - The consent checkbox is required before "Read my CV" enables. Nothing on the disabled button says why (**Flow**).

@@ -5,7 +5,7 @@ import { useSyncExternalStore } from "react";
 // Stage 2 moves each action to an API mutation; components keep calling the same actions.
 import { create } from "zustand";
 import { createJSONStorage, persist } from "zustand/middleware";
-import type { AssessmentResult, AssistLevel, CvFile, CvProfile, LearnerProfile, LearnerSkill } from "@/store/types";
+import type { AssessmentResult, AssistLevel, CvFile, CvProfile, LearnerProfile, LearnerSkill, PortfolioItem } from "@/store/types";
 
 export interface Settings {
   publicVerification: boolean;
@@ -60,6 +60,10 @@ interface LearnerState {
    * The fields above (baseline … minutesSpent) always belong to targetRoleId.
    */
   progressByRole: Record<string, RoleProgress>;
+  /** Work samples the learner added by hand (kept across reloads) */
+  addedPortfolio: PortfolioItem[];
+  addPortfolioItem: (item: PortfolioItem) => void;
+  removePortfolioItem: (id: string) => void;
   settings: Settings;
   signIn: (profile: NonNullable<LearnerState["profile"]>) => void;
   signOut: () => void;
@@ -102,6 +106,7 @@ const initialState = {
   coachLevels: {} as Record<string, AssistLevel>,
   minutesSpent: 0,
   progressByRole: {} as Record<string, RoleProgress>,
+  addedPortfolio: [] as PortfolioItem[],
   settings: defaultSettings,
 };
 
@@ -137,6 +142,8 @@ export const useLearnerStore = create<LearnerState>()(
         set((s) => (s.confirmedSkills.some((x) => x.skillId === skill.skillId) ? s : { confirmedSkills: [...s.confirmedSkills, skill] })),
       removeSkill: (skillId) => set((s) => ({ confirmedSkills: s.confirmedSkills.filter((x) => x.skillId !== skillId) })),
       setTargetRole: (roleId) => set((s) => switchRole(s, roleId)),
+      addPortfolioItem: (item) => set((s) => ({ addedPortfolio: [...s.addedPortfolio, item] })),
+      removePortfolioItem: (id) => set((s) => ({ addedPortfolio: s.addedPortfolio.filter((x) => x.id !== id) })),
       setBaseline: (r) => set({ baseline: r }),
       setReassessment: (r) => set({ reassessment: r }),
       toggleModule: (id, minutes = 0) =>
