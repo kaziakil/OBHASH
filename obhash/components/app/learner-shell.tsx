@@ -4,7 +4,9 @@ import Image from "next/image";
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
-import { Check, Menu, X } from "lucide-react";
+import { Check, Menu, Sparkles, X } from "lucide-react";
+import { Assistant } from "@/components/app/assistant";
+import { isExamRoute } from "@/lib/assistant/tools";
 import { cn } from "@/lib/utils";
 import { useHydrated, useLearnerStore } from "@/store/client/learner-store";
 import { useNextStep } from "@/lib/use-readiness";
@@ -21,6 +23,8 @@ export function LearnerShell({ children }: { children: React.ReactNode }) {
   // Onboarding counts only once the basic profile is really there.
   const onboarded = done && !!profile?.name;
   const [open, setOpen] = useState(false);
+  const [chatOpen, setChatOpen] = useState(false);
+  const exam = isExamRoute(pathname);
 
   useEffect(() => {
     if (hydrated && !signedIn) router.replace("/sign-in");
@@ -166,6 +170,28 @@ export function LearnerShell({ children }: { children: React.ReactNode }) {
         )}
         <main className="mx-auto w-full max-w-5xl flex-1 p-4 sm:p-6 lg:p-8">{children}</main>
       </div>
+
+      {/* Assistant: same conversation on every page. Right sidebar on wide screens, a floating panel below that.
+          Hidden while an assessment is open: tests are taken without AI. */}
+      {!exam && (
+        <>
+          <aside className="sticky top-0 hidden h-screen w-80 shrink-0 border-l xl:flex" aria-label="Assistant sidebar">
+            <Assistant className="h-full w-full border-0" />
+          </aside>
+          {chatOpen ? (
+            <div className="fixed inset-x-3 bottom-3 z-40 h-[min(36rem,80dvh)] shadow-xl sm:left-auto sm:w-96 xl:hidden">
+              <Assistant className="h-full" onClose={() => setChatOpen(false)} />
+            </div>
+          ) : (
+            <button
+              type="button" onClick={() => setChatOpen(true)} aria-label="Open assistant"
+              className="fixed bottom-4 right-4 z-40 flex items-center gap-2 bg-primary px-4 py-3 text-sm font-medium text-primary-foreground shadow-lg hover:bg-primary/90 xl:hidden"
+            >
+              <Sparkles className="size-4" aria-hidden />Assistant
+            </button>
+          )}
+        </>
+      )}
     </div>
   );
 }

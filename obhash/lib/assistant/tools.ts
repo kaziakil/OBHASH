@@ -68,6 +68,10 @@ export interface AssistantContext {
   targetRole: string | null;
   baselineScore: number | null;
   reassessed: boolean;
+  /** Skills confirmed from the CV; 0 means no CV yet */
+  cvSkills: number;
+  /** The app's own "next step" for this learner, as shown on the dashboard */
+  nextStep: string;
   modules: { id: string; title: string; done: boolean }[];
   settings: Record<(typeof SETTINGS)[number], boolean>;
 }

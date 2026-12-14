@@ -4,20 +4,29 @@ import { Chat, useChat } from "@ai-sdk/react";
 import { DefaultChatTransport, lastAssistantMessageIsCompleteWithToolCalls } from "ai";
 import { usePathname, useRouter } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
-import { ArrowUp, Check, Sparkles, Square, X } from "lucide-react";
+import { ArrowUp, Check, RotateCcw, Sparkles, Square, X } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import { AssistantMarkdown } from "@/components/app/assistant-markdown";
 import { cn } from "@/lib/utils";
 import { isExamRoute, PAGES, schemas, type AssistantContext, type AssistantMessage, type Page, type ToolName } from "@/lib/assistant/tools";
 import { useLearnerStore } from "@/store/client/learner-store";
+import { useNextStep } from "@/lib/use-readiness";
 import { usePath, useRoles } from "@/store/queries";
 
 // Latest learner context, read when each request is sent. Updated after each render.
 const latest: { context: AssistantContext | null } = { context: null };
 
-// One conversation per tab, kept outside React so it survives navigating away and back.
+// One conversation per browser tab: kept outside React so it survives page changes,
+// and saved in sessionStorage so it survives a reload. Closing the tab ends it.
+const SAVE_KEY = "obhash-assistant";
+function loadSaved(): AssistantMessage[] {
+  if (typeof window === "undefined") return [];
+  try { return JSON.parse(sessionStorage.getItem(SAVE_KEY) ?? "[]"); } catch { return []; }
+}
 let chat: Chat<AssistantMessage> | null = null;
 function getChat() {
   chat ??= new Chat<AssistantMessage>({
+    messages: loadSaved(),
     transport: new DefaultChatTransport({
       api: "/api/assistant",
       prepareSendMessagesRequest: ({ messages }) => ({ body: { messages, context: latest.context } }),
@@ -32,7 +41,7 @@ type ToolPart = Extract<AssistantMessage["parts"][number], { type: `tool-${ToolN
 
 const SETTING_LABEL = { reminders: "Study reminders", publicVerification: "Public result page", employerVisibility: "Employer visibility" } as const;
 
-export function Assistant({ className }: { className?: string }) {
+export function Assistant({ className, onClose }: { className?: string; onClose?: () => void }) {
   const router = useRouter();
   const pathname = usePathname();
   const store = useLearnerStore();
@@ -42,25 +51,40 @@ export function Assistant({ className }: { className?: string }) {
   const roleName = (id: string) => roles.data?.find((r) => r.id === id)?.title ?? id;
   const moduleName = (id: string) => modules.find((m) => m.id === id)?.title ?? id;
 
+  const next = useNextStep();
   const context: AssistantContext = {
     name: store.profile?.name ?? "",
     page: pathname,
     targetRole: store.targetRoleId ? roleName(store.targetRoleId) : null,
     baselineScore: store.baseline?.scorePct ?? null,
     reassessed: !!store.reassessment,
+    cvSkills: store.confirmedSkills.length,
+    nextStep: `${next.label} (${next.href})`,
     modules: modules.map((m) => ({ id: m.id, title: m.title, done: store.completedModuleIds.includes(m.id) })),
     settings: { reminders: store.settings.reminders, publicVerification: store.settings.publicVerification, employerVisibility: store.settings.employerVisibility },
   };
 
   useEffect(() => { latest.context = context; });
 
-  const { messages, sendMessage, addToolOutput, status, stop, error, clearError } = useChat({ chat: getChat() });
+  const { messages, setMessages, sendMessage, addToolOutput, status, stop, error, clearError } = useChat({ chat: getChat() });
   const [input, setInput] = useState("");
   const list = useRef<HTMLDivElement>(null);
   const busy = status === "submitted" || status === "streaming";
   // Keep "Thinking…" up until the reply has something visible (text or an action), not only until the stream opens.
   const last = messages.at(-1);
   const thinking = busy && (last?.role !== "assistant" || !last.parts.some((p) => (p.type === "text" && p.text.trim()) || p.type.startsWith("tool-")));
+
+  // Save finished turns only, so a reload never restores a half-streamed reply.
+  useEffect(() => {
+    if (status === "ready" || status === "error") sessionStorage.setItem(SAVE_KEY, JSON.stringify(messages.slice(-40)));
+  }, [messages, status]);
+
+  function newChat() {
+    stop();
+    setMessages([]);
+    clearError();
+    sessionStorage.removeItem(SAVE_KEY);
+  }
 
   useEffect(() => { list.current?.scrollTo({ top: list.current.scrollHeight, behavior: "smooth" }); }, [messages, status]);
 
@@ -139,7 +163,13 @@ export function Assistant({ className }: { className?: string }) {
     <section aria-label="Assistant" className={cn("flex min-h-0 flex-col border bg-card", className)}>
       <header className="flex items-center justify-between border-b px-3 py-2">
         <span className="flex items-center gap-1.5 text-sm font-semibold"><Sparkles className="size-4 text-primary" aria-hidden />Assistant</span>
-        <span className="text-[11px] text-muted-foreground">Asks before every action</span>
+        <span className="flex items-center gap-1">
+          <span className="text-[11px] text-muted-foreground">Asks before every action</span>
+          {messages.length > 0 && (
+            <button type="button" onClick={newChat} aria-label="New chat" title="New chat" className="p-1 text-muted-foreground hover:text-foreground"><RotateCcw className="size-3.5" /></button>
+          )}
+          {onClose && <button type="button" onClick={onClose} aria-label="Close assistant" className="p-1 text-muted-foreground hover:text-foreground"><X className="size-4" /></button>}
+        </span>
       </header>
 
       <div ref={list} className="min-h-0 flex-1 space-y-3 overflow-y-auto p-3 text-sm" aria-live="polite">
@@ -155,7 +185,12 @@ export function Assistant({ className }: { className?: string }) {
           <div key={m.id} className={cn("space-y-2", m.role === "user" && "flex flex-col items-end")}>
             {m.parts.map((p, i) => {
               if (p.type === "text") {
-                return <p key={i} className={cn("max-w-[90%] whitespace-pre-wrap px-3 py-2", m.role === "user" ? "bg-primary text-primary-foreground" : "bg-muted")}>{p.text}</p>;
+                return m.role === "user"
+                  ? <p key={i} className="max-w-[90%] whitespace-pre-wrap bg-primary px-3 py-2 text-primary-foreground">{p.text}</p>
+                  : <div key={i} className="max-w-[90%] bg-muted px-3 py-2">
+                      {/* Choices are clickable only on the latest reply, and not while a reply is streaming. */}
+                      <AssistantMarkdown text={p.text} onPick={m.id === last?.id && !busy ? (t) => sendMessage({ text: t }) : undefined} />
+                    </div>;
               }
               if (!p.type.startsWith("tool-")) return null;
               const t = p as ToolPart;
@@ -183,7 +218,7 @@ export function Assistant({ className }: { className?: string }) {
             })}
           </div>
         ))}
-        {thinking ? <p className="flex items-center gap-1.5 text-xs text-muted-foreground"><span className="size-1.5 animate-pulse rounded-full bg-primary" aria-hidden />Thinking…</p> : null}
+        {thinking ? <ThinkingLine /> : null}
         {error && (
           <div role="alert" className="border border-destructive/40 p-2 text-xs text-destructive">
             {error.message.includes("AI_GATEWAY_API_KEY") ? "The assistant isn't set up yet (no AI Gateway key)." : "Something went wrong. Try again."}
@@ -204,5 +239,31 @@ export function Assistant({ className }: { className?: string }) {
           : <Button type="submit" size="icon" disabled={!input.trim()} aria-label="Send"><ArrowUp aria-hidden /></Button>}
       </form>
     </section>
+  );
+}
+
+/* ---------- "thinking" status: playful words so a wait doesn't feel stuck ---------- */
+
+const MOODS = [
+  "Skill-sniffing", "Gap-hunting", "Roadmapping", "Upskilling the reply", "Connecting the dots",
+  "Consulting the syllabus", "Sharpening pencils", "Brewing an answer", "Pondering", "Noodling",
+  "Flipping flashcards", "Untangling", "Mulling it over", "Polishing words", "Doing the homework",
+];
+
+/** Shows "Reading your message…" first, then a new playful word every 1.6s until the reply starts. */
+function ThinkingLine() {
+  const [i, setI] = useState(-1);
+  useEffect(() => {
+    const start = Math.floor(Math.random() * MOODS.length);
+    let n = 0;
+    const t = setInterval(() => setI((start + n++) % MOODS.length), 1600);
+    return () => clearInterval(t);
+  }, []);
+  const word = i < 0 ? "Reading your message" : MOODS[i];
+  return (
+    <p className="flex items-center gap-1.5 text-xs text-muted-foreground" role="status">
+      <span className="size-1.5 animate-pulse rounded-full bg-primary" aria-hidden />
+      <span key={word} className="animate-in fade-in slide-in-from-bottom-1 duration-300 motion-reduce:animate-none">{word}…</span>
+    </p>
   );
 }

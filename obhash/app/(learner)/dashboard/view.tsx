@@ -10,7 +10,6 @@ import { useNextStep, useReadiness } from "@/lib/use-readiness";
 import { cn } from "@/lib/utils";
 import { useHydrated, useLearnerStore } from "@/store/client/learner-store";
 import { Roadmap } from "@/components/app/roadmap";
-import { Assistant } from "@/components/app/assistant";
 import { usePath, useSkills } from "@/store/queries";
 
 export default function DashboardPage() {
@@ -56,7 +55,7 @@ export default function DashboardPage() {
           />
         </div>
         {/* Right column: key details, kept in view while the roadmap scrolls. First on small screens. */}
-        <aside className="mb-6 flex flex-col gap-4 lg:sticky lg:top-6 lg:col-start-2 lg:row-span-2 lg:row-start-1 lg:mb-0 lg:h-[calc(100dvh-3rem)]" aria-label="Your progress">
+        <aside className="mb-6 flex flex-col gap-4 lg:sticky lg:top-6 lg:col-start-2 lg:row-span-2 lg:row-start-1 lg:mb-0" aria-label="Your progress">
               <section className="border border-primary/40 bg-primary/5 p-5" aria-label="Next step">
                 <p className="text-xs font-medium uppercase tracking-wide text-primary">Next step</p>
                 <p className="mt-1 font-heading text-xl font-semibold">{next.label}</p>
@@ -70,7 +69,6 @@ export default function DashboardPage() {
                 <Stat label="Time spent" value={`${total.toFixed(1)} h`} />
                 <Stat label="Weeks in plan" value={weeks || "–"} />
               </div>
-          <Assistant className="h-[28rem] lg:h-auto lg:flex-1" />
         </aside>
         <div className="min-w-0 space-y-6 lg:col-start-1 lg:row-start-2">
           <div className="grid gap-4 xl:grid-cols-2">
