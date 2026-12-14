@@ -17,6 +17,7 @@ export function AssistantMarkdown({ text, onPick }: { text: string; onPick?: (ch
   let lastPara = "";
   let table: string[][] = [];
   let quote: string[] = [];
+  let choicesShown = false;
 
   const flushTable = () => {
     if (!table.length) return;
@@ -53,6 +54,7 @@ export function AssistantMarkdown({ text, onPick }: { text: string; onPick?: (ch
     if (!list) return;
     const Tag = list.ordered ? "ol" : "ul";
     if (onPick && isChoiceList(list.lead, list.items)) {
+      choicesShown = true;
       blocks.push(
         <div key={blocks.length} className="flex flex-col gap-1.5" role="group" aria-label="Suggested replies">
           {list.items.map((it, i) => (
@@ -113,8 +115,26 @@ export function AssistantMarkdown({ text, onPick }: { text: string; onPick?: (ch
   flushTable();
   flushQuote();
 
+  // A reply that ends with a yes/no question but gives no options still gets buttons, so the learner can click.
+  const ask = lines.map((l) => l.trim()).filter(Boolean).at(-1) ?? "";
+  if (onPick && !choicesShown && ask.endsWith("?") && YES_NO.test(ask)) {
+    blocks.push(
+      <div key={blocks.length} className="flex flex-wrap gap-1.5" role="group" aria-label="Suggested replies">
+        {["Yes, please", "No, thanks"].map((r) => (
+          <button key={r} type="button" onClick={() => onPick(r)}
+            className="group flex items-center gap-2 rounded-[14px] border border-primary/30 bg-background px-3 py-1.5 hover:border-primary hover:bg-primary/5">
+            {r}<ArrowRight aria-hidden className="size-4 shrink-0 text-primary transition-transform group-hover:translate-x-0.5" />
+          </button>
+        ))}
+      </div>,
+    );
+  }
+
   return <div className="space-y-2">{blocks}</div>;
 }
+
+/** Questions answered with yes or no ("Would you like me to…?", "Shall I…?", "Do you want…?"). */
+const YES_NO = /\b(would you like|do you want|want me to|shall i|should i|can i|may i|are you ready|ready to|is that|does that|did that|have you|do you have)\b/i;
 
 /** A list is a set of choices when it follows a question ("Would you like to:") or its items are questions. */
 const TOOL_NAMES = /^`?(navigate|set_target_role|set_module_done|save_reflection|update_setting)`?\b/i;

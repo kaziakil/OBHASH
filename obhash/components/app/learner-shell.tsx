@@ -25,6 +25,7 @@ export function LearnerShell({ children }: { children: React.ReactNode }) {
   const exam = isExamRoute(pathname);
   // Home is the chat itself, so the side chat is not shown there.
   const home = pathname === "/chat";
+  const side = !exam && !home;
 
   useEffect(() => {
     if (hydrated && !signedIn) router.replace("/sign-in");
@@ -137,7 +138,9 @@ export function LearnerShell({ children }: { children: React.ReactNode }) {
   );
 
   return (
-    <div className="flex min-h-screen">
+    // With the assistant sidebar (xl), the page scrolls inside its own column, so its scrollbar sits beside the
+    // content instead of next to the assistant's own scrollbar at the window edge.
+    <div className={cn("flex min-h-screen", side && "xl:h-dvh xl:overflow-hidden")}>
 {/* Faded until hovered, so the page and chat stay in focus. Keyboard focus also brightens it; a mouse click
           does not keep it bright after the page changes (focus-visible, not focus-within). */}
       <aside className="sticky top-0 hidden h-screen w-60 shrink-0 flex-col border-r bg-sidebar opacity-50 transition-opacity duration-300 hover:opacity-100 has-[:focus-visible]:opacity-100 motion-reduce:transition-none md:flex">
@@ -148,7 +151,7 @@ export function LearnerShell({ children }: { children: React.ReactNode }) {
         {footer}
       </aside>
 
-      <div className="flex min-w-0 flex-1 flex-col">
+      <div className={cn("flex min-w-0 flex-1 flex-col", side && "xl:overflow-y-auto")}>
         <header className="sticky top-0 z-30 flex h-14 items-center justify-between border-b bg-background px-4 md:hidden">
           <Link href="/chat"><Image src="/brand/obhash-logo-primary.svg" alt="OBHASH SkillBridge" width={120} height={24} /></Link>
           <button aria-label="Open menu" aria-expanded={open} onClick={() => setOpen(true)} className="p-2"><Menu className="size-5" /></button>
@@ -172,7 +175,7 @@ export function LearnerShell({ children }: { children: React.ReactNode }) {
 
       {/* Assistant: same conversation on every page. Right sidebar on wide screens, a floating panel below that.
           Hidden while an assessment is open: tests are taken without AI. */}
-      {!exam && !home && (
+      {side && (
         <>
           <aside className="sticky top-0 hidden h-screen w-80 shrink-0 border-l xl:flex" aria-label="Assistant sidebar">
             <Assistant className="h-full w-full border-0" />
