@@ -64,6 +64,8 @@ interface LearnerState {
   addedPortfolio: PortfolioItem[];
   addPortfolioItem: (item: PortfolioItem) => void;
   removePortfolioItem: (id: string) => void;
+  /** Keeps skills that our tests don't cover, so the assistant still knows about them */
+  addOtherSkills: (names: string[]) => void;
   settings: Settings;
   signIn: (profile: NonNullable<LearnerState["profile"]>) => void;
   signOut: () => void;
@@ -143,6 +145,11 @@ export const useLearnerStore = create<LearnerState>()(
       removeSkill: (skillId) => set((s) => ({ confirmedSkills: s.confirmedSkills.filter((x) => x.skillId !== skillId) })),
       setTargetRole: (roleId) => set((s) => switchRole(s, roleId)),
       addPortfolioItem: (item) => set((s) => ({ addedPortfolio: [...s.addedPortfolio, item] })),
+      addOtherSkills: (names) => set((s) => {
+        const base = s.cvProfile ?? { headline: "", location: "", experience: [], education: [], allSkills: [], certifications: [], languages: [], readAt: new Date().toISOString() };
+        const have = new Set(base.allSkills.map((x) => x.toLowerCase()));
+        return { cvProfile: { ...base, allSkills: [...base.allSkills, ...names.filter((n) => !have.has(n.toLowerCase()))] } };
+      }),
       removePortfolioItem: (id) => set((s) => ({ addedPortfolio: s.addedPortfolio.filter((x) => x.id !== id) })),
       setBaseline: (r) => set({ baseline: r }),
       setReassessment: (r) => set({ reassessment: r }),

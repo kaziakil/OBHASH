@@ -37,6 +37,27 @@ export const SETTINGS = ["reminders", "publicVerification", "employerVisibility"
 export const SKILL_IDS = skillsData.map((s) => s.id) as [string, ...string[]];
 export const SKILL_NAMES: Record<string, string> = Object.fromEntries(skillsData.map((s) => [s.id, s.name]));
 
+/** Everyday words learners use for the skills we test. Anything else is kept as an "other" skill. */
+const SKILL_ALIASES: Record<string, string> = {
+  excel: "excel", "ms excel": "excel", spreadsheets: "excel", spreadsheet: "excel",
+  python: "python-pandas", pandas: "python-pandas",
+  "power bi": "power-bi", powerbi: "power-bi", tableau: "power-bi",
+  "customer service": "customer-communication", "customer support": "customer-communication",
+  communication: "business-communication", writing: "written-communication",
+  "data cleaning": "data-cleaning", "data visualisation": "data-visualization", charts: "data-visualization",
+  stats: "statistics", "social media": "social-media", "help desk": "ticketing-tools", helpdesk: "ticketing-tools",
+  "active listening": "empathy", "search engine optimization": "seo",
+};
+/** Matches a skill the learner named (id, name, or everyday word) to one we test. Null when it isn't one. */
+export function resolveSkill(text: string): string | null {
+  const t = text.trim().toLowerCase().replace(/[-_]+/g, " ").replace(/\s+/g, " ");
+  const hit = skillsData.find((s) => s.id.replace(/-/g, " ") === t || s.name.toLowerCase() === t);
+  return hit?.id ?? SKILL_ALIASES[t] ?? null;
+}
+
+export const STATUSES = ["student", "graduate", "working", "switching"] as const;
+export const EDUCATIONS = ["Higher secondary", "Diploma", "Bachelor's degree", "Master's degree"] as const;
+
 /** Routes where an assessment is open; the assistant is off there. */
 export const EXAM_ROUTES = ["/assessment", "/reassess"];
 export const isExamRoute = (path: string) => EXAM_ROUTES.some((r) => path === r || path.startsWith(r + "/"));
@@ -48,7 +69,15 @@ export const schemas = {
   set_module_done: z.object({ module_id: z.string(), done: z.boolean() }),
   save_reflection: z.object({ module_id: z.string(), text: z.string().min(1).max(1000) }),
   update_setting: z.object({ setting: z.enum(SETTINGS), value: z.boolean() }),
-  add_skills: z.object({ skill_ids: z.array(z.enum(SKILL_IDS)).min(1).max(10) }),
+  // Names in the learner's words are fine; the browser matches them to tested skills and keeps the rest.
+  add_skills: z.object({ skills: z.array(z.string().min(1).max(60)).min(1).max(15) }),
+  update_profile: z.object({
+    name: z.string().min(2).max(80).optional(),
+    education: z.enum(EDUCATIONS).optional(),
+    status: z.enum(STATUSES).optional(),
+    weekly_hours: z.union([z.literal(2), z.literal(5), z.literal(8), z.literal(12)]).optional(),
+  }),
+  add_portfolio_item: z.object({ title: z.string().min(2).max(100), summary: z.string().max(300), skills: z.array(z.string().max(60)).max(8) }),
   remove_skill: z.object({ skill_id: z.enum(SKILL_IDS) }),
   use_sample_cv: z.object({}),
 };
@@ -66,7 +95,9 @@ export const tools = {
   set_module_done: tool({ description: "Mark a module done or not done (ids from context).", inputSchema: schemas.set_module_done, outputSchema: out }),
   save_reflection: tool({ description: "Save the learner's own reflection for a module.", inputSchema: schemas.save_reflection, outputSchema: out }),
   update_setting: tool({ description: "Turn a setting on or off.", inputSchema: schemas.update_setting, outputSchema: out }),
-  add_skills: tool({ description: "Add skills the learner says they have to their confirmed skills.", inputSchema: schemas.add_skills, outputSchema: out }),
+  add_skills: tool({ description: "Add skills the learner says they have, in their own words (e.g. Excel, customer service, data entry).", inputSchema: schemas.add_skills, outputSchema: out }),
+  update_profile: tool({ description: "Change the learner's name, education, current status or weekly study hours (2, 5, 8 or 12).", inputSchema: schemas.update_profile, outputSchema: out }),
+  add_portfolio_item: tool({ description: "Add a work sample the learner describes to their portfolio.", inputSchema: schemas.add_portfolio_item, outputSchema: out }),
   remove_skill: tool({ description: "Remove one confirmed skill.", inputSchema: schemas.remove_skill, outputSchema: out }),
   use_sample_cv: tool({ description: "Fill skills from the sample CV, for a learner with no CV who wants to try the app.", inputSchema: schemas.use_sample_cv, outputSchema: out }),
 };

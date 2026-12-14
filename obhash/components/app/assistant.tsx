@@ -8,7 +8,7 @@ import { ArrowRight, ArrowUp, Check, RotateCcw, Sparkles, Square, X } from "luci
 import { Button } from "@/components/ui/button";
 import { AssistantMarkdown } from "@/components/app/assistant-markdown";
 import { cn } from "@/lib/utils";
-import { isExamRoute, pageHref, PAGES, SKILL_NAMES, schemas, type AssistantContext, type AssistantMessage, type Page, type ToolName } from "@/lib/assistant/tools";
+import { isExamRoute, pageHref, PAGES, resolveSkill, SKILL_NAMES, schemas, type AssistantContext, type AssistantMessage, type Page, type ToolName } from "@/lib/assistant/tools";
 import { useLearnerStore } from "@/store/client/learner-store";
 import { useNextStep, useReadiness } from "@/lib/use-readiness";
 import { useDemoLearner, usePath, useRoles } from "@/store/queries";
@@ -43,6 +43,11 @@ const isPending = (p: AssistantMessage["parts"][number]) => p.type.startsWith("t
 
 type ToolPart = Extract<AssistantMessage["parts"][number], { type: `tool-${ToolName}` }>;
 
+/** Ids and dates for items made from an approved action (never during render). */
+const newLocalId = () => `local-${Date.now()}`;
+const today = () => new Date().toISOString().slice(0, 10);
+
+const STATUS_LABEL = { student: "Student", graduate: "Fresh graduate", working: "Working", switching: "Changing careers" } as const;
 const SETTING_LABEL = { reminders: "Study reminders", publicVerification: "Public result page", employerVisibility: "Employer visibility" } as const;
 
 /** "panel": the side panel on every page. "full": the big chat on the Home page. */
@@ -121,7 +126,9 @@ export function Assistant({ className, onClose, variant = "panel" }: { className
       case "tool-set_target_role": return `Change target role to ${roleName(p.input?.role_id ?? "")}`;
       case "tool-set_module_done": return `Mark “${moduleName(p.input?.module_id ?? "")}” as ${p.input?.done ? "done" : "not done"}`;
       case "tool-save_reflection": return `Save reflection for “${moduleName(p.input?.module_id ?? "")}”`;
-      case "tool-add_skills": return `Add to your skills: ${(p.input?.skill_ids ?? []).map((id) => SKILL_NAMES[id ?? ""] ?? id).join(", ")}`;
+      case "tool-add_skills": return `Add to your skills: ${(p.input?.skills ?? []).map((t) => { const id = resolveSkill(t ?? ""); return id ? SKILL_NAMES[id] : t; }).join(", ")}`;
+      case "tool-update_profile": return `Update your profile: ${[p.input?.name && `name “${p.input.name}”`, p.input?.education, p.input?.status && STATUS_LABEL[p.input.status], p.input?.weekly_hours && `${p.input.weekly_hours} h a week`].filter(Boolean).join(", ") || "no changes"}`;
+      case "tool-add_portfolio_item": return `Add to your portfolio: “${p.input?.title ?? ""}”`;
       case "tool-remove_skill": return `Remove “${SKILL_NAMES[p.input?.skill_id ?? ""] ?? p.input?.skill_id}” from your skills`;
       case "tool-use_sample_cv": return "Fill your skills from the sample CV";
       case "tool-update_setting": return `${p.input?.value ? "Turn on" : "Turn off"} ${SETTING_LABEL[p.input?.setting as keyof typeof SETTING_LABEL] ?? p.input?.setting}`;
@@ -156,10 +163,27 @@ export function Assistant({ className, onClose, variant = "panel" }: { className
         return "Reflection saved.";
       }
       case "add_skills": {
-        const { skill_ids } = schemas.add_skills.parse(input);
-        const fresh = skill_ids.filter((id) => !s.confirmedSkills.some((x) => x.skillId === id));
-        for (const id of fresh) s.addSkill({ skillId: id, confidence: "high", evidence: "Told the assistant" });
-        return fresh.length ? `Added: ${fresh.map((id) => SKILL_NAMES[id]).join(", ")}.` : "Those skills were already there.";
+        const { skills } = schemas.add_skills.parse(input);
+        const ids = Array.from(new Set(skills.map(resolveSkill).filter((x): x is string => !!x)));
+        const other = skills.filter((t) => !resolveSkill(t)).map((t) => t.trim());
+        const fresh = ids.filter((id) => !s.confirmedSkills.some((x) => x.skillId === id));
+        for (const id of fresh) s.addSkill({ skillId: id, confidence: "check", evidence: "Told the assistant" });
+        if (other.length) s.addOtherSkills(other);
+        return [
+          fresh.length ? `Added to tested skills: ${fresh.map((id) => SKILL_NAMES[id]).join(", ")}.` : ids.length ? "Those tested skills were already there." : "",
+          other.length ? `Saved to the profile as other skills (not part of our tests yet): ${other.join(", ")}.` : "",
+        ].filter(Boolean).join(" ");
+      }
+      case "update_profile": {
+        const p = schemas.update_profile.parse(input);
+        if (!s.profile) throw new Error("Finish sign-up first.");
+        s.updateProfile({ ...(p.name && { name: p.name.trim() }), ...(p.education && { education: p.education }), ...(p.status && { status: p.status }), ...(p.weekly_hours && { weeklyHours: p.weekly_hours }) });
+        return "Profile updated.";
+      }
+      case "add_portfolio_item": {
+        const p = schemas.add_portfolio_item.parse(input);
+        s.addPortfolioItem({ id: newLocalId(), title: p.title.trim(), summary: p.summary.trim(), verified: false, skills: p.skills, date: today() });
+        return `Added “${p.title.trim()}” to the portfolio (not verified).`;
       }
       case "remove_skill": {
         const { skill_id } = schemas.remove_skill.parse(input);
