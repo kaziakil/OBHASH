@@ -13,7 +13,8 @@ export function AssistantMarkdown({ text, onPick }: { text: string; onPick?: (ch
   const blocks: ReactNode[] = [];
   const lines = text.replace(/\r\n/g, "\n").split("\n");
   let para: string[] = [];
-  let list: { ordered: boolean; items: string[]; lead: string } | null = null;
+  let list: { ordered: boolean; items: string[]; depths: number[]; lead: string } | null = null;
+  let code: string[] | null = null; // lines inside a ``` fence
   let lastPara = "";
   let table: string[][] = [];
   let quote: string[] = [];
@@ -39,14 +40,14 @@ export function AssistantMarkdown({ text, onPick }: { text: string; onPick?: (ch
     table = [];
   };
   const flushQuote = () => {
-    if (quote.length) blocks.push(<p key={blocks.length} className="border-l-2 border-primary/50 pl-3 text-foreground/80">{inline(quote.join(" "))}</p>);
+    if (quote.length) blocks.push(<p key={blocks.length} className="border-l-2 border-primary/50 pl-3 text-foreground/80">{quote.map((l, i) => <Fragment key={i}>{i > 0 && <br />}{inline(l)}</Fragment>)}</p>);
     quote = [];
   };
 
   const flushPara = () => {
     if (para.length) {
       lastPara = para.join(" ");
-      blocks.push(<p key={blocks.length}>{inline(lastPara)}</p>);
+      blocks.push(<p key={blocks.length}>{para.map((l, i) => <Fragment key={i}>{i > 0 && <br />}{inline(l)}</Fragment>)}</p>);
     }
     para = [];
   };
@@ -74,7 +75,7 @@ export function AssistantMarkdown({ text, onPick }: { text: string; onPick?: (ch
     }
     blocks.push(
       <Tag key={blocks.length} className={list.ordered ? "list-decimal space-y-1 pl-5" : "list-disc space-y-1 pl-5"}>
-        {list.items.map((it, i) => <li key={i}>{inline(it)}</li>)}
+        {list.items.map((it, i) => <li key={i} className={list!.depths[i] ? "ml-5" : undefined} style={list!.depths[i] ? { listStyleType: list!.ordered ? "lower-alpha" : "circle" } : undefined}>{inline(it)}</li>)}
       </Tag>,
     );
     list = null;
@@ -82,9 +83,21 @@ export function AssistantMarkdown({ text, onPick }: { text: string; onPick?: (ch
 
   for (const raw of lines) {
     const line = raw.trim();
+
+    // Fenced code: everything between ``` lines is shown as is, line by line.
+    if (line.startsWith("```")) {
+      if (code) {
+        blocks.push(<pre key={blocks.length} className="overflow-x-auto rounded-[10px] bg-background px-3 py-2 font-mono text-[0.85em] leading-relaxed"><code>{code.join("\n")}</code></pre>);
+        code = null;
+      } else { flushPara(); flushList(); flushTable(); flushQuote(); code = []; }
+      continue;
+    }
+    if (code) { code.push(raw.replace(/\s+$/, "")); continue; }
+
+    if (/^(-{3,}|\*{3,}|_{3,})$/.test(line)) { flushPara(); flushList(); flushTable(); flushQuote(); blocks.push(<hr key={blocks.length} className="my-1 border-foreground/15" />); continue; }
     const bullet = /^[-*•]\s+(.*)$/.exec(line);
     const numbered = /^\d+[.)]\s+(.*)$/.exec(line);
-    const heading = /^#{1,6}\s+(.*)$/.exec(line);
+    const heading = /^(#{1,6})\s+(.*)$/.exec(line);
 
     // Tables: rows like "| a | b |"; the "|---|---|" line is skipped.
     if (line.startsWith("|") && line.indexOf("|", 1) > 0) {
@@ -102,18 +115,25 @@ export function AssistantMarkdown({ text, onPick }: { text: string; onPick?: (ch
       flushPara();
       const ordered = !!numbered;
       if (list && list.ordered !== ordered) flushList();
-      list ??= { ordered, items: [], lead: para.length ? para.join(" ") : lastPara };
+      list ??= { ordered, items: [], depths: [], lead: para.length ? para.join(" ") : lastPara };
       list.items.push((bullet ?? numbered)![1]);
+      list.depths.push(/^\s{2,}/.test(raw) ? 1 : 0);
       continue;
     }
     flushList();
-    if (heading) { flushPara(); blocks.push(<p key={blocks.length} className="font-semibold">{inline(heading[1])}</p>); continue; }
+    if (heading) {
+      flushPara();
+      const size = heading[1].length === 1 ? "text-[1.25em]" : heading[1].length === 2 ? "text-[1.12em]" : "";
+      blocks.push(<p key={blocks.length} className={`font-semibold ${size}`}>{inline(heading[2])}</p>);
+      continue;
+    }
     para.push(line);
   }
   flushPara();
   flushList();
   flushTable();
   flushQuote();
+  if (code) blocks.push(<pre key={blocks.length} className="overflow-x-auto rounded-[10px] bg-background px-3 py-2 font-mono text-[0.85em] leading-relaxed"><code>{code.join("\n")}</code></pre>);
 
   // A reply that ends with a yes/no question but gives no options still gets buttons, so the learner can click.
   const ask = lines.map((l) => l.trim()).filter(Boolean).at(-1) ?? "";
@@ -152,17 +172,19 @@ function isChoiceList(lead: string, items: string[]) {
 /** Turns "**Take the test** now?" into plain reply text: "Take the test now". */
 const asReply = (item: string) => item.replace(/[*_`]/g, "").replace(/\[([^\]]+)\]\([^)]*\)/g, "$1").replace(/[?.!\s]+$/, "").trim();
 
-const TOKEN = /(\*\*[^*\n]+\*\*|__[^_\n]+__|`[^`\n]+`|\[[^\]\n]+\]\([^)\s]+\)|\*[^*\n]+\*|(?<![\w/])\/[a-z][a-z-]*(?![\w/-]))/g;
+const TOKEN = /(\*\*\*[^*\n]+\*\*\*|\*\*[^*\n]+\*\*|__[^_\n]+__|~~[^~\n]+~~|`[^`\n]+`|\[[^\]\n]+\]\([^)\s]+\)|\*[^*\n]+\*|(?<![\w])_[^_\n]+_(?![\w])|(?<![\w/])\/[a-z][a-z-]*(?![\w/-]))/g;
 
 function inline(s: string): ReactNode[] {
   return s.split(TOKEN).filter(Boolean).map((t, i) => {
+    if (t.length > 6 && t.startsWith("***") && t.endsWith("***")) return <strong key={i} className="font-semibold text-foreground"><em>{inline(t.slice(3, -3))}</em></strong>;
+    if (t.length > 4 && t.startsWith("~~") && t.endsWith("~~")) return <del key={i} className="text-muted-foreground">{inline(t.slice(2, -2))}</del>;
     if ((t.startsWith("**") && t.endsWith("**")) || (t.startsWith("__") && t.endsWith("__"))) {
       return <strong key={i} className="font-semibold text-foreground">{inline(t.slice(2, -2))}</strong>;
     }
     if (t.startsWith("`") && t.endsWith("`")) return <code key={i} className="bg-background px-1 font-mono text-[0.85em]">{t.slice(1, -1)}</code>;
     const link = /^\[([^\]]+)\]\(([^)\s]+)\)$/.exec(t);
     if (link) return <SafeLink key={i} href={link[2]}>{link[1]}</SafeLink>;
-    if (t.length > 2 && t.startsWith("*") && t.endsWith("*")) return <em key={i}>{t.slice(1, -1)}</em>;
+    if (t.length > 2 && ((t.startsWith("*") && t.endsWith("*")) || (t.startsWith("_") && t.endsWith("_")))) return <em key={i}>{t.slice(1, -1)}</em>;
     // A bare app path like /jobs becomes a link, but only for pages the assistant knows.
     if (t.startsWith("/") && t in PAGES) return <SafeLink key={i} href={t}>{PAGES[t as keyof typeof PAGES]}</SafeLink>;
     return <Fragment key={i}>{t}</Fragment>;
