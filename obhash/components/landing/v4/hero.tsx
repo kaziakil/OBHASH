@@ -76,9 +76,9 @@ export function Hero() {
         </div>
         <div />
         <motion.div className="hero-side" style={{ display: "flex", flexDirection: "column", justifyContent: "space-between", padding: "80px 0 120px" }} initial={{ opacity: 0, y: 24 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.8, delay: 0.7, ease }}>
-          <p style={{ margin: 0, fontSize: "clamp(22px,1.5vw,30px)", lineHeight: 1.35, letterSpacing: "-.02em" }}>Check your job-readiness using a CV instead of guesswork.</p>
+          <p style={{ margin: 0, fontSize: "clamp(22px,1.5vw,30px)", lineHeight: 1.35, letterSpacing: "-.02em" }}>Upload your CV, close your skill gaps for free, then prove it.</p>
           <div style={{ display: "flex", flexDirection: "column", gap: 16, alignItems: "flex-start" }}>
-            <p style={{ margin: 0, fontSize: 17, lineHeight: 1.6, color: "#525252", maxWidth: 300 }}>Your score should prove what you can do, not what your chatbot can do.</p>
+            <p style={{ margin: 0, fontSize: 17, lineHeight: 1.6, color: "#525252", maxWidth: 300 }}>AI can coach you while you learn.</p>
             <motion.span whileHover={{ y: -2 }} whileTap={{ scale: 0.96 }} style={{ display: "inline-flex" }}><Link className="btn" href="/sign-in">Check my readiness</Link></motion.span>
           </div>
         </motion.div>
