@@ -136,7 +136,7 @@ export function CvStep({ onDone, onSkip }: { onDone: (r: CvReadResult) => void; 
     return (
       <div className="space-y-5">
         <div>
-          <h1 className="font-heading text-2xl font-semibold sm:text-3xl">We found {result.skills.length} skills</h1>
+          <h1 className="font-heading text-2xl font-semibold sm:text-3xl">We found {result.skills.length} skill{result.skills.length === 1 ? "" : "s"}</h1>
           <p className="mt-1 text-sm text-muted-foreground">Untick anything that isn&apos;t right. You can add more later by telling the assistant.</p>
         </div>
         <ul className="space-y-2" aria-label="Skills found in your CV">

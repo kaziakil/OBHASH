@@ -131,7 +131,7 @@ export default function OnboardingPage() {
               <motion.form key="s1" onSubmit={next} noValidate initial={{ opacity: 0, x: 16 }} animate={{ opacity: 1, x: 0 }} exit={{ opacity: 0, x: -16 }} className="space-y-6 border bg-background p-5 sm:p-8">
                 <div>
                   <h1 className="font-heading text-2xl font-semibold sm:text-3xl">{cvSkills.length ? "Check your details" : "Welcome to OBHASH"}</h1>
-                  <p className="mt-1 text-sm text-muted-foreground">{cvSkills.length ? `We filled this from your CV and kept ${cvSkills.length} skills. Fix anything that's wrong.` : "Tell us a little about you. It takes under a minute."}</p>
+                  <p className="mt-1 text-sm text-muted-foreground">{cvSkills.length ? `We filled this from your CV and kept ${cvSkills.length} skill${cvSkills.length === 1 ? "" : "s"}. Fix anything that's wrong.` : "Tell us a little about you. It takes under a minute."}</p>
                 </div>
                 <div className="space-y-2">
                   <Label htmlFor="name">Your name</Label>

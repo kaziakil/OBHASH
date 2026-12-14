@@ -6,10 +6,10 @@ import skillsData from "@/store/data/skills.json";
 // sends only the text, after the learner ticks the consent box. Nothing here is stored.
 export const maxDuration = 30;
 
-// gpt-oss-20b first: it returns the structured result reliably on long CVs, where the free model
-// skipped the tool call about half the time. Costs about $0.03 per million input tokens.
-const MODEL = "openai/gpt-oss-20b";
-const FALLBACKS = ["nvidia/nemotron-3.5-lightning-free", "recursive/flint-v1.1"];
+// Free-tier models only (https://vercel.com/ai-gateway/models?freeTier=true). Nemotron reads first; it sometimes
+// skips the tool call on long CVs or finds nothing, so the text is tried with Flint, then Nemotron once more.
+// Left out on purpose: free "contributor" models whose terms let the provider use prompts (CVs are personal).
+const ATTEMPTS = ["nvidia/nemotron-3.5-lightning-free", "recursive/flint-v1.1", "nvidia/nemotron-3.5-lightning-free"] as const;
 const MAX_TEXT = 20_000;
 
 const SKILL_IDS = skillsData.map((s) => s.id) as [string, ...string[]];
@@ -85,22 +85,31 @@ export async function POST(req: Request) {
   }
 
   try {
-    // Small models now and then answer in prose instead of calling the tool; one retry fixes almost all of those.
-    for (let attempt = 1; attempt <= 2; attempt++) {
-    const { toolCalls, finishReason } = await generateText({
-      model: MODEL,
-      system: SYSTEM,
-      prompt: `<cv>\n${parsed.data.text.replace(/<\/?cv>/gi, "")}\n</cv>\nCall report_cv with what this CV shows.`,
-      tools: { report_cv: tool({ description: "Report the person's name, education, status and skills found in the CV.", inputSchema: modelSchema }) },
-      toolChoice: { type: "tool", toolName: "report_cv" },
-      providerOptions: { gateway: { models: FALLBACKS } },
-      reasoning: "none",
-      maxOutputTokens: 1500,
-    });
-    const call = toolCalls.find((c) => c.toolName === "report_cv");
-    if (call && !call.dynamic) return Response.json(clean(call.input));
-    console.warn(`[cv] attempt ${attempt}: no usable result (finish: ${finishReason})`);
+    let best: CvResult | null = null;
+    for (const model of ATTEMPTS) {
+      try {
+        const { toolCalls, finishReason } = await generateText({
+          model,
+          system: SYSTEM,
+          prompt: `<cv>\n${parsed.data.text.replace(/<\/?cv>/gi, "")}\n</cv>\nCall report_cv with what this CV shows.`,
+          tools: { report_cv: tool({ description: "Report the person's name, education, status and skills found in the CV.", inputSchema: modelSchema }) },
+          toolChoice: { type: "tool", toolName: "report_cv" },
+          reasoning: "none",
+          maxOutputTokens: 1500,
+        });
+        const call = toolCalls.find((c) => c.toolName === "report_cv");
+        if (call && !call.dynamic) {
+          const result = clean(call.input);
+          if (result.skills.length) return Response.json(result);
+          best ??= result; // a valid answer with no skills: keep it, but let the next model try
+        }
+        console.warn(`[cv] ${model}: no usable result (finish: ${finishReason})`);
+      } catch (e) {
+        // e.g. the model answered in prose instead of calling the tool: try the next model.
+        console.warn(`[cv] ${model} failed:`, (e as Error).message);
+      }
     }
+    if (best) return Response.json(best);
     throw new Error("No CV result returned.");
   } catch (e) {
     console.error("[cv]", e);

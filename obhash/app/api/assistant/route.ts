@@ -9,9 +9,8 @@ export const maxDuration = 30;
 // Free-tier tool-calling chat model on the gateway ($0; meta/muse-ember-1.1 needs purchased credit).
 // Skipped: free models whose terms keep or train on prompts, and tool-selection-only models.
 const MODEL = "nvidia/nemotron-3.5-lightning-free";
-// Tried in order if the main model errors or is unavailable. Both passed a tool-calling test on this account.
-// flint is free; gpt-oss-20b costs about $0.03 per million input tokens, paid from the gateway's free credit.
-const FALLBACKS = ["recursive/flint-v1.1", "openai/gpt-oss-20b"];
+// Tried in order if the main model errors or is unavailable. Free-tier models only.
+const FALLBACKS = ["recursive/flint-v1.1"];
 
 // Sent with every message, so every word costs tokens. Keep it tight; the page list lives in the navigate tool's enum.
 const SYSTEM = `You are OBHASH Assistant, the helper inside OBHASH SkillBridge (skill gaps for a target job, free learning path, coach, AI-free assessments).
