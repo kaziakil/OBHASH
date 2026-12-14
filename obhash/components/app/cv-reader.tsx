@@ -151,9 +151,9 @@ export function CvReader({
       {busy && <ReadProgress tick={tick} />}
       {error && <p role="alert" className="border border-destructive/40 p-3 text-sm text-destructive">{error}</p>}
 
-      <div className="flex flex-col-reverse items-stretch gap-3 sm:flex-row sm:items-center">
+      <div className="flex flex-col-reverse items-stretch gap-3 sm:flex-row sm:items-center sm:justify-end">
         {footer}
-        <Button type="button" size="lg" className="h-11 sm:ml-auto sm:px-8" disabled={!ready} onClick={read}>
+        <Button type="button" size="lg" className="h-11 sm:px-8" disabled={!ready} onClick={read}>
           {busy ? <><Loader2 className="size-4 animate-spin" aria-hidden />{busy === "reading" ? "Reading your CV…" : "Finding your skills…"}</> : <><Check className="size-4" aria-hidden />Read my CV</>}
         </Button>
       </div>
