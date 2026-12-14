@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { useCallback, useEffect, useRef, useState } from "react";
-import { CameraIcon, CameraOffIcon, CircleIcon, RotateCcwIcon, SquareIcon } from "lucide-react";
+import { CameraIcon, CameraOffIcon, CircleIcon, RotateCcwIcon, SquareIcon, Check } from "lucide-react";
 import { DemoBadge, PageHeader } from "@/components/app/ui-bits";
 import { Button } from "@/components/ui/button";
 import { Label } from "@/components/ui/label";
@@ -306,7 +306,7 @@ export default function VideoInterviewPage() {
               <ol className="mt-2 space-y-1.5 text-sm">
                 {questions.map((q, i) => (
                   <li key={i} className={cn("flex gap-2", i === idx ? "font-medium" : "text-muted-foreground")}>
-                    <span className={cn("mt-0.5 grid size-5 shrink-0 place-items-center border text-[11px]", answers[i] ? "border-primary bg-primary text-primary-foreground" : i === idx ? "border-primary" : "")}>{answers[i] ? "✓" : i + 1}</span>
+                    <span className={cn("mt-0.5 flex size-5 shrink-0 items-center justify-center border text-[11px] leading-none tabular-nums", answers[i] ? "border-primary bg-primary text-primary-foreground" : i === idx ? "border-primary" : "")}>{answers[i] ? <Check className="size-3" strokeWidth={3} /> : i + 1}</span>
                     <span className="line-clamp-2">{q}</span>
                   </li>
                 ))}

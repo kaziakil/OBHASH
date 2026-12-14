@@ -3,6 +3,7 @@
 
 import Link from "next/link";
 import { useState } from "react";
+import { ArrowRight, Check, X as XIcon, type LucideIcon } from "lucide-react";
 import roles from "@/store/data/roles.json";
 import skills from "@/store/data/skills.json";
 import roleSkills from "@/store/data/role-skills.json";
@@ -32,12 +33,12 @@ export const live = {
 /* ---------- building blocks ---------- */
 const Lead = ({ children }: { children: React.ReactNode }) => <p className="text-lg font-semibold leading-7 text-neutral-900">{children}</p>;
 const List = ({ children }: { children: React.ReactNode }) => <ul className="mt-5 space-y-3 text-[15px] leading-6 text-neutral-600">{children}</ul>;
-const Mark = ({ m, tone, children }: { m: string; tone: string; children: React.ReactNode }) => (
-  <li className="flex gap-3"><span className={`mt-0.5 grid size-5 shrink-0 place-items-center rounded-full text-[11px] font-bold ${tone}`} aria-hidden>{m}</span><span>{children}</span></li>
+const Mark = ({ icon: Icon, tone, children }: { icon: LucideIcon; tone: string; children: React.ReactNode }) => (
+  <li className="flex gap-3"><span className={`mt-0.5 flex size-5 shrink-0 items-center justify-center rounded-full ${tone}`} aria-hidden><Icon className="size-3" strokeWidth={3} /></span><span>{children}</span></li>
 );
-const X = ({ children }: { children: React.ReactNode }) => <Mark m="✕" tone="bg-red-50 text-red-600">{children}</Mark>;
-const Ok = ({ children }: { children: React.ReactNode }) => <Mark m="✓" tone="bg-green-50 text-green-700">{children}</Mark>;
-const Go = ({ children }: { children: React.ReactNode }) => <Mark m="→" tone="bg-neutral-100 text-neutral-700">{children}</Mark>;
+const X = ({ children }: { children: React.ReactNode }) => <Mark icon={XIcon} tone="bg-red-50 text-red-600">{children}</Mark>;
+const Ok = ({ children }: { children: React.ReactNode }) => <Mark icon={Check} tone="bg-green-50 text-green-700">{children}</Mark>;
+const Go = ({ children }: { children: React.ReactNode }) => <Mark icon={ArrowRight} tone="bg-neutral-100 text-neutral-700">{children}</Mark>;
 const Note = ({ tone = "green", children }: { tone?: "green" | "red" | "grey"; children: React.ReactNode }) => {
   const c = { green: "border-green-500 bg-green-50 text-green-950", red: "border-red-400 bg-red-50 text-red-900", grey: "border-neutral-300 bg-neutral-50 text-neutral-700" }[tone];
   return <p className={`mt-6 rounded-lg border-l-4 p-4 text-sm leading-6 ${c}`}>{children}</p>;
@@ -54,7 +55,7 @@ const Steps = ({ items, cols = 2 }: { items: [string, string][]; cols?: 2 | 3 })
   <ol className={`mt-5 grid gap-3 ${cols === 3 ? "sm:grid-cols-3" : "sm:grid-cols-2"}`}>
     {items.map(([t, d], i) => (
       <li key={t} className="rounded-xl border border-neutral-200 p-4">
-        <div className="flex items-center gap-2 text-sm font-semibold text-neutral-900"><span className="grid size-6 place-items-center rounded-full bg-neutral-900 text-xs text-white">{i + 1}</span>{t}</div>
+        <div className="flex items-center gap-2 text-sm font-semibold text-neutral-900"><span className="flex size-6 shrink-0 items-center justify-center rounded-full bg-neutral-900 text-xs leading-none tabular-nums text-white">{i + 1}</span>{t}</div>
         <p className="mt-2 text-sm leading-6 text-neutral-600">{d}</p>
       </li>
     ))}
@@ -129,18 +130,18 @@ export const team = [
   { name: "Kazi Akil Ahmed", role: "Team lead", photo: av("45872561-76ca-4093-8de4-7a62f9e43ea5", "1795195969153") },
   { name: "Mahmudun Nabi Kajal", role: "Full-stack developer", photo: av("58e0593e-e1b7-4ed2-8993-4974f5e66c0a", "1778592443273") },
   { name: "Md. Mehedi Hasan Nayeem", role: "AI/ML engineer", photo: av("1f4af8f1-2c5c-40a9-9d83-51ba1a79cefd", "1778602596051") },
-  { name: "Zafar Muhammed Akram", role: "Product and UX designer", photo: av("706c8889-20ac-4157-91a6-de26aefd1227", "1793350811833") },
+  { name: "Zafar Muhammed Akram", role: "Product and UX designer", photo: av("706c8889-20ac-4157-91a6-de26aefd1227", "1793350811833"), pos: "object-top" },
   { name: "Rafia Anjum", role: "Product and UX designer", photo: av("f3605722-9c4b-4c55-ad0c-3c53cafcd473", "1795173714947") },
   { name: "Ibrahim Abrar Billah", role: "Domain expert", photo: av("6760f8a1-05d9-4a08-85ba-65c9bd75c058", "1795186092216") },
-] as { name: string; role: string; photo?: string; email?: string }[];
+] as { name: string; role: string; photo?: string; email?: string; pos?: string }[];
 
-function Avatar({ name, photo }: { name: string; photo?: string }) {
+function Avatar({ name, photo, pos = "object-center" }: { name: string; photo?: string; pos?: string }) {
   const [bad, setBad] = useState(false);
   const initials = name.replace(/^Md\.\s*/, "").split(" ").slice(0, 2).map((w) => w[0]).join("");
   return (
     <div className="mx-auto size-24 overflow-hidden rounded-full bg-green-50 ring-4 ring-white outline outline-1 outline-neutral-200">
       {photo && !bad
-        ? <img src={photo} alt={name} width={96} height={96} loading="lazy" onError={() => setBad(true)} className="size-full object-cover" />
+        ? <img src={photo} alt={name} width={96} height={96} loading="lazy" onError={() => setBad(true)} className={`size-full object-cover ${pos}`} />
         : <div className="grid size-full place-items-center text-2xl font-semibold text-green-700">{initials}</div>}
     </div>
   );
@@ -152,7 +153,7 @@ function Team() {
       <div className="mt-6 grid grid-cols-2 gap-3 sm:grid-cols-3">
         {team.map((m) => (
           <div key={m.name} className="rounded-xl border border-neutral-200 p-5 text-center">
-            <Avatar name={m.name} photo={m.photo} />
+            <Avatar name={m.name} photo={m.photo} pos={m.pos} />
             <div className="mt-4 text-sm font-semibold text-neutral-900">{m.name}</div>
             <div className="mt-1 text-xs text-neutral-500">{m.role}</div>
             {m.email && <a href={`mailto:${m.email}`} className="mt-2 block truncate text-xs text-green-700 underline">{m.email}</a>}
@@ -197,14 +198,13 @@ export const sections: Section[] = [
   { id: "demo", group: "Pitch", label: "Product demo", title: "Product demo", body: <>
     <Lead>The full learner journey runs in this build. Try it in about five minutes.</Lead>
     <Steps cols={3} items={[
-      ["Sign in", "One click loads a sample learner. No account needed."],
+      ["Sign in", "Continue with Google. In this demo it signs you in as a sample learner."],
       ["Gap report", "See the readiness score and ranked gaps for the chosen role."],
       ["Learn", "Open a module and talk to the Socratic coach."],
       ["Re-assess", "Take form B of the AI-free test."],
       ["Uplift", "See before and after, skill by skill."],
       ["Verify", "Open the public verification page."],
     ]} />
-    <p className="mt-6 text-sm text-neutral-600"><A href="/sign-in">Start the demo</A> · <A href="/verify/nadia-jda-1">Sample verified result</A> · <A href="/verify">Verify a result</A></p>
   </> },
   { id: "market", group: "Pitch", label: "Market", title: "Market opportunity", body: <>
     <Lead>Three groups need proof of readiness, and two of them pay for it.</Lead>
@@ -214,7 +214,6 @@ export const sections: Section[] = [
       ["Employers hiring for entry roles", "Screen out AI-polished CVs", "Yes, per hire or assessment credit"],
       ["Workforce and reskilling agencies", "Know which skills to fund", "Later, insights licence"],
     ]} />
-    <Note tone="grey">We haven&apos;t validated market size figures yet, so this slide shows who buys and why, not a TAM number.</Note>
   </> },
   { id: "business", group: "Pitch", label: "Business model", title: "Business model", body: <>
     <Lead>Free for learners. Paid by the people who benefit from verified readiness.</Lead>
@@ -225,12 +224,7 @@ export const sections: Section[] = [
       ["Institution seats", "Universities, training centres", "Per learner per term"],
       ["Employer access", "Employers", "Per hire or assessment credit"],
     ]} />
-    <p className="mt-6 text-sm text-neutral-600">Prices are proposals, not tested yet. Full plans on the <A href="/pricing">pricing page</A>.</p>
-  </> },
-  { id: "traction", group: "Pitch", label: "Traction", title: "Traction", body: <>
-    <Lead>Selected as a finalist at the International AI Builders Congress. The full learner loop works end to end.</Lead>
-    <Stats items={[[live.roles, "target roles with skill models"], [live.roleSkills, "role–skill links from ESCO / O*NET"], [live.items, `test items across ${live.forms} parallel forms`], [`+${live.after - live.before}`, "points uplift in the sample case"]]} />
-    <Note tone="grey">These figures come from the build&apos;s own data files <LiveTag />. We have no paying users yet. The sample uplift is a demo learner, not a measurement.</Note>
+    <p className="mt-6 text-sm text-neutral-600">Full plans on the <A href="/pricing">pricing page</A>.</p>
   </> },
   { id: "competition", group: "Pitch", label: "Competition", title: "Competition", body: <>
     <Table head={["", "Built for", "Per-learner gap", "AI-free proof"]} rows={[
@@ -240,7 +234,6 @@ export const sections: Section[] = [
       ["Degreed", "Enterprise learning", "Partial", "✕"],
       ["OBHASH", "Learners, then institutions and employers", "✓", "✓"],
     ]} />
-    <Note tone="grey">Based on what each company&apos;s public pages showed when we checked on 12 Dec 2026.</Note>
   </> },
   { id: "advantage", group: "Pitch", label: "Advantage", title: "Unique advantage", body: <>
     <List>
@@ -292,7 +285,7 @@ export const sections: Section[] = [
       ["Institution and employer dashboards", <Pill key="s" s="Next" />, "—"],
       ["Regional demand insights", <Pill key="s" s="Later" />, "—"],
     ]} />
-    <p className="mt-4 text-xs text-neutral-500"><Pill s="Live" /> works on real rules · <Pill s="Demo" /> scripted, labelled Demo in the app · <Pill s="Next" /> designed, not built · <Pill s="Later" /> planned. Learner pages open after the one-click demo sign-in.</p>
+    <p className="mt-4 text-xs text-neutral-500"><Pill s="Live" /> works on real rules · <Pill s="Demo" /> scripted, labelled Demo in the app · <Pill s="Next" /> designed, not built · <Pill s="Later" /> planned. Learner pages open after Google sign-in (demo learner for now).</p>
   </> },
   { id: "architecture", group: "Technical", label: "Architecture", title: "Architecture", body: <>
     <Lead>Screens never touch data directly. Everything goes through one API layer.</Lead>
@@ -316,7 +309,7 @@ export const sections: Section[] = [
       ["Backend (Stage 2)", "Next.js route handlers, Better Auth (Google), CASL roles"],
       ["Database (Stage 2)", "Neon Postgres with pgvector"],
       ["AI (Stage 2)", "Hosted LLM for extraction, coach and interview feedback, retrieval with citations"],
-      ["Infra", "Vercel"],
+      ["Infra", "AWS EC2"],
     ]} />
   </> },
   { id: "data-layer", group: "Technical", label: "Data layer", title: "Data layer", body: <>
@@ -363,7 +356,7 @@ export const sections: Section[] = [
   </> },
   { id: "security", group: "Technical", label: "Security", title: "Security", body: <>
     <Rows items={[
-      ["Authentication", "Today: one-click demo learner. Stage 2: Google sign-in with Better Auth."],
+      ["Authentication", "Today: Continue with Google button that signs in a demo learner. Stage 2: real Google sign-in with Better Auth."],
       ["Authorisation", "CASL roles (learner, institution admin, employer, admin), checked on the server for every route."],
       ["Test integrity", "Tab switches, pastes and an optional in-browser face count are flagged, never auto-failed."],
       ["Data protection", "Webcam frames never leave the browser. Public links are opt-in and can be turned off."],
