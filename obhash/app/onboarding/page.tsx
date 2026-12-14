@@ -54,7 +54,7 @@ export default function OnboardingPage() {
   useEffect(() => {
     if (!hydrated) return;
     if (!signedIn) router.replace("/sign-in");
-    else if (onboarded) router.replace("/dashboard");
+    else if (onboarded) router.replace("/chat");
   }, [hydrated, signedIn, onboarded, router]);
 
   if (!hydrated || !signedIn || onboarded) {
@@ -76,7 +76,7 @@ export default function OnboardingPage() {
     if (!step1Ok) { setStep(0); setTried(true); return; }
     if (!step2Ok) { setTried(true); return; }
     completeOnboarding({ name: name.trim(), education, status: status!, weeklyHours: weeklyHours!, language: "en" }, roleId!);
-    router.replace("/dashboard");
+    router.replace("/chat");
   }
 
   function next(e: React.FormEvent) {
@@ -138,7 +138,7 @@ export default function OnboardingPage() {
               <motion.form key="s2" onSubmit={finish} noValidate initial={{ opacity: 0, x: 16 }} animate={{ opacity: 1, x: 0 }} exit={{ opacity: 0, x: -16 }} className="space-y-6 border bg-background p-5 sm:p-8">
                 <div>
                   <h1 className="font-heading text-2xl font-semibold sm:text-3xl">What are you aiming for?</h1>
-                  <p className="mt-1 text-sm text-muted-foreground">We build your test and learning path around this role. You can change it later.</p>
+                  <p className="mt-1 text-sm text-muted-foreground">We build your test and learning path around this role. Not sure? Pick the closest one. The assistant can help you compare and switch later, and your progress is kept.</p>
                 </div>
                 <div className="space-y-2" role="radiogroup" aria-labelledby="role-l">
                   <div id="role-l" className="text-sm font-medium">Target role</div>
@@ -161,7 +161,7 @@ export default function OnboardingPage() {
                 <p className="text-xs text-muted-foreground">We use these answers only to plan your path. Change or delete them any time in Settings.</p>
                 <div className="flex flex-col-reverse gap-3 sm:flex-row">
                   <Button type="button" variant="outline" size="lg" className="h-11" onClick={() => { setTried(false); setStep(0); }}>Back</Button>
-                  <Button type="submit" size="lg" className="h-11 sm:px-8">Finish and go to dashboard</Button>
+                  <Button type="submit" size="lg" className="h-11 sm:px-8">Finish and start</Button>
                 </div>
               </motion.form>
             )}

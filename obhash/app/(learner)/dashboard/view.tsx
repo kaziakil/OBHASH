@@ -14,7 +14,7 @@ import { usePath, useSkills } from "@/store/queries";
 
 export default function DashboardPage() {
   const hydrated = useHydrated();
-  const { profile, targetRoleId, baseline, reassessment, completedModuleIds, minutesSpent, reflections, setReflection } = useLearnerStore();
+  const { profile, targetRoleId, baseline, reassessment, completedModuleIds, confirmedSkills, minutesSpent, reflections, setReflection } = useLearnerStore();
   const next = useNextStep();
   const r = useReadiness();
   const path = usePath(targetRoleId ?? "");
@@ -55,7 +55,7 @@ export default function DashboardPage() {
           />
         </div>
         {/* Right column: key details, kept in view while the roadmap scrolls. First on small screens. */}
-        <aside className="mb-6 flex flex-col gap-4 lg:sticky lg:top-6 lg:col-start-2 lg:row-span-2 lg:row-start-1 lg:mb-0" aria-label="Your progress">
+        <aside className="mb-6 flex flex-col gap-4 lg:sticky lg:top-6 lg:col-start-2 lg:row-start-2 lg:mb-0" aria-label="Your progress">
               <section className="border border-primary/40 bg-primary/5 p-5" aria-label="Next step">
                 <p className="text-xs font-medium uppercase tracking-wide text-primary">Next step</p>
                 <p className="mt-1 font-heading text-xl font-semibold">{next.label}</p>
@@ -88,6 +88,7 @@ export default function DashboardPage() {
                       ))}
                     </div>
                   )}
+                  {weeks > 0 && total === 0 && <p className="mt-2 text-xs text-muted-foreground">No study time yet. Your bars fill in as you finish modules.</p>}
                   <div className="mt-1 flex gap-2 text-center text-xs text-muted-foreground" aria-hidden>
                     {hours.map((_, i) => <span key={i} className="flex-1">W{i + 1}</span>)}
                   </div>
@@ -112,7 +113,7 @@ export default function DashboardPage() {
                   <p className="border bg-card p-4 text-sm text-muted-foreground">Pick a target role and take the baseline to see your roadmap.</p>
                 ) : (
                   <div className="border bg-card p-4 md:p-6">
-                    <Roadmap modules={modules} skillNames={skillNames} completed={completedModuleIds} hasBaseline={!!baseline} hasReassessment={!!reassessment} />
+                    <Roadmap modules={modules} skillNames={skillNames} completed={completedModuleIds} hasBaseline={!!baseline} hasReassessment={!!reassessment} hasCv={confirmedSkills.length > 0} />
                   </div>
                 )}
               </section>

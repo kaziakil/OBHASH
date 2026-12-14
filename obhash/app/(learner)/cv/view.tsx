@@ -69,8 +69,8 @@ export default function CvPage() {
 
   return (
     <div className="w-full">
-      <p className="mb-2 text-xs text-muted-foreground">Setup, step 2 of 3: CV and skills</p>
-      <PageHeader title="Your CV and skills" intro="Add your CV, then confirm the skills we found. Skills are matched to standard IDs (ESCO, O*NET), so your report compares fairly with real job posts." />
+      <p className="mb-2 text-xs font-medium uppercase tracking-wide text-primary">Step 1 · Know your level</p>
+      <PageHeader title="Your CV and skills" intro="Add your CV, then confirm the skills we found. We match them to international skill lists, so your report compares fairly with real job posts." />
 
       <Tabs defaultValue="upload">
         <TabsList className="h-auto flex-wrap">

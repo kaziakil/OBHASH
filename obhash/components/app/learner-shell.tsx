@@ -9,7 +9,6 @@ import { Assistant } from "@/components/app/assistant";
 import { isExamRoute } from "@/lib/assistant/tools";
 import { cn } from "@/lib/utils";
 import { useHydrated, useLearnerStore } from "@/store/client/learner-store";
-import { useNextStep } from "@/lib/use-readiness";
 
 type Item = { href: string; label: string; done?: boolean };
 type Group = { title: string; state?: "done" | "now" | "later"; items: Item[] };
@@ -19,12 +18,13 @@ export function LearnerShell({ children }: { children: React.ReactNode }) {
   const router = useRouter();
   const hydrated = useHydrated();
   const { signedIn, onboarded: done, profile, confirmedSkills, targetRoleId, baseline, reassessment, signOut } = useLearnerStore();
-  const next = useNextStep();
   // Onboarding counts only once the basic profile is really there.
   const onboarded = done && !!profile?.name;
   const [open, setOpen] = useState(false);
   const [chatOpen, setChatOpen] = useState(false);
   const exam = isExamRoute(pathname);
+  // Home is the chat itself, so the side chat is not shown there.
+  const home = pathname === "/chat";
 
   useEffect(() => {
     if (hydrated && !signedIn) router.replace("/sign-in");
@@ -32,7 +32,7 @@ export function LearnerShell({ children }: { children: React.ReactNode }) {
   }, [hydrated, signedIn, onboarded, router]);
 
   const groups: Group[] = [
-    { title: "Home", items: [{ href: "/dashboard", label: "Dashboard" }] },
+    { title: "Home", items: [{ href: "/chat", label: "Chat with your guide" }, { href: "/dashboard", label: "Progress" }] },
     {
       title: "1 · Know your level",
       state: baseline ? "done" : "now",
@@ -79,11 +79,6 @@ export function LearnerShell({ children }: { children: React.ReactNode }) {
 
   const nav = (
     <nav aria-label="Main" onClick={(e) => { if ((e.target as HTMLElement).closest("a")) setOpen(false); }} className="flex flex-1 flex-col gap-4 overflow-y-auto p-3">
-      <Link href={next.href} className="block border border-primary/40 bg-primary/5 p-3 text-sm hover:bg-primary/10">
-        <span className="block text-xs font-medium uppercase tracking-wide text-primary">Your next step</span>
-        <span className="mt-1 block font-medium">{next.label}</span>
-        <span className="mt-0.5 block text-xs text-muted-foreground">{next.hint}</span>
-      </Link>
       {groups.map((g) => (
         <div key={g.title}>
           <div className="mb-1 flex items-center justify-between gap-2 px-2">
@@ -142,8 +137,10 @@ export function LearnerShell({ children }: { children: React.ReactNode }) {
 
   return (
     <div className="flex min-h-screen">
-      <aside className="sticky top-0 hidden h-screen w-64 shrink-0 flex-col border-r bg-sidebar opacity-50 transition-opacity duration-300 hover:opacity-100 focus-within:opacity-100 motion-reduce:transition-none md:flex">
-        <Link href="/dashboard" className="flex h-14 items-center border-b px-4">
+{/* Faded until hovered, so the page and chat stay in focus. Keyboard focus also brightens it; a mouse click
+          does not keep it bright after the page changes (focus-visible, not focus-within). */}
+      <aside className="sticky top-0 hidden h-screen w-60 shrink-0 flex-col border-r bg-sidebar opacity-50 transition-opacity duration-300 hover:opacity-100 has-[:focus-visible]:opacity-100 motion-reduce:transition-none md:flex">
+        <Link href="/chat" className="flex h-14 items-center border-b px-4">
           <Image src="/brand/obhash-logo-primary.svg" alt="OBHASH SkillBridge" width={140} height={28} priority />
         </Link>
         {nav}
@@ -152,7 +149,7 @@ export function LearnerShell({ children }: { children: React.ReactNode }) {
 
       <div className="flex min-w-0 flex-1 flex-col">
         <header className="sticky top-0 z-30 flex h-14 items-center justify-between border-b bg-background px-4 md:hidden">
-          <Link href="/dashboard"><Image src="/brand/obhash-logo-primary.svg" alt="OBHASH SkillBridge" width={120} height={24} /></Link>
+          <Link href="/chat"><Image src="/brand/obhash-logo-primary.svg" alt="OBHASH SkillBridge" width={120} height={24} /></Link>
           <button aria-label="Open menu" aria-expanded={open} onClick={() => setOpen(true)} className="p-2"><Menu className="size-5" /></button>
         </header>
         {open && (
@@ -168,12 +165,13 @@ export function LearnerShell({ children }: { children: React.ReactNode }) {
             </aside>
           </div>
         )}
-        <main className="mx-auto w-full max-w-5xl flex-1 p-4 sm:p-6 lg:p-8">{children}</main>
+        {/* Home (chat) fills the whole area so its scrollbar sits at the window edge; other pages keep a readable width. */}
+        <main className={home ? "flex min-h-0 w-full flex-1 flex-col" : "mx-auto w-full max-w-5xl flex-1 p-4 sm:p-6 lg:p-8"}>{children}</main>
       </div>
 
       {/* Assistant: same conversation on every page. Right sidebar on wide screens, a floating panel below that.
           Hidden while an assessment is open: tests are taken without AI. */}
-      {!exam && (
+      {!exam && !home && (
         <>
           <aside className="sticky top-0 hidden h-screen w-80 shrink-0 border-l xl:flex" aria-label="Assistant sidebar">
             <Assistant className="h-full w-full border-0" />

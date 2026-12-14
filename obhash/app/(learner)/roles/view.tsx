@@ -18,7 +18,7 @@ export default function RolesPage() {
 
   return (
     <div>
-      <p className="mb-2 text-xs text-muted-foreground">Setup, step 3 of 3: Target role</p>
+      <p className="mb-2 text-xs font-medium uppercase tracking-wide text-primary">Step 1 · Know your level</p>
       <PageHeader title="Choose your target role" intro="Pick the job you want. We rank its skills by how often employers ask for them." />
       <div className="relative mb-4 max-w-md">
         <Label htmlFor="role-search" className="sr-only">Search roles</Label>

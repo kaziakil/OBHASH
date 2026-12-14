@@ -14,6 +14,8 @@ export interface RoadmapProps {
   completed: string[];
   hasBaseline: boolean;
   hasReassessment: boolean;
+  /** The learner has confirmed at least one skill (CV step done) */
+  hasCv: boolean;
 }
 
 const box: Record<State, string> = {
@@ -51,7 +53,7 @@ function Reveal({ children, className }: { children: React.ReactNode; className?
   );
 }
 
-export function Roadmap({ modules, skillNames, completed, hasBaseline, hasReassessment }: RoadmapProps) {
+export function Roadmap({ modules, skillNames, completed, hasBaseline, hasReassessment, hasCv }: RoadmapProps) {
   // Group modules by the gap skill they close, in path order
   const groups: { skillId: string; items: PathModule[] }[] = [];
   for (const m of modules) {
@@ -71,8 +73,8 @@ export function Roadmap({ modules, skillNames, completed, hasBaseline, hasReasse
     <div className="relative" role="group" aria-label="Your roadmap">
       <div className="absolute inset-y-0 left-4 w-px bg-border 2xl:left-1/2" aria-hidden />
       <MotionConfig reducedMotion="user"><div className="space-y-8">
-        <Reveal><Milestone state="done" href="/cv" label="Start: your CV and target role" sub="Skills confirmed" /></Reveal>
-        <Reveal><Milestone state={hasBaseline ? "done" : "now"} href="/assessment/check" label="Baseline assessment" sub="AI-free, before you learn" /></Reveal>
+        <Reveal><Milestone state={hasCv ? "done" : "now"} href="/cv" label="Start: your CV and target role" sub={hasCv ? "Skills confirmed" : "Add your CV to begin"} /></Reveal>
+        <Reveal><Milestone state={hasBaseline ? "done" : hasCv ? "now" : "later"} href="/assessment/check" label="Baseline assessment" sub="AI-free, before you learn" /></Reveal>
 
         {groups.map((g, i) => {
           const st: State = groupState(g.items) === "done" ? "done" : !hasBaseline || i > firstOpen ? "later" : "now";

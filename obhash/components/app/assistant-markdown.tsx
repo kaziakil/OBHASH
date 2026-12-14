@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { ArrowRight } from "lucide-react";
 import { Fragment, type ReactNode } from "react";
 import { PAGES } from "@/lib/assistant/tools";
 
@@ -14,6 +15,32 @@ export function AssistantMarkdown({ text, onPick }: { text: string; onPick?: (ch
   let para: string[] = [];
   let list: { ordered: boolean; items: string[]; lead: string } | null = null;
   let lastPara = "";
+  let table: string[][] = [];
+  let quote: string[] = [];
+
+  const flushTable = () => {
+    if (!table.length) return;
+    const [head, ...body] = table;
+    blocks.push(
+      <div key={blocks.length} className="overflow-x-auto">
+        <table className="w-full border-collapse text-left text-[0.92em]">
+          <thead><tr>{head.map((c, i) => <th key={i} className="border-b border-foreground/15 px-2 py-1.5 font-semibold">{inline(c)}</th>)}</tr></thead>
+          <tbody>
+            {body.map((r, i) => (
+              <tr key={i} className="border-b border-foreground/10 last:border-0">
+                {head.map((_, j) => <td key={j} className="px-2 py-1.5 align-top">{inline(r[j] ?? "")}</td>)}
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>,
+    );
+    table = [];
+  };
+  const flushQuote = () => {
+    if (quote.length) blocks.push(<p key={blocks.length} className="border-l-2 border-primary/50 pl-3 text-foreground/80">{inline(quote.join(" "))}</p>);
+    quote = [];
+  };
 
   const flushPara = () => {
     if (para.length) {
@@ -31,11 +58,11 @@ export function AssistantMarkdown({ text, onPick }: { text: string; onPick?: (ch
           {list.items.map((it, i) => (
             <button
               key={i} type="button" onClick={() => onPick(asReply(it))}
-              className="flex items-start gap-2 border border-primary/30 bg-background px-2.5 py-1.5 text-left hover:border-primary hover:bg-primary/5"
+              className="group flex items-center gap-2 rounded-[14px] border border-primary/30 bg-background px-3 py-1.5 text-left hover:border-primary hover:bg-primary/5"
             >
               {list!.ordered && <span className="font-medium text-primary">{i + 1}.</span>}
               <span className="flex-1">{inline(it)}</span>
-              <span aria-hidden className="text-primary">→</span>
+              <ArrowRight aria-hidden className="size-4 shrink-0 text-primary transition-transform group-hover:translate-x-0.5" />
             </button>
           ))}
         </div>,
@@ -57,6 +84,17 @@ export function AssistantMarkdown({ text, onPick }: { text: string; onPick?: (ch
     const numbered = /^\d+[.)]\s+(.*)$/.exec(line);
     const heading = /^#{1,6}\s+(.*)$/.exec(line);
 
+    // Tables: rows like "| a | b |"; the "|---|---|" line is skipped.
+    if (line.startsWith("|") && line.indexOf("|", 1) > 0) {
+      flushPara(); flushList(); flushQuote();
+      if (/^\|[\s:|-]+\|?$/.test(line)) continue;
+      table.push(line.replace(/^\||\|$/g, "").split("|").map((c) => c.trim()));
+      continue;
+    }
+    flushTable();
+    if (line.startsWith(">")) { flushPara(); flushList(); quote.push(line.replace(/^>\s?/, "")); continue; }
+    flushQuote();
+
     if (!line) { flushPara(); flushList(); continue; }
     if (bullet || numbered) {
       flushPara();
@@ -72,6 +110,8 @@ export function AssistantMarkdown({ text, onPick }: { text: string; onPick?: (ch
   }
   flushPara();
   flushList();
+  flushTable();
+  flushQuote();
 
   return <div className="space-y-2">{blocks}</div>;
 }
