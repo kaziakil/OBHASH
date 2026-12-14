@@ -36,7 +36,7 @@ export const isExamRoute = (path: string) => EXAM_ROUTES.some((r) => path === r 
 
 /** Input schemas, shared by the server (what the model may send) and the browser (checked again before running). */
 export const schemas = {
-  navigate: z.object({ page: z.enum(Object.keys(PAGES) as [Page, ...Page[]]).describe("Route to open") }),
+  navigate: z.object({ page: z.enum(Object.keys(PAGES) as [Page, ...Page[]]) }),
   set_target_role: z.object({ role_id: z.enum(ROLE_IDS) }),
   set_module_done: z.object({ module_id: z.string(), done: z.boolean() }),
   save_reflection: z.object({ module_id: z.string(), text: z.string().min(1).max(1000) }),
@@ -51,11 +51,11 @@ const out = z.string();
  * browser, which shows an Approve / Decline card and runs the action only after approval.
  */
 export const tools = {
-  navigate: tool({ description: "Open a page of the learner app. The learner approves before the page opens. Assessment pages are not available.", inputSchema: schemas.navigate, outputSchema: out }),
-  set_target_role: tool({ description: "Change the learner's target role. Progress is saved per role, so switching back later restores it. Needs approval.", inputSchema: schemas.set_target_role, outputSchema: out }),
-  set_module_done: tool({ description: "Mark one learning-path module as done or not done. Use module ids from the context. Needs approval.", inputSchema: schemas.set_module_done, outputSchema: out }),
-  save_reflection: tool({ description: "Save a reflection for a module. Only save words the learner wrote or explicitly agreed to. Needs approval.", inputSchema: schemas.save_reflection, outputSchema: out }),
-  update_setting: tool({ description: "Turn a setting on or off: reminders, publicVerification (public result page) or employerVisibility. Needs approval.", inputSchema: schemas.update_setting, outputSchema: out }),
+  navigate: tool({ description: "Open an app page.", inputSchema: schemas.navigate, outputSchema: out }),
+  set_target_role: tool({ description: "Change the target role. Progress per role is kept.", inputSchema: schemas.set_target_role, outputSchema: out }),
+  set_module_done: tool({ description: "Mark a module done or not done (ids from context).", inputSchema: schemas.set_module_done, outputSchema: out }),
+  save_reflection: tool({ description: "Save the learner's own reflection for a module.", inputSchema: schemas.save_reflection, outputSchema: out }),
+  update_setting: tool({ description: "Turn a setting on or off.", inputSchema: schemas.update_setting, outputSchema: out }),
 };
 
 export type AssistantTools = InferUITools<typeof tools>;

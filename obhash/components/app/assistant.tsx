@@ -58,6 +58,9 @@ export function Assistant({ className }: { className?: string }) {
   const [input, setInput] = useState("");
   const list = useRef<HTMLDivElement>(null);
   const busy = status === "submitted" || status === "streaming";
+  // Keep "Thinking…" up until the reply has something visible (text or an action), not only until the stream opens.
+  const last = messages.at(-1);
+  const thinking = busy && (last?.role !== "assistant" || !last.parts.some((p) => (p.type === "text" && p.text.trim()) || p.type.startsWith("tool-")));
 
   useEffect(() => { list.current?.scrollTo({ top: list.current.scrollHeight, behavior: "smooth" }); }, [messages, status]);
 
@@ -180,7 +183,7 @@ export function Assistant({ className }: { className?: string }) {
             })}
           </div>
         ))}
-        {status === "submitted" && <p className="text-xs text-muted-foreground">Thinking…</p>}
+        {thinking ? <p className="flex items-center gap-1.5 text-xs text-muted-foreground"><span className="size-1.5 animate-pulse rounded-full bg-primary" aria-hidden />Thinking…</p> : null}
         {error && (
           <div role="alert" className="border border-destructive/40 p-2 text-xs text-destructive">
             {error.message.includes("AI_GATEWAY_API_KEY") ? "The assistant isn't set up yet (no AI Gateway key)." : "Something went wrong. Try again."}

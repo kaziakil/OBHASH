@@ -47,15 +47,16 @@ export default function DashboardPage() {
 
   return (
     <div>
-      <PageHeader
-        eyebrow={r.role ? `Target role · ${r.role.title}` : "No target role yet"}
-        title={`Welcome${profile?.name ? `, ${profile.name.split(" ")[0]}` : ""}`}
-        actions={!targetRoleId && <Link href="/roles" className={buttonVariants({ variant: "outline" })}>Pick a target role</Link>}
-      />
-
-      <div className="grid items-start gap-6 lg:grid-cols-[minmax(0,7fr)_minmax(0,3fr)]">
+      <div className="grid items-start gap-x-6 lg:grid-cols-[minmax(0,7fr)_minmax(0,3fr)] lg:grid-rows-[auto_1fr]">
+        <div className="lg:col-start-1 lg:row-start-1">
+          <PageHeader
+            eyebrow={r.role ? `Target role · ${r.role.title}` : "No target role yet"}
+            title={`Welcome${profile?.name ? `, ${profile.name.split(" ")[0]}` : ""}`}
+            actions={!targetRoleId && <Link href="/roles" className={buttonVariants({ variant: "outline" })}>Pick a target role</Link>}
+          />
+        </div>
         {/* Right column: key details, kept in view while the roadmap scrolls. First on small screens. */}
-        <aside className="flex flex-col gap-4 lg:sticky lg:top-6 lg:order-2 lg:h-[calc(100vh-3rem)]" aria-label="Your progress">
+        <aside className="mb-6 flex flex-col gap-4 lg:sticky lg:top-6 lg:col-start-2 lg:row-span-2 lg:row-start-1 lg:mb-0 lg:h-[calc(100dvh-3rem)]" aria-label="Your progress">
               <section className="border border-primary/40 bg-primary/5 p-5" aria-label="Next step">
                 <p className="text-xs font-medium uppercase tracking-wide text-primary">Next step</p>
                 <p className="mt-1 font-heading text-xl font-semibold">{next.label}</p>
@@ -71,7 +72,7 @@ export default function DashboardPage() {
               </div>
           <Assistant className="h-[28rem] lg:h-auto lg:flex-1" />
         </aside>
-        <div className="min-w-0 space-y-6 lg:order-1">
+        <div className="min-w-0 space-y-6 lg:col-start-1 lg:row-start-2">
           <div className="grid gap-4 xl:grid-cols-2">
                 <section className="border bg-card p-4" aria-labelledby="wk">
                   <h2 id="wk" className="font-heading text-base font-semibold">Hours per week</h2>
