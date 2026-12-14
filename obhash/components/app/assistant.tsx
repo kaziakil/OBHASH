@@ -8,7 +8,7 @@ import { ArrowRight, ArrowUp, Check, RotateCcw, Sparkles, Square, X } from "luci
 import { Button } from "@/components/ui/button";
 import { AssistantMarkdown } from "@/components/app/assistant-markdown";
 import { cn } from "@/lib/utils";
-import { isExamRoute, PAGES, SKILL_NAMES, schemas, type AssistantContext, type AssistantMessage, type Page, type ToolName } from "@/lib/assistant/tools";
+import { isExamRoute, pageHref, PAGES, SKILL_NAMES, schemas, type AssistantContext, type AssistantMessage, type Page, type ToolName } from "@/lib/assistant/tools";
 import { useLearnerStore } from "@/store/client/learner-store";
 import { useNextStep, useReadiness } from "@/lib/use-readiness";
 import { useDemoLearner, usePath, useRoles } from "@/store/queries";
@@ -130,8 +130,8 @@ export function Assistant({ className, onClose, variant = "panel" }: { className
     switch (name) {
       case "navigate": {
         const { page } = schemas.navigate.parse(input);
-        router.push(page);
-        return `Opened ${PAGES[page]}.`;
+        router.push(pageHref(page));
+        return page === "/assessment" ? "Opened the Before your test page. The learner starts the test there, alone." : `Opened ${PAGES[page]}.`;
       }
       case "set_target_role": {
         const { role_id } = schemas.set_target_role.parse(input);

@@ -3,8 +3,8 @@ import { z } from "zod";
 import skillsData from "@/store/data/skills.json";
 
 /**
- * Pages the assistant may open. Assessment pages are left out on purpose:
- * the assistant never starts, answers or submits a test.
+ * Pages the assistant may open. It never starts, answers or submits a test: "/assessment" opens only
+ * the "Before your test" check page, where the learner starts the test themselves.
  */
 export const PAGES = {
   "/chat": "Home (chat)",
@@ -26,7 +26,10 @@ export const PAGES = {
   "/settings": "Settings",
   "/profile": "Profile",
   "/reminders": "Reminders",
+  "/assessment": "Before your test",
 } as const;
+/** Where a page id really goes; the test itself is never opened directly. */
+export const pageHref = (p: Page) => (p === "/assessment" ? "/assessment/check" : p);
 export type Page = keyof typeof PAGES;
 
 export const ROLE_IDS = ["junior-data-analyst", "digital-marketing-associate", "customer-support-specialist"] as const;
