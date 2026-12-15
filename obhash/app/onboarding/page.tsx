@@ -11,7 +11,8 @@ import { Label } from "@/components/ui/label";
 import { DemoBadge } from "@/components/app/ui-bits";
 import { CvStep, forgetFile, type CvReadResult, type FoundSkill } from "@/components/app/cv-reader";
 import { cn } from "@/lib/utils";
-import { useHydrated, useLearnerStore } from "@/store/client/learner-store";
+import { useAuthGate } from "@/components/auth/session-sync";
+import { useLearnerStore } from "@/store/client/learner-store";
 import { useDemoLearner, useRoles } from "@/store/queries";
 import type { CvProfile, LearnerProfile } from "@/store/types";
 
@@ -46,8 +47,7 @@ function Choice({ checked, onClick, children }: { checked: boolean; onClick: () 
 
 export default function OnboardingPage() {
   const router = useRouter();
-  const hydrated = useHydrated();
-  const { signedIn, onboarded: done, profile, completeOnboarding, setConfirmedSkills, setCvConsent, setCvProfile, cvFile: oldFile, setCvFile } = useLearnerStore();
+  const { onboarded: done, profile, completeOnboarding, setConfirmedSkills, setCvConsent, setCvProfile, cvFile: oldFile, setCvFile } = useLearnerStore();
   const onboarded = done && !!profile?.name;
   const demo = useDemoLearner();
   const roles = useRoles();
@@ -72,13 +72,15 @@ export default function OnboardingPage() {
     sessionStorage.setItem(DRAFT_KEY, JSON.stringify(d));
   }, [onboarded, step, cvResult, cvSkills, cvData, cvFile, name, education, status, roleId, weeklyHours]);
 
+  // Wait for the Neon session too: right after Google sign-in the store has not caught up yet.
+  const auth = useAuthGate();
   useEffect(() => {
-    if (!hydrated) return;
-    if (!signedIn) router.replace("/sign-in");
+    if (!auth.ready) return;
+    if (!auth.signedIn) router.replace("/sign-in");
     else if (onboarded) router.replace("/chat");
-  }, [hydrated, signedIn, onboarded, router]);
+  }, [auth.ready, auth.signedIn, onboarded, router]);
 
-  if (!hydrated || !signedIn || onboarded) {
+  if (!auth.ready || !auth.signedIn || onboarded) {
     return <div className="flex min-h-screen items-center justify-center text-sm text-muted-foreground">Loading…</div>;
   }
 

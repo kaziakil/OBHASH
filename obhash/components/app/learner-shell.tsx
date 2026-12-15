@@ -7,9 +7,10 @@ import { useEffect, useState } from "react";
 import { Check, Menu, Sparkles, X } from "lucide-react";
 import { Assistant } from "@/components/app/assistant";
 import { authClient } from "@/lib/auth/client";
+import { useAuthGate } from "@/components/auth/session-sync";
 import { isExamRoute } from "@/lib/assistant/tools";
 import { cn } from "@/lib/utils";
-import { useHydrated, useLearnerStore } from "@/store/client/learner-store";
+import { useLearnerStore } from "@/store/client/learner-store";
 
 type Item = { href: string; label: string; done?: boolean };
 type Group = { title: string; state?: "done" | "now" | "later"; items: Item[] };
@@ -17,8 +18,7 @@ type Group = { title: string; state?: "done" | "now" | "later"; items: Item[] };
 export function LearnerShell({ children }: { children: React.ReactNode }) {
   const pathname = usePathname();
   const router = useRouter();
-  const hydrated = useHydrated();
-  const { signedIn, onboarded: done, profile, confirmedSkills, targetRoleId, baseline, reassessment, signOut } = useLearnerStore();
+  const { onboarded: done, profile, confirmedSkills, targetRoleId, baseline, reassessment, signOut } = useLearnerStore();
   // Onboarding counts only once the basic profile is really there.
   const onboarded = done && !!profile?.name;
   const [open, setOpen] = useState(false);
@@ -28,10 +28,13 @@ export function LearnerShell({ children }: { children: React.ReactNode }) {
   const home = pathname === "/chat";
   const side = !exam && !home;
 
+  // Gate on the Neon session, not only the store, so a fresh Google login isn't bounced to /sign-in.
+  const auth = useAuthGate();
   useEffect(() => {
-    if (hydrated && !signedIn) router.replace("/sign-in");
-    else if (hydrated && !onboarded) router.replace("/onboarding");
-  }, [hydrated, signedIn, onboarded, router]);
+    if (!auth.ready) return;
+    if (!auth.signedIn) router.replace("/sign-in");
+    else if (!onboarded) router.replace("/onboarding");
+  }, [auth.ready, auth.signedIn, onboarded, router]);
 
   const groups: Group[] = [
     { title: "Home", items: [{ href: "/chat", label: "Chat with your guide" }, { href: "/dashboard", label: "Progress" }] },
@@ -76,7 +79,7 @@ export function LearnerShell({ children }: { children: React.ReactNode }) {
     },
   ];
 
-  if (!hydrated || !signedIn || !onboarded) {
+  if (!auth.ready || !auth.signedIn || !onboarded) {
     return <div className="flex min-h-screen items-center justify-center text-sm text-muted-foreground">Loading…</div>;
   }
 
@@ -130,7 +133,8 @@ export function LearnerShell({ children }: { children: React.ReactNode }) {
       <Link href="/profile" className="font-medium hover:underline">{profile?.name}</Link>
       <div className="text-xs text-muted-foreground">Plus · full access</div>
       <button
-        onClick={async () => { await authClient.signOut(); signOut(); router.push("/"); }}
+        // Full page load to home, so the shell's "not signed in → /sign-in" redirect can't win the race.
+        onClick={async () => { await authClient.signOut(); signOut(); window.location.assign("/"); }}
         className="mt-2 text-xs text-muted-foreground underline underline-offset-2 hover:text-foreground"
       >
         Sign out

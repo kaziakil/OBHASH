@@ -79,7 +79,7 @@ export default function SettingsPage() {
         <div className="mt-3 flex flex-wrap gap-2">
           <Button variant="outline" onClick={exportData}>Export my data (JSON)</Button>
           <Button variant="destructive" onClick={() => setConfirm(true)}>Delete my CV and data</Button>
-          <Button variant="outline" onClick={async () => { await authClient.signOut(); signOut(); router.push("/"); }}>Sign out</Button>
+          <Button variant="outline" onClick={async () => { await authClient.signOut(); signOut(); window.location.assign("/"); }}>Sign out</Button>
         </div>
       </section>
 

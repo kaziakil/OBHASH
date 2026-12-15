@@ -16,7 +16,7 @@ export default function SignInPage() {
     setError(null);
     const { error: signInError } = await authClient.signIn.social({
       provider: "google",
-      callbackURL: "/onboarding",
+      callbackURL: "/chat",
       errorCallbackURL: "/sign-in",
     });
     if (signInError) {

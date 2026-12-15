@@ -25,3 +25,13 @@ export function SessionSync() {
 
   return null;
 }
+
+/**
+ * For route gates. `ready` is false until both the store and the Neon session are known,
+ * and `signedIn` is true as soon as Neon has a session, even before SessionSync has updated the store.
+ */
+export function useAuthGate() {
+  const { data: session, isPending } = authClient.useSession();
+  const hydrated = useHydrated();
+  return { ready: hydrated && !isPending, signedIn: !!session?.user };
+}
