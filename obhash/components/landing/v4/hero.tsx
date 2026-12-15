@@ -4,6 +4,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { useEffect, useState } from "react";
 import { motion } from "motion/react";
+import { HeaderAuth } from "@/components/landing/v4/header-auth";
 import { Ic, P } from "./bits";
 
 const ease = [0.22, 1, 0.36, 1] as const;
@@ -39,8 +40,7 @@ export function Header() {
           <Link className="navl" href="/docs">Docs</Link>
         </nav>
         <div className="hdr-act" style={{ display: "flex", gap: 14, alignItems: "center" }}>
-          <Link className="navl" href="/sign-in" style={{ whiteSpace: "nowrap" }}>Log in</Link>
-          <motion.span whileHover={{ y: -1 }} whileTap={{ scale: 0.96 }} style={{ display: "inline-flex" }}><Link className="btn btn-w hdr-cta" href="/sign-in" style={{ height: 40, fontSize: 15, padding: "0 16px", whiteSpace: "nowrap" }}>Get started</Link></motion.span>
+          <HeaderAuth />
         </div>
       </div>
     </motion.header>

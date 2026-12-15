@@ -6,6 +6,7 @@ import { usePathname, useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
 import { Check, Menu, Sparkles, X } from "lucide-react";
 import { Assistant } from "@/components/app/assistant";
+import { authClient } from "@/lib/auth/client";
 import { isExamRoute } from "@/lib/assistant/tools";
 import { cn } from "@/lib/utils";
 import { useHydrated, useLearnerStore } from "@/store/client/learner-store";
@@ -129,7 +130,7 @@ export function LearnerShell({ children }: { children: React.ReactNode }) {
       <Link href="/profile" className="font-medium hover:underline">{profile?.name}</Link>
       <div className="text-xs text-muted-foreground">Plus · full access</div>
       <button
-        onClick={() => { signOut(); router.push("/"); }}
+        onClick={async () => { await authClient.signOut(); signOut(); router.push("/"); }}
         className="mt-2 text-xs text-muted-foreground underline underline-offset-2 hover:text-foreground"
       >
         Sign out
