@@ -59,7 +59,7 @@ export function PublicPortfolioClient({ portfolio }: Props) {
       </header>
 
       {/* Main Portfolio Container */}
-      <main className="max-w-4xl mx-auto px-4 sm:px-6 py-12 space-y-12">
+      <div className="max-w-4xl mx-auto px-4 sm:px-6 py-12 space-y-12">
         {/* Hero Section */}
         <div className="border-b border-zinc-200 dark:border-zinc-800 pb-10 space-y-4">
           <div className="flex flex-wrap items-center gap-2">
@@ -180,7 +180,7 @@ export function PublicPortfolioClient({ portfolio }: Props) {
             </div>
           </div>
         ))}
-      </main>
+      </div>
     </div>
   );
 }

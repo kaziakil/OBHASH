@@ -81,7 +81,7 @@ export function EvaluationClient({
       </header>
 
       {/* Main Content */}
-      <main className="flex-1 max-w-5xl mx-auto w-full px-4 sm:px-6 py-8 space-y-8">
+      <div className="flex-1 max-w-5xl mx-auto w-full px-4 sm:px-6 py-8 space-y-8">
         {/* Header Hero */}
         <div className="rounded-2xl border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-900 p-8 shadow-sm space-y-4">
           <div className="flex items-center justify-between flex-wrap gap-2">
@@ -293,7 +293,7 @@ export function EvaluationClient({
             </Button>
           </div>
         </div>
-      </main>
+      </div>
     </div>
   );
 }
