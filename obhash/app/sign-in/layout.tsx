@@ -1,22 +1,17 @@
-import { Suspense } from "react";
-import { redirect } from "next/navigation";
-import { connection } from "next/server";
-import { auth } from "@/lib/auth/server";
+"use client";
 
-// The session check reads cookies, so it runs inside Suspense and is streamed instead of prerendered.
+import { useRouter } from "next/navigation";
+import { useEffect } from "react";
+import { useAuthGate } from "@/components/auth/session-sync";
+
+// Sends a signed-in user to the app. This must use the same check as LearnerShell: when the server decided here
+// and the browser decided there, a stale browser session made the two redirect to each other forever.
 export default function SignInLayout({ children }: { children: React.ReactNode }) {
-  return (
-    <Suspense fallback={null}>
-      <RedirectIfSignedIn>{children}</RedirectIfSignedIn>
-    </Suspense>
-  );
-}
+  const router = useRouter();
+  const { ready, signedIn } = useAuthGate();
+  useEffect(() => {
+    if (ready && signedIn) router.replace("/chat");
+  }, [ready, signedIn, router]);
 
-// Runs on the server before the sign-in form renders, so a signed-in user never sees it.
-async function RedirectIfSignedIn({ children }: { children: React.ReactNode }) {
-  // Stop prerendering here; otherwise Neon Auth touches cookies() at build time and logs a cookie error.
-  await connection();
-  const { data } = await auth.getSession();
-  if (data?.user) redirect("/chat");
-  return children;
+  return ready && signedIn ? null : children;
 }
