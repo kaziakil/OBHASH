@@ -4,16 +4,16 @@ import Image from "next/image";
 import { useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
 import { AnimatePresence, motion } from "motion/react";
-import { Check, Sparkles } from "lucide-react";
+import { Check } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
-import { DemoBadge } from "@/components/app/ui-bits";
 import { CvStep, forgetFile, type CvReadResult, type FoundSkill } from "@/components/app/cv-reader";
 import { cn } from "@/lib/utils";
 import { useAuthGate } from "@/components/auth/session-sync";
+import { authClient } from "@/lib/auth/client";
 import { useLearnerStore } from "@/store/client/learner-store";
-import { useDemoLearner, useRoles } from "@/store/queries";
+import { useRoles } from "@/store/queries";
 import type { CvProfile, LearnerProfile } from "@/store/types";
 
 const statuses: { id: LearnerProfile["status"]; label: string }[] = [
@@ -24,12 +24,12 @@ const statuses: { id: LearnerProfile["status"]; label: string }[] = [
 ];
 const hours = [2, 5, 8, 12];
 const educations = ["Higher secondary", "Diploma", "Bachelor's degree", "Master's degree"];
-const DEMO_ROLE = "junior-data-analyst";
 const selectCls = "h-11 w-full border border-input bg-background px-3 text-sm outline-none focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/50";
 
 // The draft is kept in this tab's sessionStorage, so a refresh or Back never loses answers.
-const DRAFT_KEY = "obhash-onboarding";
-type Draft = { step: number; cvResult: CvReadResult | null; cvSkills: FoundSkill[]; cvData: CvProfile | null; cvFile: CvReadResult["file"]; name: string; education: string; status: LearnerProfile["status"] | null; roleId: string | null; weeklyHours: number | null };
+// The "-2" drops older drafts, which could hold the sample learner's answers.
+const DRAFT_KEY = "obhash-onboarding-2";
+type Draft = { step: number; cvResult: CvReadResult | null; cvSkills: FoundSkill[]; cvData: CvProfile | null; cvFile: CvReadResult["file"]; name: string | null; education: string; status: LearnerProfile["status"] | null; roleId: string | null; weeklyHours: number | null };
 function loadDraft(): Partial<Draft> {
   if (typeof window === "undefined") return {};
   try { return JSON.parse(sessionStorage.getItem(DRAFT_KEY) ?? "{}"); } catch { return {}; }
@@ -49,7 +49,6 @@ export default function OnboardingPage() {
   const router = useRouter();
   const { onboarded: done, profile, completeOnboarding, setConfirmedSkills, setCvConsent, setCvProfile, cvFile: oldFile, setCvFile } = useLearnerStore();
   const onboarded = done && !!profile?.name;
-  const demo = useDemoLearner();
   const roles = useRoles();
 
   // Steps: 0 = CV, 1 = about you, 2 = target role
@@ -59,7 +58,10 @@ export default function OnboardingPage() {
   const [cvSkills, setCvSkills] = useState<FoundSkill[]>(draft.cvSkills ?? []);
   const [cvData, setCvData] = useState<CvProfile | null>(draft.cvData ?? null);
   const [cvFile, setCvFileLocal] = useState<CvReadResult["file"]>(draft.cvFile ?? null);
-  const [name, setName] = useState(draft.name ?? profile?.name ?? "");
+  // The name comes from the Google account until the learner changes it (null = not changed).
+  const { data: session } = authClient.useSession();
+  const [typedName, setName] = useState<string | null>(draft.name ?? (profile?.name || null));
+  const name = typedName ?? session?.user?.name ?? "";
   const [education, setEducation] = useState(draft.education ?? profile?.education ?? "");
   const [status, setStatus] = useState<LearnerProfile["status"] | null>(draft.status ?? null);
   const [roleId, setRoleId] = useState<string | null>(draft.roleId ?? null);
@@ -68,9 +70,9 @@ export default function OnboardingPage() {
 
   useEffect(() => {
     if (onboarded) return;
-    const d: Draft = { step, cvResult, cvSkills, cvData, cvFile, name, education, status, roleId, weeklyHours };
+    const d: Draft = { step, cvResult, cvSkills, cvData, cvFile, name: typedName, education, status, roleId, weeklyHours };
     sessionStorage.setItem(DRAFT_KEY, JSON.stringify(d));
-  }, [onboarded, step, cvResult, cvSkills, cvData, cvFile, name, education, status, roleId, weeklyHours]);
+  }, [onboarded, step, cvResult, cvSkills, cvData, cvFile, typedName, education, status, roleId, weeklyHours]);
 
   // Wait for the Neon session too: right after Google sign-in the store has not caught up yet.
   const auth = useAuthGate();
@@ -87,19 +89,11 @@ export default function OnboardingPage() {
   const step1Ok = name.trim().length > 1 && !!education && !!status;
   const step2Ok = !!roleId && !!weeklyHours;
 
-  function fillDemo() {
-    const p = demo.data?.profile;
-    if (!p) return;
-    setName(p.name); setEducation(p.education); setStatus(p.status);
-    setRoleId(DEMO_ROLE); setWeeklyHours(p.weeklyHours); setTried(false);
-    if (step === 0) setStep(1);
-  }
-
   function cvDone(r: CvReadResult) {
     setCvSkills(r.skills.filter((s) => s.keep));
     setCvData(r.profile ?? null);
     setCvFileLocal(r.file);
-    // Fill "about you" from the CV, without overwriting anything already typed.
+    // Fill "about you" from the CV, without overwriting the Google name or anything already typed.
     if (!name.trim() && r.name) setName(r.name);
     if (!education && r.education) setEducation(r.education);
     if (!status && r.status) setStatus(r.status);
@@ -139,14 +133,6 @@ export default function OnboardingPage() {
 
       <main className="flex flex-1 justify-center px-4 py-8 sm:py-14">
         <div className="w-full max-w-xl">
-          <div className="mb-6 flex flex-col gap-3 border border-dashed bg-background p-4 sm:flex-row sm:items-center sm:justify-between">
-            <div className="flex items-start gap-2 text-sm">
-              <DemoBadge />
-              <p className="text-muted-foreground">Optional. In a hurry? Fill every step with made-up answers from a sample learner, to look around.</p>
-            </div>
-            <Button type="button" variant="outline" onClick={fillDemo} disabled={!demo.data} className="h-10 shrink-0"><Sparkles className="size-4" aria-hidden />Fill with demo data</Button>
-          </div>
-
           <AnimatePresence mode="wait">
             {step === 0 ? (
               <motion.div key="s0" initial={{ opacity: 0, x: 16 }} animate={{ opacity: 1, x: 0 }} exit={{ opacity: 0, x: -16 }} className="border bg-background p-5 sm:p-8">
@@ -155,8 +141,8 @@ export default function OnboardingPage() {
             ) : step === 1 ? (
               <motion.form key="s1" onSubmit={next} noValidate initial={{ opacity: 0, x: 16 }} animate={{ opacity: 1, x: 0 }} exit={{ opacity: 0, x: -16 }} className="space-y-6 border bg-background p-5 sm:p-8">
                 <div>
-                  <h1 className="font-heading text-2xl font-semibold sm:text-3xl">{cvSkills.length ? "Check your details" : "Welcome to OBHASH"}</h1>
-                  <p className="mt-1 text-sm text-muted-foreground">{cvSkills.length ? `We filled this from your CV and kept ${cvSkills.length} skill${cvSkills.length === 1 ? "" : "s"}. Fix anything that's wrong.` : "Tell us a little about you. It takes under a minute."}</p>
+                  <h1 className="font-heading text-2xl font-semibold sm:text-3xl">{cvData ? "Check your details" : "Welcome to OBHASH"}</h1>
+                  <p className="mt-1 text-sm text-muted-foreground">{cvData ? `We filled in what we found in your CV${cvSkills.length ? ` and kept ${cvSkills.length} skill${cvSkills.length === 1 ? "" : "s"}` : ""}. Fix anything that's wrong and fill in the rest.` : "Tell us a little about you. It takes under a minute."}</p>
                 </div>
                 <div className="space-y-2">
                   <Label htmlFor="name">Your name</Label>

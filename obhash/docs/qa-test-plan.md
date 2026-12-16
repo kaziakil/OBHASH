@@ -96,7 +96,7 @@ The header shows "Step X of 3" and a progress bar. Run the three paths below, ea
 | A3.22 | Click Continue with all fields empty. | "Enter your name.", "Choose your education level.", "Pick the one closest to you." |
 | A3.23 | Type a 1-letter name. | Still shows the name error. |
 | A3.24 | Fill everything, Continue, Back. | **Flow**: step 2 values are kept. |
-| A3.25 | From a clean state, click "Fill with demo data" on step 1. | Jumps to step 2 with the sample learner's answers; step 3 has role and hours chosen. |
+| A3.25 | From a clean state, sign in with Google and click "I don't have a CV" on step 1. | No demo-data option on any step. Step 2 shows the Google account name (editable); education and status are empty and filled in by hand. |
 | A3.26 | **Flow**: Is it clear the demo button is optional and fills fake data? | A learner shouldn't think it is required. |
 | A3.27 | Finish with no CV. | Lands on `/chat`. "My skills" in the sidebar has no tick; the chat's top button points to adding skills, not to the test. |
 | A3.28 | **Flow, all paths**: Refresh the browser in the middle of step 2. | Note what is lost. Losing everything typed is a Flow bug worth logging. |
