@@ -1,0 +1,18 @@
+{
+  "profile": {
+    "id": "demo-learner",
+    "name": "Nadia Rahman",
+    "status": "graduate",
+    "education": "Bachelor's degree",
+    "weeklyHours": 5,
+    "language": "en"
+  },
+  "skills": [
+    { "skillId": "excel", "confidence": "high", "evidence": "Built monthly sales reports in Excel" },
+    { "skillId": "data-visualization", "confidence": "high", "evidence": "Charts for the student union budget" },
+    { "skillId": "statistics", "confidence": "high", "evidence": "Coursework: Applied Statistics I and II" },
+    { "skillId": "sql", "confidence": "check", "evidence": "Basic database course project" },
+    { "skillId": "written-communication", "confidence": "high", "evidence": "Wrote and edited the club newsletter" },
+    { "skillId": "teamwork", "confidence": "check", "evidence": "Led a five-person group project" }
+  ]
+}

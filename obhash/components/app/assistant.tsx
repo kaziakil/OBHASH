@@ -1,0 +1,384 @@
+"use client";
+
+import { Chat, useChat } from "@ai-sdk/react";
+import { DefaultChatTransport, lastAssistantMessageIsCompleteWithToolCalls } from "ai";
+import { usePathname, useRouter } from "next/navigation";
+import { useEffect, useId, useRef, useState } from "react";
+import { ArrowRight, ArrowUp, Check, RotateCcw, Sparkles, Square, X } from "lucide-react";
+import { Button } from "@/components/ui/button";
+import { AssistantMarkdown } from "@/components/app/assistant-markdown";
+import { cn } from "@/lib/utils";
+import { isExamRoute, pageHref, PAGES, resolveSkill, SKILL_NAMES, schemas, type AssistantContext, type AssistantMessage, type Page, type ToolName } from "@/lib/assistant/tools";
+import { useLearnerStore } from "@/store/client/learner-store";
+import { useNextStep, useReadiness } from "@/lib/use-readiness";
+import { useDemoLearner, usePath, useRoles } from "@/store/queries";
+
+// Latest learner context, read when each request is sent. Updated after each render.
+const latest: { context: AssistantContext | null } = { context: null };
+
+// One conversation per browser tab: kept outside React so it survives page changes,
+// and saved in sessionStorage so it survives a reload. Closing the tab ends it.
+const SAVE_KEY = "obhash-assistant";
+function loadSaved(): AssistantMessage[] {
+  if (typeof window === "undefined") return [];
+  try { return JSON.parse(sessionStorage.getItem(SAVE_KEY) ?? "[]"); } catch { return []; }
+}
+let chat: Chat<AssistantMessage> | null = null;
+function getChat() {
+  chat ??= new Chat<AssistantMessage>({
+    messages: loadSaved(),
+    transport: new DefaultChatTransport({
+      api: "/api/assistant",
+      prepareSendMessagesRequest: ({ messages }) => ({ body: { messages, context: latest.context } }),
+    }),
+    // After every pending tool call has an approved or declined result, continue the turn.
+    sendAutomaticallyWhen: lastAssistantMessageIsCompleteWithToolCalls,
+  });
+  return chat;
+}
+
+const DECLINED = "The learner declined this action.";
+const SKIPPED = "The learner skipped this and wrote something else.";
+const isPending = (p: AssistantMessage["parts"][number]) => p.type.startsWith("tool-") && "state" in p && (p.state === "input-available" || p.state === "input-streaming");
+
+type ToolPart = Extract<AssistantMessage["parts"][number], { type: `tool-${ToolName}` }>;
+
+/** Ids and dates for items made from an approved action (never during render). */
+const newLocalId = () => `local-${Date.now()}`;
+const today = () => new Date().toISOString().slice(0, 10);
+
+const STATUS_LABEL = { student: "Student", graduate: "Fresh graduate", working: "Working", switching: "Changing careers" } as const;
+const SETTING_LABEL = { reminders: "Study reminders", publicVerification: "Public result page", employerVisibility: "Employer visibility" } as const;
+
+/** "panel": the side panel on every page. "full": the big chat on the Home page. */
+export function Assistant({ className, onClose, variant = "panel" }: { className?: string; onClose?: () => void; variant?: "panel" | "full" }) {
+  const full = variant === "full";
+  // In the full view the conversation sits in a centred column, like a chat app.
+  const col = full ? "mx-auto w-full max-w-3xl" : "";
+  const router = useRouter();
+  const pathname = usePathname();
+  const store = useLearnerStore();
+  const roles = useRoles();
+  const demo = useDemoLearner();
+  const path = usePath(store.targetRoleId ?? "");
+  const modules = path.data?.modules ?? [];
+  const roleName = (id: string) => roles.data?.find((r) => r.id === id)?.title ?? id;
+  const moduleName = (id: string) => modules.find((m) => m.id === id)?.title ?? id;
+
+  const next = useNextStep();
+  const rd = useReadiness();
+  const context: AssistantContext = {
+    name: store.profile?.name ?? "",
+    page: pathname,
+    targetRole: store.targetRoleId ? roleName(store.targetRoleId) : null,
+    baselineScore: store.baseline?.scorePct ?? null,
+    readiness: rd.score,
+    cvMatch: Math.round(rd.cv),
+    gaps: rd.gaps.slice(0, 5).map((g) => ({ skill: rd.skillName(g.skillId), score: g.score })),
+    reassessed: !!store.reassessment,
+    cvSkills: store.confirmedSkills.length,
+    skills: store.confirmedSkills.map((s) => SKILL_NAMES[s.skillId] ?? s.skillId),
+    nextStep: `${next.label} (${next.href})`,
+    background: store.profile ? {
+      status: store.profile.status,
+      education: store.profile.education,
+      weeklyHours: store.profile.weeklyHours || undefined,
+      headline: store.cvProfile?.headline ?? "",
+      jobs: (store.cvProfile?.experience ?? []).slice(0, 4).map((j) => `${j.title}${j.company ? ` at ${j.company}` : ""}${j.start || j.end ? ` (${[j.start, j.end].filter(Boolean).join("–")})` : ""}`.slice(0, 160)),
+      cvSkills: (store.cvProfile?.allSkills ?? []).slice(0, 25).map((x) => x.slice(0, 40)),
+    } : undefined,
+    modules: modules.map((m) => ({ id: m.id, title: m.title, done: store.completedModuleIds.includes(m.id) })),
+    settings: { reminders: store.settings.reminders, publicVerification: store.settings.publicVerification, employerVisibility: store.settings.employerVisibility },
+  };
+
+  useEffect(() => { latest.context = context; });
+
+  const { messages, setMessages, sendMessage, addToolOutput, status, stop, error, clearError } = useChat({ chat: getChat() });
+  const [input, setInput] = useState("");
+  const list = useRef<HTMLDivElement>(null);
+  const box = useRef<HTMLTextAreaElement>(null);
+  const inputId = useId();
+  // Grow the input with its text, up to its max height, then scroll inside it.
+  const grow = (el: HTMLTextAreaElement) => { el.style.height = "auto"; el.style.height = `${el.scrollHeight}px`; };
+  const busy = status === "submitted" || status === "streaming";
+  // Keep "Thinking…" up until the reply has something visible (text or an action), not only until the stream opens.
+  const last = messages.at(-1);
+  const thinking = busy && (last?.role !== "assistant" || !last.parts.some((p) => (p.type === "text" && p.text.trim()) || p.type.startsWith("tool-")));
+
+  // Save finished turns only, so a reload never restores a half-streamed reply.
+  useEffect(() => {
+    if (status === "ready" || status === "error") sessionStorage.setItem(SAVE_KEY, JSON.stringify(messages.slice(-40)));
+  }, [messages, status]);
+
+  function newChat() {
+    stop();
+    setMessages([]);
+    clearError();
+    sessionStorage.removeItem(SAVE_KEY);
+  }
+
+  useEffect(() => { list.current?.scrollTo({ top: list.current.scrollHeight, behavior: "smooth" }); }, [messages, status]);
+
+  // Tests are taken alone: no assistant on assessment pages.
+  if (isExamRoute(pathname)) return null;
+
+  function describe(p: ToolPart): string {
+    switch (p.type) {
+      case "tool-navigate": return `Open ${PAGES[p.input?.page as Page] ?? p.input?.page}`;
+      case "tool-set_target_role": return `Change target role to ${roleName(p.input?.role_id ?? "")}`;
+      case "tool-set_module_done": return `Mark “${moduleName(p.input?.module_id ?? "")}” as ${p.input?.done ? "done" : "not done"}`;
+      case "tool-save_reflection": return `Save reflection for “${moduleName(p.input?.module_id ?? "")}”`;
+      case "tool-add_skills": return `Add to your skills: ${(p.input?.skills ?? []).map((t) => { const id = resolveSkill(t ?? ""); return id ? SKILL_NAMES[id] : t; }).join(", ")}`;
+      case "tool-update_profile": return `Update your profile: ${[p.input?.name && `name “${p.input.name}”`, p.input?.education, p.input?.status && STATUS_LABEL[p.input.status], p.input?.weekly_hours && `${p.input.weekly_hours} h a week`].filter(Boolean).join(", ") || "no changes"}`;
+      case "tool-add_portfolio_item": return `Add to your portfolio: “${p.input?.title ?? ""}”`;
+      case "tool-remove_skill": return `Remove “${SKILL_NAMES[p.input?.skill_id ?? ""] ?? p.input?.skill_id}” from your skills`;
+      case "tool-use_sample_cv": return "Fill your skills from the sample CV";
+      case "tool-update_setting": return `${p.input?.value ? "Turn on" : "Turn off"} ${SETTING_LABEL[p.input?.setting as keyof typeof SETTING_LABEL] ?? p.input?.setting}`;
+    }
+  }
+
+  /** Checks the input again, then runs one approved action. Returns the text the model sees. */
+  function run(name: ToolName, input: unknown): string {
+    const s = useLearnerStore.getState();
+    switch (name) {
+      case "navigate": {
+        const { page } = schemas.navigate.parse(input);
+        router.push(pageHref(page));
+        return page === "/assessment" ? "Opened the Before your test page. The learner starts the test there, alone." : `Opened ${PAGES[page]}.`;
+      }
+      case "set_target_role": {
+        const { role_id } = schemas.set_target_role.parse(input);
+        s.setTargetRole(role_id);
+        return `Target role is now ${roleName(role_id)}. That role's saved progress is loaded.`;
+      }
+      case "set_module_done": {
+        const { module_id, done } = schemas.set_module_done.parse(input);
+        const m = modules.find((x) => x.id === module_id);
+        if (!m) throw new Error(`No module with id ${module_id} on the current path.`);
+        if (s.completedModuleIds.includes(module_id) !== done) s.toggleModule(module_id, m.minutes);
+        return `“${m.title}” is ${done ? "done" : "not done"}.`;
+      }
+      case "save_reflection": {
+        const { module_id, text } = schemas.save_reflection.parse(input);
+        if (!modules.some((x) => x.id === module_id)) throw new Error(`No module with id ${module_id} on the current path.`);
+        s.setReflection(module_id, text.trim());
+        return "Reflection saved.";
+      }
+      case "add_skills": {
+        const { skills } = schemas.add_skills.parse(input);
+        const ids = Array.from(new Set(skills.map(resolveSkill).filter((x): x is string => !!x)));
+        const other = skills.filter((t) => !resolveSkill(t)).map((t) => t.trim());
+        const fresh = ids.filter((id) => !s.confirmedSkills.some((x) => x.skillId === id));
+        for (const id of fresh) s.addSkill({ skillId: id, confidence: "check", evidence: "Told the assistant" });
+        if (other.length) s.addOtherSkills(other);
+        return [
+          fresh.length ? `Added to tested skills: ${fresh.map((id) => SKILL_NAMES[id]).join(", ")}.` : ids.length ? "Those tested skills were already there." : "",
+          other.length ? `Saved to the profile as other skills (not part of our tests yet): ${other.join(", ")}.` : "",
+        ].filter(Boolean).join(" ");
+      }
+      case "update_profile": {
+        const p = schemas.update_profile.parse(input);
+        if (!s.profile) throw new Error("Finish sign-up first.");
+        s.updateProfile({ ...(p.name && { name: p.name.trim() }), ...(p.education && { education: p.education }), ...(p.status && { status: p.status }), ...(p.weekly_hours && { weeklyHours: p.weekly_hours }) });
+        return "Profile updated.";
+      }
+      case "add_portfolio_item": {
+        const p = schemas.add_portfolio_item.parse(input);
+        s.addPortfolioItem({ id: newLocalId(), title: p.title.trim(), summary: p.summary.trim(), verified: false, skills: p.skills, date: today() });
+        return `Added “${p.title.trim()}” to the portfolio (not verified).`;
+      }
+      case "remove_skill": {
+        const { skill_id } = schemas.remove_skill.parse(input);
+        s.removeSkill(skill_id);
+        return `Removed ${SKILL_NAMES[skill_id]}.`;
+      }
+      case "use_sample_cv": {
+        const sample = demo.data?.skills;
+        if (!sample?.length) throw new Error("The sample CV isn't loaded yet. Try again in a moment.");
+        s.setConfirmedSkills(sample);
+        return `Skills from the sample CV: ${sample.map((x) => SKILL_NAMES[x.skillId] ?? x.skillId).join(", ")}.`;
+      }
+      case "update_setting": {
+        const { setting, value } = schemas.update_setting.parse(input);
+        s.setSettings({ [setting]: value });
+        return `${SETTING_LABEL[setting]} is ${value ? "on" : "off"}.`;
+      }
+    }
+  }
+
+  function decide(p: ToolPart, approve: boolean) {
+    const tool = p.type.slice(5) as ToolName;
+    if (!approve) {
+      addToolOutput({ tool, toolCallId: p.toolCallId, output: DECLINED });
+      return;
+    }
+    try {
+      addToolOutput({ tool, toolCallId: p.toolCallId, output: run(tool, p.input) });
+    } catch (e) {
+      addToolOutput({ tool, toolCallId: p.toolCallId, state: "output-error", errorText: (e as Error).message });
+    }
+  }
+
+  /** Sends a message. Any approval card still open is marked skipped first, so the history stays valid. */
+  function send(text: string) {
+    if (messages.some((m) => m.parts.some(isPending))) {
+      setMessages(messages.map((m) => ({ ...m, parts: m.parts.map((p) => (isPending(p) ? { ...p, state: "output-available", output: SKIPPED } as typeof p : p)) })));
+    }
+    sendMessage({ text });
+  }
+
+  function submit(e?: React.FormEvent) {
+    e?.preventDefault();
+    const text = input.trim();
+    if (!text || busy) return;
+    send(text);
+    setInput("");
+    if (box.current) box.current.style.height = "auto";
+  }
+
+  // A local welcome (no AI call): greets the learner and offers choices that fit where they are.
+  const firstName = store.profile?.name?.split(" ")[0] ?? "";
+  const welcome = !store.confirmedSkills.length
+    ? { text: "Let's start by finding the skills you already have. Do you have a CV?", choices: ["I have a CV to add", "I don't have a CV", "Use a sample CV to try the app"] }
+    : !store.targetRoleId
+      ? { text: "Next, let's choose the job you're aiming for.", choices: ["Help me pick a role", "Show me the roles"] }
+      : !store.baseline
+        ? { text: "Your skills are in. Next is a short test to see where you stand. No AI help is allowed during it.", choices: ["What is the test like?", "How should I prepare?", "Show my skills"] }
+        : { text: "Here's where you are. What would you like to do?", choices: ["What should I do next?", "What are my skill gaps?", "Open my learning path"] };
+
+  return (
+    <section aria-label="Assistant" className={cn("flex min-h-0 flex-col", full ? "bg-background" : "border bg-card", className)}>
+      <header className={cn("flex items-center justify-between px-3 py-2", full ? "mx-auto w-full max-w-3xl" : "border-b")}>
+        <span className={cn("flex items-center gap-1.5 text-sm font-semibold", full && "text-muted-foreground")}><Sparkles className="size-4 text-primary" aria-hidden />{full ? "Your OBHASH guide" : "Assistant"}</span>
+        <span className="flex items-center gap-1">
+          <span className="text-[11px] text-muted-foreground">Asks before every action</span>
+          {messages.length > 0 && (
+            <button type="button" onClick={newChat} aria-label="New chat" title="New chat" className="p-1 text-muted-foreground hover:text-foreground"><RotateCcw className="size-3.5" /></button>
+          )}
+          {onClose && <button type="button" onClick={onClose} aria-label="Close assistant" className="p-1 text-muted-foreground hover:text-foreground"><X className="size-4" /></button>}
+        </span>
+      </header>
+
+      <div ref={list} className={cn("min-h-0 flex-1 overflow-y-auto", full ? "px-4 py-6 text-[15px]" : "p-3 text-sm")} aria-live="polite">
+       <div className={cn("space-y-3", col)}>
+        {messages.length === 0 && (
+          <div className={cn("space-y-3", full && "pt-[8vh]")}>
+            {full && <p className="font-heading text-2xl font-semibold tracking-tight sm:text-3xl">Hi{firstName ? ` ${firstName}` : ""}! 👋</p>}
+            <p className={full ? "text-base text-foreground" : "text-muted-foreground"}>
+              {!full && <>Hi{firstName ? ` ${firstName}` : ""}! </>}I&apos;m your OBHASH guide. {welcome.text}
+            </p>
+            <div className="flex flex-col items-start gap-1.5">
+              {welcome.choices.map((t) => (
+                <button key={t} type="button" onClick={() => send(t)} className="group flex items-center gap-2 rounded-full border border-primary/30 bg-background px-4 py-1.5 text-left hover:border-primary hover:bg-primary/5">
+                  {t}<ArrowRight aria-hidden className="size-4 shrink-0 text-primary transition-transform group-hover:translate-x-0.5" />
+                </button>
+              ))}
+            </div>
+            <p className="text-xs text-muted-foreground">I ask before I change anything. I never help during tests.</p>
+          </div>
+        )}
+        {messages.map((m) => (
+          <div key={m.id} className={cn("space-y-2", m.role === "user" && "flex flex-col items-end")}>
+            {m.parts.map((p, i) => {
+              if (p.type === "text") {
+                return m.role === "user"
+                  ? <p key={i} className="max-w-[85%] whitespace-pre-wrap rounded-[18px] rounded-br-[6px] bg-primary px-3.5 py-2 text-primary-foreground">{p.text}</p>
+                  : <div key={i} className="max-w-[90%] rounded-[18px] rounded-bl-[6px] bg-muted px-3.5 py-2.5">
+                      {/* Choices are clickable only on the latest reply, and not while a reply is streaming. */}
+                      <AssistantMarkdown text={p.text} onPick={m.id === last?.id && !busy ? (t) => send(t) : undefined} />
+                    </div>;
+              }
+              if (!p.type.startsWith("tool-")) return null;
+              const t = p as ToolPart;
+              if (t.state === "input-streaming") return <p key={i} className="text-xs text-muted-foreground">Preparing an action…</p>;
+              if (t.state === "input-available") {
+                return (
+                  <div key={i} className="max-w-[90%] rounded-[16px] border border-primary/40 bg-primary/5 p-3">
+                    <p className="text-xs font-medium uppercase tracking-wide text-primary">Approve this action?</p>
+                    <p className="mt-1 font-medium">{describe(t)}</p>
+                    {t.type === "tool-save_reflection" && <p className="mt-1 border-l-2 pl-2 text-xs text-muted-foreground">{t.input.text}</p>}
+                    <div className="mt-2 flex gap-2">
+                      <Button size="sm" onClick={() => decide(t, true)}><Check aria-hidden />Approve</Button>
+                      <Button size="sm" variant="outline" onClick={() => decide(t, false)}><X aria-hidden />Decline</Button>
+                    </div>
+                  </div>
+                );
+              }
+              const declined = t.state === "output-available" && (t.output === DECLINED || t.output === SKIPPED);
+              return (
+                <p key={i} className={cn("flex items-center gap-1.5 text-xs", t.state === "output-error" ? "text-destructive" : "text-muted-foreground")}>
+                  {t.state === "output-error" ? <X className="size-3.5" aria-hidden /> : declined ? <X className="size-3.5" aria-hidden /> : <Check className="size-3.5 text-primary" aria-hidden />}
+                  {describe(t)}{t.state === "output-error" ? `: ${t.errorText}` : declined ? (t.output === SKIPPED ? " (not answered)" : " (declined)") : ""}
+                </p>
+              );
+            })}
+          </div>
+        ))}
+        {thinking ? <ThinkingLine /> : null}
+        {error && (
+          <div role="alert" className="border border-destructive/40 p-2 text-xs text-destructive">
+            {error.message.includes("AI_GATEWAY_API_KEY") ? "The assistant isn't set up yet (no AI Gateway key)." : "Something went wrong. Try again."}
+            <button type="button" onClick={clearError} className="ml-2 underline">Dismiss</button>
+          </div>
+        )}
+       </div>
+      </div>
+
+      {/* One rounded composer, like a chat app: the text grows with the message and the button sits inside. */}
+      <form onSubmit={submit} className={cn(full ? "mx-auto w-full max-w-3xl px-4 pb-4" : "border-t p-2")}>
+        <div
+          className={cn(
+            "flex items-end gap-2 border bg-background shadow-sm transition-colors focus-within:border-primary/60",
+            full ? "rounded-[28px] py-2 pl-5 pr-2" : "rounded-[20px] py-1.5 pl-3 pr-1.5",
+          )}
+          onClick={(e) => (e.currentTarget.querySelector("textarea") as HTMLTextAreaElement | null)?.focus()}
+        >
+          <label htmlFor={inputId} className="sr-only">Ask the assistant</label>
+          <textarea
+            id={inputId} ref={box} rows={1} value={input}
+            onChange={(e) => { setInput(e.target.value); grow(e.target); }}
+            onKeyDown={(e) => { if (e.key === "Enter" && !e.shiftKey) { e.preventDefault(); submit(); } }}
+            placeholder={full ? "Ask anything about your journey, or tell me what to do…" : "Ask or tell me what to do…"}
+            className={cn("flex-1 resize-none self-center bg-transparent outline-none placeholder:text-muted-foreground", full ? "max-h-48 py-2 text-base" : "max-h-32 py-1 text-sm")}
+          />
+          {busy ? (
+            <button type="button" onClick={stop} aria-label="Stop" className={cn("flex shrink-0 items-center justify-center rounded-full bg-foreground text-background hover:bg-foreground/80", full ? "size-10" : "size-8")}>
+              <Square className="size-3.5 fill-current" aria-hidden />
+            </button>
+          ) : (
+            <button type="submit" disabled={!input.trim()} aria-label="Send" className={cn("flex shrink-0 items-center justify-center rounded-full bg-primary text-primary-foreground hover:bg-primary/90 disabled:bg-muted disabled:text-muted-foreground", full ? "size-10" : "size-8")}>
+              <ArrowUp className="size-4" strokeWidth={2.5} aria-hidden />
+            </button>
+          )}
+        </div>
+        {full && <p className="mt-2 text-center text-[11px] text-muted-foreground">Enter to send · Shift+Enter for a new line · I ask before changing anything</p>}
+      </form>
+    </section>
+  );
+}
+
+/* ---------- "thinking" status: playful words so a wait doesn't feel stuck ---------- */
+
+const MOODS = [
+  "Skill-sniffing", "Gap-hunting", "Roadmapping", "Upskilling the reply", "Connecting the dots",
+  "Consulting the syllabus", "Sharpening pencils", "Brewing an answer", "Pondering", "Noodling",
+  "Flipping flashcards", "Untangling", "Mulling it over", "Polishing words", "Doing the homework",
+];
+
+/** Shows "Reading your message…" first, then a new playful word every 1.6s until the reply starts. */
+function ThinkingLine() {
+  const [i, setI] = useState(-1);
+  useEffect(() => {
+    const start = Math.floor(Math.random() * MOODS.length);
+    let n = 0;
+    const t = setInterval(() => setI((start + n++) % MOODS.length), 1600);
+    return () => clearInterval(t);
+  }, []);
+  const word = i < 0 ? "Reading your message" : MOODS[i];
+  return (
+    <p className="flex items-center gap-1.5 text-xs text-muted-foreground" role="status">
+      <span className="size-1.5 animate-pulse rounded-full bg-primary" aria-hidden />
+      <span key={word} className="animate-in fade-in slide-in-from-bottom-1 duration-300 motion-reduce:animate-none">{word}…</span>
+    </p>
+  );
+}

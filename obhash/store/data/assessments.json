@@ -1,0 +1,466 @@
+{
+  "roleId": "junior-data-analyst",
+  "durationMinutes": 20,
+  "forms": {
+    "A": [
+      {
+        "id": "a1",
+        "skillId": "sql",
+        "type": "mcq",
+        "prompt": "Which clause filters rows before they are grouped?",
+        "options": [
+          "HAVING",
+          "WHERE",
+          "ORDER BY",
+          "LIMIT"
+        ],
+        "answerIndex": 1,
+        "points": 1
+      },
+      {
+        "id": "a2",
+        "skillId": "sql",
+        "type": "mcq",
+        "prompt": "Count orders per city, only cities with more than 50 orders. Which query?",
+        "options": [
+          "SELECT city, COUNT(*) FROM orders WHERE COUNT(*) > 50 GROUP BY city;",
+          "SELECT city, COUNT(*) FROM orders GROUP BY city HAVING COUNT(*) > 50;",
+          "SELECT city FROM orders GROUP BY city ORDER BY COUNT(*) > 50;",
+          "SELECT DISTINCT city, SUM(order_id) FROM orders HAVING SUM(order_id) > 50;"
+        ],
+        "answerIndex": 1,
+        "points": 1
+      },
+      {
+        "id": "a3",
+        "skillId": "sql",
+        "type": "mcq",
+        "prompt": "Which join keeps every customer, even those with no orders?",
+        "options": [
+          "INNER JOIN",
+          "LEFT JOIN customers to orders",
+          "CROSS JOIN",
+          "RIGHT JOIN orders to customers"
+        ],
+        "answerIndex": 1,
+        "points": 1
+      },
+      {
+        "id": "a4",
+        "skillId": "excel",
+        "type": "mcq",
+        "prompt": "Which function looks up a value in the first column and returns a value from another column?",
+        "options": [
+          "COUNTIF",
+          "VLOOKUP",
+          "CONCAT",
+          "ROUND"
+        ],
+        "answerIndex": 1,
+        "points": 1
+      },
+      {
+        "id": "a5",
+        "skillId": "excel",
+        "type": "mcq",
+        "prompt": "A PivotTable is best used to:",
+        "options": [
+          "Format cells",
+          "Summarise rows by categories",
+          "Remove duplicates only",
+          "Protect a sheet"
+        ],
+        "answerIndex": 1,
+        "points": 1
+      },
+      {
+        "id": "a6",
+        "skillId": "data-cleaning",
+        "type": "mcq",
+        "prompt": "A column has 'Dhaka', 'dhaka ' and 'DHAKA'. What is the safest first step?",
+        "options": [
+          "Delete the column",
+          "Trim spaces and standardise case",
+          "Ignore it",
+          "Sort it"
+        ],
+        "answerIndex": 1,
+        "points": 1
+      },
+      {
+        "id": "a7",
+        "skillId": "data-cleaning",
+        "type": "mcq",
+        "prompt": "Duplicate rows in a sales export should be:",
+        "options": [
+          "Always deleted",
+          "Checked against a key, then removed if truly duplicates",
+          "Left as is",
+          "Summed together"
+        ],
+        "answerIndex": 1,
+        "points": 1
+      },
+      {
+        "id": "a8",
+        "skillId": "data-visualization",
+        "type": "mcq",
+        "prompt": "To show change over time, the clearest chart is usually a:",
+        "options": [
+          "Pie chart",
+          "Line chart",
+          "Scatter plot",
+          "Radar chart"
+        ],
+        "answerIndex": 1,
+        "points": 1
+      },
+      {
+        "id": "a9",
+        "skillId": "data-visualization",
+        "type": "mcq",
+        "prompt": "A bar chart with a y-axis starting at 90 instead of 0 mainly:",
+        "options": [
+          "Saves space",
+          "Exaggerates small differences",
+          "Is required",
+          "Has no effect"
+        ],
+        "answerIndex": 1,
+        "points": 1
+      },
+      {
+        "id": "a10",
+        "skillId": "statistics",
+        "type": "mcq",
+        "prompt": "The median is preferred over the mean when:",
+        "options": [
+          "Data has extreme outliers",
+          "Data is small",
+          "Data is text",
+          "Data is sorted"
+        ],
+        "answerIndex": 0,
+        "points": 1
+      },
+      {
+        "id": "a11",
+        "skillId": "statistics",
+        "type": "mcq",
+        "prompt": "A correlation of 0.8 between two measures means:",
+        "options": [
+          "One causes the other",
+          "They tend to move together",
+          "They are unrelated",
+          "One is 80% of the other"
+        ],
+        "answerIndex": 1,
+        "points": 1
+      },
+      {
+        "id": "a12",
+        "skillId": "power-bi",
+        "type": "mcq",
+        "prompt": "In a dashboard, a slicer is used to:",
+        "options": [
+          "Add a title",
+          "Filter all visuals interactively",
+          "Export data",
+          "Change fonts"
+        ],
+        "answerIndex": 1,
+        "points": 1
+      },
+      {
+        "id": "a13",
+        "skillId": "critical-thinking",
+        "type": "mcq",
+        "prompt": "Sales rose 20% after a new ad. What should you check first?",
+        "options": [
+          "Whether other things changed in the same period",
+          "Nothing, the ad worked",
+          "The ad colour",
+          "The sales team size"
+        ],
+        "answerIndex": 0,
+        "points": 1
+      },
+      {
+        "id": "a14",
+        "skillId": "python-pandas",
+        "type": "mcq",
+        "prompt": "In pandas, which call shows the first rows of a DataFrame?",
+        "options": [
+          "df.head()",
+          "df.top()",
+          "df.first_rows()",
+          "df.start()"
+        ],
+        "answerIndex": 0,
+        "points": 1
+      },
+      {
+        "id": "a15",
+        "skillId": "critical-thinking",
+        "type": "short",
+        "prompt": "Weekly sign-ups dropped 30% last week. List three things you would check before telling your manager why.",
+        "rubric": "Full marks: names 3 plausible causes (data issue, seasonality or holiday, product or campaign change) and says what to look at for each.",
+        "points": 3
+      },
+      {
+        "id": "a16",
+        "skillId": "business-communication",
+        "type": "short",
+        "prompt": "Explain in 3 to 4 sentences, to a non-technical manager, what a 'join' does in a database.",
+        "rubric": "Full marks: plain words, one concrete example, no jargon; partial: correct but uses jargon.",
+        "points": 3
+      },
+      {
+        "id": "a17",
+        "skillId": "data-cleaning",
+        "type": "practical",
+        "prompt": "Practical task: a small sales table has blanks in 'region' and mixed date formats. Describe the steps you would take to make it ready for reporting, in order.",
+        "rubric": "Full marks: finds blanks and decides fill or flag, standardises dates, checks duplicates, documents changes.",
+        "points": 5
+      },
+      {
+        "id": "a18",
+        "skillId": "statistics",
+        "type": "short",
+        "prompt": "A survey of 40 people gives an average satisfaction of 4.6 out of 5. Name one reason this number could mislead.",
+        "rubric": "Full marks: names sampling bias, small sample, outliers or non-response with a short reason.",
+        "points": 3
+      }
+    ],
+    "B": [
+      {
+        "id": "b1",
+        "skillId": "sql",
+        "type": "mcq",
+        "prompt": "Which clause filters groups after aggregation?",
+        "options": [
+          "WHERE",
+          "HAVING",
+          "FROM",
+          "DISTINCT"
+        ],
+        "answerIndex": 1,
+        "points": 1
+      },
+      {
+        "id": "b2",
+        "skillId": "sql",
+        "type": "mcq",
+        "prompt": "List products with more than 20 sales. Which query?",
+        "options": [
+          "SELECT product, COUNT(*) FROM sales GROUP BY product HAVING COUNT(*) > 20;",
+          "SELECT product FROM sales WHERE COUNT(*) > 20;",
+          "SELECT COUNT(*) FROM sales HAVING product > 20;",
+          "SELECT product FROM sales ORDER BY COUNT(*);"
+        ],
+        "answerIndex": 0,
+        "points": 1
+      },
+      {
+        "id": "b3",
+        "skillId": "sql",
+        "type": "mcq",
+        "prompt": "Which join returns only rows with a match in both tables?",
+        "options": [
+          "LEFT JOIN",
+          "FULL JOIN",
+          "INNER JOIN",
+          "CROSS JOIN"
+        ],
+        "answerIndex": 2,
+        "points": 1
+      },
+      {
+        "id": "b4",
+        "skillId": "excel",
+        "type": "mcq",
+        "prompt": "Which function looks up a value in the first column and returns a value from another column?",
+        "options": [
+          "COUNTIF",
+          "VLOOKUP",
+          "CONCAT",
+          "ROUND"
+        ],
+        "answerIndex": 1,
+        "points": 1
+      },
+      {
+        "id": "b5",
+        "skillId": "excel",
+        "type": "mcq",
+        "prompt": "A PivotTable is best used to:",
+        "options": [
+          "Format cells",
+          "Summarise rows by categories",
+          "Remove duplicates only",
+          "Protect a sheet"
+        ],
+        "answerIndex": 1,
+        "points": 1
+      },
+      {
+        "id": "b6",
+        "skillId": "data-cleaning",
+        "type": "mcq",
+        "prompt": "A column has 'Dhaka', 'dhaka ' and 'DHAKA'. What is the safest first step?",
+        "options": [
+          "Delete the column",
+          "Trim spaces and standardise case",
+          "Ignore it",
+          "Sort it"
+        ],
+        "answerIndex": 1,
+        "points": 1
+      },
+      {
+        "id": "b7",
+        "skillId": "data-cleaning",
+        "type": "mcq",
+        "prompt": "Duplicate rows in a sales export should be:",
+        "options": [
+          "Always deleted",
+          "Checked against a key, then removed if truly duplicates",
+          "Left as is",
+          "Summed together"
+        ],
+        "answerIndex": 1,
+        "points": 1
+      },
+      {
+        "id": "b8",
+        "skillId": "data-visualization",
+        "type": "mcq",
+        "prompt": "To show change over time, the clearest chart is usually a:",
+        "options": [
+          "Pie chart",
+          "Line chart",
+          "Scatter plot",
+          "Radar chart"
+        ],
+        "answerIndex": 1,
+        "points": 1
+      },
+      {
+        "id": "b9",
+        "skillId": "data-visualization",
+        "type": "mcq",
+        "prompt": "A bar chart with a y-axis starting at 90 instead of 0 mainly:",
+        "options": [
+          "Saves space",
+          "Exaggerates small differences",
+          "Is required",
+          "Has no effect"
+        ],
+        "answerIndex": 1,
+        "points": 1
+      },
+      {
+        "id": "b10",
+        "skillId": "statistics",
+        "type": "mcq",
+        "prompt": "The median is preferred over the mean when:",
+        "options": [
+          "Data has extreme outliers",
+          "Data is small",
+          "Data is text",
+          "Data is sorted"
+        ],
+        "answerIndex": 0,
+        "points": 1
+      },
+      {
+        "id": "b11",
+        "skillId": "statistics",
+        "type": "mcq",
+        "prompt": "A correlation of 0.8 between two measures means:",
+        "options": [
+          "One causes the other",
+          "They tend to move together",
+          "They are unrelated",
+          "One is 80% of the other"
+        ],
+        "answerIndex": 1,
+        "points": 1
+      },
+      {
+        "id": "b12",
+        "skillId": "power-bi",
+        "type": "mcq",
+        "prompt": "In a dashboard, a slicer is used to:",
+        "options": [
+          "Add a title",
+          "Filter all visuals interactively",
+          "Export data",
+          "Change fonts"
+        ],
+        "answerIndex": 1,
+        "points": 1
+      },
+      {
+        "id": "b13",
+        "skillId": "critical-thinking",
+        "type": "mcq",
+        "prompt": "Sales rose 20% after a new ad. What should you check first?",
+        "options": [
+          "Whether other things changed in the same period",
+          "Nothing, the ad worked",
+          "The ad colour",
+          "The sales team size"
+        ],
+        "answerIndex": 0,
+        "points": 1
+      },
+      {
+        "id": "b14",
+        "skillId": "python-pandas",
+        "type": "mcq",
+        "prompt": "In pandas, which call shows the first rows of a DataFrame?",
+        "options": [
+          "df.head()",
+          "df.top()",
+          "df.first_rows()",
+          "df.start()"
+        ],
+        "answerIndex": 0,
+        "points": 1
+      },
+      {
+        "id": "b15",
+        "skillId": "critical-thinking",
+        "type": "short",
+        "prompt": "Monthly revenue fell 25%. List three things you would check first.",
+        "rubric": "Full marks: names 3 plausible causes (data issue, seasonality or holiday, product or campaign change) and says what to look at for each.",
+        "points": 3
+      },
+      {
+        "id": "b16",
+        "skillId": "business-communication",
+        "type": "short",
+        "prompt": "Explain to a manager, in 3 to 4 sentences, what 'grouping' does in a report.",
+        "rubric": "Full marks: plain words, one concrete example, no jargon; partial: correct but uses jargon.",
+        "points": 3
+      },
+      {
+        "id": "b17",
+        "skillId": "data-cleaning",
+        "type": "practical",
+        "prompt": "Practical task: an orders table has duplicate order IDs and prices stored as text. Describe your steps, in order, to prepare it for analysis.",
+        "rubric": "Full marks: finds blanks and decides fill or flag, standardises dates, checks duplicates, documents changes.",
+        "points": 5
+      },
+      {
+        "id": "b18",
+        "skillId": "statistics",
+        "type": "short",
+        "prompt": "A poll of 25 customers shows 92% would recommend us. Name one reason this could mislead.",
+        "rubric": "Full marks: names sampling bias, small sample, outliers or non-response with a short reason.",
+        "points": 3
+      }
+    ]
+  }
+}

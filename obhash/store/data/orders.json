@@ -1,0 +1,15 @@
+[
+  {
+    "id": "OBH-2026-0001",
+    "date": "2026-12-13",
+    "item": "Plus, yearly",
+    "listPrice": 1999,
+    "coupon": "HACKATHON100",
+    "couponPercent": 100,
+    "paid": 0,
+    "method": "Coupon, no payment needed",
+    "status": "Active",
+    "accessFrom": "2026-12-13",
+    "accessTo": "2027-12-13"
+  }
+]

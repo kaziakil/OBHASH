@@ -1,0 +1,16 @@
+// Query keys in one place, so cache reads and invalidations always match.
+export const queryKeys = {
+  roles: ["roles"] as const,
+  role: (roleId: string) => ["roles", roleId] as const,
+  roleSkills: (roleId: string) => ["roles", roleId, "skills"] as const,
+  skills: ["skills"] as const,
+  demoLearner: ["learner", "demo"] as const,
+  assessment: (roleId: string) => ["assessment", roleId] as const,
+  path: (roleId: string) => ["path", roleId] as const,
+  coach: ["coach"] as const,
+  interview: (roleId: string) => ["interview", roleId] as const,
+  uplift: (id: string) => ["uplift", id] as const,
+  jobs: ["jobs"] as const,
+  orders: ["orders"] as const,
+  portfolio: ["portfolio"] as const,
+};

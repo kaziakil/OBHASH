@@ -1,0 +1,138 @@
+{
+  "roleId": "junior-data-analyst",
+  "weeklyHours": 5,
+  "modules": [
+    {
+      "id": "m1",
+      "week": "1-2",
+      "gapSkillId": "sql",
+      "title": "SELECT, WHERE and ORDER BY",
+      "kind": "Video",
+      "minutes": 45,
+      "source": "Open courseware",
+      "url": "https://ocw.mit.edu/",
+      "free": true
+    },
+    {
+      "id": "m2",
+      "week": "1-2",
+      "gapSkillId": "sql",
+      "title": "GROUP BY and HAVING",
+      "kind": "Interactive",
+      "minutes": 60,
+      "source": "Course catalog",
+      "url": "https://www.khanacademy.org/computing/computer-programming/sql",
+      "free": true
+    },
+    {
+      "id": "m3",
+      "week": "1-2",
+      "gapSkillId": "sql",
+      "title": "JOINs across two tables",
+      "kind": "Video",
+      "minutes": 50,
+      "source": "YouTube",
+      "url": "https://www.youtube.com/",
+      "free": true
+    },
+    {
+      "id": "m4",
+      "week": "1-2",
+      "gapSkillId": "sql",
+      "title": "Practice: answer 8 business questions with SQL",
+      "kind": "Practice task",
+      "minutes": 90,
+      "source": "OBHASH",
+      "url": "/coach?module=m4",
+      "free": true
+    },
+    {
+      "id": "m5",
+      "week": "3-4",
+      "gapSkillId": "data-cleaning",
+      "title": "Spotting messy data: blanks, duplicates, typos",
+      "kind": "Article",
+      "minutes": 20,
+      "source": "Open courseware",
+      "url": "https://ocw.mit.edu/",
+      "free": true
+    },
+    {
+      "id": "m6",
+      "week": "3-4",
+      "gapSkillId": "data-cleaning",
+      "title": "Cleaning data in Excel with Power Query",
+      "kind": "Video",
+      "minutes": 55,
+      "source": "YouTube",
+      "url": "https://www.youtube.com/",
+      "free": true
+    },
+    {
+      "id": "m7",
+      "week": "3-4",
+      "gapSkillId": "data-cleaning",
+      "title": "Practice: clean a real sales export",
+      "kind": "Practice task",
+      "minutes": 90,
+      "source": "OBHASH",
+      "url": "/coach?module=m7",
+      "free": true
+    },
+    {
+      "id": "m8",
+      "week": "3-4",
+      "gapSkillId": "data-cleaning",
+      "title": "Checking your cleaned data",
+      "kind": "Article",
+      "minutes": 15,
+      "source": "Open courseware",
+      "url": "https://ocw.mit.edu/",
+      "free": true
+    },
+    {
+      "id": "m9",
+      "week": "5-6",
+      "gapSkillId": "power-bi",
+      "title": "Your first dashboard",
+      "kind": "Video",
+      "minutes": 60,
+      "source": "YouTube",
+      "url": "https://www.youtube.com/",
+      "free": true
+    },
+    {
+      "id": "m10",
+      "week": "5-6",
+      "gapSkillId": "power-bi",
+      "title": "Slicers and filters",
+      "kind": "Interactive",
+      "minutes": 40,
+      "source": "Course catalog",
+      "url": "https://www.khanacademy.org/",
+      "free": true
+    },
+    {
+      "id": "m11",
+      "week": "5-6",
+      "gapSkillId": "python-pandas",
+      "title": "Python basics for analysts",
+      "kind": "Video",
+      "minutes": 70,
+      "source": "Open courseware",
+      "url": "https://ocw.mit.edu/",
+      "free": true
+    },
+    {
+      "id": "m12",
+      "week": "5-6",
+      "gapSkillId": "python-pandas",
+      "title": "Load and summarise a CSV with pandas",
+      "kind": "Practice task",
+      "minutes": 90,
+      "source": "OBHASH",
+      "url": "/coach?module=m12",
+      "free": true
+    }
+  ]
+}

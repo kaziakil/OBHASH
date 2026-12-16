@@ -1,0 +1,125 @@
+"use client";
+
+import Link from "next/link";
+import { Printer } from "lucide-react";
+import { Badge } from "@/components/ui/badge";
+import { Button, buttonVariants } from "@/components/ui/button";
+import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
+import { Bar, PageHeader, ScoreRing } from "@/components/app/ui-bits";
+import { useReadiness } from "@/lib/use-readiness";
+import { useHydrated, useLearnerStore } from "@/store/client/learner-store";
+
+export default function ReadinessPage() {
+  const hydrated = useHydrated();
+  const baseline = useLearnerStore((s) => s.baseline);
+  const r = useReadiness();
+
+  if (!hydrated) return null;
+  if (!baseline || r.score === null) {
+    return (
+      <div className="mx-auto max-w-xl border bg-card p-6">
+        <h1 className="font-heading text-2xl font-semibold">No readiness report yet</h1>
+        <p className="mt-2 text-sm text-muted-foreground">Your report is built from your CV and an AI-free baseline test. Take the baseline first.</p>
+        <Link href="/assessment/check" className={`${buttonVariants()} mt-4`}>Go to the baseline assessment</Link>
+      </div>
+    );
+  }
+
+  const strengths = Object.entries(baseline.bySkill).filter(([, v]) => v >= 70).map(([id, v]) => `${r.skillName(id)} (${v}%)`);
+  const date = new Date(baseline.takenAt).toLocaleDateString("en-GB", { day: "numeric", month: "short" });
+  const prio = (p: string) => (p === "Start here" ? "default" : p === "Next" ? "secondary" : "outline") as "default" | "secondary" | "outline";
+
+  return (
+    <div>
+      <PageHeader
+        eyebrow={`${r.role?.title ?? "Target role"} · baseline taken ${date}`}
+        title="Your readiness report"
+        actions={
+          <>
+            <Button variant="outline" onClick={() => window.print()} className="print:hidden"><Printer aria-hidden />Print or download</Button>
+            <Button variant="outline" disabled className="print:hidden" title="Sharing is not available yet">Share</Button>
+            <Link href="/path" className={`${buttonVariants()} print:hidden`}>Build my learning path</Link>
+          </>
+        }
+      />
+      <div className="grid gap-4 md:grid-cols-[220px_1fr]">
+        <section className="flex flex-col items-center gap-2 border bg-card p-6 text-center" aria-label="Readiness score">
+          <p className="text-xs uppercase tracking-wide text-muted-foreground">Readiness score</p>
+          <ScoreRing value={r.score} />
+          <p className="text-sm text-muted-foreground">Roles like this usually hire from about 70.</p>
+        </section>
+        <section className="border bg-card p-4 sm:p-6">
+          <h2 className="font-heading text-lg font-semibold">How we got {r.score}</h2>
+          <div className="mt-4 space-y-4">
+            <div>
+              <div className="mb-1 flex justify-between text-sm"><span>CV skill match, counts 40%</span><strong>{r.cv}</strong></div>
+              <Bar value={r.cv} />
+            </div>
+            <div>
+              <div className="mb-1 flex justify-between text-sm"><span>Baseline assessment, AI-free, counts 60%</span><strong>{r.assessment}</strong></div>
+              <Bar value={r.assessment ?? 0} />
+            </div>
+          </div>
+          <p className="mt-4 text-sm text-muted-foreground">
+            0.4 x {r.cv} + 0.6 x {r.assessment} = {r.score}. Multiple-choice answers are marked automatically; short answers use a fixed rubric.
+          </p>
+        </section>
+      </div>
+
+      <section className="mt-6" aria-labelledby="gaps">
+        <h2 id="gaps" className="font-heading text-lg font-semibold">Your gaps, most important first</h2>
+        <p className="mb-3 text-sm text-muted-foreground">Ranked by importance for the role, demand in job posts and your result.</p>
+        {r.gaps.length === 0 ? (
+          <p className="border bg-card p-4 text-sm">No gaps found. Every skill for this role scored 70 or more.</p>
+        ) : (
+          <>
+          <ol className="space-y-2 sm:hidden">
+            {r.gaps.map((g, i) => (
+              <li key={g.skillId} className="border bg-card p-3 text-sm">
+                <div className="flex items-center justify-between gap-2">
+                  <span className="font-medium"><span className="mr-2 text-muted-foreground">{i + 1}</span>{r.skillName(g.skillId)}</span>
+                  <Badge variant={prio(g.priority)}>{g.priority}</Badge>
+                </div>
+                <p className="mt-1.5 text-muted-foreground">{g.why}</p>
+                <p className="mt-1 text-muted-foreground"><span className="font-medium text-foreground">Your evidence: </span>{g.evidence}</p>
+              </li>
+            ))}
+          </ol>
+          <div className="hidden overflow-x-auto border bg-card sm:block">
+            <Table>
+              <TableHeader>
+                <TableRow>
+                  <TableHead className="w-10">#</TableHead><TableHead>Skill</TableHead><TableHead>Why it matters</TableHead><TableHead>Your evidence</TableHead><TableHead>Priority</TableHead>
+                </TableRow>
+              </TableHeader>
+              <TableBody>
+                {r.gaps.map((g, i) => (
+                  <TableRow key={g.skillId}>
+                    <TableCell>{i + 1}</TableCell>
+                    <TableCell className="font-medium">{r.skillName(g.skillId)}</TableCell>
+                    <TableCell className="whitespace-normal">{g.why}</TableCell>
+                    <TableCell className="whitespace-normal">{g.evidence}</TableCell>
+                    <TableCell><Badge variant={prio(g.priority)}>{g.priority}</Badge></TableCell>
+                  </TableRow>
+                ))}
+              </TableBody>
+            </Table>
+          </div>
+          </>
+        )}
+      </section>
+
+      <div className="mt-6 grid gap-4 md:grid-cols-2">
+        <section className="border bg-card p-4">
+          <h2 className="font-heading text-lg font-semibold">Strengths to keep</h2>
+          <p className="mt-1 text-sm text-muted-foreground">{strengths.length ? strengths.join(", ") : "No skill reached 70% yet. That is what the path is for."}</p>
+        </section>
+        <section className="border bg-card p-4 print:hidden">
+          <h2 className="font-heading text-lg font-semibold">Far from this role?</h2>
+          <p className="mt-1 text-sm text-muted-foreground">Some roles share more of your skills. <Link href="/pivots" className="text-primary underline underline-offset-4">Compare nearby roles</Link></p>
+        </section>
+      </div>
+      <p className="mt-4 text-xs text-muted-foreground print:hidden">Sharing a public link is not available yet.</p>
+    </div>
+  );
+}
