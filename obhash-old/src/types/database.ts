@@ -1481,6 +1481,282 @@ export interface Database {
         };
         Relationships: [];
       };
+      applications: {
+        Row: {
+          id: string;
+          slug: string;
+          name_en: string;
+          name_bn: string;
+          description_en: string;
+          description_bn: string;
+          is_active: boolean;
+          sort_order: number;
+          created_at: string;
+        };
+        Insert: {
+          id?: string;
+          slug: string;
+          name_en: string;
+          name_bn: string;
+          description_en: string;
+          description_bn: string;
+          is_active?: boolean;
+          sort_order?: number;
+          created_at?: string;
+        };
+        Update: {
+          id?: string;
+          slug?: string;
+          name_en?: string;
+          name_bn?: string;
+          description_en?: string;
+          description_bn?: string;
+          is_active?: boolean;
+          sort_order?: number;
+          created_at?: string;
+        };
+        Relationships: [];
+      };
+      competency_frameworks: {
+        Row: {
+          id: string;
+          version: string;
+          title: string;
+          proficiency_levels: Json;
+          is_active: boolean;
+          created_at: string;
+        };
+        Insert: {
+          id?: string;
+          version: string;
+          title: string;
+          proficiency_levels?: Json;
+          is_active?: boolean;
+          created_at?: string;
+        };
+        Update: {
+          id?: string;
+          version?: string;
+          title?: string;
+          proficiency_levels?: Json;
+          is_active?: boolean;
+          created_at?: string;
+        };
+        Relationships: [];
+      };
+      competencies: {
+        Row: {
+          id: string;
+          framework_id: string | null;
+          slug: string;
+          application_slug: string;
+          name_en: string;
+          name_bn: string;
+          definition_en: string;
+          definition_bn: string;
+          behavioral_indicators: Json;
+          related_competencies: string[];
+          created_at: string;
+        };
+        Insert: {
+          id?: string;
+          framework_id?: string | null;
+          slug: string;
+          application_slug: string;
+          name_en: string;
+          name_bn: string;
+          definition_en: string;
+          definition_bn: string;
+          behavioral_indicators?: Json;
+          related_competencies?: string[];
+          created_at?: string;
+        };
+        Update: {
+          id?: string;
+          framework_id?: string | null;
+          slug?: string;
+          application_slug?: string;
+          name_en?: string;
+          name_bn?: string;
+          definition_en?: string;
+          definition_bn?: string;
+          behavioral_indicators?: Json;
+          related_competencies?: string[];
+          created_at?: string;
+        };
+        Relationships: [];
+      };
+      user_competency_profiles: {
+        Row: {
+          id: string;
+          user_id: string;
+          competency_slug: string;
+          proficiency_level: string;
+          independent_score: number | null;
+          ai_assisted_score: number | null;
+          evidence_count: number;
+          last_assessed_at: string | null;
+          updated_at: string;
+        };
+        Insert: {
+          id?: string;
+          user_id: string;
+          competency_slug: string;
+          proficiency_level?: string;
+          independent_score?: number | null;
+          ai_assisted_score?: number | null;
+          evidence_count?: number;
+          last_assessed_at?: string | null;
+          updated_at?: string;
+        };
+        Update: {
+          id?: string;
+          user_id?: string;
+          competency_slug?: string;
+          proficiency_level?: string;
+          independent_score?: number | null;
+          ai_assisted_score?: number | null;
+          evidence_count?: number;
+          last_assessed_at?: string | null;
+          updated_at?: string;
+        };
+        Relationships: [];
+      };
+      evidence_records: {
+        Row: {
+          id: string;
+          user_id: string;
+          application_slug: string;
+          competency_slug: string;
+          source_type: string;
+          source_id: string;
+          assistance_mode: string;
+          condition_notes: string | null;
+          title: string;
+          summary: string;
+          proficiency_demonstrated: string | null;
+          score: number | null;
+          provenance: Json;
+          created_at: string;
+        };
+        Insert: {
+          id?: string;
+          user_id: string;
+          application_slug: string;
+          competency_slug: string;
+          source_type: string;
+          source_id: string;
+          assistance_mode: string;
+          condition_notes?: string | null;
+          title: string;
+          summary: string;
+          proficiency_demonstrated?: string | null;
+          score?: number | null;
+          provenance?: Json;
+          created_at?: string;
+        };
+        Update: {
+          id?: string;
+          user_id?: string;
+          application_slug?: string;
+          competency_slug?: string;
+          source_type?: string;
+          source_id?: string;
+          assistance_mode?: string;
+          condition_notes?: string | null;
+          title?: string;
+          summary?: string;
+          proficiency_demonstrated?: string | null;
+          score?: number | null;
+          provenance?: Json;
+          created_at?: string;
+        };
+        Relationships: [];
+      };
+      ai_usage_logs: {
+        Row: {
+          id: string;
+          user_id: string | null;
+          application_slug: string | null;
+          workflow: string;
+          provider: string;
+          model: string;
+          mode: string;
+          prompt_tokens: number | null;
+          completion_tokens: number | null;
+          total_tokens: number | null;
+          estimated_cost_usd: number | null;
+          duration_ms: number | null;
+          status: string;
+          created_at: string;
+        };
+        Insert: {
+          id?: string;
+          user_id?: string | null;
+          application_slug?: string | null;
+          workflow: string;
+          provider: string;
+          model: string;
+          mode: string;
+          prompt_tokens?: number | null;
+          completion_tokens?: number | null;
+          total_tokens?: number | null;
+          estimated_cost_usd?: number | null;
+          duration_ms?: number | null;
+          status?: string;
+          created_at?: string;
+        };
+        Update: {
+          id?: string;
+          user_id?: string | null;
+          application_slug?: string | null;
+          workflow?: string;
+          provider?: string;
+          model?: string;
+          mode?: string;
+          prompt_tokens?: number | null;
+          completion_tokens?: number | null;
+          total_tokens?: number | null;
+          estimated_cost_usd?: number | null;
+          duration_ms?: number | null;
+          status?: string;
+          created_at?: string;
+        };
+        Relationships: [];
+      };
+      notifications: {
+        Row: {
+          id: string;
+          user_id: string;
+          title: string;
+          message: string;
+          category: string;
+          action_url: string | null;
+          is_read: boolean;
+          created_at: string;
+        };
+        Insert: {
+          id?: string;
+          user_id: string;
+          title: string;
+          message: string;
+          category?: string;
+          action_url?: string | null;
+          is_read?: boolean;
+          created_at?: string;
+        };
+        Update: {
+          id?: string;
+          user_id?: string;
+          title?: string;
+          message?: string;
+          category?: string;
+          action_url?: string | null;
+          is_read?: boolean;
+          created_at?: string;
+        };
+        Relationships: [];
+      };
     };
     Views: {
       [_ in never]: never;

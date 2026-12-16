@@ -4,26 +4,30 @@ import { APP_METADATA } from "@/config/constants";
 
 export function Footer() {
   return (
-    <footer className="border-t border-zinc-200/80 dark:border-zinc-800/80 bg-white dark:bg-[#111019] py-14 text-sm text-zinc-500 dark:text-zinc-400">
+    <footer className="border-t border-[var(--ai-panel-border)] bg-[var(--ai-bg)]/80 backdrop-blur-md py-14 text-sm text-[var(--ai-muted)]">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-10">
-        <div className="grid grid-cols-1 md:grid-cols-5 gap-8 pb-10 border-b border-zinc-100 dark:border-zinc-800/80">
+        <div className="grid grid-cols-1 md:grid-cols-5 gap-8 pb-10 border-b border-[var(--ai-panel-border)]">
           {/* Brand & Manifesto Column */}
           <div className="md:col-span-2 space-y-3 max-w-sm">
             <div className="flex items-center gap-2.5">
-              <div className="w-7 h-7 rounded-lg bg-[#17151F] text-white flex items-center justify-center font-black text-xs">
-                <span className="text-[#5B3BFF]">O</span>
-              </div>
-              <span className="font-extrabold text-lg tracking-tight text-[#17151F] dark:text-zinc-100">
+              <span
+                aria-hidden="true"
+                className="w-[26px] h-[26px] rounded-[7px] shrink-0"
+                style={{
+                  background: "conic-gradient(from 135deg, #7C6CFF, #3EE6C4, #FFB547, #7C6CFF)",
+                }}
+              />
+              <span className="font-extrabold text-lg tracking-tight text-[var(--ai-text)]">
                 {APP_METADATA.name}
               </span>
-              <span className="text-[10px] font-semibold px-2 py-0.5 rounded-full bg-[#5B3BFF]/10 text-[#5B3BFF] border border-[#5B3BFF]/20">
+              <span className="text-xs font-semibold px-2.5 py-0.5 rounded-full bg-[var(--ai-accent-soft)] text-[var(--ai-accent-text)] border border-[var(--ai-accent)]/30">
                 Phase 8 · Launch Ready
               </span>
             </div>
-            <p className="text-xs text-zinc-500 dark:text-zinc-400 leading-relaxed">
+            <p className="text-xs text-[var(--ai-muted)] leading-relaxed">
               AI should help people become more capable, not more dependent. A human-centered platform designed to cultivate Critical Thinking, Creative Problem-Solving, and Curiosity through guided inquiry and authentic performance.
             </p>
-            <div className="pt-2 text-[11px] font-medium text-zinc-400 flex items-center gap-2">
+            <div className="pt-2 text-[13px] font-medium text-zinc-400 flex items-center gap-2">
               <span>Target Audience: Ages 18–30</span>
               <span>•</span>
               <span>Team PastForward</span>
@@ -32,7 +36,7 @@ export function Footer() {
 
           {/* Platform Exploration */}
           <div className="space-y-2.5">
-            <span className="font-bold uppercase tracking-wider text-[#17151F] dark:text-zinc-100 text-[10px]">
+            <span className="font-bold tracking-normal text-[#17151F] dark:text-zinc-100 text-xs">
               Platform Journey
             </span>
             <ul className="space-y-2 text-xs">
@@ -71,7 +75,7 @@ export function Footer() {
 
           {/* Capabilities & Evidence */}
           <div className="space-y-2.5">
-            <span className="font-bold uppercase tracking-wider text-[#17151F] dark:text-zinc-100 text-[10px]">
+            <span className="font-bold tracking-normal text-[#17151F] dark:text-zinc-100 text-xs">
               Core Capabilities
             </span>
             <ul className="space-y-2 text-xs">
@@ -100,7 +104,7 @@ export function Footer() {
 
           {/* Access & Verification */}
           <div className="space-y-2.5">
-            <span className="font-bold uppercase tracking-wider text-[#17151F] dark:text-zinc-100 text-[10px]">
+            <span className="font-bold tracking-normal text-[#17151F] dark:text-zinc-100 text-xs">
               Access & Integrity
             </span>
             <ul className="space-y-2 text-xs">
@@ -138,7 +142,7 @@ export function Footer() {
           <div>
             © 2026 OBHASH · Team PastForward · Built for International Competition Evaluation
           </div>
-          <div className="flex items-center gap-4 text-[11px]">
+          <div className="flex items-center gap-4 text-[13px]">
             <span>Human-Centered Intelligence</span>
             <span>•</span>
             <span>Zero Unassisted Outsourcing</span>

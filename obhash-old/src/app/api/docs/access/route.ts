@@ -1,9 +1,9 @@
 import { NextResponse } from "next/server";
 import {
   evaluateDocsAccess,
-  getDocsAccessConfig,
   updateDocsAccessConfig,
   resetDocsAccessConfigToDefault,
+  verifyDocsAdminPasscode,
 } from "@/lib/docs/access-store";
 
 export async function GET(request: Request) {
@@ -20,12 +20,11 @@ export async function POST(request: Request) {
     const body = await request.json();
     const { action, passcode, updates } = body;
 
-    const currentConfig = getDocsAccessConfig();
-
-    // Verify admin passcode
-    if (!passcode || passcode !== currentConfig.adminBypassPasscode) {
+    // Verify admin passcode via server-side environment configuration
+    const authCheck = typeof passcode === "string" ? verifyDocsAdminPasscode(passcode) : { isAdmin: false };
+    if (!authCheck.isAdmin) {
       return NextResponse.json(
-        { success: false, error: "Unauthorized: Invalid admin passcode." },
+        { success: false, error: "Unauthorized: Invalid or unconfigured admin passcode." },
         { status: 401 }
       );
     }

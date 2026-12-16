@@ -103,7 +103,7 @@ export function ChallengeDetailClient({
       </header>
 
       {/* Main Container */}
-      <main className="flex-1 max-w-5xl mx-auto w-full px-4 sm:px-6 py-8 space-y-8">
+      <div className="flex-1 max-w-5xl mx-auto w-full px-4 sm:px-6 py-8 space-y-8">
         {/* Challenge Header Card */}
         <div className="rounded-2xl border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-900 p-8 shadow-sm space-y-4">
           <div className="flex flex-wrap items-center gap-2">
@@ -294,7 +294,7 @@ export function ChallengeDetailClient({
             </Button>
           </div>
         </div>
-      </main>
+      </div>
     </div>
   );
 }

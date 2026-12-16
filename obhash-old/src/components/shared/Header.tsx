@@ -1,163 +1,376 @@
 "use client";
 
-import React, { useState, Suspense } from "react";
+import React, { useEffect, useRef, useState, useSyncExternalStore, Suspense } from "react";
 import Link from "next/link";
-import { usePathname } from "next/navigation";
+import { usePathname, useRouter } from "next/navigation";
 import { APP_METADATA } from "@/config/constants";
+import { useLanguage } from "@/lib/i18n/context";
+import { resetLocalDemoSessionAction } from "@/apps/actions";
+import { ProfileSwitcherModal } from "@/components/shared/ProfileSwitcherModal";
+import type { PublicGuestProfile } from "@/core/guest-store";
 
-const NAV_LINKS = [
-  { href: "/challenges", label: "Challenges" },
-  { href: "/coach", label: "Growth Coach" },
-  { href: "/journey", label: "Journey" },
-  { href: "/growth/independence", label: "Independence" },
-  { href: "/portfolio", label: "Portfolio" },
-  { href: "/docs", label: "Docs / Deck" },
-  { href: "/dashboard", label: "Dashboard" },
+const APP_LINKS = [
+  { href: "/apps/career-readiness", en: "Career Readiness", bn: "ক্যারিয়ার প্রস্তুতি" },
+  { href: "/apps/personal-development", en: "Personal Development", bn: "ব্যক্তিগত বিকাশ" },
+  { href: "/apps/critical-thinking", en: "Critical Thinking", bn: "সমালোচনামূলক চিন্তা" },
+  { href: "/apps/lifelong-learning", en: "Lifelong Learning", bn: "আজীবন শিক্ষা" },
+  { href: "/apps/creative-development", en: "Creative Development", bn: "সৃজনশীল বিকাশ" },
 ];
 
+interface ActivityPointer {
+  title: string;
+  href: string;
+}
+
+function subscribeActivity(callback: () => void) {
+  if (typeof window === "undefined") return () => {};
+  window.addEventListener("storage", callback);
+  window.addEventListener("obhash:activity-updated", callback);
+  return () => {
+    window.removeEventListener("storage", callback);
+    window.removeEventListener("obhash:activity-updated", callback);
+  };
+}
+
+function getCtaStateSnapshot(): string {
+  try {
+    const last = localStorage.getItem("obhash_last_activity");
+    if (last) return last;
+    const onboard = localStorage.getItem("obhash_onboarding_profile");
+    if (onboard) {
+      const parsed = JSON.parse(onboard) as {
+        primaryAppSlug?: string;
+        primaryMicroNicheId?: string;
+        goalId?: string;
+      };
+      if (parsed.primaryAppSlug) {
+        return JSON.stringify({
+          title: parsed.goalId ? parsed.goalId.replace(/-/g, " ") : parsed.primaryAppSlug,
+          href: `/apps/${parsed.primaryAppSlug}${
+            parsed.primaryMicroNicheId ? `?niche=${parsed.primaryMicroNicheId}` : ""
+          }`,
+        });
+      }
+    }
+  } catch {
+    // Ignore storage errors
+  }
+  return "";
+}
+
 function HeaderContent() {
-  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
-  const pathname = usePathname();
+  const [studiosMenuOpen, setStudiosMenuOpen] = useState(false);
+  const [avatarMenuOpen, setAvatarMenuOpen] = useState(false);
+  const [switcherOpen, setSwitcherOpen] = useState(false);
+  const [activeProfileName, setActiveProfileName] = useState("Explorer");
+  const [resetting, setResetting] = useState(false);
+  const pathname = usePathname() || "/";
+  const router = useRouter();
+  const { lang, toggleLang } = useLanguage();
+
+  const avatarContainerRef = useRef<HTMLDivElement | null>(null);
+  const menuItemsRef = useRef<Array<HTMLAnchorElement | HTMLButtonElement | null>>([]);
+
+  const rawCta = useSyncExternalStore(
+    subscribeActivity,
+    getCtaStateSnapshot,
+    () => ""
+  );
+
+  let returningActivity: ActivityPointer | null = null;
+  if (rawCta) {
+    try {
+      returningActivity = JSON.parse(rawCta) as ActivityPointer;
+    } catch {
+      returningActivity = null;
+    }
+  }
+
+  const isInsideActivity = pathname.startsWith("/apps/") && pathname !== "/apps";
+  const isProgressActive =
+    pathname.startsWith("/progress") ||
+    pathname.startsWith("/journey") ||
+    pathname.startsWith("/portfolio") ||
+    pathname.startsWith("/growth");
+
+  useEffect(() => {
+    if (!avatarMenuOpen) return;
+    const handleOutside = (e: MouseEvent) => {
+      if (
+        avatarContainerRef.current &&
+        !avatarContainerRef.current.contains(e.target as Node)
+      ) {
+        setAvatarMenuOpen(false);
+      }
+    };
+    const handleEsc = (e: KeyboardEvent) => {
+      if (e.key === "Escape") setAvatarMenuOpen(false);
+    };
+    document.addEventListener("mousedown", handleOutside);
+    document.addEventListener("keydown", handleEsc);
+    return () => {
+      document.removeEventListener("mousedown", handleOutside);
+      document.removeEventListener("keydown", handleEsc);
+    };
+  }, [avatarMenuOpen]);
+
+  const handleAvatarMenuKeyDown = (e: React.KeyboardEvent) => {
+    const items = menuItemsRef.current.filter(Boolean);
+    if (items.length === 0) return;
+    const currentIndex = items.findIndex((el) => el === document.activeElement);
+
+    if (e.key === "ArrowDown") {
+      e.preventDefault();
+      const next = items[(currentIndex + 1) % items.length];
+      next?.focus();
+    } else if (e.key === "ArrowUp") {
+      e.preventDefault();
+      const prev = items[(currentIndex - 1 + items.length) % items.length];
+      prev?.focus();
+    } else if (e.key === "Escape") {
+      setAvatarMenuOpen(false);
+    }
+  };
+
+  const handleResetDemo = async () => {
+    setResetting(true);
+    try {
+      await resetLocalDemoSessionAction();
+      localStorage.removeItem("obhash_onboarding_profile");
+      localStorage.removeItem("obhash_last_activity");
+      document.cookie = "obhash_onboarding_prefs=; path=/; max-age=0";
+      window.dispatchEvent(new Event("obhash:activity-updated"));
+      setAvatarMenuOpen(false);
+      router.refresh();
+    } finally {
+      setResetting(false);
+    }
+  };
 
   return (
-    <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
-      {/* Brand Logo & Tagline */}
-      <Link href="/" className="flex items-center gap-3 group focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#5B3BFF] rounded-lg p-1 -ml-1">
-        <div className="w-9 h-9 rounded-xl bg-[#17151F] text-white dark:bg-white dark:text-[#17151F] flex items-center justify-center font-black tracking-widest text-base shadow-sm ring-1 ring-black/5 dark:ring-white/10 group-hover:scale-105 transition-transform">
-          <span className="text-[#5B3BFF] dark:text-[#5B3BFF]">O</span>
-        </div>
-        <div className="flex flex-col">
-          <span className="font-extrabold tracking-tight text-base text-[#17151F] dark:text-zinc-100 group-hover:text-[#5B3BFF] transition-colors">
-            {APP_METADATA.name}
-          </span>
-          <span className="text-[10px] text-zinc-500 dark:text-zinc-400 font-medium tracking-tight -mt-0.5">
-            Human-Centered Intelligence
-          </span>
-        </div>
+    <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-4">
+      {/* Left Zone: Logo */}
+      <Link href="/" className="flex items-center gap-2.5 group rounded-full p-1 -ml-1 shrink-0">
+        <span
+          aria-hidden="true"
+          className="w-[26px] h-[26px] rounded-[7px] shrink-0 shadow-[0_0_16px_rgba(124,108,255,0.35)]"
+          style={{
+            background: "conic-gradient(from 135deg, #7C6CFF, #3EE6C4, #FFB547, #7C6CFF)",
+          }}
+        />
+        <span className="font-extrabold tracking-[0.04em] text-sm text-[var(--ai-text)]">
+          {APP_METADATA.name}
+        </span>
       </Link>
 
-      {/* Desktop Navigation Links */}
-      <nav className="hidden lg:flex items-center gap-1 xl:gap-2 text-xs font-semibold text-zinc-600 dark:text-zinc-300">
-        {NAV_LINKS.map((link) => {
-          const isActive = pathname === link.href || (link.href !== "/" && pathname?.startsWith(link.href));
-          return (
-            <Link
-              key={link.href}
-              href={link.href}
-              className={`px-3 py-1.5 rounded-lg transition-all duration-150 ${
-                isActive
-                  ? "bg-zinc-100 dark:bg-zinc-800 text-[#17151F] dark:text-white font-bold"
-                  : "hover:text-[#17151F] dark:hover:text-white hover:bg-zinc-50 dark:hover:bg-zinc-900"
+      {/* Center Zone (>= 860px): Home, Studios, My Progress */}
+      <nav
+        aria-label="Main navigation"
+        className="hidden min-[860px]:flex items-center gap-1 text-xs font-medium text-[var(--ai-muted)]"
+      >
+        <Link
+          href="/"
+          aria-current={pathname === "/" ? "page" : undefined}
+          className={`px-3.5 py-1.5 rounded-full transition-colors ${
+            pathname === "/"
+              ? "bg-[var(--ai-panel)] text-[var(--ai-text)] border border-[var(--ai-panel-border)] font-semibold"
+              : "border border-transparent hover:text-[var(--ai-text)] hover:bg-[var(--ai-panel)]"
+          }`}
+        >
+          {lang === "bn" ? "হোম" : "Home"}
+        </Link>
+
+        {/* Studios Dropdown */}
+        <div
+          className="relative"
+          onMouseEnter={() => setStudiosMenuOpen(true)}
+          onMouseLeave={() => setStudiosMenuOpen(false)}
+        >
+          <button
+            type="button"
+            onClick={() => setStudiosMenuOpen((v) => !v)}
+            aria-expanded={studiosMenuOpen}
+            className={`px-3.5 py-1.5 rounded-full transition-colors flex items-center gap-1 ${
+              pathname.startsWith("/apps")
+                ? "bg-[var(--ai-panel)] text-[var(--ai-text)] border border-[var(--ai-panel-border)] font-semibold"
+                : "border border-transparent hover:text-[var(--ai-text)] hover:bg-[var(--ai-panel)]"
+            }`}
+          >
+            <span>{lang === "bn" ? "স্টুডিও" : "Studios"}</span>
+            <span
+              className={`text-xs inline-block transition-transform duration-150 ${
+                studiosMenuOpen ? "rotate-180" : ""
               }`}
             >
-              {link.label}
-            </Link>
-          );
-        })}
+              ▾
+            </span>
+          </button>
+          {studiosMenuOpen && (
+            <div className="absolute left-0 top-full pt-2 w-60 z-50 motion-dropdown-in">
+              <div className="rounded-[var(--ai-radius-card)] border border-[var(--ai-panel-border)] bg-[var(--ai-bg)]/95 backdrop-blur-xl shadow-2xl p-1.5 space-y-0.5">
+                <Link
+                  href="/apps"
+                  onClick={() => setStudiosMenuOpen(false)}
+                  className="block px-3 py-2 rounded-[var(--ai-radius-row)] text-xs font-bold text-[var(--ai-accent-text)] hover:bg-[var(--ai-panel)] transition-colors"
+                >
+                  {lang === "bn" ? "সবগুলো স্টুডিও দেখুন →" : "All 5 Studios →"}
+                </Link>
+                <div className="border-t border-[var(--ai-panel-border)] my-1" />
+                {APP_LINKS.map((app) => (
+                  <Link
+                    key={app.href}
+                    href={app.href}
+                    onClick={() => setStudiosMenuOpen(false)}
+                    className={`block px-3 py-2 rounded-[var(--ai-radius-row)] text-xs transition-colors ${
+                      pathname.startsWith(app.href)
+                        ? "bg-[var(--ai-panel)] text-[var(--ai-text)] font-bold"
+                        : "text-[var(--ai-muted)] hover:text-[var(--ai-text)] hover:bg-[var(--ai-panel)]"
+                    }`}
+                  >
+                    {lang === "bn" ? app.bn : app.en}
+                  </Link>
+                ))}
+              </div>
+            </div>
+          )}
+        </div>
+
+        <Link
+          href="/progress"
+          aria-current={isProgressActive ? "page" : undefined}
+          className={`px-3.5 py-1.5 rounded-full transition-colors ${
+            isProgressActive
+              ? "bg-[var(--ai-panel)] text-[var(--ai-text)] border border-[var(--ai-panel-border)] font-semibold"
+              : "border border-transparent hover:text-[var(--ai-text)] hover:bg-[var(--ai-panel)]"
+          }`}
+        >
+          {lang === "bn" ? "আমার অগ্রগতি" : "My Progress"}
+        </Link>
       </nav>
 
-      {/* Right CTA Actions & Mobile Toggle */}
-      <div className="flex items-center gap-2 sm:gap-3">
-        <Link
-          href="/login"
-          className="text-xs font-semibold text-zinc-700 dark:text-zinc-300 hover:text-[#17151F] dark:hover:text-white px-3 py-1.5 rounded-lg hover:bg-zinc-100 dark:hover:bg-zinc-800 transition-colors"
-        >
-          Sign In
-        </Link>
-        <Link
-          href="/signup"
-          className="inline-flex items-center justify-center text-xs font-semibold px-4 py-2 rounded-lg bg-[#5B3BFF] hover:bg-[#4829E6] text-white shadow-sm shadow-[#5B3BFF]/25 hover:shadow-md hover:shadow-[#5B3BFF]/30 active:scale-98 transition-all"
-        >
-          Get Started
-        </Link>
-
-        {/* Mobile Hamburger Toggle Button */}
+      {/* Right Zone: Language Toggle, One Stateful Primary CTA, Profile Avatar Menu */}
+      <div className="flex items-center gap-2 shrink-0">
         <button
           type="button"
-          onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-          className="lg:hidden p-2 rounded-lg text-zinc-600 dark:text-zinc-300 hover:bg-zinc-100 dark:hover:bg-zinc-800 focus:outline-none focus:ring-2 focus:ring-[#5B3BFF]"
-          aria-label="Toggle navigation menu"
-          aria-expanded={mobileMenuOpen}
+          onClick={() => window.dispatchEvent(new CustomEvent("obhash:open-command-palette"))}
+          aria-label="Open command palette"
+          className="motion-press hidden sm:inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-full border border-[var(--ai-panel-border)] bg-[var(--ai-panel)] hover:bg-[var(--ai-panel-hover)] text-[13px] text-[var(--ai-muted)] hover:text-[var(--ai-text)] transition-colors"
         >
-          {mobileMenuOpen ? (
-            <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12" />
-            </svg>
-          ) : (
-            <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M4 6h16M4 12h16M4 18h16" />
-            </svg>
-          )}
+          <span>⌘K</span>
         </button>
+
+        <button
+          type="button"
+          onClick={toggleLang}
+          aria-label="Toggle language between English and Bangla"
+          className="motion-press ai-glass-panel px-3 py-1.5 rounded-full text-xs font-bold text-[var(--ai-text)] hover:bg-[var(--ai-panel-hover)] transition-colors"
+        >
+          {lang === "en" ? "বাংলা" : "EN"}
+        </button>
+
+        {/* Stateful Single Primary CTA (hidden inside an activity) */}
+        {!isInsideActivity && (
+          <Link
+            href={returningActivity ? returningActivity.href : "/onboarding"}
+            title={
+              returningActivity
+                ? `Continue: ${returningActivity.title}`
+                : "Start your path"
+            }
+            className="motion-press inline-flex items-center justify-center text-xs font-bold px-4 py-2 rounded-full bg-[var(--ai-button-primary-bg)] text-[var(--ai-button-primary-text)] shadow-[0_0_24px_rgba(124,108,255,0.45)] hover:-translate-y-0.5 hover:shadow-[0_0_30px_rgba(124,108,255,0.65)] transition-[transform,box-shadow,opacity] duration-200 max-w-[180px] sm:max-w-[240px] break-words"
+          >
+            {returningActivity
+              ? lang === "bn"
+                ? `চালিয়ে যান: ${returningActivity.title}`
+                : `Continue: ${returningActivity.title}`
+              : lang === "bn"
+              ? "আপনার যাত্রা শুরু করুন"
+              : "Start your path"}
+          </Link>
+        )}
+
+        {/* Profile Avatar Menu */}
+        <div className="relative" ref={avatarContainerRef}>
+          <button
+            type="button"
+            onClick={() => setAvatarMenuOpen((v) => !v)}
+            aria-label="Open profile menu"
+            aria-haspopup="menu"
+            aria-expanded={avatarMenuOpen}
+            className="motion-press w-9 h-9 rounded-full border border-[var(--ai-panel-border)] bg-[var(--ai-panel)] hover:bg-[var(--ai-panel-hover)] flex items-center justify-center text-xs font-bold text-[var(--ai-text)] transition-colors"
+          >
+            <span aria-hidden="true">
+              {activeProfileName.slice(0, 2).toUpperCase() || "EX"}
+            </span>
+          </button>
+
+          {avatarMenuOpen && (
+            <div
+              role="menu"
+              aria-label="Profile options"
+              onKeyDown={handleAvatarMenuKeyDown}
+              className="absolute right-0 top-full mt-2 w-52 rounded-[var(--ai-radius-card)] border border-[var(--ai-panel-border)] bg-[var(--ai-bg)]/95 backdrop-blur-xl shadow-2xl p-1.5 space-y-0.5 z-50 motion-dropdown-in"
+            >
+              <Link
+                ref={(el) => {
+                  menuItemsRef.current[0] = el;
+                }}
+                role="menuitem"
+                href="/settings"
+                onClick={() => setAvatarMenuOpen(false)}
+                className="block px-3 py-2 rounded-[var(--ai-radius-row)] text-xs font-medium text-[var(--ai-text)] hover:bg-[var(--ai-panel)] transition-colors"
+              >
+                {lang === "bn" ? "সেটিংস" : "Settings"}
+              </Link>
+              <button
+                ref={(el) => {
+                  menuItemsRef.current[1] = el;
+                }}
+                type="button"
+                role="menuitem"
+                onClick={() => {
+                  setAvatarMenuOpen(false);
+                  setSwitcherOpen(true);
+                }}
+                className="w-full text-left px-3 py-2 rounded-[var(--ai-radius-row)] text-xs font-medium text-[var(--ai-text)] hover:bg-[var(--ai-panel)] transition-colors"
+              >
+                {lang === "bn" ? "প্রোফাইল পরিবর্তন" : "Switch profile"}
+              </button>
+              <div className="border-t border-[var(--ai-panel-border)] my-1" />
+              <button
+                ref={(el) => {
+                  menuItemsRef.current[2] = el;
+                }}
+                type="button"
+                role="menuitem"
+                disabled={resetting}
+                onClick={handleResetDemo}
+                className="w-full text-left px-3 py-2 rounded-[var(--ai-radius-row)] text-xs font-semibold text-[var(--ai-assisted)] hover:bg-[var(--ai-assisted-soft)] transition-colors disabled:opacity-50"
+              >
+                {resetting
+                  ? "Resetting..."
+                  : lang === "bn"
+                  ? "ডেমো সেশন রিসেট"
+                  : "Reset demo session"}
+              </button>
+            </div>
+          )}
+        </div>
       </div>
 
-      {/* Mobile Drawer Menu */}
-      {mobileMenuOpen && (
-        <div className="lg:hidden absolute top-16 left-0 right-0 border-b border-zinc-200 dark:border-zinc-800 bg-white dark:bg-[#111019] px-4 pt-3 pb-5 space-y-2 shadow-lg animate-in fade-in slide-in-from-top-2 duration-150">
-          <div className="grid grid-cols-2 gap-1.5 pb-3 border-b border-zinc-100 dark:border-zinc-800 text-xs font-medium">
-            {NAV_LINKS.map((link) => (
-              <Link
-                key={link.href}
-                href={link.href}
-                onClick={() => setMobileMenuOpen(false)}
-                className={`p-2.5 rounded-lg flex items-center justify-between ${
-                  pathname === link.href
-                    ? "bg-[#5B3BFF]/10 text-[#5B3BFF] font-bold"
-                    : "text-zinc-700 dark:text-zinc-300 hover:bg-zinc-100 dark:hover:bg-zinc-800"
-                }`}
-              >
-                <span>{link.label}</span>
-                <span className="text-zinc-400">→</span>
-              </Link>
-            ))}
-          </div>
-          <div className="pt-2 flex items-center gap-2">
-            <Link
-              href="/assessment"
-              onClick={() => setMobileMenuOpen(false)}
-              className="flex-1 text-center py-2 px-3 rounded-lg text-xs font-semibold bg-zinc-100 dark:bg-zinc-800 text-zinc-900 dark:text-zinc-100 hover:bg-zinc-200"
-            >
-              Diagnostic
-            </Link>
-            <Link
-              href="/signup"
-              onClick={() => setMobileMenuOpen(false)}
-              className="flex-1 text-center py-2 px-3 rounded-lg text-xs font-semibold bg-[#5B3BFF] text-white hover:bg-[#4829E6]"
-            >
-              Sign Up
-            </Link>
-          </div>
-        </div>
-      )}
+      <ProfileSwitcherModal
+        open={switcherOpen}
+        onClose={() => setSwitcherOpen(false)}
+        onProfileChanged={(p: PublicGuestProfile) => setActiveProfileName(p.display_name)}
+      />
     </div>
   );
 }
 
 export function Header() {
   return (
-    <header className="sticky top-0 z-50 w-full border-b border-zinc-200/80 dark:border-zinc-800/80 bg-white/90 dark:bg-[#111019]/90 backdrop-blur-md transition-colors">
-      <Suspense
-        fallback={
-          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
-            <Link href="/" className="flex items-center gap-3">
-              <div className="w-9 h-9 rounded-xl bg-[#17151F] text-white flex items-center justify-center font-black">
-                <span className="text-[#5B3BFF]">O</span>
-              </div>
-              <span className="font-extrabold text-base text-[#17151F] dark:text-white">
-                {APP_METADATA.name}
-              </span>
-            </Link>
-            <div className="flex items-center gap-3">
-              <Link href="/login" className="text-xs font-semibold px-3 py-1.5">
-                Sign In
-              </Link>
-              <Link href="/signup" className="text-xs font-semibold px-4 py-2 rounded-lg bg-[#5B3BFF] text-white">
-                Get Started
-              </Link>
-            </div>
-          </div>
-        }
-      >
+    <header className="sticky top-0 z-40 w-full border-b border-[var(--ai-panel-border)] bg-[var(--ai-bg)]/75 backdrop-blur-xl">
+      <Suspense fallback={<div className="max-w-7xl mx-auto px-4 h-16" />}>
         <HeaderContent />
       </Suspense>
     </header>
