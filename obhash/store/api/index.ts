@@ -35,7 +35,12 @@ export async function getRole(roleId: string): Promise<Role | null> {
   return clone(roles.find((role) => role.id === roleId) ?? null);
 }
 
+/** Every skill a learner can have (tested ones and O*NET's), from the database */
 export async function getSkills(): Promise<Skill[]> {
+  const res = await fetch("/api/skills").catch(() => null);
+  if (res?.ok) return res.json();
+  // Pages still need the names of the skills our tests cover, so those stay available without the database.
+  console.warn("The skill list could not be loaded; showing tested skills only.");
   return clone(skills);
 }
 

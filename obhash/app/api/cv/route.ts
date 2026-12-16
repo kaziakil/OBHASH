@@ -1,6 +1,8 @@
 import { generateText, tool } from "ai";
 import { z } from "zod";
 import skillsData from "@/store/data/skills.json";
+import { buildSkillIndex, matchSkills } from "@/lib/skills/match";
+import { getSkillList } from "@/lib/skills/server";
 import type { CvProfile } from "@/store/types";
 
 // Reads skills from the text of a learner's CV. The file never reaches the server; the browser
@@ -93,6 +95,32 @@ confidence: high = used in work or a project; medium = coursework or listed with
 Do not guess. List ONLY skills the CV shows, each with real words from the CV as evidence. Never list a skill just to say it is missing; leave it out. Most CVs match only a few of these skills. If name, education or status are not in the CV, use "" or "unknown".
 Also fill the profile: headline, location (city only), every job (title, company, dates, one-line summary), education history, allSkills (every skill, tool or technology the CV names, one per entry, short names, not limited to the id list; never product, project, company, event or course names), certifications and spoken languages. Never include email, phone, street address or links.`;
 
+const flat = (s: string) => s.toLowerCase().replace(/\s+/g, " ");
+
+/**
+ * Adds the skills from our full list (O*NET) that the CV names. The model only judges the tested skills; the rest
+ * are matched here by name, and only when the CV text really contains that name, so nothing is invented.
+ */
+async function addListedSkills(r: CvResult, text: string): Promise<CvResult> {
+  if (!process.env.DATABASE_URL || !r.profile.allSkills.length) return r;
+  try {
+    const lines = text.split(/\n+/).map((l) => l.replace(/\s+/g, " ").trim());
+    const whole = flat(text);
+    const have = new Set(r.skills.map((s) => s.id));
+    const extra = matchSkills(buildSkillIndex(await getSkillList()), r.profile.allSkills)
+      .filter(({ skill, name }) => !have.has(skill.id) && whole.includes(flat(name)))
+      .map(({ skill, name }) => {
+        const line = lines.find((l) => flat(l).includes(flat(name))) ?? name;
+        const at = Math.max(0, flat(line).indexOf(flat(name)) - 60);
+        return { id: skill.id, evidence: safe(line.slice(at), 160) || name, confidence: "medium" as const };
+      });
+    return { ...r, skills: [...r.skills, ...extra] };
+  } catch (e) {
+    console.error("[cv] skill list unavailable:", (e as Error).name);
+    return r;
+  }
+}
+
 /* light per-client rate limit, same idea as the assistant */
 const hits = new Map<string, number[]>();
 function limited(key: string) {
@@ -142,7 +170,7 @@ export async function POST(req: Request) {
         const call = toolCalls.find((c) => c.toolName === "report_cv");
         if (call && !call.dynamic) {
           const result = clean(call.input);
-          if (result.skills.length) return Response.json(result);
+          if (result.skills.length) return Response.json(await addListedSkills(result, parsed.data.text));
           if (!best || result.profile.experience.length + result.profile.allSkills.length > best.profile.experience.length + best.profile.allSkills.length) best = result;
         }
         console.warn(`[cv] ${model}: no usable result (finish: ${finishReason})`);
@@ -151,7 +179,7 @@ export async function POST(req: Request) {
         console.warn(`[cv] ${model} failed:`, (e as Error).message);
       }
     }
-    if (best) return Response.json(best);
+    if (best) return Response.json(await addListedSkills(best, parsed.data.text));
     return fail("We couldn't find skills or work history in that text. If it's your CV, try again, or add skills yourself.", 422);
   } catch (e) {
     console.error("[cv]", e);

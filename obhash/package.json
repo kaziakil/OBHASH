@@ -9,7 +9,8 @@
     "lint": "eslint",
     "postinstall": "prisma generate",
     "db:migrate": "prisma migrate dev",
-    "db:deploy": "prisma migrate deploy"
+    "db:deploy": "prisma migrate deploy",
+    "db:seed": "node scripts/seed-skills.mjs"
   },
   "dependencies": {
     "@ai-sdk/react": "^4.0.201",
@@ -44,6 +45,7 @@
     "dotenv": "18.0.10",
     "eslint": "^10",
     "eslint-config-next": "16.5.1",
+    "pg": "8.23.1",
     "prisma": "7.10.1",
     "tailwindcss": "4.3.3",
     "typescript": "^5"

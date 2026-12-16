@@ -9,7 +9,8 @@ import { Label } from "@/components/ui/label";
 import { PageHeader } from "@/components/app/ui-bits";
 import { forgetFile } from "@/components/app/cv-reader";
 import { cn } from "@/lib/utils";
-import { useRole, useRoleSkills, useSkills } from "@/store/queries";
+import { matchSkill, matchSkills } from "@/lib/skills/match";
+import { useRole, useRoleSkills, useSkillIndex, useSkills } from "@/store/queries";
 import { useLearnerStore } from "@/store/client/learner-store";
 import type { LearnerProfile, Skill } from "@/store/types";
 
@@ -67,6 +68,7 @@ const Chip = ({ children, tone = "muted" }: { children: React.ReactNode; tone?: 
 export default function ProfilePage() {
   const { profile, updateProfile, cvProfile, setCvProfile, cvFile, setCvFile, confirmedSkills, targetRoleId } = useLearnerStore();
   const skills = useSkills();
+  const index = useSkillIndex();
   const role = useRole(targetRoleId ?? "");
   const roleSkills = useRoleSkills(targetRoleId ?? "");
   const [name, setName] = useState(profile?.name ?? "");
@@ -86,9 +88,11 @@ export default function ProfilePage() {
   const skillName = (id: string) => all.find((s) => s.id === id)?.name ?? id;
   const cvSkills = cvProfile?.allSkills ?? [];
   const inCv = (s: Skill) => cvSkills.some((c) => sameSkill(c, s));
-  // CV skills that match none of the skills OBHASH tracks.
-  const extra = cvSkills.filter((c) => !all.some((s) => sameSkill(c, s)));
   const confirmed = new Set(confirmedSkills.map((s) => s.skillId));
+  // CV skills on our list, and the ones that are not. The looser check is only for tested skills ("MySQL" shows SQL).
+  const known = (c: string) => matchSkill(index, c) !== null || all.some((s) => s.kind === "tested" && sameSkill(c, s));
+  const extra = cvSkills.filter((c) => !known(c));
+  const toAdd = matchSkills(index, cvSkills).filter((m) => !confirmed.has(m.skill.id)).length;
   const needed = [...(roleSkills.data ?? [])].sort((a, b) => b.demandFreq - a.demandFreq);
 
   return (
@@ -174,11 +178,16 @@ export default function ProfilePage() {
               <div className="space-y-3">
                 <h3 className="text-sm font-medium">Skills in your CV</h3>
                 <div className="flex flex-wrap gap-1.5">
-                  {cvSkills.filter((c) => all.some((s) => sameSkill(c, s))).map((c) => <Chip key={c} tone="ok"><Check className="size-3" />{c}</Chip>)}
+                  {cvSkills.filter(known).map((c) => <Chip key={c} tone="ok"><Check className="size-3" />{c}</Chip>)}
                 </div>
+                {toAdd > 0 && (
+                  <p className="text-xs text-muted-foreground">
+                    {toAdd} of these {toAdd === 1 ? "is" : "are"} not in your skills yet. <Link href="/cv" className="text-primary underline underline-offset-2">Add {toAdd === 1 ? "it" : "them"}</Link>
+                  </p>
+                )}
                 {extra.length > 0 && (
                   <>
-                    <p className="text-xs text-muted-foreground">Not covered by our skill tests yet. The assistant still takes them into account.</p>
+                    <p className="text-xs text-muted-foreground">Not on our skill list yet. The assistant still takes them into account.</p>
                     <div className="flex flex-wrap gap-1.5">{extra.map((c) => <Chip key={c}>{c}</Chip>)}</div>
                   </>
                 )}

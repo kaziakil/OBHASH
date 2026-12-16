@@ -3,14 +3,15 @@
 import { itemMotion, motion, Presence } from "@/components/app/motion";
 import { useRouter } from "next/navigation";
 import { useState, useSyncExternalStore } from "react";
-import { X } from "lucide-react";
+import { Plus, X } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import { Label } from "@/components/ui/label";
 import { CvReader, confidenceLabel, forgetFile, type CvReadResult } from "@/components/app/cv-reader";
+import { SkillSearch } from "@/components/app/skill-search";
 import { PageHeader } from "@/components/app/ui-bits";
+import { matchSkills } from "@/lib/skills/match";
 import { cn } from "@/lib/utils";
 import { useLearnerStore } from "@/store/client/learner-store";
-import { useDemoLearner, useSkills } from "@/store/queries";
+import { useDemoLearner, useSkillIndex, useSkills } from "@/store/queries";
 import type { LearnerSkill } from "@/store/types";
 
 /** Skills read from a CV are kept as "high" when clear, otherwise "check" (less sure). */
@@ -20,15 +21,15 @@ const toLearnerSkill = (s: CvReadResult["skills"][number]): LearnerSkill => ({
 
 export default function CvPage() {
   const router = useRouter();
-  const { confirmedSkills, targetRoleId, setCvConsent, setConfirmedSkills, setCvProfile, cvFile: oldFile, setCvFile } = useLearnerStore();
+  const { confirmedSkills, targetRoleId, setCvConsent, setConfirmedSkills, cvProfile, setCvProfile, cvFile: oldFile, setCvFile } = useLearnerStore();
   const demo = useDemoLearner();
   const skills = useSkills();
+  const index = useSkillIndex();
   const [list, setList] = useState<LearnerSkill[]>(confirmedSkills);
   const [source, setSource] = useState<string | null>(confirmedSkills.length ? "Your saved skills" : null);
   const [fromCv, setFromCv] = useState(false);
   const [cvData, setCvData] = useState<CvReadResult["profile"] | null>(null);
   const [newFile, setNewFile] = useState<CvReadResult["file"]>(null);
-  const [adding, setAdding] = useState("");
   const [saved, setSaved] = useState(false);
   // Set when the test page sent the learner here, so we can say why.
   const fromTest = useSyncExternalStore(() => () => {}, () => new URLSearchParams(window.location.search).get("from") === "test", () => false);
@@ -56,11 +57,9 @@ export default function CvPage() {
   }
 
   const available = (skills.data ?? []).filter((s) => !list.some((l) => l.skillId === s.id));
-  function add() {
-    if (!adding) return;
-    edit([...list, { skillId: adding, confidence: "high", evidence: "Added by you" }]);
-    setAdding("");
-  }
+  // Skills the CV names that are on our list but not among the learner's skills yet.
+  const named = matchSkills(index, (cvData ?? cvProfile)?.allSkills ?? []).filter((m) => !list.some((l) => l.skillId === m.skill.id));
+  const fromCvName = (m: (typeof named)[number]): LearnerSkill => ({ skillId: m.skill.id, confidence: "check", evidence: m.name });
 
   function save() {
     setConfirmedSkills(list);
@@ -104,19 +103,28 @@ export default function CvPage() {
               ))}
             </Presence>
           </ul>
-          <p className="mt-2 text-xs text-muted-foreground">Keep a skill only if it&apos;s true. Your test checks it either way.</p>
+          <p className="mt-2 text-xs text-muted-foreground">Keep a skill only if it&apos;s true. Your test checks the ones your target role needs.</p>
         </section>
       )}
 
-      <div className="mt-4 flex flex-wrap items-end gap-2">
-        <div className="min-w-48 flex-1 space-y-1">
-          <Label htmlFor="add-skill">Add a skill yourself</Label>
-          <select id="add-skill" value={adding} onChange={(e) => setAdding(e.target.value)} className="h-9 w-full border border-input bg-background px-2.5 text-sm outline-none focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/50">
-            <option value="">Choose a skill</option>
-            {available.map((s) => <option key={s.id} value={s.id}>{s.name}</option>)}
-          </select>
-        </div>
-        <Button variant="outline" onClick={add} disabled={!adding}>Add</Button>
+      {named.length > 0 && (
+        <section className="mt-6" aria-labelledby="named-h">
+          <div className="flex flex-wrap items-center justify-between gap-2">
+            <h2 id="named-h" className="text-sm font-medium">Also in your CV, not added yet</h2>
+            <Button variant="outline" size="sm" onClick={() => edit([...list, ...named.map(fromCvName)])}>Add all {named.length}</Button>
+          </div>
+          <ul className="mt-2 flex flex-wrap gap-2">
+            {named.map((m) => (
+              <li key={m.skill.id}>
+                <Button variant="outline" size="sm" aria-label={`Add ${m.skill.name}`} onClick={() => edit([...list, fromCvName(m)])}><Plus />{m.skill.name}</Button>
+              </li>
+            ))}
+          </ul>
+        </section>
+      )}
+
+      <div className="mt-6">
+        <SkillSearch skills={available} loading={skills.isLoading} onAdd={(s) => edit([...list, { skillId: s.id, confidence: "high", evidence: "Added by you" }])} />
       </div>
 
       <div className="mt-6 flex flex-wrap items-center gap-3 border-t pt-6">
@@ -125,6 +133,10 @@ export default function CvPage() {
         </Button>
         <p className="text-xs text-muted-foreground">{list.length ? "Nothing is saved until you press save." : "Read a CV or add at least one skill to continue."}</p>
       </div>
+
+      <p className="mt-6 text-xs text-muted-foreground">
+        This page includes information from the <a href="https://www.onetcenter.org/database.html" target="_blank" rel="noopener noreferrer" className="underline underline-offset-2">O*NET 31.1 Database</a> by the U.S. Department of Labor, Employment and Training Administration (USDOL/ETA). Used under the <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener noreferrer" className="underline underline-offset-2">CC BY 4.0</a> license. O*NET® is a trademark of USDOL/ETA. OBHASH has modified all or some of this information. USDOL/ETA has not approved, endorsed, or tested these modifications.
+      </p>
     </div>
   );
 }

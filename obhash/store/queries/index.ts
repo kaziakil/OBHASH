@@ -1,7 +1,9 @@
 "use client";
 
 // Screens read server-side data only through these hooks, never by importing JSON or calling store/api directly.
+import { useMemo } from "react";
 import { useQuery } from "@tanstack/react-query";
+import { buildSkillIndex } from "@/lib/skills/match";
 import {
   getAssessment, getCoachScripts, getDemoLearner, getDemoUplift, getInterview, getJobs, getOrders, getPath,
   getPortfolio, getRole, getRoleSkills, getRoles, getSkills, getUplift,
@@ -22,6 +24,12 @@ export function useRoleSkills(roleId: string) {
 
 export function useSkills() {
   return useQuery({ queryKey: queryKeys.skills, queryFn: getSkills });
+}
+
+/** Finds the skill a person means by a name they wrote, e.g. "React.js" */
+export function useSkillIndex() {
+  const { data } = useSkills();
+  return useMemo(() => buildSkillIndex(data ?? []), [data]);
 }
 
 export function useDemoLearner() {

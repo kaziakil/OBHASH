@@ -1,6 +1,5 @@
 import { tool, type InferUITools, type UIDataTypes, type UIMessage } from "ai";
 import { z } from "zod";
-import skillsData from "@/store/data/skills.json";
 
 /**
  * Pages the assistant may open. It never starts, answers or submits a test: "/assessment" opens only
@@ -34,26 +33,6 @@ export type Page = keyof typeof PAGES;
 
 export const ROLE_IDS = ["junior-data-analyst", "digital-marketing-associate", "customer-support-specialist"] as const;
 export const SETTINGS = ["reminders", "publicVerification", "employerVisibility"] as const;
-export const SKILL_IDS = skillsData.map((s) => s.id) as [string, ...string[]];
-export const SKILL_NAMES: Record<string, string> = Object.fromEntries(skillsData.map((s) => [s.id, s.name]));
-
-/** Everyday words learners use for the skills we test. Anything else is kept as an "other" skill. */
-const SKILL_ALIASES: Record<string, string> = {
-  excel: "excel", "ms excel": "excel", spreadsheets: "excel", spreadsheet: "excel",
-  python: "python-pandas", pandas: "python-pandas",
-  "power bi": "power-bi", powerbi: "power-bi", tableau: "power-bi",
-  "customer service": "customer-communication", "customer support": "customer-communication",
-  communication: "business-communication", writing: "written-communication",
-  "data cleaning": "data-cleaning", "data visualisation": "data-visualization", charts: "data-visualization",
-  stats: "statistics", "social media": "social-media", "help desk": "ticketing-tools", helpdesk: "ticketing-tools",
-  "active listening": "empathy", "search engine optimization": "seo",
-};
-/** Matches a skill the learner named (id, name, or everyday word) to one we test. Null when it isn't one. */
-export function resolveSkill(text: string): string | null {
-  const t = text.trim().toLowerCase().replace(/[-_]+/g, " ").replace(/\s+/g, " ");
-  const hit = skillsData.find((s) => s.id.replace(/-/g, " ") === t || s.name.toLowerCase() === t);
-  return hit?.id ?? SKILL_ALIASES[t] ?? null;
-}
 
 export const STATUSES = ["student", "graduate", "working", "switching"] as const;
 export const EDUCATIONS = ["Higher secondary", "Diploma", "Bachelor's degree", "Master's degree"] as const;
@@ -78,7 +57,8 @@ export const schemas = {
     weekly_hours: z.union([z.literal(2), z.literal(5), z.literal(8), z.literal(12)]).optional(),
   }),
   add_portfolio_item: z.object({ title: z.string().min(2).max(100), summary: z.string().max(300), skills: z.array(z.string().max(60)).max(8) }),
-  remove_skill: z.object({ skill_id: z.enum(SKILL_IDS) }),
+  // The learner's own skill, by name or id. The browser checks that they really have it.
+  remove_skill: z.object({ skill: z.string().min(1).max(80) }),
   use_sample_cv: z.object({}),
 };
 export type ToolName = keyof typeof schemas;
@@ -98,7 +78,7 @@ export const tools = {
   add_skills: tool({ description: "Add skills the learner says they have, in their own words (e.g. Excel, customer service, data entry).", inputSchema: schemas.add_skills, outputSchema: out }),
   update_profile: tool({ description: "Change the learner's name, education, current status or weekly study hours (2, 5, 8 or 12).", inputSchema: schemas.update_profile, outputSchema: out }),
   add_portfolio_item: tool({ description: "Add a work sample the learner describes to their portfolio.", inputSchema: schemas.add_portfolio_item, outputSchema: out }),
-  remove_skill: tool({ description: "Remove one confirmed skill.", inputSchema: schemas.remove_skill, outputSchema: out }),
+  remove_skill: tool({ description: "Remove one confirmed skill, by its name.", inputSchema: schemas.remove_skill, outputSchema: out }),
   use_sample_cv: tool({ description: "Fill skills from the sample CV, for a learner with no CV who wants to try the app.", inputSchema: schemas.use_sample_cv, outputSchema: out }),
 };
 

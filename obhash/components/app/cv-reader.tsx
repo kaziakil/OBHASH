@@ -5,10 +5,10 @@ import { Check, FileText, Loader2, Upload, X } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
 import { CV_ACCEPT, CvReadError, MAX_CV_BYTES, extractCvText } from "@/lib/cv/extract-text";
-import { SKILL_NAMES } from "@/lib/assistant/tools";
 import type { CvResult } from "@/app/api/cv/route";
 import type { CvFile } from "@/store/types";
 import { useLearnerStore } from "@/store/client/learner-store";
+import { useSkills } from "@/store/queries";
 
 export type FoundSkill = CvResult["skills"][number] & { keep: boolean };
 
@@ -181,6 +181,9 @@ export function forgetFile(f: CvFile | null) {
 /** Onboarding step: read the CV, then review every skill before anything is saved. */
 export function CvStep({ onDone, onSkip, result, setResult }: { onDone: (r: CvReadResult) => void; onSkip: () => void; result: CvReadResult | null; setResult: (r: CvReadResult | null) => void }) {
 
+  const skills = useSkills();
+  const name = (id: string) => skills.data?.find((s) => s.id === id)?.name ?? id;
+
   if (result) {
     const kept = result.skills.filter((s) => s.keep).length;
     return (
@@ -210,7 +213,7 @@ export function CvStep({ onDone, onSkip, result, setResult }: { onDone: (r: CvRe
                 />
                 <span className="min-w-0 flex-1">
                   <span className="flex items-center justify-between gap-2 font-medium">
-                    {SKILL_NAMES[s.id] ?? s.id}
+                    {name(s.id)}
                     <span className="text-[11px] font-normal text-muted-foreground">{confidenceLabel(s.confidence)}</span>
                   </span>
                   <span className="mt-0.5 block truncate text-xs text-muted-foreground">“{s.evidence}”</span>

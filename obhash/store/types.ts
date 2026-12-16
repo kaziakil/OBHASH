@@ -10,6 +10,10 @@ export interface Skill {
   taxonomyRef?: string;
   /** Matching ESCO skill title */
   escoLabel?: string;
+  /** "tested" skills have questions in our tests; the others come from O*NET */
+  kind?: "tested" | "software" | "essential" | "transferable" | "knowledge";
+  /** Other names people write for the same skill */
+  aliases?: string[];
 }
 
 export interface Role {

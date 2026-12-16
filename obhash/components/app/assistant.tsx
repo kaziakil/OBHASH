@@ -8,10 +8,11 @@ import { ArrowRight, ArrowUp, Check, RotateCcw, Sparkles, Square, X } from "luci
 import { Button } from "@/components/ui/button";
 import { AssistantMarkdown } from "@/components/app/assistant-markdown";
 import { cn } from "@/lib/utils";
-import { isExamRoute, pageHref, PAGES, resolveSkill, SKILL_NAMES, schemas, type AssistantContext, type AssistantMessage, type Page, type ToolName } from "@/lib/assistant/tools";
+import { isExamRoute, pageHref, PAGES, schemas, type AssistantContext, type AssistantMessage, type Page, type ToolName } from "@/lib/assistant/tools";
 import { useLearnerStore } from "@/store/client/learner-store";
 import { useNextStep, useReadiness } from "@/lib/use-readiness";
-import { useDemoLearner, usePath, useRoles } from "@/store/queries";
+import { matchSkill, matchSkills } from "@/lib/skills/match";
+import { useDemoLearner, usePath, useRoles, useSkillIndex, useSkills } from "@/store/queries";
 
 // Latest learner context, read when each request is sent. Updated after each render.
 const latest: { context: AssistantContext | null } = { context: null };
@@ -60,6 +61,9 @@ export function Assistant({ className, onClose, variant = "panel" }: { className
   const store = useLearnerStore();
   const roles = useRoles();
   const demo = useDemoLearner();
+  const skillList = useSkills();
+  const skillIndex = useSkillIndex();
+  const skillName = (id: string) => skillList.data?.find((s) => s.id === id)?.name ?? id;
   const path = usePath(store.targetRoleId ?? "");
   const modules = path.data?.modules ?? [];
   const roleName = (id: string) => roles.data?.find((r) => r.id === id)?.title ?? id;
@@ -77,7 +81,7 @@ export function Assistant({ className, onClose, variant = "panel" }: { className
     gaps: rd.gaps.slice(0, 5).map((g) => ({ skill: rd.skillName(g.skillId), score: g.score })),
     reassessed: !!store.reassessment,
     cvSkills: store.confirmedSkills.length,
-    skills: store.confirmedSkills.map((s) => SKILL_NAMES[s.skillId] ?? s.skillId),
+    skills: store.confirmedSkills.slice(0, 60).map((s) => skillName(s.skillId).slice(0, 60)),
     nextStep: `${next.label} (${next.href})`,
     background: store.profile ? {
       status: store.profile.status,
@@ -128,10 +132,10 @@ export function Assistant({ className, onClose, variant = "panel" }: { className
       case "tool-set_target_role": return `Change target role to ${roleName(p.input?.role_id ?? "")}`;
       case "tool-set_module_done": return `Mark “${moduleName(p.input?.module_id ?? "")}” as ${p.input?.done ? "done" : "not done"}`;
       case "tool-save_reflection": return `Save reflection for “${moduleName(p.input?.module_id ?? "")}”`;
-      case "tool-add_skills": return `Add to your skills: ${(p.input?.skills ?? []).map((t) => { const id = resolveSkill(t ?? ""); return id ? SKILL_NAMES[id] : t; }).join(", ")}`;
+      case "tool-add_skills": return `Add to your skills: ${(p.input?.skills ?? []).map((t) => matchSkill(skillIndex, t ?? "")?.name ?? t).join(", ")}`;
       case "tool-update_profile": return `Update your profile: ${[p.input?.name && `name “${p.input.name}”`, p.input?.education, p.input?.status && STATUS_LABEL[p.input.status], p.input?.weekly_hours && `${p.input.weekly_hours} h a week`].filter(Boolean).join(", ") || "no changes"}`;
       case "tool-add_portfolio_item": return `Add to your portfolio: “${p.input?.title ?? ""}”`;
-      case "tool-remove_skill": return `Remove “${SKILL_NAMES[p.input?.skill_id ?? ""] ?? p.input?.skill_id}” from your skills`;
+      case "tool-remove_skill": return `Remove “${matchSkill(skillIndex, p.input?.skill ?? "")?.name ?? p.input?.skill}” from your skills`;
       case "tool-use_sample_cv": return "Fill your skills from the sample CV";
       case "tool-update_setting": return `${p.input?.value ? "Turn on" : "Turn off"} ${SETTING_LABEL[p.input?.setting as keyof typeof SETTING_LABEL] ?? p.input?.setting}`;
     }
@@ -166,14 +170,15 @@ export function Assistant({ className, onClose, variant = "panel" }: { className
       }
       case "add_skills": {
         const { skills } = schemas.add_skills.parse(input);
-        const ids = Array.from(new Set(skills.map(resolveSkill).filter((x): x is string => !!x)));
-        const other = skills.filter((t) => !resolveSkill(t)).map((t) => t.trim());
+        if (!skillIndex.size) throw new Error("The skill list isn't loaded yet. Try again in a moment.");
+        const ids = matchSkills(skillIndex, skills).map((m) => m.skill.id);
+        const other = skills.filter((t) => !matchSkill(skillIndex, t)).map((t) => t.trim());
         const fresh = ids.filter((id) => !s.confirmedSkills.some((x) => x.skillId === id));
         for (const id of fresh) s.addSkill({ skillId: id, confidence: "check", evidence: "Told the assistant" });
         if (other.length) s.addOtherSkills(other);
         return [
-          fresh.length ? `Added to tested skills: ${fresh.map((id) => SKILL_NAMES[id]).join(", ")}.` : ids.length ? "Those tested skills were already there." : "",
-          other.length ? `Saved to the profile as other skills (not part of our tests yet): ${other.join(", ")}.` : "",
+          fresh.length ? `Added to your skills: ${fresh.map(skillName).join(", ")}.` : ids.length ? "Those skills were already there." : "",
+          other.length ? `Saved to the profile as other skills (not on our skill list yet): ${other.join(", ")}.` : "",
         ].filter(Boolean).join(" ");
       }
       case "update_profile": {
@@ -188,15 +193,17 @@ export function Assistant({ className, onClose, variant = "panel" }: { className
         return `Added “${p.title.trim()}” to the portfolio (not verified).`;
       }
       case "remove_skill": {
-        const { skill_id } = schemas.remove_skill.parse(input);
-        s.removeSkill(skill_id);
-        return `Removed ${SKILL_NAMES[skill_id]}.`;
+        const { skill } = schemas.remove_skill.parse(input);
+        const id = matchSkill(skillIndex, skill)?.id;
+        if (!id || !s.confirmedSkills.some((x) => x.skillId === id)) throw new Error(`"${skill}" is not one of the learner's skills.`);
+        s.removeSkill(id);
+        return `Removed ${skillName(id)}.`;
       }
       case "use_sample_cv": {
         const sample = demo.data?.skills;
         if (!sample?.length) throw new Error("The sample CV isn't loaded yet. Try again in a moment.");
         s.setConfirmedSkills(sample);
-        return `Skills from the sample CV: ${sample.map((x) => SKILL_NAMES[x.skillId] ?? x.skillId).join(", ")}.`;
+        return `Skills from the sample CV: ${sample.map((x) => skillName(x.skillId)).join(", ")}.`;
       }
       case "update_setting": {
         const { setting, value } = schemas.update_setting.parse(input);

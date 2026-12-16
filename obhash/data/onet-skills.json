@@ -1,0 +1,4855 @@
+{
+ "source": "O*NET 31.1 Database, U.S. Department of Labor, Employment and Training Administration. CC BY 4.0. Modified by OBHASH.",
+ "version": "31.1",
+ "skills": [
+  {
+   "id": "sql",
+   "name": "SQL",
+   "kind": "tested",
+   "aliases": [
+    "Structured query language SQL"
+   ],
+   "onetId": "2.E.6.f",
+   "onetName": "Structured query language SQL",
+   "taxonomyRef": "http://data.europa.eu/esco/skill/598de5b0-5b58-4ea7-8058-a4bc4d18c742",
+   "escoLabel": "SQL",
+   "occupations": 151
+  },
+  {
+   "id": "excel",
+   "name": "Microsoft Excel",
+   "kind": "tested",
+   "aliases": [
+    "Excel",
+    "MS Excel",
+    "Spreadsheets",
+    "Spreadsheet"
+   ],
+   "onetId": "2.E.4.i",
+   "onetName": "Microsoft Excel",
+   "taxonomyRef": "http://data.europa.eu/esco/skill/1973c966-f236-40c9-b2d4-5d71a89019be",
+   "escoLabel": "use spreadsheets software",
+   "occupations": 859
+  },
+  {
+   "id": "data-cleaning",
+   "name": "Data cleaning",
+   "kind": "tested",
+   "aliases": [
+    "Data cleansing"
+   ],
+   "onetId": null,
+   "onetName": null,
+   "taxonomyRef": "http://data.europa.eu/esco/skill/50b100ea-74fd-4706-99db-3e4ca55e51b8",
+   "escoLabel": "perform data cleansing",
+   "occupations": 0
+  },
+  {
+   "id": "data-visualization",
+   "name": "Data visualization",
+   "kind": "tested",
+   "aliases": [
+    "Data visualisation"
+   ],
+   "onetId": null,
+   "onetName": null,
+   "taxonomyRef": "http://data.europa.eu/esco/skill/c3e36d05-8ae8-447f-bb2b-6f9409f85389",
+   "escoLabel": "deliver visual presentation of data",
+   "occupations": 0
+  },
+  {
+   "id": "power-bi",
+   "name": "Power BI or Tableau",
+   "kind": "tested",
+   "aliases": [
+    "Power BI",
+    "PowerBI",
+    "Tableau",
+    "Microsoft Power BI"
+   ],
+   "onetId": "2.E.6.m",
+   "onetName": "Tableau",
+   "taxonomyRef": null,
+   "escoLabel": null,
+   "occupations": 73
+  },
+  {
+   "id": "statistics",
+   "name": "Statistics",
+   "kind": "tested",
+   "aliases": [
+    "Stats",
+    "Statistical analysis"
+   ],
+   "onetId": null,
+   "onetName": null,
+   "taxonomyRef": "http://data.europa.eu/esco/skill/7ee4c2ea-b349-4bd2-81a3-ec31475d4833",
+   "escoLabel": "statistics",
+   "occupations": 0
+  },
+  {
+   "id": "python-pandas",
+   "name": "Python (pandas)",
+   "kind": "tested",
+   "aliases": [
+    "Python 3",
+    "Python3",
+    "Python",
+    "pandas"
+   ],
+   "onetId": "2.E.7.e",
+   "onetName": "Python",
+   "taxonomyRef": "http://data.europa.eu/esco/skill/ccd0a1d9-afda-43d9-b901-96344886e14d",
+   "escoLabel": "Python (computer programming)",
+   "occupations": 132
+  },
+  {
+   "id": "business-communication",
+   "name": "Business communication",
+   "kind": "tested",
+   "aliases": [
+    "Communication",
+    "Communication skills"
+   ],
+   "onetId": null,
+   "onetName": null,
+   "taxonomyRef": "http://data.europa.eu/esco/skill/15d76317-c71a-4fa2-aadc-2ecc34e627b7",
+   "escoLabel": "communication",
+   "occupations": 0
+  },
+  {
+   "id": "critical-thinking",
+   "name": "Critical thinking",
+   "kind": "tested",
+   "aliases": [
+    "Critical Thinking"
+   ],
+   "onetId": "2.A.2.a",
+   "onetName": "Critical Thinking",
+   "taxonomyRef": "http://data.europa.eu/esco/skill/4707da90-9cfc-46ca-8de0-38a0b7bfb137",
+   "escoLabel": "think analytically",
+   "occupations": 523
+  },
+  {
+   "id": "dashboards",
+   "name": "Dashboards",
+   "kind": "tested",
+   "aliases": [],
+   "onetId": null,
+   "onetName": null,
+   "taxonomyRef": "http://data.europa.eu/esco/skill/c3e36d05-8ae8-447f-bb2b-6f9409f85389",
+   "escoLabel": "deliver visual presentation of data",
+   "occupations": 0
+  },
+  {
+   "id": "written-communication",
+   "name": "Written communication",
+   "kind": "tested",
+   "aliases": [
+    "Technical writing",
+    "Writing"
+   ],
+   "onetId": "2.A.1.c",
+   "onetName": "Writing",
+   "taxonomyRef": "http://data.europa.eu/esco/skill/be40c4c3-a855-4d67-9ca5-6f4428c34b0d",
+   "escoLabel": "provide written content",
+   "occupations": 348
+  },
+  {
+   "id": "teamwork",
+   "name": "Teamwork",
+   "kind": "tested",
+   "aliases": [
+    "Team work",
+    "Collaboration"
+   ],
+   "onetId": null,
+   "onetName": null,
+   "taxonomyRef": "http://data.europa.eu/esco/skill/60c78287-22eb-4103-9c8c-28deaa460da0",
+   "escoLabel": "work in teams",
+   "occupations": 0
+  },
+  {
+   "id": "seo",
+   "name": "Search engine optimisation",
+   "kind": "tested",
+   "aliases": [
+    "SEO",
+    "Search engine optimization"
+   ],
+   "onetId": null,
+   "onetName": null,
+   "taxonomyRef": null,
+   "escoLabel": null,
+   "occupations": 0
+  },
+  {
+   "id": "content-marketing",
+   "name": "Content marketing",
+   "kind": "tested",
+   "aliases": [],
+   "onetId": null,
+   "onetName": null,
+   "taxonomyRef": null,
+   "escoLabel": null,
+   "occupations": 0
+  },
+  {
+   "id": "social-media",
+   "name": "Social media management",
+   "kind": "tested",
+   "aliases": [
+    "Social media",
+    "Social media marketing"
+   ],
+   "onetId": null,
+   "onetName": null,
+   "taxonomyRef": null,
+   "escoLabel": null,
+   "occupations": 0
+  },
+  {
+   "id": "email-marketing",
+   "name": "Email marketing",
+   "kind": "tested",
+   "aliases": [
+    "Email campaigns"
+   ],
+   "onetId": null,
+   "onetName": null,
+   "taxonomyRef": null,
+   "escoLabel": null,
+   "occupations": 0
+  },
+  {
+   "id": "campaign-analytics",
+   "name": "Campaign analytics",
+   "kind": "tested",
+   "aliases": [],
+   "onetId": null,
+   "onetName": null,
+   "taxonomyRef": null,
+   "escoLabel": null,
+   "occupations": 0
+  },
+  {
+   "id": "customer-communication",
+   "name": "Customer communication",
+   "kind": "tested",
+   "aliases": [
+    "Customer service",
+    "Customer support"
+   ],
+   "onetId": null,
+   "onetName": null,
+   "taxonomyRef": null,
+   "escoLabel": null,
+   "occupations": 0
+  },
+  {
+   "id": "ticketing-tools",
+   "name": "Ticketing and help-desk tools",
+   "kind": "tested",
+   "aliases": [
+    "Help desk",
+    "Helpdesk",
+    "Zendesk",
+    "Freshdesk"
+   ],
+   "onetId": null,
+   "onetName": null,
+   "taxonomyRef": null,
+   "escoLabel": null,
+   "occupations": 0
+  },
+  {
+   "id": "empathy",
+   "name": "Empathy and active listening",
+   "kind": "tested",
+   "aliases": [
+    "Active Listening"
+   ],
+   "onetId": "2.A.1.b",
+   "onetName": "Active Listening",
+   "taxonomyRef": null,
+   "escoLabel": null,
+   "occupations": 566
+  },
+  {
+   "id": "conflict-resolution",
+   "name": "Conflict resolution",
+   "kind": "tested",
+   "aliases": [],
+   "onetId": null,
+   "onetName": null,
+   "taxonomyRef": null,
+   "escoLabel": null,
+   "occupations": 0
+  },
+  {
+   "id": "product-knowledge",
+   "name": "Product knowledge",
+   "kind": "tested",
+   "aliases": [],
+   "onetId": null,
+   "onetName": null,
+   "taxonomyRef": null,
+   "escoLabel": null,
+   "occupations": 0
+  },
+  {
+   "id": "sw-adobe-acrobat",
+   "name": "Adobe Acrobat",
+   "kind": "software",
+   "aliases": [
+    "Acrobat"
+   ],
+   "onetId": "2.E.5.b",
+   "onetName": "Adobe Acrobat",
+   "taxonomyRef": null,
+   "escoLabel": null,
+   "occupations": 165
+  },
+  {
+   "id": "sw-atlassian-jira",
+   "name": "Atlassian JIRA",
+   "kind": "software",
+   "aliases": [
+    "JIRA",
+    "Jira"
+   ],
+   "onetId": "2.E.5.a",
+   "onetName": "Atlassian JIRA",
+   "taxonomyRef": null,
+   "escoLabel": null,
+   "occupations": 53
+  },
+  {
+   "id": "sw-extensible-markup-language-xml",
+   "name": "XML",
+   "kind": "software",
+   "aliases": [
+    "Extensible markup language XML"
+   ],
+   "onetId": "2.E.7.c",
+   "onetName": "Extensible markup language XML",
+   "taxonomyRef": null,
+   "escoLabel": null,
+   "occupations": 87
+  },
+  {
+   "id": "sw-intuit-quickbooks",
+   "name": "Intuit QuickBooks",
+   "kind": "software",
+   "aliases": [
+    "QuickBooks"
+   ],
+   "onetId": "2.E.2.a",
+   "onetName": "Intuit QuickBooks",
+   "taxonomyRef": null,
+   "escoLabel": null,
+   "occupations": 84
+  },
+  {
+   "id": "sw-microsoft-access",
+   "name": "Microsoft Access",
+   "kind": "software",
+   "aliases": [
+    "MS Access"
+   ],
+   "onetId": "2.E.6.f",
+   "onetName": "Microsoft Access",
+   "taxonomyRef": null,
+   "escoLabel": null,
+   "occupations": 372
+  },
+  {
+   "id": "sw-microsoft-office-software",
+   "name": "Microsoft Office software",
+   "kind": "software",
+   "aliases": [
+    "Microsoft Office",
+    "Office",
+    "MS Office",
+    "Office 365",
+    "Microsoft 365"
+   ],
+   "onetId": "2.E.1.k",
+   "onetName": "Microsoft Office software",
+   "taxonomyRef": null,
+   "escoLabel": null,
+   "occupations": 817
+  },
+  {
+   "id": "sw-microsoft-outlook",
+   "name": "Microsoft Outlook",
+   "kind": "software",
+   "aliases": [
+    "Outlook"
+   ],
+   "onetId": "2.E.16.a",
+   "onetName": "Microsoft Outlook",
+   "taxonomyRef": null,
+   "escoLabel": null,
+   "occupations": 642
+  },
+  {
+   "id": "sw-microsoft-powerpoint",
+   "name": "Microsoft PowerPoint",
+   "kind": "software",
+   "aliases": [
+    "PowerPoint",
+    "MS PowerPoint"
+   ],
+   "onetId": "2.E.4.f",
+   "onetName": "Microsoft PowerPoint",
+   "taxonomyRef": null,
+   "escoLabel": null,
+   "occupations": 629
+  },
+  {
+   "id": "sw-microsoft-project",
+   "name": "Microsoft Project",
+   "kind": "software",
+   "aliases": [],
+   "onetId": "2.E.1.e",
+   "onetName": "Microsoft Project",
+   "taxonomyRef": null,
+   "escoLabel": null,
+   "occupations": 201
+  },
+  {
+   "id": "sw-microsoft-sharepoint",
+   "name": "Microsoft SharePoint",
+   "kind": "software",
+   "aliases": [
+    "SharePoint"
+   ],
+   "onetId": "2.E.5.b",
+   "onetName": "Microsoft SharePoint",
+   "taxonomyRef": null,
+   "escoLabel": null,
+   "occupations": 166
+  },
+  {
+   "id": "sw-microsoft-word",
+   "name": "Microsoft Word",
+   "kind": "software",
+   "aliases": [
+    "MS Word"
+   ],
+   "onetId": "2.E.4.d",
+   "onetName": "Microsoft Word",
+   "taxonomyRef": null,
+   "escoLabel": null,
+   "occupations": 784
+  },
+  {
+   "id": "sw-oracle-peoplesoft",
+   "name": "Oracle PeopleSoft",
+   "kind": "software",
+   "aliases": [
+    "PeopleSoft"
+   ],
+   "onetId": "2.E.2.b",
+   "onetName": "Oracle PeopleSoft",
+   "taxonomyRef": null,
+   "escoLabel": null,
+   "occupations": 79
+  },
+  {
+   "id": "sw-php",
+   "name": "PHP",
+   "kind": "software",
+   "aliases": [],
+   "onetId": "2.E.7.h",
+   "onetName": "PHP",
+   "taxonomyRef": null,
+   "escoLabel": null,
+   "occupations": 47
+  },
+  {
+   "id": "sw-sap-software",
+   "name": "SAP software",
+   "kind": "software",
+   "aliases": [
+    "SAP"
+   ],
+   "onetId": "2.E.2.b",
+   "onetName": "SAP software",
+   "taxonomyRef": null,
+   "escoLabel": null,
+   "occupations": 283
+  },
+  {
+   "id": "sw-adobe-photoshop",
+   "name": "Adobe Photoshop",
+   "kind": "software",
+   "aliases": [
+    "Photoshop"
+   ],
+   "onetId": "2.E.4.b",
+   "onetName": "Adobe Photoshop",
+   "taxonomyRef": null,
+   "escoLabel": null,
+   "occupations": 144
+  },
+  {
+   "id": "sw-facebook",
+   "name": "Facebook",
+   "kind": "software",
+   "aliases": [],
+   "onetId": "2.E.4.g",
+   "onetName": "Facebook",
+   "taxonomyRef": null,
+   "escoLabel": null,
+   "occupations": 135
+  },
+  {
+   "id": "sw-salesforce-software",
+   "name": "Salesforce software",
+   "kind": "software",
+   "aliases": [
+    "Salesforce"
+   ],
+   "onetId": "2.E.6.c",
+   "onetName": "Salesforce software",
+   "taxonomyRef": null,
+   "escoLabel": null,
+   "occupations": 88
+  },
+  {
+   "id": "sw-adobe-creative-cloud-software",
+   "name": "Adobe Creative Cloud software",
+   "kind": "software",
+   "aliases": [
+    "Adobe Creative Cloud",
+    "Creative Cloud",
+    "Adobe Creative Suite"
+   ],
+   "onetId": "2.E.4.b",
+   "onetName": "Adobe Creative Cloud software",
+   "taxonomyRef": null,
+   "escoLabel": null,
+   "occupations": 78
+  },
+  {
+   "id": "sw-amazon-web-services-aws-software",
+   "name": "Amazon Web Services (AWS)",
+   "kind": "software",
+   "aliases": [
+    "Amazon Web Services AWS software",
+    "Amazon Web Services AWS",
+    "Web Services AWS",
+    "AWS",
+    "Amazon Web Services"
+   ],
+   "onetId": "2.E.6.f",
+   "onetName": "Amazon Web Services AWS software",
+   "taxonomyRef": null,
+   "escoLabel": null,
+   "occupations": 52
+  },
+  {
+   "id": "sw-apache-hadoop",
+   "name": "Apache Hadoop",
+   "kind": "software",
+   "aliases": [
+    "Hadoop"
+   ],
+   "onetId": "2.E.6.d",
+   "onetName": "Apache Hadoop",
+   "taxonomyRef": null,
+   "escoLabel": null,
+   "occupations": 41
+  },
+  {
+   "id": "sw-apple-macos",
+   "name": "macOS",
+   "kind": "software",
+   "aliases": [
+    "Apple macOS"
+   ],
+   "onetId": "2.E.13.c",
+   "onetName": "Apple macOS",
+   "taxonomyRef": null,
+   "escoLabel": null,
+   "occupations": 57
+  },
+  {
+   "id": "sw-atlassian-confluence",
+   "name": "Atlassian Confluence",
+   "kind": "software",
+   "aliases": [
+    "Confluence"
+   ],
+   "onetId": "2.E.1.e",
+   "onetName": "Atlassian Confluence",
+   "taxonomyRef": null,
+   "escoLabel": null,
+   "occupations": 34
+  },
+  {
+   "id": "sw-autodesk-autocad",
+   "name": "Autodesk AutoCAD",
+   "kind": "software",
+   "aliases": [
+    "AutoCAD"
+   ],
+   "onetId": "2.E.9.c",
+   "onetName": "Autodesk AutoCAD",
+   "taxonomyRef": null,
+   "escoLabel": null,
+   "occupations": 171
+  },
+  {
+   "id": "sw-google-analytics",
+   "name": "Google Analytics",
+   "kind": "software",
+   "aliases": [],
+   "onetId": "2.E.6.g",
+   "onetName": "Google Analytics",
+   "taxonomyRef": null,
+   "escoLabel": null,
+   "occupations": 40
+  },
+  {
+   "id": "sw-google-docs",
+   "name": "Google Docs",
+   "kind": "software",
+   "aliases": [
+    "Google Doc"
+   ],
+   "onetId": "2.E.4.d",
+   "onetName": "Google Docs",
+   "taxonomyRef": null,
+   "escoLabel": null,
+   "occupations": 106
+  },
+  {
+   "id": "sw-hubspot-software",
+   "name": "HubSpot software",
+   "kind": "software",
+   "aliases": [
+    "HubSpot"
+   ],
+   "onetId": "2.E.1.l",
+   "onetName": "HubSpot software",
+   "taxonomyRef": null,
+   "escoLabel": null,
+   "occupations": 18
+  },
+  {
+   "id": "sw-ibm-spss-statistics",
+   "name": "IBM SPSS Statistics",
+   "kind": "software",
+   "aliases": [
+    "SPSS Statistics",
+    "SPSS"
+   ],
+   "onetId": "2.E.9.d",
+   "onetName": "IBM SPSS Statistics",
+   "taxonomyRef": null,
+   "escoLabel": null,
+   "occupations": 92
+  },
+  {
+   "id": "sw-kronos-workforce-timekeeper",
+   "name": "Kronos Workforce Timekeeper",
+   "kind": "software",
+   "aliases": [],
+   "onetId": "2.E.2.e",
+   "onetName": "Kronos Workforce Timekeeper",
+   "taxonomyRef": null,
+   "escoLabel": null,
+   "occupations": 13
+  },
+  {
+   "id": "sw-marketo-marketing-automation",
+   "name": "Marketo Marketing Automation",
+   "kind": "software",
+   "aliases": [],
+   "onetId": "2.E.1.l",
+   "onetName": "Marketo Marketing Automation",
+   "taxonomyRef": null,
+   "escoLabel": null,
+   "occupations": 30
+  },
+  {
+   "id": "sw-microsoft-sql-server",
+   "name": "Microsoft SQL Server",
+   "kind": "software",
+   "aliases": [
+    "SQL Server",
+    "MS SQL",
+    "MSSQL"
+   ],
+   "onetId": "2.E.6.f",
+   "onetName": "Microsoft SQL Server",
+   "taxonomyRef": null,
+   "escoLabel": null,
+   "occupations": 94
+  },
+  {
+   "id": "sw-microsoft-visio",
+   "name": "Microsoft Visio",
+   "kind": "software",
+   "aliases": [
+    "Visio"
+   ],
+   "onetId": "2.E.1.p",
+   "onetName": "Microsoft Visio",
+   "taxonomyRef": null,
+   "escoLabel": null,
+   "occupations": 149
+  },
+  {
+   "id": "sw-microsoft-visual-basic",
+   "name": "Microsoft Visual Basic",
+   "kind": "software",
+   "aliases": [
+    "Visual Basic"
+   ],
+   "onetId": "2.E.7.b",
+   "onetName": "Microsoft Visual Basic",
+   "taxonomyRef": null,
+   "escoLabel": null,
+   "occupations": 96
+  },
+  {
+   "id": "sw-microsoft-visual-basic-for-applications-vba",
+   "name": "VBA",
+   "kind": "software",
+   "aliases": [
+    "Microsoft Visual Basic for Applications VBA",
+    "Visual Basic for Applications VBA"
+   ],
+   "onetId": "2.E.7.b",
+   "onetName": "Microsoft Visual Basic for Applications VBA",
+   "taxonomyRef": null,
+   "escoLabel": null,
+   "occupations": 45
+  },
+  {
+   "id": "sw-microsoft-windows",
+   "name": "Microsoft Windows",
+   "kind": "software",
+   "aliases": [
+    "Windows"
+   ],
+   "onetId": "2.E.13.c",
+   "onetName": "Microsoft Windows",
+   "taxonomyRef": null,
+   "escoLabel": null,
+   "occupations": 241
+  },
+  {
+   "id": "sw-mozilla-firefox",
+   "name": "Mozilla Firefox",
+   "kind": "software",
+   "aliases": [],
+   "onetId": "2.E.10.e",
+   "onetName": "Mozilla Firefox",
+   "taxonomyRef": null,
+   "escoLabel": null,
+   "occupations": 26
+  },
+  {
+   "id": "sw-oracle-database",
+   "name": "Oracle Database",
+   "kind": "software",
+   "aliases": [],
+   "onetId": "2.E.6.f",
+   "onetName": "Oracle Database",
+   "taxonomyRef": null,
+   "escoLabel": null,
+   "occupations": 87
+  },
+  {
+   "id": "sw-oracle-primavera-enterprise-project-portfolio-management",
+   "name": "Oracle Primavera Enterprise Project Portfolio Management",
+   "kind": "software",
+   "aliases": [
+    "Primavera Enterprise Project Portfolio Management"
+   ],
+   "onetId": "2.E.1.e",
+   "onetName": "Oracle Primavera Enterprise Project Portfolio Management",
+   "taxonomyRef": null,
+   "escoLabel": null,
+   "occupations": 57
+  },
+  {
+   "id": "sw-postgresql",
+   "name": "PostgreSQL",
+   "kind": "software",
+   "aliases": [
+    "Postgres"
+   ],
+   "onetId": "2.E.6.j",
+   "onetName": "PostgreSQL",
+   "taxonomyRef": null,
+   "escoLabel": null,
+   "occupations": 31
+  },
+  {
+   "id": "sw-puppet",
+   "name": "Puppet",
+   "kind": "software",
+   "aliases": [],
+   "onetId": "2.E.7.a",
+   "onetName": "Puppet",
+   "taxonomyRef": null,
+   "escoLabel": null,
+   "occupations": 28
+  },
+  {
+   "id": "sw-r",
+   "name": "R",
+   "kind": "software",
+   "aliases": [],
+   "onetId": "2.E.7.e",
+   "onetName": "R",
+   "taxonomyRef": null,
+   "escoLabel": null,
+   "occupations": 102
+  },
+  {
+   "id": "sw-sas",
+   "name": "SAS",
+   "kind": "software",
+   "aliases": [],
+   "onetId": "2.E.9.d",
+   "onetName": "SAS",
+   "taxonomyRef": null,
+   "escoLabel": null,
+   "occupations": 119
+  },
+  {
+   "id": "sw-shell-script",
+   "name": "Shell script",
+   "kind": "software",
+   "aliases": [
+    "Shell scripting",
+    "Shell"
+   ],
+   "onetId": "2.E.13.c",
+   "onetName": "Shell script",
+   "taxonomyRef": null,
+   "escoLabel": null,
+   "occupations": 43
+  },
+  {
+   "id": "sw-slack",
+   "name": "Slack",
+   "kind": "software",
+   "aliases": [],
+   "onetId": "2.E.16.i",
+   "onetName": "Slack",
+   "taxonomyRef": null,
+   "escoLabel": null,
+   "occupations": 27
+  },
+  {
+   "id": "sw-splunk-enterprise",
+   "name": "Splunk Enterprise",
+   "kind": "software",
+   "aliases": [],
+   "onetId": "2.E.11.e",
+   "onetName": "Splunk Enterprise",
+   "taxonomyRef": null,
+   "escoLabel": null,
+   "occupations": 40
+  },
+  {
+   "id": "sw-teradata-database",
+   "name": "Teradata Database",
+   "kind": "software",
+   "aliases": [],
+   "onetId": "2.E.6.d",
+   "onetName": "Teradata Database",
+   "taxonomyRef": null,
+   "escoLabel": null,
+   "occupations": 53
+  },
+  {
+   "id": "sw-the-mathworks-matlab",
+   "name": "MATLAB",
+   "kind": "software",
+   "aliases": [
+    "The MathWorks MATLAB"
+   ],
+   "onetId": "2.E.9.d",
+   "onetName": "The MathWorks MATLAB",
+   "taxonomyRef": null,
+   "escoLabel": null,
+   "occupations": 111
+  },
+  {
+   "id": "sw-yardi-software",
+   "name": "Yardi software",
+   "kind": "software",
+   "aliases": [
+    "Yardi"
+   ],
+   "onetId": "2.E.6.f",
+   "onetName": "Yardi software",
+   "taxonomyRef": null,
+   "escoLabel": null,
+   "occupations": 32
+  },
+  {
+   "id": "sw-cisco-webex",
+   "name": "Cisco Webex",
+   "kind": "software",
+   "aliases": [],
+   "onetId": "2.E.16.b",
+   "onetName": "Cisco Webex",
+   "taxonomyRef": null,
+   "escoLabel": null,
+   "occupations": 27
+  },
+  {
+   "id": "sw-adobe-after-effects",
+   "name": "Adobe After Effects",
+   "kind": "software",
+   "aliases": [
+    "After Effects"
+   ],
+   "onetId": "2.E.4.c",
+   "onetName": "Adobe After Effects",
+   "taxonomyRef": null,
+   "escoLabel": null,
+   "occupations": 41
+  },
+  {
+   "id": "sw-adobe-illustrator",
+   "name": "Adobe Illustrator",
+   "kind": "software",
+   "aliases": [
+    "Illustrator"
+   ],
+   "onetId": "2.E.4.b",
+   "onetName": "Adobe Illustrator",
+   "taxonomyRef": null,
+   "escoLabel": null,
+   "occupations": 100
+  },
+  {
+   "id": "sw-adobe-indesign",
+   "name": "Adobe InDesign",
+   "kind": "software",
+   "aliases": [
+    "InDesign"
+   ],
+   "onetId": "2.E.4.k",
+   "onetName": "Adobe InDesign",
+   "taxonomyRef": null,
+   "escoLabel": null,
+   "occupations": 88
+  },
+  {
+   "id": "sw-hypertext-markup-language-html",
+   "name": "HTML",
+   "kind": "software",
+   "aliases": [
+    "Hypertext markup language HTML",
+    "HTML5"
+   ],
+   "onetId": "2.E.7.h",
+   "onetName": "Hypertext markup language HTML",
+   "taxonomyRef": null,
+   "escoLabel": null,
+   "occupations": 78
+  },
+  {
+   "id": "sw-javascript",
+   "name": "JavaScript",
+   "kind": "software",
+   "aliases": [
+    "JS",
+    "ES6",
+    "Vanilla JS"
+   ],
+   "onetId": "2.E.7.h",
+   "onetName": "JavaScript",
+   "taxonomyRef": null,
+   "escoLabel": null,
+   "occupations": 84
+  },
+  {
+   "id": "sw-wordpress",
+   "name": "WordPress",
+   "kind": "software",
+   "aliases": [],
+   "onetId": "2.E.4.g",
+   "onetName": "WordPress",
+   "taxonomyRef": null,
+   "escoLabel": null,
+   "occupations": 21
+  },
+  {
+   "id": "sw-amazon-redshift",
+   "name": "Amazon Redshift",
+   "kind": "software",
+   "aliases": [
+    "Redshift"
+   ],
+   "onetId": "2.E.6.f",
+   "onetName": "Amazon Redshift",
+   "taxonomyRef": null,
+   "escoLabel": null,
+   "occupations": 27
+  },
+  {
+   "id": "sw-apache-cassandra",
+   "name": "Apache Cassandra",
+   "kind": "software",
+   "aliases": [
+    "Cassandra"
+   ],
+   "onetId": "2.E.6.d",
+   "onetName": "Apache Cassandra",
+   "taxonomyRef": null,
+   "escoLabel": null,
+   "occupations": 29
+  },
+  {
+   "id": "sw-apache-hive",
+   "name": "Apache Hive",
+   "kind": "software",
+   "aliases": [
+    "Hive"
+   ],
+   "onetId": "2.E.6.d",
+   "onetName": "Apache Hive",
+   "taxonomyRef": null,
+   "escoLabel": null,
+   "occupations": 31
+  },
+  {
+   "id": "sw-asana",
+   "name": "Asana",
+   "kind": "software",
+   "aliases": [],
+   "onetId": "2.E.16.i",
+   "onetName": "Asana",
+   "taxonomyRef": null,
+   "escoLabel": null,
+   "occupations": 5
+  },
+  {
+   "id": "sw-c",
+   "name": "C",
+   "kind": "software",
+   "aliases": [],
+   "onetId": "2.E.7.b",
+   "onetName": "C",
+   "taxonomyRef": null,
+   "escoLabel": null,
+   "occupations": 69
+  },
+  {
+   "id": "sw-canva",
+   "name": "Canva",
+   "kind": "software",
+   "aliases": [],
+   "onetId": "2.E.4.b",
+   "onetName": "Canva",
+   "taxonomyRef": null,
+   "escoLabel": null,
+   "occupations": 11
+  },
+  {
+   "id": "sw-cascading-style-sheets-css",
+   "name": "CSS",
+   "kind": "software",
+   "aliases": [
+    "Cascading style sheets CSS",
+    "CSS3",
+    "SCSS",
+    "Sass"
+   ],
+   "onetId": "2.E.7.h",
+   "onetName": "Cascading style sheets CSS",
+   "taxonomyRef": null,
+   "escoLabel": null,
+   "occupations": 35
+  },
+  {
+   "id": "sw-elasticsearch",
+   "name": "Elasticsearch",
+   "kind": "software",
+   "aliases": [],
+   "onetId": "2.E.6.d",
+   "onetName": "Elasticsearch",
+   "taxonomyRef": null,
+   "escoLabel": null,
+   "occupations": 25
+  },
+  {
+   "id": "sw-figma",
+   "name": "Figma",
+   "kind": "software",
+   "aliases": [],
+   "onetId": "2.E.7.d",
+   "onetName": "Figma",
+   "taxonomyRef": null,
+   "escoLabel": null,
+   "occupations": 9
+  },
+  {
+   "id": "sw-github",
+   "name": "GitHub",
+   "kind": "software",
+   "aliases": [],
+   "onetId": "2.E.10.a",
+   "onetName": "GitHub",
+   "taxonomyRef": null,
+   "escoLabel": null,
+   "occupations": 35
+  },
+  {
+   "id": "sw-google-looker-analytics",
+   "name": "Google Looker Analytics",
+   "kind": "software",
+   "aliases": [
+    "Looker Analytics",
+    "Looker"
+   ],
+   "onetId": "2.E.6.m",
+   "onetName": "Google Looker Analytics",
+   "taxonomyRef": null,
+   "escoLabel": null,
+   "occupations": 6
+  },
+  {
+   "id": "sw-microsoft-azure-software",
+   "name": "Microsoft Azure software",
+   "kind": "software",
+   "aliases": [
+    "Microsoft Azure",
+    "Azure"
+   ],
+   "onetId": "2.E.7.b",
+   "onetName": "Microsoft Azure software",
+   "taxonomyRef": null,
+   "escoLabel": null,
+   "occupations": 48
+  },
+  {
+   "id": "sw-microsoft-teams",
+   "name": "Microsoft Teams",
+   "kind": "software",
+   "aliases": [],
+   "onetId": "2.E.1.e",
+   "onetName": "Microsoft Teams",
+   "taxonomyRef": null,
+   "escoLabel": null,
+   "occupations": 32
+  },
+  {
+   "id": "sw-mysql",
+   "name": "MySQL",
+   "kind": "software",
+   "aliases": [],
+   "onetId": "2.E.6.f",
+   "onetName": "MySQL",
+   "taxonomyRef": null,
+   "escoLabel": null,
+   "occupations": 50
+  },
+  {
+   "id": "sw-nosql",
+   "name": "NoSQL",
+   "kind": "software",
+   "aliases": [],
+   "onetId": "2.E.6.d",
+   "onetName": "NoSQL",
+   "taxonomyRef": null,
+   "escoLabel": null,
+   "occupations": 30
+  },
+  {
+   "id": "sw-oracle-pl-sql",
+   "name": "Oracle PL/SQL",
+   "kind": "software",
+   "aliases": [
+    "PL/SQL"
+   ],
+   "onetId": "2.E.6.d",
+   "onetName": "Oracle PL/SQL",
+   "taxonomyRef": null,
+   "escoLabel": null,
+   "occupations": 24
+  },
+  {
+   "id": "sw-ruby",
+   "name": "Ruby",
+   "kind": "software",
+   "aliases": [],
+   "onetId": "2.E.7.b",
+   "onetName": "Ruby",
+   "taxonomyRef": null,
+   "escoLabel": null,
+   "occupations": 33
+  },
+  {
+   "id": "sw-swift",
+   "name": "Swift",
+   "kind": "software",
+   "aliases": [],
+   "onetId": "2.E.7.e",
+   "onetName": "Swift",
+   "taxonomyRef": null,
+   "escoLabel": null,
+   "occupations": 25
+  },
+  {
+   "id": "sw-tiktok",
+   "name": "TikTok",
+   "kind": "software",
+   "aliases": [],
+   "onetId": "2.E.4.c",
+   "onetName": "TikTok",
+   "taxonomyRef": null,
+   "escoLabel": null,
+   "occupations": 9
+  },
+  {
+   "id": "sw-bentley-microstation",
+   "name": "Bentley MicroStation",
+   "kind": "software",
+   "aliases": [],
+   "onetId": "2.E.9.c",
+   "onetName": "Bentley MicroStation",
+   "taxonomyRef": null,
+   "escoLabel": null,
+   "occupations": 48
+  },
+  {
+   "id": "sw-eclipse-ide",
+   "name": "Eclipse IDE",
+   "kind": "software",
+   "aliases": [],
+   "onetId": "2.E.7.b",
+   "onetName": "Eclipse IDE",
+   "taxonomyRef": null,
+   "escoLabel": null,
+   "occupations": 31
+  },
+  {
+   "id": "sw-zoom",
+   "name": "Zoom",
+   "kind": "software",
+   "aliases": [],
+   "onetId": "2.E.16.b",
+   "onetName": "Zoom",
+   "taxonomyRef": null,
+   "escoLabel": null,
+   "occupations": 52
+  },
+  {
+   "id": "sw-google-workspace-software",
+   "name": "Google Workspace software",
+   "kind": "software",
+   "aliases": [
+    "Google Workspace",
+    "Workspace",
+    "G Suite"
+   ],
+   "onetId": "2.E.1.k",
+   "onetName": "Google Workspace software",
+   "taxonomyRef": null,
+   "escoLabel": null,
+   "occupations": 26
+  },
+  {
+   "id": "sw-blackbaud-the-raiser-s-edge",
+   "name": "Blackbaud The Raiser's Edge",
+   "kind": "software",
+   "aliases": [],
+   "onetId": "2.E.6.c",
+   "onetName": "Blackbaud The Raiser's Edge",
+   "taxonomyRef": null,
+   "escoLabel": null,
+   "occupations": 2
+  },
+  {
+   "id": "sw-autodesk-revit",
+   "name": "Autodesk Revit",
+   "kind": "software",
+   "aliases": [
+    "Revit"
+   ],
+   "onetId": "2.E.9.c",
+   "onetName": "Autodesk Revit",
+   "taxonomyRef": null,
+   "escoLabel": null,
+   "occupations": 40
+  },
+  {
+   "id": "sw-apache-maven",
+   "name": "Apache Maven",
+   "kind": "software",
+   "aliases": [],
+   "onetId": "2.E.7.b",
+   "onetName": "Apache Maven",
+   "taxonomyRef": null,
+   "escoLabel": null,
+   "occupations": 21
+  },
+  {
+   "id": "sw-apache-tomcat",
+   "name": "Apache Tomcat",
+   "kind": "software",
+   "aliases": [
+    "Tomcat"
+   ],
+   "onetId": "2.E.7.h",
+   "onetName": "Apache Tomcat",
+   "taxonomyRef": null,
+   "escoLabel": null,
+   "occupations": 23
+  },
+  {
+   "id": "sw-csharp",
+   "name": "C#",
+   "kind": "software",
+   "aliases": [
+    "CSharp"
+   ],
+   "onetId": "2.E.7.e",
+   "onetName": "C#",
+   "taxonomyRef": null,
+   "escoLabel": null,
+   "occupations": 55
+  },
+  {
+   "id": "sw-cpp",
+   "name": "C++",
+   "kind": "software",
+   "aliases": [],
+   "onetId": "2.E.7.e",
+   "onetName": "C++",
+   "taxonomyRef": null,
+   "escoLabel": null,
+   "occupations": 110
+  },
+  {
+   "id": "sw-enterprise-application-integration-eai-software",
+   "name": "Enterprise application integration EAI software",
+   "kind": "software",
+   "aliases": [
+    "Enterprise application integration EAI"
+   ],
+   "onetId": "2.E.7.c",
+   "onetName": "Enterprise application integration EAI software",
+   "taxonomyRef": null,
+   "escoLabel": null,
+   "occupations": 3
+  },
+  {
+   "id": "sw-linux",
+   "name": "Linux",
+   "kind": "software",
+   "aliases": [],
+   "onetId": "2.E.13.c",
+   "onetName": "Linux",
+   "taxonomyRef": null,
+   "escoLabel": null,
+   "occupations": 122
+  },
+  {
+   "id": "sw-microsoft-net-framework",
+   "name": "Microsoft .NET Framework",
+   "kind": "software",
+   "aliases": [
+    ".NET Framework",
+    ".NET",
+    "dotnet",
+    ".NET Core"
+   ],
+   "onetId": "2.E.7.b",
+   "onetName": "Microsoft .NET Framework",
+   "taxonomyRef": null,
+   "escoLabel": null,
+   "occupations": 31
+  },
+  {
+   "id": "sw-microsoft-active-server-pages-asp",
+   "name": "Microsoft Active Server Pages ASP",
+   "kind": "software",
+   "aliases": [
+    "Active Server Pages ASP"
+   ],
+   "onetId": "2.E.7.h",
+   "onetName": "Microsoft Active Server Pages ASP",
+   "taxonomyRef": null,
+   "escoLabel": null,
+   "occupations": 49
+  },
+  {
+   "id": "sw-microsoft-sql-server-reporting-services-ssrs",
+   "name": "Microsoft SQL Server Reporting Services SSRS",
+   "kind": "software",
+   "aliases": [
+    "SQL Server Reporting Services SSRS"
+   ],
+   "onetId": "2.E.7.e",
+   "onetName": "Microsoft SQL Server Reporting Services SSRS",
+   "taxonomyRef": null,
+   "escoLabel": null,
+   "occupations": 33
+  },
+  {
+   "id": "sw-microsoft-visual-studio",
+   "name": "Microsoft Visual Studio",
+   "kind": "software",
+   "aliases": [
+    "Visual Studio"
+   ],
+   "onetId": "2.E.7.b",
+   "onetName": "Microsoft Visual Studio",
+   "taxonomyRef": null,
+   "escoLabel": null,
+   "occupations": 46
+  },
+  {
+   "id": "sw-microsoft-windows-server",
+   "name": "Microsoft Windows Server",
+   "kind": "software",
+   "aliases": [],
+   "onetId": "2.E.10.a",
+   "onetName": "Microsoft Windows Server",
+   "taxonomyRef": null,
+   "escoLabel": null,
+   "occupations": 27
+  },
+  {
+   "id": "sw-mongodb",
+   "name": "MongoDB",
+   "kind": "software",
+   "aliases": [
+    "Mongo"
+   ],
+   "onetId": "2.E.6.d",
+   "onetName": "MongoDB",
+   "taxonomyRef": null,
+   "escoLabel": null,
+   "occupations": 27
+  },
+  {
+   "id": "sw-node-js",
+   "name": "Node.js",
+   "kind": "software",
+   "aliases": [
+    "Node",
+    "NodeJS"
+   ],
+   "onetId": "2.E.7.h",
+   "onetName": "Node.js",
+   "taxonomyRef": null,
+   "escoLabel": null,
+   "occupations": 24
+  },
+  {
+   "id": "sw-oracle-java",
+   "name": "Java",
+   "kind": "software",
+   "aliases": [
+    "Oracle Java"
+   ],
+   "onetId": "2.E.7.e",
+   "onetName": "Oracle Java",
+   "taxonomyRef": null,
+   "escoLabel": null,
+   "occupations": 99
+  },
+  {
+   "id": "sw-perl",
+   "name": "Perl",
+   "kind": "software",
+   "aliases": [],
+   "onetId": "2.E.7.e",
+   "onetName": "Perl",
+   "taxonomyRef": null,
+   "escoLabel": null,
+   "occupations": 66
+  },
+  {
+   "id": "sw-red-hat-enterprise-linux",
+   "name": "Red Hat Enterprise Linux",
+   "kind": "software",
+   "aliases": [
+    "Enterprise Linux"
+   ],
+   "onetId": "2.E.13.c",
+   "onetName": "Red Hat Enterprise Linux",
+   "taxonomyRef": null,
+   "escoLabel": null,
+   "occupations": 26
+  },
+  {
+   "id": "sw-spring-framework",
+   "name": "Spring Framework",
+   "kind": "software",
+   "aliases": [],
+   "onetId": "2.E.7.h",
+   "onetName": "Spring Framework",
+   "taxonomyRef": null,
+   "escoLabel": null,
+   "occupations": 16
+  },
+  {
+   "id": "sw-unix",
+   "name": "UNIX",
+   "kind": "software",
+   "aliases": [],
+   "onetId": "2.E.13.c",
+   "onetName": "UNIX",
+   "taxonomyRef": null,
+   "escoLabel": null,
+   "occupations": 89
+  },
+  {
+   "id": "sw-alteryx-software",
+   "name": "Alteryx software",
+   "kind": "software",
+   "aliases": [
+    "Alteryx"
+   ],
+   "onetId": "2.E.6.m",
+   "onetName": "Alteryx software",
+   "taxonomyRef": null,
+   "escoLabel": null,
+   "occupations": 8
+  },
+  {
+   "id": "sw-workday-software",
+   "name": "Workday software",
+   "kind": "software",
+   "aliases": [
+    "Workday"
+   ],
+   "onetId": "2.E.2.b",
+   "onetName": "Workday software",
+   "taxonomyRef": null,
+   "escoLabel": null,
+   "occupations": 13
+  },
+  {
+   "id": "sw-selenium",
+   "name": "Selenium",
+   "kind": "software",
+   "aliases": [],
+   "onetId": "2.E.7.f",
+   "onetName": "Selenium",
+   "taxonomyRef": null,
+   "escoLabel": null,
+   "occupations": 22
+  },
+  {
+   "id": "sw-apache-kafka",
+   "name": "Apache Kafka",
+   "kind": "software",
+   "aliases": [
+    "Kafka"
+   ],
+   "onetId": "2.E.7.b",
+   "onetName": "Apache Kafka",
+   "taxonomyRef": null,
+   "escoLabel": null,
+   "occupations": 27
+  },
+  {
+   "id": "sw-purchasing-software",
+   "name": "Purchasing software",
+   "kind": "software",
+   "aliases": [
+    "Purchasing"
+   ],
+   "onetId": "2.E.1.b",
+   "onetName": "Purchasing software",
+   "taxonomyRef": null,
+   "escoLabel": null,
+   "occupations": 3
+  },
+  {
+   "id": "sw-autodesk-autocad-civil-3d",
+   "name": "Autodesk AutoCAD Civil 3D",
+   "kind": "software",
+   "aliases": [
+    "AutoCAD Civil 3D"
+   ],
+   "onetId": "2.E.9.c",
+   "onetName": "Autodesk AutoCAD Civil 3D",
+   "taxonomyRef": null,
+   "escoLabel": null,
+   "occupations": 30
+  },
+  {
+   "id": "sw-warehouse-management-system-wms",
+   "name": "Warehouse management system WMS",
+   "kind": "software",
+   "aliases": [],
+   "onetId": "2.E.1.d",
+   "onetName": "Warehouse management system WMS",
+   "taxonomyRef": null,
+   "escoLabel": null,
+   "occupations": 9
+  },
+  {
+   "id": "sw-inventory-management-systems",
+   "name": "Inventory management systems",
+   "kind": "software",
+   "aliases": [],
+   "onetId": "2.E.1.f",
+   "onetName": "Inventory management systems",
+   "taxonomyRef": null,
+   "escoLabel": null,
+   "occupations": 6
+  },
+  {
+   "id": "sw-meditech-software",
+   "name": "MEDITECH software",
+   "kind": "software",
+   "aliases": [
+    "MEDITECH"
+   ],
+   "onetId": "2.E.9.i",
+   "onetName": "MEDITECH software",
+   "taxonomyRef": null,
+   "escoLabel": null,
+   "occupations": 77
+  },
+  {
+   "id": "sw-oracle-hris",
+   "name": "Oracle HRIS",
+   "kind": "software",
+   "aliases": [
+    "HRIS"
+   ],
+   "onetId": "2.E.1.c",
+   "onetName": "Oracle HRIS",
+   "taxonomyRef": null,
+   "escoLabel": null,
+   "occupations": 7
+  },
+  {
+   "id": "sw-applicant-tracking-software",
+   "name": "Applicant tracking software",
+   "kind": "software",
+   "aliases": [
+    "Applicant tracking"
+   ],
+   "onetId": "2.E.1.c",
+   "onetName": "Applicant tracking software",
+   "taxonomyRef": null,
+   "escoLabel": null,
+   "occupations": 3
+  },
+  {
+   "id": "sw-epic-systems",
+   "name": "Epic Systems",
+   "kind": "software",
+   "aliases": [],
+   "onetId": "2.E.9.i",
+   "onetName": "Epic Systems",
+   "taxonomyRef": null,
+   "escoLabel": null,
+   "occupations": 63
+  },
+  {
+   "id": "sw-learning-management-system-lms",
+   "name": "Learning management system LMS",
+   "kind": "software",
+   "aliases": [],
+   "onetId": "2.E.8.b",
+   "onetName": "Learning management system LMS",
+   "taxonomyRef": null,
+   "escoLabel": null,
+   "occupations": 30
+  },
+  {
+   "id": "sw-procore-software",
+   "name": "Procore software",
+   "kind": "software",
+   "aliases": [
+    "Procore"
+   ],
+   "onetId": "2.E.9.d",
+   "onetName": "Procore software",
+   "taxonomyRef": null,
+   "escoLabel": null,
+   "occupations": 6
+  },
+  {
+   "id": "sw-trimble-sketchup-pro",
+   "name": "Trimble SketchUp Pro",
+   "kind": "software",
+   "aliases": [
+    "SketchUp"
+   ],
+   "onetId": "2.E.4.b",
+   "onetName": "Trimble SketchUp Pro",
+   "taxonomyRef": null,
+   "escoLabel": null,
+   "occupations": 37
+  },
+  {
+   "id": "sw-student-information-systems-sis-software",
+   "name": "Student information systems SIS software",
+   "kind": "software",
+   "aliases": [
+    "Student information systems SIS"
+   ],
+   "onetId": "2.E.6.f",
+   "onetName": "Student information systems SIS software",
+   "taxonomyRef": null,
+   "escoLabel": null,
+   "occupations": 2
+  },
+  {
+   "id": "sw-amazon-dynamodb",
+   "name": "Amazon DynamoDB",
+   "kind": "software",
+   "aliases": [
+    "DynamoDB",
+    "AWS DynamoDB"
+   ],
+   "onetId": "2.E.6.d",
+   "onetName": "Amazon DynamoDB",
+   "taxonomyRef": null,
+   "escoLabel": null,
+   "occupations": 20
+  },
+  {
+   "id": "sw-amazon-elastic-compute-cloud-ec2",
+   "name": "Amazon EC2",
+   "kind": "software",
+   "aliases": [
+    "Amazon Elastic Compute Cloud EC2",
+    "Elastic Compute Cloud EC2",
+    "EC2",
+    "AWS EC2"
+   ],
+   "onetId": "2.E.6.f",
+   "onetName": "Amazon Elastic Compute Cloud EC2",
+   "taxonomyRef": null,
+   "escoLabel": null,
+   "occupations": 25
+  },
+  {
+   "id": "sw-ansible-software",
+   "name": "Ansible software",
+   "kind": "software",
+   "aliases": [
+    "Ansible"
+   ],
+   "onetId": "2.E.1.i",
+   "onetName": "Ansible software",
+   "taxonomyRef": null,
+   "escoLabel": null,
+   "occupations": 29
+  },
+  {
+   "id": "sw-bash",
+   "name": "Bash",
+   "kind": "software",
+   "aliases": [],
+   "onetId": "2.E.13.c",
+   "onetName": "Bash",
+   "taxonomyRef": null,
+   "escoLabel": null,
+   "occupations": 35
+  },
+  {
+   "id": "sw-chef",
+   "name": "Chef",
+   "kind": "software",
+   "aliases": [],
+   "onetId": "2.E.7.a",
+   "onetName": "Chef",
+   "taxonomyRef": null,
+   "escoLabel": null,
+   "occupations": 21
+  },
+  {
+   "id": "sw-dassault-systemes-solidworks",
+   "name": "Dassault Systemes SolidWorks",
+   "kind": "software",
+   "aliases": [
+    "SolidWorks"
+   ],
+   "onetId": "2.E.9.c",
+   "onetName": "Dassault Systemes SolidWorks",
+   "taxonomyRef": null,
+   "escoLabel": null,
+   "occupations": 58
+  },
+  {
+   "id": "sw-django",
+   "name": "Django",
+   "kind": "software",
+   "aliases": [],
+   "onetId": "2.E.7.h",
+   "onetName": "Django",
+   "taxonomyRef": null,
+   "escoLabel": null,
+   "occupations": 21
+  },
+  {
+   "id": "sw-docker",
+   "name": "Docker",
+   "kind": "software",
+   "aliases": [],
+   "onetId": "2.E.10.a",
+   "onetName": "Docker",
+   "taxonomyRef": null,
+   "escoLabel": null,
+   "occupations": 28
+  },
+  {
+   "id": "sw-esri-arcgis-software",
+   "name": "ESRI ArcGIS software",
+   "kind": "software",
+   "aliases": [
+    "ESRI ArcGIS",
+    "ArcGIS"
+   ],
+   "onetId": "2.E.8.h",
+   "onetName": "ESRI ArcGIS software",
+   "taxonomyRef": null,
+   "escoLabel": null,
+   "occupations": 93
+  },
+  {
+   "id": "sw-git",
+   "name": "Git",
+   "kind": "software",
+   "aliases": [
+    "Git version control"
+   ],
+   "onetId": "2.E.5.c",
+   "onetName": "Git",
+   "taxonomyRef": null,
+   "escoLabel": null,
+   "occupations": 47
+  },
+  {
+   "id": "sw-go",
+   "name": "Go",
+   "kind": "software",
+   "aliases": [
+    "Golang"
+   ],
+   "onetId": "2.E.7.b",
+   "onetName": "Go",
+   "taxonomyRef": null,
+   "escoLabel": null,
+   "occupations": 28
+  },
+  {
+   "id": "sw-javascript-object-notation-json",
+   "name": "JSON",
+   "kind": "software",
+   "aliases": [
+    "JavaScript Object Notation JSON"
+   ],
+   "onetId": "2.E.7.h",
+   "onetName": "JavaScript Object Notation JSON",
+   "taxonomyRef": null,
+   "escoLabel": null,
+   "occupations": 26
+  },
+  {
+   "id": "sw-react",
+   "name": "React",
+   "kind": "software",
+   "aliases": [
+    "React.js",
+    "ReactJS"
+   ],
+   "onetId": "2.E.7.h",
+   "onetName": "React",
+   "taxonomyRef": null,
+   "escoLabel": null,
+   "occupations": 16
+  },
+  {
+   "id": "sw-scala",
+   "name": "Scala",
+   "kind": "software",
+   "aliases": [],
+   "onetId": "2.E.7.e",
+   "onetName": "Scala",
+   "taxonomyRef": null,
+   "escoLabel": null,
+   "occupations": 23
+  },
+  {
+   "id": "sw-microsoft-sql-server-integration-services-ssis",
+   "name": "Microsoft SQL Server Integration Services SSIS",
+   "kind": "software",
+   "aliases": [
+    "SQL Server Integration Services SSIS"
+   ],
+   "onetId": "2.E.7.c",
+   "onetName": "Microsoft SQL Server Integration Services SSIS",
+   "taxonomyRef": null,
+   "escoLabel": null,
+   "occupations": 19
+  },
+  {
+   "id": "sw-property-management-system-pms-software",
+   "name": "Property management system PMS software",
+   "kind": "software",
+   "aliases": [
+    "Property management system PMS"
+   ],
+   "onetId": "2.E.6.f",
+   "onetName": "Property management system PMS software",
+   "taxonomyRef": null,
+   "escoLabel": null,
+   "occupations": 2
+  },
+  {
+   "id": "sw-eclinicalworks-ehr-software",
+   "name": "eClinicalWorks EHR software",
+   "kind": "software",
+   "aliases": [
+    "eClinicalWorks EHR"
+   ],
+   "onetId": "2.E.9.i",
+   "onetName": "eClinicalWorks EHR software",
+   "taxonomyRef": null,
+   "escoLabel": null,
+   "occupations": 48
+  },
+  {
+   "id": "sw-google-sheets",
+   "name": "Google Sheets",
+   "kind": "software",
+   "aliases": [
+    "Sheets"
+   ],
+   "onetId": "2.E.4.i",
+   "onetName": "Google Sheets",
+   "taxonomyRef": null,
+   "escoLabel": null,
+   "occupations": 8
+  },
+  {
+   "id": "sw-henry-schein-dentrix",
+   "name": "Henry Schein Dentrix",
+   "kind": "software",
+   "aliases": [],
+   "onetId": "2.E.9.i",
+   "onetName": "Henry Schein Dentrix",
+   "taxonomyRef": null,
+   "escoLabel": null,
+   "occupations": 12
+  },
+  {
+   "id": "sw-clinical-trial-management-software",
+   "name": "Clinical trial management software",
+   "kind": "software",
+   "aliases": [
+    "Clinical trial management"
+   ],
+   "onetId": "2.E.6.f",
+   "onetName": "Clinical trial management software",
+   "taxonomyRef": null,
+   "escoLabel": null,
+   "occupations": 1
+  },
+  {
+   "id": "sw-geographic-information-system-gis-systems",
+   "name": "Geographic information system GIS systems",
+   "kind": "software",
+   "aliases": [],
+   "onetId": "2.E.8.h",
+   "onetName": "Geographic information system GIS systems",
+   "taxonomyRef": null,
+   "escoLabel": null,
+   "occupations": 20
+  },
+  {
+   "id": "sw-apple-safari",
+   "name": "Apple Safari",
+   "kind": "software",
+   "aliases": [
+    "Safari"
+   ],
+   "onetId": "2.E.10.e",
+   "onetName": "Apple Safari",
+   "taxonomyRef": null,
+   "escoLabel": null,
+   "occupations": 21
+  },
+  {
+   "id": "sw-reporting-software",
+   "name": "Reporting software",
+   "kind": "software",
+   "aliases": [
+    "Reporting"
+   ],
+   "onetId": "2.E.6.e",
+   "onetName": "Reporting software",
+   "taxonomyRef": null,
+   "escoLabel": null,
+   "occupations": 2
+  },
+  {
+   "id": "sw-business-software-applications",
+   "name": "Business software applications",
+   "kind": "software",
+   "aliases": [],
+   "onetId": "2.E.1.k",
+   "onetName": "Business software applications",
+   "taxonomyRef": null,
+   "escoLabel": null,
+   "occupations": 1
+  },
+  {
+   "id": "sw-microsoft-powershell",
+   "name": "Microsoft PowerShell",
+   "kind": "software",
+   "aliases": [
+    "PowerShell"
+   ],
+   "onetId": "2.E.7.b",
+   "onetName": "Microsoft PowerShell",
+   "taxonomyRef": null,
+   "escoLabel": null,
+   "occupations": 29
+  },
+  {
+   "id": "sw-google-angular",
+   "name": "Angular",
+   "kind": "software",
+   "aliases": [
+    "Google Angular",
+    "AngularJS"
+   ],
+   "onetId": "2.E.7.h",
+   "onetName": "Google Angular",
+   "taxonomyRef": null,
+   "escoLabel": null,
+   "occupations": 19
+  },
+  {
+   "id": "sw-xactware-xactimate",
+   "name": "Xactware Xactimate",
+   "kind": "software",
+   "aliases": [],
+   "onetId": "2.E.6.f",
+   "onetName": "Xactware Xactimate",
+   "taxonomyRef": null,
+   "escoLabel": null,
+   "occupations": 1
+  },
+  {
+   "id": "sw-disassembler-software",
+   "name": "Disassembler software",
+   "kind": "software",
+   "aliases": [
+    "Disassembler"
+   ],
+   "onetId": "2.E.7.i",
+   "onetName": "Disassembler software",
+   "taxonomyRef": null,
+   "escoLabel": null,
+   "occupations": 3
+  },
+  {
+   "id": "sw-apple-ios",
+   "name": "iOS",
+   "kind": "software",
+   "aliases": [
+    "Apple iOS"
+   ],
+   "onetId": "2.E.13.c",
+   "onetName": "Apple iOS",
+   "taxonomyRef": null,
+   "escoLabel": null,
+   "occupations": 17
+  },
+  {
+   "id": "sw-google-android",
+   "name": "Android",
+   "kind": "software",
+   "aliases": [
+    "Google Android"
+   ],
+   "onetId": "2.E.13.c",
+   "onetName": "Google Android",
+   "taxonomyRef": null,
+   "escoLabel": null,
+   "occupations": 12
+  },
+  {
+   "id": "sw-transact-sql",
+   "name": "Transact-SQL",
+   "kind": "software",
+   "aliases": [
+    "T-SQL"
+   ],
+   "onetId": "2.E.6.f",
+   "onetName": "Transact-SQL",
+   "taxonomyRef": null,
+   "escoLabel": null,
+   "occupations": 19
+  },
+  {
+   "id": "sw-constructconnect-planswift",
+   "name": "ConstructConnect PlanSwift",
+   "kind": "software",
+   "aliases": [],
+   "onetId": "2.E.1.e",
+   "onetName": "ConstructConnect PlanSwift",
+   "taxonomyRef": null,
+   "escoLabel": null,
+   "occupations": 1
+  },
+  {
+   "id": "sw-on-center-on-screen-takeoff",
+   "name": "On Center On-Screen Takeoff",
+   "kind": "software",
+   "aliases": [],
+   "onetId": "2.E.1.e",
+   "onetName": "On Center On-Screen Takeoff",
+   "taxonomyRef": null,
+   "escoLabel": null,
+   "occupations": 1
+  },
+  {
+   "id": "sw-kubernetes",
+   "name": "Kubernetes",
+   "kind": "software",
+   "aliases": [
+    "K8s"
+   ],
+   "onetId": "2.E.10.a",
+   "onetName": "Kubernetes",
+   "taxonomyRef": null,
+   "escoLabel": null,
+   "occupations": 15
+  },
+  {
+   "id": "sw-servicenow",
+   "name": "ServiceNow",
+   "kind": "software",
+   "aliases": [],
+   "onetId": "2.E.6.f",
+   "onetName": "ServiceNow",
+   "taxonomyRef": null,
+   "escoLabel": null,
+   "occupations": 18
+  },
+  {
+   "id": "sw-apache-spark",
+   "name": "Apache Spark",
+   "kind": "software",
+   "aliases": [
+    "Spark"
+   ],
+   "onetId": "2.E.6.m",
+   "onetName": "Apache Spark",
+   "taxonomyRef": null,
+   "escoLabel": null,
+   "occupations": 23
+  },
+  {
+   "id": "sw-apache-subversion-svn",
+   "name": "Subversion (SVN)",
+   "kind": "software",
+   "aliases": [
+    "Apache Subversion SVN",
+    "Subversion SVN",
+    "SVN"
+   ],
+   "onetId": "2.E.5.c",
+   "onetName": "Apache Subversion SVN",
+   "taxonomyRef": null,
+   "escoLabel": null,
+   "occupations": 24
+  },
+  {
+   "id": "sw-hibernate-orm",
+   "name": "Hibernate ORM",
+   "kind": "software",
+   "aliases": [],
+   "onetId": "2.E.6.j",
+   "onetName": "Hibernate ORM",
+   "taxonomyRef": null,
+   "escoLabel": null,
+   "occupations": 16
+  },
+  {
+   "id": "sw-jquery",
+   "name": "jQuery",
+   "kind": "software",
+   "aliases": [
+    "jQuery UI"
+   ],
+   "onetId": "2.E.7.e",
+   "onetName": "jQuery",
+   "taxonomyRef": null,
+   "escoLabel": null,
+   "occupations": 27
+  },
+  {
+   "id": "sw-junit",
+   "name": "JUnit",
+   "kind": "software",
+   "aliases": [],
+   "onetId": "2.E.7.f",
+   "onetName": "JUnit",
+   "taxonomyRef": null,
+   "escoLabel": null,
+   "occupations": 20
+  },
+  {
+   "id": "sw-microsoft-asp-net",
+   "name": "Microsoft ASP.NET",
+   "kind": "software",
+   "aliases": [
+    "ASP.NET"
+   ],
+   "onetId": "2.E.7.h",
+   "onetName": "Microsoft ASP.NET",
+   "taxonomyRef": null,
+   "escoLabel": null,
+   "occupations": 21
+  },
+  {
+   "id": "sw-microsoft-team-foundation-server",
+   "name": "Microsoft Team Foundation Server",
+   "kind": "software",
+   "aliases": [
+    "Team Foundation Server"
+   ],
+   "onetId": "2.E.1.e",
+   "onetName": "Microsoft Team Foundation Server",
+   "taxonomyRef": null,
+   "escoLabel": null,
+   "occupations": 6
+  },
+  {
+   "id": "sw-adobe-analytics",
+   "name": "Adobe Analytics",
+   "kind": "software",
+   "aliases": [],
+   "onetId": "2.E.9.d",
+   "onetName": "Adobe Analytics",
+   "taxonomyRef": null,
+   "escoLabel": null,
+   "occupations": 1
+  },
+  {
+   "id": "sw-ahrefs-site-explorer",
+   "name": "Ahrefs Site Explorer",
+   "kind": "software",
+   "aliases": [],
+   "onetId": "2.E.7.h",
+   "onetName": "Ahrefs Site Explorer",
+   "taxonomyRef": null,
+   "escoLabel": null,
+   "occupations": 1
+  },
+  {
+   "id": "sw-bing-ads",
+   "name": "Bing Ads",
+   "kind": "software",
+   "aliases": [],
+   "onetId": "2.E.1.l",
+   "onetName": "Bing Ads",
+   "taxonomyRef": null,
+   "escoLabel": null,
+   "occupations": 1
+  },
+  {
+   "id": "sw-google",
+   "name": "Google",
+   "kind": "software",
+   "aliases": [],
+   "onetId": "2.E.6.f",
+   "onetName": "Google",
+   "taxonomyRef": null,
+   "escoLabel": null,
+   "occupations": 1
+  },
+  {
+   "id": "sw-google-ads",
+   "name": "Google Ads",
+   "kind": "software",
+   "aliases": [],
+   "onetId": "2.E.1.l",
+   "onetName": "Google Ads",
+   "taxonomyRef": null,
+   "escoLabel": null,
+   "occupations": 1
+  },
+  {
+   "id": "sw-google-tag-manager",
+   "name": "Google Tag Manager",
+   "kind": "software",
+   "aliases": [
+    "Tag Manager"
+   ],
+   "onetId": "2.E.1.l",
+   "onetName": "Google Tag Manager",
+   "taxonomyRef": null,
+   "escoLabel": null,
+   "occupations": 1
+  },
+  {
+   "id": "sw-moz-search-engine-optimization-seo-software",
+   "name": "Moz search engine optimization SEO software",
+   "kind": "software",
+   "aliases": [
+    "Moz search engine optimization SEO"
+   ],
+   "onetId": "2.E.7.h",
+   "onetName": "Moz search engine optimization SEO software",
+   "taxonomyRef": null,
+   "escoLabel": null,
+   "occupations": 1
+  },
+  {
+   "id": "sw-screaming-frog-seo-spider",
+   "name": "Screaming Frog SEO Spider",
+   "kind": "software",
+   "aliases": [],
+   "onetId": "2.E.7.h",
+   "onetName": "Screaming Frog SEO Spider",
+   "taxonomyRef": null,
+   "escoLabel": null,
+   "occupations": 1
+  },
+  {
+   "id": "sw-semrush",
+   "name": "Semrush",
+   "kind": "software",
+   "aliases": [],
+   "onetId": "2.E.7.h",
+   "onetName": "Semrush",
+   "taxonomyRef": null,
+   "escoLabel": null,
+   "occupations": 1
+  },
+  {
+   "id": "sw-shopify-software",
+   "name": "Shopify software",
+   "kind": "software",
+   "aliases": [
+    "Shopify"
+   ],
+   "onetId": "2.E.9.j",
+   "onetName": "Shopify software",
+   "taxonomyRef": null,
+   "escoLabel": null,
+   "occupations": 1
+  },
+  {
+   "id": "sw-firewall-software",
+   "name": "Firewall software",
+   "kind": "software",
+   "aliases": [
+    "Firewall"
+   ],
+   "onetId": "2.E.14.c",
+   "onetName": "Firewall software",
+   "taxonomyRef": null,
+   "escoLabel": null,
+   "occupations": 12
+  },
+  {
+   "id": "sw-microsoft-active-directory",
+   "name": "Microsoft Active Directory",
+   "kind": "software",
+   "aliases": [
+    "Active Directory"
+   ],
+   "onetId": "2.E.10.d",
+   "onetName": "Microsoft Active Directory",
+   "taxonomyRef": null,
+   "escoLabel": null,
+   "occupations": 14
+  },
+  {
+   "id": "sw-intuit-turbotax",
+   "name": "Intuit TurboTax",
+   "kind": "software",
+   "aliases": [
+    "TurboTax"
+   ],
+   "onetId": "2.E.2.c",
+   "onetName": "Intuit TurboTax",
+   "taxonomyRef": null,
+   "escoLabel": null,
+   "occupations": 3
+  },
+  {
+   "id": "sw-sap-concur",
+   "name": "SAP Concur",
+   "kind": "software",
+   "aliases": [],
+   "onetId": "2.E.2.a",
+   "onetName": "SAP Concur",
+   "taxonomyRef": null,
+   "escoLabel": null,
+   "occupations": 5
+  },
+  {
+   "id": "sw-pytorch",
+   "name": "PyTorch",
+   "kind": "software",
+   "aliases": [],
+   "onetId": "2.E.6.f",
+   "onetName": "PyTorch",
+   "taxonomyRef": null,
+   "escoLabel": null,
+   "occupations": 4
+  },
+  {
+   "id": "sw-tensorflow",
+   "name": "TensorFlow",
+   "kind": "software",
+   "aliases": [],
+   "onetId": "2.E.9.d",
+   "onetName": "TensorFlow",
+   "taxonomyRef": null,
+   "escoLabel": null,
+   "occupations": 5
+  },
+  {
+   "id": "sw-tax-compliance-property-tax-management-software",
+   "name": "Tax compliance property tax management software",
+   "kind": "software",
+   "aliases": [
+    "Tax compliance property tax management"
+   ],
+   "onetId": "2.E.9.e",
+   "onetName": "Tax compliance property tax management software",
+   "taxonomyRef": null,
+   "escoLabel": null,
+   "occupations": 2
+  },
+  {
+   "id": "sw-tax-software",
+   "name": "Tax software",
+   "kind": "software",
+   "aliases": [
+    "Tax"
+   ],
+   "onetId": "2.E.2.a",
+   "onetName": "Tax software",
+   "taxonomyRef": null,
+   "escoLabel": null,
+   "occupations": 2
+  },
+  {
+   "id": "sw-amazon-web-services-aws-cloudformation",
+   "name": "AWS CloudFormation",
+   "kind": "software",
+   "aliases": [
+    "Amazon Web Services AWS CloudFormation",
+    "Web Services AWS CloudFormation"
+   ],
+   "onetId": "2.E.11.e",
+   "onetName": "Amazon Web Services AWS CloudFormation",
+   "taxonomyRef": null,
+   "escoLabel": null,
+   "occupations": 19
+  },
+  {
+   "id": "sw-ibm-db2",
+   "name": "IBM DB2",
+   "kind": "software",
+   "aliases": [
+    "DB2"
+   ],
+   "onetId": "2.E.6.f",
+   "onetName": "IBM DB2",
+   "taxonomyRef": null,
+   "escoLabel": null,
+   "occupations": 13
+  },
+  {
+   "id": "sw-openai-chatgpt",
+   "name": "OpenAI ChatGPT",
+   "kind": "software",
+   "aliases": [
+    "ChatGPT"
+   ],
+   "onetId": "2.E.7.b",
+   "onetName": "OpenAI ChatGPT",
+   "taxonomyRef": null,
+   "escoLabel": null,
+   "occupations": 6
+  },
+  {
+   "id": "sw-oracle-cloud-software",
+   "name": "Oracle Cloud software",
+   "kind": "software",
+   "aliases": [
+    "Oracle Cloud"
+   ],
+   "onetId": "2.E.11.e",
+   "onetName": "Oracle Cloud software",
+   "taxonomyRef": null,
+   "escoLabel": null,
+   "occupations": 4
+  },
+  {
+   "id": "sw-oracle-java-2-platform-enterprise-edition-j2ee",
+   "name": "Oracle Java 2 Platform Enterprise Edition J2EE",
+   "kind": "software",
+   "aliases": [
+    "Java 2 Platform Enterprise Edition J2EE"
+   ],
+   "onetId": "2.E.7.b",
+   "onetName": "Oracle Java 2 Platform Enterprise Edition J2EE",
+   "taxonomyRef": null,
+   "escoLabel": null,
+   "occupations": 9
+  },
+  {
+   "id": "sw-oracle-sql-developer",
+   "name": "Oracle SQL Developer",
+   "kind": "software",
+   "aliases": [
+    "SQL Developer"
+   ],
+   "onetId": "2.E.7.b",
+   "onetName": "Oracle SQL Developer",
+   "taxonomyRef": null,
+   "escoLabel": null,
+   "occupations": 6
+  },
+  {
+   "id": "sw-red-hat-openshift",
+   "name": "Red Hat OpenShift",
+   "kind": "software",
+   "aliases": [
+    "OpenShift"
+   ],
+   "onetId": "2.E.10.a",
+   "onetName": "Red Hat OpenShift",
+   "taxonomyRef": null,
+   "escoLabel": null,
+   "occupations": 14
+  },
+  {
+   "id": "sw-sap-erp",
+   "name": "SAP ERP",
+   "kind": "software",
+   "aliases": [],
+   "onetId": "2.E.2.b",
+   "onetName": "SAP ERP",
+   "taxonomyRef": null,
+   "escoLabel": null,
+   "occupations": 5
+  },
+  {
+   "id": "sw-spring-boot",
+   "name": "Spring Boot",
+   "kind": "software",
+   "aliases": [
+    "SpringBoot"
+   ],
+   "onetId": "2.E.10.a",
+   "onetName": "Spring Boot",
+   "taxonomyRef": null,
+   "escoLabel": null,
+   "occupations": 14
+  },
+  {
+   "id": "sw-unix-shell",
+   "name": "UNIX Shell",
+   "kind": "software",
+   "aliases": [],
+   "onetId": "2.E.13.c",
+   "onetName": "UNIX Shell",
+   "taxonomyRef": null,
+   "escoLabel": null,
+   "occupations": 25
+  },
+  {
+   "id": "sw-border-gateway-protocol-bgp",
+   "name": "Border Gateway Protocol BGP",
+   "kind": "software",
+   "aliases": [],
+   "onetId": "2.E.12.g",
+   "onetName": "Border Gateway Protocol BGP",
+   "taxonomyRef": null,
+   "escoLabel": null,
+   "occupations": 9
+  },
+  {
+   "id": "sw-emass",
+   "name": "eMASS",
+   "kind": "software",
+   "aliases": [],
+   "onetId": "2.E.9.o",
+   "onetName": "eMASS",
+   "taxonomyRef": null,
+   "escoLabel": null,
+   "occupations": 1
+  },
+  {
+   "id": "sw-mitre-att-ck-software",
+   "name": "MITRE ATT&CK software",
+   "kind": "software",
+   "aliases": [
+    "MITRE ATT&CK"
+   ],
+   "onetId": "2.E.7.f",
+   "onetName": "MITRE ATT&CK software",
+   "taxonomyRef": null,
+   "escoLabel": null,
+   "occupations": 3
+  },
+  {
+   "id": "sw-amazon-web-services-aws-sagemaker",
+   "name": "AWS SageMaker",
+   "kind": "software",
+   "aliases": [
+    "Amazon Web Services AWS SageMaker",
+    "Web Services AWS SageMaker"
+   ],
+   "onetId": "2.E.11.e",
+   "onetName": "Amazon Web Services AWS SageMaker",
+   "taxonomyRef": null,
+   "escoLabel": null,
+   "occupations": 1
+  },
+  {
+   "id": "sw-apache-airflow",
+   "name": "Apache Airflow",
+   "kind": "software",
+   "aliases": [
+    "Airflow"
+   ],
+   "onetId": "2.E.1.o",
+   "onetName": "Apache Airflow",
+   "taxonomyRef": null,
+   "escoLabel": null,
+   "occupations": 6
+  },
+  {
+   "id": "sw-gitlab",
+   "name": "GitLab",
+   "kind": "software",
+   "aliases": [],
+   "onetId": "2.E.10.a",
+   "onetName": "GitLab",
+   "taxonomyRef": null,
+   "escoLabel": null,
+   "occupations": 4
+  },
+  {
+   "id": "sw-grafana-labs-grafana-cloud",
+   "name": "Grafana Labs Grafana Cloud",
+   "kind": "software",
+   "aliases": [],
+   "onetId": "2.E.7.d",
+   "onetName": "Grafana Labs Grafana Cloud",
+   "taxonomyRef": null,
+   "escoLabel": null,
+   "occupations": 5
+  },
+  {
+   "id": "sw-hugging-face",
+   "name": "Hugging Face",
+   "kind": "software",
+   "aliases": [],
+   "onetId": "2.E.7.b",
+   "onetName": "Hugging Face",
+   "taxonomyRef": null,
+   "escoLabel": null,
+   "occupations": 1
+  },
+  {
+   "id": "sw-ibm-terraform",
+   "name": "Terraform",
+   "kind": "software",
+   "aliases": [
+    "IBM Terraform"
+   ],
+   "onetId": "2.E.7.a",
+   "onetName": "IBM Terraform",
+   "taxonomyRef": null,
+   "escoLabel": null,
+   "occupations": 10
+  },
+  {
+   "id": "sw-jenkins-ci",
+   "name": "Jenkins CI",
+   "kind": "software",
+   "aliases": [
+    "Jenkins"
+   ],
+   "onetId": "2.E.7.c",
+   "onetName": "Jenkins CI",
+   "taxonomyRef": null,
+   "escoLabel": null,
+   "occupations": 14
+  },
+  {
+   "id": "sw-langchain",
+   "name": "LangChain",
+   "kind": "software",
+   "aliases": [],
+   "onetId": "2.E.7.e",
+   "onetName": "LangChain",
+   "taxonomyRef": null,
+   "escoLabel": null,
+   "occupations": 1
+  },
+  {
+   "id": "sw-prometheus",
+   "name": "Prometheus",
+   "kind": "software",
+   "aliases": [],
+   "onetId": "2.E.6.f",
+   "onetName": "Prometheus",
+   "taxonomyRef": null,
+   "escoLabel": null,
+   "occupations": 4
+  },
+  {
+   "id": "sw-redis",
+   "name": "Redis",
+   "kind": "software",
+   "aliases": [],
+   "onetId": "2.E.6.d",
+   "onetName": "Redis",
+   "taxonomyRef": null,
+   "escoLabel": null,
+   "occupations": 4
+  },
+  {
+   "id": "sw-scikit-learn",
+   "name": "Scikit-learn",
+   "kind": "software",
+   "aliases": [],
+   "onetId": "2.E.7.b",
+   "onetName": "Scikit-learn",
+   "taxonomyRef": null,
+   "escoLabel": null,
+   "occupations": 2
+  },
+  {
+   "id": "sw-snowflake",
+   "name": "Snowflake",
+   "kind": "software",
+   "aliases": [],
+   "onetId": "2.E.6.g",
+   "onetName": "Snowflake",
+   "taxonomyRef": null,
+   "escoLabel": null,
+   "occupations": 6
+  },
+  {
+   "id": "sw-vector-database-software",
+   "name": "Vector database software",
+   "kind": "software",
+   "aliases": [
+    "Vector database"
+   ],
+   "onetId": "2.E.6.d",
+   "onetName": "Vector database software",
+   "taxonomyRef": null,
+   "escoLabel": null,
+   "occupations": 1
+  },
+  {
+   "id": "sw-ibm-websphere-mq",
+   "name": "IBM WebSphere MQ",
+   "kind": "software",
+   "aliases": [
+    "WebSphere MQ"
+   ],
+   "onetId": "2.E.11.e",
+   "onetName": "IBM WebSphere MQ",
+   "taxonomyRef": null,
+   "escoLabel": null,
+   "occupations": 8
+  },
+  {
+   "id": "sw-solarwinds",
+   "name": "SolarWinds",
+   "kind": "software",
+   "aliases": [],
+   "onetId": "2.E.14.e",
+   "onetName": "SolarWinds",
+   "taxonomyRef": null,
+   "escoLabel": null,
+   "occupations": 1
+  },
+  {
+   "id": "sw-autodesk-navisworks",
+   "name": "Autodesk Navisworks",
+   "kind": "software",
+   "aliases": [
+    "Navisworks"
+   ],
+   "onetId": "2.E.9.c",
+   "onetName": "Autodesk Navisworks",
+   "taxonomyRef": null,
+   "escoLabel": null,
+   "occupations": 4
+  },
+  {
+   "id": "sw-navisworks-jetstream",
+   "name": "NavisWorks Jetstream",
+   "kind": "software",
+   "aliases": [],
+   "onetId": "2.E.9.c",
+   "onetName": "NavisWorks Jetstream",
+   "taxonomyRef": null,
+   "escoLabel": null,
+   "occupations": 4
+  },
+  {
+   "id": "sw-informatica-software",
+   "name": "Informatica software",
+   "kind": "software",
+   "aliases": [
+    "Informatica"
+   ],
+   "onetId": "2.E.6.i",
+   "onetName": "Informatica software",
+   "taxonomyRef": null,
+   "escoLabel": null,
+   "occupations": 5
+  },
+  {
+   "id": "sw-microsoft-azure-data-factory",
+   "name": "Microsoft Azure Data Factory",
+   "kind": "software",
+   "aliases": [
+    "Azure Data Factory"
+   ],
+   "onetId": "2.E.11.e",
+   "onetName": "Microsoft Azure Data Factory",
+   "taxonomyRef": null,
+   "escoLabel": null,
+   "occupations": 1
+  },
+  {
+   "id": "sw-pyspark",
+   "name": "PySpark",
+   "kind": "software",
+   "aliases": [],
+   "onetId": "2.E.6.f",
+   "onetName": "PySpark",
+   "taxonomyRef": null,
+   "escoLabel": null,
+   "occupations": 1
+  },
+  {
+   "id": "sw-operational-data-store-ods-software",
+   "name": "Operational Data Store ODS software",
+   "kind": "software",
+   "aliases": [
+    "Operational Data Store ODS"
+   ],
+   "onetId": "2.E.6.f",
+   "onetName": "Operational Data Store ODS software",
+   "taxonomyRef": null,
+   "escoLabel": null,
+   "occupations": 1
+  },
+  {
+   "id": "sw-atlassian-bitbucket",
+   "name": "Atlassian Bitbucket",
+   "kind": "software",
+   "aliases": [
+    "Bitbucket"
+   ],
+   "onetId": "2.E.10.a",
+   "onetName": "Atlassian Bitbucket",
+   "taxonomyRef": null,
+   "escoLabel": null,
+   "occupations": 4
+  },
+  {
+   "id": "sw-bootstrap",
+   "name": "Bootstrap",
+   "kind": "software",
+   "aliases": [],
+   "onetId": "2.E.7.h",
+   "onetName": "Bootstrap",
+   "taxonomyRef": null,
+   "escoLabel": null,
+   "occupations": 4
+  },
+  {
+   "id": "sw-graphql",
+   "name": "GraphQL",
+   "kind": "software",
+   "aliases": [],
+   "onetId": "2.E.6.f",
+   "onetName": "GraphQL",
+   "taxonomyRef": null,
+   "escoLabel": null,
+   "occupations": 3
+  },
+  {
+   "id": "sw-microsoft-power-automate",
+   "name": "Microsoft Power Automate",
+   "kind": "software",
+   "aliases": [
+    "Power Automate"
+   ],
+   "onetId": "2.E.7.c",
+   "onetName": "Microsoft Power Automate",
+   "taxonomyRef": null,
+   "escoLabel": null,
+   "occupations": 4
+  },
+  {
+   "id": "sw-microsoft-power-platform-software",
+   "name": "Microsoft Power Platform software",
+   "kind": "software",
+   "aliases": [
+    "Microsoft Power Platform",
+    "Power Platform"
+   ],
+   "onetId": "2.E.7.c",
+   "onetName": "Microsoft Power Platform software",
+   "taxonomyRef": null,
+   "escoLabel": null,
+   "occupations": 4
+  },
+  {
+   "id": "sw-restful-api",
+   "name": "REST APIs",
+   "kind": "software",
+   "aliases": [
+    "RESTful API",
+    "REST",
+    "REST API",
+    "RESTful APIs",
+    "RESTful"
+   ],
+   "onetId": "2.E.7.h",
+   "onetName": "RESTful API",
+   "taxonomyRef": null,
+   "escoLabel": null,
+   "occupations": 4
+  },
+  {
+   "id": "sw-typescript",
+   "name": "TypeScript",
+   "kind": "software",
+   "aliases": [
+    "TS"
+   ],
+   "onetId": "2.E.7.e",
+   "onetName": "TypeScript",
+   "taxonomyRef": null,
+   "escoLabel": null,
+   "occupations": 8
+  },
+  {
+   "id": "sw-vue-js",
+   "name": "Vue.js",
+   "kind": "software",
+   "aliases": [
+    "Vue",
+    "VueJS",
+    "Vue 3"
+   ],
+   "onetId": "2.E.7.h",
+   "onetName": "Vue.js",
+   "taxonomyRef": null,
+   "escoLabel": null,
+   "occupations": 3
+  },
+  {
+   "id": "sw-apache-jmeter",
+   "name": "Apache JMeter",
+   "kind": "software",
+   "aliases": [
+    "JMeter"
+   ],
+   "onetId": "2.E.7.e",
+   "onetName": "Apache JMeter",
+   "taxonomyRef": null,
+   "escoLabel": null,
+   "occupations": 1
+  },
+  {
+   "id": "sw-microsoft-azure-devops-services",
+   "name": "Microsoft Azure DevOps Services",
+   "kind": "software",
+   "aliases": [
+    "Azure DevOps Services"
+   ],
+   "onetId": "2.E.7.b",
+   "onetName": "Microsoft Azure DevOps Services",
+   "taxonomyRef": null,
+   "escoLabel": null,
+   "occupations": 1
+  },
+  {
+   "id": "sw-microsoft-playwright",
+   "name": "Playwright",
+   "kind": "software",
+   "aliases": [
+    "Microsoft Playwright"
+   ],
+   "onetId": "2.E.7.f",
+   "onetName": "Microsoft Playwright",
+   "taxonomyRef": null,
+   "escoLabel": null,
+   "occupations": 1
+  },
+  {
+   "id": "sw-postman",
+   "name": "Postman",
+   "kind": "software",
+   "aliases": [],
+   "onetId": "2.E.13.c",
+   "onetName": "Postman",
+   "taxonomyRef": null,
+   "escoLabel": null,
+   "occupations": 1
+  },
+  {
+   "id": "sw-rest-assured",
+   "name": "REST Assured",
+   "kind": "software",
+   "aliases": [],
+   "onetId": "2.E.7.f",
+   "onetName": "REST Assured",
+   "taxonomyRef": null,
+   "escoLabel": null,
+   "occupations": 1
+  },
+  {
+   "id": "sw-testng",
+   "name": "TestNG",
+   "kind": "software",
+   "aliases": [],
+   "onetId": "2.E.7.f",
+   "onetName": "TestNG",
+   "taxonomyRef": null,
+   "escoLabel": null,
+   "occupations": 1
+  },
+  {
+   "id": "sw-javascript-framework-software",
+   "name": "JavaScript framework software",
+   "kind": "software",
+   "aliases": [
+    "JavaScript framework"
+   ],
+   "onetId": "2.E.7.h",
+   "onetName": "JavaScript framework software",
+   "taxonomyRef": null,
+   "escoLabel": null,
+   "occupations": 1
+  },
+  {
+   "id": "sw-react-redux",
+   "name": "Redux",
+   "kind": "software",
+   "aliases": [
+    "React Redux",
+    "Redux Toolkit"
+   ],
+   "onetId": "2.E.7.h",
+   "onetName": "React Redux",
+   "taxonomyRef": null,
+   "escoLabel": null,
+   "occupations": 1
+  },
+  {
+   "id": "sw-web-application-software",
+   "name": "Web application software",
+   "kind": "software",
+   "aliases": [
+    "Web application"
+   ],
+   "onetId": "2.E.7.b",
+   "onetName": "Web application software",
+   "taxonomyRef": null,
+   "escoLabel": null,
+   "occupations": 3
+  },
+  {
+   "id": "sw-adobe-xd",
+   "name": "Adobe XD",
+   "kind": "software",
+   "aliases": [],
+   "onetId": "2.E.4.b",
+   "onetName": "Adobe XD",
+   "taxonomyRef": null,
+   "escoLabel": null,
+   "occupations": 1
+  },
+  {
+   "id": "sw-autodesk-maya",
+   "name": "Autodesk Maya",
+   "kind": "software",
+   "aliases": [
+    "Maya"
+   ],
+   "onetId": "2.E.4.b",
+   "onetName": "Autodesk Maya",
+   "taxonomyRef": null,
+   "escoLabel": null,
+   "occupations": 3
+  },
+  {
+   "id": "sw-unity-technologies-unity",
+   "name": "Unity",
+   "kind": "software",
+   "aliases": [
+    "Unity Technologies Unity",
+    "Unity3D"
+   ],
+   "onetId": "2.E.7.b",
+   "onetName": "Unity Technologies Unity",
+   "taxonomyRef": null,
+   "escoLabel": null,
+   "occupations": 2
+  },
+  {
+   "id": "sw-unreal-technology-unreal-engine",
+   "name": "Unreal Engine",
+   "kind": "software",
+   "aliases": [
+    "Unreal Technology Unreal Engine"
+   ],
+   "onetId": "2.E.7.b",
+   "onetName": "Unreal Technology Unreal Engine",
+   "taxonomyRef": null,
+   "escoLabel": null,
+   "occupations": 3
+  },
+  {
+   "id": "sw-content-management-systems-cms",
+   "name": "Content management systems (CMS)",
+   "kind": "software",
+   "aliases": [
+    "Content management systems CMS",
+    "CMS"
+   ],
+   "onetId": "2.E.4.g",
+   "onetName": "Content management systems CMS",
+   "taxonomyRef": null,
+   "escoLabel": null,
+   "occupations": 2
+  },
+  {
+   "id": "sw-drupal",
+   "name": "Drupal",
+   "kind": "software",
+   "aliases": [],
+   "onetId": "2.E.7.h",
+   "onetName": "Drupal",
+   "taxonomyRef": null,
+   "escoLabel": null,
+   "occupations": 1
+  },
+  {
+   "id": "sw-microsoft-internet-information-services-iis",
+   "name": "Microsoft Internet Information Services (IIS)",
+   "kind": "software",
+   "aliases": [
+    "Internet Information Services (IIS)"
+   ],
+   "onetId": "2.E.6.l",
+   "onetName": "Microsoft Internet Information Services (IIS)",
+   "taxonomyRef": null,
+   "escoLabel": null,
+   "occupations": 1
+  },
+  {
+   "id": "sw-web-server-software",
+   "name": "Web server software",
+   "kind": "software",
+   "aliases": [
+    "Web server"
+   ],
+   "onetId": "2.E.6.l",
+   "onetName": "Web server software",
+   "taxonomyRef": null,
+   "escoLabel": null,
+   "occupations": 1
+  },
+  {
+   "id": "sw-esri-arcgis-arcpy",
+   "name": "ESRI ArcGIS ArcPy",
+   "kind": "software",
+   "aliases": [
+    "ArcGIS ArcPy"
+   ],
+   "onetId": "2.E.9.d",
+   "onetName": "ESRI ArcGIS ArcPy",
+   "taxonomyRef": null,
+   "escoLabel": null,
+   "occupations": 1
+  },
+  {
+   "id": "sw-esri-arcgis-survey-123",
+   "name": "ESRI ArcGIS Survey 123",
+   "kind": "software",
+   "aliases": [
+    "ArcGIS Survey 123"
+   ],
+   "onetId": "2.E.9.d",
+   "onetName": "ESRI ArcGIS Survey 123",
+   "taxonomyRef": null,
+   "escoLabel": null,
+   "occupations": 2
+  },
+  {
+   "id": "sw-qgis",
+   "name": "QGIS",
+   "kind": "software",
+   "aliases": [],
+   "onetId": "2.E.8.h",
+   "onetName": "QGIS",
+   "taxonomyRef": null,
+   "escoLabel": null,
+   "occupations": 2
+  },
+  {
+   "id": "sw-rockware-arcmap",
+   "name": "RockWare ArcMap",
+   "kind": "software",
+   "aliases": [],
+   "onetId": "2.E.16.e",
+   "onetName": "RockWare ArcMap",
+   "taxonomyRef": null,
+   "escoLabel": null,
+   "occupations": 1
+  },
+  {
+   "id": "sw-kali-linux",
+   "name": "Kali Linux",
+   "kind": "software",
+   "aliases": [],
+   "onetId": "2.E.7.f",
+   "onetName": "Kali Linux",
+   "taxonomyRef": null,
+   "escoLabel": null,
+   "occupations": 1
+  },
+  {
+   "id": "sw-metasploit",
+   "name": "Metasploit",
+   "kind": "software",
+   "aliases": [],
+   "onetId": "2.E.14.d",
+   "onetName": "Metasploit",
+   "taxonomyRef": null,
+   "escoLabel": null,
+   "occupations": 1
+  },
+  {
+   "id": "sw-nmap",
+   "name": "Nmap",
+   "kind": "software",
+   "aliases": [],
+   "onetId": "2.E.14.d",
+   "onetName": "Nmap",
+   "taxonomyRef": null,
+   "escoLabel": null,
+   "occupations": 1
+  },
+  {
+   "id": "sw-portswigger-burp-suite",
+   "name": "Portswigger BurP Suite",
+   "kind": "software",
+   "aliases": [],
+   "onetId": "2.E.14.d",
+   "onetName": "Portswigger BurP Suite",
+   "taxonomyRef": null,
+   "escoLabel": null,
+   "occupations": 1
+  },
+  {
+   "id": "sw-qualys-cloud-platform",
+   "name": "Qualys Cloud Platform",
+   "kind": "software",
+   "aliases": [],
+   "onetId": "2.E.14.e",
+   "onetName": "Qualys Cloud Platform",
+   "taxonomyRef": null,
+   "escoLabel": null,
+   "occupations": 1
+  },
+  {
+   "id": "sw-tenable-nessus",
+   "name": "Tenable Nessus",
+   "kind": "software",
+   "aliases": [],
+   "onetId": "2.E.14.d",
+   "onetName": "Tenable Nessus",
+   "taxonomyRef": null,
+   "escoLabel": null,
+   "occupations": 1
+  },
+  {
+   "id": "sw-single-sign-on-sso",
+   "name": "Single sign-on SSO",
+   "kind": "software",
+   "aliases": [],
+   "onetId": "2.E.14.a",
+   "onetName": "Single sign-on SSO",
+   "taxonomyRef": null,
+   "escoLabel": null,
+   "occupations": 1
+  },
+  {
+   "id": "sw-rust-programming-language",
+   "name": "Rust",
+   "kind": "software",
+   "aliases": [
+    "Rust programming language"
+   ],
+   "onetId": "2.E.7.b",
+   "onetName": "Rust programming language",
+   "taxonomyRef": null,
+   "escoLabel": null,
+   "occupations": 1
+  },
+  {
+   "id": "sw-solidity",
+   "name": "Solidity",
+   "kind": "software",
+   "aliases": [],
+   "onetId": "2.E.7.b",
+   "onetName": "Solidity",
+   "taxonomyRef": null,
+   "escoLabel": null,
+   "occupations": 1
+  },
+  {
+   "id": "sw-magellan-firmware",
+   "name": "Magellan Firmware",
+   "kind": "software",
+   "aliases": [],
+   "onetId": "2.E.13.c",
+   "onetName": "Magellan Firmware",
+   "taxonomyRef": null,
+   "escoLabel": null,
+   "occupations": 4
+  },
+  {
+   "id": "sw-sas-jmp",
+   "name": "SAS JMP",
+   "kind": "software",
+   "aliases": [
+    "JMP"
+   ],
+   "onetId": "2.E.9.d",
+   "onetName": "SAS JMP",
+   "taxonomyRef": null,
+   "escoLabel": null,
+   "occupations": 1
+  },
+  {
+   "id": "sw-statacorp-stata",
+   "name": "StataCorp Stata",
+   "kind": "software",
+   "aliases": [
+    "Stata"
+   ],
+   "onetId": "2.E.9.d",
+   "onetName": "StataCorp Stata",
+   "taxonomyRef": null,
+   "escoLabel": null,
+   "occupations": 5
+  },
+  {
+   "id": "sw-statistical-software",
+   "name": "Statistical software",
+   "kind": "software",
+   "aliases": [
+    "Statistical"
+   ],
+   "onetId": "2.E.9.d",
+   "onetName": "Statistical software",
+   "taxonomyRef": null,
+   "escoLabel": null,
+   "occupations": 3
+  },
+  {
+   "id": "sw-bigquery",
+   "name": "BigQuery",
+   "kind": "software",
+   "aliases": [],
+   "onetId": "2.E.6.f",
+   "onetName": "BigQuery",
+   "taxonomyRef": null,
+   "escoLabel": null,
+   "occupations": 1
+  },
+  {
+   "id": "sw-numpy",
+   "name": "NumPy",
+   "kind": "software",
+   "aliases": [],
+   "onetId": "2.E.6.f",
+   "onetName": "NumPy",
+   "taxonomyRef": null,
+   "escoLabel": null,
+   "occupations": 1
+  },
+  {
+   "id": "sw-chaos-enscape",
+   "name": "Chaos Enscape",
+   "kind": "software",
+   "aliases": [],
+   "onetId": "2.E.9.c",
+   "onetName": "Chaos Enscape",
+   "taxonomyRef": null,
+   "escoLabel": null,
+   "occupations": 2
+  },
+  {
+   "id": "sw-mcneel-rhinoceros-3d",
+   "name": "McNeel Rhinoceros 3D",
+   "kind": "software",
+   "aliases": [],
+   "onetId": "2.E.4.b",
+   "onetName": "McNeel Rhinoceros 3D",
+   "taxonomyRef": null,
+   "escoLabel": null,
+   "occupations": 5
+  },
+  {
+   "id": "sw-esri-arcview",
+   "name": "ESRI ArcView",
+   "kind": "software",
+   "aliases": [
+    "ArcView"
+   ],
+   "onetId": "2.E.8.h",
+   "onetName": "ESRI ArcView",
+   "taxonomyRef": null,
+   "escoLabel": null,
+   "occupations": 1
+  },
+  {
+   "id": "sw-lumion",
+   "name": "Lumion",
+   "kind": "software",
+   "aliases": [],
+   "onetId": "2.E.9.c",
+   "onetName": "Lumion",
+   "taxonomyRef": null,
+   "escoLabel": null,
+   "occupations": 1
+  },
+  {
+   "id": "sw-dassault-systemes-catia",
+   "name": "Dassault Systemes CATIA",
+   "kind": "software",
+   "aliases": [
+    "CATIA"
+   ],
+   "onetId": "2.E.9.c",
+   "onetName": "Dassault Systemes CATIA",
+   "taxonomyRef": null,
+   "escoLabel": null,
+   "occupations": 3
+  },
+  {
+   "id": "sw-mathworks-simulink",
+   "name": "MathWorks Simulink",
+   "kind": "software",
+   "aliases": [],
+   "onetId": "2.E.9.d",
+   "onetName": "MathWorks Simulink",
+   "taxonomyRef": null,
+   "escoLabel": null,
+   "occupations": 4
+  },
+  {
+   "id": "sw-cubic-synchro-studio",
+   "name": "Cubic Synchro Studio",
+   "kind": "software",
+   "aliases": [],
+   "onetId": "2.E.9.d",
+   "onetName": "Cubic Synchro Studio",
+   "taxonomyRef": null,
+   "escoLabel": null,
+   "occupations": 1
+  },
+  {
+   "id": "sw-openroads-designer",
+   "name": "OpenRoads Designer",
+   "kind": "software",
+   "aliases": [],
+   "onetId": "2.E.9.c",
+   "onetName": "OpenRoads Designer",
+   "taxonomyRef": null,
+   "escoLabel": null,
+   "occupations": 1
+  },
+  {
+   "id": "sw-ptv-vissim",
+   "name": "PTV Vissim",
+   "kind": "software",
+   "aliases": [],
+   "onetId": "2.E.9.d",
+   "onetName": "PTV Vissim",
+   "taxonomyRef": null,
+   "escoLabel": null,
+   "occupations": 1
+  },
+  {
+   "id": "sw-hec-hms",
+   "name": "HEC-HMS",
+   "kind": "software",
+   "aliases": [],
+   "onetId": "2.E.9.d",
+   "onetName": "HEC-HMS",
+   "taxonomyRef": null,
+   "escoLabel": null,
+   "occupations": 2
+  },
+  {
+   "id": "sw-hec-ras",
+   "name": "HEC-RAS",
+   "kind": "software",
+   "aliases": [],
+   "onetId": "2.E.9.d",
+   "onetName": "HEC-RAS",
+   "taxonomyRef": null,
+   "escoLabel": null,
+   "occupations": 2
+  },
+  {
+   "id": "sw-pci-express-pcie",
+   "name": "PCI Express PCIe",
+   "kind": "software",
+   "aliases": [],
+   "onetId": "2.E.6.f",
+   "onetName": "PCI Express PCIe",
+   "taxonomyRef": null,
+   "escoLabel": null,
+   "occupations": 1
+  },
+  {
+   "id": "sw-simulation-program-with-integrated-circuit-emphasis-spice",
+   "name": "Simulation program with integrated circuit emphasis SPICE",
+   "kind": "software",
+   "aliases": [],
+   "onetId": "2.E.9.d",
+   "onetName": "Simulation program with integrated circuit emphasis SPICE",
+   "taxonomyRef": null,
+   "escoLabel": null,
+   "occupations": 1
+  },
+  {
+   "id": "sw-systemverilog",
+   "name": "SystemVerilog",
+   "kind": "software",
+   "aliases": [],
+   "onetId": "2.E.7.b",
+   "onetName": "SystemVerilog",
+   "taxonomyRef": null,
+   "escoLabel": null,
+   "occupations": 1
+  },
+  {
+   "id": "sw-tool-command-language-tcl",
+   "name": "Tool command language Tcl",
+   "kind": "software",
+   "aliases": [],
+   "onetId": "2.E.7.b",
+   "onetName": "Tool command language Tcl",
+   "taxonomyRef": null,
+   "escoLabel": null,
+   "occupations": 1
+  },
+  {
+   "id": "sw-verilog",
+   "name": "Verilog",
+   "kind": "software",
+   "aliases": [],
+   "onetId": "2.E.7.b",
+   "onetName": "Verilog",
+   "taxonomyRef": null,
+   "escoLabel": null,
+   "occupations": 1
+  },
+  {
+   "id": "sw-very-high-speed-integrated-circuit-vhsic-hardware-description-language-vhdl-simulation-software",
+   "name": "Very high speed integrated circuit VHSIC hardware description language VHDL simulation software",
+   "kind": "software",
+   "aliases": [
+    "Very high speed integrated circuit VHSIC hardware description language VHDL simulation"
+   ],
+   "onetId": "2.E.9.d",
+   "onetName": "Very high speed integrated circuit VHSIC hardware description language VHDL simulation software",
+   "taxonomyRef": null,
+   "escoLabel": null,
+   "occupations": 1
+  },
+  {
+   "id": "sw-etap",
+   "name": "ETAP",
+   "kind": "software",
+   "aliases": [],
+   "onetId": "2.E.8.h",
+   "onetName": "ETAP",
+   "taxonomyRef": null,
+   "escoLabel": null,
+   "occupations": 2
+  },
+  {
+   "id": "sw-skm-systems-analysis-power-tools",
+   "name": "SKM Systems Analysis Power Tools",
+   "kind": "software",
+   "aliases": [],
+   "onetId": "2.E.9.d",
+   "onetName": "SKM Systems Analysis Power Tools",
+   "taxonomyRef": null,
+   "escoLabel": null,
+   "occupations": 2
+  },
+  {
+   "id": "sw-ansys-simulation-software",
+   "name": "ANSYS simulation software",
+   "kind": "software",
+   "aliases": [
+    "ANSYS simulation"
+   ],
+   "onetId": "2.E.9.d",
+   "onetName": "ANSYS simulation software",
+   "taxonomyRef": null,
+   "escoLabel": null,
+   "occupations": 5
+  },
+  {
+   "id": "sw-national-instruments-labview",
+   "name": "National Instruments LabVIEW",
+   "kind": "software",
+   "aliases": [],
+   "onetId": "2.E.7.b",
+   "onetName": "National Instruments LabVIEW",
+   "taxonomyRef": null,
+   "escoLabel": null,
+   "occupations": 2
+  },
+  {
+   "id": "sw-mechanical-electrical-plumbing-mep-design-software",
+   "name": "Mechanical electrical plumbing MEP design software",
+   "kind": "software",
+   "aliases": [
+    "Mechanical electrical plumbing MEP design"
+   ],
+   "onetId": "2.E.9.c",
+   "onetName": "Mechanical electrical plumbing MEP design software",
+   "taxonomyRef": null,
+   "escoLabel": null,
+   "occupations": 1
+  },
+  {
+   "id": "sw-ptc-creo-parametric",
+   "name": "PTC Creo Parametric",
+   "kind": "software",
+   "aliases": [],
+   "onetId": "2.E.9.c",
+   "onetName": "PTC Creo Parametric",
+   "taxonomyRef": null,
+   "escoLabel": null,
+   "occupations": 5
+  },
+  {
+   "id": "sw-siemens-teamcenter",
+   "name": "Siemens Teamcenter",
+   "kind": "software",
+   "aliases": [],
+   "onetId": "2.E.1.e",
+   "onetName": "Siemens Teamcenter",
+   "taxonomyRef": null,
+   "escoLabel": null,
+   "occupations": 1
+  },
+  {
+   "id": "sw-embedded-systems-development-software",
+   "name": "Embedded systems development software",
+   "kind": "software",
+   "aliases": [
+    "Embedded systems development"
+   ],
+   "onetId": "2.E.7.b",
+   "onetName": "Embedded systems development software",
+   "taxonomyRef": null,
+   "escoLabel": null,
+   "occupations": 1
+  },
+  {
+   "id": "sw-zemax",
+   "name": "Zemax",
+   "kind": "software",
+   "aliases": [],
+   "onetId": "2.E.9.c",
+   "onetName": "Zemax",
+   "taxonomyRef": null,
+   "escoLabel": null,
+   "occupations": 1
+  },
+  {
+   "id": "sw-aurora-helioscope",
+   "name": "Aurora HelioScope",
+   "kind": "software",
+   "aliases": [],
+   "onetId": "2.E.9.d",
+   "onetName": "Aurora HelioScope",
+   "taxonomyRef": null,
+   "escoLabel": null,
+   "occupations": 1
+  },
+  {
+   "id": "sw-pvsyst",
+   "name": "PVsyst",
+   "kind": "software",
+   "aliases": [],
+   "onetId": "2.E.9.d",
+   "onetName": "PVsyst",
+   "taxonomyRef": null,
+   "escoLabel": null,
+   "occupations": 1
+  },
+  {
+   "id": "sw-autodesk-inventor",
+   "name": "Autodesk Inventor",
+   "kind": "software",
+   "aliases": [
+    "Inventor"
+   ],
+   "onetId": "2.E.9.c",
+   "onetName": "Autodesk Inventor",
+   "taxonomyRef": null,
+   "escoLabel": null,
+   "occupations": 1
+  },
+  {
+   "id": "sw-electronic-lab-notebook-software",
+   "name": "Electronic lab notebook software",
+   "kind": "software",
+   "aliases": [
+    "Electronic lab notebook"
+   ],
+   "onetId": "2.E.9.d",
+   "onetName": "Electronic lab notebook software",
+   "taxonomyRef": null,
+   "escoLabel": null,
+   "occupations": 1
+  },
+  {
+   "id": "sw-bioconductor-software",
+   "name": "Bioconductor software",
+   "kind": "software",
+   "aliases": [
+    "Bioconductor"
+   ],
+   "onetId": "2.E.6.f",
+   "onetName": "Bioconductor software",
+   "taxonomyRef": null,
+   "escoLabel": null,
+   "occupations": 1
+  },
+  {
+   "id": "sw-snakemake",
+   "name": "Snakemake",
+   "kind": "software",
+   "aliases": [],
+   "onetId": "2.E.9.d",
+   "onetName": "Snakemake",
+   "taxonomyRef": null,
+   "escoLabel": null,
+   "occupations": 1
+  },
+  {
+   "id": "sw-rockware-modflow",
+   "name": "RockWare MODFLOW",
+   "kind": "software",
+   "aliases": [],
+   "onetId": "2.E.9.d",
+   "onetName": "RockWare MODFLOW",
+   "taxonomyRef": null,
+   "escoLabel": null,
+   "occupations": 1
+  },
+  {
+   "id": "sw-qualtrics-insight",
+   "name": "Qualtrics Insight",
+   "kind": "software",
+   "aliases": [],
+   "onetId": "2.E.1.e",
+   "onetName": "Qualtrics Insight",
+   "taxonomyRef": null,
+   "escoLabel": null,
+   "occupations": 1
+  },
+  {
+   "id": "sw-redcap-research-electronic-data-capture",
+   "name": "REDCap Research Electronic Data Capture",
+   "kind": "software",
+   "aliases": [],
+   "onetId": "2.E.9.d",
+   "onetName": "REDCap Research Electronic Data Capture",
+   "taxonomyRef": null,
+   "escoLabel": null,
+   "occupations": 1
+  },
+  {
+   "id": "sw-google-meet",
+   "name": "Google Meet",
+   "kind": "software",
+   "aliases": [],
+   "onetId": "2.E.16.b",
+   "onetName": "Google Meet",
+   "taxonomyRef": null,
+   "escoLabel": null,
+   "occupations": 4
+  },
+  {
+   "id": "sw-transportation-management-system-tms-software",
+   "name": "Transportation management system TMS software",
+   "kind": "software",
+   "aliases": [
+    "Transportation management system TMS"
+   ],
+   "onetId": "2.E.16.h",
+   "onetName": "Transportation management system TMS software",
+   "taxonomyRef": null,
+   "escoLabel": null,
+   "occupations": 2
+  },
+  {
+   "id": "sw-guidance-software-encase-enterprise",
+   "name": "Guidance Software EnCase Enterprise",
+   "kind": "software",
+   "aliases": [],
+   "onetId": "2.E.9.d",
+   "onetName": "Guidance Software EnCase Enterprise",
+   "taxonomyRef": null,
+   "escoLabel": null,
+   "occupations": 1
+  },
+  {
+   "id": "sw-thomson-reuters-westlaw",
+   "name": "Thomson Reuters Westlaw",
+   "kind": "software",
+   "aliases": [],
+   "onetId": "2.E.6.h",
+   "onetName": "Thomson Reuters Westlaw",
+   "taxonomyRef": null,
+   "escoLabel": null,
+   "occupations": 2
+  },
+  {
+   "id": "sw-orion-law-management-systems-orion",
+   "name": "Orion Law Management Systems Orion",
+   "kind": "software",
+   "aliases": [],
+   "onetId": "2.E.6.f",
+   "onetName": "Orion Law Management Systems Orion",
+   "taxonomyRef": null,
+   "escoLabel": null,
+   "occupations": 1
+  },
+  {
+   "id": "sw-articulate-storyline",
+   "name": "Articulate Storyline",
+   "kind": "software",
+   "aliases": [],
+   "onetId": "2.E.8.b",
+   "onetName": "Articulate Storyline",
+   "taxonomyRef": null,
+   "escoLabel": null,
+   "occupations": 1
+  },
+  {
+   "id": "sw-techsmith-camtasia",
+   "name": "TechSmith Camtasia",
+   "kind": "software",
+   "aliases": [],
+   "onetId": "2.E.4.c",
+   "onetName": "TechSmith Camtasia",
+   "taxonomyRef": null,
+   "escoLabel": null,
+   "occupations": 1
+  },
+  {
+   "id": "sw-adobe-premiere-pro",
+   "name": "Adobe Premiere Pro",
+   "kind": "software",
+   "aliases": [
+    "Premiere Pro"
+   ],
+   "onetId": "2.E.4.c",
+   "onetName": "Adobe Premiere Pro",
+   "taxonomyRef": null,
+   "escoLabel": null,
+   "occupations": 7
+  },
+  {
+   "id": "sw-maxon-cinema-4d",
+   "name": "Maxon Cinema 4D",
+   "kind": "software",
+   "aliases": [],
+   "onetId": "2.E.4.c",
+   "onetName": "Maxon Cinema 4D",
+   "taxonomyRef": null,
+   "escoLabel": null,
+   "occupations": 1
+  },
+  {
+   "id": "sw-microsoft-edge",
+   "name": "Microsoft Edge",
+   "kind": "software",
+   "aliases": [],
+   "onetId": "2.E.10.e",
+   "onetName": "Microsoft Edge",
+   "taxonomyRef": null,
+   "escoLabel": null,
+   "occupations": 12
+  },
+  {
+   "id": "sw-adobe-audition",
+   "name": "Adobe Audition",
+   "kind": "software",
+   "aliases": [],
+   "onetId": "2.E.3.b",
+   "onetName": "Adobe Audition",
+   "taxonomyRef": null,
+   "escoLabel": null,
+   "occupations": 1
+  },
+  {
+   "id": "sw-productivity-software",
+   "name": "Productivity software",
+   "kind": "software",
+   "aliases": [
+    "Productivity"
+   ],
+   "onetId": "2.E.1.e",
+   "onetName": "Productivity software",
+   "taxonomyRef": null,
+   "escoLabel": null,
+   "occupations": 1
+  },
+  {
+   "id": "sw-adobe-photoshop-lightroom",
+   "name": "Adobe Photoshop Lightroom",
+   "kind": "software",
+   "aliases": [
+    "Photoshop Lightroom"
+   ],
+   "onetId": "2.E.4.b",
+   "onetName": "Adobe Photoshop Lightroom",
+   "taxonomyRef": null,
+   "escoLabel": null,
+   "occupations": 1
+  },
+  {
+   "id": "sw-apple-final-cut-pro",
+   "name": "Apple Final Cut Pro",
+   "kind": "software",
+   "aliases": [
+    "Final Cut Pro"
+   ],
+   "onetId": "2.E.4.c",
+   "onetName": "Apple Final Cut Pro",
+   "taxonomyRef": null,
+   "escoLabel": null,
+   "occupations": 2
+  },
+  {
+   "id": "sw-video-editing-software",
+   "name": "Video editing software",
+   "kind": "software",
+   "aliases": [
+    "Video editing"
+   ],
+   "onetId": "2.E.4.c",
+   "onetName": "Video editing software",
+   "taxonomyRef": null,
+   "escoLabel": null,
+   "occupations": 2
+  },
+  {
+   "id": "sw-davinci-resolve",
+   "name": "DaVinci Resolve",
+   "kind": "software",
+   "aliases": [],
+   "onetId": "2.E.4.c",
+   "onetName": "DaVinci Resolve",
+   "taxonomyRef": null,
+   "escoLabel": null,
+   "occupations": 1
+  },
+  {
+   "id": "sw-inventory-control-system-software",
+   "name": "Inventory control system software",
+   "kind": "software",
+   "aliases": [
+    "Inventory control system"
+   ],
+   "onetId": "2.E.1.f",
+   "onetName": "Inventory control system software",
+   "taxonomyRef": null,
+   "escoLabel": null,
+   "occupations": 2
+  },
+  {
+   "id": "sw-amadeus-crs",
+   "name": "Amadeus CRS",
+   "kind": "software",
+   "aliases": [],
+   "onetId": "2.E.6.f",
+   "onetName": "Amadeus CRS",
+   "taxonomyRef": null,
+   "escoLabel": null,
+   "occupations": 1
+  },
+  {
+   "id": "sw-sabre-central-command",
+   "name": "Sabre Central Command",
+   "kind": "software",
+   "aliases": [],
+   "onetId": "2.E.2.b",
+   "onetName": "Sabre Central Command",
+   "taxonomyRef": null,
+   "escoLabel": null,
+   "occupations": 1
+  },
+  {
+   "id": "sw-adp-workforce-now",
+   "name": "ADP Workforce Now",
+   "kind": "software",
+   "aliases": [],
+   "onetId": "2.E.6.f",
+   "onetName": "ADP Workforce Now",
+   "taxonomyRef": null,
+   "escoLabel": null,
+   "occupations": 1
+  },
+  {
+   "id": "sw-payroll-software",
+   "name": "Payroll software",
+   "kind": "software",
+   "aliases": [
+    "Payroll"
+   ],
+   "onetId": "2.E.1.c",
+   "onetName": "Payroll software",
+   "taxonomyRef": null,
+   "escoLabel": null,
+   "occupations": 1
+  },
+  {
+   "id": "sw-order-management-software",
+   "name": "Order management software",
+   "kind": "software",
+   "aliases": [
+    "Order management"
+   ],
+   "onetId": "2.E.1.b",
+   "onetName": "Order management software",
+   "taxonomyRef": null,
+   "escoLabel": null,
+   "occupations": 1
+  },
+  {
+   "id": "sw-operational-databases",
+   "name": "Operational databases",
+   "kind": "software",
+   "aliases": [],
+   "onetId": "2.E.6.f",
+   "onetName": "Operational databases",
+   "taxonomyRef": null,
+   "escoLabel": null,
+   "occupations": 2
+  },
+  {
+   "id": "sw-g-code",
+   "name": "G-code",
+   "kind": "software",
+   "aliases": [],
+   "onetId": "2.E.7.e",
+   "onetName": "G-code",
+   "taxonomyRef": null,
+   "escoLabel": null,
+   "occupations": 3
+  },
+  {
+   "id": "sw-mastercam-computer-aided-design-and-manufacturing-software",
+   "name": "Mastercam computer-aided design and manufacturing software",
+   "kind": "software",
+   "aliases": [
+    "Mastercam computer-aided design and manufacturing"
+   ],
+   "onetId": "2.E.9.k",
+   "onetName": "Mastercam computer-aided design and manufacturing software",
+   "taxonomyRef": null,
+   "escoLabel": null,
+   "occupations": 2
+  },
+  {
+   "id": "sw-outage-management-system-oms",
+   "name": "Outage management system OMS",
+   "kind": "software",
+   "aliases": [],
+   "onetId": "2.E.9.g",
+   "onetName": "Outage management system OMS",
+   "taxonomyRef": null,
+   "escoLabel": null,
+   "occupations": 1
+  },
+  {
+   "id": "sw-autodesk-fusion-360",
+   "name": "Autodesk Fusion 360",
+   "kind": "software",
+   "aliases": [
+    "Fusion 360"
+   ],
+   "onetId": "2.E.9.k",
+   "onetName": "Autodesk Fusion 360",
+   "taxonomyRef": null,
+   "escoLabel": null,
+   "occupations": 1
+  },
+  {
+   "id": "sw-web-browser-software",
+   "name": "Web browser software",
+   "kind": "software",
+   "aliases": [
+    "Web browser"
+   ],
+   "onetId": "2.E.10.e",
+   "onetName": "Web browser software",
+   "taxonomyRef": null,
+   "escoLabel": null,
+   "occupations": 1
+  },
+  {
+   "id": "onet-reading-comprehension",
+   "name": "Reading Comprehension",
+   "kind": "essential",
+   "aliases": [],
+   "onetId": "2.A.1.a",
+   "onetName": "Reading Comprehension",
+   "taxonomyRef": null,
+   "escoLabel": null,
+   "occupations": 508
+  },
+  {
+   "id": "onet-speaking",
+   "name": "Speaking",
+   "kind": "essential",
+   "aliases": [],
+   "onetId": "2.A.1.d",
+   "onetName": "Speaking",
+   "taxonomyRef": null,
+   "escoLabel": null,
+   "occupations": 514
+  },
+  {
+   "id": "onet-active-learning",
+   "name": "Active Learning",
+   "kind": "essential",
+   "aliases": [],
+   "onetId": "2.A.2.b",
+   "onetName": "Active Learning",
+   "taxonomyRef": null,
+   "escoLabel": null,
+   "occupations": 261
+  },
+  {
+   "id": "onet-monitoring",
+   "name": "Monitoring",
+   "kind": "essential",
+   "aliases": [],
+   "onetId": "2.A.2.d",
+   "onetName": "Monitoring",
+   "taxonomyRef": null,
+   "escoLabel": null,
+   "occupations": 314
+  },
+  {
+   "id": "onet-mathematics",
+   "name": "Mathematics",
+   "kind": "essential",
+   "aliases": [],
+   "onetId": "2.A.1.e",
+   "onetName": "Mathematics",
+   "taxonomyRef": null,
+   "escoLabel": null,
+   "occupations": 252
+  },
+  {
+   "id": "onet-learning-strategies",
+   "name": "Learning Strategies",
+   "kind": "essential",
+   "aliases": [],
+   "onetId": "2.A.2.c",
+   "onetName": "Learning Strategies",
+   "taxonomyRef": null,
+   "escoLabel": null,
+   "occupations": 104
+  },
+  {
+   "id": "onet-science",
+   "name": "Science",
+   "kind": "essential",
+   "aliases": [],
+   "onetId": "2.A.1.f",
+   "onetName": "Science",
+   "taxonomyRef": null,
+   "escoLabel": null,
+   "occupations": 83
+  },
+  {
+   "id": "onet-social-perceptiveness",
+   "name": "Social Perceptiveness",
+   "kind": "transferable",
+   "aliases": [],
+   "onetId": "2.B.1.a",
+   "onetName": "Social Perceptiveness",
+   "taxonomyRef": null,
+   "escoLabel": null,
+   "occupations": 239
+  },
+  {
+   "id": "onet-coordination",
+   "name": "Coordination",
+   "kind": "transferable",
+   "aliases": [],
+   "onetId": "2.B.1.b",
+   "onetName": "Coordination",
+   "taxonomyRef": null,
+   "escoLabel": null,
+   "occupations": 191
+  },
+  {
+   "id": "onet-persuasion",
+   "name": "Persuasion",
+   "kind": "transferable",
+   "aliases": [],
+   "onetId": "2.B.1.c",
+   "onetName": "Persuasion",
+   "taxonomyRef": null,
+   "escoLabel": null,
+   "occupations": 79
+  },
+  {
+   "id": "onet-negotiation",
+   "name": "Negotiation",
+   "kind": "transferable",
+   "aliases": [],
+   "onetId": "2.B.1.d",
+   "onetName": "Negotiation",
+   "taxonomyRef": null,
+   "escoLabel": null,
+   "occupations": 48
+  },
+  {
+   "id": "onet-complex-problem-solving",
+   "name": "Complex Problem Solving",
+   "kind": "transferable",
+   "aliases": [
+    "Problem solving"
+   ],
+   "onetId": "2.B.2.i",
+   "onetName": "Complex Problem Solving",
+   "taxonomyRef": null,
+   "escoLabel": null,
+   "occupations": 298
+  },
+  {
+   "id": "onet-judgment-and-decision-making",
+   "name": "Judgment and Decision Making",
+   "kind": "transferable",
+   "aliases": [],
+   "onetId": "2.B.4.e",
+   "onetName": "Judgment and Decision Making",
+   "taxonomyRef": null,
+   "escoLabel": null,
+   "occupations": 304
+  },
+  {
+   "id": "onet-systems-analysis",
+   "name": "Systems Analysis",
+   "kind": "transferable",
+   "aliases": [],
+   "onetId": "2.B.4.g",
+   "onetName": "Systems Analysis",
+   "taxonomyRef": null,
+   "escoLabel": null,
+   "occupations": 87
+  },
+  {
+   "id": "onet-systems-evaluation",
+   "name": "Systems Evaluation",
+   "kind": "transferable",
+   "aliases": [],
+   "onetId": "2.B.4.h",
+   "onetName": "Systems Evaluation",
+   "taxonomyRef": null,
+   "escoLabel": null,
+   "occupations": 74
+  },
+  {
+   "id": "onet-time-management",
+   "name": "Time Management",
+   "kind": "transferable",
+   "aliases": [
+    "Time management skills"
+   ],
+   "onetId": "2.B.5.a",
+   "onetName": "Time Management",
+   "taxonomyRef": null,
+   "escoLabel": null,
+   "occupations": 143
+  },
+  {
+   "id": "onet-management-of-financial-resources",
+   "name": "Management of Financial Resources",
+   "kind": "transferable",
+   "aliases": [],
+   "onetId": "2.B.5.b",
+   "onetName": "Management of Financial Resources",
+   "taxonomyRef": null,
+   "escoLabel": null,
+   "occupations": 7
+  },
+  {
+   "id": "onet-management-of-material-resources",
+   "name": "Management of Material Resources",
+   "kind": "transferable",
+   "aliases": [],
+   "onetId": "2.B.5.c",
+   "onetName": "Management of Material Resources",
+   "taxonomyRef": null,
+   "escoLabel": null,
+   "occupations": 2
+  },
+  {
+   "id": "onet-management-of-personnel-resources",
+   "name": "Management of Personnel Resources",
+   "kind": "transferable",
+   "aliases": [],
+   "onetId": "2.B.5.d",
+   "onetName": "Management of Personnel Resources",
+   "taxonomyRef": null,
+   "escoLabel": null,
+   "occupations": 64
+  },
+  {
+   "id": "onet-instructing",
+   "name": "Instructing",
+   "kind": "transferable",
+   "aliases": [],
+   "onetId": "2.B.1.e",
+   "onetName": "Instructing",
+   "taxonomyRef": null,
+   "escoLabel": null,
+   "occupations": 114
+  },
+  {
+   "id": "onet-service-orientation",
+   "name": "Service Orientation",
+   "kind": "transferable",
+   "aliases": [],
+   "onetId": "2.B.1.f",
+   "onetName": "Service Orientation",
+   "taxonomyRef": null,
+   "escoLabel": null,
+   "occupations": 163
+  },
+  {
+   "id": "onet-quality-control-analysis",
+   "name": "Quality Control Analysis",
+   "kind": "transferable",
+   "aliases": [],
+   "onetId": "2.B.3.m",
+   "onetName": "Quality Control Analysis",
+   "taxonomyRef": null,
+   "escoLabel": null,
+   "occupations": 32
+  },
+  {
+   "id": "onet-operations-analysis",
+   "name": "Operations Analysis",
+   "kind": "transferable",
+   "aliases": [],
+   "onetId": "2.B.3.a",
+   "onetName": "Operations Analysis",
+   "taxonomyRef": null,
+   "escoLabel": null,
+   "occupations": 17
+  },
+  {
+   "id": "onet-programming",
+   "name": "Programming",
+   "kind": "transferable",
+   "aliases": [],
+   "onetId": "2.B.3.e",
+   "onetName": "Programming",
+   "taxonomyRef": null,
+   "escoLabel": null,
+   "occupations": 14
+  },
+  {
+   "id": "onet-operations-monitoring",
+   "name": "Operations Monitoring",
+   "kind": "transferable",
+   "aliases": [],
+   "onetId": "2.B.3.g",
+   "onetName": "Operations Monitoring",
+   "taxonomyRef": null,
+   "escoLabel": null,
+   "occupations": 122
+  },
+  {
+   "id": "onet-troubleshooting",
+   "name": "Troubleshooting",
+   "kind": "transferable",
+   "aliases": [],
+   "onetId": "2.B.3.k",
+   "onetName": "Troubleshooting",
+   "taxonomyRef": null,
+   "escoLabel": null,
+   "occupations": 39
+  },
+  {
+   "id": "onet-technology-design",
+   "name": "Technology Design",
+   "kind": "transferable",
+   "aliases": [],
+   "onetId": "2.B.3.b",
+   "onetName": "Technology Design",
+   "taxonomyRef": null,
+   "escoLabel": null,
+   "occupations": 1
+  },
+  {
+   "id": "onet-repairing",
+   "name": "Repairing",
+   "kind": "transferable",
+   "aliases": [],
+   "onetId": "2.B.3.l",
+   "onetName": "Repairing",
+   "taxonomyRef": null,
+   "escoLabel": null,
+   "occupations": 40
+  },
+  {
+   "id": "onet-operation-and-control",
+   "name": "Operation and Control",
+   "kind": "transferable",
+   "aliases": [],
+   "onetId": "2.B.3.h",
+   "onetName": "Operation and Control",
+   "taxonomyRef": null,
+   "escoLabel": null,
+   "occupations": 73
+  },
+  {
+   "id": "onet-equipment-maintenance",
+   "name": "Equipment Maintenance",
+   "kind": "transferable",
+   "aliases": [],
+   "onetId": "2.B.3.j",
+   "onetName": "Equipment Maintenance",
+   "taxonomyRef": null,
+   "escoLabel": null,
+   "occupations": 25
+  },
+  {
+   "id": "onet-installation",
+   "name": "Installation",
+   "kind": "transferable",
+   "aliases": [],
+   "onetId": "2.B.3.d",
+   "onetName": "Installation",
+   "taxonomyRef": null,
+   "escoLabel": null,
+   "occupations": 4
+  },
+  {
+   "id": "onet-equipment-selection",
+   "name": "Equipment Selection",
+   "kind": "transferable",
+   "aliases": [],
+   "onetId": "2.B.3.c",
+   "onetName": "Equipment Selection",
+   "taxonomyRef": null,
+   "escoLabel": null,
+   "occupations": 2
+  },
+  {
+   "id": "onet-administration-and-management",
+   "name": "Administration and Management",
+   "kind": "knowledge",
+   "aliases": [],
+   "onetId": "2.C.1.a",
+   "onetName": "Administration and Management",
+   "taxonomyRef": null,
+   "escoLabel": null,
+   "occupations": 198
+  },
+  {
+   "id": "onet-economics-and-accounting",
+   "name": "Economics and Accounting",
+   "kind": "knowledge",
+   "aliases": [],
+   "onetId": "2.C.1.c",
+   "onetName": "Economics and Accounting",
+   "taxonomyRef": null,
+   "escoLabel": null,
+   "occupations": 35
+  },
+  {
+   "id": "onet-sales-and-marketing",
+   "name": "Sales and Marketing",
+   "kind": "knowledge",
+   "aliases": [],
+   "onetId": "2.C.1.d",
+   "onetName": "Sales and Marketing",
+   "taxonomyRef": null,
+   "escoLabel": null,
+   "occupations": 56
+  },
+  {
+   "id": "onet-customer-and-personal-service",
+   "name": "Customer and Personal Service",
+   "kind": "knowledge",
+   "aliases": [
+    "Customer care"
+   ],
+   "onetId": "2.C.1.e",
+   "onetName": "Customer and Personal Service",
+   "taxonomyRef": null,
+   "escoLabel": null,
+   "occupations": 457
+  },
+  {
+   "id": "onet-personnel-and-human-resources",
+   "name": "Personnel and Human Resources",
+   "kind": "knowledge",
+   "aliases": [],
+   "onetId": "2.C.1.f",
+   "onetName": "Personnel and Human Resources",
+   "taxonomyRef": null,
+   "escoLabel": null,
+   "occupations": 53
+  },
+  {
+   "id": "onet-computers-and-electronics",
+   "name": "Computers and Electronics",
+   "kind": "knowledge",
+   "aliases": [],
+   "onetId": "2.C.3.a",
+   "onetName": "Computers and Electronics",
+   "taxonomyRef": null,
+   "escoLabel": null,
+   "occupations": 235
+  },
+  {
+   "id": "onet-education-and-training",
+   "name": "Education and Training",
+   "kind": "knowledge",
+   "aliases": [],
+   "onetId": "2.C.6",
+   "onetName": "Education and Training",
+   "taxonomyRef": null,
+   "escoLabel": null,
+   "occupations": 217
+  },
+  {
+   "id": "onet-english-language",
+   "name": "English Language",
+   "kind": "knowledge",
+   "aliases": [],
+   "onetId": "2.C.7.a",
+   "onetName": "English Language",
+   "taxonomyRef": null,
+   "escoLabel": null,
+   "occupations": 582
+  },
+  {
+   "id": "onet-public-safety-and-security",
+   "name": "Public Safety and Security",
+   "kind": "knowledge",
+   "aliases": [],
+   "onetId": "2.C.8.a",
+   "onetName": "Public Safety and Security",
+   "taxonomyRef": null,
+   "escoLabel": null,
+   "occupations": 139
+  },
+  {
+   "id": "onet-law-and-government",
+   "name": "Law and Government",
+   "kind": "knowledge",
+   "aliases": [],
+   "onetId": "2.C.8.b",
+   "onetName": "Law and Government",
+   "taxonomyRef": null,
+   "escoLabel": null,
+   "occupations": 80
+  },
+  {
+   "id": "onet-communications-and-media",
+   "name": "Communications and Media",
+   "kind": "knowledge",
+   "aliases": [],
+   "onetId": "2.C.9.b",
+   "onetName": "Communications and Media",
+   "taxonomyRef": null,
+   "escoLabel": null,
+   "occupations": 44
+  },
+  {
+   "id": "onet-production-and-processing",
+   "name": "Production and Processing",
+   "kind": "knowledge",
+   "aliases": [],
+   "onetId": "2.C.2.a",
+   "onetName": "Production and Processing",
+   "taxonomyRef": null,
+   "escoLabel": null,
+   "occupations": 123
+  },
+  {
+   "id": "onet-administrative",
+   "name": "Administrative",
+   "kind": "knowledge",
+   "aliases": [],
+   "onetId": "2.C.1.b",
+   "onetName": "Administrative",
+   "taxonomyRef": null,
+   "escoLabel": null,
+   "occupations": 111
+  },
+  {
+   "id": "onet-engineering-and-technology",
+   "name": "Engineering and Technology",
+   "kind": "knowledge",
+   "aliases": [],
+   "onetId": "2.C.3.b",
+   "onetName": "Engineering and Technology",
+   "taxonomyRef": null,
+   "escoLabel": null,
+   "occupations": 127
+  },
+  {
+   "id": "onet-chemistry",
+   "name": "Chemistry",
+   "kind": "knowledge",
+   "aliases": [],
+   "onetId": "2.C.4.c",
+   "onetName": "Chemistry",
+   "taxonomyRef": null,
+   "escoLabel": null,
+   "occupations": 55
+  },
+  {
+   "id": "onet-design",
+   "name": "Design",
+   "kind": "knowledge",
+   "aliases": [],
+   "onetId": "2.C.3.c",
+   "onetName": "Design",
+   "taxonomyRef": null,
+   "escoLabel": null,
+   "occupations": 94
+  },
+  {
+   "id": "onet-mechanical",
+   "name": "Mechanical",
+   "kind": "knowledge",
+   "aliases": [],
+   "onetId": "2.C.3.e",
+   "onetName": "Mechanical",
+   "taxonomyRef": null,
+   "escoLabel": null,
+   "occupations": 155
+  },
+  {
+   "id": "onet-physics",
+   "name": "Physics",
+   "kind": "knowledge",
+   "aliases": [],
+   "onetId": "2.C.4.b",
+   "onetName": "Physics",
+   "taxonomyRef": null,
+   "escoLabel": null,
+   "occupations": 56
+  },
+  {
+   "id": "onet-transportation",
+   "name": "Transportation",
+   "kind": "knowledge",
+   "aliases": [],
+   "onetId": "2.C.10",
+   "onetName": "Transportation",
+   "taxonomyRef": null,
+   "escoLabel": null,
+   "occupations": 52
+  },
+  {
+   "id": "onet-biology",
+   "name": "Biology",
+   "kind": "knowledge",
+   "aliases": [],
+   "onetId": "2.C.4.d",
+   "onetName": "Biology",
+   "taxonomyRef": null,
+   "escoLabel": null,
+   "occupations": 96
+  },
+  {
+   "id": "onet-building-and-construction",
+   "name": "Building and Construction",
+   "kind": "knowledge",
+   "aliases": [],
+   "onetId": "2.C.3.d",
+   "onetName": "Building and Construction",
+   "taxonomyRef": null,
+   "escoLabel": null,
+   "occupations": 71
+  },
+  {
+   "id": "onet-psychology",
+   "name": "Psychology",
+   "kind": "knowledge",
+   "aliases": [],
+   "onetId": "2.C.4.e",
+   "onetName": "Psychology",
+   "taxonomyRef": null,
+   "escoLabel": null,
+   "occupations": 104
+  },
+  {
+   "id": "onet-food-production",
+   "name": "Food Production",
+   "kind": "knowledge",
+   "aliases": [],
+   "onetId": "2.C.2.b",
+   "onetName": "Food Production",
+   "taxonomyRef": null,
+   "escoLabel": null,
+   "occupations": 23
+  },
+  {
+   "id": "onet-therapy-and-counseling",
+   "name": "Therapy and Counseling",
+   "kind": "knowledge",
+   "aliases": [],
+   "onetId": "2.C.5.b",
+   "onetName": "Therapy and Counseling",
+   "taxonomyRef": null,
+   "escoLabel": null,
+   "occupations": 65
+  },
+  {
+   "id": "onet-telecommunications",
+   "name": "Telecommunications",
+   "kind": "knowledge",
+   "aliases": [],
+   "onetId": "2.C.9.a",
+   "onetName": "Telecommunications",
+   "taxonomyRef": null,
+   "escoLabel": null,
+   "occupations": 28
+  },
+  {
+   "id": "onet-fine-arts",
+   "name": "Fine Arts",
+   "kind": "knowledge",
+   "aliases": [],
+   "onetId": "2.C.7.c",
+   "onetName": "Fine Arts",
+   "taxonomyRef": null,
+   "escoLabel": null,
+   "occupations": 23
+  },
+  {
+   "id": "onet-sociology-and-anthropology",
+   "name": "Sociology and Anthropology",
+   "kind": "knowledge",
+   "aliases": [],
+   "onetId": "2.C.4.f",
+   "onetName": "Sociology and Anthropology",
+   "taxonomyRef": null,
+   "escoLabel": null,
+   "occupations": 33
+  },
+  {
+   "id": "onet-medicine-and-dentistry",
+   "name": "Medicine and Dentistry",
+   "kind": "knowledge",
+   "aliases": [],
+   "onetId": "2.C.5.a",
+   "onetName": "Medicine and Dentistry",
+   "taxonomyRef": null,
+   "escoLabel": null,
+   "occupations": 90
+  },
+  {
+   "id": "onet-geography",
+   "name": "Geography",
+   "kind": "knowledge",
+   "aliases": [],
+   "onetId": "2.C.4.g",
+   "onetName": "Geography",
+   "taxonomyRef": null,
+   "escoLabel": null,
+   "occupations": 33
+  },
+  {
+   "id": "onet-foreign-language",
+   "name": "Foreign Language",
+   "kind": "knowledge",
+   "aliases": [],
+   "onetId": "2.C.7.b",
+   "onetName": "Foreign Language",
+   "taxonomyRef": null,
+   "escoLabel": null,
+   "occupations": 5
+  },
+  {
+   "id": "onet-history-and-archeology",
+   "name": "History and Archeology",
+   "kind": "knowledge",
+   "aliases": [],
+   "onetId": "2.C.7.d",
+   "onetName": "History and Archeology",
+   "taxonomyRef": null,
+   "escoLabel": null,
+   "occupations": 12
+  },
+  {
+   "id": "onet-philosophy-and-theology",
+   "name": "Philosophy and Theology",
+   "kind": "knowledge",
+   "aliases": [],
+   "onetId": "2.C.7.e",
+   "onetName": "Philosophy and Theology",
+   "taxonomyRef": null,
+   "escoLabel": null,
+   "occupations": 6
+  }
+ ]
+}

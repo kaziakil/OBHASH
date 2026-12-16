@@ -1,4 +1,4 @@
-// Profile data only. Tests, progress, portfolio and settings still live in the browser.
+// Profile data and the skill list only. Tests, progress, portfolio and settings still live in the browser.
 // Accounts belong to Neon Auth (schema neon_auth); Prisma must never manage those tables.
 
 generator client {
@@ -39,4 +39,22 @@ model LearnerSkill {
   learner    LearnerProfile @relation(fields: [learnerId], references: [id], onDelete: Cascade)
 
   @@id([learnerId, skillId])
+}
+
+/// Skills a learner can have: the ones OBHASH tests, plus O*NET's. Written only by `npm run db:seed`.
+/// LearnerSkill.skillId is not a foreign key, so reloading this table never touches learner data.
+model Skill {
+  id          String   @id
+  name        String
+  /// tested | software | essential | transferable | knowledge
+  kind        String
+  /// Other names people write for the same skill
+  aliases     String[]
+  onetId      String?
+  onetName    String?
+  taxonomyRef String?
+  escoLabel   String?
+  /// How many O*NET occupations need it, used for ordering
+  occupations Int      @default(0)
+  onetVersion String
 }
