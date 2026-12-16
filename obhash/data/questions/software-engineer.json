@@ -1,0 +1,666 @@
+{
+ "roleId": "software-engineer",
+ "reviewed": false,
+ "questions": [
+  {
+   "id": "software-engineer-01",
+   "skillId": "python-pandas",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 2,
+   "prompt": "A Python function `def add_tag(tag, tags=[])` appends `tag` to `tags` and returns it. Users report seeing tags from earlier calls. What is the cause?",
+   "options": [
+    "`append` returns a new list on every call",
+    "The function needs a `global tags` statement",
+    "The default list is created once and shared between calls",
+    "Lists cannot be used as function arguments"
+   ],
+   "answerIndex": 2,
+   "explanation": "Python creates default values once, when the function is defined. Use None as the default and create the list inside.",
+   "points": 1
+  },
+  {
+   "id": "software-engineer-02",
+   "skillId": "python-pandas",
+   "form": "B",
+   "type": "mcq",
+   "difficulty": 2,
+   "prompt": "A Python script does `backup = settings` (a dict of plain text values), then changes `settings[\"mode\"]`. The backup changes too. What is the fix?",
+   "options": [
+    "Use `backup = settings.copy()`",
+    "Use `backup = (settings)`",
+    "Declare `settings` as `global`",
+    "Use `backup == settings`"
+   ],
+   "answerIndex": 0,
+   "explanation": "Assignment makes a second name for the same dict. A copy is a separate dict, which is enough for top-level values.",
+   "points": 1
+  },
+  {
+   "id": "software-engineer-03",
+   "skillId": "python-pandas",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 3,
+   "prompt": "Two requests run this Python code at the same time in different threads: read a balance, subtract 10, save it. Sometimes only one subtraction is kept. Which change fixes it?",
+   "options": [
+    "Add a short sleep before the read",
+    "Catch the exception and print it",
+    "Read the balance twice and use the second value",
+    "Hold a lock from the read until the save"
+   ],
+   "answerIndex": 3,
+   "explanation": "This is a race condition. The read, change and save must happen as one protected step.",
+   "points": 1
+  },
+  {
+   "id": "software-engineer-04",
+   "skillId": "python-pandas",
+   "form": "B",
+   "type": "mcq",
+   "difficulty": 3,
+   "prompt": "A Python service must read a 20 GB log file and count error lines, but it runs out of memory at `f.readlines()`. What is the best change?",
+   "options": [
+    "Call `f.read()` and split on new lines",
+    "Loop over the file object line by line",
+    "Store the lines in a tuple, not a list",
+    "Open the file in binary mode and call `readlines()`"
+   ],
+   "answerIndex": 1,
+   "explanation": "Looping over the file keeps one line in memory at a time. The other choices still load the whole file.",
+   "points": 1
+  },
+  {
+   "id": "software-engineer-05",
+   "skillId": "sql",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 2,
+   "prompt": "You need every customer, including those with no orders, with their order count. Which query part is right?",
+   "options": [
+    "`INNER JOIN orders` and `COUNT(orders.id)`",
+    "`LEFT JOIN orders` and `COUNT(orders.id)`",
+    "`LEFT JOIN orders` and `COUNT(*)`",
+    "`CROSS JOIN orders` and `COUNT(*)`"
+   ],
+   "answerIndex": 1,
+   "explanation": "LEFT JOIN keeps customers with no orders, and COUNT(orders.id) gives them 0. COUNT(*) would give them 1.",
+   "points": 1
+  },
+  {
+   "id": "software-engineer-06",
+   "skillId": "sql",
+   "form": "B",
+   "type": "mcq",
+   "difficulty": 2,
+   "prompt": "You need only customers who placed more than 5 orders. The query groups orders by customer. Where does the condition go?",
+   "options": [
+    "`WHERE COUNT(*) > 5`",
+    "`ORDER BY COUNT(*) > 5`",
+    "`LIMIT 5`",
+    "`HAVING COUNT(*) > 5`"
+   ],
+   "answerIndex": 3,
+   "explanation": "HAVING filters groups after they are counted. WHERE runs before grouping and cannot use COUNT.",
+   "points": 1
+  },
+  {
+   "id": "software-engineer-07",
+   "skillId": "sql",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 3,
+   "prompt": "A login page builds its query by joining the typed email into the SQL text. What is the safest fix?",
+   "options": [
+    "Send the email as a query parameter",
+    "Remove spaces from the email",
+    "Limit the email field to 50 characters",
+    "Hide database errors from the user"
+   ],
+   "answerIndex": 0,
+   "explanation": "Parameters keep the input as data, so it can never become part of the command. The other choices leave SQL injection possible.",
+   "points": 1
+  },
+  {
+   "id": "software-engineer-08",
+   "skillId": "sql",
+   "form": "B",
+   "type": "mcq",
+   "difficulty": 3,
+   "prompt": "A money transfer runs two UPDATE statements: take from one account, add to another. The server crashed between them and money disappeared. What prevents this?",
+   "options": [
+    "Add an index on the account id",
+    "Run the second update twice",
+    "Run both updates in one transaction",
+    "Send the two updates through two separate database connections"
+   ],
+   "answerIndex": 2,
+   "explanation": "A transaction saves both changes or neither of them.",
+   "points": 1
+  },
+  {
+   "id": "software-engineer-09",
+   "skillId": "sw-javascript",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 2,
+   "prompt": "`const user = fetch(\"/api/user\")` is followed by `user.json()`, which fails with \"user.json is not a function\". Why?",
+   "options": [
+    "`const` values cannot hold objects",
+    "The server must send XML",
+    "`fetch` returns a promise that was not awaited",
+    "`json()` only works in Node.js"
+   ],
+   "answerIndex": 2,
+   "explanation": "fetch returns a promise. Use `const res = await fetch(...)`, then `await res.json()`.",
+   "points": 1
+  },
+  {
+   "id": "software-engineer-10",
+   "skillId": "sw-javascript",
+   "form": "B",
+   "type": "mcq",
+   "difficulty": 2,
+   "prompt": "A page has `items.forEach(async (i) => { await save(i) })` and then shows \"All saved\". The message appears too early. What is the fix?",
+   "options": [
+    "`await Promise.all(items.map((i) => save(i)))`",
+    "`await items.forEach((i) => save(i))`",
+    "`items.forEach((i) => { return save(i) })`",
+    "`setTimeout(() => items.forEach(save), 0)`"
+   ],
+   "answerIndex": 0,
+   "explanation": "forEach ignores promises. Promise.all waits until every save has finished.",
+   "points": 1
+  },
+  {
+   "id": "software-engineer-11",
+   "skillId": "sw-javascript",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 1,
+   "prompt": "In JavaScript, what does `\"5\" + 1` give?",
+   "options": [
+    "`6`",
+    "`NaN`",
+    "An error",
+    "`\"51\"`"
+   ],
+   "answerIndex": 3,
+   "explanation": "With a string on one side, + joins text. Convert first with Number(\"5\") to add.",
+   "points": 1
+  },
+  {
+   "id": "software-engineer-12",
+   "skillId": "sw-javascript",
+   "form": "B",
+   "type": "mcq",
+   "difficulty": 1,
+   "prompt": "In JavaScript, which check is true only when both the value and the type are the same?",
+   "options": [
+    "`a == b`",
+    "`a === b`",
+    "`a = b`",
+    "`a != b`"
+   ],
+   "answerIndex": 1,
+   "explanation": "=== compares without converting types. == converts first, so \"5\" == 5 is true.",
+   "points": 1
+  },
+  {
+   "id": "software-engineer-13",
+   "skillId": "sw-git",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 1,
+   "prompt": "You want to start a new feature without changing the main branch. Which command creates a branch and moves you to it?",
+   "options": [
+    "`git commit -m new-feature`",
+    "`git switch -c new-feature`",
+    "`git merge new-feature`",
+    "`git push new-feature`"
+   ],
+   "answerIndex": 1,
+   "explanation": "`git switch -c` creates the branch and switches to it. `git checkout -b` does the same.",
+   "points": 1
+  },
+  {
+   "id": "software-engineer-14",
+   "skillId": "sw-git",
+   "form": "B",
+   "type": "mcq",
+   "difficulty": 1,
+   "prompt": "You want to see which lines you changed but have not staged yet. Which command shows them?",
+   "options": [
+    "`git log`",
+    "`git branch`",
+    "`git fetch`",
+    "`git diff`"
+   ],
+   "answerIndex": 3,
+   "explanation": "git diff shows unstaged changes line by line. git log shows past commits.",
+   "points": 1
+  },
+  {
+   "id": "software-engineer-15",
+   "skillId": "sw-git",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 2,
+   "prompt": "A commit already pushed to the shared main branch broke the app. How do you undo it without rewriting history for your team?",
+   "options": [
+    "`git revert <commit>`",
+    "`git reset --hard <commit>`",
+    "`git commit --amend`",
+    "`git stash`"
+   ],
+   "answerIndex": 0,
+   "explanation": "revert adds a new commit that undoes the old one, so teammates' history stays valid.",
+   "points": 1
+  },
+  {
+   "id": "software-engineer-16",
+   "skillId": "sw-git",
+   "form": "B",
+   "type": "mcq",
+   "difficulty": 2,
+   "prompt": "You are halfway through a change and must fix an urgent bug on another branch. You do not want to commit unfinished work. What do you use?",
+   "options": [
+    "`git revert HEAD`",
+    "`git reset --hard`",
+    "`git stash`",
+    "`git tag`"
+   ],
+   "answerIndex": 2,
+   "explanation": "git stash puts unfinished changes aside, and git stash pop brings them back. reset --hard would delete them.",
+   "points": 1
+  },
+  {
+   "id": "software-engineer-17",
+   "skillId": "sw-restful-api",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 1,
+   "prompt": "A client asks a REST API for an order that does not exist. Which status code fits best?",
+   "options": [
+    "200",
+    "301",
+    "404",
+    "500"
+   ],
+   "answerIndex": 2,
+   "explanation": "404 means the item was not found. 500 would wrongly say the server failed.",
+   "points": 1
+  },
+  {
+   "id": "software-engineer-18",
+   "skillId": "sw-restful-api",
+   "form": "B",
+   "type": "mcq",
+   "difficulty": 1,
+   "prompt": "A client sends a POST request and the REST API creates a new order. Which status code fits best?",
+   "options": [
+    "201",
+    "204",
+    "302",
+    "400"
+   ],
+   "answerIndex": 0,
+   "explanation": "201 means something new was created.",
+   "points": 1
+  },
+  {
+   "id": "software-engineer-19",
+   "skillId": "sw-restful-api",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 3,
+   "prompt": "A payment request timed out, so the mobile app sends it again and the customer is charged twice. Which API design prevents this?",
+   "options": [
+    "Change the payment request from POST to GET",
+    "Return the status 200 for every request",
+    "Ask the app to wait longer before its first try",
+    "Accept a unique key per payment and ignore repeats"
+   ],
+   "answerIndex": 3,
+   "explanation": "An idempotency key lets the server recognise a repeated request and return the first result.",
+   "points": 1
+  },
+  {
+   "id": "software-engineer-20",
+   "skillId": "sw-restful-api",
+   "form": "B",
+   "type": "mcq",
+   "difficulty": 3,
+   "prompt": "Your REST API is used by several mobile apps. You must rename a response field, but old app versions will stay in use for months. What is the best approach?",
+   "options": [
+    "Rename it and tell users to update",
+    "Send both the old and new field for a while",
+    "Rename it and return 500 to old apps",
+    "Remove the field from the API documents"
+   ],
+   "answerIndex": 1,
+   "explanation": "Keeping both fields lets old apps work until they are no longer used. The rest break existing clients.",
+   "points": 1
+  },
+  {
+   "id": "software-engineer-21",
+   "skillId": "onet-programming",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 2,
+   "prompt": "A function checks whether each of 100,000 new emails is in a list of 100,000 old ones, and it is very slow. Which change helps most?",
+   "options": [
+    "Sort the new emails by length",
+    "Keep the old emails in a set (hash table)",
+    "Split the function into smaller functions",
+    "Use shorter variable names"
+   ],
+   "answerIndex": 1,
+   "explanation": "A set lookup takes about the same time at any size. Searching a list checks item by item.",
+   "points": 1
+  },
+  {
+   "id": "software-engineer-22",
+   "skillId": "onet-programming",
+   "form": "B",
+   "type": "mcq",
+   "difficulty": 2,
+   "prompt": "A function finds duplicate ids by comparing every item with every other item. With 10 times more items, about how much longer does it take?",
+   "options": [
+    "10 times",
+    "20 times",
+    "The same time",
+    "100 times"
+   ],
+   "answerIndex": 3,
+   "explanation": "Comparing every pair grows with the square of the size: 10 x 10 = 100.",
+   "points": 1
+  },
+  {
+   "id": "software-engineer-23",
+   "skillId": "onet-programming",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 2,
+   "prompt": "The same discount calculation is copied into four places, and one copy has a bug. What is the best fix?",
+   "options": [
+    "Move it into one function and call it from all four",
+    "Fix the one copy with the bug and leave the other three",
+    "Add a comment to all four copies",
+    "Delete the copy that has the bug"
+   ],
+   "answerIndex": 0,
+   "explanation": "One shared function means a fix or change happens once. Copies drift apart again.",
+   "points": 1
+  },
+  {
+   "id": "software-engineer-24",
+   "skillId": "onet-programming",
+   "form": "B",
+   "type": "mcq",
+   "difficulty": 2,
+   "prompt": "You must change a long function that has no tests, and customers depend on it. What should you do first?",
+   "options": [
+    "Rewrite the whole function in a new style",
+    "Rename its variables to be clearer, then release it",
+    "Write tests that capture what it does now",
+    "Remove the parts that look unused"
+   ],
+   "answerIndex": 2,
+   "explanation": "Tests of the current behaviour tell you at once if your change breaks something.",
+   "points": 1
+  },
+  {
+   "id": "software-engineer-25",
+   "skillId": "onet-systems-analysis",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 2,
+   "prompt": "A client asks for \"a fast search page\". Before estimating the work, what should you find out first?",
+   "options": [
+    "Which colour the search button should be",
+    "Which programmer will write the page",
+    "How fast, for how many users and how much data",
+    "Whether competitors have a search page"
+   ],
+   "answerIndex": 2,
+   "explanation": "\"Fast\" must become a number you can design for and test.",
+   "points": 1
+  },
+  {
+   "id": "software-engineer-26",
+   "skillId": "onet-systems-analysis",
+   "form": "B",
+   "type": "mcq",
+   "difficulty": 2,
+   "prompt": "A client asks for a system that is \"always available\". Which question is most useful before you design it?",
+   "options": [
+    "How many minutes of downtime a month are acceptable?",
+    "Which programming language do you like?",
+    "How many pages should the manual have?",
+    "Can the team start the work today?"
+   ],
+   "answerIndex": 0,
+   "explanation": "The answer sets the cost and design. Each step closer to 100% needs more backup systems.",
+   "points": 1
+  },
+  {
+   "id": "software-engineer-27",
+   "skillId": "onet-systems-analysis",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 3,
+   "prompt": "A web shop slows down every evening. The web servers use 20% CPU, but the database uses 98%. What should you look at first?",
+   "options": [
+    "Adding more web servers",
+    "Making the images on the home page smaller",
+    "Moving the web servers to a newer language",
+    "The slowest and most frequent database queries"
+   ],
+   "answerIndex": 3,
+   "explanation": "The database is the bottleneck. More web servers would send it even more work.",
+   "points": 1
+  },
+  {
+   "id": "software-engineer-28",
+   "skillId": "onet-systems-analysis",
+   "form": "B",
+   "type": "mcq",
+   "difficulty": 3,
+   "prompt": "Sending a welcome email takes 4 seconds, so sign-up is slow. The email does not have to arrive at once. Which design is best?",
+   "options": [
+    "Send the email before saving the user",
+    "Put the email in a queue and send it in the background",
+    "Make the sign-up page show a longer animation",
+    "Send the email twice in case one is slow"
+   ],
+   "answerIndex": 1,
+   "explanation": "Work that can wait should not hold up the user. A queue also allows a retry if sending fails.",
+   "points": 1
+  },
+  {
+   "id": "software-engineer-29",
+   "skillId": "critical-thinking",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 2,
+   "prompt": "Errors rose right after Tuesday's release. On the same day, traffic doubled because of a sale. What is the best next step?",
+   "options": [
+    "Undo the release at once and close the issue as solved",
+    "Compare error rates per request, old version and new",
+    "Blame the sale, because traffic doubled",
+    "Wait a week to see if errors fall"
+   ],
+   "answerIndex": 1,
+   "explanation": "Two things changed at once. The rate per request, by version, separates their effects.",
+   "points": 1
+  },
+  {
+   "id": "software-engineer-30",
+   "skillId": "critical-thinking",
+   "form": "B",
+   "type": "mcq",
+   "difficulty": 2,
+   "prompt": "After a code change, one test run was 5% faster. A teammate wants to announce the improvement. What should you suggest first?",
+   "options": [
+    "Announce it, because the number is positive",
+    "Round the number up to 10%",
+    "Test only the new version once more",
+    "Repeat the test several times for both versions"
+   ],
+   "answerIndex": 3,
+   "explanation": "One run can differ by 5% by chance. Repeated runs of both versions show whether the gain is real.",
+   "points": 1
+  },
+  {
+   "id": "software-engineer-31",
+   "skillId": "critical-thinking",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 3,
+   "prompt": "A bug happens for some users only. All 12 reports come from Android phones, and 95% of your users have Android. What can you conclude?",
+   "options": [
+    "Not much: 12 Android reports are likely even if all phones have it",
+    "The bug exists only on Android phones",
+    "iPhone users are not affected, because none of them has reported it",
+    "Android caused the bug, because it is in every report"
+   ],
+   "answerIndex": 0,
+   "explanation": "With 95% Android users, 12 of 12 Android reports happen about half the time by chance (0.95 to the power 12 is about 0.54).",
+   "points": 1
+  },
+  {
+   "id": "software-engineer-32",
+   "skillId": "critical-thinking",
+   "form": "B",
+   "type": "mcq",
+   "difficulty": 3,
+   "prompt": "Teams with more tests also report more bugs. A manager says tests cause bugs. What is the best reply?",
+   "options": [
+    "The manager is right, so write fewer tests",
+    "Tests have no link with bugs at all",
+    "Those teams may find bugs that others miss",
+    "The teams with more bugs must have worse programmers"
+   ],
+   "answerIndex": 2,
+   "explanation": "Two things rising together does not show cause. Better detection is a likely explanation to check.",
+   "points": 1
+  },
+  {
+   "id": "software-engineer-33",
+   "skillId": "sw-restful-api",
+   "form": "A",
+   "type": "short",
+   "difficulty": 2,
+   "prompt": "An app must show a user's last 20 orders, with a button to load more. Describe the API request you would design and what it returns.",
+   "checklist": [
+    "Uses GET on an orders address, such as /orders",
+    "Limits the number returned and has a way to ask for the next page",
+    "Returns only orders of the signed-in user"
+   ],
+   "points": 3
+  },
+  {
+   "id": "software-engineer-34",
+   "skillId": "sw-restful-api",
+   "form": "B",
+   "type": "short",
+   "difficulty": 2,
+   "prompt": "An app must let a user change their delivery address. Describe the API request you would design and what can go wrong.",
+   "checklist": [
+    "Uses PUT or PATCH on an address resource",
+    "Checks the input and returns a clear 4xx error when it is wrong",
+    "Checks that the address belongs to the signed-in user"
+   ],
+   "points": 3
+  },
+  {
+   "id": "software-engineer-35",
+   "skillId": "onet-programming",
+   "form": "A",
+   "type": "short",
+   "difficulty": 2,
+   "prompt": "You must test a function that returns the price after a percentage discount. Name three different cases you would test, and why.",
+   "checklist": [
+    "Includes a normal case with the expected result",
+    "Includes an edge case, such as 0% or 100%",
+    "Includes a wrong input, such as a negative number or over 100%"
+   ],
+   "points": 3
+  },
+  {
+   "id": "software-engineer-36",
+   "skillId": "onet-programming",
+   "form": "B",
+   "type": "short",
+   "difficulty": 2,
+   "prompt": "You must test a function that splits a restaurant bill equally between people. Name three different cases you would test, and why.",
+   "checklist": [
+    "Includes a normal case with the expected result",
+    "Includes an amount that does not divide evenly, or one person",
+    "Includes a wrong input, such as 0 people or a negative bill"
+   ],
+   "points": 3
+  },
+  {
+   "id": "software-engineer-37",
+   "skillId": "onet-systems-analysis",
+   "form": "A",
+   "type": "short",
+   "difficulty": 2,
+   "prompt": "A client wants a feature in two weeks, but you think it needs five. What do you say to the client?",
+   "checklist": [
+    "States clearly that the full feature does not fit in two weeks",
+    "Explains the reason with at least one concrete part of the work",
+    "Offers a choice, such as a smaller first version or a later date"
+   ],
+   "points": 3
+  },
+  {
+   "id": "software-engineer-38",
+   "skillId": "onet-systems-analysis",
+   "form": "B",
+   "type": "short",
+   "difficulty": 2,
+   "prompt": "Halfway through a project, the client asks for a large extra feature but wants the same deadline. What do you say?",
+   "checklist": [
+    "States clearly that the extra feature affects the deadline",
+    "Explains the effect with at least one concrete part of the work",
+    "Offers a choice, such as swapping a feature or moving the date"
+   ],
+   "points": 3
+  },
+  {
+   "id": "software-engineer-39",
+   "skillId": "critical-thinking",
+   "form": "A",
+   "type": "practical",
+   "difficulty": 3,
+   "prompt": "Practical task: users say \"the app logs me out randomly\". You cannot repeat it on your computer. Describe, in order, how you would find the cause.",
+   "checklist": [
+    "Collects details from users, such as time, device or app version",
+    "Checks logs or monitoring around those times",
+    "Names at least two possible causes, such as token expiry or several servers",
+    "Says how to test one cause at a time",
+    "Says how to confirm the fix worked after release"
+   ],
+   "points": 5
+  },
+  {
+   "id": "software-engineer-40",
+   "skillId": "critical-thinking",
+   "form": "B",
+   "type": "practical",
+   "difficulty": 3,
+   "prompt": "Practical task: users say \"sometimes my uploaded photo is missing\". You cannot repeat it on your computer. Describe, in order, how you would find the cause.",
+   "checklist": [
+    "Collects details from users, such as time, file size or device",
+    "Checks logs or monitoring around those times",
+    "Names at least two possible causes, such as a timeout or a failed save",
+    "Says how to test one cause at a time",
+    "Says how to confirm the fix worked after release"
+   ],
+   "points": 5
+  }
+ ]
+}
