@@ -197,7 +197,7 @@ export default function ProfilePage() {
             )}
 
             <div className="flex flex-wrap items-center justify-between gap-2 border-t pt-4 text-xs text-muted-foreground">
-              <span>{cvFile ? "Your file is stored privately; only you can download it." : "Kept only in this browser."} We never keep your email, phone or address.</span>
+              <span>{cvFile ? "Your file is stored privately; only you can download it." : "Saved to your account."} We never keep your email, phone or address.</span>
               <button type="button" onClick={() => { forgetFile(cvFile); setCvFile(null); setCvProfile(null); }} className="underline underline-offset-2 hover:text-destructive">Delete CV data</button>
             </div>
           </div>

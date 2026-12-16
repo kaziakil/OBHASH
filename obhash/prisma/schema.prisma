@@ -1,0 +1,42 @@
+// Profile data only. Tests, progress, portfolio and settings still live in the browser.
+// Accounts belong to Neon Auth (schema neon_auth); Prisma must never manage those tables.
+
+generator client {
+  provider = "prisma-client"
+  output   = "../lib/generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+model LearnerProfile {
+  id           String         @id @default(uuid())
+  /// Neon Auth user id. No foreign key, so Prisma leaves the auth tables alone.
+  authUserId   String         @unique
+  name         String
+  status       String
+  education    String
+  weeklyHours  Int
+  language     String         @default("en")
+  targetRoleId String?
+  cvConsent    Boolean        @default(false)
+  /// What the CV says (CvProfile in store/types.ts), always read whole
+  cvProfile    Json?
+  /// Where the original file is in Vercel Blob (CvFile in store/types.ts)
+  cvFile       Json?
+  createdAt    DateTime       @default(now())
+  updatedAt    DateTime       @updatedAt
+  skills       LearnerSkill[]
+}
+
+model LearnerSkill {
+  learnerId  String
+  skillId    String
+  confidence String
+  evidence   String
+  position   Int
+  learner    LearnerProfile @relation(fields: [learnerId], references: [id], onDelete: Cascade)
+
+  @@id([learnerId, skillId])
+}

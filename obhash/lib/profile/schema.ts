@@ -1,0 +1,40 @@
+import { z } from "zod";
+
+// What the browser may save about a learner's profile. Shared by the API route and the sync code.
+const text = (max: number) => z.string().max(max);
+
+export const profileSchema = z.object({
+  profile: z.object({
+    name: z.string().trim().min(1).max(120),
+    status: z.enum(["student", "graduate", "working", "switching"]),
+    education: text(120),
+    weeklyHours: z.number().int().min(0).max(80),
+    language: text(10),
+  }),
+  targetRoleId: text(80).nullable(),
+  cvConsent: z.boolean(),
+  cvProfile: z.object({
+    headline: text(300),
+    location: text(200),
+    experience: z.array(z.object({ title: text(300), company: text(300), start: text(60), end: text(60), summary: text(2000) })).max(60),
+    education: z.array(z.object({ degree: text(300), school: text(300), year: text(60) })).max(40),
+    allSkills: z.array(text(200)).max(400),
+    certifications: z.array(text(300)).max(100),
+    languages: z.array(text(100)).max(60),
+    readAt: text(40),
+  }).nullable(),
+  cvFile: z.object({
+    pathname: z.string().regex(/^cvs\/[a-z0-9-]{8,64}\/cv-[A-Za-z0-9]+\.(pdf|docx|txt)$/),
+    name: text(200),
+    size: z.number().int().min(0),
+    type: text(120),
+    uploadedAt: text(40),
+  }).nullable(),
+  confirmedSkills: z.array(z.object({
+    skillId: z.string().min(1).max(80),
+    confidence: z.enum(["high", "check"]),
+    evidence: text(1000),
+  })).max(300).refine((list) => new Set(list.map((s) => s.skillId)).size === list.length, "Duplicate skill"),
+});
+
+export type ProfileData = z.infer<typeof profileSchema>;

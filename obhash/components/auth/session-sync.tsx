@@ -2,37 +2,53 @@
 
 import { useEffect } from "react";
 import { authClient } from "@/lib/auth/client";
+import { startProfileSync, useProfileSync } from "@/lib/profile/sync";
 import { useHydrated, useLearnerStore } from "@/store/client/learner-store";
 
+const MESSAGE = {
+  load: "We can't load your saved profile. Trying again…",
+  save: "Your profile changes are not saved to your account yet.",
+};
+
 // Keeps the learner store in step with the Neon Auth session.
-// Signed in with Google but not in the store: sign the learner in. Session gone: clear the store.
+// Signed in with Google: load the profile from the database and save later changes. Session gone: clear the store.
 export function SessionSync() {
   const { data: session, isPending, error } = authClient.useSession();
   const hydrated = useHydrated();
   const signedIn = useLearnerStore((s) => s.signedIn);
-  const signIn = useLearnerStore((s) => s.signIn);
   const signOut = useLearnerStore((s) => s.signOut);
+  const failing = useProfileSync((s) => s.failing);
+  const userId = session?.user?.id ?? null;
+
+  useEffect(() => {
+    if (!hydrated || !userId) return;
+    return startProfileSync(userId);
+  }, [hydrated, userId]);
 
   useEffect(() => {
     // A failed check is not a sign-out: clearing the store here would erase the learner's saved progress.
     if (!hydrated || isPending || error) return;
-    if (session?.user && !signedIn) {
-      // Google gives only the account; the learner fills in the rest on /onboarding.
-      signIn({ name: "", status: "student", education: "", weeklyHours: 0, language: "en" });
-    } else if (!session?.user && signedIn) {
-      signOut();
-    }
-  }, [hydrated, isPending, error, session, signedIn, signIn, signOut]);
+    if (!userId && signedIn) signOut();
+  }, [hydrated, isPending, error, userId, signedIn, signOut]);
 
-  return null;
+  if (!failing) return null;
+  return (
+    <p role="status" className="fixed inset-x-4 bottom-4 z-50 mx-auto max-w-md border bg-background p-3 text-center text-sm shadow-md print:hidden">
+      {MESSAGE[failing]}
+    </p>
+  );
 }
 
 /**
- * For route gates. `ready` is false until both the store and the Neon session are known,
- * and `signedIn` is true as soon as Neon has a session, even before SessionSync has updated the store.
+ * For route gates. `ready` is false until the store, the Neon session and the learner's saved profile are known,
+ * so a returning learner on a new device is not sent to onboarding while their profile is still loading.
  */
 export function useAuthGate() {
   const { data: session, isPending } = authClient.useSession();
   const hydrated = useHydrated();
-  return { ready: hydrated && !isPending, signedIn: !!session?.user };
+  const userId = session?.user?.id ?? null;
+  const loaded = useProfileSync((s) => s.loadedFor === userId);
+  // This browser already holds this learner's profile: no need to wait for the network.
+  const known = useLearnerStore((s) => s.onboarded && s.ownerUserId === userId);
+  return { ready: hydrated && !isPending && (!userId || loaded || known), signedIn: !!userId };
 }

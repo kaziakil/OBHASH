@@ -1,6 +1,6 @@
 # Database plan: Neon, Prisma and O*NET 31.1
 
-Status: plan only, no app code built yet. Written 17 Dec 2026 against branch `develop`. Updated the same day with the owner's answers.
+Status: **profile saving is built** (17 Dec 2026): tables `LearnerProfile` and `LearnerSkill`, route `/api/profile`, sync in `lib/profile/sync.ts`. It saves name, education, status, hours, language, target role, CV details, CV file link and confirmed skills. Everything else here is still a plan. Written 17 Dec 2026 against branch `develop`. Updated the same day with the owner's answers.
 
 Read with [role-content-plan.md](role-content-plan.md), which covers roadmaps, questions and progress for each role.
 

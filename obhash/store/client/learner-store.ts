@@ -5,6 +5,7 @@ import { useSyncExternalStore } from "react";
 // Stage 2 moves each action to an API mutation; components keep calling the same actions.
 import { create } from "zustand";
 import { createJSONStorage, persist } from "zustand/middleware";
+import type { ProfileData } from "@/lib/profile/schema";
 import type { AssessmentResult, AssistLevel, CvFile, CvProfile, LearnerProfile, LearnerSkill, PortfolioItem } from "@/store/types";
 
 export interface Settings {
@@ -35,6 +36,12 @@ const pickProgress = (s: RoleProgress): RoleProgress => ({
 });
 
 interface LearnerState {
+  /** The Neon Auth user this browser's data belongs to; null before the first load */
+  ownerUserId: string | null;
+  /** True while a profile change has not reached the database yet */
+  profileUnsaved: boolean;
+  /** Puts the account's saved profile (or none) in the store. Another user's data is cleared first. */
+  loadProfile: (userId: string, data: ProfileData | null) => void;
   signedIn: boolean;
   /** True once the learner has given the basic profile data on /onboarding */
   onboarded: boolean;
@@ -93,6 +100,8 @@ const defaultSettings: Settings = {
 };
 
 const initialState = {
+  ownerUserId: null as string | null,
+  profileUnsaved: false,
   signedIn: false,
   onboarded: false,
   profile: null as LearnerState["profile"],
@@ -131,6 +140,16 @@ export const useLearnerStore = create<LearnerState>()(
     (set) => ({
       ...initialState,
       ownerId: newOwnerId(),
+      loadProfile: (userId, data) => set((s) => {
+        const foreign = s.ownerUserId !== null && s.ownerUserId !== userId;
+        const base: LearnerState = foreign ? { ...s, ...initialState, ownerId: newOwnerId() } : s;
+        if (!data) return { ...base, ownerUserId: userId, signedIn: true };
+        const { targetRoleId, ...rest } = data;
+        return {
+          ...base, ...rest, ...(targetRoleId ? switchRole(base, targetRoleId) : {}),
+          ownerUserId: userId, signedIn: true, onboarded: true, profileUnsaved: false,
+        };
+      }),
       // A returning learner keeps their saved profile; a new one starts blank and goes through onboarding.
       signIn: (profile) => set((s) => (s.onboarded && s.profile?.name ? { signedIn: true } : { signedIn: true, profile, onboarded: false })),
       signOut: () => set({ ...initialState, ownerId: newOwnerId() }),
