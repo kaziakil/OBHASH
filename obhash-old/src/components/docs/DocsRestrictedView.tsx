@@ -21,17 +21,24 @@ export function DocsRestrictedView({
   const [error, setError] = useState<string | null>(null);
   const [showAdminLogin, setShowAdminLogin] = useState(false);
 
-  const handleAdminSubmit = (e: React.FormEvent) => {
+  const handleAdminSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    if (!passcode.trim()) {
+    const trimmed = passcode.trim();
+    if (!trimmed) {
       setError("Please enter an administrative passcode.");
       return;
     }
-    if (passcode.trim() === config.adminBypassPasscode) {
-      setError(null);
-      onAuthorizeAdmin(passcode.trim());
-    } else {
-      setError("Incorrect passcode. Try 'obhash-admin-2026' or use Instant Judge Access.");
+    try {
+      const res = await fetch(`/api/docs/access?passcode=${encodeURIComponent(trimmed)}`);
+      const data = await res.json();
+      if (data?.isAdmin) {
+        setError(null);
+        onAuthorizeAdmin(trimmed);
+      } else {
+        setError("Incorrect administrative passcode.");
+      }
+    } catch {
+      setError("Unable to verify administrative passcode right now.");
     }
   };
 

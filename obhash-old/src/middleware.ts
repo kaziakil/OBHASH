@@ -2,18 +2,63 @@ import { type NextRequest, NextResponse } from "next/server";
 import { createServerClient } from "@supabase/ssr";
 import type { Database } from "@/types/database";
 
-const PROTECTED_ROUTES = ["/dashboard", "/onboarding", "/settings"];
+const PROTECTED_ROUTES = [
+  "/dashboard",
+  "/onboarding",
+  "/settings",
+  "/assessment",
+  "/challenges",
+  "/coach",
+  "/journey",
+  "/growth",
+  "/my-work",
+  "/portfolio",
+  "/workspace",
+  "/apps",
+  "/capabilities",
+];
+
 const AUTH_ROUTES = ["/login", "/signup", "/forgot-password"];
 
-export async function middleware(request: NextRequest) {
+export async function proxy(request: NextRequest) {
   const { pathname } = request.nextUrl;
   const url = process.env.NEXT_PUBLIC_SUPABASE_URL;
   const anonKey = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY;
 
-  // If Supabase is unconfigured, bypass middleware redirects to avoid infinite loops,
-  // allowing individual pages to render clear configuration warnings.
+  // If Supabase is unconfigured, ensure an unguessable guest profile_id cookie exists
   if (!url || !anonKey) {
-    return NextResponse.next();
+    const existingProfileId = request.cookies.get("obhash_profile_id")?.value;
+    if (existingProfileId && existingProfileId.length >= 8) {
+      return NextResponse.next();
+    }
+
+    const newProfileId = crypto.randomUUID();
+    let deviceIds: string[] = [newProfileId];
+    try {
+      const rawDevice = request.cookies.get("obhash_device_profiles")?.value;
+      if (rawDevice) {
+        const parsed = JSON.parse(rawDevice);
+        if (Array.isArray(parsed)) {
+          deviceIds = Array.from(new Set([...parsed, newProfileId]));
+        }
+      }
+    } catch {
+      deviceIds = [newProfileId];
+    }
+
+    request.cookies.set("obhash_profile_id", newProfileId);
+    request.cookies.set("obhash_device_profiles", JSON.stringify(deviceIds));
+
+    const response = NextResponse.next({ request });
+    const cookieOpts = {
+      httpOnly: true,
+      sameSite: "lax" as const,
+      path: "/",
+      maxAge: 60 * 60 * 24 * 365,
+    };
+    response.cookies.set("obhash_profile_id", newProfileId, cookieOpts);
+    response.cookies.set("obhash_device_profiles", JSON.stringify(deviceIds), cookieOpts);
+    return response;
   }
 
   let supabaseResponse = NextResponse.next({
@@ -44,14 +89,12 @@ export async function middleware(request: NextRequest) {
   const isProtectedRoute = PROTECTED_ROUTES.some((route) => pathname.startsWith(route));
   const isAuthRoute = AUTH_ROUTES.some((route) => pathname.startsWith(route));
 
-  // Redirect unauthenticated users from protected pages to login
   if (!user && isProtectedRoute) {
     const redirectUrl = new URL("/login", request.url);
     redirectUrl.searchParams.set("redirectTo", pathname);
     return NextResponse.redirect(redirectUrl);
   }
 
-  // Redirect authenticated users away from login/signup to dashboard
   if (user && isAuthRoute) {
     return NextResponse.redirect(new URL("/dashboard", request.url));
   }

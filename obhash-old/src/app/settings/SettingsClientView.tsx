@@ -7,6 +7,7 @@ import { Input } from "@/components/shared/Input";
 import { Textarea } from "@/components/shared/Textarea";
 import { updateProfileSettingsAction, signOutAction } from "@/lib/auth/actions";
 import { dictionaries } from "@/lib/i18n/dictionary";
+import { useMotionPreference } from "@/lib/motion";
 
 interface SettingsClientViewProps {
   initialProfile: {
@@ -52,6 +53,7 @@ export function SettingsClientView({ initialProfile, isSupabaseConfigured }: Set
   const [isLoading, setIsLoading] = useState(false);
   const [isSigningOut, setIsSigningOut] = useState(false);
   const [statusMessage, setStatusMessage] = useState<{ type: "success" | "error"; text: string } | null>(null);
+  const { reduceEffects, setReduceEffects } = useMotionPreference();
 
   const t = dictionaries.en.settings;
 
@@ -135,6 +137,31 @@ export function SettingsClientView({ initialProfile, isSupabaseConfigured }: Set
           {statusMessage.text}
         </div>
       )}
+
+      {/* Reduce Effects / Low-Bandwidth Motion Setting */}
+      <section className="rounded-[var(--ai-radius-card)] border border-[var(--ai-panel-border)] bg-[var(--ai-panel)] p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        <div className="space-y-1">
+          <h2 className="text-base font-bold text-[var(--ai-text)]">
+            Reduce effects
+          </h2>
+          <p className="text-sm text-[var(--ai-muted)]">
+            Low-bandwidth &amp; reduced-motion mode: disables decorative animations and switches transitions to instant/opacity-only.
+          </p>
+        </div>
+        <button
+          type="button"
+          role="switch"
+          aria-checked={reduceEffects}
+          onClick={() => setReduceEffects(!reduceEffects)}
+          className={`motion-press px-4 py-2 rounded-full border text-xs font-bold shrink-0 ${
+            reduceEffects
+              ? "bg-[var(--ai-independent-soft)] border-[var(--ai-independent)] text-[var(--ai-independent)]"
+              : "bg-[var(--ai-panel)] border-[var(--ai-panel-border)] text-[var(--ai-text)]"
+          }`}
+        >
+          {reduceEffects ? "On (Reduced)" : "Off (Full Motion)"}
+        </button>
+      </section>
 
       <form onSubmit={handleSave} className="space-y-8">
         {/* Personal Profile Section */}

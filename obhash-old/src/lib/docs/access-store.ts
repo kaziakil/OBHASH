@@ -43,13 +43,34 @@ const DEFAULT_CONFIG: DocsAccessConfig = {
   scheduleEnd: new Date(Date.now() + 30 * 24 * 60 * 60 * 1000).toISOString(),
   timezone: "UTC",
   allowAdminBypass: true,
-  adminBypassPasscode: "obhash-admin-2026",
-  superAdminPasscode: "obhash-superadmin-2026",
   publishedVersion: "v2.0.0",
   versionHistory: INITIAL_VERSION_HISTORY,
   lastUpdated: new Date().toISOString(),
   announcementBanner: "OBHASH v2.0.0 Official Architecture & Technical Documentation Portal",
 };
+
+function getConfiguredAdminPasscodes(): { admin?: string; superAdmin?: string } {
+  return {
+    admin: process.env.DOCS_ADMIN_PASSCODE || undefined,
+    superAdmin: process.env.DOCS_SUPERADMIN_PASSCODE || undefined,
+  };
+}
+
+export function sanitizeDocsConfig(config: DocsAccessConfig): DocsAccessConfig {
+  const { adminBypassPasscode: _a, superAdminPasscode: _s, ...safe } = config;
+  void _a;
+  void _s;
+  return safe;
+}
+
+export function verifyDocsAdminPasscode(passcode: string): { isAdmin: boolean; isSuperAdmin: boolean } {
+  const trimmed = passcode.trim();
+  if (!trimmed) return { isAdmin: false, isSuperAdmin: false };
+  const { admin, superAdmin } = getConfiguredAdminPasscodes();
+  const isSuperAdmin = Boolean(superAdmin && trimmed === superAdmin);
+  const isAdmin = isSuperAdmin || Boolean(admin && trimmed === admin);
+  return { isAdmin, isSuperAdmin };
+}
 
 // In-memory runtime persistence
 let runtimeConfig: DocsAccessConfig = { ...DEFAULT_CONFIG };
@@ -72,7 +93,7 @@ const auditLogs: DocsAuditLogEntry[] = [
 ];
 
 export function getDocsAccessConfig(): DocsAccessConfig {
-  return { ...runtimeConfig };
+  return sanitizeDocsConfig({ ...runtimeConfig });
 }
 
 export function getDocsAuditLogs(): DocsAuditLogEntry[] {
@@ -210,15 +231,10 @@ export function evaluateDocsAccess(options?: {
 }): AccessCheckResult {
   const config = getDocsAccessConfig();
   const trimmedPass = options?.passcode?.trim() || "";
+  const verified = verifyDocsAdminPasscode(trimmedPass);
 
-  const isSuperAdmin =
-    options?.isSuperAdmin === true ||
-    (!!trimmedPass && trimmedPass === config.superAdminPasscode);
-
-  const isAdmin =
-    isSuperAdmin ||
-    options?.isAdmin === true ||
-    (!!trimmedPass && trimmedPass === config.adminBypassPasscode);
+  const isSuperAdmin = options?.isSuperAdmin === true || verified.isSuperAdmin;
+  const isAdmin = isSuperAdmin || options?.isAdmin === true || verified.isAdmin;
 
   // Admins & Super Admins always have access
   if (isAdmin) {

@@ -230,7 +230,7 @@ export default function DocsPage() {
       />
 
       {/* Main Container */}
-      <main id="main-content" className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 w-full flex-1">
+      <div id="main-content" className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 w-full flex-1">
         {normalizedTab === "product" && (
           <ProductView
             searchQuery={searchQuery}
@@ -252,7 +252,7 @@ export default function DocsPage() {
         {normalizedTab === "transparency" && (
           <TransparencyView searchQuery={searchQuery} />
         )}
-      </main>
+      </div>
 
       {/* Admin Control Drawer / Modal */}
       <AdminControlPanel

@@ -178,8 +178,8 @@ export interface DocsAccessConfig {
   scheduleEnd: string; // ISO timestamp
   timezone: string; // Explicit timezone (e.g. "UTC")
   allowAdminBypass: boolean;
-  adminBypassPasscode: string;
-  superAdminPasscode: string;
+  adminBypassPasscode?: string;
+  superAdminPasscode?: string;
   publishedVersion: string;
   versionHistory: DocsVersionRecord[];
   lastUpdated: string;

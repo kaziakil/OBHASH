@@ -5,6 +5,7 @@ import { generateCoachReply, summarizeCoachingSession } from "@/lib/ai/coach-eng
 import { coachLocalStore } from "./local-store";
 import { getUserCapabilityProfiles } from "@/lib/assessments/actions";
 import { getActiveGrowthJourney, getGrowthJourneyById } from "@/lib/journeys/actions";
+import { fetchCompetencyGaps, fetchUserEvidence } from "@/core";
 import type { Json } from "@/types/database";
 import type {
   CoachingActionResult,
@@ -56,9 +57,11 @@ export async function startCoachingSession(
   };
 
   try {
-    const [profiles, activeJourney] = await Promise.all([
+    const [profiles, activeJourney, coreGaps, coreEvidence] = await Promise.all([
       getUserCapabilityProfiles(),
       params.journeyId ? getGrowthJourneyById(params.journeyId) : getActiveGrowthJourney(),
+      fetchCompetencyGaps(userId),
+      fetchUserEvidence(userId),
     ]);
 
     const matchingProfile = profiles.find((p) => p.capabilityKey === params.capabilityKey);
@@ -69,6 +72,22 @@ export async function startCoachingSession(
         performanceLevel: matchingProfile.performanceLevel,
         strengths: matchingProfile.strengthsSummary,
         opportunities: matchingProfile.opportunitiesSummary,
+      };
+    } else if (coreEvidence.length > 0 || coreGaps.length > 0) {
+      const latestEv = coreEvidence[0];
+      const topGap = coreGaps.find((g) => g.currentLevel !== "Proficient" && g.currentLevel !== "Advanced");
+      context.assessmentSummary = {
+        capabilityName: latestEv ? `${latestEv.applicationSlug} (${latestEv.competencySlug})` : "OBHASH Core Profile",
+        overallScore: latestEv ? latestEv.score : 0,
+        performanceLevel: latestEv ? latestEv.proficiencyDemonstrated : "Unassessed",
+        strengths: [
+          latestEv
+            ? `${latestEv.title} (${latestEv.assistanceMode})`
+            : "Ready to establish baseline in any of the 5 OBHASH applications.",
+        ],
+        opportunities: [
+          topGap ? topGap.gapSummary : "Continue independent verification across apps.",
+        ],
       };
     }
 

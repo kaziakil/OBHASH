@@ -176,7 +176,7 @@ export function ChallengeDiscoveryClient({
       </header>
 
       {/* Main Content */}
-      <main className="flex-1 max-w-7xl mx-auto w-full px-4 sm:px-6 lg:px-8 py-8 space-y-10">
+      <div className="flex-1 max-w-7xl mx-auto w-full px-4 sm:px-6 lg:px-8 py-8 space-y-10">
         {/* Hero Section */}
         <div className="relative overflow-hidden rounded-2xl border border-zinc-200 dark:border-zinc-800 bg-gradient-to-br from-white via-zinc-50 to-indigo-50/30 dark:from-zinc-900 dark:via-zinc-900/60 dark:to-indigo-950/20 p-8 shadow-sm">
           <div className="max-w-3xl space-y-3">
@@ -568,7 +568,7 @@ export function ChallengeDiscoveryClient({
             </div>
           )}
         </section>
-      </main>
+      </div>
     </div>
   );
 }
