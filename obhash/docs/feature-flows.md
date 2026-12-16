@@ -1,0 +1,448 @@
+# Feature flows: learner and admin
+
+How each OBHASH feature works, step by step, for the learner who uses it and the admin who looks after it.
+
+Written 17 Dec 2026. It describes the app **after** the work in [database-implementation-plan.md](database-implementation-plan.md) and [role-content-plan.md](role-content-plan.md). Until then, [user-flow.md](user-flow.md) describes the current version.
+
+**Status labels**
+
+| Label | Meaning |
+|---|---|
+| Live | Works today, and saves in the browser. It will move to the database |
+| Demo | The page exists, with sample data or scripted replies |
+| Planned | Not built yet |
+
+**All admin flows are Planned.** There is no admin area in the app today.
+
+## Contents
+
+1. [The two roles](#1-the-two-roles)
+2. [The whole journey](#2-the-whole-journey)
+3. [Getting started](#3-getting-started): sign-in, onboarding, CV and skills, target role
+4. [Know your level](#4-know-your-level): baseline test, readiness report
+5. [Learn and practise](#5-learn-and-practise): roadmap, lessons, coach, projects, interviews
+6. [Prove it](#6-prove-it): re-test, uplift report, public page
+7. [Support features](#7-support-features): assistant, dashboard, other roles, portfolio, CV builder, jobs, reminders, plans, agent access
+8. [Account and privacy](#8-account-and-privacy)
+9. [Admin-only features](#9-admin-only-features)
+10. [What the admin area needs](#10-what-the-admin-area-needs)
+
+## 1. The two roles
+
+| | Learner | Admin |
+|---|---|---|
+| Who | Anyone who signs in with Google | A person the owner has chosen |
+| Goal | Get from 0 to 100% for one role, and prove it | Keep content correct and help learners |
+| Starts at | `/chat` | `/admin` |
+| Sees | Only their own data | Content, totals and basic account details |
+
+**An admin can never:**
+
+- read a learner's CV, test answers, project answers, coach chats or reflections
+- change a score, pass a lesson for someone, or edit an uplift report
+- sign in as a learner
+- make a learner's report public
+
+This protects the word "verified". If an admin could edit a score, the report would prove nothing.
+
+**Becoming an admin:** the owner sets the first admin in Neon Auth. After that, an admin can give another signed-in user the role. Nobody can give it to themselves. The server checks the role on every admin page and request, and shows "Page not found" to everyone else.
+
+## 2. The whole journey
+
+```mermaid
+flowchart LR
+  subgraph L[Learner]
+    A[Sign in] --> B[CV and profile] --> C[Choose role] --> D[Baseline test]
+    D --> E[Readiness and gaps] --> F[Roadmap 0 to 90%] --> G[Re-test] --> H[Uplift report 100%]
+  end
+  subgraph M[Admin]
+    R[Roles and skills] --> C
+    Q[Questions] --> D
+    S[Lessons and links] --> F
+    P[Reported problems] --> Q
+  end
+  F -. reports a problem .-> P
+  D -. reports a question .-> P
+```
+
+Admins work on content in the background. **A learner never waits for an admin.**
+
+## 3. Getting started
+
+### 3.1 Sign in (Live)
+
+**Learner**
+1. Opens the site and presses "Check my readiness, free".
+2. Presses "Continue with Google" and chooses an account.
+3. A new learner goes to onboarding. A returning learner goes to `/chat` with their progress loaded.
+
+**If something goes wrong:** if the sign-in check fails, the page offers "Try again". Saved work is not removed.
+
+**Admin**
+1. Signs in the same way. "Admin" then appears in the menu.
+2. In `/admin/users`, sees name, email, join date, last visit, and target role.
+3. Can block an account that is being misused. A reason is required. The person is signed out and sees how to contact us.
+
+### 3.2 Onboarding (Live)
+
+**Learner**
+1. **CV (optional):** uploads a PDF, Word or text file, or skips this step.
+2. **About you:** the name comes from Google, and education and status come from the CV. The learner corrects them, or fills them in by hand if there is no CV.
+3. **Target role and time:** searches for any role, then chooses 2, 5, 8 or 12 hours a week.
+4. Lands on `/chat`.
+
+A reload keeps the answers already given.
+
+**Admin**
+1. `/admin` shows how many people start and finish each step, as totals.
+2. If many stop at one step, that step needs work. Individual answers are not shown.
+
+### 3.3 CV and skills (Live)
+
+**Learner**
+1. Opens `/cv`, ticks the consent box and uploads a file or pastes text.
+2. AI finds skills and shows the CV line behind each one.
+3. Keeps, removes or adds skills. Nothing counts until they confirm.
+4. Skills we don't test are saved as "other skills", which help the assistant but not the score.
+
+The learner can replace or delete the CV at any time.
+
+**Admin**
+1. In `/admin/skills`, sees the skill names learners add most often that we don't test. Only names used by at least 5 people are listed, so nobody can be recognised.
+2. Links a name to an existing skill, for example "MS Excel" to "Microsoft Excel", or puts it on the list of skills to build.
+3. Can see how often CV reading fails, but never the CV.
+
+### 3.4 Target role (Live for 3 roles, all roles Planned)
+
+**Learner**
+1. Opens `/roles` and searches by any job title, for example "digital marketing specialist".
+2. Opens a role to see its skills, in-demand tools, real job tasks and the O*NET credit.
+3. Presses "Set as my target role". The roadmap is ready at once.
+4. Can change role later. Passed lessons that the new role also needs still count.
+
+**Admin**
+1. In `/admin/roles`, sees each role's status (`SOON`, `STANDARD`, `TAILORED`), number of learners and missing skills.
+2. Edits the short summary, ESCO link, weeks to ready, and which skills count and in what order.
+3. Presses "Preview as learner", then "Publish". This creates a new roadmap version. Current learners stay on theirs unless they choose to move.
+4. Can hide a role from search. Learners already on it keep it.
+
+O*NET's own values are read-only. They change only through an O*NET update (section 9.3).
+
+## 4. Know your level
+
+### 4.1 Baseline test (Live with one shared test, own questions per role Planned)
+
+**Learner**
+1. Opens `/assessment/check` and reads what is recorded: tab switches, pastes and the optional webcam check.
+2. Presses "I understand, start the test". AI help is now off everywhere.
+3. Answers 20 questions in 25 minutes, or 15 for roles with few skills. They can skip, flag and go back. A reload keeps the answers and the same end time.
+4. Submits, or the test submits itself when time runs out.
+5. Sees the result. Open answers may show "Not marked yet" for a short time.
+6. Can press "Report this question" on the results page.
+
+There is one baseline per role.
+
+**Admin**
+1. In `/admin/questions`, filters by skill, type, status or "most reported".
+2. Opens a question to see its answer, explanation, how many people got it right, and reports.
+3. Approves, edits or removes it. An edit makes a new version, so old results still show what was really asked.
+4. If the answer was **wrong**, presses "Remove and correct scores". The page first shows how many results will change.
+5. Checks AI marking using practice samples that staff wrote, never real learners' answers.
+
+### 4.2 Readiness report (Live)
+
+**Learner**
+1. Opens `/readiness` and sees a score out of 100: 40% CV match and 60% test.
+2. Sees skill gaps in order, each with the reason.
+3. Presses "Start my roadmap".
+
+**Admin**
+1. Sees the average score and most common gaps for a role, shown only when at least 10 learners have a score.
+2. Cannot change scores or weights for one person. Scoring rules live in code, so every change is reviewed and gets a version number.
+
+## 5. Learn and practise
+
+### 5.1 Roadmap (Demo: one shared list of modules today)
+
+**Learner**
+1. Opens `/path` and sees five stages: Foundations, Core skills, Job tools, Real projects, Prove it.
+2. Skills they already know, from the baseline, are filled in and marked "Already known".
+3. Opens the box marked "Next".
+4. Sees the percentage rise as they work, with a finish date based on their weekly hours.
+
+Optional topics have a dashed line and don't count. In "Pick one" groups, one is enough.
+
+**Admin**
+1. Opens a role in `/admin/roles` and presses "Edit roadmap".
+2. Moves topics, marks them required or optional, sets "Pick one" groups and what comes first.
+3. The page stops mistakes before publishing: loops, empty stages, or shares that don't add up to 100.
+4. Presses "Publish", which changes the role to `TAILORED`.
+
+### 5.2 Lessons and quick checks (Planned)
+
+**Learner**
+1. Reads why the lesson matters and a short text, then opens a linked free resource.
+2. Presses "Mark as learned" and gets 60% of the credit.
+3. Answers 3 quick questions. Getting 2 right gives full credit.
+4. If they fail, they see explanations and can try again. Work is not lost.
+5. Can write a short reflection, or report a broken link.
+
+**Admin**
+1. In `/admin/skills`, opens a skill to see its lessons, links and questions together.
+2. Edits text, changes links, and presses "Mark as reviewed". The "Checked automatically" note then goes away for learners.
+3. In `/admin/links`, sees links that failed the weekly check and chooses a replacement. One change fixes every role that uses the lesson.
+
+### 5.3 Coach (Demo: scripted replies)
+
+**Learner**
+1. Opens the coach from a practice topic.
+2. The coach asks a question first, then gives a hint, then an explanation.
+3. The page shows how much help was used. This never lowers a score.
+
+The coach is off during any test.
+
+**Admin**
+1. Edits the question, hint and explanation for a practice topic.
+2. Sees which topics need the full explanation most often, which suggests the lesson isn't clear.
+3. Cannot read conversations.
+
+### 5.4 Projects (Planned)
+
+**Learner**
+1. In stage 4, opens one of three tasks based on real job duties.
+2. Reads the brief and checklist, does the work and submits an answer.
+3. Sees which checklist points are met and improves the rest.
+4. A finished project counts for the roadmap and can be added to the portfolio.
+
+**Admin**
+1. Edits the brief and checklist in the roadmap editor.
+2. Sees how many people finish each project and which points they miss most.
+3. Cannot read submissions or mark them by hand.
+
+### 5.5 Mock interviews (Demo: scripted questions and feedback)
+
+**Learner**
+1. Chooses text, voice or video.
+2. Answers 5 questions for their role and gets feedback after each.
+3. For video, can watch the recording. It stays in the browser.
+4. Sees a summary. It never counts towards the AI-free score.
+
+**Admin**
+1. Reviews interview questions in `/admin/questions`, like any other question.
+2. Cannot see or hear answers.
+
+## 6. Prove it
+
+### 6.1 Re-test (Live with a fixed second test, changing questions Planned)
+
+**Learner**
+1. It unlocks at 65% of the roadmap with one project done.
+2. Takes a test with the same skills and difficulty, but no repeated questions and no AI.
+3. Goes to the uplift report.
+
+**Admin**
+1. Sees a warning if a skill has too few questions left for a fair re-test, and adds it to the build list.
+2. Cannot unlock the test early or give an extra attempt. If a fault broke a test, presses "Cancel this attempt". A reason is required, it is logged, and the learner can then start again.
+
+### 6.2 Uplift report (Live, but the share link opens a sample)
+
+**Learner**
+1. Opens `/uplift` and sees before and after scores for each skill, gaps closed and time taken.
+2. Turns on "Make my verification page public" if they want to share it.
+3. Copies the link or saves the report as a PDF.
+4. Can turn sharing off at any time, and the link stops working at once.
+
+**Admin**
+1. Sees how many reports exist and how many are public.
+2. Cannot edit a report. If a removed question changes a score, the report shows "Corrected on (date)".
+
+### 6.3 Public verification page (Demo)
+
+**Anyone with the link, such as an employer**
+1. Opens `/verify/[id]` without signing in, or enters an ID at `/verify`.
+2. Sees first name and initial, role, scores, dates and integrity summary.
+3. Never sees the CV, email or answers. If sharing is off, sees "Verification not found".
+
+**Admin**
+1. Can look up an ID to confirm it is real when someone asks. Private reports show only "exists, not public".
+2. Can take a public page down if it breaks the rules. The learner is told why.
+
+## 7. Support features
+
+### 7.1 Assistant (Live)
+
+**Learner**
+1. Asks a question on `/chat`, or in the side chat on other pages.
+2. The assistant can suggest an action, such as adding a skill or changing role. Nothing happens until the learner presses "Approve".
+3. It is hidden and blocked during tests.
+
+**Admin**
+1. Sees number of messages, errors and slow replies. Not the messages.
+2. Can turn the assistant off during a fault. Learners see a short notice, and everything else keeps working.
+
+### 7.2 Dashboard (Live)
+
+**Learner:** opens `/dashboard` to see the next step, roadmap percentage, study time and recent reflections.
+
+**Admin:** has a separate overview at `/admin` (section 9.1).
+
+### 7.3 Roles close to your skills (Live for 3 roles)
+
+**Learner**
+1. Opens `/pivots` and sees nearby roles, with the skills they have and still need.
+2. Sets one as the target. Shared lessons carry over.
+
+**Admin:** nothing to manage. It uses skill data and O*NET's related occupations.
+
+### 7.4 Portfolio (Demo items, plus items the learner adds)
+
+**Learner**
+1. Adds a finished project, which is marked "Verified", or their own work, which is not.
+2. Edits or removes items.
+
+**Admin:** no access. Portfolios are private.
+
+### 7.5 CV builder (Demo: scripted rewrites)
+
+**Learner**
+1. Opens `/cv-builder`, which fills in from their profile, skills and portfolio.
+2. Asks for a better summary and accepts or rejects it.
+3. Downloads the CV. It never claims a skill they haven't confirmed or proved.
+
+**Admin:** no access to CVs. Sees only how many are made.
+
+### 7.6 Job matches (Demo: sample jobs, hidden at release)
+
+**Learner, once there is a real job source**
+1. Opens `/jobs` and sees jobs ranked by skill match, with missing skills listed.
+2. Opens the original advert to apply.
+
+**Admin, once there is a real job source**
+1. Sees when jobs were last updated and any import errors.
+2. Removes expired or suspicious adverts.
+
+### 7.7 Reminders (Demo: settings save, nothing is sent)
+
+**Learner**
+1. Chooses days and time in `/reminders`, up to 3 a week and never at night.
+2. Turns them off with one switch, or from a link in the message.
+
+**Admin**
+1. Edits the message text and sees how many were sent or failed.
+2. Cannot send one to people who turned reminders off.
+
+### 7.8 Plans (Demo: no real money)
+
+**Learner**
+1. Opens `/plans` to see what is free and what costs money.
+2. Until payments are real, every feature is open and the page says so.
+
+**Admin, once payments are real:** finds an order by its number, sees its status and gives refunds in the payment provider's own site. OBHASH never shows card details.
+
+### 7.9 Agent access (Demo: not connected)
+
+**Learner**
+1. Turns it on in `/agent-access` and gets a private key for their own AI tool.
+2. That tool can read results only. It never gets the CV, answers or chats.
+3. Can remove access at any time.
+
+**Admin:** sees how many keys are active, and can cancel one that is being misused.
+
+## 8. Account and privacy
+
+### 8.1 Profile and settings (Live)
+
+**Learner**
+1. Updates their name, education, status and weekly hours in `/profile`.
+2. Chooses what to share in `/settings`.
+3. Downloads all their data as a file.
+
+**Admin:** cannot edit a profile. Tells the learner how to do it themselves.
+
+### 8.2 Delete my data (Live for the browser, account deletion Planned)
+
+**Learner**
+1. Presses "Delete my CV and data" and confirms.
+2. Profile, skills, scores, progress, reports and the CV file are deleted. Public links stop working.
+3. They are signed out, and it cannot be undone.
+
+**Admin**
+1. If someone asks by email, first points them to the button.
+2. If they cannot sign in, checks that they own the email address, then deletes the account. This needs a reason and a typed confirmation, and is logged without personal details.
+
+### 8.3 Report a problem (Planned)
+
+**Learner**
+1. Presses "Report" on a question, lesson or link, and chooses a reason.
+2. Gets a thank-you message, and a note later if their score changed.
+
+**Admin**
+1. Opens `/admin/reports`, with the most reported first. The learner's name is not shown.
+2. Fixes, removes or dismisses the item. A question with 2 reports is already hidden, so it can do no more harm.
+
+## 9. Admin-only features
+
+### 9.1 Overview: `/admin`
+
+1. Opens the page and sees what needs attention: reports, broken links, skills waiting for review, and failed AI calls.
+2. Sees totals: learners, tests taken, average uplift and most chosen roles.
+3. Presses an item to go straight to it.
+
+### 9.2 Review queue: `/admin/skills`
+
+The main weekly job.
+
+1. Skills are listed by how many learners use them, with unreviewed first.
+2. Opens the top one, and checks its lessons and 5 random questions.
+3. Fixes mistakes and presses "Mark as reviewed".
+
+With 181 skills, reviewing 10 a week takes about 18 weeks. Learners are not held up by it.
+
+### 9.3 Content builds and O*NET updates
+
+AI builds take too long for a web page, so a developer runs them as scripts.
+
+1. The admin adds skills or roles to the build list in `/admin/skills`.
+2. A developer runs the build script.
+3. The admin sees progress and any failures. New content appears in the review queue.
+4. For a new O*NET version, the developer runs the update on a local database first. The admin checks the list of changes before it goes live.
+
+### 9.4 Admin log: `/admin/log`
+
+Every admin change is recorded: who, what, when and why. Nobody can edit or delete entries, and it never contains CVs or answers.
+
+## 10. What the admin area needs
+
+None of this is in the database plan's phases yet.
+
+**Pages:** `/admin`, `/admin/roles`, `/admin/skills`, `/admin/questions`, `/admin/links`, `/admin/reports`, `/admin/users`, `/admin/log`
+
+**Tables**
+
+| Table | Purpose |
+|---|---|
+| `ContentReport` | Problems reported by learners, one per person and item |
+| `AdminLog` | Record of admin changes |
+| `BuildRequest` | Skills and roles waiting to be built |
+| `QuestionVersion` | What was really asked, when a question is edited |
+
+**Other changes**
+
+- A `requireAdmin()` check used by every `/admin` page and `/api/admin` route.
+- A way to cancel a broken attempt. The planned rule of one attempt per role must ignore cancelled ones.
+- A "blocked" state, checked on every signed-in request.
+- The public privacy page must say what admins can and cannot see.
+
+**Build order**
+
+| Step | Build | When |
+|---|---|---|
+| 1 | Admin check, log, reports and questions | With phase 6. Needed before release, because unreviewed questions go live |
+| 2 | Skills review, links and overview | With phase 7 |
+| 3 | Users: list, block and delete | Before release |
+| 4 | Roles and roadmap editor | Phase 9, for Tailored roles |
+
+**Two things to fix in today's app**
+
+- The integrity page says we keep a count of faces seen by the webcam. The code only opens the camera and closes it again, so nothing is counted. Build the check or correct the text.
+- Settings says everything is stored in the browser, but the CV file is kept in Vercel Blob. "Delete my CV and data" clears only the browser, so the stored file stays.
