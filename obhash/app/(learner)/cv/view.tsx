@@ -26,7 +26,8 @@ export default function CvPage() {
   const skills = useSkills();
   const index = useSkillIndex();
   const [list, setList] = useState<LearnerSkill[]>(confirmedSkills);
-  const [source, setSource] = useState<string | null>(confirmedSkills.length ? "Your saved skills" : null);
+  const [maybe, setMaybe] = useState<CvReadResult["skills"]>([]);
+  const [source, setSource] = useState<string | null>(confirmedSkills.length ? (oldFile ? `your last CV (${oldFile.name}), saved on ${new Date(oldFile.uploadedAt).toLocaleDateString("en-GB")}. A new CV replaces them.` : "your saved profile.") : null);
   const [fromCv, setFromCv] = useState(false);
   const [cvData, setCvData] = useState<CvReadResult["profile"] | null>(null);
   const [newFile, setNewFile] = useState<CvReadResult["file"]>(null);
@@ -42,7 +43,8 @@ export default function CvPage() {
     const found = r.skills.filter((s) => s.keep).map(toLearnerSkill);
     const manual = list.filter((s) => s.evidence === "Added by you" && !found.some((f) => f.skillId === s.skillId));
     edit([...found, ...manual]);
-    setSource("Your CV");
+    setMaybe(r.skills.filter((s) => !s.keep));
+    setSource("the CV you just added.");
     setFromCv(true);
     setCvData(r.profile ?? null);
     if (newFile && newFile.pathname !== r.file?.pathname) forgetFile(newFile); // replaced before saving
@@ -52,7 +54,7 @@ export default function CvPage() {
   function useSample() {
     if (!demo.data) return;
     edit(demo.data.skills);
-    setSource("Sample CV (not yours)");
+    setSource("a sample CV (not yours).");
     setFromCv(false);
   }
 
@@ -60,6 +62,7 @@ export default function CvPage() {
   // Skills the CV names that are on our list but not among the learner's skills yet.
   const named = matchSkills(index, (cvData ?? cvProfile)?.allSkills ?? []).filter((m) => !list.some((l) => l.skillId === m.skill.id));
   const fromCvName = (m: (typeof named)[number]): LearnerSkill => ({ skillId: m.skill.id, confidence: "check", evidence: m.name });
+  const guesses = maybe.filter((m) => !list.some((l) => l.skillId === m.id) && !named.some((n) => n.skill.id === m.id));
 
   function save() {
     setConfirmedSkills(list);
@@ -84,7 +87,7 @@ export default function CvPage() {
       {list.length > 0 && (
         <section className="mt-6" aria-labelledby="found-h">
           <h2 id="found-h" className="font-heading text-lg font-semibold">Your skills ({list.length})</h2>
-          {source && <p className="text-xs text-muted-foreground">From: {source}</p>}
+          {source && <p className="text-xs text-muted-foreground">These come from {source}</p>}
           <ul className="mt-3 divide-y border">
             <Presence>
               {list.map((s) => (
@@ -123,6 +126,20 @@ export default function CvPage() {
         </section>
       )}
 
+      {guesses.length > 0 && (
+        <section className="mt-6" aria-labelledby="maybe-h">
+          <h2 id="maybe-h" className="text-sm font-medium">You may also have these</h2>
+          <p className="text-xs text-muted-foreground">We&apos;re less sure about these. Add only what you can really do.</p>
+          <ul className="mt-2 flex flex-wrap gap-2">
+            {guesses.map((m) => (
+              <li key={m.id}>
+                <Button variant="outline" size="sm" className="h-auto min-h-8 whitespace-normal text-left" aria-label={`Add ${name(m.id)}`} onClick={() => edit([...list, toLearnerSkill(m)])}><Plus />{name(m.id)}</Button>
+              </li>
+            ))}
+          </ul>
+        </section>
+      )}
+
       <div className="mt-6">
         <SkillSearch skills={available} loading={skills.isLoading} onAdd={(s) => edit([...list, { skillId: s.id, confidence: "high", evidence: "Added by you" }])} />
       </div>
@@ -133,10 +150,6 @@ export default function CvPage() {
         </Button>
         <p className="text-xs text-muted-foreground">{list.length ? "Nothing is saved until you press save." : "Read a CV or add at least one skill to continue."}</p>
       </div>
-
-      <p className="mt-6 text-xs text-muted-foreground">
-        This page includes information from the <a href="https://www.onetcenter.org/database.html" target="_blank" rel="noopener noreferrer" className="underline underline-offset-2">O*NET 31.1 Database</a> by the U.S. Department of Labor, Employment and Training Administration (USDOL/ETA). Used under the <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener noreferrer" className="underline underline-offset-2">CC BY 4.0</a> license. O*NET® is a trademark of USDOL/ETA. OBHASH has modified all or some of this information. USDOL/ETA has not approved, endorsed, or tested these modifications.
-      </p>
     </div>
   );
 }

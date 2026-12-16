@@ -17,10 +17,10 @@ const client = new pg.Client({ connectionString: url });
 await client.connect();
 try {
   const { rowCount } = await client.query(
-    `INSERT INTO "Skill" ("id", "name", "kind", "aliases", "onetId", "onetName", "taxonomyRef", "escoLabel", "occupations", "onetVersion")
-     SELECT s."id", s."name", s."kind", ARRAY(SELECT jsonb_array_elements_text(s."aliases")), s."onetId", s."onetName", s."taxonomyRef", s."escoLabel", s."occupations", $2
-     FROM jsonb_to_recordset($1::jsonb) AS s("id" text, "name" text, "kind" text, "aliases" jsonb, "onetId" text, "onetName" text, "taxonomyRef" text, "escoLabel" text, "occupations" int)
-     ON CONFLICT ("id") DO UPDATE SET "name" = EXCLUDED."name", "kind" = EXCLUDED."kind", "aliases" = EXCLUDED."aliases", "onetId" = EXCLUDED."onetId",
+    `INSERT INTO "Skill" ("id", "name", "kind", "aliases", "industry", "onetId", "onetName", "taxonomyRef", "escoLabel", "occupations", "onetVersion")
+     SELECT s."id", s."name", s."kind", ARRAY(SELECT jsonb_array_elements_text(s."aliases")), s."industry", s."onetId", s."onetName", s."taxonomyRef", s."escoLabel", s."occupations", $2
+     FROM jsonb_to_recordset($1::jsonb) AS s("id" text, "name" text, "kind" text, "aliases" jsonb, "industry" text, "onetId" text, "onetName" text, "taxonomyRef" text, "escoLabel" text, "occupations" int)
+     ON CONFLICT ("id") DO UPDATE SET "name" = EXCLUDED."name", "kind" = EXCLUDED."kind", "aliases" = EXCLUDED."aliases", "industry" = EXCLUDED."industry", "onetId" = EXCLUDED."onetId",
        "onetName" = EXCLUDED."onetName", "taxonomyRef" = EXCLUDED."taxonomyRef", "escoLabel" = EXCLUDED."escoLabel", "occupations" = EXCLUDED."occupations", "onetVersion" = EXCLUDED."onetVersion"`,
     [JSON.stringify(skills), version],
   );

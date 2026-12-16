@@ -46,10 +46,12 @@ model LearnerSkill {
 model Skill {
   id          String   @id
   name        String
-  /// tested | software | essential | transferable | knowledge
+  /// tested | software | work | essential | transferable | knowledge
   kind        String
   /// Other names people write for the same skill
   aliases     String[]
+  /// For work skills: the kind of job that uses it most
+  industry    String?
   onetId      String?
   onetName    String?
   taxonomyRef String?

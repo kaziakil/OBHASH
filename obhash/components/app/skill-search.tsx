@@ -1,51 +1,60 @@
 "use client";
 
 import { useState } from "react";
-import { Plus } from "lucide-react";
-import { Input } from "@/components/ui/input";
+import { Combobox } from "@base-ui/react/combobox";
+import { ChevronDown, Plus } from "lucide-react";
 import { Label } from "@/components/ui/label";
+import { searchSkills } from "@/lib/skills/match";
 import type { Skill } from "@/store/types";
 
-const MAX = 8;
+const SHOWN = 50;
+const KIND: Record<NonNullable<Skill["kind"]>, string> = {
+  tested: "In our tests", software: "Software", work: "Job skill", essential: "Basic skill", transferable: "Work skill", knowledge: "Knowledge",
+};
 
-/** Search box over the whole skill list. Picking a result adds it. */
+/** Dropdown over the whole skill list: opens on click, filters while typing, and picking a skill adds it. */
 export function SkillSearch({ skills, loading, onAdd }: { skills: Skill[]; loading: boolean; onAdd: (s: Skill) => void }) {
   const [text, setText] = useState("");
-  const q = text.trim().toLowerCase();
-  // Names that start with the text come first, then names that contain it, then other names for the skill.
-  const rank = (s: Skill) => {
-    const name = s.name.toLowerCase();
-    if (name.startsWith(q)) return 0;
-    if ((s.aliases ?? []).some((a) => a.toLowerCase().startsWith(q))) return 1;
-    if (name.includes(q)) return 2;
-    return (s.aliases ?? []).some((a) => a.toLowerCase().includes(q)) ? 3 : 4;
-  };
-  const found = q ? skills.map((s) => ({ s, r: rank(s) })).filter((x) => x.r < 4).sort((a, b) => a.r - b.r) : [];
-  const add = (s: Skill) => { onAdd(s); setText(""); };
+  const found = searchSkills(skills, text);
+  const shown = found.slice(0, SHOWN);
 
   return (
     <div className="space-y-1">
       <Label htmlFor="add-skill">Add a skill yourself</Label>
-      <Input
-        id="add-skill" value={text} onChange={(e) => setText(e.target.value)} autoComplete="off" maxLength={60}
-        placeholder={loading ? "Loading skills…" : "Type a skill, e.g. React or Excel"} disabled={loading}
-        onKeyDown={(e) => { if (e.key === "Enter" && found[0]) { e.preventDefault(); add(found[0].s); } }}
-      />
-      {q && (
-        found.length ? (
-          <ul className="divide-y border" aria-label="Matching skills">
-            {found.slice(0, MAX).map(({ s }) => (
-              <li key={s.id}>
-                <button type="button" onClick={() => add(s)} className="flex min-h-10 w-full items-center justify-between gap-3 px-3 py-2 text-left text-sm outline-none hover:bg-muted focus-visible:bg-muted">
-                  <span>{s.name}</span>
-                  <Plus className="size-4 shrink-0 text-primary" aria-hidden />
-                </button>
-              </li>
-            ))}
-          </ul>
-        ) : <p className="text-xs text-muted-foreground">No skill with that name in our list, or you already have it.</p>
-      )}
-      <p role="status" className="sr-only">{q ? `${found.length} skills found` : ""}</p>
+      <Combobox.Root<Skill>
+        items={skills} filteredItems={shown} filter={null} value={null} inputValue={text} disabled={loading} autoHighlight
+        itemToStringLabel={(s) => s.name} isItemEqualToValue={(a, b) => a.id === b.id}
+        onInputValueChange={setText}
+        onValueChange={(s) => { if (s) { onAdd(s); setText(""); } }}
+      >
+        <Combobox.InputGroup className="flex h-11 w-full items-center border border-input bg-background focus-within:border-ring focus-within:ring-3 focus-within:ring-ring/50 has-disabled:opacity-60">
+          <Combobox.Input id="add-skill" placeholder={loading ? "Loading skills…" : "Choose or type a skill"} maxLength={80} className="h-full min-w-0 flex-1 bg-transparent px-3 text-base outline-none sm:text-sm" />
+          <Combobox.Trigger aria-label="Show skills" className="grid h-full w-11 shrink-0 place-items-center text-muted-foreground outline-none">
+            <ChevronDown className="size-4" aria-hidden />
+          </Combobox.Trigger>
+        </Combobox.InputGroup>
+        <Combobox.Portal>
+          <Combobox.Positioner sideOffset={4} className="z-50 outline-none">
+            <Combobox.Popup className="w-(--anchor-width) max-w-(--available-width) border bg-popover text-popover-foreground shadow-md">
+              <Combobox.Empty>
+                <p className="p-3 text-sm text-muted-foreground empty:hidden">No skill like that in our list, or you already have it.</p>
+              </Combobox.Empty>
+              <Combobox.List className="max-h-[min(20rem,var(--available-height))] overflow-y-auto overscroll-contain outline-none data-empty:hidden">
+                {(s: Skill) => (
+                  <Combobox.Item key={s.id} value={s} className="flex min-h-10 cursor-default items-center gap-3 px-3 py-2 text-sm outline-none select-none data-highlighted:bg-muted">
+                    <Plus className="size-4 shrink-0 text-primary" aria-hidden />
+                    <span className="min-w-0 flex-1">{s.name}</span>
+                    <span className="shrink-0 text-xs text-muted-foreground">{s.industry ?? KIND[s.kind ?? "tested"]}</span>
+                  </Combobox.Item>
+                )}
+              </Combobox.List>
+              {found.length > SHOWN && (
+                <p className="border-t px-3 py-2 text-xs text-muted-foreground">Showing {SHOWN} of {found.length.toLocaleString("en")}. Type to find more, e.g. nursing, welding or Excel.</p>
+              )}
+            </Combobox.Popup>
+          </Combobox.Positioner>
+        </Combobox.Portal>
+      </Combobox.Root>
     </div>
   );
 }

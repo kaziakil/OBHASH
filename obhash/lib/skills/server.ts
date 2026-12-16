@@ -8,12 +8,12 @@ export async function getSkillList(): Promise<Skill[]> {
   "use cache";
   cacheLife("hours");
   const rows = await db().skill.findMany({
-    select: { id: true, name: true, kind: true, aliases: true, taxonomyRef: true, escoLabel: true },
+    select: { id: true, name: true, kind: true, aliases: true, industry: true, taxonomyRef: true, escoLabel: true },
     orderBy: [{ occupations: "desc" }, { name: "asc" }],
   });
   if (!rows.length) throw new Error("The Skill table is empty. Run `npm run db:seed`."); // an error is not cached
-  const list = rows.map(({ taxonomyRef, escoLabel, kind, ...r }): Skill => ({
-    ...r, kind: kind as Skill["kind"], ...(taxonomyRef && { taxonomyRef }), ...(escoLabel && { escoLabel }),
+  const list = rows.map(({ taxonomyRef, escoLabel, industry, aliases, kind, ...r }): Skill => ({
+    ...r, kind: kind as Skill["kind"], ...(aliases.length && { aliases }), ...(industry && { industry }), ...(taxonomyRef && { taxonomyRef }), ...(escoLabel && { escoLabel }),
   }));
   return [...list.filter((s) => s.kind === "tested"), ...list.filter((s) => s.kind !== "tested")];
 }

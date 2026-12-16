@@ -1,6 +1,6 @@
 // Makes data/onet-skills.json from the O*NET 31.1 database. Run again for a new O*NET release, then `npm run db:seed`.
 // Usage: node scripts/onet-skills.mjs [folder with the downloaded O*NET JSON files]
-// Keeps: software marked hot or in demand, and skills and knowledge with importance of 3.5 or more in some occupation.
+// Keeps: practical work activities used in 3 or more occupations (all industries), software marked hot or in demand, and skills and knowledge with importance of 3.5 or more in some occupation.
 import { readFile, writeFile } from "node:fs/promises";
 import { join } from "node:path";
 
@@ -62,10 +62,18 @@ const ALIASES = {
 const VENDOR = /^(Microsoft|Adobe|Apache|Autodesk|Atlassian|Amazon|Google|Oracle|IBM|Intuit|Apple|Dassault Systemes|ESRI|SAS|Red Hat) (.+)$/;
 const TOO_GENERAL = new Set(["access", "ads", "analytics", "cloud", "cloud software", "database", "docs", "edge", "meet", "project", "software", "windows server", "teams", "analytics", "java", "audition", "chef", "xd", "maven", "word"]);
 
+// The kind of job behind the first two digits of an O*NET occupation code.
+const INDUSTRY = {
+  11: "Management", 13: "Business and finance", 15: "IT and data", 17: "Engineering", 19: "Science", 21: "Social services", 23: "Legal",
+  25: "Education", 27: "Arts and media", 29: "Healthcare", 31: "Healthcare support", 33: "Security and safety", 35: "Food and hospitality",
+  37: "Cleaning and grounds", 39: "Personal care", 41: "Sales", 43: "Office", 45: "Farming and forestry", 47: "Construction",
+  49: "Installation and repair", 51: "Production", 53: "Transport",
+};
+
 const slug = (s) => s.toLowerCase().replaceAll("c++", "cpp").replaceAll("c#", "csharp").replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
 const tested = JSON.parse(await readFile("store/data/skills.json", "utf8"));
 const out = new Map(tested.map((s) => [s.id, {
-  id: s.id, name: s.name, kind: "tested", aliases: [...(TESTED_ALIASES[s.id] ?? [])], onetId: null, onetName: null,
+  id: s.id, name: s.name, kind: "tested", aliases: [...(TESTED_ALIASES[s.id] ?? [])], industry: null, onetId: null, onetName: null,
   taxonomyRef: s.taxonomyRef ?? null, escoLabel: s.escoLabel ?? null, occupations: 0,
 }]));
 
@@ -95,15 +103,31 @@ for (const [onetName, { kind, onetId, codes }] of found) {
   }
   const id = `${kind === "software" ? "sw" : "onet"}-${slug(onetName)}`;
   if (out.has(id)) throw new Error(`Two skills share the id ${id}`);
-  out.set(id, { id, name: RENAME[onetName] ?? onetName, kind, aliases, onetId, onetName, taxonomyRef: null, escoLabel: null, occupations: codes.size });
+  out.set(id, { id, name: RENAME[onetName] ?? onetName, kind, aliases, industry: null, onetId, onetName, taxonomyRef: null, escoLabel: null, occupations: codes.size });
+}
+const work = new Map(); // activity id -> { name, codes }
+for (const r of await rows("tasks_to_dwas")) {
+  if (!work.has(r.dwa_element_id)) work.set(r.dwa_element_id, { name: r.dwa_element_name.replace(/\.$/, ""), codes: new Set() });
+  work.get(r.dwa_element_id).codes.add(r.onetsoc_code);
+}
+for (const [onetId, { name, codes }] of work) {
+  if (codes.size < 3) continue;
+  const groups = {};
+  for (const c of codes) { const g = c.slice(0, 2); groups[g] = (groups[g] ?? 0) + 1; }
+  const [top, n] = Object.entries(groups).sort((a, b) => b[1] - a[1])[0];
+  // No industry when the activity is spread over many kinds of job, e.g. "Supervise employees".
+  out.set(`work-${slug(onetId)}`, {
+    id: `work-${slug(onetId)}`, name, kind: "work", aliases: [], industry: n / codes.size >= 0.4 ? (INDUSTRY[top] ?? null) : null,
+    onetId, onetName: name, taxonomyRef: null, escoLabel: null, occupations: codes.size,
+  });
 }
 for (const n of [...Object.keys(SAME_AS), ...Object.keys(RENAME), ...Object.keys(ALIASES)]) {
   if (!found.has(n)) console.warn(`Not in this O*NET release: ${n}`);
 }
 
 const skills = [...out.values()].map((s) => ({ ...s, aliases: [...new Set(s.aliases)].filter((a) => a !== s.name) }));
-if (skills.length < 300) throw new Error(`Only ${skills.length} skills: the O*NET files look incomplete.`);
+if (skills.length < 2000) throw new Error(`Only ${skills.length} skills: the O*NET files look incomplete.`);
 await writeFile("data/onet-skills.json", JSON.stringify({
   source: `O*NET ${VERSION} Database, U.S. Department of Labor, Employment and Training Administration. CC BY 4.0. Modified by OBHASH.`, version: VERSION, skills,
-}, null, 1) + "\n");
+}).replaceAll('},{"id"', '},\n{"id"') + "\n");
 console.log(`${skills.length} skills written to data/onet-skills.json`);

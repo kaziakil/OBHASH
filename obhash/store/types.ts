@@ -11,7 +11,9 @@ export interface Skill {
   /** Matching ESCO skill title */
   escoLabel?: string;
   /** "tested" skills have questions in our tests; the others come from O*NET */
-  kind?: "tested" | "software" | "essential" | "transferable" | "knowledge";
+  kind?: "tested" | "software" | "work" | "essential" | "transferable" | "knowledge";
+  /** For practical job skills: the kind of job that uses it most, e.g. "Healthcare" */
+  industry?: string;
   /** Other names people write for the same skill */
   aliases?: string[];
 }
