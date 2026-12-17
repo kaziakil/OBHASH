@@ -25,6 +25,8 @@ model LearnerProfile {
   cvProfile    Json?
   /// Where the original file is in Vercel Blob (CvFile in store/types.ts)
   cvFile       Json?
+  /// The learner's own skill order for each role: { "role id": ["skill id", ...] }. Never changes the score.
+  skillOrder   Json?
   createdAt    DateTime       @default(now())
   updatedAt    DateTime       @updatedAt
   skills       LearnerSkill[]
@@ -59,4 +61,36 @@ model Skill {
   /// How many O*NET occupations need it, used for ordering
   occupations Int      @default(0)
   onetVersion String
+  roles       RoleSkill[]
+}
+
+/// The roles a learner can aim for (O*NET occupations). Written only by `npm run db:seed`.
+/// LearnerProfile.targetRoleId is not a foreign key, so reloading roles never touches learner data.
+model Role {
+  id          String      @id
+  title       String
+  description String
+  onetId      String      @unique
+  onetTitle   String
+  /// Other job titles for the same work, searched along with the title
+  otherTitles String[]
+  /// Daily tasks
+  tasks       String[]
+  onetVersion String
+  skills      RoleSkill[]
+}
+
+model RoleSkill {
+  roleId     String
+  skillId    String
+  /// The name to show for this role, e.g. "Python" where the skill is "Python (pandas)"
+  label      String
+  position   Int
+  /// core | important | useful, set from position
+  importance String
+  role       Role   @relation(fields: [roleId], references: [id], onDelete: Cascade)
+  skill      Skill  @relation(fields: [skillId], references: [id])
+
+  @@id([roleId, skillId])
+  @@index([skillId])
 }

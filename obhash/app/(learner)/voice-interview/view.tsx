@@ -8,7 +8,9 @@ import { Button } from "@/components/ui/button";
 import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
 import { InterviewModes } from "@/components/app/interview-modes";
+import { useLearnerStore } from "@/store/client/learner-store";
 import { useInterview } from "@/store/queries";
+import { MissingContent } from "@/components/app/test-being-prepared";
 import { ShortcutHint, useScrollToLatest } from "@/components/app/compose";
 
 interface Recognition {
@@ -30,7 +32,8 @@ const LANGUAGES = [
 interface Sent { question: string; answer: string; feedback: string; clarity: number; evidence: number; wpm: number }
 
 export default function VoiceInterviewPage() {
-  const interview = useInterview("junior-data-analyst");
+  const { targetRoleId } = useLearnerStore();
+  const interview = useInterview(targetRoleId ?? "");
   const [idx, setIdx] = useState(0);
   const [lang, setLang] = useState("en-US");
   const [supported, setSupported] = useState(true);
@@ -103,10 +106,12 @@ export default function VoiceInterviewPage() {
   }
   function nextQuestion() { setIdx((i) => i + 1); setTranscript(""); setNote(""); startedAt.current = 0; }
 
+  if (!interview.data) return <MissingContent roleId={targetRoleId} loading={interview.isLoading} what="the interview" />;
+
   return (
     <div className="w-full">
       <PageHeader
-        eyebrow="Junior Data Analyst"
+        eyebrow="Mock interview"
         title="Voice mock interview"
         intro="Answer out loud or type. Practice only: it is not part of your AI-free score."
         actions={<InterviewModes active="voice" />}

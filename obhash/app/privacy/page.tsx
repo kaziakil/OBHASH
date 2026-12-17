@@ -12,7 +12,7 @@ export default function Privacy() {
       <ul>
         <li>The CV you upload, and the skills we find in it.</li>
         <li>Your test answers, scores and learning progress.</li>
-        <li>Integrity signals during tests that count: tab switches, paste events and, only if you turn it on, webcam checks.</li>
+        <li>Integrity signals during tests that count: tab switches and paste events.</li>
         <li>Your name and email, so you can sign in.</li>
         <li>Your profile: education, current status, weekly study time, target role, and the work history, education and skills read from your CV.</li>
       </ul>

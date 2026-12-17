@@ -20,14 +20,18 @@ export async function readProfile(authUserId: string): Promise<ProfileData | nul
     cvConsent: row.cvConsent,
     cvProfile: row.cvProfile as ProfileData["cvProfile"],
     cvFile: row.cvFile as ProfileData["cvFile"],
+    skillOrder: (row.skillOrder ?? {}) as Record<string, string[]>,
     confirmedSkills: row.skills.map((s) => ({ skillId: s.skillId, confidence: s.confidence as "high" | "check", evidence: s.evidence })),
   };
 }
 
 /** Replaces the learner's saved profile and skills in one transaction. */
 export async function saveProfile(authUserId: string, d: ProfileData): Promise<void> {
+  const { skillOrder, ...rest } = d;
   const fields = {
-    ...d.profile, targetRoleId: d.targetRoleId, cvConsent: d.cvConsent, cvProfile: json(d.cvProfile), cvFile: json(d.cvFile),
+    ...rest.profile, targetRoleId: d.targetRoleId, cvConsent: d.cvConsent, cvProfile: json(d.cvProfile), cvFile: json(d.cvFile),
+    // Left out by a page opened before the release: keep what is saved.
+    ...(skillOrder !== undefined && { skillOrder: skillOrder as Prisma.InputJsonObject }),
   };
   const skills = d.confirmedSkills.map((s, position) => ({ ...s, position }));
   await db().$transaction(async (tx) => {

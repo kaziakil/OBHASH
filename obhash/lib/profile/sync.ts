@@ -13,7 +13,7 @@ function pick(s: State): ProfileData | null {
   const { name, status, education, weeklyHours, language } = s.profile;
   return {
     profile: { name, status, education, weeklyHours, language },
-    targetRoleId: s.targetRoleId, cvConsent: s.cvConsent, cvProfile: s.cvProfile, cvFile: s.cvFile, confirmedSkills: s.confirmedSkills,
+    targetRoleId: s.targetRoleId, cvConsent: s.cvConsent, cvProfile: s.cvProfile, cvFile: s.cvFile, skillOrder: s.skillOrder, confirmedSkills: s.confirmedSkills,
   };
 }
 

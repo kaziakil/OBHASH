@@ -6,15 +6,15 @@ Status: proposed on 17 Dec 2026, only the ticked items are done. Dynamic skills 
 
 ## 1. Dynamic target role
 
-Today there are only 3 fixed roles in `store/data/roles.json`. Full plan: [dynamic-target-role-plan.md](dynamic-target-role-plan.md).
+All 922 roles now come from the database (built, not yet released: see step 9 of the plan). Full plan: [dynamic-target-role-plan.md](dynamic-target-role-plan.md).
 
-- [ ] Load the 922 roles from `data/onet-roles.json` into the database, with their skills and daily tasks
-- [ ] Make `/roles` a searchable dropdown, the same as skills, and search by job title too
-- [ ] Use the same roles in onboarding, the role page, profile, pivots, readiness and the assistant
-- [ ] Let learners change the order of a role's skills, without changing their score
-- [ ] Remove the made-up job-post figures
-- [ ] Until a role has its own questions (step 2), show "Your test is being prepared" instead of the Data Analyst test
-- [ ] Hide the webcam option (see step 3)
+- [x] Load the 922 roles from `data/onet-roles.json` into the database, with their skills and daily tasks
+- [x] Make `/roles` a searchable dropdown, the same as skills, and search by job title too
+- [x] Use the same roles in onboarding, the role page, profile, pivots, readiness and the assistant
+- [x] Let learners change the order of a role's skills, without changing their score
+- [x] Remove the made-up job-post figures
+- [x] Until a role has its own questions (step 2), show "Your test is being prepared" instead of the Data Analyst test
+- [x] Hide the webcam option (see step 3)
 
 **Done when:** a nurse can find and choose a nursing role, and sees the skills that role needs.
 

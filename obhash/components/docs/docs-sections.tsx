@@ -3,10 +3,9 @@
 
 import Link from "next/link";
 import { useState } from "react";
+import { OnetCredit } from "@/components/app/onet-credit";
 import { ArrowRight, Check, X as XIcon, type LucideIcon } from "lucide-react";
-import roles from "@/store/data/roles.json";
 import skills from "@/store/data/skills.json";
-import roleSkills from "@/store/data/role-skills.json";
 import assessments from "@/store/data/assessments.json";
 import path from "@/store/data/path.json";
 import jobs from "@/store/data/jobs.json";
@@ -18,9 +17,9 @@ export type Section = { id: string; group: Group; label: string; title: string; 
 /* ---------- live figures, read from the same JSON the app runs on ---------- */
 const items = Object.values(assessments.forms).reduce((n, f) => n + f.length, 0);
 export const live = {
-  roles: roles.length,
+  roles: 922, // data/onet-roles.json, loaded by `npm run db:seed`
   skills: skills.length,
-  roleSkills: roleSkills.length,
+  roleSkills: 7368,
   items,
   forms: Object.keys(assessments.forms).length,
   modules: path.modules.length,
@@ -181,7 +180,7 @@ export const sections: Section[] = [
     <Lead>AI coaches the learner. The score is earned without AI.</Lead>
     <List>
       <Ok>Reads the CV, and the learner confirms each skill.</Ok>
-      <Ok>Shows what the target role asks for, with demand from job posts.</Ok>
+      <Ok>Shows the skills the target role needs, for any of 900+ jobs, from the O*NET database.</Ok>
       <Ok>Runs a baseline test with AI switched off, then gives a 0–100 readiness score and ranked gaps.</Ok>
       <Ok>Builds a learning path from free resources first, with a coach that asks before it tells.</Ok>
       <Ok>Runs a second AI-free test on a parallel form and reports the verified uplift, shared only if the learner opts in.</Ok>
@@ -239,7 +238,7 @@ export const sections: Section[] = [
     <List>
       <Ok><strong className="text-neutral-900">The AI lock.</strong> The coach is cut off during tests by app state, not by a prompt, so a score can&apos;t be inflated with AI help.</Ok>
       <Ok><strong className="text-neutral-900">Before and after, on parallel forms.</strong> Uplift compares two AI-free tests of equal difficulty, so it measures learning, not memory.</Ok>
-      <Ok><strong className="text-neutral-900">Explainable scores.</strong> Every gap says why it matters: importance, demand and the learner&apos;s own result.</Ok>
+      <Ok><strong className="text-neutral-900">Explainable scores.</strong> Every gap says why it matters: how important the skill is for the role and the learner&apos;s own result.</Ok>
       <Ok><strong className="text-neutral-900">Low cost to serve.</strong> Open taxonomies and existing free courses, so there&apos;s no content to host.</Ok>
     </List>
   </> },
@@ -273,7 +272,7 @@ export const sections: Section[] = [
   { id: "features", group: "Technical", label: "Feature matrix", title: "Feature matrix", body: <>
     <Table head={["Feature", "Status", "Where"]} rows={[
       ["CV intake and skill confirmation", <Pill key="s" s="Demo" />, "/cv"],
-      ["Role catalog with demand", <Pill key="s" s="Live" />, "/roles"],
+      ["Role catalog (900+ jobs)", <Pill key="s" s="Live" />, "/roles"],
       ["Baseline AI-free assessment", <Pill key="s" s="Live" />, "/assessment"],
       ["Readiness score and ranked gaps", <Pill key="s" s="Live" />, "/readiness"],
       ["Learning path", <Pill key="s" s="Live" />, "/path"],
@@ -296,7 +295,7 @@ export const sections: Section[] = [
     <FlowDiagram />
     <Steps items={[
       ["Input", "CV text and the chosen role. The learner confirms every extracted skill."],
-      ["Processing", "Skills are matched to ESCO and O*NET labels and weighted by demand."],
+      ["Processing", "Skills are matched to ESCO and O*NET labels and grouped as core, important and useful."],
       ["Assessment", "An AI-free test, marked by rules and a fixed rubric."],
       ["AI + output", "The coach, interview and path use the gaps. Scores come only from tests."],
     ]} />
@@ -313,23 +312,24 @@ export const sections: Section[] = [
     ]} />
   </> },
   { id: "data-layer", group: "Technical", label: "Data layer", title: "Data layer", body: <>
-    <Stats items={[[live.skills, "skills in the taxonomy"], [live.roleSkills, "role–skill weights"], [live.jobs, "sample job posts"], [live.modules, "learning modules"]]} />
-    <p className="mt-2 text-xs text-neutral-500">Counts read from <code className="font-mono">store/data</code><LiveTag /></p>
+    <Stats items={[[live.skills, "skills in the taxonomy"], [live.roles, "roles"], [live.roleSkills, "role–skill links"], [live.jobs, "sample job posts"], [live.modules, "learning modules"]]} />
+    <p className="mt-2 text-xs text-neutral-500">Skill, job and module counts read from <code className="font-mono">store/data</code>; role counts from the O*NET load<LiveTag /></p>
     <Table head={["Source", "Used for", "Status"]} rows={[
       ["ESCO", "Skill and occupation labels", "Live (public API)"],
-      ["O*NET Web Services", "Occupation descriptions, skill importance", "Live (public demo service)"],
+      ["O*NET 31.1 Database", "Occupations, their skills and daily tasks", "Live (our database)"],
       ["Lightcast Open Skills", "Skill taxonomy for matching", "Planned"],
-      ["Public job posts", "How often each skill is asked for", "Sample data now"],
+      ["Sample job listings", "The Jobs page demo", "Sample data now"],
       ["Open courseware, YouTube", "Free modules, link-checked", "Curated sample now"],
     ]} />
     <Note>Privacy: the learner can delete their CV and data at any time. Verification and employer visibility are off until they turn them on.</Note>
+    <OnetCredit className="mt-4 text-xs leading-5 text-neutral-500" />
   </> },
   { id: "ai-layer", group: "Technical", label: "AI layer", title: "AI layer", body: <>
     <Rows items={[
       ["CV extraction", "Today: scripted on a sample CV. Next: OCR plus an LLM, with the learner confirming each skill."],
       ["Coach", "Socratic: it asks first, hints second, answers last. Assistance level is recorded per module."],
       ["Retrieval", "Next: answers grounded in the module's sources, with citations."],
-      ["Personalisation", "Gaps ranked by importance × demand × the learner's result drive the path order."],
+      ["Personalisation", "Gaps ranked by importance × the learner's result (or the learner's own skill order) drive the path order."],
       ["Explainability", "Each gap shows its reasons. Each score rebuilds from stored answers and the rubric."],
       ["Hard limit", "No model call can change a score, and none run while a test is open."],
     ]} />
@@ -359,7 +359,7 @@ export const sections: Section[] = [
       ["Authentication", "Today: Continue with Google button that signs in a demo learner. Stage 2: real Google sign-in with Better Auth."],
       ["Authorisation", "CASL roles (learner, institution admin, employer, admin), checked on the server for every route."],
       ["Test integrity", "Tab switches, pastes and an optional in-browser face count are flagged, never auto-failed."],
-      ["Data protection", "Webcam frames never leave the browser. Public links are opt-in and can be turned off."],
+      ["Data protection", "Public links are opt-in and can be turned off."],
       ["Partner access", "Invitation only, expires after 7 days, every role change logged."],
     ]} />
   </> },

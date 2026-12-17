@@ -1,0 +1,72 @@
+"use client";
+
+import { useEffect, useState } from "react";
+import { Combobox } from "@base-ui/react/combobox";
+import { ChevronDown } from "lucide-react";
+import { Label } from "@/components/ui/label";
+import { useRoleSearch } from "@/store/queries";
+import type { Role } from "@/store/types";
+
+/**
+ * Dropdown over every role. Opens on click with the main roles, and searches job titles
+ * (and other titles for the same job) on the server while typing. Picking a role calls onSelect.
+ */
+export function RoleSearch({ id = "role-search", label = "Search roles", labelHidden, onSelect }: { id?: string; label?: string; labelHidden?: boolean; onSelect: (role: Role) => void }) {
+  const [text, setText] = useState("");
+  const [query, setQuery] = useState("");
+  useEffect(() => {
+    const t = setTimeout(() => setQuery(text), 200);
+    return () => clearTimeout(t);
+  }, [text]);
+
+  const found = useRoleSearch(query);
+  const roles = found.data ?? [];
+  const waiting = found.isFetching || text !== query;
+  // No result should only be said once the search for the current text has finished.
+  const failed = found.isError;
+
+  return (
+    <div className="space-y-1">
+      <Label htmlFor={id} className={labelHidden ? "sr-only" : undefined}>{label}</Label>
+      <Combobox.Root<Role>
+        items={roles} filteredItems={roles} filter={null} value={null} inputValue={text} autoHighlight
+        itemToStringLabel={(r) => r.title} isItemEqualToValue={(a, b) => a.id === b.id}
+        onInputValueChange={setText}
+        onValueChange={(r) => { if (r) { onSelect(r); setText(""); setQuery(""); } }}
+      >
+        <Combobox.InputGroup className="flex h-11 w-full items-center border border-input bg-background focus-within:border-ring focus-within:ring-3 focus-within:ring-ring/50">
+          <Combobox.Input id={id} placeholder="Search 900+ jobs, e.g. nurse or electrician" maxLength={80} autoComplete="off" className="h-full min-w-0 flex-1 bg-transparent px-3 text-base outline-none sm:text-sm" />
+          <Combobox.Trigger aria-label="Show roles" className="grid h-full w-11 shrink-0 place-items-center text-muted-foreground outline-none">
+            <ChevronDown className="size-4" aria-hidden />
+          </Combobox.Trigger>
+        </Combobox.InputGroup>
+        <Combobox.Portal>
+          <Combobox.Positioner sideOffset={4} className="z-50 outline-none">
+            <Combobox.Popup className="w-(--anchor-width) max-w-(--available-width) border bg-popover text-popover-foreground shadow-md">
+              {failed ? (
+                <p role="alert" className="p-3 text-sm">
+                  We couldn&rsquo;t load roles. <button type="button" onClick={() => found.refetch()} className="text-primary underline underline-offset-2">Try again</button>
+                </p>
+              ) : (
+                <>
+                  <Combobox.Empty>
+                    <p className="p-3 text-sm text-muted-foreground empty:hidden">{waiting ? "Searching…" : `No job found for “${text.trim()}”. Try a shorter word, e.g. “nurse”.`}</p>
+                  </Combobox.Empty>
+                  <Combobox.List className="max-h-[min(20rem,var(--available-height))] overflow-y-auto overscroll-contain outline-none data-empty:hidden">
+                    {(r: Role) => (
+                      <Combobox.Item key={r.id} value={r} className="flex min-h-11 cursor-default flex-col justify-center gap-0.5 px-3 py-2 text-sm outline-none select-none data-highlighted:bg-muted">
+                        <span className="font-medium">{r.title}</span>
+                        {r.matchedTitle && <span className="text-xs text-muted-foreground">also called {r.matchedTitle}</span>}
+                      </Combobox.Item>
+                    )}
+                  </Combobox.List>
+                  {waiting && roles.length > 0 && <p className="border-t px-3 py-1.5 text-xs text-muted-foreground">Searching…</p>}
+                </>
+              )}
+            </Combobox.Popup>
+          </Combobox.Positioner>
+        </Combobox.Portal>
+      </Combobox.Root>
+    </div>
+  );
+}

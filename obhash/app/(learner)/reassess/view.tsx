@@ -4,6 +4,7 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useMemo, useState } from "react";
 import { PageHeader, Stat } from "@/components/app/ui-bits";
+import { MissingContent } from "@/components/app/test-being-prepared";
 import { ReassessTest } from "@/components/reassess/reassess-test";
 import { buttonVariants } from "@/components/ui/button";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
@@ -32,6 +33,7 @@ export default function ReassessPage() {
     return [...map.entries()];
   }, [formB]);
 
+  if (targetRoleId && !assessment.isLoading && !assessment.data) return <MissingContent roleId={targetRoleId} loading={false} what="the test" />;
   if (!baseline || !targetRoleId) {
     return (
       <div>

@@ -10,6 +10,7 @@ import { PageHeader } from "@/components/app/ui-bits";
 import { forgetFile } from "@/components/app/cv-reader";
 import { cn } from "@/lib/utils";
 import { matchSkill, matchSkills } from "@/lib/skills/match";
+import { applySkillOrder } from "@/lib/roles/order";
 import { useRole, useRoleSkills, useSkillIndex, useSkills } from "@/store/queries";
 import { useLearnerStore } from "@/store/client/learner-store";
 import type { LearnerProfile, Skill } from "@/store/types";
@@ -66,7 +67,7 @@ const Chip = ({ children, tone = "muted" }: { children: React.ReactNode; tone?: 
 );
 
 export default function ProfilePage() {
-  const { profile, updateProfile, cvProfile, setCvProfile, cvFile, setCvFile, confirmedSkills, targetRoleId } = useLearnerStore();
+  const { profile, updateProfile, cvProfile, setCvProfile, cvFile, setCvFile, confirmedSkills, targetRoleId, skillOrder } = useLearnerStore();
   const skills = useSkills();
   const index = useSkillIndex();
   const role = useRole(targetRoleId ?? "");
@@ -93,7 +94,7 @@ export default function ProfilePage() {
   const known = (c: string) => matchSkill(index, c) !== null || all.some((s) => s.kind === "tested" && sameSkill(c, s));
   const extra = cvSkills.filter((c) => !known(c));
   const toAdd = matchSkills(index, cvSkills).filter((m) => !confirmed.has(m.skill.id)).length;
-  const needed = [...(roleSkills.data ?? [])].sort((a, b) => b.demandFreq - a.demandFreq);
+  const needed = applySkillOrder(roleSkills.data ?? [], targetRoleId ? skillOrder[targetRoleId] : undefined);
 
   return (
     <div className="w-full space-y-6">
@@ -101,7 +102,7 @@ export default function ProfilePage() {
 
       {/* What the role needs, compared with the learner's skills and CV */}
       {targetRoleId && needed.length > 0 && (
-        <Section title={`Skills for ${role.data?.title ?? "your target role"}`} intro="Each skill the role needs, most asked-for first, checked against your skills and your CV.">
+        <Section title={`Skills for ${role.data?.title ?? "your target role"}`} intro="Each skill the role needs, in your order, checked against your skills and your CV.">
           <ul className="divide-y text-sm">
             {needed.map((r) => {
               const s = all.find((x) => x.id === r.skillId);
@@ -113,10 +114,10 @@ export default function ProfilePage() {
                     <span className={cn("grid size-5 place-items-center rounded-full", have ? "bg-primary text-primary-foreground" : cv ? "bg-primary/15 text-primary" : "bg-muted text-muted-foreground")}>
                       {have || cv ? <Check className="size-3" /> : <Minus className="size-3" />}
                     </span>
-                    {skillName(r.skillId)}
+                    {r.label || skillName(r.skillId)}
                   </span>
                   <span className="text-xs text-muted-foreground">
-                    {have ? "In your skills" : cv ? "In your CV, not added yet" : "Not yet"} · {Math.round(r.demandFreq * 100)}% of jobs
+                    {have ? "In your skills" : cv ? "In your CV, not added yet" : "Not yet"} · {r.importance[0].toUpperCase() + r.importance.slice(1)}
                   </span>
                 </li>
               );

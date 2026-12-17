@@ -11,6 +11,7 @@ import { ShortcutHint, useScrollToLatest } from "@/components/app/compose";
 import { InterviewModes } from "@/components/app/interview-modes";
 import { cn } from "@/lib/utils";
 import { useLearnerStore } from "@/store/client/learner-store";
+import { MissingContent } from "@/components/app/test-being-prepared";
 import { useInterview } from "@/store/queries";
 
 interface Recognition {
@@ -45,7 +46,7 @@ function score(text: string, seconds: number) {
 
 export default function VideoInterviewPage() {
   const { targetRoleId } = useLearnerStore();
-  const interview = useInterview(targetRoleId ?? "junior-data-analyst");
+  const interview = useInterview(targetRoleId ?? "");
   const questions = interview.data?.questions ?? [];
   const feedbacks = interview.data?.feedback ?? [];
 
@@ -185,6 +186,8 @@ export default function VideoInterviewPage() {
     const list = answers.filter(Boolean);
     return list.length ? Math.round(list.reduce((n, a) => n + a[k], 0) / list.length) : 0;
   };
+
+  if (!interview.data) return <MissingContent roleId={targetRoleId} loading={interview.isLoading} what="the interview" />;
 
   return (
     <div className="w-full">

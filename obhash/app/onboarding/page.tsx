@@ -13,7 +13,8 @@ import { cn } from "@/lib/utils";
 import { useAuthGate } from "@/components/auth/session-sync";
 import { authClient } from "@/lib/auth/client";
 import { useLearnerStore } from "@/store/client/learner-store";
-import { useRoles } from "@/store/queries";
+import { RoleSearch } from "@/components/app/role-search";
+import { useRole } from "@/store/queries";
 import type { CvProfile, LearnerProfile } from "@/store/types";
 
 const statuses: { id: LearnerProfile["status"]; label: string }[] = [
@@ -45,11 +46,23 @@ function Choice({ checked, onClick, children }: { checked: boolean; onClick: () 
   );
 }
 
+/** The role picked in the dropdown, shown below it so the learner can see what they chose */
+function ChosenRole({ roleId }: { roleId: string }) {
+  const role = useRole(roleId);
+  if (role.isError) return <p role="alert" className="text-xs text-destructive">We couldn&rsquo;t load that role. Search and choose it again.</p>;
+  if (role.data === null) return <p role="alert" className="text-xs text-destructive">That role is no longer listed. Choose your role again.</p>;
+  return (
+    <div className="border border-primary bg-primary/10 p-3 text-sm" aria-live="polite">
+      <div className="flex items-center justify-between gap-2"><span className="font-medium">{role.data?.title ?? "Loading…"}</span><Check className="size-4 shrink-0 text-primary" aria-hidden /></div>
+      {role.data && <p className="mt-1 line-clamp-2 text-xs text-muted-foreground">{role.data.description}</p>}
+    </div>
+  );
+}
+
 export default function OnboardingPage() {
   const router = useRouter();
   const { onboarded: done, profile, completeOnboarding, setConfirmedSkills, setCvConsent, setCvProfile, cvFile: oldFile, setCvFile } = useLearnerStore();
   const onboarded = done && !!profile?.name;
-  const roles = useRoles();
 
   // Steps: 0 = CV, 1 = about you, 2 = target role
   const [draft] = useState(loadDraft);
@@ -175,15 +188,9 @@ export default function OnboardingPage() {
                   <h1 className="font-heading text-2xl font-semibold sm:text-3xl">What are you aiming for?</h1>
                   <p className="mt-1 text-sm text-muted-foreground">We build your test and learning path around this role. Not sure? Pick the closest one. The assistant can help you compare and switch later, and your progress is kept.</p>
                 </div>
-                <div className="space-y-2" role="radiogroup" aria-labelledby="role-l">
-                  <div id="role-l" className="text-sm font-medium">Target role</div>
-                  <div className="grid gap-2">
-                    {(roles.data ?? []).map((r) => (
-                      <Choice key={r.id} checked={roleId === r.id} onClick={() => setRoleId(r.id)}>
-                        <span><span className="block font-medium">{r.title}</span><span className="block text-xs font-normal text-muted-foreground">{r.summary}</span></span>
-                      </Choice>
-                    ))}
-                  </div>
+                <div className="space-y-2">
+                  <RoleSearch id="onboarding-role" label="Target role" onSelect={(r) => setRoleId(r.id)} />
+                  {roleId && <ChosenRole roleId={roleId} />}
                   {err(!!roleId) && <p className="text-xs text-destructive">Choose a target role.</p>}
                 </div>
                 <div className="space-y-2" role="radiogroup" aria-labelledby="hours-l">

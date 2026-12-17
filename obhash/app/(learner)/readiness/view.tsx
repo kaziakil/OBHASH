@@ -6,6 +6,7 @@ import { Badge } from "@/components/ui/badge";
 import { Button, buttonVariants } from "@/components/ui/button";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
 import { Bar, PageHeader, ScoreRing } from "@/components/app/ui-bits";
+import { TestBeingPrepared } from "@/components/app/test-being-prepared";
 import { useReadiness } from "@/lib/use-readiness";
 import { useHydrated, useLearnerStore } from "@/store/client/learner-store";
 
@@ -15,6 +16,7 @@ export default function ReadinessPage() {
   const r = useReadiness();
 
   if (!hydrated) return null;
+  if (!baseline && r.role && !r.role.hasTest) return <TestBeingPrepared roleId={r.role.id} roleTitle={r.role.title} eyebrow={`Readiness · ${r.role.title}`} />;
   if (!baseline || r.score === null) {
     return (
       <div className="mx-auto max-w-xl border bg-card p-6">
@@ -68,7 +70,7 @@ export default function ReadinessPage() {
 
       <section className="mt-6" aria-labelledby="gaps">
         <h2 id="gaps" className="font-heading text-lg font-semibold">Your gaps, most important first</h2>
-        <p className="mb-3 text-sm text-muted-foreground">Ranked by importance for the role, demand in job posts and your result.</p>
+        <p className="mb-3 text-sm text-muted-foreground">Ranked by your own skill order if you set one. Otherwise by how big the gap is and how important the skill is for the role.</p>
         {r.gaps.length === 0 ? (
           <p className="border bg-card p-4 text-sm">No gaps found. Every skill for this role scored 70 or more.</p>
         ) : (

@@ -32,7 +32,7 @@ const PAGE_GUIDE: Record<string, string> = {
   "/chat": "Home. The chat with you. A bar at the top shows the 3 steps and the current step, with a button for it.",
   "/dashboard": "Progress page: next-step card, readiness, modules done, time spent, weekly hours chart, journey, roadmap.",
   "/cv": "My skills (CV) page. Tabs: 'Upload a file' (PDF, Word, text) or 'Paste the text', plus 'Use a sample CV'. Tick the consent box, press 'Read my CV'; found skills are listed with the CV line they came from and can be removed. 'Add a skill yourself' dropdown. Nothing is saved until 'Save my skills'.",
-  "/roles": "Target role page: pick one of the roles; each shows the skills employers ask for. Link: 'Explore roles near your skills'.",
+  "/roles": "Target role page: a search box for about 900 jobs, plus popular roles; each role shows the skills it needs. Link: 'Explore roles near your skills'.",
   "/readiness": "Readiness report: readiness score and skill gaps after the baseline test. Buttons: 'Build my learning path', 'Print or download'.",
   "/path": "Learning path: modules grouped by skill, each with 'Open' (free resource) and 'Mark done'. Practice tasks have 'Practice with coach'.",
   "/coach": "Coach: practise a task with step-by-step help: 'Give me a hint', 'Explain it'. Help used is recorded.",
@@ -43,9 +43,9 @@ const PAGE_GUIDE: Record<string, string> = {
 // Always sent (short): lets the assistant introduce OBHASH and say why it is worth using.
 const ABOUT = `OBHASH SkillBridge turns your CV into a clear plan for one job: it finds the skills you have, ranks the gaps by what employers ask for, gives a free learning path with a coach that hints before it explains, then checks you with a short AI-free test. Why it matters: AI helps you learn, but it switches off for tests, so your readiness score shows what you can do on your own and employers can trust it. You can share a verified result anyone can check. Free to start; a CV and about 30 minutes is enough.
 Price: Free (৳0): gap analysis for one role, baseline test, learning path, coach with limited messages. Readiness pass (৳499 once): one AI-free re-assessment plus a verified uplift report and public link. Plus (৳299 a month or ৳1,999 a year): unlimited coach and mock interviews, up to 3 roles, re-assessments included. Details on the Plans page.
-Privacy: we keep your skills, not your full CV, unless you choose to keep the file (stored privately, deletable any time). We never keep your email, phone or address. Webcam checks run in your browser and are never uploaded. Results are public only if you share them. You can delete everything in Settings.`;
+Privacy: we keep your skills, not your full CV, unless you choose to keep the file (stored privately, deletable any time). We never keep your email, phone or address. Results are public only if you share them. You can delete everything in Settings.`;
 const GLOSSARY = `Baseline test: a short AI-free test of your skills for the target role, taken before learning. Readiness score: 0-100, combining your CV skill match (40%) and the baseline test (60%). Skill gaps are skills, not modules. Skill gap: a skill the role needs that you scored low on. Learning path: free modules picked for your gaps. Coach: AI practice help while learning (not during tests). Re-assessment: the same kind of test after learning. Uplift: how much your score rose. AI-free: no AI help is allowed during tests. ESCO and O*NET: international skill lists we match your skills to, so results compare fairly with job posts.`;
-const ROLES = `Junior Data Analyst (data, Excel, SQL, dashboards); Digital Marketing Associate (online campaigns, social media, SEO); Customer Support Specialist (helping customers by chat, email, phone). To help pick a role, ask what they enjoy and suggest one.`;
+const ROLES = `The learner can choose from about 900 jobs (nurse, electrician, accountant, data analyst, software engineer and more) on the Target role page or by asking you to change it with the job title. Only some jobs have a test yet; for the others the test is being prepared, but the skills for the job can still be seen. To help pick a role, ask what they enjoy and suggest one.`;
 
 /* ---------- input checks: the browser is not trusted ---------- */
 
@@ -59,6 +59,7 @@ const contextSchema = z.object({
   name: clean(80),
   page: z.string().max(200).regex(/^\/[a-z0-9\-/]*$/i, "Unknown page"),
   targetRole: clean(120).nullable(), // the role title shown to the learner, e.g. "Junior Data Analyst"
+  roleHasTest: z.boolean().default(true), // older clients do not send it
   baselineScore: z.number().min(0).max(100).nullable(),
   readiness: z.number().min(0).max(100).nullable(),
   cvMatch: z.number().min(0).max(100).optional(),
@@ -210,12 +211,12 @@ export async function POST(req: Request) {
   // A greeting, thanks or a one-word question is never a request to change or open something.
   const wantsAction = /\b(open|go|take me|show me the|add|remove|delete|change|set|switch|update|mark|use|turn|enable|disable|save|start|yes|yeah|yep|ok|okay|sure|please|do it|go ahead)\b/i.test(userText)
     || userText.trim().split(/\s+/).length > 4;
-  const testReady = context.cvSkills > 0 && !!context.targetRole && context.baselineScore === null;
+  const testReady = context.cvSkills > 0 && !!context.targetRole && context.roleHasTest && context.baselineScore === null;
   const active = (Object.keys(tools) as (keyof typeof tools)[]).filter((t) => t !== "use_sample_cv" || /\b(sample|try)\b/i.test(userText));
 
   const result = streamText({
     model: MODEL,
-    system: `${SYSTEM}\n\n<about>${ABOUT}</about>\n<page>${PAGE_GUIDE[context.page] ?? "Another app page."}</page>\n${glossary ? `<glossary>${GLOSSARY}</glossary>\n` : ""}${roleInfo ? `<roles>${ROLES}</roles>\n` : ""}\n<test>${testReady ? "ready" : context.baselineScore !== null ? `the baseline test is already done (score ${context.baselineScore}). The next test is the re-assessment, after the learning path${context.reassessed ? " (also done)" : ""}` : `not ready: first ${context.cvSkills ? "" : "add your skills (CV or tell me what you can do)"}${!context.cvSkills && !context.targetRole ? " and " : ""}${context.targetRole ? "" : "choose a target role"}`}</test>\n<context>\n${contextText(context, allModules)}\n</context>`,
+    system: `${SYSTEM}\n\n<about>${ABOUT}</about>\n<page>${PAGE_GUIDE[context.page] ?? "Another app page."}</page>\n${glossary ? `<glossary>${GLOSSARY}</glossary>\n` : ""}${roleInfo ? `<roles>${ROLES}</roles>\n` : ""}\n<test>${testReady ? "ready" : context.baselineScore !== null ? `the baseline test is already done (score ${context.baselineScore}). The next test is the re-assessment, after the learning path${context.reassessed ? " (also done)" : ""}` : `not ready: ${context.targetRole && !context.roleHasTest ? "the test for this role is being prepared, so there is no test to take yet (they can still see the role's skills and update their CV). Also " : ""}first ${context.cvSkills ? "" : "add your skills (CV or tell me what you can do)"}${!context.cvSkills && !context.targetRole ? " and " : ""}${context.targetRole ? "" : "choose a target role"}`}</test>\n<context>\n${contextText(context, allModules)}\n</context>`,
     messages: await convertToModelMessages(messages as unknown as AssistantMessage[]),
     tools,
     activeTools: active,

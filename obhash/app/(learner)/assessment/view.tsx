@@ -8,6 +8,7 @@ import { Button, buttonVariants } from "@/components/ui/button";
 import { Dialog, DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogTitle } from "@/components/ui/dialog";
 import { Textarea } from "@/components/ui/textarea";
 import { PageHeader } from "@/components/app/ui-bits";
+import { MissingContent } from "@/components/app/test-being-prepared";
 import { scoreAssessment } from "@/lib/scoring";
 import { cn } from "@/lib/utils";
 import { useHydrated, useLearnerStore } from "@/store/client/learner-store";
@@ -92,8 +93,7 @@ export default function AssessmentPage() {
     if (!questions || submitted.current) return;
     submitted.current = true;
     setFinished(true);
-    const used = sessionStorage.getItem("obhash-webcam") === "1" && sessionStorage.getItem("obhash-webcam-ok") === "1";
-    const result = scoreAssessment("A", questions, answers, { ...counts.current, webcam: used ? "passed" : "not used" });
+    const result = scoreAssessment("A", questions, answers, { ...counts.current, webcam: "not used" });
     sessionStorage.removeItem(DRAFT_KEY);
     setBaseline(result);
     router.push("/readiness");
@@ -105,6 +105,8 @@ export default function AssessmentPage() {
   }, [ready, deadline, remainingMs, submit]);
 
   if (!hydrated || !targetRoleId) return null;
+  // A role without questions must never start a test, even when this address is opened directly.
+  if (!assessment.data) return <MissingContent roleId={targetRoleId} loading={assessment.isLoading} what="the test" />;
 
   if (baseline && !finished) {
     return (

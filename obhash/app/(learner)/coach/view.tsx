@@ -10,10 +10,10 @@ import { Textarea } from "@/components/ui/textarea";
 import { DemoBadge, PageHeader } from "@/components/app/ui-bits";
 import { cn } from "@/lib/utils";
 import { useLearnerStore } from "@/store/client/learner-store";
+import { MissingContent } from "@/components/app/test-being-prepared";
 import { useCoachScripts, usePath } from "@/store/queries";
 import type { AssistLevel } from "@/store/types";
 
-const FALLBACK_ROLE = "junior-data-analyst"; // TODO move to store/data
 const levelName: Record<AssistLevel, string> = { question: "Level 1 · Question", hint: "Level 2 · Hint", explain: "Level 3 · Explanation" };
 const meter = ["None", "Hint", "Explanation"];
 
@@ -36,7 +36,7 @@ function CoachInner() {
 function CoachChat({ moduleId }: { moduleId: string }) {
   const { targetRoleId, coachLevels, recordCoachLevel } = useLearnerStore();
   const scripts = useCoachScripts();
-  const path = usePath(targetRoleId ?? FALLBACK_ROLE);
+  const path = usePath(targetRoleId ?? "");
   const [chat, setChat] = useState<Msg[]>([]);
   const [draft, setDraft] = useState("");
   const [started, setStarted] = useState(false);
@@ -71,6 +71,8 @@ function CoachChat({ moduleId }: { moduleId: string }) {
       { from: "coach", level: "question", text: "Noted. Check your answer against the module, then say in one sentence why it works. Stuck? Ask for a hint." },
     ]);
   };
+
+  if (!path.data) return <MissingContent roleId={targetRoleId} loading={path.isLoading} what="the coach" />;
 
   const used = coachLevels[moduleId];
   const meterIdx = used === "explain" ? 2 : used === "hint" ? 1 : 0;

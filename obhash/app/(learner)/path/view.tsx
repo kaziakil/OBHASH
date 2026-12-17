@@ -7,6 +7,7 @@ import { Button, buttonVariants } from "@/components/ui/button";
 import { DemoBadge, PageHeader, Stat } from "@/components/app/ui-bits";
 import { cn } from "@/lib/utils";
 import { useHydrated, useLearnerStore } from "@/store/client/learner-store";
+import { MissingContent } from "@/components/app/test-being-prepared";
 import { usePath, useSkills } from "@/store/queries";
 import type { PathModule } from "@/store/types";
 
@@ -28,7 +29,7 @@ export default function PathPage() {
       </div>
     );
   }
-  if (!path.data) return <p className="text-sm text-muted-foreground">{path.isLoading ? "Loading your path…" : "No learning path is available for this role yet."}</p>;
+  if (!path.data) return <MissingContent roleId={targetRoleId} loading={path.isLoading} what="your path" />;
 
   const modules = path.data.modules;
   const done = modules.filter((m) => completedModuleIds.includes(m.id)).length;

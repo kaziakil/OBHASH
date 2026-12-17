@@ -55,6 +55,10 @@ interface LearnerState {
   ownerId: string;
   confirmedSkills: LearnerSkill[];
   targetRoleId: string | null;
+  /** The learner's own skill order for each role (skill ids). Changes which gaps come first, never the score. */
+  skillOrder: Record<string, string[]>;
+  /** Saves the order for a role, or goes back to the default order when null */
+  setSkillOrder: (roleId: string, order: string[] | null) => void;
   baseline: AssessmentResult | null;
   reassessment: AssessmentResult | null;
   completedModuleIds: string[];
@@ -110,6 +114,7 @@ const initialState = {
   cvFile: null as CvFile | null,
   confirmedSkills: [] as LearnerSkill[],
   targetRoleId: null as string | null,
+  skillOrder: {} as Record<string, string[]>,
   baseline: null as AssessmentResult | null,
   reassessment: null as AssessmentResult | null,
   completedModuleIds: [] as string[],
@@ -162,6 +167,11 @@ export const useLearnerStore = create<LearnerState>()(
       addSkill: (skill) =>
         set((s) => (s.confirmedSkills.some((x) => x.skillId === skill.skillId) ? s : { confirmedSkills: [...s.confirmedSkills, skill] })),
       removeSkill: (skillId) => set((s) => ({ confirmedSkills: s.confirmedSkills.filter((x) => x.skillId !== skillId) })),
+      setSkillOrder: (roleId, order) => set((s) => {
+        const next = { ...s.skillOrder };
+        if (order) next[roleId] = order; else delete next[roleId];
+        return { skillOrder: next };
+      }),
       setTargetRole: (roleId) => set((s) => switchRole(s, roleId)),
       addPortfolioItem: (item) => set((s) => ({ addedPortfolio: [...s.addedPortfolio, item] })),
       addOtherSkills: (names) => set((s) => {
@@ -195,16 +205,18 @@ export const useLearnerStore = create<LearnerState>()(
     {
       name: "obhash-learner",
       storage: createJSONStorage(() => localStorage),
-      version: 5,
+      version: 6,
       // v3 added onboarding: learners saved before it go through onboarding once.
       // v4 adds progress per role: existing progress stays with the current target role.
       // v5 adds the CV profile and the kept CV file.
+      // v6 adds the learner's own skill order per role.
       migrate: (old, version) => {
         const s = { ...(old as LearnerState) };
         if (version < 3) s.onboarded = false;
         s.progressByRole = s.progressByRole ?? {};
         s.cvProfile = s.cvProfile ?? null;
         s.cvFile = s.cvFile ?? null;
+        s.skillOrder = s.skillOrder ?? {};
         s.ownerId = s.ownerId ?? newOwnerId();
         return s;
       },

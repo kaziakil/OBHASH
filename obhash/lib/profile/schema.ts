@@ -30,6 +30,9 @@ export const profileSchema = z.object({
     type: text(120),
     uploadedAt: text(40),
   }).nullable(),
+  /** The learner's own skill order per role. Optional: a page opened before this existed leaves it out, and the saved order stays. */
+  skillOrder: z.record(z.string().min(1).max(120), z.array(z.string().min(1).max(120)).max(30)).optional()
+    .refine((o) => !o || Object.keys(o).length <= 300, "Too many roles"),
   confirmedSkills: z.array(z.object({
     skillId: z.string().min(1).max(80),
     confidence: z.enum(["high", "check"]),

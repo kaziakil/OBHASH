@@ -2,24 +2,33 @@
 
 // Screens read server-side data only through these hooks, never by importing JSON or calling store/api directly.
 import { useMemo } from "react";
-import { useQuery } from "@tanstack/react-query";
+import { keepPreviousData, useQuery } from "@tanstack/react-query";
 import { buildSkillIndex } from "@/lib/skills/match";
 import {
   getAssessment, getCoachScripts, getDemoLearner, getDemoUplift, getInterview, getJobs, getOrders, getPath,
-  getPortfolio, getRole, getRoleSkills, getRoles, getSkills, getUplift,
+  getNearRoles, getPortfolio, getRole, getSkills, searchRoles, getUplift,
 } from "@/store/api";
 import { queryKeys } from "@/store/queries/keys";
 
-export function useRoles() {
-  return useQuery({ queryKey: queryKeys.roles, queryFn: getRoles });
+/** Roles matching the text, or the main roles when it is empty. Keeps the last result while typing. */
+export function useRoleSearch(query: string) {
+  return useQuery({ queryKey: queryKeys.roleSearch(query.trim().toLowerCase()), queryFn: () => searchRoles(query), placeholderData: keepPreviousData, staleTime: 5 * 60_000 });
 }
 
+/** One role with its skills. Null data means there is no such role. */
 export function useRole(roleId: string) {
-  return useQuery({ queryKey: queryKeys.role(roleId), queryFn: () => getRole(roleId), enabled: Boolean(roleId) });
+  return useQuery({ queryKey: queryKeys.role(roleId), queryFn: () => getRole(roleId), enabled: Boolean(roleId), staleTime: 5 * 60_000 });
 }
 
+/** The role's skills in its default order. Shares the request with useRole. */
 export function useRoleSkills(roleId: string) {
-  return useQuery({ queryKey: queryKeys.roleSkills(roleId), queryFn: () => getRoleSkills(roleId), enabled: Boolean(roleId) });
+  return useQuery({ queryKey: queryKeys.role(roleId), queryFn: () => getRole(roleId), enabled: Boolean(roleId), staleTime: 5 * 60_000, select: (r) => r?.skills ?? [] });
+}
+
+/** The 3 closest roles for these skills. Does not run until there is at least one. */
+export function useNearRoles(skillIds: string[], exclude?: string) {
+  const key = [...skillIds].sort().join(",");
+  return useQuery({ queryKey: queryKeys.nearRoles(key, exclude ?? ""), queryFn: () => getNearRoles(skillIds, exclude), enabled: skillIds.length > 0, staleTime: 5 * 60_000 });
 }
 
 export function useSkills() {

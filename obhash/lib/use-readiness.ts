@@ -7,7 +7,7 @@ import { useRole, useRoleSkills, useSkills } from "@/store/queries";
 
 /** Readiness numbers for the signed-in learner, computed in the browser from baseline and CV */
 export function useReadiness() {
-  const { confirmedSkills, targetRoleId, baseline } = useLearnerStore();
+  const { confirmedSkills, targetRoleId, baseline, skillOrder } = useLearnerStore();
   const role = useRole(targetRoleId ?? "");
   const roleSkills = useRoleSkills(targetRoleId ?? "");
   const skills = useSkills();
@@ -21,16 +21,19 @@ export function useReadiness() {
     return {
       loading: false, role: role.data ?? null, skillName, cv, assessment: baseline.scorePct,
       score: readiness(cv, baseline.scorePct),
-      gaps: rankGaps(roleSkills.data, confirmedSkills, baseline.bySkill, skillName),
+      gaps: rankGaps(roleSkills.data, confirmedSkills, baseline.bySkill, skillName, targetRoleId ? skillOrder[targetRoleId] : undefined),
     };
-  }, [roleSkills.data, roleSkills.isLoading, role.data, skills.data, baseline, confirmedSkills]);
+  }, [roleSkills.data, roleSkills.isLoading, role.data, skills.data, baseline, confirmedSkills, skillOrder, targetRoleId]);
 }
 
 /** The single next action for the sidebar card and dashboard */
 export function useNextStep() {
   const { confirmedSkills, targetRoleId, baseline, reassessment, completedModuleIds } = useLearnerStore();
+  const role = useRole(targetRoleId ?? "");
   if (!confirmedSkills.length) return { href: "/cv", label: "Add your CV", hint: "3 minutes" };
   if (!targetRoleId) return { href: "/roles", label: "Pick a target role", hint: "See what employers ask for" };
+  // A role without a test must never lead to one. Until the role has loaded, point at the role page too.
+  if (!role.data?.hasTest) return { href: role.data === null ? "/roles" : `/roles/${targetRoleId}`, label: role.data === null ? "Choose your role again" : "See the skills for your role", hint: role.data === null ? "That role is no longer listed" : "Your test is being prepared" };
   if (!baseline) return { href: "/assessment/check", label: "Take the baseline assessment", hint: "About 20 minutes, AI off" };
   if (completedModuleIds.length < 12) return { href: "/path", label: "Continue your learning path", hint: `${completedModuleIds.length} of 12 modules done` };
   if (!reassessment) return { href: "/reassess", label: "Take the re-assessment", hint: "Prove your progress, AI off" };

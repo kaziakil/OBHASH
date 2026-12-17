@@ -12,7 +12,8 @@ import { isExamRoute, pageHref, PAGES, schemas, type AssistantContext, type Assi
 import { useLearnerStore } from "@/store/client/learner-store";
 import { useNextStep, useReadiness } from "@/lib/use-readiness";
 import { matchSkill, matchSkills } from "@/lib/skills/match";
-import { useDemoLearner, usePath, useRoles, useSkillIndex, useSkills } from "@/store/queries";
+import type { Role } from "@/store/types";
+import { useDemoLearner, usePath, useRole, useRoleSearch, useSkillIndex, useSkills } from "@/store/queries";
 
 // Latest learner context, read when each request is sent. Updated after each render.
 const latest: { context: AssistantContext | null } = { context: null };
@@ -42,6 +43,39 @@ const DECLINED = "The learner declined this action.";
 const SKIPPED = "The learner skipped this and wrote something else.";
 const isPending = (p: AssistantMessage["parts"][number]) => p.type.startsWith("tool-") && "state" in p && (p.state === "input-available" || p.state === "input-streaming");
 
+/** The approval card for a role change: the exact role found for the learner's words, or a short list to pick from. */
+function RoleChoice({ query, onPick }: { query: string; onPick: (r: Role) => void }) {
+  const found = useRoleSearch(query);
+  const list = found.data ?? [];
+  const exact = list.find((r) => r.title.toLowerCase() === query.trim().toLowerCase());
+  if (found.isError) return <p role="alert" className="mt-1 text-sm">I couldn&rsquo;t look up roles right now. Try again in a moment.</p>;
+  if (found.isLoading) return <p className="mt-1 text-sm text-muted-foreground">Looking for “{query}”…</p>;
+  if (!list.length) return <p className="mt-1 text-sm">No job found for “{query}”. Tell me another title.</p>;
+  if (exact) {
+    return (
+      <>
+        <p className="mt-1 font-medium">Change target role to {exact.title}</p>
+        {!exact.hasTest && <p className="text-xs text-muted-foreground">Its test is being prepared. You can still see its skills.</p>}
+        <Button size="sm" className="mt-2" onClick={() => onPick(exact)}><Check aria-hidden />Approve</Button>
+      </>
+    );
+  }
+  return (
+    <>
+      <p className="mt-1 font-medium">Which job do you mean by “{query}”?</p>
+      <ul className="mt-1 space-y-1">
+        {list.slice(0, 5).map((r) => (
+          <li key={r.id}>
+            <Button size="sm" variant="outline" className="h-auto min-h-8 w-full justify-start whitespace-normal py-1.5 text-left" onClick={() => onPick(r)}>
+              {r.title}{r.matchedTitle ? <span className="ml-1 text-xs font-normal text-muted-foreground">also called {r.matchedTitle}</span> : null}
+            </Button>
+          </li>
+        ))}
+      </ul>
+    </>
+  );
+}
+
 type ToolPart = Extract<AssistantMessage["parts"][number], { type: `tool-${ToolName}` }>;
 
 /** Ids and dates for items made from an approved action (never during render). */
@@ -59,14 +93,13 @@ export function Assistant({ className, onClose, variant = "panel" }: { className
   const router = useRouter();
   const pathname = usePathname();
   const store = useLearnerStore();
-  const roles = useRoles();
+  const targetRole = useRole(store.targetRoleId ?? "");
   const demo = useDemoLearner();
   const skillList = useSkills();
   const skillIndex = useSkillIndex();
   const skillName = (id: string) => skillList.data?.find((s) => s.id === id)?.name ?? id;
   const path = usePath(store.targetRoleId ?? "");
   const modules = path.data?.modules ?? [];
-  const roleName = (id: string) => roles.data?.find((r) => r.id === id)?.title ?? id;
   const moduleName = (id: string) => modules.find((m) => m.id === id)?.title ?? id;
 
   const next = useNextStep();
@@ -74,7 +107,8 @@ export function Assistant({ className, onClose, variant = "panel" }: { className
   const context: AssistantContext = {
     name: store.profile?.name ?? "",
     page: pathname,
-    targetRole: store.targetRoleId ? roleName(store.targetRoleId) : null,
+    targetRole: store.targetRoleId ? (targetRole.data?.title ?? "your role") : null,
+    roleHasTest: targetRole.data?.hasTest ?? true,
     baselineScore: store.baseline?.scorePct ?? null,
     readiness: rd.score,
     cvMatch: Math.round(rd.cv),
@@ -129,7 +163,9 @@ export function Assistant({ className, onClose, variant = "panel" }: { className
   function describe(p: ToolPart): string {
     switch (p.type) {
       case "tool-navigate": return `Open ${PAGES[p.input?.page as Page] ?? p.input?.page}`;
-      case "tool-set_target_role": return `Change target role to ${roleName(p.input?.role_id ?? "")}`;
+      case "tool-set_target_role": return p.state === "output-available" && typeof p.output === "string" && p.output.startsWith("Target role is now")
+        ? p.output.split(". ")[0].replace(/\.$/, "")
+        : `Change target role to “${p.input?.role ?? ""}”`;
       case "tool-set_module_done": return `Mark “${moduleName(p.input?.module_id ?? "")}” as ${p.input?.done ? "done" : "not done"}`;
       case "tool-save_reflection": return `Save reflection for “${moduleName(p.input?.module_id ?? "")}”`;
       case "tool-add_skills": return `Add to your skills: ${(p.input?.skills ?? []).map((t) => matchSkill(skillIndex, t ?? "")?.name ?? t).join(", ")}`;
@@ -150,11 +186,7 @@ export function Assistant({ className, onClose, variant = "panel" }: { className
         router.push(pageHref(page));
         return page === "/assessment" ? "Opened the Before your test page. The learner starts the test there, alone." : `Opened ${PAGES[page]}.`;
       }
-      case "set_target_role": {
-        const { role_id } = schemas.set_target_role.parse(input);
-        s.setTargetRole(role_id);
-        return `Target role is now ${roleName(role_id)}. That role's saved progress is loaded.`;
-      }
+      case "set_target_role": throw new Error("A role change is approved on its own card."); // see chooseRole
       case "set_module_done": {
         const { module_id, done } = schemas.set_module_done.parse(input);
         const m = modules.find((x) => x.id === module_id);
@@ -211,6 +243,13 @@ export function Assistant({ className, onClose, variant = "panel" }: { className
         return `${SETTING_LABEL[setting]} is ${value ? "on" : "off"}.`;
       }
     }
+  }
+
+  /** Runs an approved role change. The id comes from the role the learner saw on the card, never from the model. */
+  function chooseRole(p: ToolPart, role: Role) {
+    const s = useLearnerStore.getState();
+    s.setTargetRole(role.id);
+    addToolOutput({ tool: "set_target_role", toolCallId: p.toolCallId, output: `Target role is now ${role.title}. That role's saved progress is loaded.${role.hasTest ? "" : " Its test is being prepared, so there is no test to take yet."}` });
   }
 
   function decide(p: ToolPart, approve: boolean) {
@@ -302,10 +341,10 @@ export function Assistant({ className, onClose, variant = "panel" }: { className
                 return (
                   <div key={i} className="max-w-[90%] rounded-[16px] border border-primary/40 bg-primary/5 p-3">
                     <p className="text-xs font-medium uppercase tracking-wide text-primary">Approve this action?</p>
-                    <p className="mt-1 font-medium">{describe(t)}</p>
+                    {t.type === "tool-set_target_role" ? <RoleChoice query={t.input?.role ?? ""} onPick={(r) => chooseRole(t, r)} /> : <p className="mt-1 font-medium">{describe(t)}</p>}
                     {t.type === "tool-save_reflection" && <p className="mt-1 border-l-2 pl-2 text-xs text-muted-foreground">{t.input.text}</p>}
                     <div className="mt-2 flex gap-2">
-                      <Button size="sm" onClick={() => decide(t, true)}><Check aria-hidden />Approve</Button>
+                      {t.type !== "tool-set_target_role" && <Button size="sm" onClick={() => decide(t, true)}><Check aria-hidden />Approve</Button>}
                       <Button size="sm" variant="outline" onClick={() => decide(t, false)}><X aria-hidden />Decline</Button>
                     </div>
                   </div>

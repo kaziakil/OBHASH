@@ -9,6 +9,7 @@ import { Button, buttonVariants } from "@/components/ui/button";
 import { Textarea } from "@/components/ui/textarea";
 import { InterviewModes } from "@/components/app/interview-modes";
 import { useLearnerStore } from "@/store/client/learner-store";
+import { MissingContent } from "@/components/app/test-being-prepared";
 import { useInterview } from "@/store/queries";
 
 interface Rubric { relevance: number; structure: number; evidence: number }
@@ -33,13 +34,13 @@ const turnTotal = (r: Rubric) => Math.round((r.relevance + r.structure + r.evide
 
 export default function InterviewPage() {
   const { targetRoleId } = useLearnerStore();
-  const script = useInterview(targetRoleId ?? "junior-data-analyst");
+  const script = useInterview(targetRoleId ?? "");
   const [turns, setTurns] = useState<Turn[]>([]);
   const [draft, setDraft] = useState("");
   const input = useRef<HTMLTextAreaElement>(null);
   const bottom = useScrollToLatest<HTMLDivElement>(turns.length, input);
 
-  if (!script.data) return <p className="text-sm text-muted-foreground">Loading the interview…</p>;
+  if (!script.data) return <MissingContent roleId={targetRoleId} loading={script.isLoading} what="the interview" />;
   const { questions, feedback } = script.data;
   const done = turns.length >= questions.length;
 

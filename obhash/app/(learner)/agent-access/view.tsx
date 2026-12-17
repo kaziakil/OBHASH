@@ -14,7 +14,7 @@ const TOOLS = [
   { id: "read_skills", returns: "Confirmed skill names and assessment scores per skill" },
   { id: "read_path", returns: "Learning path modules and which are done" },
   { id: "read_uplift", returns: "Before and after scores, dates, AI-free flag" },
-  { id: "list_roles", returns: "Public role catalog with demand data" },
+  { id: "list_roles", returns: "Public role catalog: jobs and the skills they need" },
 ];
 const LOG = [
   { time: "Today, 9:14", agent: "Career Assistant (partner)", tool: "read_readiness", result: "Allowed" },

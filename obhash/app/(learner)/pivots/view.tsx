@@ -1,82 +1,76 @@
 "use client";
 
+import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { useCallback, useEffect, useMemo, useState } from "react";
+import { useMemo } from "react";
 import { PageHeader } from "@/components/app/ui-bits";
-import { Button } from "@/components/ui/button";
+import { Button, buttonVariants } from "@/components/ui/button";
 import { useLearnerStore } from "@/store/client/learner-store";
-import { useRoleSkills, useRoles, useSkills } from "@/store/queries";
+import { useNearRoles, useRole, useRoleSkills, useSkills } from "@/store/queries";
+import type { Role } from "@/store/types";
 
-// TODO move to store/data: derive from useRoles() once a bulk role-skills query exists
-const ROLE_IDS = ["junior-data-analyst", "digital-marketing-associate", "customer-support-specialist"];
-
-interface Dist { roleId: string; shared: string[]; missing: string[] }
-
-/** One hook call per role, reported up so the parent can rank */
-function RoleDistance({ roleId, onResult }: { roleId: string; onResult: (d: Dist) => void }) {
-  const roleSkills = useRoleSkills(roleId);
+function RoleCard({ role, rank, isTarget }: { role: Role; rank: number; isTarget: boolean }) {
+  const router = useRouter();
+  const setTargetRole = useLearnerStore((s) => s.setTargetRole);
   const confirmed = useLearnerStore((s) => s.confirmedSkills);
-  useEffect(() => {
-    if (!roleSkills.data) return;
-    const have = new Set(confirmed.map((s) => s.skillId));
-    onResult({
-      roleId,
-      shared: roleSkills.data.filter((r) => have.has(r.skillId)).map((r) => r.skillId),
-      missing: roleSkills.data.filter((r) => !have.has(r.skillId)).map((r) => r.skillId),
-    });
-  }, [roleSkills.data, confirmed, roleId, onResult]);
-  return null;
+  const roleSkills = useRoleSkills(role.id);
+  const skills = useSkills();
+  const names = useMemo(() => new Map((skills.data ?? []).map((s) => [s.id, s.name])), [skills.data]);
+  const have = new Set(confirmed.map((s) => s.skillId));
+  const rows = roleSkills.data ?? [];
+  const shared = rows.filter((r) => have.has(r.skillId));
+  const missing = rows.filter((r) => !have.has(r.skillId));
+  const label = (r: (typeof rows)[number]) => r.label || names.get(r.skillId) || r.skillId;
+
+  return (
+    <li className="flex flex-col border bg-card p-4">
+      <div className="text-xs uppercase tracking-wide text-muted-foreground">#{rank}{isTarget ? " · current target" : ""}</div>
+      <h2 className="font-heading text-lg font-semibold">{role.title}</h2>
+      {roleSkills.isLoading ? <p className="text-sm text-muted-foreground">Loading skills…</p> : <p className="text-sm text-muted-foreground">{missing.length} missing, {shared.length} shared</p>}
+      <h3 className="mt-3 text-xs font-medium uppercase tracking-wide">Shared</h3>
+      <ul className="mt-1 flex flex-wrap gap-1.5">
+        {shared.length ? shared.map((r) => <li key={r.skillId} className="bg-primary/10 px-2 py-0.5 text-xs text-primary">{label(r)}</li>) : <li className="text-xs text-muted-foreground">None yet</li>}
+      </ul>
+      <h3 className="mt-3 text-xs font-medium uppercase tracking-wide">Missing</h3>
+      <ul className="mt-1 flex flex-wrap gap-1.5">
+        {missing.length ? missing.map((r) => <li key={r.skillId} className="bg-muted px-2 py-0.5 text-xs">{label(r)}</li>) : <li className="text-xs text-muted-foreground">Nothing missing</li>}
+      </ul>
+      <div className="mt-4 flex flex-wrap gap-2">
+        <Button variant={isTarget ? "outline" : "default"} onClick={() => { setTargetRole(role.id); router.push(role.hasTest ? "/assessment/check" : `/roles/${role.id}`); }}>
+          {isTarget ? "Keep as target" : "Set as target"}
+        </Button>
+        <Link href={`/roles/${role.id}`} className={buttonVariants({ variant: "outline" })}>See this role</Link>
+      </div>
+    </li>
+  );
 }
 
-
 export default function PivotsPage() {
-  const router = useRouter();
-  const roles = useRoles();
-  const skills = useSkills();
-  const { targetRoleId, setTargetRole } = useLearnerStore();
-  const [dists, setDists] = useState<Record<string, Dist>>({});
-  const onResult = useCallback((d: Dist) => setDists((prev) => ({ ...prev, [d.roleId]: d })), []);
-
-  const names = useMemo(() => new Map((skills.data ?? []).map((s) => [s.id, s.name])), [skills.data]);
-  const titles = useMemo(() => new Map((roles.data ?? []).map((r) => [r.id, r.title])), [roles.data]);
-  const ranked = Object.values(dists).sort((a, b) => a.missing.length - b.missing.length).slice(0, 3);
+  const { targetRoleId, confirmedSkills } = useLearnerStore();
+  const target = useRole(targetRoleId ?? "");
+  const skillIds = useMemo(() => confirmedSkills.map((s) => s.skillId), [confirmedSkills]);
+  const near = useNearRoles(skillIds);
 
   return (
     <div>
-      {ROLE_IDS.map((id) => <RoleDistance key={id} roleId={id} onResult={onResult} />)}
       <PageHeader
         eyebrow="Explore roles"
         title="Roles closest to your skills"
-        intro={`Ranked by how few skills you are missing. ${targetRoleId ? `Your current target is ${titles.get(targetRoleId) ?? targetRoleId}.` : "You have not picked a target yet."}`}
+        intro={`Ranked by how much of each role's skills you already have. ${targetRoleId ? `Your current target is ${target.data?.title ?? "loading"}.` : "You have not picked a target yet."}`}
       />
-      <ol className="grid gap-4 md:grid-cols-3">
-        {ranked.map((d, i) => {
-          const isTarget = d.roleId === targetRoleId;
-          return (
-            <li key={d.roleId} className="flex flex-col border bg-card p-4">
-              <div className="text-xs uppercase tracking-wide text-muted-foreground">#{i + 1}{isTarget ? " · current target" : ""}</div>
-              <h2 className="font-heading text-lg font-semibold">{titles.get(d.roleId) ?? d.roleId}</h2>
-              <p className="text-sm text-muted-foreground">{d.missing.length} missing, {d.shared.length} shared</p>
-              <h3 className="mt-3 text-xs font-medium uppercase tracking-wide">Shared</h3>
-              <ul className="mt-1 flex flex-wrap gap-1.5">
-                {d.shared.length ? d.shared.map((s) => <li key={s} className="bg-primary/10 px-2 py-0.5 text-xs text-primary">{names.get(s) ?? s}</li>) : <li className="text-xs text-muted-foreground">None yet</li>}
-              </ul>
-              <h3 className="mt-3 text-xs font-medium uppercase tracking-wide">Missing</h3>
-              <ul className="mt-1 flex flex-wrap gap-1.5">
-                {d.missing.length ? d.missing.map((s) => <li key={s} className="bg-muted px-2 py-0.5 text-xs">{names.get(s) ?? s}</li>) : <li className="text-xs text-muted-foreground">Nothing missing</li>}
-              </ul>
-              <Button
-                className="mt-4 self-start"
-                variant={isTarget ? "outline" : "default"}
-                onClick={() => { setTargetRole(d.roleId); router.push("/assessment/check"); }}
-              >
-                {isTarget ? "Keep as target and take the assessment" : "Set as target"}
-              </Button>
-            </li>
-          );
-        })}
-      </ol>
-      {!ranked.length && <p className="text-sm text-muted-foreground">Calculating distances…</p>}
+      {!skillIds.length ? (
+        <p className="text-sm">Add your skills first, and we will find the roles closest to them. <Link href="/cv" className="text-primary underline underline-offset-2">Add your CV</Link></p>
+      ) : near.isError ? (
+        <p role="alert" className="text-sm">We couldn&rsquo;t load roles. <button type="button" onClick={() => near.refetch()} className="text-primary underline underline-offset-2">Try again</button></p>
+      ) : near.isLoading ? (
+        <p className="text-sm text-muted-foreground">Finding roles…</p>
+      ) : near.data?.length ? (
+        <ol className="grid gap-4 md:grid-cols-3">
+          {near.data.map((r, i) => <RoleCard key={r.id} role={r} rank={i + 1} isTarget={r.id === targetRoleId} />)}
+        </ol>
+      ) : (
+        <p className="text-sm text-muted-foreground">None of your skills match a role yet. <Link href="/roles" className="text-primary underline underline-offset-2">Search all roles</Link></p>
+      )}
     </div>
   );
 }

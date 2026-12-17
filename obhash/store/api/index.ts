@@ -1,10 +1,8 @@
 // The only place that knows where data comes from.
-// Stage 1: static JSON in store/data. Stage 2: replace each function body with a fetch to the API.
+// Roles and skills come from the API. The rest is still static JSON in store/data, until its stage 2.
 // Keep the signatures (async, same return types) so query hooks and screens never change.
 
-import rolesJson from "@/store/data/roles.json";
 import skillsJson from "@/store/data/skills.json";
-import roleSkillsJson from "@/store/data/role-skills.json";
 import demoLearnerJson from "@/store/data/demo-learner.json";
 import assessmentsJson from "@/store/data/assessments.json";
 import pathJson from "@/store/data/path.json";
@@ -14,25 +12,38 @@ import upliftJson from "@/store/data/uplift.json";
 import jobsJson from "@/store/data/jobs.json";
 import ordersJson from "@/store/data/orders.json";
 import portfolioJson from "@/store/data/portfolio.json";
+import { hasTest } from "@/lib/roles/shared";
 import type {
   AssessmentSet, CoachScripts, InterviewScript, Job, LearnerProfile, LearnerSkill, LearningPath, Order,
-  PortfolioItem, Role, RoleSkill, Skill, Uplift,
+  PortfolioItem, Role, RoleDetail, Skill, Uplift,
 } from "@/store/types";
 
-const roles = rolesJson as Role[];
 const skills = skillsJson as Skill[];
-const roleSkills = roleSkillsJson as RoleSkill[];
 const demoLearner = demoLearnerJson as { profile: LearnerProfile; skills: LearnerSkill[] };
 
 // Return copies so callers can't mutate the shared static data.
 const clone = <T>(value: T): T => structuredClone(value);
 
-export async function getRoles(): Promise<Role[]> {
-  return clone(roles);
+/** Up to 20 roles matching the text (job title or another title for it), or the main roles when it is empty */
+export async function searchRoles(query: string): Promise<Role[]> {
+  const res = await fetch(`/api/roles?q=${encodeURIComponent(query.trim())}`);
+  if (!res.ok) throw new Error("Roles are not available right now.");
+  return res.json();
 }
 
-export async function getRole(roleId: string): Promise<Role | null> {
-  return clone(roles.find((role) => role.id === roleId) ?? null);
+/** One role with its skills in the role's default order, or null when there is no such role */
+export async function getRole(roleId: string): Promise<RoleDetail | null> {
+  const res = await fetch(`/api/roles/${encodeURIComponent(roleId)}`);
+  if (res.status === 404) return null;
+  if (!res.ok) throw new Error("Roles are not available right now.");
+  return res.json();
+}
+
+/** The 3 closest roles for the skills a learner has */
+export async function getNearRoles(skillIds: string[], exclude?: string): Promise<Role[]> {
+  const res = await fetch("/api/roles/near", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ skillIds, exclude }) });
+  if (!res.ok) throw new Error("Roles are not available right now.");
+  return res.json();
 }
 
 /** Every skill a learner can have (tested ones and O*NET's), from the database */
@@ -44,30 +55,20 @@ export async function getSkills(): Promise<Skill[]> {
   return clone(skills);
 }
 
-/** A role's competency model, most in-demand skill first */
-export async function getRoleSkills(roleId: string): Promise<RoleSkill[]> {
-  return clone(
-    roleSkills
-      .filter((item) => item.roleId === roleId)
-      .sort((a, b) => b.demandFreq - a.demandFreq),
-  );
-}
-
 /** Stage 1 sign-in picks this demo learner; Stage 2 reads the signed-in user */
 export async function getDemoLearner(): Promise<{ profile: LearnerProfile; skills: LearnerSkill[] }> {
   return clone(demoLearner);
 }
 
-// Stage 1 has one item bank (data analyst). Other roles reuse it so the demo loop still works;
-// Stage 2 adds a bank per role.
+// Only roles with a test (lib/roles/shared.ts) get one. Every other role gets null and screens say "Your test is being prepared",
+// never another role's questions.
 export async function getAssessment(roleId: string): Promise<AssessmentSet | null> {
-  const set = assessmentsJson as AssessmentSet;
-  return clone({ ...set, roleId });
+  if (!hasTest(roleId)) return null;
+  return clone({ ...(assessmentsJson as AssessmentSet), roleId });
 }
-// Same Stage 1 note as getAssessment: one sample path, reused for every role.
 export async function getPath(roleId: string): Promise<LearningPath | null> {
-  const p = pathJson as LearningPath;
-  return clone({ ...p, roleId });
+  if (!hasTest(roleId)) return null;
+  return clone({ ...(pathJson as LearningPath), roleId });
 }
 export async function getCoachScripts(): Promise<CoachScripts> {
   return clone((coachJson as { modules: CoachScripts }).modules);

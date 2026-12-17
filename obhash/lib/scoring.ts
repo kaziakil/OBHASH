@@ -51,32 +51,37 @@ export function readiness(cv: number, assessment: number): number {
   return Math.round(0.4 * cv + 0.6 * assessment);
 }
 
+/**
+ * The skills to work on, most urgent first. With the learner's own order (`order`, skill ids) the gaps follow it.
+ * Without one, the biggest gaps in the most important skills come first, then the role's list order.
+ * The order only changes this list: it never changes importance or any score.
+ */
 export function rankGaps(
   roleSkills: RoleSkill[],
   cvSkills: LearnerSkill[],
   bySkill: Record<string, number>,
   skillName: (id: string) => string,
+  order?: string[],
 ): Gap[] {
   void skillName; // kept for callers; names are shown by the screens
   const have = new Set(cvSkills.map((s) => s.skillId));
+  const own = order?.length ? new Map(order.map((id, i) => [id, i])) : null;
   const rows = roleSkills.map((r) => {
     const onCv = have.has(r.skillId);
     const tested = bySkill[r.skillId];
     const score = tested ?? (onCv ? 60 : 0);
-    const gapSize = (100 - score) / 100;
-    const rank = gapSize * WEIGHT[r.importance] * (0.5 + r.demandFreq);
-    const pct = Math.round(r.demandFreq * 100);
+    const rank = ((100 - score) / 100) * WEIGHT[r.importance];
     const evidence = tested !== undefined
       ? `${onCv ? "On CV" : "Not on CV"}; assessment ${tested}%`
       : onCv ? "On CV, not tested" : "Not on CV";
     return {
       gap: {
-        skillId: r.skillId, importance: r.importance, demandFreq: r.demandFreq, score, onCv, evidence,
-        why: `${r.importance[0].toUpperCase()}${r.importance.slice(1)} skill; in ${pct}% of job posts`,
+        skillId: r.skillId, importance: r.importance, score, onCv, evidence,
+        why: `${r.importance[0].toUpperCase()}${r.importance.slice(1)} skill for this role`,
         priority: "Later" as Gap["priority"],
       },
-      rank, score,
+      rank, score, position: r.position, mine: own?.get(r.skillId) ?? Infinity,
     };
-  }).filter((x) => x.score < 70).sort((a, b) => b.rank - a.rank);
+  }).filter((x) => x.score < 70).sort((a, b) => (own ? a.mine - b.mine || a.position - b.position : b.rank - a.rank || a.position - b.position));
   return rows.map((x, i) => ({ ...x.gap, priority: i < 2 ? "Start here" : i < 5 ? "Next" : "Later" }));
 }

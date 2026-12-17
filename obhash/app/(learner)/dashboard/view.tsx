@@ -64,7 +64,7 @@ export default function DashboardPage() {
               </section>
 
               <div className="grid grid-cols-2 gap-3">
-                <Stat label="Readiness" value={r.score ?? "Not yet"} note={r.score === null ? "Take the baseline" : "Retest to see your uplift"} />
+                <Stat label="Readiness" value={r.score ?? "Not yet"} note={r.score === null ? (r.role && !r.role.hasTest ? "Test being prepared" : "Take the baseline") : "Retest to see your uplift"} />
                 <Stat label="Modules done" value={`${completedModuleIds.length} / ${modules.length || 12}`} />
                 <Stat label="Time spent" value={`${total.toFixed(1)} h`} />
                 <Stat label="Weeks in plan" value={weeks || "–"} />

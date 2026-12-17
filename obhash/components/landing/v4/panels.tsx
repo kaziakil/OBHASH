@@ -46,7 +46,7 @@ function Gap() {
         <Say>Turn one CV into a clear plan, with every gap ranked by <span className="gt">what employers actually ask for.</span></Say>
         <StackCards items={[
           { label: "Read your CV", text: "Upload a PDF or Word file, or paste the text. Every skill we find points back to the CV line it came from.", visual: <CvVisual /> },
-          { label: "Real job demand", text: "Role skills ranked by how often they appear in job posts, with the source and date shown.", visual: <DemandVisual /> },
+          { label: "Skills for 900+ jobs", text: "Search any job and see the skills it needs, grouped as core, important and useful, from the O*NET database.", visual: <DemandVisual /> },
           { label: "Baseline test", text: "A short test sets your starting score for each skill, before any coaching.",
             link: <Link href="/sign-in" style={{ fontSize: 16, fontWeight: 500 }}>Get your gap report →</Link>, visual: <BaselineVisual /> },
         ]} />
@@ -141,7 +141,7 @@ function Prove() {
           </div>
           <div className="ui" style={{ left: 740, top: 40, width: 200, alignItems: "center", textAlign: "center", gap: 8 }}>
             <svg width="86" height="86" viewBox="0 0 80 80" role="img" aria-label="Integrity checks passed"><circle cx="40" cy="40" r="32" fill="none" stroke="#f0f0f0" strokeWidth="8" /><circle data-ring cx="40" cy="40" r="32" fill="none" stroke={G} strokeWidth="8" strokeLinecap="round" strokeDasharray="201 201" transform="rotate(-90 40 40)" /><path data-tick d="M28 41l8 8 16-17" fill="none" stroke={G} strokeWidth="4" strokeLinecap="round" strokeLinejoin="round" /></svg>
-            <b style={{ fontWeight: 600 }}>Integrity checks passed</b><span className="t">Tab · paste · webcam</span>
+            <b style={{ fontWeight: 600 }}>Integrity checks passed</b><span className="t">Tab · paste</span>
           </div>
           <div className="ui" style={{ left: 680, top: 340, width: 300, gap: 12, padding: 18 }}>
             <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center" }}><b style={{ fontWeight: 600 }}>Job matches</b><span className="t">by verified fit</span></div>
@@ -163,8 +163,8 @@ function Prove() {
             visual: <><div style={{ alignSelf: "flex-start", width: 72, height: 72, borderRadius: 20, background: "#0a0a0a", display: "flex", alignItems: "center", justifyContent: "center" }}><Ic d={P.lock} size={32} stroke="#4ade80" sw={2.2} /></div>
               <div style={{ display: "flex", alignItems: "center", gap: 12, padding: "14px 16px", borderRadius: 14, background: "#fff" }}><span className="dot" style={{ background: "#fef3c7" }}><Ic d={P.alert} stroke="#92400e" /></span><div><div style={{ fontWeight: 600 }}>Coach unavailable</div><div style={{ fontSize: 14, color: "#737373" }}>Opens again after you submit</div></div></div>
               <div style={{ display: "flex", alignItems: "center", gap: 12, padding: "14px 16px", borderRadius: 14, background: "#fff", justifyContent: "space-between" }}><span>Re-assessment · SQL</span><b style={{ fontVariantNumeric: "tabular-nums" }}>18:42</b></div></> },
-          { label: "Integrity checks", text: "Tab, paste and optional webcam checks back up every score that counts.",
-            visual: <>{[["Tab switches", "0"], ["Paste events", "0"], ["Webcam", "On"]].map(([k, v]) => (
+          { label: "Integrity checks", text: "Tab and paste checks back up every score that counts.",
+            visual: <>{[["Tab switches", "0"], ["Paste events", "0"]].map(([k, v]) => (
               <div key={k} style={{ display: "flex", alignItems: "center", gap: 12, padding: "14px 16px", borderRadius: 14, background: "#fff", justifyContent: "space-between" }}><span style={{ display: "flex", alignItems: "center", gap: 12 }}><span className="dot" style={{ background: "#dcfce7" }}><Ic d={P.check} stroke={G} sw={2.6} /></span>{k}</span><b>{v}</b></div>))}
               <span style={{ fontSize: 14, color: G, fontWeight: 500 }}>All checks passed</span></> },
           { label: "Share your proof", text: "Send a verified uplift report anyone can check. Employers you opt in to see it next to your work.",
@@ -183,7 +183,7 @@ export function Panels() {
 }
 
 type Lg = [string, string, string, string?];
-const top: Lg[] = [["O*NET", "#15803d", "#fff"], ["ESCO", "#fef3c7", "#78350f"], ["Lightcast", "#0a0a0a", "#fff"], ["Public job posts", "#bbf7d0", "#14532d"], ["Open courseware", "#4ade80", "#0a0a0a"], ["ESCO skills", "#dcfce7", "#14532d"]];
+const top: Lg[] = [["O*NET", "#15803d", "#fff"], ["ESCO", "#fef3c7", "#78350f"], ["Lightcast", "#0a0a0a", "#fff"], ["Open courseware", "#4ade80", "#0a0a0a"], ["ESCO skills", "#dcfce7", "#14532d"]];
 const bot: Lg[] = [["bKash", "#0a0a0a", "#4ade80"], ["Nagad", "#166534", "#fff"], ["Rocket", "#dcfce7", "#14532d"], ["UddoktaPay", "#fafafa", "#0a0a0a", "inset 0 0 0 1px #e5e5e5"], ["Card", "#fde68a", "#78350f"], ["Internet banking", "#15803d", "#fff"]];
 
 function Row({ items, rev }: { items: Lg[]; rev?: boolean }) {
@@ -196,7 +196,7 @@ function Row({ items, rev }: { items: Lg[]; rev?: boolean }) {
 }
 
 const feats: [string | string[], string][] = [
-  ["M14 3H6v18h12V7z", "CV skill extraction, "], ["M4 20V10M10 20V4M16 20v-7", "demand-ranked skills, "], ["M4 6h16M4 12h10M4 18h7", "learning paths, "],
+  ["M14 3H6v18h12V7z", "CV skill extraction, "], ["M4 20V10M10 20V4M16 20v-7", "role skill lists, "], ["M4 6h16M4 12h10M4 18h7", "learning paths, "],
   ["M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z", "a Socratic coach, "], [["M9 3h6v11H9z", "M5 11a7 7 0 0 0 14 0"], "voice interviews, "], [["M5 11h14v10H5z", "M8 11V7a4 4 0 0 1 8 0v4"], "AI-free tests, "],
   ["M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z", "integrity checks, "], ["M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1", "public proof links, "], ["M3 7h18v13H3z", "job matches by fit, "], ["M7 2h10v20H7z", "works on any phone"],
 ];
@@ -204,7 +204,7 @@ const feats: [string | string[], string][] = [
 const faqs: [string, string][] = [
   ["What do I need to start?", "One CV, as a PDF or Word file (or pasted text), and about 30 minutes. No card needed."],
   ["Is it really free?", "Learning is free. You pay only for a verified re-assessment (৳499 once) or for Plus (৳299 a month)."],
-  ["How do you know the score is AI-free?", "The coach is locked during any test that counts. Tab, paste and optional webcam checks run, and the report states that both tests were AI-free."],
+  ["How do you know the score is AI-free?", "The coach is locked during any test that counts. Tab and paste checks run, and the report states that both tests were AI-free."],
   ["Who can see my results?", "Only people you share your link with, and employers you opt in to. Your data stays yours."],
   ["Can I pay with bKash or Nagad?", "Yes, and with Rocket, a card or internet banking. The pass unlocks only after the payment is verified."],
 ];
@@ -218,7 +218,7 @@ export function Part2() {
       <section className="sec-pad" style={{ padding: "100px 0 140px", borderTop: "1px solid #ededed" }}>
         <div style={{ display: "flex", flexDirection: "column", gap: 72 }}>
           <h3 data-reveal style={{ fontSize: "clamp(40px,3.2vw,64px)", lineHeight: 1.12, textAlign: "center", maxWidth: 680, margin: "0 auto", padding: "0 24px" }}>Open skills data plus the payments people already use.</h3>
-          <div style={{ display: "flex", flexDirection: "column", gap: 8 }} role="img" aria-label="Data sources and payment partners: O*NET, ESCO, Lightcast Open Skills, public job posts, open courseware, bKash, Nagad, Rocket, UddoktaPay, card and internet banking">
+          <div style={{ display: "flex", flexDirection: "column", gap: 8 }} role="img" aria-label="Data sources and payment partners: O*NET, ESCO, Lightcast Open Skills, open courseware, bKash, Nagad, Rocket, UddoktaPay, card and internet banking">
             <Row items={top} /><Row items={bot} rev />
           </div>
           <div className="wrap" style={{ display: "flex", flexDirection: "column", gap: 40, alignItems: "center" }}>
@@ -384,20 +384,20 @@ function CvVisual() {
 }
 
 function DemandVisual() {
-  const rows: [string, number, boolean][] = [["SQL", 82, true], ["Excel", 76, false], ["Power BI", 61, true], ["Statistics", 48, false], ["Python", 34, false]];
+  const rows: [string, string, number, boolean][] = [["SQL", "Core", 100, true], ["Excel", "Core", 100, false], ["Power BI", "Important", 66, true], ["Statistics", "Important", 66, false], ["Python", "Useful", 33, false]];
   return (
     <>
-      <LBar title="Junior Data Analyst" meta="Share of job posts" />
+      <LBar title="Junior Data Analyst" meta="Skills for this role" />
       <div style={{ padding: 18, display: "flex", flexDirection: "column", gap: 12 }}>
-        {rows.map(([k, v, gap]) => (
-          <div key={k} style={{ display: "grid", gridTemplateColumns: "90px 1fr 40px", gap: 12, alignItems: "center", fontSize: 14 }}>
+        {rows.map(([k, label, v, gap]) => (
+          <div key={k} style={{ display: "grid", gridTemplateColumns: "90px 1fr 70px", gap: 12, alignItems: "center", fontSize: 14 }}>
             <span>{k}</span>
             <span style={{ height: 8, background: "#ededed", borderRadius: 4 }}><span style={{ display: "block", height: "100%", width: `${v}%`, borderRadius: 4, background: gap ? "#d97706" : "#15803d" }} /></span>
-            <span style={{ textAlign: "right", color: "#525252" }}>{v}%</span>
+            <span style={{ textAlign: "right", color: "#525252" }}>{label}</span>
           </div>
         ))}
       </div>
-      <div style={{ padding: "12px 18px", borderTop: "1px solid #ededed", fontSize: 13, color: "#737373", display: "flex", gap: 16 }}><span><span style={{ color: "#d97706" }}>■</span> Missing from your CV</span><span>Source: public job posts, Nov 2026</span></div>
+      <div style={{ padding: "12px 18px", borderTop: "1px solid #ededed", fontSize: 13, color: "#737373", display: "flex", gap: 16 }}><span><span style={{ color: "#d97706" }}>■</span> Missing from your CV</span><span>Source: O*NET 31.1, sample</span></div>
     </>
   );
 }

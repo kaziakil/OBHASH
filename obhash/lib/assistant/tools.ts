@@ -31,7 +31,6 @@ export const PAGES = {
 export const pageHref = (p: Page) => (p === "/assessment" ? "/assessment/check" : p);
 export type Page = keyof typeof PAGES;
 
-export const ROLE_IDS = ["junior-data-analyst", "digital-marketing-associate", "customer-support-specialist"] as const;
 export const SETTINGS = ["reminders", "publicVerification", "employerVisibility"] as const;
 
 export const STATUSES = ["student", "graduate", "working", "switching"] as const;
@@ -44,7 +43,8 @@ export const isExamRoute = (path: string) => EXAM_ROUTES.some((r) => path === r 
 /** Input schemas, shared by the server (what the model may send) and the browser (checked again before running). */
 export const schemas = {
   navigate: z.object({ page: z.enum(Object.keys(PAGES) as [Page, ...Page[]]) }),
-  set_target_role: z.object({ role_id: z.enum(ROLE_IDS) }),
+  // A job title in the learner's words. The browser searches for it and shows the exact role before anything changes.
+  set_target_role: z.object({ role: z.string().min(2).max(80) }),
   set_module_done: z.object({ module_id: z.string(), done: z.boolean() }),
   save_reflection: z.object({ module_id: z.string(), text: z.string().min(1).max(1000) }),
   update_setting: z.object({ setting: z.enum(SETTINGS), value: z.boolean() }),
@@ -71,7 +71,7 @@ const out = z.string();
  */
 export const tools = {
   navigate: tool({ description: "Open an app page.", inputSchema: schemas.navigate, outputSchema: out }),
-  set_target_role: tool({ description: "Change the target role. Progress per role is kept.", inputSchema: schemas.set_target_role, outputSchema: out }),
+  set_target_role: tool({ description: "Change the target role to any job. Pass the job title the learner names (e.g. \"Registered Nurse\"). The learner sees the exact matching role and approves. Progress per role is kept.", inputSchema: schemas.set_target_role, outputSchema: out }),
   set_module_done: tool({ description: "Mark a module done or not done (ids from context).", inputSchema: schemas.set_module_done, outputSchema: out }),
   save_reflection: tool({ description: "Save the learner's own reflection for a module.", inputSchema: schemas.save_reflection, outputSchema: out }),
   update_setting: tool({ description: "Turn a setting on or off.", inputSchema: schemas.update_setting, outputSchema: out }),
@@ -90,6 +90,8 @@ export interface AssistantContext {
   name: string;
   page: string;
   targetRole: string | null;
+  /** Whether the target role has a test yet. False: the test is being prepared. */
+  roleHasTest: boolean;
   /** Raw baseline test result, percent */
   baselineScore: number | null;
   /** Readiness score shown on the report (CV match and test combined), 0-100 */

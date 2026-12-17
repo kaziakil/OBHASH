@@ -1,6 +1,6 @@
 # Plan: dynamic target role
 
-Status: **plan only, nothing is built.** Written 17 Dec 2026 against branch `develop`. This is step 1 of [todo.md](todo.md).
+Status: **steps 1 to 8 are built; step 9 (release) is not done.** Written 17 Dec 2026 against branch `develop`. This is step 1 of [todo.md](todo.md).
 
 **Goal:** a learner can find and choose any of 922 roles, and every screen shows the skills that role really needs.
 
@@ -156,14 +156,14 @@ For every other role:
 
 Each step leaves the app working.
 
-- [ ] 1. Add the tables, `skillOrder` and migration, write the seed, run both on a local database
-- [ ] 2. Add the three API routes and the search function
-- [ ] 3. Add `hasTest` and the "being prepared" screens, and hide the webcam option
-- [ ] 4. Move `store/api` and the query hooks to the API, and remove the made-up figures
-- [ ] 5. Build the dropdown and use it on `/roles` and in onboarding
-- [ ] 6. Update the role page, profile, pivots, readiness and assistant
-- [ ] 7. Add skill reordering and save it with the profile
-- [ ] 8. Delete the two JSON files, add the O*NET credit, run the checks below
+- [x] 1. Add the tables, `skillOrder` and migration, write the seed, run both on a local database
+- [x] 2. Add the three API routes and the search function
+- [x] 3. Add `hasTest` and the "being prepared" screens, and hide the webcam option
+- [x] 4. Move `store/api` and the query hooks to the API, and remove the made-up figures
+- [x] 5. Build the dropdown and use it on `/roles` and in onboarding
+- [x] 6. Update the role page, profile, pivots, readiness and assistant
+- [x] 7. Add skill reordering and save it with the profile
+- [x] 8. Delete the two JSON files, add the O*NET credit, run the checks below
 - [ ] 9. Release: make a Neon backup branch, run the migration, seed, then deploy the app
 
 Step 3 comes before step 5 on purpose. Otherwise a nurse could choose a role and get the Data Analyst test.

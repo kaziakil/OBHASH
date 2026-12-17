@@ -2,24 +2,37 @@
 
 import Link from "next/link";
 import { useParams, useRouter } from "next/navigation";
-import { Check, ChevronLeft, Minus } from "lucide-react";
+import { useEffect, useState } from "react";
+import { ArrowDown, ArrowUp, Check, ChevronLeft, Minus } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import { Bar, PageHeader, Stat } from "@/components/app/ui-bits";
+import { OnetCredit } from "@/components/app/onet-credit";
+import { PageHeader, Stat } from "@/components/app/ui-bits";
+import { applySkillOrder, moveSkill } from "@/lib/roles/order";
 import { cn } from "@/lib/utils";
 import { useLearnerStore } from "@/store/client/learner-store";
-import { useRole, useRoleSkills, useSkills } from "@/store/queries";
-
-const rank = { core: 0, important: 1, useful: 2 } as const;
+import { useRole, useSkills } from "@/store/queries";
 
 export default function RolePage() {
   const { id } = useParams<{ id: string }>();
   const router = useRouter();
-  const { confirmedSkills, targetRoleId, setTargetRole } = useLearnerStore();
+  const { confirmedSkills, targetRoleId, setTargetRole, skillOrder, setSkillOrder } = useLearnerStore();
   const role = useRole(id);
-  const roleSkills = useRoleSkills(id);
   const skills = useSkills();
+  // After a move the list re-renders; this puts the keyboard focus back on the button that was used.
+  const [focus, setFocus] = useState<string | null>(null);
+  const [announce, setAnnounce] = useState("");
+  useEffect(() => {
+    if (focus) document.getElementById(focus)?.focus();
+  }, [focus, skillOrder]);
 
   if (role.isLoading) return <p className="text-sm text-muted-foreground">Loading…</p>;
+  if (role.isError) {
+    return (
+      <p role="alert" className="text-sm">
+        We couldn&rsquo;t load this role. <button type="button" onClick={() => role.refetch()} className="text-primary underline underline-offset-2">Try again</button>
+      </p>
+    );
+  }
   if (!role.data) {
     return (
       <div>
@@ -29,69 +42,83 @@ export default function RolePage() {
     );
   }
   const r = role.data;
-  const name = (sid: string) => skills.data?.find((s) => s.id === sid)?.name ?? sid;
-  const mine = new Map(confirmedSkills.map((s) => [s.skillId, s]));
-  const rows = [...(roleSkills.data ?? [])].sort((a, b) => rank[a.importance] - rank[b.importance] || b.demandFreq - a.demandFreq);
-  const matched = rows.filter((x) => mine.has(x.skillId)).length;
   const isTarget = targetRoleId === r.id;
+  const own = isTarget ? skillOrder[r.id] : undefined;
+  const rows = applySkillOrder(r.skills, own); // only the target role can be reordered
+  const reordered = rows.some((x, i) => x.skillId !== r.skills[i]?.skillId);
+  const name = (sid: string, label: string) => label || skills.data?.find((s) => s.id === sid)?.name || sid;
+  const mine = new Map(confirmedSkills.map((s) => [s.skillId, s]));
+  const matched = rows.filter((x) => mine.has(x.skillId)).length;
+
+  function move(skillId: string, label: string, by: -1 | 1) {
+    const ids = rows.map((x) => x.skillId);
+    const next = moveSkill(ids, skillId, by);
+    // Back to the default order counts as "no own order", so the saved profile stays small.
+    setSkillOrder(r.id, next.every((x, i) => x === r.skills[i]?.skillId) ? null : next);
+    setFocus(`move-${skillId}-${by < 0 ? "up" : "down"}`);
+    setAnnounce(`${label} moved to position ${next.indexOf(skillId) + 1} of ${next.length}`);
+  }
 
   return (
     <div>
       <Link href="/roles" className="mb-3 inline-flex items-center gap-1 text-sm text-muted-foreground hover:text-foreground"><ChevronLeft className="size-4" aria-hidden />All roles</Link>
       <PageHeader
-        eyebrow={r.demand === "high" ? "High demand" : "Steady demand"}
+        eyebrow={r.hasTest ? "Test ready" : "Your test is being prepared"}
         title={r.title}
-        intro={r.summary}
-        actions={<Button size="lg" className="h-11 px-5" onClick={() => { setTargetRole(r.id); router.push("/assessment/check"); }}>{isTarget ? "Continue with this role" : "Set as my target role"}</Button>}
+        intro={r.description}
+        actions={
+          <Button size="lg" className="h-11 px-5" onClick={() => { setTargetRole(r.id); if (r.hasTest) router.push("/assessment/check"); }} disabled={isTarget && !r.hasTest}>
+            {isTarget ? (r.hasTest ? "Continue with this role" : "This is your target role") : "Set as my target role"}
+          </Button>
+        }
       />
-      <div className="mb-6 grid grid-cols-1 gap-3 sm:grid-cols-3">
-        <Stat label="Job posts analysed" value={r.jobPostsAnalysed} />
+      <div className="mb-6 grid grid-cols-1 gap-3 sm:grid-cols-2">
         <Stat label="Skills you have" value={`${matched} / ${rows.length}`} />
-        <Stat label="Typical start time" value={`${r.typicalWeeksToReady[0]}–${r.typicalWeeksToReady[1]} weeks`} />
+        <Stat label="Daily tasks" value={r.tasks?.length ?? 0} />
       </div>
 
-      <h2 className="mb-3 font-heading text-lg font-semibold">Top {rows.length} skills employers ask for</h2>
-      {roleSkills.isLoading && <p className="text-sm text-muted-foreground">Loading skills…</p>}
+      <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
+        <h2 className="font-heading text-lg font-semibold">The {rows.length} skills this role needs</h2>
+        {isTarget && reordered && <Button variant="outline" size="sm" onClick={() => { setSkillOrder(r.id, null); setAnnounce("Skill order reset to the default"); }}>Reset to default order</Button>}
+      </div>
+      <p className="mb-3 text-xs text-muted-foreground">
+        Core, important and useful follow the order O*NET lists the skills for this job. It is our own grouping, not employer demand.
+        {isTarget ? " Move skills to choose which gaps you work on first. This never changes your score." : " Set this as your target role to put the skills in your own order."}
+      </p>
+      <p role="status" className="sr-only">{announce}</p>
       <ul className="divide-y border bg-card">
-        {rows.map((x) => {
+        {rows.map((x, i) => {
           const has = mine.get(x.skillId);
-          const pct = Math.round(x.demandFreq * 100);
+          const label = name(x.skillId, x.label);
           return (
-            <li key={x.skillId} className="grid grid-cols-[1fr_auto] items-center gap-x-3 gap-y-1 p-3 sm:grid-cols-[1.2fr_90px_1.5fr_110px]">
-              <span className="font-medium">{name(x.skillId)}</span>
+            <li key={x.skillId} className="grid grid-cols-[1fr_auto] items-center gap-x-3 gap-y-1 p-3 sm:grid-cols-[1.4fr_100px_150px_auto]">
+              <span className="font-medium"><span className="mr-2 text-xs text-muted-foreground">{i + 1}</span>{label}</span>
               <span className={cn("justify-self-end text-xs font-semibold sm:justify-self-start", x.importance === "core" ? "text-primary" : "text-muted-foreground")}>{x.importance[0].toUpperCase() + x.importance.slice(1)}</span>
-              <div className="col-span-2 flex items-center gap-2 sm:col-span-1">
-                <Bar value={pct} className="flex-1" />
-                <span className="w-24 shrink-0 text-xs text-muted-foreground">{pct}% of posts</span>
-              </div>
-              <span className={cn("col-span-2 flex items-center gap-1 text-sm sm:col-span-1 sm:justify-self-end", has ? "text-primary" : "text-muted-foreground")}>
+              <span className={cn("col-span-2 flex items-center gap-1 text-sm sm:col-span-1", has ? "text-primary" : "text-muted-foreground")}>
                 {has ? <Check className="size-4" aria-hidden /> : <Minus className="size-4" aria-hidden />}
                 {has ? (has.confidence === "check" ? "On your CV, check" : "On your CV") : "Missing"}
               </span>
+              {isTarget && (
+                <span className="col-span-2 flex gap-1 sm:col-span-1 sm:justify-self-end">
+                  <Button id={`move-${x.skillId}-up`} variant="outline" size="icon" aria-label={`Move ${label} up`} disabled={i === 0} onClick={() => move(x.skillId, label, -1)}><ArrowUp aria-hidden /></Button>
+                  <Button id={`move-${x.skillId}-down`} variant="outline" size="icon" aria-label={`Move ${label} down`} disabled={i === rows.length - 1} onClick={() => move(x.skillId, label, 1)}><ArrowDown aria-hidden /></Button>
+                </span>
+              )}
             </li>
           );
         })}
       </ul>
-      {r.onetSkills && r.onetSkills.length > 0 && (
+
+      {r.tasks && r.tasks.length > 0 && (
         <section className="mt-6 border p-4">
-          <h2 className="font-heading text-base font-semibold">What O*NET says about this job</h2>
-          <p className="mt-0.5 text-xs text-muted-foreground">O*NET occupation: {r.onetTitle} ({r.onetCode}). Broad work skills, rated 0 to 100 for importance.</p>
-          <ul className="mt-3 space-y-2">
-            {r.onetSkills.map((k) => (
-              <li key={k.name} className="flex items-center gap-3 text-sm">
-                <span className="w-44 shrink-0">{k.name}</span>
-                <Bar value={k.importance} className="flex-1" />
-                <span className="w-8 text-right text-xs text-muted-foreground">{k.importance}</span>
-              </li>
-            ))}
+          <h2 className="font-heading text-base font-semibold">What people in this job do</h2>
+          <ul className="mt-3 list-disc space-y-1.5 pl-5 text-sm">
+            {r.tasks.map((t) => <li key={t}>{t}</li>)}
           </ul>
-          <p className="mt-2 text-xs text-muted-foreground">Fetched from the O*NET Web Services public demo. Sample use only.</p>
         </section>
       )}
-      <p className="mt-3 text-xs text-muted-foreground">
-        Sources: {r.escoUri ? <a href={r.escoUri} target="_blank" rel="noopener noreferrer" className="text-primary underline underline-offset-2">ESCO occupation{r.escoLabel ? ` (${r.escoLabel})` : ""}</a> : "ESCO role profile"}
-        {r.onetCode ? `, O*NET code ${r.onetCode}` : ", O*NET role profile"}, and {r.jobPostsAnalysed} job posts analysed, updated Dec 2026. Sample data.
-      </p>
+      <p className="mt-3 text-xs text-muted-foreground">{r.onetCode ? `O*NET code ${r.onetCode}. ` : ""}Updated Dec 2026.</p>
+      <OnetCredit />
     </div>
   );
 }

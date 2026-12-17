@@ -18,27 +18,35 @@ export interface Skill {
   aliases?: string[];
 }
 
+/** A role a learner can aim for (an O*NET occupation), from /api/roles */
 export interface Role {
   id: string;
   title: string;
-  summary: string;
+  description: string;
+  /** Whether we have a test for this role yet. Without one, screens say "Your test is being prepared". */
+  hasTest: boolean;
+  /** When a search matched another job title for the role, the one that matched */
+  matchedTitle?: string;
+  /** O*NET code, e.g. "29-1141.00". Only on a single role. */
   onetCode?: string;
-  /** From the O*NET Web Services demo endpoint */
-  onetTitle?: string;
-  onetSkills?: { name: string; importance: number }[];
-  escoUri?: string;
-  escoLabel?: string;
-  demand: "high" | "steady";
-  jobPostsAnalysed: number;
-  typicalWeeksToReady: [number, number];
+  /** Daily tasks. Only on a single role. */
+  tasks?: string[];
 }
 
+/** A skill a role needs. Importance comes from list order (first 3 core, next 3 important, the rest useful). */
 export interface RoleSkill {
   roleId: string;
   skillId: string;
   importance: Importance;
-  /** Share of job posts that mention the skill, 0 to 1 */
-  demandFreq: number;
+  /** The name to show for this role, e.g. "Python" where the skill is "Python (pandas)" */
+  label: string;
+  /** The role's default order, from 0 */
+  position: number;
+}
+
+/** One role with its skills */
+export interface RoleDetail extends Role {
+  skills: RoleSkill[];
 }
 
 export type Confidence = "high" | "check";
@@ -177,7 +185,6 @@ export interface PortfolioItem {
 export interface Gap {
   skillId: string;
   importance: Importance;
-  demandFreq: number;
   score: number;
   onCv: boolean;
   priority: "Start here" | "Next" | "Later";
