@@ -1,0 +1,336 @@
+{
+  "roleId": "onet-39-9011-00",
+  "reviewed": false,
+  "questions": [
+    {
+      "id": "onet-39-9011-00-01",
+      "skillId": "work-4-a-3-a-2-af-2",
+      "form": "A",
+      "type": "mcq",
+      "difficulty": 2,
+      "prompt": "A tall toy shelf in the toddler room moves when it is touched. Toddlers pull themselves up on it, and heavy wooden toys are on the top. What is the best way to make it safe?",
+      "options": [
+        "Teach the toddlers that they must never touch the shelf",
+        "Put a soft mat in front, in case the shelf falls over",
+        "Fix the shelf to the wall, and keep heavy toys at the bottom",
+        "Put the light toys at the bottom and keep the heavy ones on top"
+      ],
+      "answerIndex": 2,
+      "explanation": "A fixed shelf with its weight low down cannot tip onto a child. A mat does not stop the shelf from falling, and toddlers cannot be relied on to follow a rule.",
+      "points": 1
+    },
+    {
+      "id": "onet-39-9011-00-02",
+      "skillId": "work-4-a-3-a-2-af-2",
+      "form": "A",
+      "type": "mcq",
+      "difficulty": 3,
+      "prompt": "You care for two crawling babies and four 5-year-olds in one room. The older children love making bracelets with small beads. Which arrangement is best?",
+      "options": [
+        "Allow beads only behind a closed gate, and check the floor after use",
+        "Allow beads anywhere, and ask the older children to pick up every one",
+        "Allow beads on the floor, with the babies on a mat across the room",
+        "Allow beads at a low table, and tell the older children to watch the babies"
+      ],
+      "answerIndex": 0,
+      "explanation": "Small beads can choke a baby, so a barrier and a floor check keep them apart. A mat does not keep a crawling baby in place, and watching babies is an adult's job.",
+      "points": 1
+    },
+    {
+      "id": "onet-39-9011-00-03",
+      "skillId": "work-4-a-1-a-2-f-6",
+      "form": "A",
+      "type": "mcq",
+      "difficulty": 1,
+      "prompt": "Ten children are playing outside, and you are watching them. What is the best way to supervise?",
+      "options": [
+        "Sit on the bench near the door and listen for crying",
+        "Stay beside the youngest child for the whole playtime",
+        "Stand with your co-worker and talk while you watch",
+        "Move around, and stay where you can see every child"
+      ],
+      "answerIndex": 3,
+      "explanation": "You can stop a problem early only if you can see all the children. Staying with one child leaves the other nine without enough attention.",
+      "points": 1
+    },
+    {
+      "id": "onet-39-9011-00-04",
+      "skillId": "work-4-a-1-a-2-f-6",
+      "form": "A",
+      "type": "mcq",
+      "difficulty": 2,
+      "prompt": "You are the only adult with six toddlers. A co-worker calls from the next room, \"Can you help me lift this table? It will only take a minute.\" What should you do?",
+      "options": [
+        "Stay, and say that you can help when someone covers your group",
+        "Go quickly, but leave the door open so that you can hear them",
+        "Go quickly, after telling the toddlers to sit still on the carpet",
+        "Ask the calmest toddler's older brother to watch the group"
+      ],
+      "answerIndex": 0,
+      "explanation": "Toddlers must not be left without an adult, and a serious accident takes only seconds. Hearing is not enough, because choking and many other dangers are silent.",
+      "points": 1
+    },
+    {
+      "id": "onet-39-9011-00-05",
+      "skillId": "work-4-a-4-b-6-g-3",
+      "form": "A",
+      "type": "mcq",
+      "difficulty": 2,
+      "prompt": "Another child bit Mina on the arm today. The skin is not broken, and you cleaned and cooled the bite. What should you tell Mina's father at pick-up?",
+      "options": [
+        "Tell him who bit her, so that he can talk to the other parents",
+        "Say nothing about it, unless he asks about the mark himself",
+        "Tell him what happened and what you did, without naming the child",
+        "Tell him that she fell while playing, so that he does not get upset"
+      ],
+      "answerIndex": 2,
+      "explanation": "He has a right to know what happened to his daughter and how she was cared for. Naming the other child breaks that family's privacy and can start a conflict.",
+      "points": 1
+    },
+    {
+      "id": "onet-39-9011-00-06",
+      "skillId": "work-4-a-4-b-6-g-3",
+      "form": "A",
+      "type": "mcq",
+      "difficulty": 3,
+      "prompt": "For a week, a 2-year-old has hit other children, mostly just before lunch. You want to tell his mother. At pick-up, she is in a hurry and other parents are standing close. Nobody was hurt today. What should you do?",
+      "options": [
+        "Tell her quickly now, because she should know on the same day",
+        "Ask to talk in private soon, and bring your notes on when it happens",
+        "Leave it, because hitting is normal at two and will soon pass",
+        "Put a note in his bag saying that he has been hitting children"
+      ],
+      "answerIndex": 1,
+      "explanation": "A private talk with clear notes lets you look for the cause together, such as hunger before lunch. Telling her in front of others can shame her and leaves no time for a plan.",
+      "points": 1
+    },
+    {
+      "id": "onet-39-9011-00-07",
+      "skillId": "onet-customer-and-personal-service",
+      "form": "A",
+      "type": "mcq",
+      "difficulty": 1,
+      "prompt": "It is a baby's first day with you. Her mother looks worried and does not want to leave. What is the best thing to say?",
+      "options": [
+        "\"Please go quickly. It is easier for us that way.\"",
+        "\"Don't worry. No baby has ever been unhappy here.\"",
+        "\"It's a big day. I'll message you once she settles.\"",
+        "\"You will have to get used to it, as all parents do.\""
+      ],
+      "answerIndex": 2,
+      "explanation": "It shows that you understand her and gives her something real to expect. Saying that no baby is ever unhappy is not true, so it will not build trust.",
+      "points": 1
+    },
+    {
+      "id": "onet-39-9011-00-08",
+      "skillId": "onet-customer-and-personal-service",
+      "form": "A",
+      "type": "mcq",
+      "difficulty": 2,
+      "prompt": "A father asks you to stop his 2-year-old's nap because the boy goes to bed too late. Without a nap, the boy falls asleep at the table and cries all afternoon. What should you do?",
+      "options": [
+        "Keep him awake all day, because the father has decided",
+        "Tell the father what you see, and agree on a shorter nap",
+        "Let him nap as before, and do not mention it to the father",
+        "Tell the father that the centre knows best about sleep"
+      ],
+      "answerIndex": 1,
+      "explanation": "Sharing what you see lets you meet both the boy's need for rest and the family's problem. Letting him nap in secret breaks the father's trust.",
+      "points": 1
+    },
+    {
+      "id": "onet-39-9011-00-09",
+      "skillId": "onet-monitoring",
+      "form": "A",
+      "type": "mcq",
+      "difficulty": 2,
+      "prompt": "A lively 3-year-old has been quiet since morning. Now her skin feels hot, and she does not want to drink or play. What should you do?",
+      "options": [
+        "Let her sleep in a corner, and look at her again at pick-up",
+        "Give her some medicine left over from another child's illness",
+        "Take her outside with the group, because fresh air may help",
+        "Check her temperature, stay near her, and call her parents"
+      ],
+      "answerIndex": 3,
+      "explanation": "A change from her normal behaviour together with heat suggests illness, so she needs checking and her parents must know. Leaving her until pick-up means you could miss her getting worse.",
+      "points": 1
+    },
+    {
+      "id": "onet-39-9011-00-10",
+      "skillId": "onet-monitoring",
+      "form": "A",
+      "type": "mcq",
+      "difficulty": 3,
+      "prompt": "Twice this month, a 4-year-old has come with bruises on his back and upper arms. He gave a different reason each time, and today he seems afraid to go home. What should you do?",
+      "options": [
+        "Ask his parents to explain the bruises, then decide what to do",
+        "Watch him for another month, so that you can be more certain",
+        "Question him until he tells you clearly who has hurt him",
+        "Write down what you saw and heard, and report it today"
+      ],
+      "answerIndex": 3,
+      "explanation": "You do not need proof to report a concern through your child protection procedure, and trained people will look into it. Asking the parents first could put him at greater risk.",
+      "points": 1
+    },
+    {
+      "id": "onet-39-9011-00-11",
+      "skillId": "work-4-a-4-b-6-j-3",
+      "form": "A",
+      "type": "mcq",
+      "difficulty": 1,
+      "prompt": "A 2-year-old cries after his father leaves in the morning. What is the best way to comfort him?",
+      "options": [
+        "Tell him that big boys do not cry about small things",
+        "Stay close, say \"You miss Daddy\", and offer his toy",
+        "Leave him alone until he has finished crying",
+        "Tell him that Daddy will be back in one minute"
+      ],
+      "answerIndex": 1,
+      "explanation": "Naming the feeling and staying near helps him to feel safe and to calm down. Saying that Daddy will be back in a minute is not true, so he learns not to trust you.",
+      "points": 1
+    },
+    {
+      "id": "onet-39-9011-00-12",
+      "skillId": "work-4-a-4-b-6-j-3",
+      "form": "A",
+      "type": "mcq",
+      "difficulty": 2,
+      "prompt": "A 4-year-old says sadly, \"Nobody wants to play with me.\" Three children nearby are playing shop. What is the best response?",
+      "options": [
+        "Listen to him, then help him join in, perhaps as a customer",
+        "Tell the three children that they must let him play with them",
+        "Say, \"That's not true. Everybody here likes you very much.\"",
+        "Take him to a different area, and play with him all morning"
+      ],
+      "answerIndex": 0,
+      "explanation": "He feels heard, and he learns a way to enter a game. Ordering the others to include him may get him in, but it does not teach him how, and they may resent it.",
+      "points": 1
+    },
+    {
+      "id": "onet-39-9011-00-13",
+      "skillId": "work-4-a-4-a-5-i-7",
+      "form": "A",
+      "type": "mcq",
+      "difficulty": 2,
+      "prompt": "A 3-year-old who wears hearing aids often misses what you say during play. What should you do when you speak to her?",
+      "options": [
+        "Shout from where you are, so that the sound reaches her",
+        "Ask another child to tell her what you have just said",
+        "Get her attention, face her, and use gestures as you speak",
+        "Speak very slowly, and stretch out every word you say"
+      ],
+      "answerIndex": 2,
+      "explanation": "She can then use your face, lips and hands together with the sound. Shouting and stretching words change how speech sounds and looks, so it becomes harder to follow.",
+      "points": 1
+    },
+    {
+      "id": "onet-39-9011-00-14",
+      "skillId": "work-4-a-4-a-5-i-7",
+      "form": "A",
+      "type": "mcq",
+      "difficulty": 3,
+      "prompt": "A 4-year-old with autism covers his ears and screams when drums are played at music time. He enjoys quiet songs. Which plan is best?",
+      "options": [
+        "Keep him in the group every day, so that he gets used to the drums",
+        "Warn him before the drums start, and give him a quieter place to join from",
+        "Send him to another room for the whole of music time every day",
+        "Stop music time for the whole group, so that nobody is upset by it"
+      ],
+      "answerIndex": 1,
+      "explanation": "He knows what is coming, can escape the loud sound, and still takes part in what he enjoys. Forcing him to stay close to the noise is likely to increase his distress.",
+      "points": 1
+    },
+    {
+      "id": "onet-39-9011-00-15",
+      "skillId": "work-4-a-3-a-1-c-15",
+      "form": "A",
+      "type": "mcq",
+      "difficulty": 1,
+      "prompt": "A baby has been chewing a plastic ring and drops it. Another baby is crawling towards it. What should you do?",
+      "options": [
+        "Pick it up, and put it aside to be washed and sanitised",
+        "Wipe it on a clean cloth, and give it to the second baby",
+        "Put it back in the toy box, and clean the box on Friday",
+        "Leave it there, because babies need to meet some germs"
+      ],
+      "answerIndex": 0,
+      "explanation": "Saliva on toys spreads illness, so a toy that was in a mouth must be cleaned before another child uses it. A quick wipe removes the wet but leaves many germs.",
+      "points": 1
+    },
+    {
+      "id": "onet-39-9011-00-16",
+      "skillId": "work-4-a-3-a-1-c-15",
+      "form": "A",
+      "type": "mcq",
+      "difficulty": 2,
+      "prompt": "You are cleaning plastic toys that are sticky with food. You have soapy water, clean water and a sanitising spray. What is the correct order?",
+      "options": [
+        "Spray them, wash with soap, then dry at once with a towel",
+        "Spray them, wipe the spray off at once, then rinse them",
+        "Rinse them with water, spray them, then wash with soap",
+        "Wash with soap, rinse, spray, then wait as the label says"
+      ],
+      "answerIndex": 3,
+      "explanation": "Sanitiser works properly only on a clean surface, and it needs the time stated on its label. Spraying first wastes it, because food and dirt block it.",
+      "points": 1
+    },
+    {
+      "id": "onet-39-9011-00-17",
+      "skillId": "work-4-a-1-a-2-f-6",
+      "form": "A",
+      "type": "short",
+      "difficulty": 2,
+      "prompt": "You and one co-worker take 14 children, aged 3 to 5, to a play yard. There is a climbing frame, a sand area and a corner behind a shed that you cannot see from the middle. Explain how you would supervise the children.",
+      "checklist": [
+        "Splits the yard with the co-worker, so that each adult has an area and someone is near the climbing frame",
+        "Deals with the hidden corner, such as by closing it off or placing an adult where it can be seen",
+        "Counts the children on the way out, during play and on the way in"
+      ],
+      "points": 3
+    },
+    {
+      "id": "onet-39-9011-00-18",
+      "skillId": "work-4-a-4-b-6-g-3",
+      "form": "A",
+      "type": "short",
+      "difficulty": 2,
+      "prompt": "For three weeks, a 4-year-old who used to be happy has hidden under tables, stopped playing with friends and cried easily. You have no reason to think that she is unsafe at home. Explain how you would discuss this with her parents.",
+      "checklist": [
+        "Arranges a private, calm time to talk",
+        "Describes what was seen, and when it began, without giving a diagnosis or blame",
+        "Asks what the parents have noticed or what has changed, and agrees on a next step, such as a plan or a specialist"
+      ],
+      "points": 3
+    },
+    {
+      "id": "onet-39-9011-00-19",
+      "skillId": "onet-customer-and-personal-service",
+      "form": "A",
+      "type": "short",
+      "difficulty": 2,
+      "prompt": "A mother is upset because her son came home yesterday in wet clothes, and nobody told her why. You were not working yesterday. Explain how you would handle her complaint.",
+      "checklist": [
+        "Listens and says sorry for what happened, without making excuses or blaming a co-worker",
+        "Finds out the facts and says when she will get an answer",
+        "Names a step to stop it happening again, such as spare clothes, a check before pick-up or a daily note"
+      ],
+      "points": 3
+    },
+    {
+      "id": "onet-39-9011-00-20",
+      "skillId": "work-4-a-3-a-2-af-2",
+      "form": "A",
+      "type": "practical",
+      "difficulty": 3,
+      "prompt": "Practical task: An empty room will become a playroom for ten children aged 1 to 3. It has open electrical sockets, a low window, a hard floor and a cupboard where cleaning products are kept. Give the steps, in order, to make the room safe before the children come in.",
+      "checklist": [
+        "Checks the whole room for dangers first, including from a child's height",
+        "Moves the cleaning products out or locks them where children cannot reach",
+        "Makes the sockets and the window safe, such as with socket covers and a window lock or guard",
+        "Sets out stable furniture, soft flooring and clear paths, with every area in view of the adults",
+        "Chooses toys that suit the age, with no small or broken parts, and plans regular safety checks"
+      ],
+      "points": 5
+    }
+  ]
+}

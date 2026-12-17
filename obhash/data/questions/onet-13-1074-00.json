@@ -1,0 +1,336 @@
+{
+  "questions": [
+    {
+      "answerIndex": 2,
+      "difficulty": 2,
+      "explanation": "Required payroll taxes apply to cash wages and must be set aside and paid on schedule. Waiting until the harvest ends causes late penalties and inaccurate records.",
+      "form": "A",
+      "id": "onet-13-1074-00-01",
+      "options": [
+        "Wait until harvest ends to calculate all worker taxes",
+        "Ask workers to pay the contractor's share directly",
+        "Set aside and pay the taxes to the tax office on time",
+        "Skip tax payments for workers hired for under one month"
+      ],
+      "points": 1,
+      "prompt": "A contractor pays seasonal field workers in cash at the end of each week. What must the contractor do with required payroll taxes on those wages?",
+      "skillId": "work-4-a-4-c-1-c-7",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 0,
+      "difficulty": 3,
+      "explanation": "Tracking each due date and reserving funds from grower payments keeps tax, insurance, and fee payments on time. Waiting until the harvest ends or paying only from leftover cash causes late penalties and coverage gaps.",
+      "form": "A",
+      "id": "onet-13-1074-00-02",
+      "options": [
+        "Schedule each due date in a payment calendar and reserve funds from each grower payment",
+        "Pay all fees and taxes together in one lump sum after the final harvest payment arrives",
+        "Ask each farm owner to pay the contractor's insurance and taxes directly to the agencies",
+        "Cover wages first and pay taxes or insurance fees only if cash remains at month end"
+      ],
+      "points": 1,
+      "prompt": "Before a three-month berry harvest begins, a contractor learns that crop-hauling fees, worker injury insurance, and payroll tax deposits have different due dates. How should the contractor handle these payments?",
+      "skillId": "work-4-a-4-c-1-c-7",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 3,
+      "difficulty": 1,
+      "explanation": "Each worker needs a pair of gloves, so matching the supply to each crew's headcount prevents shortages. Splitting gloves almost evenly would leave the larger apple crew short.",
+      "form": "A",
+      "id": "onet-13-1074-00-03",
+      "options": [
+        "Keep all gloves in the main truck until lunch",
+        "Send 22 pairs to the north and 23 to the south",
+        "Give all 45 pairs only to the larger apple crew",
+        "Send 30 pairs to the north and 15 to the south"
+      ],
+      "points": 1,
+      "prompt": "You are sending 30 workers to pick apples in the north orchard and 15 workers to weed in the south field. You have 45 pairs of work gloves. How should you split the gloves?",
+      "skillId": "work-4-a-4-c-3-c-2",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 1,
+      "difficulty": 2,
+      "explanation": "Workers in both fields need quick access to drinking water and sanitation throughout the shift. Keeping supplies at the gate or moving them on a trailer delays access and wastes work time.",
+      "form": "A",
+      "id": "onet-13-1074-00-04",
+      "options": [
+        "Keep both toilets and both coolers at the farm entrance gate",
+        "Place one toilet and one cooler within reach of each field",
+        "Put both toilets at one field and both coolers at the other",
+        "Leave them on the trailer and drive them back and forth hourly"
+      ],
+      "points": 1,
+      "prompt": "Forty workers are split evenly between two vegetable fields located two kilometers apart. You have two portable toilets and two water coolers. How should you place them?",
+      "skillId": "work-4-a-4-c-3-c-2",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 1,
+      "difficulty": 2,
+      "explanation": "Assigning clear hiring targets and tracking daily counts keeps the whole team aligned with the 50-worker limit. Telling foremen to hire without limits often causes overstaffing and unpaid waiting time.",
+      "form": "A",
+      "id": "onet-13-1074-00-05",
+      "options": [
+        "Tell each foreman to hire as many workers as possible",
+        "Give each foreman a target count and track daily totals",
+        "Let only one foreman hire while the others wait on site",
+        "Stop counting applicants until everyone arrives at the camp"
+      ],
+      "points": 1,
+      "prompt": "Three foremen are recruiting seasonal harvesters for a 50-worker tomato contract. To avoid hiring too many or too few people, what should you do?",
+      "skillId": "work-4-a-4-b-4-f-2",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 3,
+      "difficulty": 3,
+      "explanation": "Updating workers early lets you adjust travel and hold the crew for the real start date. Canceling offers outright risks losing reliable workers, while bringing them early creates housing and pay problems.",
+      "form": "A",
+      "id": "onet-13-1074-00-06",
+      "options": [
+        "Bring all 40 workers tomorrow and keep them waiting unpaid inside camp housing",
+        "Cancel all 40 job offers immediately and restart your entire recruitment next week",
+        "Send the whole crew to the farm tomorrow anyway so the grower finds them tasks",
+        "Inform workers of the delay, confirm new dates, and adjust travel plans"
+      ],
+      "points": 1,
+      "prompt": "Cool weather delays a contracted fruit harvest by ten days, but your recruiters already have 40 workers ready to travel tomorrow. What is the best action?",
+      "skillId": "work-4-a-4-b-4-f-2",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 0,
+      "difficulty": 1,
+      "explanation": "Reviewing requests with foremen keeps work rules consistent across all crews. Letting each foreman set separate rules creates confusion and unfair treatment.",
+      "form": "A",
+      "id": "onet-13-1074-00-07",
+      "options": [
+        "Review the request with your foremen and keep one clear rule",
+        "Change the break rule only for that single worker's row right away",
+        "Ignore all worker feedback until the entire harvest season ends",
+        "Let each foreman invent separate break rules for their own crew"
+      ],
+      "points": 1,
+      "prompt": "You manage 80 harvesters across four field rows through four foremen. One worker asks for a change in daily break rules. What is the best way to handle this?",
+      "skillId": "onet-administration-and-management",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 2,
+      "difficulty": 2,
+      "explanation": "Checking row progress with foremen finds bottlenecks so you can rebalance workers effectively. Cutting breaks or blaming supervisors hurts morale and can break work standards.",
+      "form": "A",
+      "id": "onet-13-1074-00-08",
+      "options": [
+        "Tell the grower to accept a much smaller harvest yield this week",
+        "Blame the foremen in front of the whole crew during the lunch break",
+        "Check row progress with foremen and rebalance the crew",
+        "Cut worker break times in half without giving any notice first"
+      ],
+      "points": 1,
+      "prompt": "A grower complains that your crew is harvesting too slowly to finish before rain arrives. How should you manage the situation first?",
+      "skillId": "onet-administration-and-management",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 0,
+      "difficulty": 2,
+      "explanation": "Recording individual counts daily and confirming them prevents missing pay or disputes. Waiting until the end of the week or tracking only a bus total leads to errors.",
+      "form": "A",
+      "id": "onet-13-1074-00-09",
+      "options": [
+        "Log each worker's crate count daily and have them confirm it",
+        "Estimate each worker's crates at the end of every pay week",
+        "Write one total crate count for the entire bus on scrap paper",
+        "Wait for the grower's monthly invoice to calculate crew pay"
+      ],
+      "points": 1,
+      "prompt": "Your crew is paid by the number of crates picked each day. How should you keep daily production records accurate?",
+      "skillId": "onet-administrative",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 2,
+      "difficulty": 3,
+      "explanation": "Keeping signed time and pay records for the full retention period lets you verify and resolve pay questions later. Throwing away sheets after payday leaves you with no proof.",
+      "form": "A",
+      "id": "onet-13-1074-00-10",
+      "options": [
+        "Discard all paper timesheets right after weekly wages are paid out",
+        "Keep time records only for workers who raise a question on payday",
+        "File signed time and pay records securely for the full retention period",
+        "Ask each farm owner to store your crew's personal wage files in their office"
+      ],
+      "points": 1,
+      "prompt": "A former seasonal worker calls two months after harvest to dispute their final paycheck, but your foreman says their paper timesheet was thrown away. What is the right administrative rule going forward?",
+      "skillId": "onet-administrative",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 1,
+      "difficulty": 1,
+      "explanation": "Workers need clear terms on pay, hours, duties, and housing before starting work. Waiting until after harvest to decide pay causes disputes and turnover.",
+      "form": "A",
+      "id": "onet-13-1074-00-11",
+      "options": [
+        "Only the pickup bus number for the first morning",
+        "The pay rate, work hours, job duties, and housing terms",
+        "The private home addresses of the other crew members",
+        "A verbal promise that wages will be decided after harvest"
+      ],
+      "points": 1,
+      "prompt": "Before a new seasonal worker signs on for the harvest, what hiring information must you give them clearly?",
+      "skillId": "work-4-a-4-c-2-a-8",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 3,
+      "difficulty": 2,
+      "explanation": "Every worker must complete hiring paperwork and eligibility checks before starting work. Putting hours under another worker's name or running unpaid trials breaks payroll and labor rules.",
+      "form": "A",
+      "id": "onet-13-1074-00-12",
+      "options": [
+        "Let them pick for the day and register them at payday",
+        "Put their hours under their friend's name for the first week",
+        "Allow them to work an unpaid trial shift before completing forms",
+        "Complete hiring paperwork and check eligibility before starting"
+      ],
+      "points": 1,
+      "prompt": "A friend of an experienced worker shows up on the bus Monday morning asking to start picking immediately without completing hiring forms. What should you do?",
+      "skillId": "work-4-a-4-c-2-a-8",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 3,
+      "difficulty": 2,
+      "explanation": "Standing on the top step of a ladder is an immediate fall hazard that requires stopping the unsafe act and coaching safe setup right away. Waiting until lunch leaves workers at risk of serious injury.",
+      "form": "A",
+      "id": "onet-13-1074-00-13",
+      "options": [
+        "Wait until lunch break to mention ladder safety to the grower",
+        "Tell them to work faster so they spend less time on the ladder",
+        "Ignore it because experienced pickers know their own balance",
+        "Stop them immediately and coach them on safe ladder placement"
+      ],
+      "points": 1,
+      "prompt": "While checking the orchard, you see several workers standing on the top step of tall ladders to reach high fruit. What should you do?",
+      "skillId": "work-4-a-4-b-4-a-13",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 1,
+      "difficulty": 3,
+      "explanation": "Observing the crew directly and asking other workers privately gives you facts before acting. Moving the workers hides potential unfairness, while firing or siding blindly risks a wrong decision.",
+      "form": "A",
+      "id": "onet-13-1074-00-14",
+      "options": [
+        "Fire the foreman right away in front of the field crew",
+        "Observe the crew directly and ask other workers privately",
+        "Side with the foreman immediately so workers respect authority",
+        "Move the two workers to another farm without asking questions"
+      ],
+      "points": 1,
+      "prompt": "Two workers tell you a foreman gives easier rows to friends and delays water breaks for others. The foreman denies it and says those workers are slow. What should you do first?",
+      "skillId": "work-4-a-4-b-4-a-13",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 2,
+      "difficulty": 1,
+      "explanation": "Confirming the gate location, start time, and bus readiness prevents morning delays and lost work hours. Last summer's harvest numbers do not help move the crew.",
+      "form": "A",
+      "id": "onet-13-1074-00-15",
+      "options": [
+        "Whether the workers want to change the farm's crop price",
+        "The names of all other farms operating in the same valley",
+        "The exact gate location, start time, and bus readiness",
+        "How many crates the farm harvested during last summer"
+      ],
+      "points": 1,
+      "prompt": "You need to bus 35 workers to a new farm at sunrise tomorrow. What should you confirm the day before?",
+      "skillId": "work-4-a-4-b-4-j-9",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 0,
+      "difficulty": 2,
+      "explanation": "Moving workers, tools, water, and sanitation facilities together keeps the new work site ready and safe. Leaving water or toilets behind forces workers to work without basic facilities.",
+      "form": "A",
+      "id": "onet-13-1074-00-16",
+      "options": [
+        "Transport the crew, tools, water, and sanitation units together",
+        "Have the workers walk along the road while you drive the crates",
+        "Leave the water and toilets at Field A until the next morning",
+        "Send the crew home early and wait until tomorrow to start Field B"
+      ],
+      "points": 1,
+      "prompt": "Your crew finishes harvesting Field A two hours before lunch and needs to move to Field B, five kilometers away. What must you coordinate for the move?",
+      "skillId": "work-4-a-4-b-4-j-9",
+      "type": "mcq"
+    },
+    {
+      "checklist": [
+        "Ensures all 40 workers keep easy access to clean drinking water by fixing, replacing, or sharing the working cooler",
+        "Assigns the 25 working clippers where needed and shifts workers without clippers to non-clipper tasks such as carrying crates",
+        "Requests or delivers replacement clippers and a second water cooler so the full crew is equipped"
+      ],
+      "difficulty": 2,
+      "form": "A",
+      "id": "onet-13-1074-00-17",
+      "points": 3,
+      "prompt": "On a very hot afternoon, your 40-person berry crew has only 25 working clippers left, and one of two water coolers is leaking. In 2 to 5 sentences, explain how you would allocate your remaining tools and water resources right away.",
+      "skillId": "work-4-a-4-c-3-c-2",
+      "type": "short"
+    },
+    {
+      "checklist": [
+        "Matches out-of-area hires to the 45 housing beds and recruits local commuters for the remaining 15 spots, or arranges added housing before hiring",
+        "Assigns clear hiring numbers to recruiters or foremen so total hires stay at 60",
+        "Confirms arrival dates, transport plans, and pay terms with recruits ahead of the start date"
+      ],
+      "difficulty": 2,
+      "form": "A",
+      "id": "onet-13-1074-00-18",
+      "points": 3,
+      "prompt": "Next month, two farms need a combined crew of 60 harvesters for three weeks, and your camp housing holds only 45 people. In 2 to 5 sentences, explain how you would coordinate recruitment to fill the jobs properly.",
+      "skillId": "work-4-a-4-b-4-f-2",
+      "type": "short"
+    },
+    {
+      "checklist": [
+        "Assigns one clear person to order and deliver meals on schedule",
+        "Speaks with workers to address meal quality and restore trust",
+        "Checks meal deliveries over the next few days to make sure the fix holds"
+      ],
+      "difficulty": 2,
+      "form": "A",
+      "id": "onet-13-1074-00-19",
+      "points": 3,
+      "prompt": "Several workers quit mid-week because field lunches arrive late and cold, and two foremen disagree on who is responsible for ordering meals. In 2 to 5 sentences, explain how you would manage this problem.",
+      "skillId": "onet-administration-and-management",
+      "type": "short"
+    },
+    {
+      "checklist": [
+        "Collects and verifies final worker hours or piece counts and calculates gross pay and required tax deductions",
+        "Pays final net wages to workers on time with itemized pay statements",
+        "Deposits withheld and employer payroll taxes with the tax authority by the due date",
+        "Checks invoices against actual service dates and pays the toilet rental fee and road-use permit fine",
+        "Files all pay records, tax receipts, and paid vendor bills together for the retention period"
+      ],
+      "difficulty": 3,
+      "form": "A",
+      "id": "onet-13-1074-00-20",
+      "points": 5,
+      "prompt": "Practical task: A four-week melon harvest just ended. You must settle final crew wages, payroll taxes, portable toilet rental fees, and a local road-use permit fine before closing the job. Write the steps you take, in order, to handle all payments and records.",
+      "skillId": "work-4-a-4-c-1-c-7",
+      "type": "practical"
+    }
+  ],
+  "reviewed": false,
+  "roleId": "onet-13-1074-00"
+}

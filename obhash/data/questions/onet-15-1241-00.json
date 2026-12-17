@@ -1,0 +1,336 @@
+{
+  "questions": [
+    {
+      "answerIndex": 0,
+      "difficulty": 2,
+      "explanation": "Network changes make recovery plans fail unless failover procedures and off-site backups are updated right away. Waiting for an annual review leaves the branch unprotected during an outage before that date.",
+      "form": "A",
+      "id": "onet-15-1241-00-01",
+      "options": [
+        "Update failover steps and store firewall backups off-site",
+        "Leave the plan unchanged until the scheduled yearly audit",
+        "Keep the new firewall config saved only on local device flash",
+        "Rely on the vendor support team to rebuild links after failure"
+      ],
+      "points": 1,
+      "prompt": "Your team adds a new branch office and replaces an old router with a new firewall model. What should you do next to keep the network disaster recovery plan accurate?",
+      "skillId": "work-4-a-2-b-2-p-2",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 2,
+      "difficulty": 3,
+      "explanation": "The failover drill exposed a real capacity gap, so the plan must guarantee bandwidth for critical calls or upgrade the backup circuit. Switching to tabletop reviews only hides the bottleneck until a live outage happens.",
+      "form": "A",
+      "id": "onet-15-1241-00-02",
+      "options": [
+        "Route all non-critical web traffic to the backup link during normal days",
+        "Upgrade the primary fiber circuit so failover will rarely be needed",
+        "Prioritize real-time traffic on failover or expand backup bandwidth",
+        "Switch future drills to tabletop reviews without moving live packets"
+      ],
+      "points": 1,
+      "prompt": "During a planned WAN failover drill, traffic moves to the backup link, but video calls drop because the backup path lacks capacity. How should you update the recovery plan?",
+      "skillId": "work-4-a-2-b-2-p-2",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 1,
+      "difficulty": 1,
+      "explanation": "Recording the business purpose and exact network parameters ensures each rule follows least-privilege access and can be audited later. Allowing broad ranges first often leaves unnecessary exposure open permanently.",
+      "form": "A",
+      "id": "onet-15-1241-00-03",
+      "options": [
+        "Allowing broad IP ranges first and narrowing them next quarter",
+        "Documenting the business reason, source, destination, and ports",
+        "Enabling all outbound traffic so new apps never fail connection",
+        "Sharing the firewall admin password with the team requesting access"
+      ],
+      "points": 1,
+      "prompt": "You are writing a security procedure for adding new firewall rules. Which step should every rule request require before approval?",
+      "skillId": "work-4-a-3-b-2-f-9",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 3,
+      "difficulty": 2,
+      "explanation": "Network segmentation isolates the sensors so compromised vendor connections cannot reach internal servers. Restricting login hours alone still exposes the main corporate subnet whenever technicians connect.",
+      "form": "A",
+      "id": "onet-15-1241-00-04",
+      "options": [
+        "Give technicians shared VPN credentials for the main corporate subnet",
+        "Restrict remote logins to overnight hours on the internal network",
+        "Forward public internet ports directly to each building sensor IP",
+        "Place sensors on an isolated segment and restrict access to them"
+      ],
+      "points": 1,
+      "prompt": "Third-party technicians need remote access to maintain building sensors on your corporate network. What security policy rule best protects internal systems?",
+      "skillId": "work-4-a-3-b-2-f-9",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 3,
+      "difficulty": 2,
+      "explanation": "Moving heavy backups outside work hours and controlling traffic or upgrading capacity fixes the bottleneck directly. Raising alert thresholds only silences warnings without improving application performance.",
+      "form": "A",
+      "id": "onet-15-1241-00-05",
+      "options": [
+        "Raise alert thresholds on the monitoring tool to stop peak warnings",
+        "Shift wired office staff onto Wi-Fi to lower core switch load",
+        "Reboot the core switch before backups to clear memory buffers",
+        "Schedule backups off-peak and rate-limit or upgrade the uplink"
+      ],
+      "points": 1,
+      "prompt": "Monitoring shows your core uplink hits 95 percent use during afternoon backups, slowing user applications. What system change should you recommend?",
+      "skillId": "work-4-a-4-b-6-d-6",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 1,
+      "difficulty": 3,
+      "explanation": "Local internet breakouts with dual links cut cloud latency by avoiding headquarters backhaul while keeping redundancy and central security controls. Buying a second leased line to headquarters still forces cloud traffic through a slow central detour.",
+      "form": "A",
+      "id": "onet-15-1241-00-06",
+      "options": [
+        "Buy a second identical leased line to headquarters and keep routing unchanged",
+        "Add local internet breakouts with dual links and central security policies",
+        "Replace all leased lines with a single consumer broadband link per site",
+        "Install larger caching servers at headquarters without changing WAN paths"
+      ],
+      "points": 1,
+      "prompt": "A company with ten offices sends all cloud traffic through headquarters over a single leased line, causing slow latency. Which improvement best balances cost and reliability?",
+      "skillId": "work-4-a-4-b-6-d-6",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 2,
+      "difficulty": 1,
+      "explanation": "Boolean indexing keeps every row where `packet_drops` exceeds 100. Using `df.filter` checks column or index labels rather than filtering row values.",
+      "form": "A",
+      "id": "onet-15-1241-00-07",
+      "options": [
+        "`df.drop(df['packet_drops'] > 100)`",
+        "`df['packet_drops'].sum() > 100`",
+        "`df[df['packet_drops'] > 100]`",
+        "`df.filter(packet_drops > 100)`"
+      ],
+      "points": 1,
+      "prompt": "You load a network interface metrics table into a pandas DataFrame named `df` with columns `router`, `port`, and `packet_drops`. How do you select only rows with more than 100 drops?",
+      "skillId": "python-pandas",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 0,
+      "difficulty": 2,
+      "explanation": "Grouping by `site` and taking the maximum of `mbps_used` gives the highest recorded bandwidth per location. Grouping by `mbps_used` reverses the operation and aggregates site names instead.",
+      "form": "A",
+      "id": "onet-15-1241-00-08",
+      "options": [
+        "`traffic.groupby('site')['mbps_used'].max()`",
+        "`traffic.sort_values('mbps_used').head()`",
+        "`traffic['site'].value_counts('mbps_used')`",
+        "`traffic.groupby('mbps_used')['site'].max()`"
+      ],
+      "points": 1,
+      "prompt": "A pandas DataFrame `traffic` records hourly `site` and `mbps_used` for capacity planning. Which expression returns the peak bandwidth used at each site?",
+      "skillId": "python-pandas",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 2,
+      "difficulty": 2,
+      "explanation": "`GROUP BY os_version` summarizes rows per version, and `HAVING COUNT(*) > 5` filters those groups after counting. Putting `COUNT(*)` in `WHERE` fails because `WHERE` executes before grouping.",
+      "form": "A",
+      "id": "onet-15-1241-00-09",
+      "options": [
+        "`SELECT os_version, COUNT(switch_id) FROM switches WHERE COUNT(*) > 5 GROUP BY os_version;`",
+        "`SELECT os_version, COUNT(*) FROM switches GROUP BY switch_id HAVING COUNT(*) > 5;`",
+        "`SELECT os_version, COUNT(*) FROM switches GROUP BY os_version HAVING COUNT(*) > 5;`",
+        "`SELECT os_version, COUNT(*) FROM switches ORDER BY os_version HAVING COUNT(*) > 5;`"
+      ],
+      "points": 1,
+      "prompt": "Table `switches` has `(switch_id, site_id, os_version)`. You want to count how many switches run each `os_version`, showing only versions used on more than five switches. Which SQL query works?",
+      "skillId": "sql",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 0,
+      "difficulty": 3,
+      "explanation": "Placing the date filter inside `LEFT JOIN ... ON` preserves devices with no matching outages, and `COUNT(o.outage_id)` ignores nulls so those devices return zero. Putting the date check in `WHERE` drops devices without outages.",
+      "form": "A",
+      "id": "onet-15-1241-00-10",
+      "options": [
+        "`SELECT d.hostname, COUNT(o.outage_id) FROM devices d LEFT JOIN outages o ON d.device_id = o.device_id AND o.outage_date >= '2026-01-01' GROUP BY d.device_id, d.hostname;`",
+        "`SELECT d.hostname, COUNT(o.outage_id) FROM devices d LEFT JOIN outages o ON d.device_id = o.device_id WHERE o.outage_date >= '2026-01-01' GROUP BY d.device_id, d.hostname;`",
+        "`SELECT d.hostname, COUNT(*) FROM devices d LEFT JOIN outages o ON d.device_id = o.device_id AND o.outage_date >= '2026-01-01' GROUP BY d.device_id, d.hostname;`",
+        "`SELECT d.hostname, COUNT(o.outage_id) FROM devices d INNER JOIN outages o ON d.device_id = o.device_id WHERE o.outage_date >= '2026-01-01' GROUP BY d.device_id, d.hostname;`"
+      ],
+      "points": 1,
+      "prompt": "Tables `devices(device_id, hostname)` and `outages(outage_id, device_id, outage_date)` track network uptime. You want every device and its outage count since `2026-01-01`, including devices with zero outages. Which query is right?",
+      "skillId": "sql",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 3,
+      "difficulty": 1,
+      "explanation": "Single-mode fiber carries 10-gigabit signals across several kilometers with low signal loss. Multimode OM3 fiber and twisted-pair copper cables fall well short of a 2-kilometer span.",
+      "form": "A",
+      "id": "onet-15-1241-00-11",
+      "options": [
+        "Category 6 twisted-pair copper cable",
+        "Category 6a shielded copper cable",
+        "Multimode OM3 optical fiber cable",
+        "Single-mode optical fiber cable"
+      ],
+      "points": 1,
+      "prompt": "You are designing a 10-gigabit uplink between two campus buildings 2 kilometers apart. Which medium meets the distance requirement?",
+      "skillId": "onet-computers-and-electronics",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 1,
+      "difficulty": 2,
+      "explanation": "Twenty access points at 25 watts each require 500 watts, which exceeds the 370-watt budget, so the switch denies power to some ports. Having spare Ethernet ports does not add electrical capacity.",
+      "form": "A",
+      "id": "onet-15-1241-00-12",
+      "options": [
+        "All 20 access points run normally because 48 ports exceed 20 devices",
+        "Several access points fail to power on because demand exceeds 370 watts",
+        "The switch doubles its power supply output automatically to match demand",
+        "Data speeds drop to half while all 20 radios stay powered on"
+      ],
+      "points": 1,
+      "prompt": "You plan to power 20 wireless access points, each needing 25 watts, from one switch with a 370-watt Power over Ethernet (PoE) budget. What happens?",
+      "skillId": "onet-computers-and-electronics",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 1,
+      "difficulty": 2,
+      "explanation": "Direct dual uplinks prevent a single floor switch or cable failure from isolating other floors and stop traffic from crowding onto a shared daisy-chain link. Redundant paths still require loop-prevention features rather than avoiding them.",
+      "form": "A",
+      "id": "onet-15-1241-00-13",
+      "options": [
+        "It avoids configuring loop-prevention protocols across the floor switches",
+        "It removes single points of failure and avoids shared hop bottlenecks",
+        "It reduces total cable count compared with a single linear chain",
+        "It lets floor switches run without separate management addresses"
+      ],
+      "points": 1,
+      "prompt": "You are designing a three-floor office LAN. Instead of daisy-chaining floor switches in a line, why should you connect each floor switch directly to two core switches?",
+      "skillId": "onet-engineering-and-technology",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 3,
+      "difficulty": 3,
+      "explanation": "On high-delay links, a small TCP window limits how much unacknowledged data can be in flight, capping single-stream throughput. Lowering the maximum transmission unit adds header overhead and lowers efficiency further.",
+      "form": "A",
+      "id": "onet-15-1241-00-14",
+      "options": [
+        "Swap both fiber transceivers for higher-power long-reach modules",
+        "Lower the maximum transmission unit size on both router interfaces",
+        "Disable route summarization inside the core WAN routing protocol",
+        "Tune TCP window scaling and socket buffers on the transfer hosts"
+      ],
+      "points": 1,
+      "prompt": "During integration testing of a clean 10-gigabit WAN link with 60-millisecond round-trip delay and zero packet loss, single-stream TCP transfers cap far below line rate. What should you adjust?",
+      "skillId": "onet-engineering-and-technology",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 0,
+      "difficulty": 1,
+      "explanation": "Comparing traffic and error counters between the two buildings tests whether the bottleneck is local to Building B or shared upstream. Replacing the shared firewall right away risks disrupting Building A without evidence.",
+      "form": "A",
+      "id": "onet-15-1241-00-15",
+      "options": [
+        "Compare traffic load and link errors between Building B and Building A",
+        "Replace the internet firewall at headquarters immediately during work hours",
+        "Ask Building A staff to log off so Building B gets faster speeds",
+        "Reinstall web browsers on every computer located inside Building B"
+      ],
+      "points": 1,
+      "prompt": "Users in Building B report slow web apps after lunch. Users in Building A report no issues. What should you check first to narrow down the cause?",
+      "skillId": "critical-thinking",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 2,
+      "difficulty": 2,
+      "explanation": "If lookups also fail from a router untouched by the upgrade, the new switch firmware cannot be the sole cause. Timing proximity alone shows correlation rather than proving the firmware broke name resolution.",
+      "form": "A",
+      "id": "onet-15-1241-00-16",
+      "options": [
+        "The switch upgrade finished five minutes before the first complaint",
+        "Two users in the same room restarted their laptops without improvement",
+        "Queries to the external DNS server still fail from an un-upgraded router",
+        "Switch CPU utilization sits at twenty percent during normal business hours"
+      ],
+      "points": 1,
+      "prompt": "Website lookups fail right after a switch upgrade. One teammate blames the new switch firmware, though internal IP pings still succeed. Which evidence best challenges that claim?",
+      "skillId": "critical-thinking",
+      "type": "mcq"
+    },
+    {
+      "checklist": [
+        "Schedules scans during low-traffic maintenance windows to avoid disrupting production systems",
+        "Defines approved scan targets and notifies operations or security teams beforehand",
+        "Requires reviewing scan results, prioritizing critical issues, and tracking remediation"
+      ],
+      "difficulty": 2,
+      "form": "A",
+      "id": "onet-15-1241-00-17",
+      "points": 3,
+      "prompt": "Your team wants to run weekly automated vulnerability scans across all corporate subnets. Write a 2-to-5-sentence procedure explaining how to schedule, control, and follow up on these scans safely.",
+      "skillId": "work-4-a-3-b-2-f-9",
+      "type": "short"
+    },
+    {
+      "checklist": [
+        "Divides the flat network into smaller virtual LANs (VLANs) or subnets by function or floor",
+        "Uses a router or Layer 3 switch to route and filter traffic between segments",
+        "Explains that segmentation reduces broadcast traffic and contains faults or security risks"
+      ],
+      "difficulty": 2,
+      "form": "A",
+      "id": "onet-15-1241-00-18",
+      "points": 3,
+      "prompt": "A growing office keeps all 600 devices in one flat subnet, causing broadcast congestion and hard-to-contain outages. In 2 to 5 sentences, recommend network changes to fix this and explain how they help.",
+      "skillId": "work-4-a-4-b-6-d-6",
+      "type": "short"
+    },
+    {
+      "checklist": [
+        "Reads the CSV file into a pandas DataFrame using read_csv",
+        "Groups rows by link_id and computes the mean of utilization_pct",
+        "Sorts the averages in descending order and selects the top five"
+      ],
+      "difficulty": 2,
+      "form": "A",
+      "id": "onet-15-1241-00-19",
+      "points": 3,
+      "prompt": "You have a CSV file of router link logs with columns `link_id`, `timestamp`, and `utilization_pct`. In 2 to 5 sentences, explain how you would use Python and pandas to find the five links with the highest average utilization.",
+      "skillId": "python-pandas",
+      "type": "short"
+    },
+    {
+      "checklist": [
+        "Verifies backup site readiness, power, and WAN links before shifting traffic",
+        "Notifies stakeholders and switches routing or DNS to send traffic to the backup site",
+        "Confirms critical applications, security rules, and user access work on the backup network",
+        "Plans controlled failback and restores configurations once the main site is stable",
+        "Documents lessons learned, timing gaps, and updated procedures in the disaster recovery plan"
+      ],
+      "difficulty": 3,
+      "form": "A",
+      "id": "onet-15-1241-00-20",
+      "points": 5,
+      "prompt": "Practical task: A major storm threatens power at your main data center, which hosts internal apps and WAN routing. List, in order, the steps you take to execute failover to the backup site and update the disaster recovery plan afterward.",
+      "skillId": "work-4-a-2-b-2-p-2",
+      "type": "practical"
+    }
+  ],
+  "reviewed": false,
+  "roleId": "onet-15-1241-00"
+}

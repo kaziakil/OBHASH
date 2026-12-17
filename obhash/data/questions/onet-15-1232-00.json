@@ -1,0 +1,336 @@
+{
+  "questions": [
+    {
+      "answerIndex": 3,
+      "difficulty": 2,
+      "explanation": "When memory is nearly full, the operating system moves data to the much slower storage drive, causing heavy disk activity and delays. An outdated power profile would reduce processor speed rather than fill both memory and disk.",
+      "form": "A",
+      "id": "onet-15-1232-00-01",
+      "options": [
+        "The display driver is failing to refresh open windows",
+        "The processor is throttled by an outdated power profile",
+        "The network adapter is queuing too many print requests",
+        "The system is paging memory data to the storage drive"
+      ],
+      "points": 1,
+      "prompt": "A user reports their workstation slows to a crawl when several apps are open. You check the system monitor and see memory at 98% and disk activity at 100%. What is the likely cause?",
+      "skillId": "work-4-a-1-a-2-j-3",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 1,
+      "difficulty": 3,
+      "explanation": "Rescheduling the scan to overnight removes the resource conflict during morning sign-in while keeping protection active on the always-on computers. Upgrading hardware is unnecessary for a scheduling overlap, and disabling security creates risk.",
+      "form": "A",
+      "id": "onet-15-1232-00-02",
+      "options": [
+        "Upgrade the processors and memory on all three shared office computers",
+        "Move the scheduled security scan to run overnight outside work hours",
+        "Disable real-time security scanning on those three shared computers",
+        "Tell staff to restart their shared computers before leaving on Friday"
+      ],
+      "points": 1,
+      "prompt": "Every Monday at 8:00 AM, three always-on office computers freeze for ten minutes as staff sign in. Performance logs show a scheduled security scan using 100% processor (CPU) at that time. What should you do?",
+      "skillId": "work-4-a-1-a-2-j-3",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 0,
+      "difficulty": 1,
+      "explanation": "A computer with a dedicated graphics card sends its primary video output through the ports on that card. Connecting to the motherboard's onboard display port often gives no signal and bypasses the graphics card.",
+      "form": "A",
+      "id": "onet-15-1232-00-03",
+      "options": [
+        "To a display port on the graphics card",
+        "To the onboard display port on the motherboard",
+        "To a serial port at the bottom of the tower",
+        "To a power pass-through port on the supply"
+      ],
+      "points": 1,
+      "prompt": "You are setting up a new desktop that includes a dedicated graphics card for design work. Where should you connect the employee's main monitor cable?",
+      "skillId": "work-4-a-3-b-1-c-2",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 2,
+      "difficulty": 2,
+      "explanation": "Memory modules require firm, even pressure until both side latches click into place, and a loose stick causes startup beep errors. Memory hardware does not require installing a software driver before the computer can start.",
+      "form": "A",
+      "id": "onet-15-1232-00-04",
+      "options": [
+        "The new memory stick needs a software driver before booting",
+        "The desktop case side panel is blocking airflow to the disk",
+        "The new memory stick is not seated firmly in its slot",
+        "The keyboard cable was connected to the wrong rear port"
+      ],
+      "points": 1,
+      "prompt": "You install a second memory stick into a desktop computer, close the case, and power it on. The computer beeps repeatedly and will not start up. What is the most likely issue?",
+      "skillId": "work-4-a-3-b-1-c-2",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 2,
+      "difficulty": 2,
+      "explanation": "The form factor gives the physical dimensions of the drive, and the interface type confirms the connector and protocol match the laptop's slot. Knowing only the factory operating system version does not confirm physical or connector compatibility.",
+      "form": "A",
+      "id": "onet-15-1232-00-05",
+      "options": [
+        "The maximum screen brightness and battery runtime rating",
+        "The factory operating system version and license edition",
+        "The supported drive form factor and interface type",
+        "The serial number prefix and original purchase date"
+      ],
+      "points": 1,
+      "prompt": "Before upgrading storage in ten company laptops, you check the manufacturer's technical manual. Which detail in the manual tells you whether a new internal drive will physically fit and connect?",
+      "skillId": "work-4-a-1-a-1-b-7",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 0,
+      "difficulty": 3,
+      "explanation": "Because the release notes warn that version 2.4 wipes custom network settings, saving those settings first lets you fix the wireless bug and restore connectivity smoothly. Pushing the update without saving settings risks taking the printer offline.",
+      "form": "A",
+      "id": "onet-15-1232-00-06",
+      "options": [
+        "Record current network settings, install 2.4, and reapply them",
+        "Avoid installing version 2.4 so custom network settings stay intact",
+        "Push version 2.4 right away without saving current printer settings",
+        "Reset the printer manually first and leave the older firmware active"
+      ],
+      "points": 1,
+      "prompt": "Users report a new printer drops wireless connections. The vendor's firmware release notes list 'Fixes Wi-Fi drops on 5 GHz bands' under version 2.4, but warn 'Resets custom network settings to factory defaults.' How should you proceed?",
+      "skillId": "work-4-a-1-a-1-b-7",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 1,
+      "difficulty": 1,
+      "explanation": "The `WHERE` clause filters rows so only records matching `status = 'Open'` are returned. Using `HAVING` is meant for filtering grouped results after `GROUP BY`, not individual ticket rows.",
+      "form": "A",
+      "id": "onet-15-1232-00-07",
+      "options": [
+        "`SELECT * FROM tickets ORDER BY status = 'Open';`",
+        "`SELECT * FROM tickets WHERE status = 'Open';`",
+        "`SELECT * FROM tickets GROUP BY status = 'Open';`",
+        "`SELECT * FROM tickets HAVING status = 'Open';`"
+      ],
+      "points": 1,
+      "prompt": "Your support team tracks tickets in a table named `tickets` with columns `id`, `user_email`, and `status`. Which query lists all tickets whose status is `Open`?",
+      "skillId": "sql",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 3,
+      "difficulty": 2,
+      "explanation": "`GROUP BY department` combines rows with the same department so `COUNT(*)` counts laptops in each group. Using `ORDER BY` without `GROUP BY` only sorts rows and does not produce per-department totals.",
+      "form": "A",
+      "id": "onet-15-1232-00-08",
+      "options": [
+        "`SELECT department, COUNT(*) FROM laptops ORDER BY department ASC;`",
+        "`SELECT department, SUM(asset_tag) FROM laptops GROUP BY department;`",
+        "`SELECT COUNT(*) FROM laptops WHERE department IS NOT NULL;`",
+        "`SELECT department, COUNT(*) FROM laptops GROUP BY department;`"
+      ],
+      "points": 1,
+      "prompt": "An asset table `laptops` has columns `asset_tag`, `department`, and `warranty_end`. You need to count how many laptops belong to each department. Which query gives that summary?",
+      "skillId": "sql",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 1,
+      "difficulty": 2,
+      "explanation": "`COUNTIF` counts every cell in the status range that matches `\"Active\"`. `COUNTA` counts all non-empty cells plus the extra text argument instead of filtering for `\"Active\"`.",
+      "form": "A",
+      "id": "onet-15-1232-00-09",
+      "options": [
+        "`=SUMIF(B2:B50, \"Active\", A2:A50)`",
+        "`=COUNTIF(B2:B50, \"Active\")`",
+        "`=COUNTA(B2:B50, \"Active\")`",
+        "`=VLOOKUP(\"Active\", B2:B50, 1)`"
+      ],
+      "points": 1,
+      "prompt": "In Microsoft Excel, your hardware sheet lists device models in `A2:A50` and statuses (`Active` or `Retired`) in `B2:B50`. Which formula counts how many devices are `Active`?",
+      "skillId": "excel",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 3,
+      "difficulty": 3,
+      "explanation": "By default, `VLOOKUP` uses an approximate match and expects the first column to be sorted ascending, so unsorted tags return wrong rows. Adding `FALSE` forces an exact match, whereas changing the index to `1` would return the asset tag instead of the owner.",
+      "form": "A",
+      "id": "onet-15-1232-00-10",
+      "options": [
+        "Change column index `3` to `1` so it checks the first column",
+        "Sort column C alphabetically from Z to A before running it",
+        "Wrap the lookup range in quotes so Excel reads text values",
+        "Add `FALSE` as the fourth argument for an exact match"
+      ],
+      "points": 1,
+      "prompt": "In Microsoft Excel, you use `=VLOOKUP(A2, Assets!A2:C200, 3)` to find who owns asset tag `LT-104` in an unsorted list, and it returns the wrong person. What fixes the formula?",
+      "skillId": "excel",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 2,
+      "difficulty": 1,
+      "explanation": "An uninterruptible power supply contains a battery that delivers power when wall electricity drops out. A surge protector only blocks voltage spikes and cannot keep devices running when power fails.",
+      "form": "A",
+      "id": "onet-15-1232-00-11",
+      "options": [
+        "A heavy-duty power strip with extra surge outlets",
+        "A managed Ethernet splitter connected to the router",
+        "An uninterruptible power supply with a battery",
+        "A longer shielded power cable plugged into the wall"
+      ],
+      "points": 1,
+      "prompt": "During brief power flickers, a floor's network switch turns off and drops everyone's connection, even though it uses a surge protector. What hardware keeps the switch powered through short outages?",
+      "skillId": "onet-computers-and-electronics",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 0,
+      "difficulty": 2,
+      "explanation": "DNS translates friendly names like `intranet.local` into IP addresses, so loading the page by IP proves basic network hardware is working. A broken Ethernet cable would block both the domain name and the IP address.",
+      "form": "A",
+      "id": "onet-15-1232-00-12",
+      "options": [
+        "Domain Name System (DNS) name resolution",
+        "The Ethernet cable connecting the desktop",
+        "The network adapter's link speed setting",
+        "The floor switch port serving the office"
+      ],
+      "points": 1,
+      "prompt": "An employee cannot open the company intranet using its name (`intranet.local`), though other staff can. When you enter the server's IP address (`192.168.10.25`) in their browser, the page loads normally. What is most likely failing?",
+      "skillId": "onet-computers-and-electronics",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 0,
+      "difficulty": 2,
+      "explanation": "Showing empathy for the time pressure and committing to help calms the caller so you can gather details efficiently. Telling them to file an online ticket or blaming them for calling late escalates frustration.",
+      "form": "A",
+      "id": "onet-15-1232-00-13",
+      "options": [
+        "Acknowledge their urgency and confirm you will work through it with them",
+        "Explain that email outages are normal and ask them to file a ticket online",
+        "Ask why they waited until right before a meeting to report the email issue",
+        "Transfer the call straight to the network team before checking basic settings"
+      ],
+      "points": 1,
+      "prompt": "A frustrated employee calls the help desk because their email stopped syncing before an important client meeting. After listening without interrupting, what should you say first?",
+      "skillId": "onet-customer-and-personal-service",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 2,
+      "difficulty": 3,
+      "explanation": "Using plain language and checking each step together reduces stress and makes sure the employee feels supported and understands the fix. Fixing it silently without explanation leaves the user unsure what changed or how to avoid the issue.",
+      "form": "A",
+      "id": "onet-15-1232-00-14",
+      "options": [
+        "Send a detailed manual by email and close the ticket until they read it",
+        "Take over their screen silently and fix it without explaining anything",
+        "Slow down, use plain everyday terms, and verify each step together",
+        "Ask their manager to sit beside them and read out the commands to you"
+      ],
+      "points": 1,
+      "prompt": "You are remotely troubleshooting a software crash for a non-technical employee. The employee tries to follow your steps, gets confused by technical terms, and says they feel overwhelmed. What is the best approach?",
+      "skillId": "onet-customer-and-personal-service",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 3,
+      "difficulty": 1,
+      "explanation": "The policy limits standard loans to five business days and states that any extension requires written approval from a manager. Returning it after three days or wiping the primary device is not required by the policy.",
+      "form": "A",
+      "id": "onet-15-1232-00-15",
+      "options": [
+        "The employee must buy a new battery for the loaner",
+        "The support specialist must wipe the primary laptop",
+        "The employee must return the laptop after three days",
+        "The employee's manager must give written approval"
+      ],
+      "points": 1,
+      "prompt": "A company IT policy states: 'Loaner laptops are issued for up to five business days while a primary device is under repair. Extensions require written manager approval.' An employee asks to keep a loaner for eight days. What must happen first?",
+      "skillId": "onet-reading-comprehension",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 1,
+      "difficulty": 2,
+      "explanation": "The warranty states that liquid spills void all coverage, which excludes the coffee-damaged laptop from any covered repair. Even without the spill, a two-year-old battery is past its one-year coverage limit.",
+      "form": "A",
+      "id": "onet-15-1232-00-16",
+      "options": [
+        "On-site replacement of the faulty motherboard",
+        "Nothing, due to the liquid spill exclusion",
+        "A free battery swap if the power supply works",
+        "Full repair of the charging port and keyboard"
+      ],
+      "points": 1,
+      "prompt": "A vendor warranty note reads: 'On-site repair covers faulty motherboards and power supplies. Batteries are covered for one year only, and liquid spills void all coverage.' A two-year-old laptop will not charge after coffee spilled on it. What does the warranty cover?",
+      "skillId": "onet-reading-comprehension",
+      "type": "mcq"
+    },
+    {
+      "checklist": [
+        "States connecting power, both monitors, keyboard/mouse, and the wired network cable",
+        "Mentions organizing or securing cables neatly to prevent tripping or loose plugs",
+        "Includes powering on the system to confirm both displays, peripherals, and network access work"
+      ],
+      "difficulty": 2,
+      "form": "A",
+      "id": "onet-15-1232-00-17",
+      "points": 3,
+      "prompt": "A new employee needs a desktop workstation set up at their desk, including tower, dual monitors, keyboard, mouse, and wired network connection. In 2 to 5 sentences, describe how you install and verify the hardware so it is ready for use.",
+      "skillId": "work-4-a-3-b-1-c-2",
+      "type": "short"
+    },
+    {
+      "checklist": [
+        "Verifies the exact printer model and operating system version before searching documentation",
+        "Looks up error code E-42 and recent update compatibility notes in the vendor manual or knowledge base",
+        "Follows the documented repair steps, such as updating a driver or resetting the device, and tests printing"
+      ],
+      "difficulty": 2,
+      "form": "A",
+      "id": "onet-15-1232-00-18",
+      "points": 3,
+      "prompt": "A department's label printer stops working after an operating system update and shows error code `E-42`. In 2 to 5 sentences, explain how you use the vendor's technical documentation and troubleshooting guide to find the right fix.",
+      "skillId": "work-4-a-1-a-1-b-7",
+      "type": "short"
+    },
+    {
+      "checklist": [
+        "Selects columns from the `tickets` table",
+        "Filters with `WHERE` for `priority = 'High'` and excludes `'Closed'` status (such as `status <> 'Closed'`)",
+        "Sorts results with `ORDER BY created_date DESC` so the newest tickets appear first"
+      ],
+      "difficulty": 2,
+      "form": "A",
+      "id": "onet-15-1232-00-19",
+      "points": 3,
+      "prompt": "Your help desk database has a `tickets` table with `ticket_id`, `priority`, `status`, and `created_date`. In 2 to 5 sentences, describe the SQL query you would write to list all `High` priority tickets that are not `Closed`, newest first.",
+      "skillId": "sql",
+      "type": "short"
+    },
+    {
+      "checklist": [
+        "Gathers details from the user about recent changes and exact timing of the afternoon crashes",
+        "Checks system event logs and error reports for crash codes or thermal warnings",
+        "Monitors processor, memory, and temperature readings during a test load or video call",
+        "Applies an appropriate fix (such as clearing dust or updating drivers) or refers faulty hardware for service",
+        "Verifies stable system operation under load and logs the cause and actions in the ticket"
+      ],
+      "difficulty": 3,
+      "form": "A",
+      "id": "onet-15-1232-00-20",
+      "points": 5,
+      "prompt": "Practical task: A user reports their desktop crashes and restarts every afternoon while running video calls. List, in order, the steps you take to monitor the system, identify the cause, fix or escalate the issue, and record your work.",
+      "skillId": "work-4-a-1-a-2-j-3",
+      "type": "practical"
+    }
+  ],
+  "reviewed": false,
+  "roleId": "onet-15-1232-00"
+}

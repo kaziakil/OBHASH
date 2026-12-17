@@ -1,0 +1,336 @@
+{
+  "questions": [
+    {
+      "answerIndex": 0,
+      "difficulty": 2,
+      "explanation": "Local or stochastic volatility models fit the observed volatility skew across strikes instead of forcing one flat volatility. Averaging implied volatilities still assumes constant volatility across strikes and misprices out-of-the-money options.",
+      "form": "A",
+      "id": "onet-13-2099-01-01",
+      "options": [
+        "Use a model with volatility skew, such as local or stochastic volatility",
+        "Average all market option volatilities and keep constant volatility in the model",
+        "Replace the risk-free interest rate with the underlying stock's expected return",
+        "Price all strikes using only historical realized volatility from the past year"
+      ],
+      "points": 1,
+      "prompt": "You price an equity call option using the Black-Scholes model, which assumes constant volatility. Market prices show higher implied volatility for deep out-of-the-money puts than for at-the-money options. What should you do?",
+      "skillId": "work-4-a-2-a-4-k-3",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 2,
+      "difficulty": 3,
+      "explanation": "Mean-variance optimizers amplify estimation error in sample inputs, so shrinking estimates and bounding weights stabilizes allocations. Higher-frequency sampling does not reduce error in mean return estimates, which depends on total time span.",
+      "form": "A",
+      "id": "onet-13-2099-01-02",
+      "options": [
+        "Increase the historical sample window to include older market regimes unchanged",
+        "Remove the stocks that received the largest weights from the investment universe",
+        "Apply shrinkage to estimates and add realistic constraints on position weights",
+        "Switch from daily to hourly return observations without changing the mean estimator"
+      ],
+      "points": 1,
+      "prompt": "You run a mean-variance optimization across 50 stocks using sample historical returns and covariances. The optimizer assigns extreme long and short weights to a few stocks with small differences in past returns. What is the best fix?",
+      "skillId": "work-4-a-2-a-4-k-3",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 1,
+      "difficulty": 1,
+      "explanation": "Point-in-time storage with release dates ensures backtests only use data available on each historical trading day. Overwriting old figures introduces look-ahead bias by letting a model react to restatements before they happened.",
+      "form": "A",
+      "id": "onet-13-2099-01-03",
+      "options": [
+        "Overwrite the original earnings value so only the latest corrected figure remains",
+        "Store both values with dates showing when each figure became publicly known",
+        "Exclude the company from all historical tables until future restatements finish",
+        "Combine the original and restated numbers into one averaged historical entry"
+      ],
+      "points": 1,
+      "prompt": "You are building a database to store daily company financial statements for backtesting trading models. A company later restates last quarter's earnings. How should the database record this update?",
+      "skillId": "work-4-a-3-b-2-f-4",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 3,
+      "difficulty": 2,
+      "explanation": "Parallel testing across normal and extreme inputs confirms that speed optimizations did not alter pricing or risk outputs. Monitoring live profit and loss after release exposes the desk to unverified pricing errors.",
+      "form": "A",
+      "id": "onet-13-2099-01-04",
+      "options": [
+        "Check that total execution time dropped while keeping the same hardware setup",
+        "Ask traders to monitor live profit and loss for anomalies during the first week",
+        "Verify that the code compiles cleanly and passes basic syntax checks only",
+        "Compare outputs against the legacy model across normal and extreme test cases"
+      ],
+      "points": 1,
+      "prompt": "Your team updates a core pricing library to run faster before deploying it to the trading desk's risk system. What verification step should happen before release?",
+      "skillId": "work-4-a-3-b-2-f-4",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 3,
+      "difficulty": 2,
+      "explanation": "Excluding liquidated funds removes weak performers from the sample, inflating average returns through survivorship bias. Look-ahead bias comes from using future information prematurely, not from missing closed funds.",
+      "form": "A",
+      "id": "onet-13-2099-01-05",
+      "options": [
+        "Look-ahead bias makes portfolio volatility appear lower than it actually was",
+        "Seasonality bias concentrates all negative returns in the final calendar quarter",
+        "Rounding bias systematically lowers the measured correlation between active funds",
+        "Survivorship bias inflates average returns because failed funds are omitted"
+      ],
+      "points": 1,
+      "prompt": "You analyze 15 years of equity mutual fund returns using a database containing only funds that are still active today. What distortion affects your results?",
+      "skillId": "work-4-a-2-a-4-k-4",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 1,
+      "difficulty": 3,
+      "explanation": "Two trending price series can produce a high R-squared by coincidence, so you must test if their spread is stationary. Changing frequency or scaling price levels does not remove spurious correlation.",
+      "form": "A",
+      "id": "onet-13-2099-01-06",
+      "options": [
+        "Drop the intercept term from the price regression to estimate the pure hedge ratio",
+        "Test whether the price spread is stationary rather than driven by shared trends",
+        "Re-run the price-level regression using weekly observations to reduce daily noise",
+        "Scale both price series by their full-sample standard deviations before regressing"
+      ],
+      "points": 1,
+      "prompt": "You regress Stock A's daily closing price on Stock B's daily closing price over five years and find an R-squared of 0.92. What is the best next step before building a pairs trade?",
+      "skillId": "work-4-a-2-a-4-k-4",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 2,
+      "difficulty": 1,
+      "explanation": "SUMPRODUCT multiplies each asset weight by its matching return and sums those products to give the weighted portfolio return. Multiplying the sum of weights by the sum of returns ignores how each weight pairs with its asset return.",
+      "form": "A",
+      "id": "onet-13-2099-01-07",
+      "options": [
+        "=SUM(B2:B20)*SUM(C2:C20)",
+        "=AVERAGE(B2:B20)*AVERAGE(C2:C20)",
+        "=SUMPRODUCT(B2:B20,C2:C20)",
+        "=PRODUCT(B2:B20,C2:C20)"
+      ],
+      "points": 1,
+      "prompt": "In Excel, cells B2:B20 hold portfolio asset weights and cells C2:C20 hold each asset's return. Which formula calculates the total portfolio return in one cell?",
+      "skillId": "excel",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 0,
+      "difficulty": 2,
+      "explanation": "A two-variable Data Table recalculates one output formula across every pair of row and column input values in a grid. Goal Seek can adjust only a single input cell to reach one target value.",
+      "form": "A",
+      "id": "onet-13-2099-01-08",
+      "options": [
+        "A two-variable Data Table linked to the option value output cell",
+        "Goal Seek running across both input cells at the exact same time",
+        "Conditional Formatting rules applied to the volatility and strike cells",
+        "Subtotal grouping applied across the ten strike and volatility columns"
+      ],
+      "points": 1,
+      "prompt": "You built an option pricing sheet in Excel and want to see how the option value changes across ten volatility inputs and ten strike inputs at once. Which Excel feature should you use?",
+      "skillId": "excel",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 2,
+      "difficulty": 2,
+      "explanation": "Linking a chart to the source Excel workbook lets PowerPoint refresh the visual whenever the underlying data updates. Pasting static pictures or screenshots requires replacing each image manually every week.",
+      "form": "A",
+      "id": "onet-13-2099-01-09",
+      "options": [
+        "Paste each chart as a static picture and resize it manually every Monday",
+        "Capture screenshots of the Excel dashboard and paste new images into each slide",
+        "Paste the charts as linked objects connected to the source Excel file path",
+        "Convert the Excel charts into PowerPoint SmartArt shapes after every refresh"
+      ],
+      "points": 1,
+      "prompt": "Your weekly quantitative risk deck in PowerPoint contains charts from an Excel risk workbook that refreshes every Monday. How should you insert the charts so slides update reliably without rebuilding them?",
+      "skillId": "sw-microsoft-powerpoint",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 0,
+      "difficulty": 3,
+      "explanation": "Placing key results on the main slide with an appendix link keeps the narrative readable while preserving full detail for questions. Shrinking fonts or animating large tables on main slides obscures the core finding.",
+      "form": "A",
+      "id": "onet-13-2099-01-10",
+      "options": [
+        "Put key results on the main slide and link to the full table in an appendix",
+        "Reduce the table font size so all 30 rows stay visible alongside the summary",
+        "Split the 30-row table across three consecutive slides before showing conclusions",
+        "Apply animation effects to reveal rows three at a time during the live talk"
+      ],
+      "points": 1,
+      "prompt": "You are preparing a PowerPoint deck for portfolio managers comparing three optimization models. One model has a 30-row parameter table that managers might ask about during questions. How should you structure the deck?",
+      "skillId": "sw-microsoft-powerpoint",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 3,
+      "difficulty": 1,
+      "explanation": "For independent log returns, variance adds linearly over time, so standard deviation scales by the square root of 100, giving 15%. Multiplying directly by 100 scales standard deviation as if it were variance.",
+      "form": "A",
+      "id": "onet-13-2099-01-11",
+      "options": [
+        "0.15%, found by dividing daily standard deviation by 10",
+        "1.5%, because standard deviation stays constant across time",
+        "150%, found by multiplying daily standard deviation by 100",
+        "15%, found by multiplying daily standard deviation by 10"
+      ],
+      "points": 1,
+      "prompt": "Assuming daily log returns are independent and identically distributed with a standard deviation of 1.5%, what is the standard deviation of the 100-day log return?",
+      "skillId": "onet-mathematics",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 1,
+      "difficulty": 2,
+      "explanation": "Summing the weighted variances and covariance term gives a portfolio variance of 0.0025, whose square root is 5%. Only a correlation of -1 with equal risk would reduce portfolio standard deviation to 0%.",
+      "form": "A",
+      "id": "onet-13-2099-01-12",
+      "options": [
+        "0%, because negative correlation eliminates all portfolio variance",
+        "5%, found by summing weighted variances and the covariance term",
+        "10%, because equal weights leave total risk unchanged from each asset",
+        "0.25%, the portfolio variance before taking the final square root"
+      ],
+      "points": 1,
+      "prompt": "You invest equally in two assets, each with a return standard deviation of 10%. If the correlation between their returns is -0.5, what is the portfolio's standard deviation?",
+      "skillId": "onet-mathematics",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 1,
+      "difficulty": 2,
+      "explanation": "Enterprise Value includes both equity and net debt, matching EBITDA, which is measured before interest payments to debtholders. Price to Earnings covers equity only and shifts when a company changes its debt level.",
+      "form": "A",
+      "id": "onet-13-2099-01-13",
+      "options": [
+        "Enterprise Value ignores debt obligations, making highly leveraged firms look artificially cheap",
+        "Both numerator and denominator reflect the whole capital structure before financing costs",
+        "Price to Earnings already adjusts automatically for differences in corporate leverage levels",
+        "EBITDA includes interest expense so debt-heavy firms report consistently lower multiples"
+      ],
+      "points": 1,
+      "prompt": "You build an equity value factor for an industry where firms carry very different debt levels. Why is Enterprise Value to EBITDA (earnings before interest, taxes, depreciation, and amortization) more comparable than Price to Earnings?",
+      "skillId": "onet-economics-and-accounting",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 3,
+      "difficulty": 3,
+      "explanation": "Discounting real cash flows with a nominal rate penalizes cash flows for inflation without letting them grow with inflation, understating present value. Consistent valuation matches nominal cash flows with nominal rates or real cash flows with real rates.",
+      "form": "A",
+      "id": "onet-13-2099-01-14",
+      "options": [
+        "Present value is overstated because real cash flows ignore future inflation risk",
+        "Present value stays unbiased because inflation affects both money and discount rates",
+        "Present value is distorted only when central banks change short-term policy rates",
+        "Present value is understated because inflation raises the discount rate only"
+      ],
+      "points": 1,
+      "prompt": "You value a long-term project whose cash flows are projected in real (constant purchasing power) terms, without expected inflation growth. You discount them using a nominal interest rate that includes expected inflation. What is the result?",
+      "skillId": "onet-economics-and-accounting",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 0,
+      "difficulty": 1,
+      "explanation": "Dividing excess return by volatility puts strategies with different risk levels on a common scale of return per unit of risk. Comparing raw returns ignores how much risk each strategy took to earn them.",
+      "form": "A",
+      "id": "onet-13-2099-01-15",
+      "options": [
+        "Risk-adjusted return, such as excess return divided by volatility",
+        "Cumulative raw return without adjusting for portfolio volatility",
+        "Gross trading volume summed across all executed buy and sell orders",
+        "Maximum single-day gain recorded during the backtesting period"
+      ],
+      "points": 1,
+      "prompt": "A portfolio manager wants to compare two trading strategies that take very different levels of risk. Which metric should you advise using to compare their efficiency?",
+      "skillId": "work-4-a-4-b-6-e-5",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 2,
+      "difficulty": 2,
+      "explanation": "Value at Risk reports only the loss threshold at a confidence level, saying nothing about how extreme losses become beyond it for short-option books. Expected Shortfall measures the average loss inside that worst tail.",
+      "form": "A",
+      "id": "onet-13-2099-01-16",
+      "options": [
+        "VaR overstates tail losses whenever option payoffs are highly non-linear",
+        "VaR cannot be calculated using historical simulation on option portfolios",
+        "VaR shows the threshold loss but ignores loss size beyond that cutoff",
+        "VaR measures maximum possible loss, while Expected Shortfall shows median loss"
+      ],
+      "points": 1,
+      "prompt": "A risk manager monitors a portfolio that sells out-of-the-money options using only 95% daily Value at Risk (VaR). Why should you advise adding Expected Shortfall?",
+      "skillId": "work-4-a-4-b-6-e-5",
+      "type": "mcq"
+    },
+    {
+      "checklist": [
+        "Checks for missing values, stale prices, or extreme outliers against expected bounds",
+        "Applies or verifies corporate action adjustments such as splits and dividends",
+        "Halts or flags affected model runs and alerts analysts when a check fails"
+      ],
+      "difficulty": 2,
+      "form": "A",
+      "id": "onet-13-2099-01-17",
+      "points": 3,
+      "prompt": "You are designing an automated daily market-data pipeline that feeds a firm's risk and pricing models. In 2 to 5 sentences, describe the data-quality checks and failure handling you would build before models run.",
+      "skillId": "work-4-a-3-b-2-f-4",
+      "type": "short"
+    },
+    {
+      "checklist": [
+        "Compares realized trading costs and slippage against assumptions used in the backtest",
+        "Checks the backtest for look-ahead bias, survivorship bias, or parameter overfitting",
+        "Evaluates whether recent market regime or factor volatility differed from the test period"
+      ],
+      "difficulty": 2,
+      "form": "A",
+      "id": "onet-13-2099-01-18",
+      "points": 3,
+      "prompt": "A quantitative equity strategy showed strong returns in a 10-year backtest, but its live returns are much lower during its first six months. In 2 to 5 sentences, explain how you would investigate the gap.",
+      "skillId": "work-4-a-2-a-4-k-4",
+      "type": "short"
+    },
+    {
+      "checklist": [
+        "Computes portfolio expected return and portfolio variance formulas from weight cells, asset returns, and the covariance matrix",
+        "Configures Solver to minimize portfolio variance by changing the weight cells",
+        "Adds constraints requiring weights to sum to 1, non-negative weights, and expected return at least 8%"
+      ],
+      "difficulty": 2,
+      "form": "A",
+      "id": "onet-13-2099-01-19",
+      "points": 3,
+      "prompt": "You need to find portfolio weights across 15 stocks in Excel to minimize portfolio variance while achieving at least an 8% expected return, with no short selling. In 2 to 5 sentences, explain how you would set up and solve this in Excel.",
+      "skillId": "excel",
+      "type": "short"
+    },
+    {
+      "checklist": [
+        "Identifies key risk factors such as equity prices, interest rates, and implied volatilities and estimates their joint distribution or correlations",
+        "Simulates correlated 10-day risk-factor paths across a large number of scenarios",
+        "Revalues every position, including full non-linear option repricing, under each simulated scenario",
+        "Aggregates scenario profit and loss to compute tail-risk metrics such as Value at Risk and Expected Shortfall",
+        "Validates the model through historical backtesting of exceptions and extreme stress-scenario checks"
+      ],
+      "difficulty": 3,
+      "form": "A",
+      "id": "onet-13-2099-01-20",
+      "points": 5,
+      "prompt": "Practical task: A desk holds equities, government bonds, and equity options, and asks you to build a 10-day tail-risk model using Monte Carlo simulation. Outline the steps, in order, to specify, run, and validate the model.",
+      "skillId": "work-4-a-2-a-4-k-3",
+      "type": "practical"
+    }
+  ],
+  "reviewed": false,
+  "roleId": "onet-13-2099-01"
+}

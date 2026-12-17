@@ -1,0 +1,336 @@
+{
+  "questions": [
+    {
+      "answerIndex": 0,
+      "difficulty": 2,
+      "explanation": "An uncalibrated scale can produce wrong test results, so it must be taken out of service until calibration is verified. Checking one sample against yesterday's records does not prove accuracy across the scale's full weighing range.",
+      "form": "A",
+      "id": "onet-11-3051-01-01",
+      "options": [
+        "Take the scale out of service and tag it until calibration is verified",
+        "Test one sample on the scale and compare it against yesterday's records",
+        "Ask the lab technician to update the sticker date after cleaning the pan",
+        "Allow light sample weighing to continue while scheduling calibration next week"
+      ],
+      "points": 1,
+      "prompt": "During a routine check of the quality lab, you notice a digital scale used to weigh raw material samples has a calibration sticker that expired yesterday. What should you do first?",
+      "skillId": "work-4-a-1-b-2-e-15",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 2,
+      "difficulty": 3,
+      "explanation": "Visible condensation proves a moisture hazard despite the gauge reading, so affected packaging must be held and the facility issue investigated. Wiping pipes or moving the rolls without investigating leaves potentially damaged stock in use and lets the fault continue.",
+      "form": "A",
+      "id": "onet-11-3051-01-02",
+      "options": [
+        "Log the normal gauge reading as passing and recheck the ceiling tomorrow",
+        "Have maintenance wipe the pipes dry and leave the packaging rolls in place",
+        "Hold the exposed rolls for inspection and investigate the moisture source",
+        "Move the packaging rolls to another aisle and reset the humidity gauge"
+      ],
+      "points": 1,
+      "prompt": "During a facility walkthrough, the humidity gauge in a dry-goods storage room reads normal, but you notice condensation on the ceiling pipes above open packaging rolls. What should you do?",
+      "skillId": "work-4-a-1-b-2-e-15",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 1,
+      "difficulty": 1,
+      "explanation": "Serious safety defects require an immediate production stop and batch quarantine to keep faulty goods from reaching customers. Sorting cracked containers at the end of a shift misses hidden damage and wastes materials.",
+      "form": "A",
+      "id": "onet-11-3051-01-03",
+      "options": [
+        "Keep Line 2 running now and separate any cracked containers after the shift",
+        "Stop Line 2 immediately and quarantine all suspect containers from the run",
+        "Slow down the sealing line and review the defect count at shift end",
+        "Continue production while ordering replacement parts for the next maintenance day"
+      ],
+      "points": 1,
+      "prompt": "An inspector reports that finished containers on Line 2 are cracking during sealing, creating a safety hazard. Production is behind schedule. What should you direct the team to do?",
+      "skillId": "work-4-a-4-b-4-j-1",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 3,
+      "difficulty": 2,
+      "explanation": "Raw materials must remain on hold until incoming testing confirms they meet specifications, preventing defective inputs from ruining an entire production run. Releasing half the lot or inspecting finished parts later exposes Line 1 to avoidable scrap.",
+      "form": "A",
+      "id": "onet-11-3051-01-04",
+      "options": [
+        "Send the resin straight to Line 1 and inspect finished parts at shift end",
+        "Release half the lot to Line 1 while the lab tests the remaining bags",
+        "Skip incoming inspection because Line 1 has an urgent order to finish",
+        "Hold the resin until incoming testing confirms it meets specifications"
+      ],
+      "points": 1,
+      "prompt": "A new lot of raw resin arrives without completed incoming test results while Line 1 waits for material. What should you direct the team to do?",
+      "skillId": "work-4-a-4-b-4-j-1",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 3,
+      "difficulty": 2,
+      "explanation": "Quality procedures must stay current through controlled document revisions so every shift follows the exact same verified method. Allowing informal adjustments or relying on verbal instructions leads to inconsistent checks and audit failures.",
+      "form": "A",
+      "id": "onet-11-3051-01-05",
+      "options": [
+        "Tell inspectors verbally during shift handover to add the new check",
+        "Let inspectors adjust their steps informally until the annual manual review",
+        "Ask engineers to write sticky notes on the machine with the new steps",
+        "Update the standard operating procedure and issue a controlled revision"
+      ],
+      "points": 1,
+      "prompt": "Production engineers install a faster packaging sensor that needs a new calibration check. Inspectors still follow the old testing procedure. What should you do?",
+      "skillId": "work-4-a-3-b-6-h-30",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 1,
+      "difficulty": 3,
+      "explanation": "Uncontrolled copies cannot be trusted without checking the master controlled document, and recent logs must be audited to catch batches tested under the wrong pass limit. Quietly removing only the older printout ignores whether recent products were wrongly approved.",
+      "form": "A",
+      "id": "onet-11-3051-01-06",
+      "options": [
+        "Remove the older sheet quietly and keep the newer printout posted in the lab",
+        "Remove both sheets, verify the master document, and audit recent test logs",
+        "Ask the lab supervisor which sheet staff prefer and discard the other copy",
+        "Wait until after the inspection to update the document control register"
+      ],
+      "points": 1,
+      "prompt": "During preparation for a regulatory inspection, you find two active copies of the same testing procedure with different pass limits on the lab wall. What should you do?",
+      "skillId": "work-4-a-3-b-6-h-30",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 2,
+      "difficulty": 1,
+      "explanation": "A PivotTable groups rows by line name and sums their defect counts quickly without altering the original data. Data Validation only restricts what values users can enter into cells.",
+      "form": "A",
+      "id": "onet-11-3051-01-07",
+      "options": [
+        "Data Validation applied to the count column",
+        "Freeze Panes applied to the top header row",
+        "A PivotTable summarizing counts by line",
+        "Text to Columns applied to the date column"
+      ],
+      "points": 1,
+      "prompt": "You track daily defect counts for four production lines in Microsoft Excel. Each row has the date, line name, and defect count. Which tool quickly totals defects for each line?",
+      "skillId": "excel",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 0,
+      "difficulty": 2,
+      "explanation": "Conditional Formatting highlights values outside the 495 to 505 range automatically while keeping the original test data intact. Remove Duplicates deletes repeated entries and would erase valid measurements.",
+      "form": "A",
+      "id": "onet-11-3051-01-08",
+      "options": [
+        "Apply Conditional Formatting for values outside 495 to 505",
+        "Run Goal Seek on column C to force each row to equal 500",
+        "Use Remove Duplicates to clear numbers outside the target range",
+        "Use Data Consolidate to merge column C into one average value"
+      ],
+      "points": 1,
+      "prompt": "In Microsoft Excel, column C lists bottle fill weights that must stay between 495 and 505 grams. How can you flag out-of-range weights automatically?",
+      "skillId": "excel",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 2,
+      "difficulty": 2,
+      "explanation": "Editing the Slide Master applies the plant name and label across all slides using that layout at once. Typing the text into every title placeholder overwrites slide titles and wastes time.",
+      "form": "A",
+      "id": "onet-11-3051-01-09",
+      "options": [
+        "Copy and paste the text boxes onto each slide manually",
+        "Place the text inside the speaker notes of the first slide",
+        "Add the label and plant name to the Slide Master view",
+        "Type the text into the title placeholder on every slide"
+      ],
+      "points": 1,
+      "prompt": "You are building a 30-slide Microsoft PowerPoint deck for a quarterly quality audit. You need the plant name and confidentiality label on every slide. What is the fastest method?",
+      "skillId": "sw-microsoft-powerpoint",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 0,
+      "difficulty": 3,
+      "explanation": "Linking the chart to the source spreadsheet lets PowerPoint pull updated weekly numbers automatically without rebuilding slides. Pasting as a static image freezes old numbers and forces manual replacement every week.",
+      "form": "A",
+      "id": "onet-11-3051-01-10",
+      "options": [
+        "Paste the charts using Link Data so slides update from the spreadsheet",
+        "Paste the charts as static images so slide formatting never shifts on screen",
+        "Embed the entire spreadsheet workbook as an icon on the final slide only",
+        "Recreate the tables manually in PowerPoint after each weekly defect meeting"
+      ],
+      "points": 1,
+      "prompt": "Your monthly Microsoft PowerPoint quality review uses charts from a live spreadsheet defect tracker that changes weekly. You want slides to reflect updates without rebuilding charts each month. What should you do?",
+      "skillId": "sw-microsoft-powerpoint",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 3,
+      "difficulty": 1,
+      "explanation": "Unique lot numbers let the quality team trace any defect back to the exact raw materials, equipment, and production run involved. They do not replace incoming raw material inspections or reduce cleaning time.",
+      "form": "A",
+      "id": "onet-11-3051-01-11",
+      "options": [
+        "To reduce the time operators spend cleaning machines between shifts",
+        "To eliminate the need for incoming raw material inspections",
+        "To allow damaged units to be mixed into newer production runs",
+        "To trace defective products back to their materials and run time"
+      ],
+      "points": 1,
+      "prompt": "Why must a quality team assign a unique lot number to each production batch before packaging?",
+      "skillId": "onet-production-and-processing",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 1,
+      "difficulty": 2,
+      "explanation": "A first-piece inspection after changeover verifies that the new machine settings meet specifications before producing a large volume of scrap. Skipping startup checks because a different bottle size ran well ignores risks from the new setup.",
+      "form": "A",
+      "id": "onet-11-3051-01-12",
+      "options": [
+        "Wait until one pallet is packed, then sample from the top layer",
+        "Inspect first-piece samples after setup to verify specs before running",
+        "Skip startup checks because the previous bottle size ran with zero defects",
+        "Run the line at double speed first to warm up the filling nozzles"
+      ],
+      "points": 1,
+      "prompt": "A production line switches from small bottles to large bottles and finishes setting up the machines. What should quality control require before full production begins?",
+      "skillId": "onet-production-and-processing",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 1,
+      "difficulty": 2,
+      "explanation": "Observing trainees run the test on a known sample confirms both their laboratory technique and calculation accuracy before they test live batches. A written quiz on safety rules does not verify hands-on analytical skill.",
+      "form": "A",
+      "id": "onet-11-3051-01-13",
+      "options": [
+        "Have them sign the attendance sheet and start testing live batches",
+        "Watch them perform the test on a known sample and check their results",
+        "Give them a written multiple-choice quiz on chemical safety rules only",
+        "Pair them together to test customer orders without supervisor review"
+      ],
+      "points": 1,
+      "prompt": "You are training new quality inspectors to use a titration test for acidity. After they read the procedure, what is the best way to confirm they are ready?",
+      "skillId": "onet-education-and-training",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 3,
+      "difficulty": 3,
+      "explanation": "Observing the night shift reveals whether the problem stems from unclear instructions, missing coaching, or workstation conditions before designing targeted retraining. Issuing warnings before checking the process misses the root cause and fails to fix the error.",
+      "form": "A",
+      "id": "onet-11-3051-01-14",
+      "options": [
+        "Email the labeling manual to all night-shift staff and require a reply",
+        "Move all labeling work to the day shift and cut night-shift hours",
+        "Issue formal warnings to night-shift staff before checking their process",
+        "Observe night-shift operators at work to find skill or instruction gaps"
+      ],
+      "points": 1,
+      "prompt": "Audit data shows night-shift operators record higher reject rates for mislabeled cartons than day-shift operators using the same machine. What training action should you take first?",
+      "skillId": "onet-education-and-training",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 0,
+      "difficulty": 1,
+      "explanation": "A steady upward drift warns that the process is losing stability, allowing correction before out-of-spec product is made. Doing nothing because bottles still meet the limit guarantees future failures and scrap.",
+      "form": "A",
+      "id": "onet-11-3051-01-15",
+      "options": [
+        "The process is drifting and needs checking before failures occur",
+        "No action is needed because every bottle still meets the spec limit",
+        "Testing frequency can be reduced since no defective units appeared",
+        "The upper weight limit should be raised to fit the rising averages"
+      ],
+      "points": 1,
+      "prompt": "Over five days, a bottling line stays within its target weight limits, but average fill weights drift steadily upward toward the upper limit. What does this show?",
+      "skillId": "onet-quality-control-analysis",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 2,
+      "difficulty": 2,
+      "explanation": "Quality analysis weighs defect severity alongside frequency, so a defect that compromises product safety and shelf life takes top priority. Crooked labels occur more often, but they are cosmetic and do not endanger consumers.",
+      "form": "A",
+      "id": "onet-11-3051-01-16",
+      "options": [
+        "Crooked labels because they have the highest monthly count",
+        "Dented cartons because shipping damage affects outer boxes",
+        "Broken vacuum seals because they risk food safety spoilage",
+        "Smeared dates because they appeared less often than labels"
+      ],
+      "points": 1,
+      "prompt": "A food plant tracks four defects this month: 420 crooked labels, 85 dented cartons, 15 broken vacuum seals, and 10 smeared dates. Which issue should your quality analysis prioritize for immediate corrective action?",
+      "skillId": "onet-quality-control-analysis",
+      "type": "mcq"
+    },
+    {
+      "checklist": [
+        "Directs Line 3 to stop production until the cause is fixed",
+        "Quarantines or segregates all parts produced since the last passing check two hours ago for inspection",
+        "Requires verification and passing test results before restarting the line"
+      ],
+      "difficulty": 2,
+      "form": "A",
+      "id": "onet-11-3051-01-17",
+      "points": 3,
+      "prompt": "Midway through a shift, an in-process inspection finds that metal parts from Line 3 are out of tolerance. The last passing check was two hours ago. In 2 to 5 sentences, describe what actions you direct the production and quality teams to take.",
+      "skillId": "work-4-a-4-b-4-j-1",
+      "type": "short"
+    },
+    {
+      "checklist": [
+        "Defines clear pass and fail criteria or defect examples in the revised procedure",
+        "Routes the updated procedure for formal review, approval, and version control",
+        "Retires old copies and trains or briefs staff on the updated manual"
+      ],
+      "difficulty": 2,
+      "form": "A",
+      "id": "onet-11-3051-01-18",
+      "points": 3,
+      "prompt": "An internal audit finds that operators reject good parts inconsistently because the visual inspection manual lacks clear defect examples. In 2 to 5 sentences, explain how you would update and roll out the revised document.",
+      "skillId": "work-4-a-3-b-6-h-30",
+      "type": "short"
+    },
+    {
+      "checklist": [
+        "Standardizes existing shift names (for example with Find and Replace) and prevents future typos (such as with Data Validation)",
+        "Summarizes defect counts or rates by shift using a PivotTable or summary formulas like COUNTIFS or SUMIFS",
+        "Verifies that the summarized row count or totals match the raw 1,200-row dataset"
+      ],
+      "difficulty": 2,
+      "form": "A",
+      "id": "onet-11-3051-01-19",
+      "points": 3,
+      "prompt": "You receive a Microsoft Excel workbook with 1,200 inspection rows from three shifts, but inspectors typed shift names inconsistently, such as 'Night' and 'night shift'. In 2 to 5 sentences, explain how you would clean the data and prepare a defect summary.",
+      "skillId": "excel",
+      "type": "short"
+    },
+    {
+      "checklist": [
+        "Stops the packaging line immediately so no unchecked products leave the area",
+        "Quarantines all products packed since the last passing metal detector check",
+        "Tags the metal detector out of service and investigates or repairs the fault",
+        "Re-tests the repaired detector with standard test wands to confirm it passes",
+        "Re-inspects the quarantined products and logs the failure and corrective actions before resuming"
+      ],
+      "difficulty": 3,
+      "form": "A",
+      "id": "onet-11-3051-01-20",
+      "points": 5,
+      "prompt": "Practical task: During a scheduled inspection of a packaging line, the inline metal detector fails to catch a standard test wand during its hourly check. List the steps, in order, that you take to protect product quality and restore safe equipment operation.",
+      "skillId": "work-4-a-1-b-2-e-15",
+      "type": "practical"
+    }
+  ],
+  "reviewed": false,
+  "roleId": "onet-11-3051-01"
+}

@@ -1,0 +1,336 @@
+{
+ "roleId": "onet-27-3043-00",
+ "reviewed": false,
+ "questions": [
+  {
+   "id": "onet-27-3043-00-01",
+   "skillId": "work-4-a-3-b-6-p-2",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 2,
+   "prompt": "In a short story, Mina is waiting for exam results. You want readers to feel her worry through what she does, without naming the feeling. Which sentence works best?",
+   "options": [
+    "Mina was more worried than she had ever been in her life.",
+    "Mina lined up the same three pens for the fourth time.",
+    "Mina sat at the desk, and the room was quite warm that day.",
+    "Mina felt a deep worry growing slowly inside her chest."
+   ],
+   "answerIndex": 1,
+   "explanation": "The repeated small action lets readers see her worry for themselves. The sentence about worry in her chest sounds vivid, but it still names the feeling.",
+   "points": 1
+  },
+  {
+   "id": "onet-27-3043-00-02",
+   "skillId": "work-4-a-3-b-6-p-2",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 3,
+   "prompt": "Test readers say that the ending of your mystery novel is a surprise but feels unfair. The guilty person first appears in the last chapter. Which change fixes this best?",
+   "options": [
+    "Add a closing chapter where the guilty person explains everything",
+    "Tell readers in chapter one who the guilty person is",
+    "Bring the guilty person and small clues into earlier chapters",
+    "Add several more suspects to the last chapter"
+   ],
+   "answerIndex": 2,
+   "explanation": "Readers accept a surprise when they had a chance to see it coming. A long explanation at the end tells them more, but it still gives them no fair chance to guess.",
+   "points": 1
+  },
+  {
+   "id": "onet-27-3043-00-03",
+   "skillId": "work-4-a-2-b-1-g-1",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 1,
+   "prompt": "You are checking a product page before it goes to the client. One line says: \"Each of the new lamps come with a spare bulb.\" Which version is correct?",
+   "options": [
+    "Each of the new lamps are sold with a spare bulb.",
+    "Each of the new lamps comes with a spare bulb.",
+    "Each of the new lamps have come with a spare bulb.",
+    "Each of the new lamp comes with a spare bulb."
+   ],
+   "answerIndex": 1,
+   "explanation": "The subject is \"each\", which is singular, so the verb is \"comes\". The nearby plural word \"lamps\" makes the plural verb tempting.",
+   "points": 1
+  },
+  {
+   "id": "onet-27-3043-00-04",
+   "skillId": "work-4-a-2-b-1-g-1",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 2,
+   "prompt": "Shorten this line and keep its full meaning: \"Due to the fact that the workshop is full, we are not able to accept any more bookings at this point in time.\" Which edit is best?",
+   "options": [
+    "The workshop is very popular, so please book early next time.",
+    "We are not able to accept any more bookings at this time.",
+    "The workshop is full, so we cannot take more bookings now.",
+    "Since the workshop is full, we are at this time not able to accept bookings."
+   ],
+   "answerIndex": 2,
+   "explanation": "It keeps the reason and the result and drops the empty words. The version that only refuses bookings is short, but it loses the reason.",
+   "points": 1
+  },
+  {
+   "id": "onet-27-3043-00-05",
+   "skillId": "work-4-a-4-a-1-a-1",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 2,
+   "prompt": "A client asked for three taglines for a new tea. Their brief says that the tea must seem calming. How should you present your three lines?",
+   "options": [
+    "Show all three and ask which one they like the sound of",
+    "Email the three lines and wait for them to choose one",
+    "Show each line and say how it meets the calming goal",
+    "Show only your favourite and say that the others were weak"
+   ],
+   "answerIndex": 2,
+   "explanation": "Linking each line to the brief helps the client judge by the goal. Asking what they like turns the choice into personal taste.",
+   "points": 1
+  },
+  {
+   "id": "onet-27-3043-00-06",
+   "skillId": "work-4-a-4-a-1-a-1",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 3,
+   "prompt": "A client reads your brochure draft and says, \"It needs more energy. I'll know it when I see it.\" You have time for one more round of changes. What should you do next?",
+   "options": [
+    "Add stronger adjectives to every page and send it back",
+    "Explain that the draft already follows the agreed brief",
+    "Write four new versions in very different styles",
+    "Ask which parts feel flat and compare some examples"
+   ],
+   "answerIndex": 3,
+   "explanation": "With one round left, you need to learn what \"energy\" means to the client before you write. Four new versions take much more work and are still guesses.",
+   "points": 1
+  },
+  {
+   "id": "onet-27-3043-00-07",
+   "skillId": "excel",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 1,
+   "prompt": "You list this month's writing fees in cells D2 to D9. Which formula gives the total you earned?",
+   "options": [
+    "=SUM(D2:D9)",
+    "=COUNT(D2:D9)",
+    "=SUM(D2,D9)",
+    "=MAX(D2:D9)"
+   ],
+   "answerIndex": 0,
+   "explanation": "The colon means every cell from D2 to D9. With a comma, Excel adds only the two cells D2 and D9.",
+   "points": 1
+  },
+  {
+   "id": "onet-27-3043-00-08",
+   "skillId": "excel",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 2,
+   "prompt": "Your price per word is in cell F1. Word counts for 19 articles are in B2 to B20. You will write one formula in C2 and copy it down to C20 to get each fee. Which formula works?",
+   "options": [
+    "=B2*F1",
+    "=B2*$F$1",
+    "=$B$2*F1",
+    "=$B$2*$F$1"
+   ],
+   "answerIndex": 1,
+   "explanation": "The dollar signs keep F1 fixed while B2 changes to B3, B4 and so on. Without them, the next row would multiply by the empty cell F2.",
+   "points": 1
+  },
+  {
+   "id": "onet-27-3043-00-09",
+   "skillId": "sw-adobe-photoshop",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 2,
+   "prompt": "You are making a draft advert in Photoshop. Your white headline is hard to read over a busy market photo with many bright spots. The photo must stay visible. What helps most?",
+   "options": [
+    "Put a half-transparent dark layer between photo and text",
+    "Merge the headline into the photo layer and sharpen both",
+    "Raise the contrast of the photo so its bright spots stand out",
+    "Choose a thinner font so that it covers less of the photo"
+   ],
+   "answerIndex": 0,
+   "explanation": "A dark see-through layer calms the photo behind the white letters and keeps it visible. More contrast makes the bright spots brighter, so the text is even harder to read.",
+   "points": 1
+  },
+  {
+   "id": "onet-27-3043-00-10",
+   "skillId": "sw-adobe-photoshop",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 3,
+   "prompt": "You built an advert draft in Photoshop. A designer who has the same fonts will finish it, and the client may still change the headline. Which file should you send?",
+   "options": [
+    "A JPEG saved at the highest quality setting",
+    "A PNG with a transparent background",
+    "A PSD with the headline turned into pixels",
+    "A PSD with the headline kept as a type layer"
+   ],
+   "answerIndex": 3,
+   "explanation": "A type layer lets the designer retype the headline. Once text is turned into pixels, it looks the same, but its words cannot be edited.",
+   "points": 1
+  },
+  {
+   "id": "onet-27-3043-00-11",
+   "skillId": "onet-communications-and-media",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 1,
+   "prompt": "You are turning a brochure about a folding bicycle into a social media post. People will scroll past it quickly. What should you change first?",
+   "options": [
+    "Copy the brochure's first page into the post",
+    "Add a list of all the bicycle's technical details",
+    "Put the main benefit in the first few words",
+    "Start with the history of the bicycle company"
+   ],
+   "answerIndex": 2,
+   "explanation": "The first words decide whether people stop scrolling. Technical details may matter to buyers later, but they do not catch attention.",
+   "points": 1
+  },
+  {
+   "id": "onet-27-3043-00-12",
+   "skillId": "onet-communications-and-media",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 2,
+   "prompt": "You are writing a 30-second radio advert for a furniture shop. You want listeners to visit the shop's website. Which choice suits radio best?",
+   "options": [
+    "Describe the colours and shape of the shop's logo",
+    "Read out the prices of twelve different chairs",
+    "Give the website, phone number and full address once",
+    "Say one easy web address twice near the end"
+   ],
+   "answerIndex": 3,
+   "explanation": "Listeners cannot look back, so one short address, repeated, is easiest to remember. Giving three contact details once means that most people remember none.",
+   "points": 1
+  },
+  {
+   "id": "onet-27-3043-00-13",
+   "skillId": "written-communication",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 2,
+   "prompt": "An online shop asks you to write to customers whose orders are two days late. Which opening is best?",
+   "options": [
+    "Due to operational factors, fulfilment timelines have been impacted.",
+    "We are sorry. Your order will arrive on Friday, two days late.",
+    "Thank you for shopping with us. We have many new items this week.",
+    "Your order is on its way and will be with you as soon as possible."
+   ],
+   "answerIndex": 1,
+   "explanation": "It apologises and gives the new date in plain words. Saying \"as soon as possible\" sounds polite, but it hides the delay and gives no date.",
+   "points": 1
+  },
+  {
+   "id": "onet-27-3043-00-14",
+   "skillId": "written-communication",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 3,
+   "prompt": "A charity wants a letter to people who gave money last year. Those gifts paid for clean water at one village school. The aim is a second gift. Which opening is strongest?",
+   "options": [
+    "Our charity was started by three friends who wanted to change the world.",
+    "We are writing to all our supporters to ask for further financial help.",
+    "If you do not give again today, children will go thirsty because of you.",
+    "Your gift brought clean water to a school. Two more schools still need it."
+   ],
+   "answerIndex": 3,
+   "explanation": "It shows readers what their gift did and gives a clear reason to help again. Blaming readers may get attention, but it can push away people who have already been generous.",
+   "points": 1
+  },
+  {
+   "id": "onet-27-3043-00-15",
+   "skillId": "work-4-a-2-b-3-a-13",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 1,
+   "prompt": "Your novel is set in a fishing village 100 years ago. You want true details of daily life there. Which source is the best start?",
+   "options": [
+    "Letters and diaries that villagers wrote then",
+    "A recent film set in a similar village",
+    "A travel guide to the village as it is today",
+    "A popular modern novel about fishing families"
+   ],
+   "answerIndex": 0,
+   "explanation": "Letters and diaries come from people who lived that life at that time. A film can look real, but its makers may have invented or changed the details.",
+   "points": 1
+  },
+  {
+   "id": "onet-27-3043-00-16",
+   "skillId": "work-4-a-2-b-3-a-13",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 2,
+   "prompt": "For a biography, a retired nurse tells you that her hospital opened in 1985. The hospital's own booklet says 1987. What should you do?",
+   "options": [
+    "Look for another record and ask her about the difference",
+    "Use 1985, because she was working there at the time",
+    "Use 1986, because it is a fair middle between the two",
+    "Print both years and leave readers to choose one"
+   ],
+   "answerIndex": 0,
+   "explanation": "A third record can settle the date, and her answer may explain the gap. Being there does not make a memory exact after many years.",
+   "points": 1
+  },
+  {
+   "id": "onet-27-3043-00-17",
+   "skillId": "work-4-a-2-b-1-g-1",
+   "form": "A",
+   "type": "short",
+   "difficulty": 2,
+   "prompt": "Edit this advert text and explain your main changes: \"Our planner is very unique. It's features helps you save time, it also saves you time every day.\"",
+   "checklist": [
+    "Changes \"It's features\" to \"Its features\"",
+    "Changes \"features helps\" so that the subject and verb agree, or rewrites it correctly",
+    "Removes the repeated point about saving time"
+   ],
+   "points": 3
+  },
+  {
+   "id": "onet-27-3043-00-18",
+   "skillId": "work-4-a-4-a-1-a-1",
+   "form": "A",
+   "type": "short",
+   "difficulty": 2,
+   "prompt": "You present a website text to a client. The marketing manager loves the friendly tone, but the company owner says that it is too casual. Both are in the room. How do you handle the meeting so that the text can be approved?",
+   "checklist": [
+    "Asks the owner which words or parts feel too casual",
+    "Brings the talk back to the target readers or the agreed brief",
+    "Ends with an agreed decision on what will change and who will approve it"
+   ],
+   "points": 3
+  },
+  {
+   "id": "onet-27-3043-00-19",
+   "skillId": "excel",
+   "form": "A",
+   "type": "short",
+   "difficulty": 2,
+   "prompt": "You are a freelance writer. You want to know which clients pay best for the time you spend on their work. Describe how you would set up an Excel sheet to find out.",
+   "checklist": [
+    "Has columns for the client, the fee and the hours worked",
+    "Divides the fee by the hours to get the pay per hour",
+    "Groups or totals by client, or sorts, so that clients can be compared"
+   ],
+   "points": 3
+  },
+  {
+   "id": "onet-27-3043-00-20",
+   "skillId": "work-4-a-3-b-6-p-2",
+   "form": "A",
+   "type": "practical",
+   "difficulty": 3,
+   "prompt": "Practical task: A radio station asks you for a ten-minute drama about a lost key. It can use two actors, and listeners cannot see anything. The script is due in two weeks. List the steps you would take, in order, from the request to the final script.",
+   "checklist": [
+    "Confirms the needs of the station, such as length, audience, format and deadline",
+    "Plans what the characters want and the problem between them before writing",
+    "Outlines a beginning, a turning point and an ending",
+    "Tells the story through speech and sound, not through things only a viewer could see",
+    "Reads the draft aloud to check its timing, then revises it before sending"
+   ],
+   "points": 5
+  }
+ ]
+}

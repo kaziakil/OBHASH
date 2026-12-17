@@ -1,0 +1,336 @@
+{
+  "questions": [
+    {
+      "answerIndex": 2,
+      "difficulty": 2,
+      "explanation": "Checking inventory, open orders, and approved substitutes with operations reveals exposure and lead times before changing contracts. Canceling every chemical order immediately could disrupt unaffected production lines.",
+      "form": "A",
+      "id": "onet-13-1023-00-01",
+      "options": [
+        "Cancel every open chemical purchase order across all plant suppliers today",
+        "Ask the current supplier for a steep discount on remaining noncompliant stock",
+        "Review stock levels, open orders, and approved substitutes with operations",
+        "Wait until the rule starts before contacting vendors about safer alternatives"
+      ],
+      "points": 1,
+      "prompt": "A new safety regulation restricts a chemical ingredient used in your factory's cleaning solvent, taking effect next quarter. What should you do first to evaluate the impact?",
+      "skillId": "work-4-a-2-a-4-i-4",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 0,
+      "difficulty": 3,
+      "explanation": "Comparing vendor timelines, added costs, and noncompliance risks gives leadership the data needed for a compliant sourcing plan. Switching immediately without checking whether current vendors can certify in time may waste budget.",
+      "form": "A",
+      "id": "onet-13-1023-00-02",
+      "options": [
+        "Compare transition timelines, certification costs, and audit risks across all vendors",
+        "Switch all box purchases to the certified vendor immediately regardless of budget",
+        "Keep buying from current low-cost suppliers until regulators issue a formal warning",
+        "Ask the warehouse team to estimate recycled content visually on incoming box deliveries"
+      ],
+      "points": 1,
+      "prompt": "A new law requires your factory to report recycled content in shipping boxes. Current low-cost suppliers cannot verify content yet, while certified vendors charge more. How should you evaluate the impact?",
+      "skillId": "work-4-a-2-a-4-i-4",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 3,
+      "difficulty": 1,
+      "explanation": "Verifying specs, delivery timing, budget approval, and existing stock prevents wrong orders and duplicate spending. Shipping without confirmed pricing leaves the organization exposed to unexpected charges.",
+      "form": "A",
+      "id": "onet-13-1023-00-03",
+      "options": [
+        "Whether the supervisor prefers one brand name regardless of existing stock",
+        "Whether a vendor will ship immediately without confirming unit pricing first",
+        "Whether other plants want spare motors added before checking current needs",
+        "Technical specs, required delivery date, budget approval, and current stock"
+      ],
+      "points": 1,
+      "prompt": "The maintenance supervisor sends a requisition for 20 replacement conveyor motors. Before issuing a purchase order, what must you check first?",
+      "skillId": "work-4-a-4-c-3-e-6",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 1,
+      "difficulty": 2,
+      "explanation": "Confirming scope ensures all bids cover the exact same work before comparing prices. Awarding blindly risks hidden fees later, and sharing one vendor's exact bid breaches fair bidding.",
+      "form": "A",
+      "id": "onet-13-1023-00-04",
+      "options": [
+        "Award the contract to Vendor A immediately to capture the lowest bid price",
+        "Verify that Vendor A included all required tasks, parts, and site visits",
+        "Disqualify Vendor A right away because unusually low bids mean poor quality",
+        "Share Vendor A's exact bid price with the other bidders and demand a match"
+      ],
+      "points": 1,
+      "prompt": "You receive three bids for annual machine calibration. Vendor A is 35% cheaper than Vendors B and C. What should you do before awarding the contract?",
+      "skillId": "work-4-a-4-c-3-e-6",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 1,
+      "difficulty": 2,
+      "explanation": "Tiered spending limits, approved vendors, and an emergency rule protect pricing and warranties while keeping urgent work moving. Requiring top-level approval for minor items creates bottlenecks.",
+      "form": "A",
+      "id": "onet-13-1023-00-05",
+      "options": [
+        "Require executive board approval for every purchase regardless of order amount",
+        "Set spending thresholds, approved vendor lists, and a fast emergency process",
+        "Ban all tool purchases for three months while accounting audits old receipts",
+        "Allow managers to choose any seller as long as they keep paper receipts"
+      ],
+      "points": 1,
+      "prompt": "Department managers often buy tools directly from unapproved sellers, causing duplicate bills and lost warranties. Which procurement policy fixes this without slowing urgent minor repairs?",
+      "skillId": "work-4-a-2-b-4-a-3",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 3,
+      "difficulty": 3,
+      "explanation": "Disclosing relationships, banning personal gifts, and logging samples for company testing prevent bias without blocking normal vendor work. Banning all direct contact makes technical reviews and negotiations harder.",
+      "form": "A",
+      "id": "onet-13-1023-00-06",
+      "options": [
+        "Allow buyers to accept any gift or lunch if they believe it will not sway decisions",
+        "Forbid buyers from holding any direct phone or in-person meetings with current suppliers",
+        "Permit personal gifts from approved vendors whenever no active bid is taking place",
+        "Require conflict disclosure, ban personal gifts, and log samples for company use"
+      ],
+      "points": 1,
+      "prompt": "You are updating the buyer gift and conflict-of-interest policy. Suppliers often send samples, offer lunches, or share relatives' resumes. Which policy rule best protects fair sourcing?",
+      "skillId": "work-4-a-2-b-4-a-3",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 0,
+      "difficulty": 1,
+      "explanation": "SUMIF checks each vendor name in column B and adds matching order costs from column E. VLOOKUP returns only the first matching order instead of adding all orders.",
+      "form": "A",
+      "id": "onet-13-1023-00-07",
+      "options": [
+        "=SUMIF(B2:B401, \"Apex Parts\", E2:E401)",
+        "=VLOOKUP(\"Apex Parts\", B2:E401, 4, FALSE)",
+        "=SUMIFS(B2:B401, E2:E401, \"Apex Parts\")",
+        "=COUNTIF(B2:B401, \"Apex Parts\")"
+      ],
+      "points": 1,
+      "prompt": "Your Excel sheet lists 400 purchase orders, with Vendor Name in column B and Order Cost in column E. Which formula calculates total spend for Apex Parts?",
+      "skillId": "excel",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 2,
+      "difficulty": 2,
+      "explanation": "Using an exact lookup inside IFERROR prevents #N/A errors from breaking totals and clearly flags uncataloged parts. Approximate lookups can silently pull prices from the wrong part number.",
+      "form": "A",
+      "id": "onet-13-1023-00-08",
+      "options": [
+        "Sort both sheets alphabetically by description and subtract rows directly",
+        "Use VLOOKUP without an exact-match setting so Excel picks the closest code",
+        "Wrap XLOOKUP or exact-match VLOOKUP inside IFERROR to label new parts",
+        "Delete every new part row from the supplier sheet before running any formula"
+      ],
+      "points": 1,
+      "prompt": "You compare a supplier's new price sheet against your existing catalog by Part Number in Excel. Some new parts are missing from the old catalog. Which approach handles missing parts cleanly?",
+      "skillId": "excel",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 0,
+      "difficulty": 2,
+      "explanation": "One clear takeaway, a focused chart, and an action item let leaders grasp supplier risks and savings quickly. Pasting full spreadsheets makes text unreadable and hides the key message.",
+      "form": "A",
+      "id": "onet-13-1023-00-09",
+      "options": [
+        "Put one headline takeaway per slide with a simple chart and action bullet",
+        "Paste the full 20-column Excel spend table onto one slide so leaders see all rows",
+        "Write full multi-paragraph contract clauses on slides so you can read them aloud",
+        "Use different animation effects on every chart bar to keep the audience engaged"
+      ],
+      "points": 1,
+      "prompt": "You are building a PowerPoint deck to brief plant leaders on quarterly supplier delays and cost savings. Which slide design communicates the decision most clearly?",
+      "skillId": "sw-microsoft-powerpoint",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 2,
+      "difficulty": 3,
+      "explanation": "Embedding chart data or exporting to PDF keeps visuals crisp and self-contained for external viewers. Linking to local or network Excel files fails when recipients cannot reach the source path.",
+      "form": "A",
+      "id": "onet-13-1023-00-10",
+      "options": [
+        "Link every chart to your local Excel file and email only the PowerPoint file",
+        "Take low-resolution screenshots of the Excel window and stretch them across each slide",
+        "Embed chart data or save final slides as PDF before emailing remote executives",
+        "Store the source Excel workbook on your desktop and tell viewers to refresh links"
+      ],
+      "points": 1,
+      "prompt": "Your monthly PowerPoint deck has supplier delivery charts from Excel. Remote executives without network drive access must view the final slides without broken charts. What should you do?",
+      "skillId": "sw-microsoft-powerpoint",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 1,
+      "difficulty": 1,
+      "explanation": "When a quote and purchase order contain conflicting terms, performance can create uncertainty over whose warranty rules apply. Assuming your purchase order always overrides the supplier's quote is a common risk.",
+      "form": "A",
+      "id": "onet-13-1023-00-11",
+      "options": [
+        "No contract can ever exist unless both parties sign in person on paper",
+        "The conflicting terms may leave key protections unclear if a dispute happens",
+        "Your purchase order automatically cancels all supplier terms in every situation",
+        "The supplier must provide free replacement parts even if their quote excluded them"
+      ],
+      "points": 1,
+      "prompt": "A supplier sends a quote with their terms, and you reply with a purchase order using your company's different warranty terms. The supplier starts shipping without replying. What is the risk?",
+      "skillId": "onet-law-and-government",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 3,
+      "difficulty": 2,
+      "explanation": "Correct classification codes, origin documents, and safety approvals prevent border holds and legal penalties. Declaring commercial goods as zero-value samples is unlawful and risks seizure of the shipment.",
+      "form": "A",
+      "id": "onet-13-1023-00-12",
+      "options": [
+        "Instruct the carrier to declare commercial sensors as zero-value free samples",
+        "Pay the overseas invoice in cash so import declarations are not required",
+        "Wait until customs holds the shipment before collecting technical records",
+        "Confirm exact product codes, origin papers, and required safety approvals"
+      ],
+      "points": 1,
+      "prompt": "Your plant orders precision sensors from an overseas manufacturer for the first time. Before customs clearance, what legal and trade compliance step must you verify?",
+      "skillId": "onet-law-and-government",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 3,
+      "difficulty": 2,
+      "explanation": "Acknowledging the disruption and giving a verified delivery plan helps operations reschedule work immediately. Making unrealistic promises without checking supplier capacity destroys trust when delays happen again.",
+      "form": "A",
+      "id": "onet-13-1023-00-13",
+      "options": [
+        "Tell the manager to contact the freight carrier directly for updates",
+        "Point out that production submitted the requisition later than usual",
+        "Promise faster shipping on all future orders without checking vendor capacity",
+        "Acknowledge the impact, verify tracking, and give a clear recovery timeline"
+      ],
+      "points": 1,
+      "prompt": "A production manager calls angrily because a critical spare part arrived late and paused a line. How should you respond first?",
+      "skillId": "onet-customer-and-personal-service",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 1,
+      "difficulty": 3,
+      "explanation": "Reviewing specs together and testing a sample builds engineering confidence while showing cost and speed benefits. Ordering a substitute without engineering approval risks installing an incompatible part.",
+      "form": "A",
+      "id": "onet-13-1023-00-14",
+      "options": [
+        "Order the cheaper valve without telling the engineer to protect the budget",
+        "Review specs together, share cost and lead-time data, and test a sample",
+        "Buy the expensive valve immediately since engineers always decide technical brands",
+        "Reject the engineer's request and escalate directly to upper management"
+      ],
+      "points": 1,
+      "prompt": "An engineer insists on buying an expensive single-source valve, while an approved vendor offers an equivalent certified valve for 30% less and faster delivery. What should you do?",
+      "skillId": "onet-customer-and-personal-service",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 2,
+      "difficulty": 1,
+      "explanation": "Market benchmarks, material cost trends, and backup quotes give you objective evidence and real alternatives at the table. Offering an early increase before reviewing data gives away margin unnecessarily.",
+      "form": "A",
+      "id": "onet-13-1023-00-15",
+      "options": [
+        "Offer a 4% price increase upfront before meeting to build goodwill",
+        "Threaten to cancel all open orders immediately unless they cut prices",
+        "Collect market price benchmarks, cost data, and backup vendor quotes",
+        "Let the supplier decide whatever price increase covers their internal costs"
+      ],
+      "points": 1,
+      "prompt": "Your main packaging supplier asks for an 8% price increase at contract renewal. What is your most useful step before starting the negotiation?",
+      "skillId": "onet-negotiation",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 0,
+      "difficulty": 2,
+      "explanation": "Extended payment terms, included freight, and vendor-held stock reduce cash outflow and total landed cost when unit prices are rigid. Secretly lowering material grade risks part failure.",
+      "form": "A",
+      "id": "onet-13-1023-00-16",
+      "options": [
+        "Negotiate extended payment terms, free freight, or vendor-held stock",
+        "Accept all current terms unchanged and ask leadership for extra budget",
+        "Tell the vendor to substitute cheaper metal without alerting engineers",
+        "Break the contract into tiny weekly orders despite higher shipping fees"
+      ],
+      "points": 1,
+      "prompt": "A machined-parts supplier refuses to cut unit prices due to higher metal costs, yet you must lower total cost. What trade-off can you negotiate?",
+      "skillId": "onet-negotiation",
+      "type": "mcq"
+    },
+    {
+      "checklist": [
+        "Checks supplier quality capabilities, technical ability to meet tolerances, or sample inspection results",
+        "Compares total landed pricing, lead times, and production capacity against monthly demand",
+        "Verifies supplier financial stability, reliability history, or references before awarding the order"
+      ],
+      "difficulty": 2,
+      "form": "A",
+      "id": "onet-13-1023-00-17",
+      "points": 3,
+      "prompt": "Your plant needs a new supplier for custom machined housings used every month. In 2 to 5 sentences, explain what information you check and gather from candidate suppliers before placing the first production order.",
+      "skillId": "work-4-a-4-c-3-e-6",
+      "type": "short"
+    },
+    {
+      "checklist": [
+        "Defines clear written technical specifications and evaluation criteria shared equally with all bidders",
+        "Sets a firm submission deadline and sealed or locked bid handling before review",
+        "Specifies required approvals and written documentation of the final selection decision"
+      ],
+      "difficulty": 2,
+      "form": "A",
+      "id": "onet-13-1023-00-18",
+      "points": 3,
+      "prompt": "Your company buys expensive factory equipment without standard bidding steps, causing delays and uneven quotes. In 2 to 5 sentences, describe three rules you would include in a new competitive bidding procedure.",
+      "skillId": "work-4-a-2-b-4-a-3",
+      "type": "short"
+    },
+    {
+      "checklist": [
+        "Adds a calculated column comparing Delivery Date to Promised Date to flag late orders",
+        "Uses a PivotTable to group total spend and late-order counts by Category and Vendor",
+        "Sorts or applies conditional formatting to highlight the highest spenders and worst late rates"
+      ],
+      "difficulty": 2,
+      "form": "A",
+      "id": "onet-13-1023-00-19",
+      "points": 3,
+      "prompt": "You have an Excel table of 2,000 purchase orders showing Vendor, Category, Delivery Date, Promised Date, and Spend. In 2 to 5 sentences, explain how you would build a monthly summary to spot late vendors and top spending categories.",
+      "skillId": "excel",
+      "type": "short"
+    },
+    {
+      "checklist": [
+        "Reads the new regulation to identify affected equipment types, standards, and compliance deadlines",
+        "Audits current plant inventory, open purchase orders, and active contracts for noncompliant models",
+        "Consults operations and safety leads to assess downtime risk and replacement quantities needed",
+        "Contacts current and backup suppliers to verify certified replacements, lead times, and added costs",
+        "Updates purchase specifications, amends or replaces contracts, and briefs leadership on budget and schedule impacts"
+      ],
+      "difficulty": 3,
+      "form": "A",
+      "id": "onet-13-1023-00-20",
+      "points": 5,
+      "prompt": "Practical task: A new safety law updates mandatory certification standards for all lifting hoists and slings your plant buys, taking effect in 90 days. Several active contracts lack compliant models. List the steps, in order, to evaluate the operational impact and keep operations compliant.",
+      "skillId": "work-4-a-2-a-4-i-4",
+      "type": "practical"
+    }
+  ],
+  "reviewed": false,
+  "roleId": "onet-13-1023-00"
+}

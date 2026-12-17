@@ -1,0 +1,336 @@
+{
+ "roleId": "onet-43-4171-00",
+ "reviewed": false,
+ "questions": [
+  {
+   "id": "onet-43-4171-00-01",
+   "skillId": "work-4-a-2-b-5-c-1",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 2,
+   "prompt": "An adviser sees clients from 9:00 to 10:30. She already has a client from 9:30 to 10:00. A new client needs 30 minutes and cannot arrive before 9:15. Which start time works?",
+   "options": [
+    "9:15",
+    "10:00",
+    "9:45",
+    "10:15"
+   ],
+   "answerIndex": 1,
+   "explanation": "From 10:00 to 10:30 the adviser is free and the client can be there. Starting at 9:15 would run into the 9:30 client, and 10:15 would end after 10:30.",
+   "points": 1
+  },
+  {
+   "id": "onet-43-4171-00-02",
+   "skillId": "work-4-a-2-b-5-c-1",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 3,
+   "prompt": "It is 10 am. A dentist is 45 minutes behind because of a difficult case and will stay behind all morning. Patients booked for 11:00 and 11:30 have not left home yet. What should you do?",
+   "options": [
+    "Cancel all the remaining visits so that the dentist can rest",
+    "Say sorry to each patient when they arrive and complain",
+    "Cut each remaining visit in half to win back the time",
+    "Call them now and offer a later time or another day"
+   ],
+   "answerIndex": 3,
+   "explanation": "An early call gives patients a choice and shortens the wait. Cutting visits is not your decision, because the dentist must judge how long care takes.",
+   "points": 1
+  },
+  {
+   "id": "onet-43-4171-00-03",
+   "skillId": "work-4-a-4-a-3-c-11",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 1,
+   "prompt": "The phone rings at the front desk of Lakeside Clinic. What is the best way to answer?",
+   "options": [
+    "Good morning, Lakeside Clinic. How can I help you?",
+    "Hello, who is this, and what are you calling about?",
+    "Good morning, please hold the line for a few minutes.",
+    "Hello, yes, I am listening. Please go ahead and speak."
+   ],
+   "answerIndex": 0,
+   "explanation": "It greets callers, tells them that they have the right place and offers help. Putting people on hold before you know what they need can be unsafe or rude.",
+   "points": 1
+  },
+  {
+   "id": "onet-43-4171-00-04",
+   "skillId": "work-4-a-4-a-3-c-11",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 2,
+   "prompt": "A caller says that he is an old friend of an employee, Lena, and asks for her private mobile number. Lena is out today. What should you do?",
+   "options": [
+    "Give him the number, because he knows her name",
+    "Give him her home address so that he can write",
+    "Say that nobody called Lena works at the company",
+    "Keep the number private and offer to pass on a message"
+   ],
+   "answerIndex": 3,
+   "explanation": "Lena can decide for herself whether to call him back. Knowing her name does not prove that he is a friend.",
+   "points": 1
+  },
+  {
+   "id": "onet-43-4171-00-05",
+   "skillId": "work-4-a-4-a-5-j-2",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 2,
+   "prompt": "A visitor arrives 20 minutes early for a meeting with a manager, who is still in another meeting. What should you do?",
+   "options": [
+    "Ask the visitor to go away and return at the right time",
+    "Take the visitor straight into the manager's meeting",
+    "Say nothing more until the meeting time has come",
+    "Welcome the visitor, offer a seat and tell the manager"
+   ],
+   "answerIndex": 3,
+   "explanation": "The visitor feels expected, and the manager knows that they are here. Walking into the other meeting could interrupt private talks.",
+   "points": 1
+  },
+  {
+   "id": "onet-43-4171-00-06",
+   "skillId": "work-4-a-4-a-5-j-2",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 3,
+   "prompt": "A well-dressed man without an appointment walks towards the lifts. He smiles and says, \"The director knows me well. I'll just go up.\" Visitors must be checked in. What should you do?",
+   "options": [
+    "Let him go up, then call the director to say that he is coming",
+    "Ask him politely to wait while you call the director's office",
+    "Tell him that people without appointments are never allowed in",
+    "Let him go up if he can name the director and the right floor"
+   ],
+   "answerIndex": 1,
+   "explanation": "It is polite and keeps the rule until someone confirms the visit. Names and floor numbers are easy to find out, so they prove nothing.",
+   "points": 1
+  },
+  {
+   "id": "onet-43-4171-00-07",
+   "skillId": "excel",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 1,
+   "prompt": "Your visitor log in Excel has 300 rows. When you scroll down, you can no longer see the column titles in row 1. What should you use?",
+   "options": [
+    "Merge the cells in row 1",
+    "Copy row 1 after every ten rows",
+    "Make the text in row 1 larger",
+    "Freeze the top row of the sheet"
+   ],
+   "answerIndex": 3,
+   "explanation": "Freezing the top row keeps the titles on the screen while you scroll. Copied titles mix with the visitor data and cause trouble when you sort it.",
+   "points": 1
+  },
+  {
+   "id": "onet-43-4171-00-08",
+   "skillId": "excel",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 2,
+   "prompt": "In your appointment list, C2:C200 holds the department and D2:D200 the result, such as \"Came\" or \"Missed\". Which formula counts the missed appointments in the Dental department?",
+   "options": [
+    "=COUNTIF(C2:D200,\"Dental\",\"Missed\")",
+    "=SUMIFS(C2:C200,\"Dental\",D2:D200,\"Missed\")",
+    "=COUNTIFS(C2:C200,\"Dental\",D2:D200,\"Missed\")",
+    "=COUNTIF(C2:C200,\"Dental\")+COUNTIF(D2:D200,\"Missed\")"
+   ],
+   "answerIndex": 2,
+   "explanation": "COUNTIFS counts only the rows where both conditions are true. Adding two COUNTIF results counts all Dental rows plus all missed rows in every department.",
+   "points": 1
+  },
+  {
+   "id": "onet-43-4171-00-09",
+   "skillId": "onet-customer-and-personal-service",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 2,
+   "prompt": "A customer at the desk complains loudly about a wrong bill, and ten people in the waiting area are listening. What should you do first?",
+   "options": [
+    "Ask the other people if they have the same problem",
+    "Tell her that bills are handled by another department",
+    "Invite her to a quieter place and ask what happened",
+    "Ask her to sit down until she has become calm"
+   ],
+   "answerIndex": 2,
+   "explanation": "A quieter place protects her privacy, and the question shows that you want to help. Telling her to calm down first often makes an upset person angrier.",
+   "points": 1
+  },
+  {
+   "id": "onet-43-4171-00-10",
+   "skillId": "onet-customer-and-personal-service",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 3,
+   "prompt": "A visitor tells you that one of your colleagues was rude to him on the phone. You did not hear the call. Your manager handles complaints about staff and is away until tomorrow. What should you do?",
+   "options": [
+    "Tell him that your colleague is kind and was surely just busy",
+    "Write down the details and say who will contact him and when",
+    "Promise him that your colleague will be punished for this",
+    "Give him your colleague's number so that they can talk it over"
+   ],
+   "answerIndex": 1,
+   "explanation": "The visitor is heard, and the right person gets the facts. Defending your colleague takes a side when you did not hear the call.",
+   "points": 1
+  },
+  {
+   "id": "onet-43-4171-00-11",
+   "skillId": "onet-administrative",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 1,
+   "prompt": "A courier brings a parcel for an employee who is in a meeting until noon. The courier needs a signature, and you are allowed to sign. What should you do?",
+   "options": [
+    "Ask the courier to come back in the afternoon",
+    "Sign and leave the parcel on the front counter",
+    "Sign, record the parcel and tell the employee",
+    "Interrupt the meeting so that the employee can sign"
+   ],
+   "answerIndex": 2,
+   "explanation": "The record and the message make sure that the parcel reaches the right person. On an open counter, it could be lost or taken.",
+   "points": 1
+  },
+  {
+   "id": "onet-43-4171-00-12",
+   "skillId": "onet-administrative",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 2,
+   "prompt": "You are typing a colleague's handwritten notes into the calendar. One says: \"Mr Cole, Tuesday 14th, 2 pm.\" In that month, the 14th is a Wednesday. What should you do?",
+   "options": [
+    "Enter it on Tuesday 13th, because people remember days better",
+    "Enter it on Wednesday 14th, because the date is more exact",
+    "Ask your colleague or Mr Cole which day is correct",
+    "Enter it on both days and delete one after the visit"
+   ],
+   "answerIndex": 2,
+   "explanation": "Either the day or the date could be wrong, and only the people involved know which. Choosing one yourself means that Mr Cole may come on the wrong day.",
+   "points": 1
+  },
+  {
+   "id": "onet-43-4171-00-13",
+   "skillId": "onet-speaking",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 2,
+   "prompt": "A first-time visitor asks you how to find the training room. Which spoken directions are clearest?",
+   "options": [
+    "It's upstairs, near the place where the old library used to be.",
+    "Take the lift to floor 3 and turn left. It's the second door.",
+    "Go up, and you'll see it. If you get lost, just ask somebody.",
+    "It's in the east wing, past HR, on the same side as Finance."
+   ],
+   "answerIndex": 1,
+   "explanation": "It gives a few steps in order that a new person can follow. Directions by department names only help people who already know the building.",
+   "points": 1
+  },
+  {
+   "id": "onet-43-4171-00-14",
+   "skillId": "onet-speaking",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 3,
+   "prompt": "A caller is still learning your language. You have just told her that her appointment moved to Thursday at 3 pm. She says \"yes, yes\" but sounds unsure. What is the best way to make sure that she understood?",
+   "options": [
+    "Say it again in short words and ask her to repeat the time",
+    "Ask her \"Do you understand?\" and wait for her to say yes",
+    "Say the same sentence again more loudly and end the call",
+    "Explain in detail why the time changed, so that it makes sense"
+   ],
+   "answerIndex": 0,
+   "explanation": "When she says the day and time back, you know what she understood. People often answer yes to \"Do you understand?\" out of politeness.",
+   "points": 1
+  },
+  {
+   "id": "onet-43-4171-00-15",
+   "skillId": "work-4-a-4-c-3-d-1",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 1,
+   "prompt": "A client pays for a service at your desk. The price is 65, and she gives you 100 in cash. How much change should you give?",
+   "options": [
+    "35",
+    "45",
+    "25",
+    "30"
+   ],
+   "answerIndex": 0,
+   "explanation": "100 - 65 = 35. You can check it by counting up: 65 plus 5 is 70, and plus 30 is 100.",
+   "points": 1
+  },
+  {
+   "id": "onet-43-4171-00-16",
+   "skillId": "work-4-a-4-c-3-d-1",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 2,
+   "prompt": "A client's card payment is declined at your desk, and other people are standing close by. What is the best thing to do?",
+   "options": [
+    "Say quietly that it did not go through, and offer other ways to pay",
+    "Say that the card has no money on it and ask for a different card",
+    "Let the client leave and mark the bill as paid for the moment",
+    "Try the same card again and again until the machine accepts it"
+   ],
+   "answerIndex": 0,
+   "explanation": "It protects the client's privacy and gives a way forward. A card can be declined for many reasons, so saying that there is no money may be wrong and embarrassing.",
+   "points": 1
+  },
+  {
+   "id": "onet-43-4171-00-17",
+   "skillId": "work-4-a-4-a-3-c-11",
+   "form": "A",
+   "type": "short",
+   "difficulty": 2,
+   "prompt": "You are alone at the front desk and helping a visitor with a form. Two phone lines start to ring at the same time. Describe how you handle the visitor and both callers.",
+   "checklist": [
+    "Excuses yourself to the visitor for a moment before answering",
+    "Answers both calls and asks before putting anyone on hold",
+    "Returns to each person and does not leave the visitor or a caller forgotten"
+   ],
+   "points": 3
+  },
+  {
+   "id": "onet-43-4171-00-18",
+   "skillId": "work-4-a-4-a-5-j-2",
+   "form": "A",
+   "type": "short",
+   "difficulty": 2,
+   "prompt": "A nervous job applicant arrives on time for an interview. You learn that the interviewer will be 25 minutes late. Describe how you greet and look after the applicant.",
+   "checklist": [
+    "Greets the applicant warmly and confirms the name or the reason for the visit",
+    "Tells the applicant honestly about the delay and how long it may last",
+    "Makes the wait easier, for example with a seat or water, and gives an update"
+   ],
+   "points": 3
+  },
+  {
+   "id": "onet-43-4171-00-19",
+   "skillId": "excel",
+   "form": "A",
+   "type": "short",
+   "difficulty": 2,
+   "prompt": "At your desk, clients pay by cash, card or bank transfer. At the end of each day, your manager wants the total for each way of paying. Describe how you would set up an Excel sheet for this.",
+   "checklist": [
+    "Uses one row for each payment, with the date or client and the amount",
+    "Has a column for the way of paying, with the same wording each time",
+    "Gets a total for each way of paying, for example with SUMIF or a PivotTable"
+   ],
+   "points": 3
+  },
+  {
+   "id": "onet-43-4171-00-20",
+   "skillId": "work-4-a-2-b-5-c-1",
+   "form": "A",
+   "type": "practical",
+   "difficulty": 3,
+   "prompt": "Practical task: A school asks you to book meetings between parents and teachers for one evening. There are 5 teachers and 35 families. Each family needs one 15-minute meeting with one named teacher. The evening lasts two hours. List the steps you would take, in order, to plan and confirm the meetings.",
+   "checklist": [
+    "Works out the time slots, such as 8 for each teacher or 40 in all",
+    "Checks that no teacher has more families than slots, and that all teachers are available",
+    "Offers families times or asks for their preferred times",
+    "Records each booking at once so that no slot is given twice",
+    "Confirms or reminds each family of the time, teacher and place, and has a way to handle changes"
+   ],
+   "points": 5
+  }
+ ]
+}

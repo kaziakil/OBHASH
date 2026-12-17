@@ -1,0 +1,336 @@
+{
+  "questions": [
+    {
+      "answerIndex": 0,
+      "difficulty": 2,
+      "explanation": "Direct observation and interviews show the real steps, workarounds, and delays happening each day. A director's summary often reflects how work is supposed to run rather than actual daily practice.",
+      "form": "A",
+      "id": "onet-13-1111-00-01",
+      "options": [
+        "Observe staff working and interview team members about their daily steps",
+        "Ask the department director to write a summary of the team's expected workflow",
+        "Compare this year's missed deadline count against the department's annual targets",
+        "Read the three-year-old manual and highlight any sections that seem outdated"
+      ],
+      "points": 1,
+      "prompt": "You are studying why a billing team misses deadlines. Their written procedure manual is three years old. What is the best way to learn how work is actually done today?",
+      "skillId": "work-4-a-1-a-1-f-1",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 2,
+      "difficulty": 3,
+      "explanation": "Combining system timestamps across shifts with direct observations gives objective volume and time data while revealing hidden steps not logged in the system. Shadowing only the fastest agents skews the baseline toward ideal cases.",
+      "form": "A",
+      "id": "onet-13-1111-00-02",
+      "options": [
+        "Shadow the two fastest agents during peak hours to set an ideal time benchmark for the team",
+        "Send an anonymous survey asking every agent which ticket category feels slowest to resolve",
+        "Combine system timestamps across shifts with structured observations of sample cases",
+        "Review weekly team averages from last quarter alongside the current support policy manual"
+      ],
+      "points": 1,
+      "prompt": "Customer support leaders say ticket resolution slowed down this quarter. You must gather reliable performance data before proposing changes. Which data collection approach gives the most accurate baseline?",
+      "skillId": "work-4-a-1-a-1-f-1",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 1,
+      "difficulty": 1,
+      "explanation": "Meeting with representatives from both teams lets you spot missing fields or confusing terms before full rollout. Requiring immediate use without testing often causes workarounds and new errors.",
+      "form": "A",
+      "id": "onet-13-1111-00-03",
+      "options": [
+        "Publish the form on the intranet and require everyone to start using it Monday",
+        "Meet with representatives from both teams to test the form and gather feedback",
+        "Ask the executive team to sign off on the form's final layout and color scheme",
+        "Delete the old form from shared folders so nobody can submit outdated versions"
+      ],
+      "points": 1,
+      "prompt": "You designed a new intake form to reduce errors between sales and shipping. Before rolling it out company-wide, what should you do first with the staff who will use it?",
+      "skillId": "work-4-a-4-a-2-e-3",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 3,
+      "difficulty": 2,
+      "explanation": "Conferring with both clerks and managers uncovers why the workflow is falling short, such as missing fields or unclear notifications. Blocking attachments without fixing the gap only slows down approvals.",
+      "form": "A",
+      "id": "onet-13-1111-00-04",
+      "options": [
+        "Report the clerks to management for failing to follow the new company policy",
+        "Block spreadsheet attachments on the email server so clerks must use the workflow",
+        "Rewrite the training manual immediately to include a stricter warning against emails",
+        "Meet with the clerks and managers to find out what gap the workflow leaves"
+      ],
+      "points": 1,
+      "prompt": "Two weeks after launching a new invoice approval workflow, you learn that finance clerks are still emailing spreadsheets to managers for backup approval. What is your best next step?",
+      "skillId": "work-4-a-4-a-2-e-3",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 3,
+      "difficulty": 2,
+      "explanation": "Dividing budget by claims shows Branch A spends 12 per claim, while Branch B spends 15 per claim. Looking only at total budget ignores volume and makes the less efficient branch look cheaper.",
+      "form": "A",
+      "id": "onet-13-1111-00-05",
+      "options": [
+        "Branch B processes more claims per unit of budget than Branch A",
+        "Total annual budget is the only reliable metric for shifting work",
+        "Branch A has higher fixed overhead that makes expansion impossible",
+        "Branch B has a higher cost per claim than Branch A"
+      ],
+      "points": 1,
+      "prompt": "Branch A has an annual budget of 120,000 and processes 10,000 claims. Branch B has a budget of 90,000 and processes 6,000 claims. A manager wants to shift work to Branch B because its total cost is lower. What does the data actually show?",
+      "skillId": "work-4-a-2-a-4-k-4",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 1,
+      "difficulty": 3,
+      "explanation": "Average order value equals total revenue divided by order count, so losing many small orders raises the average while shrinking total revenue. Higher discounts would usually lower the average order value instead.",
+      "form": "A",
+      "id": "onet-13-1111-00-06",
+      "options": [
+        "Operating expenses increased faster than product prices across every sales region",
+        "Order volume fell sharply as smaller purchases dropped off, raising the average",
+        "Shipping carriers raised delivery fees, which lowered the company's net profit",
+        "Sales reps offered larger discounts on high-volume contracts to win renewals"
+      ],
+      "points": 1,
+      "prompt": "Last quarter, average order value rose by 15%, yet total revenue fell by 8%. Customer complaints did not increase. Which analysis finding best explains both numbers together?",
+      "skillId": "work-4-a-2-a-4-k-4",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 2,
+      "difficulty": 1,
+      "explanation": "Adding dollar signs creates an absolute reference so Excel keeps pointing to B15 in every row. Formatting as a percentage only changes how the result looks, not which cell is divided.",
+      "form": "A",
+      "id": "onet-13-1111-00-07",
+      "options": [
+        "Format column B as Percentage before typing the division formula",
+        "Use the SUM function around cell B15 inside each row's formula",
+        "Change B15 to $B$15 so the total cell stays fixed when copied",
+        "Lock the worksheet with a password before dragging the fill handle"
+      ],
+      "points": 1,
+      "prompt": "In Microsoft Excel, you calculate each department's share of a budget by dividing its spending in column B by the total budget in cell B15. When you copy the formula down, it breaks. How do you fix it?",
+      "skillId": "excel",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 0,
+      "difficulty": 2,
+      "explanation": "A PivotTable groups large datasets by row and column fields and totals values automatically without manual formulas. Using Subtotals across separate tabs requires extra manual work and makes cross-unit comparison harder.",
+      "form": "A",
+      "id": "onet-13-1111-00-08",
+      "options": [
+        "A PivotTable using Unit, Category, and the sum of Resolution Hours",
+        "The Subtotal tool after manually copying each Unit onto separate tabs",
+        "Find and Replace to merge matching Unit and Category labels into one column",
+        "Conditional Formatting rules to highlight every ticket with high hours"
+      ],
+      "points": 1,
+      "prompt": "You exported 12,000 service tickets into Microsoft Excel with columns for Unit, Category, and Resolution Hours. You want to summarize total hours for every Unit and Category combination without writing separate formulas. Which feature fits best?",
+      "skillId": "excel",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 2,
+      "difficulty": 2,
+      "explanation": "Updating the Slide Master applies the logo and footer to every layout automatically and lets you change them in one place later. Duplicating slides manually does not update existing slides if the layout changes.",
+      "form": "A",
+      "id": "onet-13-1111-00-09",
+      "options": [
+        "Create one blank slide, add the items, and duplicate it 34 times manually",
+        "Paste the logo and footer text onto each slide after finishing all content",
+        "Edit the Slide Master so all layouts inherit the logo and footer text",
+        "Put the logo and footer inside the Presenter Notes section of every slide"
+      ],
+      "points": 1,
+      "prompt": "You are building a 35-slide Microsoft PowerPoint deck for an operational review. Every slide needs the project title in the footer and a standard logo in the top corner. What is the cleanest way to set this up?",
+      "skillId": "sw-microsoft-powerpoint",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 0,
+      "difficulty": 3,
+      "explanation": "A visual diagram with brief labels lets leaders grasp the workflow sequence immediately while listening to your spoken details. Animating a dense paragraph still forces the audience to read too much text on screen.",
+      "form": "A",
+      "id": "onet-13-1111-00-10",
+      "options": [
+        "Use a clean five-step diagram with brief labels and move details to speaker notes",
+        "Divide the 120-word paragraph into two neat columns and reduce the font size to fit",
+        "Keep the full paragraph on the slide and animate each sentence to appear one by one",
+        "Replace the paragraph with a clear screenshot of the relevant procedure manual page"
+      ],
+      "points": 1,
+      "prompt": "You must present a complex five-step workflow change to senior leaders in Microsoft PowerPoint. Your draft slide has a dense 120-word paragraph explaining all five steps. How should you redesign this slide?",
+      "skillId": "sw-microsoft-powerpoint",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 3,
+      "difficulty": 1,
+      "explanation": "When two groups share a duty without clear ownership, critical checks get skipped. Assigning the pricing check to one defined role establishes accountability, whereas general reminders leave the overlap unresolved.",
+      "form": "A",
+      "id": "onet-13-1111-00-11",
+      "options": [
+        "Send a reminder asking both departments to work more carefully next month",
+        "Hire an outside auditor to review every paid invoice at year-end",
+        "Increase the monthly budget for both teams to cover unexpected charges",
+        "Assign clear ownership of the pricing check to one specific role"
+      ],
+      "points": 1,
+      "prompt": "Two departments share responsibility for approving vendor invoices, and both assume the other is checking pricing errors. As a result, overcharges go unnoticed. Which management fix addresses the root cause?",
+      "skillId": "onet-administration-and-management",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 1,
+      "difficulty": 2,
+      "explanation": "Running a pilot in two offices reveals edge cases with local forms and lets you refine training before full rollout. Switching all offices at once multiplies any flaw across the entire organization.",
+      "form": "A",
+      "id": "onet-13-1111-00-12",
+      "options": [
+        "Switch all 12 offices on the exact same day so nobody keeps using paper",
+        "Pilot the program in two offices first and adjust procedures before scaling",
+        "Let each regional office invent its own folder structure and file naming rules",
+        "Scan every box of historical paper archives before testing the daily workflow"
+      ],
+      "points": 1,
+      "prompt": "Management wants to replace the paper filing system across 12 regional offices with a new digital records program. Each office handles slightly different local forms. What is the safest implementation plan?",
+      "skillId": "onet-administration-and-management",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 1,
+      "difficulty": 2,
+      "explanation": "Short wait times do not satisfy customers if their problems remain unresolved and require follow-up calls. Checking first-contact resolution and repeat contacts shows whether the service actually solves customer needs.",
+      "form": "A",
+      "id": "onet-13-1111-00-13",
+      "options": [
+        "Lower the wait-time target from five minutes to three minutes immediately",
+        "Check repeat-call rates and whether issues are resolved on first contact",
+        "Stop sending satisfaction surveys during busy weeks of the month",
+        "Tell agents to greet customers more warmly at the start of each call"
+      ],
+      "points": 1,
+      "prompt": "Your analysis shows customer wait times meet the 5-minute target, yet customer satisfaction scores keep dropping. What should you examine next to understand the customer experience?",
+      "skillId": "onet-customer-and-personal-service",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 3,
+      "difficulty": 3,
+      "explanation": "Validating the team's effort lowers defensiveness and opens a constructive conversation about context the data may not show. Escalating immediately or insisting the numbers cannot be questioned breaks trust and stalls improvement.",
+      "form": "A",
+      "id": "onet-13-1111-00-14",
+      "options": [
+        "Point out that your metrics come directly from system logs and cannot be disputed",
+        "End the meeting immediately and forward the report to the manager's supervisor",
+        "Soften the report's findings right away so the warehouse manager feels supported",
+        "Acknowledge the team's effort and ask which floor realities the data missed"
+      ],
+      "points": 1,
+      "prompt": "During a review meeting, a warehouse manager angrily says your efficiency study ignores how hard their team works and refuses to read your report. How should you respond?",
+      "skillId": "onet-customer-and-personal-service",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 0,
+      "difficulty": 1,
+      "explanation": "The policy states that all lodging claims need an itemized bill, even when the amount is below 500. Only standard meal expenses are exempt from receipts.",
+      "form": "A",
+      "id": "onet-13-1111-00-15",
+      "options": [
+        "No, because lodging requires an itemized bill regardless of amount",
+        "Yes, because the total cost is under the 500 approval limit",
+        "No, because every expense over 400 requires prior director sign-off",
+        "Yes, because standard travel expenses never require paper receipts"
+      ],
+      "points": 1,
+      "prompt": "A travel policy states: 'Standard meal expenses do not need receipts. Lodging requires an itemized bill. Requests over 500 require director approval before booking.' An employee submits a 450 hotel stay without an itemized bill. Should it be approved?",
+      "skillId": "onet-reading-comprehension",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 2,
+      "difficulty": 2,
+      "explanation": "The rule sets separate schedules by document type: routine files past three years with no hold are destroyed, while signed contracts stay permanently. Keeping everything wastes storage, and destroying the contract violates policy.",
+      "form": "A",
+      "id": "onet-13-1111-00-16",
+      "options": [
+        "Destroy the entire folder because four years have passed since closure",
+        "Keep the entire folder permanently because any contract blocks routine disposal",
+        "Destroy the routine project files, but retain the signed vendor contract",
+        "Hold all files for three more years until a routine audit finishes"
+      ],
+      "points": 1,
+      "prompt": "A records rule says: 'Destroy routine project files three years after closure, unless an active audit or legal hold applies. Signed contracts must be kept permanently.' Project X closed four years ago and has no audit or hold, but its folder contains a signed vendor contract. What must happen?",
+      "skillId": "onet-reading-comprehension",
+      "type": "mcq"
+    },
+    {
+      "checklist": [
+        "Meets with both Sales and Operations staff or gathers input from each team on the missing details",
+        "Agrees on a standard checklist or minimum required information before a handoff is accepted",
+        "Defines clear ownership, timing, or a follow-up check to verify the new handoff works smoothly"
+      ],
+      "difficulty": 2,
+      "form": "A",
+      "id": "onet-13-1111-00-17",
+      "points": 3,
+      "prompt": "Customer onboarding is delayed because the Sales team hands off new client accounts without complete setup details, causing the Operations team to pause work. Describe in 2 to 5 sentences how you would confer with both teams to fix this handoff.",
+      "skillId": "work-4-a-4-a-2-e-3",
+      "type": "short"
+    },
+    {
+      "checklist": [
+        "Calculates total costs including licenses, implementation, training, and ongoing support",
+        "Estimates measurable benefits such as saved staff hours, fewer errors, or faster turnaround",
+        "Compares total costs against expected benefits or payback period over a set timeframe"
+      ],
+      "difficulty": 2,
+      "form": "A",
+      "id": "onet-13-1111-00-18",
+      "points": 3,
+      "prompt": "A manager proposes buying workflow automation software to save staff time, but the annual license cost is high. Describe in 2 to 5 sentences what financial and operational data you would analyze to decide if the purchase makes sense.",
+      "skillId": "work-4-a-2-a-4-k-4",
+      "type": "short"
+    },
+    {
+      "checklist": [
+        "Uses TRIM (or Find and Replace) to remove extra spaces and UPPER, LOWER, or PROPER to standardize letter case",
+        "Uses Remove Duplicates (or a duplicate-checking rule) on the invoice ID column",
+        "Verifies cleaned data by checking row counts or spending totals before and after cleaning"
+      ],
+      "difficulty": 2,
+      "form": "A",
+      "id": "onet-13-1111-00-19",
+      "points": 3,
+      "prompt": "You exported a list of 800 vendor invoices into Microsoft Excel, but vendor names have extra spaces, mixed letter cases, and duplicate invoice IDs. Describe in 2 to 5 sentences which Excel features or functions you would use to clean this list before analyzing spending.",
+      "skillId": "excel",
+      "type": "short"
+    },
+    {
+      "checklist": [
+        "Defines the study scope, error metrics, and records needed across all shifts",
+        "Collects and reviews existing error logs, order records, and written procedures by shift",
+        "Conducts on-site observation of packing and shipping workflows across all three shifts",
+        "Interviews workers and supervisors from each shift about tools, workload, and unclear steps",
+        "Organizes and cross-checks all evidence to separate root causes from initial assumptions"
+      ],
+      "difficulty": 3,
+      "form": "A",
+      "id": "onet-13-1111-00-20",
+      "points": 5,
+      "prompt": "Practical task: Orders shipped from your company's warehouse have a rising error rate across three shifts, and supervisors blame staff carelessness. List in order the steps you would take to gather complete, unbiased performance information before recommending solutions.",
+      "skillId": "work-4-a-1-a-1-f-1",
+      "type": "practical"
+    }
+  ],
+  "reviewed": false,
+  "roleId": "onet-13-1111-00"
+}

@@ -1,0 +1,336 @@
+{
+  "questions": [
+    {
+      "answerIndex": 3,
+      "difficulty": 2,
+      "explanation": "Subtract allowable expenses from gross income (40,000), multiply by 20% (8,000), and then subtract the tax credit directly from the tax owed (6,500). Subtracting the credit before applying the tax rate treats a tax credit like a deduction, giving the wrong total of 7,700.",
+      "form": "A",
+      "id": "onet-13-2082-00-01",
+      "options": [
+        "7,700",
+        "8,000",
+        "8,500",
+        "6,500"
+      ],
+      "points": 1,
+      "prompt": "A client has 50,000 in gross business income, 10,000 in allowable expenses, and a 1,500 tax credit. The tax rate is 20% on taxable income, and no tax has been paid yet. How much tax does the client owe?",
+      "skillId": "work-4-a-1-b-3-c-3",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 1,
+      "difficulty": 3,
+      "explanation": "The total tax is 2,000 on the first 20,000 plus 3,000 on the remaining 15,000, equaling 5,000, which is 500 less than the 5,500 already paid. Applying 20% to the entire 35,000 wrongly treats the marginal rate as a flat rate.",
+      "form": "A",
+      "id": "onet-13-2082-00-02",
+      "options": [
+        "500 owed by the client",
+        "500 overpaid as refund",
+        "1,500 owed by the client",
+        "2,000 overpaid as refund"
+      ],
+      "points": 1,
+      "prompt": "A progressive tax charges 10% on the first 20,000 of taxable income and 20% on income above 20,000. A client has 35,000 in taxable income and already paid 5,500 during the year. What is the final tax result?",
+      "skillId": "work-4-a-1-b-3-c-3",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 0,
+      "difficulty": 1,
+      "explanation": "Bank statements show the store and total paid, not the specific items bought, so itemized receipts are needed to prove expenses were for business use. Thinking receipts are only for loss years or cash purchases can lead to disallowed deductions.",
+      "form": "A",
+      "id": "onet-13-2082-00-03",
+      "options": [
+        "Itemized receipts show what was bought to prove business use",
+        "Itemized receipts are needed to calculate gross sales revenue",
+        "Bank statements only need receipts when a business has losses",
+        "Card payments do not qualify as deductions without cash slips"
+      ],
+      "points": 1,
+      "prompt": "A self-employed client asks why keeping itemized receipts for business supplies matters if their bank statement already shows the total spent. What should you explain?",
+      "skillId": "work-4-a-4-b-6-k-3",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 2,
+      "difficulty": 2,
+      "explanation": "Realized gains are taxed in the year an asset is sold, so waiting until a lower-income retirement year reduces the tax rate on the gain. Settling the tax before retiring would unnecessarily apply this year's higher tax bracket.",
+      "form": "A",
+      "id": "onet-13-2082-00-04",
+      "options": [
+        "Sell this year so the tax bill is settled before retiring",
+        "Sell this year because the purchase year sets the tax rate",
+        "Wait until next year so the gain faces a lower tax rate",
+        "Wait until next year because retirement erases asset gains"
+      ],
+      "points": 1,
+      "prompt": "A client plans to retire at the end of this year and expects a much lower tax bracket next year. They want to sell an asset that has gained value, with gains taxed as regular income. What tax-planning advice should you give?",
+      "skillId": "work-4-a-4-b-6-k-3",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 2,
+      "difficulty": 2,
+      "explanation": "Clients often overlook side gigs, rentals, or interest when asked generally about income, so naming concrete examples uncovers missed items. Asking if they are sure usually gets the same brief denial without prompting their memory.",
+      "form": "A",
+      "id": "onet-13-2082-00-05",
+      "options": [
+        "Did your main employer send you the correct yearly pay summary?",
+        "Are you completely sure you have no other papers at home today?",
+        "Did you do side work, rent property, or earn interest?",
+        "Should we go ahead and submit your tax return right away?"
+      ],
+      "points": 1,
+      "prompt": "During a tax interview, a client brings only their main job's pay summary and says they had no other income. Which follow-up question best helps uncover missed taxable income?",
+      "skillId": "work-4-a-1-a-1-w-3",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 0,
+      "difficulty": 3,
+      "explanation": "You must first establish the actual floor area and exclusive business use to determine the allowable deduction, rather than accepting an unlikely percentage. Simply collecting full rent receipts or having the client sign a note does not verify that the claimed share is valid.",
+      "form": "A",
+      "id": "onet-13-2082-00-06",
+      "options": [
+        "How much space and time is used exclusively for business?",
+        "Would you prefer to remove the home claim to avoid review?",
+        "Do you have receipts showing you paid the full monthly rent?",
+        "Can you sign a note confirming the 90% share is accurate?"
+      ],
+      "points": 1,
+      "prompt": "A part-time home-based consultant lists 90% of their apartment rent and utilities as business expenses. What should you ask first during the client interview?",
+      "skillId": "work-4-a-1-a-1-w-3",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 1,
+      "difficulty": 1,
+      "explanation": "Adding dollar signs in $E$1 creates an absolute reference so the tax rate cell stays fixed when you copy the formula down. Locking $B$2 instead would reuse the first client's income on every row.",
+      "form": "A",
+      "id": "onet-13-2082-00-07",
+      "options": [
+        "=B2*E1+0",
+        "=B2*$E$1",
+        "=$B$2*E1",
+        "=SUM(B2:E1)"
+      ],
+      "points": 1,
+      "prompt": "In Microsoft Excel, client incomes are in column B (B2:B50) and a single tax rate is in E1. You enter =B2*E1 in C2 and drag it down, but rows below C2 show zero. Which formula fixes C2?",
+      "skillId": "excel",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 3,
+      "difficulty": 2,
+      "explanation": "SUMIF checks the category range for \"Business\" and adds only the matching numbers from the amount range. COUNTIF is for counting matching rows rather than adding their expense amounts.",
+      "form": "A",
+      "id": "onet-13-2082-00-08",
+      "options": [
+        "=COUNTIF(B2:B200, \"Business\", C2:C200)",
+        "=SUM(B2:B200, \"Business\", C2:C200)",
+        "=IF(B2:B200=\"Business\", C2:C200)",
+        "=SUMIF(B2:B200, \"Business\", C2:C200)"
+      ],
+      "points": 1,
+      "prompt": "In Microsoft Excel, column B lists expense categories (Business or Personal) from B2:B200, and column C lists amounts from C2:C200. Which formula totals only the Business expenses?",
+      "skillId": "excel",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 1,
+      "difficulty": 2,
+      "explanation": "Marking sold or scrapped equipment as disposed removes those items from current-year tax calculations while preserving history. Deleting prior-year entries removes needed audit records and does not properly record disposals.",
+      "form": "A",
+      "id": "onet-13-2082-00-09",
+      "options": [
+        "Change the filing status to inactive for the entire account",
+        "Verify that sold or scrapped assets are marked as disposed",
+        "Delete all asset entries from prior tax years automatically",
+        "Combine every equipment category into one single line item"
+      ],
+      "points": 1,
+      "prompt": "You import a business client's updated equipment list into property tax compliance software before preparing their return. Which check prevents taxing items the business no longer owns?",
+      "skillId": "sw-tax-compliance-property-tax-management-software",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 3,
+      "difficulty": 3,
+      "explanation": "Overriding a calculated field breaks its automatic link to input screens, so later corrections will not flow through to final totals or related schedules. It does not disable all error checks across the rest of the return, though it often creates review flags.",
+      "form": "A",
+      "id": "onet-13-2082-00-10",
+      "options": [
+        "Overrides hide the return from the firm's status dashboard",
+        "Overrides disable all error checks across the entire return",
+        "Overrides force the software to recalculate using prior rates",
+        "Overrides stop later edits from updating linked schedules"
+      ],
+      "points": 1,
+      "prompt": "While reviewing a return in tax compliance software, you notice a coworker typed manual overrides into calculated totals instead of fixing the input screens. Why is this a problem?",
+      "skillId": "sw-tax-compliance-property-tax-management-software",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 2,
+      "difficulty": 1,
+      "explanation": "The income statement summarizes revenue earned and expenses incurred over a period, such as sales and rent. Bank cash, land, and unpaid loan balances are assets and liabilities shown on the balance sheet.",
+      "form": "A",
+      "id": "onet-13-2082-00-11",
+      "options": [
+        "Total cash sitting in the business bank account",
+        "The unpaid balance on a five-year equipment loan",
+        "Annual sales revenue and office rent expenses",
+        "The value of land owned by the business"
+      ],
+      "points": 1,
+      "prompt": "You review a small business client's financial statements to calculate yearly profit. Which items belong on the income statement rather than the balance sheet?",
+      "skillId": "onet-economics-and-accounting",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 0,
+      "difficulty": 2,
+      "explanation": "Only the 2,000 interest portion is an expense because interest is the cost of borrowing. Repaying the 10,000 principal simply reduces a loan liability rather than creating a deductible business expense.",
+      "form": "A",
+      "id": "onet-13-2082-00-12",
+      "options": [
+        "2,000, because only interest is an expense",
+        "10,000, because principal lowers the debt",
+        "12,000, because all cash paid out is deductible",
+        "0, because bank loans cannot affect taxes"
+      ],
+      "points": 1,
+      "prompt": "A small business paid 12,000 toward a bank loan this year: 10,000 reduced the loan principal and 2,000 was interest. Under standard accounting, how much is a deductible business expense?",
+      "skillId": "onet-economics-and-accounting",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 0,
+      "difficulty": 2,
+      "explanation": "Comparing this year's return with last year's side by side shows exactly what changed, such as lower tax withheld or fewer credits. Simply stating that rules change feels dismissive and leaves the client confused.",
+      "form": "A",
+      "id": "onet-13-2082-00-13",
+      "options": [
+        "Compare both years side by side to explain what changed",
+        "Tell the client tax rules change and refunds are never guaranteed",
+        "File the return immediately so they receive the money faster",
+        "Offer to reduce your preparation fee to calm them down"
+      ],
+      "points": 1,
+      "prompt": "A regular client is upset because their tax refund is much smaller than last year, even though their salary stayed similar. How should you respond first?",
+      "skillId": "onet-customer-and-personal-service",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 2,
+      "difficulty": 3,
+      "explanation": "Filing guessed figures exposes the client and preparer to accuracy penalties, so you must explain the risk and work out a plan to obtain real records or request more time. Reusing last year's expenses without proof is inaccurate and violates professional standards.",
+      "form": "A",
+      "id": "onet-13-2082-00-14",
+      "options": [
+        "Use last year's expenses as an estimate to meet today's deadline",
+        "End the engagement now and ask them to find another firm",
+        "Explain the penalty risk of guessing and plan to get records",
+        "Submit zero expenses now and tell them not to amend later"
+      ],
+      "points": 1,
+      "prompt": "Two days before the filing deadline, a client with incomplete expense records asks you to estimate the missing numbers so they can file on time. What is the right service response?",
+      "skillId": "onet-customer-and-personal-service",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 3,
+      "difficulty": 1,
+      "explanation": "Only the 200 for overnight business travel qualifies, and it is limited to 50%, giving a 100 deduction. Applying 50% to the total of 300 overlooks the sentence excluding local coworker meals.",
+      "form": "A",
+      "id": "onet-13-2082-00-15",
+      "options": [
+        "300",
+        "200",
+        "150",
+        "100"
+      ],
+      "points": 1,
+      "prompt": "A tax rule states: 'Meals during overnight business travel are 50% deductible. Local meals with coworkers are not deductible.' A client spent 200 on meals during a three-night business trip and 100 on local lunches with staff. How much can be deducted?",
+      "skillId": "onet-reading-comprehension",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 1,
+      "difficulty": 2,
+      "explanation": "The homeowner who paid 1,500 with no rebate meets both conditions (main home and cost over 1,000) without triggering the exclusion. A fully rebated 2,500 upgrade is excluded by the 'unless' clause.",
+      "form": "A",
+      "id": "onet-13-2082-00-16",
+      "options": [
+        "A landlord paying 2,000 with no rebate on a rental house",
+        "A homeowner paying 1,500 with no rebate on a main home",
+        "A homeowner whose 2,500 main-home work was fully rebated",
+        "A homeowner paying 900 with no rebate on a main home"
+      ],
+      "points": 1,
+      "prompt": "A bulletin states: 'Homeowners qualify for the energy credit if improvements are installed in their main home and cost over 1,000, unless they received a government rebate covering the full cost.' Who qualifies?",
+      "skillId": "onet-reading-comprehension",
+      "type": "mcq"
+    },
+    {
+      "checklist": [
+        "Explains that taxes are no longer automatically withheld from pay by an employer",
+        "Advises setting aside a percentage of each payment or making periodic estimated tax payments",
+        "Recommends tracking business income and deductible expenses throughout the year to estimate what will be owed"
+      ],
+      "difficulty": 2,
+      "form": "A",
+      "id": "onet-13-2082-00-17",
+      "points": 3,
+      "prompt": "A client just left their salaried job to work full-time as an independent contractor and asks how to avoid a surprise tax bill next year. In 2 to 5 sentences, explain what advice you would give.",
+      "skillId": "work-4-a-4-b-6-k-3",
+      "type": "short"
+    },
+    {
+      "checklist": [
+        "Asks for the spouse's income and tax records to determine how marital status affects the return",
+        "Requests home purchase records, mortgage interest statements, or property tax documents",
+        "Checks for other changes to dependents, residency, or shared accounts during the year"
+      ],
+      "difficulty": 2,
+      "form": "A",
+      "id": "onet-13-2082-00-18",
+      "points": 3,
+      "prompt": "A returning client says nothing much changed this year, except they got married and bought a home. In 2 to 5 sentences, describe what follow-up information you should ask for during the interview.",
+      "skillId": "work-4-a-1-a-1-w-3",
+      "type": "short"
+    },
+    {
+      "checklist": [
+        "Verifies that total cells use formulas rather than hardcoded numbers",
+        "Sorts or filters the table to find duplicate rows, missing categories, or extreme amounts",
+        "Checks for text-formatted numbers that formulas skip and compares totals to source records"
+      ],
+      "difficulty": 2,
+      "form": "A",
+      "id": "onet-13-2082-00-19",
+      "points": 3,
+      "prompt": "A client sends an Excel workbook listing 300 business expenses across several categories. Before using the totals on their tax return, how do you check the spreadsheet for errors? Answer in 2 to 5 sentences.",
+      "skillId": "excel",
+      "type": "short"
+    },
+    {
+      "checklist": [
+        "Excludes the 1,000 personal meals and subtracts 4,000 business expenses from 12,000 freelance income (8,000)",
+        "Adds 60,000 salary to 8,000 net freelance income to find total taxable income (68,000)",
+        "Multiplies 68,000 taxable income by the 20% rate to find tax before credits (13,600)",
+        "Subtracts the 500 tax credit directly from the calculated tax (13,100)",
+        "Subtracts 9,000 already withheld to determine 4,100 in remaining tax owed"
+      ],
+      "difficulty": 3,
+      "form": "A",
+      "id": "onet-13-2082-00-20",
+      "points": 5,
+      "prompt": "Practical task: A client earned 60,000 in salary (with 9,000 tax already withheld) and 12,000 from freelance work, with 4,000 in business receipts and 1,000 in personal meals mixed together. They qualify for a 500 tax credit. Assuming a flat 20% tax rate, list the steps in order to find their final tax owed or refund.",
+      "skillId": "work-4-a-1-b-3-c-3",
+      "type": "practical"
+    }
+  ],
+  "reviewed": false,
+  "roleId": "onet-13-2082-00"
+}

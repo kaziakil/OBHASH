@@ -1,0 +1,336 @@
+{
+ "roleId": "onet-15-1254-00",
+ "reviewed": false,
+ "questions": [
+  {
+   "id": "onet-15-1254-00-01",
+   "skillId": "work-4-a-2-b-2-b-8",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 2,
+   "prompt": "A shop page always shows four product cards in one row. On phones the cards become too narrow to read. The number of cards per row should change with the screen width. Which CSS approach fits best?",
+   "options": [
+    "Give every card a fixed width of 25% and hide any text that does not fit",
+    "Reduce the font size on phones until the text fits inside all four cards",
+    "Use a grid with `repeat(auto-fit, minmax(240px, 1fr))` for the columns",
+    "Set the page width to 1200px so that phone users can zoom in and scroll"
+   ],
+   "answerIndex": 2,
+   "explanation": "The grid fits as many columns of at least 240px as the screen allows, so phones get fewer cards per row. Smaller text keeps four narrow cards and is still hard to read.",
+   "points": 1
+  },
+  {
+   "id": "onet-15-1254-00-02",
+   "skillId": "work-4-a-2-b-2-b-8",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 3,
+   "prompt": "A public catalogue changes once each night. Every visit builds the page from the database, and the server is overloaded by day. Pages are the same for all visitors, must load fast, and must show today's data. Which design is best?",
+   "options": [
+    "Send an empty page and let each browser request the full catalogue from the database",
+    "Let browsers keep each page for 30 days before they ask the server for it again",
+    "Keep building each page on request, but move the database to a separate server",
+    "Build the pages once after the nightly change and serve those ready-made files"
+   ],
+   "answerIndex": 3,
+   "explanation": "The content is the same for everyone and changes nightly, so building once removes the repeated daytime work. Caching for 30 days in the browser would show old data.",
+   "points": 1
+  },
+  {
+   "id": "onet-15-1254-00-03",
+   "skillId": "work-4-a-3-b-1-a-3",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 1,
+   "prompt": "Your JavaScript should send a newsletter form in the background and show a thank-you message. When the visitor presses Send, the whole page reloads instead. What should the form's `submit` handler do?",
+   "options": [
+    "Call `event.preventDefault()`",
+    "Call `window.location.reload()`",
+    "Set the form's `action` to `#`",
+    "Clear every field in the form"
+   ],
+   "answerIndex": 0,
+   "explanation": "Browsers submit the form and load a new page by default, and `preventDefault()` stops that. Changing `action` only changes the address the form is sent to.",
+   "points": 1
+  },
+  {
+   "id": "onet-15-1254-00-04",
+   "skillId": "work-4-a-3-b-1-a-3",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 2,
+   "prompt": "A page shows visitor comments with `box.innerHTML = comment`. One visitor posts a comment containing HTML that runs a script in other people's browsers. Comments should be plain text only. What is the best change to this line?",
+   "options": [
+    "Use `box.textContent = comment` instead",
+    "Use `box.innerHTML = comment.trim()` instead",
+    "Use `box.innerHTML = comment.slice(0, 200)` instead",
+    "Use `box.innerHTML = \"<p>\" + comment + \"</p>\"` instead"
+   ],
+   "answerIndex": 0,
+   "explanation": "`textContent` shows the comment as text, so the browser never treats it as HTML. Shortening, trimming or wrapping the comment still lets harmful HTML through.",
+   "points": 1
+  },
+  {
+   "id": "onet-15-1254-00-05",
+   "skillId": "work-4-a-3-b-1-f-4",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 2,
+   "prompt": "You permanently move a popular page from `/our-help` to `/support`. Many other websites link to the old address. What should you set up so that visitors and search engines reach the new page?",
+   "options": [
+    "A temporary (302) redirect from the old address to the home page",
+    "A permanent (301) redirect from the old address to the new one",
+    "A full copy of the page that stays available at both addresses",
+    "A \"page not found\" message at the old address with a search box"
+   ],
+   "answerIndex": 1,
+   "explanation": "A 301 redirect sends visitors to the right page and tells search engines that the move is permanent. Two copies can drift apart and compete in search results.",
+   "points": 1
+  },
+  {
+   "id": "onet-15-1254-00-06",
+   "skillId": "work-4-a-3-b-1-f-4",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 3,
+   "prompt": "The live site shows a wrong price and customers are complaining. The price is written in a template file. Your test site contains the correct price, but also a half-finished redesign. What should you do?",
+   "options": [
+    "Publish the test site now and finish the redesign on the live site",
+    "Apply only the price fix to the live version, test it and publish it",
+    "Finish and test the redesign first, then publish both changes together",
+    "Edit the file on the live server and leave the project code unchanged"
+   ],
+   "answerIndex": 1,
+   "explanation": "A small separate fix corrects the price quickly without releasing unfinished work. Editing only the live file is fast, but the next release from the project code would bring the wrong price back.",
+   "points": 1
+  },
+  {
+   "id": "onet-15-1254-00-07",
+   "skillId": "python-pandas",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 1,
+   "prompt": "A Python web app reads the page number from the address `?page=2` with `page = request.args.get(\"page\")`. The line `next_page = page + 1` then raises a `TypeError`. Why?",
+   "options": [
+    "The name `page` is a reserved word in Python",
+    "The value is missing because it came from a link",
+    "The value is the text \"2\", not the number 2",
+    "The plus sign cannot be used inside a web app"
+   ],
+   "answerIndex": 2,
+   "explanation": "Values in a web address arrive as text, and Python will not add a number to text. Converting it with `int()` fixes this, after checking that it is a valid number.",
+   "points": 1
+  },
+  {
+   "id": "onet-15-1254-00-08",
+   "skillId": "python-pandas",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 2,
+   "prompt": "A Python script that sends site emails uses `open(\"templates/welcome.html\")`. It works when you run it from the project folder. A scheduled job starts it from another folder and gets `FileNotFoundError`. The file is still there. What is the best fix?",
+   "options": [
+    "Add `try` and `except` so that the script continues without the file",
+    "Open the file in write mode so that Python creates it when needed",
+    "Ask the scheduler to run the script again whenever it fails",
+    "Build the file path from the location of the script itself"
+   ],
+   "answerIndex": 3,
+   "explanation": "A relative path is looked up from the folder where the script was started, so it breaks when that folder changes. Catching the error hides the problem and the email still has no template.",
+   "points": 1
+  },
+  {
+   "id": "onet-15-1254-00-09",
+   "skillId": "sql",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 2,
+   "prompt": "A blog loads page 2 with `SELECT id, title FROM posts LIMIT 10 OFFSET 10`. No posts were added, but some posts appear on both page 1 and page 2. What should you add to the query?",
+   "options": [
+    "`DISTINCT` after `SELECT`",
+    "`GROUP BY title` before `LIMIT`",
+    "`ORDER BY id` before `LIMIT`",
+    "`WHERE id > 0` before `LIMIT`"
+   ],
+   "answerIndex": 2,
+   "explanation": "Without `ORDER BY`, the database may return rows in a different order each time, so pages can overlap. `DISTINCT` only removes repeats inside one result, not between two pages.",
+   "points": 1
+  },
+  {
+   "id": "onet-15-1254-00-10",
+   "skillId": "sql",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 3,
+   "prompt": "A booking site reads `seats_left` with a `SELECT`, checks that it is above 0, then runs an `UPDATE` to subtract 1. Two people sometimes get the same last seat. Which change fixes this best?",
+   "options": [
+    "Run the `SELECT` a second time just before the `UPDATE` to check again",
+    "Disable the Book button in the browser after the visitor's first click",
+    "Put `seats_left > 0` in the `UPDATE` and check that a row was changed",
+    "Add an index on `seats_left` so that the two statements finish faster"
+   ],
+   "answerIndex": 2,
+   "explanation": "Checking and subtracting in one statement means that only one of the two bookings can take the last seat. A second `SELECT` makes the gap smaller but does not close it.",
+   "points": 1
+  },
+  {
+   "id": "onet-15-1254-00-11",
+   "skillId": "onet-computers-and-electronics",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 1,
+   "prompt": "You replace `logo.png` on the server with a new image that has the same file name. You see the new logo, but a regular customer still sees the old one. What is the most likely cause?",
+   "options": [
+    "The customer's screen is too small for the new image",
+    "The customer's internet connection is too slow to show it",
+    "The server sends old images to people who visit often",
+    "The customer's browser is using its saved copy of the file"
+   ],
+   "answerIndex": 3,
+   "explanation": "Browsers save files and reuse them when the address has not changed. A slow connection would delay the new image, not show the old one.",
+   "points": 1
+  },
+  {
+   "id": "onet-15-1254-00-12",
+   "skillId": "onet-computers-and-electronics",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 2,
+   "prompt": "Uploads suddenly fail on your web server. The disk is 100% full, and most of the space is taken by access logs from the past three years. What solves the problem and stops it from coming back?",
+   "options": [
+    "Restart the web server every night to free the disk space",
+    "Add more memory so that uploads do not need the disk",
+    "Lower the largest file size that visitors may upload",
+    "Archive old logs and set up automatic log rotation"
+   ],
+   "answerIndex": 3,
+   "explanation": "Log rotation limits how much space logs can use, so the disk does not fill again. A restart does not remove old log files, and memory is not disk space.",
+   "points": 1
+  },
+  {
+   "id": "onet-15-1254-00-13",
+   "skillId": "onet-programming",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 2,
+   "prompt": "A page lists 50 articles. The code gets the articles with one query, then runs another query inside the loop to get each author's name. The page is slow. What is the best improvement?",
+   "options": [
+    "Get the articles and author names together in one query",
+    "Show a loading picture while the 51 queries are running",
+    "Run the author query twice in case the first one is slow",
+    "Move the loop into a separate function with a clear name"
+   ],
+   "answerIndex": 0,
+   "explanation": "One joined query replaces 51 trips to the database, which is the cause of the delay. Moving the loop into a function makes the code tidier but runs the same number of queries.",
+   "points": 1
+  },
+  {
+   "id": "onet-15-1254-00-14",
+   "skillId": "onet-programming",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 3,
+   "prompt": "The delivery fee is calculated by three copies of the same code, in the cart, the checkout and the emails. The copies have small differences. The fee rule must change next week. What is the safest approach?",
+   "options": [
+    "Change the checkout copy only, because that is where customers pay",
+    "Agree the right results, write tests, then use one shared function",
+    "Replace all three with the cart copy today, because it is the oldest",
+    "Change each copy by hand and add a comment that lists the other two"
+   ],
+   "answerIndex": 1,
+   "explanation": "Agreed results and tests show which differences are mistakes, and one function keeps the fee the same everywhere. Editing three copies by hand keeps the cause of the differences.",
+   "points": 1
+  },
+  {
+   "id": "onet-15-1254-00-15",
+   "skillId": "work-4-a-3-b-1-b-2",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 1,
+   "prompt": "A website is backed up every night to a folder on the same server. What is the main weakness of this plan?",
+   "options": [
+    "Visitors will see the site from the night before",
+    "If the server is lost, the backups are lost too",
+    "The site must be taken offline to be restored",
+    "Backups made at night contain fewer of the files"
+   ],
+   "answerIndex": 1,
+   "explanation": "A failed disk or an attack on the server can destroy the site and its backups together. A copy should be kept somewhere separate.",
+   "points": 1
+  },
+  {
+   "id": "onet-15-1254-00-16",
+   "skillId": "work-4-a-3-b-1-b-2",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 2,
+   "prompt": "Editors write articles in a content management system that keeps the text in a database. You restore last night's backup of the site's files to a clean test server. The design appears, but there are no articles. What is missing from the backup plan?",
+   "options": [
+    "A copy of the database",
+    "A copy of the style files",
+    "A second copy of the files",
+    "A newer version of the system"
+   ],
+   "answerIndex": 0,
+   "explanation": "The articles live in the database, so a copy of the files alone cannot bring them back. The style files were restored, because the design appears correctly.",
+   "points": 1
+  },
+  {
+   "id": "onet-15-1254-00-17",
+   "skillId": "work-4-a-3-b-1-a-3",
+   "form": "A",
+   "type": "short",
+   "difficulty": 2,
+   "prompt": "A contact form checks for empty fields with JavaScript in the browser. The database still contains empty messages and invalid email addresses. Explain how this can happen and describe how you would change the code.",
+   "checklist": [
+    "Says that browser checks can be skipped, for example with JavaScript off or by sending a request directly",
+    "Adds checks on the server for empty fields and the email format before saving",
+    "Returns a clear error message so that the visitor can correct the form"
+   ],
+   "points": 3
+  },
+  {
+   "id": "onet-15-1254-00-18",
+   "skillId": "work-4-a-3-b-1-f-4",
+   "form": "A",
+   "type": "short",
+   "difficulty": 2,
+   "prompt": "A company's phone number changes on Monday. The old number appears in the page footer, on several pages and in a downloadable PDF. Describe how you would make this update and make sure that nothing is missed.",
+   "checklist": [
+    "Searches the whole site, including the code, the page content and the PDF, for the old number",
+    "Plans the update for Monday and tests it before it goes live",
+    "Checks the live site afterwards, including that phone links dial the new number"
+   ],
+   "points": 3
+  },
+  {
+   "id": "onet-15-1254-00-19",
+   "skillId": "python-pandas",
+   "form": "A",
+   "type": "short",
+   "difficulty": 2,
+   "prompt": "You write a Python script that reads 800 products from a CSV file (a plain text table) and adds them to a website's database. Some rows have no price or have text in the price column. Describe how the script should handle this.",
+   "checklist": [
+    "Checks or converts the price of each row before saving it",
+    "Records which rows were rejected and why, so that someone can correct them",
+    "Avoids a half-finished or doubled import, for example with a transaction or a check for existing products"
+   ],
+   "points": 3
+  },
+  {
+   "id": "onet-15-1254-00-20",
+   "skillId": "work-4-a-2-b-2-b-8",
+   "form": "A",
+   "type": "practical",
+   "difficulty": 3,
+   "prompt": "Practical task: A public library wants a web page where members can book one of six study rooms for one hour. Staff must be able to cancel bookings. Many members use phones. List, in order, the steps you would take to design this web application, from first talk to launch.",
+   "checklist": [
+    "Asks staff and members about needs and booking rules before designing",
+    "Sketches the main screens, such as free times, booking and confirmation, with phones in mind",
+    "Plans the stored data, including rooms, members and bookings with a date and time",
+    "Includes a rule that stops two bookings of the same room and hour, and limits cancelling other people's bookings to staff",
+    "Tests with real users or on several devices and browsers before launch"
+   ],
+   "points": 5
+  }
+ ]
+}

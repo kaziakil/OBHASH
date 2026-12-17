@@ -1,0 +1,336 @@
+{
+  "questions": [
+    {
+      "answerIndex": 0,
+      "difficulty": 2,
+      "explanation": "When a labor manual marks an operation as included in another task, billing both in full double-counts the same work. Splitting the overlap or paying both charges overpays for labor already covered by the bumper removal.",
+      "form": "A",
+      "id": "onet-13-1032-00-01",
+      "options": [
+        "Remove the overlapping headlamp removal time and keep only non-included steps.",
+        "Approve both full labor times because two separate exterior parts are removed.",
+        "Split the extra headlamp removal charge evenly between the insurer and the shop.",
+        "Delete the bumper removal charge and leave only the separate headlamp labor."
+      ],
+      "points": 1,
+      "prompt": "A shop's estimate charges full labor to remove and install a bumper cover, plus full separate labor to remove the headlamp, even though the manual lists headlamp removal as included with bumper removal. How should you adjust the estimate?",
+      "skillId": "work-4-a-2-b-1-a-6",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 2,
+      "difficulty": 3,
+      "explanation": "Comparing net cost shows that paying 10,000 market value minus 3,200 salvage recovery costs less than spending 7,200 on repairs with probable hidden damage. Authorizing repairs just because visible costs are below market value ignores salvage recovery.",
+      "form": "A",
+      "id": "onet-13-1032-00-02",
+      "options": [
+        "Authorize repairs right away because visible repair costs stay under market value.",
+        "Wait until full repairs finish before comparing total cost with market value.",
+        "Declare a total loss because repair cost plus salvage exceeds market value.",
+        "Pay the salvage offer directly to the shop as a credit toward frame work."
+      ],
+      "points": 1,
+      "prompt": "A vehicle's pre-accident market value is 10,000. Initial visible repairs cost 7,200, hidden frame damage is likely, and salvage buyers offer 3,200 for the wreck. What is the best economic decision?",
+      "skillId": "work-4-a-2-b-1-a-6",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 1,
+      "difficulty": 1,
+      "explanation": "An appraiser must verify every invoice line against the approved estimate and check documentation before authorizing extra payment. Approving unverified charges wastes claim funds, while rejecting charges without review risks delaying valid work.",
+      "form": "A",
+      "id": "onet-13-1032-00-03",
+      "options": [
+        "Approve the full invoice right away so the vehicle owner avoids extra pickup delays.",
+        "Compare each invoice line to the approved estimate and ask for proof.",
+        "Subtract the extra charges without telling the shop or reviewing any records.",
+        "Send the invoice back to the shop and tell the owner to pay the difference."
+      ],
+      "points": 1,
+      "prompt": "You receive a repair shop's final invoice that is higher than the approved estimate because it includes charges for unapproved wheel alignment and extra storage days. What should you do first?",
+      "skillId": "work-4-a-2-a-3-c-2",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 3,
+      "difficulty": 2,
+      "explanation": "Routine maintenance keeps a vehicle in average condition and does not raise market value, whereas a verified major replacement like a new engine may justify an adjustment. Rejecting all receipts or adding routine maintenance costs gives an inaccurate valuation.",
+      "form": "A",
+      "id": "onet-13-1032-00-04",
+      "options": [
+        "Add the full retail amount of both the engine and oil bills to market value.",
+        "Reject all submitted receipts because valuation uses only age and odometer reading.",
+        "Count only the routine oil change receipts because they prove regular vehicle care.",
+        "Check the paid engine receipt for a value adjustment and exclude routine upkeep."
+      ],
+      "points": 1,
+      "prompt": "After a total loss, a vehicle owner sends receipts for a new engine installed two months ago and routine oil changes, asking to raise the market value. How should you treat these financial records?",
+      "skillId": "work-4-a-2-a-3-c-2",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 3,
+      "difficulty": 2,
+      "explanation": "Surface rust and faded paint inside a dent show older exposure rather than fresh impact damage, meaning the front fender was damaged before this crash. Treating prior damage as part of the new claim overstates crash repairs.",
+      "form": "A",
+      "id": "onet-13-1032-00-05",
+      "options": [
+        "The rear impact caused stress cracks on the front fender that rusted right away.",
+        "Both damaged panels belong on the current estimate without any further checking.",
+        "The entire vehicle needs a full repaint so the old front panel matches the rear.",
+        "The front fender dent is old unrelated damage and separate from this crash."
+      ],
+      "points": 1,
+      "prompt": "During a walk-around inspection after a rear-end crash, you notice faded paint, surface rust inside a dent on the front fender, and fresh scrapes on the rear bumper. What does this tell you?",
+      "skillId": "work-4-a-1-b-2-d-1",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 1,
+      "difficulty": 3,
+      "explanation": "Silt inside the glove box and moisture under seat mounts prove standing water rose above cabin floor wiring harnesses even after surface drying. Mud in wheel wells or leaves on the cowl happen in ordinary wet driving.",
+      "form": "A",
+      "id": "onet-13-1032-00-06",
+      "options": [
+        "Mud splashes on the lower rocker panels and inside the outer wheel wells.",
+        "A silt line inside the glove box and moisture under the seat track bolts.",
+        "Condensation inside one headlamp housing that already has a cracked lens.",
+        "Leaves and wet dirt resting on top of the windshield cowl under the hood."
+      ],
+      "points": 1,
+      "prompt": "A vehicle arrives after heavy street flooding, but the carpets feel dry and the engine starts normally. Which inspection finding best proves water entered deep enough to threaten hidden electrical systems?",
+      "skillId": "work-4-a-1-b-2-d-1",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 2,
+      "difficulty": 1,
+      "explanation": "Disassembler software translates compiled machine bytes into human-readable assembly instructions when source code is unavailable. Original comments and variable names are discarded during compilation and cannot be recovered by disassembly.",
+      "form": "A",
+      "id": "onet-13-1032-00-07",
+      "options": [
+        "It repairs corrupt sensor wiring inside the physical engine harness.",
+        "It restores the original programmer comments and source file names.",
+        "It converts raw machine bytes into readable assembly instructions.",
+        "It clears stored crash fault codes from the live vehicle memory."
+      ],
+      "points": 1,
+      "prompt": "An appraiser receives a raw binary firmware file pulled from a vehicle's engine control module after a claim dispute. What does disassembler software do with this binary file?",
+      "skillId": "sw-disassembler-software",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 0,
+      "difficulty": 2,
+      "explanation": "A disassembler decodes bytes using the target chip's instruction set and memory layout, so the wrong processor type or load address produces invalid instructions and broken references. Deleting file headers arbitrarily shifts code offsets even further.",
+      "form": "A",
+      "id": "onet-13-1032-00-08",
+      "options": [
+        "Confirm the selected processor type and load address match the chip.",
+        "Delete the header bytes from the file so instructions start at zero.",
+        "Run the binary file on a live vehicle controller before inspecting it.",
+        "Recompile the unreadable output into a fresh binary before checking."
+      ],
+      "points": 1,
+      "prompt": "You load a binary dump from a damaged vehicle's airbag control module into disassembler software, but the output shows invalid instructions and broken jump targets. What should you check first?",
+      "skillId": "sw-disassembler-software",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 2,
+      "difficulty": 2,
+      "explanation": "An appraiser builds trust by listening respectfully and explaining the objective comparison of repair cost against pre-accident market value. Promising a total loss early or claiming deployed airbags make every vehicle unrepairable gives misleading information.",
+      "form": "A",
+      "id": "onet-13-1032-00-09",
+      "options": [
+        "Agree on the spot so the vehicle owner stays calm during your lot inspection.",
+        "Tell the owner that deployed airbags automatically make every car unrepairable.",
+        "Listen calmly and explain that repair cost versus market value decides this.",
+        "Hand the owner off to the body shop manager to explain the final decision."
+      ],
+      "points": 1,
+      "prompt": "During your inspection, an upset car owner insists you declare the vehicle a total loss right away because the airbags deployed. How should you respond?",
+      "skillId": "onet-customer-and-personal-service",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 0,
+      "difficulty": 3,
+      "explanation": "Acknowledging the customer's concern and arranging a joint re-inspection with the shop finds the actual cause of the rattle before approving major parts. Dismissing the caller or ordering a full suspension unseen either fails the customer or wastes repair costs.",
+      "form": "A",
+      "id": "onet-13-1032-00-10",
+      "options": [
+        "Acknowledge the concern and schedule a joint re-inspection with the shop.",
+        "Tell the customer the claim is closed and repairs are strictly the shop's fault.",
+        "Approve a full suspension replacement immediately to restore customer trust.",
+        "Ask the customer to pay another garage for a second opinion at their own cost."
+      ],
+      "points": 1,
+      "prompt": "After repairs finish, a customer calls upset about a new front-end rattle and demands you order the shop to replace the whole suspension. What is the best service response?",
+      "skillId": "onet-customer-and-personal-service",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 3,
+      "difficulty": 1,
+      "explanation": "Clear appraisal notes state the exact location, size of damage, and recommended repair action in neutral terms. Vague descriptions or blaming the driver make estimates hard to audit and settle.",
+      "form": "A",
+      "id": "onet-13-1032-00-11",
+      "options": [
+        "Rear door looks badly smashed and will likely need expensive shop work.",
+        "Driver backed carelessly into a pole and ruined the left side of the car.",
+        "Door has a few dents; repair whatever hidden issues show up during teardown.",
+        "Left rear door skin creased 25 cm; replace door panel and blend paint."
+      ],
+      "points": 1,
+      "prompt": "Which note on an insurance appraisal form best documents damage to a vehicle's rear door?",
+      "skillId": "written-communication",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 1,
+      "difficulty": 2,
+      "explanation": "Citing objective measurement evidence alongside what is approved gives a clear, professional reason the shop can verify or respond to. Simply quoting cost rules or sending the whole file without explanation causes repeated disputes.",
+      "form": "A",
+      "id": "onet-13-1032-00-12",
+      "options": [
+        "Write only that the request is denied under standard company cost-control rules.",
+        "Cite the frame measurements showing zero shift and state the approved steps.",
+        "Point out that the shop often pads labor hours and cannot justify frame billing.",
+        "Attach the entire claim file without notes so the estimator searches for reasons."
+      ],
+      "points": 1,
+      "prompt": "You must write a formal note explaining to a repair shop why three hours of frame-pulling labor are denied on a supplement. Which approach makes your written message clearest?",
+      "skillId": "written-communication",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 1,
+      "difficulty": 2,
+      "explanation": "A side impact strong enough to bend a control arm transfers force into the knuckle, tie rod, and steering rack, so those safety-critical parts must be inspected for hidden damage. Relying on an alignment or replacing only the arm leaves bent steering parts unaddressed.",
+      "form": "A",
+      "id": "onet-13-1032-00-13",
+      "options": [
+        "Schedule a wheel alignment first and replace parts only if the alignment fails.",
+        "Inspect the tie rods, steering rack, and knuckle for hidden bends or cracks.",
+        "Estimate only the bent control arm because the tire still holds air pressure.",
+        "Replace the entire front axle assembly automatically without checking joints."
+      ],
+      "points": 1,
+      "prompt": "A car took a curb impact on the front right wheel. The tire holds air, but the steering wheel sits crooked and the lower control arm is bent. What mechanical check is most important next?",
+      "skillId": "work-4-a-1-b-2-d-2",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 3,
+      "difficulty": 3,
+      "explanation": "A cracked plastic radiator tank with dried coolant residue will fail under operating heat and pressure, so the radiator needs replacement and the system must be pressure-tested for hidden leaks. Waiting for a cold drip or sealing plastic risks engine overheating.",
+      "form": "A",
+      "id": "onet-13-1032-00-14",
+      "options": [
+        "Leave the radiator on the car because the engine idles with no active drip.",
+        "Repair the plastic tank crack with sealant and test the fan switch only.",
+        "Flush and refill the cooling system only since the crack stays dry cold.",
+        "Replace the cracked radiator and pressure-test the cooling system."
+      ],
+      "points": 1,
+      "prompt": "After a front collision, the radiator support is pushed back slightly, the plastic radiator tank shows a hairline crack with dried coolant residue, and the engine still idles smoothly. What should you conclude?",
+      "skillId": "work-4-a-1-b-2-d-2",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 0,
+      "difficulty": 1,
+      "explanation": "Wrinkled metal and cracked factory seam sealer on a rail show that crash energy bent the structural member beyond cosmetic parts. Frame measurement is needed to check alignment and plan structural repair or replacement.",
+      "form": "A",
+      "id": "onet-13-1032-00-15",
+      "options": [
+        "Structural rail damage needing frame measurement and repair.",
+        "Normal factory undercoating texture applied on the assembly line.",
+        "Superficial bumper cover scuffing needing only exterior refinishing.",
+        "Routine exhaust hanger wear caused by normal driving over bumpy roads."
+      ],
+      "points": 1,
+      "prompt": "You inspect the rear underside after a heavy rear impact and see wrinkled metal and cracked factory seam sealer along a rear frame rail. What does this indicate?",
+      "skillId": "work-4-a-1-b-2-d-6",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 2,
+      "difficulty": 2,
+      "explanation": "Tight door gaps and roof ripples away from the direct hit show that impact force traveled through the unibody structure and moved the pillar or quarter structure. Treating this as isolated surface damage misses structural realignment.",
+      "form": "A",
+      "id": "onet-13-1032-00-16",
+      "options": [
+        "Only the outer door edge was clipped by loose debris during the rear impact.",
+        "The roof ripple is unrelated hail wear that requires simple paintless dent work.",
+        "Crash force transferred forward through the structure, shifting the pillar.",
+        "Installing a new bumper cover will pull the tight door gap back into alignment."
+      ],
+      "points": 1,
+      "prompt": "A sedan was struck in the rear quarter panel. Looking further forward, you notice a tight gap at the top of the rear door and a slight ripple in the roof panel. What does this finding mean?",
+      "skillId": "work-4-a-1-b-2-d-6",
+      "type": "mcq"
+    },
+    {
+      "checklist": [
+        "Checks itemized dates and times on the invoice against crash, tow, and release records to verify storage days and after-hours charges",
+        "Compares billed rates and fees against standard tow rates or prior rate agreements",
+        "Verifies proof of authorization or scene logs for extra services such as winching or special equipment"
+      ],
+      "difficulty": 2,
+      "form": "A",
+      "id": "onet-13-1032-00-17",
+      "points": 3,
+      "prompt": "A towing company submits a large bill listing winching, after-hours release, daily storage, and administrative fees for a wrecked vehicle. Explain what financial records you would check and how you verify whether each charge is valid.",
+      "skillId": "work-4-a-2-a-3-c-2",
+      "type": "short"
+    },
+    {
+      "checklist": [
+        "Verifies the vehicle identification number, license plate, and odometer reading match the claim file",
+        "Records the vehicle's trim level, installed options, tires, and overall pre-accident condition",
+        "Photographs all four corners and general damage zones, noting any prior unrelated damage"
+      ],
+      "difficulty": 2,
+      "form": "A",
+      "id": "onet-13-1032-00-18",
+      "points": 3,
+      "prompt": "You arrive at a storage lot to inspect a collision-damaged car for the first time. Describe the checks and documentation you complete before listing individual repair parts.",
+      "skillId": "work-4-a-1-b-2-d-1",
+      "type": "short"
+    },
+    {
+      "checklist": [
+        "Loads the damaged module's firmware dump alongside a known factory reference binary using matching chip settings",
+        "Compares disassembled functions, control flow, or table references to locate altered instructions",
+        "Documents the exact memory addresses and instruction differences found between the two binaries"
+      ],
+      "difficulty": 2,
+      "form": "A",
+      "id": "onet-13-1032-00-19",
+      "points": 3,
+      "prompt": "A vehicle owner claims a control module failed on its own, while an investigator suspects unauthorized performance tuning. Explain how you would use disassembler software on a firmware dump from the module to check for changes.",
+      "skillId": "sw-disassembler-software",
+      "type": "short"
+    },
+    {
+      "checklist": [
+        "Inspects the disassembled vehicle or clear teardown photos to verify all newly claimed damage",
+        "Compares the shop's added labor hours and part prices against standard cost manuals and available part types",
+        "Checks whether the updated total repair cost still makes repair practical compared with pre-accident value",
+        "Discusses each line-item difference with the shop estimator to agree on revised parts, labor, and rates",
+        "Documents the agreed estimate or arranges an independent re-appraisal if the cost disagreement cannot be resolved"
+      ],
+      "difficulty": 3,
+      "form": "A",
+      "id": "onet-13-1032-00-20",
+      "points": 5,
+      "prompt": "Practical task: After teardown, a repair shop sends a supplement estimate that doubles your original repair cost using higher labor rates and new factory parts. List the steps, in order, to review the supplement, verify fair repair costs, and reach a settlement.",
+      "skillId": "work-4-a-2-b-1-a-6",
+      "type": "practical"
+    }
+  ],
+  "reviewed": false,
+  "roleId": "onet-13-1032-00"
+}

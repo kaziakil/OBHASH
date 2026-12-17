@@ -1,0 +1,336 @@
+{
+  "roleId": "onet-47-2152-00",
+  "reviewed": false,
+  "questions": [
+    {
+      "id": "onet-47-2152-00-01",
+      "skillId": "work-4-a-3-b-4-a-3",
+      "form": "A",
+      "type": "mcq",
+      "difficulty": 2,
+      "prompt": "An older screw-down tap keeps dripping from its spout, even when it is closed firmly. What is the most likely cause?",
+      "options": [
+        "A worn washer or seat inside the tap",
+        "A loose nut that holds the tap to the sink",
+        "A blocked screen at the end of the spout",
+        "A crack in the waste pipe below the sink"
+      ],
+      "answerIndex": 0,
+      "explanation": "The washer pressing on its seat is what stops the water, so wear there lets it drip. A blocked screen slows the flow but does not make a closed tap drip.",
+      "points": 1
+    },
+    {
+      "id": "onet-47-2152-00-02",
+      "skillId": "work-4-a-3-b-4-a-3",
+      "form": "A",
+      "type": "mcq",
+      "difficulty": 3,
+      "prompt": "When a washing machine empties, dirty water rises in the shower and the toilet on the same floor. Each of these drains slowly on its own too. What should you do first?",
+      "options": [
+        "Clean the shower trap, since its opening is the lowest",
+        "Remove the toilet and replace the seal under it",
+        "Clear the main drain they share, from an access point",
+        "Fit a stronger pump to the washing machine outlet"
+      ],
+      "answerIndex": 2,
+      "explanation": "Several fixtures backing up together points to a blockage in the pipe they share. Cleaning one trap would not explain or cure the trouble in the others.",
+      "points": 1
+    },
+    {
+      "id": "onet-47-2152-00-03",
+      "skillId": "work-4-a-3-a-2-aq-3",
+      "form": "A",
+      "type": "mcq",
+      "difficulty": 1,
+      "prompt": "You are joining two threaded metal water fittings and will use thread seal tape. How should you put the tape on?",
+      "options": [
+        "Around the male threads, in the tightening direction",
+        "Around the male threads, against the tightening direction",
+        "Around the outside of the joint, after it is tightened",
+        "Inside the female fitting, pressed in as a loose ball"
+      ],
+      "answerIndex": 0,
+      "explanation": "Tape wound in the tightening direction stays in the threads as the fitting turns. Wound the other way, it comes loose and bunches up.",
+      "points": 1
+    },
+    {
+      "id": "onet-47-2152-00-04",
+      "skillId": "work-4-a-3-a-2-aq-3",
+      "form": "A",
+      "type": "mcq",
+      "difficulty": 2,
+      "prompt": "A long horizontal waste pipe was hung with too few supports, and it now sags in the middle. What problem will this most likely cause?",
+      "options": [
+        "Waste will settle in the low part and block the pipe",
+        "Waste will flow too fast and wear out the far joint",
+        "Hot water will flow back towards the kitchen sink",
+        "Water pressure will fall at the taps on that floor"
+      ],
+      "answerIndex": 0,
+      "explanation": "A waste pipe needs a steady slope, and a low spot holds water and solids. It is separate from the supply pipes, so tap pressure does not change.",
+      "points": 1
+    },
+    {
+      "id": "onet-47-2152-00-05",
+      "skillId": "work-4-a-3-a-2-ai-2",
+      "form": "A",
+      "type": "mcq",
+      "difficulty": 2,
+      "prompt": "You will weld two steel pipe ends that are rusty and oily. What should you do before welding?",
+      "options": [
+        "Weld slowly, so that the rust and oil burn away",
+        "Brush off the loose rust and use a thicker rod",
+        "Heat the ends until the oil stops smoking",
+        "Clean the ends to bright metal and line them up"
+      ],
+      "answerIndex": 3,
+      "explanation": "Rust and oil cause holes and weak spots, so the metal must be clean, and the ends must be aligned. Burning the oil off leaves dirt behind and makes harmful smoke.",
+      "points": 1
+    },
+    {
+      "id": "onet-47-2152-00-06",
+      "skillId": "work-4-a-3-a-2-ai-2",
+      "form": "A",
+      "type": "mcq",
+      "difficulty": 3,
+      "prompt": "You must weld a steel pipe that carried fuel gas. The section is shut off, separated from the supply and looks empty. What must happen before any flame or arc is used?",
+      "options": [
+        "The ends are left open for a few minutes so gas can escape",
+        "The pipe is purged, tested for gas and cleared for hot work",
+        "The valve is opened slightly so that no air can get inside",
+        "The outside is wetted with water so that it cannot ignite"
+      ],
+      "answerIndex": 1,
+      "explanation": "Gas left in an empty-looking pipe can explode, so it must be purged and a gas test must show that it is safe. Opening the ends for a few minutes proves nothing.",
+      "points": 1
+    },
+    {
+      "id": "onet-47-2152-00-07",
+      "skillId": "onet-building-and-construction",
+      "form": "A",
+      "type": "mcq",
+      "difficulty": 1,
+      "prompt": "You have marked a hole for a waste pipe, and you find that it falls on a beam that holds up the floor. What should you do?",
+      "options": [
+        "Cut the beam and add a metal plate later",
+        "Cut a deep notch instead of a full hole",
+        "Stop and ask before you cut into the beam",
+        "Cut halfway now and the rest another day"
+      ],
+      "answerIndex": 2,
+      "explanation": "Cutting a beam can weaken the building, so the right person must decide or the pipe must move. A deep notch can weaken a beam just as badly.",
+      "points": 1
+    },
+    {
+      "id": "onet-47-2152-00-08",
+      "skillId": "onet-building-and-construction",
+      "form": "A",
+      "type": "mcq",
+      "difficulty": 2,
+      "prompt": "You have laid pipes that will be covered by a concrete floor tomorrow. What must be done before the concrete is poured?",
+      "options": [
+        "Connect the basins and taps to the open pipe ends",
+        "Test the pipes for leaks and fix them firmly in place",
+        "Loosen the joints a little so that the pipes can move",
+        "Remove the caps on the pipe ends to let air escape"
+      ],
+      "answerIndex": 1,
+      "explanation": "A leak under concrete is very hard to repair, and loose pipes can shift during the pour. The end caps must stay on to keep concrete out.",
+      "points": 1
+    },
+    {
+      "id": "onet-47-2152-00-09",
+      "skillId": "onet-mechanical",
+      "form": "A",
+      "type": "mcq",
+      "difficulty": 2,
+      "prompt": "A water pump sounds as if it has gravel inside, and its flow is low. The pump is clean inside, but the strainer on its inlet is almost blocked. What is happening?",
+      "options": [
+        "The motor is turning in the wrong direction",
+        "The outlet pipe is too wide for the pump",
+        "The pump is getting more water than it can move",
+        "The pump is not getting enough water at its inlet"
+      ],
+      "answerIndex": 3,
+      "explanation": "With a blocked inlet, vapour bubbles form and collapse in the pump, which sounds like gravel and can damage it. The blocked strainer explains both the noise and the low flow.",
+      "points": 1
+    },
+    {
+      "id": "onet-47-2152-00-10",
+      "skillId": "onet-mechanical",
+      "form": "A",
+      "type": "mcq",
+      "difficulty": 3,
+      "prompt": "Pipes bang loudly each time a washing machine's fast valve closes. The pipes are fixed well, and the water pressure is normal. What is the best repair?",
+      "options": [
+        "Wrap the pipes near the machine in thick foam",
+        "Fit a shock arrester close to the machine's valve",
+        "Fit a pump to raise the pressure in the pipes",
+        "Replace the valve with one that closes faster"
+      ],
+      "answerIndex": 1,
+      "explanation": "The noise comes from moving water that is stopped suddenly, and an arrester absorbs that shock. Foam may soften the sound, but the shock still stresses the joints.",
+      "points": 1
+    },
+    {
+      "id": "onet-47-2152-00-11",
+      "skillId": "critical-thinking",
+      "form": "A",
+      "type": "mcq",
+      "difficulty": 1,
+      "prompt": "In a house, all taps and water-using machines are off, but the water meter keeps turning. What does this most likely mean?",
+      "options": [
+        "Water is leaking somewhere after the meter",
+        "Water is leaking in the street before the meter",
+        "The water pressure in the house is too low",
+        "The water heater has been switched off"
+      ],
+      "answerIndex": 0,
+      "explanation": "The meter turns only when water passes through it, so water is going somewhere in the house. A leak before the meter would not turn it.",
+      "points": 1
+    },
+    {
+      "id": "onet-47-2152-00-12",
+      "skillId": "critical-thinking",
+      "form": "A",
+      "type": "mcq",
+      "difficulty": 2,
+      "prompt": "A ceiling below a bathroom gets wet only after someone showers. It stays dry on rainy days and when only the basin is used. The water supply is always on. Which cause fits best?",
+      "options": [
+        "A hole in the main cold supply pipe",
+        "A leak in the roof above the bathroom",
+        "A leak at the shower drain connection",
+        "A blocked waste pipe under the basin"
+      ],
+      "answerIndex": 2,
+      "explanation": "The leak appears only when water goes down the shower, which points to the drain side. A supply pipe is always under pressure, so a hole there would leak all day.",
+      "points": 1
+    },
+    {
+      "id": "onet-47-2152-00-13",
+      "skillId": "work-4-a-1-b-3-a-16",
+      "form": "A",
+      "type": "mcq",
+      "difficulty": 2,
+      "prompt": "Two fittings are fixed in place. The gap between their faces is 500 mm. The pipe must go 15 mm into each fitting. How long should you cut the pipe?",
+      "options": [
+        "485 mm",
+        "500 mm",
+        "515 mm",
+        "530 mm"
+      ],
+      "answerIndex": 3,
+      "explanation": "Add the depth at both ends: 500 + 15 + 15 = 530 mm. Adding it only once gives 515 mm, which is too short for one fitting.",
+      "points": 1
+    },
+    {
+      "id": "onet-47-2152-00-14",
+      "skillId": "work-4-a-1-b-3-a-16",
+      "form": "A",
+      "type": "mcq",
+      "difficulty": 3,
+      "prompt": "A drawing puts the centre of a toilet outlet 300 mm from the finished wall. The wall is still bare. Board and tiles that are 25 mm thick together will be added to it. How far from the bare wall should the centre be?",
+      "options": [
+        "275 mm",
+        "300 mm",
+        "312 mm",
+        "325 mm"
+      ],
+      "answerIndex": 3,
+      "explanation": "The finished wall will stand 25 mm in front of the bare wall, so the distance is 300 + 25 = 325 mm. Using 300 mm would leave the toilet too close to the tiles.",
+      "points": 1
+    },
+    {
+      "id": "onet-47-2152-00-15",
+      "skillId": "work-4-a-3-a-2-ao-5",
+      "form": "A",
+      "type": "mcq",
+      "difficulty": 1,
+      "prompt": "You must mark pipe brackets at exactly the same height on two opposite walls. The floor is not flat. Which tool is best?",
+      "options": [
+        "A steel ruler",
+        "A pipe wrench",
+        "A laser level",
+        "A chalk stick"
+      ],
+      "answerIndex": 2,
+      "explanation": "A laser level gives one true level line on both walls. Measuring up from an uneven floor with a ruler gives different heights.",
+      "points": 1
+    },
+    {
+      "id": "onet-47-2152-00-16",
+      "skillId": "work-4-a-3-a-2-ao-5",
+      "form": "A",
+      "type": "mcq",
+      "difficulty": 2,
+      "prompt": "A straight vertical pipe will pass through three floors. How should you mark the holes so that they line up?",
+      "options": [
+        "Measure the same distance from a wall on each floor",
+        "Use a plumb line or vertical laser from the first mark",
+        "Mark each floor by looking down through the last hole",
+        "Use a short level on the first floor and copy it by eye"
+      ],
+      "answerIndex": 1,
+      "explanation": "A plumb line or vertical laser gives a true vertical line through all the floors. Walls are often not exactly above each other, so measuring from them can be wrong.",
+      "points": 1
+    },
+    {
+      "id": "onet-47-2152-00-17",
+      "skillId": "work-4-a-3-a-2-aq-3",
+      "form": "A",
+      "type": "short",
+      "difficulty": 2,
+      "prompt": "You must join a plastic water pipe to a plastic fitting with solvent cement (a glue that melts the surfaces together). Describe how you would make a joint that does not leak.",
+      "checklist": [
+        "Cuts the pipe square, removes rough edges, and cleans and dries the surfaces",
+        "Puts an even layer of the correct cement on the parts to be joined",
+        "Pushes the pipe fully in, holds it, and lets it set before turning on water"
+      ],
+      "points": 3
+    },
+    {
+      "id": "onet-47-2152-00-18",
+      "skillId": "work-4-a-3-a-2-ai-2",
+      "form": "A",
+      "type": "short",
+      "difficulty": 2,
+      "prompt": "You have just welded a joint in a steel water pipe. Describe how you would check the weld before the pipe is put into use.",
+      "checklist": [
+        "Lets the joint cool and cleans off slag and loose metal so the weld can be seen",
+        "Looks all the way around for cracks, holes or gaps",
+        "Pressure tests the pipe and watches the joint and gauge for a leak"
+      ],
+      "points": 3
+    },
+    {
+      "id": "onet-47-2152-00-19",
+      "skillId": "onet-building-and-construction",
+      "form": "A",
+      "type": "short",
+      "difficulty": 2,
+      "prompt": "You must cut a channel in a wall of an old, occupied building to fit a new water pipe. Describe what you would check before you start cutting.",
+      "checklist": [
+        "Checks for electrical wires and other pipes hidden in the wall",
+        "Finds out whether the wall helps to hold up the building",
+        "Checks for harmful old materials, or plans how to protect people from dust"
+      ],
+      "points": 3
+    },
+    {
+      "id": "onet-47-2152-00-20",
+      "skillId": "work-4-a-3-b-4-a-3",
+      "form": "A",
+      "type": "practical",
+      "difficulty": 3,
+      "prompt": "Practical task: The small shut-off valve under a kitchen sink is leaking from its body and must be replaced. People live in the home. Write the steps you would take, in order, from arrival until the job is finished.",
+      "checklist": [
+        "Tells the people in the home and shuts off the water before the faulty valve",
+        "Opens a tap to release pressure and catches the water left in the pipe",
+        "Removes the old valve and checks and cleans the end of the pipe",
+        "Fits a valve of the right type and size, sealed and tightened correctly",
+        "Turns the water on slowly and checks the valve and joints for leaks"
+      ],
+      "points": 5
+    }
+  ]
+}

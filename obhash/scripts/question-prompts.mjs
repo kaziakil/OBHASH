@@ -10,6 +10,18 @@ const ids = process.argv.slice(2);
 for (const id of ids) if (!roles.some((r) => r.id === id)) throw new Error(`No role with id ${id} in data/onet-roles.json.`);
 const written = (id) => access(`data/questions/${id}.json`).then(() => true, () => false);
 
+/** Places for the right answers: each of the 4 equally often, in an order that differs per role but stays the same on every run. */
+function mixed(count, seed) {
+  const list = Array.from({ length: count }, (_, i) => i % 4);
+  let x = (seed + 1) * 2654435761 >>> 0;
+  for (let i = count - 1; i > 0; i--) {
+    x = (Math.imul(x ^ (x >>> 15), 2246822519) + 3266489917) >>> 0;
+    const j = x % (i + 1);
+    [list[i], list[j]] = [list[j], list[i]];
+  }
+  return list;
+}
+
 /** Fixed here, not by the AI, so every skill is covered and the right answers are spread evenly over the 4 places. */
 function plan(role, n) {
   const s = role.skills;
@@ -18,8 +30,8 @@ function plan(role, n) {
     ...s.slice(1, 4).map((skill) => ({ skill, type: "short", difficulty: 2 })),
     { skill: s[0], type: "practical", difficulty: 3 },
   ];
-  const places = [2, 0, 3, 1, 1, 3, 0, 2, 0, 2, 1, 3, 3, 1, 2, 0]; // each place 4 times; shifted per role
-  return rows.map((r, i) => ({ ...r, id: `${role.id}-${String(i + 1).padStart(2, "0")}`, answer: r.type === "mcq" ? (places[i] + n) % 4 : "-" }));
+  const places = mixed(rows.filter((r) => r.type === "mcq").length, n);
+  return rows.map((r, i) => ({ ...r, id: `${role.id}-${String(i + 1).padStart(2, "0")}`, answer: r.type === "mcq" ? places[i] : "-" }));
 }
 
 await mkdir(OUT, { recursive: true });

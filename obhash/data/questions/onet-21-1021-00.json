@@ -1,0 +1,336 @@
+{
+  "roleId": "onet-21-1021-00",
+  "reviewed": false,
+  "questions": [
+    {
+      "id": "onet-21-1021-00-01",
+      "skillId": "work-4-a-3-b-6-c-6",
+      "form": "A",
+      "type": "mcq",
+      "difficulty": 2,
+      "prompt": "You are writing the \"What I observed\" section of a home visit report. Which sentence belongs there?",
+      "options": [
+        "The mother clearly does not care whether the children eat",
+        "The home was in a state that no child should live in",
+        "The family is the kind that does not listen to advice",
+        "The only food in the kitchen was rice and a jar of jam"
+      ],
+      "answerIndex": 3,
+      "explanation": "It says what was seen, so another reader can check it and weigh it. Calling the home unfit is a judgement, and the reader cannot tell what it was based on.",
+      "points": 1
+    },
+    {
+      "id": "onet-21-1021-00-02",
+      "skillId": "work-4-a-3-b-6-c-6",
+      "form": "A",
+      "type": "mcq",
+      "difficulty": 3,
+      "prompt": "For a custody hearing report, a father tells you he attended every planned visit with his son. The visit centre's log shows he came to 5 of 8. You cannot settle the difference before the report is due. What should you write?",
+      "options": [
+        "Only the log figure, because written records are more reliable than people",
+        "Nothing about visits, because the two accounts do not agree",
+        "Only his statement, and mention the log if the judge asks about it",
+        "Both accounts, naming the source of each and noting the difference"
+      ],
+      "answerIndex": 3,
+      "explanation": "The court needs both accounts and their sources to decide how much weight to give each. Using only the log hides that the father disputes it, and logs can contain mistakes.",
+      "points": 1
+    },
+    {
+      "id": "onet-21-1021-00-03",
+      "skillId": "work-4-a-3-b-6-k-1",
+      "form": "A",
+      "type": "mcq",
+      "difficulty": 1,
+      "prompt": "You have just finished a home visit with a family. When should you write the case note?",
+      "options": [
+        "As soon as you can, while the details are fresh",
+        "At the end of the month, together with the other visits",
+        "Just before the next visit, to refresh your memory",
+        "Only if something worrying happened at the visit"
+      ],
+      "answerIndex": 0,
+      "explanation": "Notes written soon after the visit are more accurate, and colleagues can act on them. Waiting until the next visit means details are lost and the file is out of date.",
+      "points": 1
+    },
+    {
+      "id": "onet-21-1021-00-04",
+      "skillId": "work-4-a-3-b-6-k-1",
+      "form": "A",
+      "type": "mcq",
+      "difficulty": 2,
+      "prompt": "You find that a signed case note you wrote last month names the wrong child as the one who missed school. What should you do?",
+      "options": [
+        "Delete the note and write a new one with last month's date",
+        "Change the name in the note so that the file reads correctly",
+        "Add a dated, signed correction and keep the original readable",
+        "Leave the note alone and tell your supervisor about it verbally"
+      ],
+      "answerIndex": 2,
+      "explanation": "A dated correction fixes the fact and shows what changed and when. Quietly changing the name makes the record look altered and can damage trust in the whole file.",
+      "points": 1
+    },
+    {
+      "id": "onet-21-1021-00-05",
+      "skillId": "work-4-a-1-a-1-w-8",
+      "form": "A",
+      "type": "mcq",
+      "difficulty": 2,
+      "prompt": "A teacher is worried about a quiet 9-year-old boy. You are meeting him for the first time and want to learn about his home life. Which question is best?",
+      "options": [
+        "\"What is a normal evening like at your home?\"",
+        "\"Your dad shouts at you a lot, doesn't he?\"",
+        "\"Are you more scared of your mum or of your dad?\"",
+        "\"Did somebody at home hurt you last night?\""
+      ],
+      "answerIndex": 0,
+      "explanation": "An open question lets him describe his life in his own words. The others suggest an answer, which can frighten a child and make what he says less reliable.",
+      "points": 1
+    },
+    {
+      "id": "onet-21-1021-00-06",
+      "skillId": "work-4-a-1-a-1-w-8",
+      "form": "A",
+      "type": "mcq",
+      "difficulty": 3,
+      "prompt": "During an interview, a 14-year-old girl says, \"I'll tell you something, but only if you promise not to tell anyone.\" What is the best reply?",
+      "options": [
+        "Promise to keep it secret, because her trust matters most at this point",
+        "Say you want to listen, but must share anything needed to keep her safe",
+        "Say you cannot hear secrets, and arrange for her to see a counsellor",
+        "Agree for now, and decide whether to keep the promise once you know more"
+      ],
+      "answerIndex": 1,
+      "explanation": "She can choose to speak knowing the true limits of privacy. A promise you may have to break can destroy her trust just when she needs help.",
+      "points": 1
+    },
+    {
+      "id": "onet-21-1021-00-07",
+      "skillId": "excel",
+      "form": "A",
+      "type": "mcq",
+      "difficulty": 1,
+      "prompt": "Your Excel case list has 120 rows and a Status column with \"Open\" or \"Closed\". You want to see only the open cases for a team meeting, without deleting anything. What should you use?",
+      "options": [
+        "A filter on the Status column",
+        "Merge Cells on the Status column",
+        "Freeze Panes at the Status column",
+        "Wrap Text on the Status column"
+      ],
+      "answerIndex": 0,
+      "explanation": "A filter hides the rows that do not match and keeps them in the sheet. Freeze Panes only keeps part of the sheet visible while you scroll.",
+      "points": 1
+    },
+    {
+      "id": "onet-21-1021-00-08",
+      "skillId": "excel",
+      "form": "A",
+      "type": "mcq",
+      "difficulty": 2,
+      "prompt": "In a case list, B2:B120 holds the worker's name and C2:C120 holds the status. Which formula counts the open cases that belong to Rana?",
+      "options": [
+        "=COUNTIF(B2:C120,\"Rana\",\"Open\")",
+        "=COUNTIF(B2:B120,\"Rana\")+COUNTIF(C2:C120,\"Open\")",
+        "=COUNTIFS(B2:B120,\"Rana\",C2:C120,\"Open\")",
+        "=SUMIFS(B2:B120,\"Rana\",C2:C120,\"Open\")"
+      ],
+      "answerIndex": 2,
+      "explanation": "COUNTIFS counts rows where both conditions are true. Adding two COUNTIF results counts all of Rana's cases plus everyone's open cases.",
+      "points": 1
+    },
+    {
+      "id": "onet-21-1021-00-09",
+      "skillId": "onet-customer-and-personal-service",
+      "form": "A",
+      "type": "mcq",
+      "difficulty": 2,
+      "prompt": "You referred a mother to a food support office. She did not go, and says she was unsure where it was and what to bring. What is the most helpful next step?",
+      "options": [
+        "Close the referral, because she did not use the service offered",
+        "Send the same referral again and ask her to try harder this time",
+        "Refer her to a different food service and wait for her to go",
+        "Give her the address and papers list, and help her book a time"
+      ],
+      "answerIndex": 3,
+      "explanation": "She named two practical barriers, and this removes both. A different service would leave her with the same questions about where to go and what to bring.",
+      "points": 1
+    },
+    {
+      "id": "onet-21-1021-00-10",
+      "skillId": "onet-customer-and-personal-service",
+      "form": "A",
+      "type": "mcq",
+      "difficulty": 3,
+      "prompt": "A father phones, angry that his family's housing application has had no answer for six weeks. The housing office makes the decision, and you do not know the reason for the delay. What is the best response?",
+      "options": [
+        "Explain that housing decisions are not your job and give him the office's number",
+        "Calm him by saying the application should be approved within the next few days",
+        "Accept that he is upset, offer to ask the office, and set a time to call him back",
+        "Ask him to phone again once he feels calmer, so that you can talk properly"
+      ],
+      "answerIndex": 2,
+      "explanation": "It respects his frustration and gives him a real action and a time. Promising approval may calm him today, but you do not control the decision.",
+      "points": 1
+    },
+    {
+      "id": "onet-21-1021-00-11",
+      "skillId": "onet-psychology",
+      "form": "A",
+      "type": "mcq",
+      "difficulty": 1,
+      "prompt": "A 4-year-old who had been dry at night for a year starts wetting the bed two weeks after moving to a foster home. A doctor has found no illness. What is the most likely explanation?",
+      "options": [
+        "He is doing it on purpose to annoy the foster parents",
+        "He is reacting to the stress of a big change in his life",
+        "He was never really toilet trained in his first home",
+        "He has a learning disability that was missed before"
+      ],
+      "answerIndex": 1,
+      "explanation": "Young children often lose a recent skill for a while when they are under stress. Treating it as naughty behaviour adds more stress and can make it last longer.",
+      "points": 1
+    },
+    {
+      "id": "onet-21-1021-00-12",
+      "skillId": "onet-psychology",
+      "form": "A",
+      "type": "mcq",
+      "difficulty": 2,
+      "prompt": "An 8-year-old has lived in four foster homes. In the new home, he breaks a rule or says \"I hate you\" after almost every happy day. The foster parents ask you why. What is the most likely reason?",
+      "options": [
+        "He is showing that this home is the wrong match for him",
+        "He has not been punished firmly enough in earlier homes",
+        "He does not understand what the rules of the home are",
+        "He expects to be sent away and is afraid to get close"
+      ],
+      "answerIndex": 3,
+      "explanation": "After many losses, a child may push people away before they can leave him. The pattern follows good days, which points to fear of closeness and not to confusion about rules.",
+      "points": 1
+    },
+    {
+      "id": "onet-21-1021-00-13",
+      "skillId": "empathy",
+      "form": "A",
+      "type": "mcq",
+      "difficulty": 2,
+      "prompt": "A mother says, \"I work nights, I do my best, and the school still acts like I don't care about my son.\" Which reply shows that you have listened?",
+      "options": [
+        "\"You are trying hard for him, and it hurts to feel judged.\"",
+        "\"I'm sure the school does not really think that about you.\"",
+        "\"Have you thought about asking for day shifts instead?\"",
+        "\"Many parents work nights, and they manage in the end.\""
+      ],
+      "answerIndex": 0,
+      "explanation": "It gives back both what she said and how she feels. Defending the school, even kindly, tells her that her feeling is wrong.",
+      "points": 1
+    },
+    {
+      "id": "onet-21-1021-00-14",
+      "skillId": "empathy",
+      "form": "A",
+      "type": "mcq",
+      "difficulty": 3,
+      "prompt": "A 15-year-old begins to talk about his mother's death, then stops and looks at the floor. He is not in danger, and you have 30 minutes left. What should you do first?",
+      "options": [
+        "Move to an easier topic, such as school, to take the pressure off him",
+        "Stay with the silence for a while, then gently let him know there is no rush",
+        "Tell him about a death in your own family, so he knows he is not alone",
+        "Finish the session early, so that he can have time and space to himself"
+      ],
+      "answerIndex": 1,
+      "explanation": "Calm silence gives him room to feel and to choose what to say next. Changing the topic can signal that his grief is too hard for you to hear.",
+      "points": 1
+    },
+    {
+      "id": "onet-21-1021-00-15",
+      "skillId": "work-4-a-4-a-6-a-1",
+      "form": "A",
+      "type": "mcq",
+      "difficulty": 1,
+      "prompt": "A student who uses a wheelchair misses art because the art room is upstairs and there is no lift. She wants to take art. Which action is advocacy for her?",
+      "options": [
+        "Help her choose a different subject that is taught downstairs",
+        "Ask the school to hold her art class in a ground-floor room",
+        "Suggest that she takes an art class outside school instead",
+        "Help her to accept that the building cannot be changed"
+      ],
+      "answerIndex": 1,
+      "explanation": "Advocacy works to remove the barrier so that she gets what she wants and what others already have. Choosing another subject makes her give way to the barrier.",
+      "points": 1
+    },
+    {
+      "id": "onet-21-1021-00-16",
+      "skillId": "work-4-a-4-a-6-a-1",
+      "form": "A",
+      "type": "mcq",
+      "difficulty": 2,
+      "prompt": "A family is refused financial help. The refusal letter shows an income twice as high as their real income. The family wants to challenge it. What should you do?",
+      "options": [
+        "Advise them to wait a few months and apply again from the start",
+        "Phone the office and insist that a manager approves the payment today",
+        "Help them ask for a review in time, with proof of their real income",
+        "Find a charity that can help, because official refusals rarely change"
+      ],
+      "answerIndex": 2,
+      "explanation": "The refusal rests on a clear factual mistake, so a review with proof goes to the cause. Starting again later delays help and may lose the right to challenge the decision.",
+      "points": 1
+    },
+    {
+      "id": "onet-21-1021-00-17",
+      "skillId": "work-4-a-3-b-6-k-1",
+      "form": "A",
+      "type": "short",
+      "difficulty": 2,
+      "prompt": "A teacher phones to say that a girl on your caseload has fallen asleep in class three times this week and said, \"I look after the baby at night.\" Explain what you would put in the case record about this call.",
+      "checklist": [
+        "Records the date and time of the call and who called",
+        "Records the facts reported, with the girl's words quoted and not reworded or judged",
+        "Records what was decided or done next, such as a follow-up visit or call"
+      ],
+      "points": 3
+    },
+    {
+      "id": "onet-21-1021-00-18",
+      "skillId": "work-4-a-1-a-1-w-8",
+      "form": "A",
+      "type": "short",
+      "difficulty": 2,
+      "prompt": "A 10-year-old boy has missed 12 school days in two months. You will interview him and his parents at home. Explain how you would run the interviews to find out why he is missing school.",
+      "checklist": [
+        "Explains the purpose of the visit in a way that does not blame the family",
+        "Uses open questions about what happens on school days and at school",
+        "Gives the boy a chance to speak separately from his parents"
+      ],
+      "points": 3
+    },
+    {
+      "id": "onet-21-1021-00-19",
+      "skillId": "excel",
+      "form": "A",
+      "type": "short",
+      "difficulty": 2,
+      "prompt": "You keep an Excel list of 80 families with the date of each family's last visit. Your manager wants every family seen at least once every 30 days. Explain how you would use Excel to find the families who are overdue.",
+      "checklist": [
+        "Works out the days since the last visit, for example with TODAY() minus the visit date",
+        "Marks or filters the families with more than 30 days, for example with a filter, IF or conditional formatting",
+        "Makes sure the dates are complete and stored as real dates, or updates them after every visit"
+      ],
+      "points": 3
+    },
+    {
+      "id": "onet-21-1021-00-20",
+      "skillId": "work-4-a-3-b-6-c-6",
+      "form": "A",
+      "type": "practical",
+      "difficulty": 3,
+      "prompt": "Practical task: A review meeting will decide whether two children can return to their parents after six months in foster care. You have visit notes, school reports and the service plan. The parents finished one of two agreed courses. Give the steps, in order, to prepare your report for the meeting.",
+      "checklist": [
+        "Gathers and checks information from several sources, such as the visit notes, school and foster carers",
+        "Includes the views of the children and the parents",
+        "Compares progress with each goal in the service plan, including the unfinished course",
+        "Keeps facts separate from professional opinion and gives both strengths and risks",
+        "Ends with a clear recommendation that is supported by the facts in the report"
+      ],
+      "points": 5
+    }
+  ]
+}

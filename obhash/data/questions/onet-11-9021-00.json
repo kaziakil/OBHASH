@@ -1,0 +1,336 @@
+{
+  "questions": [
+    {
+      "answerIndex": 0,
+      "difficulty": 2,
+      "explanation": "Fire-rated walls must be sealed with approved firestop materials before being concealed by drywall. Closing the wall first hides a code violation and forces costly demolition later.",
+      "form": "A",
+      "id": "onet-11-9021-00-01",
+      "options": [
+        "Hold drywall work on that wall until approved firestop is installed and checked",
+        "Allow drywall closing now and schedule firestop patching during final punch-list work",
+        "Tell the plumbing crew to fill those gaps with standard caulk before lunch",
+        "Leave the gaps open and wait to see if the inspector asks for changes"
+      ],
+      "points": 1,
+      "prompt": "Before drywall is closed on a commercial site, you spot unsealed gaps where water pipes pass through a fire-rated wall. What should you do first?",
+      "skillId": "work-4-a-1-a-2-k-10",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 2,
+      "difficulty": 3,
+      "explanation": "Environmental rules require stopping sediment from entering public storm drains immediately. Cleaning up after the shift or hosing mud off the road still allows polluted runoff into the drain.",
+      "form": "A",
+      "id": "onet-11-9021-00-02",
+      "options": [
+        "Keep receiving deliveries first and clean up the street mud after the shift ends",
+        "Wash the muddy pavement with a water hose so the entrance looks clean for drivers",
+        "Deploy backup sediment barriers immediately and pause work causing mud runoff",
+        "Document the rainfall in the daily log and wait for the rain to stop naturally"
+      ],
+      "points": 1,
+      "prompt": "Heavy rain starts washing muddy soil past your site silt fence toward a public storm drain just before a scheduled delivery. What should you do?",
+      "skillId": "work-4-a-1-a-2-k-10",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 1,
+      "difficulty": 1,
+      "explanation": "Workers follow new site procedures when expectations are explained directly and instructions are visible at the check-in point. Waiting for questions or delaying rollout creates uneven compliance.",
+      "form": "A",
+      "id": "onet-11-9021-00-03",
+      "options": [
+        "Remove the old paper sign-in sheets quietly and wait for workers to ask",
+        "Explain the new steps at the morning huddle and post clear signs",
+        "Send one email to main office staff and expect crews to find out later",
+        "Apply the new check-in rule only to subcontractors hired next month"
+      ],
+      "points": 1,
+      "prompt": "Your company adopts a new digital check-in policy for all site workers starting Monday. What is the best way to put this change in place?",
+      "skillId": "work-4-a-2-b-1-i-1",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 3,
+      "difficulty": 2,
+      "explanation": "Finding practical barriers such as login problems or poor signal and monitoring compliance helps crews adopt the new workflow. Uploading slips yourself or ignoring the rule undermines the policy change.",
+      "form": "A",
+      "id": "onet-11-9021-00-04",
+      "options": [
+        "Scan and upload all the paper slips yourself every Friday afternoon",
+        "Cancel the photo rule on your project so deliveries move faster",
+        "Fine each foreman whenever a paper delivery slip appears on your desk",
+        "Ask foremen what blocks the upload, fix barriers, and check compliance"
+      ],
+      "points": 1,
+      "prompt": "A new company rule requires photo uploads of signed delivery slips, but site foremen still leave paper slips on your desk. What should you do?",
+      "skillId": "work-4-a-2-b-1-i-1",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 3,
+      "difficulty": 2,
+      "explanation": "An effective evaluation procedure uses standard checklists, test records, and clear pass-or-fail criteria so every pour is judged consistently. Switching suppliers automatically or polling feelings does not evaluate where the process broke down.",
+      "form": "A",
+      "id": "onet-11-9021-00-05",
+      "options": [
+        "A rule that only the most experienced crew may pour structural concrete",
+        "A yearly survey asking crews how confident they feel about concrete work",
+        "A requirement to replace all concrete suppliers after any failed pour test",
+        "Pre-pour checklists, test logs, and clear pass-or-fail criteria"
+      ],
+      "points": 1,
+      "prompt": "Several recent concrete pours failed strength or finish checks. You need a procedure to evaluate pour quality across all crews. What should it include?",
+      "skillId": "work-4-a-3-b-2-f-13",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 1,
+      "difficulty": 3,
+      "explanation": "Scoring defined safety, quality, and schedule metrics backed by site records keeps evaluations objective across sites. Comparing bid-to-invoice cost alone overlooks rework, delays, and safety incidents.",
+      "form": "A",
+      "id": "onet-11-9021-00-06",
+      "options": [
+        "Ask each site superintendent to write a free-form summary and rank subcontractors by memory",
+        "Score defined safety, quality, and schedule metrics backed by site records",
+        "Compare subcontractors solely by total final invoice cost against the original bid amount",
+        "Let each subcontractor submit a self-evaluation form and use it as the final score"
+      ],
+      "points": 1,
+      "prompt": "You are creating a closeout procedure to evaluate subcontractors fairly across five active sites. Which approach produces the most reliable comparison?",
+      "skillId": "work-4-a-3-b-2-f-13",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 2,
+      "difficulty": 1,
+      "explanation": "Subtracting SUM(B2:B15) from B16 in a separate cell returns the remaining budget without overwriting the budget limit. Using AVERAGE or COUNT does not add up total material spending.",
+      "form": "A",
+      "id": "onet-11-9021-00-07",
+      "options": [
+        "=SUM(B2:B15)-SUM(B16) written inside cell B16",
+        "=B16-AVERAGE(B2:B15) in a separate summary cell",
+        "=B16-SUM(B2:B15) in a separate summary cell",
+        "=COUNT(B2:B15)-B16 in a separate summary cell"
+      ],
+      "points": 1,
+      "prompt": "In a Microsoft Excel cost sheet, cells B2 through B15 hold material costs and cell B16 holds the budget limit. Which formula calculates remaining budget?",
+      "skillId": "excel",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 0,
+      "difficulty": 2,
+      "explanation": "SUMIF adds every value in E2:E200 where the matching row in B2:B200 equals Electrical. VLOOKUP only returns the cost from the first matching row instead of totaling all entries.",
+      "form": "A",
+      "id": "onet-11-9021-00-08",
+      "options": [
+        "=SUMIF(B2:B200, \"Electrical\", E2:E200)",
+        "=COUNTIF(B2:B200, \"Electrical\", E2:E200)",
+        "=VLOOKUP(\"Electrical\", B2:E200, 4, FALSE)",
+        "=SUM(B2:B200, \"Electrical\", E2:E200)"
+      ],
+      "points": 1,
+      "prompt": "Your Microsoft Excel labor log lists trade names in B2:B200 and daily costs in E2:E200. Which formula totals costs for Electrical only?",
+      "skillId": "excel",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 2,
+      "difficulty": 2,
+      "explanation": "A Finish-to-Start link with a positive 3-day lag makes framing wait 3 days after the foundation task finishes. A lead time would overlap the tasks instead of adding a curing wait.",
+      "form": "A",
+      "id": "onet-11-9021-00-09",
+      "options": [
+        "Set a Start-to-Start link with a 3-day lead time",
+        "Set a Finish-to-Finish link with a 3-day lag time",
+        "Set a Finish-to-Start link with a 3-day lag time",
+        "Set a Start-to-Finish link with a 3-day lead time"
+      ],
+      "points": 1,
+      "prompt": "In Microsoft Project, concrete foundation curing must finish plus 3 waiting days before framing starts. How should you link framing to the foundation task?",
+      "skillId": "sw-microsoft-project",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 0,
+      "difficulty": 3,
+      "explanation": "Compressing a critical task past the slack on a parallel branch shifts the critical path onto that parallel branch, capping total savings. Saving a baseline only records a comparison snapshot and does not lock finish dates.",
+      "form": "A",
+      "id": "onet-11-9021-00-10",
+      "options": [
+        "A parallel task path had 2 days of slack and became critical",
+        "Microsoft Project locks the finish date until you save a new baseline",
+        "Shortening a task duration automatically removes its Finish-to-Start links",
+        "Percent Complete on the summary task prevents the end date from shifting"
+      ],
+      "points": 1,
+      "prompt": "Your Microsoft Project schedule is 5 days behind baseline. You shorten a critical task by 5 days, but the project finish moves up only 2 days. Why?",
+      "skillId": "sw-microsoft-project",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 3,
+      "difficulty": 1,
+      "explanation": "Plumbing, electrical, and duct rough-ins must be installed and inspected inside open framing before walls and ceilings are closed. Hanging drywall or laying finished flooring early leads to damaged finishes and rework.",
+      "form": "A",
+      "id": "onet-11-9021-00-11",
+      "options": [
+        "Hang drywall on one side first, then pull wiring and test pipes later",
+        "Lay finished flooring early, then run overhead ducts and wall pipes",
+        "Install ceiling grid and tile first, then pull fire sprinkler lines",
+        "Finish plumbing, electrical, and duct rough-ins before closing walls"
+      ],
+      "points": 1,
+      "prompt": "During an interior build-out, which work sequence prevents having to tear out finished work later?",
+      "skillId": "onet-building-and-construction",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 1,
+      "difficulty": 2,
+      "explanation": "Adding unapproved water raises the water-cement ratio, which weakens hardened concrete and increases shrinkage cracking. Extra water does not speed up setting time.",
+      "form": "A",
+      "id": "onet-11-9021-00-12",
+      "options": [
+        "The steel rebar will rust immediately while the concrete is still wet",
+        "Excess water lowers cured concrete strength and increases cracking",
+        "Extra water forces the concrete to harden before crews can screed it",
+        "The mix will trap no air and turn too dark to match adjacent slabs"
+      ],
+      "points": 1,
+      "prompt": "Your crew struggles to place stiff structural concrete into tight rebar forms and asks to add water from a site hose. What is the main risk?",
+      "skillId": "onet-building-and-construction",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 1,
+      "difficulty": 2,
+      "explanation": "Reassigning idle framers to Building A puts skilled labor where it recovers lost schedule without paying for unproductive tasks. Starting framing before curing risks structural damage.",
+      "form": "A",
+      "id": "onet-11-9021-00-13",
+      "options": [
+        "Send Building B's framers home until the foundation finishes curing",
+        "Reassign Building B's framers to Building A until curing ends",
+        "Keep Building B's framers on site doing general yard sweeping all week",
+        "Have Building B's framers start framing before the concrete cures"
+      ],
+      "points": 1,
+      "prompt": "Framing on Building A is two days behind while Building B's assigned framers are idle waiting for foundation curing. How should you adjust labor?",
+      "skillId": "onet-administration-and-management",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 3,
+      "difficulty": 3,
+      "explanation": "Extra scope requires documented pricing and written client approval before work starts so budget, schedule, and payment stay protected. Relying on closeout billing or contingency funds leaves the change unauthorized.",
+      "form": "A",
+      "id": "onet-11-9021-00-14",
+      "options": [
+        "Allow installation right away and submit the cost invoice at closeout",
+        "Direct the electrical foreman to install them using contingency funds",
+        "Ask the architect to record the request in monthly meeting minutes",
+        "Hold the extra work until cost and written approval are signed"
+      ],
+      "points": 1,
+      "prompt": "During a site walk, the client asks your electrical foreman directly to add six extra light fixtures, and the foreman agrees. What should you do?",
+      "skillId": "onet-administration-and-management",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 0,
+      "difficulty": 1,
+      "explanation": "A damaged scaffold brace creates a collapse risk, so access must be blocked immediately until repaired. Moving workers to one side or delaying repair still exposes crews to failure.",
+      "form": "A",
+      "id": "onet-11-9021-00-15",
+      "options": [
+        "Tag the scaffold out of service and block access until repaired",
+        "Tell workers to stand on the opposite side of the scaffold",
+        "Let the morning crew use it and schedule repairs for the weekend",
+        "Wrap heavy wire around the bent brace so work can start on time"
+      ],
+      "points": 1,
+      "prompt": "You notice a rusted, bent support brace on a scaffold before morning shifts begin. What should you do first?",
+      "skillId": "onet-judgment-and-decision-making",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 2,
+      "difficulty": 2,
+      "explanation": "Installing drywall before the building is dried in risks moisture damage and costly rework. Rescheduling drywall and advancing exterior utility work protects both quality and budget.",
+      "form": "A",
+      "id": "onet-11-9021-00-16",
+      "options": [
+        "Have drywall crews hang interior sheets now and cover stacks with tarps",
+        "Tell drywall crews to show up Monday and wait on standby pay",
+        "Reschedule drywall after roof dry-in and shift focus to site utilities",
+        "Build the ceiling framing without trusses so drywall can start Monday"
+      ],
+      "points": 1,
+      "prompt": "Custom roof trusses are delayed two weeks, leaving the building open to rain, while drywall crews are scheduled Monday. What should you decide?",
+      "skillId": "onet-judgment-and-decision-making",
+      "type": "mcq"
+    },
+    {
+      "checklist": [
+        "Explains the new policy and reason clearly to operators and foremen before it starts",
+        "Provides the inspection forms or tools and shows crews how to complete them",
+        "Monitors early compliance and follows up on missed checks or practical obstacles"
+      ],
+      "difficulty": 2,
+      "form": "A",
+      "id": "onet-11-9021-00-17",
+      "points": 3,
+      "prompt": "Your company is replacing verbal equipment checks with a mandatory written pre-use inspection before any machine starts. In 2 to 5 sentences, describe how you would roll out this change on your site.",
+      "skillId": "work-4-a-2-b-1-i-1",
+      "type": "short"
+    },
+    {
+      "checklist": [
+        "Defines measurable weekly targets or metrics, such as planned versus completed work",
+        "Specifies when and how progress data is collected and verified on site",
+        "Includes reviewing gaps or root causes with supervisors to adjust plans"
+      ],
+      "difficulty": 2,
+      "form": "A",
+      "id": "onet-11-9021-00-18",
+      "points": 3,
+      "prompt": "Upper management asks for a standard procedure to evaluate whether site crews meet weekly production targets. In 2 to 5 sentences, describe the evaluation procedure you would set up.",
+      "skillId": "work-4-a-3-b-2-f-13",
+      "type": "short"
+    },
+    {
+      "checklist": [
+        "Adds a formula subtracting actual cost from budget, or budget from actual, in each row",
+        "Uses SUM on the variance column to calculate total project variance",
+        "Applies conditional formatting to highlight rows that are over budget"
+      ],
+      "difficulty": 2,
+      "form": "A",
+      "id": "onet-11-9021-00-19",
+      "points": 3,
+      "prompt": "You track budgeted and actual costs for 30 trades in a Microsoft Excel sheet. In 2 to 5 sentences, explain how you would calculate each trade's variance, find total project variance, and highlight overrun trades.",
+      "skillId": "excel",
+      "type": "short"
+    },
+    {
+      "checklist": [
+        "Stops the work immediately and orders all workers out of the trench",
+        "Moves the excavator back and restricts access around the trench edge",
+        "Inspects conditions and determines the required trench protection, such as shoring or sloping",
+        "Ensures the protection is installed and verified before anyone re-enters",
+        "Documents the violation and briefs the crew on trench safety rules before resuming work"
+      ],
+      "difficulty": 3,
+      "form": "A",
+      "id": "onet-11-9021-00-20",
+      "points": 5,
+      "prompt": "Practical task: During a site walk, you find a crew working inside a deep, unshored trench with cracked soil while an excavator operates nearby. Write the steps you take, in order, to handle this compliance issue.",
+      "skillId": "work-4-a-1-a-2-k-10",
+      "type": "practical"
+    }
+  ],
+  "reviewed": false,
+  "roleId": "onet-11-9021-00"
+}

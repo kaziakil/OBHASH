@@ -1,0 +1,336 @@
+{
+  "roleId": "onet-33-9032-00",
+  "reviewed": false,
+  "questions": [
+    {
+      "id": "onet-33-9032-00-01",
+      "skillId": "work-4-a-3-a-1-k-2",
+      "form": "A",
+      "type": "mcq",
+      "difficulty": 2,
+      "prompt": "You control the door to a server room. A worker you often see in the building says he forgot his access badge and needs to go in for five minutes. What should you do?",
+      "options": [
+        "Let him in, because you have seen him in the building many times",
+        "Open the door with your own badge and wait for him to come out",
+        "Keep the door closed until his access is confirmed",
+        "Let him go in behind the next worker who has a valid badge"
+      ],
+      "answerIndex": 2,
+      "explanation": "A familiar face does not prove that he is allowed in this room, or that he still works there. Confirm his access through the proper contact before he enters.",
+      "points": 1
+    },
+    {
+      "id": "onet-33-9032-00-02",
+      "skillId": "work-4-a-3-a-1-k-2",
+      "form": "A",
+      "type": "mcq",
+      "difficulty": 3,
+      "prompt": "People outside are getting into a building through a fire exit that staff leave open. People work inside day and night. What is the best way to stop this?",
+      "options": [
+        "Keep it closed but easy to open from inside, with a door alarm",
+        "Lock it with a chain at night, when there are fewer people inside",
+        "Lock it at all times and keep the key with the guard at the desk",
+        "Stack heavy boxes behind it, so that nobody can push it open"
+      ],
+      "answerIndex": 0,
+      "explanation": "An alarm shows when the door is misused, while people can still escape at once. A lock or chain may trap people in a fire, even if a guard has the key.",
+      "points": 1
+    },
+    {
+      "id": "onet-33-9032-00-03",
+      "skillId": "work-4-a-1-a-2-g-5",
+      "form": "A",
+      "type": "mcq",
+      "difficulty": 1,
+      "prompt": "You patrol a warehouse several times each night. How should you plan your rounds so that a thief cannot predict them?",
+      "options": [
+        "Change the times and the route from round to round",
+        "Walk the same route at the same times every night",
+        "Check only the main entrance, but do it more often",
+        "Do all of the rounds together at the start of the shift"
+      ],
+      "answerIndex": 0,
+      "explanation": "When times and routes change, a watcher cannot know when an area is empty. A fixed routine is easy to follow but also easy to learn.",
+      "points": 1
+    },
+    {
+      "id": "onet-33-9032-00-04",
+      "skillId": "work-4-a-1-a-2-g-5",
+      "form": "A",
+      "type": "mcq",
+      "difficulty": 2,
+      "prompt": "On a night patrol you find water dripping from the ceiling onto an electrical panel. Nobody is hurt. What should you do?",
+      "options": [
+        "Dry the panel with a cloth and put a bucket under the leak",
+        "Open the panel and turn off the switches that look wet",
+        "Write it in your report for the maintenance team to read tomorrow",
+        "Stay clear, keep others away and call for qualified help now"
+      ],
+      "answerIndex": 3,
+      "explanation": "Water near live electrical parts can kill or start a fire, so distance and trained help come first. Touching or opening the panel puts you in direct danger.",
+      "points": 1
+    },
+    {
+      "id": "onet-33-9032-00-05",
+      "skillId": "work-4-a-4-a-5-g-1",
+      "form": "A",
+      "type": "mcq",
+      "difficulty": 2,
+      "prompt": "A visitor has a deep cut on her forearm from broken glass. It is bleeding heavily. You see no glass in the wound. What should you do first?",
+      "options": [
+        "Wash the cut under running water until the bleeding slows",
+        "Press firmly on it with a clean pad and have help called",
+        "Cover it loosely and lift the cover often to check the cut",
+        "Have her sit down and wait to see if the bleeding stops"
+      ],
+      "answerIndex": 1,
+      "explanation": "Firm, steady pressure is the first step to control heavy bleeding. Washing or lifting the cover disturbs the clot and lets the bleeding continue.",
+      "points": 1
+    },
+    {
+      "id": "onet-33-9032-00-06",
+      "skillId": "work-4-a-4-a-5-g-1",
+      "form": "A",
+      "type": "mcq",
+      "difficulty": 3,
+      "prompt": "A worker has fallen from a high ladder. He is awake and breathing normally but has neck pain and tingling hands. He wants to get up. The area is safe. What should you do?",
+      "options": [
+        "Help him up slowly and let him rest in the nearest chair",
+        "Ask him to stay still, and call an ambulance",
+        "Roll him onto his side with a pillow under his head",
+        "Ask him to turn his head gently to test how bad it is"
+      ],
+      "answerIndex": 1,
+      "explanation": "Neck pain and tingling after a fall suggest a spine injury, and movement could make it permanent. He is awake and breathing well, so there is no need to roll him.",
+      "points": 1
+    },
+    {
+      "id": "onet-33-9032-00-07",
+      "skillId": "onet-public-safety-and-security",
+      "form": "A",
+      "type": "mcq",
+      "difficulty": 1,
+      "prompt": "You find a closed bag alone beside a pillar in a busy station hall. You ask nearby, but nobody knows whose it is, and it looks suspicious. What should you do?",
+      "options": [
+        "Leave it alone, move people away and report it",
+        "Open it carefully to look for the owner's name",
+        "Carry it to the lost property office right away",
+        "Watch it for an hour to see if someone returns"
+      ],
+      "answerIndex": 0,
+      "explanation": "A suspicious bag may be dangerous, so nobody should touch or move it. Taking it to lost property could put you and others at risk.",
+      "points": 1
+    },
+    {
+      "id": "onet-33-9032-00-08",
+      "skillId": "onet-public-safety-and-security",
+      "form": "A",
+      "type": "mcq",
+      "difficulty": 2,
+      "prompt": "You operate a metal detector at a courthouse entrance. A visitor sets it off. She smiles and says it is only her belt. Site rules require every alarm to be resolved. What should you do?",
+      "options": [
+        "Let her pass, because belts often set off the detector",
+        "Search her pockets quickly, so that the line keeps moving",
+        "Have her take off the belt and go through again",
+        "Refuse her entry, because the alarm has already sounded"
+      ],
+      "answerIndex": 2,
+      "explanation": "Screening again without the belt shows whether something else set off the alarm. Accepting her explanation leaves the alarm unresolved, and searching her without consent is not acceptable.",
+      "points": 1
+    },
+    {
+      "id": "onet-33-9032-00-09",
+      "skillId": "onet-customer-and-personal-service",
+      "form": "A",
+      "type": "mcq",
+      "difficulty": 2,
+      "prompt": "A man rushes to your desk, late for a job interview. The company he names is not in your building. What is the most helpful thing to do?",
+      "options": [
+        "Tell him that you are there for security, not for directions",
+        "Let him walk around the building to look for the company",
+        "Help him find the right address and explain the way",
+        "Tell him that he has made a mistake and should go outside"
+      ],
+      "answerIndex": 2,
+      "explanation": "Help with the address solves his problem quickly and keeps an unauthorized person from walking around. Letting him search inside wastes his time and weakens security.",
+      "points": 1
+    },
+    {
+      "id": "onet-33-9032-00-10",
+      "skillId": "onet-customer-and-personal-service",
+      "form": "A",
+      "type": "mcq",
+      "difficulty": 3,
+      "prompt": "You work at a shop exit. The tag alarm sounds as a customer leaves with her children. She looks surprised. You did not see her take anything. How should you approach her?",
+      "options": [
+        "Ask politely if you may check her receipt and bags to one side",
+        "Hold her by the arm until the manager comes to search her bags",
+        "Ask loudly what she has taken, so that other customers take note",
+        "Wave her through, because the tags are often left on by mistake"
+      ],
+      "answerIndex": 0,
+      "explanation": "An alarm is not proof of theft, because staff often forget to remove tags, so a polite and discreet check is right. Waving her through ignores the alarm, and force or public blame is not justified.",
+      "points": 1
+    },
+    {
+      "id": "onet-33-9032-00-11",
+      "skillId": "empathy",
+      "form": "A",
+      "type": "mcq",
+      "difficulty": 1,
+      "prompt": "An older visitor comes to you close to tears because he has lost his wallet. What is the best first response?",
+      "options": [
+        "\"You should keep your things in a safer place next time.\"",
+        "\"People lose things here every day. Fill in this form.\"",
+        "\"I'm sorry. Where do you last remember having it?\"",
+        "\"Please calm down first, and then I can talk to you.\""
+      ],
+      "answerIndex": 2,
+      "explanation": "It shows care and starts to solve the problem with a useful question. Going straight to a form ignores how upset he is.",
+      "points": 1
+    },
+    {
+      "id": "onet-33-9032-00-12",
+      "skillId": "empathy",
+      "form": "A",
+      "type": "mcq",
+      "difficulty": 2,
+      "prompt": "A driver shouts at you because his car is blocked in by a delivery truck and he is late to collect his child. He is not threatening you. What should you do first?",
+      "options": [
+        "Tell him that you will not help until he stops shouting",
+        "Listen, show that you see why he is upset, and find the truck driver",
+        "Raise your voice to match his, so that he knows you are in charge",
+        "Explain that parking problems are not part of your job at this site"
+      ],
+      "answerIndex": 1,
+      "explanation": "Being heard and seeing action usually lowers anger. Making help depend on his tone is likely to make him angrier and leaves the problem unsolved.",
+      "points": 1
+    },
+    {
+      "id": "onet-33-9032-00-13",
+      "skillId": "work-4-a-1-a-1-c-7",
+      "form": "A",
+      "type": "mcq",
+      "difficulty": 2,
+      "prompt": "At 2 a.m. you are alone on patrol. You find the office door forced open and hear movement inside. Nobody should be there. What should you do?",
+      "options": [
+        "Go in quietly and try to catch the person before they leave",
+        "Shout through the door that they must come out to you now",
+        "Close the door, finish your round, and come back to check it",
+        "Move to a safe place, call the police, and watch the exits"
+      ],
+      "answerIndex": 3,
+      "explanation": "There may be several people or a weapon, so your safety and trained help come first. Going in alone is brave but could get you hurt and damage evidence.",
+      "points": 1
+    },
+    {
+      "id": "onet-33-9032-00-14",
+      "skillId": "work-4-a-1-a-1-c-7",
+      "form": "A",
+      "type": "mcq",
+      "difficulty": 3,
+      "prompt": "While checking last night's camera recordings, you see an employee loading company boxes into his own car. You do not know if he had permission. What should you do?",
+      "options": [
+        "Ask the employee to open his car, so that you can look inside",
+        "Warn his coworkers, so that they can keep an eye on him",
+        "Delete nothing, say nothing, and see if it happens again",
+        "Save the recording and report the facts to your supervisor"
+      ],
+      "answerIndex": 3,
+      "explanation": "This protects the evidence and lets the right people check whether he had permission. Waiting could mean more losses, and warning coworkers could accuse an innocent person.",
+      "points": 1
+    },
+    {
+      "id": "onet-33-9032-00-15",
+      "skillId": "work-4-a-4-a-5-e-2",
+      "form": "A",
+      "type": "mcq",
+      "difficulty": 1,
+      "prompt": "You see thick smoke coming from under a storeroom door in an occupied office building. No alarm has sounded yet. What should you do first?",
+      "options": [
+        "Open the storeroom door to see how big the fire is",
+        "Look for the manager and ask if people should leave",
+        "Open the nearby windows so that the smoke can clear",
+        "Set off the fire alarm and call the fire service"
+      ],
+      "answerIndex": 3,
+      "explanation": "People need to leave and help must be on its way at once. Opening the door feeds air to the fire and can send smoke and flames toward you.",
+      "points": 1
+    },
+    {
+      "id": "onet-33-9032-00-16",
+      "skillId": "work-4-a-4-a-5-e-2",
+      "form": "A",
+      "type": "mcq",
+      "difficulty": 2,
+      "prompt": "During a fire evacuation, you meet a wheelchair user on the third floor. The building plan has a protected waiting area beside the stairs and says ordinary elevators must not be used. What should you do?",
+      "options": [
+        "Send her down alone in the elevator, because it is the fastest way",
+        "Take her to the waiting area and tell the fire service where she is",
+        "Ask her to stay at her desk until the alarm has been switched off",
+        "Lift her out of the chair and carry her down the stairs by yourself"
+      ],
+      "answerIndex": 1,
+      "explanation": "The protected area gives her time, and rescuers must know exactly where she is. Carrying her alone could injure both of you when a safer plan exists.",
+      "points": 1
+    },
+    {
+      "id": "onet-33-9032-00-17",
+      "skillId": "work-4-a-1-a-2-g-5",
+      "form": "A",
+      "type": "short",
+      "difficulty": 2,
+      "prompt": "On your 11 p.m. round, you find a side gate closed but not locked. You locked it yourself at 8 p.m. There is no damage, and you see nobody. Describe what you would do next.",
+      "checklist": [
+        "Tells the control room, supervisor or a colleague before searching further",
+        "Checks the area with care for people, missing items or other open doors, and calls the police if there are signs of entry",
+        "Locks the gate and writes a report with the time and what was found"
+      ],
+      "points": 3
+    },
+    {
+      "id": "onet-33-9032-00-18",
+      "skillId": "work-4-a-4-a-5-g-1",
+      "form": "A",
+      "type": "short",
+      "difficulty": 2,
+      "prompt": "A visitor collapses in the lobby. He does not respond when you speak to him and tap his shoulders. He is not breathing normally. Another worker is standing near you. Describe what you would do.",
+      "checklist": [
+        "Has an ambulance called at once, using the other worker or a phone on speaker",
+        "Starts chest compressions in the center of the chest without delay",
+        "Sends for a defibrillator (AED) and follows its instructions, or continues until help takes over"
+      ],
+      "points": 3
+    },
+    {
+      "id": "onet-33-9032-00-19",
+      "skillId": "onet-public-safety-and-security",
+      "form": "A",
+      "type": "short",
+      "difficulty": 2,
+      "prompt": "Two men begin to push each other in a crowded concert entrance. You are the nearest guard. Describe how you would deal with this safely.",
+      "checklist": [
+        "Calls for backup, or the police if it gets worse, before or while stepping in",
+        "Keeps a safe distance, uses a calm, clear voice and moves other people away",
+        "Uses physical force only as a last resort and within the rules, or reports the incident afterward"
+      ],
+      "points": 3
+    },
+    {
+      "id": "onet-33-9032-00-20",
+      "skillId": "work-4-a-3-a-1-k-2",
+      "form": "A",
+      "type": "practical",
+      "difficulty": 3,
+      "prompt": "Practical task: Part of a ceiling has fallen in a shopping center corridor. Nobody was hurt, but more may fall. The corridor has two entrances, and one leads to an emergency exit. The shops are open. List the steps you would take, in order, to keep people out until repairs begin.",
+      "checklist": [
+        "Moves people out of the corridor and checks from a safe place that nobody is left inside",
+        "Reports it to the control room, supervisor or maintenance and asks for help",
+        "Blocks both entrances with barriers and clear signs, or with a guard",
+        "Arranges and shows another emergency exit route, because the usual one is blocked",
+        "Lets in only authorized repair staff, and keeps a written record and hands over to the next guard"
+      ],
+      "points": 5
+    }
+  ]
+}

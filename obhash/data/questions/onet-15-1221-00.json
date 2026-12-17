@@ -1,0 +1,336 @@
+{
+  "questions": [
+    {
+      "answerIndex": 1,
+      "difficulty": 2,
+      "explanation": "Multi-core averages hide single-core saturation when one thread cannot spread across cores. Overall load of 35% leaves total capacity free, so the 30% threshold is not the cause.",
+      "form": "A",
+      "id": "onet-15-1221-00-01",
+      "options": [
+        "The sensor hardware fails whenever overall processor load exceeds 30%.",
+        "A single core is saturated even though total capacity looks free.",
+        "Background threads cannot write log files while trials are active.",
+        "Average processor load should stay above 80% to avoid frame drops."
+      ],
+      "points": 1,
+      "prompt": "A robotics testbed drops sensor frames during trial runs. Logs show average processor load is 35%, while one background logging thread runs at 100% on a single core. What is the bottleneck?",
+      "skillId": "work-4-a-2-a-4-g-14",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 3,
+      "difficulty": 3,
+      "explanation": "Breaking down slow calls by stage, queue wait, and memory pauses pinpoints where the two-second stall happens. Daily mean latency hides rare tail spikes, while timeouts or restarts only mask the issue.",
+      "form": "A",
+      "id": "onet-15-1221-00-02",
+      "options": [
+        "Lower the client request timeout so slow inference calls fail quickly.",
+        "Compare daily mean latency across all server nodes over one month.",
+        "Schedule automatic nightly server restarts to reset in-memory caches.",
+        "Measure per-stage time, queue waits, and memory pauses on slow calls."
+      ],
+      "points": 1,
+      "prompt": "An AI service meets its mean latency target, yet 5% of calls stall for two seconds even when request size and traffic stay steady. Which step best isolates the cause?",
+      "skillId": "work-4-a-2-a-4-g-14",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 2,
+      "difficulty": 1,
+      "explanation": "Semantic embeddings capture meaning so similar symptoms match even when doctors use different words. Exact ID lookups or file sorting only match literal identifiers and miss related descriptions.",
+      "form": "A",
+      "id": "onet-15-1221-00-03",
+      "options": [
+        "Sort all note files alphabetically inside a shared folder.",
+        "Compress the notes into smaller archives to speed up reading.",
+        "Index semantic text embeddings in a vector search engine.",
+        "Restrict searches to exact matches on patient ID numbers."
+      ],
+      "points": 1,
+      "prompt": "A clinic has ten million digital patient notes and wants to find cases with similar symptoms, even when doctors use different words. Which approach fits best?",
+      "skillId": "work-4-a-2-b-2-b-12",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 0,
+      "difficulty": 2,
+      "explanation": "Running a compact model on local hardware avoids network delays and continues working when internet drops. Streaming to a remote server fails during outages and adds round-trip delay.",
+      "form": "A",
+      "id": "onet-15-1221-00-04",
+      "options": [
+        "Run a compact vision model directly on local hardware.",
+        "Stream raw video frames continuously to a remote cloud server.",
+        "Store images locally and process them overnight in large batches.",
+        "Increase image resolution and upload clips whenever Wi-Fi connects."
+      ],
+      "points": 1,
+      "prompt": "A factory wants an inspection camera to spot defective parts within 20 milliseconds on a shop floor with unreliable internet. Which design meets this need?",
+      "skillId": "work-4-a-2-b-2-b-12",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 0,
+      "difficulty": 2,
+      "explanation": "Matching specialists to their core strengths protects the tight deadline while letting the new engineer contribute safely through testing. Assigning the hardest core module to a newcomer creates high schedule risk.",
+      "form": "A",
+      "id": "onet-15-1221-00-05",
+      "options": [
+        "Match specialists to physics and graphics, and assign testing to the new engineer.",
+        "Rotate all three engineers across physics, graphics, and testing every two days.",
+        "Give the physics engine to the new engineer so they learn the hardest module first.",
+        "Let each engineer pick any unfinished task daily without assigning clear owners."
+      ],
+      "points": 1,
+      "prompt": "Your team must deliver a robotics simulation prototype in three weeks. One engineer knows physics modeling, one knows graphics rendering, and one is new. How should you assign tasks?",
+      "skillId": "work-4-a-4-b-1-f-6",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 2,
+      "difficulty": 3,
+      "explanation": "Prioritizing the blocking dataset unblocks two senior scientists and protects overall project progress. Training on raw data invalidates results, while building a second pipeline duplicates effort.",
+      "form": "A",
+      "id": "onet-15-1221-00-06",
+      "options": [
+        "Keep the analyst's current schedule and let the scientists work on documentation.",
+        "Keep the analyst on reports and ask one scientist to build a second parallel pipeline.",
+        "Defer routine reports and prioritize the analyst on cleaning the blocking dataset.",
+        "Tell the scientists to start training on raw data so the report schedule stays intact."
+      ],
+      "points": 1,
+      "prompt": "Two senior scientists are blocked waiting for cleaned sensor data before model training can start, while one junior analyst maintains both the data pipeline and routine reports. What should you do?",
+      "skillId": "work-4-a-4-b-1-f-6",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 3,
+      "difficulty": 1,
+      "explanation": "`groupby('model')` splits rows by model before taking the mean of `latency_ms` for each group. Sorting by model first still computes one overall mean across the whole column.",
+      "form": "A",
+      "id": "onet-15-1221-00-07",
+      "options": [
+        "`trials.sort_values('model')['latency_ms'].mean()`",
+        "`trials[['model', 'latency_ms']].mean(axis=1)`",
+        "`trials.loc[trials['model'], 'latency_ms'].mean()`",
+        "`trials.groupby('model')['latency_ms'].mean()`"
+      ],
+      "points": 1,
+      "prompt": "A pandas DataFrame `trials` has columns `model` and `latency_ms`. You want the average latency for each model. Which code gives that result?",
+      "skillId": "python-pandas",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 1,
+      "difficulty": 2,
+      "explanation": "In a one-to-many join on `run_id`, each matching row in `metrics` pairs with the `runs` row, increasing the row count. `pd.merge` already defaults to an inner join and does not duplicate unmatched rows.",
+      "form": "A",
+      "id": "onet-15-1221-00-08",
+      "options": [
+        "`pd.merge` inserts blank placeholder rows whenever timestamps differ.",
+        "One-to-many matches on `run_id` repeat each `runs` row per metric.",
+        "`pd.merge` appends unmatched rows from both DataFrames at the end.",
+        "Calling `pd.merge` without `how='left'` duplicates every input row."
+      ],
+      "points": 1,
+      "prompt": "You merge `runs` (1,000 rows, unique `run_id`) with `metrics` (multiple rows per `run_id`) using `pd.merge(runs, metrics, on='run_id')`, and `len()` jumps to 4,200. Why?",
+      "skillId": "python-pandas",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 3,
+      "difficulty": 2,
+      "explanation": "The `WHERE` clause runs after `LEFT JOIN` and drops both low scores and unmatched `NULL` rows. `LEFT JOIN` and `COUNT(v.score)` would keep zero-count groups if the score filter moved into the `ON` clause.",
+      "form": "A",
+      "id": "onet-15-1221-00-09",
+      "options": [
+        "`COUNT(v.score)` automatically hides groups whose score count is zero.",
+        "`LEFT JOIN` always drops rows from `experiments` with no matching `evals`.",
+        "`GROUP BY e.id` removes every group that contains any null columns.",
+        "`WHERE v.score > 0.8` filters out unmatched null rows after joining."
+      ],
+      "points": 1,
+      "prompt": "Table `experiments` lists all models, and `evals` lists scored runs. You run `SELECT e.id, COUNT(v.score) FROM experiments e LEFT JOIN evals v ON e.id = v.exp_id WHERE v.score > 0.8 GROUP BY e.id`. Why are models with zero high scores missing?",
+      "skillId": "sql",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 1,
+      "difficulty": 3,
+      "explanation": "Partitioning by `project_id` with `ROW_NUMBER()` orders rows by accuracy then newest version so the top-ranked row picks one exact row per project. Taking `MAX(version)` and `MAX(accuracy)` together can mix values from different rows.",
+      "form": "A",
+      "id": "onet-15-1221-00-10",
+      "options": [
+        "Select `project_id`, `MAX(version)`, and `MAX(accuracy)` using `GROUP BY project_id`.",
+        "Keep `ROW_NUMBER() = 1` per `project_id` ordered by `accuracy DESC, version DESC`.",
+        "Group by `project_id` and `version`, then add `HAVING accuracy = MAX(accuracy)`.",
+        "Sort all rows by `accuracy DESC, version DESC` and keep only the top `LIMIT 1`."
+      ],
+      "points": 1,
+      "prompt": "Table `models(project_id, version, accuracy)` stores every trained model. You need the single highest-accuracy `version` for each `project_id`, breaking ties by newest `version`. Which SQL approach returns exact matching rows?",
+      "skillId": "sql",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 0,
+      "difficulty": 1,
+      "explanation": "CPU cache sits directly on the processor chip, giving far lower read latency than disk storage. Cache is volatile memory that loses contents when powered off and does not compress data automatically.",
+      "form": "A",
+      "id": "onet-15-1221-00-11",
+      "options": [
+        "CPU cache sits near the processor with far lower read latency.",
+        "CPU cache automatically compresses lookup tables before reading.",
+        "Disk drives cannot transfer numeric arrays into running programs.",
+        "CPU cache preserves stored bytes permanently when power turns off."
+      ],
+      "points": 1,
+      "prompt": "A simulation program repeatedly reads a small lookup table that fits inside CPU cache. Why does it run much faster than reading the same table from disk?",
+      "skillId": "onet-computers-and-electronics",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 2,
+      "difficulty": 2,
+      "explanation": "Copying tiny arrays across the bus on every iteration adds transfer latency that exceeds any GPU compute gain. GPUs can compute on small arrays, so batching work on the GPU avoids repeated transfers.",
+      "form": "A",
+      "id": "onet-15-1221-00-12",
+      "options": [
+        "GPUs cannot execute floating-point math when input arrays are small.",
+        "Waiting for CPU caches clears all GPU registers after every loop.",
+        "Bus transfer latency outweighs the speedup on small arrays.",
+        "CPU threads run ten times faster than GPUs on matrix math."
+      ],
+      "points": 1,
+      "prompt": "A researcher moves a matrix multiply loop onto a GPU accelerator, but total runtime gets slower. Each iteration sends a tiny array from CPU memory to the GPU and waits for the result. Why?",
+      "skillId": "onet-computers-and-electronics",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 2,
+      "difficulty": 2,
+      "explanation": "Out of 1,000 runs, 10 faults produce 9 true alerts while 990 normal runs produce 99 false alerts, so 9 of 108 alerts (about 8%) are real. Confusing the 90% catch rate with alert precision ignores the low base rate of faults.",
+      "form": "A",
+      "id": "onet-15-1221-00-13",
+      "options": [
+        "About 90%, matching the detector's catch rate on real faults",
+        "About 50%, because normal and faulty alarms balance out",
+        "About 8%, because false alarms outnumber rare real faults",
+        "About 1%, matching the original rate of hardware faults"
+      ],
+      "points": 1,
+      "prompt": "A rare hardware fault happens in 1% of runs. A detector catches 90% of real faults, and triggers a false alarm on 10% of normal runs. When the detector alerts, roughly what share of alerts are real faults?",
+      "skillId": "onet-mathematics",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 0,
+      "difficulty": 3,
+      "explanation": "Near-identical columns make the design matrix ill-conditioned, so ordinary least squares amplifies small noise into large opposing weights that cancel out in predictions. Without regularization, weights do not split evenly and adding similarly correlated samples keeps the matrix ill-conditioned.",
+      "form": "A",
+      "id": "onet-15-1221-00-14",
+      "options": [
+        "Weights swing to large opposite values that cancel out and vary wildly with noise.",
+        "Ordinary least squares splits the true weight evenly and stably between both columns.",
+        "Training set predictions become inaccurate even when both sensors stay correlated.",
+        "Increasing training sample size with the same sensor correlation fixes weight stability."
+      ],
+      "points": 1,
+      "prompt": "You fit a linear regression model `y = Xw` using ordinary least squares, and two input sensor columns in `X` are nearly identical. What happens to the solved weights `w`?",
+      "skillId": "onet-mathematics",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 1,
+      "difficulty": 1,
+      "explanation": "Reverting one change at a time isolates whether the driver or the algorithm caused the failure. Repeating the unchanged test or rewriting everything wastes time without separating the two variables.",
+      "form": "A",
+      "id": "onet-15-1221-00-15",
+      "options": [
+        "Rewrite the entire navigation codebase from scratch.",
+        "Revert one change at a time and retest each.",
+        "Replace the robot hardware with a newer model.",
+        "Run the exact same test twenty times unchanged."
+      ],
+      "points": 1,
+      "prompt": "After updating both a robot's camera driver and its path-planning algorithm, navigation starts failing. What should you do first to find the cause?",
+      "skillId": "onet-complex-problem-solving",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 3,
+      "difficulty": 2,
+      "explanation": "Randomly shuffling time windows lets nearby correlated readings from the same fault episode appear in both training and test sets, inflating offline accuracy. Splitting strictly by time or machine prevents this leakage.",
+      "form": "A",
+      "id": "onet-15-1221-00-16",
+      "options": [
+        "Live factory sensors report measurements with higher numeric precision.",
+        "Randomly shuffling time windows prevents gradients from converging.",
+        "The offline validation dataset contained too many labeled fault events.",
+        "Shuffling time windows leaked nearby time states into testing."
+      ],
+      "points": 1,
+      "prompt": "A predictive maintenance model scores 98% accuracy in offline tests using shuffled time windows, yet fails immediately on live factory machines. What is the most likely problem?",
+      "skillId": "onet-complex-problem-solving",
+      "type": "mcq"
+    },
+    {
+      "checklist": [
+        "Proposes automated extraction of text and fields from scanned forms",
+        "Checks extracted fields and codes against validation rules",
+        "Flags or routes low-confidence or invalid forms for human review"
+      ],
+      "difficulty": 2,
+      "form": "A",
+      "id": "onet-15-1221-00-17",
+      "points": 3,
+      "prompt": "A logistics team manually reviews 2,000 scanned customs forms daily to spot missing fields and wrong codes, causing delays. In 2 to 5 sentences, describe the IT solution you would design and how it handles uncertain cases.",
+      "skillId": "work-4-a-2-b-2-b-12",
+      "type": "short"
+    },
+    {
+      "checklist": [
+        "Assigns explicit time slots or priority queues for shared GPU cluster access",
+        "Schedules non-GPU work (such as data prep, code review, or analysis) during others' cluster runs",
+        "Sets clear task owners and deadlines aligned with the two project priorities"
+      ],
+      "difficulty": 2,
+      "form": "A",
+      "id": "onet-15-1221-00-18",
+      "points": 3,
+      "prompt": "Your five-person AI team shares one GPU test cluster while preparing two project deadlines in the same week. In 2 to 5 sentences, explain how you would schedule team duties and cluster use to avoid conflicts.",
+      "skillId": "work-4-a-4-b-1-f-6",
+      "type": "short"
+    },
+    {
+      "checklist": [
+        "Converts `timestamp` strings to datetime values (such as with `pd.to_datetime`)",
+        "Handles duplicate readings (such as dropping duplicates on `device_id` and `timestamp`)",
+        "Handles missing `temp_c` values (such as dropping or filling them appropriately)"
+      ],
+      "difficulty": 2,
+      "form": "A",
+      "id": "onet-15-1221-00-19",
+      "points": 3,
+      "prompt": "A pandas DataFrame `sensors` has `timestamp`, `device_id`, and `temp_c` columns, with duplicate readings, missing temperatures, and string timestamps. In 2 to 5 sentences, explain how you would clean it in pandas before analysis.",
+      "skillId": "python-pandas",
+      "type": "short"
+    },
+    {
+      "checklist": [
+        "Segments error metrics by time, region, or category to pinpoint when and where errors increased",
+        "Compares recent input data against training baselines to detect missing values, schema shifts, or data drift",
+        "Checks upstream data sources and preprocessing pipelines for silent format, unit, or delay changes",
+        "Tests and applies the fix, such as repairing the data feed or retraining on recent verified data",
+        "Monitors post-fix error rates and adds automated alerts for future drift"
+      ],
+      "difficulty": 3,
+      "form": "A",
+      "id": "onet-15-1221-00-20",
+      "points": 5,
+      "prompt": "Practical task: Over the past month, an AI demand-forecasting system has shown steadily rising error rates, even though code has not changed and servers report no crashes. List the steps, in order, you would take using operational and model data to find and fix the root cause.",
+      "skillId": "work-4-a-2-a-4-g-14",
+      "type": "practical"
+    }
+  ],
+  "reviewed": false,
+  "roleId": "onet-15-1221-00"
+}

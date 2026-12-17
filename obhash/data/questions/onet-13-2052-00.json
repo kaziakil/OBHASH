@@ -1,0 +1,336 @@
+{
+  "questions": [
+    {
+      "answerIndex": 0,
+      "difficulty": 2,
+      "explanation": "Asking how a client would react to a specific loss tests whether their comfort with risk holds during a downturn. Jumping straight to choosing shares skips checking their ability and willingness to handle market drops.",
+      "form": "A",
+      "id": "onet-13-2052-00-01",
+      "options": [
+        "How they would react if their account dropped 20 percent in one year",
+        "Which famous company shares they would like to buy first this month",
+        "Whether their friends also invest in high-growth funds right now",
+        "How much tax they paid on their salary during the previous year"
+      ],
+      "points": 1,
+      "prompt": "During a first meeting, a 35-year-old client says they want high investment growth and feel comfortable with risk. What should you ask next to check their true risk tolerance?",
+      "skillId": "work-4-a-1-a-1-w-3",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 2,
+      "difficulty": 3,
+      "explanation": "Gathering shared household expenses and retirement goals first clarifies what the couple actually needs before any compromise is made. Suggesting a balanced portfolio immediately skips essential discovery and may fail both partners' needs.",
+      "form": "A",
+      "id": "onet-13-2052-00-02",
+      "options": [
+        "Build the plan around the partner who earns the larger share of income",
+        "Divide their shared savings equally and manage each half separately",
+        "Ask both partners to list their shared expenses and retirement goals",
+        "Suggest a balanced portfolio right away to compromise between both views"
+      ],
+      "points": 1,
+      "prompt": "You interview a married couple about retirement. One partner wants to retire in five years with low risk, while the other wants to grow wealth for 15 years. What should you do first?",
+      "skillId": "work-4-a-1-a-1-w-3",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 1,
+      "difficulty": 1,
+      "explanation": "Net worth equals total assets (340,000) minus total liabilities (190,000), which is 150,000. Adding only the home and savings gives total assets without subtracting debt.",
+      "form": "A",
+      "id": "onet-13-2052-00-03",
+      "options": [
+        "110,000",
+        "150,000",
+        "170,000",
+        "340,000"
+      ],
+      "points": 1,
+      "prompt": "A client owns a home worth 300,000, has 40,000 in savings, owes 180,000 on a home loan, and has 10,000 in credit card debt. What is the client's net worth?",
+      "skillId": "work-4-a-2-a-1-i-2",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 3,
+      "difficulty": 2,
+      "explanation": "Without an emergency reserve, any unexpected bill forces more borrowing, and 22 percent debt costs far more than reliable safe returns. Investing everything in stock funds ignores both liquidity risk and guaranteed interest loss.",
+      "form": "A",
+      "id": "onet-13-2052-00-04",
+      "options": [
+        "They can invest all 15,000 now because stocks usually beat credit card rates",
+        "They should put all 15,000 into a locked long-term bond for steady interest",
+        "They have strong liquidity and only need to start saving for retirement",
+        "They lack a cash reserve and carry costly debt that hurts net cash flow"
+      ],
+      "points": 1,
+      "prompt": "A client has 15,000 in spare cash, no emergency savings, and 12,000 in credit card debt charging 22 percent yearly interest. They want to invest all 15,000 in stock funds. What does their status show?",
+      "skillId": "work-4-a-2-a-1-i-2",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 3,
+      "difficulty": 2,
+      "explanation": "Acknowledging the client's concern and inviting a review call respects their feelings while preventing an impulsive sale. Selling immediately can lock in losses and derail long-term goals without checking whether their needs changed.",
+      "form": "A",
+      "id": "onet-13-2052-00-05",
+      "options": [
+        "Confirm that you will sell all holdings immediately to stop further losses",
+        "Tell them that short-term market drops are normal and need no discussion",
+        "Send a long technical market report with charts and ask them to wait",
+        "Acknowledge their concern and suggest a call to review their plan"
+      ],
+      "points": 1,
+      "prompt": "A client emails in panic because their diversified portfolio fell 8 percent this month and asks you to sell everything today. What is the best email reply?",
+      "skillId": "work-4-a-4-a-8-c-6",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 1,
+      "difficulty": 3,
+      "explanation": "Acknowledging the client's frustration while clearly explaining the fee and sharing the signed document resolves the misunderstanding respectfully. Pointing bluntly to the contract without empathy sounds defensive and damages the relationship.",
+      "form": "A",
+      "id": "onet-13-2052-00-06",
+      "options": [
+        "Point directly to page four of the signed contract and end the discussion",
+        "Acknowledge their frustration, explain the fee, and share the document",
+        "Promise to refund the fee right away before checking your firm's policy",
+        "Forward the message to another department without sending a direct reply"
+      ],
+      "points": 1,
+      "prompt": "A client writes an angry message complaining about an annual account fee they say was never explained. You check the signed agreement and see the fee was disclosed on page four. How should you reply?",
+      "skillId": "work-4-a-4-a-8-c-6",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 2,
+      "difficulty": 1,
+      "explanation": "SUMIF checks a criteria range (B2:B50) for \"Food\" and adds the matching numbers from the sum range (C2:C50). COUNTIF only counts matching rows and does not accept a separate sum range.",
+      "form": "A",
+      "id": "onet-13-2052-00-07",
+      "options": [
+        "=SUM(B2:B50,\"Food\",C2:C50)",
+        "=COUNTIF(B2:B50,\"Food\",C2:C50)",
+        "=SUMIF(B2:B50,\"Food\",C2:C50)",
+        "=IF(B2:B50=\"Food\",SUM(C2:C50))"
+      ],
+      "points": 1,
+      "prompt": "In a client budget sheet, column B lists expense categories like Food and Rent, and column C lists monthly amounts. Which Excel formula totals all Food expenses from rows 2 to 50?",
+      "skillId": "excel",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 0,
+      "difficulty": 2,
+      "explanation": "Because contributions and compounding are monthly, both the annual rate (0.06/12) and the years (10*12) must be converted to months in FV. Using PMT instead of FV calculates a periodic payment rather than an ending balance.",
+      "form": "A",
+      "id": "onet-13-2052-00-08",
+      "options": [
+        "=FV(0.06/12, 10*12, -500)",
+        "=FV(0.06, 10*12, -500)",
+        "=FV(0.06/12, 10, -500)",
+        "=PMT(0.06/12, 10*12, -500)"
+      ],
+      "points": 1,
+      "prompt": "A client saves 500 at the end of each month for 10 years at a 6 percent annual return compounded monthly. Which Excel formula calculates the ending balance?",
+      "skillId": "excel",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 2,
+      "difficulty": 2,
+      "explanation": "A simple chart with clear labels lets the client see the four asset shares at a glance. Pasting a full data table forces the client to read raw numbers instead of seeing the overall split.",
+      "form": "A",
+      "id": "onet-13-2052-00-09",
+      "options": [
+        "A 12-row data table copied straight from your full portfolio worksheet",
+        "Four long paragraphs explaining each asset class in small body font",
+        "A clean pie or bar chart with four clear labels and percentages",
+        "A slide with animations that fly every holding name onto the screen"
+      ],
+      "points": 1,
+      "prompt": "You need to show a client how their savings are split across four asset types during an annual review in PowerPoint. Which slide design communicates this most clearly?",
+      "skillId": "sw-microsoft-powerpoint",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 0,
+      "difficulty": 3,
+      "explanation": "A Custom Slide Show or hiding slides skips irrelevant topics during the presentation while keeping the master deck intact. Deleting slides and relying on Undo risks permanently losing content if the file saves or closes.",
+      "form": "A",
+      "id": "onet-13-2052-00-10",
+      "options": [
+        "Create a Custom Slide Show or hide the unneeded slides",
+        "Move the unneeded slides into the Slide Master for later",
+        "Delete the extra slides now and press Undo after the meeting",
+        "Move the extra text to speaker notes and keep blank slides"
+      ],
+      "points": 1,
+      "prompt": "You have one master PowerPoint deck with 20 slides covering investments, insurance, and estate topics. Today's client only needs investment and insurance slides, and you do not want to delete slides from the master file. What should you use?",
+      "skillId": "sw-microsoft-powerpoint",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 3,
+      "difficulty": 1,
+      "explanation": "A new child changes a family's budget, insurance, and savings priorities, so offering a timely review shows attentive service. Waiting until next year leaves potential protection gaps unaddressed for months.",
+      "form": "A",
+      "id": "onet-13-2052-00-11",
+      "options": [
+        "Wait until next year's scheduled annual review to discuss any changes",
+        "Mail them a standard brochure listing all your firm's insurance products",
+        "Move their investments into cash right away before asking any questions",
+        "Congratulate them and schedule a review for coverage and savings needs"
+      ],
+      "points": 1,
+      "prompt": "A long-term client mentions during a brief phone call that they just had their first child. What is the best service step to take?",
+      "skillId": "onet-customer-and-personal-service",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 1,
+      "difficulty": 2,
+      "explanation": "Clients often agree politely when overwhelmed by jargon, so summarizing risks simply and inviting questions confirms true understanding. Moving straight to signing leaves them uninformed about what they are agreeing to.",
+      "form": "A",
+      "id": "onet-13-2052-00-12",
+      "options": [
+        "Move straight to signing the paperwork so you respect their busy schedule",
+        "Summarize the key risks in plain words and ask what questions they have",
+        "Send a longer technical prospectus after the meeting for them to read alone",
+        "Repeat the same presentation from the start using exact financial terms"
+      ],
+      "points": 1,
+      "prompt": "You just explained a complex investment strategy to a client. They nod politely and say, \"Sounds fine, whatever you think is best.\" What should you do next?",
+      "skillId": "onet-customer-and-personal-service",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 1,
+      "difficulty": 2,
+      "explanation": "Because interest adds 2 percent while prices rise 4 percent, the number in the account grows, yet it buys less each year. Confusing the rising balance with real purchasing power overlooks inflation erosion.",
+      "form": "A",
+      "id": "onet-13-2052-00-13",
+      "options": [
+        "Its purchasing power grows by 2 percent each year before taxes",
+        "Its account balance rises, but its purchasing power shrinks each year",
+        "Its nominal balance drops by 2 percent each year due to price rises",
+        "Its purchasing power stays flat because bank interest offsets inflation"
+      ],
+      "points": 1,
+      "prompt": "A client keeps all their retirement savings in a bank account paying 2 percent yearly interest while inflation runs at 4 percent per year. What happens to their money over time?",
+      "skillId": "onet-economics-and-accounting",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 3,
+      "difficulty": 3,
+      "explanation": "Profit on an income statement excludes cash outflows like loan principal payments and owner draws, and accrual profit counts unpaid customer invoices. Thinking loan principal is already deducted from profit is a common accounting mistake.",
+      "form": "A",
+      "id": "onet-13-2052-00-14",
+      "options": [
+        "They forgot to subtract daily operating expenses from their gross sales",
+        "Profit on an income statement already deducts all loan principal repaid",
+        "Their business revenue must have been recorded at lower market prices",
+        "Cash went to loan principal, owner draws, or unpaid customer invoices"
+      ],
+      "points": 1,
+      "prompt": "A self-employed client reports 90,000 in annual business profit on their income statement, yet their bank account barely grew this year. Which accounting factor most likely explains this?",
+      "skillId": "onet-economics-and-accounting",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 0,
+      "difficulty": 1,
+      "explanation": "Benefits only start after a 90-day waiting period, so a 60-day absence receives no payout. Calculating 60 percent of salary for two months overlooks the waiting period condition.",
+      "form": "A",
+      "id": "onet-13-2052-00-15",
+      "options": [
+        "Nothing, because the 90-day wait is not met",
+        "2,400 total, covering 60 percent of one month",
+        "4,800 total, covering 60 percent for two months",
+        "8,000 total, covering two full months of salary"
+      ],
+      "points": 1,
+      "prompt": "A policy note states: \"Disability benefits begin after a 90-day waiting period, pay 60 percent of monthly salary, and end at age 65.\" A client earning 4,000 per month is injured at age 40 and cannot work for 60 days. How much will the policy pay?",
+      "skillId": "onet-reading-comprehension",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 2,
+      "difficulty": 2,
+      "explanation": "The rule only waives the 2 percent exit fee for a home purchase, so withdrawing for medical bills at 8 months triggers the fee. Assuming medical costs are exempt reads in an exception that is not in the text.",
+      "form": "A",
+      "id": "onet-13-2052-00-16",
+      "options": [
+        "No exit fee applies because medical bills qualify for a waiver",
+        "A 0.8 percent exit fee applies because it is under 12 months",
+        "A 2 percent exit fee applies because the withdrawal is early",
+        "No exit fee applies because the client held the shares over 6 months"
+      ],
+      "points": 1,
+      "prompt": "A fund rule states: \"Annual management fees are 0.8 percent. Withdrawals within 12 months of purchase carry a 2 percent exit fee unless used for a home purchase.\" A client buys shares, then withdraws 10,000 after 8 months to pay medical bills. Which fee applies to the withdrawal?",
+      "skillId": "onet-reading-comprehension",
+      "type": "mcq"
+    },
+    {
+      "checklist": [
+        "Identifies the lack of life or disability insurance as a critical risk for the dependent children",
+        "Notes the small monthly surplus of 400 leaves little room for unexpected expenses or savings",
+        "Recommends securing income protection and building an emergency reserve before taking investment risk"
+      ],
+      "difficulty": 2,
+      "form": "A",
+      "id": "onet-13-2052-00-17",
+      "points": 3,
+      "prompt": "A 42-year-old single parent earns 6,000 a month, spends 5,600, has two young children, and carries no life or disability insurance. In 2 to 5 sentences, assess the main gaps in their financial status and what needs attention first.",
+      "skillId": "work-4-a-2-a-1-i-2",
+      "type": "short"
+    },
+    {
+      "checklist": [
+        "Explains that the portfolio includes lower-risk assets such as bonds or cash, not only stocks",
+        "Connects that lower-risk mix back to the client's own risk tolerance and goals",
+        "Offers to review their portfolio or adjust risk only if their goals have changed"
+      ],
+      "difficulty": 2,
+      "form": "A",
+      "id": "onet-13-2052-00-18",
+      "points": 3,
+      "prompt": "A cautious client emails asking why their balanced portfolio rose only 5 percent this year while a major stock index rose 18 percent. In 2 to 5 sentences, describe what your reply should cover.",
+      "skillId": "work-4-a-4-a-8-c-6",
+      "type": "short"
+    },
+    {
+      "checklist": [
+        "Divides each holding's value by the total portfolio sum using a fixed cell reference for the total",
+        "Subtracts the target percentage from the current percentage to measure allocation drift",
+        "Flags holdings where the difference exceeds a set threshold or uses conditional formatting"
+      ],
+      "difficulty": 2,
+      "form": "A",
+      "id": "onet-13-2052-00-19",
+      "points": 3,
+      "prompt": "You track a client's holdings in Excel with current values in column B and target percentages in column C. In 2 to 5 sentences, explain how you would calculate each holding's current share and check whether rebalancing is needed.",
+      "skillId": "excel",
+      "type": "short"
+    },
+    {
+      "checklist": [
+        "Explains the interview purpose, confidentiality, and scope of services at the start",
+        "Asks open questions to clarify short-term and retirement goals, timelines, and priorities",
+        "Collects details on income, living expenses, assets, debts, and the inheritance terms",
+        "Reviews existing insurance policies, tax status, and current investment holdings",
+        "Assesses risk tolerance and confirms missing documents to send after the meeting"
+      ],
+      "difficulty": 3,
+      "form": "A",
+      "id": "onet-13-2052-00-20",
+      "points": 5,
+      "prompt": "Practical task: A 48-year-old client asks for advice after receiving an inheritance. They have scattered accounts, a mortgage, and unclear retirement goals. List, in order, the steps you would take during the discovery interview to gather complete information.",
+      "skillId": "work-4-a-1-a-1-w-3",
+      "type": "practical"
+    }
+  ],
+  "reviewed": false,
+  "roleId": "onet-13-2052-00"
+}

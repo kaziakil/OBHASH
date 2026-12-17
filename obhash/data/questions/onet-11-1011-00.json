@@ -1,0 +1,336 @@
+{
+  "questions": [
+    {
+      "answerIndex": 3,
+      "difficulty": 2,
+      "explanation": "Profitable companies can run short of cash when customers pay late or supplier bills come due too early. Cutting next year's research budget may lower future costs, but it does not solve monthly cash timing gaps.",
+      "form": "A",
+      "id": "onet-11-1011-00-01",
+      "options": [
+        "Raising product prices across all active sales regions",
+        "Reducing long-term research funding for next year",
+        "Expanding warehouse space to store extra finished stock",
+        "Tracking cash collection speed and payment timing gaps"
+      ],
+      "points": 1,
+      "prompt": "A manufacturing company shows strong annual profit on paper, yet struggles to pay suppliers on time each month. As chief executive, what should you direct your finance team to examine first?",
+      "skillId": "work-4-a-4-b-4-h-2",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 1,
+      "difficulty": 3,
+      "explanation": "When borrowing costs rise and demand slows, executives must balance debt savings against maintaining enough cash for a downturn. Paying out all surplus cash or committing it to new branches leaves the company exposed if revenue drops.",
+      "form": "A",
+      "id": "onet-11-1011-00-02",
+      "options": [
+        "Commit all surplus cash to open two new branch offices",
+        "Compare paying down high-cost debt against keeping a cash reserve",
+        "Distribute the entire surplus immediately as a special shareholder payout",
+        "Freeze all departmental maintenance spending until market growth returns"
+      ],
+      "points": 1,
+      "prompt": "Your company has surplus cash after a strong year, but interest rates on existing loans have just risen sharply and customer demand is slowing. What is the best first financial directive?",
+      "skillId": "work-4-a-4-b-4-h-2",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 0,
+      "difficulty": 1,
+      "explanation": "Bringing both leaders together resolves the boundary conflict directly and sets clear handoffs for clients. Restructuring teams immediately without hearing both sides often creates new confusion and resistance.",
+      "form": "A",
+      "id": "onet-11-1011-00-03",
+      "options": [
+        "Meet both leaders together to clarify roles and handoff steps",
+        "Send a company-wide memo praising fast onboarding across all teams",
+        "Cancel onboarding reviews until both departments finish quarterly reports",
+        "Transfer all customer service staff into the sales department immediately"
+      ],
+      "points": 1,
+      "prompt": "Two department heads disagree on who owns customer onboarding, causing delays for new clients. As executive director, what should you do first to resolve this?",
+      "skillId": "work-4-a-4-a-2-c-14",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 2,
+      "difficulty": 2,
+      "explanation": "Major operational changes affecting many staff require transparent board review of costs, risks, and workforce plans. Waiting until after exits happen bypasses board oversight and damages trust.",
+      "form": "A",
+      "id": "onet-11-1011-00-04",
+      "options": [
+        "Wait until all staff leave before mentioning the decision at the annual meeting",
+        "Ask one friendly board member informally and avoid sharing financial projections",
+        "Present the financial impact, transition risks, and staff plan for board review",
+        "Have each department manager email the board separately with personal viewpoints"
+      ],
+      "points": 1,
+      "prompt": "Your executive team plans to exit an unprofitable product line that affects one-fifth of company staff. How should you confer with the board of directors?",
+      "skillId": "work-4-a-4-a-2-c-14",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 2,
+      "difficulty": 2,
+      "explanation": "Aligning budget cuts with strategic priorities protects core growth and essential operations. Applying a flat 15 percent cut across every department starves high-priority areas while keeping low-value spending.",
+      "form": "A",
+      "id": "onet-11-1011-00-05",
+      "options": [
+        "Approve every request now and plan to borrow funds later if cash runs short",
+        "Cut every department budget equally by 15 percent regardless of strategic goals",
+        "Review requests against company goals and trim lower-impact spending",
+        "Discard all requests and reuse last year's exact departmental spending limits"
+      ],
+      "points": 1,
+      "prompt": "Department heads submit next year's budget requests, and the total exceeds projected revenue by 15 percent. What should you do next as chief executive?",
+      "skillId": "work-4-a-4-b-4-h-4",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 0,
+      "difficulty": 3,
+      "explanation": "Tying spending releases to revenue milestones controls downside risk while allowing rapid scaling if sales succeed. Locking in full-year staffing early commits fixed expenses before demand is proven.",
+      "form": "A",
+      "id": "onet-11-1011-00-06",
+      "options": [
+        "Set stage-gated spending triggers tied to actual revenue milestones",
+        "Lock in full-year staffing early so teams stay ready for peak sales",
+        "Base all fixed cost commitments on the most optimistic sales case",
+        "Exclude new service expenses from the annual budget until a midyear review"
+      ],
+      "points": 1,
+      "prompt": "Sales for a new service may vary widely next year, making fixed cost commitments risky. How should you structure the operational budget for board approval?",
+      "skillId": "work-4-a-4-b-4-h-4",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 1,
+      "difficulty": 1,
+      "explanation": "A PivotTable aggregates large tables by categories such as region and department without manual formulas. Conditional Formatting highlights cell values based on rules rather than computing category totals.",
+      "form": "A",
+      "id": "onet-11-1011-00-07",
+      "options": [
+        "Conditional Formatting on the top header cells",
+        "A PivotTable grouped by region and department",
+        "Data Validation rules on the expense column",
+        "Freeze Panes across the top three worksheet rows"
+      ],
+      "points": 1,
+      "prompt": "You receive a Microsoft Excel workbook with 500 rows of departmental expenses across four regions. Which tool quickly summarizes total spending by region and department?",
+      "skillId": "excel",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 3,
+      "difficulty": 2,
+      "explanation": "A two-variable Data Table calculates operating profit across combinations of two changing inputs at once. Goal Seek works backward from a desired result by changing only one input cell.",
+      "form": "A",
+      "id": "onet-11-1011-00-08",
+      "options": [
+        "Goal Seek configured for a single output target",
+        "Consolidate Ranges across separate sheet tabs",
+        "Flash Fill applied to the projected profit rows",
+        "A two-variable Data Table in What-If Analysis"
+      ],
+      "points": 1,
+      "prompt": "In Microsoft Excel, you want to test how changing assumed sales growth and wage inflation together affects annual operating profit. Which tool fits best?",
+      "skillId": "excel",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 1,
+      "difficulty": 2,
+      "explanation": "Board decks work best when each slide leads with the decision needed and supports it with clear metrics. Placing dense spreadsheets or long paragraphs on slides forces directors to search for the main takeaway.",
+      "form": "A",
+      "id": "onet-11-1011-00-09",
+      "options": [
+        "Paste full multi-page financial spreadsheets directly onto each slide",
+        "State the funding recommendation first with key financial metrics",
+        "Use different slide transitions and bright animations on every point",
+        "Write long narrative paragraphs so presenters can read every word aloud"
+      ],
+      "points": 1,
+      "prompt": "You are preparing a Microsoft PowerPoint deck for a quarterly board meeting. Which slide design best helps board members make a fast funding decision?",
+      "skillId": "sw-microsoft-powerpoint",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 3,
+      "difficulty": 3,
+      "explanation": "Linked charts pull updates directly from the shared spreadsheet when refreshed, keeping figures consistent across slides. Static screenshots or embedded copies quickly become outdated when underlying daily data changes.",
+      "form": "A",
+      "id": "onet-11-1011-00-10",
+      "options": [
+        "Paste screenshots of the spreadsheet charts into slides each Monday morning",
+        "Embed static chart copies and lock the slide file against further edits",
+        "Retype the daily revenue totals into slide text boxes before meetings",
+        "Link charts to the shared workbook and refresh links before presenting"
+      ],
+      "points": 1,
+      "prompt": "Your team presents weekly revenue updates in Microsoft PowerPoint using charts from a shared spreadsheet that changes daily. How do you avoid stale slide numbers?",
+      "skillId": "sw-microsoft-powerpoint",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 2,
+      "difficulty": 1,
+      "explanation": "Effective delegation pairs clear goals and spending boundaries with regular progress reviews. Approving every routine order bottlenecks operations and prevents the new director from leading the team.",
+      "form": "A",
+      "id": "onet-11-1011-00-11",
+      "options": [
+        "Approve every routine supply order yourself throughout the first year",
+        "Let plant staff choose whether to report to you or the new director",
+        "Set clear target outcomes, spending limits, and review checkpoints",
+        "Avoid setting performance targets so the new director has full freedom"
+      ],
+      "points": 1,
+      "prompt": "You appoint a new operations director to run daily plant logistics. What is the best way to assign authority and keep accountability clear?",
+      "skillId": "onet-administration-and-management",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 0,
+      "difficulty": 2,
+      "explanation": "When two departments work at cross-purposes, leadership must align their incentives and scheduling under one shared policy. Fining only warehouse managers ignores the unrealistic promises coming from sales.",
+      "form": "A",
+      "id": "onet-11-1011-00-12",
+      "options": [
+        "Align sales and warehouse targets through one shared delivery policy",
+        "Fine warehouse managers for every order shipped past the promised date",
+        "Stop accepting new orders in both regions until existing backlogs clear",
+        "Ask marketing to launch a discount campaign for delayed customers"
+      ],
+      "points": 1,
+      "prompt": "Quarterly reviews show delivery delays in two regions caused by conflicting sales promises and warehouse schedules. As chief operating officer, what corrective action should you lead?",
+      "skillId": "onet-administration-and-management",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 0,
+      "difficulty": 2,
+      "explanation": "Starting succession early gives time to assess candidates against role needs and run an orderly handover. Waiting until the final month risks a leadership gap during critical financial cycles.",
+      "form": "A",
+      "id": "onet-11-1011-00-13",
+      "options": [
+        "Start an early succession search with clear role criteria and handover",
+        "Wait until the final month to recruit so salary costs stay lower",
+        "Leave the role vacant permanently and split tasks among junior clerks",
+        "Promote the longest-serving employee automatically without checking skills"
+      ],
+      "points": 1,
+      "prompt": "Your Chief Financial Officer plans to retire in nine months. What human resources action best protects leadership continuity for the organization?",
+      "skillId": "onet-personnel-and-human-resources",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 2,
+      "difficulty": 3,
+      "explanation": "Designing the future structure before selecting leaders ensures roles match business needs, while clear timelines reduce staff uncertainty. Keeping overlapping roles indefinitely leaves unclear authority and duplicated costs.",
+      "form": "A",
+      "id": "onet-11-1011-00-14",
+      "options": [
+        "Keep all overlapping leadership roles indefinitely to prevent short-term tension",
+        "Announce immediate across-the-board staff cuts before designing the new structure",
+        "Design the target structure, select leaders fairly, and share clear timelines",
+        "Let division heads compete informally for one role over the next six months"
+      ],
+      "points": 1,
+      "prompt": "Your company merges two regional divisions, creating overlapping leadership roles and nervous staff. What is the best human resources sequence for you to direct?",
+      "skillId": "onet-personnel-and-human-resources",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 3,
+      "difficulty": 1,
+      "explanation": "Exclusive multi-year deals create dependency, so executives must weigh exit terms and disruption risks alongside price savings. Signing under artificial time pressure without risk checks can trap the business.",
+      "form": "A",
+      "id": "onet-11-1011-00-15",
+      "options": [
+        "Sign immediately to lock in the lower price before competitors notice",
+        "Reject the offer at once because multi-year contracts never help buyers",
+        "Ask only the sales director whether the offered discount seems generous",
+        "Check supply failure risks, exit clauses, and total three-year costs"
+      ],
+      "points": 1,
+      "prompt": "A major supplier offers a steep discount if you sign an exclusive three-year contract by tomorrow. What should you do before deciding?",
+      "skillId": "onet-judgment-and-decision-making",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 1,
+      "difficulty": 2,
+      "explanation": "Evidence shows customers are leaving because of slow support, so fixing service speed addresses the root cause. Matching a steep price cut immediately damages profit margins without stopping support-driven churn.",
+      "form": "A",
+      "id": "onet-11-1011-00-16",
+      "options": [
+        "Match the rival's 20 percent price cut across all customer tiers",
+        "Fix support bottlenecks while testing targeted retention offers",
+        "Double the brand advertising budget to attract more first-time buyers",
+        "Discontinue the core product line and close the customer support unit"
+      ],
+      "points": 1,
+      "prompt": "A core product line loses market share after a rival cuts prices by 20 percent. Customer surveys show buyers actually leave due to slow support. What should you prioritize?",
+      "skillId": "onet-judgment-and-decision-making",
+      "type": "mcq"
+    },
+    {
+      "checklist": [
+        "Invites department heads to share specific quality risks and operational concerns",
+        "Clarifies the financial target or boundary that the policy must meet",
+        "Agrees on joint adjustments, pilots, or quality metrics to track after rollout"
+      ],
+      "difficulty": 2,
+      "form": "A",
+      "id": "onet-11-1011-00-17",
+      "points": 3,
+      "prompt": "You want to introduce a company-wide cost-saving policy, and several department heads worry it will hurt quality. In 2 to 5 sentences, explain how you would confer with them to gain alignment and move forward.",
+      "skillId": "work-4-a-4-a-2-c-14",
+      "type": "short"
+    },
+    {
+      "checklist": [
+        "Separates essential core program costs from discretionary or expandable spending",
+        "Includes realistic revenue scenarios or a contingency reserve for grant shortfalls",
+        "States clear assumptions, trade-offs, and review triggers for board approval"
+      ],
+      "difficulty": 2,
+      "form": "A",
+      "id": "onet-11-1011-00-18",
+      "points": 3,
+      "prompt": "Your nonprofit organization is planning next year's operational budget while grant funding looks uncertain. In 2 to 5 sentences, explain how you would prepare and present this budget to the board.",
+      "skillId": "work-4-a-4-b-4-h-4",
+      "type": "short"
+    },
+    {
+      "checklist": [
+        "Uses structured columns for department, budgeted amount, actual spend, and variance",
+        "Calculates variance with formulas rather than manual entry",
+        "Applies Conditional Formatting rules to flag departments exceeding budget thresholds"
+      ],
+      "difficulty": 2,
+      "form": "A",
+      "id": "onet-11-1011-00-19",
+      "points": 3,
+      "prompt": "You want a monthly Microsoft Excel tracker comparing budgeted and actual spending across six departments for executive reviews. In 2 to 5 sentences, describe how you would structure the sheet and highlight overspending.",
+      "skillId": "excel",
+      "type": "short"
+    },
+    {
+      "checklist": [
+        "Assesses immediate cash position, runway, and fixed versus variable commitments",
+        "Halts or defers non-essential spending and discretionary capital projects right away",
+        "Builds a revised cash-flow forecast and cost-reduction plan with finance leaders",
+        "Confers with the board and key stakeholders to approve the recovery plan",
+        "Implements the corrective plan and tracks weekly cash and revenue recovery milestones"
+      ],
+      "difficulty": 3,
+      "form": "A",
+      "id": "onet-11-1011-00-20",
+      "points": 5,
+      "prompt": "Practical task: Your company just lost its largest client, cutting expected revenue by 30 percent for the next year. List, in order, the steps you would take as chief executive to stabilize financial operations.",
+      "skillId": "work-4-a-4-b-4-h-2",
+      "type": "practical"
+    }
+  ],
+  "reviewed": false,
+  "roleId": "onet-11-1011-00"
+}

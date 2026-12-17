@@ -1,0 +1,336 @@
+{
+  "questions": [
+    {
+      "answerIndex": 0,
+      "difficulty": 2,
+      "explanation": "A findings notice must state the specific defects, where they are located, and when they must be fixed so the manager can act. Naming private repair companies creates a conflict of interest, and sharing resident names is improper.",
+      "form": "A",
+      "id": "onet-13-1041-04-01",
+      "options": [
+        "Each defect found, its exact location, and the repair deadline",
+        "The maximum penalty the manager might face after a court hearing",
+        "The names of all residents who spoke to you during the visit",
+        "A list of private repair companies the manager should hire next"
+      ],
+      "points": 1,
+      "prompt": "You inspect a public housing building and find three broken fire-door latches. You write a formal findings notice to the building manager. What information must the notice give?",
+      "skillId": "work-4-a-4-a-3-c-6",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 2,
+      "difficulty": 3,
+      "explanation": "When an investigation is incomplete, you should report its status and wait until facts are verified before sharing findings. Sending unverified notes as a draft risks spreading inaccurate conclusions and compromising the case.",
+      "form": "A",
+      "id": "onet-13-1041-04-02",
+      "options": [
+        "Email your unverified inspection notes clearly marked as a preliminary draft",
+        "Call the director to explain your early concerns before the board meets",
+        "Reply that the review is ongoing and results will follow verification",
+        "Ask the director to postpone the board meeting until your report is ready"
+      ],
+      "points": 1,
+      "prompt": "You are investigating suspected misuse of government tools by a contractor, and verification is still incomplete. The contractor's director asks for your preliminary findings before tomorrow's board meeting. What should you do?",
+      "skillId": "work-4-a-4-a-3-c-6",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 1,
+      "difficulty": 1,
+      "explanation": "Matching actual supplier receipts against agreed contract rates verifies both what was paid and whether charges follow the contract. Checking the yearly budget only shows available funds, not whether individual charges are accurate.",
+      "form": "A",
+      "id": "onet-13-1041-04-03",
+      "options": [
+        "Confirm that the contractor's bank account matches the company name",
+        "Compare supplier receipts with the approved contract pricing",
+        "Ask the contractor's site supervisor if the supplies seemed costly",
+        "Check whether the invoice total fits inside the agency's yearly budget"
+      ],
+      "points": 1,
+      "prompt": "A contractor bills the agency for repairing a government warehouse roof. Which check best verifies that the billed material costs are accurate?",
+      "skillId": "work-4-a-2-a-2-a-5",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 3,
+      "difficulty": 2,
+      "explanation": "Flagging the duplicate line and checking rental records establishes whether one or two machines were actually rented. Approving charges just because the total stays under the contract limit overlooks potential overbilling.",
+      "form": "A",
+      "id": "onet-13-1041-04-04",
+      "options": [
+        "Delete one charge yourself and send the lower invoice for immediate payment",
+        "Approve both charges as long as the project stays under the contract limit",
+        "Assume two mixers were used on site and add a short note to the case file",
+        "Flag the duplicate line and request rental records before approving it"
+      ],
+      "points": 1,
+      "prompt": "While auditing a housing rehabilitation contractor's invoice, you see two identical charges for renting the same concrete mixer on different invoice lines. What should you do?",
+      "skillId": "work-4-a-2-a-2-a-5",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 3,
+      "difficulty": 2,
+      "explanation": "Checking installation quality, safety guards, and performance under a load test confirms the generator meets technical and safety specifications. Facility staff preference does not show whether contract requirements are met.",
+      "form": "A",
+      "id": "onet-13-1041-04-05",
+      "options": [
+        "How much the contractor paid the equipment supplier for it",
+        "Whether facility staff prefer this brand over older units",
+        "How many years the supplier has operated in the local area",
+        "Installation quality, safety guards, and a load test"
+      ],
+      "points": 1,
+      "prompt": "You are inspecting a newly installed backup generator at a government facility to confirm it meets contract specifications. After verifying the nameplate model number, what should you inspect next?",
+      "skillId": "work-4-a-1-b-2-e-8",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 1,
+      "difficulty": 3,
+      "explanation": "Inspecting the trucks on site avoids wasting the visit while still requiring direct physical verification of the remaining two later. Relying solely on a contractor's own checklists cannot replace an independent inspection.",
+      "form": "A",
+      "id": "onet-13-1041-04-06",
+      "options": [
+        "Accept the signed morning checklists if the company's past record is clean",
+        "Inspect the onsite trucks now and schedule a physical check for the rest",
+        "Record both missing trucks as stolen property in your inspection report",
+        "Cancel the whole inspection and return only when every truck is parked"
+      ],
+      "points": 1,
+      "prompt": "You are inspecting government-owned vehicles held by a private contractor. Two trucks are away on a job, and the manager offers signed morning checklists instead. What should you do?",
+      "skillId": "work-4-a-1-b-2-e-8",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 2,
+      "difficulty": 1,
+      "explanation": "SUMIF checks each cell in the district column for North and adds the matching violation counts from column F. COUNTIF only counts how many inspection rows match North instead of totaling the violations.",
+      "form": "A",
+      "id": "onet-13-1041-04-07",
+      "options": [
+        "=COUNTIF(C2:C100, \"North\")",
+        "=SUM(C2:C100, \"North\", F2:F100)",
+        "=SUMIF(C2:C100, \"North\", F2:F100)",
+        "=VLOOKUP(\"North\", C2:F100, 4, FALSE)"
+      ],
+      "points": 1,
+      "prompt": "You track housing inspections in an Excel sheet where column C lists the district name and column F lists the number of violations found. Which formula adds the violations only for the North district?",
+      "skillId": "excel",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 0,
+      "difficulty": 2,
+      "explanation": "Because the table range uses relative references without dollar signs, copying the formula down shifts the search range past rows near the top of the master list. Setting FALSE performs an exact match and does not require sorting.",
+      "form": "A",
+      "id": "onet-13-1041-04-08",
+      "options": [
+        "The lookup range shifted down without dollar signs to lock it",
+        "VLOOKUP can only check the first 100 rows of another worksheet",
+        "Using FALSE requires the master list to be sorted alphabetically",
+        "Asset tags must be formatted as dates before VLOOKUP reads them"
+      ],
+      "points": 1,
+      "prompt": "In Excel, you check contractor asset tags against a master list using `=VLOOKUP(A2, Master!A2:B500, 2, FALSE)`. After copying the formula down 200 rows, lower rows show `#N/A` for items that are on the master list. What is the cause?",
+      "skillId": "excel",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 2,
+      "difficulty": 2,
+      "explanation": "Slide Master view lets you update fonts and recurring header elements in one place so all matching slides change automatically. Editing slides one by one takes far longer and risks inconsistent placement.",
+      "form": "A",
+      "id": "onet-13-1041-04-09",
+      "options": [
+        "Copy and paste the text box onto each slide and edit the headings",
+        "Select all slides in Slide Sorter view and type into the Notes pane",
+        "Edit the layout once in Slide Master view so every slide updates",
+        "Export the deck as a PDF and add a page header to every slide"
+      ],
+      "points": 1,
+      "prompt": "You built a 35-slide PowerPoint briefing on annual housing inspections. Your director asks you to add the division name to the top corner and change the heading font on every slide. What is the fastest way?",
+      "skillId": "sw-microsoft-powerpoint",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 0,
+      "difficulty": 3,
+      "explanation": "A summary chart highlights key patterns for a short briefing, while a handout preserves all 40 case details for later review. Splitting 40 dense rows across eight slides wastes briefing time and hides overall trends.",
+      "form": "A",
+      "id": "onet-13-1041-04-10",
+      "options": [
+        "Summarize top patterns with a chart and place the full table in a handout",
+        "Split the 40 rows evenly across eight slides so every line stays readable",
+        "Paste the spreadsheet as a high-resolution image and zoom into key rows",
+        "Put all 40 rows on one slide using a small font and highlight three totals"
+      ],
+      "points": 1,
+      "prompt": "You must brief senior officials for 10 minutes on 40 contractor violations tracked in a spreadsheet. They need both the big picture and access to individual case details afterward. How should you build the slides?",
+      "skillId": "sw-microsoft-powerpoint",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 3,
+      "difficulty": 1,
+      "explanation": "Checking the file lets you give accurate status information and clear expectations about what happens next. Promising approval before the review finishes misleads the applicant.",
+      "form": "A",
+      "id": "onet-13-1041-04-11",
+      "options": [
+        "Tell them all government permits take a long time and end the call",
+        "Promise the permit will be approved by tomorrow to calm them down",
+        "Transfer them to the legal department without checking the file",
+        "Check the application status and explain the next step clearly"
+      ],
+      "points": 1,
+      "prompt": "A citizen calls your office asking why their special permit application is taking longer than expected. What is the best first step?",
+      "skillId": "onet-customer-and-personal-service",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 1,
+      "difficulty": 2,
+      "explanation": "Translating technical terms into plain language and clarifying the next step helps the owner comply accurately. Recommending a specific private contractor violates impartiality rules.",
+      "form": "A",
+      "id": "onet-13-1041-04-12",
+      "options": [
+        "Read the regulation text aloud word for word until they follow it",
+        "Explain the required fixes in plain words and clarify the next step",
+        "Recommend a private electrician you trust to complete the repair fast",
+        "Tell them to hire a lawyer to translate the notice before returning"
+      ],
+      "points": 1,
+      "prompt": "A small shop owner visits your counter confused by technical terms in an electrical compliance notice for their leased government kiosk. How should you help?",
+      "skillId": "onet-customer-and-personal-service",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 1,
+      "difficulty": 2,
+      "explanation": "Restricting access immediately protects residents from electric shock while qualified personnel shut off power and repair the line. Moving damaged cables yourself risks severe injury, and waiting until next week leaves people in danger.",
+      "form": "A",
+      "id": "onet-13-1041-04-13",
+      "options": [
+        "Include the hazard in next week's written inspection report",
+        "Keep people away from the area and alert emergency maintenance",
+        "Pick up the cables with dry gloves and move them onto the grass",
+        "Wait at the office until the property manager returns your call"
+      ],
+      "points": 1,
+      "prompt": "During a routine inspection of a public housing courtyard, you find exposed, damaged power cables lying across a wet walkway used by residents. What should you do first?",
+      "skillId": "onet-public-safety-and-security",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 3,
+      "difficulty": 3,
+      "explanation": "Moving to a safe distance protects you from both toxic fumes and a potential confrontation while trained responders secure the scene. Entering for photos or locking someone inside a hazardous shed puts lives at risk.",
+      "form": "A",
+      "id": "onet-13-1041-04-14",
+      "options": [
+        "Step inside briefly to photograph the containers before evidence is moved",
+        "Knock on the shed door and ask the person inside to show their permit",
+        "Padlock the outer gate immediately so the person cannot leave the yard",
+        "Move to a safe distance and call security and emergency services"
+      ],
+      "points": 1,
+      "prompt": "You arrive alone to inspect a remote government storage shed for an alleged permit violation. The gate lock is cut, strong chemical fumes leak from the shed, and someone is moving inside. What should you do?",
+      "skillId": "onet-public-safety-and-security",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 0,
+      "difficulty": 1,
+      "explanation": "Acknowledging the tenant's distress shows empathy while still allowing you to document the leak properly. Minimizing their problem or skipping the bedroom fails both the tenant and the inspection.",
+      "form": "A",
+      "id": "onet-13-1041-04-15",
+      "options": [
+        "Listen calmly, acknowledge their stress, and inspect the leak",
+        "Remind them gently that crying delays your schedule for other units",
+        "Explain that other apartments have worse damage to put it in perspective",
+        "Skip checking the bedroom today so the tenant can calm down alone"
+      ],
+      "points": 1,
+      "prompt": "During a public housing inspection, an elderly tenant begins crying because water has leaked onto their bed for weeks. What is the best initial response?",
+      "skillId": "empathy",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 2,
+      "difficulty": 2,
+      "explanation": "Letting the contractor speak and summarizing their concern shows you heard them without conceding fault, which lowers tension so you can return to factual questions. Agreeing that the agency is unfair compromises your neutrality.",
+      "form": "A",
+      "id": "onet-13-1041-04-16",
+      "options": [
+        "Cut them off immediately and warn that anger proves they hid something",
+        "Agree that agency policies are unfair so they relax and start talking",
+        "Let them finish, summarize their concern, and refocus on the facts",
+        "End the interview right away and file a violation notice against them"
+      ],
+      "points": 1,
+      "prompt": "While interviewing a contractor accused of misusing government equipment, the contractor angrily interrupts and says inspectors always target small businesses. How should you respond?",
+      "skillId": "empathy",
+      "type": "mcq"
+    },
+    {
+      "checklist": [
+        "Compares claimed rates and items against the approved contract terms",
+        "Matches charges to supporting records such as supplier receipts, repair logs, or timecards",
+        "Checks arithmetic and verifies that repairs and overtime were actually authorized and performed"
+      ],
+      "difficulty": 2,
+      "form": "A",
+      "id": "onet-13-1041-04-17",
+      "points": 3,
+      "prompt": "A private contractor managing a government warehouse submits a monthly reimbursement claim for equipment repairs, replacement parts, and staff overtime. In 2 to 5 sentences, describe how you would verify that the claim is accurate before approving it.",
+      "skillId": "work-4-a-2-a-2-a-5",
+      "type": "short"
+    },
+    {
+      "checklist": [
+        "Verifies quantity, dimensions, materials, and markings against the contract specifications",
+        "Inspects a sample or all units for physical defects, damage, or faulty hardware",
+        "Documents results and flags or rejects non-compliant doors before signing off acceptance"
+      ],
+      "difficulty": 2,
+      "form": "A",
+      "id": "onet-13-1041-04-18",
+      "points": 3,
+      "prompt": "A supplier delivers 200 custom steel security doors for a government facility. In 2 to 5 sentences, explain how you would inspect the delivery to verify it meets contract specifications.",
+      "skillId": "work-4-a-1-b-2-e-8",
+      "type": "short"
+    },
+    {
+      "checklist": [
+        "Uses a PivotTable or COUNTIFS formula to count failed inspections by facility type",
+        "Uses a date comparison against TODAY() (with incomplete repair status) to flag overdue repairs",
+        "Applies Conditional Formatting or filtering so overdue repairs stand out clearly"
+      ],
+      "difficulty": 2,
+      "form": "A",
+      "id": "onet-13-1041-04-19",
+      "points": 3,
+      "prompt": "You maintain an Excel log of 500 property inspections with columns for facility type, inspection date, result, and repair deadline. In 2 to 5 sentences, explain how you would use Excel to count failures by facility type and highlight overdue repairs.",
+      "skillId": "excel",
+      "type": "short"
+    },
+    {
+      "checklist": [
+        "Reviews and verifies all supporting evidence and records before releasing any findings",
+        "Prepares a factual written report for the agency detailing each violation and the contract rule breached",
+        "Recommends immediate safety steps and administrative or legal actions for agency review",
+        "Sends a formal written notice of findings to the contractor stating the violations, required fixes, and deadline",
+        "Logs communications and sets a follow-up check to confirm compliance or escalate"
+      ],
+      "difficulty": 3,
+      "form": "A",
+      "id": "onet-13-1041-04-20",
+      "points": 5,
+      "prompt": "Practical task: Your investigation confirms a contractor used government paving equipment on private jobs, skipped maintenance logs, and removed a safety guard. List, in order, the steps you take to document and report these findings to the contractor and your agency.",
+      "skillId": "work-4-a-4-a-3-c-6",
+      "type": "practical"
+    }
+  ],
+  "reviewed": false,
+  "roleId": "onet-13-1041-04"
+}

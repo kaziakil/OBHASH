@@ -1,0 +1,336 @@
+{
+  "roleId": "onet-29-2012-00",
+  "reviewed": false,
+  "questions": [
+    {
+      "id": "onet-29-2012-00-01",
+      "skillId": "work-4-a-1-b-2-c-3",
+      "form": "A",
+      "type": "mcq",
+      "difficulty": 2,
+      "prompt": "A healthy outpatient's serum shows an extremely high potassium and an extremely low calcium. The serum is clear and pale yellow. Quality control passed. The blood collector filled the purple-top tube first. What is the most likely cause?",
+      "options": [
+        "EDTA from the purple-top tube got into the serum",
+        "Red cells burst while the blood was being collected",
+        "The patient has kidney failure that nobody has noticed",
+        "The analyzer lost its calibration just before this sample"
+      ],
+      "answerIndex": 0,
+      "explanation": "The EDTA salt in purple-top tubes contains potassium and binds calcium, which gives exactly this pattern. Burst red cells raise potassium but usually color the serum red and do not remove calcium.",
+      "points": 1
+    },
+    {
+      "id": "onet-29-2012-00-02",
+      "skillId": "work-4-a-1-b-2-c-3",
+      "form": "A",
+      "type": "mcq",
+      "difficulty": 3,
+      "prompt": "An analyzer reports a very low platelet count in an EDTA tube. The patient has no bleeding and had normal counts before. The tube has no clot, but the stained smear shows large clumps of platelets. What should you do?",
+      "options": [
+        "Ask for a citrate tube and repeat the platelet count",
+        "Report the low count now as a confirmed critical result",
+        "Run the same tube again until two of the counts agree",
+        "Report the count as normal, based on the earlier results"
+      ],
+      "answerIndex": 0,
+      "explanation": "EDTA can make platelets clump, so the analyzer misses them, and a citrate sample usually avoids this. Repeating the same tube gives the same false low count.",
+      "points": 1
+    },
+    {
+      "id": "onet-29-2012-00-03",
+      "skillId": "work-4-a-2-a-2-a-6",
+      "form": "A",
+      "type": "mcq",
+      "difficulty": 1,
+      "prompt": "A blood tube arrives for routine testing. The name on the tube does not match the name on the request form. What should you do?",
+      "options": [
+        "Test the sample, then correct the name after the results are ready",
+        "Hold the sample and follow the procedure for identity errors",
+        "Change the tube label so that it matches the name on the form",
+        "Test the sample and send the results to both of these patients"
+      ],
+      "answerIndex": 1,
+      "explanation": "You cannot know whose blood it is, so no result from it can be trusted. Changing the label only hides the error and could lead to wrong treatment.",
+      "points": 1
+    },
+    {
+      "id": "onet-29-2012-00-04",
+      "skillId": "work-4-a-2-a-2-a-6",
+      "form": "A",
+      "type": "mcq",
+      "difficulty": 2,
+      "prompt": "A patient's hemoglobin is far lower than yesterday. The ward says there was no bleeding or treatment that could explain it. Today's controls passed. What should you do before releasing the result?",
+      "options": [
+        "Release it now, because the controls passed this morning",
+        "Report the average of today's result and yesterday's result",
+        "Check the sample's identity and quality, then retest it",
+        "Delete yesterday's result, because it was probably an error"
+      ],
+      "answerIndex": 2,
+      "explanation": "A large unexplained change may mean a wrong patient, a clot or a diluted sample. Passing controls show the analyzer works, not that this sample is good.",
+      "points": 1
+    },
+    {
+      "id": "onet-29-2012-00-05",
+      "skillId": "work-4-a-2-a-4-l-3",
+      "form": "A",
+      "type": "mcq",
+      "difficulty": 2,
+      "prompt": "You start a new reagent lot on a chemistry analyzer. From that moment, the low and high controls both read above their usual values by a similar percentage, run after run. What does this pattern show?",
+      "options": [
+        "Random error, such as an air bubble in one of the samples",
+        "Normal daily variation that will correct itself by tomorrow",
+        "A true rise in this substance among the patients tested today",
+        "A systematic error that is probably linked to the new lot"
+      ],
+      "answerIndex": 3,
+      "explanation": "A steady shift in one direction at all levels is systematic error, and it began with the new lot. Random error would scatter results both up and down.",
+      "points": 1
+    },
+    {
+      "id": "onet-29-2012-00-06",
+      "skillId": "work-4-a-2-a-4-l-3",
+      "form": "A",
+      "type": "mcq",
+      "difficulty": 3,
+      "prompt": "A control passed at 08:00 and failed badly at 12:00. You find a worn pump tube and replace it. Controls now pass. Patient results were released all morning. What should you do about them?",
+      "options": [
+        "Leave them, because the 08:00 control showed the system was working",
+        "Retest only the patient samples that were in the 12:00 run",
+        "Add a comment to each result saying that a part was replaced",
+        "Retest samples run since 08:00 and correct any wrong results"
+      ],
+      "answerIndex": 3,
+      "explanation": "The fault could have started at any time after the last good control, so every result since then is in doubt. Checking only the 12:00 run could leave earlier wrong results in use.",
+      "points": 1
+    },
+    {
+      "id": "onet-29-2012-00-07",
+      "skillId": "excel",
+      "form": "A",
+      "type": "mcq",
+      "difficulty": 1,
+      "prompt": "Twenty glucose control results are in Excel cells B2 to B21. You need their mean for the quality control chart. Which formula should you use?",
+      "options": [
+        "=SUM(B2:B21)/2",
+        "=AVERAGE(B2:B21)",
+        "=AVERAGE(B2,B21)",
+        "=COUNT(B2:B21)"
+      ],
+      "answerIndex": 1,
+      "explanation": "The colon makes a range, so all 20 results are averaged. With a comma, Excel averages only the first and last cells.",
+      "points": 1
+    },
+    {
+      "id": "onet-29-2012-00-08",
+      "skillId": "excel",
+      "form": "A",
+      "type": "mcq",
+      "difficulty": 2,
+      "prompt": "You enter daily control results in an Excel column. The upper and lower limits are in two cells. You want any result outside the limits to turn red as soon as it is typed. What should you use?",
+      "options": [
+        "A filter that is applied to the column once a week",
+        "Conditional formatting that refers to the two limit cells",
+        "A PivotTable that groups the control results by each day",
+        "Red fill added by hand whenever a result looks unusual"
+      ],
+      "answerIndex": 1,
+      "explanation": "Conditional formatting checks every new value against the limits and colors it at once. A filter only hides or shows rows and does not update by itself as you type.",
+      "points": 1
+    },
+    {
+      "id": "onet-29-2012-00-09",
+      "skillId": "onet-chemistry",
+      "form": "A",
+      "type": "mcq",
+      "difficulty": 2,
+      "prompt": "You need 500 mL of a 0.1 mol/L salt solution. You have a 1 mol/L stock of the same salt. How should you prepare it?",
+      "options": [
+        "Take 50 mL of stock and make it up to 500 mL in total",
+        "Take 50 mL of stock and then add 500 mL of water to it",
+        "Take 5 mL of stock and make it up to 500 mL in total",
+        "Take 100 mL of stock and make it up to 500 mL in total"
+      ],
+      "answerIndex": 0,
+      "explanation": "The stock must be diluted ten times, so one tenth of the final volume is stock. Adding 500 mL of water to 50 mL gives 550 mL and a solution that is too weak.",
+      "points": 1
+    },
+    {
+      "id": "onet-29-2012-00-10",
+      "skillId": "onet-chemistry",
+      "form": "A",
+      "type": "mcq",
+      "difficulty": 3,
+      "prompt": "A method gives the mass of a dry (water-free) salt needed for a reagent. You weighed that same mass, but the bottle holds the hydrated form, which has water in its crystals. What is true of your reagent?",
+      "options": [
+        "It is too strong, because the crystal water adds to the mass",
+        "It is correct, because both bottles contain the same salt",
+        "It is too weak, because part of the mass was water",
+        "It is correct, as long as the crystals dissolve completely"
+      ],
+      "answerIndex": 2,
+      "explanation": "Some of the weighed mass was water, so there is less salt than the method needs. Full dissolving does not replace the missing salt; the mass must be recalculated for the hydrated form.",
+      "points": 1
+    },
+    {
+      "id": "onet-29-2012-00-11",
+      "skillId": "onet-biology",
+      "form": "A",
+      "type": "mcq",
+      "difficulty": 1,
+      "prompt": "A Gram stain from a wound shows purple, round bacteria grouped like bunches of grapes. Your controls stained correctly. How should you describe them?",
+      "options": [
+        "Gram-positive cocci in clusters",
+        "Gram-negative cocci in clusters",
+        "Gram-positive bacilli in chains",
+        "Gram-negative bacilli in chains"
+      ],
+      "answerIndex": 0,
+      "explanation": "Purple means Gram-positive, round means cocci, and grape-like groups are clusters. Gram-negative bacteria would look pink or red.",
+      "points": 1
+    },
+    {
+      "id": "onet-29-2012-00-12",
+      "skillId": "onet-biology",
+      "form": "A",
+      "type": "mcq",
+      "difficulty": 2,
+      "prompt": "A midstream urine sample grows small numbers of four different bacteria. The microscope shows many flat skin-type (squamous) cells and few white blood cells. What does this most likely mean?",
+      "options": [
+        "A severe kidney infection caused by four types of bacteria",
+        "A bladder infection that needs four different antibiotics",
+        "A culture plate that was kept too long in the incubator",
+        "A sample contaminated by skin bacteria when it was collected"
+      ],
+      "answerIndex": 3,
+      "explanation": "Mixed growth with many squamous cells and few white cells points to skin contamination, so a new sample is usually needed. A true infection usually shows one main organism and more white cells.",
+      "points": 1
+    },
+    {
+      "id": "onet-29-2012-00-13",
+      "skillId": "onet-reading-comprehension",
+      "form": "A",
+      "type": "mcq",
+      "difficulty": 2,
+      "prompt": "A reagent leaflet says: \"After opening, use within 14 days or before the printed expiry date, whichever comes first.\" The bottle was opened on 1 March. Its printed expiry date is 10 March. Today is 12 March. What should you do?",
+      "options": [
+        "Use it, because it was opened less than 14 days ago",
+        "Use it until 15 March, then open a new bottle",
+        "Discard it, because the printed date has passed",
+        "Use it today if the controls are within limits"
+      ],
+      "answerIndex": 2,
+      "explanation": "The earlier of the two dates applies, and that was 10 March. The 14-day period does not extend the printed date, and passing controls do not change the instruction.",
+      "points": 1
+    },
+    {
+      "id": "onet-29-2012-00-14",
+      "skillId": "onet-reading-comprehension",
+      "form": "A",
+      "type": "mcq",
+      "difficulty": 3,
+      "prompt": "Your procedure says: \"Phone critical results to a nurse or doctor. If neither can take the call, phone the on-call doctor at once. Email is not notification.\" You phone the ward. A clerk answers and says all nurses and doctors are busy. What should you do?",
+      "options": [
+        "Give the result to the clerk and write down the clerk's name",
+        "Email the result to the ward and then keep calling every hour",
+        "Phone the on-call doctor now and give the result directly",
+        "Ask the clerk to have a nurse call you when one is free"
+      ],
+      "answerIndex": 2,
+      "explanation": "No nurse or doctor can take the call, so the next step in the text is the on-call doctor at once. A clerk is not on the list of people who may receive the result.",
+      "points": 1
+    },
+    {
+      "id": "onet-29-2012-00-15",
+      "skillId": "work-4-a-4-b-4-g-1",
+      "form": "A",
+      "type": "mcq",
+      "difficulty": 1,
+      "prompt": "You are guiding a trainee at the start of a shift. She wants to run the waiting patient samples first and the controls afterward, to save time. What should you tell her?",
+      "options": [
+        "Run the patient samples first if the doctors are waiting for them",
+        "Run the controls only if one of the patient results looks strange",
+        "Run the controls and patients together and release them all at once",
+        "Run the controls first and continue only if they pass"
+      ],
+      "answerIndex": 3,
+      "explanation": "Controls show that the test works before patients depend on it. Waiting for a strange result would miss errors that look believable.",
+      "points": 1
+    },
+    {
+      "id": "onet-29-2012-00-16",
+      "skillId": "work-4-a-4-b-4-g-1",
+      "form": "A",
+      "type": "mcq",
+      "difficulty": 2,
+      "prompt": "You lead the bench. A technician's control failed, so he ran it five more times until one result was in range. He now wants to release patient results. What should you direct him to do?",
+      "options": [
+        "Release the results, because the last control was in range",
+        "Hold the results, find the cause, and record what was done",
+        "Release the results, but run the control only twice next time",
+        "Hold the results, and widen the limits so the control passes"
+      ],
+      "answerIndex": 1,
+      "explanation": "Repeating until one control passes hides a real fault, so the cause must be found before results go out. Widening limits to fit a failure also hides the fault.",
+      "points": 1
+    },
+    {
+      "id": "onet-29-2012-00-17",
+      "skillId": "work-4-a-2-a-2-a-6",
+      "form": "A",
+      "type": "short",
+      "difficulty": 2,
+      "prompt": "An urgent blood sample for potassium arrives. After spinning, the serum is clearly red because red cells have burst. The doctor phones and asks for the result now. Explain what you would do and why.",
+      "checklist": [
+        "Explains that burst red cells release potassium, so the result may be falsely high",
+        "Does not release the potassium as a reliable result and asks for a new sample urgently",
+        "Tells the doctor or ward about the problem promptly and records it"
+      ],
+      "points": 3
+    },
+    {
+      "id": "onet-29-2012-00-18",
+      "skillId": "work-4-a-2-a-4-l-3",
+      "form": "A",
+      "type": "short",
+      "difficulty": 2,
+      "prompt": "For nine days in a row, a control result on one analyzer has been slightly higher than the day before. Every result is still inside the limits. Explain what this may mean and what you would do.",
+      "checklist": [
+        "Recognizes a steady upward trend that needs action even though results are within limits",
+        "Names a likely cause to check, such as an aging reagent or control, a weakening lamp or calibration drift",
+        "Records or reports the trend, corrects the cause, and runs controls again to confirm the fix"
+      ],
+      "points": 3
+    },
+    {
+      "id": "onet-29-2012-00-19",
+      "skillId": "excel",
+      "form": "A",
+      "type": "short",
+      "difficulty": 2,
+      "prompt": "Your lab lists 200 reagents in Excel with name, lot number, quantity and expiry date. Some items expired before anyone noticed. Describe how you would set up the sheet to warn staff about items that expire in the next 30 days.",
+      "checklist": [
+        "Makes sure expiry dates are entered as real dates, not as text",
+        "Uses a formula or rule that compares the expiry date with today's date, such as TODAY()+30",
+        "Makes the items easy to see, for example with color, a status column, sorting or a filter"
+      ],
+      "points": 3
+    },
+    {
+      "id": "onet-29-2012-00-20",
+      "skillId": "work-4-a-1-b-2-c-3",
+      "form": "A",
+      "type": "practical",
+      "difficulty": 3,
+      "prompt": "Practical task: A blood count from a new patient shows an extremely high white cell count. The analyzer gives a warning for possible immature cells. The patient has no earlier results. List the steps you would take, in order, from seeing this result to finishing the case.",
+      "checklist": [
+        "Checks the patient identity on the sample, the sample quality and that the controls passed",
+        "Repeats the count, with a dilution if the result is above the analyzer's range",
+        "Prepares a stained blood smear and examines the white cells under the microscope",
+        "Refers the abnormal cells to a senior technologist or pathologist and does not give a diagnosis",
+        "Reports the critical result promptly to the responsible nurse or doctor and records who was told and when"
+      ],
+      "points": 5
+    }
+  ]
+}

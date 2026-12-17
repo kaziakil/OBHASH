@@ -1,0 +1,336 @@
+{
+  "questions": [
+    {
+      "answerIndex": 0,
+      "difficulty": 2,
+      "explanation": "Estimates must include expected material waste so the bid covers actual quantities ordered. Five percent of 200 is 10, giving 210 cubic meters, whereas adding five directly underestimates the requirement.",
+      "form": "A",
+      "id": "onet-13-1051-00-01",
+      "options": [
+        "210 cubic meters to cover both net volume and waste",
+        "200 cubic meters because waste is paid by the supplier",
+        "190 cubic meters to encourage crews to work carefully",
+        "205 cubic meters by adding five units to the net plan"
+      ],
+      "points": 1,
+      "prompt": "You are estimating concrete for a warehouse slab. Blueprints show 200 cubic meters are needed, and site records show 5% typical waste from spills and uneven depth. How much concrete should you include in the cost estimate?",
+      "skillId": "work-4-a-2-b-1-a-6",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 2,
+      "difficulty": 3,
+      "explanation": "Carrying a realistic allowance protects the budget while clearly stating the basis of the estimate for the client. Leaving the item at zero risks a loss, and copying an unrelated project's total distorts the bid.",
+      "form": "A",
+      "id": "onet-13-1051-00-02",
+      "options": [
+        "Omit the lighting cost completely until final plans arrive",
+        "Delay submitting the entire client bid until details are ready",
+        "Add a realistic allowance and list the assumption in the bid",
+        "Copy the full lighting total from a much larger past project"
+      ],
+      "points": 1,
+      "prompt": "You are preparing a competitive bid, and two days before the deadline, the design drawings still lack details for a specialty lighting system. What is the best way to handle this in your estimate?",
+      "skillId": "work-4-a-2-b-1-a-6",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 1,
+      "difficulty": 1,
+      "explanation": "You should check with the structural engineer first to verify whether the extra beams reflect an approved design update or a drawing error. Ordering materials or billing the client before confirming the scope creates costly rework.",
+      "form": "A",
+      "id": "onet-13-1051-00-03",
+      "options": [
+        "The steel vendor to lock in a higher order quantity",
+        "The structural engineer to confirm the design intent",
+        "The client's billing office to send a larger invoice",
+        "The site foreman to tell crews to skip the extra beams"
+      ],
+      "points": 1,
+      "prompt": "While reviewing a building estimate, you notice the structural engineer's drawing adds extra steel beams not shown in the original scope. Who should you speak with first to confirm if the beams are required?",
+      "skillId": "work-4-a-4-b-1-c-8",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 3,
+      "difficulty": 2,
+      "explanation": "An unusually low bid often means the subcontractor missed part of the scope, so you should verify their inclusions before awarding work. Sharing other bidders' prices breaks confidentiality, and accepting blindly risks disputes later.",
+      "form": "A",
+      "id": "onet-13-1051-00-04",
+      "options": [
+        "Ask them to raise their price to match the others",
+        "Accept the bid immediately before they change the total",
+        "Share the two higher bids so they know the market rate",
+        "Review the scope together to check for missing items"
+      ],
+      "points": 1,
+      "prompt": "Three subcontractors bid on the same electrical package. Two bids are near 120,000, while the third is 75,000. How should you discuss this with the lowest bidder?",
+      "skillId": "work-4-a-4-b-1-c-8",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 3,
+      "difficulty": 2,
+      "explanation": "Comparing actual time logs and production output against bid assumptions shows whether low productivity, overtime, or rework drove the labor overrun. Checking material invoices will not explain the gap because material costs are on budget.",
+      "form": "A",
+      "id": "onet-13-1051-00-05",
+      "options": [
+        "Vendor invoices for raw material and freight charges",
+        "General office overhead and yearly insurance premiums",
+        "Customer payment milestones in the signed sales contract",
+        "Shop time logs and output rates against bid assumptions"
+      ],
+      "points": 1,
+      "prompt": "Halfway through a manufacturing run, actual labor hours are 25% above your estimate while material costs match the budget. What should you examine first to find the cause?",
+      "skillId": "work-4-a-2-a-4-k-4",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 1,
+      "difficulty": 3,
+      "explanation": "Historical cost data must be normalized by removing unusual one-time expenses before updating rates for current conditions. Averaging in emergency costs or picking the highest project would inflate the bid without a valid reason.",
+      "form": "A",
+      "id": "onet-13-1051-00-06",
+      "options": [
+        "Use the highest cost of 1,450 to protect against all risks",
+        "Exclude the one-off emergency costs and verify current rates",
+        "Drop the lowest project cost so the average stays conservative",
+        "Average all five totals directly so every record carries equal weight"
+      ],
+      "points": 1,
+      "prompt": "You have cost records from five similar past projects to estimate a new warehouse. Four projects averaged 950 per square meter, while one cost 1,450 due to emergency winter heating and rush shipping. How should you use this data?",
+      "skillId": "work-4-a-2-a-4-k-4",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 2,
+      "difficulty": 1,
+      "explanation": "Copying a relative reference down shifts F1 to F2 and F3, which are empty cells. Using $F$1 locks the reference to cell F1 on every row, whereas adding extra parentheses changes nothing.",
+      "form": "A",
+      "id": "onet-13-1051-00-07",
+      "options": [
+        "Change the formula in cell D2 to `=SUM(B2:C2)*(1+F1)`",
+        "Put parentheses around `B2*C2` before multiplying",
+        "Lock the rate cell by writing `=B2*C2*(1+$F$1)`",
+        "Move the overhead rate from F1 into cell D1 instead"
+      ],
+      "points": 1,
+      "prompt": "In Microsoft Excel, column B lists item quantities, column C lists unit prices, and cell F1 holds one overhead rate. You enter `=B2*C2*(1+F1)` in D2 and copy it down. Rows below show wrong totals. How do you fix the formula?",
+      "skillId": "excel",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 0,
+      "difficulty": 2,
+      "explanation": "SUMIF checks the category column for Electrical and sums the matching amounts in column E. COUNTIF only counts matching cells and cannot take a sum range, while SUM does not filter by category.",
+      "form": "A",
+      "id": "onet-13-1051-00-08",
+      "options": [
+        "`=SUMIF(B2:B301, \"Electrical\", E2:E301)`",
+        "`=COUNTIF(B2:B301, \"Electrical\", E2:E301)`",
+        "`=SUM(B2:B301, \"Electrical\", E2:E301)`",
+        "`=IF(B2:B301=\"Electrical\", SUM(E2:E301))`"
+      ],
+      "points": 1,
+      "prompt": "Your Microsoft Excel estimate has 300 rows with cost category in column B and line total in column E. Which formula calculates the total cost only for rows labeled `Electrical`?",
+      "skillId": "excel",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 2,
+      "difficulty": 2,
+      "explanation": "Right-clicking an existing Area takeoff and choosing Subtract from Section deducts inner cutouts from the net area automatically. Tracing with the regular Area tool adds more area instead of removing it.",
+      "form": "A",
+      "id": "onet-13-1051-00-09",
+      "options": [
+        "Trace each stairwell border using the Linear takeoff tool",
+        "Place Count markers inside the openings to deduct them",
+        "Right-click the area and use Subtract from Section",
+        "Draw over the openings again with the regular Area tool"
+      ],
+      "points": 1,
+      "prompt": "In ConstructConnect PlanSwift, you digitized a concrete floor slab using the Area tool, but two large stairwell openings sit inside it. How do you remove those openings from the floor quantity?",
+      "skillId": "sw-constructconnect-planswift",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 0,
+      "difficulty": 3,
+      "explanation": "PlanSwift applies one scale per page, so changing the scale alters existing takeoffs on that sheet. Cropping the detail into a new page gives it an independent 1:20 scale while keeping the main plan at 1:100.",
+      "form": "A",
+      "id": "onet-13-1051-00-10",
+      "options": [
+        "Use Crop as New Page for the detail and scale it at 1:20",
+        "Keep one page and switch the scale whenever you measure",
+        "Leave the page at 1:100 and manually edit the takeoff report",
+        "Run a Comparative Overlay on the sheet to separate scales"
+      ],
+      "points": 1,
+      "prompt": "In ConstructConnect PlanSwift, a floor plan page is set to 1:100, and a small detail box on the same sheet is drawn at 1:20. You must measure both accurately. What should you do?",
+      "skillId": "sw-constructconnect-planswift",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 3,
+      "difficulty": 1,
+      "explanation": "Fifteen minutes is 0.25 hours, which costs 10 per bracket at 40 per hour, making each bracket cost 24 and 100 brackets cost 2,400. Treating 15 minutes as 15 cost units gives 2,900 by mistake.",
+      "form": "A",
+      "id": "onet-13-1051-00-11",
+      "options": [
+        "2,000",
+        "2,900",
+        "5,400",
+        "2,400"
+      ],
+      "points": 1,
+      "prompt": "A metal bracket costs 14 in materials and requires 15 minutes of labor at 40 per hour. What is the direct cost to make 100 brackets?",
+      "skillId": "onet-mathematics",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 1,
+      "difficulty": 2,
+      "explanation": "At a 1:50 scale, 12 cm equals 6 meters and 8 cm equals 4 meters, giving 24 square meters and a cost of 720. Applying the scale factor only once to the product gives 1,440, which doubles the true area.",
+      "form": "A",
+      "id": "onet-13-1051-00-12",
+      "options": [
+        "600",
+        "720",
+        "1,440",
+        "2,880"
+      ],
+      "points": 1,
+      "prompt": "On a 1:50 scale blueprint, a rectangular room measures 12 centimeters by 8 centimeters. Flooring costs 30 per square meter. What is the material cost for the room?",
+      "skillId": "onet-mathematics",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 1,
+      "difficulty": 2,
+      "explanation": "A 20% margin on the bid price means cost is 80% of the price, so 80,000 divided by 0.80 equals 100,000. Multiplying 80,000 by 1.20 gives 96,000, which is a 20% markup on cost rather than margin on price.",
+      "form": "A",
+      "id": "onet-13-1051-00-13",
+      "options": [
+        "96,000",
+        "100,000",
+        "104,000",
+        "120,000"
+      ],
+      "points": 1,
+      "prompt": "Direct costs for a service contract total 80,000, and your company requires a 20% gross profit margin on the final bid price. What bid price should you set?",
+      "skillId": "onet-economics-and-accounting",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 3,
+      "difficulty": 3,
+      "explanation": "Only avoidable costs matter in a make-or-buy decision, so 18 in direct cost is cheaper than buying at 22. Including the 7 fixed rent makes buying look cheaper at 25, even though rent is paid either way.",
+      "form": "A",
+      "id": "onet-13-1051-00-14",
+      "options": [
+        "Buy from the supplier because 22 is less than 25 full cost",
+        "Buy from the supplier so the plant avoids fixed rent costs",
+        "Split the order evenly to balance fixed and variable costs",
+        "Make in-house because avoidable cost of 18 is below 22"
+      ],
+      "points": 1,
+      "prompt": "Your plant has spare capacity. Making a part in-house costs 18 in materials and labor, plus 7 in fixed factory rent that continues either way. A vendor offers the part for 22. What should you recommend?",
+      "skillId": "onet-economics-and-accounting",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 0,
+      "difficulty": 1,
+      "explanation": "The notice explicitly requires bids to cover site cleanup and waste disposal. Local permit fees are excluded, and prices only need to stay valid for 60 days rather than 90.",
+      "form": "A",
+      "id": "onet-13-1051-00-15",
+      "options": [
+        "Clearing waste from the project site",
+        "Paying local building permit charges",
+        "Holding bid prices firm for 90 days",
+        "Covering future client design changes"
+      ],
+      "points": 1,
+      "prompt": "A tender notice states: \"All bids must include site cleanup and waste disposal, exclude local permit fees, and remain valid for 60 days.\" Which item must your bid price include?",
+      "skillId": "onet-reading-comprehension",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 2,
+      "difficulty": 2,
+      "explanation": "The specification sets an exception for classrooms marked as wet areas on sheet A-204, requiring Type B panels there. Pricing Type A ignores the exception clause.",
+      "form": "A",
+      "id": "onet-13-1051-00-16",
+      "options": [
+        "Type A acoustic panels because it is listed as a classroom",
+        "Both Type A and Type B panels layered together on the walls",
+        "Type B moisture-resistant panels under the wet-area rule",
+        "No acoustic panels because wet areas are excluded from bids"
+      ],
+      "points": 1,
+      "prompt": "A project specification says: \"Install Type A acoustic panels in all classrooms unless marked as wet areas on sheet A-204, where Type B moisture-resistant panels apply.\" Room 105 is a classroom marked as a wet area on A-204. What should you price for Room 105?",
+      "skillId": "onet-reading-comprehension",
+      "type": "mcq"
+    },
+    {
+      "checklist": [
+        "States the added material and labor cost impact clearly in writing",
+        "Notes any schedule or delivery delay that may affect indirect costs",
+        "Requests formal approval or a signed change order before ordering"
+      ],
+      "difficulty": 2,
+      "form": "A",
+      "id": "onet-13-1051-00-17",
+      "points": 3,
+      "prompt": "Midway through a renovation, the client asks to upgrade standard windows to triple-glazed units, which cost more and take longer to deliver. In 2 to 5 sentences, explain how you would communicate the financial impact and next steps to the client and project manager.",
+      "skillId": "work-4-a-4-b-1-c-8",
+      "type": "short"
+    },
+    {
+      "checklist": [
+        "Compares estimated versus actual costs by category such as labor, materials, and overhead",
+        "Identifies recurring cost overruns or missed scope items across the three jobs",
+        "Updates future estimating rates, waste factors, or templates based on the findings"
+      ],
+      "difficulty": 2,
+      "form": "A",
+      "id": "onet-13-1051-00-18",
+      "points": 3,
+      "prompt": "Over the past year, your company won several bids but lost money on three custom equipment orders. In 2 to 5 sentences, describe how you would analyze past job records to find why bids missed actual costs.",
+      "skillId": "work-4-a-2-a-4-k-4",
+      "type": "short"
+    },
+    {
+      "checklist": [
+        "Stores material unit prices in one central price table or reference sheet",
+        "Uses lookup or cell-link formulas on trade tabs rather than hardcoded numbers",
+        "Links the summary tab dynamically to trade subtotals using SUM or sheet references"
+      ],
+      "difficulty": 2,
+      "form": "A",
+      "id": "onet-13-1051-00-19",
+      "points": 3,
+      "prompt": "Your Microsoft Excel workbook has 10 trade tabs and one summary tab, and supplier material prices change often. In 2 to 5 sentences, explain how you would structure formulas so price updates flow automatically without broken links.",
+      "skillId": "excel",
+      "type": "short"
+    },
+    {
+      "checklist": [
+        "Reviews blueprints and specifications to define full project scope and exclusions",
+        "Performs quantity takeoffs for materials and estimates in-house labor hours",
+        "Requests and compares subcontractor and vendor quotes against the project scope",
+        "Applies unit rates, historical data, indirect costs, overhead, and profit margin",
+        "Checks the total for gaps or errors and documents assumptions for management review"
+      ],
+      "difficulty": 3,
+      "form": "A",
+      "id": "onet-13-1051-00-20",
+      "points": 5,
+      "prompt": "Practical task: You receive blueprints and a specifications book to prepare a complete bid for building a new retail store, with several specialty trades subcontracted out. List the steps you would follow, in order, to produce a final bid price for management review.",
+      "skillId": "work-4-a-2-b-1-a-6",
+      "type": "practical"
+    }
+  ],
+  "reviewed": false,
+  "roleId": "onet-13-1051-00"
+}

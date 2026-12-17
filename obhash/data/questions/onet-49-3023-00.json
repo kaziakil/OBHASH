@@ -1,0 +1,336 @@
+{
+  "roleId": "onet-49-3023-00",
+  "reviewed": false,
+  "questions": [
+    {
+      "id": "onet-49-3023-00-01",
+      "skillId": "work-4-a-1-b-2-d-2",
+      "form": "A",
+      "type": "mcq",
+      "difficulty": 2,
+      "prompt": "All four tyres on a car are worn along both outer edges, but the centre of the tread is still deep. What is the most likely cause?",
+      "options": [
+        "The tyres were used with too much air",
+        "The wheels were never balanced properly",
+        "The tyres were used with too little air",
+        "The brakes were stronger on one side"
+      ],
+      "answerIndex": 2,
+      "explanation": "With too little air, the edges of the tread carry most of the load and wear first. Too much air does the opposite and wears the centre.",
+      "points": 1
+    },
+    {
+      "id": "onet-49-3023-00-02",
+      "skillId": "work-4-a-1-b-2-d-2",
+      "form": "A",
+      "type": "mcq",
+      "difficulty": 3,
+      "prompt": "A front wheel is off the ground. Holding it at the left and right sides and rocking it, you feel play. Holding it at the top and bottom, you feel none. Which part should you suspect first?",
+      "options": [
+        "A tie rod end in the steering",
+        "A wheel bearing in the hub",
+        "A shock absorber on that side",
+        "A lower ball joint on that side"
+      ],
+      "answerIndex": 0,
+      "explanation": "Play only from side to side points to the steering linkage, such as a tie rod end. A worn wheel bearing normally shows play at the top and bottom as well.",
+      "points": 1
+    },
+    {
+      "id": "onet-49-3023-00-03",
+      "skillId": "work-4-a-1-b-2-l-7",
+      "form": "A",
+      "type": "mcq",
+      "difficulty": 1,
+      "prompt": "You have just fitted new front brake pads. What must you do before you move the car?",
+      "options": [
+        "Wash the wheels with clean water",
+        "Turn the steering from side to side",
+        "Press the brake pedal until it is firm",
+        "Drive out and test the brakes at speed"
+      ],
+      "answerIndex": 2,
+      "explanation": "The caliper pistons were pushed back, so the first presses may not stop the car. Pumping the pedal brings the pads to the discs before the car moves.",
+      "points": 1
+    },
+    {
+      "id": "onet-49-3023-00-04",
+      "skillId": "work-4-a-1-b-2-l-7",
+      "form": "A",
+      "type": "mcq",
+      "difficulty": 2,
+      "prompt": "In a compression test, one petrol engine cylinder reads low. You put a little oil into that cylinder and test again. The reading rises clearly. What does this suggest?",
+      "options": [
+        "An exhaust valve that is burnt",
+        "Piston rings that are worn",
+        "A head gasket that has failed",
+        "A spark plug that is dirty"
+      ],
+      "answerIndex": 1,
+      "explanation": "The oil seals the gap around worn rings for a short time, so the pressure rises. With a burnt valve or failed gasket, the oil would make little difference.",
+      "points": 1
+    },
+    {
+      "id": "onet-49-3023-00-05",
+      "skillId": "work-4-a-3-a-2-i-5",
+      "form": "A",
+      "type": "mcq",
+      "difficulty": 2,
+      "prompt": "After a front wheel alignment, the car drives straight, but the steering wheel sits turned to one side. Nothing is worn or bent. What should you do?",
+      "options": [
+        "Take the steering wheel off and refit it straight",
+        "Lower the air pressure in one of the front tyres",
+        "Centre the wheel and reset the tie rods on both sides",
+        "Turn one tie rod only, until the wheel looks straight"
+      ],
+      "answerIndex": 2,
+      "explanation": "The wheel is held at the centre and both tie rods are set, so the alignment also stays correct. Turning only one tie rod changes the toe setting.",
+      "points": 1
+    },
+    {
+      "id": "onet-49-3023-00-06",
+      "skillId": "work-4-a-3-a-2-i-5",
+      "form": "A",
+      "type": "mcq",
+      "difficulty": 3,
+      "prompt": "A customer asks for a wheel alignment because the car wanders. Your check finds wrong alignment angles and a badly worn ball joint. What should you recommend?",
+      "options": [
+        "Align the wheels now and replace the joint at the next service",
+        "Replace the joint first, and then align the wheels",
+        "Align the wheels with a small change to allow for the wear",
+        "Swap the front tyres, and then align if the car still wanders"
+      ],
+      "answerIndex": 1,
+      "explanation": "Settings cannot hold while the joint is loose, and a badly worn joint is a safety risk. Aligning first means that the work must be done again.",
+      "points": 1
+    },
+    {
+      "id": "onet-49-3023-00-07",
+      "skillId": "onet-mechanical",
+      "form": "A",
+      "type": "mcq",
+      "difficulty": 1,
+      "prompt": "You are refitting a wheel with five nuts. How should you tighten the nuts?",
+      "options": [
+        "In a circle, making each one fully tight at once",
+        "In a star pattern, then finish with a torque wrench",
+        "The top nuts first, then the others after a drive",
+        "In any order, as tight as the air gun can go"
+      ],
+      "answerIndex": 1,
+      "explanation": "A star pattern pulls the wheel flat against the hub, and the torque wrench gives the right tightness. Going around in a circle can seat the wheel at an angle.",
+      "points": 1
+    },
+    {
+      "id": "onet-49-3023-00-08",
+      "skillId": "onet-mechanical",
+      "form": "A",
+      "type": "mcq",
+      "difficulty": 2,
+      "prompt": "A new engine drive belt of the correct size has one badly frayed edge after a week. It has also moved to one side of its pulleys. What is the most likely cause?",
+      "options": [
+        "One pulley is not in line with the others",
+        "The belt was fitted when the engine was cold",
+        "The battery is too weak to start the engine",
+        "The engine oil is older than it should be"
+      ],
+      "answerIndex": 0,
+      "explanation": "A pulley that is out of line pushes the belt sideways and rubs its edge. A belt is normally fitted on a cold engine, so that is not a fault.",
+      "points": 1
+    },
+    {
+      "id": "onet-49-3023-00-09",
+      "skillId": "onet-troubleshooting",
+      "form": "A",
+      "type": "mcq",
+      "difficulty": 2,
+      "prompt": "A petrol engine turns over at normal speed but will not start. You have checked that there is a strong spark at the right time in every cylinder. What should you check next?",
+      "options": [
+        "The current used by the starter",
+        "The charge from the alternator",
+        "The tightness of the battery clamps",
+        "The fuel pressure at the engine"
+      ],
+      "answerIndex": 3,
+      "explanation": "The engine turns and has spark, so fuel is the next thing it needs. Normal turning speed shows that the battery, clamps and starter are working.",
+      "points": 1
+    },
+    {
+      "id": "onet-49-3023-00-10",
+      "skillId": "onet-troubleshooting",
+      "form": "A",
+      "type": "mcq",
+      "difficulty": 3,
+      "prompt": "A car's battery is flat every morning. The battery and the charging system both test good, and the owner leaves nothing switched on. What is the best next step?",
+      "options": [
+        "Fit a larger battery that can last through the night",
+        "Replace the alternator, because it charges the battery",
+        "Ask the owner to disconnect the battery every evening",
+        "Measure the drain with the car off, circuit by circuit"
+      ],
+      "answerIndex": 3,
+      "explanation": "Something is using power while the car is parked, and testing each circuit finds it. The alternator tested good, so replacing it is a guess.",
+      "points": 1
+    },
+    {
+      "id": "onet-49-3023-00-11",
+      "skillId": "work-4-a-3-b-4-e-5",
+      "form": "A",
+      "type": "mcq",
+      "difficulty": 1,
+      "prompt": "You have changed the engine oil and filter, and have run the engine for a short time. What should you do next?",
+      "options": [
+        "Rev the engine high to spread the new oil",
+        "Add some extra oil in case the level falls",
+        "Stop it, wait, and check the level and for leaks",
+        "Give the car back, since the engine ran well"
+      ],
+      "answerIndex": 2,
+      "explanation": "The new filter has filled with oil, so the level must be checked again, and leaks show after running. Too much oil can harm the engine, so extra is not safer.",
+      "points": 1
+    },
+    {
+      "id": "onet-49-3023-00-12",
+      "skillId": "work-4-a-3-b-4-e-5",
+      "form": "A",
+      "type": "mcq",
+      "difficulty": 2,
+      "prompt": "A car comes in after a long drive with its engine hot. You need to check the coolant, and this car has a cap on the radiator. What should you do?",
+      "options": [
+        "Let the engine cool down before opening the cap",
+        "Cover the cap with a cloth and open it quickly",
+        "Pour cold water on the radiator, then open the cap",
+        "Open the cap slowly while the engine is running"
+      ],
+      "answerIndex": 0,
+      "explanation": "Hot coolant is under pressure and can burst out and burn you. A cloth does not stop the spray, and cold water can crack hot parts.",
+      "points": 1
+    },
+    {
+      "id": "onet-49-3023-00-13",
+      "skillId": "work-4-a-1-b-2-d-3",
+      "form": "A",
+      "type": "mcq",
+      "difficulty": 2,
+      "prompt": "A car is booked only for an oil change. During your general check, you see a deep crack in a front brake hose. What should you do?",
+      "options": [
+        "Say nothing, because it is not on the work order",
+        "Replace the hose and add the cost to the bill",
+        "Wrap the hose in strong tape until the next visit",
+        "Record it and get the owner's approval to repair it"
+      ],
+      "answerIndex": 3,
+      "explanation": "The owner must know about a safety fault and agree to the cost before the repair. Tape cannot hold brake pressure.",
+      "points": 1
+    },
+    {
+      "id": "onet-49-3023-00-14",
+      "skillId": "work-4-a-1-b-2-d-3",
+      "form": "A",
+      "type": "mcq",
+      "difficulty": 3,
+      "prompt": "You inspect a used car for a buyer. The bonnet and one front wing are a slightly different shade, the gaps around them are uneven, and their bolts have tool marks. What should you do next?",
+      "options": [
+        "Note the paint difference only, as it does not affect driving",
+        "Test the fuel use, as the engine may have been replaced",
+        "Adjust the panel gaps first, so that the car can be judged fairly",
+        "Check the front structure and steering for crash damage"
+      ],
+      "answerIndex": 3,
+      "explanation": "Different paint, uneven gaps and marked bolts together suggest a front crash repair, which may hide structural damage. Treating it as only a paint matter could miss a safety problem.",
+      "points": 1
+    },
+    {
+      "id": "onet-49-3023-00-15",
+      "skillId": "work-4-a-3-b-6-h-13",
+      "form": "A",
+      "type": "mcq",
+      "difficulty": 1,
+      "prompt": "You have finished a routine service. What should the service record show, so that the next mechanic can use it?",
+      "options": [
+        "The work done, parts fitted and distance reading",
+        "The tools used and the time each one was needed",
+        "The name of the customer and the total price only",
+        "The weather, date and place where the car was parked"
+      ],
+      "answerIndex": 0,
+      "explanation": "The work, the parts and the distance reading show what was done and when the next service is due. The price alone tells the next mechanic nothing about the car.",
+      "points": 1
+    },
+    {
+      "id": "onet-49-3023-00-16",
+      "skillId": "work-4-a-3-b-6-h-13",
+      "form": "A",
+      "type": "mcq",
+      "difficulty": 2,
+      "prompt": "You inspect the front brakes. Which note in the repair record will help the next mechanic most?",
+      "options": [
+        "Front pads worn more than normal, check soon",
+        "Pads: left 4 mm, right 7 mm, left slide stiff",
+        "Front brakes checked, pads fine at this time",
+        "One front pad worse than other, may need work"
+      ],
+      "answerIndex": 1,
+      "explanation": "Exact measurements for each side and the stiff part let the next mechanic compare wear and see its cause. The other notes do not say how much wear or which side.",
+      "points": 1
+    },
+    {
+      "id": "onet-49-3023-00-17",
+      "skillId": "work-4-a-1-b-2-l-7",
+      "form": "A",
+      "type": "short",
+      "difficulty": 2,
+      "prompt": "You have replaced a faulty thermostat (the valve that controls coolant flow) and refilled the coolant. Describe how you would test the cooling system before you give the car back.",
+      "checklist": [
+        "Runs the engine to normal temperature and watches that it does not overheat",
+        "Looks for leaks around the thermostat housing and hoses",
+        "Removes trapped air and checks the coolant level again after the engine cools"
+      ],
+      "points": 3
+    },
+    {
+      "id": "onet-49-3023-00-18",
+      "skillId": "work-4-a-3-a-2-i-5",
+      "form": "A",
+      "type": "short",
+      "difficulty": 2,
+      "prompt": "A car has a hand-operated parking brake with a cable. The lever moves too far before the brake holds. Describe how you would correct this and prove that it works.",
+      "checklist": [
+        "Checks for worn brake parts or a damaged cable before adjusting",
+        "Adjusts the brake or cable to the maker's setting",
+        "Checks that the brake holds the car and that the wheels turn freely when it is released"
+      ],
+      "points": 3
+    },
+    {
+      "id": "onet-49-3023-00-19",
+      "skillId": "onet-mechanical",
+      "form": "A",
+      "type": "short",
+      "difficulty": 2,
+      "prompt": "A driver says that the steering wheel shakes at high speed but is smooth at low speed. The brakes are not being used when it happens. Describe what you would check at the front wheels.",
+      "checklist": [
+        "Checks the balance of the wheels",
+        "Checks the tyres and rims for damage, bends or uneven wear",
+        "Checks for loose wheel nuts or worn steering, suspension or bearing parts"
+      ],
+      "points": 3
+    },
+    {
+      "id": "onet-49-3023-00-20",
+      "skillId": "work-4-a-1-b-2-d-2",
+      "form": "A",
+      "type": "practical",
+      "difficulty": 3,
+      "prompt": "Practical task: A customer says that the front of the car makes a grinding noise when braking. Write the steps you would take, in order, to inspect the car safely and report what you find.",
+      "checklist": [
+        "Asks when the noise happens, and confirms it only if the car is safe to move",
+        "Lifts the car correctly, supports it on stands or a lift, and removes the front wheels",
+        "Checks pad thickness and disc condition on both sides",
+        "Checks the calipers, sliding parts, hoses and brake fluid for faults or leaks",
+        "Records the findings and tells the customer what is needed and whether it is safe to drive"
+      ],
+      "points": 5
+    }
+  ]
+}

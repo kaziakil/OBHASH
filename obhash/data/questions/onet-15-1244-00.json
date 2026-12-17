@@ -1,0 +1,336 @@
+{
+  "questions": [
+    {
+      "answerIndex": 1,
+      "difficulty": 2,
+      "explanation": "Firewall rules that allow only internal IP addresses stop outside connections while keeping internal apps working. Moving to another port still leaves the service open to external scanners.",
+      "form": "A",
+      "id": "onet-15-1244-00-01",
+      "options": [
+        "Move the database to a non-standard port number",
+        "Restrict the port on the firewall to internal IPs",
+        "Restart the database service with default settings",
+        "Turn off encryption on the internal network link"
+      ],
+      "points": 1,
+      "prompt": "You set up a new database server for internal apps only. A port scan from outside the office shows the database port accepts connections from any public IP address. How should you fix this?",
+      "skillId": "work-4-a-3-b-1-b-1",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 3,
+      "difficulty": 3,
+      "explanation": "Putting remote desktop behind a VPN removes it from the public internet, and multi-factor login blocks attackers who steal a password. Longer passwords alone still fail against phishing or leaked credentials.",
+      "form": "A",
+      "id": "onet-15-1244-00-02",
+      "options": [
+        "Require passwords to be twelve characters long instead of eight",
+        "Remind staff each month to pick stronger, unique passwords",
+        "Change the remote desktop service to listen on a custom port",
+        "Require multi-factor login through a company VPN"
+      ],
+      "points": 1,
+      "prompt": "Staff work from home by logging into a remote desktop server directly from the internet using only a username and password. Failed login alerts are rising fast. Which change best reduces the risk of an account takeover?",
+      "skillId": "work-4-a-3-b-1-b-1",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 2,
+      "difficulty": 1,
+      "explanation": "Revoking access on an employee's final work day prevents unauthorized logins by former staff. Leaving accounts open until an annual audit creates a wide window for misuse.",
+      "form": "A",
+      "id": "onet-15-1244-00-03",
+      "options": [
+        "Keep all departing employee accounts open for six months",
+        "Ask departing employees to delete their own user accounts",
+        "Revoke user accounts automatically on the final work day",
+        "Wait until an annual audit to remove unused accounts"
+      ],
+      "points": 1,
+      "prompt": "Your company currently removes departing employees' user accounts only when their manager remembers to send an email, sometimes weeks later. Which policy change should you write into the offboarding procedure?",
+      "skillId": "work-4-a-3-b-2-f-9",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 0,
+      "difficulty": 2,
+      "explanation": "Standard daily accounts stop malware from gaining system-wide control, while separate admin accounts limit elevated access to approved tasks. Sharing one admin password removes accountability and still leaves systems exposed.",
+      "form": "A",
+      "id": "onet-15-1244-00-04",
+      "options": [
+        "Use standard accounts daily and separate admin accounts",
+        "Let staff keep admin rights after signing a risk form",
+        "Share one administrator password across each department team",
+        "Block all web browsers on every company workstation"
+      ],
+      "points": 1,
+      "prompt": "Many staff members currently use local administrator accounts for daily email and web browsing, which has caused several malware infections. What policy should you establish?",
+      "skillId": "work-4-a-3-b-2-f-9",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 0,
+      "difficulty": 2,
+      "explanation": "A drive connected to the server can be encrypted by ransomware or ruined in a physical disaster along with the server. Moving to hourly local copies still leaves both copies in the same place.",
+      "form": "A",
+      "id": "onet-15-1244-00-05",
+      "options": [
+        "Ransomware or fire can destroy both; keep an offsite copy",
+        "External drives are too slow; switch to hourly local copies",
+        "Nightly backups fill the disk; delete backups after two days",
+        "Single drives wear out; store all copies on the same server"
+      ],
+      "points": 1,
+      "prompt": "Your file server runs nightly backups onto an external drive that stays plugged into the same server. Why is this setup risky, and how should you improve it?",
+      "skillId": "work-4-a-3-b-1-b-2",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 2,
+      "difficulty": 3,
+      "explanation": "Database-aware backups capture data in a clean, restorable state, and restore tests confirm the files actually recover the system. Checking file sizes alone does not prove a locked database backup can be restored.",
+      "form": "A",
+      "id": "onet-15-1244-00-06",
+      "options": [
+        "Check backup file sizes each morning for unexpected drops",
+        "Schedule two separate backup jobs each night for safety",
+        "Use database-aware backups and run regular restore tests",
+        "Copy the nightly backup files to a second storage server"
+      ],
+      "points": 1,
+      "prompt": "Your backup tool reports 'Success' every night for a critical application database. During an outage, restoring last night's backup fails because the database files were locked while running. What practice prevents this problem?",
+      "skillId": "work-4-a-3-b-1-b-2",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 3,
+      "difficulty": 1,
+      "explanation": "Boolean indexing with `df[df['cpu_pct'] > 90]` keeps only rows matching the condition. Writing `'cpu_pct' > 90` compares a string to a number and raises a `TypeError`.",
+      "form": "A",
+      "id": "onet-15-1244-00-07",
+      "options": [
+        "`df.select(cpu_pct > 90)`",
+        "`df['cpu_pct' > 90]`",
+        "`df.where('cpu_pct' > 90)`",
+        "`df[df['cpu_pct'] > 90]`"
+      ],
+      "points": 1,
+      "prompt": "You load a server CPU usage CSV into a pandas DataFrame named `df` with columns `host` and `cpu_pct`. Which expression selects only rows where `cpu_pct` is above 90?",
+      "skillId": "python-pandas",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 1,
+      "difficulty": 2,
+      "explanation": "`value_counts()` counts each IP address and sorts results from highest to lowest, so `.head(5)` returns the top five. Sorting by `'ip'` directly orders the addresses alphabetically rather than by failure count.",
+      "form": "A",
+      "id": "onet-15-1244-00-08",
+      "options": [
+        "`logs.sort_values('ip', ascending=False).head(5)`",
+        "`logs['ip'].value_counts().head(5)`",
+        "`logs.groupby('ip').first().head(5)`",
+        "`logs['ip'].drop_duplicates().head(5)`"
+      ],
+      "points": 1,
+      "prompt": "You load yesterday's failed SSH login log into a pandas DataFrame `logs` with columns `time`, `user`, and `ip`. You need to find the five IP addresses with the most failed attempts. Which code works?",
+      "skillId": "python-pandas",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 3,
+      "difficulty": 2,
+      "explanation": "SQL uses `IS NULL` to match missing values because comparing `= NULL` always evaluates to unknown. Using `OR` instead of `AND` would also return unpatched servers with other roles.",
+      "form": "A",
+      "id": "onet-15-1244-00-09",
+      "options": [
+        "`SELECT hostname FROM assets WHERE role = 'web' AND last_patch_date = NULL;`",
+        "`SELECT hostname FROM assets WHERE role = 'web' OR last_patch_date IS NULL;`",
+        "`SELECT hostname FROM assets WHERE role = 'web' AND last_patch_date = '';`",
+        "`SELECT hostname FROM assets WHERE role = 'web' AND last_patch_date IS NULL;`"
+      ],
+      "points": 1,
+      "prompt": "You manage an `assets` table with columns `hostname`, `role`, and `last_patch_date`. You need a list of `'web'` servers that have no `last_patch_date` recorded yet. Which query works?",
+      "skillId": "sql",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 1,
+      "difficulty": 3,
+      "explanation": "Putting `b.status = 'ok'` inside the `LEFT JOIN ... ON` clause preserves servers with no matching `'ok'` row, so `WHERE b.server_id IS NULL` finds them. Filtering `b.status <> 'ok' OR b.server_id IS NULL` in `WHERE` wrongly includes servers that had both a failed backup and an `'ok'` one.",
+      "form": "A",
+      "id": "onet-15-1244-00-10",
+      "options": [
+        "`SELECT s.name FROM servers s LEFT JOIN backups b ON s.id = b.server_id WHERE b.status = 'ok' AND b.server_id IS NULL;`",
+        "`SELECT s.name FROM servers s LEFT JOIN backups b ON s.id = b.server_id AND b.status = 'ok' WHERE b.server_id IS NULL;`",
+        "`SELECT s.name FROM servers s INNER JOIN backups b ON s.id = b.server_id WHERE b.status <> 'ok';`",
+        "`SELECT s.name FROM servers s LEFT JOIN backups b ON s.id = b.server_id WHERE b.status <> 'ok' OR b.server_id IS NULL;`"
+      ],
+      "points": 1,
+      "prompt": "Tables `servers(id, name)` and `backups(server_id, status)` store server and backup records. You need every server name that has zero `'ok'` backups. Which query works?",
+      "skillId": "sql",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 0,
+      "difficulty": 1,
+      "explanation": "An uninterruptible power supply keeps the server powered during brief outages and lets it shut down cleanly during longer ones. A surge-protected power strip only blocks voltage spikes and cannot supply power when the voltage drops.",
+      "form": "A",
+      "id": "onet-15-1244-00-11",
+      "options": [
+        "An uninterruptible power supply with a battery",
+        "A passive Ethernet network switch with extra ports",
+        "A basic surge-protected power strip without a battery",
+        "An external USB solid-state drive for extra storage"
+      ],
+      "points": 1,
+      "prompt": "You install a new rack server that holds critical customer files. The building has brief power flickers several times a month. Which hardware device should you connect between the wall outlet and the server?",
+      "skillId": "onet-computers-and-electronics",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 2,
+      "difficulty": 2,
+      "explanation": "Replacing a drive in a RAID 1 mirror restores full redundancy only after the healthy drive's data finishes rebuilding onto the new drive. Formatting both drives would erase the operating system.",
+      "form": "A",
+      "id": "onet-15-1244-00-12",
+      "options": [
+        "Format both drives completely so they have matching partitions",
+        "Convert the array from RAID 1 to RAID 0 for better speed",
+        "Rebuild the mirror from the healthy drive onto the new one",
+        "Unplug the remaining healthy drive so the new one initializes"
+      ],
+      "points": 1,
+      "prompt": "A storage server uses a two-drive RAID 1 mirror for its operating system. One drive fails, but the server keeps running. After replacing the failed drive, what must happen before the array is protected again?",
+      "skillId": "onet-computers-and-electronics",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 2,
+      "difficulty": 2,
+      "explanation": "Devices on separate VLANs sit in different Layer 2 networks and need Layer 3 routing with permitted firewall rules to reach each other. Replacing cables or adding wireless access points will not bridge separate VLANs.",
+      "form": "A",
+      "id": "onet-15-1244-00-13",
+      "options": [
+        "Higher-speed network cables between each printer and wall jack",
+        "A second wireless access point placed inside the printer room",
+        "Routing between the laptop VLAN and the printer VLAN",
+        "A public internet IP address assigned to every office printer"
+      ],
+      "points": 1,
+      "prompt": "You move a group of office printers onto a separate virtual LAN (VLAN) from staff laptops for security. Staff can no longer print by IP address, though the printers are online. What is most likely missing?",
+      "skillId": "onet-telecommunications",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 0,
+      "difficulty": 3,
+      "explanation": "Getting IP addresses from an unexpected `192.168.0.x` range points to a rogue DHCP server, such as a consumer router plugged into that wing's switch. An exhausted DHCP pool would leave clients without a lease or on an automatic link-local address instead.",
+      "form": "A",
+      "id": "onet-15-1244-00-14",
+      "options": [
+        "A rogue DHCP server is handing out leases on that segment",
+        "The central DHCP server ran out of free addresses in its pool",
+        "The wing switch lost its default gateway route to the firewall",
+        "A DNS forwarder in that wing is returning stale cached records"
+      ],
+      "points": 1,
+      "prompt": "Staff in one office wing suddenly lose internet access and get IP addresses in `192.168.0.x` instead of your `10.20.0.x` office range. Staff in other wings work normally. What is the most likely cause?",
+      "skillId": "onet-telecommunications",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 1,
+      "difficulty": 1,
+      "explanation": "Because the browser loads the site by IP address, the network link and web server are working and only name-to-IP translation (DNS) is failing. Checking the web server software is unnecessary when the IP URL works.",
+      "form": "A",
+      "id": "onet-15-1244-00-15",
+      "options": [
+        "The intranet web server software service",
+        "DNS name resolution for the user",
+        "The user's Ethernet cable and wall jack",
+        "The company's internet router hardware"
+      ],
+      "points": 1,
+      "prompt": "A user cannot open `intranet.example` in their browser, but opening `http://10.1.5.20` in the same browser loads the intranet page right away. Other staff have no trouble. What is failing for this user?",
+      "skillId": "onet-troubleshooting",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 3,
+      "difficulty": 2,
+      "explanation": "A completely full disk partition stops both the application and the operating system from writing new data, log entries, or service startup files. An expired database password would block database logins, not local system logs.",
+      "form": "A",
+      "id": "onet-15-1244-00-16",
+      "options": [
+        "Whether the server's network card dropped to half duplex",
+        "Whether the database user account password expired today",
+        "Whether the server's cooling fans are spinning too slowly",
+        "Whether the server's disk partition is completely full"
+      ],
+      "points": 1,
+      "prompt": "An application server starts crashing when users try to save data, and you cannot even write new entries to system log files. Restarting the service fails immediately. What should you check first?",
+      "skillId": "onet-troubleshooting",
+      "type": "mcq"
+    },
+    {
+      "checklist": [
+        "Sets a regular schedule to check for and apply updates, with faster timelines for critical security fixes",
+        "Tests updates on a non-production server or takes a verified backup before updating live servers",
+        "Defines a maintenance window and a rollback plan if an update breaks a service"
+      ],
+      "difficulty": 2,
+      "form": "A",
+      "id": "onet-15-1244-00-17",
+      "points": 3,
+      "prompt": "Your organization installs operating system and software updates only when staff notice bugs. Write a 2 to 5 sentence summary of a patch management procedure for company servers.",
+      "skillId": "work-4-a-3-b-2-f-9",
+      "type": "short"
+    },
+    {
+      "checklist": [
+        "Schedules regular backups (such as daily incremental and weekly full backups) with a defined retention period",
+        "Keeps copies on separate media and in at least one offsite or isolated location",
+        "Encrypts the backup data and restricts access so unauthorized users or malware cannot modify it"
+      ],
+      "difficulty": 2,
+      "form": "A",
+      "id": "onet-15-1244-00-18",
+      "points": 3,
+      "prompt": "You are setting up backups for a new finance file server whose files change throughout each workday. In 2 to 5 sentences, describe the backup schedule, storage locations, and protection rules you will use.",
+      "skillId": "work-4-a-3-b-1-b-2",
+      "type": "short"
+    },
+    {
+      "checklist": [
+        "Loads both CSV files into pandas DataFrames using `read_csv`",
+        "Compares the `username` column (such as with `isin` or a left merge) to keep accounts missing from active staff",
+        "Outputs or saves the resulting list of inactive usernames for review or disabling"
+      ],
+      "difficulty": 2,
+      "form": "A",
+      "id": "onet-15-1244-00-19",
+      "points": 3,
+      "prompt": "You have two CSV files: `active_staff.csv` and `server_accounts.csv`, both with a `username` column. In 2 to 5 sentences, explain how you would use Python and pandas to list accounts that are no longer active staff.",
+      "skillId": "python-pandas",
+      "type": "short"
+    },
+    {
+      "checklist": [
+        "Isolates the server from the network or blocks the suspicious outbound traffic while preserving state for investigation",
+        "Captures volatile evidence and reviews system, authentication, and web logs to find how access happened",
+        "Checks for unauthorized user accounts, scheduled tasks, SSH keys, or running processes",
+        "Rebuilds or restores the server from a clean, verified backup and applies patches before reconnecting",
+        "Rotates credentials and secrets used on the server and documents the incident"
+      ],
+      "difficulty": 3,
+      "form": "A",
+      "id": "onet-15-1244-00-20",
+      "points": 5,
+      "prompt": "Practical task: Monitoring alerts show an internal web server sending large amounts of outbound traffic to an unknown external IP on an unusual port. Write the steps you take, in order, to contain, investigate, and recover the system.",
+      "skillId": "work-4-a-3-b-1-b-1",
+      "type": "practical"
+    }
+  ],
+  "reviewed": false,
+  "roleId": "onet-15-1244-00"
+}

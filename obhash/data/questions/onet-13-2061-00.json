@@ -1,0 +1,336 @@
+{
+  "questions": [
+    {
+      "answerIndex": 3,
+      "difficulty": 2,
+      "explanation": "A formal written request with proper authorization establishes a clear record and ensures confidential files are shared appropriately. Visiting unannounced or asking junior staff bypasses proper channels and delays cooperation.",
+      "form": "A",
+      "id": "onet-13-2061-00-01",
+      "options": [
+        "Ask the bank's teller supervisor to photocopy the auditor's files privately.",
+        "Visit the external audit firm unannounced and demand immediate file access.",
+        "Skip the external papers and rely solely on the bank's own summaries.",
+        "Send a formal written request to the auditor with proper authorization."
+      ],
+      "points": 1,
+      "prompt": "Before starting an inspection of a bank's loan portfolio, you need working papers from the bank's external auditor. What is the most appropriate way to request these records?",
+      "skillId": "work-4-a-4-b-1-c-4",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 1,
+      "difficulty": 3,
+      "explanation": "Supervisory examination records are confidential, so you must follow established information-sharing rules and obtain approval before sharing them. Sending draft notes directly risks releasing unverified data without proper legal authority.",
+      "form": "A",
+      "id": "onet-13-2061-00-02",
+      "options": [
+        "Send your draft notes right away so the other agency can act without delay.",
+        "Follow formal sharing rules and obtain approval before releasing records.",
+        "Give an informal phone summary instead of sending any written records.",
+        "Wait until the final report is published before replying to their request."
+      ],
+      "points": 1,
+      "prompt": "While reviewing a credit union, you find possible fraud involving an outside consultant. A separate government agency asks for your draft notes. What should you do?",
+      "skillId": "work-4-a-4-b-1-c-4",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 0,
+      "difficulty": 1,
+      "explanation": "Senior financial officers are responsible for managing liquidity and can provide official reserve records and funding plans. Front-desk tellers lack oversight of bank-wide liquidity management.",
+      "form": "A",
+      "id": "onet-13-2061-00-03",
+      "options": [
+        "Senior financial officers to review reserve data and liquidity plans.",
+        "Front-desk tellers to ask why customers have been making withdrawals.",
+        "Competing local banks to compare how they manage daily cash reserves.",
+        "Individual depositors to check whether they plan to withdraw funds soon."
+      ],
+      "points": 1,
+      "prompt": "You notice a sharp drop in a bank's cash reserves during a routine review. Who should you meet with first to discuss the figures?",
+      "skillId": "work-4-a-4-b-1-c-8",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 2,
+      "difficulty": 2,
+      "explanation": "Backing your concerns with specific loan evidence keeps the discussion objective and leads to concrete corrective plans. Accepting broad excuses without verification leaves credit risks unresolved.",
+      "form": "A",
+      "id": "onet-13-2061-00-04",
+      "options": [
+        "Accept management's explanation without reviewing the underlying loan records.",
+        "End the meeting at once and order the bank to stop issuing new loans.",
+        "Present loan file evidence of weak standards and ask for corrective plans.",
+        "Remove the loan loss concerns from your draft report to maintain goodwill."
+      ],
+      "points": 1,
+      "prompt": "During a meeting with bank directors about rising loan losses, management blames a temporary market dip. How should you respond?",
+      "skillId": "work-4-a-4-b-1-c-8",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 2,
+      "difficulty": 2,
+      "explanation": "Customer identification and due diligence rules apply to every new account, especially high-value business accounts, regardless of tenure. Letting relationship managers waive checks creates serious money-laundering exposure.",
+      "form": "A",
+      "id": "onet-13-2061-00-05",
+      "options": [
+        "Skip identity checks for customers who have banked there over five years.",
+        "Only verify customer identities if a regulator specifically requests the file.",
+        "Apply standard customer verification and risk checks to all new accounts.",
+        "Let relationship managers decide which long-time clients need identity checks."
+      ],
+      "points": 1,
+      "prompt": "A bank's compliance officer asks whether they can skip identity checks for long-time customers who open high-value business accounts. What should you advise?",
+      "skillId": "work-4-a-4-b-6-h-4",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 0,
+      "difficulty": 3,
+      "explanation": "Compliance officers must remain independent from revenue-generating units so sales targets do not compromise regulatory enforcement. Signing a conflict form does not remove that structural conflict.",
+      "form": "A",
+      "id": "onet-13-2061-00-06",
+      "options": [
+        "Keep the roles separate because sales goals conflict with compliance oversight.",
+        "Approve the dual role if the officer signs an annual conflict-of-interest form.",
+        "Allow the combined role temporarily until the bank's loan portfolio doubles.",
+        "Permit the dual role if external auditors check all loans once every two years."
+      ],
+      "points": 1,
+      "prompt": "A small bank asks if its head of loan sales can also serve as the chief compliance officer to save money. What should you advise?",
+      "skillId": "work-4-a-4-b-6-h-4",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 1,
+      "difficulty": 1,
+      "explanation": "The IF function tests whether D2 is greater than 90 and returns the first text value when true or the second when false. COUNTIF and SUMIF aggregate ranges rather than testing a single cell's text output.",
+      "form": "A",
+      "id": "onet-13-2061-00-07",
+      "options": [
+        "=COUNTIF(D2>90, \"Review\", \"OK\")",
+        "=IF(D2>90, \"Review\", \"OK\")",
+        "=SUMIF(D2>90, \"Review\", \"OK\")",
+        "=MATCH(D2>90, \"Review\", \"OK\")"
+      ],
+      "points": 1,
+      "prompt": "In Excel, column D lists how many days each loan is past due, starting at D2. Which formula returns \"Review\" if D2 exceeds 90 and \"OK\" otherwise?",
+      "skillId": "excel",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 3,
+      "difficulty": 2,
+      "explanation": "SUMIF checks each rating in column B for \"Substandard\" and adds the matching loan balances from column E. VLOOKUP returns only the first matching balance rather than totaling all matching loans.",
+      "form": "A",
+      "id": "onet-13-2061-00-08",
+      "options": [
+        "=SUM(B2:B500, \"Substandard\", E2:E500)",
+        "=COUNTIF(B2:B500, \"Substandard\", E2:E500)",
+        "=VLOOKUP(\"Substandard\", B2:E500, 4, FALSE)",
+        "=SUMIF(B2:B500, \"Substandard\", E2:E500)"
+      ],
+      "points": 1,
+      "prompt": "In an Excel loan table spanning rows 2 to 500, column B holds risk ratings and column E holds loan balances. Which formula sums balances rated \"Substandard\"?",
+      "skillId": "excel",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 1,
+      "difficulty": 2,
+      "explanation": "Putting one finding per slide with an informative headline and concise metrics lets directors grasp issues quickly during the briefing. Pasting dense paragraphs makes slides unreadable and distracts from discussion.",
+      "form": "A",
+      "id": "onet-13-2061-00-09",
+      "options": [
+        "Paste full multi-page report paragraphs onto one slide so directors have every detail.",
+        "Give each finding one clean slide with a clear headline and key supporting metrics.",
+        "Use bright animations and varied fonts on every slide to keep board members alert.",
+        "Put all raw loan spreadsheets on slides without summaries so directors calculate totals."
+      ],
+      "points": 1,
+      "prompt": "You are building a PowerPoint deck to brief a bank's board on five key exam findings. How should you structure the slides for clarity?",
+      "skillId": "sw-microsoft-powerpoint",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 3,
+      "difficulty": 3,
+      "explanation": "Pasting the chart as a static picture prevents hidden underlying Excel sheets or confidential formulas from traveling inside the presentation file. Embedding the workbook can expose sensitive data, while internal links break for external viewers.",
+      "form": "A",
+      "id": "onet-13-2061-00-10",
+      "options": [
+        "Link directly to the live Excel workbook stored on your agency's internal drive.",
+        "Embed the entire Excel workbook inside the slide so numbers stay editable.",
+        "Copy the raw data table into speaker notes instead of showing any visual chart.",
+        "Paste the chart as a static picture so no hidden workbook data is attached."
+      ],
+      "points": 1,
+      "prompt": "You need to include a sensitive Excel chart of troubled borrower ratios in a PowerPoint deck for an external board meeting. What is the safest way to insert it?",
+      "skillId": "sw-microsoft-powerpoint",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 2,
+      "difficulty": 1,
+      "explanation": "Customer deposits are money the bank owes to depositors, making them liabilities, while loans are amounts owed to the bank, making them assets. Confusing bank accounting with personal banking often reverses these two items.",
+      "form": "A",
+      "id": "onet-13-2061-00-11",
+      "options": [
+        "Deposits are assets, and customer loans are liabilities.",
+        "Both deposits and loans are equity.",
+        "Deposits are liabilities, and loans are assets.",
+        "Deposits are revenue, and loans are expenses."
+      ],
+      "points": 1,
+      "prompt": "On a bank's balance sheet, how are customer deposits and loans to customers classified?",
+      "skillId": "onet-economics-and-accounting",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 0,
+      "difficulty": 2,
+      "explanation": "Recording a higher loan loss provision increases operating expenses, which lowers net income and retained earnings. It is a non-cash accounting charge that reduces net loan value rather than adding cash.",
+      "form": "A",
+      "id": "onet-13-2061-00-12",
+      "options": [
+        "Reported expenses rise, reducing net income and retained earnings.",
+        "Cash reserves increase immediately by the full amount of the provision.",
+        "Total assets increase because higher provisions raise loan values.",
+        "Interest revenue rises to offset the expected loan write-offs."
+      ],
+      "points": 1,
+      "prompt": "A bank discovers several large commercial loans are unlikely to be repaid and increases its loan loss provision. What is the immediate financial effect?",
+      "skillId": "onet-economics-and-accounting",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 0,
+      "difficulty": 2,
+      "explanation": "Because loans above 500,000 require full board approval, an individual loan officer approving a 600,000 loan exceeded delegated authority. Even the Credit Committee itself could not approve a loan of that size alone.",
+      "form": "A",
+      "id": "onet-13-2061-00-13",
+      "options": [
+        "The loan officer acted outside the authority granted by the board.",
+        "The Credit Committee approved the loan properly under its delegated limit.",
+        "Only loans above 600,000 require approval from the full board.",
+        "Loan officers hold higher lending authority than the Credit Committee."
+      ],
+      "points": 1,
+      "prompt": "Board minutes state: 'The Credit Committee may approve loans up to 500,000; larger loans need full Board approval.' A loan officer approved a 600,000 loan alone. What do the minutes show?",
+      "skillId": "onet-reading-comprehension",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 2,
+      "difficulty": 3,
+      "explanation": "Excluding records means those wire transfer controls were never evaluated, so they neither passed nor failed testing. Assuming full compliance or assuming failure goes beyond what the audit scope actually covered.",
+      "form": "A",
+      "id": "onet-13-2061-00-14",
+      "options": [
+        "Both branch cash and wire transfer operations passed full annual testing.",
+        "Wire transfer controls failed compliance testing due to system changes.",
+        "July to December wire transfer controls are untested and need review.",
+        "Branch cash testing is unreliable because wire logs were not included."
+      ],
+      "points": 1,
+      "prompt": "An internal audit report states: 'All branch cash controls passed testing; however, wire transfer logs from July to December were excluded due to system changes.' What should you conclude?",
+      "skillId": "onet-reading-comprehension",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 3,
+      "difficulty": 1,
+      "explanation": "An examination report must document verified evidence, explain why the weakness threatens safety or compliance, and recommend clear corrective steps. Rumors or personal staffing opinions undermine the report's credibility.",
+      "form": "A",
+      "id": "onet-13-2061-00-15",
+      "options": [
+        "Personal guesses about which junior employees deserve immediate dismissal.",
+        "Unverified rumors gathered from competing institutions in the same market.",
+        "Complex regulatory jargon without explaining the practical financial impact.",
+        "Verified evidence, the underlying risk, and recommended corrective steps."
+      ],
+      "points": 1,
+      "prompt": "You are writing an examination report on a bank's weak internal controls. What must each finding in the report include?",
+      "skillId": "work-4-a-3-b-6-o-4",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 1,
+      "difficulty": 2,
+      "explanation": "Reconciling against source data confirms the mismatch is truly just rounding rather than a hidden posting error, and noting the rounding rule keeps schedules transparent. Manually altering totals damages data integrity.",
+      "form": "A",
+      "id": "onet-13-2061-00-16",
+      "options": [
+        "Delete the smaller table so readers do not notice the mismatch.",
+        "Reconcile the source figures and note any rounding rule clearly.",
+        "Adjust one total manually without checking the underlying ledger.",
+        "Leave the mismatch unexplained because the difference is very small."
+      ],
+      "points": 1,
+      "prompt": "While preparing supporting schedules for an examination report, you notice a minor rounding difference between two tables. What should you do before submitting the report?",
+      "skillId": "work-4-a-3-b-6-o-4",
+      "type": "mcq"
+    },
+    {
+      "checklist": [
+        "Presents specific earnings and loan growth figures to anchor the discussion",
+        "Asks management to explain the causes, underwriting standards, and risk controls",
+        "Requests a concrete action plan with timelines to protect earnings and asset quality"
+      ],
+      "difficulty": 2,
+      "form": "A",
+      "id": "onet-13-2061-00-17",
+      "points": 3,
+      "prompt": "A bank's earnings have dropped for three straight quarters while commercial real estate loans grew rapidly. In 2 to 5 sentences, explain how you would run a meeting with senior management to address this.",
+      "skillId": "work-4-a-4-b-1-c-8",
+      "type": "short"
+    },
+    {
+      "checklist": [
+        "Explains the regulatory requirement and legal risk of missing transaction reports",
+        "Advises reviewing past transactions to file any overdue reports accurately",
+        "Recommends updating monitoring procedures and staff training to prevent future gaps"
+      ],
+      "difficulty": 2,
+      "form": "A",
+      "id": "onet-13-2061-00-18",
+      "points": 3,
+      "prompt": "You find that a financial institution repeatedly failed to file required reports on unusual large cash transactions. In 2 to 5 sentences, explain what compliance advice you would give management.",
+      "skillId": "work-4-a-4-b-6-h-4",
+      "type": "short"
+    },
+    {
+      "checklist": [
+        "Creates a PivotTable or uses SUMIFS/COUNTIFS grouped by branch",
+        "Filters or defines criteria for overdue loans based on days past due",
+        "Totals both the loan count and overdue loan balance for each branch"
+      ],
+      "difficulty": 2,
+      "form": "A",
+      "id": "onet-13-2061-00-19",
+      "points": 3,
+      "prompt": "You receive an Excel file with 5,000 loan rows showing borrower, branch, loan amount, and days past due. In 2 to 5 sentences, describe how you would use Excel tools to summarize overdue loans by branch.",
+      "skillId": "excel",
+      "type": "short"
+    },
+    {
+      "checklist": [
+        "Reviews legal and supervisory authority to confirm what records can be compelled",
+        "Sends a formal written request specifying the exact documents and deadlines needed",
+        "Convenes a meeting with bank management, external auditors, and counsel to reconcile differences",
+        "Documents all explanations, missing records, and verified evidence in examination workpapers",
+        "Escalates unresolved access restrictions or misstatements to senior supervisors and the board"
+      ],
+      "difficulty": 3,
+      "form": "A",
+      "id": "onet-13-2061-00-20",
+      "points": 5,
+      "prompt": "Practical task: External audit workpapers contradict a bank's loan loss figures, and the bank's outside counsel restricts access to key records. List, in order, the steps you would take to coordinate with these external parties and resolve the issue.",
+      "skillId": "work-4-a-4-b-1-c-4",
+      "type": "practical"
+    }
+  ],
+  "reviewed": false,
+  "roleId": "onet-13-2061-00"
+}

@@ -1,0 +1,336 @@
+{
+  "questions": [
+    {
+      "answerIndex": 2,
+      "difficulty": 2,
+      "explanation": "Contacting the agency before the deadline shows good faith and prevents an unexcused late filing. Waiting until next week misses the deadline without notice, and using old numbers submits false data.",
+      "form": "A",
+      "id": "onet-11-9199-02-01",
+      "options": [
+        "Wait until next week so the final plant test results are included in the file",
+        "Use last quarter's test numbers for that plant and update the agency later",
+        "Notify the agency before the deadline about the delay and submit ready data",
+        "Send the report on time with that plant's section left blank and say nothing"
+      ],
+      "points": 1,
+      "prompt": "A compliance manager must file a mandatory quarterly safety report with a government agency by Friday. One plant has not sent its final test results yet. What should the manager do?",
+      "skillId": "work-4-a-4-b-1-c-1",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 0,
+      "difficulty": 3,
+      "explanation": "Acknowledging on time with verified facts avoids missed deadlines and prevents inaccurate statements to regulators. Sharing early guesses risks giving false information if later findings change.",
+      "form": "A",
+      "id": "onet-11-9199-02-02",
+      "options": [
+        "Acknowledge the notice promptly, share verified facts only, and give a date for updates",
+        "Share your team's early guess about the cause right away so the inspector sees openness",
+        "Wait until the full internal investigation finishes in three weeks before sending a reply",
+        "Ask the site supervisor to phone the inspector informally to settle the question quickly"
+      ],
+      "points": 1,
+      "prompt": "A government inspector sends a formal notice asking about a reported waste leak at your site. Your team has only partial facts so far. What is the best first response?",
+      "skillId": "work-4-a-4-b-1-c-1",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 3,
+      "difficulty": 1,
+      "explanation": "Employees need plain summaries, easy access to the policy, and active training to apply new rules properly. Simply storing the file in a folder leaves staff unaware of changes.",
+      "form": "A",
+      "id": "onet-11-9199-02-03",
+      "options": [
+        "Save the updated document in a shared folder without sending an email notice",
+        "Read the full policy text aloud once during the annual senior leadership meeting",
+        "Wait until someone breaks the rule and explain the update during a review",
+        "Send a clear summary of changes, link the full text, and run brief training"
+      ],
+      "points": 1,
+      "prompt": "A compliance manager updates the company's conflict-of-interest policy after a regulatory change. What is the most effective way to make sure employees understand the new rules?",
+      "skillId": "work-4-a-4-a-1-b-3",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 1,
+      "difficulty": 2,
+      "explanation": "Clear information about confidentiality limits and anti-retaliation protections builds trust in the reporting system. Promising that managers will never hear about an issue is unrealistic when corrective action is needed.",
+      "form": "A",
+      "id": "onet-11-9199-02-04",
+      "options": [
+        "Instruct staff to resolve all safety problems with their direct manager before reporting",
+        "Explain confidential reporting steps, who sees reports, and anti-retaliation rules",
+        "Require staff to include their full names on every report so checks finish faster",
+        "Promise staff that site managers will never learn an issue was raised at their unit"
+      ],
+      "points": 1,
+      "prompt": "Staff say they do not report safety concerns because they think managers will find out who reported them. What should the compliance manager communicate to staff?",
+      "skillId": "work-4-a-4-a-1-b-3",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 1,
+      "difficulty": 2,
+      "explanation": "Mandatory compliance checks protect the organization from regulatory penalties and cannot be skipped for schedule convenience. Letting the manager decide alone exposes the company to avoidable legal risk.",
+      "form": "A",
+      "id": "onet-11-9199-02-05",
+      "options": [
+        "Approve the temporary exception privately if the vendor signs a short compliance waiver",
+        "Explain why the check cannot be skipped and help speed up the required review steps",
+        "Let the manager make the final call because product launch dates belong to operations",
+        "Report the manager to outside regulators right away for asking to bypass the policy"
+      ],
+      "points": 1,
+      "prompt": "A product manager wants to skip a required vendor background check to meet a launch date and promises to run it next month. How should you advise them?",
+      "skillId": "work-4-a-4-b-6-h-4",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 3,
+      "difficulty": 3,
+      "explanation": "Potential bribery or unrecorded payments carry serious legal exposure, so evidence must be preserved and handled with corporate attorneys. Tipping off the senior director informally risks altering records or compromising the investigation.",
+      "form": "A",
+      "id": "onet-11-9199-02-06",
+      "options": [
+        "Remove the emails from local folders until you confirm whether they are genuine",
+        "Meet the senior director alone without notes to hear their side of the story first",
+        "Forward the emails to all department managers as a warning about payment policies",
+        "Preserve the records securely and consult corporate legal counsel on next steps"
+      ],
+      "points": 1,
+      "prompt": "During a routine audit, you find emails suggesting a senior director approved unrecorded payments to win a contract. What should you do next?",
+      "skillId": "work-4-a-4-b-6-h-4",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 0,
+      "difficulty": 1,
+      "explanation": "COUNTIF counts only the cells in the range that match the given text criterion. SUMIF adds numeric values rather than counting text entries, and COUNT ignores text cells.",
+      "form": "A",
+      "id": "onet-11-9199-02-07",
+      "options": [
+        "=COUNTIF(D2:D100, \"Pending\")",
+        "=SUMIF(D2:D100, \"Pending\")",
+        "=COUNT(D2:D100, \"Pending\")",
+        "=COUNTA(D2:D100, \"Pending\")"
+      ],
+      "points": 1,
+      "prompt": "You track staff compliance training in Excel. Column C shows each worker's department, and column D shows `Complete` or `Pending`. Which formula counts `Pending` workers?",
+      "skillId": "excel",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 2,
+      "difficulty": 2,
+      "explanation": "Filtering column E shows only the Open rows without changing or deleting any audit records. Sorting by Incident ID orders by ID number rather than grouping by status.",
+      "form": "A",
+      "id": "onet-11-9199-02-08",
+      "options": [
+        "Run Find and Replace to clear the status text in every Closed row",
+        "Sort column A in ascending order so all Open incidents move to the top",
+        "Turn on Filters for the header row and filter column E to show Open",
+        "Hide column E temporarily so only the other incident columns stay visible"
+      ],
+      "points": 1,
+      "prompt": "You have 500 incident rows in an Excel sheet, with Incident IDs in column A and Status in column E. How can you quickly list only `Open` incidents?",
+      "skillId": "excel",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 0,
+      "difficulty": 2,
+      "explanation": "A takeaway headline with a clear chart and concise bullets lets executives grasp key risks immediately. Pasting dense spreadsheets or full policy text makes slides hard to scan during a briefing.",
+      "form": "A",
+      "id": "onet-11-9199-02-09",
+      "options": [
+        "A takeaway headline per slide paired with one clear chart and short bullets",
+        "Full incident spreadsheets pasted onto slides in small text so nothing is missed",
+        "Varied slide templates and bounce animations on every bullet to hold attention",
+        "Complete regulatory policy paragraphs copied onto slides so leaders get details"
+      ],
+      "points": 1,
+      "prompt": "You are building a PowerPoint deck to brief executives on quarterly compliance incidents. Which slide design helps leaders spot the main risks fastest?",
+      "skillId": "sw-microsoft-powerpoint",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 2,
+      "difficulty": 3,
+      "explanation": "Inspect Document permanently strips presentation notes from the shared copy so confidential details cannot be viewed or extracted. Minimizing the Notes pane only hides the panel on your screen without removing the text.",
+      "form": "A",
+      "id": "onet-11-9199-02-10",
+      "options": [
+        "Minimize the Notes pane at the bottom of the PowerPoint window before saving",
+        "Change the notes text color to white so viewers cannot read it on the screen",
+        "Run Inspect Document to remove presentation notes and save a copy to share",
+        "Save the file with a read-only recommendation while keeping the notes inside"
+      ],
+      "points": 1,
+      "prompt": "Your PowerPoint deck for an external audit has confidential case details in speaker notes. You want to share the slides safely without leaking those notes. What should you do?",
+      "skillId": "sw-microsoft-powerpoint",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 1,
+      "difficulty": 1,
+      "explanation": "Government regulations are legally binding and enforceable by public authorities even when optional standards are met. Voluntary industry standards may affect certification, not government enforcement.",
+      "form": "A",
+      "id": "onet-11-9199-02-11",
+      "options": [
+        "Only the voluntary industry standard, because the supplier chose to adopt it",
+        "The government regulation, because public rules are legally binding",
+        "Neither rule applies unless a private customer files a formal court lawsuit",
+        "Both rules carry the exact same legal penalties from government agencies"
+      ],
+      "points": 1,
+      "prompt": "A supplier follows an optional industry standard but breaks a government environmental regulation. Which rule carries legal penalties from public authorities?",
+      "skillId": "onet-law-and-government",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 3,
+      "difficulty": 2,
+      "explanation": "A legal hold preserves potentially relevant records as soon as an investigation begins and prevents unlawful destruction of evidence. Letting normal auto-deletion continue can result in penalties for destroying required records.",
+      "form": "A",
+      "id": "onet-11-9199-02-12",
+      "options": [
+        "Allow normal auto-deletion to continue so old messages do not slow down review",
+        "Delete older messages early so only recent shift schedules stay on the server",
+        "Wait until the regulator requests specific dates before pausing auto-deletion",
+        "Suspend automated deletion for relevant records by placing a legal hold"
+      ],
+      "points": 1,
+      "prompt": "Your company receives notice of a government labor investigation. Automated systems normally delete old shift emails after 90 days. What must you do immediately?",
+      "skillId": "onet-law-and-government",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 3,
+      "difficulty": 2,
+      "explanation": "Effective corrective action management requires accountable owners, clear deadlines, tracking, and documented verification that fixes work. General reminders rarely resolve systemic gaps across multiple sites.",
+      "form": "A",
+      "id": "onet-11-9199-02-13",
+      "options": [
+        "Send one general reminder asking every manager to be more careful next quarter",
+        "Fix small errors with office clerks privately without informing site directors",
+        "Address only the largest office this year and delay the other two until later",
+        "Assign clear owners, set due dates, track actions, and verify proof of closure"
+      ],
+      "points": 1,
+      "prompt": "An internal audit finds repeated safety record gaps across three regional offices. How should the compliance manager organize the corrective plan?",
+      "skillId": "onet-administration-and-management",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 1,
+      "difficulty": 3,
+      "explanation": "Risk-based management prioritizes active, high-impact compliance hazards such as ongoing environmental violations before routine administrative work. Delaying response to an active discharge increases safety harm and regulatory penalties.",
+      "form": "A",
+      "id": "onet-11-9199-02-14",
+      "options": [
+        "Preparing a summary deck for next month's routine board compliance briefing",
+        "Investigating a credible report of ongoing unapproved waste discharge",
+        "Conducting a scheduled annual review of an already compliant travel policy",
+        "Collecting overdue signature acknowledgments from newly hired interns"
+      ],
+      "points": 1,
+      "prompt": "Your compliance team has limited hours this week and four compliance tasks. Which task should receive top priority first?",
+      "skillId": "onet-administration-and-management",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 2,
+      "difficulty": 1,
+      "explanation": "The rule applies to regulated fuel tanks holding 500 liters or more, so the 800-liter fuel tank requires weekly logs. Tanks under 500 liters of fuel are explicitly exempt under the rule.",
+      "form": "A",
+      "id": "onet-11-9199-02-15",
+      "options": [
+        "A site storing 300 liters of regulated fuel inside one small tank",
+        "A site storing 800 liters of clean drinking water in a metal tank",
+        "A site storing 800 liters of regulated fuel in a storage tank",
+        "A site keeping empty backup tanks that do not store any liquid"
+      ],
+      "points": 1,
+      "prompt": "A regulation states: 'Facilities storing regulated fuel must inspect tanks weekly and keep signed logs for three years, unless tanks hold under 500 liters.' Which facility needs weekly logs?",
+      "skillId": "onet-reading-comprehension",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 0,
+      "difficulty": 2,
+      "explanation": "The policy allows vendor meals only when business is discussed, so a purely social birthday lunch violates the rule. Attending a modest lunch to review delivery timelines meets both conditions.",
+      "form": "A",
+      "id": "onet-11-9199-02-16",
+      "options": [
+        "A buyer accepts a modest lunch from a vendor purely as a social birthday treat",
+        "A buyer joins a vendor for a modest lunch to review quarterly delivery timelines",
+        "A vendor buys modest coffee while discussing next year's supply contract terms",
+        "A buyer declines a vendor gift card and pays for their own dinner at the cafe"
+      ],
+      "points": 1,
+      "prompt": "Policy says: 'Staff may accept vendor meals only when business is discussed and cost stays modest. Cash or cash equivalents are always banned.' Which case breaks policy?",
+      "skillId": "onet-reading-comprehension",
+      "type": "mcq"
+    },
+    {
+      "checklist": [
+        "Shares clear plain-language guidance or training explaining what staff must do differently",
+        "Collects written or tracked confirmation that employees received and understood the procedure",
+        "Checks compliance after rollout through audits, spot checks, or supervisor follow-up"
+      ],
+      "difficulty": 2,
+      "form": "A",
+      "id": "onet-11-9199-02-17",
+      "points": 3,
+      "prompt": "A new data-handling procedure takes effect next month across on-site and remote teams. In 2 to 5 sentences, describe how you will roll out and confirm staff follow it.",
+      "skillId": "work-4-a-4-a-1-b-3",
+      "type": "short"
+    },
+    {
+      "checklist": [
+        "States that customer consent and privacy policy terms must be checked before sharing data",
+        "Requires a written contract limiting how the partner may use and protect the data",
+        "Recommends pausing the transfer until legal or compliance review approves it"
+      ],
+      "difficulty": 2,
+      "form": "A",
+      "id": "onet-11-9199-02-18",
+      "points": 3,
+      "prompt": "A marketing manager asks if they can share customer contact lists with an outside partner for a joint promotion. In 2 to 5 sentences, explain what compliance advice you give.",
+      "skillId": "work-4-a-4-b-6-h-4",
+      "type": "short"
+    },
+    {
+      "checklist": [
+        "Uses a lookup or match formula such as XLOOKUP, VLOOKUP, or COUNTIF between the two sheets",
+        "Matches on a unique identifier such as employee ID rather than relying only on names",
+        "Filters the results to list staff with no match or zero count on the training sheet"
+      ],
+      "difficulty": 2,
+      "form": "A",
+      "id": "onet-11-9199-02-19",
+      "points": 3,
+      "prompt": "You have one Excel sheet listing all 300 active staff and a second sheet listing staff who finished annual ethics training. In 2 to 5 sentences, explain how you find missing staff.",
+      "skillId": "excel",
+      "type": "short"
+    },
+    {
+      "checklist": [
+        "Confirms operations stops or contains the release immediately and preserves monitoring records",
+        "Gathers verified facts on dates, scope, and cause with facility staff",
+        "Consults corporate legal counsel to confirm mandatory reporting rules and deadlines",
+        "Submits an accurate report to the authorized enforcement agency within the required timeframe",
+        "Shares a corrective action plan and keeps copies of all agency filings and replies"
+      ],
+      "difficulty": 3,
+      "form": "A",
+      "id": "onet-11-9199-02-20",
+      "points": 5,
+      "prompt": "Practical task: An internal audit discovers that your facility released untreated wastewater above legal limits for two weeks due to a broken valve. List the steps you take, in order, to handle reporting and agency communication.",
+      "skillId": "work-4-a-4-b-1-c-1",
+      "type": "practical"
+    }
+  ],
+  "reviewed": false,
+  "roleId": "onet-11-9199-02"
+}

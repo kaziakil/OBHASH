@@ -1,0 +1,336 @@
+{
+  "questions": [
+    {
+      "answerIndex": 2,
+      "difficulty": 2,
+      "explanation": "Stopping the wash and routing wastewater to the separator immediately prevents contaminated water from entering storm drains. Adding soap or fresh water does not remove oil and still violates environmental containment.",
+      "form": "A",
+      "id": "onet-11-3051-03-01",
+      "options": [
+        "Dilute the rinse water with fresh water before it leaves the floor",
+        "Finish rinsing the tank quickly and report the spill after the shift",
+        "Stop the wash and route the water to the oil-water separator",
+        "Add soap to the floor drain so oil breaks down before discharge"
+      ],
+      "points": 1,
+      "prompt": "You see operators washing a biodiesel settling tank and letting oily rinse water flow toward an outside storm drain. What should you direct them to do first?",
+      "skillId": "work-4-a-4-b-4-a-19",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 0,
+      "difficulty": 3,
+      "explanation": "Keeping vapor recovery active prevents flammable and harmful emissions while you find the blockage or fault. A temporary bypass or venting at the hatch trades safety and environmental compliance for loading speed.",
+      "form": "A",
+      "id": "onet-11-3051-03-02",
+      "options": [
+        "Keep the recovery unit running and inspect why flow slowed",
+        "Allow a temporary bypass until the current tanker is filled",
+        "Increase loading pump speed to clear the vapor line pressure",
+        "Open tank hatches slightly so vapors vent safely above the bay"
+      ],
+      "points": 1,
+      "prompt": "During ethanol tanker loading, operators want to bypass a slow vapor recovery unit to meet a tight shipping deadline. How should you respond?",
+      "skillId": "work-4-a-4-b-4-a-19",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 3,
+      "difficulty": 1,
+      "explanation": "Testing feedstock before unloading protects plant tanks and prevents excess water or solids from ruining the biodiesel reaction. Pumping directly into the reactor risks contaminating an entire production batch.",
+      "form": "A",
+      "id": "onet-11-3051-03-03",
+      "options": [
+        "Pump the oil straight into the main reactor to save shift time",
+        "Blend the incoming oil evenly into finished fuel storage tanks",
+        "Heat the trailer until the oil flows smoothly without filtering",
+        "Test a sample for water and solids before unloading it"
+      ],
+      "points": 1,
+      "prompt": "A truck arrives with waste cooking oil for biodiesel production, and the operator asks where to pump it. What should you direct first?",
+      "skillId": "work-4-a-4-b-4-j-10",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 1,
+      "difficulty": 2,
+      "explanation": "Diverting off-spec ethanol to a rework tank protects finished product inventory while you diagnose the dehydration unit. Blending wet fuel into sales storage risks failing customer specifications.",
+      "form": "A",
+      "id": "onet-11-3051-03-04",
+      "options": [
+        "Send it to the sales tank and blend it with drier stock",
+        "Divert flow to a rework tank and check unit settings",
+        "Shut down the entire plant immediately until labs retest",
+        "Increase output flow rate to flush out the wet ethanol"
+      ],
+      "points": 1,
+      "prompt": "Mid-shift lab results show ethanol leaving the dehydration unit has too much water to meet fuel specs. What should you direct operators to do?",
+      "skillId": "work-4-a-4-b-4-j-10",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 1,
+      "difficulty": 2,
+      "explanation": "Isolating, draining, depressurizing, and locking out the pump removes energy and flammable liquid hazards before repair begins. Leaving the line pressurized or powered risks methanol exposure and accidental startup.",
+      "form": "A",
+      "id": "onet-11-3051-03-05",
+      "options": [
+        "Reduce pump speed to half and place a catch pan underneath",
+        "Isolate, drain, depressurize, and lock out the pump safely",
+        "Run clean water through the pump while power stays connected",
+        "Tighten the casing bolts while the line remains under pressure"
+      ],
+      "points": 1,
+      "prompt": "A methanol feed pump has a leaking shaft seal and needs repair. What must happen before mechanics open the pump?",
+      "skillId": "work-4-a-4-b-4-j-25",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 3,
+      "difficulty": 3,
+      "explanation": "A controlled switch or planned early stop prevents sudden bearing failure while keeping process lines safely managed. Waiting for the quarterly outage risks severe mechanical damage and an unplanned emergency shutdown.",
+      "form": "A",
+      "id": "onet-11-3051-03-06",
+      "options": [
+        "Keep running at full load until the next quarterly outage",
+        "Add extra grease continuously to mask the bearing heat",
+        "Shut down the whole plant at once without draining lines",
+        "Plan a controlled switch to backup or early repair stop"
+      ],
+      "points": 1,
+      "prompt": "A critical centrifuge shows rising bearing vibration and heat, though production throughput is still normal. What is the best maintenance decision?",
+      "skillId": "work-4-a-4-b-4-j-25",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 0,
+      "difficulty": 1,
+      "explanation": "Excess heat stresses or kills yeast, which slows fermentation and cuts ethanol yield. Higher heat does not boost purity or convert mash into glycerin.",
+      "form": "A",
+      "id": "onet-11-3051-03-07",
+      "options": [
+        "Yeast weakens or dies, reducing the batch ethanol yield",
+        "Starch converts faster and doubles the final fuel purity",
+        "Glycerin forms on top and blocks the mash transfer line",
+        "Fermentation pressure reverses and drains the cooling loop"
+      ],
+      "points": 1,
+      "prompt": "Cooling water to an ethanol fermenter slows down, and the tank temperature rises steadily. What is the main production risk?",
+      "skillId": "onet-production-and-processing",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 2,
+      "difficulty": 2,
+      "explanation": "Even tiny amounts of leftover methanol sharply lower biodiesel's flash point and create a safety hazard. Seed crushing or tank preheating occurs upstream and does not explain excess methanol in finished fuel.",
+      "form": "A",
+      "id": "onet-11-3051-03-08",
+      "options": [
+        "Crushing oilseeds before extracting the crude oil",
+        "Preheating incoming cooking oil in storage tanks",
+        "Stripping residual methanol from the finished fuel",
+        "Blending finished biodiesel with cold winter diesel"
+      ],
+      "points": 1,
+      "prompt": "A biodiesel batch passes acid value checks, but its flash point test fails too low. What processing step likely fell short?",
+      "skillId": "onet-production-and-processing",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 0,
+      "difficulty": 2,
+      "explanation": "Trimming throughput and coordinating shipping schedules keeps tank levels safe without stopping the plant abruptly. Skipping quality checks or overflowing containment creates serious safety and product risks.",
+      "form": "A",
+      "id": "onet-11-3051-03-09",
+      "options": [
+        "Slow production rate and align shipping with tank space",
+        "Run at full speed and pump overflow into fire water ponds",
+        "Skip quality checks so local trucks can load without delay",
+        "Stop logging tank levels until the railcars reach the gate"
+      ],
+      "points": 1,
+      "prompt": "Empty ethanol railcars are delayed by two days, and finished product tanks are 85% full. How should you manage plant operations?",
+      "skillId": "onet-administration-and-management",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 2,
+      "difficulty": 3,
+      "explanation": "Safety relief devices protect workers and equipment from overpressure hazards and must take top priority over output targets. Delaying safety verification or splitting a thin crew increases operational risk.",
+      "form": "A",
+      "id": "onet-11-3051-03-10",
+      "options": [
+        "Speed up the packaging line first to clear the shipping dock",
+        "Split the crew in half so both jobs finish without overtime",
+        "Complete the overdue safety relief valve checks first",
+        "Delay both jobs until next month's maintenance review meets"
+      ],
+      "points": 1,
+      "prompt": "A plant review finds overdue safety relief valve checks and a slow packaging line, with only one crew available today. What should you assign first?",
+      "skillId": "onet-administration-and-management",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 1,
+      "difficulty": 1,
+      "explanation": "Pairing new hires with an experienced operator and verifying their steps ensures safe handling of flammable methanol. Leaving a beginner alone or relying only on a manual invites dangerous mistakes.",
+      "form": "A",
+      "id": "onet-11-3051-03-11",
+      "options": [
+        "Have them work alone so they learn procedures quickly",
+        "Pair them with a trained operator and check their work",
+        "Give them only the written manual and skip bay training",
+        "Assign them to unload two tankers at once for practice"
+      ],
+      "points": 1,
+      "prompt": "A newly hired operator is assigned to the methanol unloading bay for the first time. How should you manage their shift?",
+      "skillId": "onet-management-of-personnel-resources",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 3,
+      "difficulty": 2,
+      "explanation": "Hourly logs reveal gradual equipment drift before alarms trip, so coaching and retraining the crew restores compliance and safety. Dropping logs or ignoring gaps hides early warning signs.",
+      "form": "A",
+      "id": "onet-11-3051-03-12",
+      "options": [
+        "Remove hourly logs from night shift to save staff time",
+        "Ignore the missing logs unless an equipment failure occurs",
+        "Replace all night-shift operators with temporary trainees",
+        "Retrain the crew on why trend logs catch faults early"
+      ],
+      "points": 1,
+      "prompt": "Night-shift operators have stopped recording hourly reactor gauge logs because no alarms went off. How should you address this?",
+      "skillId": "onet-management-of-personnel-resources",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 3,
+      "difficulty": 2,
+      "explanation": "Giving the incoming supervisor the exact equipment ID, leak status, and monitoring plan lets them track the fault safely. Waiting for a failure or weekly summary leaves the next shift unprepared.",
+      "form": "A",
+      "id": "onet-11-3051-03-13",
+      "options": [
+        "Tell the incoming crew only if the pump trips offline",
+        "Wait until the weekly operations report to mention it",
+        "Record the shift as normal so you do not worry staff",
+        "Brief the exact pump, leak status, and check plan"
+      ],
+      "points": 1,
+      "prompt": "Near shift end, a distillation column pump shows minor seal weeping that does not require immediate shutdown. What must you communicate at handover?",
+      "skillId": "work-4-a-4-a-2-a-2",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 1,
+      "difficulty": 3,
+      "explanation": "Targeted updates let maintenance prioritize repairs, lab teams watch quality at reduced rates, and shipping adjust schedules early. Waiting until repairs finish causes missed commitments and yard congestion.",
+      "form": "A",
+      "id": "onet-11-3051-03-14",
+      "options": [
+        "Tell shipping to keep all trucks arriving on schedule",
+        "Update maintenance, lab, and shipping on the impact",
+        "Send raw plant sensor spreadsheets to outside truckers",
+        "Wait until repairs finish before notifying other teams"
+      ],
+      "points": 1,
+      "prompt": "A cooling tower fault cuts ethanol output by 30% and may delay tomorrow's shipments. Who needs what update from you right now?",
+      "skillId": "work-4-a-4-a-2-a-2",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 2,
+      "difficulty": 1,
+      "explanation": "Using more steam to make the same amount of fuel points to heat-transfer loss from fouled exchangers or steam leaks. Higher steam use does not indicate better fuel quality or empty feedstock tanks.",
+      "form": "A",
+      "id": "onet-11-3051-03-15",
+      "options": [
+        "Finished biodiesel quality doubled over the same week",
+        "Feedstock tanks are completely empty and need refilling",
+        "Heat exchangers may be fouled or steam is leaking",
+        "Shipping pumps are running faster than rated speed"
+      ],
+      "points": 1,
+      "prompt": "Daily production logs show biodiesel output stayed steady all week, while boiler steam use jumped 20%. What does this data suggest?",
+      "skillId": "work-4-a-2-a-4-g-4",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 0,
+      "difficulty": 2,
+      "explanation": "Comparing fermentation conversion, process losses, and meter accuracy locates whether the 6% gap is a real process issue or a measurement error. Dropping outlier shifts hides an ongoing loss.",
+      "form": "A",
+      "id": "onet-11-3051-03-16",
+      "options": [
+        "Check conversion, loss logs, and meter calibration",
+        "Increase the raw feedstock price on shipping forms",
+        "Delete the three outlier shifts from monthly totals",
+        "Stop measuring byproduct output to simplify reports"
+      ],
+      "points": 1,
+      "prompt": "Three straight shifts show normal feedstock flow into the ethanol plant, but final ethanol yield dropped 6%. What should you investigate first?",
+      "skillId": "work-4-a-2-a-4-g-4",
+      "type": "mcq"
+    },
+    {
+      "checklist": [
+        "Slows or pauses feed and heating to prevent over-temperature or off-spec product",
+        "Directs operators to check for air leaks, condenser cooling loss, or vacuum pump faults",
+        "Routes off-spec fuel away from finished tanks until vacuum and quality return to target"
+      ],
+      "difficulty": 2,
+      "form": "A",
+      "id": "onet-11-3051-03-17",
+      "points": 3,
+      "prompt": "During a shift, you notice the vacuum gauge on the methanol recovery unit dropping while column temperature rises. In 2 to 5 sentences, describe what actions you direct to stabilize operations safely.",
+      "skillId": "work-4-a-4-b-4-j-10",
+      "type": "short"
+    },
+    {
+      "checklist": [
+        "Verifies maintenance sign-off and removes lockout and tagout devices in controlled order",
+        "Confirms valve alignment, flange tightness, and pressure or leak checks before full flow",
+        "Restarts flow gradually while monitoring gauges and checking the repaired valve for leaks"
+      ],
+      "difficulty": 2,
+      "form": "A",
+      "id": "onet-11-3051-03-18",
+      "points": 3,
+      "prompt": "Mechanics finish replacing a valve on a pressurized ethanol transfer line. In 2 to 5 sentences, explain what steps you direct before restarting flow through the line.",
+      "skillId": "work-4-a-4-b-4-j-25",
+      "type": "short"
+    },
+    {
+      "checklist": [
+        "Checks feedstock water and free fatty acid levels, catalyst amount, and reaction temperature or mixing",
+        "Isolates or tests the cloudy batch so contaminated fuel does not enter finished storage",
+        "Adjusts process settings or separation time before resuming normal batches"
+      ],
+      "difficulty": 2,
+      "form": "A",
+      "id": "onet-11-3051-03-19",
+      "points": 3,
+      "prompt": "Operators report that biodiesel and glycerin are forming a cloudy middle layer instead of separating cleanly in the settling tank. In 2 to 5 sentences, explain how you diagnose and correct the process.",
+      "skillId": "onet-production-and-processing",
+      "type": "short"
+    },
+    {
+      "checklist": [
+        "Stops unloading pumps, closes isolation valves, and clears non-essential workers from the area",
+        "Deploys spill berms or absorbents to block oil from reaching the drainage ditch",
+        "Ensures responders wear proper protective gear and remove ignition sources if vapors exist",
+        "Recovers spilled oil and used absorbents into labeled waste containers for proper disposal",
+        "Inspects or replaces damaged hoses, reports the incident, and retrains staff before resuming unloading"
+      ],
+      "difficulty": 3,
+      "form": "A",
+      "id": "onet-11-3051-03-20",
+      "points": 5,
+      "prompt": "Practical task: A hose splits while workers unload waste oil at an outdoor bay, spilling oil toward a site drainage ditch. List the steps you direct, in order, to protect workers, stop the release, and restore safe operations.",
+      "skillId": "work-4-a-4-b-4-a-19",
+      "type": "practical"
+    }
+  ],
+  "reviewed": false,
+  "roleId": "onet-11-3051-03"
+}

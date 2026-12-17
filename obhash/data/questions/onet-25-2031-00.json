@@ -1,0 +1,336 @@
+{
+  "roleId": "onet-25-2031-00",
+  "reviewed": false,
+  "questions": [
+    {
+      "id": "onet-25-2031-00-01",
+      "skillId": "work-4-a-4-b-2-a-3",
+      "form": "A",
+      "type": "mcq",
+      "difficulty": 2,
+      "prompt": "A 16-year-old has worked on a hard physics problem for ten minutes. She says, \"Just give me the answer.\" You want her to keep going. What should you do?",
+      "options": [
+        "Ask what she has tried, and give a hint for the next step",
+        "Give her the answer, so that she does not lose interest",
+        "Tell her the problem is easy if she reads it more carefully",
+        "Let her skip it, and move on to a problem she can do"
+      ],
+      "answerIndex": 0,
+      "explanation": "A hint built on her own work keeps the thinking with her and makes progress feel possible. Calling the problem easy makes a student who is stuck feel worse.",
+      "points": 1
+    },
+    {
+      "id": "onet-25-2031-00-02",
+      "skillId": "work-4-a-4-b-2-a-3",
+      "form": "A",
+      "type": "mcq",
+      "difficulty": 3,
+      "prompt": "A student with top marks in English wants to avoid the advanced writing course. He says, \"I love writing, but I might stop getting top marks.\" The choice is his. What is the best response?",
+      "options": [
+        "Agree that he should protect his marks and take the easier course",
+        "Promise him that he will get top marks in the advanced course too",
+        "Discuss what he could gain, and what support he would have if it is hard",
+        "Sign him up for it now, because he will be thankful for it later"
+      ],
+      "answerIndex": 2,
+      "explanation": "He likes the subject, and fear of failure is holding him back, so he needs an honest picture and support. A promise of top marks feeds the same fear and may not come true.",
+      "points": 1
+    },
+    {
+      "id": "onet-25-2031-00-03",
+      "skillId": "work-4-a-4-b-3-b-6",
+      "form": "A",
+      "type": "mcq",
+      "difficulty": 1,
+      "prompt": "Your history students remember facts from your talks but cannot use evidence to support an opinion. Which activity practises this skill best?",
+      "options": [
+        "Listening to a longer talk with more facts and dates",
+        "Copying the main points of the chapter into notebooks",
+        "Comparing two sources in pairs and defending a view",
+        "Watching a film about the period and enjoying the story"
+      ],
+      "answerIndex": 2,
+      "explanation": "Students improve at using evidence by doing it and explaining their reasons. More talks and copying give them more facts, which they already remember.",
+      "points": 1
+    },
+    {
+      "id": "onet-25-2031-00-04",
+      "skillId": "work-4-a-4-b-3-b-6",
+      "form": "A",
+      "type": "mcq",
+      "difficulty": 2,
+      "prompt": "You want your chemistry class to learn from a reaction that is too risky for students to do themselves. Your school allows you to demonstrate it safely. How can you make the demonstration most useful for learning?",
+      "options": [
+        "Have students predict, watch, record and then explain the result",
+        "Have students watch in silence, then go on to the next topic",
+        "Explain exactly what will happen first, then show them that it does",
+        "Invite a few confident students to do it while the others watch"
+      ],
+      "answerIndex": 0,
+      "explanation": "Predicting and explaining make every student think about what they see. Inviting students to do it breaks the safety limit that you started from.",
+      "points": 1
+    },
+    {
+      "id": "onet-25-2031-00-05",
+      "skillId": "work-4-a-2-b-2-e-3",
+      "form": "A",
+      "type": "mcq",
+      "difficulty": 2,
+      "prompt": "Students keep using phones in your lessons. You sometimes ignore it and sometimes get angry. Students say that your reaction is unfair. What should you do?",
+      "options": [
+        "Set one clear phone rule, explain it, and apply it every time",
+        "Allow phones for everyone, so that nobody can call you unfair",
+        "Take phones only from the students who use them most often",
+        "Wait for the school to buy a system that blocks phone signals"
+      ],
+      "answerIndex": 0,
+      "explanation": "Students accept a rule more easily when it is clear and the same for everyone. Choosing only the worst users continues the uneven treatment they complain about.",
+      "points": 1
+    },
+    {
+      "id": "onet-25-2031-00-06",
+      "skillId": "work-4-a-2-b-2-e-3",
+      "form": "A",
+      "type": "mcq",
+      "difficulty": 3,
+      "prompt": "You ask a 15-year-old to start the task. He swears and says, \"You can't make me.\" The whole class is watching. Nobody is in danger. What is the best immediate response?",
+      "options": [
+        "Order him to say sorry to you in front of the class right now",
+        "Ignore it completely, and do not mention it to him at any time",
+        "Calmly repeat what you expect, move on, and see him alone after",
+        "Ask the class whether they think that his behaviour is acceptable"
+      ],
+      "answerIndex": 2,
+      "explanation": "It holds the standard but does not give him an audience for a fight, and the problem is dealt with later. Demanding a public apology often makes a student refuse again to save face.",
+      "points": 1
+    },
+    {
+      "id": "onet-25-2031-00-07",
+      "skillId": "onet-education-and-training",
+      "form": "A",
+      "type": "mcq",
+      "difficulty": 1,
+      "prompt": "You write a lesson objective on the board so that students know what success looks like. Which objective is clearest?",
+      "options": [
+        "Students will understand graphs much better than before",
+        "Students will complete pages 40 to 42 of the textbook",
+        "Students will draw a line graph from a table of data",
+        "Students will enjoy learning about graphs and data"
+      ],
+      "answerIndex": 2,
+      "explanation": "It names something that students can do and you can check. Finishing pages is an activity, and a student can finish them without learning the skill.",
+      "points": 1
+    },
+    {
+      "id": "onet-25-2031-00-08",
+      "skillId": "onet-education-and-training",
+      "form": "A",
+      "type": "mcq",
+      "difficulty": 2,
+      "prompt": "On your biology test, 80% of the class got question 6 wrong, including nearly all the students with the highest scores. What should you do first?",
+      "options": [
+        "Tell the class to study harder for the next test",
+        "Give everyone full marks for it and say no more",
+        "Keep the marks, because the test was fair to all",
+        "Check its wording and how you taught that topic"
+      ],
+      "answerIndex": 3,
+      "explanation": "When even the strongest students fail one question, the cause is probably the question or the teaching. Giving everyone the marks may follow, but it hides a possible gap in learning.",
+      "points": 1
+    },
+    {
+      "id": "onet-25-2031-00-09",
+      "skillId": "onet-customer-and-personal-service",
+      "form": "A",
+      "type": "mcq",
+      "difficulty": 2,
+      "prompt": "A parent sends an angry email saying that her son's essay mark is unfair. You believe the mark is correct. What is the best reply?",
+      "options": [
+        "Thank her, explain how the mark was decided, and offer a talk",
+        "Raise the mark a little, so that the complaint does not grow",
+        "Reply that marks are the teacher's decision and are not discussed",
+        "Show her a better essay by a named classmate as a comparison"
+      ],
+      "answerIndex": 0,
+      "explanation": "It answers her concern with clear reasons and keeps the contact open. A named classmate's essay would show the difference, but it shares another student's private work.",
+      "points": 1
+    },
+    {
+      "id": "onet-25-2031-00-10",
+      "skillId": "onet-customer-and-personal-service",
+      "form": "A",
+      "type": "mcq",
+      "difficulty": 3,
+      "prompt": "You must meet a mother about her son's repeated fighting. She does not speak the school's language. Her son, who speaks both languages well, offers to interpret. What is the best arrangement?",
+      "options": [
+        "Accept his offer, because he knows both languages and the facts",
+        "Arrange an adult interpreter who is not part of the family problem",
+        "Meet her without help, using simple words and many gestures",
+        "Cancel the meeting, and send her a letter in the school's language"
+      ],
+      "answerIndex": 1,
+      "explanation": "The mother needs a full and accurate message, and the son has a reason to change or soften it. It also puts him in an unfair position between his mother and the school.",
+      "points": 1
+    },
+    {
+      "id": "onet-25-2031-00-11",
+      "skillId": "onet-instructing",
+      "form": "A",
+      "type": "mcq",
+      "difficulty": 1,
+      "prompt": "Today you start quadratic equations, which need skills from last month's work on factoring. What is the best way to begin?",
+      "options": [
+        "Start the new topic at once, because time is short",
+        "Give a long talk about the history of equations",
+        "Set a hard quadratic problem as a surprise test",
+        "Give a few quick factoring questions as a warm-up"
+      ],
+      "answerIndex": 3,
+      "explanation": "A short warm-up brings back the skill they need and shows you any gaps. Starting at once saves minutes, but many may be lost if they have forgotten factoring.",
+      "points": 1
+    },
+    {
+      "id": "onet-25-2031-00-12",
+      "skillId": "onet-instructing",
+      "form": "A",
+      "type": "mcq",
+      "difficulty": 2,
+      "prompt": "When you ask the class a question, the same three students answer within a second. The other 27 stay silent. How can you get more students thinking?",
+      "options": [
+        "Ask easier questions, so that more students can answer fast",
+        "Ask the three students to stop answering for the whole term",
+        "Answer your own questions, so that the lesson moves quickly",
+        "Give time to think and talk in pairs, then choose who answers"
+      ],
+      "answerIndex": 3,
+      "explanation": "Time and a partner help everyone to prepare, and any student may be asked. Easier questions may bring more hands up, but they ask for less thinking.",
+      "points": 1
+    },
+    {
+      "id": "onet-25-2031-00-13",
+      "skillId": "work-4-a-3-a-2-af-1",
+      "form": "A",
+      "type": "mcq",
+      "difficulty": 2,
+      "prompt": "In the next lesson, 28 students will heat liquids with gas burners in the science lab. What should you do before they arrive?",
+      "options": [
+        "Light all the burners, so that no lesson time is lost",
+        "Clear the walkways, and check the burners and safety goggles",
+        "Put all the equipment on one table for the students to collect",
+        "Write the safety rules on paper to hand out at the end"
+      ],
+      "answerIndex": 1,
+      "explanation": "Clear paths and checked equipment prevent trips, burns and leaks before they happen. One shared table makes 28 students crowd together while carrying glass.",
+      "points": 1
+    },
+    {
+      "id": "onet-25-2031-00-14",
+      "skillId": "work-4-a-3-a-2-af-1",
+      "form": "A",
+      "type": "mcq",
+      "difficulty": 3,
+      "prompt": "You must give a maths test to 34 students in a small room. The desks cannot be moved far apart, and all students must sit it at the same time. Which plan best limits copying and keeps the test fair?",
+      "options": [
+        "One version for all, with a strong warning about copying at the start",
+        "Two versions, equal in difficulty, given to students in alternate seats",
+        "Two versions, with the harder one given to the stronger students",
+        "One version for all, with the weaker students seated at the front"
+      ],
+      "answerIndex": 1,
+      "explanation": "Neighbours have different numbers to work with, and equal difficulty keeps the marks comparable. Giving stronger students a harder version makes copying hard too, but the marks are no longer fair.",
+      "points": 1
+    },
+    {
+      "id": "onet-25-2031-00-15",
+      "skillId": "work-4-a-3-b-6-l-4",
+      "form": "A",
+      "type": "mcq",
+      "difficulty": 1,
+      "prompt": "A student with low vision cannot read the board or normal handouts, but he follows the ideas well. What is the best way to help him?",
+      "options": [
+        "Give him simpler work than the rest of the class gets",
+        "Give him large-print copies of what is on the board",
+        "Ask a classmate to do the written work for him",
+        "Excuse him from tasks that involve any reading"
+      ],
+      "answerIndex": 1,
+      "explanation": "He needs a different way to see the material, not easier content. Simpler work would hold him back, although he understands the ideas.",
+      "points": 1
+    },
+    {
+      "id": "onet-25-2031-00-16",
+      "skillId": "work-4-a-3-b-6-l-4",
+      "form": "A",
+      "type": "mcq",
+      "difficulty": 2,
+      "prompt": "A new student is still learning the language used in school. In talks with an interpreter, she explains cell biology well. She fails the biology essay test. How should you check her biology next time?",
+      "options": [
+        "Give her the same essay test, and mark it less strictly",
+        "Give her a test on easier biology from a lower grade",
+        "Leave her out of testing until she is fluent in writing",
+        "Let her label diagrams and use a list of key words"
+      ],
+      "answerIndex": 3,
+      "explanation": "This tests the same biology but removes most of the language barrier. Marking the essay kindly still does not show what she knows, because she cannot put it into writing yet.",
+      "points": 1
+    },
+    {
+      "id": "onet-25-2031-00-17",
+      "skillId": "work-4-a-4-b-3-b-6",
+      "form": "A",
+      "type": "short",
+      "difficulty": 2,
+      "prompt": "You will teach 15-year-olds how the price of a product changes when supply falls or demand rises. Last year, you only gave a talk, and many were confused. Explain how you would teach it this time, using at least two methods.",
+      "checklist": [
+        "Uses a clear explanation or graph together with a familiar example",
+        "Adds an active method, such as a market game, role play or group problem",
+        "Checks understanding, such as by asking students to predict and explain a price change"
+      ],
+      "points": 3
+    },
+    {
+      "id": "onet-25-2031-00-18",
+      "skillId": "work-4-a-2-b-2-e-3",
+      "form": "A",
+      "type": "short",
+      "difficulty": 2,
+      "prompt": "Six to eight students arrive late to your lesson after lunch almost every day, and the start is disturbed. Explain how you would set up and enforce a fair procedure for this.",
+      "checklist": [
+        "Finds out why students are late before deciding, or looks for a pattern",
+        "Sets a clear procedure that all students know, such as how to enter quietly and what happens if late",
+        "Applies it the same way to everyone and follows up with students who are often late"
+      ],
+      "points": 3
+    },
+    {
+      "id": "onet-25-2031-00-19",
+      "skillId": "onet-education-and-training",
+      "form": "A",
+      "type": "short",
+      "difficulty": 2,
+      "prompt": "You spend hours writing comments on essays. Students look at the mark, put the essay away, and make the same mistakes next time. Explain how you would change your feedback so that students use it.",
+      "checklist": [
+        "Gives fewer comments, focused on one or two specific things to improve",
+        "Gives time in class to act on the comments, such as rewriting a paragraph",
+        "Links the feedback to later work, such as a personal target, or delays the mark until students have responded"
+      ],
+      "points": 3
+    },
+    {
+      "id": "onet-25-2031-00-20",
+      "skillId": "work-4-a-4-b-2-a-3",
+      "form": "A",
+      "type": "practical",
+      "difficulty": 3,
+      "prompt": "Practical task: A 15-year-old started a large geography project with energy. Four weeks before the deadline, she has done almost nothing more and says, \"It's too big. I'll just fail.\" Give the steps, in order, that you would take to help her keep going and finish the work herself.",
+      "checklist": [
+        "Talks with her in private to find out what is making her stuck",
+        "Points to real strengths in the work she has already done",
+        "Helps her break the project into small tasks with dates across the four weeks",
+        "Agrees on a first task she can finish soon, so that she has an early success",
+        "Checks in regularly, praises effort and progress, and changes the plan or gets more support if needed"
+      ],
+      "points": 5
+    }
+  ]
+}

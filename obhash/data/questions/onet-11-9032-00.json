@@ -1,0 +1,336 @@
+{
+  "questions": [
+    {
+      "answerIndex": 2,
+      "difficulty": 2,
+      "explanation": "Pairing the teacher with a mentor gives practical coaching and models effective routines. Sending a policy handbook is too passive and rarely changes daily classroom habits.",
+      "form": "A",
+      "id": "onet-11-9032-00-01",
+      "options": [
+        "Take over teaching their hardest class for a week",
+        "Send them a long policy handbook on classroom behavior",
+        "Pair them with a mentor teacher to practice routines",
+        "Warn them that slow pacing will affect their review"
+      ],
+      "points": 1,
+      "prompt": "A new middle school teacher loses ten minutes each class because student transitions are chaotic. As principal, what is the best way to support their growth?",
+      "skillId": "work-4-a-4-b-2-a-5",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 0,
+      "difficulty": 3,
+      "explanation": "Differentiated tracks match training to each teacher's skill level while keeping school goals aligned. Letting departments run unrelated sessions can create gaps in teaching standards across the school.",
+      "form": "A",
+      "id": "onet-11-9032-00-02",
+      "options": [
+        "Group sessions by staff experience and let teachers choose tracks",
+        "Require every teacher to attend the same foundational training",
+        "Cancel group workshops and ask teachers to study articles on their own",
+        "Let department heads run separate sessions without shared goals"
+      ],
+      "points": 1,
+      "prompt": "Teachers say school-wide workshops bore experienced staff while leaving new teachers overwhelmed. How should you redesign this year's professional development plan?",
+      "skillId": "work-4-a-4-b-2-a-5",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 3,
+      "difficulty": 1,
+      "explanation": "Exploring vocational and apprenticeship paths connects the student's strengths to real career options. Picking a major for them takes away their ownership of the decision.",
+      "form": "A",
+      "id": "onet-11-9032-00-03",
+      "options": [
+        "Tell them to ignore their interests and apply to universities",
+        "Warn them that trade careers offer very little room to grow",
+        "Choose one local college major for them before the semester ends",
+        "Explore vocational training and apprenticeship options together"
+      ],
+      "points": 1,
+      "prompt": "A high school student loves hands-on mechanical work and dislikes desk jobs, and asks you about next steps after graduation. What should you advise first?",
+      "skillId": "work-4-a-4-b-6-g-6",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 1,
+      "difficulty": 2,
+      "explanation": "Leading a committee and shadowing an administrator builds practical leadership skills across the whole school. Applying immediately without school-wide experience leaves major skill gaps.",
+      "form": "A",
+      "id": "onet-11-9032-00-04",
+      "options": [
+        "Apply for principal roles right away to learn on the job",
+        "Lead a school committee and shadow an administrator this year",
+        "Wait five more years in the classroom before seeking extra duties",
+        "Stop teaching electives so they can focus only on test scores"
+      ],
+      "points": 1,
+      "prompt": "A strong teacher wants to become a school administrator in two years, but lacks leadership experience outside their classroom. What is the best advice to give?",
+      "skillId": "work-4-a-4-b-6-g-6",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 1,
+      "difficulty": 2,
+      "explanation": "Involving teachers and parents creates shared expectations and practical time guidelines for each grade. Copying another school's policy ignores your students' schedules and staff input.",
+      "form": "A",
+      "id": "onet-11-9032-00-05",
+      "options": [
+        "Ban all homework immediately without asking teachers or parents",
+        "Consult teachers and parents to set clear grade-level guidelines",
+        "Let every teacher keep their own separate rules to avoid staff conflict",
+        "Copy another school's policy without checking your grade schedules"
+      ],
+      "points": 1,
+      "prompt": "Parents report that homework loads vary widely between teachers in the same grade. What should you do when drafting a new school homework policy?",
+      "skillId": "work-4-a-2-b-2-l-10",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 3,
+      "difficulty": 3,
+      "explanation": "A measurable target with timelines and check-in dates aligns staff on what success looks like and tracks progress early. Listing activities without a target does not show whether reading actually improved.",
+      "form": "A",
+      "id": "onet-11-9032-00-06",
+      "options": [
+        "Keep the goal broad so each grade can define success on its own",
+        "List ten new reading activities without setting a target score",
+        "Focus only on top readers so the overall school average rises fast",
+        "Set a measurable target, timeline, and check-in dates by grade"
+      ],
+      "points": 1,
+      "prompt": "Last year's goal to 'improve student reading' failed because staff disagreed on what success looked like. How should you write this year's school goal?",
+      "skillId": "work-4-a-2-b-2-l-10",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 0,
+      "difficulty": 1,
+      "explanation": "AVERAGE adds the values in the range and divides by the number of classrooms. SUM gives the total absences across all classrooms rather than the per-class average.",
+      "form": "A",
+      "id": "onet-11-9032-00-07",
+      "options": [
+        "=AVERAGE(B2:B21)",
+        "=SUM(B2:B21)",
+        "=COUNT(B2:B21)",
+        "=MEDIAN(B2:B21)"
+      ],
+      "points": 1,
+      "prompt": "You track daily student absences for 20 classrooms in Microsoft Excel, using cells B2 through B21. Which formula calculates the average absences per classroom?",
+      "skillId": "excel",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 2,
+      "difficulty": 2,
+      "explanation": "A PivotTable groups students by Grade Level and calculates average scores automatically without changing the original table. Copying grades into separate workbooks takes far longer and risks manual errors.",
+      "form": "A",
+      "id": "onet-11-9032-00-08",
+      "options": [
+        "Delete rows for other grades one by one to check each average",
+        "Copy each grade into a separate workbook and type totals manually",
+        "Insert a PivotTable with Grade Level as rows and average score",
+        "Use Find and Replace to group all grade numbers into one cell"
+      ],
+      "points": 1,
+      "prompt": "You have a Microsoft Excel sheet of 400 students with columns for Grade Level and Reading Score. What is the fastest way to view the average score per grade?",
+      "skillId": "excel",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 0,
+      "difficulty": 2,
+      "explanation": "Confirming with the parent and updating the single main profile keeps emergency contacts accurate across all classes. Creating a second student profile splits grades and attendance across duplicate records.",
+      "form": "A",
+      "id": "onet-11-9032-00-09",
+      "options": [
+        "Confirm the address with the parent and update the main profile",
+        "Create a second student profile so both addresses stay in the system",
+        "Delete the student's older attendance logs to remove the conflict",
+        "Ask teachers to keep separate paper lists of student home addresses"
+      ],
+      "points": 1,
+      "prompt": "A parent reports a new home address, and you see conflicting records in your student information system (SIS). What should you do before updating the profile?",
+      "skillId": "sw-student-information-systems-sis-software",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 2,
+      "difficulty": 3,
+      "explanation": "Adding a third section or reviewing staffing and alternate requests solves the seat shortage before schedules lock. Overfilling lab sections creates safety issues, and waiting until school starts disrupts student schedules.",
+      "form": "A",
+      "id": "onet-11-9032-00-10",
+      "options": [
+        "Raise each section's seat cap to 38 to fit everyone in two rooms",
+        "Enroll all 75 students anyway and wait until the first week to fix it",
+        "Add a third section or check staffing and alternate course requests",
+        "Remove 25 students randomly without checking graduation needs"
+      ],
+      "points": 1,
+      "prompt": "Your student information system (SIS) shows 75 students requested Chemistry, but only two sections of 25 seats are scheduled. What is the best action in the SIS?",
+      "skillId": "sw-student-information-systems-sis-software",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 1,
+      "difficulty": 1,
+      "explanation": "Modeling an example helps all students start confidently, while tiered tasks match different readiness levels. Giving extra identical problems keeps fast finishers busy without deepening their learning.",
+      "form": "A",
+      "id": "onet-11-9032-00-11",
+      "options": [
+        "Assign twice as many problems so fast finishers stay busy",
+        "Model one example and use tiered tasks for varied skill levels",
+        "Grade the slow starters lower so they learn to work faster",
+        "Stop giving independent classwork and lecture for the whole period"
+      ],
+      "points": 1,
+      "prompt": "During a classroom observation, half the students finish early while others struggle to begin the same task. What instructional change should you recommend to the teacher?",
+      "skillId": "onet-education-and-training",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 3,
+      "difficulty": 2,
+      "explanation": "Checking pacing and teaching alignment reveals whether geometry standards were skipped, rushed, or taught differently than assessed. Replacing the whole textbook series immediately is costly and misses instructional causes.",
+      "form": "A",
+      "id": "onet-11-9032-00-12",
+      "options": [
+        "Replace the entire math textbook series immediately across every grade",
+        "Cancel math homework for the rest of the school year",
+        "Hold a student assembly to warn third graders about low scores",
+        "Check how lesson pacing and instruction align with the standards"
+      ],
+      "points": 1,
+      "prompt": "Mid-year checks show Grade 3 students across the district are failing geometry items despite using the approved textbook. What should you examine first as curriculum director?",
+      "skillId": "onet-education-and-training",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 3,
+      "difficulty": 2,
+      "explanation": "Structured interviews paired with a sample lesson show how candidates actually teach and communicate with students. Hiring quickly based only on acceptance or distance risks poor classroom performance.",
+      "form": "A",
+      "id": "onet-11-9032-00-13",
+      "options": [
+        "Pick the candidate living closest to school so commuting is easy",
+        "Choose the person with the shortest resume to read quickly",
+        "Hire the first applicant who accepts the role without a teaching check",
+        "Use structured interviews and observe a short sample lesson"
+      ],
+      "points": 1,
+      "prompt": "You must hire a high school science teacher two weeks before classes begin. How should you evaluate the final three candidates?",
+      "skillId": "onet-administration-and-management",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 1,
+      "difficulty": 3,
+      "explanation": "Protecting core instruction and student safety while reducing lower-impact items keeps essential learning intact. Across-the-board cuts treat vital safety needs the same as optional spending.",
+      "form": "A",
+      "id": "onet-11-9032-00-14",
+      "options": [
+        "Cut 8% evenly from every classroom, safety, and library budget",
+        "Prioritize core instruction and safety, then trim lower-impact items",
+        "Freeze all teacher supply requests without reviewing urgent class needs",
+        "Cancel after-school tutoring first because it is easy to drop"
+      ],
+      "points": 1,
+      "prompt": "Your school faces an 8% mid-year cut in operating funds for supplies and programs. How should you decide where to reduce spending?",
+      "skillId": "onet-administration-and-management",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 2,
+      "difficulty": 1,
+      "explanation": "Listening without interrupting and summarizing concerns calms tension and builds trust before discussing facts. Reading rules aloud right away makes the parent feel unheard and escalates conflict.",
+      "form": "A",
+      "id": "onet-11-9032-00-15",
+      "options": [
+        "Read the discipline handbook aloud before letting the parent speak",
+        "Tell the parent their child is always causing trouble on the bus",
+        "Listen without interrupting and summarize their concerns calmly",
+        "Ask security to escort the parent out as soon as they raise their voice"
+      ],
+      "points": 1,
+      "prompt": "An upset parent arrives in your office to complain that their child was unfairly suspended from the bus. How should you start the meeting?",
+      "skillId": "empathy",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 0,
+      "difficulty": 2,
+      "explanation": "Asking open questions in private helps uncover root causes like family duties or sleep issues so you can offer real support. Issuing detention right away overlooks why a previously reliable student changed.",
+      "form": "A",
+      "id": "onet-11-9032-00-16",
+      "options": [
+        "Ask open questions privately and listen for underlying challenges",
+        "Issue detention right away so they understand the attendance policy",
+        "Lecture them in the hallway about how tardiness ruins their grades",
+        "Tell them to set two alarm clocks and end the meeting in one minute"
+      ],
+      "points": 1,
+      "prompt": "A reliable tenth-grade student has missed five mornings recently and looks exhausted during your check-in. What is the best way to respond?",
+      "skillId": "empathy",
+      "type": "mcq"
+    },
+    {
+      "checklist": [
+        "Asks about the student's goals, obligations, and time constraints without judgment",
+        "Helps the student adjust their schedule, workload, or extracurricular commitments",
+        "Sets up academic support and a follow-up check-in to monitor progress"
+      ],
+      "difficulty": 2,
+      "form": "A",
+      "id": "onet-11-9032-00-17",
+      "points": 3,
+      "prompt": "A high school student is failing two required classes because they work evening shifts and play a team sport. In 2 to 5 sentences, describe how you would advise this student.",
+      "skillId": "work-4-a-4-b-6-g-6",
+      "type": "short"
+    },
+    {
+      "checklist": [
+        "Gathers input from teachers and staff to define consistent tardiness rules and steps",
+        "Includes clear, fair consequences and support steps for repeated tardiness",
+        "Communicates the written procedure to staff, students, and parents before enforcing it"
+      ],
+      "difficulty": 2,
+      "form": "A",
+      "id": "onet-11-9032-00-18",
+      "points": 3,
+      "prompt": "Teachers at your school handle student tardiness differently, causing confusion for families and students. In 2 to 5 sentences, explain how you would create and introduce a clear tardiness procedure.",
+      "skillId": "work-4-a-2-b-2-l-10",
+      "type": "short"
+    },
+    {
+      "checklist": [
+        "Uses a filter or sort on the attendance column to isolate rows below 90%",
+        "Applies conditional formatting or an IF formula to visually flag students below 90%",
+        "Keeps the original student data intact without deleting rows for other students"
+      ],
+      "difficulty": 2,
+      "form": "A",
+      "id": "onet-11-9032-00-19",
+      "points": 3,
+      "prompt": "You have a Microsoft Excel sheet listing every student's name, grade, and attendance percentage. In 2 to 5 sentences, explain how you would quickly identify and flag students below 90% attendance.",
+      "skillId": "excel",
+      "type": "short"
+    },
+    {
+      "checklist": [
+        "Reviews observation and test data to define clear training goals for formative checks",
+        "Plans hands-on workshops or coaching sessions showing practical ways to check understanding during lessons",
+        "Schedules peer observations or mentor support so teachers practice new techniques in class",
+        "Observes classrooms afterward to give teachers constructive feedback on their new practices",
+        "Evaluates later unit test results and teacher feedback to adjust ongoing support"
+      ],
+      "difficulty": 3,
+      "form": "A",
+      "id": "onet-11-9032-00-20",
+      "points": 5,
+      "prompt": "Practical task: Classroom observations show that many teachers wait until end-of-unit tests to check student understanding, causing high failure rates. List the steps, in order, to plan and lead a professional development program that changes this practice.",
+      "skillId": "work-4-a-4-b-2-a-5",
+      "type": "practical"
+    }
+  ],
+  "reviewed": false,
+  "roleId": "onet-11-9032-00"
+}

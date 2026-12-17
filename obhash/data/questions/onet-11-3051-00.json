@@ -1,0 +1,336 @@
+{
+  "questions": [
+    {
+      "answerIndex": 3,
+      "difficulty": 2,
+      "explanation": "Quarantining and testing the lot ensures unverified material does not enter production without documentation. Running a trial batch or moving uninspected sheets to general storage risks tooling damage and scrap.",
+      "form": "A",
+      "id": "onet-11-3051-00-01",
+      "options": [
+        "Run a fast trial batch on the press using only the top sheet",
+        "Move the shipment into the regular storage rack until Friday",
+        "Ask the purchasing clerk to approve the delivery over the phone",
+        "Quarantine the lot and test samples against plant standards"
+      ],
+      "points": 1,
+      "prompt": "A new shipment of aluminum sheets arrives at the plant, and the supplier quality certificate is missing. What should the production manager instruct the team to do before releasing the material?",
+      "skillId": "work-4-a-2-a-1-e-3",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 1,
+      "difficulty": 3,
+      "explanation": "A steady drift indicates the process is losing stability, so checking equipment early prevents out-of-spec parts. Waiting for a failure or relying only on end-of-shift checks allows scrap to build up.",
+      "form": "A",
+      "id": "onet-11-3051-00-02",
+      "options": [
+        "Keep running normally until a part actually fails the weight check",
+        "Inspect the machine settings now to stop the upward drift early",
+        "Increase the final inspection sample size at the end of the shift",
+        "Widen the acceptable weight range so fewer parts are flagged later"
+      ],
+      "points": 1,
+      "prompt": "Hourly checks on an assembly line show part weights slowly drifting toward the upper limit, though none have failed yet. What is the best action for the production manager?",
+      "skillId": "work-4-a-2-a-1-e-3",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 0,
+      "difficulty": 1,
+      "explanation": "A written procedure paired with hands-on training ensures every shift follows the exact same safe method. Speed bonuses or informal reminders lead to inconsistent packing and continued breakage.",
+      "form": "A",
+      "id": "onet-11-3051-00-03",
+      "options": [
+        "A written work procedure with training across every shift",
+        "A weekly bonus for the shift that packs orders the fastest",
+        "A note asking supervisors to mention changes when convenient",
+        "A larger holding area beside the end of the packing line"
+      ],
+      "points": 1,
+      "prompt": "A plant is changing how operators pack fragile parts to cut breakage. What should the production manager put in place first so every shift follows the new method?",
+      "skillId": "work-4-a-2-b-4-a-2",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 2,
+      "difficulty": 2,
+      "explanation": "Moving maintenance outside production hours and reallocating staff expands capacity without risking an unplanned breakdown. Canceling maintenance altogether often causes mid-run failures that miss the deadline.",
+      "form": "A",
+      "id": "onet-11-3051-00-04",
+      "options": [
+        "Cancel all scheduled maintenance for a month to keep running",
+        "Accept the rush order without changing shifts or line schedules",
+        "Move maintenance off-shift and rebalance staff across lines",
+        "Route half the rush order to lines without packaging tools"
+      ],
+      "points": 1,
+      "prompt": "A major customer doubles an order due next week, while one packaging machine needs scheduled maintenance. How should the production manager adjust the operating plan?",
+      "skillId": "work-4-a-2-b-4-a-2",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 2,
+      "difficulty": 2,
+      "explanation": "Reviewing capacity and buffer inventory with sales aligns promotional promises with what the plant can build. Waiting for delays or skipping final tests damages customer trust.",
+      "form": "A",
+      "id": "onet-11-3051-00-05",
+      "options": [
+        "Instruct operators to skip final testing on promotional orders",
+        "Wait for orders to arrive and let customer service explain delays",
+        "Meet with sales to align lead times and buffer stock levels",
+        "Ask marketing to raise motor prices so fewer buyers order"
+      ],
+      "points": 1,
+      "prompt": "Sales wants to launch a promotion offering three-day delivery on custom motors that normally take eight days to build. What should the production manager do?",
+      "skillId": "work-4-a-4-b-4-j-3",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 0,
+      "difficulty": 3,
+      "explanation": "Fast replacement, an account credit, and verified corrective action address the customer's immediate loss and prevent repeat defects. Dismissing cosmetic damage or delaying inspection risks losing the account.",
+      "form": "A",
+      "id": "onet-11-3051-00-06",
+      "options": [
+        "Expedite replacements, share the fix, and credit damaged units",
+        "Offer a small discount next year without checking remaining stock",
+        "Have customer service explain that scratches do not affect function",
+        "Halt deliveries to every other customer until this account reorders"
+      ],
+      "points": 1,
+      "prompt": "A key client complains that a delivered batch had scratched housings and threatens to cancel future orders. Which combined action best protects the account?",
+      "skillId": "work-4-a-4-b-4-j-3",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 1,
+      "difficulty": 1,
+      "explanation": "`SUM` adds all numeric values in the range to return total monthly output. `COUNT` only counts how many cells hold numbers rather than adding their values.",
+      "form": "A",
+      "id": "onet-11-3051-00-07",
+      "options": [
+        "=COUNT(B2:B31)",
+        "=SUM(B2:B31)",
+        "=AVERAGE(B2:B31)",
+        "=MAX(B2:B31)"
+      ],
+      "points": 1,
+      "prompt": "In a Microsoft Excel production log, daily units made are in cells B2 through B31. Which formula calculates the total units made for the month?",
+      "skillId": "excel",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 3,
+      "difficulty": 2,
+      "explanation": "A PivotTable groups rows by Line and Shift and sums the defect counts automatically without writing formulas. Sorting or freezing panes only changes how raw rows appear on screen.",
+      "form": "A",
+      "id": "onet-11-3051-00-08",
+      "options": [
+        "Sort column E largest to smallest and copy the top ten rows",
+        "Apply Data Validation to column E to block values over ten",
+        "Turn on Freeze Panes on row 1 so headers remain visible",
+        "Build a PivotTable grouping Line and Shift to sum Defects"
+      ],
+      "points": 1,
+      "prompt": "A Microsoft Excel sheet lists thousands of inspection rows with Line Name in column B, Shift in column C, and Defect Count in column E. How can you total defects by line and shift without editing formulas?",
+      "skillId": "excel",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 1,
+      "difficulty": 2,
+      "explanation": "A simple bar chart paired with a takeaway title lets leadership compare the four lines immediately. Dense paragraphs or full spreadsheet screenshots force viewers to search for the main point.",
+      "form": "A",
+      "id": "onet-11-3051-00-09",
+      "options": [
+        "Paste a full screenshot of the forty-row production spreadsheet",
+        "Use a simple bar chart for the four lines with a clear takeaway",
+        "Write three detailed paragraphs explaining each line's daily numbers",
+        "Animate every number to fly in one by one on separate mouse clicks"
+      ],
+      "points": 1,
+      "prompt": "You are building a Microsoft PowerPoint deck to brief plant leadership on monthly scrap rates across four lines. Which slide design communicates the comparison fastest?",
+      "skillId": "sw-microsoft-powerpoint",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 3,
+      "difficulty": 3,
+      "explanation": "Updating the Slide Master and resetting slides applies consistent fonts, logos, and layouts across all slides at once. Format Painter requires updating objects one by one and misses layout placeholders.",
+      "form": "A",
+      "id": "onet-11-3051-00-10",
+      "options": [
+        "Use Format Painter on each slide until every text box matches",
+        "Change slide one and copy its layout onto a blank new deck",
+        "Apply a new transition effect so every slide looks uniform",
+        "Update the Slide Master layouts and reset existing slides"
+      ],
+      "points": 1,
+      "prompt": "A 35-slide plant review deck has inconsistent fonts and a missing plant logo on every slide. What is the fastest way in Microsoft PowerPoint to enforce one layout across the deck?",
+      "skillId": "sw-microsoft-powerpoint",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 2,
+      "difficulty": 1,
+      "explanation": "Capping is the bottleneck at 60 units per hour, which limits total line output. Speeding up filling only creates extra work-in-process inventory waiting in front of capping.",
+      "form": "A",
+      "id": "onet-11-3051-00-11",
+      "options": [
+        "Speed up the filling station to 120 units per hour",
+        "Add more empty bottles in front of the packing station",
+        "Increase capacity at the capping station first",
+        "Run the labeling station for an extra hour alone"
+      ],
+      "points": 1,
+      "prompt": "A bottling line has four stations: filling runs at 100 units per hour, capping at 60, labeling at 90, and packing at 80. Where should the production manager focus first to raise line output?",
+      "skillId": "onet-production-and-processing",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 0,
+      "difficulty": 2,
+      "explanation": "Staging dies and tools before the press stops cuts setup downtime without hurting quality or profitable orders. Skipping die cleaning causes part defects, and higher press speed does not fix changeover delays.",
+      "form": "A",
+      "id": "onet-11-3051-00-12",
+      "options": [
+        "Prepare tools and stage dies before the previous run stops",
+        "Increase press speed while operators still look for tools",
+        "Reject all short customer orders regardless of profit margin",
+        "Skip die cleaning between runs to save five minutes each time"
+      ],
+      "points": 1,
+      "prompt": "A metal stamping line loses 15% of its daily hours to slow die changeovers between short customer runs. Which action best improves machine utilization?",
+      "skillId": "onet-production-and-processing",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 0,
+      "difficulty": 2,
+      "explanation": "Verifying operator training and reviewing machine logs reveals whether the issue is a skill gap or equipment fault before taking disciplinary action. Issuing immediate warnings harms morale without fixing the root cause.",
+      "form": "A",
+      "id": "onet-11-3051-00-13",
+      "options": [
+        "Check their training on the new machine and review log data",
+        "Issue formal written warnings to both operators right away",
+        "Transfer both operators to the night shift without discussion",
+        "Lower the quality target for that machine until next quarter"
+      ],
+      "points": 1,
+      "prompt": "Two experienced line operators repeatedly miss quality targets after a new machine is installed, and tensions with their supervisor are rising. What should the production manager do first?",
+      "skillId": "onet-administration-and-management",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 2,
+      "difficulty": 3,
+      "explanation": "Funding an urgent repair eliminates the recurring jams, cutting both lost output and future overtime costs. Banning overtime misses shipments, while adding temporary workers only treats the symptom.",
+      "form": "A",
+      "id": "onet-11-3051-00-14",
+      "options": [
+        "Ban all overtime immediately even if customer orders ship late",
+        "Approve unlimited overtime for the rest of the quarter",
+        "Fund an urgent repair on the cutter to eliminate the jams",
+        "Hire four temporary workers to clear jammed parts faster"
+      ],
+      "points": 1,
+      "prompt": "With one month left in the quarter, overtime costs are already 20% over budget due to frequent jams on an older cutter. Which decision best balances cost and output?",
+      "skillId": "onet-administration-and-management",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 3,
+      "difficulty": 1,
+      "explanation": "Warehouse must stage the tubs, maintenance must adjust line tooling, and quality must confirm inspection specs before startup. Waiting until operators clock in wastes production time.",
+      "form": "A",
+      "id": "onet-11-3051-00-15",
+      "options": [
+        "Only the packaging line operators after they clock in for work",
+        "Only the sales coordinator after the first pallet is wrapped",
+        "Only the shipping clerk who loads finished goods onto trucks",
+        "Warehouse, maintenance, and quality before the shift starts"
+      ],
+      "points": 1,
+      "prompt": "A packaging line will switch from glass jars to plastic tubs tomorrow morning. Which teams must the production manager coordinate with before the shift starts?",
+      "skillId": "onet-coordination",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 1,
+      "difficulty": 2,
+      "explanation": "Jointly reviewing the problem with engineering and maintenance aligns material specifications with machine capability through controlled testing. Unapproved dilution or shift-by-shift changes cause inconsistent product quality.",
+      "form": "A",
+      "id": "onet-11-3051-00-16",
+      "options": [
+        "Tell Line 2 operators to dilute the adhesive with water daily",
+        "Bring engineering and maintenance together to test nozzle fixes",
+        "Cancel the product launch without notifying the design engineers",
+        "Allow each shift to change nozzle heat settings independently"
+      ],
+      "points": 1,
+      "prompt": "Research engineers designed a new filter using a thicker adhesive, and trial runs keep clogging the nozzle on Line 2. How should the production manager coordinate the fix?",
+      "skillId": "onet-coordination",
+      "type": "mcq"
+    },
+    {
+      "checklist": [
+        "Assesses current resin inventory to determine how many hours active lines can run",
+        "Prioritizes urgent customer orders or switches lines to products not using that resin",
+        "Updates shift schedules, alerts affected teams or customers, and plans recovery production once resin arrives"
+      ],
+      "difficulty": 2,
+      "form": "A",
+      "id": "onet-11-3051-00-17",
+      "points": 3,
+      "prompt": "Your plant runs three assembly lines, and a key supplier warns that resin deliveries will be two days late next week. In 2 to 5 sentences, describe the operating plan you would put in place to minimize lost output.",
+      "skillId": "work-4-a-2-b-4-a-2",
+      "type": "short"
+    },
+    {
+      "checklist": [
+        "Confirms order forecasts by model with sales, including expected volume for the two promoted models",
+        "Reviews plant capacity, raw materials, and labor availability to identify limits",
+        "Agrees on realistic delivery dates or safety stock targets for customer service to share with buyers"
+      ],
+      "difficulty": 2,
+      "form": "A",
+      "id": "onet-11-3051-00-18",
+      "points": 3,
+      "prompt": "Sales reports that a seasonal demand spike will raise orders by 30% next month, while marketing wants to feature two slower-selling models. In 2 to 5 sentences, explain how you would coordinate with sales and customer service before locking the production schedule.",
+      "skillId": "work-4-a-4-b-4-j-3",
+      "type": "short"
+    },
+    {
+      "checklist": [
+        "Enters a formula dividing Actual Units by Planned Units, such as =D2/C2, formatted as a percentage",
+        "Fills or copies the formula down across all ten line rows",
+        "Uses Conditional Formatting to highlight percentage cells with values below 90% (or 0.9)"
+      ],
+      "difficulty": 2,
+      "form": "A",
+      "id": "onet-11-3051-00-19",
+      "points": 3,
+      "prompt": "You maintain a Microsoft Excel sheet with daily Planned Units in column C and Actual Units in column D for ten lines. In 2 to 5 sentences, explain how to calculate each line's completion rate and highlight rows below 90% automatically.",
+      "skillId": "excel",
+      "type": "short"
+    },
+    {
+      "checklist": [
+        "Places an immediate shipping hold and quarantines all 500 packed brackets plus any remaining work-in-progress from yesterday",
+        "Expands sample testing across both shifts and production batches to isolate which lots failed strength standards",
+        "Reviews production, raw material, and equipment logs (such as weld or heat-treat settings) with technical staff to find the root cause",
+        "Sorts, reworks, or scraps defective lots and verifies corrective fixes with a passing test run before resuming full production",
+        "Documents test results and nonconformance records, and updates in-process inspection checks to prevent recurrence"
+      ],
+      "difficulty": 3,
+      "form": "A",
+      "id": "onet-11-3051-00-20",
+      "points": 5,
+      "prompt": "Practical task: Final audit testing shows finished steel brackets from yesterday's two shifts are snapping below the required strength limit, and 500 packed units await shipment. List the steps, in order, you would take to evaluate the product quality and protect customers.",
+      "skillId": "work-4-a-2-a-1-e-3",
+      "type": "practical"
+    }
+  ],
+  "reviewed": false,
+  "roleId": "onet-11-3051-00"
+}

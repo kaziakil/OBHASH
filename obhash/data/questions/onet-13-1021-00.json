@@ -1,0 +1,336 @@
+{
+  "questions": [
+    {
+      "answerIndex": 0,
+      "difficulty": 2,
+      "explanation": "Milling wheat must meet the mill's grade, so rejecting damaged grain and sourcing clean stock protects product quality. Mixing wet, insect-damaged grain with dry stock spreads spoilage and insects through the whole bin.",
+      "form": "A",
+      "id": "onet-13-1021-00-01",
+      "options": [
+        "Reject the lot for this order and source clean wheat elsewhere",
+        "Buy the lot now and ask the mill staff to dry and clean it",
+        "Mix the wheat with drier stock in storage to lower average moisture",
+        "Buy it at a small discount and record the batch as milling grade"
+      ],
+      "points": 1,
+      "prompt": "A grain mill needs 200 tonnes of dry milling wheat next week. A grower offers 200 tonnes at a good price, but samples show high moisture and insect damage. What should you do before buying?",
+      "skillId": "work-4-a-4-c-3-e-6",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 2,
+      "difficulty": 3,
+      "explanation": "Ripe produce spoils quickly without cold storage and transport, so you should buy only what you can move or chill immediately. Cancelling a scheduled supplier harms trust and reliability just to chase a short-term discount.",
+      "form": "A",
+      "id": "onet-13-1021-00-02",
+      "options": [
+        "Buy all the crates now and stack them outside in shaded bins until space opens",
+        "Buy the full lot today and cancel an existing scheduled supplier delivery tomorrow",
+        "Buy only the amount you can chill or resell today and decline the rest",
+        "Ask the orchard to hold the ripe fruit unpicked until your trucks are free"
+      ],
+      "points": 1,
+      "prompt": "Your cold warehouse is nearly full, and transport trucks are booked for three days. A trusted orchard offers extra crates of ripe apples at half price for pickup today. What is the best buying decision?",
+      "skillId": "work-4-a-4-c-3-e-6",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 1,
+      "difficulty": 1,
+      "explanation": "A clear purchase contract sets grade standards, quantity, delivery dates, and pricing terms so both sides know what must be delivered and paid. Leaving quality or dates open causes disputes at harvest, and your internal resale margins do not belong in a grower's contract.",
+      "form": "A",
+      "id": "onet-13-1021-00-03",
+      "options": [
+        "The grower's personal loan history and farm equipment purchase receipts",
+        "Product grade standards, quantity, delivery dates, and pricing terms",
+        "Only the total payment amount, leaving quality and dates for later",
+        "The exact wholesale margins your company plans to earn on resale"
+      ],
+      "points": 1,
+      "prompt": "You are preparing a seasonal purchase contract with a vegetable grower. Which details must be clearly agreed in the contract before either side signs?",
+      "skillId": "work-4-a-4-a-7-b-10",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 3,
+      "difficulty": 2,
+      "explanation": "When price budgets are tight, offering non-price value such as faster payment or flexible delivery windows can bridge the gap while keeping the deal within budget. Making verbal side promises that contradict the written contract creates disputes later.",
+      "form": "A",
+      "id": "onet-13-1021-00-04",
+      "options": [
+        "End talks immediately and blacklist the grower from future buying",
+        "Agree to the higher price now and cut the order quantity later",
+        "Promise the higher price verbally while keeping the old price on paper",
+        "Explore trade-offs like faster payment or flexible delivery windows"
+      ],
+      "points": 1,
+      "prompt": "A trusted grain grower asks for a higher price than your budget allows for a forward contract. What is your best next step in the negotiation?",
+      "skillId": "work-4-a-4-a-7-b-10",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 3,
+      "difficulty": 2,
+      "explanation": "Recording each lot separately with its weight and grade keeps inventory values, grower payments, and traceability accurate. Combining lots under one grade hides quality differences and causes errors during resale or reporting.",
+      "form": "A",
+      "id": "onet-13-1021-00-05",
+      "options": [
+        "Enter one combined weight using the highest grade to simplify billing",
+        "Wait until all three lots are sold before creating any system record",
+        "Record the total weight under one lot and keep paper notes for grades",
+        "Create a separate entry for each lot with its own weight and grade"
+      ],
+      "points": 1,
+      "prompt": "A truck arrives with three separate lots of potatoes from one farm, each with a different grade. How should you enter this delivery into the inventory database?",
+      "skillId": "work-4-a-3-b-6-h-14",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 1,
+      "difficulty": 3,
+      "explanation": "Checking the original scale ticket and logging a documented correction keeps the audit trail intact and ensures the report is accurate. Deleting settled records or shifting weights onto another grower destroys traceability and creates payment errors.",
+      "form": "A",
+      "id": "onet-13-1021-00-06",
+      "options": [
+        "Submit the report as is because the grower payment already cleared",
+        "Verify the scale ticket, log a documented correction, and update the report",
+        "Delete the old transaction row and type a new entry with today's date",
+        "Adjust another grower's current weight slightly so the monthly total matches"
+      ],
+      "points": 1,
+      "prompt": "Before sending a monthly grain stock report to management and regulators, you spot a weight error in a settled purchase from two weeks ago. What should you do?",
+      "skillId": "work-4-a-3-b-6-h-14",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 2,
+      "difficulty": 1,
+      "explanation": "`=SUM(D2:D20)` adds all lot costs in the range to give the total spend. `COUNT` only counts how many cells have numbers, while `AVERAGE` and `MAX` do not return the total.",
+      "form": "A",
+      "id": "onet-13-1021-00-07",
+      "options": [
+        "=COUNT(D2:D20)",
+        "=AVERAGE(D2:D20)",
+        "=SUM(D2:D20)",
+        "=MAX(D2:D20)"
+      ],
+      "points": 1,
+      "prompt": "In Microsoft Excel, cells D2 through D20 show the purchase cost for each farm lot. Which formula in cell D21 calculates the total cost of all lots?",
+      "skillId": "excel",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 0,
+      "difficulty": 2,
+      "explanation": "`SUMIF` checks the crop column for Barley and adds the matching values from the tonnes column. Swapping the two ranges searches for \"Barley\" in the numbers column, while `COUNTIF` only counts deliveries.",
+      "form": "A",
+      "id": "onet-13-1021-00-08",
+      "options": [
+        "=SUMIF(A2:A100, \"Barley\", C2:C100)",
+        "=COUNTIF(A2:A100, \"Barley\")",
+        "=SUMIF(C2:C100, \"Barley\", A2:A100)",
+        "=AVERAGEIF(A2:A100, \"Barley\", C2:C100)"
+      ],
+      "points": 1,
+      "prompt": "Your Excel sheet lists crop types in A2:A100 and purchased tonnes in C2:C100. You want the total tonnes bought for Barley only. Which formula gives the right total?",
+      "skillId": "excel",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 2,
+      "difficulty": 2,
+      "explanation": "A simple chart or summary table with one clear takeaway lets buyers grasp supply trends quickly during a presentation. Pasting a full raw spreadsheet or long paragraphs crowds the slide and hides the main message.",
+      "form": "A",
+      "id": "onet-13-1021-00-09",
+      "options": [
+        "Paste the full raw spreadsheet table onto one slide in small print",
+        "Write three long paragraphs explaining every weekly farm delivery",
+        "Use a simple chart or summary table with one main takeaway",
+        "Leave numbers off the slide and read every figure aloud instead"
+      ],
+      "points": 1,
+      "prompt": "You are making a Microsoft PowerPoint deck to brief store buyers on next season's produce supply. How should you show complex harvest volumes on a slide?",
+      "skillId": "sw-microsoft-powerpoint",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 0,
+      "difficulty": 3,
+      "explanation": "Linking the chart to the shared spreadsheet lets you refresh the latest figures cleanly before Monday's meeting without retyping errors. Pasting a static image leaves outdated numbers on the slide, and embedding the whole workbook bloats and clutters the deck.",
+      "form": "A",
+      "id": "onet-13-1021-00-10",
+      "options": [
+        "Insert the chart linked to the spreadsheet and refresh it before presenting",
+        "Paste the chart as a static image and leave a note with last week's date",
+        "Retype the updated prices into a PowerPoint text box right before the meeting",
+        "Embed the entire multi-sheet spreadsheet directly onto the slide canvas"
+      ],
+      "points": 1,
+      "prompt": "Your team updates weekly grain prices in a spreadsheet on a shared drive. You need that price chart on a Microsoft PowerPoint slide for Monday's internal briefing. What is the best approach?",
+      "skillId": "sw-microsoft-powerpoint",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 3,
+      "difficulty": 1,
+      "explanation": "Proactive updates let the processor adjust their production line and protect trust in your service. Waiting until arrival or sending unapproved substitutes disrupts their schedule.",
+      "form": "A",
+      "id": "onet-13-1021-00-11",
+      "options": [
+        "Wait until the delayed truck arrives at the dock before saying anything",
+        "Cancel the order silently in your system without calling the customer",
+        "Send a substitute crop on the next truck without asking them first",
+        "Contact the processor right away with the delay and revised time"
+      ],
+      "points": 1,
+      "prompt": "Heavy rain delays a scheduled truckload of fresh vegetables you promised to a food processor this morning. What should you do first?",
+      "skillId": "onet-customer-and-personal-service",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 1,
+      "difficulty": 2,
+      "explanation": "Checking lot records and photos confirms what went wrong so you can offer a fair replacement or credit while fixing the cause. Blaming the carrier or paying without checking records hurts both trust and cost control.",
+      "form": "A",
+      "id": "onet-13-1021-00-12",
+      "options": [
+        "Blame the trucking company and tell the buyer to file their own claim",
+        "Check lot details and photos, verify the damage, and offer a fair fix",
+        "Refuse any adjustment because the fruit passed checks at the orchard",
+        "Issue an immediate full refund without checking any lot or delivery notes"
+      ],
+      "points": 1,
+      "prompt": "A wholesale buyer reports that half of a recent apple delivery arrived bruised and unsellable. How should you handle the complaint?",
+      "skillId": "onet-customer-and-personal-service",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 1,
+      "difficulty": 2,
+      "explanation": "Heating, clumping, and a musty smell in stored grain point to excess moisture, mold growth, or insect activity. Dry grain stays cool, loose, and odor-free, so buying this lot risks severe spoilage and contamination.",
+      "form": "A",
+      "id": "onet-13-1021-00-13",
+      "options": [
+        "The corn was harvested too dry and needs extra water before milling",
+        "Moisture buildup and mold or insect activity are spoiling the grain",
+        "The kernels are naturally curing and will gain higher milling grade",
+        "The bin walls are too cool, which protects kernels from breaking"
+      ],
+      "points": 1,
+      "prompt": "While inspecting stored corn before buying, you notice warm spots, a musty smell, and clumped kernels near the top of the bin. What does this most likely show?",
+      "skillId": "onet-food-production",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 3,
+      "difficulty": 3,
+      "explanation": "Growing the same crop repeatedly lets soil pests and diseases build up while draining key nutrients, and having no backup irrigation leaves yields exposed to dry spells. Together, these factors make contracted tonnage unreliable.",
+      "form": "A",
+      "id": "onet-13-1021-00-14",
+      "options": [
+        "Repeat planting builds extra organic matter that boosts next year's yield",
+        "The crop will mature weeks early, creating a short storage bottleneck",
+        "Lack of irrigation only affects flavor, while total tonnage stays steady",
+        "Pest buildup, depleted soil, and dry weather could sharply cut yield"
+      ],
+      "points": 1,
+      "prompt": "You are surveying a farm to contract next year's vegetable crop. The grower planted the same crop on those fields for three straight years and has no backup water for dry spells. What is your biggest production risk?",
+      "skillId": "onet-food-production",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 0,
+      "difficulty": 1,
+      "explanation": "Listening without interrupting and acknowledging the farmer's stress builds trust and lets you gather accurate facts about the crop. Reading penalties right away escalates tension, while promising full payment for ruined stock commits you to an unapproved loss.",
+      "form": "A",
+      "id": "onet-13-1021-00-15",
+      "options": [
+        "Listen without interrupting and acknowledge how hard the frost hit",
+        "Interrupt right away to read the contract penalty clauses aloud",
+        "Tell them frost is normal every year and move on to the next call",
+        "Promise full payment for damaged fruit immediately just to end the call"
+      ],
+      "points": 1,
+      "prompt": "A longtime farmer calls upset because a sudden frost damaged part of their fruit crop just before delivery. What should you do first during the call?",
+      "skillId": "empathy",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 2,
+      "difficulty": 2,
+      "explanation": "Restating the grower's concern and asking an open follow-up question confirms you understood the real barrier\u2014cash flow, not just price. Repeating your offer or rushing them to sign ignores what they told you.",
+      "form": "A",
+      "id": "onet-13-1021-00-16",
+      "options": [
+        "Ignore their comment and repeat your standard price offer word for word",
+        "Tell the grower every farm has high costs and push them to sign today",
+        "Restate their cash-flow concern and ask what payment schedule helps",
+        "Assume they are switching buyers and pack up your papers immediately"
+      ],
+      "points": 1,
+      "prompt": "During a farm visit, a grower keeps stalling on signing a milk supply agreement and mentions rising feed costs and tight cash flow. How do you show active listening?",
+      "skillId": "empathy",
+      "type": "mcq"
+    },
+    {
+      "checklist": [
+        "Sets objective quality or freshness standards to inspect trees against at a clear point, such as pickup or delivery",
+        "Assigns responsibility for transport timing, cooling or handling, and risk of transit damage",
+        "Defines what happens if a batch fails inspection, such as replacement, price adjustment, or rejection notice"
+      ],
+      "difficulty": 2,
+      "form": "A",
+      "id": "onet-13-1021-00-17",
+      "points": 3,
+      "prompt": "A tree farm grower wants to supply 1,000 cut trees for holiday resale, but worries transport delays or needle drop could cause disputes at delivery. In 2 to 5 sentences, explain how you would negotiate fair inspection, delivery, and rejection terms.",
+      "skillId": "work-4-a-4-a-7-b-10",
+      "type": "short"
+    },
+    {
+      "checklist": [
+        "Logs incoming farm volumes with supplier or lot identifiers and quality test results",
+        "Records outgoing shipments, transfers to processing, and any spoiled or dumped volumes",
+        "Explains that daily updates keep stock balances accurate for order planning, payments, or regulatory reporting"
+      ],
+      "difficulty": 2,
+      "form": "A",
+      "id": "onet-13-1021-00-18",
+      "points": 3,
+      "prompt": "Your facility buys raw milk from twelve farms, stores it in chilled tanks, and ships batches to two processing plants. In 2 to 5 sentences, describe what data you must keep updated in the inventory database each day and why.",
+      "skillId": "work-4-a-3-b-6-h-14",
+      "type": "short"
+    },
+    {
+      "checklist": [
+        "Adds a formula column summing grain price, cleaning fee, and freight cost for each row",
+        "Copies or fills the formula down across all eight grower rows",
+        "Sorts by the total cost column from lowest to highest or uses a MIN function"
+      ],
+      "difficulty": 2,
+      "form": "A",
+      "id": "onet-13-1021-00-19",
+      "points": 3,
+      "prompt": "You receive quotes from eight grain growers in an Excel sheet, with separate columns for grain price, cleaning fee, and freight cost per tonne. In 2 to 5 sentences, explain how you would use Excel to find the lowest total delivered cost.",
+      "skillId": "excel",
+      "type": "short"
+    },
+    {
+      "checklist": [
+        "Reviews the processor's order specs for exact quantity, Grade A standards, and delivery deadline",
+        "Inspects and tests soybean samples from both farms for grade, moisture, mold, or insect damage",
+        "Negotiates price, payment, and quality-rejection terms and signs purchase contracts with selected farms",
+        "Arranges trucks, storage, and worker schedules for loading, weighing, and on-time delivery",
+        "Records weights, grades, lot numbers, and payments in the transaction and inventory system"
+      ],
+      "difficulty": 3,
+      "form": "A",
+      "id": "onet-13-1021-00-20",
+      "points": 5,
+      "prompt": "Practical task: A food processor orders 150 tonnes of Grade A soybeans for delivery in ten days. Two local farms offer enough stock, but last season one farm had mold issues. Write the steps you would take, in order, from verifying the order to completing delivery.",
+      "skillId": "work-4-a-4-c-3-e-6",
+      "type": "practical"
+    }
+  ],
+  "reviewed": false,
+  "roleId": "onet-13-1021-00"
+}

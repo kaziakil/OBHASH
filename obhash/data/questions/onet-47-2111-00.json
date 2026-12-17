@@ -1,0 +1,336 @@
+{
+  "roleId": "onet-47-2111-00",
+  "reviewed": false,
+  "questions": [
+    {
+      "id": "onet-47-2111-00-01",
+      "skillId": "work-4-a-2-b-2-o-7",
+      "form": "A",
+      "type": "mcq",
+      "difficulty": 2,
+      "prompt": "You are about to draw the socket positions for a new kitchen. You hear that the cabinet layout was changed yesterday. What should you do before you finish the drawing?",
+      "options": [
+        "Get the new cabinet layout and place the sockets to suit it",
+        "Use the old layout and move the sockets after the cabinets are in",
+        "Space the sockets evenly and leave the cabinets off the drawing",
+        "Leave the socket heights for the cabinet fitter to choose later"
+      ],
+      "answerIndex": 0,
+      "explanation": "Sockets must suit the latest layout, or some will end up behind cabinets. Moving them after the cabinets are fitted means opening finished walls.",
+      "points": 1
+    },
+    {
+      "id": "onet-47-2111-00-02",
+      "skillId": "work-4-a-2-b-2-o-7",
+      "form": "A",
+      "type": "mcq",
+      "difficulty": 3,
+      "prompt": "The approved drawing shows conduit (pipe for wires) passing through a spot where a steel beam now stands. You can see a short way around the beam. What is the best action?",
+      "options": [
+        "Drill the beam so that the conduit follows the drawing",
+        "Use the short way, and note it on your own copy only",
+        "Use the short way now, and ask for approval afterwards",
+        "Get the new route approved and marked on the drawing"
+      ],
+      "answerIndex": 3,
+      "explanation": "A change needs approval first, and the drawing must show where the conduit really is. Asking afterwards risks having to take the work out again.",
+      "points": 1
+    },
+    {
+      "id": "onet-47-2111-00-03",
+      "skillId": "work-4-a-3-a-2-ah-5",
+      "form": "A",
+      "type": "mcq",
+      "difficulty": 1,
+      "prompt": "You are pulling several insulated wires through a long conduit. What should you put on the wires to make the pull easier without harming the insulation?",
+      "options": [
+        "Used engine oil",
+        "Wire-pulling lubricant",
+        "Petrol or paint thinner",
+        "Thick bearing grease"
+      ],
+      "answerIndex": 1,
+      "explanation": "Wire-pulling lubricant is made to be safe for insulation. Oil and grease also feel slippery, but they can damage some types of insulation.",
+      "points": 1
+    },
+    {
+      "id": "onet-47-2111-00-04",
+      "skillId": "work-4-a-3-a-2-ah-5",
+      "form": "A",
+      "type": "mcq",
+      "difficulty": 2,
+      "prompt": "The wires were moving well through a conduit, but halfway they suddenly stop. What should you do?",
+      "options": [
+        "Ask another worker to help you pull much harder",
+        "Stop, ease the wires back, and look for the cause",
+        "Tie the rope to a vehicle for a stronger pull",
+        "Cut the wires here and join them inside the conduit"
+      ],
+      "answerIndex": 1,
+      "explanation": "A sudden stop means something is caught, and more force can tear the insulation or break a wire. Hidden joints inside conduit are not safe practice.",
+      "points": 1
+    },
+    {
+      "id": "onet-47-2111-00-05",
+      "skillId": "work-4-a-3-b-5-b-2",
+      "form": "A",
+      "type": "mcq",
+      "difficulty": 2,
+      "prompt": "You have switched off and locked the supply to a motor control box that you will repair. What must you do before you touch the terminals inside?",
+      "options": [
+        "Press the start button and see that the motor stays still",
+        "Ask the machine operator whether the power is really off",
+        "Use a voltage tester, proved to be working, on the terminals",
+        "Wait a few minutes and then touch a terminal very quickly"
+      ],
+      "answerIndex": 2,
+      "explanation": "Only a test at the terminals with a proven tester shows that they are dead. A motor can stay still because of a fault while the terminals are live.",
+      "points": 1
+    },
+    {
+      "id": "onet-47-2111-00-06",
+      "skillId": "work-4-a-3-b-5-b-2",
+      "form": "A",
+      "type": "mcq",
+      "difficulty": 3,
+      "prompt": "A conveyor motor stops after about 20 minutes because its overload protection trips. The protection is set correctly for the motor. The motor is very hot each time. What should you do next?",
+      "options": [
+        "Measure the motor current and check for a jammed load",
+        "Raise the overload setting until the motor keeps running",
+        "Fit a larger overload unit that allows more current",
+        "Reset it each time, after the motor has cooled down"
+      ],
+      "answerIndex": 0,
+      "explanation": "The protection is doing its job, so you must find out why the motor overheats. A higher setting would remove the protection and could burn out the motor.",
+      "points": 1
+    },
+    {
+      "id": "onet-47-2111-00-07",
+      "skillId": "onet-building-and-construction",
+      "form": "A",
+      "type": "mcq",
+      "difficulty": 1,
+      "prompt": "You must drill through a finished wall to bring a cable into the next room. What should you check first?",
+      "options": [
+        "Whether the wall has been painted recently",
+        "Whether pipes or wires are hidden in the wall",
+        "Whether the drill is the newest one on site",
+        "Whether the hole can be wider than planned"
+      ],
+      "answerIndex": 1,
+      "explanation": "Drilling into a hidden wire or pipe can cause a shock, a leak or a fire. Use a detector and the drawings before drilling.",
+      "points": 1
+    },
+    {
+      "id": "onet-47-2111-00-08",
+      "skillId": "onet-building-and-construction",
+      "form": "A",
+      "type": "mcq",
+      "difficulty": 2,
+      "prompt": "You have run cables through a wall that is built to stop fire from spreading. A gap is left around the cables. What should you do with the gap?",
+      "options": [
+        "Fill it with ordinary foam from the store",
+        "Put a plastic cover over it on one side",
+        "Leave it open so that the cables stay cool",
+        "Seal it with an approved fire-stop product"
+      ],
+      "answerIndex": 3,
+      "explanation": "The wall must keep its fire protection, so the gap needs a product made and approved for that. Ordinary foam can burn and let fire pass through.",
+      "points": 1
+    },
+    {
+      "id": "onet-47-2111-00-09",
+      "skillId": "onet-administration-and-management",
+      "form": "A",
+      "type": "mcq",
+      "difficulty": 2,
+      "prompt": "You lead a small crew. A new helper will connect wires in junction boxes for the first time. How should you organise this?",
+      "options": [
+        "Give the helper the drawing and look again at the end of the day",
+        "Do all the boxes yourself and let the helper only clean up",
+        "Show one box, watch the next, and check all before power is on",
+        "Put the helper with another new helper and start work elsewhere"
+      ],
+      "answerIndex": 2,
+      "explanation": "Showing, watching and checking teaches the skill and catches errors while it is still safe. Checking only at the end of the day lets one mistake be repeated in many boxes.",
+      "points": 1
+    },
+    {
+      "id": "onet-47-2111-00-10",
+      "skillId": "onet-administration-and-management",
+      "form": "A",
+      "type": "mcq",
+      "difficulty": 3,
+      "prompt": "You lead two electricians. Builders will close a ceiling tomorrow at noon, and the cables above it are only half done. Wall lights and panel labels are also waiting, with no fixed date. All materials are on site. How should you use your crew today?",
+      "options": [
+        "One on the cables and one on the wall lights",
+        "Both on the wall lights, which the client will see",
+        "Both on the ceiling cables, so they can be tested",
+        "Both on the panel labels, as they are quickest"
+      ],
+      "answerIndex": 2,
+      "explanation": "The ceiling cables are the only work that becomes hard to reach after a fixed time, and they must be tested before noon. The other jobs can wait without causing rework.",
+      "points": 1
+    },
+    {
+      "id": "onet-47-2111-00-11",
+      "skillId": "onet-troubleshooting",
+      "form": "A",
+      "type": "mcq",
+      "difficulty": 1,
+      "prompt": "A desk lamp does not light when it is plugged into a socket. A phone charger works in the same socket. What is the most likely problem?",
+      "options": [
+        "The main breaker has tripped",
+        "The lamp or its bulb is faulty",
+        "The socket has lost its power",
+        "The whole building has no supply"
+      ],
+      "answerIndex": 1,
+      "explanation": "The charger proves that the socket has power, so the fault is in the lamp. A tripped breaker would stop the charger as well.",
+      "points": 1
+    },
+    {
+      "id": "onet-47-2111-00-12",
+      "skillId": "onet-troubleshooting",
+      "form": "A",
+      "type": "mcq",
+      "difficulty": 2,
+      "prompt": "A breaker trips as soon as it is reset, even with every lamp and appliance on that circuit disconnected. The breaker was tested and is good. Where is the fault most likely to be?",
+      "options": [
+        "In the fixed wiring or a socket on that circuit",
+        "In one of the appliances that was disconnected",
+        "In the wiring of the circuit next to this one",
+        "In the supply cable that feeds the building"
+      ],
+      "answerIndex": 0,
+      "explanation": "With the loads removed and the breaker good, only the circuit's own wiring and sockets are left. A disconnected appliance cannot trip the breaker.",
+      "points": 1
+    },
+    {
+      "id": "onet-47-2111-00-13",
+      "skillId": "work-4-a-1-b-2-l-3",
+      "form": "A",
+      "type": "mcq",
+      "difficulty": 2,
+      "prompt": "You will do an insulation resistance test, which puts a high test voltage on the wiring. The circuit has electronic dimmers and sensors. What should you do with them before the test?",
+      "options": [
+        "Disconnect them, because the test can damage them",
+        "Turn them fully up, because the test needs current",
+        "Leave them in, because they are safe when turned off",
+        "Wrap them in tape, because tape blocks the voltage"
+      ],
+      "answerIndex": 0,
+      "explanation": "The high test voltage can destroy electronic parts, so they are taken out of the circuit first. Switching them off does not always separate them from the wiring.",
+      "points": 1
+    },
+    {
+      "id": "onet-47-2111-00-14",
+      "skillId": "work-4-a-1-b-2-l-3",
+      "form": "A",
+      "type": "mcq",
+      "difficulty": 3,
+      "prompt": "At the far socket of a circuit, the voltage is normal with nothing plugged in, but it falls sharply when a heater is on. At the panel, the voltage stays steady. The heater and cable size are correct. What is the most likely cause?",
+      "options": [
+        "A wire that is completely broken",
+        "A weak supply to the building",
+        "A heater that draws no current",
+        "A poor connection in the circuit"
+      ],
+      "answerIndex": 3,
+      "explanation": "A poor connection adds resistance, so voltage is lost there only when current flows. A weak supply would also show as a drop at the panel.",
+      "points": 1
+    },
+    {
+      "id": "onet-47-2111-00-15",
+      "skillId": "work-4-a-3-a-2-t-1",
+      "form": "A",
+      "type": "mcq",
+      "difficulty": 1,
+      "prompt": "You are connecting a wire to a screw terminal in a new socket. How much insulation should you remove from the wire?",
+      "options": [
+        "As much as you can, for the best contact",
+        "None, because the screw cuts through it",
+        "Only the length that the terminal needs",
+        "Twice the terminal length, to be safe"
+      ],
+      "answerIndex": 2,
+      "explanation": "The right length gives full contact and leaves no bare wire outside the terminal. Removing too much leaves live metal exposed.",
+      "points": 1
+    },
+    {
+      "id": "onet-47-2111-00-16",
+      "skillId": "work-4-a-3-a-2-t-1",
+      "form": "A",
+      "type": "mcq",
+      "difficulty": 2,
+      "prompt": "A customer wants a ceiling fan where a light now hangs. The ceiling box was made to hold only a light. What should you do?",
+      "options": [
+        "Use longer screws to fix the fan to the light box",
+        "Glue the light box to the ceiling, then hang the fan",
+        "Hang the fan on the box and run it at low speed only",
+        "Fit a support made for fans, then mount the fan on it"
+      ],
+      "answerIndex": 3,
+      "explanation": "A fan is heavy and moves all the time, so it needs a support rated for fans. Longer screws do not make a light box strong enough.",
+      "points": 1
+    },
+    {
+      "id": "onet-47-2111-00-17",
+      "skillId": "work-4-a-3-a-2-ah-5",
+      "form": "A",
+      "type": "short",
+      "difficulty": 2,
+      "prompt": "You and a helper will pull new wires through a long, empty conduit with several bends. Describe how you would prepare and carry out the pull so that the wires are not damaged.",
+      "checklist": [
+        "Checks that the conduit is clear and has no sharp edges at the ends",
+        "Fixes the wires firmly and smoothly to a pull rope or fish tape",
+        "Has one person feed the wires straight in while the other pulls steadily"
+      ],
+      "points": 3
+    },
+    {
+      "id": "onet-47-2111-00-18",
+      "skillId": "work-4-a-3-b-5-b-2",
+      "form": "A",
+      "type": "short",
+      "difficulty": 2,
+      "prompt": "A wall socket has brown burn marks, and you suspect that one of its wires is loose. Describe how you would repair it safely.",
+      "checklist": [
+        "Switches off and secures the circuit, then tests that the socket is dead",
+        "Replaces the burnt socket and cuts back or replaces any heat-damaged wire",
+        "Makes the new connections tight and tests the socket after the power is back on"
+      ],
+      "points": 3
+    },
+    {
+      "id": "onet-47-2111-00-19",
+      "skillId": "onet-building-and-construction",
+      "form": "A",
+      "type": "short",
+      "difficulty": 2,
+      "prompt": "Tomorrow the builders will cover the walls where you have installed cables and boxes. Describe what you would check today, before the walls are closed.",
+      "checklist": [
+        "Checks that boxes and cables are where the latest drawing shows them",
+        "Checks that cables are fixed and protected from nails, screws and sharp edges",
+        "Tests the cables and makes sure that any required inspection is done first"
+      ],
+      "points": 3
+    },
+    {
+      "id": "onet-47-2111-00-20",
+      "skillId": "work-4-a-2-b-2-o-7",
+      "form": "A",
+      "type": "practical",
+      "difficulty": 3,
+      "prompt": "Practical task: A small workshop needs new wiring for two fixed machines, ceiling lights and some wall sockets. There is no drawing yet. Write the steps you would take, in order, to make a wiring layout that another electrician could install from.",
+      "checklist": [
+        "Visits and measures the room, and marks doors, windows and fixed equipment",
+        "Lists the electrical load of each machine and the other equipment",
+        "Places the machines' supply points, lights, switches, sockets and panel on the plan",
+        "Groups the loads into circuits and shows each cable route and its protection",
+        "Checks the drawing against local rules and gets it approved before work starts"
+      ],
+      "points": 5
+    }
+  ]
+}

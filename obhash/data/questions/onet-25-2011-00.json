@@ -1,0 +1,336 @@
+{
+  "roleId": "onet-25-2011-00",
+  "reviewed": false,
+  "questions": [
+    {
+      "id": "onet-25-2011-00-01",
+      "skillId": "work-4-a-4-b-3-a-4",
+      "form": "A",
+      "type": "mcq",
+      "difficulty": 2,
+      "prompt": "Your 3-year-olds only wet their fingertips when you send them to wash their hands before lunch. What is the best way to teach them to wash properly?",
+      "options": [
+        "Explain at circle time how germs cause illness",
+        "Show each step at the sink while they copy you",
+        "Wash every child's hands for them before lunch",
+        "Send back any child whose hands are not clean"
+      ],
+      "answerIndex": 1,
+      "explanation": "Young children learn a routine by seeing it and doing it at the same time. Washing for them gets hands clean today, but they do not learn the skill.",
+      "points": 1
+    },
+    {
+      "id": "onet-25-2011-00-02",
+      "skillId": "work-4-a-4-b-3-a-4",
+      "form": "A",
+      "type": "mcq",
+      "difficulty": 3,
+      "prompt": "The group is ready to go outside. A 4-year-old pulls at his coat zip, gets upset and says, \"You do it!\" He can pull a zip up, but he cannot join the two sides. What is the best response?",
+      "options": [
+        "Zip the coat for him, so that the others do not have to wait",
+        "Tell him that big children can do it, and wait until he does",
+        "Let him go out with his coat open and practise another day",
+        "Join the two sides for him, and let him pull the zip up himself"
+      ],
+      "answerIndex": 3,
+      "explanation": "You help only with the part he cannot do yet, so he still succeeds and the group soon moves. Doing it all teaches him that being upset gets the job done for him.",
+      "points": 1
+    },
+    {
+      "id": "onet-25-2011-00-03",
+      "skillId": "work-4-a-2-b-2-e-3",
+      "form": "A",
+      "type": "mcq",
+      "difficulty": 1,
+      "prompt": "You are choosing the words for a classroom rule for 3-year-olds. Which rule will they understand and follow best?",
+      "options": [
+        "\"We walk inside.\"",
+        "\"No running, ever!\"",
+        "\"Behave properly.\"",
+        "\"Respect our space.\""
+      ],
+      "answerIndex": 0,
+      "explanation": "It is short and tells children exactly what to do. \"No running\" says only what to stop, and the other two are too vague for this age.",
+      "points": 1
+    },
+    {
+      "id": "onet-25-2011-00-04",
+      "skillId": "work-4-a-2-b-2-e-3",
+      "form": "A",
+      "type": "mcq",
+      "difficulty": 2,
+      "prompt": "Every day, children push each other while they wait for a turn on the slide. You have reminded them many times to be kind. What should you try next?",
+      "options": [
+        "Close the slide for the week, so that they learn a lesson",
+        "Send the first child who pushes inside for the whole playtime",
+        "Remind them again, in a louder and more serious voice",
+        "Mark waiting spots on the ground and practise taking turns"
+      ],
+      "answerIndex": 3,
+      "explanation": "Marks on the ground show children where to wait, and practice teaches them how. Closing the slide stops the pushing but teaches nothing about waiting.",
+      "points": 1
+    },
+    {
+      "id": "onet-25-2011-00-05",
+      "skillId": "work-4-a-3-b-6-l-4",
+      "form": "A",
+      "type": "mcq",
+      "difficulty": 2,
+      "prompt": "The children are cutting paper shapes. One girl has weak hand muscles and cannot open normal scissors. She wants to join in. What is the best change?",
+      "options": [
+        "Cut the shapes for her, so that her work looks like the others",
+        "Give her crayons to use while the other children cut",
+        "Give her scissors that spring open and thick paper strips",
+        "Give her the same scissors and more time to finish"
+      ],
+      "answerIndex": 2,
+      "explanation": "Easier tools let her practise the same skill as the others. More time does not help if her hand cannot open the scissors.",
+      "points": 1
+    },
+    {
+      "id": "onet-25-2011-00-06",
+      "skillId": "work-4-a-3-b-6-l-4",
+      "form": "A",
+      "type": "mcq",
+      "difficulty": 3,
+      "prompt": "A 4-year-old joined three weeks ago and is new to the language used in class. She joins in games, follows others and points, but does not speak. Her parents say she talks a lot at home. What should you do?",
+      "options": [
+        "Ask her to say one word in front of the group each day",
+        "Ask her parents to stop using their own language at home",
+        "Leave her alone until she begins to speak by herself",
+        "Use pictures and gestures, and accept pointing as an answer"
+      ],
+      "answerIndex": 3,
+      "explanation": "Many children listen for a while before they speak a new language, and she is already taking part. Pressure to speak in front of others can make her more silent.",
+      "points": 1
+    },
+    {
+      "id": "onet-25-2011-00-07",
+      "skillId": "onet-education-and-training",
+      "form": "A",
+      "type": "mcq",
+      "difficulty": 1,
+      "prompt": "You want 3-year-olds to understand what \"four\" means, not only to say the word. Which activity is best?",
+      "options": [
+        "Singing the numbers from one to ten together",
+        "Touching and counting four blocks, one by one",
+        "Tracing over the number 4 on a sheet of paper",
+        "Looking at a wall poster of the numbers 1 to 10"
+      ],
+      "answerIndex": 1,
+      "explanation": "Touching one block for each number links the word to a real amount. Singing teaches the order of the words, but a child can sing them without knowing how many four is.",
+      "points": 1
+    },
+    {
+      "id": "onet-25-2011-00-08",
+      "skillId": "onet-education-and-training",
+      "form": "A",
+      "type": "mcq",
+      "difficulty": 2,
+      "prompt": "You are reading a story about a lost bear to 4-year-olds. You want to build their thinking and language. Which question should you ask in the middle of the story?",
+      "options": [
+        "\"What do you think the bear will do next?\"",
+        "\"Is the bear in this picture big and brown?\"",
+        "\"Are you all sitting still and listening?\"",
+        "\"Can you all say the word 'bear' after me?\""
+      ],
+      "answerIndex": 0,
+      "explanation": "It has many possible answers, so children must use the story and form their own sentences. The question about the picture needs only \"yes\".",
+      "points": 1
+    },
+    {
+      "id": "onet-25-2011-00-09",
+      "skillId": "onet-instructing",
+      "form": "A",
+      "type": "mcq",
+      "difficulty": 2,
+      "prompt": "You say, \"Put the toys away, wash your hands, get your bags and sit on the carpet.\" Most of your 3-year-olds stop after the toys or wander around. What should you change?",
+      "options": [
+        "Say the whole list again, more slowly and more loudly",
+        "Say the list once, then reward the first child to finish it",
+        "Give one step, wait until it is done, then give the next",
+        "Explain why each of the four steps is important to do"
+      ],
+      "answerIndex": 2,
+      "explanation": "Four steps are too many for most 3-year-olds to hold in mind. Saying the list more slowly still leaves them with four things to remember.",
+      "points": 1
+    },
+    {
+      "id": "onet-25-2011-00-10",
+      "skillId": "onet-instructing",
+      "form": "A",
+      "type": "mcq",
+      "difficulty": 3,
+      "prompt": "A 4-year-old builds a tower with small blocks at the bottom and big ones on top. It falls three times. She is still interested and asks, \"Why does it fall?\" Which response helps her learn the most?",
+      "options": [
+        "Build it again for her, with the big blocks at the bottom",
+        "Ask, \"What could happen if you start with a big block?\"",
+        "Say, \"Keep trying, and I am sure you will get it soon!\"",
+        "Explain that a wide base makes a tower more stable"
+      ],
+      "answerIndex": 1,
+      "explanation": "The question points her to the useful idea but leaves the test and the discovery to her. Encouragement alone gives her nothing new to try after three falls.",
+      "points": 1
+    },
+    {
+      "id": "onet-25-2011-00-11",
+      "skillId": "work-4-a-3-a-2-af-1",
+      "form": "A",
+      "type": "mcq",
+      "difficulty": 1,
+      "prompt": "You want children to choose puzzles and art materials by themselves and put them back after use. How should you store the materials?",
+      "options": [
+        "In a closed cupboard that an adult opens on request",
+        "In one large box, with everything mixed together",
+        "On low, open shelves with a picture label for each",
+        "On a high shelf where children can see everything"
+      ],
+      "answerIndex": 2,
+      "explanation": "Children can see and reach each item, and the picture shows where it goes back. A high shelf lets them see, but they need an adult or may climb.",
+      "points": 1
+    },
+    {
+      "id": "onet-25-2011-00-12",
+      "skillId": "work-4-a-3-a-2-af-1",
+      "form": "A",
+      "type": "mcq",
+      "difficulty": 2,
+      "prompt": "The block area is between the door and the book corner. Children walk through it and knock towers down, and readers complain about the noise. What is the best solution?",
+      "options": [
+        "Make a rule that towers must be lower than a child's knee",
+        "Let children use the blocks only when no one is reading",
+        "Put a sign by the blocks asking people to walk around",
+        "Move the blocks to a corner away from the path and the books"
+      ],
+      "answerIndex": 3,
+      "explanation": "The layout causes both problems, so changing it removes both. Limiting block time makes it quieter, but people would still walk through the towers.",
+      "points": 1
+    },
+    {
+      "id": "onet-25-2011-00-13",
+      "skillId": "work-4-a-4-a-5-i-8",
+      "form": "A",
+      "type": "mcq",
+      "difficulty": 2,
+      "prompt": "A parent brings a packet of biscuits to share for a birthday. One child in the group has a food allergy. What should you do before snack time?",
+      "options": [
+        "Check the ingredients against the child's allergy plan",
+        "Give the child a very small piece first and watch him",
+        "Ask the child whether he has eaten these biscuits before",
+        "Serve everyone, and keep his medicine near the table"
+      ],
+      "answerIndex": 0,
+      "explanation": "The label and the plan tell you whether the food is safe before anyone eats it. Even a tiny amount can cause a serious reaction, so a test bite is dangerous.",
+      "points": 1
+    },
+    {
+      "id": "onet-25-2011-00-14",
+      "skillId": "work-4-a-4-a-5-i-8",
+      "form": "A",
+      "type": "mcq",
+      "difficulty": 3,
+      "prompt": "During circle time, you see that a 4-year-old has wet himself. He looks down and says nothing. The other children have not noticed, and another teacher is in the room. What should you do?",
+      "options": [
+        "Quietly take him out to change, while the other teacher leads",
+        "Finish the circle quickly, then help him when the rest leave",
+        "Tell the group that accidents happen, so that he is not ashamed",
+        "Ask him in front of you all whether he needs the toilet"
+      ],
+      "answerIndex": 0,
+      "explanation": "He gets dry quickly, and his privacy is kept. Telling the group is kindly meant, but it shows everyone something they had not noticed.",
+      "points": 1
+    },
+    {
+      "id": "onet-25-2011-00-15",
+      "skillId": "work-4-a-4-b-6-g-8",
+      "form": "A",
+      "type": "mcq",
+      "difficulty": 1,
+      "prompt": "You are starting a progress meeting with a child's parents. What is the best way to begin?",
+      "options": [
+        "Give them a list of the skills their child does not have yet",
+        "Compare their child with the most advanced child in the group",
+        "Describe something their child does well, with a real example",
+        "Ask them why their child finds some of the activities hard"
+      ],
+      "answerIndex": 2,
+      "explanation": "A true, specific strength shows that you know the child and helps parents to listen. Beginning with a list of gaps can make them defensive before the talk has started.",
+      "points": 1
+    },
+    {
+      "id": "onet-25-2011-00-16",
+      "skillId": "work-4-a-4-b-6-g-8",
+      "form": "A",
+      "type": "mcq",
+      "difficulty": 2,
+      "prompt": "Over two months, you have noted that a 3-year-old often does not turn when called and uses very few words. How should you raise this with his parents?",
+      "options": [
+        "Tell them that he most probably has a hearing or speech disorder",
+        "Describe what you have noted and suggest a professional check",
+        "Say that all children differ, and that he will catch up soon",
+        "Wait until the end of the year, to be sure before you speak"
+      ],
+      "answerIndex": 1,
+      "explanation": "Parents need the facts and a clear next step, and early checks help most. A teacher should not name a disorder, because that is a specialist's job.",
+      "points": 1
+    },
+    {
+      "id": "onet-25-2011-00-17",
+      "skillId": "work-4-a-2-b-2-e-3",
+      "form": "A",
+      "type": "short",
+      "difficulty": 2,
+      "prompt": "It is the first week with a new group of eighteen 4-year-olds. Explain how you would set up and teach the classroom rules.",
+      "checklist": [
+        "Chooses only a few short rules that say what to do",
+        "Teaches the rules by showing, with pictures, role play or practice",
+        "Keeps rules going with praise, reminders and the same calm response each time"
+      ],
+      "points": 3
+    },
+    {
+      "id": "onet-25-2011-00-18",
+      "skillId": "work-4-a-3-b-6-l-4",
+      "form": "A",
+      "type": "short",
+      "difficulty": 2,
+      "prompt": "Story time lasts 15 minutes. One 4-year-old enjoys the first few minutes, then rolls on the floor and disturbs others. Explain how you would change story time so that he can take part.",
+      "checklist": [
+        "Shortens the sitting time or breaks it up",
+        "Gives him something active to do, such as holding a puppet, turning pages or doing actions",
+        "Watches whether the change works and adjusts it, or looks for what triggers the behaviour"
+      ],
+      "points": 3
+    },
+    {
+      "id": "onet-25-2011-00-19",
+      "skillId": "onet-education-and-training",
+      "form": "A",
+      "type": "short",
+      "difficulty": 2,
+      "prompt": "A father says, \"The children only play with water and cups here. When will they start to learn?\" Explain to him what children learn from this play and how you guide it.",
+      "checklist": [
+        "Names an early maths or science idea, such as full and empty, more and less, or comparing sizes",
+        "Names another area of growth, such as language, sharing or hand control",
+        "Says how the teacher guides it, such as by asking questions, adding new words or choosing the materials"
+      ],
+      "points": 3
+    },
+    {
+      "id": "onet-25-2011-00-20",
+      "skillId": "work-4-a-4-b-3-a-4",
+      "form": "A",
+      "type": "practical",
+      "difficulty": 3,
+      "prompt": "Practical task: Adults now serve and clear every snack for your sixteen 4-year-olds. You want the children to serve themselves and clear their own places within two weeks. Some spill easily, and one has a food allergy. Give the steps, in order, to teach this.",
+      "checklist": [
+        "Prepares the area with child-sized items, such as small jugs, light bowls and cloths in reach",
+        "Breaks the routine into small steps and shows each one",
+        "Starts small, with a few children or one new step at a time, before the whole group does it",
+        "Keeps it clean and safe, with hand washing and a clear plan for the child with the allergy",
+        "Treats spills calmly, praises effort, and reduces adult help as the children improve"
+      ],
+      "points": 5
+    }
+  ]
+}

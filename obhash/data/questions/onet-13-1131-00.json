@@ -1,0 +1,336 @@
+{
+  "questions": [
+    {
+      "answerIndex": 2,
+      "difficulty": 2,
+      "explanation": "Learning a business's goals and giving priorities helps you build trust and tailor a proposal that fits their needs. Sending a generic packet immediately misses the chance to align the sponsorship with what matters to them.",
+      "form": "A",
+      "id": "onet-13-1131-00-01",
+      "options": [
+        "Send your annual report with a standard sponsorship packet right away",
+        "Ask a board member to call them and request a major gift directly",
+        "Meet with their contact to learn their goals and giving priorities",
+        "Put their company logo on your next event flyer to show appreciation"
+      ],
+      "points": 1,
+      "prompt": "A local business shows interest in supporting your organization's youth program. Before sending a sponsorship proposal, what should you do first?",
+      "skillId": "work-4-a-4-a-4-a-2",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 0,
+      "difficulty": 3,
+      "explanation": "Expressing gratitude for past gifts while exploring alignment with new priorities keeps the partnership open. Resubmitting the same proposal for a smaller amount ignores their strategic shift and misses other ways to collaborate.",
+      "form": "A",
+      "id": "onet-13-1131-00-02",
+      "options": [
+        "Thank them for past gifts and ask to meet about shared goals for other work",
+        "Send the same program proposal again with a smaller sponsorship request amount",
+        "Pause all communication for a year until their new leadership settles in",
+        "Ask your board members to contact their executives to reconsider the change"
+      ],
+      "points": 1,
+      "prompt": "A long-time corporate partner gets new leadership and shifts its giving away from your main program. How should you respond to keep the relationship?",
+      "skillId": "work-4-a-4-a-4-a-2",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 3,
+      "difficulty": 1,
+      "explanation": "Setting the fundraising goal and estimating costs ensures the venue and ticket pricing will produce net funds for the organization. Ordering banners or drafting speeches comes after the budget and venue are confirmed.",
+      "form": "A",
+      "id": "onet-13-1131-00-03",
+      "options": [
+        "Print thank-you letters for all expected table sponsors",
+        "Draft the closing speech for the evening's keynote speaker",
+        "Order promotional banners with the event date and schedule",
+        "Set the fundraising target and estimate the event budget"
+      ],
+      "points": 1,
+      "prompt": "You are planning your organization's annual fundraising gala. Which step should you complete before booking a venue and sending invitations?",
+      "skillId": "work-4-a-4-b-4-h-3",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 1,
+      "difficulty": 2,
+      "explanation": "Reaching out personally by phone and targeted letter to loyal past donors bypasses low email visibility and raises response rates. Sending the same email daily frustrates supporters and increases unsubscribes.",
+      "form": "A",
+      "id": "onet-13-1131-00-04",
+      "options": [
+        "Extend the campaign by two months while keeping the exact same schedule",
+        "Call past loyal donors personally and send targeted follow-up letters",
+        "End the campaign immediately and wait until next year to try again",
+        "Send the exact same appeal email every morning to your whole contact list"
+      ],
+      "points": 1,
+      "prompt": "Halfway through a six-week annual giving campaign, donations are far below target because email open rates are low. What is the best action?",
+      "skillId": "work-4-a-4-b-4-h-3",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 1,
+      "difficulty": 2,
+      "explanation": "Checking which record belongs to the donor prevents attributing a gift to the wrong person or losing historical data. Deleting a profile right away could erase another supporter's giving record.",
+      "form": "A",
+      "id": "onet-13-1131-00-05",
+      "options": [
+        "Create a third profile so the new gift is logged without delay",
+        "Verify which profile matches the donor before recording the gift",
+        "Delete the older profile immediately and log the gift under the other",
+        "Record the gift under an anonymous account to save cleanup time"
+      ],
+      "points": 1,
+      "prompt": "You receive a donation from Samira Patel, and the donor database already has two profiles with that name and different addresses. What should you do?",
+      "skillId": "work-4-a-3-b-6-h-14",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 3,
+      "difficulty": 3,
+      "explanation": "Recording the annual mail limit ensures future campaigns honor her request without exposing confidential health details to all database users. Leaving the database untouched would cause unwanted mailings later.",
+      "form": "A",
+      "id": "onet-13-1131-00-06",
+      "options": [
+        "Add the health details to shared profile notes and update the mail setting",
+        "Leave the database untouched so no private information is saved anywhere",
+        "Mark the donor as do-not-contact so staff stop sending any future appeals",
+        "Update the mail setting to annual and omit the private health details"
+      ],
+      "points": 1,
+      "prompt": "During a call, a donor shares a private health issue she wants kept confidential and asks to receive mail only once a year. How should you update the database?",
+      "skillId": "work-4-a-3-b-6-h-14",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 0,
+      "difficulty": 1,
+      "explanation": "The SUM function adds all numeric values in the specified cell range to give the total raised. COUNT only counts how many cells contain numbers rather than adding their amounts.",
+      "form": "A",
+      "id": "onet-13-1131-00-07",
+      "options": [
+        "=SUM(B2:B50)",
+        "=COUNT(B2:B50)",
+        "=TOTAL(B2:B50)",
+        "=AVERAGE(B2:B50)"
+      ],
+      "points": 1,
+      "prompt": "In Microsoft Excel, donor names are in column A and donation amounts are in cells B2 through B50. Which formula calculates the total money raised?",
+      "skillId": "excel",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 2,
+      "difficulty": 2,
+      "explanation": "SUMIF checks the campaign column for Annual Gala and adds only the matching gift amounts from column C. COUNTIF counts matching rows instead of totaling gift amounts and only accepts two arguments.",
+      "form": "A",
+      "id": "onet-13-1131-00-08",
+      "options": [
+        "=SUM(B2:B200, \"Annual Gala\", C2:C200)",
+        "=COUNTIF(B2:B200, \"Annual Gala\", C2:C200)",
+        "=SUMIF(B2:B200, \"Annual Gala\", C2:C200)",
+        "=IF(B2:B200=\"Annual Gala\", SUM(C2:C200))"
+      ],
+      "points": 1,
+      "prompt": "In Microsoft Excel, cells B2:B200 list campaign names and cells C2:C200 list gift amounts. Which formula totals donations only for the \"Annual Gala\" campaign?",
+      "skillId": "excel",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 0,
+      "difficulty": 2,
+      "explanation": "Placing the logo and footer on the Slide Master applies them consistently across slides and lets you update them once. Copying and pasting onto every slide takes longer and often causes alignment shifts.",
+      "form": "A",
+      "id": "onet-13-1131-00-09",
+      "options": [
+        "Add the logo and footer on the Slide Master",
+        "Copy and paste the logo onto all fifteen slides",
+        "Insert the logo as a background picture on one slide",
+        "Group the logo with the title box on every layout"
+      ],
+      "points": 1,
+      "prompt": "You are creating a 15-slide sponsor pitch deck in Microsoft PowerPoint and need the organization's logo and footer in the exact same place on every slide. What is the fastest way to do this?",
+      "skillId": "sw-microsoft-powerpoint",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 2,
+      "difficulty": 3,
+      "explanation": "Saving a separate copy and removing hidden slides and speaker notes ensures confidential details cannot be viewed when the sponsor opens the file. Leaving slides hidden or using Slide Show mode still keeps the hidden data inside the file.",
+      "form": "A",
+      "id": "onet-13-1131-00-10",
+      "options": [
+        "Leave the hidden slides as they are since Slide Show view skips them",
+        "Set the file to open in Slide Show view so notes stay off the screen",
+        "Save a separate copy and delete the hidden slides and speaker notes",
+        "Change the font color of the speaker notes to match the background"
+      ],
+      "points": 1,
+      "prompt": "Your PowerPoint pitch deck has hidden slides with internal budget notes and rough speaker notes. Before emailing the file to a prospective sponsor, what should you do?",
+      "skillId": "sw-microsoft-powerpoint",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 1,
+      "difficulty": 1,
+      "explanation": "Sending a prompt thank-you that explains how the gift helps builds trust and encourages future giving. Waiting until the end of the year or skipping modest gifts makes new supporters feel overlooked.",
+      "form": "A",
+      "id": "onet-13-1131-00-11",
+      "options": [
+        "Wait until the end of the year to thank all donors in one single letter",
+        "Send a prompt thank-you message showing how the gift helps your work",
+        "Skip thanking modest gifts so staff can focus only on major donors",
+        "Send an automatic reply that immediately asks them to give even more"
+      ],
+      "points": 1,
+      "prompt": "A first-time donor gives a modest online gift to your organization. What is the best way to handle donor acknowledgment?",
+      "skillId": "onet-customer-and-personal-service",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 3,
+      "difficulty": 2,
+      "explanation": "Apologizing sincerely, confirming their gift, and checking their database record reassures the donor and prevents repeat errors. Making excuses about mailing schedules feels dismissive to a committed supporter.",
+      "form": "A",
+      "id": "onet-13-1131-00-12",
+      "options": [
+        "Explain that mailings are scheduled weeks ahead and cannot be stopped",
+        "Tell the donor to simply recycle the letter and ignore the request",
+        "Ask the donor to send proof of payment so you can verify their gift",
+        "Apologize, confirm their gift was received, and check their record"
+      ],
+      "points": 1,
+      "prompt": "A loyal donor calls upset because they received a fundraising appeal two days after making their annual gift. How should you respond?",
+      "skillId": "onet-customer-and-personal-service",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 3,
+      "difficulty": 2,
+      "explanation": "Showing a real human impact and connecting a gift directly to meals helps donors see the difference they can make. Focusing mainly on organizational budget shortfalls or internal awards centers the organization rather than the people served.",
+      "form": "A",
+      "id": "onet-13-1131-00-13",
+      "options": [
+        "A summary of your organization's budget shortfall and rising staff costs",
+        "A long timeline of your organization's founding and past board awards",
+        "A technical report of warehouse inventory metrics without a donation ask",
+        "A story of a family helped and how a specific gift provides meals"
+      ],
+      "points": 1,
+      "prompt": "You are writing a direct mail letter to recruit new donors for a community food bank. Which message is most effective?",
+      "skillId": "onet-sales-and-marketing",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 1,
+      "difficulty": 3,
+      "explanation": "A modest upgrade or monthly giving option paired with clear added impact gives loyal donors an achievable way to do more. Asking everyone to double their gift or pitching a high-priced gala often feels out of reach.",
+      "form": "A",
+      "id": "onet-13-1131-00-14",
+      "options": [
+        "Send a standard campaign email asking every donor to double their gift",
+        "Present a modest upgrade or monthly option with clear extra impact",
+        "Keep sending the exact same annual appeal and wait for larger gifts",
+        "Invite them to a high-priced gala costing ten times their normal gift"
+      ],
+      "points": 1,
+      "prompt": "Many donors have given the exact same amount every year for three years. Which marketing strategy is best to encourage higher giving?",
+      "skillId": "onet-sales-and-marketing",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 2,
+      "difficulty": 1,
+      "explanation": "In a short talk, listeners remember a clear need, real results, and a simple next step to support your work. Reading financial statements or technical rules in three minutes overwhelms the audience.",
+      "form": "A",
+      "id": "onet-13-1131-00-15",
+      "options": [
+        "Reading your organization's full financial statement line by line",
+        "Listing every staff member's job title and daily administrative tasks",
+        "Sharing the need, your impact, and a clear way listeners can help",
+        "Explaining internal grant rules using detailed technical terms"
+      ],
+      "points": 1,
+      "prompt": "You have three minutes to speak about your nonprofit at a local service club meeting. What should be your main focus?",
+      "skillId": "onet-speaking",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 0,
+      "difficulty": 2,
+      "explanation": "Asking open questions and giving the donor space to respond reveals what resonates with them and guides the conversation. Talking continuously prevents you from hearing their questions or priorities.",
+      "form": "A",
+      "id": "onet-13-1131-00-16",
+      "options": [
+        "Ask open questions to hear their thoughts and pause to listen",
+        "Keep talking non-stop so there are no awkward moments of silence",
+        "Read through your full slide deck again to reinforce every detail",
+        "End the meeting immediately and follow up with a quote by email"
+      ],
+      "points": 1,
+      "prompt": "During a one-on-one meeting with a potential major donor, you finish explaining a new program. What should you do next?",
+      "skillId": "onet-speaking",
+      "type": "mcq"
+    },
+    {
+      "checklist": [
+        "Reviews the funder's guidelines, eligibility criteria, and submission deadline",
+        "Gathers required program details, budget numbers, and supporting documents from staff",
+        "Writes, reviews, and submits the complete proposal before the deadline"
+      ],
+      "difficulty": 2,
+      "form": "A",
+      "id": "onet-13-1131-00-17",
+      "points": 3,
+      "prompt": "Your organization wants to apply for a foundation grant to fund an after-school reading program, and the deadline is in four weeks. In 2 to 5 sentences, describe how you would prepare and submit the grant package.",
+      "skillId": "work-4-a-4-b-4-h-3",
+      "type": "short"
+    },
+    {
+      "checklist": [
+        "Checks for existing records before adding new guests to avoid duplicates",
+        "Updates changed contact details and marks returned mailing addresses as invalid",
+        "Logs each pledge amount and payment schedule accurately in the donor's record"
+      ],
+      "difficulty": 2,
+      "form": "A",
+      "id": "onet-13-1131-00-18",
+      "points": 3,
+      "prompt": "After a large fundraising dinner, you have sign-in sheets from new guests, returned mail envelopes from earlier appeals, and pledge cards with updated phone numbers. In 2 to 5 sentences, explain how you would update the donor database.",
+      "skillId": "work-4-a-3-b-6-h-14",
+      "type": "short"
+    },
+    {
+      "checklist": [
+        "Checks that columns have clear headers and gift amounts are stored as numbers",
+        "Inserts a PivotTable or sets up a campaign summary table using SUMIF and COUNTIF",
+        "Summarizes both the total amount raised and the gift count for each campaign"
+      ],
+      "difficulty": 2,
+      "form": "A",
+      "id": "onet-13-1131-00-19",
+      "points": 3,
+      "prompt": "You exported 1,500 donation rows into Microsoft Excel with columns for donor name, gift date, campaign, and gift amount. Your manager needs a summary showing total funds raised and number of gifts for each campaign. In 2 to 5 sentences, explain how you would create this in Excel.",
+      "skillId": "excel",
+      "type": "short"
+    },
+    {
+      "checklist": [
+        "Reviews the donor's past giving history, notes, and communication preferences in the database",
+        "Checks with colleagues or board members who know the donor for any recent context",
+        "Reaches out personally by phone or handwritten note without asking for a gift",
+        "Listens to the donor's feedback and shares a relevant update on past impact",
+        "Agrees on next steps and records the outcome and follow-up plan in the database"
+      ],
+      "difficulty": 3,
+      "form": "A",
+      "id": "onet-13-1131-00-20",
+      "points": 5,
+      "prompt": "Practical task: A major individual donor supported your organization generously for four years, stopped giving last year, and has not replied to recent mass emails. List the steps, in order, to rebuild this relationship.",
+      "skillId": "work-4-a-4-a-4-a-2",
+      "type": "practical"
+    }
+  ],
+  "reviewed": false,
+  "roleId": "onet-13-1131-00"
+}

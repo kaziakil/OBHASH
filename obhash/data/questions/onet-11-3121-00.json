@@ -1,0 +1,336 @@
+{
+  "questions": [
+    {
+      "answerIndex": 1,
+      "difficulty": 2,
+      "explanation": "Bringing both departments together uncovers process gaps and creates a shared intake standard. Bypassing Finance breaks budget controls, while blaming Engineering or delaying candidates fails to fix the root cause.",
+      "form": "A",
+      "id": "onet-11-3121-00-01",
+      "options": [
+        "Approve urgent offers without Finance sign-off so candidates stay",
+        "Meet both teams to map delays and agree on required details",
+        "Send Engineering a formal warning for incomplete hiring forms",
+        "Ask candidates to wait longer while Finance reviews each budget"
+      ],
+      "points": 1,
+      "prompt": "Engineering managers say Finance delays job offer approvals, causing strong candidates to accept other jobs. Finance says requests arrive with missing budget details. What should the HR manager do first?",
+      "skillId": "work-4-a-4-a-2-c-9",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 3,
+      "difficulty": 3,
+      "explanation": "Jointly examining the contract wording and past practice resolves interpretation disputes fairly and prevents repeat grievances. Backing one side or paying before checking sets harmful precedents and weakens trust.",
+      "form": "A",
+      "id": "onet-11-3121-00-02",
+      "options": [
+        "Tell supervisors to pause all weekend training until contract renewal",
+        "Back the supervisors publicly so management shows a united front",
+        "Pay the disputed overtime immediately to stop all worker complaints",
+        "Review past practice and contract language jointly with both sides"
+      ],
+      "points": 1,
+      "prompt": "Shift supervisors and union stewards disagree on whether weekend training counts toward overtime under the labor contract. Grievances are rising. What is the best action for the HR manager?",
+      "skillId": "work-4-a-4-a-2-c-9",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 2,
+      "difficulty": 1,
+      "explanation": "Clear priorities, deadlines, and check-ins keep onboarding on track while supporting junior staff. Doing all the work yourself prevents growth, and leaving them without guidance risks missed steps.",
+      "form": "A",
+      "id": "onet-11-3121-00-03",
+      "options": [
+        "Complete all onboarding paperwork personally to prevent any delays",
+        "Let the coordinators decide their own schedule without supervision",
+        "Set clear priorities, deadlines, and brief daily check-in times",
+        "Postpone all new-hire start dates until the specialist returns"
+      ],
+      "points": 1,
+      "prompt": "An HR manager assigns two junior coordinators to handle new-hire onboarding while the senior specialist is on leave. What should the HR manager do to support them?",
+      "skillId": "work-4-a-4-b-4-a-13",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 0,
+      "difficulty": 2,
+      "explanation": "Reviewing active roles together identifies whether the issue is capacity, process friction, or skill gaps. Issuing a warning or reassigning everything immediately may miss a real workload problem.",
+      "form": "A",
+      "id": "onet-11-3121-00-04",
+      "options": [
+        "Meet privately to review their open roles and remove bottlenecks",
+        "Issue a written warning immediately for missing hiring deadlines",
+        "Reassign all their open positions to another recruiter right away",
+        "Tell them to work extra hours until every candidate hears back"
+      ],
+      "points": 1,
+      "prompt": "A recruiter on your HR team keeps missing candidate follow-up deadlines and says their workload is unmanageable. What should you do first?",
+      "skillId": "work-4-a-4-b-4-a-13",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 0,
+      "difficulty": 2,
+      "explanation": "Benchmarking market pay and proposing targeted adjustments fixes the specific retention gap without overspending. Raising pay across every unrelated role wastes budget, and interviewing more people does not stop departures.",
+      "form": "A",
+      "id": "onet-11-3121-00-05",
+      "options": [
+        "Benchmark market pay and propose targeted compensation updates",
+        "Ask hiring managers to interview more candidates to fill gaps",
+        "Raise base pay equally for every role across the whole company",
+        "Remove shift allowances from job postings so expectations drop"
+      ],
+      "points": 1,
+      "prompt": "Exit interviews show several technicians left because nearby competitors pay more and offer better shift allowances. What should the HR manager do next?",
+      "skillId": "work-4-a-4-b-4-f-4",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 2,
+      "difficulty": 3,
+      "explanation": "HR must launch a prompt, impartial investigation regardless of business deals and protect the reporter from retaliation. Delaying action or transferring the complainant without investigating creates legal risk and erodes trust.",
+      "form": "A",
+      "id": "onet-11-3121-00-06",
+      "options": [
+        "Delay the inquiry until the deal closes, then hold a coaching talk",
+        "Move the employee to another team right away without an inquiry",
+        "Start a prompt, impartial investigation and prevent retaliation",
+        "Tell the sales director to warn the manager privately right away"
+      ],
+      "points": 1,
+      "prompt": "An employee reports unwelcome sexual remarks by a top sales manager. The sales director asks you to wait until a major client deal closes. What should you do?",
+      "skillId": "work-4-a-4-b-4-f-4",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 3,
+      "difficulty": 1,
+      "explanation": "SUMIF adds numbers in one column only when rows match a condition in another column. COUNTIF only counts matching rows rather than summing salary totals.",
+      "form": "A",
+      "id": "onet-11-3121-00-07",
+      "options": [
+        "Use COUNTIF to count how many staff belong to that department",
+        "Use VLOOKUP to return the first salary listed for that department",
+        "Use CONCAT to join the department names with their salary values",
+        "Use SUMIF to add the salaries that match that department name"
+      ],
+      "points": 1,
+      "prompt": "You have an Excel sheet listing each employee's department in column B and current salary in column D. Which function calculates the total salary cost for one specific department?",
+      "skillId": "excel",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 1,
+      "difficulty": 2,
+      "explanation": "An exact-match lookup on a unique employee ID matches each record reliably even when row order differs. Sorting by name and pasting risks misaligning rows or mixing up workers with identical names.",
+      "form": "A",
+      "id": "onet-11-3121-00-08",
+      "options": [
+        "Sort both sheets alphabetically by name, then copy and paste dates",
+        "Use XLOOKUP or VLOOKUP with an exact match on the employee ID",
+        "Use SUMIFS to total the hire dates where employee names match",
+        "Use Filter to hide inactive staff, then drag the dates downward"
+      ],
+      "points": 1,
+      "prompt": "You need to pull each worker's hire date from a master roster sheet into a benefits audit sheet using their unique employee ID. Rows are in different orders. What is the safest Excel method?",
+      "skillId": "excel",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 3,
+      "difficulty": 2,
+      "explanation": "Editing the Slide Master and theme colors applies branding updates across all linked slides at once. Updating slides one by one wastes time and often leaves misaligned elements.",
+      "form": "A",
+      "id": "onet-11-3121-00-09",
+      "options": [
+        "Save the deck as a PDF and edit the logo on each exported page",
+        "Paste the new logo onto each slide manually in Normal view",
+        "Group all slide shapes together and recolor them slide by slide",
+        "Update the Slide Master and theme colors across the deck"
+      ],
+      "points": 1,
+      "prompt": "You manage a 40-slide new-hire orientation deck in PowerPoint, and the company updates its logo and brand colors. What is the fastest way to update every slide consistently?",
+      "skillId": "sw-microsoft-powerpoint",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 1,
+      "difficulty": 3,
+      "explanation": "Pasting as an image or charting from a summary-only file ensures no hidden payroll tabs travel inside the presentation. Simply hiding Excel tabs still leaves the full workbook embedded inside PowerPoint.",
+      "form": "A",
+      "id": "onet-11-3121-00-10",
+      "options": [
+        "Hide the confidential Excel tabs before copying and embedding the chart",
+        "Paste the chart as an image or build it from a separate summary file",
+        "Shrink the chart font size so recipients cannot read raw data labels",
+        "Send the PowerPoint in Slide Sorter view so charts cannot be clicked"
+      ],
+      "points": 1,
+      "prompt": "You copy an Excel department turnover chart into PowerPoint to share with team leads, but the Excel file also has confidential individual pay tabs. How should you prevent data leaks?",
+      "skillId": "sw-microsoft-powerpoint",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 0,
+      "difficulty": 1,
+      "explanation": "Structured, job-related questions with a shared scoring rubric reduce bias and allow fair comparisons across candidates. Informal or personal questions introduce bias and poorly predict job performance.",
+      "form": "A",
+      "id": "onet-11-3121-00-11",
+      "options": [
+        "The same job-related questions and a clear scoring rubric",
+        "Different informal questions tailored to each person's resume",
+        "Personal lifestyle questions to see if they fit the team mood",
+        "Only technical tests without checking communication skills"
+      ],
+      "points": 1,
+      "prompt": "Your team is hiring a new payroll specialist and wants fair, accurate interviews. What should the interview panel use for every candidate?",
+      "skillId": "onet-personnel-and-human-resources",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 2,
+      "difficulty": 2,
+      "explanation": "Consistent documentation and progressive steps ensure fair treatment and protect the organization if the decision is challenged. Firing without prior records or writing notes afterward creates serious fairness and hearing risks.",
+      "form": "A",
+      "id": "onet-11-3121-00-12",
+      "options": [
+        "Fire the employee today and ask the manager to write notes later",
+        "Suspend the employee without pay until they promise to arrive on time",
+        "Document expectations, review records, and follow progressive steps",
+        "Transfer the employee quietly to another team with a lower pay grade"
+      ],
+      "points": 1,
+      "prompt": "A department head asks HR to fire an employee today for repeated lateness, but no prior warnings or attendance records were kept. What should the HR manager advise?",
+      "skillId": "onet-personnel-and-human-resources",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 2,
+      "difficulty": 2,
+      "explanation": "Early forecasting and cross-training prepare capacity smoothly before demand peaks. Hiring permanent staff for temporary spikes leaves excess payroll afterward, while reactive overtime drives burnout.",
+      "form": "A",
+      "id": "onet-11-3121-00-13",
+      "options": [
+        "Ban all employee vacation requests during the last six months",
+        "Wait until orders spike, then ask full-time staff to work doubles",
+        "Forecast staffing needs early and build a cross-trained pool",
+        "Hire permanent full-time workers to match the brief peak volume"
+      ],
+      "points": 1,
+      "prompt": "Production faces understaffing every holiday quarter, causing high overtime and burnout. As HR manager, how should you address this before the next peak season?",
+      "skillId": "onet-administration-and-management",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 0,
+      "difficulty": 3,
+      "explanation": "Securing executive alignment while addressing real operational concerns in a pilot builds buy-in without breaking company-wide standards. Permanent opt-outs fragment records, and top-down orders without input invite quiet noncompliance.",
+      "form": "A",
+      "id": "onet-11-3121-00-14",
+      "options": [
+        "Align leadership on goals, hear concerns, and run a pilot",
+        "Let those two divisions opt out permanently to keep peace",
+        "Send a strict directive requiring immediate use without input",
+        "Delay the entire rollout indefinitely until everyone agrees"
+      ],
+      "points": 1,
+      "prompt": "You must roll out a new performance review system across five divisions, but two division heads insist on keeping their old forms. What is the best management approach?",
+      "skillId": "onet-administration-and-management",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 1,
+      "difficulty": 1,
+      "explanation": "Listening fully and reflecting back their points builds trust and clarifies the real issue. Interrupting with policy or forcing an immediate confrontation escalates defensiveness.",
+      "form": "A",
+      "id": "onet-11-3121-00-15",
+      "options": [
+        "Explain that supervisors are busy and tell them to email later",
+        "Listen without interrupting and reflect back what you heard",
+        "Call the supervisor into the room immediately to debate it",
+        "Summarize company policy on workload before they finish speaking"
+      ],
+      "points": 1,
+      "prompt": "An employee enters your office visibly upset and says their supervisor never listens to their workload concerns. What should you do first?",
+      "skillId": "empathy",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 3,
+      "difficulty": 2,
+      "explanation": "Acknowledging emotion while stating policy honestly shows respect without creating false expectations. Making promises you cannot guarantee damages trust, and rushing straight to paperwork feels dismissive.",
+      "form": "A",
+      "id": "onet-11-3121-00-16",
+      "options": [
+        "Promise priority rehiring so they leave the meeting feeling hopeful",
+        "Skip past their reaction and focus right away on final pay forms",
+        "Calm them down by sharing private details of other staff layoffs",
+        "Acknowledge their distress and explain rehire policy honestly"
+      ],
+      "points": 1,
+      "prompt": "During a layoff meeting, an employee becomes tearful and asks if you can promise they will be rehired first when business improves. How should you respond?",
+      "skillId": "empathy",
+      "type": "mcq"
+    },
+    {
+      "checklist": [
+        "Holds a private conversation with the specialist to understand why the backlog happened",
+        "Arranges immediate steps to correct the payroll errors and clear the remaining leave requests",
+        "Sets clear check-ins and expectations for escalating delays early before deadlines are missed"
+      ],
+      "difficulty": 2,
+      "form": "A",
+      "id": "onet-11-3121-00-17",
+      "points": 3,
+      "prompt": "An HR specialist on your team hid a backlog of leave requests for two weeks, causing payroll errors. In 2 to 5 sentences, explain how you would address this as their supervisor.",
+      "skillId": "work-4-a-4-b-4-a-13",
+      "type": "short"
+    },
+    {
+      "checklist": [
+        "Covers company mission, culture, and key policies clearly during onboarding",
+        "Coordinates with hiring managers to set role expectations and early check-ins",
+        "Collects feedback from recent new hires to measure and improve the program"
+      ],
+      "difficulty": 2,
+      "form": "A",
+      "id": "onet-11-3121-00-18",
+      "points": 3,
+      "prompt": "New hires in your company often quit in their first 60 days, saying they felt lost and disconnected. In 2 to 5 sentences, explain how you would redesign new employee orientation.",
+      "skillId": "work-4-a-4-b-4-f-4",
+      "type": "short"
+    },
+    {
+      "checklist": [
+        "Adds a formula (such as IF) comparing each employee's salary to their band maximum",
+        "Summarizes the flagged count per department using COUNTIFS or a PivotTable",
+        "Applies a filter or conditional formatting to isolate or highlight employees above the maximum"
+      ],
+      "difficulty": 2,
+      "form": "A",
+      "id": "onet-11-3121-00-19",
+      "points": 3,
+      "prompt": "Your Excel compensation sheet has columns for Employee ID, Department, Salary, and Band Maximum. In 2 to 5 sentences, explain how to flag workers paid above their band maximum and count them by department.",
+      "skillId": "excel",
+      "type": "short"
+    },
+    {
+      "checklist": [
+        "Meets separately with leaders and staff from both teams to hear issues and gather facts",
+        "Reviews shared workflows and handoff gaps to separate process problems from personal blame",
+        "Facilitates a joint meeting between both groups with ground rules to align on responsibilities",
+        "Documents clear communication channels, handoff standards, and escalation paths",
+        "Schedules follow-up check-ins to track progress, address friction early, and monitor turnover"
+      ],
+      "difficulty": 3,
+      "form": "A",
+      "id": "onet-11-3121-00-20",
+      "points": 5,
+      "prompt": "Practical task: Customer Support and Warehouse Operations blame each other for late orders, and angry emails are hurting teamwork and rising staff turnover. List the steps, in order, you would take as HR manager to resolve this and improve communication.",
+      "skillId": "work-4-a-4-a-2-c-9",
+      "type": "practical"
+    }
+  ],
+  "reviewed": false,
+  "roleId": "onet-11-3121-00"
+}

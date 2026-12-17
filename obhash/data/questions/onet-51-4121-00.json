@@ -1,0 +1,336 @@
+{
+  "roleId": "onet-51-4121-00",
+  "reviewed": false,
+  "questions": [
+    {
+      "id": "onet-51-4121-00-01",
+      "skillId": "work-4-a-3-a-1-k-13",
+      "form": "A",
+      "type": "mcq",
+      "difficulty": 2,
+      "prompt": "You will arc weld in a workshop while other people assemble parts a few metres away. How should you protect their eyes and skin from the arc?",
+      "options": [
+        "Ask them to look away whenever they hear the arc",
+        "Give each of them a pair of clear safety glasses",
+        "Put welding screens between the arc and the people",
+        "Make short welds so that the light does not last"
+      ],
+      "answerIndex": 2,
+      "explanation": "Screens made for welding block the harmful light for everyone nearby. Clear safety glasses are not made to protect people from looking at an arc.",
+      "points": 1
+    },
+    {
+      "id": "onet-51-4121-00-02",
+      "skillId": "work-4-a-3-a-1-k-13",
+      "form": "A",
+      "type": "mcq",
+      "difficulty": 3,
+      "prompt": "You are welding inside a large steel tank. The air was tested and safe this morning. You return after a long lunch break, during which the fan was off. What should you do before you go in?",
+      "options": [
+        "Go in, because the morning test was good and nothing changed",
+        "Go in with a dust mask, and come out every few minutes",
+        "Blow oxygen into the tank to make the air fresh again",
+        "Start the fan, test the air again, and have someone outside"
+      ],
+      "answerIndex": 3,
+      "explanation": "Fumes and shielding gas can collect in a closed space, so the old test no longer counts. Extra oxygen is very dangerous because it makes things burn fiercely.",
+      "points": 1
+    },
+    {
+      "id": "onet-51-4121-00-03",
+      "skillId": "work-4-a-1-b-3-a-12",
+      "form": "A",
+      "type": "mcq",
+      "difficulty": 1,
+      "prompt": "You have welded a small L-shaped bracket. Which tool shows directly whether its corner is exactly 90 degrees?",
+      "options": [
+        "A try square",
+        "A feeler gauge",
+        "A steel ruler",
+        "A vernier caliper"
+      ],
+      "answerIndex": 0,
+      "explanation": "A try square has a fixed 90-degree corner, so any gap shows an error. A ruler and a caliper measure lengths, not the angle.",
+      "points": 1
+    },
+    {
+      "id": "onet-51-4121-00-04",
+      "skillId": "work-4-a-1-b-3-a-12",
+      "form": "A",
+      "type": "mcq",
+      "difficulty": 2,
+      "prompt": "A drawing asks for welded bars 600 mm long and allows 2 mm more or 2 mm less. You measure four cooled bars. Which one must you reject?",
+      "options": [
+        "The bar of 598 mm",
+        "The bar of 601 mm",
+        "The bar of 602 mm",
+        "The bar of 603 mm"
+      ],
+      "answerIndex": 3,
+      "explanation": "Lengths from 598 mm to 602 mm are accepted, so only 603 mm is outside. The 598 mm bar is exactly on the lower limit and still passes.",
+      "points": 1
+    },
+    {
+      "id": "onet-51-4121-00-05",
+      "skillId": "work-4-a-3-a-2-ai-5",
+      "form": "A",
+      "type": "mcq",
+      "difficulty": 2,
+      "prompt": "You are MIG welding clean steel near an open door on a windy day. Small holes appear in the weld. The gas is on and the settings were good yesterday indoors. What is the most likely cause?",
+      "options": [
+        "The return clamp is fixed too close to the weld",
+        "The wind is blowing the shielding gas away",
+        "The helmet glass is too dark for this work",
+        "The cold air is making the weld cool slowly"
+      ],
+      "answerIndex": 1,
+      "explanation": "Without its gas cover, the hot metal takes in air, which leaves small holes. The wind is the only new thing that affects the gas cover.",
+      "points": 1
+    },
+    {
+      "id": "onet-51-4121-00-06",
+      "skillId": "work-4-a-3-a-2-ai-5",
+      "form": "A",
+      "type": "mcq",
+      "difficulty": 3,
+      "prompt": "You are stick welding thick steel plate. There is a groove melted into the plate along both edges of the weld. Your current is above the advised range and your arc is long. What should you change?",
+      "options": [
+        "Use less current and a shorter arc",
+        "Use more current and move faster",
+        "Keep the current and use a longer arc",
+        "Use less current and an even longer arc"
+      ],
+      "answerIndex": 0,
+      "explanation": "The groove is undercut, which comes from too much heat and a long arc. Moving faster with more current gives the weld even less time to fill the edges.",
+      "points": 1
+    },
+    {
+      "id": "onet-51-4121-00-07",
+      "skillId": "work-4-a-1-a-2-a-7",
+      "form": "A",
+      "type": "mcq",
+      "difficulty": 1,
+      "prompt": "While you are MIG welding, the wire starts to come out in jerks and the arc keeps popping. What should you do?",
+      "options": [
+        "Hold the gun further from the metal",
+        "Turn the gas flow up to its highest",
+        "Keep going until the seam is finished",
+        "Stop and check the wire feed system"
+      ],
+      "answerIndex": 3,
+      "explanation": "Jerky wire points to a feed problem, such as a worn tip, a dirty liner or slipping rollers. Carrying on would leave a weak, uneven weld.",
+      "points": 1
+    },
+    {
+      "id": "onet-51-4121-00-08",
+      "skillId": "work-4-a-1-a-2-a-7",
+      "form": "A",
+      "type": "mcq",
+      "difficulty": 2,
+      "prompt": "You are heating steel with an oxygen and fuel gas torch. The flame disappears with a pop, and you hear a sharp hiss inside the torch. What should you do?",
+      "options": [
+        "Light the torch again at once from the hot steel",
+        "Raise the fuel pressure until the hissing stops",
+        "Shut off the gases and find the cause before relighting",
+        "Wait a moment to see if the flame comes back alone"
+      ],
+      "answerIndex": 2,
+      "explanation": "The flame may be burning back inside the torch, which can reach the hoses, so the gases must be shut off at once. Relighting before finding the cause can make it happen again.",
+      "points": 1
+    },
+    {
+      "id": "onet-51-4121-00-09",
+      "skillId": "work-4-a-4-a-2-g-2",
+      "form": "A",
+      "type": "mcq",
+      "difficulty": 2,
+      "prompt": "Before starting work, you see that the cover of a welding cable is split and copper wire shows. What should you do?",
+      "options": [
+        "Keep the split away from you, and report it after the shift",
+        "Swap it with the cable from another machine, and say nothing",
+        "Take it out of use, tag it and tell your supervisor now",
+        "Use it at a lower current until the next planned service"
+      ],
+      "answerIndex": 2,
+      "explanation": "Bare copper can cause a shock or fire, and a tag stops others from using it. A lower current does not make an exposed cable safe.",
+      "points": 1
+    },
+    {
+      "id": "onet-51-4121-00-10",
+      "skillId": "work-4-a-4-a-2-g-2",
+      "form": "A",
+      "type": "mcq",
+      "difficulty": 3,
+      "prompt": "Welding machine 4 starts well, but its arc becomes weak after half an hour. The last six brackets have poor welds. Which report to the supervisor is best?",
+      "options": [
+        "\"Machine 4 is very old, so we should think about buying a new one.\"",
+        "\"Machine 4 is not right today, so please have someone look at it soon.\"",
+        "\"Machine 4 goes weak after 30 minutes, and my last 6 brackets are poor.\"",
+        "\"My last 6 brackets were poor, but I can repair them before they leave.\""
+      ],
+      "answerIndex": 2,
+      "explanation": "It says which machine, what happens, when it happens and which parts are affected. Offering to repair the brackets leaves out the machine fault, so it would happen again.",
+      "points": 1
+    },
+    {
+      "id": "onet-51-4121-00-11",
+      "skillId": "work-4-a-2-b-1-j-6",
+      "form": "A",
+      "type": "mcq",
+      "difficulty": 1,
+      "prompt": "You are going to TIG weld two aluminium parts. Which filler rod should you choose?",
+      "options": [
+        "A mild steel rod of the same thickness",
+        "An aluminium rod that suits the alloy",
+        "A copper rod, because it carries heat well",
+        "Any clean rod that melts easily enough"
+      ],
+      "answerIndex": 1,
+      "explanation": "The filler must match the metal being joined, and a chart shows which aluminium rod suits the alloy. Steel and aluminium do not mix into a sound weld.",
+      "points": 1
+    },
+    {
+      "id": "onet-51-4121-00-12",
+      "skillId": "work-4-a-2-b-1-j-6",
+      "form": "A",
+      "type": "mcq",
+      "difficulty": 2,
+      "prompt": "A job needs neat MIG welds on very thin steel sheet, and the sheet must not burn through. Which setup fits best?",
+      "options": [
+        "Thin wire and a low heat setting",
+        "Thick wire and a high heat setting",
+        "Thick wire and a very slow travel speed",
+        "Thin wire and the highest wire speed"
+      ],
+      "answerIndex": 0,
+      "explanation": "Thin wire runs well at low heat, which keeps thin sheet from melting through. On a MIG machine, a very high wire speed raises the current and so adds heat.",
+      "points": 1
+    },
+    {
+      "id": "onet-51-4121-00-13",
+      "skillId": "work-4-a-1-b-1-a-4",
+      "form": "A",
+      "type": "mcq",
+      "difficulty": 2,
+      "prompt": "Finished steel parts will be sent away for painting. The drawing shows a place on each part for a stamped job number. What should you do?",
+      "options": [
+        "Write the number in chalk on the front of each part",
+        "Stamp the number on each part where the drawing shows",
+        "Put the number on a card with the pallet, not the parts",
+        "Stamp the number on the weld, where it is easy to see"
+      ],
+      "answerIndex": 1,
+      "explanation": "A stamp in the planned place can still be read after painting and does not harm the weld. Chalk rubs off, and a card is lost when the parts are separated.",
+      "points": 1
+    },
+    {
+      "id": "onet-51-4121-00-14",
+      "skillId": "work-4-a-1-b-1-a-4",
+      "form": "A",
+      "type": "mcq",
+      "difficulty": 3,
+      "prompt": "Two steel plates in the rack have lost their tags. One is ordinary steel and the other is a special high-strength steel. They look the same, and you need the high-strength one now. What should you do?",
+      "options": [
+        "Tag them by their places in the rack, as plates are usually put back",
+        "Use the one with less rust, because stronger steel stays cleaner",
+        "Weld either one, with a stronger filler rod to make up for it",
+        "Keep both out of use until records or a test show which is which"
+      ],
+      "answerIndex": 3,
+      "explanation": "Using the wrong steel could make the finished part fail, and looks cannot tell the two apart. A stronger filler does not make the plate itself stronger.",
+      "points": 1
+    },
+    {
+      "id": "onet-51-4121-00-15",
+      "skillId": "work-4-a-2-b-1-d-1",
+      "form": "A",
+      "type": "mcq",
+      "difficulty": 1,
+      "prompt": "You must join two copper tubes with a strong, leak-tight joint, without melting the tubes themselves. Which method should you use?",
+      "options": [
+        "Brazing",
+        "Stick welding",
+        "Flame cutting",
+        "Spot welding"
+      ],
+      "answerIndex": 0,
+      "explanation": "In brazing, only the filler metal melts and flows into the joint. Stick and spot welding melt the parts themselves.",
+      "points": 1
+    },
+    {
+      "id": "onet-51-4121-00-16",
+      "skillId": "work-4-a-2-b-1-d-1",
+      "form": "A",
+      "type": "mcq",
+      "difficulty": 2,
+      "prompt": "A long, thin steel frame bends out of shape when it is welded. Which method will best keep it straight?",
+      "options": [
+        "Finish all the welds on one side, then do the other side",
+        "Clamp it and make short welds in a balanced order",
+        "Leave it unclamped and weld from one end to the other",
+        "Make every weld larger than the drawing asks for"
+      ],
+      "answerIndex": 1,
+      "explanation": "Clamps hold the frame, and short welds in a balanced order spread the heat and pulling forces. Finishing one side first pulls the whole frame towards that side.",
+      "points": 1
+    },
+    {
+      "id": "onet-51-4121-00-17",
+      "skillId": "work-4-a-1-b-3-a-12",
+      "form": "A",
+      "type": "short",
+      "difficulty": 2,
+      "prompt": "You have welded a flat rectangular gate frame, 2 m by 1 m. It has cooled. Describe how you would check that its size and shape match the drawing.",
+      "checklist": [
+        "Measures the length and width and compares them with the sizes and limits on the drawing",
+        "Measures both diagonals, or uses a square, to check the corners",
+        "Checks for bends or twist with a straightedge or a flat surface"
+      ],
+      "points": 3
+    },
+    {
+      "id": "onet-51-4121-00-18",
+      "skillId": "work-4-a-3-a-2-ai-5",
+      "form": "A",
+      "type": "short",
+      "difficulty": 2,
+      "prompt": "You will use a MIG welding machine for a new job on steel of a different thickness from your last job. Describe how you would set up the machine before you weld the real parts.",
+      "checklist": [
+        "Chooses wire and shielding gas that suit the metal and its thickness",
+        "Sets voltage and wire speed from the welding chart or job instructions",
+        "Makes a test weld on scrap of the same thickness and adjusts if needed"
+      ],
+      "points": 3
+    },
+    {
+      "id": "onet-51-4121-00-19",
+      "skillId": "work-4-a-1-a-2-a-7",
+      "form": "A",
+      "type": "short",
+      "difficulty": 2,
+      "prompt": "While you are stick welding, the machine starts to smell hot, its fan is silent and the arc becomes weak. Describe what you would do.",
+      "checklist": [
+        "Stops welding and switches off the machine's power",
+        "Does not open or repair the machine unless trained and allowed to",
+        "Tags the machine as faulty and reports what happened to the supervisor"
+      ],
+      "points": 3
+    },
+    {
+      "id": "onet-51-4121-00-20",
+      "skillId": "work-4-a-3-a-1-k-13",
+      "form": "A",
+      "type": "practical",
+      "difficulty": 3,
+      "prompt": "Practical task: A broken steel rack must be welded in a storeroom. The room holds cardboard boxes and tins of paint, and the rack is fixed to the wall. Write the steps you would take, in order, to do this job safely, from planning until you leave.",
+      "checklist": [
+        "Gets permission or a hot work permit before starting",
+        "Moves the boxes and paint well away and covers anything that cannot be moved",
+        "Has a fire extinguisher ready and a person who watches for fire",
+        "Wears a welding helmet, gloves and suitable clothes, and makes sure there is fresh air",
+        "Stays after the welding to check for sparks or smoke, and warns others about hot metal"
+      ],
+      "points": 5
+    }
+  ]
+}

@@ -1,0 +1,336 @@
+{
+  "roleId": "onet-25-3041-00",
+  "reviewed": false,
+  "questions": [
+    {
+      "id": "onet-25-3041-00-01",
+      "skillId": "work-4-a-4-b-2-a-3",
+      "form": "A",
+      "type": "mcq",
+      "difficulty": 2,
+      "prompt": "Your student finds and fixes her own mistake in an algebra problem. Which comment will best encourage her to keep working this way?",
+      "options": [
+        "\"You are so clever! Maths is really easy for you.\"",
+        "\"You checked each step, and that found the error.\"",
+        "\"Good. Now try not to make that error again.\"",
+        "\"Well done! You are my best student this week.\""
+      ],
+      "answerIndex": 1,
+      "explanation": "It names the exact action that worked, so she knows what to repeat. Calling her clever feels good, but it does not tell her what she did right.",
+      "points": 1
+    },
+    {
+      "id": "onet-25-3041-00-02",
+      "skillId": "work-4-a-4-b-2-a-3",
+      "form": "A",
+      "type": "mcq",
+      "difficulty": 3,
+      "prompt": "After a month of tutoring, a student's practice score goes from 48 to 55. His goal is 70, and his exam is in ten weeks. He says, \"It's not working.\" What is the best response?",
+      "options": [
+        "Show him which topics improved, and agree on the next one to work on",
+        "Tell him that 70 is certain if he keeps coming to every session",
+        "Tell him to choose a lower goal, so that he is not disappointed",
+        "Tell him that his scores do not matter, as long as he enjoys learning"
+      ],
+      "answerIndex": 0,
+      "explanation": "Evidence from his own work shows that effort is paying off, and the next step keeps him moving. A promise of 70 may comfort him now, but you cannot guarantee it.",
+      "points": 1
+    },
+    {
+      "id": "onet-25-3041-00-03",
+      "skillId": "work-4-a-4-a-2-h-9",
+      "form": "A",
+      "type": "mcq",
+      "difficulty": 1,
+      "prompt": "You send parents a short note after each tutoring session. Which note is most useful?",
+      "options": [
+        "\"We had a really great session today. See you again next week!\"",
+        "\"She was a bit slow today, but I think she will be fine.\"",
+        "\"She can add fractions now. Next, we will work on dividing them.\"",
+        "\"We did pages 12 to 15 today and started on the top of page 16.\""
+      ],
+      "answerIndex": 2,
+      "explanation": "It tells parents what she can do and what comes next. Page numbers report what was covered, but not what she learned.",
+      "points": 1
+    },
+    {
+      "id": "onet-25-3041-00-04",
+      "skillId": "work-4-a-4-a-2-h-9",
+      "form": "A",
+      "type": "mcq",
+      "difficulty": 2,
+      "prompt": "Your student is confused because his teacher uses one method for long division and you showed him another. His parents have agreed that you may contact the teacher. What should you do?",
+      "options": [
+        "Tell him to use your method, because it is quicker and easier",
+        "Tell him to use both methods, and choose one in each test",
+        "Stop working on division, and leave it to the teacher",
+        "Ask the teacher about the class method, and support that one"
+      ],
+      "answerIndex": 3,
+      "explanation": "Tutoring should support the classwork, and one shared method ends the confusion. A quicker method does not help if it clashes with what he must do in class each day.",
+      "points": 1
+    },
+    {
+      "id": "onet-25-3041-00-05",
+      "skillId": "work-4-a-4-b-3-b-6",
+      "form": "A",
+      "type": "mcq",
+      "difficulty": 2,
+      "prompt": "You have explained the water cycle to a student twice in words. He still mixes up the stages. What should you try next?",
+      "options": [
+        "Explain it a third time, more slowly and with more detail",
+        "Have him copy the textbook's explanation into his notes",
+        "Draw the cycle together, then have him explain it to you",
+        "Move on to another topic, and return to it next month"
+      ],
+      "answerIndex": 2,
+      "explanation": "A drawing shows the order in a new way, and explaining it back shows whether he understands. Words alone have already failed twice, so a third time is unlikely to help.",
+      "points": 1
+    },
+    {
+      "id": "onet-25-3041-00-06",
+      "skillId": "work-4-a-4-b-3-b-6",
+      "form": "A",
+      "type": "mcq",
+      "difficulty": 3,
+      "prompt": "You tutor three students together in chemistry. One finishes fast, one needs more time, and one rarely speaks. All three are studying the same topic. Which plan serves the group best?",
+      "options": [
+        "Teach at the speed of the fastest student, and send notes to the others",
+        "Work with each student alone for 20 minutes while the other two wait",
+        "Let the fastest student teach the other two, while you watch them work",
+        "Set one topic with tasks at different levels, and have each explain a part"
+      ],
+      "answerIndex": 3,
+      "explanation": "Each student works at the right level, and everyone has a turn to speak. Letting the fastest one teach can help at times, but that student stops learning and the quiet one can stay silent.",
+      "points": 1
+    },
+    {
+      "id": "onet-25-3041-00-07",
+      "skillId": "onet-customer-and-personal-service",
+      "form": "A",
+      "type": "mcq",
+      "difficulty": 1,
+      "prompt": "You wake up ill and cannot teach a student who is booked for this afternoon. What should you do?",
+      "options": [
+        "Wait until the session time, in case you feel better",
+        "Send a message after the session time to say sorry",
+        "Tell the family now, and offer some other times",
+        "Explain what happened when you next see the student"
+      ],
+      "answerIndex": 2,
+      "explanation": "Early notice lets the family change their plans, and new times keep the learning on track. Waiting in hope may leave the student sitting there with no tutor.",
+      "points": 1
+    },
+    {
+      "id": "onet-25-3041-00-08",
+      "skillId": "onet-customer-and-personal-service",
+      "form": "A",
+      "type": "mcq",
+      "difficulty": 2,
+      "prompt": "A parent says, \"He has too much to do. Please write his history essay for him tonight, and he will copy it out.\" What is the best reply?",
+      "options": [
+        "Agree this once, because the family is under pressure",
+        "Say no, and end your work with this family at once",
+        "Write the first half of the essay, and let him finish it",
+        "Say you cannot write it, but will help him plan his own"
+      ],
+      "answerIndex": 3,
+      "explanation": "It is honest, it protects his learning, and it still helps with the real problem of time. Writing half is still handing in work that is not his own.",
+      "points": 1
+    },
+    {
+      "id": "onet-25-3041-00-09",
+      "skillId": "onet-education-and-training",
+      "form": "A",
+      "type": "mcq",
+      "difficulty": 2,
+      "prompt": "A student prepares for tests by reading his notes again and again the night before. He feels ready, but then he cannot remember much. His next test is in two weeks. What should you teach him to do?",
+      "options": [
+        "Read the notes more times, and begin earlier in the evening",
+        "Mark the important lines in his notes with bright colours",
+        "Copy all of his notes out again in much neater writing",
+        "Test himself without his notes, in short sessions over days"
+      ],
+      "answerIndex": 3,
+      "explanation": "Pulling facts from memory, with gaps between sessions, makes them last and shows what is still weak. Reading again makes notes feel familiar, and he mistakes that for knowing them.",
+      "points": 1
+    },
+    {
+      "id": "onet-25-3041-00-10",
+      "skillId": "onet-education-and-training",
+      "form": "A",
+      "type": "mcq",
+      "difficulty": 3,
+      "prompt": "An admissions test is in six weeks. In a full practice test, your student gets 90% of algebra right and 50% of geometry. She also leaves the last ten questions blank because time runs out. Both sections count equally. What is the best plan?",
+      "options": [
+        "Take a full practice test every day, and review the total score",
+        "Focus on geometry, and add short timed sets every week",
+        "Focus on algebra, because she is already close to full marks",
+        "Finish all the geometry first, and work on timing in the last days"
+      ],
+      "answerIndex": 1,
+      "explanation": "Geometry has the most marks to gain, and speed needs practice over several weeks. Leaving timing to the last days gives her too little time to build a new habit.",
+      "points": 1
+    },
+    {
+      "id": "onet-25-3041-00-11",
+      "skillId": "onet-instructing",
+      "form": "A",
+      "type": "mcq",
+      "difficulty": 1,
+      "prompt": "You meet a new maths student for the first time. Her parents say only that she \"is weak in maths\". What should you do first?",
+      "options": [
+        "Have her solve a few problems and explain her thinking",
+        "Start at the first chapter of her textbook and go on",
+        "Teach her the topic that most students find difficult",
+        "Give her a large set of homework and see how she copes"
+      ],
+      "answerIndex": 0,
+      "explanation": "Hearing how she works shows you exactly where the problem starts. Beginning at chapter one may waste weeks on things that she already knows.",
+      "points": 1
+    },
+    {
+      "id": "onet-25-3041-00-12",
+      "skillId": "onet-instructing",
+      "form": "A",
+      "type": "mcq",
+      "difficulty": 2,
+      "prompt": "A student follows every step when you solve a chemistry problem. When he gets a similar one, he does not know how to start. What should you do next?",
+      "options": [
+        "Do one together, leave steps for him to fill in, then step back",
+        "Solve three more examples yourself while he watches closely",
+        "Give him ten problems to do alone, until he finds the right method",
+        "Have him learn the steps of your example by heart at home"
+      ],
+      "answerIndex": 0,
+      "explanation": "Help that shrinks step by step moves him from watching to doing. More examples keep him watching, and he can already follow those.",
+      "points": 1
+    },
+    {
+      "id": "onet-25-3041-00-13",
+      "skillId": "work-4-a-2-a-1-c-4",
+      "form": "A",
+      "type": "mcq",
+      "difficulty": 2,
+      "prompt": "A student solves 3(x + 2) = 18 like this: 3x + 2 = 18, then 3x = 16, then x = 16/3. What mistake does his work show?",
+      "options": [
+        "He multiplied only the first term in the brackets by 3",
+        "He subtracted 2 from one side of the equation only",
+        "He divided by 3 when he should have multiplied by 3",
+        "He added 2 to the right side when he should have subtracted"
+      ],
+      "answerIndex": 0,
+      "explanation": "3(x + 2) is 3x + 6, so x = 4. His later steps are correct for the equation he wrote, so the only error is in opening the brackets.",
+      "points": 1
+    },
+    {
+      "id": "onet-25-3041-00-14",
+      "skillId": "work-4-a-2-a-1-c-4",
+      "form": "A",
+      "type": "mcq",
+      "difficulty": 3,
+      "prompt": "A student brings an essay draft that is due in three days. It has many small grammar errors, and it never makes its main argument clear. You have one hour together. What should you work on?",
+      "options": [
+        "Every grammar error, in order, from the first line to the last",
+        "The main argument and its order first, then one common grammar error",
+        "The opening paragraph only, until it has no mistakes of any kind",
+        "The grammar first, then the argument if there is any time left over"
+      ],
+      "answerIndex": 1,
+      "explanation": "The argument affects the whole essay, and fixing it may change many sentences. Correcting grammar first can waste the hour on lines that he will later rewrite.",
+      "points": 1
+    },
+    {
+      "id": "onet-25-3041-00-15",
+      "skillId": "work-4-a-4-b-3-b-10",
+      "form": "A",
+      "type": "mcq",
+      "difficulty": 1,
+      "prompt": "You explain how to find a percentage of a number. Your student nods and says, \"I get it.\" What should you do next?",
+      "options": [
+        "Trust him, and go straight on to the next topic",
+        "Give him a similar problem, and watch him solve it",
+        "Explain it again in the same way, to be safe",
+        "Ask him once more whether he is completely sure"
+      ],
+      "answerIndex": 1,
+      "explanation": "Seeing him do it alone shows whether he really understands. Students often say yes to be polite, or because it looked easy when you did it.",
+      "points": 1
+    },
+    {
+      "id": "onet-25-3041-00-16",
+      "skillId": "work-4-a-4-b-3-b-10",
+      "form": "A",
+      "type": "mcq",
+      "difficulty": 2,
+      "prompt": "A student keeps failing at adding fractions with different bottom numbers. You notice that he cannot find common multiples, such as a number that both 4 and 6 divide into. What should you do?",
+      "options": [
+        "Give him more fraction sums until he starts to get them right",
+        "Let him use a calculator for every problem with fractions",
+        "Teach common multiples first, then return to adding fractions",
+        "Teach him to add the top numbers and the bottom numbers"
+      ],
+      "answerIndex": 2,
+      "explanation": "The missing earlier skill causes the failure, so it must be taught first. More fraction sums only repeat the same block.",
+      "points": 1
+    },
+    {
+      "id": "onet-25-3041-00-17",
+      "skillId": "work-4-a-4-a-2-h-9",
+      "form": "A",
+      "type": "short",
+      "difficulty": 2,
+      "prompt": "You have tutored a 12-year-old in reading for six weeks. With her parents' agreement, her class teacher asks you for an update before a school meeting. Explain what you would put in your message.",
+      "checklist": [
+        "Says what was worked on and gives specific evidence of progress",
+        "Names what she still finds difficult",
+        "Suggests a next step, or asks the teacher how to support the classwork"
+      ],
+      "points": 3
+    },
+    {
+      "id": "onet-25-3041-00-18",
+      "skillId": "work-4-a-4-b-3-b-6",
+      "form": "A",
+      "type": "short",
+      "difficulty": 2,
+      "prompt": "Your student cannot understand why the chance of two coins both landing on heads is 1 in 4. A spoken explanation has not worked. Describe two different ways you would teach it, and how you would check that he understands.",
+      "checklist": [
+        "Uses a hands-on way, such as throwing two coins many times and recording the results",
+        "Uses a visual way, such as a list, table or tree diagram of the four outcomes",
+        "Checks by asking him to explain it or solve a new problem, such as one head and one tail"
+      ],
+      "points": 3
+    },
+    {
+      "id": "onet-25-3041-00-19",
+      "skillId": "onet-customer-and-personal-service",
+      "form": "A",
+      "type": "short",
+      "difficulty": 2,
+      "prompt": "After only three sessions, a father says, \"My daughter's test mark has not changed. What am I paying for?\" Explain how you would respond.",
+      "checklist": [
+        "Accepts his concern calmly, without arguing or blaming the daughter",
+        "Explains honestly what has been found or improved so far, with an example, and what is realistic in the time",
+        "Agrees on clear goals and when he will get the next progress report"
+      ],
+      "points": 3
+    },
+    {
+      "id": "onet-25-3041-00-20",
+      "skillId": "work-4-a-4-b-2-a-3",
+      "form": "A",
+      "type": "practical",
+      "difficulty": 3,
+      "prompt": "Practical task: A 13-year-old failed two maths tests and now refuses to try. He says, \"I'm just not a maths person.\" His parents have booked four sessions with you. Give the steps, in order, that you would take across these sessions to rebuild his confidence and his effort.",
+      "checklist": [
+        "Starts by getting to know him and listening to how he feels about maths",
+        "Finds what he can already do and where the real gaps are, in a low-pressure way",
+        "Begins with tasks he can succeed at, then raises the difficulty step by step",
+        "Gives specific, honest praise for effort and methods, and treats mistakes as useful",
+        "Shows him his progress over the sessions and sets a small next goal with him"
+      ],
+      "points": 5
+    }
+  ]
+}

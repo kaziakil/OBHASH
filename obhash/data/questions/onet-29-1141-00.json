@@ -1,0 +1,336 @@
+{
+ "roleId": "onet-29-1141-00",
+ "reviewed": false,
+ "questions": [
+  {
+   "id": "onet-29-1141-00-01",
+   "skillId": "work-4-a-3-b-6-k-4",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 2,
+   "prompt": "A patient arriving for surgery cannot remember the names of their daily heart pills. What should you do next to record an accurate medical history?",
+   "options": [
+    "Ask permission to call their pharmacy or family for the pill list",
+    "Leave the medication section blank until the surgeon arrives later",
+    "Write down heart pills and guess the most common drug names",
+    "Wait until after the surgery to ask the patient about their pills"
+   ],
+   "answerIndex": 0,
+   "explanation": "Contacting the pharmacy or family with consent gives the exact names and doses needed before surgery. Waiting or leaving the list blank risks dangerous drug interactions or missed essential medicines.",
+   "points": 1
+  },
+  {
+   "id": "onet-29-1141-00-02",
+   "skillId": "work-4-a-3-b-6-k-4",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 3,
+   "prompt": "A patient states they have a penicillin allergy. Before adding this to their medical history, what is most important to ask and record?",
+   "options": [
+    "Ask which doctor first prescribed the penicillin many years ago",
+    "Ask whether any close family members also react to antibiotics",
+    "Ask what reaction happened and how soon after taking the drug",
+    "Record the allergy right away without asking any more questions"
+   ],
+   "answerIndex": 2,
+   "explanation": "Recording the exact symptoms and timing helps the care team distinguish a severe allergy from a mild side effect like stomach upset. Simply writing the allergy without details leaves prescribers without critical safety context.",
+   "points": 1
+  },
+  {
+   "id": "onet-29-1141-00-03",
+   "skillId": "work-4-a-1-a-2-e-7",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 1,
+   "prompt": "You help a patient walk for the first time after days of bed rest. They suddenly feel dizzy and look pale. What should you do first?",
+   "options": [
+    "Encourage them to walk quickly back to their hospital bed",
+    "Help them sit or lie down right away to prevent a fall",
+    "Keep them standing while you step away to call the doctor",
+    "Offer a cup of cold water while they remain standing upright"
+   ],
+   "answerIndex": 1,
+   "explanation": "Lowering the patient to a seated or lying position immediately protects them from fainting and hitting the floor. Walking faster or leaving them upright increases the risk of a serious fall.",
+   "points": 1
+  },
+  {
+   "id": "onet-29-1141-00-04",
+   "skillId": "work-4-a-1-a-2-e-7",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 2,
+   "prompt": "During a blood transfusion, a patient develops sudden chills and lower back pain. What is your first action?",
+   "options": [
+    "Slow the transfusion drip rate and recheck in fifteen minutes",
+    "Give a fever tablet and continue watching the transfusion closely",
+    "Flush the blood tubing directly with normal saline solution",
+    "Stop the transfusion immediately and keep the vein open"
+   ],
+   "answerIndex": 3,
+   "explanation": "Chills and back pain signal a possible serious transfusion reaction, so you must stop the blood immediately to limit harm while keeping vein access open with fresh saline tubing. Slowing the drip or flushing the blood tubing pushes more reactive blood into the patient.",
+   "points": 1
+  },
+  {
+   "id": "onet-29-1141-00-05",
+   "skillId": "work-4-a-4-a-5-c-6",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 2,
+   "prompt": "You need to apply a new medicated skin patch to a patient who already wears one from yesterday. What should you do before placing the new patch?",
+   "options": [
+    "Shave the chosen skin area closely using a clean razor",
+    "Rub warm skin lotion onto the area to help absorption",
+    "Place the new patch directly over yesterday's old patch",
+    "Remove the old patch and gently clean the skin area"
+   ],
+   "answerIndex": 3,
+   "explanation": "Taking off the old patch prevents accidental double dosing from remaining medicine, and gentle cleaning prepares the skin. Leaving the old patch on or applying lotion can cause overdose or poor sticking.",
+   "points": 1
+  },
+  {
+   "id": "onet-29-1141-00-06",
+   "skillId": "work-4-a-4-a-5-c-6",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 3,
+   "prompt": "You bring morning oral tablets to an alert patient who had a mild stroke yesterday. The patient coughs after sipping water. What should you do before giving the pills?",
+   "options": [
+    "Crush all the tablets and mix them into thick pudding",
+    "Hold the pills and request a swallowing safety check first",
+    "Give one tablet at a time with extra sips of water",
+    "Place the tablets under the tongue so they dissolve fast"
+   ],
+   "answerIndex": 1,
+   "explanation": "Coughing after water in a stroke patient warns of swallowing trouble and choking or lung aspiration risk. Crushing pills without approval is unsafe because many medicines cannot be crushed and the patient still needs a swallow check.",
+   "points": 1
+  },
+  {
+   "id": "onet-29-1141-00-07",
+   "skillId": "onet-psychology",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 1,
+   "prompt": "A patient waiting for biopsy results taps their foot and says they could not sleep because they fear bad news. How should you respond?",
+   "options": [
+    "Tell them not to worry because most test results are normal",
+    "Change the topic quickly to distract them from their fears",
+    "Acknowledge their worry and ask what concerns them most",
+    "Explain that feeling anxious will raise their blood pressure"
+   ],
+   "answerIndex": 2,
+   "explanation": "Recognizing their feelings and inviting them to talk builds trust and helps you support them. Telling them not to worry offers false reassurance and shuts down communication.",
+   "points": 1
+  },
+  {
+   "id": "onet-29-1141-00-08",
+   "skillId": "onet-psychology",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 2,
+   "prompt": "An older patient with memory loss becomes agitated in the evening and tries to leave the unit to cook dinner at home. What is the best approach?",
+   "options": [
+    "Speak calmly, validate their feelings, and guide them to a quiet activity",
+    "Firmly repeat three times that they are staying in a hospital room tonight",
+    "Close their bedroom door quietly and leave them alone until they calm down",
+    "Agree that dinner is ready and walk with them toward the hospital exit"
+   ],
+   "answerIndex": 0,
+   "explanation": "Validating their emotion and gently redirecting them lowers distress safely. Firmly correcting them often increases confusion and agitation, while leaving them alone raises fall risk.",
+   "points": 1
+  },
+  {
+   "id": "onet-29-1141-00-09",
+   "skillId": "onet-customer-and-personal-service",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 2,
+   "prompt": "A family member at the desk is angry because their relative has waited two hours for a routine scan without updates. What should you do first?",
+   "options": [
+    "Explain that the imaging team is busy handling real emergencies",
+    "Ask them to wait quietly in the lounge until their name is called",
+    "Listen, apologize for the wait, and check the scan schedule",
+    "State that delays happen often and hand them a feedback form"
+   ],
+   "answerIndex": 2,
+   "explanation": "Listening respectfully, apologizing for the lack of communication, and checking the schedule helps calm frustration and provides real answers. Making excuses about emergencies sounds dismissive of their concern.",
+   "points": 1
+  },
+  {
+   "id": "onet-29-1141-00-10",
+   "skillId": "onet-customer-and-personal-service",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 3,
+   "prompt": "You explain home wound care to a patient who nods politely at every point, yet looks unsure when holding the supplies. How should you check their understanding?",
+   "options": [
+    "Ask them to explain and show the care steps in their own words",
+    "Ask if they have any remaining questions before you leave the room",
+    "Give them a printed guide and advise calling the clinic later",
+    "Repeat the same wound care instructions more slowly and loudly"
+   ],
+   "answerIndex": 0,
+   "explanation": "Having the patient demonstrate and explain the steps reveals exactly what they understood or missed. Simply asking if they have questions often gets a polite no even when they remain confused.",
+   "points": 1
+  },
+  {
+   "id": "onet-29-1141-00-11",
+   "skillId": "onet-social-perceptiveness",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 1,
+   "prompt": "During a clinic visit with a teen and a parent, the teen turns silent and stares at the floor whenever you ask about daily habits. What does this likely signal?",
+   "options": [
+    "The teen has already shared every detail they want to mention",
+    "The teen cannot understand basic questions about daily routines",
+    "The teen wants to finish the clinic appointment as fast as possible",
+    "The teen feels uncomfortable speaking openly with a parent present"
+   ],
+   "answerIndex": 3,
+   "explanation": "Sudden silence and looking away on personal topics strongly suggest discomfort sharing private habits in front of a parent. Assuming they are simply done talking misses an important cue to offer brief private time.",
+   "points": 1
+  },
+  {
+   "id": "onet-29-1141-00-12",
+   "skillId": "onet-social-perceptiveness",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 2,
+   "prompt": "When reviewing a new diabetes meal plan, a patient crosses their arms, sighs, and says they cannot afford or cook special foods. What should you recognize first?",
+   "options": [
+    "They lack the personal willpower needed to manage their illness",
+    "Cost and cooking barriers make the current meal plan unrealistic",
+    "They do not believe their recent blood sugar readings are too high",
+    "They need a stricter written list of foods they must never eat"
+   ],
+   "answerIndex": 1,
+   "explanation": "Their posture and comment show practical barriers like budget and cooking time are blocking success. Blaming willpower or giving stricter rules ignores the real problem you need to solve together.",
+   "points": 1
+  },
+  {
+   "id": "onet-29-1141-00-13",
+   "skillId": "work-4-a-3-b-6-k-2",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 2,
+   "prompt": "You realize you entered a patient's afternoon vital signs into the wrong patient's electronic chart an hour ago. What should you do?",
+   "options": [
+    "Delete the wrong entry completely so no trace of the mistake remains",
+    "Add a correction note stating the error and chart in the right file",
+    "Leave the entry unchanged and mention the mistake at shift change",
+    "Ask a coworker to erase the entire record from the chart system"
+   ],
+   "answerIndex": 1,
+   "explanation": "Medical records require transparent corrections through an addendum or error note, plus charting the data in the correct patient's file. Deleting records or leaving false data violates legal and safety standards.",
+   "points": 1
+  },
+  {
+   "id": "onet-29-1141-00-14",
+   "skillId": "work-4-a-3-b-6-k-2",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 3,
+   "prompt": "A patient yells and throws a water cup on the floor after waiting for pain relief. Which chart entry follows proper medical record standards?",
+   "options": [
+    "Patient was rude, angry, and uncooperative while waiting for medicine",
+    "Patient threw a cup because they always demand medicine right away",
+    "Patient showed a poor attitude toward staff during morning care",
+    "Patient stated, \"I waited too long,\" and threw a cup on the floor"
+   ],
+   "answerIndex": 3,
+   "explanation": "Accurate nursing records state only observable actions and direct patient quotes without personal judgment. Labels like rude or uncooperative reflect opinion rather than objective clinical facts.",
+   "points": 1
+  },
+  {
+   "id": "onet-29-1141-00-15",
+   "skillId": "work-4-a-4-a-2-d-1",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 1,
+   "prompt": "You check a patient after surgery and find their bandage soaked with bright red blood and a rising heart rate. What should you do first?",
+   "options": [
+    "Notify the surgeon immediately and report the current vital signs",
+    "Wait until morning rounds to mention the bleeding to the team",
+    "Ask an assistant to change the bandage and recheck in two hours",
+    "Document the soaked bandage and check the heart rate again later"
+   ],
+   "answerIndex": 0,
+   "explanation": "Bright red bleeding with a rising heart rate indicates possible active blood loss that requires immediate surgical assessment. Waiting or only changing the dressing delays urgent treatment.",
+   "points": 1
+  },
+  {
+   "id": "onet-29-1141-00-16",
+   "skillId": "work-4-a-4-a-2-d-1",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 2,
+   "prompt": "You must call a doctor at night because a patient's breathing rate jumped and oxygen level dropped. What is the best way to share this update?",
+   "options": [
+    "Read the patient's entire admission history from the very first day",
+    "Ask the doctor to visit right away without sharing any measurements",
+    "Give the urgent change, key context, vitals, and your request",
+    "Wait to call until you figure out the exact medical cause yourself"
+   ],
+   "answerIndex": 2,
+   "explanation": "Structured reporting that states the urgent situation, relevant background, current vital signs, and specific request helps the doctor act fast. Reading the full admission history wastes critical time during a breathing change.",
+   "points": 1
+  },
+  {
+   "id": "onet-29-1141-00-17",
+   "skillId": "work-4-a-1-a-2-e-7",
+   "form": "A",
+   "type": "short",
+   "difficulty": 2,
+   "prompt": "A patient receives intravenous fluids through a vein in their forearm. During your check, the area around the catheter looks swollen, pale, and feels cool, and the patient reports mild stinging. Describe what you should do and why.",
+   "checklist": [
+    "Recognizes likely fluid leakage outside the vein (infiltration) and stops the infusion immediately",
+    "Removes the catheter gently, elevates or cares for the limb, and monitors the site",
+    "Documents the finding and actions, and starts a new vein line elsewhere if fluids are still needed"
+   ],
+   "points": 3
+  },
+  {
+   "id": "onet-29-1141-00-18",
+   "skillId": "work-4-a-4-a-5-c-6",
+   "form": "A",
+   "type": "short",
+   "difficulty": 2,
+   "prompt": "You are preparing to give an adult patient an insulin injection under the skin before a meal. Explain the key safety checks and steps you take before, during, and after giving the injection.",
+   "checklist": [
+    "Checks patient identity, order, blood sugar level, and confirms the meal is ready before injecting",
+    "Cleans and rotates an appropriate under-the-skin site and injects correctly into pinched tissue",
+    "Disposes of the needle safely without recapping, records the dose, and monitors for low blood sugar"
+   ],
+   "points": 3
+  },
+  {
+   "id": "onet-29-1141-00-19",
+   "skillId": "onet-psychology",
+   "form": "A",
+   "type": "short",
+   "difficulty": 2,
+   "prompt": "A patient with a serious chronic illness tells you there is no point taking their pills because nothing will ever get better. Describe how you respond to support the patient and check their safety.",
+   "checklist": [
+    "Listens empathetically and validates their feelings without lecturing or giving false reassurance",
+    "Asks open questions to understand what feels overwhelming or hopeless about their treatment",
+    "Assesses for any thoughts of self-harm or safety risk and notifies the healthcare team"
+   ],
+   "points": 3
+  },
+  {
+   "id": "onet-29-1141-00-20",
+   "skillId": "work-4-a-3-b-6-k-4",
+   "form": "A",
+   "type": "practical",
+   "difficulty": 3,
+   "prompt": "Practical task: A newly admitted adult patient speaks limited English and seems anxious. You must record their full medical history, including allergies, current medicines, and past surgeries. List the steps you take, in order, to collect and record an accurate history.",
+   "checklist": [
+    "Arranges a qualified medical interpreter and ensures a calm, private setting before starting",
+    "Confirms patient identity and builds rapport to ease anxiety before asking health questions",
+    "Collects allergies with exact reactions, all current medicines, and past conditions or surgeries",
+    "Verifies unclear medication or history details using pharmacy records or prior files with consent",
+    "Records the complete history clearly in the medical chart and alerts the team to urgent allergies or risks"
+   ],
+   "points": 5
+  }
+ ]
+}

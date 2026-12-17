@@ -1,0 +1,336 @@
+{
+  "questions": [
+    {
+      "answerIndex": 0,
+      "difficulty": 2,
+      "explanation": "Meeting the client's finance lead first builds trust and reveals what financial support they actually need. Sending a standard brochure or pitching products before listening often misses real client priorities.",
+      "form": "A",
+      "id": "onet-11-3031-00-01",
+      "options": [
+        "Meet their finance lead to learn about their current goals and challenges",
+        "Send a standard brochure listing your branch loan rates and account fees",
+        "Ask your junior staff to call their office and schedule a product pitch",
+        "Prepare a full credit contract based on last year's publicly filed data"
+      ],
+      "points": 1,
+      "prompt": "You take over as Financial Manager for a branch serving several business clients. Before proposing new credit products to your largest client, what is the best first step?",
+      "skillId": "work-4-a-4-a-4-a-4",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 2,
+      "difficulty": 3,
+      "explanation": "Being transparent about the debt issue while discussing safer options preserves client trust without compromising credit standards or undermining your team. Blaming staff or bypassing credit rules damages internal relationships and creates financial risk.",
+      "form": "A",
+      "id": "onet-11-3031-00-02",
+      "options": [
+        "Approve a smaller loan right away so the client keeps their accounts at your branch",
+        "Tell the client the credit team acted alone and promise a quick second review",
+        "Explain the debt concerns clearly and explore safer funding options together",
+        "Send the credit analyst's internal risk report directly to the client's owner"
+      ],
+      "points": 1,
+      "prompt": "Your credit team rejected a loan for a valued business client due to high debt. The client's owner asks you to overrule the team. What should you do?",
+      "skillId": "work-4-a-4-a-4-a-4",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 1,
+      "difficulty": 1,
+      "explanation": "Recounting the cash and checking receipts or voided transactions often uncovers simple counting or entry errors right away. Writing off the difference immediately hides potential errors or control issues before you know the cause.",
+      "form": "A",
+      "id": "onet-11-3031-00-03",
+      "options": [
+        "Record the shortage as a branch expense and close the daily register",
+        "Recount the cash drawer and check the day's receipts and void logs",
+        "Tell the teller to cover the shortage out of their own personal cash",
+        "Leave the difference open until next week to see if it fixes itself"
+      ],
+      "points": 1,
+      "prompt": "At the end of the day, a branch teller's cash count is 500 lower than the transaction log shows. What should you do first?",
+      "skillId": "work-4-a-1-a-2-c-4",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 3,
+      "difficulty": 2,
+      "explanation": "Profit does not guarantee cash on hand when customer payments arrive late, so improving collections and timing outgoing payments protects liquidity. Buying more assets would drain even more cash rather than solving the timing gap.",
+      "form": "A",
+      "id": "onet-11-3031-00-04",
+      "options": [
+        "Increase equipment purchases so the firm reports lower annual taxable profit",
+        "Stop reviewing cash reports because monthly sales and net profit are positive",
+        "Switch from weekly cash tracking to a single yearly budget summary report",
+        "Speed up customer collections and align supplier payments with cash inflow"
+      ],
+      "points": 1,
+      "prompt": "A firm is profitable on paper, yet its cash balance drops each month because customers pay invoices 60 days late. What should you adjust first?",
+      "skillId": "work-4-a-1-a-2-c-4",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 3,
+      "difficulty": 2,
+      "explanation": "Coaching the new hire on the checklist and checking their next files builds their skill and prevents repeat errors. Doing the work yourself hides the training gap and lets the problem continue.",
+      "form": "A",
+      "id": "onet-11-3031-00-05",
+      "options": [
+        "Finish the missing paperwork yourself before sending files for approval",
+        "Give them a formal warning in front of the whole team at the briefing",
+        "Assign all collateral checks to senior staff without discussing the gap",
+        "Walk through the checklist together and review their next few files"
+      ],
+      "points": 1,
+      "prompt": "A newly hired loan officer keeps omitting required collateral documents from loan files. As their manager, what is the best response?",
+      "skillId": "work-4-a-4-b-4-a-13",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 1,
+      "difficulty": 3,
+      "explanation": "Keeping peer reviews protects financial accuracy, while shifting routine tasks frees up time for the senior accountants to finish safely. Postponing reviews risks reporting errors that are much harder to fix after close.",
+      "form": "A",
+      "id": "onet-11-3031-00-06",
+      "options": [
+        "Skip the peer reviews now and verify all entries together next week",
+        "Keep peer reviews in place and shift routine tasks to other staff",
+        "Have each accountant double-check their own entries to save time",
+        "Take over the remaining journal entries yourself without telling them"
+      ],
+      "points": 1,
+      "prompt": "During month-end close, two senior accountants fall behind and ask to skip peer reviews of journal entries to meet the deadline. What should you do?",
+      "skillId": "work-4-a-4-b-4-a-13",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 2,
+      "difficulty": 1,
+      "explanation": "SUMIF adds values in column C only for rows where column A matches Credit. VLOOKUP returns just the first matching row instead of totaling all Credit expenses.",
+      "form": "A",
+      "id": "onet-11-3031-00-07",
+      "options": [
+        "=COUNTIF(A2:A50, \"Credit\", C2:C50)",
+        "=VLOOKUP(\"Credit\", A2:C50, 3, FALSE)",
+        "=SUMIF(A2:A50, \"Credit\", C2:C50)",
+        "=IF(A2:A50=\"Credit\", SUM(C2:C50))"
+      ],
+      "points": 1,
+      "prompt": "You track monthly branch expenses in Excel, with department names in column A and costs in column C. Which formula totals only the Credit department's costs?",
+      "skillId": "excel",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 0,
+      "difficulty": 2,
+      "explanation": "Without dollar signs, relative references shift down one row with each copied cell, turning C1 into C2 and C3. Locking the rate cell as $C$1 keeps every row multiplying by C1.",
+      "form": "A",
+      "id": "onet-11-3031-00-08",
+      "options": [
+        "C1 shifted to C2 and C3 because it was not locked as $C$1",
+        "You must use the PRODUCT function before dragging formulas",
+        "Excel cannot multiply percentages stored above the data row",
+        "Automatic calculation turns off whenever formulas copy down"
+      ],
+      "points": 1,
+      "prompt": "In Excel, column B lists branch cash balances from B4 down, and C1 holds one shared reserve rate. You enter =B4*C1 in C4 and drag it down. Why do rows below C4 show wrong results?",
+      "skillId": "excel",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 2,
+      "difficulty": 2,
+      "explanation": "A focused chart paired with an action headline lets investors grasp the regional trend in seconds. Pasting a full spreadsheet makes numbers too small to read and hides the key message.",
+      "form": "A",
+      "id": "onet-11-3031-00-09",
+      "options": [
+        "Paste the entire spreadsheet table so investors can inspect every number",
+        "Put all thirty numbers into a bullet list with bold font for totals",
+        "Use a clean chart with a headline stating the main regional trend",
+        "Split the figures across six slides using different animation effects"
+      ],
+      "points": 1,
+      "prompt": "You are building a PowerPoint deck to update investors on quarterly branch profits. One slide shows five years of revenue across six regions. How should you present it?",
+      "skillId": "sw-microsoft-powerpoint",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 0,
+      "difficulty": 3,
+      "explanation": "Putting supporting tables in appendix slides keeps the main story clear while letting you show exact numbers right away if asked. Small footnotes crowd the slide, and paper notes cannot be shared easily on screen.",
+      "form": "A",
+      "id": "onet-11-3031-00-10",
+      "options": [
+        "Keep main slides brief and put full tables in appendix slides",
+        "Place all assumptions in small footnote boxes on each main slide",
+        "Keep assumptions only on printed sheets to read aloud if asked",
+        "Send the detailed cost tables by email midway through the meeting"
+      ],
+      "points": 1,
+      "prompt": "Before presenting a budget proposal in PowerPoint, you want detailed cost assumptions available if executives ask, without crowding the main slides. What is the best approach?",
+      "skillId": "sw-microsoft-powerpoint",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 3,
+      "difficulty": 1,
+      "explanation": "Listening calmly, acknowledging the frustration, and checking the account right away calms the customer and lets you verify the fee. Passing them off without checking first increases frustration and delays resolution.",
+      "form": "A",
+      "id": "onet-11-3031-00-11",
+      "options": [
+        "Explain that system fee errors happen often and close the call",
+        "Transfer them to the technical team to fix the billing software",
+        "Tell them to submit a written complaint through the website",
+        "Listen calmly, apologize for the trouble, and check the account"
+      ],
+      "points": 1,
+      "prompt": "A customer calls upset because a duplicate fee was charged to their business account. What should you do first?",
+      "skillId": "onet-customer-and-personal-service",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 1,
+      "difficulty": 2,
+      "explanation": "Customer trust depends on strict confidentiality, so you must never share another person's account details without proper authorization. Even giving a rough balance breaks privacy rules and puts the firm at risk.",
+      "form": "A",
+      "id": "onet-11-3031-00-12",
+      "options": [
+        "Share only the rough balance since you know both clients personally",
+        "Politely decline and ask the account owner to call directly",
+        "Send the balance to the partner's email without telling either one",
+        "Give the full balance right away to avoid delaying their payment"
+      ],
+      "points": 1,
+      "prompt": "A loyal client calls asking for the balance of a business partner's separate account so they can plan a joint payment. You recognize their voice. What should you do?",
+      "skillId": "onet-customer-and-personal-service",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 1,
+      "difficulty": 2,
+      "explanation": "Understanding the root cause\u2014such as seasonal workload or open roles\u2014lets you plan realistic staffing and costs. Simply cutting overtime to zero or copying last year's numbers leaves the underlying workload problem unsolved.",
+      "form": "A",
+      "id": "onet-11-3031-00-13",
+      "options": [
+        "Cut the overtime budget to zero to force staff to finish earlier",
+        "Find which tasks and staffing gaps caused the extra hours",
+        "Raise all expense lines by 30 percent to match the last quarter",
+        "Ignore the spike and reuse last year's approved budget numbers"
+      ],
+      "points": 1,
+      "prompt": "You are planning next year's branch budget and see that overtime costs rose 30 percent in the last quarter. What should you review first before setting the new budget?",
+      "skillId": "onet-administration-and-management",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 3,
+      "difficulty": 3,
+      "explanation": "Separating asset custody, release approval, and recordkeeping prevents any single person from hiding errors or unauthorized releases. Reviewing logs written by the same person who controls the collateral does not provide independent control.",
+      "form": "A",
+      "id": "onet-11-3031-00-14",
+      "options": [
+        "Require the clerk to sign a monthly pledge confirming accurate records",
+        "Have the clerk email you a copy of the asset log each Friday afternoon",
+        "Move the vault key to your desk while leaving all logging with the clerk",
+        "Split custody, approval, and logging duties across different staff"
+      ],
+      "points": 1,
+      "prompt": "During a branch review, you learn that one senior clerk holds the vault key, approves collateral releases, and updates the asset log alone. What should you change?",
+      "skillId": "onet-administration-and-management",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 0,
+      "difficulty": 1,
+      "explanation": "Because the loan exceeds 100,000 and the client missed a payment within the last 24 months, the renewal exception does not apply. The request therefore still requires two signed approvals.",
+      "form": "A",
+      "id": "onet-11-3031-00-15",
+      "options": [
+        "Two approvals, because a payment was missed last month",
+        "One approval, because the client is asking for a loan renewal",
+        "No approval, because the existing balance is already on record",
+        "Three approvals, because the loan amount is above 100,000"
+      ],
+      "points": 1,
+      "prompt": "A credit policy memo states: 'Commercial loans above 100,000 require two signed approvals, except renewals with zero missed payments in the past 24 months.' A client wants to renew a 150,000 loan and missed one payment last month. How many approvals are needed?",
+      "skillId": "onet-reading-comprehension",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 2,
+      "difficulty": 2,
+      "explanation": "The report states that fee income rose 12 percent while deposit volume dropped 5 percent. Claiming staff costs rose or deposits grew directly contradicts the figures given.",
+      "form": "A",
+      "id": "onet-11-3031-00-16",
+      "options": [
+        "Higher staff costs offset the branch's 12 percent fee income growth",
+        "Total client deposits grew because new fees attracted larger accounts",
+        "Fee revenue increased even though total client deposits declined",
+        "Clients withdrew funds because branch staff expenses rose sharply"
+      ],
+      "points": 1,
+      "prompt": "A quarterly report states: 'Branch fee income rose 12 percent, while deposit volume fell 5 percent as large clients moved funds to higher-yield external accounts. Staff costs stayed flat.' What does the report show?",
+      "skillId": "onet-reading-comprehension",
+      "type": "mcq"
+    },
+    {
+      "checklist": [
+        "Estimates expected cash outflows and inflows by day or week for the upcoming period",
+        "Compares projected demand against current cash on hand and arranges transfers or funding early",
+        "Tracks actual daily balances against the forecast so adjustments can be made quickly"
+      ],
+      "difficulty": 2,
+      "form": "A",
+      "id": "onet-11-3031-00-17",
+      "points": 3,
+      "prompt": "Next month, your branch expects large seasonal withdrawals and several approved commercial loan payouts in the same week. In 2 to 5 sentences, explain how you will monitor and manage cash flow so the branch does not run short.",
+      "skillId": "work-4-a-1-a-2-c-4",
+      "type": "short"
+    },
+    {
+      "checklist": [
+        "Identifies which workflow steps are causing delays or errors for staff",
+        "Provides targeted training, clear job aids, or pairing with experienced colleagues",
+        "Monitors turnaround times and error rates over the first weeks to give feedback"
+      ],
+      "difficulty": 2,
+      "form": "A",
+      "id": "onet-11-3031-00-18",
+      "points": 3,
+      "prompt": "Your department introduces a new loan approval workflow, and several staff members struggle with the steps and fall behind on client requests. In 2 to 5 sentences, explain how you will supervise the team through this change.",
+      "skillId": "work-4-a-4-b-4-a-13",
+      "type": "short"
+    },
+    {
+      "checklist": [
+        "Uses a subtraction formula in a new column (such as =C2-B2) to calculate each department's variance",
+        "Applies Conditional Formatting to highlight cells where spending is higher than the budget",
+        "Sorts or filters the table (or adds a percentage variance column) to show the largest overspends first"
+      ],
+      "difficulty": 2,
+      "form": "A",
+      "id": "onet-11-3031-00-19",
+      "points": 3,
+      "prompt": "You have an Excel sheet listing each department's monthly budget in column B and actual spending in column C. In 2 to 5 sentences, explain how you would calculate the difference and highlight departments that went over budget.",
+      "skillId": "excel",
+      "type": "short"
+    },
+    {
+      "checklist": [
+        "Reviews internal records first to understand why both payment delays and communication gaps occurred",
+        "Contacts the client promptly to listen to their concerns and apologize sincerely without making excuses",
+        "Explains what concrete changes or controls will prevent the payment delays from happening again",
+        "Resolves any immediate fee or pending payment issues and sets a clear single point of contact",
+        "Schedules a follow-up check-in to confirm service has improved and rebuild long-term trust"
+      ],
+      "difficulty": 3,
+      "form": "A",
+      "id": "onet-11-3031-00-20",
+      "points": 5,
+      "prompt": "Practical task: A major business client plans to move their accounts to a competitor after two payment delays and poor follow-up from your branch. Write the steps, in order, that you will take to rebuild the relationship and keep their business.",
+      "skillId": "work-4-a-4-a-4-a-4",
+      "type": "practical"
+    }
+  ],
+  "reviewed": false,
+  "roleId": "onet-11-3031-00"
+}

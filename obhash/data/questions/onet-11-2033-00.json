@@ -1,0 +1,336 @@
+{
+  "questions": [
+    {
+      "answerIndex": 3,
+      "difficulty": 2,
+      "explanation": "Sharing impact stories builds connection with first-time donors, and a monthly plan makes repeat giving easy. Waiting a full year lets donor interest fade before the next request.",
+      "form": "A",
+      "id": "onet-11-2033-00-01",
+      "options": [
+        "Invite only high-net-worth sponsors to join next year's event",
+        "Wait until next year's walk to ask them for another donation",
+        "Raise next year's event ticket price to cover future shortfalls",
+        "Share project impact stories and offer a monthly giving plan"
+      ],
+      "points": 1,
+      "prompt": "Many people gave a small gift once at your charity's annual walk, then stopped giving. What is the best strategy to turn them into regular donors?",
+      "skillId": "work-4-a-2-b-2-c-1",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 1,
+      "difficulty": 3,
+      "explanation": "Diversifying into individual, corporate, and new grant sources lowers reliance on two funders before the grants end. Asking the same foundations to extend ignores their stated limit and leaves the risk intact.",
+      "form": "A",
+      "id": "onet-11-2033-00-02",
+      "options": [
+        "Cut all program spending now to save cash reserves for later",
+        "Grow individual and corporate giving while seeking new grants",
+        "Ask both foundations to extend their current grants indefinitely",
+        "Focus every staff hour on finding one replacement mega-donor"
+      ],
+      "points": 1,
+      "prompt": "Two large foundations provide 75% of your nonprofit's yearly income, and their grants end in two years. Which strategic shift best reduces this risk?",
+      "skillId": "work-4-a-2-b-2-c-1",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 0,
+      "difficulty": 1,
+      "explanation": "True net funds equal gross donations minus all direct event expenses such as venue, food, invitations, and staff wages. Leaving out non-catering costs makes the dinner look more profitable than it really is.",
+      "form": "A",
+      "id": "onet-11-2033-00-03",
+      "options": [
+        "Venue rental, catering, invitations, and event staff wages",
+        "Only the catering invoice received after the dinner finishes",
+        "Personal travel costs that invited guests pay themselves",
+        "Future grants that attendees might apply for next year"
+      ],
+      "points": 1,
+      "prompt": "You are setting the budget for a charity dinner. Which cost must you include to know the true net funds raised?",
+      "skillId": "work-4-a-4-b-4-h-5",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 2,
+      "difficulty": 2,
+      "explanation": "Auditing upcoming mailings and moving lower-return segments to email cuts costs without hurting strong donor responses. Using restricted program grants to cover fundraising expenses breaks donor agreements.",
+      "form": "A",
+      "id": "onet-11-2033-00-04",
+      "options": [
+        "Cancel the rest of the campaign right away to stop all spending",
+        "Transfer restricted program grant money to cover extra postage",
+        "Audit upcoming mailings and move lower-yield asks to email",
+        "Ignore the variance since overall donations remain on schedule"
+      ],
+      "points": 1,
+      "prompt": "Halfway through a six-month campaign, printing and postage costs are 30% over budget, while donations are on target. What should you do first?",
+      "skillId": "work-4-a-4-b-4-h-5",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 2,
+      "difficulty": 2,
+      "explanation": "Yearly targets, gift tiers, and expense limits give the campaign a realistic roadmap and keep spending under control. Asking every supporter for the same flat amount ignores differences in donor capacity.",
+      "form": "A",
+      "id": "onet-11-2033-00-05",
+      "options": [
+        "The exact menu and music for the closing celebration dinner",
+        "A single flat donation amount required from every supporter",
+        "Clear yearly funding targets, gift tiers, and expense limits",
+        "A promise that every pledge will arrive in full during month one"
+      ],
+      "points": 1,
+      "prompt": "Your board wants to launch a three-year campaign to fund a new community clinic. What should your financial plan establish first?",
+      "skillId": "work-4-a-2-b-2-h-2",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 0,
+      "difficulty": 3,
+      "explanation": "Event B produces more net income with much less upfront cash at risk if attendance falls short. Choosing Event A for its larger gross total overlooks the heavy expenses that shrink actual funds for the mission.",
+      "form": "A",
+      "id": "onet-11-2033-00-06",
+      "options": [
+        "Event B, because it yields higher net funds with lower cost risk",
+        "Event A, because higher gross donations always attract sponsors",
+        "Event A, because spending more upfront guarantees greater loyalty",
+        "Event B, because smaller events never require any staff support"
+      ],
+      "points": 1,
+      "prompt": "Event A projects 80,000 in gross gifts with 55,000 in upfront costs. Event B projects 45,000 in gross gifts with 10,000 in costs. Which fits a sound financial plan better?",
+      "skillId": "work-4-a-2-b-2-h-2",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 1,
+      "difficulty": 1,
+      "explanation": "SUM adds all numeric values in the range D2 through D150 to give total funds raised. COUNT only counts how many cells contain numbers rather than adding their values.",
+      "form": "A",
+      "id": "onet-11-2033-00-07",
+      "options": [
+        "=COUNT(D2:D150)",
+        "=SUM(D2:D150)",
+        "=AVERAGE(D2:D150)",
+        "=MAX(D2:D150)"
+      ],
+      "points": 1,
+      "prompt": "In a Microsoft Excel donor sheet, gift amounts are in cells D2 through D150. Which formula calculates the total amount raised?",
+      "skillId": "excel",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 3,
+      "difficulty": 2,
+      "explanation": "A PivotTable groups thousands of rows by Campaign and sums Amount in seconds without altering the raw data. Sorting by Donor ID and adding manually is slow and prone to counting errors.",
+      "form": "A",
+      "id": "onet-11-2033-00-08",
+      "options": [
+        "Sort the sheet by Donor ID and add each campaign with a calculator",
+        "Delete rows from older campaigns until only one campaign remains",
+        "Merge all cells in the Amount column into one single total cell",
+        "Insert a PivotTable with Campaign as Rows and Amount as Values"
+      ],
+      "points": 1,
+      "prompt": "In Microsoft Excel, you have 2,000 gift rows with columns for Donor ID, Campaign, and Amount. What is the fastest way to see total gifts per campaign?",
+      "skillId": "excel",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 1,
+      "difficulty": 2,
+      "explanation": "A focused chart paired with three short outcome bullets helps sponsors grasp results quickly during a live pitch. Pasting a dense 40-row table makes key numbers unreadable from across a room.",
+      "form": "A",
+      "id": "onet-11-2033-00-09",
+      "options": [
+        "Paste a 40-row raw spreadsheet table with tiny text on one slide",
+        "Show one clear chart and three brief bullets on program outcomes",
+        "Read a full-page paragraph placed on the slide word for word",
+        "Use flashing animations on every number to hold sponsor attention"
+      ],
+      "points": 1,
+      "prompt": "You are building a Microsoft PowerPoint deck to pitch corporate sponsors. How should you design the impact data slide?",
+      "skillId": "sw-microsoft-powerpoint",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 3,
+      "difficulty": 3,
+      "explanation": "Custom Slide Shows let you save different slide sequences inside one file so updates to shared slides apply everywhere. Saving separate copies creates outdated versions whenever statistics change.",
+      "form": "A",
+      "id": "onet-11-2033-00-10",
+      "options": [
+        "Save separate copies of the presentation for every single meeting",
+        "Hide half the slides and delete the rest before each meeting",
+        "Paste screenshots of slides into a blank deck before presenting",
+        "Create named Custom Slide Shows tailored to each donor audience"
+      ],
+      "points": 1,
+      "prompt": "You maintain one master Microsoft PowerPoint deck for your charity, and you must present different subsets of slides to local businesses and individual donors. Which feature best keeps one file up to date?",
+      "skillId": "sw-microsoft-powerpoint",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 2,
+      "difficulty": 1,
+      "explanation": "Requiring two people to count, log, and secure funds protects both the money and staff from errors or theft. Leaving cash in an open tray or delaying records creates immediate loss risk.",
+      "form": "A",
+      "id": "onet-11-2033-00-11",
+      "options": [
+        "Keep all cash in an open tray until the morning after the event",
+        "Let any available guest help carry cash bags to the parking lot",
+        "Require two people to count, log, and lock funds immediately",
+        "Wait a week before recording who paid so checkout lines move"
+      ],
+      "points": 1,
+      "prompt": "During a busy charity auction, guests pay with cash and cards at the checkout desk. Which policy best safeguards these contributions?",
+      "skillId": "onet-administration-and-management",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 0,
+      "difficulty": 2,
+      "explanation": "Setting clear leads with checklists and handoff times ensures every task has an owner before event day. Trying to handle everything personally creates bottlenecks when multiple issues happen at once.",
+      "form": "A",
+      "id": "onet-11-2033-00-12",
+      "options": [
+        "Set clear leads, written checklists, and shift handoffs early",
+        "Let volunteers pick whatever task they prefer on arrival",
+        "Handle every vendor call, route marker, and check-in yourself",
+        "Wait until event morning to divide duties among whoever shows up"
+      ],
+      "points": 1,
+      "prompt": "Your team of four staff and 20 volunteers is organizing a large charity walk next month. What is the best way to prevent gaps on event day?",
+      "skillId": "onet-administration-and-management",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 0,
+      "difficulty": 2,
+      "explanation": "A sincere apology followed by an immediate database update and confirmation shows respect and keeps the donor's trust. Telling the donor the list cannot change signals indifference and risks losing future support.",
+      "form": "A",
+      "id": "onet-11-2033-00-13",
+      "options": [
+        "Apologize, update their mailing preference now, and confirm it",
+        "Explain that automated mailing lists cannot be changed mid-year",
+        "Ask them to ignore extra letters because printing is already done",
+        "Remove them from all thank-you notes and impact reports forever"
+      ],
+      "points": 1,
+      "prompt": "A loyal donor calls upset because they received three appeal letters in one week after asking for fewer mailings. How should you respond?",
+      "skillId": "onet-customer-and-personal-service",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 2,
+      "difficulty": 3,
+      "explanation": "Explaining mission boundaries politely while offering an aligned alternative preserves the relationship without causing mission drift. Accepting restricted funds for another purpose violates donor trust and organizational policy.",
+      "form": "A",
+      "id": "onet-11-2033-00-14",
+      "options": [
+        "Accept the gift quietly and spend it on reading books instead",
+        "Agree to fund the arena so you avoid upsetting a major donor",
+        "Thank them, explain mission limits, and suggest a literacy tie",
+        "End the conversation at once and return all their earlier gifts"
+      ],
+      "points": 1,
+      "prompt": "A major donor offers a large gift only if your literacy charity funds a sports arena unrelated to its mission. What is the best response?",
+      "skillId": "onet-customer-and-personal-service",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 3,
+      "difficulty": 1,
+      "explanation": "Opening with a clear human story connects listeners to the need right away within a short speaking slot. Starting with internal operations or technical audit jargon loses audience interest before the ask.",
+      "form": "A",
+      "id": "onet-11-2033-00-15",
+      "options": [
+        "A detailed history of every staff change since the shelter opened",
+        "Internal office software challenges your team faced last month",
+        "Technical accounting terms from your annual audit report",
+        "A real story showing the youth need and why their help matters"
+      ],
+      "points": 1,
+      "prompt": "You have three minutes to speak to local business leaders about supporting a youth shelter. What should your opening focus on?",
+      "skillId": "onet-speaking",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 1,
+      "difficulty": 2,
+      "explanation": "Stating a specific ask and pausing gives the donor space to react and share questions or commitment. Talking past the moment or avoiding the ask leaves the purpose of the meeting unclear.",
+      "form": "A",
+      "id": "onet-11-2033-00-16",
+      "options": [
+        "Keep talking about budget details until the meeting time ends",
+        "Make a clear, specific ask and pause to let the donor respond",
+        "Change the topic to weather so the donor never feels pressured",
+        "End the meeting quickly without mentioning any way to contribute"
+      ],
+      "points": 1,
+      "prompt": "During a meeting with a prospective donor, you explain a program's impact and the donor nods in agreement. What should you do next?",
+      "skillId": "onet-speaking",
+      "type": "mcq"
+    },
+    {
+      "checklist": [
+        "Calculates or compares net funds raised (12,000) and cost-to-raise ratio against past years or targets",
+        "Identifies specific cost drivers such as venue and prize fees to cut, negotiate, or replace with sponsorships",
+        "Sets clear cost caps or a minimum net-profit target before approving next year's event"
+      ],
+      "difficulty": 2,
+      "form": "A",
+      "id": "onet-11-2033-00-17",
+      "points": 3,
+      "prompt": "Your annual charity golf event raised 40,000, while costs rose to 28,000 because of higher venue and prize fees. In 2 to 5 sentences, explain how you would assess this budget result and adjust next year's budget.",
+      "skillId": "work-4-a-4-b-4-h-5",
+      "type": "short"
+    },
+    {
+      "checklist": [
+        "Defines the total annual funding goal needed to run the program",
+        "Identifies a mix of funding sources such as grants, recurring donors, or corporate sponsors",
+        "Includes a timeline with milestones, collection policies, or a backup plan if one source falls short"
+      ],
+      "difficulty": 2,
+      "form": "A",
+      "id": "onet-11-2033-00-18",
+      "points": 3,
+      "prompt": "Your organization plans to add a new weekend meal program next year and needs steady ongoing funding. In 2 to 5 sentences, describe what key elements you would include in the funding plan.",
+      "skillId": "work-4-a-2-b-2-h-2",
+      "type": "short"
+    },
+    {
+      "checklist": [
+        "Uses Remove Duplicates (or checks duplicate Donor IDs/names) so donors are not contacted twice",
+        "Filters or sorts for blank email cells to separate missing contacts for follow-up or postal mailing",
+        "Saves or verifies the cleaned list (for example, checking row counts or backing up raw data) before exporting"
+      ],
+      "difficulty": 2,
+      "form": "A",
+      "id": "onet-11-2033-00-19",
+      "points": 3,
+      "prompt": "You exported 1,500 donor records into Microsoft Excel before sending a major appeal, and you notice duplicate names and blank email cells. In 2 to 5 sentences, describe the Excel steps you would take to prepare a clean list.",
+      "skillId": "excel",
+      "type": "short"
+    },
+    {
+      "checklist": [
+        "Analyzes donor data to see which mid-level donors stopped giving, downgraded, or stayed",
+        "Contacts or surveys lapsed and current mid-level donors to learn why support dropped",
+        "Defines a clearer value proposition, impact updates, and recognition tiers for mid-level supporters",
+        "Launches targeted outreach across personalized calls, email, or small donor briefings",
+        "Tracks response rates, retention, and gifts raised each month to adjust the strategy"
+      ],
+      "difficulty": 3,
+      "form": "A",
+      "id": "onet-11-2033-00-20",
+      "points": 5,
+      "prompt": "Practical task: Your nonprofit's mid-level donations dropped 25% over two years, even though local awareness of your cause is high. Write the step-by-step plan, in order, you would follow to rebuild mid-level giving over the next six months.",
+      "skillId": "work-4-a-2-b-2-c-1",
+      "type": "practical"
+    }
+  ],
+  "reviewed": false,
+  "roleId": "onet-11-2033-00"
+}

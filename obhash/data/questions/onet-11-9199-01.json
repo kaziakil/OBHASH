@@ -1,0 +1,336 @@
+{
+  "questions": [
+    {
+      "answerIndex": 1,
+      "difficulty": 2,
+      "explanation": "Mapping requirements and sequencing filing dates aligns product readiness with each agency's review path. Submitting identical application files everywhere often causes rejections when local rules or formats differ.",
+      "form": "A",
+      "id": "onet-11-9199-01-01",
+      "options": [
+        "Approve the final commercial marketing slogans before checking local rules",
+        "Map each country's submission requirements and sequence target filing dates",
+        "Submit identical application files everywhere to reduce team preparation time",
+        "Begin selling in the fastest market before preparing other applications"
+      ],
+      "points": 1,
+      "prompt": "Your company plans to launch a new product in three countries with different approval timelines. What should your regulatory strategy plan establish first?",
+      "skillId": "work-4-a-2-b-4-a-2",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 3,
+      "difficulty": 3,
+      "explanation": "Assessing timeline risks and building contingency plans prepares the team without locking in unapproved rules. Rewriting all procedures immediately is risky because draft rules often change before taking effect.",
+      "form": "A",
+      "id": "onet-11-9199-01-02",
+      "options": [
+        "Pause all product development work until the agency publishes the final rule",
+        "Ignore the draft guidance completely until the rule becomes legally binding",
+        "Rewrite all company standard operating procedures immediately to match the draft",
+        "Assess timeline risks and prepare contingency plans while tracking updates"
+      ],
+      "points": 1,
+      "prompt": "A regulatory agency publishes a draft rule that could add new testing to your upcoming product submission. Final approval of the rule is months away. What is your best strategic step?",
+      "skillId": "work-4-a-2-b-4-a-2",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 2,
+      "difficulty": 1,
+      "explanation": "Data inconsistencies between a summary and supporting lab reports violate accuracy standards and trigger agency queries. Internal draft files or formatting differences against slides do not block a compliant submission.",
+      "form": "A",
+      "id": "onet-11-9199-01-03",
+      "options": [
+        "The cover letter uses a different font size than internal meeting slides",
+        "The internal review tracker lists tasks in alphabetical order by owner",
+        "Product test figures in the summary contradict the attached lab report",
+        "An earlier draft in the archive folder still has old review comments"
+      ],
+      "points": 1,
+      "prompt": "You are doing a final compliance check on a product application before sending it to a regulatory agency. Which problem must you fix before submission?",
+      "skillId": "work-4-a-2-a-3-a-4",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 0,
+      "difficulty": 2,
+      "explanation": "Promotional materials must match approved and substantiated product claims before release. Adding a footnote or internal waiver does not make an unapproved regulatory claim compliant.",
+      "form": "A",
+      "id": "onet-11-9199-01-04",
+      "options": [
+        "Block the brochure and require removal of the unapproved claim",
+        "Approve the brochure if the sales team signs a liability waiver",
+        "Allow distribution now and mention the claim in next year's report",
+        "Print the brochure with a small footnote saying results may vary"
+      ],
+      "points": 1,
+      "prompt": "Marketing sends you a brochure for a regulated product. It includes a new performance benefit that was not tested or approved in the product's regulatory filing. What should you do?",
+      "skillId": "work-4-a-2-a-3-a-4",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 0,
+      "difficulty": 2,
+      "explanation": "Formal change control evaluates how a supplier change affects product quality and whether regulatory approval or notification is required first. Making the switch first or waiting for an inspection risks noncompliance.",
+      "form": "A",
+      "id": "onet-11-9199-01-05",
+      "options": [
+        "Run a formal change control review to assess compliance and filing needs",
+        "Order one test batch and update the supplier list only if defects appear",
+        "Ask purchasing to approve the switch using standard cost-saving rules",
+        "Wait until the next routine agency inspection to mention the new supplier"
+      ],
+      "points": 1,
+      "prompt": "Engineering wants to switch to a lower-cost raw material supplier for a regulated product already on the market. As regulatory affairs manager, what control step must happen before the switch?",
+      "skillId": "work-4-a-4-b-4-g-3",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 2,
+      "difficulty": 3,
+      "explanation": "Honest disclosure paired with verifying operator training and opening a corrective action maintains inspection integrity and addresses root causes. Hiding gaps or reconstructing records violates compliance rules and worsens audit findings.",
+      "form": "A",
+      "id": "onet-11-9199-01-06",
+      "options": [
+        "Reconstruct the missing attendance sheets from memory before giving them over",
+        "Provide only the complete records and see if the inspector notices the gap",
+        "Report the gap honestly, verify training, and open a corrective action",
+        "Tell the inspector the files are archived off-site and summarize them orally"
+      ],
+      "points": 1,
+      "prompt": "During a regulatory agency inspection, an inspector asks to see training records for a specific production line, and you realize two records are missing. What is the best immediate action?",
+      "skillId": "work-4-a-4-b-4-g-3",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 3,
+      "difficulty": 1,
+      "explanation": "COUNTIF counts cells within a range that match a specific text condition. COUNTA counts all non-empty arguments instead of filtering, which gives an incorrect total.",
+      "form": "A",
+      "id": "onet-11-9199-01-07",
+      "options": [
+        "=SUMIF(D2:D100, \"Approved\")",
+        "=COUNTA(D2:D100, \"Approved\")",
+        "=VLOOKUP(\"Approved\", D2:D100, 1)",
+        "=COUNTIF(D2:D100, \"Approved\")"
+      ],
+      "points": 1,
+      "prompt": "You track regulatory submissions in a Microsoft Excel sheet. Column D lists the status, such as Submitted or Approved. Which formula counts how many rows say Approved?",
+      "skillId": "excel",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 1,
+      "difficulty": 2,
+      "explanation": "COUNTIFS counts rows that satisfy multiple criteria across separate ranges at the same time. COUNTIF accepts only one range and one criterion, so adding a second pair causes an error.",
+      "form": "A",
+      "id": "onet-11-9199-01-08",
+      "options": [
+        "=COUNTIF(A2:A50, \"Packaging\", C2:C50, \"Open\")",
+        "=COUNTIFS(A2:A50, \"Packaging\", C2:C50, \"Open\")",
+        "=SUMIFS(A2:A50, \"Packaging\", C2:C50, \"Open\")",
+        "=IF(AND(A2:A50=\"Packaging\", C2:C50=\"Open\"), 1, 0)"
+      ],
+      "points": 1,
+      "prompt": "In Microsoft Excel, your audit log lists Department in column A and Status in column C. You need to count rows from A2:A50 and C2:C50 where Department is Packaging and Status is Open. Which formula works?",
+      "skillId": "excel",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 3,
+      "difficulty": 2,
+      "explanation": "Editing the layout in Slide Master view updates every linked slide at once and keeps placement consistent. Changing slides one by one takes longer and often leaves misaligned elements.",
+      "form": "A",
+      "id": "onet-11-9199-01-09",
+      "options": [
+        "Delete the old footer on every slide and paste the new one manually",
+        "Group the objects on slide one and duplicate slide one twenty-five times",
+        "Select all thumbnails in Slide Sorter view to shift the footer together",
+        "Adjust the placeholder and logo once inside Slide Master view"
+      ],
+      "points": 1,
+      "prompt": "You are updating a 25-slide Microsoft PowerPoint deck for an executive regulatory review. You need to move the company confidentiality notice and logo slightly on every slide using that layout. What is the fastest clean method?",
+      "skillId": "sw-microsoft-powerpoint",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 1,
+      "difficulty": 3,
+      "explanation": "Document Inspector locates and strips comments, speaker notes, and hidden slides so confidential internal data is not shared. Marking a file as final or hiding the comments pane leaves that hidden content inside the file.",
+      "form": "A",
+      "id": "onet-11-9199-01-10",
+      "options": [
+        "Hide the comments pane in Review view and save the presentation again",
+        "Run Document Inspector to remove hidden slides, notes, and comments",
+        "Mark the presentation as Final in File Info so edits are blocked",
+        "Apply a password to open the file before emailing it to the agency"
+      ],
+      "points": 1,
+      "prompt": "You finalized a Microsoft PowerPoint presentation for a regulatory agency meeting. Earlier drafts contain internal comments, speaker notes, and two hidden slides with confidential pricing. What should you do before sending the file?",
+      "skillId": "sw-microsoft-powerpoint",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 0,
+      "difficulty": 1,
+      "explanation": "Tracking proposed rules gives the company a chance to submit comments and plan ahead before rules become mandatory. Proposed rules are not yet legally binding, so teams should not treat them as final requirements.",
+      "form": "A",
+      "id": "onet-11-9199-01-11",
+      "options": [
+        "To submit feedback and prepare the company early for likely changes",
+        "To replace existing production records before the proposal is voted on",
+        "To stop selling all approved products until the comment period ends",
+        "To enforce the proposed rule on suppliers as a binding legal requirement"
+      ],
+      "points": 1,
+      "prompt": "When a government agency changes a safety rule, it often publishes a proposed rule before issuing a final rule. Why must a regulatory affairs manager monitor proposed rules?",
+      "skillId": "onet-law-and-government",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 2,
+      "difficulty": 2,
+      "explanation": "Guidance documents show one accepted way to comply, not the only legal path, so a justified alternative that meets the underlying regulation remains valid. Skipping compliance standards altogether risks rejection because the binding regulation still applies.",
+      "form": "A",
+      "id": "onet-11-9199-01-12",
+      "options": [
+        "You must drop your validated method because guidance replaces existing law",
+        "You may ignore testing standards completely since guidance is only optional",
+        "You can keep your method if you justify how it meets the core rule",
+        "You must petition lawmakers to overturn the guidance before submitting data"
+      ],
+      "points": 1,
+      "prompt": "A regulatory agency issues a new non-binding guidance document describing one acceptable testing method for your product class. Your product uses a validated alternative method. What does this generally mean?",
+      "skillId": "onet-law-and-government",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 2,
+      "difficulty": 2,
+      "explanation": "Staggered deadlines and a built-in review buffer keep late inputs from compressing the final compliance check. Waiting until the end or letting regulatory staff write technical data increases errors and rejection risk.",
+      "form": "A",
+      "id": "onet-11-9199-01-13",
+      "options": [
+        "Wait until week five to collect all sections and review them together",
+        "Have regulatory staff write the engineering data themselves to save time",
+        "Set staggered section deadlines with an earlier internal review buffer",
+        "Send incomplete sections to the agency first and promise updates later"
+      ],
+      "points": 1,
+      "prompt": "Three departments must supply technical sections for a major regulatory submission due in six weeks, and past submissions were delayed by late inputs. What management step prevents this delay?",
+      "skillId": "onet-administration-and-management",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 0,
+      "difficulty": 3,
+      "explanation": "Required testing must be completed and verified before product release, regardless of sales targets. Conditional approvals or shipping early under hold still expose the company to serious regulatory violations.",
+      "form": "A",
+      "id": "onet-11-9199-01-14",
+      "options": [
+        "Withhold sign-off, cite the compliance risk, and escalate if needed",
+        "Grant conditional release if lab managers predict the test will pass",
+        "Ship to distributors under quarantine hold until final results arrive",
+        "Authorize shipment today and document the missing test as a minor deviation"
+      ],
+      "points": 1,
+      "prompt": "A product manager asks you to sign off on shipping a product batch before a required stability test finishes so the company meets quarterly sales goals. What should you do?",
+      "skillId": "onet-administration-and-management",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 1,
+      "difficulty": 1,
+      "explanation": "A plain summary paired with team-specific actions, owners, and deadlines prevents misinterpretation. Forwarding raw legal text or telling teams to look it up leaves room for missed steps.",
+      "form": "A",
+      "id": "onet-11-9199-01-15",
+      "options": [
+        "Paste the full legal text of the rule without adding any summary",
+        "Summarize the rule and list clear actions, owners, and deadlines by team",
+        "Send one short line telling staff to search the agency website for details",
+        "Use dense legal terms so the message matches the agency's official tone"
+      ],
+      "points": 1,
+      "prompt": "You must email manufacturing, quality, and packaging teams about a new labeling rule. How should you structure the message so every department acts correctly?",
+      "skillId": "written-communication",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 3,
+      "difficulty": 2,
+      "explanation": "Addressing each agency question in order with objective data and corrective actions makes the review clear and complete. General summaries or deflecting to past audits fails to resolve the specific issue.",
+      "form": "A",
+      "id": "onet-11-9199-01-16",
+      "options": [
+        "Combine all answers into one long paragraph summarizing general quality goals",
+        "Reply with brief yes or no answers and offer to explain only on a phone call",
+        "Focus on your company's clean audit history rather than the failed check",
+        "Answer each question directly in order with data and corrective steps"
+      ],
+      "points": 1,
+      "prompt": "A regulatory agency sends three formal questions asking why a product batch failed a moisture check. How should you write the official response?",
+      "skillId": "written-communication",
+      "type": "mcq"
+    },
+    {
+      "checklist": [
+        "Verifies that the updated steps accurately match the new equipment's validated settings and actual floor process",
+        "Checks whether the equipment change triggers any regulatory filing, customer notice, or specification update",
+        "Confirms document control details are complete, including version number, effective date, training plan, and required approvals"
+      ],
+      "difficulty": 2,
+      "form": "A",
+      "id": "onet-11-9199-01-17",
+      "points": 3,
+      "prompt": "Engineering updates a manufacturing standard operating procedure after replacing a piece of production equipment. In 2 to 5 sentences, describe what you check when reviewing this updated document for compliance before approving it.",
+      "skillId": "work-4-a-2-a-3-a-4",
+      "type": "short"
+    },
+    {
+      "checklist": [
+        "Quarantines or places an immediate hold on remaining inventory from the affected lot and checks whether other lots are affected",
+        "Initiates a formal investigation to determine the root cause and assess safety risk to users",
+        "Evaluates whether regulatory agency notification or a product recall is required and submits timely documentation"
+      ],
+      "difficulty": 2,
+      "form": "A",
+      "id": "onet-11-9199-01-18",
+      "points": 3,
+      "prompt": "Customers report that several units from one production lot show a safety defect. In 2 to 5 sentences, explain how you manage the immediate control actions and regulatory reporting steps.",
+      "skillId": "work-4-a-4-b-4-g-3",
+      "type": "short"
+    },
+    {
+      "checklist": [
+        "Uses a date calculation against TODAY() or conditional formatting to flag licenses expiring within 90 days",
+        "Creates a status or formula column to identify licenses that are already past their expiration date",
+        "Uses a PivotTable or COUNTIFS summary grouped by owner to count overdue or expiring items"
+      ],
+      "difficulty": 2,
+      "form": "A",
+      "id": "onet-11-9199-01-19",
+      "points": 3,
+      "prompt": "Your Microsoft Excel sheet tracks 300 product licenses, including license expiration dates and assigned owners. In 2 to 5 sentences, explain how you set up the sheet to highlight licenses expiring within 90 days and view overdue counts by owner.",
+      "skillId": "excel",
+      "type": "short"
+    },
+    {
+      "checklist": [
+        "Reviews the final rule and performs a gap analysis across all active products, labels, and tracking systems",
+        "Creates an implementation plan with owners, milestones, and resource needs working backward from the nine-month deadline",
+        "Updates affected standard operating procedures, packaging specifications, and traceability workflows to meet the new rule",
+        "Communicates changes and trains manufacturing, packaging, and quality teams before switching over",
+        "Verifies readiness through internal checks or pilot runs and submits any required notifications before the deadline"
+      ],
+      "difficulty": 3,
+      "form": "A",
+      "id": "onet-11-9199-01-20",
+      "points": 5,
+      "prompt": "Practical task: A regulatory agency adopts a strict new packaging and traceability rule that takes effect in nine months across all your company's active products. List, in order, the steps you would take to build and execute a company-wide compliance plan.",
+      "skillId": "work-4-a-2-b-4-a-2",
+      "type": "practical"
+    }
+  ],
+  "reviewed": false,
+  "roleId": "onet-11-9199-01"
+}

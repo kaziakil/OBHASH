@@ -1,0 +1,336 @@
+{
+  "questions": [
+    {
+      "answerIndex": 2,
+      "difficulty": 2,
+      "explanation": "Restoring and opening sample files proves the backup data is intact and recoverable. Checking free disk space or log timestamps only shows the job ran, not that files can actually be read back.",
+      "form": "A",
+      "id": "onet-15-1231-00-01",
+      "options": [
+        "Verify the storage unit has free disk space left",
+        "Check that the backup schedule runs after work hours",
+        "Restore sample files to a test folder and open them",
+        "Compare the backup log timestamps with the server clock"
+      ],
+      "points": 1,
+      "prompt": "Your team runs nightly automated backups of the file server to a network storage unit. All backup logs show success, yet you want to confirm recovery works before an upgrade. What is the best check?",
+      "skillId": "work-4-a-3-b-1-b-2",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 0,
+      "difficulty": 3,
+      "explanation": "An offline or immutable backup isolated from domain accounts cannot be altered by malware spreading across the network. Hourly backups, disk mirroring, and syncing to another domain server still expose or copy encrypted files.",
+      "form": "A",
+      "id": "onet-15-1231-00-02",
+      "options": [
+        "Keep an offline or immutable copy isolated from the domain",
+        "Run incremental backups every hour instead of once each night",
+        "Mirror the server storage onto two separate local disk arrays",
+        "Sync the shared backup folder to another domain file server"
+      ],
+      "points": 1,
+      "prompt": "Your network backs up critical server data to a shared folder on the same server domain. During a ransomware attack, both live data and backups are encrypted. What change best prevents this?",
+      "skillId": "work-4-a-3-b-1-b-2",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 3,
+      "difficulty": 1,
+      "explanation": "Each person needs an individual account with only the access required for their role, following least privilege. Sharing manager credentials or granting administrator rights removes accountability and exposes unrelated files.",
+      "form": "A",
+      "id": "onet-15-1231-00-03",
+      "options": [
+        "Add the intern to the network administrators group on the server",
+        "Share the marketing manager's login credentials for the summer term",
+        "Grant write access to every company share during their internship",
+        "Create a unique account with access only to marketing folders"
+      ],
+      "points": 1,
+      "prompt": "A new intern joins the marketing team for three months and needs access to shared campaign folders. How should you set up their network permissions?",
+      "skillId": "work-4-a-3-b-1-b-1",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 1,
+      "difficulty": 2,
+      "explanation": "Placing guests on a separate virtual LAN with internet-only rules prevents visitors from reaching internal servers. Hiding the wireless name or limiting bandwidth does not block access to local network addresses.",
+      "form": "A",
+      "id": "onet-15-1231-00-04",
+      "options": [
+        "Hide the internal wireless network name and use one shared passphrase",
+        "Put guests on a separate virtual LAN with internet-only access",
+        "Limit guest bandwidth so their devices cannot download large company files",
+        "Allow guests on the staff wireless network after signing an agreement"
+      ],
+      "points": 1,
+      "prompt": "Visitors need internet access in the lobby, while staff laptops connect to internal file servers on the same building network. Which wireless configuration best protects internal systems?",
+      "skillId": "work-4-a-3-b-1-b-1",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 1,
+      "difficulty": 2,
+      "explanation": "Rapid, repeated failed logins from unknown external addresses indicate an automated program testing password combinations. Normal staff traffic or a bad cable would not generate hundreds of authentication failures per minute.",
+      "form": "A",
+      "id": "onet-15-1231-00-05",
+      "options": [
+        "A scheduled firmware update running on the remote gateway",
+        "An automated brute-force attack guessing user passwords",
+        "Normal background traffic from remote staff checking email",
+        "A damaged network cable dropping packets on the firewall"
+      ],
+      "points": 1,
+      "prompt": "While reviewing firewall logs, you notice hundreds of failed login attempts per minute against the remote access gateway from unfamiliar foreign addresses. What does this pattern most likely indicate?",
+      "skillId": "work-4-a-2-a-4-l-2",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 3,
+      "difficulty": 3,
+      "explanation": "Isolating the computer from the network stops data leaks and lateral spread while keeping volatile memory and active connections intact for investigation. Reimaging or restarting immediately destroys evidence needed to understand the breach.",
+      "form": "A",
+      "id": "onet-15-1231-00-06",
+      "options": [
+        "Shut down and reimage the workstation immediately to clear any malware",
+        "Delete the suspicious scheduled tasks and restart the workstation",
+        "Wait until the next day to see if the traffic stops on its own",
+        "Isolate the workstation from the network while leaving it powered on"
+      ],
+      "points": 1,
+      "prompt": "Network monitoring alerts you that one office workstation is sending large encrypted uploads to an unknown server every ten minutes. What should you do first to contain the threat without losing evidence?",
+      "skillId": "work-4-a-2-a-4-l-2",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 0,
+      "difficulty": 1,
+      "explanation": "Applying AutoFilter to Column C hides non-matching rows so only switches appear without altering the data. Sorting only changes row order, and merging cells combines values rather than filtering records.",
+      "form": "A",
+      "id": "onet-15-1231-00-07",
+      "options": [
+        "Apply AutoFilter to Column C and select Switch",
+        "Use Sort Z to A on Column D to group ports",
+        "Run Find and Replace on Column C to hide rows",
+        "Merge the cells in Column C that contain Switch"
+      ],
+      "points": 1,
+      "prompt": "You track 300 office network devices in a Microsoft Excel sheet. Column C lists device type, and Column D lists assigned switch ports. How do you display only switches in the list?",
+      "skillId": "excel",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 2,
+      "difficulty": 2,
+      "explanation": "`COUNTIF` counts cells matching a value, and dollar signs lock the list range when copied down Column C. `COUNT` only counts numbers rather than text IP addresses, and `SUMIF` adds numeric values instead of counting entries.",
+      "form": "A",
+      "id": "onet-15-1231-00-08",
+      "options": [
+        "`=COUNT($B$2:$B$250, B2)`",
+        "`=IF(B2=$B$2:$B$250, 1, 0)`",
+        "`=COUNTIF($B$2:$B$250, B2)`",
+        "`=SUMIF($B$2:$B$250, B2, $B$2:$B$250)`"
+      ],
+      "points": 1,
+      "prompt": "You export all assigned IP addresses into `B2:B250` of a Microsoft Excel sheet to check for conflicts. Which formula in cell C2 counts how many times `B2` appears so you can copy it down?",
+      "skillId": "excel",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 0,
+      "difficulty": 2,
+      "explanation": "`ss -tulnp` lists active listening TCP and UDP sockets together with the owning processes. `ip route show` inspects routing paths, while `ip link` and `ip neigh` check interfaces and neighbor tables.",
+      "form": "A",
+      "id": "onet-15-1231-00-09",
+      "options": [
+        "`ss -tulnp`",
+        "`ip route show`",
+        "`ip link show`",
+        "`ip neigh show`"
+      ],
+      "points": 1,
+      "prompt": "Users cannot reach an internal service expected on port 8080 of a Linux server. Which command displays active listening ports and the processes using them?",
+      "skillId": "sw-linux",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 2,
+      "difficulty": 3,
+      "explanation": "Binding only to `127.0.0.1` restricts the service to local connections on the server, causing remote requests to `10.0.5.20` to be refused. Listening on `0.0.0.0:8080` would accept traffic on every interface, including `10.0.5.20`.",
+      "form": "A",
+      "id": "onet-15-1231-00-10",
+      "options": [
+        "The default gateway router lacks a route back to the subnet",
+        "The service is listening on `0.0.0.0:8080` instead of `10.0.5.20`",
+        "The service is bound only to the loopback address `127.0.0.1`",
+        "The client's DNS server cannot resolve the hostname `10.0.5.20`"
+      ],
+      "points": 1,
+      "prompt": "On a Linux server with no active firewall, `curl http://localhost:8080` succeeds locally. From another machine on the same subnet, `curl http://10.0.5.20:8080` returns `Connection refused`. What is the cause?",
+      "skillId": "sw-linux",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 1,
+      "difficulty": 1,
+      "explanation": "Devices powered over an Ethernet cable need a switch port or injector that provides Power over Ethernet. Standard eight-wire Ethernet cables support this power delivery, and switches do not use coaxial cables or antennas for it.",
+      "form": "A",
+      "id": "onet-15-1231-00-11",
+      "options": [
+        "The access point requires a separate coaxial cable for power",
+        "The older switch does not supply Power over Ethernet",
+        "The patch cable carries eight wires instead of four wires",
+        "The switch has no built-in wireless antenna on its chassis"
+      ],
+      "points": 1,
+      "prompt": "A new wireless access point powered through its Ethernet cable fails to turn on when plugged into an older office switch. The cable tests good. What is the likely reason?",
+      "skillId": "onet-computers-and-electronics",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 3,
+      "difficulty": 2,
+      "explanation": "High-voltage ballasts and electric motors produce electromagnetic interference that distorts signals in nearby copper Ethernet cables. Static addressing or speed auto-negotiation does not cause physical packet corruption near electrical equipment.",
+      "form": "A",
+      "id": "onet-15-1231-00-12",
+      "options": [
+        "The computers are using static IP addresses instead of automatic ones",
+        "The switch CPU is overloaded by normal desktop web browsing traffic",
+        "The switch port is set to auto-negotiate link speed and duplex",
+        "Electromagnetic interference from the motors corrupts copper signals"
+      ],
+      "points": 1,
+      "prompt": "After pulling a new copper Ethernet cable directly across high-voltage power ballasts and electric motors in a ceiling, users see frequent packet errors and link drops. What is the most likely cause?",
+      "skillId": "onet-computers-and-electronics",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 3,
+      "difficulty": 2,
+      "explanation": "Reaching an external IP address proves the physical wiring, gateway, and WAN circuit are working. When domain names fail while IP pings succeed, DNS resolution is the fault.",
+      "form": "A",
+      "id": "onet-15-1231-00-13",
+      "options": [
+        "The incoming fiber WAN circuit from the internet provider",
+        "The physical Ethernet patch cables in the wiring closet",
+        "The default gateway router's external power connection",
+        "The network DNS server configuration and service status"
+      ],
+      "points": 1,
+      "prompt": "Several users report that websites fail to load by name in their browsers. From one affected PC, `ping 8.8.8.8` succeeds, while `ping example.com` fails immediately. What should you inspect first?",
+      "skillId": "onet-telecommunications",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 1,
+      "difficulty": 3,
+      "explanation": "Quality of Service prioritizes latency-sensitive voice packets ahead of bulk uploads, preventing choppy audio during bursts. Assigning static IP addresses or extending DHCP leases does not control how traffic is queued.",
+      "form": "A",
+      "id": "onet-15-1231-00-14",
+      "options": [
+        "Assign static IP addresses to every VoIP desk phone",
+        "Configure Quality of Service to prioritize voice traffic",
+        "Increase the DHCP lease duration for the phone network",
+        "Move the VoIP desk phones onto the wireless guest network"
+      ],
+      "points": 1,
+      "prompt": "Office voice-over-IP desk phones suffer choppy audio whenever staff run large cloud uploads, even though average link usage looks moderate. What telecommunications change best stabilizes call quality?",
+      "skillId": "onet-telecommunications",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 2,
+      "difficulty": 1,
+      "explanation": "Because nearby coworkers on the same switch have normal access, the shared firewall, router, and internet line are functioning. Isolating the scope points you toward checking that single computer, cable, or port first.",
+      "form": "A",
+      "id": "onet-15-1231-00-15",
+      "options": [
+        "The internet service provider has an area-wide outage",
+        "The main company firewall is blocking all web traffic",
+        "The fault is isolated to that user's device or port",
+        "The core office router needs an immediate factory reset"
+      ],
+      "points": 1,
+      "prompt": "One employee calls saying they cannot open any websites. Nearby coworkers on the same switch have normal internet access. What should you conclude first?",
+      "skillId": "critical-thinking",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 0,
+      "difficulty": 2,
+      "explanation": "Fast speed tests and normal access to other sites show the office internet connection is not full. Measuring latency and path performance to that specific portal verifies whether the delay is on an external route or the vendor's server.",
+      "form": "A",
+      "id": "onet-15-1231-00-16",
+      "options": [
+        "Trace latency and response time to that vendor portal",
+        "Order a higher-bandwidth internet plan from the provider",
+        "Replace the Ethernet switches serving the sales team",
+        "Reboot all workstations in the sales area during lunch"
+      ],
+      "points": 1,
+      "prompt": "Sales staff report that the office internet is too slow and ask to upgrade the ISP plan. Speed tests and other sites are fast, and only one vendor portal lags. What should you do next?",
+      "skillId": "critical-thinking",
+      "type": "mcq"
+    },
+    {
+      "checklist": [
+        "Changes default administrator passwords or accounts",
+        "Disables unencrypted remote management and restricts management access to trusted interfaces or addresses",
+        "Configures firewall rules or disables unused ports and services before going live"
+      ],
+      "difficulty": 2,
+      "form": "A",
+      "id": "onet-15-1231-00-17",
+      "points": 3,
+      "prompt": "You are configuring a new branch router before connecting it to the internet. In 2 to 5 sentences, describe three security steps you take on the router before putting it into service.",
+      "skillId": "work-4-a-3-b-1-b-1",
+      "type": "short"
+    },
+    {
+      "checklist": [
+        "Reviews authentication or VPN logs for unfamiliar IP addresses, times, and login status",
+        "Inspects the user's workstation or account activity for signs of unauthorized access or malware",
+        "Documents timestamps, affected accounts or systems, and actions taken to report or escalate the incident"
+      ],
+      "difficulty": 2,
+      "form": "A",
+      "id": "onet-15-1231-00-18",
+      "points": 3,
+      "prompt": "A support ticket says an employee received login alerts from an unfamiliar city after opening an email attachment. In 2 to 5 sentences, explain what logs or activity you inspect and how you document the incident.",
+      "skillId": "work-4-a-2-a-4-l-2",
+      "type": "short"
+    },
+    {
+      "checklist": [
+        "Uses a PivotTable or `AVERAGEIF` formula to compute average latency grouped by branch",
+        "Applies Conditional Formatting or an `IF` formula to flag rows exceeding 100 ms",
+        "Sorts or filters the flagged results to identify branches or times with recurring spikes"
+      ],
+      "difficulty": 2,
+      "form": "A",
+      "id": "onet-15-1231-00-19",
+      "points": 3,
+      "prompt": "You export one month of LAN performance logs into Microsoft Excel with columns for Branch, Timestamp, and Latency (ms). In 2 to 5 sentences, explain how you summarize average latency per branch and flag spikes above 100 ms.",
+      "skillId": "excel",
+      "type": "short"
+    },
+    {
+      "checklist": [
+        "Saves the running configuration to startup configuration on the failing switch before exporting",
+        "Copies the configuration backup to an external server or offline drive and checks that the file is complete and readable",
+        "Records details not included in standard text backups, such as physical port mappings, firmware version, and keys or certificates",
+        "Loads the backed-up configuration onto the replacement switch and checks for loading or interface errors",
+        "Verifies live VLAN and network connectivity after the swap, then saves a new baseline backup of the working switch"
+      ],
+      "difficulty": 3,
+      "form": "A",
+      "id": "onet-15-1231-00-20",
+      "points": 5,
+      "prompt": "Practical task: You must replace a failing core network switch during a weekend maintenance window without losing VLAN, routing, or port configurations. List the backup and verification steps you perform, in order, before and after swapping the hardware.",
+      "skillId": "work-4-a-3-b-1-b-2",
+      "type": "practical"
+    }
+  ],
+  "reviewed": false,
+  "roleId": "onet-15-1231-00"
+}

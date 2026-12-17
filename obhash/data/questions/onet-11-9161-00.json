@@ -1,0 +1,336 @@
+{
+  "questions": [
+    {
+      "answerIndex": 1,
+      "difficulty": 2,
+      "explanation": "Higher agencies need current response actions, urgent needs, and early damage assessments to decide what aid to send. Waiting for detailed private repair estimates delays critical support.",
+      "form": "A",
+      "id": "onet-11-9161-00-01",
+      "options": [
+        "Detailed final repair estimates for every damaged private home and shop",
+        "Active response efforts, urgent needs, and early damage assessments",
+        "Full background notes on weather warnings issued over the past two years",
+        "Individual shift schedules for every local shelter worker and volunteer"
+      ],
+      "points": 1,
+      "prompt": "A severe flood has cut road access to three towns. You must send a preliminary situation status report to higher government agencies to request support. What should the report focus on?",
+      "skillId": "work-4-a-4-b-1-c-1",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 3,
+      "difficulty": 3,
+      "explanation": "Sharing verified readings along with forecast limits helps local officials prepare safely while awaiting confirmation. Sending outdated maps or delaying contact leaves nearby towns unable to plan.",
+      "form": "A",
+      "id": "onet-11-9161-00-02",
+      "options": [
+        "Send the previous day's wind map so local officials have an official document immediately",
+        "Wait to contact the town officials until the wind direction stays steady for an hour",
+        "Tell each town to set its own independent zone without sharing current sensor readings",
+        "Share current readings, state the forecast limits, and schedule the next briefing time"
+      ],
+      "points": 1,
+      "prompt": "During a toxic gas leak, wind forecasts are uncertain, and nearby town officials demand an exact evacuation zone map immediately. How should you respond to those agencies?",
+      "skillId": "work-4-a-4-b-1-c-1",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 2,
+      "difficulty": 1,
+      "explanation": "Confirming readiness, backup power, and staffing ensures a school can safely operate as a shelter before the public arrives. Announcing addresses early risks sending residents to an unready site.",
+      "form": "A",
+      "id": "onet-11-9161-00-03",
+      "options": [
+        "Deliver cots and food supplies to school entrances before calling principals",
+        "Announce the school shelter addresses publicly before checking building access",
+        "Verify building readiness, backup power, and staff roles with school leaders",
+        "Wait until power fails across the district before contacting school offices"
+      ],
+      "points": 1,
+      "prompt": "A winter storm is forecast to knock out power for days. You plan to open emergency shelters in local schools. What should you do with school leaders first?",
+      "skillId": "work-4-a-4-b-1-c-6",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 0,
+      "difficulty": 2,
+      "explanation": "Coordinating special-needs evacuations requires matching each resident's medical equipment and care needs to suitable transport and receiving beds. Putting medically fragile residents on standard buses without planning risks serious harm.",
+      "form": "A",
+      "id": "onet-11-9161-00-04",
+      "options": [
+        "Match resident medical needs with transport vehicles and host clinic capacity",
+        "Move all residents onto standard buses first and sort medical gear later",
+        "Ask care home staff to drive residents in personal cars without tracking logs",
+        "Wait for the host clinic to send its own doctors to inspect every vehicle"
+      ],
+      "points": 1,
+      "prompt": "Wildfire smoke threatens a care home, and several residents use wheelchairs or oxygen. You must coordinate their move with ambulance services and a host clinic. What is your main coordination task?",
+      "skillId": "work-4-a-4-b-1-c-6",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 0,
+      "difficulty": 2,
+      "explanation": "Early face-to-face meetings build trust, clarify mutual priorities, and establish direct contact lines before a crisis. Sending only an annual rules memo does not build practical working ties.",
+      "form": "A",
+      "id": "onet-11-9161-00-05",
+      "options": [
+        "Meet utility managers early to learn their priorities and agree on direct contacts",
+        "Send a formal memo once a year listing the rules utilities must follow during storms",
+        "Wait until the first major outage to introduce yourself in the command center",
+        "Communicate with utility teams only through press releases during emergencies"
+      ],
+      "points": 1,
+      "prompt": "You are newly appointed and need strong working relationships with local water and power utilities before storm season begins. What action builds these relationships most effectively?",
+      "skillId": "work-4-a-4-a-4-a-4",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 2,
+      "difficulty": 3,
+      "explanation": "Bringing both leaders into a constructive review preserves trust and fixes the communication gap for real events. Separating the teams or blaming one side damages future response cooperation.",
+      "form": "A",
+      "id": "onet-11-9161-00-06",
+      "options": [
+        "Schedule separate drills for both departments next year so operational friction stops",
+        "Send a formal reprimand to public works for blocking emergency vehicles on the drill",
+        "Meet with both leads together to hear concerns and agree on shared route notice",
+        "Leave both teams to settle the disagreement on their own without any intervention"
+      ],
+      "points": 1,
+      "prompt": "After a joint flood drill, fire leaders complain that public works crews blocked an access road, while public works says fire never shared its route. How should you address this?",
+      "skillId": "work-4-a-4-a-4-a-4",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 3,
+      "difficulty": 1,
+      "explanation": "The SUM function adds all numeric values in the selected range from row 2 to row 50. COUNT only counts how many cells contain numbers rather than adding the case quantities.",
+      "form": "A",
+      "id": "onet-11-9161-00-07",
+      "options": [
+        "=COUNT(D2:D50)",
+        "=TOTAL(D2:D50)",
+        "=AVERAGE(D2:D50)",
+        "=SUM(D2:D50)"
+      ],
+      "points": 1,
+      "prompt": "You track emergency shelter supplies in a Microsoft Excel sheet. Column B holds site names and Column D holds bottled water cases. Which formula calculates total water cases across rows 2 to 50?",
+      "skillId": "excel",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 1,
+      "difficulty": 2,
+      "explanation": "SUMIF checks the district names in Column C and adds only the matching repair costs from Column E. COUNTIF only accepts a range and criteria to count rows rather than sum costs.",
+      "form": "A",
+      "id": "onet-11-9161-00-08",
+      "options": [
+        "=COUNTIF(C2:C200, \"North District\", E2:E200)",
+        "=SUMIF(C2:C200, \"North District\", E2:E200)",
+        "=SUM(C2:C200, \"North District\", E2:E200)",
+        "=IF(C2:C200=\"North District\", SUM(E2:E200))"
+      ],
+      "points": 1,
+      "prompt": "Your Microsoft Excel damage sheet lists building inspections from rows 2 to 200. Column C shows the district name, and Column E shows repair cost estimates. Which formula totals repair costs only for North District?",
+      "skillId": "excel",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 3,
+      "difficulty": 2,
+      "explanation": "Slide Master view controls the shared layout, logo, and fonts across all slides from one place. Format Painter only copies formatting manually between selected items rather than updating the whole deck.",
+      "form": "A",
+      "id": "onet-11-9161-00-09",
+      "options": [
+        "Slide Sorter view",
+        "Format Painter tool",
+        "Presenter View mode",
+        "Slide Master view"
+      ],
+      "points": 1,
+      "prompt": "You are creating a Microsoft PowerPoint training deck for local responders and want the agency logo and same title font on every slide. Which feature lets you set this once?",
+      "skillId": "sw-microsoft-powerpoint",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 1,
+      "difficulty": 3,
+      "explanation": "Custom Slide Show saves reusable subsets of slides for each audience inside one master file. Manually hiding slides before each meeting takes extra time and risks displaying the wrong slides.",
+      "form": "A",
+      "id": "onet-11-9161-00-10",
+      "options": [
+        "Use Hide Slide before each meeting to mask unneeded slides",
+        "Create a named Custom Slide Show for each audience",
+        "Switch to Reading View during each live briefing",
+        "Group slides into sections and delete extra ones before saving"
+      ],
+      "points": 1,
+      "prompt": "You maintain one master Microsoft PowerPoint preparedness deck, but you must present different subsets of slides to school leaders and hospital teams without making separate files. Which feature handles this best?",
+      "skillId": "sw-microsoft-powerpoint",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 0,
+      "difficulty": 1,
+      "explanation": "An upwind perimeter keeps people out of potential toxic fumes until hazardous materials specialists identify the chemical. Moving downwind or washing an unknown spill into storm drains can worsen exposure.",
+      "form": "A",
+      "id": "onet-11-9161-00-11",
+      "options": [
+        "Set a wide perimeter upwind and keep people out until specialists test the spill",
+        "Allow residents along the downwind edge of the track if they wear cloth face masks",
+        "Direct neighborhood volunteers to rinse the spilled liquid into storm drains quickly",
+        "Keep one lane of the road open so passing traffic does not back up near town"
+      ],
+      "points": 1,
+      "prompt": "A train derailment spills an unknown chemical near a town road. Residents want to walk close to take photos. What is the safest immediate action?",
+      "skillId": "onet-public-safety-and-security",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 2,
+      "difficulty": 2,
+      "explanation": "Re-entry is only safe once roads are clear, utility hazards like gas leaks or downed lines are controlled, and unsafe buildings are marked. Closing shelters first leaves displaced residents nowhere safe to stay.",
+      "form": "A",
+      "id": "onet-11-9161-00-12",
+      "options": [
+        "That every household has already filed an insurance claim for lost property",
+        "That local stores have restocked groceries and reopened regular business hours",
+        "That roads are passable, utilities are safe, and damaged buildings are marked",
+        "That all nearby emergency shelters have already been packed up and closed"
+      ],
+      "points": 1,
+      "prompt": "Floodwaters have receded from a neighborhood, and residents want to return to their homes right away. Before lifting the closure order, what must public safety teams verify?",
+      "skillId": "onet-public-safety-and-security",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 2,
+      "difficulty": 2,
+      "explanation": "Structured shift rotations with backup staff and formal handoffs prevent burnout while keeping decisions accurate. Keeping exhausted leads on duty increases errors and threatens response continuity.",
+      "form": "A",
+      "id": "onet-11-9161-00-13",
+      "options": [
+        "Cancel written situation logs so tired staff have fewer forms to complete",
+        "Keep the same leads on duty until the disaster ends to avoid handoff delays",
+        "Set fixed shift rotations with backup staff and formal handoff briefings",
+        "Ask tired planners to drink coffee and stay for another twelve-hour block"
+      ],
+      "points": 1,
+      "prompt": "An emergency operations center has been running for 18 hours straight, and key planners are making errors from fatigue. What management step should you take right away?",
+      "skillId": "onet-administration-and-management",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 0,
+      "difficulty": 3,
+      "explanation": "Effective plan evaluation turns findings into assigned corrective actions with deadlines, updated resource materials, and a retest to confirm fixes work. Waiting a year or relying on informal fixes leaves known failures unresolved.",
+      "form": "A",
+      "id": "onet-11-9161-00-14",
+      "options": [
+        "Assign owners with deadlines for each gap, update lists, and schedule a targeted retest",
+        "Email the evaluation notes to all department heads and review progress at next year's drill",
+        "Approve the current plan as compliant while adding a reminder note to buy extra batteries",
+        "Have each department fix its own issues informally without changing the master emergency plan"
+      ],
+      "points": 1,
+      "prompt": "A required emergency drill finishes on time, yet your evaluation shows backup radios failed in two zones and shelter supply lists were outdated. What should you do next?",
+      "skillId": "onet-administration-and-management",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 1,
+      "difficulty": 1,
+      "explanation": "Providing translated signage and interpreters ensures every resident can understand safety rules, medical help, and aid options. Waiting a day or relying on gestures leaves people uninformed during a crisis.",
+      "form": "A",
+      "id": "onet-11-9161-00-15",
+      "options": [
+        "Ask residents to wait quietly until bilingual volunteers arrive tomorrow",
+        "Arrange translated signs and interpreters for key shelter information",
+        "Hand out standard English forms and rely on staff hand gestures only",
+        "Move those residents to a separate building away from main services"
+      ],
+      "points": 1,
+      "prompt": "Your office is running an emergency shelter during a flood, and many residents speak a different primary language than your staff. What should you arrange?",
+      "skillId": "onet-service-orientation",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 3,
+      "difficulty": 2,
+      "explanation": "Calm listening and breaking the process into simple steps helps stressed residents complete forms accurately. Sending them away or signing legal forms without their input fails to meet their needs properly.",
+      "form": "A",
+      "id": "onet-11-9161-00-16",
+      "options": [
+        "Ask them to read the full online guide at home and return when ready",
+        "Complete and sign the legal assistance forms for them without asking",
+        "Have security remove them from the queue until they are completely calm",
+        "Listen calmly, break tasks into simple steps, and guide them through"
+      ],
+      "points": 1,
+      "prompt": "At a disaster recovery desk, an elderly resident is overwhelmed by damaged-home forms and becomes frustrated. How should you help them?",
+      "skillId": "onet-service-orientation",
+      "type": "mcq"
+    },
+    {
+      "checklist": [
+        "Assigns separate staging zones or schedules so distribution does not block utility and road-clearing work",
+        "Shares up-to-date road closure and hazard maps with the charity before crews deploy",
+        "Sets a single communication channel or liaison contact between both groups for updates"
+      ],
+      "difficulty": 2,
+      "form": "A",
+      "id": "onet-11-9161-00-17",
+      "points": 3,
+      "prompt": "After a severe windstorm, a charity wants to distribute food in neighborhoods while municipal crews clear fallen power lines and trees. In 2 to 5 sentences, explain how you would coordinate both groups safely.",
+      "skillId": "work-4-a-4-b-1-c-6",
+      "type": "short"
+    },
+    {
+      "checklist": [
+        "Contacts hospital leadership directly to arrange an introductory one-on-one meeting",
+        "Asks about the hospital's emergency needs, patient capacity, and what support it may need",
+        "Explains mutual benefits of coordination and invites them to upcoming joint planning or drills"
+      ],
+      "difficulty": 2,
+      "form": "A",
+      "id": "onet-11-9161-00-18",
+      "points": 3,
+      "prompt": "A newly opened private hospital has not joined your regional emergency planning meetings yet. In 2 to 5 sentences, describe how you would build a working relationship with its leaders.",
+      "skillId": "work-4-a-4-a-4-a-4",
+      "type": "short"
+    },
+    {
+      "checklist": [
+        "Uses a formula subtracting current guests from capacity to calculate open beds",
+        "Applies conditional formatting to highlight shelters where open beds or occupancy pass a set limit",
+        "Sets data validation with a dropdown list to restrict status entries to approved values"
+      ],
+      "difficulty": 2,
+      "form": "A",
+      "id": "onet-11-9161-00-19",
+      "points": 3,
+      "prompt": "You track ten emergency shelters in Microsoft Excel with columns for capacity, current guests, and open status. In 2 to 5 sentences, explain how you would calculate open beds, flag nearly full shelters, and prevent invalid status entries.",
+      "skillId": "excel",
+      "type": "short"
+    },
+    {
+      "checklist": [
+        "Sends an immediate initial alert to regional and national agencies confirming the event and primary contact point",
+        "Gathers rapid status and capability reports from local officials, hospitals, schools, and transport teams",
+        "Delivers a structured situation report detailing urgent needs, affected infrastructure, and preliminary damage estimates",
+        "Requests specific external aid or equipment through official agency channels and confirms delivery points",
+        "Establishes scheduled follow-up briefings and aligns official updates across all participating government agencies"
+      ],
+      "difficulty": 3,
+      "form": "A",
+      "id": "onet-11-9161-00-20",
+      "points": 5,
+      "prompt": "Practical task: An earthquake damages bridges, hospitals, and schools across two counties. Regional and national government agencies need fast, accurate updates to release aid and reroute traffic. List the steps you take, in order, to communicate with these agencies from the first hour through initial damage reporting.",
+      "skillId": "work-4-a-4-b-1-c-1",
+      "type": "practical"
+    }
+  ],
+  "reviewed": false,
+  "roleId": "onet-11-9161-00"
+}

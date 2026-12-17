@@ -1,0 +1,336 @@
+{
+  "roleId": "onet-53-3033-00",
+  "reviewed": false,
+  "questions": [
+    {
+      "id": "onet-53-3033-00-01",
+      "skillId": "work-4-a-3-a-4-a-4",
+      "form": "A",
+      "type": "mcq",
+      "difficulty": 2,
+      "prompt": "You must reverse your van into a narrow loading space. You cannot see the area directly behind you. A trained coworker is free to help. What should you do?",
+      "options": [
+        "Walk behind to check, then reverse slowly with a guide",
+        "Sound the horn, then reverse quickly while it is clear",
+        "Reverse slowly, using only the two side mirrors",
+        "Open your door and lean out to look as you reverse"
+      ],
+      "answerIndex": 0,
+      "explanation": "You check the space yourself, and the guide watches the area that you cannot see. Mirrors alone do not show a person directly behind the van.",
+      "points": 1
+    },
+    {
+      "id": "onet-53-3033-00-02",
+      "skillId": "work-4-a-3-a-4-a-4",
+      "form": "A",
+      "type": "mcq",
+      "difficulty": 3,
+      "prompt": "It is late in your shift and your eyes keep closing while you drive. You have three deliveries left, and you are already behind time. What should you do?",
+      "options": [
+        "Open the window, play loud music and keep going",
+        "Drive more slowly and finish the three deliveries",
+        "Skip two of the stops and drive back to the depot",
+        "Park in a safe place, rest and call your dispatcher"
+      ],
+      "answerIndex": 3,
+      "explanation": "A driver whose eyes are closing can fall asleep at any moment, so the only safe choice is to stop. Driving slowly or with music does not remove that danger.",
+      "points": 1
+    },
+    {
+      "id": "onet-53-3033-00-03",
+      "skillId": "work-4-a-4-a-2-g-5",
+      "form": "A",
+      "type": "mcq",
+      "difficulty": 1,
+      "prompt": "The red oil pressure light comes on while you are driving. What should you do?",
+      "options": [
+        "Stop safely, turn off the engine and report it",
+        "Finish the route, then report it at the depot",
+        "Keep driving as long as the engine sounds normal",
+        "Drive faster so that you reach a garage sooner"
+      ],
+      "answerIndex": 0,
+      "explanation": "Low oil pressure can destroy an engine within minutes, so it must be switched off. By the time the engine sounds bad, the damage is already done.",
+      "points": 1
+    },
+    {
+      "id": "onet-53-3033-00-04",
+      "skillId": "work-4-a-4-a-2-g-5",
+      "form": "A",
+      "type": "mcq",
+      "difficulty": 2,
+      "prompt": "Your van has a fault, and you write it in the vehicle report. Which note helps the mechanic most?",
+      "options": [
+        "\"The brakes felt strange on some parts of the route.\"",
+        "\"The van is getting old and needs a full service soon.\"",
+        "\"Pulls to the left when I brake, since this morning.\"",
+        "\"Not as good to drive as the van that I had last week.\""
+      ],
+      "answerIndex": 2,
+      "explanation": "It says what happens, when it happens and since when, so the mechanic knows where to look. \"Felt strange\" gives no sign that could be tested.",
+      "points": 1
+    },
+    {
+      "id": "onet-53-3033-00-05",
+      "skillId": "work-4-a-2-a-2-a-2",
+      "form": "A",
+      "type": "mcq",
+      "difficulty": 2,
+      "prompt": "Before leaving the depot, you count 11 cartons for an order. The shipping paper says 12. What should you do?",
+      "options": [
+        "Tell the warehouse and settle the count before you leave",
+        "Sign for 12, and let the customer report what is missing",
+        "Change the 12 to 11 on the paper yourself, then leave",
+        "Take one carton from another order to make up the 12"
+      ],
+      "answerIndex": 0,
+      "explanation": "The missing carton may still be in the warehouse, and the papers must match the load before you are responsible for it. Changing the paper yourself hides the problem from the people who must solve it.",
+      "points": 1
+    },
+    {
+      "id": "onet-53-3033-00-06",
+      "skillId": "work-4-a-2-a-2-a-2",
+      "form": "A",
+      "type": "mcq",
+      "difficulty": 3,
+      "prompt": "A parcel label says 18 Park Road. Your route sheet says 81 Park Road. The customer's name is the same on both, and both houses exist. What should you do?",
+      "options": [
+        "Go to number 18, because the label is on the parcel",
+        "Go to number 81, because the sheet is made for drivers",
+        "Ask the depot or the customer which number is right",
+        "Try both, and leave it where somebody opens the door"
+      ],
+      "answerIndex": 2,
+      "explanation": "Either document could hold the typing error, so someone who knows must confirm the address. A person who opens the door may not be the customer.",
+      "points": 1
+    },
+    {
+      "id": "onet-53-3033-00-07",
+      "skillId": "work-4-a-1-b-2-d-1",
+      "form": "A",
+      "type": "mcq",
+      "difficulty": 1,
+      "prompt": "When is the best time to walk around your van and check the tyres, lights and mirrors?",
+      "options": [
+        "Before you start the first trip of the day",
+        "When you have time between two deliveries",
+        "After a customer tells you about a fault",
+        "On the last working day of each month"
+      ],
+      "answerIndex": 0,
+      "explanation": "A check before the first trip finds faults while the van is still safely parked. Waiting for free time means that you may drive for hours with a fault.",
+      "points": 1
+    },
+    {
+      "id": "onet-53-3033-00-08",
+      "skillId": "work-4-a-1-b-2-d-1",
+      "form": "A",
+      "type": "mcq",
+      "difficulty": 2,
+      "prompt": "During your morning check, you find that one rear brake light does not work. The other one works. What should you do?",
+      "options": [
+        "Drive as usual, because one brake light still works",
+        "Drive with the hazard lights on for the whole route",
+        "Drive only on quiet roads and have it fixed tonight",
+        "Report it and have it repaired before you drive"
+      ],
+      "answerIndex": 3,
+      "explanation": "Drivers behind you need clear brake lights, and the repair is usually quick. Hazard lights confuse other drivers and do not show when you brake.",
+      "points": 1
+    },
+    {
+      "id": "onet-53-3033-00-09",
+      "skillId": "work-4-a-3-b-4-e-2",
+      "form": "A",
+      "type": "mcq",
+      "difficulty": 2,
+      "prompt": "One tyre on your van is low every morning. You fill it to the right pressure each day, but the next morning it is low again. What should you do?",
+      "options": [
+        "Fill it above the right pressure so that it lasts longer",
+        "Let some air out of the others so that all four are equal",
+        "Report a slow leak and have the tyre checked",
+        "Keep filling it each morning until the next service"
+      ],
+      "answerIndex": 2,
+      "explanation": "A tyre that loses air every night has a leak, which could get worse on the road. Filling it daily hides the fault and does not repair it.",
+      "points": 1
+    },
+    {
+      "id": "onet-53-3033-00-10",
+      "skillId": "work-4-a-3-b-4-e-2",
+      "form": "A",
+      "type": "mcq",
+      "difficulty": 3,
+      "prompt": "You check the fluids in your van. The brake fluid was at the full mark last week, but now it is below the minimum. The brake pedal feels normal. What should you do?",
+      "options": [
+        "Top it up and drive, because the pedal feels normal",
+        "Top it up and check the level again after a week",
+        "Do not drive, and have the brakes checked for a leak",
+        "Drive carefully today, and report it after the shift"
+      ],
+      "answerIndex": 2,
+      "explanation": "Such a fast drop suggests a leak, and the brakes could fail even if the pedal feels normal now. Topping it up does not repair the leak.",
+      "points": 1
+    },
+    {
+      "id": "onet-53-3033-00-11",
+      "skillId": "work-4-a-1-a-1-b-2",
+      "form": "A",
+      "type": "mcq",
+      "difficulty": 1,
+      "prompt": "You are driving north. The map shows that the customer's street goes off to the east at the next crossing. Which way should you go there?",
+      "options": [
+        "Turn around",
+        "Turn left",
+        "Go straight on",
+        "Turn right"
+      ],
+      "answerIndex": 3,
+      "explanation": "When you face north, east is on your right. Turning left would take you west.",
+      "points": 1
+    },
+    {
+      "id": "onet-53-3033-00-12",
+      "skillId": "work-4-a-1-a-1-b-2",
+      "form": "A",
+      "type": "mcq",
+      "difficulty": 2,
+      "prompt": "Your van is 3.1 m high. The map shows a short route under a bridge marked 2.8 m, and a longer route with no height limit. What should you do?",
+      "options": [
+        "Take the short route and drive in the middle of the road",
+        "Take the short route and let some air out of the tyres",
+        "Take the short route and stop to look when you get there",
+        "Take the longer route and allow extra time for it"
+      ],
+      "answerIndex": 3,
+      "explanation": "The van is 0.3 m too high for the bridge, so only the longer route works. Going to look at the bridge wastes time, as the map already gives the answer.",
+      "points": 1
+    },
+    {
+      "id": "onet-53-3033-00-13",
+      "skillId": "work-4-a-4-a-2-c-19",
+      "form": "A",
+      "type": "mcq",
+      "difficulty": 2,
+      "prompt": "You are parked. The dispatcher calls and quickly gives you changes to five of today's stops. What is the best way to be sure that you have them right?",
+      "options": [
+        "Say yes, and call back later if you are not sure",
+        "Write them down and read them back on the call",
+        "Remember the main ones and find out the rest later",
+        "Follow the old list until you get a printed new one"
+      ],
+      "answerIndex": 1,
+      "explanation": "Reading the changes back lets the dispatcher correct a mistake at once. If you misheard a change, you may not know that you need to call back.",
+      "points": 1
+    },
+    {
+      "id": "onet-53-3033-00-14",
+      "skillId": "work-4-a-4-a-2-c-19",
+      "form": "A",
+      "type": "mcq",
+      "difficulty": 3,
+      "prompt": "Your instructions say: \"If nobody is home, leave parcels with a neighbour. Parcels marked CUSTOMER ONLY must come back to the depot.\" Nobody is home for a CUSTOMER ONLY parcel. A friendly neighbour offers to take it and sign. What should you do?",
+      "options": [
+        "Give it to the neighbour and write down their name",
+        "Thank the neighbour and take the parcel to the depot",
+        "Leave it at the door and send the customer a photo",
+        "Give it to the neighbour if the customer is away today"
+      ],
+      "answerIndex": 1,
+      "explanation": "The rule for CUSTOMER ONLY parcels is an exception to the neighbour rule, so this one goes back. A neighbour's signature does not change that instruction.",
+      "points": 1
+    },
+    {
+      "id": "onet-53-3033-00-15",
+      "skillId": "work-4-a-3-a-1-f-1",
+      "form": "A",
+      "type": "mcq",
+      "difficulty": 1,
+      "prompt": "You are loading heavy and light boxes into your van. Where should the heavy boxes go?",
+      "options": [
+        "On top, where they are easy to reach",
+        "On the floor, with light boxes above",
+        "All along one side, to leave a path",
+        "Anywhere, if the doors can still close"
+      ],
+      "answerIndex": 1,
+      "explanation": "Heavy boxes low down keep the van steady and do not crush the light ones. Putting all the weight on one side makes the van lean and harder to control.",
+      "points": 1
+    },
+    {
+      "id": "onet-53-3033-00-16",
+      "skillId": "work-4-a-3-a-1-f-1",
+      "form": "A",
+      "type": "mcq",
+      "difficulty": 2,
+      "prompt": "You have similar boxes for ten stops, to be visited in order from 1 to 10. The van has only a rear door. In what order should you load it?",
+      "options": [
+        "Stop 1 first, so that it is furthest from the door",
+        "Stop 10 first, so that stop 1 is nearest the door",
+        "As the boxes come, then sort them at each stop",
+        "Odd stops first, then even stops near the door"
+      ],
+      "answerIndex": 1,
+      "explanation": "What goes in last comes out first, so the boxes for stop 1 must be loaded last. Loading stop 1 first means moving nearly everything at the first delivery.",
+      "points": 1
+    },
+    {
+      "id": "onet-53-3033-00-17",
+      "skillId": "work-4-a-4-a-2-g-5",
+      "form": "A",
+      "type": "short",
+      "difficulty": 2,
+      "prompt": "Halfway through your route, the steering suddenly becomes heavy and you hear a whining noise when you turn. You have stopped safely. Describe what you would tell the depot and what you would do next.",
+      "checklist": [
+        "Says which vehicle it is and where it is stopped",
+        "Describes the heavy steering and the noise, and when they started",
+        "Does not drive on, and asks for instructions about repair and the deliveries left"
+      ],
+      "points": 3
+    },
+    {
+      "id": "onet-53-3033-00-18",
+      "skillId": "work-4-a-2-a-2-a-2",
+      "form": "A",
+      "type": "short",
+      "difficulty": 2,
+      "prompt": "You deliver six boxes to a shop. The manager says that one of them is not what the shop ordered. Describe how you would check this and what you would do.",
+      "checklist": [
+        "Compares the box label with the order and delivery papers",
+        "Writes the difference on the delivery papers and has the manager confirm it",
+        "Contacts the depot to ask whether to leave the box or bring it back"
+      ],
+      "points": 3
+    },
+    {
+      "id": "onet-53-3033-00-19",
+      "skillId": "work-4-a-1-b-2-d-1",
+      "form": "A",
+      "type": "short",
+      "difficulty": 2,
+      "prompt": "You are given a van that another driver used yesterday. Describe the check you would do before you drive it.",
+      "checklist": [
+        "Checks the tyres for damage, wear and low pressure",
+        "Checks that the lights, mirrors, windscreen and wipers are clean and working",
+        "Checks the brakes and looks for leaks, low fluids or warning lights"
+      ],
+      "points": 3
+    },
+    {
+      "id": "onet-53-3033-00-20",
+      "skillId": "work-4-a-3-a-4-a-4",
+      "form": "A",
+      "type": "practical",
+      "difficulty": 3,
+      "prompt": "Practical task: Heavy rain is forecast all day. You have a full van and twelve deliveries, and one road on your route often floods. Write the steps you would take, in order, to finish the day safely, from before you leave the depot until you are on the road.",
+      "checklist": [
+        "Checks the tyres, lights, wipers and brakes before leaving",
+        "Makes sure that the load is secured so that it cannot move",
+        "Plans another route to avoid the road that floods",
+        "Drives more slowly, with lights on and more space to the vehicle in front",
+        "Tells the dispatcher about delays instead of rushing, and does not drive through flood water"
+      ],
+      "points": 5
+    }
+  ]
+}

@@ -1,0 +1,336 @@
+{
+  "questions": [
+    {
+      "answerIndex": 1,
+      "difficulty": 2,
+      "explanation": "Chain-of-custody records must identify the item and trace who handed it over and when before analysis begins. Summarizing file contents or stating opinions belongs in later analysis notes, not the initial intake log.",
+      "form": "A",
+      "id": "onet-13-2099-04-01",
+      "options": [
+        "A summary of the suspicious payments inside the payroll files",
+        "The date, time, source, and unique item number of the drive",
+        "The names of suspects mentioned by the witness during handoff",
+        "Your opinion on whether the payroll records prove intentional fraud"
+      ],
+      "points": 1,
+      "prompt": "A witness hands you a flash drive containing payroll files for an active fraud case that may go to court. What must you record first in the evidence log?",
+      "skillId": "work-4-a-3-b-6-b-7",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 3,
+      "difficulty": 3,
+      "explanation": "Preserving the original entry with a dated correction maintains a transparent audit trail for court review. Deleting or silently overwriting records can look like tampering, while leaving an error uncorrected misleads readers.",
+      "form": "A",
+      "id": "onet-13-2099-04-02",
+      "options": [
+        "Delete last week's entry and type a brand-new record with today's date",
+        "Leave the wrong number in the log so the file stays untouched",
+        "Overwrite the digits quietly in the system without adding a note",
+        "Keep the original entry and add a dated note stating the correction"
+      ],
+      "points": 1,
+      "prompt": "While preparing an investigative log for legal counsel, you notice you typed the wrong bank account number in last week's entry. How should you fix it?",
+      "skillId": "work-4-a-3-b-6-b-7",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 2,
+      "difficulty": 1,
+      "explanation": "Standard category codes ensure consistent spelling and labeling so analysts can search, filter, and spot patterns across cases. Access permissions, account freezes, and document storage are separate controls.",
+      "form": "A",
+      "id": "onet-13-2099-04-03",
+      "options": [
+        "Standard codes block unauthorized employees from viewing case files",
+        "Standard codes automatically freeze suspect accounts without review",
+        "Standard codes let staff search and group related alerts reliably",
+        "Standard codes remove the need to save supporting financial records"
+      ],
+      "points": 1,
+      "prompt": "You log daily fraud alerts into the team's case database. Why is it important to enter each alert using standard category codes instead of free text?",
+      "skillId": "work-4-a-3-b-6-h-14",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 0,
+      "difficulty": 2,
+      "explanation": "Keeping historical values with effective dates preserves the exact facts of past cases while tracking current details. Overwriting old addresses or creating unlinked profiles breaks historical links between related investigations.",
+      "form": "A",
+      "id": "onet-13-2099-04-04",
+      "options": [
+        "Save the new address with an effective date and keep the old one",
+        "Overwrite the old address everywhere so past cases show current data",
+        "Delete the closed fraud case so the vendor record stays clean",
+        "Create a second vendor profile with no link to the prior record"
+      ],
+      "points": 1,
+      "prompt": "A vendor linked to a closed fraud case changes its mailing address in the company database. How should the fraud tracking system handle this update?",
+      "skillId": "work-4-a-3-b-6-h-14",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 0,
+      "difficulty": 2,
+      "explanation": "Investigation findings must state objective, verifiable facts directly supported by records. Legal conclusions about intent belong to attorneys or courts, and disciplinary recommendations belong in a separate recommendations section.",
+      "form": "A",
+      "id": "onet-13-2099-04-05",
+      "options": [
+        "Twelve taxi receipts had identical timestamps and matched no travel logs",
+        "The employee clearly committed fraud by submitting fake taxi receipts",
+        "Human resources should fire the employee immediately for dishonest claims",
+        "The claimant likely cheated the travel budget for several past quarters"
+      ],
+      "points": 1,
+      "prompt": "You are writing a formal investigation report after reviewing questionable expense claims. Which statement belongs in the findings section?",
+      "skillId": "work-4-a-3-b-6-n-1",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 2,
+      "difficulty": 3,
+      "explanation": "Objective investigative reports must present all relevant evidence, including documents that weigh against an allegation, and explain their impact. Omitting contradictory records undermines report credibility and misleads decision-makers.",
+      "form": "A",
+      "id": "onet-13-2099-04-06",
+      "options": [
+        "Leave out the waiver because it weakens the main fraud allegation",
+        "Stop the report and delete all notes about the related-party payments",
+        "Include the waiver in the report and explain how it affects findings",
+        "Put the waiver in a private folder without mentioning it to readers"
+      ],
+      "points": 1,
+      "prompt": "Your draft report shows an employee approved payments to a relative's company. Later, you find an older signed conflict waiver. What should you do?",
+      "skillId": "work-4-a-3-b-6-n-1",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 3,
+      "difficulty": 1,
+      "explanation": "Conditional Formatting highlights repeated invoice numbers visually without changing the underlying data. Freeze Panes only locks rows, AutoSum adds numbers, and Text to Columns splits cell text.",
+      "form": "A",
+      "id": "onet-13-2099-04-07",
+      "options": [
+        "Freeze Panes on the invoice column so the top row stays visible",
+        "AutoSum at the bottom of the invoice column to add all numbers",
+        "Text to Columns to split each invoice reference into separate cells",
+        "Conditional Formatting to highlight duplicate invoice values"
+      ],
+      "points": 1,
+      "prompt": "You receive a Microsoft Excel sheet with 8,000 vendor invoices and want to flag any invoice number that appears more than once. Which feature works best?",
+      "skillId": "excel",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 1,
+      "difficulty": 2,
+      "explanation": "COUNTIF counts how many times a vendor ID appears on the approved sheet, immediately showing zero for unapproved vendors. SUMIF and AVERAGEIF summarize amounts rather than checking list membership.",
+      "form": "A",
+      "id": "onet-13-2099-04-08",
+      "options": [
+        "Use SUMIF to add up every payment amount made to each vendor ID",
+        "Use COUNTIF against the approved list to see if the ID count is zero",
+        "Use CONCAT to join the vendor ID and payment amount into one cell",
+        "Use AVERAGEIF to calculate the mean invoice size for each listed vendor"
+      ],
+      "points": 1,
+      "prompt": "In Microsoft Excel, you have a Payments sheet and an ApprovedVendors sheet. Which formula best checks whether each payment's vendor ID appears on the approved list?",
+      "skillId": "excel",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 3,
+      "difficulty": 2,
+      "explanation": "A clean timeline chart with summarized totals lets managers grasp the scheme quickly while detailed records stay in backup files. Pasting a 200-row ledger makes the slide unreadable.",
+      "form": "A",
+      "id": "onet-13-2099-04-09",
+      "options": [
+        "Paste the full 200-row transaction ledger onto one slide for completeness",
+        "Read every invoice number aloud from blank slides to keep focus",
+        "Add flashy animations to every payment figure so slides look lively",
+        "Show a clean timeline chart of key transfers and summarize totals"
+      ],
+      "points": 1,
+      "prompt": "You must brief managers using Microsoft PowerPoint on how a fraud scheme moved funds over six months. How should you display the financial data on slides?",
+      "skillId": "sw-microsoft-powerpoint",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 1,
+      "difficulty": 3,
+      "explanation": "Breaking external links prevents exposing source workbook paths or data, and Document Inspector removes speaker notes and hidden metadata. Simply hiding slides leaves confidential content inside the file where recipients can view it.",
+      "form": "A",
+      "id": "onet-13-2099-04-10",
+      "options": [
+        "Compress all slide images so the file attaches more easily to email",
+        "Break chart links and use Document Inspector to remove hidden notes",
+        "Convert all bullet points into SmartArt graphics for a cleaner look",
+        "Hide the sensitive slides in Slide Sorter view before sending the file"
+      ],
+      "points": 1,
+      "prompt": "You built a Microsoft PowerPoint deck with charts linked to a confidential fraud workbook, plus private speaker notes. Before emailing the deck to outside auditors, what should you do?",
+      "skillId": "sw-microsoft-powerpoint",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 0,
+      "difficulty": 1,
+      "explanation": "A legal hold stops routine deletion or device wiping so potential evidence remains intact for legal proceedings. Wiping the laptop destroys key records and can create spoliation risks.",
+      "form": "A",
+      "id": "onet-13-2099-04-11",
+      "options": [
+        "Issue a legal hold notice so the laptop and emails are preserved",
+        "Let the tech team wipe the laptop to follow normal device recycling rules",
+        "Call the employee's home and demand they confess before leaving",
+        "Ask the tech team to read private emails and delete old messages"
+      ],
+      "points": 1,
+      "prompt": "An employee suspected of invoice fraud resigns today, and the tech team plans to wipe their laptop for a new hire. What should you do right away?",
+      "skillId": "onet-law-and-government",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 2,
+      "difficulty": 2,
+      "explanation": "Private investigators cannot waive criminal prosecution because charging decisions belong to public prosecutors. Making an unauthorized promise of immunity can compromise the case and invalidate statements.",
+      "form": "A",
+      "id": "onet-13-2099-04-12",
+      "options": [
+        "Agree in writing so the company recovers the missing money quickly",
+        "Promise no police report as long as the employee resigns today",
+        "State clearly that you have no authority to promise immunity from prosecution",
+        "Accept the cash return quietly and close the case without telling management"
+      ],
+      "points": 1,
+      "prompt": "During an internal fraud interview, an employee offers to return missing funds if you promise they will never face criminal charges. How should you respond?",
+      "skillId": "onet-law-and-government",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 2,
+      "difficulty": 2,
+      "explanation": "Splitting one order into several same-day invoices just under the approval threshold is a classic control-bypass tactic. Seasonal utility shifts, routine annual renewals, and single return credits have normal explanations.",
+      "form": "A",
+      "id": "onet-13-2099-04-13",
+      "options": [
+        "One annual software license invoice paid on the exact same date each year",
+        "Monthly utility bills that rise steadily in winter and drop in spring",
+        "Multiple same-day invoices from one vendor just under the approval cap",
+        "A single credit memo issued by a supplier after returning damaged goods"
+      ],
+      "points": 1,
+      "prompt": "While reviewing accounts payable records, which pattern most strongly suggests a split-purchase scheme meant to bypass manager approval limits?",
+      "skillId": "onet-economics-and-accounting",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 0,
+      "difficulty": 3,
+      "explanation": "Booking questionable sales just before period close and reversing them via credit memos right after indicates revenue cutoff manipulation or fictitious sales. Petty cash, payroll, and depreciation errors do not create period-end sales reversals.",
+      "form": "A",
+      "id": "onet-13-2099-04-14",
+      "options": [
+        "Fictitious or early revenue booked at quarter close and reversed later",
+        "Petty cash theft involving small office supply receipts left unfiled",
+        "Payroll ghost employees added to inflate total monthly department wage costs",
+        "Asset depreciation errors caused by shortening equipment useful lives"
+      ],
+      "points": 1,
+      "prompt": "Sales jumped sharply in the final two days of the quarter, followed by large credit memos in the first week of the next quarter. What accounting fraud scheme should you investigate first?",
+      "skillId": "onet-economics-and-accounting",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 1,
+      "difficulty": 1,
+      "explanation": "Recognizing the witness's fear and explaining actual confidentiality rules builds trust without making false promises. Guaranteeing they will never testify can be broken later, and dismissing their concern shuts down communication.",
+      "form": "A",
+      "id": "onet-13-2099-04-15",
+      "options": [
+        "Demand they hand over every record immediately so the meeting ends on time",
+        "Acknowledge their stress and explain how the report stays confidential",
+        "Guarantee they will never be asked to clarify details or testify later",
+        "Tell them to relax because their manager probably made an honest mistake"
+      ],
+      "points": 1,
+      "prompt": "A clerk wants to report false billing by a manager but looks visibly shaken and fears losing their job. What is the best way to open the interview?",
+      "skillId": "empathy",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 3,
+      "difficulty": 2,
+      "explanation": "Summarizing the account in neutral words and checking accuracy shows attention while organizing key facts. Interrupting or finishing sentences can distort the witness's meaning and make them withdraw.",
+      "form": "A",
+      "id": "onet-13-2099-04-16",
+      "options": [
+        "Interrupt right away and tell the supplier to stick only to dates",
+        "Stay silent and change the subject to unrelated warehouse deliveries",
+        "Finish their sentences for them so the interview ends in ten minutes",
+        "Summarize what you heard in your own words and ask if it is right"
+      ],
+      "points": 1,
+      "prompt": "During an interview, a nervous supplier gives a rambling timeline of how a buyer asked for kickbacks. How do you show active listening and verify the facts?",
+      "skillId": "empathy",
+      "type": "mcq"
+    },
+    {
+      "checklist": [
+        "Standardizes inconsistent fields such as date formats before importing",
+        "Checks for and resolves duplicate tips without losing distinct facts",
+        "Assigns unique case identifiers or flags missing required fields and verifies row counts after upload"
+      ],
+      "difficulty": 2,
+      "form": "A",
+      "id": "onet-13-2099-04-17",
+      "points": 3,
+      "prompt": "You receive 150 fraud hotline tips in a spreadsheet with mixed date formats, missing case numbers, and duplicate reports before uploading them to the case database. In 2 to 5 sentences, explain how you prepare and verify the data.",
+      "skillId": "work-4-a-3-b-6-h-14",
+      "type": "short"
+    },
+    {
+      "checklist": [
+        "States the allegation, investigation scope, and sources or records reviewed",
+        "Separates verified facts and timeline events from opinions or unconfirmed claims",
+        "Links each key finding to supporting evidence such as bank records or interview notes"
+      ],
+      "difficulty": 2,
+      "form": "A",
+      "id": "onet-13-2099-04-18",
+      "points": 3,
+      "prompt": "After reviewing bank records and interviewing two staff members, you must write an investigation summary memo for legal counsel. In 2 to 5 sentences, explain what core elements the memo should cover and how you keep it defensible.",
+      "skillId": "work-4-a-3-b-6-n-1",
+      "type": "short"
+    },
+    {
+      "checklist": [
+        "Uses a date formula such as WEEKDAY or filters to flag weekend expense dates",
+        "Uses a PivotTable or grouping formulas to summarize totals and counts by employee or merchant",
+        "Uses sorting, filtering, or Conditional Formatting to spot repeated amounts or clusters near limits"
+      ],
+      "difficulty": 2,
+      "form": "A",
+      "id": "onet-13-2099-04-19",
+      "points": 3,
+      "prompt": "You have a Microsoft Excel table of 5,000 employee travel expense lines with Employee, Date, Merchant, Category, and Amount. In 2 to 5 sentences, explain how you use Excel tools to spot suspicious patterns such as weekend claims or repeated small amounts.",
+      "skillId": "excel",
+      "type": "short"
+    },
+    {
+      "checklist": [
+        "Logs the original paper invoices in the chain-of-custody record with date, time, source, and item identifiers",
+        "Places originals in protective storage and works only from copies during review and questioning",
+        "Records interview details including date, time, location, attendees, and the witness's account in neutral terms",
+        "Has the witness review, confirm, or correct the written statement and sign and date it",
+        "Stores the signed statement and evidence logs securely with restricted access and an audit trail"
+      ],
+      "difficulty": 3,
+      "form": "A",
+      "id": "onet-13-2099-04-20",
+      "points": 5,
+      "prompt": "Practical task: A witness arrives at your office with original paper invoices showing altered vendor prices and wants to give a statement for a possible court case. List the exact steps you take, in order, to interview the witness and document everything properly.",
+      "skillId": "work-4-a-3-b-6-b-7",
+      "type": "practical"
+    }
+  ],
+  "reviewed": false,
+  "roleId": "onet-13-2099-04"
+}

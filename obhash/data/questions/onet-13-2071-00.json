@@ -1,0 +1,336 @@
+{
+  "questions": [
+    {
+      "answerIndex": 0,
+      "difficulty": 2,
+      "explanation": "Essential housing costs must be stabilized first because falling further behind risks losing the home. Paying extra on the credit card saves interest, but it does not protect housing.",
+      "form": "A",
+      "id": "onet-13-2071-00-01",
+      "options": [
+        "The overdue home loan to avoid losing their housing",
+        "The credit card balance to lower total interest cost",
+        "Equal extra payments split across both debt accounts",
+        "The smallest debt balance first for quick motivation"
+      ],
+      "points": 1,
+      "prompt": "A client is two months behind on their home loan and also has high-interest credit card debt. Their monthly surplus is small. Which debt should the spending plan prioritize first?",
+      "skillId": "work-4-a-2-b-2-h-1",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 2,
+      "difficulty": 3,
+      "explanation": "A fixed repayment plan or new loan fails if the client still has a monthly cash deficit. Addressing expenses and income first establishes whether any payment plan is affordable.",
+      "form": "A",
+      "id": "onet-13-2071-00-02",
+      "options": [
+        "Take out a new personal loan to combine every monthly bill",
+        "Enroll right away in a fixed five-year debt repayment plan",
+        "Review expenses for cuts and explore ways to raise income",
+        "Stop paying rent briefly so all card minimums stay current"
+      ],
+      "points": 1,
+      "prompt": "A client lost overtime hours and now falls 350 short of basic living costs and minimum debt payments each month. What should you recommend first for their plan?",
+      "skillId": "work-4-a-2-b-2-h-1",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 1,
+      "difficulty": 1,
+      "explanation": "Subtracting both living costs of 2,150 and minimum payments of 450 from 2,800 leaves 200. Selecting 650 overlooks the required minimum debt payments.",
+      "form": "A",
+      "id": "onet-13-2071-00-03",
+      "options": [
+        "650 per month",
+        "200 per month",
+        "450 per month",
+        "350 per month"
+      ],
+      "points": 1,
+      "prompt": "A client takes home 2,800 each month. Essential living expenses cost 2,150, and minimum debt payments total 450. How much extra cash remains each month to put toward faster debt payoff?",
+      "skillId": "work-4-a-2-a-1-i-2",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 3,
+      "difficulty": 2,
+      "explanation": "True debt capacity depends on total cash outflow, including regular living costs, periodic bills, and non-card debts. Looking only at a credit score or one account balance misses recurring obligations.",
+      "form": "A",
+      "id": "onet-13-2071-00-04",
+      "options": [
+        "Only the client's current credit score from one bureau",
+        "Just the total balances on their largest store cards",
+        "Only the checking account balance on the day they call",
+        "All monthly expenses, periodic bills, and other debts"
+      ],
+      "points": 1,
+      "prompt": "During an intake interview, a client brings only credit card bills and pay stubs. Which missing information must you still gather to assess their true debt capacity?",
+      "skillId": "work-4-a-2-a-1-i-2",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 3,
+      "difficulty": 2,
+      "explanation": "Interest of 2% on 1,200 equals 24, which is paid before the balance drops, leaving 76 to reduce principal. Choosing 100 ignores the monthly interest charge.",
+      "form": "A",
+      "id": "onet-13-2071-00-05",
+      "options": [
+        "100 of principal",
+        "24 of principal",
+        "98 of principal",
+        "76 of principal"
+      ],
+      "points": 1,
+      "prompt": "A client owes 1,200 on a credit card that charges 2% monthly interest. They make a payment of 100 this month. How much of that payment reduces the principal balance?",
+      "skillId": "work-4-a-1-b-3-c-4",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 1,
+      "difficulty": 3,
+      "explanation": "Paying the 60 minimum on Card B avoids late fees while directing the remaining 340 to higher-rate Card A cuts total interest. Splitting 200 each leaves more high-interest debt unpaid longer.",
+      "form": "A",
+      "id": "onet-13-2071-00-06",
+      "options": [
+        "Put 200 on Card A and 200 on Card B each month",
+        "Put 340 on Card A and 60 on Card B each month",
+        "Put 60 on Card A and 340 on Card B each month",
+        "Put 400 on Card A and skip Card B each month"
+      ],
+      "points": 1,
+      "prompt": "A client has 400 monthly for two debts: Card A has 2,000 at 22% yearly interest (minimum 60), and Card B has 2,000 at 12% yearly interest (minimum 60). How should they allocate the 400 to pay the least total interest?",
+      "skillId": "work-4-a-1-b-3-c-4",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 2,
+      "difficulty": 1,
+      "explanation": "SUM adds all numeric expense values in the range B2 through B14. COUNT only counts how many cells contain numbers, not their values.",
+      "form": "A",
+      "id": "onet-13-2071-00-07",
+      "options": [
+        "=ADD(B2:B14)",
+        "=COUNT(B2:B14)",
+        "=SUM(B2:B14)",
+        "=TOTAL(B2:B14)"
+      ],
+      "points": 1,
+      "prompt": "In an Excel client budget sheet, monthly expenses are listed in cells B2 through B14. Which formula calculates the client's total monthly expenses?",
+      "skillId": "excel",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 0,
+      "difficulty": 2,
+      "explanation": "Using $C$2 locks both the column and row so every copied row keeps pointing to the interest rate cell. Changing the cell's number format does not stop the reference from shifting.",
+      "form": "A",
+      "id": "onet-13-2071-00-08",
+      "options": [
+        "Change the rate reference in B5 to $C$2 before copying",
+        "Format cell C2 as a percentage before copying the formula",
+        "Wrap the cell C2 reference inside parentheses in B5",
+        "Put the formula inside SUM(C2) before copying down"
+      ],
+      "points": 1,
+      "prompt": "In an Excel debt payoff table, cell C2 holds the annual interest rate and cells A5:A20 hold monthly balances. When you copy a formula from B5 down to B20, the rate reference shifts and breaks. How do you fix cell B5?",
+      "skillId": "excel",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 2,
+      "difficulty": 2,
+      "explanation": "Short bullet points and a clear visual help clients grasp key credit ideas while listening to you. Shrinking the font leaves the slide overcrowded and hard to read.",
+      "form": "A",
+      "id": "onet-13-2071-00-09",
+      "options": [
+        "Shrink the text size so all three paragraphs fit on one slide",
+        "Keep the full text and read every sentence aloud to the group",
+        "Turn the text into short bullets and a simple visual",
+        "Change the background color to make the text stand out more"
+      ],
+      "points": 1,
+      "prompt": "You are building a PowerPoint workshop deck to teach clients how credit reports work. One slide has three dense paragraphs of text. What is the best improvement?",
+      "skillId": "sw-microsoft-powerpoint",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 0,
+      "difficulty": 3,
+      "explanation": "Editing the Slide Master updates shared elements like logos and footers across every slide using that layout. Format Painter copies styling, not new objects or text.",
+      "form": "A",
+      "id": "onet-13-2071-00-10",
+      "options": [
+        "Update the Slide Master layout used across the deck",
+        "Use Format Painter to copy the footer across slides",
+        "Rearrange the header in Slide Sorter view for all slides",
+        "Apply a new preset color theme from the Design tab"
+      ],
+      "points": 1,
+      "prompt": "Your counseling agency updates its logo and workshop footer text. You need to update a 30-slide budgeting presentation quickly and keep every slide layout consistent. What should you use?",
+      "skillId": "sw-microsoft-powerpoint",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 3,
+      "difficulty": 1,
+      "explanation": "Validating the client's feelings without judgment builds trust and keeps the session productive. Comparing their debt to other clients dismisses their stress without offering practical help.",
+      "form": "A",
+      "id": "onet-13-2071-00-11",
+      "options": [
+        "Point out the past spending mistakes that caused the balance",
+        "Change the topic quickly to avoid more emotional talk",
+        "Tell them many clients owe far more so they stop worrying",
+        "Acknowledge their feelings calmly and focus on next steps"
+      ],
+      "points": 1,
+      "prompt": "A client becomes upset and says they feel ashamed about their credit card debt during a session. How should you respond first?",
+      "skillId": "onet-customer-and-personal-service",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 1,
+      "difficulty": 2,
+      "explanation": "Creditor concessions depend on each lender's policies, so promising fee waivers without checking risks misleading the client. Checking first ensures accurate, trustworthy guidance.",
+      "form": "A",
+      "id": "onet-13-2071-00-12",
+      "options": [
+        "Assure them all fees stop right away so they feel confident",
+        "Explain that policies vary and check that creditor's rules",
+        "Ignore the fee question and send only the budget worksheet",
+        "Tell them to call every creditor alone before replying back"
+      ],
+      "points": 1,
+      "prompt": "A client asks by email if joining a debt management plan guarantees that all late fees will be waived immediately. You are unsure about one creditor's policy. What should you do?",
+      "skillId": "onet-customer-and-personal-service",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 1,
+      "difficulty": 2,
+      "explanation": "Accurate case notes must capture objective details such as the date, discussed budget changes, and next steps. Recording personal opinions or skipping notes leaves an incomplete service record.",
+      "form": "A",
+      "id": "onet-13-2071-00-13",
+      "options": [
+        "Only the call length and how stressed the client sounded",
+        "The date, budget changes, and agreed next steps",
+        "Your personal guess on whether they will stay on track",
+        "Nothing until the client mails back a signed summary"
+      ],
+      "points": 1,
+      "prompt": "After a phone counseling call where a client agrees to adjust their monthly budget, what should you record in the client's file right away?",
+      "skillId": "onet-administrative",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 3,
+      "difficulty": 3,
+      "explanation": "Client financial records and even enrollment status are confidential and cannot be shared without the client's consent. Verifying a birth date or sharing partial totals still violates confidentiality.",
+      "form": "A",
+      "id": "onet-13-2071-00-14",
+      "options": [
+        "Share only the total balance without giving account numbers",
+        "Confirm whether the client is enrolled but withhold amounts",
+        "Ask the sibling to verify the client's birth date first",
+        "Decline to share details until the client signs a release"
+      ],
+      "points": 1,
+      "prompt": "A client's adult sibling calls asking for the client's current debt balance and payment status so they can help pay a bill. The sibling is not listed on any signed release. What should you do?",
+      "skillId": "onet-administrative",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 0,
+      "difficulty": 1,
+      "explanation": "The rule triggers only when payment is more than 10 days late, so paying on day 6 avoids triggering interest under this clause. Saying interest starts on day 6 misreads the 10-day threshold.",
+      "form": "A",
+      "id": "onet-13-2071-00-15",
+      "options": [
+        "Interest does not start accruing under that rule",
+        "Interest starts accruing immediately on day 6",
+        "The full remaining balance is due immediately now",
+        "The lender cancels the rest of the loan term"
+      ],
+      "points": 1,
+      "prompt": "A loan letter states: 'Interest starts accruing on the full remaining balance if any payment arrives more than 10 days after the due date.' A client pays on day 6 after the due date. What happens?",
+      "skillId": "onet-reading-comprehension",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 2,
+      "difficulty": 2,
+      "explanation": "The notice ends the concession only when two missed payments happen in a row, and paying in month 3 broke the streak. Treating any two missed payments as ending the plan overlooks the word 'consecutive'.",
+      "form": "A",
+      "id": "onet-13-2071-00-16",
+      "options": [
+        "The concession ends because two payments were missed",
+        "The original rate applies only during months 2 and 4",
+        "The reduced payments stay in place under this notice",
+        "The concession extends automatically for 2 more months"
+      ],
+      "points": 1,
+      "prompt": "A hardship notice reads: 'Reduced payments apply for 6 months unless two consecutive payments are missed, which ends the concession and restores the original rate.' A client misses month 2, pays month 3, and misses month 4. What applies?",
+      "skillId": "onet-reading-comprehension",
+      "type": "mcq"
+    },
+    {
+      "checklist": [
+        "Compares reported income and expenses against actual bank and card statements",
+        "Checks for unrecorded small purchases, irregular bills, or automatic charges",
+        "Reviews credit reports or loan statements for missed debts or rising interest charges"
+      ],
+      "difficulty": 2,
+      "form": "A",
+      "id": "onet-13-2071-00-17",
+      "points": 3,
+      "prompt": "A client says they have 300 left over each month, yet their credit card balances keep growing. In 2 to 5 sentences, explain how you would review their financial records to find the gap.",
+      "skillId": "work-4-a-2-a-1-i-2",
+      "type": "short"
+    },
+    {
+      "checklist": [
+        "States that 500 for 12 months equals 6,000 and leaves no room for ongoing interest",
+        "Includes each card's interest rate and any monthly fees in the repayment schedule",
+        "Calculates either the higher monthly payment needed or the extra months required to reach zero"
+      ],
+      "difficulty": 2,
+      "form": "A",
+      "id": "onet-13-2071-00-18",
+      "points": 3,
+      "prompt": "A client owes 6,000 across three cards and wants to be debt-free in 12 months by paying 500 per month. In 2 to 5 sentences, explain why 500 per month will not clear the debt in 12 months and how you would adjust the calculation.",
+      "skillId": "work-4-a-1-b-3-c-4",
+      "type": "short"
+    },
+    {
+      "checklist": [
+        "Uses a subtraction formula such as =B2-C2 or =C2-B2 to find the difference for each row",
+        "Uses an IF formula or conditional formatting rule to flag rows where actual spending exceeds planned spending",
+        "Copies the formula down column D (or applies the rule to the full range) for every budget category"
+      ],
+      "difficulty": 2,
+      "form": "A",
+      "id": "onet-13-2071-00-19",
+      "points": 3,
+      "prompt": "In an Excel client budget tracker, column B lists planned amounts and column C lists actual spending for each category. In 2 to 5 sentences, explain what formula to put in column D to calculate the variance and how to flag categories that went over budget.",
+      "skillId": "excel",
+      "type": "short"
+    },
+    {
+      "checklist": [
+        "Gathers complete current income, living expenses, assets, and all debt balances with interest rates",
+        "Calculates net cash available after essential living costs based on the reduced work hours",
+        "Prioritizes urgent obligations first, especially the car loan needed to keep earning income",
+        "Identifies realistic budget cuts, income options, or creditor hardship and debt management options",
+        "Builds a written repayment timeline with monthly targets and schedules follow-up reviews"
+      ],
+      "difficulty": 3,
+      "form": "A",
+      "id": "onet-13-2071-00-20",
+      "points": 5,
+      "prompt": "Practical task: A client has fallen behind on a car loan needed for work, carries three high-interest credit cards, and recently had their work hours reduced. List the steps, in order, you would take to build a realistic financial and debt management plan with this client.",
+      "skillId": "work-4-a-2-b-2-h-1",
+      "type": "practical"
+    }
+  ],
+  "reviewed": false,
+  "roleId": "onet-13-2071-00"
+}

@@ -1,0 +1,336 @@
+{
+  "roleId": "onet-31-1131-00",
+  "reviewed": false,
+  "questions": [
+    {
+      "id": "onet-31-1131-00-01",
+      "skillId": "work-4-a-4-a-5-k-3",
+      "form": "A",
+      "type": "mcq",
+      "difficulty": 2,
+      "prompt": "A patient who cannot help has slid down toward the foot of the bed. How should you move her back up?",
+      "options": [
+        "Stand at the head of the bed and pull her up by the arms",
+        "Hold her under the armpits and lift on the count of three",
+        "Use a slide sheet with a second trained person helping",
+        "Raise the head of the bed so that she can push herself up"
+      ],
+      "answerIndex": 2,
+      "explanation": "A slide sheet and a helper prevent skin damage from rubbing and protect your back. Lifting under the armpits can injure her shoulders and you.",
+      "points": 1
+    },
+    {
+      "id": "onet-31-1131-00-02",
+      "skillId": "work-4-a-4-a-5-k-3",
+      "form": "A",
+      "type": "mcq",
+      "difficulty": 3,
+      "prompt": "While turning a patient who stays in bed, you see a red patch over her tailbone. It does not fade when you press it. The skin is not broken. What should you do?",
+      "options": [
+        "Rub the patch gently with lotion to bring back the blood flow",
+        "Place a ring-shaped cushion under it and leave her on her back",
+        "Position her off the patch and tell the nurse right away",
+        "Check it again at the next planned turn and report it if it is worse"
+      ],
+      "answerIndex": 2,
+      "explanation": "Redness that does not fade is an early pressure injury, so the area needs relief and the nurse needs to know now. Rubbing can damage the skin more, and waiting lets it get worse.",
+      "points": 1
+    },
+    {
+      "id": "onet-31-1131-00-03",
+      "skillId": "work-4-a-4-a-3-c-9",
+      "form": "A",
+      "type": "mcq",
+      "difficulty": 1,
+      "prompt": "A visitor asks you if he can give his mother, who is a patient, some home-cooked soup. You do not know her diet orders. What should you say?",
+      "options": [
+        "\"Yes, home cooking always helps people to recover.\"",
+        "\"No, patients can never have food from outside.\"",
+        "\"Let me check her diet with the nurse first.\"",
+        "\"It is fine if she feels hungry and asks for it.\""
+      ],
+      "answerIndex": 2,
+      "explanation": "She may have a special diet, an allergy or trouble swallowing, so the nurse must be asked. Her hunger does not show that the soup is safe.",
+      "points": 1
+    },
+    {
+      "id": "onet-31-1131-00-04",
+      "skillId": "work-4-a-4-a-3-c-9",
+      "form": "A",
+      "type": "mcq",
+      "difficulty": 2,
+      "prompt": "A visitor is about to enter a room with an infection control sign on the door. She has not noticed the sign. What should you do?",
+      "options": [
+        "Let her in, and ask her to wash her hands when she leaves",
+        "Stop her politely and explain what she must do before entering",
+        "Tell her which infection the patient has, so that she can decide",
+        "Send her home and say that this patient cannot have any visitors"
+      ],
+      "answerIndex": 1,
+      "explanation": "She can often visit safely once she follows the steps on the sign. Hand washing only on leaving does not protect her or the patient during the visit.",
+      "points": 1
+    },
+    {
+      "id": "onet-31-1131-00-05",
+      "skillId": "work-4-a-4-a-3-c-11",
+      "form": "A",
+      "type": "mcq",
+      "difficulty": 2,
+      "prompt": "You answer the ward phone. A man says he is a patient's son and asks for her test results. What should you do?",
+      "options": [
+        "Pass the call to the nurse without giving any details",
+        "Give him the results if he knows her full name and room",
+        "Tell him only that the results are good, so he can relax",
+        "Say that you have never heard of her and end the call"
+      ],
+      "answerIndex": 0,
+      "explanation": "You cannot confirm who he is, and giving results is not part of your role. Knowing a name and room does not prove that he may have the information.",
+      "points": 1
+    },
+    {
+      "id": "onet-31-1131-00-06",
+      "skillId": "work-4-a-4-a-3-c-11",
+      "form": "A",
+      "type": "mcq",
+      "difficulty": 3,
+      "prompt": "You answer the ward phone. The laboratory has an urgent, dangerous blood result for one of the patients. The nurse is in the next room giving routine medicines. What should you do?",
+      "options": [
+        "Write the result down and give it to the nurse at the end of the round",
+        "Ask the laboratory to call again when the nurse has finished",
+        "Ask the caller to wait and get the nurse to the phone now",
+        "Put a note on the nurse's desk and continue with your own tasks"
+      ],
+      "answerIndex": 2,
+      "explanation": "The nurse must hear a dangerous result directly and at once so that she can act. A written note may be delayed or copied wrongly.",
+      "points": 1
+    },
+    {
+      "id": "onet-31-1131-00-07",
+      "skillId": "onet-customer-and-personal-service",
+      "form": "A",
+      "type": "mcq",
+      "difficulty": 1,
+      "prompt": "You are about to help a new patient to wash. The door is closed and she is awake. How should you begin?",
+      "options": [
+        "Go in quietly and prepare the water, so you do not disturb her",
+        "Go in, open the curtains, and say that it is time for her wash",
+        "Call her \"dear\" as you go in, so that she feels at home with you",
+        "Knock, give your name, and explain what you have come to do"
+      ],
+      "answerIndex": 3,
+      "explanation": "This respects her privacy and lets her agree to the care. Pet names may sound friendly to you but can feel disrespectful.",
+      "points": 1
+    },
+    {
+      "id": "onet-31-1131-00-08",
+      "skillId": "onet-customer-and-personal-service",
+      "form": "A",
+      "type": "mcq",
+      "difficulty": 2,
+      "prompt": "A resident says angrily that he rang his bell 30 minutes ago and nobody came. He wanted help to reach his glasses. What should you do?",
+      "options": [
+        "Explain that the ward is short of staff and everybody is busy",
+        "Tell him to write a complaint and give it to the manager",
+        "Give him his glasses and leave quickly to avoid an argument",
+        "Apologize, help him now, and tell the nurse about the delay"
+      ],
+      "answerIndex": 3,
+      "explanation": "He gets help and respect, and the nurse can stop it from happening again. Giving excuses about staff does not solve his problem.",
+      "points": 1
+    },
+    {
+      "id": "onet-31-1131-00-09",
+      "skillId": "onet-service-orientation",
+      "form": "A",
+      "type": "mcq",
+      "difficulty": 2,
+      "prompt": "Two call lights come on together. One patient wants a magazine from the table. The other is unsteady on her feet and needs the toilet now. You are alone. What should you do?",
+      "options": [
+        "Take the magazine first, because it needs only a few seconds",
+        "Wait for a colleague, so that both patients are helped together",
+        "Ask the unsteady patient to start walking while you get the magazine",
+        "Help the patient who needs the toilet, then bring the magazine"
+      ],
+      "answerIndex": 3,
+      "explanation": "The unsteady patient may fall if she gets up alone, so her need comes first. Even a short delay for a quick task could lead to a fall.",
+      "points": 1
+    },
+    {
+      "id": "onet-31-1131-00-10",
+      "skillId": "onet-service-orientation",
+      "form": "A",
+      "type": "mcq",
+      "difficulty": 3,
+      "prompt": "A resident with stiff hands wants to button his own shirt. It takes him ten minutes, and you are behind schedule. He is safe while sitting. What is the best way to help?",
+      "options": [
+        "Let him do what he can and help with the hard buttons",
+        "Button the shirt yourself and let him try on a quieter day",
+        "Leave him alone with the shirt until he calls to say it is done",
+        "Give him a shirt with no buttons without asking what he wants"
+      ],
+      "answerIndex": 0,
+      "explanation": "He keeps his skills and dignity while still getting the help he needs. Doing it for him is faster but takes away his independence.",
+      "points": 1
+    },
+    {
+      "id": "onet-31-1131-00-11",
+      "skillId": "work-4-a-4-a-5-i-1",
+      "form": "A",
+      "type": "mcq",
+      "difficulty": 1,
+      "prompt": "You are going to help a patient eat lunch in bed. She has no limits on how she may be positioned. How should she be placed?",
+      "options": [
+        "Sitting as upright as possible",
+        "Lying flat with one thick pillow",
+        "Lying on her side, facing the tray",
+        "Leaning back with her head tilted up"
+      ],
+      "answerIndex": 0,
+      "explanation": "Sitting upright lowers the risk of food or drink going into the airway. A head tilted back makes choking more likely.",
+      "points": 1
+    },
+    {
+      "id": "onet-31-1131-00-12",
+      "skillId": "work-4-a-4-a-5-i-1",
+      "form": "A",
+      "type": "mcq",
+      "difficulty": 2,
+      "prompt": "You are helping a patient to drink tea. He coughs after each sip and his voice now sounds wet. He can still breathe and talk. What should you do?",
+      "options": [
+        "Give smaller sips and continue until he finishes the cup",
+        "Stop giving him drinks and tell the nurse right away",
+        "Give him some dry bread to help clear his throat",
+        "Let him rest for a minute, then give the tea with a straw"
+      ],
+      "answerIndex": 1,
+      "explanation": "Coughing and a wet voice suggest that drink is entering the airway, so a nurse must assess him first. Smaller sips or a straw could still put him at risk.",
+      "points": 1
+    },
+    {
+      "id": "onet-31-1131-00-13",
+      "skillId": "work-4-a-3-b-6-k-3",
+      "form": "A",
+      "type": "mcq",
+      "difficulty": 2,
+      "prompt": "You record a patient's fluid intake. She drank half of a 200 mL cup of tea, all of a 150 mL bowl of clear soup, and 120 mL of water. What total should you record?",
+      "options": [
+        "470 mL",
+        "250 mL",
+        "220 mL",
+        "370 mL"
+      ],
+      "answerIndex": 3,
+      "explanation": "Half the tea is 100 mL, and 100 + 150 + 120 = 370 mL. Recording 470 mL counts the full cup that she did not finish.",
+      "points": 1
+    },
+    {
+      "id": "onet-31-1131-00-14",
+      "skillId": "work-4-a-3-b-6-k-3",
+      "form": "A",
+      "type": "mcq",
+      "difficulty": 3,
+      "prompt": "A patient's blood pressure reading is much lower than his usual. He is lying down and says he feels lightheaded. What should you do?",
+      "options": [
+        "Record the reading and mention it when you hand over at shift end",
+        "Tell the nurse at once, then recheck and record as she directs",
+        "Record his usual reading, because the cuff was probably loose",
+        "Wait for an hour, repeat the reading, and report it if it is still low"
+      ],
+      "answerIndex": 1,
+      "explanation": "A large change with symptoms may be serious, so the nurse must know now. Waiting to repeat the reading could delay urgent care, and a guessed reading is a false record.",
+      "points": 1
+    },
+    {
+      "id": "onet-31-1131-00-15",
+      "skillId": "work-4-a-4-a-5-i-9",
+      "form": "A",
+      "type": "mcq",
+      "difficulty": 1,
+      "prompt": "A patient has been lying in bed all night and may now get up with your help. What should she do just before she stands?",
+      "options": [
+        "Sit on the edge of the bed for a short time",
+        "Stand up quickly, so that her legs wake up",
+        "Put both her arms around your neck to hold on",
+        "Hold on to the bedside table that has wheels"
+      ],
+      "answerIndex": 0,
+      "explanation": "Sitting first lets her blood pressure adjust and shows whether she is dizzy. Holding your neck can injure you and makes a fall harder to control.",
+      "points": 1
+    },
+    {
+      "id": "onet-31-1131-00-16",
+      "skillId": "work-4-a-4-a-5-i-9",
+      "form": "A",
+      "type": "mcq",
+      "difficulty": 2,
+      "prompt": "You are helping a seated patient to put on a shirt. Her left arm is weak after a stroke. Which way is easiest and safest for her?",
+      "options": [
+        "Put the strong right arm in its sleeve first, then the left",
+        "Put the weak left arm in its sleeve first, then the right",
+        "Lift both arms above her head and pull the shirt down",
+        "Leave the weak arm under the shirt, outside its sleeve"
+      ],
+      "answerIndex": 1,
+      "explanation": "Dressing the weak arm first leaves plenty of loose cloth, so it does not need to be pulled or bent. If the strong arm goes first, the weak arm must stretch to reach its sleeve.",
+      "points": 1
+    },
+    {
+      "id": "onet-31-1131-00-17",
+      "skillId": "work-4-a-4-a-3-c-9",
+      "form": "A",
+      "type": "short",
+      "difficulty": 2,
+      "prompt": "A family visits the ward for the first time. They ask when they can visit, where the waiting room is, and whether their father's treatment is working. Describe how you would answer them.",
+      "checklist": [
+        "Greets them politely and gives clear information about visiting times and the waiting room",
+        "Does not give an opinion or details about the father's treatment",
+        "Offers to bring the nurse or arrange for them to speak to the nurse or doctor"
+      ],
+      "points": 3
+    },
+    {
+      "id": "onet-31-1131-00-18",
+      "skillId": "work-4-a-4-a-3-c-11",
+      "form": "A",
+      "type": "short",
+      "difficulty": 2,
+      "prompt": "A worried woman phones the ward. Her mother is a patient and has not answered her own phone all day. The nurse is with an emergency. Describe how you would handle the call.",
+      "checklist": [
+        "Gives the ward and own name and role, and speaks calmly to show the worry was heard",
+        "Does not share details of the patient's condition and explains that the nurse must do that",
+        "Takes the caller's name, number and message, and passes it on as soon as possible"
+      ],
+      "points": 3
+    },
+    {
+      "id": "onet-31-1131-00-19",
+      "skillId": "onet-customer-and-personal-service",
+      "form": "A",
+      "type": "short",
+      "difficulty": 2,
+      "prompt": "A resident refuses his morning bath. He says he does not like being undressed in front of strangers. Describe what you would do.",
+      "checklist": [
+        "Respects the refusal and does not force or scold him",
+        "Offers choices that protect privacy, such as keeping him covered, another time, another carer or a wash at the sink",
+        "Reports or records the refusal and tells the nurse"
+      ],
+      "points": 3
+    },
+    {
+      "id": "onet-31-1131-00-20",
+      "skillId": "work-4-a-4-a-5-k-3",
+      "form": "A",
+      "type": "practical",
+      "difficulty": 3,
+      "prompt": "Practical task: A patient is lying on her back and is due to be turned onto her side. She is awake but too weak to turn herself. She has a urine catheter. List the steps you would take, in order, from getting ready until you leave the room.",
+      "checklist": [
+        "Checks the care plan, gets a helper or turning aid, and cleans hands",
+        "Explains the turn to the patient, gets her agreement, and protects her privacy",
+        "Locks the bed wheels, sets a safe working height, and moves the catheter tube so it will not pull",
+        "Rolls her smoothly with her body in line, without dragging, and supports her with pillows to keep pressure off bony areas",
+        "Checks the skin and her comfort, lowers the bed with the call bell in reach, and records the turn or reports problems"
+      ],
+      "points": 5
+    }
+  ]
+}

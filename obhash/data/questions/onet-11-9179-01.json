@@ -1,0 +1,336 @@
+{
+  "questions": [
+    {
+      "answerIndex": 3,
+      "difficulty": 2,
+      "explanation": "A scheduled gap gives members time to exit safely and lets staff clean and set up equipment before the next group enters. Cutting class time short reduces the service members pay for without solving turnover properly.",
+      "form": "A",
+      "id": "onet-11-9179-01-01",
+      "options": [
+        "Tell instructors to finish ten minutes early so members clear out",
+        "Allow members into the studio while the first class still stretches",
+        "Cancel the yoga class on busy mornings to keep the studio open",
+        "Leave a short gap between classes for cleanup and equipment setup"
+      ],
+      "points": 1,
+      "prompt": "A yoga class ends at 10:00 AM, and a spin class starts in the same studio at 10:00 AM. Participants complain about crowded doorways and rushed equipment setup. How should you update the studio schedule?",
+      "skillId": "work-4-a-2-b-5-a-4",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 1,
+      "difficulty": 3,
+      "explanation": "Matching each activity to the space its equipment and group size require lets both programs run on time. Alternating rooms weekly disrupts member routines and wastes gym equipment space on a seminar.",
+      "form": "A",
+      "id": "onet-11-9179-01-02",
+      "options": [
+        "Cancel the staff seminar for the season so members keep the gym",
+        "Keep the circuit class in the gym and book a meeting room for the seminar",
+        "Alternate both events in the gym every week to treat both groups fairly",
+        "Move the circuit class to a smaller room and split participants into shifts"
+      ],
+      "points": 1,
+      "prompt": "Two programs request the main gym at 6:00 PM on Tuesdays: a popular group circuit class and a small staff wellness seminar. Only one space fits large equipment. What should you do?",
+      "skillId": "work-4-a-2-b-5-a-4",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 0,
+      "difficulty": 1,
+      "explanation": "Personnel records for fitness staff must track certification expiration dates and trigger reminders before coverage lapses. Hiring dates or class feedback do not prevent an instructor from working with an expired credential.",
+      "form": "A",
+      "id": "onet-11-9179-01-03",
+      "options": [
+        "The expiration date and an early renewal reminder",
+        "Only the year they started teaching at the facility",
+        "A summary of member comments from their recent class",
+        "Their preferred work hours and backup studio requests"
+      ],
+      "points": 1,
+      "prompt": "A group fitness instructor tells you their cardiopulmonary resuscitation (CPR) certificate expires next month. What should you record in your personnel system?",
+      "skillId": "work-4-a-3-b-6-h-10",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 2,
+      "difficulty": 2,
+      "explanation": "Medical notes contain private health details and belong in restricted personnel files, separate from open schedules. Leaving them in a shared binder or breakroom exposes private staff information.",
+      "form": "A",
+      "id": "onet-11-9179-01-04",
+      "options": [
+        "In the shared front-desk binder where all instructors check shifts",
+        "On the staff breakroom board so everyone knows not to assign heavy tasks",
+        "In a locked or restricted file separate from general shift schedules",
+        "In the public class folder next to emergency contact phone numbers"
+      ],
+      "points": 1,
+      "prompt": "A fitness specialist submits a doctor's note requesting temporary light duties after a knee injury. Where should you store this document?",
+      "skillId": "work-4-a-3-b-6-h-10",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 2,
+      "difficulty": 2,
+      "explanation": "Visitors at an outreach booth need clear information on offerings, an easy way to try the center, and a method to leave contact details. Giving preset workout plans without knowing visitors' needs misses the chance to engage them.",
+      "form": "A",
+      "id": "onet-11-9179-01-05",
+      "options": [
+        "A detailed budget report showing last year's facility maintenance costs",
+        "A strict three-month workout plan without asking about their goals",
+        "Clear program flyers, a trial pass offer, and a sign-up sheet",
+        "A list of internal staff shift rules and equipment cleaning logs"
+      ],
+      "points": 1,
+      "prompt": "You are organizing a community wellness booth at a local employer fair to attract new members. What should you prepare for visitors at the booth?",
+      "skillId": "work-4-a-4-b-1-e-6",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 0,
+      "difficulty": 3,
+      "explanation": "Gathering feedback reveals whether price, class hours, or unclear sign-up steps stopped people from joining. Ending outreach or extending clinic time without knowing the barrier wastes effort.",
+      "form": "A",
+      "id": "onet-11-9179-01-06",
+      "options": [
+        "Survey attendees on barriers like price or times before adjusting",
+        "End all park outreach and spend the money on indoor lobby posters",
+        "Double the park clinic duration while keeping the same sign-up form",
+        "Charge attendees a membership deposit before joining the park clinic"
+      ],
+      "points": 1,
+      "prompt": "Your center ran free weekend stretch clinics at a nearby park for a month, but few attendees joined the center afterward. What is the best next step?",
+      "skillId": "work-4-a-4-b-1-e-6",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 1,
+      "difficulty": 1,
+      "explanation": "SUM adds all attendance numbers in the range to give total attendance. COUNT only counts how many cells contain numbers, rather than adding the attendees together.",
+      "form": "A",
+      "id": "onet-11-9179-01-07",
+      "options": [
+        "=COUNT(B2:B15)",
+        "=SUM(B2:B15)",
+        "=AVERAGE(B2:B15)",
+        "=MAX(B2:B15)"
+      ],
+      "points": 1,
+      "prompt": "In Microsoft Excel, cells B2 through B15 list daily attendance numbers for a morning fitness class. Which formula calculates the total attendance?",
+      "skillId": "excel",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 3,
+      "difficulty": 2,
+      "explanation": "SUMIF checks column A for Yoga and adds the matching attendance numbers from column C. VLOOKUP only returns the attendance from the first matching row instead of totaling all sessions.",
+      "form": "A",
+      "id": "onet-11-9179-01-08",
+      "options": [
+        "=COUNTIFS(A2:A50, \"Yoga\", C2:C50)",
+        "=AVERAGEIF(A2:A50, \"Yoga\", C2:C50)",
+        "=VLOOKUP(\"Yoga\", A2:C50, 3, FALSE)",
+        "=SUMIF(A2:A50, \"Yoga\", C2:C50)"
+      ],
+      "points": 1,
+      "prompt": "In Microsoft Excel, column A lists program names like Yoga and Boxing, and column C lists attendance. Which formula totals attendance for Yoga rows only?",
+      "skillId": "excel",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 1,
+      "difficulty": 2,
+      "explanation": "Listening, apologizing for the poor experience, and logging the equipment for inspection shows care and fixes the issue. Making excuses or putting off inspection leaves the member frustrated and risks equipment damage.",
+      "form": "A",
+      "id": "onet-11-9179-01-09",
+      "options": [
+        "Explain that heavy morning traffic wears down gym equipment quickly",
+        "Listen, apologize for the delay, and log the treadmills for repair",
+        "Ask the member to email a formal complaint before you inspect them",
+        "Tell the member to use stationary bikes until next month's service"
+      ],
+      "points": 1,
+      "prompt": "A member complains at the front desk that two treadmills are noisy and feels ignored by morning staff. How should you respond first?",
+      "skillId": "onet-customer-and-personal-service",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 3,
+      "difficulty": 3,
+      "explanation": "Granting a documented medical exception supports member health and retention while keeping billing records accurate. Refusing rigidly risks losing a loyal member, and unrecorded pauses cause account errors.",
+      "form": "A",
+      "id": "onet-11-9179-01-10",
+      "options": [
+        "Refuse the request immediately so other members do not ask too",
+        "Cancel the annual pass now and charge a new join fee when ready",
+        "Pause the pass secretly without updating the billing system",
+        "Grant a documented medical exception and offer a gentle return"
+      ],
+      "points": 1,
+      "prompt": "A long-term member recovers from surgery and asks to pause their annual pass for six weeks, though standard rules allow only four-week freezes. What should you do?",
+      "skillId": "onet-customer-and-personal-service",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 2,
+      "difficulty": 1,
+      "explanation": "Shadowing and leading a practice demo let the coordinator check teaching cues, safety habits, and studio setup before the instructor leads members alone. Relying only on a manual leaves real-world skills untested.",
+      "form": "A",
+      "id": "onet-11-9179-01-11",
+      "options": [
+        "Hand them the studio keys and let them design their first class alone",
+        "Send them the employee manual by email without any studio walkthrough",
+        "Pair them to shadow a senior instructor and lead a short demo",
+        "Schedule them into the busiest evening slot so they learn quickly"
+      ],
+      "points": 1,
+      "prompt": "You are onboarding a newly hired group fitness instructor who has never taught at your facility. What is the best way to prepare them before their first solo class?",
+      "skillId": "onet-education-and-training",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 0,
+      "difficulty": 2,
+      "explanation": "Hands-on role-play lets instructors practice adapting movements and receiving feedback before coaching real clients. Reading a textbook or memorizing terms does not build live coaching skill.",
+      "form": "A",
+      "id": "onet-11-9179-01-12",
+      "options": [
+        "Practice modifying exercises in realistic client role-plays",
+        "Read chapters from an anatomy textbook aloud for the whole hour",
+        "Review equipment purchase invoices and facility cleaning rules",
+        "Have staff memorize medical definitions for a silent paper quiz"
+      ],
+      "points": 1,
+      "prompt": "You are leading a 60-minute workshop to train fitness staff on modifying exercises for older adults. Which training activity will best build staff skill?",
+      "skillId": "onet-education-and-training",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 0,
+      "difficulty": 2,
+      "explanation": "Plain language focused on benefits and clear sign-up steps keeps listeners engaged and ready to participate. Heavy medical jargon or reading dense rules aloud can confuse or bore the audience.",
+      "form": "A",
+      "id": "onet-11-9179-01-13",
+      "options": [
+        "Use plain language, share clear benefits, and explain how to join",
+        "Use medical jargon about heart metrics to sound more professional",
+        "Read every page of the program rules aloud word for word",
+        "Speak quickly through fifty slides so you can end twenty minutes early"
+      ],
+      "points": 1,
+      "prompt": "You are invited to speak to office employees about joining a new workplace wellness challenge. How should you deliver your message?",
+      "skillId": "onet-speaking",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 2,
+      "difficulty": 3,
+      "explanation": "Private, balanced feedback with concrete examples helps the instructor understand what to improve without embarrassment. A general group reminder leaves the instructor unsure whether the feedback applies to them.",
+      "form": "A",
+      "id": "onet-11-9179-01-14",
+      "options": [
+        "Correct them in front of members so everyone sees high standards",
+        "Say only that the class looked fine so you keep staff morale high",
+        "Meet in private, share strengths, and point to exact cues to fix",
+        "Post a general reminder in the group chat asking staff to slow down"
+      ],
+      "points": 1,
+      "prompt": "While observing a strength class, you notice an instructor rushing warm-ups and giving unclear form cues. How should you speak with them afterward?",
+      "skillId": "onet-speaking",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 3,
+      "difficulty": 1,
+      "explanation": "Routine floor inspections and mat-drying procedures prevent slip hazards while keeping the stretching area open. Asking members to handle facility safety or removing equipment harms service.",
+      "form": "A",
+      "id": "onet-11-9179-01-15",
+      "options": [
+        "Remove all stretching mats from the facility permanently",
+        "Ask gym members to wipe up puddles with their own hand towels",
+        "Lock the stretching area during peak evening workout hours",
+        "Set hourly floor inspections and dry-mat replacement steps"
+      ],
+      "points": 1,
+      "prompt": "Three members slipped on wet floor mats near the stretching area this month. Which process change should you recommend to management?",
+      "skillId": "work-4-a-4-b-6-e-7",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 1,
+      "difficulty": 2,
+      "explanation": "A cancellation cutoff encourages members to free spots early, and releasing unclaimed bikes lets waitlisted members join. Banning members after one miss or dropping a high-demand class hurts retention.",
+      "form": "A",
+      "id": "onet-11-9179-01-16",
+      "options": [
+        "Remove the evening cycling class because final headcounts look low",
+        "Set a cancellation cutoff and release empty spots to waitlists",
+        "Ban any member who misses one class from booking for six months",
+        "Remove all online booking and make every class walk-in only"
+      ],
+      "points": 1,
+      "prompt": "Popular evening cycling classes always fill up, yet five bikes sit empty because booked members skip without canceling. What policy change should you recommend?",
+      "skillId": "work-4-a-4-b-6-e-7",
+      "type": "mcq"
+    },
+    {
+      "checklist": [
+        "Lists core credentials to store, such as certifications, licenses, or safety training",
+        "Includes work or emergency details, such as availability, schedules, or emergency contacts",
+        "Explains a routine to track expiration dates or review records before they lapse"
+      ],
+      "difficulty": 2,
+      "form": "A",
+      "id": "onet-11-9179-01-17",
+      "points": 3,
+      "prompt": "You manage twelve part-time fitness instructors and nutritionists. In 2 to 5 sentences, describe what personnel records you would keep for each specialist and how you would keep them up to date.",
+      "skillId": "work-4-a-3-b-6-h-10",
+      "type": "short"
+    },
+    {
+      "checklist": [
+        "Names concrete outreach preparations, such as choosing activities, staff, or promotional materials",
+        "Includes a way to capture attendee interest or contact details at the event",
+        "States how success is measured afterward, such as attendance counts, feedback, or new sign-ups"
+      ],
+      "difficulty": 2,
+      "form": "A",
+      "id": "onet-11-9179-01-18",
+      "points": 3,
+      "prompt": "Your facility wants to partner with a local community center for a free wellness day. In 2 to 5 sentences, explain how you would plan the outreach event and track whether it succeeded.",
+      "skillId": "work-4-a-4-b-1-e-6",
+      "type": "short"
+    },
+    {
+      "checklist": [
+        "Calculates summary metrics such as average attendance or percent of room capacity",
+        "Groups or narrows results by class or instructor using Filter or a PivotTable",
+        "Highlights or ranks low-attendance classes using Sort or Conditional Formatting"
+      ],
+      "difficulty": 2,
+      "form": "A",
+      "id": "onet-11-9179-01-19",
+      "points": 3,
+      "prompt": "You have a Microsoft Excel sheet listing each wellness class, its date, instructor, attendance count, and room capacity. In 2 to 5 sentences, explain how you would use Excel features to spot low-performing classes.",
+      "skillId": "excel",
+      "type": "short"
+    },
+    {
+      "checklist": [
+        "Secures the closed studio and cancels or blocks bookings in the schedule system",
+        "Reviews affected classes and workshops to identify space, equipment, and priority needs",
+        "Reassigns sessions to open rooms, outdoor areas, or alternate times with setup buffers",
+        "Confirms room and time changes with instructors, specialists, and support staff",
+        "Notifies registered members of changes or alternatives and monitors attendance during the week"
+      ],
+      "difficulty": 3,
+      "form": "A",
+      "id": "onet-11-9179-01-20",
+      "points": 5,
+      "prompt": "Practical task: A pipe leak closes your main group fitness studio for one week during your busiest season. Ten classes and two wellness workshops are booked there. Write the steps you would take, in order, to reschedule activities and manage facility use.",
+      "skillId": "work-4-a-2-b-5-a-4",
+      "type": "practical"
+    }
+  ],
+  "reviewed": false,
+  "roleId": "onet-11-9179-01"
+}

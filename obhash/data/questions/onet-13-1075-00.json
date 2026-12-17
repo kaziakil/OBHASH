@@ -1,0 +1,336 @@
+{
+  "questions": [
+    {
+      "answerIndex": 3,
+      "difficulty": 2,
+      "explanation": "Costing every demand and checking how it affects operations lets you build realistic counter-proposals and trade-offs. Accepting low-cost items early gives away concessions before you know the full package cost.",
+      "form": "A",
+      "id": "onet-13-1075-00-01",
+      "options": [
+        "Reject all non-pay items so talks stay focused only on wages",
+        "Accept low-cost demands right away to build early goodwill",
+        "Wait for the union to drop half its demands before replying",
+        "Estimate the cost and operational impact of each demand"
+      ],
+      "points": 1,
+      "prompt": "You are preparing for contract renewal talks with union representatives. The union submitted 18 demands covering pay, overtime, and shift swaps. What should you do before making your first counter-offer?",
+      "skillId": "work-4-a-4-a-7-b-2",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 1,
+      "difficulty": 3,
+      "explanation": "Combining both sides' priorities into one package lets each side gain value without a one-sided loss. Dropping shift flexibility gives up management's key goal, while polling employees directly undermines the bargaining team.",
+      "form": "A",
+      "id": "onet-13-1075-00-02",
+      "options": [
+        "Drop shift flexibility and offer a small, flat payment instead",
+        "Link a modest weekend pay raise to flexible shift start times",
+        "Bypass the bargaining team and poll employees on their top choice",
+        "Pause all discussions and ask an outside arbitrator to decide both"
+      ],
+      "points": 1,
+      "prompt": "During contract talks, negotiations stall on weekend overtime rates. Union leaders want higher weekend pay, while management needs more flexible shift start times. What is the best way to break the deadlock?",
+      "skillId": "work-4-a-4-a-7-b-2",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 0,
+      "difficulty": 1,
+      "explanation": "You must check the governing contract terms first to see if unilateral break changes or notice rules apply. Employee preferences or productivity numbers do not excuse a contract violation.",
+      "form": "A",
+      "id": "onet-13-1075-00-03",
+      "options": [
+        "What the contract says about changing break schedules",
+        "Whether other warehouse teams prefer the new break schedule",
+        "Whether the supervisor entered the change in weekly payroll",
+        "Whether output improved during the first week of new breaks"
+      ],
+      "points": 1,
+      "prompt": "A supervisor changes rest break times for one warehouse team without checking the union contract. As a labor relations specialist, what should you check first?",
+      "skillId": "work-4-a-1-a-2-k-7",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 2,
+      "difficulty": 2,
+      "explanation": "Checking offer logs shows whether senior workers refused the shifts or management violated the seniority rule. Punishing junior workers or waiting for a complaint does not address the scheduling process.",
+      "form": "A",
+      "id": "onet-13-1075-00-04",
+      "options": [
+        "Wait to see if any skipped worker files a formal grievance",
+        "Block those junior workers from taking future overtime shifts",
+        "Check if senior staff turned down the offers or were missed",
+        "Remove the overtime pay from the two junior workers' records"
+      ],
+      "points": 1,
+      "prompt": "The union contract requires overtime shifts to be offered by seniority first. During a routine audit, you see that two junior workers received overtime while senior staff were skipped. What should you do next?",
+      "skillId": "work-4-a-1-a-2-k-7",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 2,
+      "difficulty": 2,
+      "explanation": "Objective, time-stamped entry logs compared to scheduled shifts directly verify arrival times. A manager's later summary email or coworker recollections carry less weight when disputing timecard accuracy.",
+      "form": "A",
+      "id": "onet-13-1075-00-05",
+      "options": [
+        "A summary email written by the supervisor after the suspension",
+        "Written statements from coworkers who saw the worker arrive",
+        "Badge entry timestamps matched with assigned shift rosters",
+        "The general attendance policy signed when the worker was hired"
+      ],
+      "points": 1,
+      "prompt": "An employee appeals a suspension for repeated late arrivals, claiming their timecards were wrong. You are gathering evidence for the arbitration hearing. Which record provides the strongest proof?",
+      "skillId": "work-4-a-1-a-1-c-1",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 0,
+      "difficulty": 3,
+      "explanation": "Witnesses preserve credibility by testifying truthfully from memory and using contemporaneous records when details fade. Guessing or reciting policy as exact quotes risks undermining the entire testimony during questioning.",
+      "form": "A",
+      "id": "onet-13-1075-00-06",
+      "options": [
+        "Advise stating only what is recalled and referring to written notes",
+        "Have the supervisor memorize standard policy wording to fill the memory gap",
+        "Drop the supervisor as a witness and submit only their old memo alone",
+        "Encourage giving a confident estimate so the timeline appears complete"
+      ],
+      "points": 1,
+      "prompt": "You are preparing a supervisor to testify at a termination hearing. While reviewing notes, the supervisor admits forgetting the exact wording of a warning given four months ago. What should you advise?",
+      "skillId": "work-4-a-1-a-1-c-1",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 1,
+      "difficulty": 1,
+      "explanation": "Applying a filter lets you hide rows that do not match your chosen department and status. Conditional formatting highlights cells visually without hiding unrelated rows.",
+      "form": "A",
+      "id": "onet-13-1075-00-07",
+      "options": [
+        "Freeze Panes on the column header row",
+        "Filter on the department and status columns",
+        "Merge Cells across the Logistics rows",
+        "Conditional Formatting on the grievance numbers"
+      ],
+      "points": 1,
+      "prompt": "You track all employee grievances in a Microsoft Excel sheet. Column C lists the department name, and you want to see only open grievances from Logistics. Which feature should you use?",
+      "skillId": "excel",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 3,
+      "difficulty": 2,
+      "explanation": "COUNTIFS counts rows only when every listed condition is true at the same time. Adding two separate COUNTIF formulas counts all Local 4 rows plus all overtime rows, including rows that match just one condition.",
+      "form": "A",
+      "id": "onet-13-1075-00-08",
+      "options": [
+        "=SUMIFS(B2:B401, B2:B401, \"Local 4\", E2:E401, \"Overtime\")",
+        "=COUNTIF(B2:B401, \"Local 4\") + COUNTIF(E2:E401, \"Overtime\")",
+        "=SUMIF(B2:B401, \"Local 4\", E2:E401, \"Overtime\")",
+        "=COUNTIFS(B2:B401, \"Local 4\", E2:E401, \"Overtime\")"
+      ],
+      "points": 1,
+      "prompt": "A Microsoft Excel sheet has 400 grievance rows. Column B shows the union local, and Column E shows the issue type. Which formula counts how many rows are from Local 4 and involve overtime?",
+      "skillId": "excel",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 1,
+      "difficulty": 2,
+      "explanation": "Changes made on the Slide Master apply automatically to slides across the deck. The Handout Master affects only printed handout pages, not the slides shown during the briefing.",
+      "form": "A",
+      "id": "onet-13-1075-00-09",
+      "options": [
+        "The Speaker Notes box beneath each slide",
+        "The Slide Master for the presentation",
+        "The Handout Master for printed pages",
+        "The Slide Sorter view across all slides"
+      ],
+      "points": 1,
+      "prompt": "You are building a Microsoft PowerPoint deck to brief executives on three years of grievance trends before contract talks. You want every slide to show the same footer and confidentiality label automatically. What should you edit?",
+      "skillId": "sw-microsoft-powerpoint",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 3,
+      "difficulty": 3,
+      "explanation": "Default pasting in PowerPoint can embed the entire Excel workbook inside the slide file, including hidden sheets. Pasting as a picture removes the underlying workbook data, while Read-Only mode still lets recipients open embedded chart data.",
+      "form": "A",
+      "id": "onet-13-1075-00-10",
+      "options": [
+        "Hide the confidential sheets in Excel before pasting the chart",
+        "Mark the PowerPoint file as Read-Only before sending the email",
+        "Keep the chart linked so only the visible numbers refresh later",
+        "Paste the chart as a picture so no Excel file stays embedded"
+      ],
+      "points": 1,
+      "prompt": "Your Microsoft PowerPoint deck for a joint union meeting includes a chart pasted from an Excel file that also holds confidential bargaining limits on other sheets. How should you share the deck without exposing those hidden sheets?",
+      "skillId": "sw-microsoft-powerpoint",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 2,
+      "difficulty": 1,
+      "explanation": "Arbitrators expect employers to follow their own progressive discipline steps consistently. Skipping earlier steps makes later discipline look unfair and likely to be overturned.",
+      "form": "A",
+      "id": "onet-13-1075-00-11",
+      "options": [
+        "Written warnings always require approval from a government agency",
+        "Coaching talks cannot be recorded in an employee's personnel file",
+        "Skipping progressive discipline steps can overturn later penalties",
+        "First-time safety mistakes must always result in a suspension"
+      ],
+      "points": 1,
+      "prompt": "A warehouse worker receives a written warning for a first minor safety mistake, even though company HR policy calls for a coaching talk first. Why does this create a labor relations problem?",
+      "skillId": "onet-personnel-and-human-resources",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 0,
+      "difficulty": 2,
+      "explanation": "Collective agreements usually set procedures for changing job duties and pay grades, often requiring union notice or negotiation. Moving a role out of the unit or forcing resignations violates standard bargaining unit rules.",
+      "form": "A",
+      "id": "onet-13-1075-00-12",
+      "options": [
+        "Check contract job-change rules and notify the union",
+        "Have current maintenance staff resign and reapply later",
+        "Move the merged job out of the bargaining unit right away",
+        "Wait six months after hiring before updating job profiles"
+      ],
+      "points": 1,
+      "prompt": "Management wants to merge two unionized maintenance roles into one multi-skill job with a higher pay grade. Before posting the new job, what should HR and labor relations do?",
+      "skillId": "onet-personnel-and-human-resources",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 0,
+      "difficulty": 2,
+      "explanation": "A collective agreement cannot waive mandatory legal protections, even with union approval or worker consent. Keeping the waiver exposes the employer to legal violations regardless of the extra pay offered.",
+      "form": "A",
+      "id": "onet-13-1075-00-13",
+      "options": [
+        "Drop the waiver since contracts cannot override legal minimums",
+        "Keep the clause if a majority of the union membership votes to approve it",
+        "Apply the waiver only to employees who sign individual consent forms",
+        "Raise the extra pay amount so it matches standard overtime payment rules"
+      ],
+      "points": 1,
+      "prompt": "A proposed clause in a union contract allows workers to waive mandatory rest breaks in exchange for extra pay. Legal minimum standards in the region require those breaks. What must you advise?",
+      "skillId": "onet-law-and-government",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 2,
+      "difficulty": 3,
+      "explanation": "Sharing anonymized records of comparable cases gives the union what it needs to check consistency while protecting personal privacy. Refusing all data hinders grievance review, and sending full personnel files exposes private information.",
+      "form": "A",
+      "id": "onet-13-1075-00-14",
+      "options": [
+        "Refuse the request completely to protect every employee's privacy",
+        "Send full unredacted personnel files for all staff in the department",
+        "Share relevant comparable discipline records with names removed",
+        "Tell the union to interview coworkers instead of checking records"
+      ],
+      "points": 1,
+      "prompt": "The union files a grievance claiming a worker was fired more harshly than others for the same rule breach. It asks for past discipline records of other workers to compare cases. What should you do?",
+      "skillId": "onet-law-and-government",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 3,
+      "difficulty": 1,
+      "explanation": "Listening calmly and summarizing what you heard builds trust and helps organize the facts. Interrupting immediately or defending the supervisor before hearing the full story increases tension.",
+      "form": "A",
+      "id": "onet-13-1075-00-15",
+      "options": [
+        "Interrupt and ask her to fill out a written form first",
+        "Explain the shift lead's likely reasons right away",
+        "Promise to overturn the shift lead's decision today",
+        "Listen calmly and summarize key points to confirm"
+      ],
+      "points": 1,
+      "prompt": "An angry worker comes to your office to report unfair treatment by a shift lead. She is speaking quickly and jumping between events. What should you do first?",
+      "skillId": "empathy",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 1,
+      "difficulty": 2,
+      "explanation": "Reflecting the concern neutrally shows you heard the issue without taking sides, and asking for specific examples moves the talk toward facts. Warnings or pausing for apologies escalate defensiveness instead of solving the issue.",
+      "form": "A",
+      "id": "onet-13-1075-00-16",
+      "options": [
+        "Pause the meeting until both speakers apologize to each other",
+        "Acknowledge the safety worry neutrally and ask for examples",
+        "Ask the operations manager why night-shift workers often complain",
+        "Warn both speakers that emotional remarks break meeting rules"
+      ],
+      "points": 1,
+      "prompt": "During a tense mediation meeting, a union representative accuses managers of ignoring night-shift safety concerns. The operations manager starts to argue back. How should you respond?",
+      "skillId": "empathy",
+      "type": "mcq"
+    },
+    {
+      "checklist": [
+        "Reviews the collective bargaining agreement clauses on subcontracting and bargaining-unit work",
+        "Compares work orders, contractor invoices, and technician schedules to verify what work was shifted",
+        "Recommends stopping non-compliant assignments and compensating affected union workers if a breach occurred"
+      ],
+      "difficulty": 2,
+      "form": "A",
+      "id": "onet-13-1075-00-17",
+      "points": 3,
+      "prompt": "Workers in one plant report that their manager regularly assigns bargaining-unit repair work to non-union contractors, even while union technicians have hours cut. In 2 to 5 sentences, explain how you would evaluate this practice for contract compliance and what you would recommend if it breaks the rules.",
+      "skillId": "work-4-a-1-a-2-k-7",
+      "type": "short"
+    },
+    {
+      "checklist": [
+        "Interviews direct witnesses promptly and records signed or dated statements",
+        "Gathers relevant physical or digital records, such as incident reports, camera footage, or past warnings",
+        "Organizes materials chronologically in a secure case file with clear sources"
+      ],
+      "difficulty": 2,
+      "form": "A",
+      "id": "onet-13-1075-00-18",
+      "points": 3,
+      "prompt": "A machine operator is facing dismissal after an argument on the shop floor, and the union appeals the decision. In 2 to 5 sentences, describe how you would collect and organize evidence before the arbitration hearing.",
+      "skillId": "work-4-a-1-a-1-c-1",
+      "type": "short"
+    },
+    {
+      "checklist": [
+        "Calculates each worker's baseline pay combining regular hours and 1.5x overtime hours",
+        "Adds a formula column calculating the 3% pay increase for each worker row",
+        "Uses a SUM formula to total the pay increase column across all rows"
+      ],
+      "difficulty": 2,
+      "form": "A",
+      "id": "onet-13-1075-00-19",
+      "points": 3,
+      "prompt": "You have a Microsoft Excel table of 300 union workers with hourly wage, regular hours, and overtime hours paid at 1.5 times. Management wants to see each worker's pay increase and the total added cost of a 3% raise. In 2 to 5 sentences, explain how you would set this up in Excel.",
+      "skillId": "excel",
+      "type": "short"
+    },
+    {
+      "checklist": [
+        "Reviews the current contract, grievance history, and cost data to set bargaining priorities",
+        "Agrees on meeting schedules and ground rules with union representatives",
+        "Exchanges proposals and trades concessions across issues to reach tentative agreements",
+        "Drafts clear final contract wording for all agreed terms and reviews it with both sides",
+        "Supports ratification voting, confirms signatures, and briefs managers on the new terms"
+      ],
+      "difficulty": 3,
+      "form": "A",
+      "id": "onet-13-1075-00-20",
+      "points": 5,
+      "prompt": "Practical task: Your company's three-year collective bargaining agreement expires in 60 days, and recent grievances show strong worker dissatisfaction with shift scheduling and overtime rules. List the steps, in order, that you would take as a labor relations specialist to arrange and finalize a new agreement.",
+      "skillId": "work-4-a-4-a-7-b-2",
+      "type": "practical"
+    }
+  ],
+  "reviewed": false,
+  "roleId": "onet-13-1075-00"
+}

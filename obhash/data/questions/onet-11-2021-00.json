@@ -1,0 +1,336 @@
+{
+  "questions": [
+    {
+      "answerIndex": 0,
+      "difficulty": 2,
+      "explanation": "Evaluating costs, target markup, and buyer demand ensures the price supports profit goals while staying attractive to customers. Matching a competitor's lowest price immediately risks selling at a loss if your cost structure differs.",
+      "form": "A",
+      "id": "onet-11-2021-00-01",
+      "options": [
+        "Production costs, target markup, and buyer demand",
+        "Matching the lowest competitor price right away",
+        "Offering permanent half-price deals to all buyers",
+        "Copying a price list from another industry"
+      ],
+      "points": 1,
+      "prompt": "You plan a pricing strategy for a new service. Company goals require a 20% profit margin, while competitors charge less. What should you analyze first to set the right price?",
+      "skillId": "work-4-a-2-b-2-c-3",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 2,
+      "difficulty": 3,
+      "explanation": "Protecting profitable core products while running controlled tests on growing lines balances current earnings with future opportunity. Shifting all funds to an unprofitable product risks heavy losses before its profitability is proven.",
+      "form": "A",
+      "id": "onet-11-2021-00-02",
+      "options": [
+        "Move all funds to Product A and discontinue Product B at once",
+        "Split the budget equally without reviewing profit forecasts",
+        "Keep Product A funded and run small tests on Product B",
+        "Put the full budget behind Product B to capture growth now"
+      ],
+      "points": 1,
+      "prompt": "Two products compete for next year's marketing budget. Product A has steady sales and high profit margins. Product B shows fast demand growth in market trends but currently loses money. How should you allocate the strategy?",
+      "skillId": "work-4-a-2-b-2-c-3",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 1,
+      "difficulty": 1,
+      "explanation": "Clarifying goals, priorities, and regular check-ins removes confusion and helps a new coordinator deliver on time. Reassigning all their work avoids coaching them and overloads other staff.",
+      "form": "A",
+      "id": "onet-11-2021-00-03",
+      "options": [
+        "Reassign all of their tasks to senior staff today",
+        "Meet to clarify goals, priorities, and check-ins",
+        "Wait until the annual performance review to raise it",
+        "Remove them from team meetings to free up their day"
+      ],
+      "points": 1,
+      "prompt": "A new marketing coordinator joins your team and misses deadlines because task priorities are unclear. What is your best first step as their manager?",
+      "skillId": "work-4-a-4-b-4-j-3",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 3,
+      "difficulty": 2,
+      "explanation": "Aligning sales and customer service on offer terms before launch ensures buyers get accurate answers and smooth order handling. Launching ads first and updating teams later creates confusion and lost sales.",
+      "form": "A",
+      "id": "onet-11-2021-00-04",
+      "options": [
+        "Launch the ads now and send internal updates next week",
+        "Share the discount details only with top sales managers",
+        "Let sales and service handle inquiries without a briefing",
+        "Align sales and service teams on offer terms first"
+      ],
+      "points": 1,
+      "prompt": "Your promotion team plans a major holiday discount, but the sales and customer service teams have not been informed yet. What should you do before launching the campaign?",
+      "skillId": "work-4-a-4-b-4-j-3",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 3,
+      "difficulty": 2,
+      "explanation": "Assessing schedule delays and identifying backup sustainable packaging protects brand promises and prevents unfulfilled orders. Increasing ads during a shortage worsens backlogs and customer frustration.",
+      "form": "A",
+      "id": "onet-11-2021-00-05",
+      "options": [
+        "Increase ad spending right away to boost orders",
+        "Keep launch dates until buyers report delays",
+        "Switch to non-recyclable plastic without telling buyers",
+        "Check delivery impact and explore backup packaging"
+      ],
+      "points": 1,
+      "prompt": "A key packaging supplier faces a raw material shortage that will delay deliveries of your eco-friendly product line. What should you do first?",
+      "skillId": "work-4-a-1-a-2-h-3",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 1,
+      "difficulty": 3,
+      "explanation": "Validating what customers value and highlighting sustainability builds on the market trend without needlessly cutting margins. Matching the rival's discount right away sacrifices profit when buyers prioritize sustainable materials.",
+      "form": "A",
+      "id": "onet-11-2021-00-06",
+      "options": [
+        "Match the 15% discount immediately to protect market share",
+        "Test buyer priorities and highlight sustainable value",
+        "Put the full yearly ad budget into one quick campaign",
+        "Reduce material quality to beat the rival's low price"
+      ],
+      "points": 1,
+      "prompt": "A rival cuts prices by 15% while industry reports show buyers increasingly prefer sustainable materials over low prices. How should you respond?",
+      "skillId": "work-4-a-1-a-2-h-3",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 2,
+      "difficulty": 1,
+      "explanation": "The SUM function adds all numeric values in the selected range to calculate total spending. AVERAGE returns the mean spend per channel rather than the combined total.",
+      "form": "A",
+      "id": "onet-11-2021-00-07",
+      "options": [
+        "=COUNT(B2:B6)",
+        "=AVERAGE(B2:B6)",
+        "=SUM(B2:B6)",
+        "=MAX(B2:B6)"
+      ],
+      "points": 1,
+      "prompt": "You track monthly ad spending in Microsoft Excel across five channels in cells B2 to B6. Which formula calculates the total spend?",
+      "skillId": "excel",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 0,
+      "difficulty": 2,
+      "explanation": "A PivotTable summarizes revenue across Channel and Region instantly while leaving the source data untouched. Sorting and deleting rows alters the original records and loses campaign data.",
+      "form": "A",
+      "id": "onet-11-2021-00-08",
+      "options": [
+        "Insert a PivotTable grouped by Channel and Region",
+        "Manually filter each pair and type totals into notes",
+        "Sort by Revenue and delete duplicate region rows",
+        "Merge the Channel and Region cells across all rows"
+      ],
+      "points": 1,
+      "prompt": "Your Excel sheet lists 500 marketing campaigns with columns for Channel, Region, and Revenue. You need total revenue by Channel and Region quickly without changing the raw data. What should you use?",
+      "skillId": "excel",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 2,
+      "difficulty": 2,
+      "explanation": "Presenting clear return-on-investment summaries with simple charts helps executives evaluate budget trade-offs quickly. Pasting raw spreadsheet rows onto a slide overwhelms viewers and hides key takeaways.",
+      "form": "A",
+      "id": "onet-11-2021-00-09",
+      "options": [
+        "Paste every raw spreadsheet row onto one dense slide",
+        "Use different backgrounds for each budget item",
+        "Show key return-on-investment numbers with charts",
+        "Put all budget figures only in hidden speaker notes"
+      ],
+      "points": 1,
+      "prompt": "You are preparing a Microsoft PowerPoint deck to propose next year's marketing budget to executives. How should you structure the financial slides for clear decision-making?",
+      "skillId": "sw-microsoft-powerpoint",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 0,
+      "difficulty": 3,
+      "explanation": "Setting brand fonts, logos, and layouts in Slide Master inside a shared template applies consistent styling to every new slide automatically. Duplicating last quarter's deck often carries over past manual formatting edits.",
+      "form": "A",
+      "id": "onet-11-2021-00-10",
+      "options": [
+        "A shared template configured via Slide Master",
+        "A rule to duplicate last quarter's deck each time",
+        "A style guide slide placed at the start of decks",
+        "A macro that resets slide text size after meetings"
+      ],
+      "points": 1,
+      "prompt": "Your regional teams keep changing brand fonts and footer logos in shared PowerPoint campaign decks. You want every team's new slides to keep exact brand styling automatically. What should you set up?",
+      "skillId": "sw-microsoft-powerpoint",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 3,
+      "difficulty": 1,
+      "explanation": "Prospects decide to buy when they understand concrete benefits that solve their problems. Broad claims without proof fail to show real value and reduce buyer trust.",
+      "form": "A",
+      "id": "onet-11-2021-00-11",
+      "options": [
+        "The company's internal department names and codes",
+        "Technical factory processes unrelated to daily use",
+        "Broad claims like being the best without any proof",
+        "Clear benefits showing how the product helps buyers"
+      ],
+      "points": 1,
+      "prompt": "You are writing a product description sheet for the sales team to share with new prospects. Which detail helps prospects most when deciding to buy?",
+      "skillId": "onet-sales-and-marketing",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 1,
+      "difficulty": 2,
+      "explanation": "Checking funnel drop-off points and audience fit pinpoints why high traffic is not turning into sales. Buying more ads right away wastes budget by sending visitors to an unconverting page.",
+      "form": "A",
+      "id": "onet-11-2021-00-12",
+      "options": [
+        "Buy more social media ads to double traffic again",
+        "Check where visitors drop off and if audience fits",
+        "Rewrite the company mission statement on the home page",
+        "Lower the product price by half without testing first"
+      ],
+      "points": 1,
+      "prompt": "Website visits for a new product doubled this month, yet completed purchases barely changed. What should you examine first to find the cause?",
+      "skillId": "onet-sales-and-marketing",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 1,
+      "difficulty": 2,
+      "explanation": "Reviewing feedback trends shows whether customers misunderstand product benefits or see a genuine gap after the price rise. Closing tickets with a standard note ignores churn risk among loyal buyers.",
+      "form": "A",
+      "id": "onet-11-2021-00-13",
+      "options": [
+        "Tell support staff to close tickets with a standard note",
+        "Review feedback trends and check what value buyers miss",
+        "Stop tracking customer complaints until next quarter",
+        "Launch an ad campaign ignoring the recent price change"
+      ],
+      "points": 1,
+      "prompt": "After a price increase, loyal customers contact support saying the higher price no longer matches the value they receive. What should you do first?",
+      "skillId": "onet-customer-and-personal-service",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 3,
+      "difficulty": 3,
+      "explanation": "Understanding affected clients' workflows and offering a transition path or workaround protects retention without halting progress for other users. Simply pointing out that most users like the update dismisses real disruption for loyal accounts.",
+      "form": "A",
+      "id": "onet-11-2021-00-14",
+      "options": [
+        "Cancel the entire product redesign for all customers now",
+        "Remind upset clients that 90% of users like the update",
+        "Offer a one-time gift card and refuse any product help",
+        "Gather client needs and plan a transition or workaround"
+      ],
+      "points": 1,
+      "prompt": "A product redesign removes a legacy feature used daily by 10% of long-term clients, who now threaten to cancel. How should you balance client retention and product goals?",
+      "skillId": "onet-customer-and-personal-service",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 0,
+      "difficulty": 1,
+      "explanation": "Paraphrasing the employee's concern and asking specific follow-up questions shows you understand and helps uncover the root issue. Telling them everyone faces the same pressure dismisses their feelings without resolving the confusion.",
+      "form": "A",
+      "id": "onet-11-2021-00-15",
+      "options": [
+        "Paraphrase their concern and ask for specifics",
+        "Interrupt quickly to defend the sales quota",
+        "Skip ahead to listing five tasks for next week",
+        "Tell them every team member has the same target"
+      ],
+      "points": 1,
+      "prompt": "During a one-on-one review, a sales representative says they feel overwhelmed by unclear campaign targets. What shows active listening?",
+      "skillId": "empathy",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 2,
+      "difficulty": 2,
+      "explanation": "Validating the designer's concern and asking what testing requires builds collaboration and clarifies realistic timeline trade-offs. Pulling rank on deadlines harms teamwork and risks releasing poorly tested packaging.",
+      "form": "A",
+      "id": "onet-11-2021-00-16",
+      "options": [
+        "Insist on keeping the launch date and move on",
+        "Agree to delay the launch without asking for details",
+        "Validate their concern and ask what testing takes",
+        "Remind them that marketing holds authority over deadlines"
+      ],
+      "points": 1,
+      "prompt": "In a product planning meeting, a designer pushes back on packaging changes, saying your timeline ignores testing needs. How should you respond?",
+      "skillId": "empathy",
+      "type": "mcq"
+    },
+    {
+      "checklist": [
+        "Defines role skills and job criteria before interviewing candidates",
+        "Assesses relevant past work or campaign results during selection",
+        "Sets clear initial goals, training, and regular check-ins for the first month"
+      ],
+      "difficulty": 2,
+      "form": "A",
+      "id": "onet-11-2021-00-17",
+      "points": 3,
+      "prompt": "Your marketing team is launching a new product line, and you need to hire and onboard a new campaign specialist. In 2 to 5 sentences, explain how you would select the right candidate and guide their first month.",
+      "skillId": "work-4-a-4-b-4-j-3",
+      "type": "short"
+    },
+    {
+      "checklist": [
+        "Monitors reliable market data, cost trends, or competitor moves regularly",
+        "Evaluates how cost changes affect customer demand, pricing, or profit margins",
+        "Coordinates adjustments to product offers, messaging, or budgets with relevant teams"
+      ],
+      "difficulty": 2,
+      "form": "A",
+      "id": "onet-11-2021-00-18",
+      "points": 3,
+      "prompt": "Rising shipping and raw material costs across your industry are squeezing buyer budgets. In 2 to 5 sentences, explain how you would track these external trends and adjust your marketing operations.",
+      "skillId": "work-4-a-1-a-2-h-3",
+      "type": "short"
+    },
+    {
+      "checklist": [
+        "Includes columns for planned spend, actual spend, and campaign return or revenue",
+        "Uses formulas to calculate spend variance and return on investment automatically",
+        "Applies conditional formatting or sorting to highlight campaigns over budget"
+      ],
+      "difficulty": 2,
+      "form": "A",
+      "id": "onet-11-2021-00-19",
+      "points": 3,
+      "prompt": "You need to build a Microsoft Excel budget sheet comparing planned spend, actual spend, and return on investment for four quarterly campaigns. In 2 to 5 sentences, describe how you would structure the columns and formulas to spot overspending quickly.",
+      "skillId": "excel",
+      "type": "short"
+    },
+    {
+      "checklist": [
+        "Conducts market research to confirm customer demand and willingness to pay more",
+        "Evaluates product costs, profit-loss projections, and budget limits for the launch",
+        "Sets pricing and positioning focused on the product's sustainable value",
+        "Selects promotion channels and coordinates messaging with sales and product teams",
+        "Defines measurable sales and return-on-investment targets to track after launch"
+      ],
+      "difficulty": 3,
+      "form": "A",
+      "id": "onet-11-2021-00-20",
+      "points": 5,
+      "prompt": "Practical task: Your company wants to launch an eco-friendly version of its core product, which costs 15% more to make, within a fixed marketing budget. List the steps, in order, you would take to build and validate the marketing strategy before launch.",
+      "skillId": "work-4-a-2-b-2-c-3",
+      "type": "practical"
+    }
+  ],
+  "reviewed": false,
+  "roleId": "onet-11-2021-00"
+}

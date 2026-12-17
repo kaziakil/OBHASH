@@ -1,0 +1,336 @@
+{
+  "questions": [
+    {
+      "answerIndex": 0,
+      "difficulty": 2,
+      "explanation": "Meeting both staff members to set one shared rule and handoff process fixes the root workflow gap. Asking new hires to catch missing deductions leaves the conflicting internal practices unresolved.",
+      "form": "A",
+      "id": "onet-11-3111-00-01",
+      "options": [
+        "Meet with both staff to set one shared rule and handoff process",
+        "Ask new hires to contact both teams whenever a deduction appears missing",
+        "Move all health benefit enrollment work onto department managers each month",
+        "Pause new coverage entries until the end of each quarter to batch fixes"
+      ],
+      "points": 1,
+      "prompt": "Your benefits specialist and payroll coordinator keep sending different start dates for new hires' health coverage, causing missed deductions. What should you do first?",
+      "skillId": "work-4-a-4-b-4-f-4",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 2,
+      "difficulty": 3,
+      "explanation": "Routing out-of-range requests to you protects pay equity and keeps analysts from facing pressure alone. Letting analysts approve exceptions themselves weakens salary range controls.",
+      "form": "A",
+      "id": "onet-11-3111-00-02",
+      "options": [
+        "Let analysts approve small increases themselves so pay reviews finish before the payroll deadline",
+        "Ask department directors to submit all pay changes straight to payroll without compensation review",
+        "Require analysts to route out-of-range requests through a formal exception review with you",
+        "Freeze all pay raises in those two departments until directors revise their entire budgets"
+      ],
+      "points": 1,
+      "prompt": "During annual pay reviews, two department directors ask your compensation analysts directly to raise pay above approved range maximums. How should you handle your team's workflow?",
+      "skillId": "work-4-a-4-b-4-f-4",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 1,
+      "difficulty": 1,
+      "explanation": "Tracking the share of eligible employees who claimed the stipend directly measures program use. Counting announcement emails only shows outreach activity, not whether staff used the benefit.",
+      "form": "A",
+      "id": "onet-11-3111-00-03",
+      "options": [
+        "The number of announcement emails sent to employees about the stipend",
+        "The share of eligible employees who claimed the stipend at least once",
+        "The total hours your team spent negotiating with wellness vendors last year",
+        "The average base salary of staff working in the human resources team"
+      ],
+      "points": 1,
+      "prompt": "Your company added a wellness stipend six months ago. Which measure best shows whether employees are actually using the program?",
+      "skillId": "work-4-a-2-a-1-b-1",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 3,
+      "difficulty": 2,
+      "explanation": "Comparing quit rates before and after the raise against unchanged sites isolates whether higher starting pay improved retention. Application counts or supervisor opinions on rollout timing do not measure turnover.",
+      "form": "A",
+      "id": "onet-11-3111-00-04",
+      "options": [
+        "Compare current warehouse pay rates against executive bonus targets inside the company",
+        "Count how many outside candidates applied for administrative jobs over the past year",
+        "Survey warehouse supervisors about how smooth the annual salary letter rollout felt",
+        "Compare warehouse quit rates before and after the raise against unchanged sites"
+      ],
+      "points": 1,
+      "prompt": "Last year you raised starting pay for warehouse roles to cut turnover. What comparison best evaluates whether the change worked?",
+      "skillId": "work-4-a-2-a-1-b-1",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 3,
+      "difficulty": 2,
+      "explanation": "Checking the plan terms and contacting the insurer representative helps resolve billing errors properly through the provider. Paying claims directly from company cash bypasses plan rules and creates unequal treatment.",
+      "form": "A",
+      "id": "onet-11-3111-00-05",
+      "options": [
+        "Tell the employee to pay the full bill now and drop coverage during next enrollment",
+        "Ask the employee's department manager to contact the clinic and alter the billing code",
+        "Pay the medical claim directly from company operating cash without checking plan rules",
+        "Check the plan terms and follow up with the insurer representative on the claim"
+      ],
+      "points": 1,
+      "prompt": "An employee says the health insurer denied a covered clinic visit by mistake. How should you step in as benefits manager?",
+      "skillId": "work-4-a-4-c-2-b-2",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 1,
+      "difficulty": 3,
+      "explanation": "Auditing internal pay and proposing targeted adjustments fixes pay compression while respecting budget limits. Keeping experienced staff below new hires risks losing trained employees, while maxing out everyone ignores budget controls.",
+      "form": "A",
+      "id": "onet-11-3111-00-06",
+      "options": [
+        "Keep loyal staff unchanged and tell them market hiring rates are confidential",
+        "Review current software staff pay against peers and propose targeted equity adjustments",
+        "Lower new hire offers below the market rate and accept longer hiring delays",
+        "Move all software staff to the maximum of the pay range immediately without budget checks"
+      ],
+      "points": 1,
+      "prompt": "New hires in software roles must be offered the range midpoint to accept jobs, putting them above loyal staff with three years' experience. What should you do?",
+      "skillId": "work-4-a-4-c-2-b-2",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 2,
+      "difficulty": 1,
+      "explanation": "SUMIF checks each cell in column B for Sales and adds the matching base pay from column E. VLOOKUP only returns the first match found, not the department total.",
+      "form": "A",
+      "id": "onet-11-3111-00-07",
+      "options": [
+        "=COUNTIF(B2:B500, \"Sales\", E2:E500)",
+        "=VLOOKUP(\"Sales\", B2:E500, 4, FALSE)",
+        "=SUMIF(B2:B500, \"Sales\", E2:E500)",
+        "=SUM(B2:B500, \"Sales\", E2:E500)"
+      ],
+      "points": 1,
+      "prompt": "Your Excel sheet lists every employee's department in column B and annual base pay in column E. Which formula finds the total base pay for Sales?",
+      "skillId": "excel",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 0,
+      "difficulty": 2,
+      "explanation": "Adding dollar signs to $G$1 locks the reference to the merit rate cell as you copy down. Locking $C$2 instead would freeze the first employee's pay while still shifting the rate cell to blank rows.",
+      "form": "A",
+      "id": "onet-11-3111-00-08",
+      "options": [
+        "Change the formula in row 2 to =C2*$G$1 before copying down",
+        "Change the formula in row 2 to =$C$2*G1 before copying down",
+        "Format cell G1 as text instead of a percentage before copying down",
+        "Wrap the original formula in ROUND so Excel keeps the same rate"
+      ],
+      "points": 1,
+      "prompt": "You enter a 4% merit budget rate in cell G1. In row 2, =C2*G1 calculates an employee's raise, but copying it down gives zeros. How do you fix it?",
+      "skillId": "excel",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 2,
+      "difficulty": 2,
+      "explanation": "Editing the logo in Slide Master updates every slide using that layout in one step. Replacing it slide by slide wastes time and risks misaligned logos across the deck.",
+      "form": "A",
+      "id": "onet-11-3111-00-09",
+      "options": [
+        "Delete and paste the new logo individually onto all thirty-five slides",
+        "Cover the old logo on each slide using a white box and the new image",
+        "Replace the logo once inside Slide Master so all linked slides update",
+        "Place the new logo on slide one and use Animation Painter to copy it"
+      ],
+      "points": 1,
+      "prompt": "Your company updated its logo, and you must replace the old logo shown on every slide of a 35-slide benefits deck. What should you do?",
+      "skillId": "sw-microsoft-powerpoint",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 0,
+      "difficulty": 3,
+      "explanation": "A simple chart highlights the pay gaps executives need to decide on, while an appendix keeps full data available for questions. Pasting all twenty-five rows in tiny text makes the slide hard to read during a short talk.",
+      "form": "A",
+      "id": "onet-11-3111-00-10",
+      "options": [
+        "Summarize key pay gaps in a simple chart and put full rows in an appendix",
+        "Paste all twenty-five spreadsheet rows at small font size so nothing gets left out",
+        "Split the full table across six slides and read every department line by line",
+        "Remove all numbers from the slide and describe every job band out loud instead"
+      ],
+      "points": 1,
+      "prompt": "You have ten minutes to present a 25-row salary benchmark spreadsheet to executives in PowerPoint. How should you build the main comparison slide?",
+      "skillId": "sw-microsoft-powerpoint",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 3,
+      "difficulty": 1,
+      "explanation": "Pay grades are based on the job's duties, required skills, and responsibility so similar work is valued fairly. Grading a role based on what one candidate asked for breaks internal pay consistency.",
+      "form": "A",
+      "id": "onet-11-3111-00-11",
+      "options": [
+        "The current employee's years since finishing their university degree",
+        "The remaining cash in the department's annual travel and equipment budget",
+        "The starting salary that the current jobholder requested during hiring talks",
+        "The job's duties, required skills, and level of responsibility"
+      ],
+      "points": 1,
+      "prompt": "When placing a role into a company pay grade, what should you evaluate first?",
+      "skillId": "onet-personnel-and-human-resources",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 1,
+      "difficulty": 2,
+      "explanation": "Job titles vary widely across companies, so matching by core duties, scope, and level gives accurate market pay comparisons. Matching by title alone often pairs roles with very different responsibilities.",
+      "form": "A",
+      "id": "onet-11-3111-00-12",
+      "options": [
+        "Match solely by exact job title so every role pairs quickly",
+        "Match based on core job duties, scope, and reporting level",
+        "Match solely by the current employee's base salary and bonus",
+        "Match using the highest paid role in each survey job family"
+      ],
+      "points": 1,
+      "prompt": "You are comparing your company's pay against a market salary survey. How should you match internal jobs to survey roles?",
+      "skillId": "onet-personnel-and-human-resources",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 1,
+      "difficulty": 2,
+      "explanation": "Reviewing claims trends, vendor fees, and plan usage shows where costs are rising so you can target savings while protecting core coverage. Cutting perks blindly can hurt morale without fixing major cost drivers.",
+      "form": "A",
+      "id": "onet-11-3111-00-13",
+      "options": [
+        "Cancel the smallest employee perks immediately before reviewing plan cost drivers",
+        "Analyze claims trends, vendor fees, and plan usage to find high-cost drivers",
+        "Freeze all employee hiring across every division for the next twelve months",
+        "Ask each employee to pick a lower coverage tier without sharing cost details"
+      ],
+      "points": 1,
+      "prompt": "Senior leaders ask to cut next year's benefits budget growth without lowering core coverage. Which first step supports a sound decision?",
+      "skillId": "onet-administration-and-management",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 3,
+      "difficulty": 3,
+      "explanation": "Comparing total rewards, modeling transition costs, and setting clear alignment dates protects morale while keeping integration affordable. Cutting leave immediately risks losing acquired staff, while keeping separate rules forever creates inequity.",
+      "form": "A",
+      "id": "onet-11-3111-00-14",
+      "options": [
+        "Lower the acquired employees' leave balance on day one with no transition offset",
+        "Maintain two separate leave systems indefinitely across every future hiring cycle",
+        "Match the parent company up to the higher leave level immediately without costing it",
+        "Review total rewards value, model transition costs, and set alignment dates"
+      ],
+      "points": 1,
+      "prompt": "Your company acquires a smaller firm whose paid leave policy is more generous than yours. How should you plan the integration?",
+      "skillId": "onet-administration-and-management",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 0,
+      "difficulty": 1,
+      "explanation": "Thirty days after March 15 falls in mid-April, and the first day of the following month is May 1. April 14 is the day the waiting period ends, not the first day of the next month.",
+      "form": "A",
+      "id": "onet-11-3111-00-15",
+      "options": [
+        "May 1, the month after 30 days",
+        "March 15, her hire start date",
+        "April 1, the next calendar month",
+        "April 14, exact day 30 of service"
+      ],
+      "points": 1,
+      "prompt": "A benefit policy states: \"Full-time staff working at least 30 hours weekly qualify for health coverage on the first day of the month after 30 days of service.\" Sam starts full-time on March 15 working 35 hours weekly. When does Sam's coverage begin?",
+      "skillId": "onet-reading-comprehension",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 2,
+      "difficulty": 2,
+      "explanation": "The policy requires employees to be employed on March 15 and states that staff who resign forfeit unpaid bonuses. Joining before October 1 alone does not qualify Lee after leaving on March 1.",
+      "form": "A",
+      "id": "onet-11-3111-00-16",
+      "options": [
+        "A full annual bonus because Lee joined before October 1",
+        "A prorated bonus for working from August through February",
+        "No bonus, because Lee left voluntarily before March 15",
+        "Half of the prorated bonus since Lee worked past January"
+      ],
+      "points": 1,
+      "prompt": "Policy: \"Staff hired before October 1 qualify for a prorated annual bonus if employed on payout day, March 15. Staff who resign forfeit unpaid bonuses.\" Lee joined August 10 and left voluntarily on March 1. What bonus does Lee receive?",
+      "skillId": "onet-reading-comprehension",
+      "type": "mcq"
+    },
+    {
+      "checklist": [
+        "Checks tool usage metrics, such as completion rate or share of staff who used the guide",
+        "Reviews support requests or enrollment errors to see if confusion and manual fixes dropped",
+        "Gathers employee feedback on clarity and whether users felt confident in their plan choice"
+      ],
+      "difficulty": 2,
+      "form": "A",
+      "id": "onet-11-3111-00-17",
+      "points": 3,
+      "prompt": "Six months ago you launched an online benefits selection guide to help staff pick health plans during enrollment. In 2 to 5 sentences, explain how you would evaluate whether the tool worked.",
+      "skillId": "work-4-a-2-a-1-b-1",
+      "type": "short"
+    },
+    {
+      "checklist": [
+        "Audits payroll and enrollment records to confirm the exact affected employees and amounts",
+        "Coordinates with payroll and the benefits provider to correct the tier and issue refunds or adjustments",
+        "Sends clear written notice to affected staff explaining the error, fix, and timing"
+      ],
+      "difficulty": 2,
+      "form": "A",
+      "id": "onet-11-3111-00-18",
+      "points": 3,
+      "prompt": "After open enrollment closes, you find that 40 employees were charged for the wrong health plan tier on this month's payroll. In 2 to 5 sentences, explain how you would fix the problem.",
+      "skillId": "work-4-a-4-c-2-b-2",
+      "type": "short"
+    },
+    {
+      "checklist": [
+        "Selects the employee data table and inserts a PivotTable on a new or existing sheet",
+        "Places department in Rows and health plan tier in Columns (or groups both under Rows)",
+        "Places monthly employer cost in Values set to Sum to display total cost for each group"
+      ],
+      "difficulty": 2,
+      "form": "A",
+      "id": "onet-11-3111-00-19",
+      "points": 3,
+      "prompt": "You have an Excel table of 600 employees showing each person's department, chosen health plan tier, and monthly employer cost. In 2 to 5 sentences, explain how to build a PivotTable to summarize total cost by department and tier.",
+      "skillId": "excel",
+      "type": "short"
+    },
+    {
+      "checklist": [
+        "Reviews new provider rules and confirms compliance and transition deadlines with vendors and leadership",
+        "Assigns clear tasks and timelines to human resources, payroll, and benefits staff for system setup and testing",
+        "Trains department managers and support staff on key changes and how to answer questions",
+        "Distributes clear written and live guides explaining new costs, rules, and enrollment deadlines to all staff",
+        "Monitors enrollment progress, resolves employee or vendor issues quickly, and verifies first payroll deductions"
+      ],
+      "difficulty": 3,
+      "form": "A",
+      "id": "onet-11-3111-00-20",
+      "points": 5,
+      "prompt": "Practical task: Your company is switching health and retirement providers in 60 days, changing employee contribution rules. Outline the steps, in order, to direct your human resources team, managers, and staff through a smooth rollout.",
+      "skillId": "work-4-a-4-b-4-f-4",
+      "type": "practical"
+    }
+  ],
+  "reviewed": false,
+  "roleId": "onet-11-3111-00"
+}

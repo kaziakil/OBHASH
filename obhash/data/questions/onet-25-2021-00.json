@@ -1,0 +1,336 @@
+{
+  "roleId": "onet-25-2021-00",
+  "reviewed": false,
+  "questions": [
+    {
+      "id": "onet-25-2021-00-01",
+      "skillId": "work-4-a-4-b-3-b-6",
+      "form": "A",
+      "type": "mcq",
+      "difficulty": 2,
+      "prompt": "You explain the parts of a seed to 8-year-olds for 20 minutes. Most stop listening after about 8 minutes, and few can name the parts later. How should you change the lesson?",
+      "options": [
+        "Give the same talk, but stop to ask for silence more often",
+        "Give the same talk, and hand out notes for them to learn",
+        "Skip the talk, and let them read the page by themselves",
+        "Talk briefly, then have pairs open and label real seeds"
+      ],
+      "answerIndex": 3,
+      "explanation": "A short input followed by hands-on work keeps attention and makes pupils use the new words. Notes do not solve the problem, because the long talk is where they stop learning.",
+      "points": 1
+    },
+    {
+      "id": "onet-25-2021-00-02",
+      "skillId": "work-4-a-4-b-3-b-6",
+      "form": "A",
+      "type": "mcq",
+      "difficulty": 3,
+      "prompt": "Your pupils can fold paper to show one quarter and three quarters. When they see 1/4 and 3/4 written down, many are lost. What is the best next step?",
+      "options": [
+        "Link folded paper, a drawing and the written fraction side by side",
+        "Stop using paper, and give them more written fractions to practise",
+        "Keep to paper folding until every pupil finds it completely easy",
+        "Teach them the words for the top number and the bottom number"
+      ],
+      "answerIndex": 0,
+      "explanation": "They understand the idea but not the symbols, so they need to see how the two connect. More written practice alone skips the link that is missing.",
+      "points": 1
+    },
+    {
+      "id": "onet-25-2021-00-03",
+      "skillId": "work-4-a-2-b-2-e-3",
+      "form": "A",
+      "type": "mcq",
+      "difficulty": 1,
+      "prompt": "You want your new class to enter the room quietly and start a short task each morning. When and how should you teach this routine?",
+      "options": [
+        "After the first month, once you know all of the pupils well",
+        "In the first days, by showing it and practising it together",
+        "On the first day, by reading out a full list of the rules",
+        "When the noise becomes a problem, by giving punishments"
+      ],
+      "answerIndex": 1,
+      "explanation": "Routines become habits when pupils practise them from the start. Reading out a list tells them the rule once, but gives them no practice in following it.",
+      "points": 1
+    },
+    {
+      "id": "onet-25-2021-00-04",
+      "skillId": "work-4-a-2-b-2-e-3",
+      "form": "A",
+      "type": "mcq",
+      "difficulty": 2,
+      "prompt": "Your class agreed to raise a hand before speaking. Two pupils keep shouting out answers, and you often accept them because they are correct. Now others are shouting too. What should you do?",
+      "options": [
+        "Drop the rule, because the whole class is keen to take part",
+        "Keep the two pupils in at break until they stop shouting",
+        "Remind everyone, then take answers only from raised hands",
+        "Accept shouted answers only when they are correct ones"
+      ],
+      "answerIndex": 2,
+      "explanation": "Accepting shouted answers taught the class that the rule does not matter, so you must apply it every time. Punishing only two pupils leaves the real cause, which is your own response.",
+      "points": 1
+    },
+    {
+      "id": "onet-25-2021-00-05",
+      "skillId": "work-4-a-4-b-6-g-2",
+      "form": "A",
+      "type": "mcq",
+      "difficulty": 2,
+      "prompt": "A 9-year-old loves maths, always finishes early and has started to look bored. She asks what she can do. What is the best advice?",
+      "options": [
+        "Do more sums of the same type until the others are finished",
+        "Help you by marking the other pupils' books during maths lessons",
+        "Try deeper puzzles on the same topic, and join the maths club",
+        "Read a story quietly, so that she does not get too far ahead"
+      ],
+      "answerIndex": 2,
+      "explanation": "Her interest grows when the thinking gets harder and she meets others who enjoy maths. More of the same sums only fills time with something she can already do.",
+      "points": 1
+    },
+    {
+      "id": "onet-25-2021-00-06",
+      "skillId": "work-4-a-4-b-6-g-2",
+      "form": "A",
+      "type": "mcq",
+      "difficulty": 3,
+      "prompt": "A good pupil, aged 10, has stopped finishing work since his parents separated two months ago. Today he says, \"I'm stupid now.\" What is the best response?",
+      "options": [
+        "Tell him that he is clever, and that things will be normal again soon",
+        "Excuse him from all written work until the family situation settles",
+        "Listen in private, agree one small goal, and involve the school counsellor",
+        "Tell his parents that their separation is clearly damaging his school results"
+      ],
+      "answerIndex": 2,
+      "explanation": "He needs to be heard, to succeed at something manageable, and to get trained support. Removing all work is kindly meant, but it can confirm his belief that he cannot do it.",
+      "points": 1
+    },
+    {
+      "id": "onet-25-2021-00-07",
+      "skillId": "onet-education-and-training",
+      "form": "A",
+      "type": "mcq",
+      "difficulty": 1,
+      "prompt": "Five minutes remain in a lesson on telling the time. You want to know which pupils can do it. What is the best check?",
+      "options": [
+        "Ask the class, \"Does everyone understand?\"",
+        "Ask your strongest pupil to read a clock aloud",
+        "Ask pupils to put up a hand if they are unsure",
+        "Ask each pupil to write the time on two clocks"
+      ],
+      "answerIndex": 3,
+      "explanation": "Every pupil gives evidence, so you can see exactly who needs help. Pupils who are unsure often do not know it or do not want to raise a hand.",
+      "points": 1
+    },
+    {
+      "id": "onet-25-2021-00-08",
+      "skillId": "onet-education-and-training",
+      "form": "A",
+      "type": "mcq",
+      "difficulty": 2,
+      "prompt": "Your pupils learn 20 spelling words for Friday's test and do well. Three weeks later, most have forgotten them. You have 50 minutes of spelling time each week. What will help them remember longer?",
+      "options": [
+        "Ten minutes each day, with words from earlier weeks mixed in",
+        "One 50-minute lesson on Thursday, just before the test",
+        "Copying each new word many more times on the first day",
+        "Moving the test to Monday, so they can learn at the weekend"
+      ],
+      "answerIndex": 0,
+      "explanation": "Short practice spread over time, with old words coming back, builds lasting memory. One long lesson before the test can raise Friday's marks, but the words fade quickly.",
+      "points": 1
+    },
+    {
+      "id": "onet-25-2021-00-09",
+      "skillId": "onet-mathematics",
+      "form": "A",
+      "type": "mcq",
+      "difficulty": 2,
+      "prompt": "A pupil writes 52 - 38 = 26. She makes the same type of mistake in 71 - 45 = 34. What is she doing wrong?",
+      "options": [
+        "She is adding the ones digits and subtracting the tens digits",
+        "She is borrowing a ten but forgetting to reduce the tens digit",
+        "She is writing the two digits of each answer in the wrong order",
+        "She is taking the smaller digit from the larger in each column"
+      ],
+      "answerIndex": 3,
+      "explanation": "In 52 - 38 she did 8 - 2 = 6 and 5 - 3 = 2, and in 71 - 45 she did 5 - 1 = 4 and 7 - 4 = 3. If she had borrowed but not reduced the tens, she would get 24 and 36.",
+      "points": 1
+    },
+    {
+      "id": "onet-25-2021-00-10",
+      "skillId": "onet-mathematics",
+      "form": "A",
+      "type": "mcq",
+      "difficulty": 3,
+      "prompt": "A pupil says 0.35 is greater than 0.8 \"because 35 is greater than 8\". You want him to understand why this is wrong. What should you do?",
+      "options": [
+        "Tell him that a decimal with more digits is always the smaller one",
+        "Tell him the right answer, and give him ten more pairs to compare",
+        "Have him shade 0.35 and 0.8 on two hundred-squares and compare them",
+        "Have him read both decimals aloud slowly and think about them again"
+      ],
+      "answerIndex": 2,
+      "explanation": "Shading 35 small squares and 80 small squares shows him the real size of each number. The rule about more digits is false, because 0.95 is greater than 0.8.",
+      "points": 1
+    },
+    {
+      "id": "onet-25-2021-00-11",
+      "skillId": "onet-instructing",
+      "form": "A",
+      "type": "mcq",
+      "difficulty": 1,
+      "prompt": "Today, your class will learn long division for the first time. What should you do before they try it on their own?",
+      "options": [
+        "Ask them to find the method in the textbook alone",
+        "Give them a test to see who can already do it",
+        "Tell them that it is difficult, so they must focus",
+        "Work through an example aloud, showing each step"
+      ],
+      "answerIndex": 3,
+      "explanation": "Pupils need to see and hear how each step is done before they copy it. A test on something nobody has been taught mostly produces guesses and worry.",
+      "points": 1
+    },
+    {
+      "id": "onet-25-2021-00-12",
+      "skillId": "onet-instructing",
+      "form": "A",
+      "type": "mcq",
+      "difficulty": 2,
+      "prompt": "You explain a five-step poster task once, and the class starts. For the next ten minutes, pupils keep coming to ask, \"What do I do now?\" What should you do next time?",
+      "options": [
+        "Write the steps on the board and have a pupil repeat them",
+        "Tell pupils that you will not answer questions after starting",
+        "Explain the five steps in more detail before they begin",
+        "Let pupils begin first, then explain each step to each table"
+      ],
+      "answerIndex": 0,
+      "explanation": "Written steps stay visible after your voice has gone, and the repeat shows you whether they understood. A longer explanation gives them even more to remember.",
+      "points": 1
+    },
+    {
+      "id": "onet-25-2021-00-13",
+      "skillId": "work-4-a-3-b-6-l-4",
+      "form": "A",
+      "type": "mcq",
+      "difficulty": 2,
+      "prompt": "A 10-year-old reads well below his class level but is curious about science. The science lesson uses a two-page text about volcanoes. What is the best support?",
+      "options": [
+        "Give him a short story at his reading level instead",
+        "Give him an easier volcano text, with audio and pictures",
+        "Give him the same text and extra time to read it all",
+        "Give him a colouring sheet of a volcano to work on"
+      ],
+      "answerIndex": 1,
+      "explanation": "He learns the same science as the class without reading being the barrier. The short story fits his level, but it takes the science away from him.",
+      "points": 1
+    },
+    {
+      "id": "onet-25-2021-00-14",
+      "skillId": "work-4-a-3-b-6-l-4",
+      "form": "A",
+      "type": "mcq",
+      "difficulty": 3,
+      "prompt": "A pupil who finds it hard to stay focused gets the first 6 of 20 subtraction sums right, then stops and disturbs others. This happens every day. What is the best change?",
+      "options": [
+        "Give him about 8 sums that cover the same skill, in two short parts",
+        "Give him easier sums, so that he can get through all 20 of them",
+        "Keep him in at break each day until all 20 sums are completed",
+        "Seat him alone at the back, so that he cannot disturb the others"
+      ],
+      "answerIndex": 0,
+      "explanation": "His work shows that he has the skill, and the amount is the problem. Easier sums lower the learning goal, which he can already meet.",
+      "points": 1
+    },
+    {
+      "id": "onet-25-2021-00-15",
+      "skillId": "work-4-a-2-b-2-l-6",
+      "form": "A",
+      "type": "mcq",
+      "difficulty": 1,
+      "prompt": "You are planning a new lesson about maps. What should you decide first?",
+      "options": [
+        "Which fun activity will keep the pupils busy",
+        "What pupils should be able to do by the end",
+        "Which worksheets you already have in a folder",
+        "How the finished maps will look on the wall"
+      ],
+      "answerIndex": 1,
+      "explanation": "The goal tells you which activities, materials and checks will fit. Starting from a fun activity can give a busy lesson in which little is learned.",
+      "points": 1
+    },
+    {
+      "id": "onet-25-2021-00-16",
+      "skillId": "work-4-a-2-b-2-l-6",
+      "form": "A",
+      "type": "mcq",
+      "difficulty": 2,
+      "prompt": "In a 40-minute lesson, groups test 12 objects to see which float. Time runs out before anyone talks about why. You will repeat the lesson with another class. What is the best change?",
+      "options": [
+        "Keep the 12 objects, and ask the groups to work faster",
+        "Use 6 objects, and keep 10 minutes to discuss the results",
+        "Keep the 12 objects, and explain why things float at the start",
+        "Use 12 objects, and have pupils write the reasons at home"
+      ],
+      "answerIndex": 1,
+      "explanation": "The learning comes from talking about the results, so that time must be protected. Explaining at the start takes away the chance to investigate and find the pattern.",
+      "points": 1
+    },
+    {
+      "id": "onet-25-2021-00-17",
+      "skillId": "work-4-a-2-b-2-e-3",
+      "form": "A",
+      "type": "short",
+      "difficulty": 2,
+      "prompt": "You want your class of 8-year-olds to help make the rules for group work, because groups often argue and some pupils do nothing. Explain how you would make these rules with them and keep them working.",
+      "checklist": [
+        "Asks pupils for ideas about what makes group work go well or badly",
+        "Agrees on a few clear rules, written so that everyone can see them",
+        "Reviews or enforces them, such as by checking after group work or using fair, agreed consequences"
+      ],
+      "points": 3
+    },
+    {
+      "id": "onet-25-2021-00-18",
+      "skillId": "work-4-a-4-b-6-g-2",
+      "form": "A",
+      "type": "short",
+      "difficulty": 2,
+      "prompt": "A 10-year-old works well in class but has not handed in homework for three weeks. Explain how you would talk with her and what you would do to help.",
+      "checklist": [
+        "Talks with her in private and asks about the reason without blaming her",
+        "Agrees on a practical plan that fits the reason, such as a set time, a quiet place or a smaller task",
+        "Follows up by checking progress or by contacting her parents or guardians"
+      ],
+      "points": 3
+    },
+    {
+      "id": "onet-25-2021-00-19",
+      "skillId": "onet-education-and-training",
+      "form": "A",
+      "type": "short",
+      "difficulty": 2,
+      "prompt": "You planned to start division on Monday. On Friday, a quiz shows that 14 of your 28 pupils still make many mistakes in multiplication. Explain what you would do next.",
+      "checklist": [
+        "Looks at the mistakes to find out what the pupils do not understand",
+        "Teaches multiplication again in a different way, or to a small group, before or alongside division",
+        "Gives suitable work to pupils who are ready, or checks again after the reteaching"
+      ],
+      "points": 3
+    },
+    {
+      "id": "onet-25-2021-00-20",
+      "skillId": "work-4-a-4-b-3-b-6",
+      "form": "A",
+      "type": "practical",
+      "difficulty": 3,
+      "prompt": "Practical task: You have 45 minutes to teach 30 pupils, aged 9, how to find the area of a rectangle. Some learn quickly, some struggle with multiplication, and you have squared paper and small tiles. Give the steps of your lesson, in order, using several teaching methods.",
+      "checklist": [
+        "Opens with a clear goal or a real problem, such as how many tiles will cover a floor",
+        "Shows or demonstrates the idea, such as covering a rectangle with tiles in rows",
+        "Has pupils work with tiles or squared paper, in pairs or groups",
+        "Leads pupils from counting squares to multiplying length by width",
+        "Gives different support or challenge, and checks every pupil's learning at the end"
+      ],
+      "points": 5
+    }
+  ]
+}

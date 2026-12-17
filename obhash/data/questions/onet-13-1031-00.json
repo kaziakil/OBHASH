@@ -1,0 +1,336 @@
+{
+  "questions": [
+    {
+      "answerIndex": 3,
+      "difficulty": 2,
+      "explanation": "Adding paid claims (260,000), the reserve increase (90,000), and adjustment expenses (50,000) gives 400,000, which is 80% of 500,000. Leaving out either the reserve increase or the adjustment expenses understates total claim costs.",
+      "form": "A",
+      "id": "onet-13-1031-00-01",
+      "options": [
+        "52%",
+        "62%",
+        "70%",
+        "80%"
+      ],
+      "points": 1,
+      "prompt": "Your claims team reviews quarterly results to adjust staffing. Earned premiums were 500,000. Paid claims totaled 260,000, unpaid claim reserves increased by 90,000, and adjustment expenses were 50,000. What is the combined ratio (paid claims plus reserve increase plus expenses, divided by earned premiums)?",
+      "skillId": "work-4-a-2-a-4-g-1",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 1,
+      "difficulty": 3,
+      "explanation": "General repairs drop by 20% to 9,600, and tools drop by 20% to 3,600 before hitting the 3,000 cap, giving 12,600 minus the 1,000 deductible for 11,600. Applying the 3,000 cap before taking 20% depreciation wrongly lowers the settlement to 11,000.",
+      "form": "A",
+      "id": "onet-13-1031-00-02",
+      "options": [
+        "11,000",
+        "11,600",
+        "12,200",
+        "12,600"
+      ],
+      "points": 1,
+      "prompt": "A claim lists 12,000 in general repairs and 4,500 for stolen tools. The policy pays actual cash value (cost minus 20% depreciation), caps the tools payout at 3,000 after depreciation, and subtracts one 1,000 deductible from the combined payout. What is the maximum settlement?",
+      "skillId": "work-4-a-2-a-4-g-1",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 0,
+      "difficulty": 1,
+      "explanation": "Active lawsuits have strict court deadlines, so legal counsel must review the summons and file a timely response right away. Calling opposing counsel first or waiting for a trial date risks missing the deadline and causing a default judgment.",
+      "form": "A",
+      "id": "onet-13-1031-00-03",
+      "options": [
+        "Refer the summons and claim file to legal counsel right away",
+        "Call the opposing lawyer to offer a quick settlement without counsel",
+        "Wait until the court schedules a trial before opening a legal review",
+        "Tell the policyholder to file an answer with the court on their own"
+      ],
+      "points": 1,
+      "prompt": "A policyholder forwards a court summons after a covered auto collision. The deadline to respond is approaching. What should you do first?",
+      "skillId": "work-4-a-1-a-1-c-4",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 2,
+      "difficulty": 2,
+      "explanation": "Paying the covered claim while preserving evidence and notifying the responsible party protects the insurer's right to recover the payout later. Denying a valid claim or having the owner waive claims against the plumber forfeits standard recovery rights.",
+      "form": "A",
+      "id": "onet-13-1031-00-04",
+      "options": [
+        "Deny the shop's claim and instruct the owner to sue the plumber directly",
+        "Pay the shop's repairs and close the file without contacting the plumber",
+        "Preserve evidence and send a recovery notice to the plumbing company",
+        "Have the shop owner sign a release waiving claims against the plumber"
+      ],
+      "points": 1,
+      "prompt": "You investigate a water damage claim at an insured shop. A plumber admits his crew forgot to seal a pipe the day before the leak. Which legal step should you take while paying the shop's covered repairs?",
+      "skillId": "work-4-a-1-a-1-c-4",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 2,
+      "difficulty": 2,
+      "explanation": "Investigatory records must stick to verifiable facts, such as what the witness saw and where they stood, because file notes may be reviewed in court. Recording personal impressions of honesty or only one side's details weakens the file's credibility.",
+      "form": "A",
+      "id": "onet-13-1031-00-05",
+      "options": [
+        "Summarize your personal impression of whether the witness seemed honest",
+        "Record only the details that support your policyholder's version of events",
+        "Document the witness's direct observations, vantage point, and facts",
+        "Wait until the investigation ends before writing your notes from memory"
+      ],
+      "points": 1,
+      "prompt": "You interview a witness who saw a delivery van hit a parked car. Later, the file may go to court. How should you document the interview in the claim file?",
+      "skillId": "work-4-a-3-b-6-n-1",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 0,
+      "difficulty": 3,
+      "explanation": "A sound denial letter links specific inspection findings to the exact exclusion wording and invites any new supporting evidence. Sending a vague refusal without policy wording fails to explain the decision, while internal reserve notes must remain confidential.",
+      "form": "A",
+      "id": "onet-13-1031-00-06",
+      "options": [
+        "Cite the wear-and-tear policy wording, state the inspection facts, and invite new evidence",
+        "Quote the entire policy booklet and explain that the insurer is not at fault for aging roofs",
+        "State briefly that the claim is denied for lack of maintenance so the wording stays simple",
+        "Include the adjuster's internal reserve notes and repair cost estimates to show full review"
+      ],
+      "points": 1,
+      "prompt": "Your investigation shows a roof leak resulted from years of worn shingles, which the policy excludes. You must write a formal denial letter. Which approach is best?",
+      "skillId": "work-4-a-3-b-6-n-1",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 1,
+      "difficulty": 1,
+      "explanation": "COUNTIF counts every cell in a range that matches a single condition such as Open. SUMIF requires numeric values to add together, while COUNTA counts all non-blank cells rather than filtering for one specific text value.",
+      "form": "A",
+      "id": "onet-13-1031-00-07",
+      "options": [
+        "=SUMIF(D2:D500, \"Open\")",
+        "=COUNTIF(D2:D500, \"Open\")",
+        "=COUNTA(D2:D500, \"Open\")",
+        "=IF(D2:D500=\"Open\", 1, 0)"
+      ],
+      "points": 1,
+      "prompt": "In an Excel claim log, column D (D2:D500) shows each claim's status as Open or Closed. Which formula counts how many claims are Open?",
+      "skillId": "excel",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 3,
+      "difficulty": 2,
+      "explanation": "Setting the fourth argument to FALSE forces an exact match, which is required when Claim IDs are unsorted. Omitting it or using TRUE triggers an approximate match that can return the wrong limit, and HLOOKUP searches rows instead of columns.",
+      "form": "A",
+      "id": "onet-13-1031-00-08",
+      "options": [
+        "=VLOOKUP(A2, Claims!A:C, 3, TRUE)",
+        "=VLOOKUP(A2, Claims!A:C, 3)",
+        "=HLOOKUP(A2, Claims!A:C, 3, FALSE)",
+        "=VLOOKUP(A2, Claims!A:C, 3, FALSE)"
+      ],
+      "points": 1,
+      "prompt": "You audit settled claims in Excel. On the Claims sheet, column A lists unsorted Claim IDs and column C lists Policy Limits. Cell A2 on your current sheet holds a Claim ID. Which formula finds its exact Policy Limit?",
+      "skillId": "excel",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 1,
+      "difficulty": 2,
+      "explanation": "Detach and Reset accounts for the labor to remove an undamaged item, set it aside, and reinstall it once the floor work finishes. Remove and Replace wrongly includes the cost of buying brand-new cabinets.",
+      "form": "A",
+      "id": "onet-13-1031-00-09",
+      "options": [
+        "Remove and Replace, because the cabinets are being taken out",
+        "Detach and Reset, because the cabinets can be reinstalled",
+        "Remove only, because the floor replacement covers reinstallation",
+        "Material only, because labor is included in the floor line item"
+      ],
+      "points": 1,
+      "prompt": "In Xactimate, water damaged a kitchen floor, but the intact lower cabinets only need to be moved aside during floor replacement and put back afterward. Which line-item activity should you apply to the cabinets?",
+      "skillId": "sw-xactware-xactimate",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 3,
+      "difficulty": 3,
+      "explanation": "Different Price Lists or manual unit-price overrides often explain estimate gaps, so verifying the Price List header and checking altered unit prices comes first. Raising waste factors or rejecting the estimate outright ignores the actual cause of the pricing gap.",
+      "form": "A",
+      "id": "onet-13-1031-00-10",
+      "options": [
+        "Switch your estimate to a newer regional Price List until the totals match closely",
+        "Raise your material waste factors and labor minimums to close the cost difference",
+        "Reject the contractor's line items outright and pay only your initial estimate total",
+        "Verify the Price List region and date, then check for undocumented price overrides"
+      ],
+      "points": 1,
+      "prompt": "You review a contractor's Xactimate estimate whose total is much higher than yours for the same repair scope. What is the best first check in Xactimate?",
+      "skillId": "sw-xactware-xactimate",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 2,
+      "difficulty": 1,
+      "explanation": "Empathy, clear expectations about the remaining inspection, and a concrete follow-up date build trust without making promises you cannot keep. Guaranteeing a payout timeline before receiving the inspection report creates disputes if the claim changes.",
+      "form": "A",
+      "id": "onet-13-1031-00-11",
+      "options": [
+        "Promise payment within a few days so the policyholder feels reassured right away",
+        "Transfer the call to another team without explaining why the file is still open",
+        "Acknowledge their stress, explain the pending step, and set a follow-up date",
+        "Say that payment timelines cannot be shared until the entire claim is closed"
+      ],
+      "points": 1,
+      "prompt": "A distressed policyholder calls after a kitchen fire and asks when repair money will arrive. You are still waiting for the inspection report. How should you respond?",
+      "skillId": "onet-customer-and-personal-service",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 0,
+      "difficulty": 2,
+      "explanation": "Listening respectfully, explaining how policy depreciation works, and inviting receipts that could adjust the value keeps the conversation fair and constructive. Raising an offer just to avoid complaints violates settlement standards.",
+      "form": "A",
+      "id": "onet-13-1031-00-12",
+      "options": [
+        "Listen calmly, explain the policy's depreciation rule, and invite new receipts",
+        "Increase the settlement offer slightly right away to prevent a formal complaint",
+        "Tell the claimant to read the policy wording on their own and call back when calm",
+        "Agree that the depreciation rule seems unfair and blame company management"
+      ],
+      "points": 1,
+      "prompt": "A claimant is angry because the settlement offer is less than the cost of a brand-new item under an actual cash value policy. What is the best response?",
+      "skillId": "onet-customer-and-personal-service",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 0,
+      "difficulty": 2,
+      "explanation": "Settlements exceeding your authority limit require documented supervisor approval before any payment is issued. Splitting one settlement into smaller checks or misclassifying part of it as an expense violates internal financial controls.",
+      "form": "A",
+      "id": "onet-13-1031-00-13",
+      "options": [
+        "Document the file and request supervisor approval for the full 14,500",
+        "Issue two separate payments of 7,250 each so both stay within your limit",
+        "Pay 10,000 now and record the remaining 4,500 as an expense instead",
+        "Ask the policyholder to accept 10,000 as final payment to avoid delay"
+      ],
+      "points": 1,
+      "prompt": "Your payment authority limit is 10,000 per claim. A verified property loss totals 14,500, and the policyholder needs funds quickly. What should you do?",
+      "skillId": "onet-administrative",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 2,
+      "difficulty": 3,
+      "explanation": "A settled file should not be closed until required documentation like a signed release is received and unused reserves are zeroed out. Leaving unneeded reserves open distorts financial reporting, while closing without the release leaves the settlement undocumented.",
+      "form": "A",
+      "id": "onet-13-1031-00-14",
+      "options": [
+        "Close the file immediately so the open reserve drops off automatically",
+        "Zero out the reserve and close the file since the payment already cleared",
+        "Obtain the missing release, zero the reserve, and then close the file",
+        "Leave the 3,000 reserve open for six months in case new bills arrive"
+      ],
+      "points": 1,
+      "prompt": "While auditing a settled claim for closure, you see the payment cleared, a 3,000 unpaid reserve remains on the file, and a required signed release is missing. What should you do?",
+      "skillId": "onet-administrative",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 3,
+      "difficulty": 1,
+      "explanation": "Six weeks is longer than 14 days, so the exclusion for seepage lasting 14 days or more applies. Even though the water came from plumbing, the slow, ongoing duration removes coverage under this wording.",
+      "form": "A",
+      "id": "onet-13-1031-00-15",
+      "options": [
+        "The loss is covered because it came from a plumbing pipe",
+        "The loss is covered if the stain appeared after six weeks",
+        "The loss is excluded because all plumbing leaks are excluded",
+        "The loss is excluded because the seepage lasted over 14 days"
+      ],
+      "points": 1,
+      "prompt": "A policy states: 'We cover sudden water discharge from plumbing, but not seepage occurring over 14 days or more.' A homeowner reports a wall stain from a pipe dripping slowly for six weeks. What does the policy say?",
+      "skillId": "onet-reading-comprehension",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 1,
+      "difficulty": 2,
+      "explanation": "The police report directly states that Driver A crossed the center line and Driver B had no headlights on after sunset. Speeding is mentioned only in the claimant's note, not in the police report.",
+      "form": "A",
+      "id": "onet-13-1031-00-16",
+      "options": [
+        "Driver A caused the collision mainly by driving above the speed limit",
+        "Driver A crossed the center line while Driver B had no headlights on",
+        "Driver B swerved across the center line into Driver A's lane of travel",
+        "Both drivers noticed road debris and braked before entering the curve"
+      ],
+      "points": 1,
+      "prompt": "A police report states: 'Driver A crossed the center line to avoid debris and struck Driver B. Driver B had no headlights on after sunset.' A claimant's note says Driver A was speeding. What does the police report establish?",
+      "skillId": "onet-reading-comprehension",
+      "type": "mcq"
+    },
+    {
+      "checklist": [
+        "Checks the exact policy wording and exclusions regarding commercial or paid delivery use",
+        "Notifies the policyholder in writing that the claim is being investigated without waiving coverage defenses (reservation of rights)",
+        "Gathers factual evidence of the vehicle's use at the time of loss, such as recorded statements or delivery logs, before deciding coverage"
+      ],
+      "difficulty": 2,
+      "form": "A",
+      "id": "onet-13-1031-00-17",
+      "points": 3,
+      "prompt": "A policyholder reports damage to a personal car while using it for paid deliveries, which the policy may exclude. In 2 to 5 sentences, explain the legal steps you should take before deciding coverage.",
+      "skillId": "work-4-a-1-a-1-c-4",
+      "type": "short"
+    },
+    {
+      "checklist": [
+        "Includes policy coverage details, limits, and any potential coverage issues",
+        "Summarizes liability facts and key supporting evidence such as police reports and witness statements",
+        "Lists verified damages, medical bills or repair estimates, and prior settlement offers or current reserves"
+      ],
+      "difficulty": 2,
+      "form": "A",
+      "id": "onet-13-1031-00-18",
+      "points": 3,
+      "prompt": "A claimant's attorney rejects your settlement offer and threatens a lawsuit over a contested vehicle crash. In 2 to 5 sentences, describe what key items you must include in your referral summary for company legal counsel.",
+      "skillId": "work-4-a-3-b-6-n-1",
+      "type": "short"
+    },
+    {
+      "checklist": [
+        "Flags duplicate Claim IDs using Conditional Formatting (Duplicate Values) or a COUNTIF formula",
+        "Filters or conditionally formats the Payment Amount column for values greater than 10,000",
+        "Reviews flagged Claim IDs before deleting rows to check whether multiple valid payments share one Claim ID"
+      ],
+      "difficulty": 2,
+      "form": "A",
+      "id": "onet-13-1031-00-19",
+      "points": 3,
+      "prompt": "You receive an Excel spreadsheet of 500 settled claims showing Claim ID, Adjuster Name, and Payment Amount. In 2 to 5 sentences, explain how you would use Excel features to find duplicate Claim IDs and payments above your 10,000 limit.",
+      "skillId": "excel",
+      "type": "short"
+    },
+    {
+      "checklist": [
+        "Gathers claim payouts, reserves, claim counts, and earned premiums for both current and prior periods",
+        "Calculates claim frequency (claims per policy) and average severity (cost per claim) to determine whether volume or cost per claim drove the increase",
+        "Segments the calculations by claim type, coverage line, or cause of loss to isolate where the increase occurred",
+        "Checks loss ratios and reviews abnormal drivers such as reserve changes, large losses, or payment leakage",
+        "Summarizes the calculated findings and recommends targeted operational actions such as audit focus, reserve reviews, or underwriting feedback"
+      ],
+      "difficulty": 3,
+      "form": "A",
+      "id": "onet-13-1031-00-20",
+      "points": 5,
+      "prompt": "Practical task: Regional claim payouts rose 25% over the past two quarters while policy counts stayed flat. Management needs to know why costs increased and what to adjust. List the steps you would take, in order, to calculate the drivers and report recommendations.",
+      "skillId": "work-4-a-2-a-4-g-1",
+      "type": "practical"
+    }
+  ],
+  "reviewed": false,
+  "roleId": "onet-13-1031-00"
+}

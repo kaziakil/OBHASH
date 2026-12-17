@@ -1,0 +1,336 @@
+{
+  "questions": [
+    {
+      "answerIndex": 3,
+      "difficulty": 2,
+      "explanation": "Objective measurements, materials, and maker marks uniquely identify the cabinet if a claim occurs. Subjective comments like looking nice inside or guessing future prices do not help verify the exact item.",
+      "form": "A",
+      "id": "onet-13-2022-00-01",
+      "options": [
+        "The emotional story of how the client inherited it",
+        "A guess at what a buyer might pay next year",
+        "A note that the cabinet looks very nice inside",
+        "Exact height, width, wood type, and maker marks"
+      ],
+      "points": 1,
+      "prompt": "You are writing a property description for a client's antique wooden cabinet so an insurer can identify it later. Which detail is most useful to include?",
+      "skillId": "work-4-a-3-b-6-l-5",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 1,
+      "difficulty": 3,
+      "explanation": "Replacement value estimates the retail cost to acquire a comparable item, whereas resale reflects what a seller receives in the secondary market. It is not a fixed buffer added above fair market value.",
+      "form": "A",
+      "id": "onet-13-2022-00-02",
+      "options": [
+        "Replacement uses the owner's original receipt, while resale uses current metal prices",
+        "Replacement reflects buying a similar item at retail, not selling a used piece",
+        "Replacement adds a fixed buffer above fair market value in case prices rise later",
+        "Replacement includes value for emotional loss, while resale deducts repair costs"
+      ],
+      "points": 1,
+      "prompt": "A client asks you to write a short note explaining why a ring's insurance replacement value is higher than its resale value. What should you write?",
+      "skillId": "work-4-a-3-b-6-l-5",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 0,
+      "difficulty": 1,
+      "explanation": "You must inspect the machines and record their exact identifiers and condition before researching comparable sales or calculating value. Guessing a flat deduction from new prices ignores actual wear and model differences.",
+      "form": "A",
+      "id": "onet-13-2022-00-03",
+      "options": [
+        "Inspect each machine and log its condition and serial number",
+        "Ask the workshop owner what they want the machines to be worth",
+        "Look up online prices for new machines and deduct half the cost",
+        "Write the final report template and fill in market estimates later"
+      ],
+      "points": 1,
+      "prompt": "You arrive at a workshop to appraise ten machines for a business loan. What step should you take before calculating their values?",
+      "skillId": "work-4-a-2-b-1-d-4",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 2,
+      "difficulty": 2,
+      "explanation": "Liquidation value reflects what assets bring when a seller faces a tight deadline and cannot wait for normal market exposure. Fair market value assumes neither party is under pressure to sell quickly.",
+      "form": "A",
+      "id": "onet-13-2022-00-04",
+      "options": [
+        "Replacement value based on buying new factory equipment",
+        "Income value based on ten years of future factory sales",
+        "Liquidation value based on a forced, time-limited sale",
+        "Fair market value assuming no urgency to find a buyer"
+      ],
+      "points": 1,
+      "prompt": "A factory owner is closing a business quickly and needs to sell all machinery within thirty days. Which valuation procedure should you use?",
+      "skillId": "work-4-a-2-b-1-d-4",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 2,
+      "difficulty": 2,
+      "explanation": "A credible report explains the valuation approach and cites the comparable sales data used to reach the figure. An appraiser estimates value as of a specific date and never guarantees an actual sale price.",
+      "form": "A",
+      "id": "onet-13-2022-00-05",
+      "options": [
+        "The names and home addresses of every private collector you contacted",
+        "A signed guarantee that the painting will sell for that price at auction",
+        "The valuation method used and comparable sales that support the figure",
+        "A personal view on why the artist's style beats other painters today"
+      ],
+      "points": 1,
+      "prompt": "You are finalizing a formal appraisal report for an oil painting. What must you include so the client and third parties can verify your value conclusion?",
+      "skillId": "work-4-a-3-b-6-c-6",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 0,
+      "difficulty": 3,
+      "explanation": "When an internal part cannot be inspected, the report must clearly state the assumption made about its hidden condition. Listing it as verified original without seeing inside misleads readers of the report.",
+      "form": "A",
+      "id": "onet-13-2022-00-06",
+      "options": [
+        "State clearly that the value assumes an original working movement",
+        "Average the price of an original movement and a fake replacement",
+        "List the movement as verified original based on the clean outer case",
+        "Omit any mention of the watch movement to keep the report neutral"
+      ],
+      "points": 1,
+      "prompt": "You inspect a vintage watch, but the owner refuses to let you open the back case to check the movement. You still finish the report. How must you write the valuation?",
+      "skillId": "work-4-a-3-b-6-c-6",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 1,
+      "difficulty": 1,
+      "explanation": "An accurate valuation requires examining the item's condition, materials, and maker details first. Copying a random online listing or guessing a range over the phone risks giving the client a misleading figure.",
+      "form": "A",
+      "id": "onet-13-2022-00-07",
+      "options": [
+        "Give a rough price range now and adjust it later if needed",
+        "Explain that an inspection or clear details are needed first",
+        "Ask what they paid for it and use that as the written value",
+        "Look up any similar dining table online and email that figure"
+      ],
+      "points": 1,
+      "prompt": "A client calls and asks you to give a written value for a dining table over the phone without seeing it or any photos. What should you tell them?",
+      "skillId": "onet-customer-and-personal-service",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 3,
+      "difficulty": 2,
+      "explanation": "Explaining the difference between unverified asking prices and actual completed sales keeps the client informed without compromising objectivity. Raising the value to please the client makes the appraisal biased and unreliable.",
+      "form": "A",
+      "id": "onet-13-2022-00-08",
+      "options": [
+        "Raise the value slightly so the client leaves satisfied with your service",
+        "Tell the client they do not understand the market and end the meeting",
+        "Delete the lowest comparable sales so the average looks closer to their goal",
+        "Show the actual completed sales data and explain how asking prices differ"
+      ],
+      "points": 1,
+      "prompt": "A client is upset because your appraised value for their collectible vase is lower than asking prices they saw online. How should you respond?",
+      "skillId": "onet-customer-and-personal-service",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 1,
+      "difficulty": 2,
+      "explanation": "The report states the ruby is natural, meaning it is not lab-grown, while heat treatment and glass-filled fractures indicate clarity enhancement that lowers value. Assuming it matches top unheated prices overlooks those treatments.",
+      "form": "A",
+      "id": "onet-13-2022-00-09",
+      "options": [
+        "The ruby is synthetic and was grown inside a laboratory",
+        "The ruby is natural, but its clarity was artificially improved",
+        "The ruby has no treatments and should match top unheated prices",
+        "The ruby weighs 2.10 carats only after counting the glass filler"
+      ],
+      "points": 1,
+      "prompt": "A gem lab report reads: \"Natural ruby, 2.10 carats, oval cut. Evidence of heat treatment and glass-filled fractures.\" What does this report tell you before you price the stone?",
+      "skillId": "onet-reading-comprehension",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 3,
+      "difficulty": 3,
+      "explanation": "Because the price covers extra goods and services and occurred between related companies, it may not reflect what an independent buyer would pay for the press alone. Including spare rollers does not mean the main press lacks value.",
+      "form": "A",
+      "id": "onet-13-2022-00-10",
+      "options": [
+        "Bundling spare rollers means the main press itself had no market value",
+        "The buyer must have been forced to liquidate the press within days",
+        "Any sale that includes setup cannot be recorded in a sales database",
+        "The price includes extra items and was between two related companies"
+      ],
+      "points": 1,
+      "prompt": "A sales contract states: \"Used printing press sold between two sister companies, including delivery, setup, and spare rollers.\" Why is this a weak comparable sale for valuing a standalone press at market value?",
+      "skillId": "onet-reading-comprehension",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 2,
+      "difficulty": 1,
+      "explanation": "Actual completed sales of matching models in comparable condition show what buyers truly pay in today's market. Asking prices often sit higher than real sale prices and are not reliable proof of value.",
+      "form": "A",
+      "id": "onet-13-2022-00-11",
+      "options": [
+        "The original retail price printed in an old store brochure",
+        "The highest asking price currently listed on online auction sites",
+        "Recent completed sales of the same model in similar condition",
+        "The total cost of melting down the watch's metal components"
+      ],
+      "points": 1,
+      "prompt": "You need to find the fair market value of a common luxury wristwatch in good condition. Which data gives the strongest basis for your valuation?",
+      "skillId": "work-4-a-2-a-1-i-3",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 0,
+      "difficulty": 2,
+      "explanation": "Because the comparable sales include a lens the client's camera lacks, you must subtract the lens's market value to make a fair comparison. Taking the lowest unadjusted sale price ignores the true value difference of the missing part.",
+      "form": "A",
+      "id": "onet-13-2022-00-12",
+      "options": [
+        "Subtract the market value of the missing lens from the sales",
+        "Add the cost of buying a brand-new lens onto the comparable prices",
+        "Use the lowest comparable sale price without making any further adjustment",
+        "Discard all three sales and value the camera strictly as scrap metal"
+      ],
+      "points": 1,
+      "prompt": "You find three recent sales of a rare camera model. All three sold with their original lenses, but your client's camera is missing its lens. How should you adjust your value?",
+      "skillId": "work-4-a-2-a-1-i-3",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 0,
+      "difficulty": 2,
+      "explanation": "Knowing the appraisal's purpose tells you which type of value and level of detail the client needs. Asking what minimum price the client wants can bias your judgment.",
+      "form": "A",
+      "id": "onet-13-2022-00-13",
+      "options": [
+        "The purpose and intended use of the appraisal",
+        "The lowest price they would accept in a private sale",
+        "Whether any family member prefers a higher estimate",
+        "The name of the insurance company they plan to drop"
+      ],
+      "points": 1,
+      "prompt": "A new client asks you to appraise a collection of antique silver. What is the first piece of information you need from the client before starting?",
+      "skillId": "work-4-a-1-a-1-d-6",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 2,
+      "difficulty": 3,
+      "explanation": "When exact matches are unavailable, gathering current build quotes alongside sales of equipment with matching capacity supports a sound valuation. Scaling up home-oven prices fails because commercial equipment follows a different market.",
+      "form": "A",
+      "id": "onet-13-2022-00-14",
+      "options": [
+        "Ask the bakery owner to estimate what a buyer would pay today",
+        "Use recent sales of small home ovens and scale up the price",
+        "Check build costs and sales of ovens with similar capacity",
+        "Delay the appraisal until an identical custom oven sells online"
+      ],
+      "points": 1,
+      "prompt": "You are appraising a custom-built bakery oven with no exact recent sales online. Which information-gathering step is best?",
+      "skillId": "work-4-a-1-a-1-d-6",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 3,
+      "difficulty": 1,
+      "explanation": "Placing each attribute into its own structured field lets you filter and find comparable items later. Putting everything into one comment box makes accurate searches much harder.",
+      "form": "A",
+      "id": "onet-13-2022-00-15",
+      "options": [
+        "Type all measurements, metal type, and notes into one long comment box",
+        "Save the record using only the client's first name as the title",
+        "Round all weights and dates to rough guesses to save typing time",
+        "Enter item type, metal purity, weight, and date in their set fields"
+      ],
+      "points": 1,
+      "prompt": "You are entering a completed appraisal for a gold bracelet into your firm's database. Which entry practice makes the record easiest to search later?",
+      "skillId": "work-4-a-3-b-1-f-6",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 1,
+      "difficulty": 2,
+      "explanation": "Creating a new dated entry keeps the original valuation history intact for audits while recording today's updated value and condition. Overwriting the earlier record erases proof of what the clock was worth three years ago.",
+      "form": "A",
+      "id": "onet-13-2022-00-16",
+      "options": [
+        "Overwrite the old valuation figure and date with today's new numbers",
+        "Create a new dated entry linked to the earlier appraisal record",
+        "Delete the three-year-old record so the database has no duplicate items",
+        "Copy the old value unchanged into a new folder without inspecting again"
+      ],
+      "points": 1,
+      "prompt": "A past client brings back an antique clock you appraised three years ago for an updated insurance value. How should you record this in your appraisal database?",
+      "skillId": "work-4-a-3-b-1-f-6",
+      "type": "mcq"
+    },
+    {
+      "checklist": [
+        "Inspects the property and records descriptions, condition notes, and photos",
+        "Chooses fair market value as the appropriate valuation type for estate division",
+        "Supports each value with comparable sales data and compiles a clear inventory list"
+      ],
+      "difficulty": 2,
+      "form": "A",
+      "id": "onet-13-2022-00-17",
+      "points": 3,
+      "prompt": "A family asks you to appraise a deceased relative's home contents\u2014including fine jewelry, paintings, and everyday furniture\u2014so three heirs can divide the items fairly. In 2 to 5 sentences, describe the inspection and valuation procedure you will follow.",
+      "skillId": "work-4-a-2-b-1-d-4",
+      "type": "short"
+    },
+    {
+      "checklist": [
+        "Describes the desk's identifying features, materials, and maker details",
+        "Documents the exact extent and location of the water damage with clear notes or photos",
+        "States both the pre-damage value and the post-damage value (or repair cost) supported by market data"
+      ],
+      "difficulty": 2,
+      "form": "A",
+      "id": "onet-13-2022-00-18",
+      "points": 3,
+      "prompt": "An insurer hires you to evaluate an antique desk damaged by a roof leak. In 2 to 5 sentences, explain what information your evaluation report must include about the desk and its loss in value.",
+      "skillId": "work-4-a-3-b-6-c-6",
+      "type": "short"
+    },
+    {
+      "checklist": [
+        "Declines to buy the necklace (or refuses to appraise an item the appraiser intends to purchase)",
+        "Explains that buying an appraised item creates a conflict of interest that threatens objectivity",
+        "Offers to either complete an unbiased appraisal only or refer the client elsewhere if they want a buyer"
+      ],
+      "difficulty": 2,
+      "form": "A",
+      "id": "onet-13-2022-00-19",
+      "points": 3,
+      "prompt": "After you finish inspecting an antique necklace for a client, they ask if you will buy it from them once you name its value. In 2 to 5 sentences, explain how you respond and why.",
+      "skillId": "onet-customer-and-personal-service",
+      "type": "short"
+    },
+    {
+      "checklist": [
+        "Lists the core details clients must state first, such as the appraisal's purpose and item count",
+        "Specifies the required physical information, including measurements, markings, and condition notes",
+        "Gives clear instructions for taking sharp, well-lit photos from multiple angles including close-ups of marks",
+        "Uses plain, non-technical language organized into short sections or a checklist clients can follow",
+        "Reviews the draft against common client mistakes or tests it with a colleague before publishing"
+      ],
+      "difficulty": 3,
+      "form": "A",
+      "id": "onet-13-2022-00-20",
+      "points": 5,
+      "prompt": "Practical task: Clients often send blurry photos and incomplete details when requesting appraisals, causing delays. You must create a short client preparation guide explaining what to submit before an appraisal. List the steps you will take, in order, to plan, write, and check this guide.",
+      "skillId": "work-4-a-3-b-6-l-5",
+      "type": "practical"
+    }
+  ],
+  "reviewed": false,
+  "roleId": "onet-13-2022-00"
+}

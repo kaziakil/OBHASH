@@ -1,0 +1,336 @@
+{
+  "questions": [
+    {
+      "answerIndex": 1,
+      "difficulty": 2,
+      "explanation": "When visitors click an ad and leave a fast-loading page within seconds, the page usually fails to match what the ad promised. Raising bids or adding broad keywords only sends more mismatched traffic to the page.",
+      "form": "A",
+      "id": "onet-13-1161-01-01",
+      "options": [
+        "Raise the maximum bid to improve the ad position",
+        "Verify whether the landing page matches the ad offer",
+        "Add more broad keywords to expand total impressions",
+        "Remove conversion tracking tags from the thank-you page"
+      ],
+      "points": 1,
+      "prompt": "An ad for winter boots has a high click-through rate, but landing page visits average four seconds with zero sales. Analytics shows the page loads fast. What should you check next?",
+      "skillId": "work-4-a-2-a-4-b-5",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 3,
+      "difficulty": 3,
+      "explanation": "Because product-page clicks grew while low-intent informational clicks fell, total sales held steady despite fewer visits. Auditing checkout tracking assumes all traffic converts equally and ignores differences in search intent.",
+      "form": "A",
+      "id": "onet-13-1161-01-02",
+      "options": [
+        "Shift paid budget to informational keywords to replace lost clicks",
+        "Audit checkout tracking because sales failed to match traffic drops",
+        "Pause product-page updates until informational blog traffic recovers",
+        "Lost blog visits had lower buying intent than product clicks"
+      ],
+      "points": 1,
+      "prompt": "Organic traffic dropped 30% last month while organic sales stayed flat. Search query reports show informational blog clicks fell sharply, while commercial product-page clicks rose slightly. What is the best conclusion?",
+      "skillId": "work-4-a-2-a-4-b-5",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 2,
+      "difficulty": 1,
+      "explanation": "Aligning on who the product serves, why it matters, and when it launches lets search teams plan relevant keywords and landing pages. Setting keyword bids or reporting layouts comes only after those strategy basics are clear.",
+      "form": "A",
+      "id": "onet-13-1161-01-03",
+      "options": [
+        "Individual keyword bids before knowing the product features",
+        "Which reporting tool layout will show weekly traffic charts",
+        "Target audience, key selling points, and launch timing",
+        "Meta tag word counts for unrelated pages on the main site"
+      ],
+      "points": 1,
+      "prompt": "Your company is launching a new product line next quarter. Before writing search ads or landing pages, what should you align on with the product and sales teams?",
+      "skillId": "work-4-a-4-a-2-e-2",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 0,
+      "difficulty": 2,
+      "explanation": "Pairing the campaign slogan with descriptive product keywords captures both people searching the new slogan and people searching the category. Asking the brand team to drop its slogan ignores brand awareness goals.",
+      "form": "A",
+      "id": "onet-13-1161-01-04",
+      "options": [
+        "Pair the slogan with clear search terms on pages and ads",
+        "Ask the brand team to replace their slogan with one exact keyword",
+        "Pause all paid search campaigns until the video promotion finishes",
+        "Bid only on competitor brand terms throughout the video launch"
+      ],
+      "points": 1,
+      "prompt": "The brand team plans a video campaign using a creative slogan that customers do not search for. How should you collaborate with them so search captures that demand?",
+      "skillId": "work-4-a-4-a-2-e-2",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 0,
+      "difficulty": 2,
+      "explanation": "Structured headings help search engines and mobile readers scan the page, compressed images protect load speed, and an early action button supports conversions. Putting main text inside images makes content harder to index and read on small screens.",
+      "form": "A",
+      "id": "onet-13-1161-01-05",
+      "options": [
+        "Use clear headings, fast images, and an early call to action",
+        "Put all main service text inside a top graphic banner image",
+        "Show a full-screen pop-up before any page content appears",
+        "Auto-play large background videos above the main page heading"
+      ],
+      "points": 1,
+      "prompt": "You are helping design a new service landing page for search visitors, most of whom use phones. Which layout choice best supports both search visibility and conversions?",
+      "skillId": "work-4-a-2-b-2-b-8",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 2,
+      "difficulty": 3,
+      "explanation": "Canonicalizing low-value filter variations to main category pages prevents duplicate URLs from wasting crawl budget without harming shopper filtering. Letting search engines index every filter combination creates thousands of near-duplicate pages.",
+      "form": "A",
+      "id": "onet-13-1161-01-06",
+      "options": [
+        "Let search engines index all filter combinations for wider reach",
+        "Redirect every filtered product URL straight to the home page",
+        "Canonicalize minor filters while keeping key category pages",
+        "Remove product filters completely so shoppers view one flat list"
+      ],
+      "points": 1,
+      "prompt": "An online store's product filters generate thousands of URL variations for color, size, and sort order. How should you design the site architecture to protect search visibility?",
+      "skillId": "work-4-a-2-b-2-b-8",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 3,
+      "difficulty": 1,
+      "explanation": "Click-through rate equals clicks divided by impressions, shown as a percentage. Dividing impressions by clicks reverses the ratio and produces a misleading number above one.",
+      "form": "A",
+      "id": "onet-13-1161-01-07",
+      "options": [
+        "=C2/B2 formatted as a decimal",
+        "=B2*C2 formatted as a percentage",
+        "=SUM(B2:C2) formatted as a decimal",
+        "=B2/C2 formatted as a percentage"
+      ],
+      "points": 1,
+      "prompt": "You export keyword data into Microsoft Excel with clicks in column B and impressions in column C. Which formula calculates click-through rate in row 2?",
+      "skillId": "excel",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 1,
+      "difficulty": 2,
+      "explanation": "A PivotTable groups thousands of rows by Campaign and Device and totals clicks and conversions automatically without formulas. Removing duplicates deletes rows rather than summing metrics across matching entries.",
+      "form": "A",
+      "id": "onet-13-1161-01-08",
+      "options": [
+        "Sort by Campaign and manually highlight each group",
+        "A PivotTable with Campaign and Device as row fields",
+        "Remove Duplicates on the Campaign and Device columns",
+        "Conditional Formatting to color-code each device type"
+      ],
+      "points": 1,
+      "prompt": "In Microsoft Excel, you have 8,000 rows of search ad data with Campaign, Device, Clicks, and Conversions. You need total clicks and conversions grouped by Campaign and Device without writing formulas. What should you use?",
+      "skillId": "excel",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 3,
+      "difficulty": 2,
+      "explanation": "Executives need the conclusion first, so stating the takeaway in the slide title beside one focused chart lets them grasp the issue quickly. Pasting raw keyword tables crowds the slide and hides the main finding.",
+      "form": "A",
+      "id": "onet-13-1161-01-09",
+      "options": [
+        "Paste the full 200-row keyword export table across two slides",
+        "List every technical crawl rule before mentioning the drop",
+        "Show ten separate screenshots of raw analytics menus in order",
+        "Put the main takeaway in the title with one focused chart"
+      ],
+      "points": 1,
+      "prompt": "You are building a Microsoft PowerPoint deck to explain a 25% drop in organic traffic to marketing executives. Which slide structure communicates the finding fastest?",
+      "skillId": "sw-microsoft-powerpoint",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 1,
+      "difficulty": 3,
+      "explanation": "A combo chart plots click volume on the primary axis and conversion rate on a secondary axis so both trends remain readable. Setting the primary axis maximum to 100 cuts off the click columns.",
+      "form": "A",
+      "id": "onet-13-1161-01-10",
+      "options": [
+        "Use a stacked column chart so clicks and rates share one bar",
+        "Use a combo chart with conversion rate on a secondary axis",
+        "Switch to a pie chart to show monthly clicks and rates together",
+        "Set the primary axis maximum to 100 so small rates appear tall"
+      ],
+      "points": 1,
+      "prompt": "In Microsoft PowerPoint, you want one slide chart showing both monthly search clicks (5,000 to 20,000) and conversion rate (2% to 4%) over a year. On a standard column chart, the rate bars are invisible. What should you do?",
+      "skillId": "sw-microsoft-powerpoint",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 0,
+      "difficulty": 1,
+      "explanation": "Searches asking for the best option for a specific need come from shoppers comparing choices in the consideration stage. Retention and referral happen only after a customer has already bought.",
+      "form": "A",
+      "id": "onet-13-1161-01-11",
+      "options": [
+        "Consideration, when shoppers compare options",
+        "Retention, after a customer finishes a purchase",
+        "Checkout, when a shopper enters payment details",
+        "Referral, when buyers recommend products to friends"
+      ],
+      "points": 1,
+      "prompt": "A user searches \"best running shoes for flat feet\" rather than \"buy Model Z running shoes size 10\". Which marketing funnel stage does this query best match?",
+      "skillId": "onet-sales-and-marketing",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 2,
+      "difficulty": 2,
+      "explanation": "When product profit margins differ, an identical cost per acquisition generates very different earnings, so gross profit return on ad spend shows where budget produces more value. Click-through rate and impressions measure engagement rather than profit.",
+      "form": "A",
+      "id": "onet-13-1161-01-12",
+      "options": [
+        "Total ad impressions across both product groups",
+        "Average click-through rate for the text headlines",
+        "Gross profit return on ad spend for each product",
+        "Total website page views per search visit"
+      ],
+      "points": 1,
+      "prompt": "A paid search campaign sells two products: a low-margin accessory and a high-margin machine. Both achieve the same cost per acquisition. Which metric best guides budget allocation?",
+      "skillId": "onet-sales-and-marketing",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 2,
+      "difficulty": 2,
+      "explanation": "A 301 Moved Permanently status sends visitors to the new URL and tells search engines to transfer ranking signals there. Returning 404 drops existing search equity, while serving 200 OK on both URLs creates duplicate pages.",
+      "form": "A",
+      "id": "onet-13-1161-01-13",
+      "options": [
+        "404 Not Found to remove old pages immediately",
+        "503 Service Unavailable during search crawls",
+        "301 Moved Permanently to pass search signals",
+        "200 OK showing identical content on both URLs"
+      ],
+      "points": 1,
+      "prompt": "During a website redesign, old product URLs are permanently moved to new addresses. Which server response status code should you ask developers to return from the old URLs?",
+      "skillId": "onet-computers-and-electronics",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 0,
+      "difficulty": 3,
+      "explanation": "A robots.txt rule stops crawling rather than indexing, so search bots cannot read any noindex directive on the page and may keep the URL listed. Removing the page with a noindex tag requires letting bots crawl it.",
+      "form": "A",
+      "id": "onet-13-1161-01-14",
+      "options": [
+        "Bots stop crawling it, so the URL can stay in search results",
+        "Search engines remove the URL from results within a few hours",
+        "Visitors arriving from site links hit a server timeout error",
+        "Browser tracking scripts on the page stop recording visits"
+      ],
+      "points": 1,
+      "prompt": "An internal thank-you page already appears in search results. A teammate suggests blocking its URL in robots.txt to remove it from search. What happens if you only add that robots.txt block?",
+      "skillId": "onet-computers-and-electronics",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 1,
+      "difficulty": 1,
+      "explanation": "When real sales continue normally while reported conversions drop to zero across every traffic channel at once, the measurement setup broke rather than campaign performance. Lowering budgets reacts to missing data instead of restoring tracking.",
+      "form": "A",
+      "id": "onet-13-1161-01-15",
+      "options": [
+        "Lower daily budgets across every paid search campaign",
+        "Check whether tracking tags broke on the order page",
+        "Rewrite landing page headlines across top categories",
+        "Switch attribution models inside the weekly slide deck"
+      ],
+      "points": 1,
+      "prompt": "Reported conversions dropped to zero across every traffic channel yesterday, yet the sales system shows normal daily orders. What should you investigate first?",
+      "skillId": "onet-complex-problem-solving",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 3,
+      "difficulty": 2,
+      "explanation": "Segmenting click cost and conversion rate by keyword match type separates broad-keyword expansion effects from landing page or competitor changes. Reverting everything at once hides which factor caused the spike.",
+      "form": "A",
+      "id": "onet-13-1161-01-16",
+      "options": [
+        "Undo every campaign and page edit at the same time",
+        "Raise product prices immediately to cover higher ad costs",
+        "Delete all broad keywords without checking their metrics",
+        "Segment click cost and conversion rate by match type"
+      ],
+      "points": 1,
+      "prompt": "Your paid search cost per acquisition jumped 60% this month after you expanded broad keywords, edited the landing page form, and a competitor cut prices. How do you isolate the cause?",
+      "skillId": "onet-complex-problem-solving",
+      "type": "mcq"
+    },
+    {
+      "checklist": [
+        "Shares converting paid search query data with the content writers",
+        "Maps high-value queries to specific organic pages or topics based on user intent",
+        "Schedules regular check-ins to review organic traffic and conversions from published pages"
+      ],
+      "difficulty": 2,
+      "form": "A",
+      "id": "onet-13-1161-01-17",
+      "points": 3,
+      "prompt": "Your paid search team knows which search queries convert best, while content writers pick blog topics without seeing that data. In 2 to 5 sentences, describe how you would coordinate both teams to improve organic search results.",
+      "skillId": "work-4-a-4-a-2-e-2",
+      "type": "short"
+    },
+    {
+      "checklist": [
+        "Organizes products under clear parent category pages in a shallow hierarchy",
+        "Uses descriptive, readable URLs that reflect the category structure",
+        "Links related categories and products internally so pages are reachable in a few clicks"
+      ],
+      "difficulty": 2,
+      "form": "A",
+      "id": "onet-13-1161-01-18",
+      "points": 3,
+      "prompt": "Your company is expanding from 5 products to 40 across four main categories. In 2 to 5 sentences, explain how you would structure the website navigation and URLs so search engines and visitors find every product easily.",
+      "skillId": "work-4-a-2-b-2-b-8",
+      "type": "short"
+    },
+    {
+      "checklist": [
+        "Uses a lookup formula such as XLOOKUP or VLOOKUP to match organic rank by keyword",
+        "Filters or sorts the combined table for keywords ranking first organically",
+        "Identifies keywords with high paid spend or poor conversions in that filtered group"
+      ],
+      "difficulty": 2,
+      "form": "A",
+      "id": "onet-13-1161-01-19",
+      "points": 3,
+      "prompt": "You have a Microsoft Excel export of 1,500 paid keywords with spend and conversions, plus a second sheet with organic rank for each keyword. In 2 to 5 sentences, describe how you would combine these sheets in Excel to find costly paid keywords that already rank first organically.",
+      "skillId": "excel",
+      "type": "short"
+    },
+    {
+      "checklist": [
+        "Verifies that conversion tracking and organic traffic tagging are firing accurately",
+        "Segments organic traffic and conversions by landing page and device to locate the drop",
+        "Compares search query impressions, clicks, and average positions before and after the drop",
+        "Checks affected pages for technical, content, or indexing changes matching the timeline",
+        "Prioritizes fixes on the highest-converting affected pages and monitors recovery afterward"
+      ],
+      "difficulty": 3,
+      "form": "A",
+      "id": "onet-13-1161-01-20",
+      "points": 5,
+      "prompt": "Practical task: Organic search conversions fell 40% over three weeks while paid search conversions stayed steady. List the steps, in order, you would take to diagnose the cause using web analytics and search data and decide on a fix.",
+      "skillId": "work-4-a-2-a-4-b-5",
+      "type": "practical"
+    }
+  ],
+  "reviewed": false,
+  "roleId": "onet-13-1161-01"
+}

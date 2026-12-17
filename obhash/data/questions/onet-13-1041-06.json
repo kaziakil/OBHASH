@@ -1,0 +1,336 @@
+{
+  "questions": [
+    {
+      "answerIndex": 1,
+      "difficulty": 2,
+      "explanation": "Marking cause and manner as pending keeps the official record accurate until laboratory tests return and can be amended later. Entering cardiac arrest states a mechanism of death rather than the underlying cause.",
+      "form": "A",
+      "id": "onet-13-1041-06-01",
+      "options": [
+        "Enter cardiac arrest as the cause and natural as the manner",
+        "Mark cause and manner as pending until test results arrive",
+        "List accidental poisoning based on medication bottles found at the scene",
+        "Leave the cause and manner lines completely blank without any note"
+      ],
+      "points": 1,
+      "prompt": "An autopsy finds no clear anatomical cause of death, and toxicology testing takes four weeks. You must file an initial death certificate now. How should you document the cause and manner?",
+      "skillId": "work-4-a-3-b-6-n-1",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 3,
+      "difficulty": 3,
+      "explanation": "Documenting the statement with clear attribution preserves investigative leads while keeping unverified remarks distinct from physical observations. Leaving the comment out loses context, and classifying suicide prematurely biases the case.",
+      "form": "A",
+      "id": "onet-13-1041-06-02",
+      "options": [
+        "Omit the neighbor's comment because unverified remarks have no place in files",
+        "Record the manner as suicide in the report based on that conversation",
+        "Include the neighbor's belief as confirmed medical history in your notes",
+        "Record the neighbor's statement clearly attributed, apart from scene facts"
+      ],
+      "points": 1,
+      "prompt": "At a fatal fall scene, a neighbor tells you the deceased had spoken about ending their life, though no note is found. How should you record this in your scene report?",
+      "skillId": "work-4-a-3-b-6-n-1",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 2,
+      "difficulty": 1,
+      "explanation": "Photographing bottles in place records their original context before packaging and sealing each container separately to protect labels and pill counts. Discarding empty bottles or combining pills destroys key evidence.",
+      "form": "A",
+      "id": "onet-13-1041-06-03",
+      "options": [
+        "Combine the remaining pills into one labeled bag to save storage space",
+        "Discard empty bottles and collect only containers that still hold pills",
+        "Photograph bottles in place, then package and seal each one separately",
+        "Leave the bottles with a family member until the autopsy is completed"
+      ],
+      "points": 1,
+      "prompt": "You find several open prescription pill bottles beside a deceased person in a bedroom. What should you do with the bottles during your scene work?",
+      "skillId": "work-4-a-1-a-1-c-1",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 0,
+      "difficulty": 2,
+      "explanation": "A continuous chain-of-custody log with signatures, dates, and times proves sealed evidence was not altered or misplaced before analysis. Packing blood tubes with a firearm risks damage or contamination, and breaking seals compromises integrity.",
+      "form": "A",
+      "id": "onet-13-1041-06-04",
+      "options": [
+        "Log every handoff with signatures, dates, and times for sealed items",
+        "Pack the blood tubes and firearm together inside one shared transport box",
+        "Send the items by regular mail and email the lab a brief case summary",
+        "Break the original scene seals at the morgue to speed up lab intake"
+      ],
+      "points": 1,
+      "prompt": "You are transferring blood samples and a recovered firearm from the morgue to an external forensic laboratory. What is required to keep this evidence admissible in court?",
+      "skillId": "work-4-a-1-a-1-c-1",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 0,
+      "difficulty": 2,
+      "explanation": "Interviewing witnesses separately keeps one person's account from shaping or altering what others remember. Questioning everyone together blends separate observations into a single unreliable story.",
+      "form": "A",
+      "id": "onet-13-1041-06-05",
+      "options": [
+        "Interview each coworker alone so their accounts do not influence others",
+        "Question all three coworkers together so they can jog each other's memory",
+        "Ask the site manager to gather written statements and email them tomorrow",
+        "Wait to interview any witnesses until the final autopsy report is ready"
+      ],
+      "points": 1,
+      "prompt": "Three coworkers witnessed a fatal fall at a warehouse and are standing together near the exit. How should you conduct your scene interviews?",
+      "skillId": "work-4-a-1-a-1-w-9",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 2,
+      "difficulty": 3,
+      "explanation": "Calm, open-ended questions clarify the sequence of events and discrepancies without making accusations that could end cooperation. Ignoring the bloodstains leaves critical scene contradictions unexplained.",
+      "form": "A",
+      "id": "onet-13-1041-06-06",
+      "options": [
+        "Confront the spouse about the bloodstains right away to get a confession",
+        "Avoid mentioning the bathroom so you do not distress a grieving person",
+        "Ask open questions about the timeline and clarify differences neutrally",
+        "Accept the living-room account and leave the bloodstains to other staff"
+      ],
+      "points": 1,
+      "prompt": "A spouse tells you their partner collapsed in the living room, yet you see bloodstains leading from the bathroom. How should you question the spouse?",
+      "skillId": "work-4-a-1-a-1-w-9",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 3,
+      "difficulty": 1,
+      "explanation": "Comparing postmortem dental X-rays and restorations against earlier dental records offers reliable scientific identification when visual recognition and fingerprints fail. Personal jewelry or clothing near a body can be misleading and cannot confirm identity alone.",
+      "form": "A",
+      "id": "onet-13-1041-06-07",
+      "options": [
+        "Match clothing brands found on the body against store receipts",
+        "Estimate the person's age from hair color and skin appearance alone",
+        "Ask a relative to identify personal items found near the doorway",
+        "Compare postmortem dental X-rays with the person's prior records"
+      ],
+      "points": 1,
+      "prompt": "A body recovered from a house fire cannot be identified visually or by fingerprints. Which method can you use next to confirm identity reliably?",
+      "skillId": "onet-medicine-and-dentistry",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 1,
+      "difficulty": 2,
+      "explanation": "Fixed lividity on the chest and abdomen of a body found face up shows blood settled while the body lay face down and remained fixed after turning. Carbon monoxide produces bright pink-red discoloration rather than dark anterior lividity.",
+      "form": "A",
+      "id": "onet-13-1041-06-08",
+      "options": [
+        "The person died less than thirty minutes before your arrival",
+        "The body stayed face down until lividity fixed, then was turned",
+        "A severe chest injury caused internal bleeding just before death",
+        "The cause of death was carbon monoxide poisoning inside the room"
+      ],
+      "points": 1,
+      "prompt": "You examine a body lying face up and notice fixed purple skin discoloration along the chest and abdomen, with pale areas on the back. What does this indicate?",
+      "skillId": "onet-medicine-and-dentistry",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 3,
+      "difficulty": 2,
+      "explanation": "Giving a realistic timeline and a set follow-up time supports the family honestly without making promises you cannot keep. Promising early release or guessing unconfirmed causes creates distress and mistrust if delays arise.",
+      "form": "A",
+      "id": "onet-13-1041-06-09",
+      "options": [
+        "Ignore her calls until every final laboratory test is complete",
+        "Promise release by tomorrow morning so she feels better right away",
+        "Share an informal guess about the cause of death to ease her worry",
+        "Give a realistic release timeline and set a clear follow-up time"
+      ],
+      "points": 1,
+      "prompt": "A grieving daughter calls daily asking when she can hold the funeral while the autopsy is still underway. How should you respond?",
+      "skillId": "onet-customer-and-personal-service",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 1,
+      "difficulty": 3,
+      "explanation": "Respecting the family's religious needs, explaining why required examinations must happen, and prioritizing the schedule balances legal duties with compassionate service. Releasing an unexplained death unexamined compromises the investigation.",
+      "form": "A",
+      "id": "onet-13-1041-06-10",
+      "options": [
+        "Decline the request briefly without explaining why an examination is needed",
+        "Respect their beliefs, explain required exams, and prioritize the schedule",
+        "Release the body immediately without examination to meet the burial window",
+        "Ask the funeral home to tell the family your office makes no accommodations"
+      ],
+      "points": 1,
+      "prompt": "A family requests the immediate release of a body for a religious burial within 24 hours, before an unexplained death investigation is complete. What is the best approach?",
+      "skillId": "onet-customer-and-personal-service",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 0,
+      "difficulty": 1,
+      "explanation": "Plain language and pausing to check understanding help grieving relatives grasp sensitive findings accurately. Reading technical pathology terms confuses non-medical listeners and increases distress.",
+      "form": "A",
+      "id": "onet-13-1041-06-11",
+      "options": [
+        "Use plain words and pause to check that they understand",
+        "Read the technical pathology terms straight from the draft report",
+        "Speak rapidly through the summary to shorten a difficult meeting",
+        "Stay silent until the parents ask specific questions about findings"
+      ],
+      "points": 1,
+      "prompt": "You are explaining preliminary autopsy findings in person to a deceased man's parents, who have no medical background. How should you speak?",
+      "skillId": "onet-speaking",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 2,
+      "difficulty": 2,
+      "explanation": "Stating what the physical evidence supports and clearly noting when survival time cannot be proved keeps testimony accurate and credible. Guessing or agreeing without proof misleads the inquest.",
+      "form": "A",
+      "id": "onet-13-1041-06-12",
+      "options": [
+        "Give your best personal guess so the hearing gets a simple yes or no",
+        "Agree with the attorney's timeline so your testimony stays brief and clear",
+        "State what the findings show and note that survival cannot be determined",
+        "Decline to answer any questions about injury timing during the hearing"
+      ],
+      "points": 1,
+      "prompt": "While testifying at an inquest, an attorney asks whether a victim could have survived if found ten minutes earlier. Your findings cannot prove this. What should you say?",
+      "skillId": "onet-speaking",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 2,
+      "difficulty": 2,
+      "explanation": "Families must learn of a death and case status through official notification before any details reach the media. Even off-the-record comments or naming the victim prematurely causes harm and breaches confidentiality.",
+      "form": "A",
+      "id": "onet-13-1041-06-13",
+      "options": [
+        "Share the preliminary cause off the record so reporting stays accurate",
+        "Confirm the victim's name only and promise the cause later that day",
+        "Decline to comment and ensure the next of kin is notified first",
+        "Refer the reporter to responding police to read the autopsy notes"
+      ],
+      "points": 1,
+      "prompt": "A local reporter calls asking for the cause of death in a high-profile case before the next of kin has been notified. What should you do?",
+      "skillId": "work-4-a-4-a-3-c-6",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 0,
+      "difficulty": 3,
+      "explanation": "Alerting emergency and safety officials immediately protects living residents from an active lethal hazard. Waiting to contact relatives, insurers, or reporters first leaves neighbors exposed to carbon monoxide.",
+      "form": "A",
+      "id": "onet-13-1041-06-14",
+      "options": [
+        "Emergency and safety officials immediately so residents are protected",
+        "The deceased tenant's relatives before alerting any public safety agency",
+        "Local news reporters so neighbors learn about the danger right away",
+        "The building's insurance carrier once the monthly case file is closed"
+      ],
+      "points": 1,
+      "prompt": "An autopsy shows a tenant died from carbon monoxide poisoning in a multi-unit apartment building, and other residents may still be at risk. Who must you inform first?",
+      "skillId": "work-4-a-4-a-3-c-6",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 1,
+      "difficulty": 1,
+      "explanation": "Coordinating trained removal staff with a body bag and stair-capable stretcher ensures safe transport, preserves trace evidence, and protects dignity. Moving the body before scene photography destroys position evidence.",
+      "form": "A",
+      "id": "onet-13-1041-06-15",
+      "options": [
+        "Ask neighbors to help carry the body down without a transfer bag",
+        "Arrange trained staff with a body bag and stair-ready stretcher",
+        "Move the body to the sidewalk before scene photographs are completed",
+        "Leave the deceased in place until a family member arranges a private car"
+      ],
+      "points": 1,
+      "prompt": "You are coordinating the removal of a deceased person from a third-floor apartment with narrow stairs to the morgue transport vehicle. What should you arrange first?",
+      "skillId": "work-4-a-4-b-4-j-9",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 3,
+      "difficulty": 2,
+      "explanation": "Unique identification tags prevent mix-ups, and overflow refrigeration with partner facilities keeps remains preserved when coolers reach capacity. Releasing unidentified victims or leaving bodies uncooled compromises preservation and identification.",
+      "form": "A",
+      "id": "onet-13-1041-06-16",
+      "options": [
+        "Hold extra bodies in an uncooled hallway until cooler space opens",
+        "Assign one shared tracking number to all six crash victims together",
+        "Release unidentified victims early to nearby funeral homes to clear racks",
+        "Tag each body uniquely and arrange overflow cold storage partners"
+      ],
+      "points": 1,
+      "prompt": "A multi-vehicle crash brings six fatalities to your facility at once, filling your main cooler. How should you coordinate operations?",
+      "skillId": "work-4-a-4-b-4-j-9",
+      "type": "mcq"
+    },
+    {
+      "checklist": [
+        "Documents the exact positions of the body, firearm, and note using photographs and written notes or sketches before touching anything",
+        "Preserves the firearm and handwritten note in separate, labeled, sealed containers to protect fingerprints, DNA, or trace evidence",
+        "Records item condition, identifying details, and chain-of-custody entries in an official property or evidence log"
+      ],
+      "difficulty": 2,
+      "form": "A",
+      "id": "onet-13-1041-06-17",
+      "points": 3,
+      "prompt": "You arrive at a home where a person died from a gunshot wound, with a handgun on the floor and a handwritten note on the desk. In 2 to 5 sentences, describe how you observe, record, and preserve this scene evidence before moving the body.",
+      "skillId": "work-4-a-1-a-1-c-1",
+      "type": "short"
+    },
+    {
+      "checklist": [
+        "Asks about the deceased's medical history, recent symptoms, and current medications or allergies",
+        "Asks when the person was last seen or heard from alive and what happened when they were found",
+        "Uses a calm, respectful, and non-judgmental tone while speaking privately"
+      ],
+      "difficulty": 2,
+      "form": "A",
+      "id": "onet-13-1041-06-18",
+      "points": 3,
+      "prompt": "You respond to an elderly person's sudden death at home where their adult child is present. In 2 to 5 sentences, explain what information you should ask the child about and how you conduct the interview.",
+      "skillId": "work-4-a-1-a-1-w-9",
+      "type": "short"
+    },
+    {
+      "checklist": [
+        "Checks postmortem changes such as rigor mortis, livor mortis, and body warmth alongside the ambient room temperature",
+        "Examines the skin, eyes, head, and hands systematically for injuries, defensive wounds, or petechiae",
+        "Documents clothing condition and any blood, fluid, or trace evidence on the body before undressing or moving it"
+      ],
+      "difficulty": 2,
+      "form": "A",
+      "id": "onet-13-1041-06-19",
+      "points": 3,
+      "prompt": "During a preliminary external examination at an unexplained death scene, you need to assess signs of trauma and time of death. In 2 to 5 sentences, describe what physical indicators you check on the body and surrounding environment.",
+      "skillId": "onet-medicine-and-dentistry",
+      "type": "short"
+    },
+    {
+      "checklist": [
+        "Reviews the autopsy, toxicology, and scene investigation reports together to confirm they align",
+        "Determines and records the specific underlying cause of death, contributing factors, and accidental manner of death",
+        "Amends or completes the official death certificate to replace the pending status",
+        "Completes all required internal case reports and closure forms with matching dates and findings",
+        "Submits the signed documents to the vital records registry and notifies authorized recipients or family of the final findings"
+      ],
+      "difficulty": 3,
+      "form": "A",
+      "id": "onet-13-1041-06-20",
+      "points": 5,
+      "prompt": "Practical task: Autopsy, toxicology, and police reports have just arrived for a pending drowning case, showing high alcohol levels and an accidental fall from a dock. List, in order, the steps to finalize the legal documentation and close the case.",
+      "skillId": "work-4-a-3-b-6-n-1",
+      "type": "practical"
+    }
+  ],
+  "reviewed": false,
+  "roleId": "onet-13-1041-06"
+}

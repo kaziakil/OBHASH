@@ -1,0 +1,336 @@
+{
+  "questions": [
+    {
+      "answerIndex": 2,
+      "difficulty": 2,
+      "explanation": "Rating specific job tasks shows exactly which workflows need training before launch. Asking only managers misses the daily struggles of front-line workers who will use the system.",
+      "form": "A",
+      "id": "onet-11-3131-00-01",
+      "options": [
+        "Ask staff to write free-form essays about every software tool they use",
+        "Send the survey only to senior managers who approved the purchase",
+        "Ask staff to rate their confidence on specific new job tasks",
+        "Wait until after launch so everyone has seen the full system"
+      ],
+      "points": 1,
+      "prompt": "A plant will switch to new scheduling software in three months. You send a training needs survey to staff. Which step makes the survey results most useful?",
+      "skillId": "work-4-a-1-a-1-n-4",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 0,
+      "difficulty": 3,
+      "explanation": "You must first confirm whether poor sales come from a skill gap or another issue like weak leads or pricing. Surveying staff on negotiation topics assumes training is the answer before checking the real cause.",
+      "form": "A",
+      "id": "onet-11-3131-00-02",
+      "options": [
+        "Check performance records and interview reps to find why sales dropped",
+        "Book a pilot negotiation session for the lowest-performing sales reps",
+        "Send a survey asking reps which negotiation topics they want covered",
+        "Review competitor training programs to match industry negotiation standards"
+      ],
+      "points": 1,
+      "prompt": "Department managers request a full negotiation workshop because their team missed sales targets for two quarters. Before designing training, what should you do first?",
+      "skillId": "work-4-a-1-a-1-n-4",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 3,
+      "difficulty": 1,
+      "explanation": "Measuring post-training error rates shows whether staff apply new skills at work. End-of-class satisfaction scores only show how much learners enjoyed the session, not whether errors dropped.",
+      "form": "A",
+      "id": "onet-11-3131-00-03",
+      "options": [
+        "How many employees signed up and attended the full session",
+        "How satisfied trainees felt on the post-class feedback form",
+        "How quickly trainees completed the classroom quiz that day",
+        "How much the team's call error rate changed after training"
+      ],
+      "points": 1,
+      "prompt": "You ran a workshop to reduce customer call-handling errors. Two months later, you want to check if the training worked on the job. What should you measure?",
+      "skillId": "work-4-a-2-a-1-b-1",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 1,
+      "difficulty": 2,
+      "explanation": "High test scores with poor on-the-job feedback show a gap between learning and workplace behavior. Retaking the written quiz only checks memory again rather than addressing coaching habits.",
+      "form": "A",
+      "id": "onet-11-3131-00-04",
+      "options": [
+        "Supervisors should retake the exact same written quiz soon",
+        "Supervisors learned the concepts but do not apply them yet",
+        "The training team should stop collecting feedback from staff",
+        "The course materials must be missing basic company policies"
+      ],
+      "points": 1,
+      "prompt": "Sixty supervisors took a coaching course, and their post-test scores averaged 90 percent. Three months later, staff still report weak feedback from supervisors. What does this show?",
+      "skillId": "work-4-a-2-a-1-b-1",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 1,
+      "difficulty": 2,
+      "explanation": "Comprehension checks reveal confusion early, and a guided demo prepares learners for the lab. Rewriting accurate slides does not fix passive delivery or missing step-by-step guidance.",
+      "form": "A",
+      "id": "onet-11-3131-00-05",
+      "options": [
+        "Rewrite all the technical slides using shorter bulleted text",
+        "Add comprehension checks and a guided demo before the lab",
+        "Assign extra reading materials before the next class begins",
+        "Turn the hands-on lab into an optional take-home worksheet"
+      ],
+      "points": 1,
+      "prompt": "You observe a new technical trainer. Trainees stay quiet during discussions and look confused during the lab exercise, though the trainer's slides are accurate. What should you recommend first?",
+      "skillId": "work-4-a-2-a-1-b-6",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 3,
+      "difficulty": 3,
+      "explanation": "Because Trainer A gets strong results with the same manual, the gap points to instruction rather than content. Rewriting the manual first wastes effort before seeing how delivery differs.",
+      "form": "A",
+      "id": "onet-11-3131-00-06",
+      "options": [
+        "Rewrite the safety manual so both classes follow clearer rules",
+        "Lower the test passing score for Trainer B's upcoming cohorts",
+        "Pair Trainer B with higher-performing learners on the schedule",
+        "Observe Trainer B's delivery to compare methods with Trainer A"
+      ],
+      "points": 1,
+      "prompt": "Two trainers teach the same safety manual. Trainer A's classes score high on engagement and pass the test. Trainer B's classes score low on both. What should you review first?",
+      "skillId": "work-4-a-2-a-1-b-6",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 0,
+      "difficulty": 1,
+      "explanation": "COUNTIF counts only cells that match a specific condition, such as \"Completed\". COUNTA counts every non-empty cell regardless of status, so it would include \"Pending\" rows too.",
+      "form": "A",
+      "id": "onet-11-3131-00-07",
+      "options": [
+        "=COUNTIF(C2:C100, \"Completed\")",
+        "=SUMIF(C2:C100, \"Completed\")",
+        "=COUNTA(C2:C100, \"Completed\")",
+        "=AVERAGE(C2:C100, \"Completed\")"
+      ],
+      "points": 1,
+      "prompt": "You track mandatory compliance training in Microsoft Excel. Column C shows each employee's status as \"Completed\" or \"Pending\". Which formula counts how many staff finished?",
+      "skillId": "excel",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 2,
+      "difficulty": 2,
+      "explanation": "A PivotTable groups all 800 rows by department and sums their costs automatically in seconds. Manually adding subtotals after sorting takes much longer and breaks easily when new rows arrive.",
+      "form": "A",
+      "id": "onet-11-3131-00-08",
+      "options": [
+        "Sort the Department column and insert manual subtotals one by one",
+        "Use Conditional Formatting to highlight each department's highest cost",
+        "Create a PivotTable with Department in Rows and Cost in Values",
+        "Apply Data Validation to restrict entries in the Cost column"
+      ],
+      "points": 1,
+      "prompt": "Your Microsoft Excel sheet logs 800 training records with Department, Course, and Cost. You need total training cost per department in one summary table. What is the fastest built-in tool?",
+      "skillId": "excel",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 0,
+      "difficulty": 2,
+      "explanation": "Editing the Slide Master updates the logo and font across all linked layouts in one step. Copying and pasting onto every slide takes much longer and often leaves alignment uneven.",
+      "form": "A",
+      "id": "onet-11-3131-00-09",
+      "options": [
+        "Edit the Slide Master and shared layouts once",
+        "Copy and paste the new logo onto all sixty slides",
+        "Export the deck to PDF and edit every page footer",
+        "Open Slide Sorter view to adjust every slide header"
+      ],
+      "points": 1,
+      "prompt": "Your 60-slide onboarding deck in Microsoft PowerPoint needs a new company logo and footer font on every slide. What is the cleanest way to apply this?",
+      "skillId": "sw-microsoft-powerpoint",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 2,
+      "difficulty": 3,
+      "explanation": "Putting detailed steps in the Notes pane keeps projected slides clean while printing cleanly as Notes Pages. Hiding extra slides creates double work and risks showing script slides by mistake.",
+      "form": "A",
+      "id": "onet-11-3131-00-10",
+      "options": [
+        "Place the full coaching scripts on each slide in small text",
+        "Hide all the detailed script slides until printing handouts",
+        "Keep slides visual and add steps in the Notes pane",
+        "Animate long paragraphs so they shrink during the live class"
+      ],
+      "points": 1,
+      "prompt": "Trainers will project your Microsoft PowerPoint deck in class and also print detailed coaching steps for facilitators. How should you build the deck?",
+      "skillId": "sw-microsoft-powerpoint",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 1,
+      "difficulty": 1,
+      "explanation": "Equipment operation requires physical skill and safe habits that learners build through demonstration and supervised practice. A classroom lecture or written manual alone cannot verify safe handling.",
+      "form": "A",
+      "id": "onet-11-3131-00-11",
+      "options": [
+        "Assign a long written equipment manual to read alone at home",
+        "Show a live demo followed by supervised practice",
+        "Give a classroom lecture about general warehouse safety rules",
+        "Send an online quiz about the names of machine parts"
+      ],
+      "points": 1,
+      "prompt": "New warehouse workers must learn how to operate a pallet jack safely before their first shift. Which training method fits this goal best?",
+      "skillId": "onet-education-and-training",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 3,
+      "difficulty": 2,
+      "explanation": "Learning objectives define what staff must do on the job so every activity and test measures the right skill. Scheduling hours or catalog text comes after deciding what learners need to achieve.",
+      "form": "A",
+      "id": "onet-11-3131-00-12",
+      "options": [
+        "To finish the course catalog page well before the budget review",
+        "To ensure every slide follows the same layout and color theme",
+        "To guarantee the workshop fills the full number of booked hours",
+        "To align all activities and tests with required job skills"
+      ],
+      "points": 1,
+      "prompt": "You are designing a new course on handling billing complaints. Why should you write clear learning objectives before creating slides and quizzes?",
+      "skillId": "onet-education-and-training",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 3,
+      "difficulty": 2,
+      "explanation": "Connecting training costs to business outcomes like retention and faster onboarding shows clear return on investment. Reporting only teaching hours shows activity, not value to the organization.",
+      "form": "A",
+      "id": "onet-11-3131-00-13",
+      "options": [
+        "Show that past trainees gave high ratings to the venue and food",
+        "Ask for last year's exact budget plus a standard cost increase",
+        "List the total classroom hours every instructor taught last year",
+        "Link program costs to lower turnover and faster onboarding"
+      ],
+      "points": 1,
+      "prompt": "You must prepare next year's training budget during a company cost freeze. Which step best justifies keeping your core leadership program funded?",
+      "skillId": "onet-administration-and-management",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 1,
+      "difficulty": 3,
+      "explanation": "Coordinating schedules around slow periods solves the production conflict without dropping safety standards. Escalating to leadership or sending warnings ignores the staffing crunch causing the pullouts.",
+      "form": "A",
+      "id": "onet-11-3131-00-14",
+      "options": [
+        "Send a formal warning email stating that classes are mandatory",
+        "Plan shorter training blocks with managers during slow hours",
+        "Replace live classes with a quick video and mark staff complete",
+        "Report operations managers to senior leadership after each miss"
+      ],
+      "points": 1,
+      "prompt": "Operations managers pull staff out of mandatory safety classes because production orders are behind. What is the best management action to fix this?",
+      "skillId": "onet-administration-and-management",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 2,
+      "difficulty": 1,
+      "explanation": "Spaced practice and active recall strengthen long-term memory for multi-step procedures. Passive watching or highlighting creates short-term familiarity that fades quickly.",
+      "form": "A",
+      "id": "onet-11-3131-00-15",
+      "options": [
+        "Listen to all twelve steps once in a single four-hour lecture",
+        "Highlight the printed emergency manual thoroughly on day one",
+        "Practice recalling the steps in short drills over weeks",
+        "Watch a trainer demonstrate all steps without taking any notes"
+      ],
+      "points": 1,
+      "prompt": "Staff must memorize a complex 12-step emergency procedure for annual audits. Which learning strategy helps them remember the steps months later?",
+      "skillId": "onet-learning-strategies",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 0,
+      "difficulty": 2,
+      "explanation": "Asking learners to explain and perform steps reveals misunderstandings immediately during training. Asking whether everything makes sense often produces polite agreement instead of checking real skill.",
+      "form": "A",
+      "id": "onet-11-3131-00-16",
+      "options": [
+        "Have recruits narrate and perform each step themselves",
+        "Speak slower while demonstrating the whole screen twice",
+        "Ask recruits if everything makes sense before ending",
+        "Give recruits a laminated screenshot after the demo"
+      ],
+      "points": 1,
+      "prompt": "Supervisors train new hires on a complex software screen, but recruits keep making mistakes later. Which strategy should you teach supervisors to use during demos?",
+      "skillId": "onet-learning-strategies",
+      "type": "mcq"
+    },
+    {
+      "checklist": [
+        "Collects learner feedback or knowledge test results at the end of onboarding",
+        "Tracks job performance metrics such as error rates, call resolution, or time to productivity",
+        "Compares results against the previous onboarding cohort or target benchmarks after 90 days"
+      ],
+      "difficulty": 2,
+      "form": "A",
+      "id": "onet-11-3131-00-17",
+      "points": 3,
+      "prompt": "Your company redesigned its two-week onboarding program for new customer support hires. In 2 to 5 sentences, describe how you would evaluate whether the new program is effective over the first 90 days.",
+      "skillId": "work-4-a-2-a-1-b-1",
+      "type": "short"
+    },
+    {
+      "checklist": [
+        "Reviews the manual against current workplace procedures or subject-matter expert input to spot outdated sections",
+        "Gathers specific feedback or observation data from staff and trainers on where learners get stuck",
+        "Checks whether instructions match the tasks learners actually perform and prioritizes fixes for high-error steps"
+      ],
+      "difficulty": 2,
+      "form": "A",
+      "id": "onet-11-3131-00-18",
+      "points": 3,
+      "prompt": "Staff say the written user manual for a core workplace tool is confusing and out of date. In 2 to 5 sentences, explain how you would evaluate the manual and decide what to update.",
+      "skillId": "work-4-a-2-a-1-b-6",
+      "type": "short"
+    },
+    {
+      "checklist": [
+        "Matches employees across both sheets using a unique identifier such as employee ID or email",
+        "Uses a lookup formula (such as XLOOKUP, VLOOKUP, or COUNTIF) to check who appears in the completion log",
+        "Filters for rows with no match or missing completion status to create the follow-up list"
+      ],
+      "difficulty": 2,
+      "form": "A",
+      "id": "onet-11-3131-00-19",
+      "points": 3,
+      "prompt": "You have two Microsoft Excel sheets: a human resources list of all active staff and a training log of completed courses. In 2 to 5 sentences, explain how you would find who still needs the course.",
+      "skillId": "excel",
+      "type": "short"
+    },
+    {
+      "checklist": [
+        "Meets with department leaders and technical experts to define the new job tasks and required skills",
+        "Reviews current staff skill records or performance data to establish baseline capabilities",
+        "Designs and distributes a targeted needs survey or skill check to affected staff across all three departments",
+        "Analyzes survey and interview findings to rank the largest skill gaps by risk and urgency",
+        "Shares a prioritized training plan with management before designing or scheduling courses"
+      ],
+      "difficulty": 3,
+      "form": "A",
+      "id": "onet-11-3131-00-20",
+      "points": 5,
+      "prompt": "Practical task: Your organization is introducing automated equipment across three departments in four months, and leaders worry about skill gaps. List the steps, in order, to run a training needs assessment before building any courses.",
+      "skillId": "work-4-a-1-a-1-n-4",
+      "type": "practical"
+    }
+  ],
+  "reviewed": false,
+  "roleId": "onet-11-3131-00"
+}

@@ -1,0 +1,336 @@
+{
+  "questions": [
+    {
+      "answerIndex": 1,
+      "difficulty": 2,
+      "explanation": "Objective notes with specific times and observed behaviors give teachers clear, fair feedback they can act on. Labeling leadership as weak is vague and unhelpful during a review.",
+      "form": "A",
+      "id": "onet-11-9031-00-01",
+      "options": [
+        "Write that the teacher shows weak classroom leadership",
+        "Record the ten-minute wait and specific behaviors seen",
+        "Ask parents whether their children seem bored at home",
+        "Wait to mention it until another teacher notices it too"
+      ],
+      "points": 1,
+      "prompt": "You observe a preschool teacher to complete an annual performance review. You notice children waiting idly for ten minutes between snack and circle time. What should you record in the review notes?",
+      "skillId": "work-4-a-2-a-1-d-4",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 3,
+      "difficulty": 3,
+      "explanation": "Balanced evaluations recognize strengths while addressing safety and record-keeping gaps with a clear plan. Skipping the issue leaves attendance records incomplete, and jumping to a formal warning skips coaching.",
+      "form": "A",
+      "id": "onet-11-9031-00-02",
+      "options": [
+        "Focus on their strong parent rapport and skip the log issue",
+        "Issue a formal written warning before discussing the cause",
+        "Ask an assistant teacher to submit the logs for them instead",
+        "Praise their parent rapport and plan a daily log routine"
+      ],
+      "points": 1,
+      "prompt": "A popular toddler teacher builds strong parent relationships, but submits daily attendance logs late three times this month. How should you handle this during their mid-year check-in?",
+      "skillId": "work-4-a-2-a-1-d-4",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 2,
+      "difficulty": 1,
+      "explanation": "New infant-room staff must know safe-sleep, emergency, and choking response practices immediately to keep babies safe. Budget tracking, event handouts, and annual summaries can be covered later.",
+      "form": "A",
+      "id": "onet-11-9031-00-03",
+      "options": [
+        "Annual budget tracking and center supply ordering rules",
+        "Designing handouts for the spring parent open house",
+        "Safe sleep, emergency exits, and choking response",
+        "Writing end-of-year family conference summaries"
+      ],
+      "points": 1,
+      "prompt": "You hired a new assistant teacher who starts Monday in the infant room. What training topic must they complete before working alone with babies?",
+      "skillId": "work-4-a-4-b-3-d-16",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 0,
+      "difficulty": 2,
+      "explanation": "Practicing realistic clean-up scenarios with coaching helps staff apply new behavior tools under pressure. Sending a longer manual or lecturing on theory alone rarely changes classroom habits.",
+      "form": "A",
+      "id": "onet-11-9031-00-04",
+      "options": [
+        "Role-play clean-up scenarios and give live coaching",
+        "Email a longer written manual for staff to read at home",
+        "Lecture for an hour about child development theory",
+        "Ask only the newest teachers to attend a repeat session"
+      ],
+      "points": 1,
+      "prompt": "Teachers say a new positive behavior method is hard to use during busy clean-up times. How should you structure your next staff training session?",
+      "skillId": "work-4-a-4-b-3-d-16",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 0,
+      "difficulty": 2,
+      "explanation": "Listing experience with the right age group and safety readiness ensures applicants match the children they will supervise. Infant routines or brochure design do not screen for school-age teaching.",
+      "form": "A",
+      "id": "onet-11-9031-00-05",
+      "options": [
+        "Experience guiding school-age groups and safety skills",
+        "Ability to design bright graphics for center brochures",
+        "Skill in organizing storage closets and supply shelves",
+        "Background in infant bottle feeding and diaper routines"
+      ],
+      "points": 1,
+      "prompt": "You need to hire an after-school teacher for children aged six to ten. Which requirement should you list first in the job posting to attract qualified applicants?",
+      "skillId": "work-4-a-4-c-2-a-5",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 2,
+      "difficulty": 3,
+      "explanation": "Checking references with past supervisors confirms how each candidate handles daily teaching, teamwork, and child safety over time. Offering the job after one brief visit risks missing past performance concerns.",
+      "form": "A",
+      "id": "onet-11-9031-00-06",
+      "options": [
+        "Offer Candidate B the job immediately based on that visit",
+        "Give both candidates a short written quiz on classroom rules",
+        "Call past supervisors to verify daily teaching and care",
+        "Select Candidate A because strong speaking aids parent talks"
+      ],
+      "points": 1,
+      "prompt": "Two finalists for a lead preschool teacher job have strong resumes. Candidate A answered interview questions smoothly, while Candidate B interacted warmly with children during a classroom visit. What is your best next step?",
+      "skillId": "work-4-a-4-c-2-a-5",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 3,
+      "difficulty": 1,
+      "explanation": "The SUM function adds every number in the range from C2 to C25 to calculate the total cost. COUNT only counts how many cells contain numbers rather than adding their values.",
+      "form": "A",
+      "id": "onet-11-9031-00-07",
+      "options": [
+        "=COUNT(C2:C25)",
+        "=AVERAGE(C2:C25)",
+        "=MAX(C2:C25)",
+        "=SUM(C2:C25)"
+      ],
+      "points": 1,
+      "prompt": "You track preschool art and snack expenses in Microsoft Excel. Column C lists each purchase amount from cell C2 to C25. Which formula calculates the total spent?",
+      "skillId": "excel",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 1,
+      "difficulty": 2,
+      "explanation": "The IF function tests whether B4 is greater than C4, returning \"Over\" when true and \"OK\" when false. COUNTIF counts cells matching one rule and cannot return custom labels for two outcomes.",
+      "form": "A",
+      "id": "onet-11-9031-00-08",
+      "options": [
+        "=COUNTIF(B4>C4, \"Over\", \"OK\")",
+        "=IF(B4>C4, \"Over\", \"OK\")",
+        "=SUMIF(B4, C4, \"Over\", \"OK\")",
+        "=IF(B4=C4, \"Over\", \"OK\")"
+      ],
+      "points": 1,
+      "prompt": "In Microsoft Excel, cell B4 holds a classroom's child count and C4 holds its maximum capacity. Which formula shows \"Over\" when B4 is greater than C4, and \"OK\" otherwise?",
+      "skillId": "excel",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 3,
+      "difficulty": 2,
+      "explanation": "Editing the slide layout inside Slide Master view places shared elements like a logo consistently on every slide using that layout. Slide Sorter only rearranges slide order and cannot add graphics.",
+      "form": "A",
+      "id": "onet-11-9031-00-09",
+      "options": [
+        "In the Speaker Notes box on the first slide",
+        "On the title slide with a Fade animation effect",
+        "Inside the Slide Sorter view before presenting",
+        "On the slide layout inside Slide Master view"
+      ],
+      "points": 1,
+      "prompt": "You are updating slides in Microsoft PowerPoint for a family orientation night. You want the center logo to appear in the exact same corner on every content slide. Where should you place it?",
+      "skillId": "sw-microsoft-powerpoint",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 1,
+      "difficulty": 3,
+      "explanation": "Presenter View shows your speaker notes on your laptop while projecting only the clean slide to the audience. Outline View and Reading View do not separate private notes from the audience display.",
+      "form": "A",
+      "id": "onet-11-9031-00-10",
+      "options": [
+        "Outline View on the main screen during the talk",
+        "Presenter View with notes typed in the Notes pane",
+        "Reading View set to repeat on the external projector",
+        "Handout Master printed onto the projected screen"
+      ],
+      "points": 1,
+      "prompt": "You will present a new preschool safety plan in Microsoft PowerPoint using a projector. You need to read your detailed talking points on your laptop while families only see clean slides. What should you use?",
+      "skillId": "sw-microsoft-powerpoint",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 0,
+      "difficulty": 1,
+      "explanation": "Three-year-olds learn language and early literacy best through brief, active play, songs, and stories rather than long periods sitting at desks. Adding drills or silent seatwork does not match their attention span.",
+      "form": "A",
+      "id": "onet-11-9031-00-11",
+      "options": [
+        "Use short hands-on play, songs, and stories instead",
+        "Keep the worksheets and add timed spelling drills",
+        "Assign the worksheets as nightly homework for parents",
+        "Seat children silently until every page is finished"
+      ],
+      "points": 1,
+      "prompt": "A new preschool teacher asks if three-year-olds should spend 45 minutes daily completing letter worksheets at desks. What should you advise?",
+      "skillId": "onet-education-and-training",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 2,
+      "difficulty": 2,
+      "explanation": "Documenting dated examples and partnering with the family helps verify patterns and plan support without jumping to conclusions. Educators should share concrete observations rather than diagnosing a delay or moving rooms right away.",
+      "form": "A",
+      "id": "onet-11-9031-00-12",
+      "options": [
+        "Move the child back into the three-year-old classroom",
+        "Remove crayons from the art table to prevent frustration",
+        "Collect dated observations and meet with the family",
+        "Diagnose a developmental delay and refer them out"
+      ],
+      "points": 1,
+      "prompt": "A four-year-old still struggles to hold crayons and rarely joins group play after three months. The teacher asks what to do first. What should you recommend?",
+      "skillId": "onet-education-and-training",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 2,
+      "difficulty": 2,
+      "explanation": "Maintaining safe adult-to-child ratios is required before rooms open, so calling substitutes and stepping in yourself keeps children safe. Merging infants with older children or opening understaffed creates immediate safety risks.",
+      "form": "A",
+      "id": "onet-11-9031-00-13",
+      "options": [
+        "Open the rooms anyway and ask parents to drop off fast",
+        "Tell arriving families the center is closed for the week",
+        "Call substitutes and step into a classroom yourself",
+        "Merge the infants and four-year-olds into one room"
+      ],
+      "points": 1,
+      "prompt": "Two teachers call in sick an hour before opening, leaving the toddler and four-year-old rooms short of required adult-to-child ratios. What should you do first?",
+      "skillId": "onet-administration-and-management",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 0,
+      "difficulty": 3,
+      "explanation": "Facility safety and sanitation repairs, such as a faulty playground gate and leaking sink, must be funded before optional equipment. Buying tricycles or dividing money for crafts leaves immediate hazards unresolved.",
+      "form": "A",
+      "id": "onet-11-9031-00-14",
+      "options": [
+        "Repair the gate latch and leak before buying tricycles",
+        "Buy new tricycles first to keep families happy at pickup",
+        "Divide the funds evenly across classrooms for craft items",
+        "Hold all funds in reserve and tie the gate shut for now"
+      ],
+      "points": 1,
+      "prompt": "Your center has limited end-of-quarter funds left. Teachers request new outdoor tricycles, while the playground gate latch is sticking and a sink leaks. How should you allocate the funds?",
+      "skillId": "onet-administration-and-management",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 1,
+      "difficulty": 1,
+      "explanation": "Supporting the child calmly eases the transition while protecting the parent's privacy, and a quiet follow-up shows care without embarrassment. Calling out in public or lecturing a stressed parent increases discomfort.",
+      "form": "A",
+      "id": "onet-11-9031-00-15",
+      "options": [
+        "Ask loudly across the lobby why they seem upset today",
+        "Calmly welcome the child and check in privately later",
+        "Tell the parent that lingering makes separation harder",
+        "Look away so the parent feels less noticed while leaving"
+      ],
+      "points": 1,
+      "prompt": "At morning drop-off, a usually cheerful parent avoids eye contact, rushes away, and looks tearful while their toddler clings to their leg. How should you respond?",
+      "skillId": "onet-social-perceptiveness",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 3,
+      "difficulty": 2,
+      "explanation": "A private one-on-one meeting uncovers underlying team concerns or workload strain without putting anyone on the spot. Calling someone out in a group meeting or sending a general email fails to resolve the root tension.",
+      "form": "A",
+      "id": "onet-11-9031-00-16",
+      "options": [
+        "Ask the veteran teacher during the meeting why they sigh",
+        "Reassign the newer teacher right away without discussion",
+        "Send an all-staff email reminding everyone to stay polite",
+        "Meet the veteran teacher privately to listen and explore"
+      ],
+      "points": 1,
+      "prompt": "During weekly staff meetings, a veteran teacher stops sharing ideas and sighs whenever a newer co-teacher speaks. What is the best way to address what you notice?",
+      "skillId": "onet-social-perceptiveness",
+      "type": "mcq"
+    },
+    {
+      "checklist": [
+        "Covers key procedures such as reading food labels, preventing cross-contact, and recognizing reaction signs",
+        "Includes hands-on practice or scenario drills, such as using a training epinephrine device or checking a sample meal list",
+        "Verifies staff readiness through a short check, quiz, or observed demonstration before the children start"
+      ],
+      "difficulty": 2,
+      "form": "A",
+      "id": "onet-11-9031-00-17",
+      "points": 3,
+      "prompt": "Several children with severe food allergies are enrolling next month. In 2 to 5 sentences, describe how you would plan and run a staff training session on allergy safety and check that staff can apply it.",
+      "skillId": "work-4-a-4-b-3-d-16",
+      "type": "short"
+    },
+    {
+      "checklist": [
+        "Uses structured job-related interview questions about teamwork, patience, and handling challenging child behavior",
+        "Includes a supervised classroom observation or trial activity to see how the candidate interacts with children",
+        "Shares realistic daily duties, hours, and expectations clearly so candidates know what the job involves"
+      ],
+      "difficulty": 2,
+      "form": "A",
+      "id": "onet-11-9031-00-18",
+      "points": 3,
+      "prompt": "Your center has had high turnover among preschool classroom aides. In 2 to 5 sentences, explain how you would run interviews and trial observations to select candidates who stay and succeed.",
+      "skillId": "work-4-a-4-c-2-a-5",
+      "type": "short"
+    },
+    {
+      "checklist": [
+        "Organizes each classroom cleanly, such as one tab per classroom or a table with classroom, child name, and date columns",
+        "Uses consistent attendance entries (such as 1/0 or P/A) so formulas can count days without manual errors",
+        "Uses summary formulas like SUM or COUNTIF to calculate child and classroom totals automatically"
+      ],
+      "difficulty": 2,
+      "form": "A",
+      "id": "onet-11-9031-00-19",
+      "points": 3,
+      "prompt": "You need a Microsoft Excel workbook to track daily child attendance across four classrooms for one month. In 2 to 5 sentences, explain how you would structure the sheets and formulas so monthly totals are accurate.",
+      "skillId": "excel",
+      "type": "short"
+    },
+    {
+      "checklist": [
+        "Observes the classroom directly and documents specific dates, incidents, and missed sanitizing steps",
+        "Meets privately with the teacher to share observed facts and ask for their perspective on what is causing the strain",
+        "Sets a written improvement plan with clear behavior expectations, coaching or training support, and deadlines",
+        "Conducts scheduled and unannounced follow-up observations to monitor progress and child safety",
+        "Reviews results with the teacher at the end of the review period and decides on next personnel actions if standards are not met"
+      ],
+      "difficulty": 3,
+      "form": "A",
+      "id": "onet-11-9031-00-20",
+      "points": 5,
+      "prompt": "Practical task: Parents and co-teachers report that an experienced lead teacher has started raising their voice at children during transitions and skipping daily sanitizing steps. List the steps you would take, in order, to evaluate the problem, support improvement, and follow up.",
+      "skillId": "work-4-a-2-a-1-d-4",
+      "type": "practical"
+    }
+  ],
+  "reviewed": false,
+  "roleId": "onet-11-9031-00"
+}

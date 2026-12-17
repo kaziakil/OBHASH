@@ -1,0 +1,336 @@
+{
+  "questions": [
+    {
+      "answerIndex": 3,
+      "difficulty": 2,
+      "explanation": "Reconciling carrier enrollment data against payroll before pay runs catches mismatches early without delaying coverage. Asking employees to check monthly shifts process control onto staff and catches errors only after pay is wrong.",
+      "form": "A",
+      "id": "onet-13-1141-00-01",
+      "options": [
+        "Ask every employee to verify their own payroll deductions monthly",
+        "Delay sending carrier updates until after the first pay run",
+        "Switch to a new insurance carrier before the next enrollment",
+        "Reconcile the carrier file against payroll before pay runs"
+      ],
+      "points": 1,
+      "prompt": "During annual benefits enrollment, payroll deductions for ten employees did not match their chosen health plans. How should you prevent this in the next cycle?",
+      "skillId": "work-4-a-4-b-4-j-8",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 1,
+      "difficulty": 3,
+      "explanation": "Staged deadlines prevent last-minute bottlenecks, and budget-limit controls stop overspending before submission. Sending more reminders alone does not prevent over-budget requests from arriving late.",
+      "form": "A",
+      "id": "onet-13-1141-00-02",
+      "options": [
+        "Send managers more reminder emails during the final week",
+        "Set staged review deadlines and lock sheets at budget limits",
+        "Reduce every department budget to absorb any late increases",
+        "Let payroll estimate raises for departments that miss deadlines"
+      ],
+      "points": 1,
+      "prompt": "Department heads often submit merit raise sheets late and over budget, delaying payroll. What process change best fixes both issues?",
+      "skillId": "work-4-a-4-b-4-j-8",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 0,
+      "difficulty": 1,
+      "explanation": "Overtime eligibility depends on legal criteria for actual job duties, not simply paying a fixed salary. Even if an employee signs an agreement, a company cannot waive statutory overtime rules.",
+      "form": "A",
+      "id": "onet-13-1141-00-03",
+      "options": [
+        "Whether the job duties legally qualify as overtime-exempt",
+        "Whether the assistant agrees to sign a fixed-pay letter",
+        "Whether other departments use fixed salaries for assistants",
+        "Whether the department budget can cover a higher base salary"
+      ],
+      "points": 1,
+      "prompt": "A manager wants to stop paying overtime to an assistant by changing them to a fixed salary, without changing their duties. What must you check first?",
+      "skillId": "work-4-a-1-a-2-k-4",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 2,
+      "difficulty": 2,
+      "explanation": "Pension compliance requires calculating missed contributions and making corrective deposits into the plan accounts. Paying a direct cash bonus does not restore lost plan benefits or fix the plan record.",
+      "form": "A",
+      "id": "onet-13-1141-00-04",
+      "options": [
+        "Start contributions next month and log the delay internally",
+        "Pay affected staff a taxable cash bonus on their next paycheck",
+        "Calculate missed contributions and correct plan accounts",
+        "Ask affected staff to sign a waiver for the missed months"
+      ],
+      "points": 1,
+      "prompt": "An audit finds that employer pension contributions started three months late for newly eligible part-time staff. What is the right compliance action?",
+      "skillId": "work-4-a-1-a-2-k-4",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 2,
+      "difficulty": 2,
+      "explanation": "Surveying employees reveals whether low uptake comes from poor awareness, hard-to-meet rules, or unhelpful offerings. Cancelling the program first removes a potentially useful benefit without knowing what failed.",
+      "form": "A",
+      "id": "onet-13-1141-00-05",
+      "options": [
+        "Cancel the benefit immediately and move funds to base pay",
+        "Compare total spending against the budget from last year",
+        "Survey staff on awareness, barriers, and course relevance",
+        "Require every manager to nominate two staff members monthly"
+      ],
+      "points": 1,
+      "prompt": "Only 3% of eligible staff use the company's new training benefit after one year. How should you evaluate why uptake is low?",
+      "skillId": "work-4-a-2-a-1-b-4",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 0,
+      "difficulty": 3,
+      "explanation": "When bonuses depend only on initial sales volume, staff may push poor-fit deals that cancel right after payout. Changing the payout schedule does not fix what the incentive rewards.",
+      "form": "A",
+      "id": "onet-13-1141-00-06",
+      "options": [
+        "The bonus metric rewards volume without checking retention",
+        "The payout schedule happens too late in the billing cycle",
+        "The fixed base salaries for sales staff remain too low",
+        "The onboarding materials need much clearer sales scripts"
+      ],
+      "points": 1,
+      "prompt": "After a new sales bonus launched, monthly sales jumped, but cancellations doubled right after payouts. What does this show about the policy?",
+      "skillId": "work-4-a-2-a-1-b-4",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 1,
+      "difficulty": 1,
+      "explanation": "AVERAGEIF calculates the mean of cells in column D only where column C matches G4. VLOOKUP returns only the first matching salary, and SUMIF adds them instead of averaging.",
+      "form": "A",
+      "id": "onet-13-1141-00-07",
+      "options": [
+        "=AVERAGE(C2:C401, D2:D401, \"G4\")",
+        "=AVERAGEIF(C2:C401, \"G4\", D2:D401)",
+        "=SUMIF(C2:C401, \"G4\", D2:D401)",
+        "=VLOOKUP(\"G4\", C2:D401, 2, FALSE)"
+      ],
+      "points": 1,
+      "prompt": "In Microsoft Excel, column C lists job grades and column D lists salaries. Which formula finds the average salary for grade \"G4\"?",
+      "skillId": "excel",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 3,
+      "difficulty": 2,
+      "explanation": "Checking B2>C2 compares each employee's salary to their own band maximum. Using >= wrongly flags staff sitting right at the band limit, and MAX checks against the highest band overall.",
+      "form": "A",
+      "id": "onet-13-1141-00-08",
+      "options": [
+        "=IF(B2>=C2, \"Above Max\", \"Within Band\")",
+        "=IF(B2<C2, \"Above Max\", \"Within Band\")",
+        "=IF(B2>MAX(C2:C200), \"Above Max\", \"Within Band\")",
+        "=IF(B2>C2, \"Above Max\", \"Within Band\")"
+      ],
+      "points": 1,
+      "prompt": "In Microsoft Excel, employee salaries are in B2:B200 and pay-band maximums are in C2:C200. Which formula flags staff paid above their band maximum?",
+      "skillId": "excel",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 1,
+      "difficulty": 2,
+      "explanation": "Editing the main Slide Master applies the logo change to every linked layout and slide at once. Notes Master only changes speaker-notes pages, not the slides shown to staff.",
+      "form": "A",
+      "id": "onet-13-1141-00-09",
+      "options": [
+        "The Header and Footer box in Notes Master",
+        "The main Slide Master in Slide Master view",
+        "Slide one, then paste the logo onto each slide",
+        "The Format Background pane on every slide"
+      ],
+      "points": 1,
+      "prompt": "You maintain a 30-slide benefits orientation deck in Microsoft PowerPoint and need to update the logo on all slides at once. What should you edit?",
+      "skillId": "sw-microsoft-powerpoint",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 3,
+      "difficulty": 3,
+      "explanation": "Using Link Data connects the chart to the source Excel file so late changes refresh in the deck. Embedding creates a disconnected copy that ignores later edits in the original workbook.",
+      "form": "A",
+      "id": "onet-13-1141-00-10",
+      "options": [
+        "Paste each chart as a static picture image",
+        "Paste using Destination Theme and Embed Workbook",
+        "Copy the numbers into a native PowerPoint table",
+        "Paste with Link Data to refresh from Excel"
+      ],
+      "points": 1,
+      "prompt": "Your Microsoft PowerPoint deck shows benefits cost charts from an Excel workbook that receives updates until the meeting starts. How should you insert the charts?",
+      "skillId": "sw-microsoft-powerpoint",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 2,
+      "difficulty": 1,
+      "explanation": "Job analysis systematically collects information about a role's duties, skills, and responsibilities so it can be graded fairly. A merit pay cycle adjusts existing employee pay rather than defining a new role.",
+      "form": "A",
+      "id": "onet-13-1141-00-11",
+      "options": [
+        "Conducting a succession review",
+        "Running a merit pay cycle",
+        "Performing a job analysis",
+        "Issuing an employee handbook"
+      ],
+      "points": 1,
+      "prompt": "Before setting a salary grade for a new role, you need facts on its duties, skills, and responsibilities. Which HR process gives you this?",
+      "skillId": "onet-personnel-and-human-resources",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 0,
+      "difficulty": 2,
+      "explanation": "Reviewing internal equity and adjusting pay for experienced staff restores fair pay progression within the grade. Regrading new hires higher distorts job classification, and keeping pay secret erodes trust.",
+      "form": "A",
+      "id": "onet-13-1141-00-12",
+      "options": [
+        "Review internal pay equity and adjust current staff in the grade",
+        "Lower the job grade for experienced staff to match their pay",
+        "Keep new-hire offers secret so current employees do not notice",
+        "Raise the job grade for new hires only to justify the higher offer"
+      ],
+      "points": 1,
+      "prompt": "Market hiring rates rose, so new hires now earn nearly as much as experienced staff in the same job grade. What should you recommend?",
+      "skillId": "onet-personnel-and-human-resources",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 0,
+      "difficulty": 2,
+      "explanation": "Listening calmly and verifying enrollment confirms whether the plan file is accurate before guiding the employee on appeal or correction steps. Sending them straight to the insurer misses potential HR enrollment errors.",
+      "form": "A",
+      "id": "onet-13-1141-00-13",
+      "options": [
+        "Listen calmly, verify enrollment status, and share next steps",
+        "Tell them to call the insurer directly since HR does not pay claims",
+        "Promise that the company will reimburse the full medical bill today",
+        "Explain that claim denials happen often and ask them to email later"
+      ],
+      "points": 1,
+      "prompt": "An upset employee calls because the health insurer denied a claim, and they blame HR. What is the best first response?",
+      "skillId": "onet-customer-and-personal-service",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 2,
+      "difficulty": 3,
+      "explanation": "Explaining the merit policy and reviewing the employee's own pay factors answers their concern while protecting coworker privacy. Sharing another worker's percentage raise still breaches confidential pay records.",
+      "form": "A",
+      "id": "onet-13-1141-00-14",
+      "options": [
+        "Share the coworker's percentage raise without naming their dollar pay",
+        "Tell the employee to ask their manager and end the meeting",
+        "Explain how merit pay is set and review their own pay factors",
+        "Promise a mid-year adjustment if they keep their performance high"
+      ],
+      "points": 1,
+      "prompt": "An employee asks why their merit raise was smaller than a coworker's and demands to see the coworker's salary. How should you respond?",
+      "skillId": "onet-customer-and-personal-service",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 3,
+      "difficulty": 1,
+      "explanation": "The policy lets staff earn leave from day one, while blocking paid use until day 90. Manager approval only allows unpaid time off, not early paid leave.",
+      "form": "A",
+      "id": "onet-13-1141-00-15",
+      "options": [
+        "They do not start accruing leave until day 90",
+        "They can take paid leave if their manager approves it",
+        "They lose any leave earned during the first 90 days",
+        "They accrue leave now, but cannot use paid leave yet"
+      ],
+      "points": 1,
+      "prompt": "A policy states: \"Full-time staff accrue leave from day one, but may use paid leave only after 90 days of service unless a manager approves an unpaid absence.\" A full-time hire asks for paid leave on day 45. What applies?",
+      "skillId": "onet-reading-comprehension",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 1,
+      "difficulty": 2,
+      "explanation": "Only regular hours between 22:00 and 06:00 qualify, which limits the shift premium to 04:00 to 06:00. The evening hour is excluded because it is overtime paid at 1.5x, and 06:00 to 08:00 is daytime.",
+      "form": "A",
+      "id": "onet-13-1141-00-16",
+      "options": [
+        "04:00 to 08:00 only",
+        "04:00 to 06:00 only",
+        "04:00 to 06:00 and 22:00 to 23:00",
+        "22:00 to 23:00 only"
+      ],
+      "points": 1,
+      "prompt": "A union contract states: \"Night shift pay adds 10% to base pay for hours worked between 22:00 and 06:00, excluding overtime hours already paid at 1.5x.\" An employee works 04:00 to 08:00 on regular time, then 22:00 to 23:00 on overtime. Which hours earn the 10% shift pay?",
+      "skillId": "onet-reading-comprehension",
+      "type": "mcq"
+    },
+    {
+      "checklist": [
+        "Confirms the legal reporting rules, required data fields, and submission deadline",
+        "Audits and cleans payroll, job classification, and employee records needed for the report",
+        "Documents the process and schedules recurring checks before future deadlines"
+      ],
+      "difficulty": 2,
+      "form": "A",
+      "id": "onet-13-1141-00-17",
+      "points": 3,
+      "prompt": "Your company recently grew past a legal headcount threshold that triggers annual workforce pay reporting. In 2 to 5 sentences, describe how you prepare the company to meet this reporting requirement.",
+      "skillId": "work-4-a-1-a-2-k-4",
+      "type": "short"
+    },
+    {
+      "checklist": [
+        "Compares leave usage and unscheduled absence data from before and after the change",
+        "Gathers feedback from employees and managers on why planned breaks are skipped",
+        "Checks differences across departments or roles to spot operational or policy barriers"
+      ],
+      "difficulty": 2,
+      "form": "A",
+      "id": "onet-13-1141-00-18",
+      "points": 3,
+      "prompt": "Six months after switching to a combined paid-time-off policy, unscheduled absences rose and staff are not taking planned breaks. In 2 to 5 sentences, explain how you would evaluate whether the policy is working.",
+      "skillId": "work-4-a-2-a-1-b-4",
+      "type": "short"
+    },
+    {
+      "checklist": [
+        "Uses a lookup formula such as XLOOKUP or VLOOKUP on Employee ID to match carrier rows against the HR active list",
+        "Filters or flags unmatched rows on the carrier sheet to identify terminated staff still billed",
+        "Brings Department onto the billing sheet and uses a PivotTable or SUMIF to total premiums by department"
+      ],
+      "difficulty": 2,
+      "form": "A",
+      "id": "onet-13-1141-00-19",
+      "points": 3,
+      "prompt": "You have an HR active-staff sheet and a monthly insurance carrier billing sheet in Microsoft Excel, both with Employee IDs. In 2 to 5 sentences, explain how you find terminated staff still being billed and total costs by department.",
+      "skillId": "excel",
+      "type": "short"
+    },
+    {
+      "checklist": [
+        "Collects current job descriptions, duties, pay rates, and benefit details for all acquired staff",
+        "Evaluates each role's actual duties to map it to existing job classifications and overtime eligibility",
+        "Compares current pay and benefits against company salary scales to identify gaps or above-band pay",
+        "Coordinates transition rules, payroll updates, and compliance checks with leadership and benefit carriers",
+        "Trains managers and communicates new grades, pay rules, and benefit changes clearly to staff"
+      ],
+      "difficulty": 3,
+      "form": "A",
+      "id": "onet-13-1141-00-20",
+      "points": 5,
+      "prompt": "Practical task: Your company acquired an 80-person firm whose job titles, benefits, and pay do not match your salary scales. List the steps, in order, to bring their roles into your classification and compensation process.",
+      "skillId": "work-4-a-4-b-4-j-8",
+      "type": "practical"
+    }
+  ],
+  "reviewed": false,
+  "roleId": "onet-13-1141-00"
+}

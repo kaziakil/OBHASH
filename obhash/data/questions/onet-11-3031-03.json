@@ -1,0 +1,336 @@
+{
+  "questions": [
+    {
+      "answerIndex": 2,
+      "difficulty": 2,
+      "explanation": "Buying bonds across target holdings puts excess cash to work while keeping portfolio exposures aligned with policy limits. Holding cash until a quarterly review leaves the fund above its 5% cash cap, and buying only one high-yielding bond concentrates credit risk.",
+      "form": "A",
+      "id": "onet-11-3031-03-01",
+      "options": [
+        "Hold the extra cash until the next quarterly portfolio review",
+        "Put all the extra cash into the single highest-yielding bond",
+        "Buy bonds across target holdings to restore policy weights",
+        "Invest the extra cash in equities to increase fund returns"
+      ],
+      "points": 1,
+      "prompt": "A large client deposit raises a bond fund's cash level to 12%, above its 5% policy limit. Which instruction should the fund manager give the trading desk?",
+      "skillId": "work-4-a-4-b-4-h-2",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 0,
+      "difficulty": 3,
+      "explanation": "Breaking a large sale into smaller orders over multiple days limits price pressure and hides trading intent. Placing a single limit order for all shares reveals heavy supply to other traders and risks leaving most of the position unsold.",
+      "form": "A",
+      "id": "onet-11-3031-03-02",
+      "options": [
+        "Split the sale into smaller orders across several days",
+        "Place a single limit order for all shares at last close",
+        "Send a single market order during the final trading hour",
+        "Broadcast the full order size to attract large buyers"
+      ],
+      "points": 1,
+      "prompt": "Your fund must sell shares equal to 80% of a stock's average daily volume. How should you direct the trading desk to reduce price impact?",
+      "skillId": "work-4-a-4-b-4-h-2",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 3,
+      "difficulty": 1,
+      "explanation": "Credit ratings evaluate the likelihood that bond issuers fail to pay interest or principal, so a drop from A to BB signals higher borrower default risk. Currency exchange risk stems from foreign currency moves rather than issuer credit quality.",
+      "form": "A",
+      "id": "onet-11-3031-03-03",
+      "options": [
+        "Currency exchange risk",
+        "Inflation rate risk",
+        "Equity dilution risk",
+        "Borrower default risk"
+      ],
+      "points": 1,
+      "prompt": "A corporate bond fund's average credit rating falls from A to BB over six months. Which risk has directly increased for the fund?",
+      "skillId": "work-4-a-1-a-2-c-5",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 1,
+      "difficulty": 2,
+      "explanation": "Tracking error measures how much a fund's returns vary from its benchmark, so a jump to 6% shows wider return divergence. Management fees are relatively steady and do not drive large swings in tracking error.",
+      "form": "A",
+      "id": "onet-11-3031-03-04",
+      "options": [
+        "The fund's management fees increased significantly this year",
+        "The fund's returns diverged sharply from the benchmark",
+        "The fund violated its maximum cash allocation policy",
+        "The benchmark lost value faster than the broad market"
+      ],
+      "points": 1,
+      "prompt": "An equity fund returned 9% while its benchmark returned 11%, and its tracking error rose from 1.5% to 6%. What does the higher tracking error show?",
+      "skillId": "work-4-a-1-a-2-c-5",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 1,
+      "difficulty": 2,
+      "explanation": "Costs billed directly to a client fund reduce investor returns, so they are only valid when the fund's governing documents allow them. Checking only the internal team budget overlooks whether investors agreed to pay for software.",
+      "form": "A",
+      "id": "onet-11-3031-03-05",
+      "options": [
+        "Whether the firm's internal team budget has funds left",
+        "Whether the fund documents allow charging that cost",
+        "Whether the fund beat its benchmark in the past year",
+        "Whether the vendor agrees to bill on an annual basis"
+      ],
+      "points": 1,
+      "prompt": "An analyst submits an invoice for external valuation software to be charged directly to a client fund. What should you verify before approving it?",
+      "skillId": "work-4-a-2-b-1-c-4",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 3,
+      "difficulty": 3,
+      "explanation": "Spending a quarter of the annual research budget only makes sense if the expected position size and return justify the outlay. Approving automatically based on yield ignores whether the position is large enough to recover the cost.",
+      "form": "A",
+      "id": "onet-11-3031-03-06",
+      "options": [
+        "Require the analyst to rely only on free public reports",
+        "Split the invoice across all funds to reduce budget impact",
+        "Approve it automatically if the bond yields above benchmark",
+        "Verify the planned position size justifies the expense"
+      ],
+      "points": 1,
+      "prompt": "An analyst requests approval for an outside review costing 25% of the annual research budget for one complex bond. What should you do before approving?",
+      "skillId": "work-4-a-2-b-1-c-4",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 0,
+      "difficulty": 1,
+      "explanation": "SUMPRODUCT multiplies each asset weight by its matching return and adds the results to give the weighted portfolio return. Multiplying the sum of weights by the sum of returns gives an unweighted sum instead of a weighted return.",
+      "form": "A",
+      "id": "onet-11-3031-03-07",
+      "options": [
+        "=SUMPRODUCT(B2:B10, C2:C10)",
+        "=AVERAGE(B2:B10, C2:C10)",
+        "=SUM(B2:B10) * SUM(C2:C10)",
+        "=AVERAGE(C2:C10) * SUM(B2:B10)"
+      ],
+      "points": 1,
+      "prompt": "In Microsoft Excel, asset weights are in B2:B10 and asset returns are in C2:C10. Which formula calculates the portfolio's weighted return?",
+      "skillId": "excel",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 2,
+      "difficulty": 2,
+      "explanation": "XIRR computes the annualized internal rate of return using both cash flows and their exact dates. IRR ignores dates and assumes every period has equal length, which distorts returns when cash flows are irregular.",
+      "form": "A",
+      "id": "onet-11-3031-03-08",
+      "options": [
+        "=IRR(B2:B25)",
+        "=NPV(0.05, B2:B25)",
+        "=XIRR(B2:B25, A2:A25)",
+        "=XNPV(0.05, B2:B25, A2:A25)"
+      ],
+      "points": 1,
+      "prompt": "In Microsoft Excel, you have fund cash flows in B2:B25 and their exact irregular dates in A2:A25. Which function calculates the annualized return?",
+      "skillId": "excel",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 0,
+      "difficulty": 2,
+      "explanation": "Slide Master view updates shared elements like logos and disclaimers across all slide layouts at once. Slide Sorter view only lets you arrange or select slides rather than edit shared layout components.",
+      "form": "A",
+      "id": "onet-11-3031-03-09",
+      "options": [
+        "In Slide Master view",
+        "In Slide Sorter view",
+        "In Reading View mode",
+        "In the Outline pane"
+      ],
+      "points": 1,
+      "prompt": "You maintain a 35-slide investor deck in Microsoft PowerPoint and must update the logo and risk disclaimer across all slide layouts. Where should you edit them?",
+      "skillId": "sw-microsoft-powerpoint",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 2,
+      "difficulty": 3,
+      "explanation": "Custom Slide Show lets you group and present a specific subset of slides without altering the main deck or creating duplicate files. Dragging slides in Slide Sorter changes the sequence for everyone on the team.",
+      "form": "A",
+      "id": "onet-11-3031-03-10",
+      "options": [
+        "Slide Sorter to drag those 10 slides to the front",
+        "Outline View to collapse the other 20 slides",
+        "Custom Slide Show to select those 10 slides",
+        "Slide Master to remove unused slide layouts"
+      ],
+      "points": 1,
+      "prompt": "Your team shares one master fund deck in Microsoft PowerPoint. You need to present a 10-slide subset without hiding slides or saving a second file. Which feature should you use?",
+      "skillId": "sw-microsoft-powerpoint",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 1,
+      "difficulty": 1,
+      "explanation": "Rising inventory or uncollected customer sales absorbs cash, which causes operating cash flow to lag behind accounting profits. Repaying loans, issuing shares, and paying dividends appear in financing cash flows rather than operating cash flows.",
+      "form": "A",
+      "id": "onet-11-3031-03-11",
+      "options": [
+        "The company repaid all of its long-term bank loans early",
+        "Profits are tied up in inventory or uncollected sales",
+        "The company issued new shares to raise cash reserves",
+        "Shareholders received an extra cash dividend payment"
+      ],
+      "points": 1,
+      "prompt": "While reviewing a company for a bond fund, you see rising operating profit but negative operating cash flow. What does this gap most likely signal?",
+      "skillId": "onet-economics-and-accounting",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 3,
+      "difficulty": 2,
+      "explanation": "When long-term yields drop below short-term yields during rate hikes, markets are pricing in slower growth and eventual rate cuts. Expectations of rapid expansion and higher inflation generally push long-term yields above short-term yields.",
+      "form": "A",
+      "id": "onet-11-3031-03-12",
+      "options": [
+        "Investors expect rapid economic expansion and rising inflation",
+        "Corporate borrowing costs will fall immediately for all firms",
+        "Short-term money market funds will suffer heavy defaults",
+        "Markets expect slower economic growth and future rate cuts"
+      ],
+      "points": 1,
+      "prompt": "Central banks raise short-term interest rates sharply to fight inflation, while long-term bond yields fall below short-term yields. What does this yield curve shift usually signal?",
+      "skillId": "onet-economics-and-accounting",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 3,
+      "difficulty": 2,
+      "explanation": "Multiplying each weight by its return gives 5.0% from equities, 1.2% from bonds, and 0.2% from cash, which sum to 6.4%. Taking a simple average gives 5.0% and wrongly treats all three asset classes as equally weighted.",
+      "form": "A",
+      "id": "onet-11-3031-03-13",
+      "options": [
+        "5.0%",
+        "6.0%",
+        "6.2%",
+        "6.4%"
+      ],
+      "points": 1,
+      "prompt": "A fund holds 50% equities, 30% bonds, and 20% cash. Those assets return 10%, 4%, and 1% over the year. What is the fund's gross return?",
+      "skillId": "onet-mathematics",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 1,
+      "difficulty": 3,
+      "explanation": "Subtracting the 3% risk-free rate and dividing by volatility gives a Sharpe ratio of 0.60 for Fund X and 0.75 for Fund Y, so Fund Y leads by 0.15. Forgetting to subtract the risk-free rate distorts both ratios and overstates the gap.",
+      "form": "A",
+      "id": "onet-11-3031-03-14",
+      "options": [
+        "Fund X, by 0.15",
+        "Fund Y, by 0.15",
+        "Fund Y, by 0.33",
+        "Fund X, by 3.00"
+      ],
+      "points": 1,
+      "prompt": "Fund X returned 12% with 15% volatility, and Fund Y returned 9% with 8% volatility. With a 3% risk-free rate, which fund achieved the higher Sharpe ratio, and by how much?",
+      "skillId": "onet-mathematics",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 2,
+      "difficulty": 1,
+      "explanation": "Only the portfolio with 72% investment-grade bonds, 8% cash, and 4% convertible bonds satisfies every rule. Falling to 68% investment-grade bonds breaches the 70% minimum, while 12% cash breaks the 10% cap and common stocks are banned.",
+      "form": "A",
+      "id": "onet-11-3031-03-15",
+      "options": [
+        "76% investment-grade bonds, 12% cash, 4% convertible bonds, 8% high-yield bonds",
+        "75% investment-grade bonds, 8% cash, 5% common stocks, 12% high-yield bonds",
+        "72% investment-grade bonds, 8% cash, 4% convertible bonds, 16% high-yield bonds",
+        "68% investment-grade bonds, 10% cash, 3% convertible bonds, 19% high-yield bonds"
+      ],
+      "points": 1,
+      "prompt": "A fund policy states: 'Hold at least 70% in investment-grade bonds. Cash may not exceed 10%. Equity exposure is banned except through convertible bonds held below 5%.' Which portfolio complies?",
+      "skillId": "onet-reading-comprehension",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 0,
+      "difficulty": 2,
+      "explanation": "Organic sales dropped 3%, showing weaker core demand, while unchanged guidance depended on a one-time asset sale rather than recurring profit. Total revenue rose 15% only because of the acquisition, and margins narrowed.",
+      "form": "A",
+      "id": "onet-11-3031-03-16",
+      "options": [
+        "Core demand shrank and guidance relies on a one-time gain",
+        "Underlying product demand grew 15% as profit margins widened",
+        "Integration expenses dropped sharply while revenue fell 15%",
+        "Management raised full-year targets based on recurring income"
+      ],
+      "points": 1,
+      "prompt": "A research note says: 'Firm Z's revenue grew 15% after acquiring a rival, while organic sales fell 3%. Operating margins narrowed as integration costs rose, though management kept full-year guidance unchanged by counting a one-time asset sale.' What can you conclude?",
+      "skillId": "onet-reading-comprehension",
+      "type": "mcq"
+    },
+    {
+      "checklist": [
+        "Checks the fund's investment policy rules for passive breaches and any required timeline to resolve them",
+        "Reviews the stock's fundamentals, valuation, and contribution to portfolio risk or concentration",
+        "Directs an orderly partial sale to bring the holding back within the 8% limit while managing trading costs"
+      ],
+      "difficulty": 2,
+      "form": "A",
+      "id": "onet-11-3031-03-17",
+      "points": 3,
+      "prompt": "One technology stock in your equity fund rallies strongly and now makes up 11% of the fund, above your 8% single-stock risk limit. In 2 to 5 sentences, describe how you would review and respond to this breach.",
+      "skillId": "work-4-a-1-a-2-c-5",
+      "type": "short"
+    },
+    {
+      "checklist": [
+        "Reviews the vendor's past pricing accuracy, timeliness, and scope changes to verify service quality justifies the cost",
+        "Checks the fund's governing documents and budget to confirm whether the fund or management firm pays the fee",
+        "Obtains competing quotes from alternative valuation providers or negotiates the fee increase before approving"
+      ],
+      "difficulty": 2,
+      "form": "A",
+      "id": "onet-11-3031-03-18",
+      "points": 3,
+      "prompt": "Your fund's independent valuation vendor proposes a 30% fee increase for next year's pricing of illiquid assets. In 2 to 5 sentences, explain what you would check before approving or rejecting the expenditure.",
+      "skillId": "work-4-a-2-b-1-c-4",
+      "type": "short"
+    },
+    {
+      "checklist": [
+        "Aggregates portfolio holding weights by sector using SUMIF, SUMIFS, or a PivotTable",
+        "Uses a lookup formula such as XLOOKUP, VLOOKUP, or INDEX/MATCH to pull benchmark sector weights and subtract them from portfolio weights",
+        "Checks accuracy by confirming portfolio weights sum to 100% and checking for missing or mismatched sector names"
+      ],
+      "difficulty": 2,
+      "form": "A",
+      "id": "onet-11-3031-03-19",
+      "points": 3,
+      "prompt": "You have two Microsoft Excel sheets: one lists every stock holding with its sector and portfolio weight, and another lists benchmark sector weights. In 2 to 5 sentences, explain how you would compute active sector weights and check for errors.",
+      "skillId": "excel",
+      "type": "short"
+    },
+    {
+      "checklist": [
+        "Verifies the redemption notice against fund liquidity rules and measures available cash against the 15% payout needed",
+        "Reviews portfolio weights and risk limits so remaining investors are not left overexposed to illiquid corporate bonds",
+        "Builds a balanced sell list across asset classes and liquidity tiers to preserve the fund's target risk profile",
+        "Directs the trading desk to execute sales in stages or controlled orders to limit market impact before the settlement deadline",
+        "Confirms trade settlement, payout delivery, and post-redemption compliance of the remaining portfolio"
+      ],
+      "difficulty": 3,
+      "form": "A",
+      "id": "onet-11-3031-03-20",
+      "points": 5,
+      "prompt": "Practical task: An institutional client requests an urgent redemption of 15% of your multi-asset fund, which holds liquid stocks and less liquid corporate bonds. List the steps, in order, to direct operations and fulfill the payout fairly.",
+      "skillId": "work-4-a-4-b-4-h-2",
+      "type": "practical"
+    }
+  ],
+  "reviewed": false,
+  "roleId": "onet-11-3031-03"
+}

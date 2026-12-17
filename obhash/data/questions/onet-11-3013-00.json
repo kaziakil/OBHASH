@@ -1,0 +1,336 @@
+{
+  "questions": [
+    {
+      "answerIndex": 1,
+      "difficulty": 2,
+      "explanation": "Steady overnight water flow in an empty building usually means a running toilet, stuck valve, or pipe leak, so inspecting fixtures and mechanical rooms finds the source quickly. Shutting off the main supply right away can disrupt fire systems and building operations before you know where the leak is.",
+      "form": "A",
+      "id": "onet-11-3013-00-01",
+      "options": [
+        "Shut off the main building water supply until the evening",
+        "Inspect plumbing fixtures and mechanical rooms for a leak",
+        "Wait until next month's utility bill to confirm the reading",
+        "Reset the water meter display so the daily log starts fresh"
+      ],
+      "points": 1,
+      "prompt": "During a morning check, you notice the building's water meter shows steady usage overnight when the building was empty. What should you do first?",
+      "skillId": "work-4-a-1-a-2-b-2",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 3,
+      "difficulty": 3,
+      "explanation": "Repeated self-clearing alerts often signal an early fault such as a drifting sensor or sticking damper, so reviewing trend data and inspecting those parts finds the root cause. Waiting for quarterly service risks a full breakdown, while raising the alarm limit only hides the warning.",
+      "form": "A",
+      "id": "onet-11-3013-00-02",
+      "options": [
+        "Raise the alarm limit slightly so brief spikes stop filling the log",
+        "Wait until the next quarterly preventive service to examine the unit",
+        "Shut down the floor's cooling during work hours to swap the controller",
+        "Review trend data and schedule an inspection of sensors and dampers"
+      ],
+      "points": 1,
+      "prompt": "Over two weeks, an air-handling unit triggers five brief high-temperature alerts that clear themselves within minutes. Cooling feels normal on the floor. What is the best action?",
+      "skillId": "work-4-a-1-a-2-b-2",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 2,
+      "difficulty": 1,
+      "explanation": "Water near live electrical equipment creates an immediate shock and fire risk, so safety hazards always take top priority. Appearance issues, quick fixes, and minor noise complaints should wait until urgent dangers are controlled.",
+      "form": "A",
+      "id": "onet-11-3013-00-03",
+      "options": [
+        "The flickering lobby light, because visitors see the entrance first",
+        "The squeaky office door, because a manager asked for a quick fix",
+        "The water leak near the electrical panel, because it is a hazard",
+        "The loose cabinet hinge, because that repair takes the least time"
+      ],
+      "points": 1,
+      "prompt": "Four repair requests arrive at the same time: a flickering lobby light, a loose cabinet hinge, a water leak near an electrical panel, and a squeaky office door. Which should your team handle first?",
+      "skillId": "work-4-a-4-b-4-j-27",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 0,
+      "difficulty": 2,
+      "explanation": "Repeated belt failure usually points to an underlying mechanical issue such as misaligned pulleys, loose mounts, or excessive load, so finding and fixing that cause stops the cycle. Stocking extra belts only speeds up repeat repairs without preventing the breakdown.",
+      "form": "A",
+      "id": "onet-11-3013-00-04",
+      "options": [
+        "Inspect pulley alignment, mounts, and load to find the root cause",
+        "Buy a bulk supply of spare belts so future swaps take less time",
+        "Install a tighter belt right away without checking the drive parts",
+        "Turn the fan off for half the day to cut wear on the replacement belt"
+      ],
+      "points": 1,
+      "prompt": "A technician keeps replacing the same broken belt on an exhaust fan every six weeks. What should you direct the team to do next?",
+      "skillId": "work-4-a-4-b-4-j-27",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 0,
+      "difficulty": 2,
+      "explanation": "Dust containment, air filtration, and clear noisy-work hours protect building occupants from harmful dust and major disruption. Propping hallway doors open is dangerous because it spreads fine concrete dust into occupied spaces and ventilation systems.",
+      "form": "A",
+      "id": "onet-11-3013-00-05",
+      "options": [
+        "Install dust barriers, air filters, and noisy-work schedules",
+        "Tell nearby office workers to wear earplugs at their desks",
+        "Prop hallway doors open so concrete dust clears out faster",
+        "Wait until the noisy work finishes before telling nearby teams"
+      ],
+      "points": 1,
+      "prompt": "Contractors will cut concrete inside an occupied office wing next week. Which step should you require before work begins?",
+      "skillId": "work-4-a-4-b-4-i-7",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 2,
+      "difficulty": 3,
+      "explanation": "Moving a wall can block sprinkler coverage, airflow, or exit paths, so you must check life-safety and building systems before approving the change. Giving verbal approval or updating drawings later risks costly rework and failed code inspections.",
+      "form": "A",
+      "id": "onet-11-3013-00-06",
+      "options": [
+        "Give verbal approval right away so the framing crew does not wait",
+        "Let the crew frame the moved wall and update the plans next month",
+        "Hold that wall to check exits, sprinklers, vents, and drawings",
+        "Reject any wall change and order the crew to stop all site work"
+      ],
+      "points": 1,
+      "prompt": "During an office renovation, the contractor asks to move a planned wall by one meter to avoid a structural column. They want to start framing today. What should you do?",
+      "skillId": "work-4-a-4-b-4-i-7",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 3,
+      "difficulty": 1,
+      "explanation": "The SUM function adds all numeric values in the selected range C2 to C50. COUNT only counts how many cells contain numbers, rather than adding their cost values.",
+      "form": "A",
+      "id": "onet-11-3013-00-07",
+      "options": [
+        "=COUNT(C2:C50)",
+        "=AVERAGE(C2:C50)",
+        "=TOTAL(C2:C50)",
+        "=SUM(C2:C50)"
+      ],
+      "points": 1,
+      "prompt": "In Microsoft Excel, your supply sheet lists item names in column A and costs in column C from row 2 to row 50. Which formula calculates the total cost?",
+      "skillId": "excel",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 1,
+      "difficulty": 2,
+      "explanation": "SUMIF checks each cell in B2:B200 for \"North Wing\" and adds the matching values from D2:D200. COUNTIF only counts matching rows and does not take a third sum range.",
+      "form": "A",
+      "id": "onet-11-3013-00-08",
+      "options": [
+        "=SUM(B2:B200, \"North Wing\", D2:D200)",
+        "=SUMIF(B2:B200, \"North Wing\", D2:D200)",
+        "=COUNTIF(B2:B200, \"North Wing\", D2:D200)",
+        "=IF(B2:B200=\"North Wing\", SUM(D2:D200))"
+      ],
+      "points": 1,
+      "prompt": "In Microsoft Excel, column B lists the building name (rows 2 to 200) and column D lists repair costs. You want the total repair cost for North Wing only. Which formula works?",
+      "skillId": "excel",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 3,
+      "difficulty": 2,
+      "explanation": "Adding the logo and footer in Slide Master applies them automatically across all slides using those layouts and keeps placement consistent. Copying onto each slide manually takes longer and causes uneven placement.",
+      "form": "A",
+      "id": "onet-11-3013-00-09",
+      "options": [
+        "Copy and paste the logo onto each of the 25 slides one by one",
+        "Add the logo to the Slide Sorter view so it covers all slides",
+        "Put the logo on slide one and duplicate that slide 24 times",
+        "Add the logo and footer to the Slide Master layouts"
+      ],
+      "points": 1,
+      "prompt": "You are updating a 25-slide facility safety training deck in Microsoft PowerPoint and need the new company logo and footer on every content slide. What is the fastest clean method?",
+      "skillId": "sw-microsoft-powerpoint",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 1,
+      "difficulty": 3,
+      "explanation": "Linking the chart lets PowerPoint pull updates made in the source Excel workbook, and keeping both files in one folder helps preserve the link. An embedded copy or static image freezes old figures and will not reflect morning updates.",
+      "form": "A",
+      "id": "onet-11-3013-00-10",
+      "options": [
+        "Paste the chart as a static image so the layout never shifts on screen",
+        "Link the Excel chart to the slide and keep both files in one folder",
+        "Embed an unlinked copy of the chart so the deck ignores external edits",
+        "Build a plain PowerPoint shape diagram instead of using Excel numbers"
+      ],
+      "points": 1,
+      "prompt": "Every month you present facility energy data in Microsoft PowerPoint, and your finance team updates the source Microsoft Excel file up to the morning of the meeting. How should you add the chart so your slides stay accurate?",
+      "skillId": "sw-microsoft-powerpoint",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 0,
+      "difficulty": 1,
+      "explanation": "Staying calm, showing empathy, gathering the exact location, and sending help resolves the tenant's problem quickly. Blaming the tenant or making excuses about old equipment only increases frustration.",
+      "form": "A",
+      "id": "onet-11-3013-00-11",
+      "options": [
+        "Acknowledge the issue, get the room number, and send help",
+        "Explain that older cooling systems always run warm on sunny mornings",
+        "Tell them to open a window and fill out an online request tomorrow",
+        "Ask why their team did not call maintenance before the meeting"
+      ],
+      "points": 1,
+      "prompt": "An office tenant calls, upset because their room has been hot all morning before a client meeting. What is the best first response?",
+      "skillId": "onet-customer-and-personal-service",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 2,
+      "difficulty": 2,
+      "explanation": "Sharing an honest timeline and offering a temporary alternative keeps staff informed and reduces daily frustration. Promising a repair date you cannot meet damages trust when the delay continues.",
+      "form": "A",
+      "id": "onet-11-3013-00-12",
+      "options": [
+        "Say nothing until the part arrives so people do not complain early",
+        "Promise the fridge will work tomorrow so staff feel less annoyed",
+        "Post the expected repair date and point staff to nearby fridges",
+        "Remove the fridge right away without offering an alternative unit"
+      ],
+      "points": 1,
+      "prompt": "A replacement part for a broken breakroom fridge is delayed by three days. What should you do for the staff who use that floor?",
+      "skillId": "onet-customer-and-personal-service",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 2,
+      "difficulty": 2,
+      "explanation": "Analyzing what caused the spike, reprioritizing non-urgent work, and notifying leadership early lets you control costs safely. Cutting all preventive inspections is risky because missed checks often cause larger, more expensive breakdowns.",
+      "form": "A",
+      "id": "onet-11-3013-00-13",
+      "options": [
+        "Stop all preventive inspections for the rest of the year to save cash",
+        "Wait until year-end close to review where the extra money went",
+        "Review repair trends, adjust non-urgent plans, and alert leadership",
+        "Move next month's contractor bills into next year's budget sheet"
+      ],
+      "points": 1,
+      "prompt": "Midway through the year, emergency repairs have used 70% of your annual maintenance budget. What should you do next?",
+      "skillId": "onet-administration-and-management",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 0,
+      "difficulty": 3,
+      "explanation": "Price alone does not measure contract value when service quality is failing, so you need enforceable improvement terms or qualified alternative bids. Renewing solely for the discount locks in poor performance, while picking an unvetted cheap bidder repeats the same risk.",
+      "form": "A",
+      "id": "onet-11-3013-00-14",
+      "options": [
+        "Require a corrective plan with clear penalties or seek other bids",
+        "Renew right away because saving 15% meets your cost-reduction target",
+        "Cut the cleaning team's hours yourself without changing the contract",
+        "Switch to the lowest-priced new bidder without checking references"
+      ],
+      "points": 1,
+      "prompt": "A cleaning contractor bids 15% less than competitors for renewal, but missed half their monthly quality checks last quarter. What should you do?",
+      "skillId": "onet-administration-and-management",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 1,
+      "difficulty": 1,
+      "explanation": "Clear plain language paired with a demonstration and teach-back confirms that every team member understands the safe procedure. Reading a technical manual word for word often loses listeners and hides misunderstandings.",
+      "form": "A",
+      "id": "onet-11-3013-00-15",
+      "options": [
+        "Read the entire manufacturer safety manual aloud without stopping",
+        "Give plain steps, demonstrate, and ask staff to repeat key points",
+        "Rush through the safety rules so the crew gets onto the floor fast",
+        "Use formal chemical names so new staff know the rules are strict"
+      ],
+      "points": 1,
+      "prompt": "You are leading a 15-minute briefing to teach new cleaners how to safely mix cleaning solutions. How should you speak and check understanding?",
+      "skillId": "onet-speaking",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 3,
+      "difficulty": 2,
+      "explanation": "Leaders need to know when the outage happens, which areas are affected, what backup exists, and what their teams must prepare right up front. Opening with deep wiring details wastes limited time and delays key decisions.",
+      "form": "A",
+      "id": "onet-11-3013-00-16",
+      "options": [
+        "Spend four minutes on wiring details before mentioning the shutdown",
+        "Leave out the backup power limits so department heads stay calm",
+        "Ask each department head to read the contractor's technical quote",
+        "State the date, impact, backup plan, and action needed first"
+      ],
+      "points": 1,
+      "prompt": "A main electrical switch needs a planned four-hour weekend shutdown for urgent repairs. You have five minutes to brief department heads. How should you structure your talk?",
+      "skillId": "onet-speaking",
+      "type": "mcq"
+    },
+    {
+      "checklist": [
+        "Confirms safety locks and tags are removed and the area is clear before testing",
+        "Observes a test run to verify the generator operates properly under normal or load conditions",
+        "Reviews the service report and updates the facility maintenance log with the work done"
+      ],
+      "difficulty": 2,
+      "form": "A",
+      "id": "onet-11-3013-00-17",
+      "points": 3,
+      "prompt": "In 2 to 5 sentences, explain how you check and accept a major repair on a building's backup generator from an outside contractor before returning it to normal standby service.",
+      "skillId": "work-4-a-4-b-4-j-27",
+      "type": "short"
+    },
+    {
+      "checklist": [
+        "Inspects life-safety and building systems such as alarms, exits, lighting, and climate control",
+        "Records unfinished or defective items on a defect list with deadlines for correction",
+        "Collects final approvals, warranties, and updated building drawings before sign-off"
+      ],
+      "difficulty": 2,
+      "form": "A",
+      "id": "onet-11-3013-00-18",
+      "points": 3,
+      "prompt": "A contractor finishes renovating an office floor and says it is ready for staff to move in. In 2 to 5 sentences, describe what you check during the final walkthrough before accepting the space.",
+      "skillId": "work-4-a-4-b-4-i-7",
+      "type": "short"
+    },
+    {
+      "checklist": [
+        "Calculates or compares each contract's end date against today's date using an Excel date formula",
+        "Highlights or filters rows where 60 days or fewer remain, such as with conditional formatting or a filter",
+        "Keeps end dates stored as real Excel dates and sorts upcoming expirations in order"
+      ],
+      "difficulty": 2,
+      "form": "A",
+      "id": "onet-11-3013-00-19",
+      "points": 3,
+      "prompt": "You manage a Microsoft Excel sheet tracking 150 facility service contracts with vendor names, monthly fees, and end dates. In 2 to 5 sentences, explain how you set up the sheet to quickly spot contracts ending in the next 60 days.",
+      "skillId": "excel",
+      "type": "short"
+    },
+    {
+      "checklist": [
+        "Measures the real room temperature and checks the cooling unit for faults such as tripped power or blocked airflow",
+        "Takes immediate steps to protect equipment, such as adding temporary cooling and alerting the IT team",
+        "Inspects the monitoring sensor and dashboard connection to explain why the false normal reading appeared",
+        "Arranges repair or calibration for both the cooling system and the faulty monitoring sensor",
+        "Tests the updated alarm system to confirm alerts trigger accurately and logs the incident"
+      ],
+      "difficulty": 3,
+      "form": "A",
+      "id": "onet-11-3013-00-20",
+      "points": 5,
+      "prompt": "Practical task: You arrive at work and notice the main server room is unusually warm, even though the monitoring dashboard shows normal temperature. Write the steps you would take, in order, to respond and prevent a repeat issue.",
+      "skillId": "work-4-a-1-a-2-b-2",
+      "type": "practical"
+    }
+  ],
+  "reviewed": false,
+  "roleId": "onet-11-3013-00"
+}

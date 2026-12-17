@@ -1,0 +1,336 @@
+{
+  "questions": [
+    {
+      "answerIndex": 3,
+      "difficulty": 2,
+      "explanation": "Recording the outage and giving a supervised retest protects both fairness and accurate course placement. Scoring incomplete work or placing affected students into the lowest course misrepresents their actual skill level.",
+      "form": "A",
+      "id": "onet-11-9033-00-01",
+      "options": [
+        "Score only their finished items and ignore the missed section",
+        "Place all affected students into the lowest remedial course",
+        "Require the whole incoming class to retake the exam",
+        "Record the outage and arrange a fresh supervised test"
+      ],
+      "points": 1,
+      "prompt": "An admissions director oversees online placement exams for new students. After the first session, several students report that the screen froze for ten minutes, cutting their working time short. What is the best action?",
+      "skillId": "work-4-a-2-a-1-c-2",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 1,
+      "difficulty": 3,
+      "explanation": "Students who earn extra points put in different effort than students without that incentive, which distorts comparisons of learning outcomes across sections. Extra points in one class do not alter the pass mark or grading rules for the other sections.",
+      "form": "A",
+      "id": "onet-11-9033-00-02",
+      "options": [
+        "Students with extra credit may stop attending the rest of the course",
+        "Uneven incentives alter student effort and skew section comparisons",
+        "Extra points change the pass mark for the other five course sections",
+        "Faculty will need extra time to recalculate final semester averages"
+      ],
+      "points": 1,
+      "prompt": "A department chair gives a common mid-program skills test across six course sections to check learning progress. One instructor offers students bonus points for high scores, while the other five do not. Why should the chair address this before using the results?",
+      "skillId": "work-4-a-2-a-1-c-2",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 0,
+      "difficulty": 1,
+      "explanation": "Confirming the exact learning outcomes first ensures every test item measures what graduates are supposed to know. Practical details such as rooms, layout, and grade deadlines can only be settled after the test content is defined.",
+      "form": "A",
+      "id": "onet-11-9033-00-03",
+      "options": [
+        "The exact learning outcomes the exam must measure",
+        "The room numbers where students will take the exam",
+        "The font size and paper color for printed booklets",
+        "The date when final course grades go to the registrar"
+      ],
+      "points": 1,
+      "prompt": "An academic dean is helping faculty prepare an exit exam to measure graduating students' core skills. What should the team confirm before writing individual test questions?",
+      "skillId": "work-4-a-2-a-1-c-3",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 2,
+      "difficulty": 2,
+      "explanation": "A shared scoring rubric tested on sample responses aligns graders before live placement begins. Replacing short answers with true-or-false items would stop the test from measuring actual writing ability.",
+      "form": "A",
+      "id": "onet-11-9033-00-04",
+      "options": [
+        "Increase the word limit required for each student response",
+        "Replace all short-answer prompts with true-or-false items",
+        "Draft a clear rubric and test it on sample papers",
+        "Let each faculty grader set their own passing threshold"
+      ],
+      "points": 1,
+      "prompt": "A college team writes a new short-answer placement test to assign students to introductory writing courses. Before giving it to all incoming students, what step ensures graders score answers consistently?",
+      "skillId": "work-4-a-2-a-1-c-3",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 2,
+      "difficulty": 2,
+      "explanation": "Addressing misunderstandings immediately with another practice case builds accuracy before advisors counsel students. Rushing through the slides or skipping exercises leaves half the new staff unprepared for real appointments.",
+      "form": "A",
+      "id": "onet-11-9033-00-05",
+      "options": [
+        "Move through the rest of the slides quickly to stay on schedule",
+        "Call only on experienced staff to answer the remaining questions",
+        "Pause to address common errors and run another practice case",
+        "Skip the rest of the exercises and email a policy manual later"
+      ],
+      "points": 1,
+      "prompt": "A financial aid director is leading a workshop for new advisors on explaining student loan rules accurately. Half the trainees struggle during a practice exercise. What should the director do next?",
+      "skillId": "work-4-a-4-b-3-d-16",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 0,
+      "difficulty": 3,
+      "explanation": "High session ratings without accurate job performance show a gap in skill transfer, which realistic case practice and follow-up coaching directly fix. Adding more lectures or a terminology quiz only tests recall rather than improving actual faculty evaluations.",
+      "form": "A",
+      "id": "onet-11-9033-00-06",
+      "options": [
+        "Add realistic case practice with follow-up coaching",
+        "Invite senior speakers to share inspiring leadership stories",
+        "Expand the program into three full days of policy lectures",
+        "Require trainees to pass a short quiz on policy definitions"
+      ],
+      "points": 1,
+      "prompt": "An academic affairs vice president runs an annual training program for new department chairs on faculty evaluation. Last year's trainees rated the sessions highly, yet formal review errors doubled. What change will best improve the training?",
+      "skillId": "work-4-a-4-b-3-d-16",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 1,
+      "difficulty": 1,
+      "explanation": "Filtering Column C hides non-matching entries so only rows marked 'Admitted' remain visible. Sorting only changes the row order without hiding applicants with other statuses.",
+      "form": "A",
+      "id": "onet-11-9033-00-07",
+      "options": [
+        "Use Sort A to Z on Column C",
+        "Apply a Filter to Column C",
+        "Use Freeze Panes on Row 1",
+        "Apply Wrap Text to Column C"
+      ],
+      "points": 1,
+      "prompt": "An admissions director tracks applications in Microsoft Excel. Column A holds student names, Column B holds high school names, and Column C holds admission status. Which tool shows only rows marked 'Admitted'?",
+      "skillId": "excel",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 3,
+      "difficulty": 2,
+      "explanation": "Making the inflation cell an absolute reference (`$E$1`) keeps every copied formula pointing to `E1` instead of shifting down to empty cells below it. Locking `B2` instead would freeze the wrong cell and repeat the first department's total.",
+      "form": "A",
+      "id": "onet-11-9033-00-08",
+      "options": [
+        "Format cell `E1` as a percentage before copying",
+        "Wrap `B2*E1` inside a `SUM` function",
+        "Change `B2` to `$B$2` before dragging down",
+        "Change `E1` to `$E$1` before dragging down"
+      ],
+      "points": 1,
+      "prompt": "A dean builds a Microsoft Excel budget sheet with departmental supply totals in `B2:B10` and a single inflation rate in cell `E1`. When copying the formula `=B2*E1` down to row 10, rows below row 2 return zeros. What fixes the formula?",
+      "skillId": "excel",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 1,
+      "difficulty": 2,
+      "explanation": "Editing the Slide Master applies shared logos and heading styles across every slide layout automatically. Format Painter only copies formatting onto existing text boxes one by one and cannot place a logo onto all slides at once.",
+      "form": "A",
+      "id": "onet-11-9033-00-09",
+      "options": [
+        "Use Format Painter on every slide title",
+        "Edit the Slide Master under View",
+        "Apply a Morph transition to all slides",
+        "Open Slide Sorter and select all slides"
+      ],
+      "points": 1,
+      "prompt": "A college president is building a 25-slide strategic plan deck in Microsoft PowerPoint. The university logo and a uniform heading font must apply to all slides automatically. Which feature should the president edit?",
+      "skillId": "sw-microsoft-powerpoint",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 3,
+      "difficulty": 3,
+      "explanation": "Embedding stores the chart data inside the presentation file so it opens cleanly without internet access, and testing offline confirms nothing is broken. Keeping a cloud link active risks missing updates or link errors at the venue, while exporting to video removes presenter pacing during questions.",
+      "form": "A",
+      "id": "onet-11-9033-00-10",
+      "options": [
+        "Enable AutoSave so the file updates before the session",
+        "Export the slides as an auto-playing video with set timing",
+        "Keep the cloud link active so the chart refreshes on launch",
+        "Embed the chart data in the file and test it offline"
+      ],
+      "points": 1,
+      "prompt": "An admissions director prepares a Microsoft PowerPoint deck for an off-campus recruitment fair with no internet access. The deck includes a chart linked to a cloud spreadsheet that updates daily. What should the director do before leaving?",
+      "skillId": "sw-microsoft-powerpoint",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 2,
+      "difficulty": 1,
+      "explanation": "Reviewing recent invoices shows whether the spending came from one-time annual purchases, billing errors, or unexpected waste before cutting classes. Waiting for the year-end audit would allow overspending to continue unchecked.",
+      "form": "A",
+      "id": "onet-11-9033-00-11",
+      "options": [
+        "Cancel all remaining lab courses for the academic year",
+        "Wait until the year-end financial audit to investigate",
+        "Check recent invoices to trace the overrun",
+        "Ask faculty to pay for future lab supplies personally"
+      ],
+      "points": 1,
+      "prompt": "A department chair discovers that lab supply spending has reached 90 percent of the annual budget only four months into the academic year. What should the chair do first?",
+      "skillId": "onet-administration-and-management",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 0,
+      "difficulty": 2,
+      "explanation": "Cross-training available admissions staff balances seasonal demand without adding permanent payroll costs. Shortening counter hours only pushes the backlog onto later days and worsens student delays.",
+      "form": "A",
+      "id": "onet-11-9033-00-12",
+      "options": [
+        "Cross-train available staff to assist during peak registration",
+        "Shorten registrar counter hours each day to limit line length",
+        "Hire ten permanent full-time clerks for the whole academic year",
+        "Move all student course registration deadlines to winter break"
+      ],
+      "points": 1,
+      "prompt": "During fall registration, students wait over two hours at the registrar counter while nearby admissions staff have light workloads. How should the vice president address this operational bottleneck?",
+      "skillId": "onet-administration-and-management",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 0,
+      "difficulty": 2,
+      "explanation": "Examining placement accuracy, syllabus demands, and student drop patterns identifies the true cause of the high failure rate before making major changes. Ordering a higher pass rate or dropping the course requirement could weaken program standards without fixing preparation gaps.",
+      "form": "A",
+      "id": "onet-11-9033-00-13",
+      "options": [
+        "Examine placement data, syllabus rigor, and drop patterns",
+        "Direct faculty to pass at least eighty percent of students",
+        "Drop calculus as a requirement across every degree program",
+        "Replace all introductory math instructors before next term"
+      ],
+      "points": 1,
+      "prompt": "A community college finds that 45 percent of students fail an introductory calculus course, delaying graduation across several programs. What should the academic dean do first to address this?",
+      "skillId": "onet-education-and-training",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 2,
+      "difficulty": 3,
+      "explanation": "Aligning transfer credit guides with partner schools and advising early prevents students from taking mismatched courses before they transfer. Waiving prerequisites risks student failure in advanced classes, while extra summer courses only react after time is already lost.",
+      "form": "A",
+      "id": "onet-11-9033-00-14",
+      "options": [
+        "Run extra summer catch-up courses after transfer students enroll",
+        "Allow academic advisors to waive prerequisites upon student request",
+        "Align transfer credit guides with partner schools and advise early",
+        "Require incoming transfers to take placement exams in every major"
+      ],
+      "points": 1,
+      "prompt": "A university notices that many transfer students complete all general credits on time but lose a full year because their prior courses do not match upper-level prerequisites. Which institutional change best solves this?",
+      "skillId": "onet-education-and-training",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 3,
+      "difficulty": 1,
+      "explanation": "The policy caps warned students at 12 credits and requires an advisor meeting before week four, while keeping 12 credits as full-time status. Meeting an advisor does not allow a warned student to exceed the 12-credit limit.",
+      "form": "A",
+      "id": "onet-11-9033-00-15",
+      "options": [
+        "The student loses full-time status for taking 12 credits",
+        "The student may keep 15 credits after meeting an advisor",
+        "The student must wait until week four to drop extra credits",
+        "The student must drop to 12 credits and meet their advisor"
+      ],
+      "points": 1,
+      "prompt": "Read this college policy: 'Students on academic warning may take at most 12 credits next term and must meet their advisor before week four. Full-time status requires 12 credits.' A warned student plans to take 15 credits. What must happen?",
+      "skillId": "onet-reading-comprehension",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 1,
+      "difficulty": 2,
+      "explanation": "Because the proposal is for a new degree submitted after March 1, it cannot start in autumn and must go through both the faculty senate and the board. Dean-only approval applies only to minor course updates, not new degrees.",
+      "form": "A",
+      "id": "onet-11-9033-00-16",
+      "options": [
+        "The academic dean may approve the proposal alone for autumn",
+        "It misses autumn and requires both senate and board review",
+        "The proposal needs only faculty senate approval before autumn",
+        "Board approval alone lets the program launch in the autumn"
+      ],
+      "points": 1,
+      "prompt": "Read this rule: 'New degree proposals require faculty senate review before board approval. Proposals submitted after March 1 cannot start in the autumn term, though minor course updates need only dean approval.' A chair submits a new degree on March 15 for autumn. What follows?",
+      "skillId": "onet-reading-comprehension",
+      "type": "mcq"
+    },
+    {
+      "checklist": [
+        "Calls for writing new test items aligned with current course learning objectives",
+        "Plans multiple test versions or a rotating question bank to reduce sharing",
+        "Includes a review or trial run to check difficulty and clarity before launch"
+      ],
+      "difficulty": 2,
+      "form": "A",
+      "id": "onet-11-9033-00-17",
+      "points": 3,
+      "prompt": "Your college runs the same paper math placement test every semester, and students now share memorized answers online. In 2 to 5 sentences, explain how you would lead faculty to prepare a secure replacement test.",
+      "skillId": "work-4-a-2-a-1-c-3",
+      "type": "short"
+    },
+    {
+      "checklist": [
+        "Prioritizes essential day-one tasks such as the grading system and student support policies",
+        "Includes hands-on practice or role-play rather than lecture only",
+        "Provides quick-reference guides or follow-up check-ins after classes begin"
+      ],
+      "difficulty": 2,
+      "form": "A",
+      "id": "onet-11-9033-00-18",
+      "points": 3,
+      "prompt": "Twenty new part-time instructors start teaching in three weeks, and many have never used the college's grading system or student support policies. In 2 to 5 sentences, describe how you would structure and deliver their orientation training.",
+      "skillId": "work-4-a-4-b-3-d-16",
+      "type": "short"
+    },
+    {
+      "checklist": [
+        "Uses a PivotTable or a SUMIF formula to group balances by department",
+        "Places departments as categories and sums the unpaid balance column",
+        "Verifies the summary grand total matches the raw sheet's total balance"
+      ],
+      "difficulty": 2,
+      "form": "A",
+      "id": "onet-11-9033-00-19",
+      "points": 3,
+      "prompt": "You have a Microsoft Excel sheet with 3,000 student rows showing department, degree level, and unpaid balance. In 2 to 5 sentences, explain how you would build a summary table of total unpaid balance by department.",
+      "skillId": "excel",
+      "type": "short"
+    },
+    {
+      "checklist": [
+        "Schedules standardized in-person and supervised remote testing options before registration",
+        "Collects and approves accommodation requests ahead of test day",
+        "Trains proctors on uniform rules, timing, and handling technical or conduct issues",
+        "Monitors test delivery and tracks completion across all three campuses",
+        "Reviews scores with advisors to place students in appropriate courses and support"
+      ],
+      "difficulty": 3,
+      "form": "A",
+      "id": "onet-11-9033-00-20",
+      "points": 5,
+      "prompt": "Practical task: Your college must administer a diagnostic writing and math assessment to 1,200 incoming students across three campuses before registration opens. Some students need testing accommodations, and others live far from campus. List, in order, the steps you would take to run this assessment fairly and use the results.",
+      "skillId": "work-4-a-2-a-1-c-2",
+      "type": "practical"
+    }
+  ],
+  "reviewed": false,
+  "roleId": "onet-11-9033-00"
+}

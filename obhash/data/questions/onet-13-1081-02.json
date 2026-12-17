@@ -1,0 +1,336 @@
+{
+  "questions": [
+    {
+      "answerIndex": 2,
+      "difficulty": 2,
+      "explanation": "Mapping all variants to one standard route code ensures shipments group accurately in cost reports. Importing the raw spellings as received would split one route across three separate totals.",
+      "form": "A",
+      "id": "onet-13-1081-02-01",
+      "options": [
+        "Import every row exactly as sent so the original carrier text stays intact",
+        "Remove rows with short names and keep only the most common spelling",
+        "Map every spelling to one standard route code before loading the file",
+        "Create three new route profiles in the database so all rows load"
+      ],
+      "points": 1,
+      "prompt": "A carrier sends a weekly shipment file where the same route appears as 'North-Port', 'north port', and 'N-Port'. You must load this into the logistics database for cost reports. What should you do first?",
+      "skillId": "work-4-a-3-b-6-h-14",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 0,
+      "difficulty": 3,
+      "explanation": "Saving a new entry with a future start date updates upcoming plans while keeping past 18-day baselines intact. Overwriting the old value would distort historical planned-versus-actual delivery reports.",
+      "form": "A",
+      "id": "onet-13-1081-02-02",
+      "options": [
+        "Save a new 24-day lead-time entry with a future start date",
+        "Overwrite the current 18-day value with 24 days across the lane table",
+        "Wait until next month and adjust past delivery targets to 24 days",
+        "Open a duplicate lane record and hide all earlier shipment history"
+      ],
+      "points": 1,
+      "prompt": "An ocean carrier increases transit time on a key lane from 18 days to 24 days starting next month. Historical reports still compare past planned versus actual delivery times. How should you update the logistics database?",
+      "skillId": "work-4-a-3-b-6-h-14",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 3,
+      "difficulty": 1,
+      "explanation": "Subtracting the 80 reserved units leaves 40 available units, which is below the 50-unit safety target and covers only two days of demand. Counting total on-hand stock ignores existing order commitments.",
+      "form": "A",
+      "id": "onet-13-1081-02-03",
+      "options": [
+        "The warehouse has 120 unreserved units ready for new customer orders",
+        "Current inventory exceeds safety stock and covers six full days",
+        "Reserved customer orders should be canceled to protect safety stock",
+        "Available stock is below the safety target with two days of cover"
+      ],
+      "points": 1,
+      "prompt": "A warehouse shows 120 units of a spare part on hand, 80 units reserved for tomorrow's orders, and a safety stock target of 50 units. Daily demand averages 20 units. What does this tell you?",
+      "skillId": "work-4-a-4-c-3-g-4",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 1,
+      "difficulty": 2,
+      "explanation": "Because the missing 150 units match the container still at the port, the system likely recorded the receipt too early. Assuming a shelf counting error overlooks the exact match with the pending shipment.",
+      "form": "A",
+      "id": "onet-13-1081-02-04",
+      "options": [
+        "The hub staff miscounted the physical shelf stock by exactly 150 units",
+        "The in-transit container was received in the system before arrival",
+        "Outbound orders of 150 units were shipped without any packing slips",
+        "The port customs broker moved 150 units to a different ocean carrier"
+      ],
+      "points": 1,
+      "prompt": "Your inventory system shows 500 units at a regional hub, but the hub manager counts only 350 on the shelf. An inbound container of 150 units is still at the port awaiting customs release. What likely caused the gap?",
+      "skillId": "work-4-a-4-c-3-g-4",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 1,
+      "difficulty": 2,
+      "explanation": "Breaking down delays by route and asking the carrier for root causes reveals whether the problem is a local bottleneck or broader failure. Dropping the carrier immediately risks losing capacity before knowing the cause.",
+      "form": "A",
+      "id": "onet-13-1081-02-05",
+      "options": [
+        "Drop the carrier from all routes immediately to protect service scores",
+        "Break down delays by route and ask the carrier for root causes",
+        "Lower the company on-time target to 75% so the dashboard turns green",
+        "Wait another full month to see whether the carrier recovers alone"
+      ],
+      "points": 1,
+      "prompt": "Your weekly tracking dashboard shows on-time delivery for one trucking carrier dropped from 95% to 78% over three weeks, while all other carriers stayed above 94%. What is your best next step?",
+      "skillId": "work-4-a-1-a-2-b-20",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 3,
+      "difficulty": 3,
+      "explanation": "Since picking and carrier transit times did not change, the three extra days occur during order release, paperwork, or waiting for pickup. Auditing highway transit speeds targets a stage that is already steady.",
+      "form": "A",
+      "id": "onet-13-1081-02-06",
+      "options": [
+        "Audit carrier highway transit speeds to recover the missing three days",
+        "Add warehouse picking shifts to reduce picking time under one day",
+        "Switch to larger delivery trucks to reduce total outbound trips",
+        "Measure order release, paperwork, and dock pickup wait times"
+      ],
+      "points": 1,
+      "prompt": "Total customer lead time rose from 6 days to 9 days this month. Carrier transit times stayed steady at 4 days, and warehouse picking still takes 1 day. Where should you look next?",
+      "skillId": "work-4-a-1-a-2-b-20",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 0,
+      "difficulty": 1,
+      "explanation": "SUMIF adds values in column E only for rows where column B matches Apex Freight. VLOOKUP would return only the first matching shipment cost rather than the total.",
+      "form": "A",
+      "id": "onet-13-1081-02-07",
+      "options": [
+        "=SUMIF(B2:B500, \"Apex Freight\", E2:E500)",
+        "=COUNTIF(B2:B500, \"Apex Freight\", E2:E500)",
+        "=VLOOKUP(\"Apex Freight\", B2:E500, 4, FALSE)",
+        "=SUM(B2:B500, \"Apex Freight\", E2:E500)"
+      ],
+      "points": 1,
+      "prompt": "In an Excel shipment log, column B lists carrier names and column E lists freight cost. You need the total freight cost for shipments by 'Apex Freight' only. Which formula works?",
+      "skillId": "excel",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 2,
+      "difficulty": 2,
+      "explanation": "A PivotTable groups thousands of rows by Carrier and Lane, and a calculated field divides total cost by total weight automatically. Conditional Formatting only highlights cells and cannot aggregate totals across groups.",
+      "form": "A",
+      "id": "onet-13-1081-02-08",
+      "options": [
+        "Apply Conditional Formatting to highlight high-cost rows in the table",
+        "Use Text to Columns to split the Carrier and Lane names into cells",
+        "Create a PivotTable with a calculated field for cost per kilogram",
+        "Run Remove Duplicates on the Lane column to shorten the worksheet"
+      ],
+      "points": 1,
+      "prompt": "You have 12,000 shipment rows in Excel with columns for Ship Date, Carrier, Lane, Weight, and Cost. You must quickly compare average cost per kilogram across each Carrier and Lane without writing complex formulas. What tool should you use?",
+      "skillId": "excel",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 0,
+      "difficulty": 2,
+      "explanation": "A sorted bar chart with a clear headline lets operations managers spot the largest delay driver immediately. Pasting a full spreadsheet makes numbers unreadable and obscures the main takeaway.",
+      "form": "A",
+      "id": "onet-13-1081-02-09",
+      "options": [
+        "Show a sorted bar chart with a title stating the top delay cause",
+        "Paste the full 200-row carrier spreadsheet onto the slide as a table",
+        "Put all five numbers inside a dense paragraph in 10-point font",
+        "Use a 3D pie chart with exploding slices and no data labels"
+      ],
+      "points": 1,
+      "prompt": "You are building a PowerPoint deck to brief operations managers on quarterly ocean freight delays. One slide shows five delay causes with exact minutes and percentages. How should you present this data?",
+      "skillId": "sw-microsoft-powerpoint",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 2,
+      "difficulty": 3,
+      "explanation": "Linking charts to Excel refreshes figures automatically when data changes, while Slide Master keeps fonts and layouts uniform across slides. Taking fresh screenshots still leaves charts static and prone to sizing or version errors.",
+      "form": "A",
+      "id": "onet-13-1081-02-10",
+      "options": [
+        "Take fresh screenshots of each Excel chart and resize them manually",
+        "Retype every monthly table manually inside PowerPoint text boxes",
+        "Link charts to the workbook and control layout via Slide Master",
+        "Save the Excel sheets as PDF pages and place them on each slide"
+      ],
+      "points": 1,
+      "prompt": "Every month you update 15 PowerPoint charts showing freight spend, on-time rates, and back orders from an Excel workbook. Last month, copying and pasting static images caused mismatched fonts and outdated numbers. What is the best PowerPoint workflow?",
+      "skillId": "sw-microsoft-powerpoint",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 1,
+      "difficulty": 1,
+      "explanation": "A handheld barcode scanner reads printed label codes straight into the tracking app, eliminating manual typing mistakes. A network router moves data across devices but cannot read labels.",
+      "form": "A",
+      "id": "onet-13-1081-02-11",
+      "options": [
+        "A wireless network router installed inside the shipping office",
+        "A handheld barcode scanner linked to the tracking app",
+        "A wide desktop monitor mounted above the loading bay door",
+        "A backup battery unit connected under the dock supervisor desk"
+      ],
+      "points": 1,
+      "prompt": "A warehouse wants dock workers to log pallet movements faster without typing 14-digit container codes by hand. Which device directly reads printed labels into the tracking system?",
+      "skillId": "onet-computers-and-electronics",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 3,
+      "difficulty": 2,
+      "explanation": "Displaying UTC timestamps as local time shifts every arrival by the time-zone offset. A satellite signal loss would delay or drop updates rather than shift all timestamps uniformly.",
+      "form": "A",
+      "id": "onet-13-1081-02-12",
+      "options": [
+        "The ocean vessel's satellite antenna is losing GPS signal at sea",
+        "The carrier's billing server is rejecting electronic data messages",
+        "The warehouse barcode scanners have low battery voltage on the dock",
+        "The tracking interface is missing a time-zone conversion on import"
+      ],
+      "points": 1,
+      "prompt": "An ocean carrier's electronic tracking feed sends shipment timestamps in Coordinated Universal Time (UTC), while your web system displays local warehouse time without converting the zone. Containers appear to arrive six hours early. What is the cause?",
+      "skillId": "onet-computers-and-electronics",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 3,
+      "difficulty": 2,
+      "explanation": "Combining steady weekly LTL shipments into full-truckload runs reduces cost per pallet and minimizes handling. Splitting into parcels or switching to air freight would raise shipping costs sharply.",
+      "form": "A",
+      "id": "onet-13-1081-02-13",
+      "options": [
+        "Move all weekly pallet shipments from road trucking to air freight",
+        "Break the 18 pallets into single-box express parcel deliveries",
+        "Add expedite fees so carriers pick up smaller loads every day",
+        "Consolidate the weekly pallets into full-truckload shipments"
+      ],
+      "points": 1,
+      "prompt": "You ship 18 pallets weekly from one factory to one distribution center. Currently you book three separate less-than-truckload (LTL) pickups each week at high per-pallet rates. Demand is steady and delivery takes three days. How can you cut freight cost?",
+      "skillId": "onet-transportation",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 1,
+      "difficulty": 3,
+      "explanation": "Splitting the order protects factory assembly by flying only the urgent 400 kilograms while keeping heavy standard stock on low-cost ocean freight. Air-freighting all 12,400 kilograms would waste freight budget unnecessarily.",
+      "form": "A",
+      "id": "onet-13-1081-02-14",
+      "options": [
+        "Send the entire 12,400-kilogram order by air freight immediately",
+        "Air-freight the 400-kilogram parts and keep standard stock on ocean",
+        "Hold both shipments at origin until port congestion clears completely",
+        "Reroute all 12,400 kilograms by ocean without telling the factory"
+      ],
+      "points": 1,
+      "prompt": "Severe congestion at your main destination port adds 14 days to ocean transit. A factory needs 400 kilograms of critical components in 5 days to avoid halting assembly, while 12,000 kilograms of standard stock can wait 3 weeks. What should you recommend?",
+      "skillId": "onet-transportation",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 2,
+      "difficulty": 1,
+      "explanation": "Because 10 hours is inside the 24-hour cutoff and lacks operations clearance, the bulletin states the container rolls over to next week's sailing. It neither loads on the current vessel nor cancels permanently.",
+      "form": "A",
+      "id": "onet-13-1081-02-15",
+      "options": [
+        "The container loads onto this week's sailing as planned",
+        "The carrier cancels the entire shipment permanently",
+        "The container rolls over to next week's sailing",
+        "Operations grants automatic approval before vessel cutoff"
+      ],
+      "points": 1,
+      "prompt": "A carrier bulletin states: 'Booking changes submitted at least 24 hours before vessel cutoff are accepted without penalty. Changes within 24 hours roll the container to next week's sailing unless cleared by operations.' A change arrives 10 hours before cutoff without clearance. What happens?",
+      "skillId": "onet-reading-comprehension",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 0,
+      "difficulty": 2,
+      "explanation": "Dry cartons exceed 500 units with no exception so they ship direct to store, whereas frozen meals fall under the refrigerated exception and must route through the hub. Exceeding 500 units does not override the temperature exception.",
+      "form": "A",
+      "id": "onet-13-1081-02-16",
+      "options": [
+        "Frozen meals go to the hub; dry cartons ship direct to store",
+        "Both orders ship direct to store because each exceeds 500 units",
+        "Both orders route through the central hub to share one delivery",
+        "Dry cartons go to the central hub; frozen meals ship to store"
+      ],
+      "points": 1,
+      "prompt": "A supplier agreement states: 'Orders over 500 units qualify for direct-to-store delivery, except hazardous items and refrigerated goods, which must route through the central hub.' You order 700 frozen meals and 600 dry cartons. How must each ship?",
+      "skillId": "onet-reading-comprehension",
+      "type": "mcq"
+    },
+    {
+      "checklist": [
+        "Compares Warehouse B's available stock against its own upcoming demand and safety stock before moving units",
+        "Evaluates transfer lead time and shipping cost against waiting for the next supplier replenishment at Warehouse A",
+        "Updates inventory and back-order records in the system once the transfer or replenishment decision is made"
+      ],
+      "difficulty": 2,
+      "form": "A",
+      "id": "onet-13-1081-02-17",
+      "points": 3,
+      "prompt": "Warehouse A has a back order of 300 units for a fast-selling item and zero stock on hand. Warehouse B has 500 surplus units of the same item with low local demand. In 2 to 5 sentences, explain how you would assess and resolve this inventory imbalance.",
+      "skillId": "work-4-a-4-c-3-g-4",
+      "type": "short"
+    },
+    {
+      "checklist": [
+        "Categorizes the mismatched invoices by carrier, lane, and charge type (such as wait-time fees or fuel adjustments)",
+        "Verifies whether extra charges match actual shipment events or reflect billing errors against contracted rates",
+        "Contacts the carrier or updates internal rate tables and tracks the error rate in future audits"
+      ],
+      "difficulty": 2,
+      "form": "A",
+      "id": "onet-13-1081-02-18",
+      "points": 3,
+      "prompt": "During a monthly audit, you notice 20% of trucking invoices show higher charges than the contracted route quotes, delaying finance approval. In 2 to 5 sentences, describe how you would monitor and fix this process breakdown.",
+      "skillId": "work-4-a-1-a-2-b-20",
+      "type": "short"
+    },
+    {
+      "checklist": [
+        "Uses a lookup formula such as XLOOKUP, VLOOKUP, or MATCH to search each invoice Shipment ID in the dispatch log",
+        "Identifies unmatched invoices by filtering for or handling lookup errors such as #N/A or IFERROR flags",
+        "Checks that Shipment ID formatting (such as extra spaces or text versus number types) matches across both sheets so valid matches are not missed"
+      ],
+      "difficulty": 2,
+      "form": "A",
+      "id": "onet-13-1081-02-19",
+      "points": 3,
+      "prompt": "You have an Excel sheet of carrier invoices and a second sheet of warehouse dispatch logs, both containing Shipment IDs. Some invoiced shipments are missing from the dispatch log. In 2 to 5 sentences, explain how you would use Excel to find the missing matches.",
+      "skillId": "excel",
+      "type": "short"
+    },
+    {
+      "checklist": [
+        "Backs up or exports the current lane, carrier, and rate records before making database changes",
+        "Creates the new consolidator profile with standardized carrier codes, service levels, and lane mappings",
+        "Sets future effective start dates on new lane assignments while keeping old forwarders active for in-transit shipments",
+        "Tests sample bookings, electronic tracking feeds, and performance reports in a test run or small batch before full cutover",
+        "Retires or marks the old forwarders inactive only after open shipments close, keeping historical records intact for reporting"
+      ],
+      "difficulty": 3,
+      "form": "A",
+      "id": "onet-13-1081-02-20",
+      "points": 5,
+      "prompt": "Practical task: A new global consolidator will replace two regional forwarders next month across 40 shipping lanes. You must update the logistics database without breaking active shipment tracking or historical performance reports. List the steps you would take, in order.",
+      "skillId": "work-4-a-3-b-6-h-14",
+      "type": "practical"
+    }
+  ],
+  "reviewed": false,
+  "roleId": "onet-13-1081-02"
+}

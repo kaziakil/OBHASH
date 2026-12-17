@@ -1,0 +1,336 @@
+{
+ "roleId": "onet-27-3041-00",
+ "reviewed": false,
+ "questions": [
+  {
+   "id": "onet-27-3041-00-01",
+   "skillId": "work-4-a-2-a-2-a-7",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 2,
+   "prompt": "A draft says: \"Attendance at the festival rose by 50%, from 200 people to 250.\" You have confirmed that both attendance numbers are right. What should you do with the percentage?",
+   "options": [
+    "Change it to 25%",
+    "Change it to 20%",
+    "Change it to 80%",
+    "Leave it at 50%"
+   ],
+   "answerIndex": 0,
+   "explanation": "The rise is 50 people, and 50 / 200 = 25%. The writer mixed up the number of extra people with the percentage.",
+   "points": 1
+  },
+  {
+   "id": "onet-27-3041-00-02",
+   "skillId": "work-4-a-2-a-2-a-7",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 3,
+   "prompt": "A writer uses a striking figure about food waste. She shows you three news sites that give the same figure. All three link to one blog post, which names no source. What should you do?",
+   "options": [
+    "Keep the figure, because three separate sites agree on it",
+    "Keep the figure and name the largest news site as the source",
+    "Keep the figure, but add the word \"about\" in front of it",
+    "Hold the figure until its original source can be found"
+   ],
+   "answerIndex": 3,
+   "explanation": "Three sites that repeat one blog are still only one source, and that source is unproven. Naming a news site would hide this from readers.",
+   "points": 1
+  },
+  {
+   "id": "onet-27-3041-00-03",
+   "skillId": "work-4-a-3-b-6-l-5",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 1,
+   "prompt": "A news story says that the city swimming pool will close in June for repairs and open again in September. Which headline is best?",
+   "options": [
+    "Council makes a big decision about sport",
+    "City pool to close in June for repairs",
+    "Swimmers shocked as city loses its pool",
+    "Why swimming is good for your health"
+   ],
+   "answerIndex": 1,
+   "explanation": "It gives the main fact clearly and correctly. Saying that the city loses its pool is more dramatic, but it is false because the pool will open again.",
+   "points": 1
+  },
+  {
+   "id": "onet-27-3041-00-04",
+   "skillId": "work-4-a-3-b-6-l-5",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 2,
+   "prompt": "You are writing a newsletter article for residents about a new parking app. From next month, drivers must pay through it. Which order suits these readers best?",
+   "options": [
+    "History of parking, reasons for the app, what changes for drivers",
+    "Quotes from the app's makers, how to use it, what changes for drivers",
+    "What changes for drivers, how to use the app, reasons for it",
+    "Reasons for the app, quotes from its makers, history of parking"
+   ],
+   "answerIndex": 2,
+   "explanation": "Residents first need to know what they must do, and then how. Background and reasons can come last because readers may stop early.",
+   "points": 1
+  },
+  {
+   "id": "onet-27-3041-00-05",
+   "skillId": "work-4-a-3-b-6-p-1",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 2,
+   "prompt": "You are writing an editorial, an article that gives your newspaper's opinion. It argues that libraries should open longer. Which approach will persuade doubtful readers best?",
+   "options": [
+    "Give both sides equal space and leave readers to guess your view",
+    "State your view, support it with facts and answer the cost objection",
+    "Keep your view secret until the last line, so that it surprises readers",
+    "Repeat your view in stronger words at the start of every paragraph"
+   ],
+   "answerIndex": 1,
+   "explanation": "Doubtful readers need a clear view, evidence and an honest answer to their main objection. Repeating a view more strongly adds no reason to accept it.",
+   "points": 1
+  },
+  {
+   "id": "onet-27-3041-00-06",
+   "skillId": "work-4-a-3-b-6-p-1",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 3,
+   "prompt": "You are writing a profile of a chef. In the interview, he says that his former business partner stole money from him. He offers no proof. What should you do with this claim?",
+   "options": [
+    "Print it as a direct quote, because the chef said it and not you",
+    "Look for evidence and ask the partner to respond before using it",
+    "Print it without the partner's name, to protect that person",
+    "Print it with the word \"allegedly\" in front of \"stole\""
+   ],
+   "answerIndex": 1,
+   "explanation": "A serious claim about a real person needs evidence and a fair chance to reply. Using a quote or the word \"allegedly\" still spreads an unchecked claim, and people may recognise an unnamed partner.",
+   "points": 1
+  },
+  {
+   "id": "onet-27-3041-00-07",
+   "skillId": "excel",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 1,
+   "prompt": "Your Excel sheet lists 150 stories. A \"Status\" column says \"Draft\", \"Awaiting edit\" or \"Done\". You want to see only the stories awaiting an edit and keep the others in the sheet. What should you use?",
+   "options": [
+    "Delete the rows that have another status",
+    "Merge the cells in the Status column",
+    "Filter the Status column for that value",
+    "Freeze the Status column on the screen"
+   ],
+   "answerIndex": 2,
+   "explanation": "A filter hides the other rows for now and keeps them in the sheet. Deleting rows gives the same view but loses the other stories.",
+   "points": 1
+  },
+  {
+   "id": "onet-27-3041-00-08",
+   "skillId": "excel",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 2,
+   "prompt": "Cells B2:B60 hold the section of each article, and D2:D60 hold its word count. You need the total number of words for the \"Sport\" section. Which formula is right?",
+   "options": [
+    "=COUNTIF(B2:B60,\"Sport\")",
+    "=SUMIF(D2:D60,\"Sport\",B2:B60)",
+    "=SUM(D2:D60,\"Sport\")",
+    "=SUMIF(B2:B60,\"Sport\",D2:D60)"
+   ],
+   "answerIndex": 3,
+   "explanation": "SUMIF checks the section in column B and then adds the matching word counts in column D. COUNTIF would only tell you how many Sport articles there are.",
+   "points": 1
+  },
+  {
+   "id": "onet-27-3041-00-09",
+   "skillId": "sw-adobe-photoshop",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 2,
+   "prompt": "A photo is 1,200 pixels wide. The printer needs 300 pixels per inch. Without adding pixels in Photoshop, what is the widest you can print the photo at that quality?",
+   "options": [
+    "12 inches",
+    "3 inches",
+    "6 inches",
+    "4 inches"
+   ],
+   "answerIndex": 3,
+   "explanation": "1,200 pixels divided by 300 pixels per inch is 4 inches. Printing it wider spreads the same pixels over more paper, so the photo looks less sharp.",
+   "points": 1
+  },
+  {
+   "id": "onet-27-3041-00-10",
+   "skillId": "sw-adobe-photoshop",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 3,
+   "prompt": "A news photo shows a protest at dusk. The designer suggests four Photoshop edits before it runs with a news report. Which one is acceptable?",
+   "options": [
+    "Remove a passer-by with the Clone Stamp tool",
+    "Lighten the whole photo slightly with Levels",
+    "Copy part of the crowd to fill an empty corner",
+    "Move two speakers closer to fit the column"
+   ],
+   "answerIndex": 1,
+   "explanation": "A slight change to the light of the whole photo makes it clearer and does not change what happened. Removing even one passer-by makes the photo show something untrue.",
+   "points": 1
+  },
+  {
+   "id": "onet-27-3041-00-11",
+   "skillId": "onet-communications-and-media",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 1,
+   "prompt": "There is a large fire at a warehouse. The fire service confirms the fire, but reports of injuries come only from unknown people online. What should your first web story say?",
+   "options": [
+    "Nothing, until every detail of the fire is known",
+    "That people are hurt, because many posts say so",
+    "That nobody is hurt, because nothing is confirmed",
+    "What is confirmed, and that more details will follow"
+   ],
+   "answerIndex": 3,
+   "explanation": "Readers get the confirmed news quickly and nothing false. A lack of confirmed injuries does not prove that nobody is hurt.",
+   "points": 1
+  },
+  {
+   "id": "onet-27-3041-00-12",
+   "skillId": "onet-communications-and-media",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 2,
+   "prompt": "You edit a local daily newspaper. Four stories are ready, and one must take the top of the front page tomorrow. Which should it be?",
+   "options": [
+    "A local designer wins a prize abroad",
+    "The yearly flower show opens next month",
+    "Half the town will have no water tomorrow",
+    "The mayor gives a talk on local history"
+   ],
+   "answerIndex": 2,
+   "explanation": "It affects many readers and they must act on it at once. The prize is good local news, but it can run lower on the page without harm.",
+   "points": 1
+  },
+  {
+   "id": "onet-27-3041-00-13",
+   "skillId": "onet-customer-and-personal-service",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 2,
+   "prompt": "A reader emails to say that her late father's name was spelled wrongly in yesterday's article. What is the best response?",
+   "options": [
+    "Check the name, correct the article, apologise and tell her",
+    "Tell her that the writer supplied the name, not the editor",
+    "Thank her, and take more care with names in future articles",
+    "Ask her to wait while you find out which person made the error"
+   ],
+   "answerIndex": 0,
+   "explanation": "The error is checked and fixed, and she knows about it. Promising more care in future leaves the wrong name in place.",
+   "points": 1
+  },
+  {
+   "id": "onet-27-3041-00-14",
+   "skillId": "onet-customer-and-personal-service",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 3,
+   "prompt": "The magazine goes to print tomorrow. An author is upset by your edits. You see that one edit changed his meaning, but the others fixed errors or made the text clearer. What should you do?",
+   "options": [
+    "Fix the changed meaning and explain the other edits",
+    "Keep every edit, because the editor decides the final text",
+    "Bring back his first draft in full to keep him happy",
+    "Move the article to a later issue until he feels calmer"
+   ],
+   "answerIndex": 0,
+   "explanation": "This repairs your own mistake and keeps the changes that help readers. Bringing back the whole draft would also bring back its errors.",
+   "points": 1
+  },
+  {
+   "id": "onet-27-3041-00-15",
+   "skillId": "onet-reading-comprehension",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 1,
+   "prompt": "A writer's note says: \"Please run my article on 4 May. If the photos are not ready by then, run it on 11 May. Do not run it without photos.\" The photos will arrive on 6 May. When should the article run?",
+   "options": [
+    "On 4 May, without the photos",
+    "On 6 May, as the photos arrive",
+    "On 11 May, with the photos",
+    "On 4 May, with other photos"
+   ],
+   "answerIndex": 2,
+   "explanation": "The photos are not ready on 4 May, so the note gives 11 May. The note does not offer 6 May as a choice, even though the photos arrive that day.",
+   "points": 1
+  },
+  {
+   "id": "onet-27-3041-00-16",
+   "skillId": "onet-reading-comprehension",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 2,
+   "prompt": "A report says: \"Sales of printed books fell in the first half of the year, but strong autumn sales left the yearly total slightly above last year's.\" Which headline matches the report?",
+   "options": [
+    "Autumn sales lift printed books above last year",
+    "Printed book sales fall for the year despite autumn",
+    "Printed book sales grow steadily through the year",
+    "Printed book sales far above last year after autumn"
+   ],
+   "answerIndex": 0,
+   "explanation": "The report says that autumn sales took the yearly total above last year's. The total was only slightly higher, so \"far above\" is wrong.",
+   "points": 1
+  },
+  {
+   "id": "onet-27-3041-00-17",
+   "skillId": "work-4-a-3-b-6-l-5",
+   "form": "A",
+   "type": "short",
+   "difficulty": 2,
+   "prompt": "Rewrite this notice in plain language for all library visitors: \"In view of maintenance works, the main entrance shall be inaccessible to patrons on Sunday from 8 am to noon; utilisation of the north entrance is advised.\" Then name one change that makes it clearer.",
+   "checklist": [
+    "Says that the main entrance is closed on Sunday from 8 am to noon",
+    "Tells visitors to use the north entrance",
+    "Names a real change, such as a simpler word or a shorter sentence"
+   ],
+   "points": 3
+  },
+  {
+   "id": "onet-27-3041-00-18",
+   "skillId": "work-4-a-3-b-6-p-1",
+   "form": "A",
+   "type": "short",
+   "difficulty": 2,
+   "prompt": "You want to write a feature for a general magazine about volunteers who repair broken household items for free. Explain your angle, who you would speak to, and why readers would care.",
+   "checklist": [
+    "Gives one clear angle and not only the general topic",
+    "Names at least two kinds of people or sources to speak to",
+    "Gives a reason that the topic matters to readers, such as saving money or reducing waste"
+   ],
+   "points": 3
+  },
+  {
+   "id": "onet-27-3041-00-19",
+   "skillId": "excel",
+   "form": "A",
+   "type": "short",
+   "difficulty": 2,
+   "prompt": "You manage 12 writers and often notice late articles only on the day they are due. Describe an Excel sheet that would warn you earlier. Say which columns it has and how late work stands out.",
+   "checklist": [
+    "Includes columns for the article, the writer and the due date",
+    "Includes a column for status or the date received",
+    "Uses conditional formatting, a formula or sorting by date so that late or nearly due articles stand out"
+   ],
+   "points": 3
+  },
+  {
+   "id": "onet-27-3041-00-20",
+   "skillId": "work-4-a-2-a-2-a-7",
+   "form": "A",
+   "type": "practical",
+   "difficulty": 3,
+   "prompt": "Practical task: A new writer sends you an article on local air quality. It includes two statistics, a quote from a scientist and the date of a past event. It goes to print in four hours. List the steps you would take, in order, to check it and decide what to print.",
+   "checklist": [
+    "Marks every fact that needs checking, including names, numbers, dates and quotes",
+    "Asks the writer for the sources or interview notes",
+    "Checks the statistics against the original study or official data",
+    "Confirms the quote with the scientist or with a recording",
+    "Removes or holds back any claim that cannot be confirmed before the deadline"
+   ],
+   "points": 5
+  }
+ ]
+}

@@ -1,0 +1,336 @@
+{
+  "questions": [
+    {
+      "answerIndex": 3,
+      "difficulty": 2,
+      "explanation": "Combining all daily entries by greenhouse lets you compare conditions and growth across all houses when planning schedules. Keeping only one greenhouse's logs hides problems in the other two.",
+      "form": "A",
+      "id": "onet-11-9013-00-01",
+      "options": [
+        "Keep only the logs from your highest-yielding greenhouse",
+        "Replace all future written logs with quick visual checks",
+        "File the loose paper sheets sorted only by worker name",
+        "Combine daily entries into one summary per greenhouse"
+      ],
+      "points": 1,
+      "prompt": "You manage three greenhouses that grow young tomato plants. Workers record daily temperature, watering time, and plant height on paper logs. Before planning next month's schedule, what should you do with these logs?",
+      "skillId": "work-4-a-2-a-2-c-1",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 1,
+      "difficulty": 3,
+      "explanation": "Matching Pond A's morning readings to Pond B's check time avoids time-of-day bias while noting the missing hours keeps the limit clear. Averaging all hourly readings against one morning check distorts temperature and oxygen comparisons.",
+      "form": "A",
+      "id": "onet-11-9013-00-02",
+      "options": [
+        "Average all hourly Pond A readings against Pond B's single check",
+        "Match Pond A morning readings to Pond B and note missing hours",
+        "Repeat Pond B morning values across every hour to fill the table",
+        "Exclude Pond B from the summary until sensors are installed there"
+      ],
+      "points": 1,
+      "prompt": "At a fish hatchery, two ponds had low survival of young fish (fry) last week. Pond A uses hourly water sensors, while Pond B uses morning manual checks. How should you compile this data to compare both ponds?",
+      "skillId": "work-4-a-2-a-2-c-1",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 0,
+      "difficulty": 1,
+      "explanation": "Recording repairs right away keeps an accurate service history so you can spot recurring issues and plan upkeep. Deleting older notes or skipping inspections removes the history needed to prevent breakdowns.",
+      "form": "A",
+      "id": "onet-11-9013-00-03",
+      "options": [
+        "To track repair history and plan future upkeep accurately",
+        "To avoid inspecting the pump during the rest of the season",
+        "To let crew members skip writing daily irrigation schedules",
+        "To delete older service notes from the previous farm year"
+      ],
+      "points": 1,
+      "prompt": "A crew finishes repairing the main irrigation pump and replacing worn valves. Why should you record this work in the equipment maintenance log right away?",
+      "skillId": "work-4-a-3-b-6-h-5",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 2,
+      "difficulty": 2,
+      "explanation": "Adding a dated correction note preserves an honest audit trail for required reports. Erasing the original entry removes traceability, and leaving a known error makes the report inaccurate.",
+      "form": "A",
+      "id": "onet-11-9013-00-04",
+      "options": [
+        "Erase the wrong entry completely so the compliance sheet looks clean",
+        "Leave the wrong block number unchanged to match all earlier copies",
+        "Add a dated correction note naming the right block and editor",
+        "Wait until the yearly inspection and adjust all records together"
+      ],
+      "points": 1,
+      "prompt": "While reviewing last week's nursery pest-control log for a required government report, you notice a worker entered the wrong block number. How should you update the record?",
+      "skillId": "work-4-a-3-b-6-h-5",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 2,
+      "difficulty": 2,
+      "explanation": "Focusing limited water on sensitive, high-value crops keeps key stock alive instead of letting every crop fall below survival moisture. Splitting water evenly across all fields risks losing every crop.",
+      "form": "A",
+      "id": "onet-11-9013-00-05",
+      "options": [
+        "Give every field half its normal water until full supply returns",
+        "Shut down all irrigation completely until rain refills the pond",
+        "Prioritize sensitive high-value crops with targeted watering",
+        "Water only fields closest to the main pump to reduce labor time"
+      ],
+      "points": 1,
+      "prompt": "A sudden dry spell cuts your farm's irrigation water supply in half for the next two weeks. Which action best protects your overall operation?",
+      "skillId": "work-4-a-4-b-4-c-2",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 0,
+      "difficulty": 3,
+      "explanation": "Warm water holds less oxygen, so transferring fish into low-oxygen water can cause heavy losses; aerating and rechecking first protects the stock. Moving even half the fish or releasing them early still exposes them to unsafe oxygen levels.",
+      "form": "A",
+      "id": "onet-11-9013-00-06",
+      "options": [
+        "Delay the transfer, aerate the pond, and recheck oxygen first",
+        "Move half the fish now so the remaining stock stays uncrowded",
+        "Release the fish quickly before daytime sunlight warms the water",
+        "Feed the fish heavily before loading to build their energy reserves"
+      ],
+      "points": 1,
+      "prompt": "A hatchery crew plans to move mature fish to an outdoor pond this morning. At dawn, you notice warm water and low dissolved oxygen in that pond. What should you do?",
+      "skillId": "work-4-a-4-b-4-c-2",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 1,
+      "difficulty": 1,
+      "explanation": "`SUM(B2:B10)` adds every harvest weight in that range to give the total. `COUNT` only counts how many cells have numbers, not their total weight.",
+      "form": "A",
+      "id": "onet-11-9013-00-07",
+      "options": [
+        "=COUNT(B2:B10)",
+        "=SUM(B2:B10)",
+        "=AVERAGE(B2:B10)",
+        "=MAX(B2:B10)"
+      ],
+      "points": 1,
+      "prompt": "In Microsoft Excel, cells B2 through B10 list the harvest weights from nine orchard rows. Which formula calculates the total harvest weight?",
+      "skillId": "excel",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 3,
+      "difficulty": 2,
+      "explanation": "`SUMIF` checks column B for Pond 3 and adds the matching feed amounts from column C. `VLOOKUP` returns only the first matching row instead of summing all entries for that pond.",
+      "form": "A",
+      "id": "onet-11-9013-00-08",
+      "options": [
+        "=SUM(B2:B50, \"Pond 3\", C2:C50)",
+        "=COUNTIF(B2:B50, \"Pond 3\")",
+        "=VLOOKUP(\"Pond 3\", B2:C50, 2, FALSE)",
+        "=SUMIF(B2:B50, \"Pond 3\", C2:C50)"
+      ],
+      "points": 1,
+      "prompt": "Your Microsoft Excel log lists daily feed used in column C and pond names in column B for rows 2 to 50. Which formula totals feed used only in Pond 3?",
+      "skillId": "excel",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 1,
+      "difficulty": 2,
+      "explanation": "Showing safe methods, setting clear targets, and checking early output catches mistakes before plants or equipment are damaged. Waiting until noon or leaving new hires without guidance risks errors and injuries.",
+      "form": "A",
+      "id": "onet-11-9013-00-09",
+      "options": [
+        "Assign each person to a separate station and check output at noon",
+        "Demonstrate safe work, set clear targets, and check early output",
+        "Hand out a long written manual for them to read before starting",
+        "Group all six new workers together without a trained lead nearby"
+      ],
+      "points": 1,
+      "prompt": "Peak planting starts tomorrow, and you hired six seasonal workers who have never used your greenhouse potting line. What is the best way to start their shift?",
+      "skillId": "onet-administration-and-management",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 3,
+      "difficulty": 3,
+      "explanation": "Comparing the contractor's fee against the value of crop at risk lets you make a sound financial and operational choice. Waiting automatically or hiring without checking remaining harvest can cost far more overall.",
+      "form": "A",
+      "id": "onet-11-9013-00-10",
+      "options": [
+        "Wait for the mechanic every time to avoid paying high contractor fees",
+        "Hire the contractor right away before checking how much crop remains",
+        "Keep running the damaged machine carefully until the rain arrives",
+        "Compare the contractor cost against likely crop loss from the rain"
+      ],
+      "points": 1,
+      "prompt": "Your main grain harvester breaks down mid-harvest, two days before expected rain. A mechanic can fix it tomorrow morning, or you can hire a nearby contractor tonight at high cost. How should you decide?",
+      "skillId": "onet-administration-and-management",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 2,
+      "difficulty": 1,
+      "explanation": "Moving cut lettuce quickly to shade and cooling removes field heat and keeps leaves crisp for buyers. Leaving crates in sunlight or blocking airflow speeds wilting and spoilage.",
+      "form": "A",
+      "id": "onet-11-9013-00-11",
+      "options": [
+        "Leave filled crates in direct sunlight until evening pickup",
+        "Stack crates tightly with no airflow to hold field warmth",
+        "Move harvested crates promptly into shade and cool storage",
+        "Wash the lettuce in warm pond water before boxing it"
+      ],
+      "points": 1,
+      "prompt": "Workers are harvesting fresh lettuce for wholesale buyers on a warm afternoon. What practice best protects crop quality right after cutting?",
+      "skillId": "onet-production-and-processing",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 0,
+      "difficulty": 2,
+      "explanation": "Better airflow and morning watering let leaves dry before cooler night temperatures cause condensation. Watering at night or sealing vents traps moisture on leaves and encourages fungal growth.",
+      "form": "A",
+      "id": "onet-11-9013-00-12",
+      "options": [
+        "Increase air circulation and water early in the day",
+        "Water plants again late at night to wash off the leaves",
+        "Seal all roof vents tightly to keep outside air out",
+        "Space the pots closer together to shade the wet soil"
+      ],
+      "points": 1,
+      "prompt": "In a closed greenhouse full of young herbs, humidity stays very high overnight and water collects on the leaves. Which adjustment helps prevent fungal leaf disease?",
+      "skillId": "onet-production-and-processing",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 0,
+      "difficulty": 2,
+      "explanation": "Asking the worker to explain where the time falls short shows you value their input and helps uncover real bottlenecks. Dismissing the concern right away risks missed pest problems and lower morale.",
+      "form": "A",
+      "id": "onet-11-9013-00-13",
+      "options": [
+        "Ask them to walk you through where the time runs short",
+        "Tell them to follow the new schedule without changes",
+        "Explain how hard you worked to build the new schedule",
+        "Move them to outdoor weeding so someone faster takes over"
+      ],
+      "points": 1,
+      "prompt": "A greenhouse worker tells you the new watering schedule leaves no time to inspect seedlings for pests. You feel sure the schedule is fine. How should you respond first?",
+      "skillId": "empathy",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 2,
+      "difficulty": 3,
+      "explanation": "Listening without defending and acknowledging the buyer's frustration builds trust and gives you the facts needed to fix the problem. Jumping straight to excuses or a quick discount misses what actually went wrong.",
+      "form": "A",
+      "id": "onet-11-9013-00-14",
+      "options": [
+        "Explain that the driver checked the load, so transit heat was outside your control",
+        "Offer a quick credit on next season's order right away so you can move on",
+        "Listen fully, acknowledge their frustration, and ask what arrived wilted",
+        "Ask them to send photos by email first before discussing the issue on the phone"
+      ],
+      "points": 1,
+      "prompt": "A loyal nursery buyer calls, upset that half of today's shrub delivery arrived wilted. Your driver insists the plants looked fine at loading. How should you handle the call first?",
+      "skillId": "empathy",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 3,
+      "difficulty": 1,
+      "explanation": "Checking why fuel spending exceeded the plan helps you fix waste or budget realistically for next year. Cutting the fertilizer budget ignores the real cause of the overrun and can hurt yields.",
+      "form": "A",
+      "id": "onet-11-9013-00-15",
+      "options": [
+        "Cut the fertilizer budget by 30 percent to match the fuel gap",
+        "Copy last year's original budget numbers without any changes",
+        "Stop tracking fuel costs separately and merge them with labor",
+        "Inspect why fuel use rose and adjust next year's fuel budget"
+      ],
+      "points": 1,
+      "prompt": "Reviewing last year's farm records, you see fuel costs were 30 percent over budget while fertilizer costs were right on target. How should this guide next year's budget?",
+      "skillId": "work-4-a-2-a-4-k-5",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 1,
+      "difficulty": 2,
+      "explanation": "Net profit after growing costs shows how much money each tree actually earns once heating and labor are paid. Gross sales alone can mislead you into expanding a costly crop.",
+      "form": "A",
+      "id": "onet-11-9013-00-16",
+      "options": [
+        "Total number of pots sold for each tree",
+        "Net profit per unit after all growing costs",
+        "Gross sales revenue before subtracting expenses",
+        "Original price paid for the empty nursery pots"
+      ],
+      "points": 1,
+      "prompt": "A nursery sells two types of potted trees. Tree A brings in higher total sales, but Tree B needs much less heated greenhouse time and labor. Which financial metric best guides which tree to expand?",
+      "skillId": "work-4-a-2-a-4-k-5",
+      "type": "mcq"
+    },
+    {
+      "checklist": [
+        "Replaces loose notebooks with one standard daily log kept at a set location or digital system",
+        "Specifies required daily fields such as date, tank or pond, feed amount, water readings, and fish deaths",
+        "Includes a regular review or backup step such as supervisor sign-off to keep records complete"
+      ],
+      "difficulty": 2,
+      "form": "A",
+      "id": "onet-11-9013-00-17",
+      "points": 3,
+      "prompt": "You take over a fish hatchery where workers write feeding amounts, water checks, and fish deaths on loose notebooks that often go missing. In 2 to 5 sentences, describe how you would set up and maintain reliable operational records.",
+      "skillId": "work-4-a-3-b-6-h-5",
+      "type": "short"
+    },
+    {
+      "checklist": [
+        "Isolates or marks the affected plants to stop aphids from spreading to healthy stock",
+        "Inspects nearby benches or blocks to check how far the infestation has spread",
+        "Applies an approved pest control treatment and schedules follow-up inspections"
+      ],
+      "difficulty": 2,
+      "form": "A",
+      "id": "onet-11-9013-00-18",
+      "points": 3,
+      "prompt": "During a routine walkthrough of your plant nursery, you spot aphids spreading across one bench of young perennials ready for sale next month. In 2 to 5 sentences, explain how you would manage the response.",
+      "skillId": "work-4-a-4-b-4-c-2",
+      "type": "short"
+    },
+    {
+      "checklist": [
+        "Structures data into consistent columns such as week, field name, yield, and water used with one row per entry",
+        "Uses formulas such as AVERAGE, SUM, or yield per unit of water, or a PivotTable, to compare fields",
+        "Applies sorting, filtering, or conditional formatting to highlight low-yield or high-water fields"
+      ],
+      "difficulty": 2,
+      "form": "A",
+      "id": "onet-11-9013-00-19",
+      "points": 3,
+      "prompt": "You keep a Microsoft Excel sheet with weekly yield and water use for eight farm fields across the season. In 2 to 5 sentences, explain how you would structure the sheet and use Excel tools to spot underperforming fields.",
+      "skillId": "excel",
+      "type": "short"
+    },
+    {
+      "checklist": [
+        "Gathers all three data sources covering all five orchard blocks for the season",
+        "Standardizes block names, dates, and measurement units so all sources match consistently",
+        "Checks for and resolves missing entries, duplicates, or obvious errors before combining records",
+        "Combines the cleaned records into one master table organized by orchard block and time period",
+        "Calculates block-level totals and comparisons such as yield and water applied so the two low-yielding blocks can be compared against the other three"
+      ],
+      "difficulty": 3,
+      "form": "A",
+      "id": "onet-11-9013-00-20",
+      "points": 5,
+      "prompt": "Practical task: Yields dropped in two of your five orchard blocks this season. You have harvest weigh tickets, automated irrigation logs, and worker spray notes in different formats. List, in order, the steps you will take to compile this operational data for analysis.",
+      "skillId": "work-4-a-2-a-2-c-1",
+      "type": "practical"
+    }
+  ],
+  "reviewed": false,
+  "roleId": "onet-11-9013-00"
+}

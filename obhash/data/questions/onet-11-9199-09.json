@@ -1,0 +1,336 @@
+{
+  "questions": [
+    {
+      "answerIndex": 0,
+      "difficulty": 2,
+      "explanation": "Stopping the work and containing the spill right away prevents more oil from soaking into the ground. Continuing to drain or covering the stain with gravel leaves soil contamination unaddressed and worsens environmental harm.",
+      "form": "A",
+      "id": "onet-11-9199-09-01",
+      "options": [
+        "Stop the draining, contain the spill, and replace the drip pan",
+        "Finish draining the gearbox quickly so less oil escapes overall",
+        "Cover the wet soil with clean gravel and continue the oil change",
+        "Wait until the shift ends and report the soil stain in writing"
+      ],
+      "points": 1,
+      "prompt": "A technician team is draining old gearbox oil at a turbine base. You see a small oil drip missing the drip pan and hitting bare soil. What should you do first?",
+      "skillId": "work-4-a-4-b-4-a-19",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 2,
+      "difficulty": 3,
+      "explanation": "Wash water carrying oil can pollute nearby soil and streams even without soap. Containing and collecting all runoff for proper disposal keeps pollutants out of the environment.",
+      "form": "A",
+      "id": "onet-11-9199-09-02",
+      "options": [
+        "Wash only in dry weather so the grass filters out the cleaner",
+        "Use hot water without soap and let runoff soak into the grass",
+        "Contain and collect all wash runoff for proper disposal",
+        "Dilute the cleaner further and wash slowly to reduce runoff"
+      ],
+      "points": 1,
+      "prompt": "A crew plans to pressure-wash oil stains off a turbine tower near a stream. Their plan uses a strong soap and lets rinse water flow onto the grass. What should you require before work starts?",
+      "skillId": "work-4-a-4-b-4-a-19",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 1,
+      "difficulty": 1,
+      "explanation": "Staying on marked roads and following speed limits prevents soil erosion, habitat damage, and wildlife collisions. Driving or parking on grassland crushes vegetation and compacts soil.",
+      "form": "A",
+      "id": "onet-11-9199-09-03",
+      "options": [
+        "Drive off-road around muddy ruts to avoid wearing down gravel tracks",
+        "Stay on marked access roads and obey site speed limits",
+        "Leave truck engines idling during long stops to avoid restart delays",
+        "Park on open grassland near towers so service roads stay clear"
+      ],
+      "points": 1,
+      "prompt": "Before new technicians drive service trucks across the wind site, you train them on site conservation rules. What key rule should you teach them to protect local land and wildlife?",
+      "skillId": "work-4-a-4-b-3-d-11",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 3,
+      "difficulty": 2,
+      "explanation": "Technicians must descend and leave the turbine well before lightning arrives, sheltering in a grounded building or enclosed vehicle. Waiting inside the tower base or nacelle leaves workers exposed to lightning strikes and step potential.",
+      "form": "A",
+      "id": "onet-11-9199-09-04",
+      "options": [
+        "Finish the current task inside the nacelle before starting to descend",
+        "Wait inside the steel tower base until lightning moves away from site",
+        "Pause work on an upper platform and avoid touching metal surfaces",
+        "Leave the tower early and shelter in a vehicle or site building"
+      ],
+      "points": 1,
+      "prompt": "You are training technicians on severe weather safety for turbine work. A storm with lightning is moving toward the wind site. What action must the training teach them to take?",
+      "skillId": "work-4-a-4-b-3-d-11",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 3,
+      "difficulty": 2,
+      "explanation": "Watching each technician perform the procedure confirms they can apply the training safely and correctly. Signing an attendance log or asking if they understand only records participation, not skill.",
+      "form": "A",
+      "id": "onet-11-9199-09-05",
+      "options": [
+        "Ask the trainees whether they understand all the inspection slides",
+        "Give each trainee a printed manual to review in their truck",
+        "Have everyone sign the training attendance log before leaving",
+        "Observe each person doing the task in a hands-on check"
+      ],
+      "points": 1,
+      "prompt": "You are running a training program for four new wind technicians on blade pitch checks. After classroom slides, how should you verify they are ready to do the work?",
+      "skillId": "work-4-a-4-b-3-d-16",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 1,
+      "difficulty": 3,
+      "explanation": "Passing a written quiz did not carry over to field habits, so repeating the quiz will not solve the gap. Coaching crews on site during real work and practicing the checklist steps fixes how the training is applied.",
+      "form": "A",
+      "id": "onet-11-9199-09-06",
+      "options": [
+        "Retest the whole site using the same written quiz with higher pass marks",
+        "Run field coaching during live work and update the checklist practice",
+        "Send a reminder email telling supervisors to read the checklist aloud",
+        "Exclude the two crews from substation work until next year's training"
+      ],
+      "points": 1,
+      "prompt": "After a training program on a new substation switching checklist, two crews still skip a grounding verification step. All crews passed the post-class quiz. What is the best next step for your training program?",
+      "skillId": "work-4-a-4-b-3-d-16",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 2,
+      "difficulty": 1,
+      "explanation": "Checking safety records, crew certifications, and past wind-turbine lift experience ensures the contractor can do the work safely and reliably. Rushing for a faster promise without verifying qualifications increases the risk of lift accidents and costly delays.",
+      "form": "A",
+      "id": "onet-11-9199-09-07",
+      "options": [
+        "Which contractor promises to finish in half the usual time",
+        "Whether the contractor uses brand-new service vehicles on site",
+        "Past safety record, crew certifications, and wind-lift work",
+        "Which contractor asks for full payment before arriving on site"
+      ],
+      "points": 1,
+      "prompt": "You need to hire a crane contractor to replace a damaged turbine generator. Two bids have similar prices. What should you check before selecting the contractor?",
+      "skillId": "onet-administration-and-management",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 0,
+      "difficulty": 2,
+      "explanation": "Updating the forecast and alerting leadership gives managers time to reallocate funds or adjust non-critical spending. Canceling all preventive maintenance risks worse failures, and delaying invoices distorts site financial records.",
+      "form": "A",
+      "id": "onet-11-9199-09-08",
+      "options": [
+        "Update the forecast, review remaining spending, and notify leadership",
+        "Cancel all scheduled preventive maintenance for the rest of the year",
+        "Delay recording repair invoices until next year's budget period opens",
+        "Leave the overrun unreported hoping fewer faults occur later in the year"
+      ],
+      "points": 1,
+      "prompt": "Midway through the year, major unplanned gearbox repairs push your wind site maintenance budget 15 percent over plan. What is the best administrative action to take?",
+      "skillId": "onet-administration-and-management",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 2,
+      "difficulty": 2,
+      "explanation": "Metal flakes paired with rising oil temperature point to active bearing or gear wear inside the gearbox. Running the turbine longer or changing oil viscosity risks a major gearbox failure instead of a targeted repair.",
+      "form": "A",
+      "id": "onet-11-9199-09-09",
+      "options": [
+        "Top off the oil level and restart the turbine at full power",
+        "Wipe the plug clean and check it again at next year's service",
+        "Keep the turbine shut down for a borescope gearbox inspection",
+        "Switch to a thicker oil grade to cushion the gears during operation"
+      ],
+      "points": 1,
+      "prompt": "During a routine service, technicians find fine metal flakes on a turbine gearbox magnetic drain plug and rising oil temperatures. What should you direct them to do?",
+      "skillId": "onet-mechanical",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 0,
+      "difficulty": 3,
+      "explanation": "Frequent pump cycling with no blade movement shows stored hydraulic pressure is dropping, usually from internal valve leakage or a depleted accumulator gas charge. Cool fluid viscosity or reservoir level affects flow or tank capacity, not stationary pressure hold.",
+      "form": "A",
+      "id": "onet-11-9199-09-10",
+      "options": [
+        "Internal valve leakage or low accumulator gas pre-charge",
+        "High hydraulic fluid viscosity caused by cool morning air",
+        "An overfilled hydraulic reservoir tank with high oil level",
+        "Excessive grease applied to the blade pitch bearing seals"
+      ],
+      "points": 1,
+      "prompt": "A technician reports that a turbine's hydraulic pitch system reaches target pressure, but the pump restarts every few minutes even when blades are not moving. What mechanical fault should the crew check first?",
+      "skillId": "onet-mechanical",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 3,
+      "difficulty": 1,
+      "explanation": "Listening without interrupting and acknowledging the landowner's frustration de-escalates the call and gives you accurate location details to fix the issue. Shifting blame to subcontractors or bringing up lease payments damages site relationships.",
+      "form": "A",
+      "id": "onet-11-9199-09-11",
+      "options": [
+        "Explain that subcontractors manage their own gates under the contract",
+        "Remind them that the wind project pays regular lease fees for access",
+        "Tell them to call the subcontractor directly about the open gate",
+        "Listen fully, acknowledge their concern, and confirm the location"
+      ],
+      "points": 1,
+      "prompt": "A nearby landowner calls angrily because a subcontractor left a pasture gate open and cattle got onto the access road. What should you do first while listening to them?",
+      "skillId": "empathy",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 1,
+      "difficulty": 2,
+      "explanation": "Summarizing their concern and asking for specifics shows you heard them and helps uncover where schedule pressure is coming from. Simply quoting policy or questioning why they waited can discourage workers from speaking up again.",
+      "form": "A",
+      "id": "onet-11-9199-09-12",
+      "options": [
+        "Reassure them that everyone is tired and ask them to push through",
+        "Summarize what they shared, ask for examples, and thank them",
+        "Remind them of company safety rules and tell them to follow all steps",
+        "Ask why they did not report the pressure to the shift lead earlier"
+      ],
+      "points": 1,
+      "prompt": "A senior technician quietly tells you they feel pressured to skip a safety check during a busy outage week. How should you respond using active listening?",
+      "skillId": "empathy",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 1,
+      "difficulty": 2,
+      "explanation": "Complete event records need exact timestamps, root cause, actions taken, and sign-off so utility reporting and reliability tracking stay accurate. Recording only totals or who reset the breaker leaves out critical audit details.",
+      "form": "A",
+      "id": "onet-11-9199-09-13",
+      "options": [
+        "Only the monthly power total without noting individual outage hours",
+        "Outage start and end times, cause, actions taken, and sign-off",
+        "Just the name of the technician who reset the substation breaker",
+        "An estimate of lost generation based on the prior week's average"
+      ],
+      "points": 1,
+      "prompt": "After a substation breaker trips and cuts power from ten turbines for three hours, what must your operations record capture?",
+      "skillId": "work-4-a-3-b-6-h-4",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 3,
+      "difficulty": 3,
+      "explanation": "Environmental records must stay accurate and transparent, so gaps should be documented and supported with backup control records. Recreating entries or omitting the week undermines audit integrity and compliance.",
+      "form": "A",
+      "id": "onet-11-9199-09-14",
+      "options": [
+        "Recreate the missing log lines using the prior week's wind pattern",
+        "Remove that week from the summary so the report shows no gaps",
+        "Mark the missing week as full compliance based on software settings",
+        "Log the data gap openly and pull backup turbine control records"
+      ],
+      "points": 1,
+      "prompt": "An environmental auditor asks for proof that turbines slowed down during bat-migration nights last season. The control software was active, but one week of logs is missing after a system update. What should you do?",
+      "skillId": "work-4-a-3-b-6-h-4",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 0,
+      "difficulty": 1,
+      "explanation": "Repairing the road and culvert before the crane arrives prevents rollovers, stuck equipment, and costlier delays. Driving a heavy crane near a washout or onto wet grass risks severe ground failure.",
+      "form": "A",
+      "id": "onet-11-9199-09-15",
+      "options": [
+        "Hold the crane move and repair the road and culvert before arrival",
+        "Proceed with the crane move slowly so the transformer swap stays on schedule",
+        "Tell the crane driver to steer onto the wet grass beside the damaged shoulder",
+        "Wait to fix the road until the crane finishes and leaves the site"
+      ],
+      "points": 1,
+      "prompt": "A heavy crane must cross a site gravel road next week to replace a transformer. Heavy rain washed out a road shoulder and culvert. What should you direct first?",
+      "skillId": "work-4-a-4-b-4-j-25",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 2,
+      "difficulty": 2,
+      "explanation": "A hot spot in a collector junction box risks a fire or an outage across multiple turbines, so it needs immediate repair. Moving preventive blade inspections to a low-wind window also avoids unnecessary production loss.",
+      "form": "A",
+      "id": "onet-11-9199-09-16",
+      "options": [
+        "Complete all three blade inspections first because they were booked earlier",
+        "Monitor the hot spot from the office until the annual outage window",
+        "Repair the hot electrical joint first and save blades for low wind",
+        "Shut down the entire wind site now to inspect every junction box"
+      ],
+      "points": 1,
+      "prompt": "Three wind turbines need preventive blade inspections, and one collector-line junction box shows a hot spot on a thermal scan. Winds will be strong all week. How should you direct the maintenance crew?",
+      "skillId": "work-4-a-4-b-4-j-25",
+      "type": "mcq"
+    },
+    {
+      "checklist": [
+        "Covers using secondary containment or drip pans under drains and containers",
+        "Specifies separating oily waste and used lubricants into labeled, sealed containers for proper disposal",
+        "Explains how to use a spill kit right away and report leaks or spills"
+      ],
+      "difficulty": 2,
+      "form": "A",
+      "id": "onet-11-9199-09-17",
+      "points": 3,
+      "prompt": "You need to train a crew of wind technicians on handling used lubricants, grease cartridges, and oily rags at turbines. In 2 to 5 sentences, describe the key practices your training should cover to protect the environment and site safety.",
+      "skillId": "work-4-a-4-b-3-d-11",
+      "type": "short"
+    },
+    {
+      "checklist": [
+        "Schedules small-group or staggered sessions across shifts so site coverage stays intact",
+        "Includes both instruction and hands-on practice or skill checks for key tasks",
+        "Records attendance and pass results for each technician and follows up on missed sessions"
+      ],
+      "difficulty": 2,
+      "form": "A",
+      "id": "onet-11-9199-09-18",
+      "points": 3,
+      "prompt": "You must run an annual safety and technical refresher program for 18 wind technicians across rotating shifts without halting site repairs. In 2 to 5 sentences, explain how you would organize, deliver, and track the program.",
+      "skillId": "work-4-a-4-b-3-d-16",
+      "type": "short"
+    },
+    {
+      "checklist": [
+        "Reviews past maintenance logs, downtime history, and recurring failure trends",
+        "Estimates labor, spare parts, consumables, and specialized contractor or crane costs",
+        "Includes scheduled preventive maintenance alongside a reserve for unplanned repairs"
+      ],
+      "difficulty": 2,
+      "form": "A",
+      "id": "onet-11-9199-09-19",
+      "points": 3,
+      "prompt": "You are preparing next year's operational budget for a 40-turbine wind site. In 2 to 5 sentences, explain what cost information and site records you would gather to build a realistic budget.",
+      "skillId": "onet-administration-and-management",
+      "type": "short"
+    },
+    {
+      "checklist": [
+        "Stops the sanding work immediately until dust and waste controls are restored",
+        "Directs the crew to secure loose wrappers, resin containers, and tarps against the wind",
+        "Has workers clean up and bag escaped debris and dust from the ground",
+        "Requires wind-screened containment or vacuum-assisted sanding before work restarts, or postpones until wind drops",
+        "Documents the incident, corrective actions, and checks whether the landowner needs notice"
+      ],
+      "difficulty": 3,
+      "form": "A",
+      "id": "onet-11-9199-09-20",
+      "points": 5,
+      "prompt": "Practical task: A contractor crew is sanding and patching fiberglass on a lowered turbine blade near a farm field. Strong gusts start blowing fiberglass dust and resin wrappers off their tarp. List the steps, in order, you take to supervise and resolve this.",
+      "skillId": "work-4-a-4-b-4-a-19",
+      "type": "practical"
+    }
+  ],
+  "reviewed": false,
+  "roleId": "onet-11-9199-09"
+}

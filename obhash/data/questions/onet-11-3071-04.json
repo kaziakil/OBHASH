@@ -1,0 +1,336 @@
+{
+  "questions": [
+    {
+      "answerIndex": 3,
+      "difficulty": 2,
+      "explanation": "Each worker unloads for 7 hours after safety checks and cleanup, handling 105 pallets per shift, so 3 workers are needed for 240 pallets. Choosing 2 workers wrongly assumes all 8 hours are spent unloading.",
+      "form": "A",
+      "id": "onet-11-3071-04-01",
+      "options": [
+        "2 workers",
+        "4 workers",
+        "16 workers",
+        "3 workers"
+      ],
+      "points": 1,
+      "prompt": "A warehouse expects 240 pallets tomorrow. Each worker unloads 15 pallets per hour during an 8-hour shift, but spends 1 hour on safety checks and cleanup instead of unloading. How many workers are needed?",
+      "skillId": "work-4-a-2-b-1-h-3",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 1,
+      "difficulty": 3,
+      "explanation": "Adding a second shift increases packing capacity on existing stations while pairing experienced workers with temporary staff. Doubling the day shift crowds the limited stations and lowers output.",
+      "form": "A",
+      "id": "onet-11-3071-04-02",
+      "options": [
+        "Double the day-shift team by hiring temporary packers",
+        "Add a second shift with temporary and regular staff",
+        "Require daily overtime from current staff for six weeks",
+        "Hold extra hiring until a shipping backlog begins"
+      ],
+      "points": 1,
+      "prompt": "Order volume will double for six weeks, and limited floor space prevents adding more packing stations. Which staffing plan best meets demand without crowding the warehouse?",
+      "skillId": "work-4-a-2-b-1-h-3",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 0,
+      "difficulty": 1,
+      "explanation": "Five hundred units require 1,000 brackets in total, and subtracting the 180 on hand and 120 arriving leaves 700 to order. Ordering 820 ignores the confirmed incoming delivery.",
+      "form": "A",
+      "id": "onet-11-3071-04-03",
+      "options": [
+        "700 brackets",
+        "820 brackets",
+        "320 brackets",
+        "200 brackets"
+      ],
+      "points": 1,
+      "prompt": "A factory must build 500 units next week. Each unit needs 2 steel brackets. There are 180 brackets in stock and 120 arriving tomorrow. How many more brackets must be ordered?",
+      "skillId": "work-4-a-2-b-1-h-8",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 2,
+      "difficulty": 2,
+      "explanation": "Supplier A totals 11,200 after adding 1,200 for freight, while Supplier B totals 11,000, saving 200. Choosing Supplier A based on the lower unit price overlooks the freight charge.",
+      "form": "A",
+      "id": "onet-11-3071-04-04",
+      "options": [
+        "Supplier A is lower by 1,000",
+        "Supplier A is lower by 200",
+        "Supplier B is lower by 200",
+        "Supplier B is lower by 1,000"
+      ],
+      "points": 1,
+      "prompt": "Supplier A quotes 10 per unit plus 1,200 for freight on 1,000 units. Supplier B quotes 11 per unit with freight included. Which quote has the lower total cost, and by how much?",
+      "skillId": "work-4-a-2-b-1-h-8",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 2,
+      "difficulty": 2,
+      "explanation": "During the 5-day delivery time, 200 filters are sold, so adding 100 safety stock sets the reorder point at 300 filters. Ordering at 200 filters uses up the safety buffer before the shipment arrives.",
+      "form": "A",
+      "id": "onet-11-3071-04-05",
+      "options": [
+        "140 filters",
+        "200 filters",
+        "300 filters",
+        "100 filters"
+      ],
+      "points": 1,
+      "prompt": "A distribution center sells 40 filters per day. Replenishment takes 5 days, and the manager keeps 100 filters as safety stock. At what stock level should a new order be placed?",
+      "skillId": "work-4-a-4-c-3-a-3",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 0,
+      "difficulty": 3,
+      "explanation": "Reducing excess stock on slow-moving items frees space and capital that can support higher buffers for fast sellers. Cutting safety stock equally across all items would worsen stockouts on high-demand parts.",
+      "form": "A",
+      "id": "onet-11-3071-04-06",
+      "options": [
+        "Lower stock on slow parts and raise buffers on fast sellers",
+        "Cut safety stock equally across all parts to free up space",
+        "Buy slow parts in larger batches to earn supplier volume discounts",
+        "Cycle-count slow parts weekly while reviewing fast sellers yearly"
+      ],
+      "points": 1,
+      "prompt": "An inventory review shows slow-moving low-value parts occupy 40% of warehouse space, while fast-selling high-value parts face frequent stockouts. Which inventory policy change best fixes both issues?",
+      "skillId": "work-4-a-4-c-3-a-3",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 1,
+      "difficulty": 1,
+      "explanation": "SUMIF checks column B for Alpha and adds the matching amounts in column E. VLOOKUP returns only the first matching order rather than the combined total.",
+      "form": "A",
+      "id": "onet-11-3071-04-07",
+      "options": [
+        "=COUNTIF(B:B, \"Alpha\", E:E)",
+        "=SUMIF(B:B, \"Alpha\", E:E)",
+        "=VLOOKUP(\"Alpha\", B:E, 4, FALSE)",
+        "=SUM(B:B, \"Alpha\", E:E)"
+      ],
+      "points": 1,
+      "prompt": "A manager tracks purchase orders in Excel with supplier names in column B and order totals in column E. Which formula calculates the total spent with a supplier named Alpha?",
+      "skillId": "excel",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 3,
+      "difficulty": 2,
+      "explanation": "A PivotTable groups large tables by supplier and warehouse and totals freight costs automatically without formulas. Conditional Formatting only highlights cells based on rules and does not aggregate values.",
+      "form": "A",
+      "id": "onet-11-3071-04-08",
+      "options": [
+        "Conditional Formatting",
+        "Data Validation lists",
+        "Goal Seek analysis",
+        "A PivotTable report"
+      ],
+      "points": 1,
+      "prompt": "An Excel table lists 4,000 shipments with supplier name, warehouse, month, and freight cost. A manager needs a fast summary showing total freight cost by supplier for each warehouse without writing formulas. Which tool should they use?",
+      "skillId": "excel",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 1,
+      "difficulty": 2,
+      "explanation": "Linking the Excel chart keeps a live connection to the workbook so any last-minute number changes update on the slide. Pasting as a static picture freezes the numbers at the time of copying.",
+      "form": "A",
+      "id": "onet-11-3071-04-09",
+      "options": [
+        "Paste the chart as a static picture image",
+        "Link the Excel chart data into the slide",
+        "Take a screenshot of the Excel worksheet",
+        "Type the chart numbers into a text box"
+      ],
+      "points": 1,
+      "prompt": "A manager builds a monthly supply chain review in PowerPoint using inventory charts from Excel that change until the meeting morning. How should they add the chart so it updates automatically?",
+      "skillId": "sw-microsoft-powerpoint",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 3,
+      "difficulty": 3,
+      "explanation": "Summarizing key findings visually on main slides while keeping full tables in backup slides supports a fast decision and still answers detailed questions. Shrinking fonts makes dense tables hard to read from across a room.",
+      "form": "A",
+      "id": "onet-11-3071-04-10",
+      "options": [
+        "Shrink the font size on every table so all data fits on fewer slides",
+        "Add animations to reveal each row of the full tables one at a time",
+        "Split the full 25-row tables across ten separate main slides",
+        "Put key summary visuals on main slides and details in backup"
+      ],
+      "points": 1,
+      "prompt": "A manager must pitch a warehouse consolidation plan to senior leaders in 10 minutes, but the slides contain full 25-row cost tables and long paragraphs. What is the best revision in PowerPoint?",
+      "skillId": "sw-microsoft-powerpoint",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 2,
+      "difficulty": 1,
+      "explanation": "Consolidating same-day orders bound for the same city spreads fixed transport costs across one combined shipment instead of four separate fees. Switching to air freight raises shipping costs sharply.",
+      "form": "A",
+      "id": "onet-11-3071-04-11",
+      "options": [
+        "Switch all four orders to overnight air freight service",
+        "Book each small order with a separate regional carrier",
+        "Consolidate the four orders into one combined load",
+        "Delay all four customer orders by two full weeks"
+      ],
+      "points": 1,
+      "prompt": "Four small orders are scheduled to ship on the same day from one plant to customers in the same destination city. What transportation action reduces freight cost most directly?",
+      "skillId": "onet-transportation",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 0,
+      "difficulty": 2,
+      "explanation": "Using the empty return trip for supplier pickup turns deadhead miles into productive freight and avoids hiring another carrier. Sending a separate truck doubles fuel and driver costs.",
+      "form": "A",
+      "id": "onet-11-3071-04-12",
+      "options": [
+        "Schedule the returning trucks to pick up supplier materials",
+        "Hire an outside carrier to haul the supplier materials",
+        "Pay the supplier to send partial loads by express van",
+        "Send a second empty company truck on Friday to collect them"
+      ],
+      "points": 1,
+      "prompt": "Company trucks deliver full loads to a distant city every Tuesday and return empty. A major raw material supplier operates 10 kilometers from that delivery stop. How can the manager lower inbound freight costs?",
+      "skillId": "onet-transportation",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 0,
+      "difficulty": 2,
+      "explanation": "Evaluating suppliers on total performance\u2014cost, on-time delivery, and defect rates\u2014prevents cheap but unreliable parts from halting production. Pushing for deeper price cuts worsens quality and delivery delays.",
+      "form": "A",
+      "id": "onet-11-3071-04-13",
+      "options": [
+        "Track price together with on-time delivery and defect rates",
+        "Require even deeper unit price cuts on the next contract",
+        "Stop tracking supplier metrics and rely on informal feedback",
+        "Evaluate suppliers only on how quickly they answer emails"
+      ],
+      "points": 1,
+      "prompt": "A procurement team measures suppliers only on lowest purchase price. Soon, assembly lines stop often because cheap parts arrive late or fail quality checks. How should the manager update supplier evaluation?",
+      "skillId": "onet-administration-and-management",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 2,
+      "difficulty": 3,
+      "explanation": "Piloting at one warehouse uncovers workflow gaps on a small scale before rolling out standardized training to all sites. Switching all sites overnight risks halting shipments across the whole network.",
+      "form": "A",
+      "id": "onet-11-3071-04-14",
+      "options": [
+        "Switch all three warehouses overnight to end old habits quickly",
+        "Let each warehouse supervisor invent a separate scanning method",
+        "Pilot the process at one site, fix issues, then train others",
+        "Make scanning optional for the first six months to avoid delays"
+      ],
+      "points": 1,
+      "prompt": "A manager plans to roll out a new barcode scanning process across three busy warehouses to fix inventory errors. What implementation approach best prevents major shipping disruptions during the change?",
+      "skillId": "onet-administration-and-management",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 3,
+      "difficulty": 1,
+      "explanation": "Sharing promotion schedules early gives supply chain time to adjust forecasts, orders, and warehouse capacity before demand spikes. Waiting for backorders guarantees missed sales during the campaign.",
+      "form": "A",
+      "id": "onet-11-3071-04-15",
+      "options": [
+        "Ask finance to pause all marketing discounts permanently",
+        "Wait until backorders pile up before ordering extra stock",
+        "Keep double inventory year-round for every product line",
+        "Require marketing to share promotion plans before launch"
+      ],
+      "points": 1,
+      "prompt": "A marketing campaign doubled product demand overnight, leaving warehouses out of stock because supply chain learned of the sale on launch day. What procedure prevents this?",
+      "skillId": "onet-coordination",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 1,
+      "difficulty": 2,
+      "explanation": "Coordinating production, quality, and purchasing together immediately lets teams reschedule lines, check rework options, and expedite replacement stock. Delaying communication until purchasing resolves a refund leaves production unprepared.",
+      "form": "A",
+      "id": "onet-11-3071-04-16",
+      "options": [
+        "Release the batch to production anyway to protect today's schedule",
+        "Align production, quality, and purchasing on an alternate plan",
+        "Have purchasing negotiate a refund before telling production",
+        "Hold the batch in receiving and wait for production to call"
+      ],
+      "points": 1,
+      "prompt": "A key material batch fails incoming quality inspection two hours before production needs it. Which coordination step should the supply chain manager take first?",
+      "skillId": "onet-coordination",
+      "type": "mcq"
+    },
+    {
+      "checklist": [
+        "Determines the exact material quantity still needed beyond the main supplier's capacity",
+        "Gathers backup supplier pricing along with extra shipping or expedite charges",
+        "Compares the total added cost against the budget or margin impact"
+      ],
+      "difficulty": 2,
+      "form": "A",
+      "id": "onet-11-3071-04-17",
+      "points": 3,
+      "prompt": "Production plans to increase output by 25% next month, but your main supplier can only cover 10% more materials. In 2 to 5 sentences, explain how you would estimate the extra material needs and added costs for the remaining volume.",
+      "skillId": "work-4-a-2-b-1-h-8",
+      "type": "short"
+    },
+    {
+      "checklist": [
+        "Checks nearby locations and recent receiving, picking, or damage records for the missing stock",
+        "Updates the inventory system to match the verified physical count and handles affected orders",
+        "Adds a preventive control such as regular cycle counts or mandatory barcode scans"
+      ],
+      "difficulty": 2,
+      "form": "A",
+      "id": "onet-11-3071-04-18",
+      "points": 3,
+      "prompt": "Your warehouse system shows 400 units of a high-demand part in stock, but pickers find an empty bin and miss three customer orders. In 2 to 5 sentences, explain how you would resolve this discrepancy and prevent it from recurring.",
+      "skillId": "work-4-a-4-c-3-a-3",
+      "type": "short"
+    },
+    {
+      "checklist": [
+        "Uses a lookup function such as XLOOKUP, VLOOKUP, or INDEX and MATCH to pull the approved price by part",
+        "Subtracts or compares the approved price against the invoiced price",
+        "Uses an IF formula or conditional formatting to flag rows where the invoice price is higher"
+      ],
+      "difficulty": 2,
+      "form": "A",
+      "id": "onet-11-3071-04-19",
+      "points": 3,
+      "prompt": "You have two Excel sheets: one with approved purchase order prices per part and one with 800 supplier invoice lines. In 2 to 5 sentences, explain which Excel functions you would use to match each invoice to its approved price and flag overcharges.",
+      "skillId": "excel",
+      "type": "short"
+    },
+    {
+      "checklist": [
+        "Gathers volume data by weekday and task, including receiving, picking, and loading",
+        "Estimates standard task rates per worker and per forklift, accounting for breaks and non-productive time",
+        "Calculates required labor hours and equipment counts per function to meet the 17:00 loading cutoff",
+        "Builds flexible shift schedules or cross-training plans to cover peak weekday volume without overstaffing slow days",
+        "Validates the plan against floor space and safety limits and adjusts after tracking early performance"
+      ],
+      "difficulty": 3,
+      "form": "A",
+      "id": "onet-11-3071-04-20",
+      "points": 5,
+      "prompt": "Practical task: You are planning labor and forklift needs for a new warehouse handling 1,200 daily orders across receiving, picking, and loading before a 17:00 carrier cutoff. Order volume varies by weekday. List, in order, the steps to estimate your staffing and equipment plan.",
+      "skillId": "work-4-a-2-b-1-h-3",
+      "type": "practical"
+    }
+  ],
+  "reviewed": false,
+  "roleId": "onet-11-3071-04"
+}

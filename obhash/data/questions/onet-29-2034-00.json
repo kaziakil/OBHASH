@@ -1,0 +1,336 @@
+{
+  "roleId": "onet-29-2034-00",
+  "reviewed": false,
+  "questions": [
+    {
+      "id": "onet-29-2034-00-01",
+      "skillId": "work-4-a-1-a-2-e-7",
+      "form": "A",
+      "type": "mcq",
+      "difficulty": 2,
+      "prompt": "During a contrast injection for a CT scan, the patient says her skin itches. You see raised red patches, and she begins to wheeze. What should you do first?",
+      "options": [
+        "Stop the injection and call for urgent medical help",
+        "Finish the scan quickly and then inform the radiologist",
+        "Slow the injection and ask her to take deep, slow breaths",
+        "Pause the scan and watch her skin for the next ten minutes"
+      ],
+      "answerIndex": 0,
+      "explanation": "Wheezing with a rash suggests a serious allergic reaction that can quickly threaten life. Watching or finishing the scan delays treatment.",
+      "points": 1
+    },
+    {
+      "id": "onet-29-2034-00-02",
+      "skillId": "work-4-a-1-a-2-e-7",
+      "form": "A",
+      "type": "mcq",
+      "difficulty": 3,
+      "prompt": "A patient with heart failure is lying flat for a CT scan that takes a few minutes. Before it starts, he becomes short of breath and anxious. He was comfortable when sitting. What should you do?",
+      "options": [
+        "Start the scan at once, so that he can sit up again sooner",
+        "Raise him up, check his condition and call for clinical help",
+        "Keep him flat and give him a blanket until he feels calmer",
+        "Send him back to the waiting area and cancel the request"
+      ],
+      "answerIndex": 1,
+      "explanation": "Lying flat can worsen breathing in heart failure, so sitting him up and getting him assessed comes first. A short scan is tempting, but he could get worse on the table.",
+      "points": 1
+    },
+    {
+      "id": "onet-29-2034-00-03",
+      "skillId": "work-4-a-4-a-1-e-5",
+      "form": "A",
+      "type": "mcq",
+      "difficulty": 1,
+      "prompt": "A six-year-old is nervous about an x-ray of his sore arm. What is the best thing to tell him?",
+      "options": [
+        "\"Nothing will happen to you, so there is no need to worry.\"",
+        "\"It uses radiation, but the amount is too small to hurt you.\"",
+        "\"This camera takes a picture while you keep very still.\"",
+        "\"If you move, we will have to do it all over again.\""
+      ],
+      "answerIndex": 2,
+      "explanation": "It is true, uses words he knows, and tells him what to do. Talking about radiation and hurting may frighten him more.",
+      "points": 1
+    },
+    {
+      "id": "onet-29-2034-00-04",
+      "skillId": "work-4-a-4-a-1-e-5",
+      "form": "A",
+      "type": "mcq",
+      "difficulty": 2,
+      "prompt": "You have just x-rayed a patient's foot and can see what looks like a break. She asks, \"Is it broken?\" She is stable. What should you say?",
+      "options": [
+        "\"Yes, there is a break, but please do not worry about it.\"",
+        "\"It looks fine to me, but the doctor may see it differently.\"",
+        "\"I am not allowed to talk to patients about their images.\"",
+        "\"A doctor will read the images and explain the result.\""
+      ],
+      "answerIndex": 3,
+      "explanation": "Diagnosis belongs to the doctor, and this reply honestly tells her what happens next. Saying it looks fine would be false, and a flat refusal leaves her without useful information.",
+      "points": 1
+    },
+    {
+      "id": "onet-29-2034-00-05",
+      "skillId": "work-4-a-3-a-3-d-1",
+      "form": "A",
+      "type": "mcq",
+      "difficulty": 2,
+      "prompt": "You x-rayed a patient's right hand, as requested. Before sending the image, you notice that it carries a left (L) side marker. You are certain which hand was imaged. What should you do?",
+      "options": [
+        "Send it as it is, because the request form names the right hand",
+        "Correct the marker by department procedure and record the change",
+        "Crop the marker out of the image and send it without any marker",
+        "Add a right marker next to the left one and leave both in view"
+      ],
+      "answerIndex": 1,
+      "explanation": "A wrong side marker can lead to treatment of the wrong side, so it needs a clear, recorded correction. Cropping it out hides the error and leaves the side unknown.",
+      "points": 1
+    },
+    {
+      "id": "onet-29-2034-00-06",
+      "skillId": "work-4-a-3-a-3-d-1",
+      "form": "A",
+      "type": "mcq",
+      "difficulty": 3,
+      "prompt": "A digital chest image shows all the needed anatomy clearly, with no lost detail. The exposure index shows that the patient received more radiation than the target. What should you do?",
+      "options": [
+        "Accept the image and adjust your settings for future patients",
+        "Repeat the image with less exposure to bring the index to target",
+        "Accept the image and ignore the index, since the picture looks good",
+        "Darken the image on screen so that the exposure index is corrected"
+      ],
+      "answerIndex": 0,
+      "explanation": "The image answers the clinical need, so a repeat would only add radiation. Ignoring the index is also wrong, because digital processing can hide regular overexposure.",
+      "points": 1
+    },
+    {
+      "id": "onet-29-2034-00-07",
+      "skillId": "onet-medicine-and-dentistry",
+      "form": "A",
+      "type": "mcq",
+      "difficulty": 1,
+      "prompt": "A 30-year-old woman is booked for an x-ray of her abdomen. Which question is most important for safety before the exposure?",
+      "options": [
+        "Whether she has eaten anything in the last hour",
+        "Whether there is any chance she is pregnant",
+        "Whether she has had any other x-ray this year",
+        "Whether she has any metal fillings in her teeth"
+      ],
+      "answerIndex": 1,
+      "explanation": "An abdominal x-ray would expose an unborn baby directly, so pregnancy must be checked first. Earlier x-rays do not usually stop a needed examination.",
+      "points": 1
+    },
+    {
+      "id": "onet-29-2034-00-08",
+      "skillId": "onet-medicine-and-dentistry",
+      "form": "A",
+      "type": "mcq",
+      "difficulty": 2,
+      "prompt": "A doctor suspects a hole in the bowel and wants an x-ray to look for free air in the abdomen. The patient is able to stand. Which view shows a small amount of free air best?",
+      "options": [
+        "Abdomen view with the patient lying on the back",
+        "Abdomen view with the patient lying on the front",
+        "Chest view with the patient lying flat on the back",
+        "Chest view with the patient standing upright"
+      ],
+      "answerIndex": 3,
+      "explanation": "When the patient stands, free air rises and shows as a dark line under the diaphragm, which an upright chest view displays well. When the patient lies flat, the air spreads out and is easy to miss.",
+      "points": 1
+    },
+    {
+      "id": "onet-29-2034-00-09",
+      "skillId": "onet-customer-and-personal-service",
+      "form": "A",
+      "type": "mcq",
+      "difficulty": 2,
+      "prompt": "A patient needs a chest x-ray and must remove her upper clothes. She looks embarrassed and asks if she can keep them on. They have metal buttons. What should you do?",
+      "options": [
+        "Take the x-ray with her clothes on to spare her feelings",
+        "Give her a gown and a private space, and explain why",
+        "Tell her that everyone has to do this and to be quick",
+        "Ask her to come back when she is wearing other clothes"
+      ],
+      "answerIndex": 1,
+      "explanation": "A gown, privacy and a reason protect both her dignity and the image. Metal buttons could hide or imitate a finding, so leaving the clothes on could mean a repeat.",
+      "points": 1
+    },
+    {
+      "id": "onet-29-2034-00-10",
+      "skillId": "onet-customer-and-personal-service",
+      "form": "A",
+      "type": "mcq",
+      "difficulty": 3,
+      "prompt": "An outpatient needs a CT scan with contrast. She speaks very little of your language. Her teenage son offers to translate the allergy and health questions. The scan is not urgent. What is the best choice?",
+      "options": [
+        "Let the son translate, because he knows his mother's history well",
+        "Use simple words and gestures, and record her nods as her answers",
+        "Use a trained interpreter, by phone or video if needed",
+        "Ask the son to fill in and sign the safety form for his mother"
+      ],
+      "answerIndex": 2,
+      "explanation": "Contrast questions affect safety, and a trained interpreter gives accurate, private answers. A family member may mistranslate medical words or leave out something embarrassing.",
+      "points": 1
+    },
+    {
+      "id": "onet-29-2034-00-11",
+      "skillId": "onet-reading-comprehension",
+      "form": "A",
+      "type": "mcq",
+      "difficulty": 1,
+      "prompt": "A request reads: \"Fell on left hand today. Pain at base of thumb. Possible scaphoid fracture. X-ray please.\" The scaphoid is a wrist bone. Which examination fits the request?",
+      "options": [
+        "Right wrist, including scaphoid views",
+        "Left elbow, including forearm views",
+        "Left hand, showing the fingers only",
+        "Left wrist, including scaphoid views"
+      ],
+      "answerIndex": 3,
+      "explanation": "The request names the left side and a possible break of a wrist bone. A view of only the fingers would miss the scaphoid.",
+      "points": 1
+    },
+    {
+      "id": "onet-29-2034-00-12",
+      "skillId": "onet-reading-comprehension",
+      "form": "A",
+      "type": "mcq",
+      "difficulty": 2,
+      "prompt": "A protocol says: \"If the patient has kidney disease and no recent kidney blood test, speak to the radiologist before giving contrast.\" Your patient has kidney disease. He has had contrast before with no problem. There is no recent blood test. What should you do?",
+      "options": [
+        "Give the contrast, because he had no problem with it before",
+        "Give the contrast, then arrange a kidney blood test afterward",
+        "Speak to the radiologist before giving any contrast",
+        "Cancel the scan and ask his own doctor to book it again"
+      ],
+      "answerIndex": 2,
+      "explanation": "Both conditions in the protocol are met, so the radiologist must decide first. A past injection without problems is not an exception in the text.",
+      "points": 1
+    },
+    {
+      "id": "onet-29-2034-00-13",
+      "skillId": "work-4-a-3-a-3-d-4",
+      "form": "A",
+      "type": "mcq",
+      "difficulty": 2,
+      "prompt": "A patient with a tremor cannot keep his shoulder still, and the first x-ray is blurred by movement. You must repeat it. Which change best reduces the blur and keeps the same total exposure?",
+      "options": [
+        "Shorter time with a higher tube current",
+        "Longer time with a lower tube current",
+        "Same time with a larger focal spot size",
+        "Same time with a wider x-ray beam area"
+      ],
+      "answerIndex": 0,
+      "explanation": "A shorter time gives less chance to move, and the higher current keeps the total exposure the same. A longer time would make the blur worse.",
+      "points": 1
+    },
+    {
+      "id": "onet-29-2034-00-14",
+      "skillId": "work-4-a-3-a-3-d-4",
+      "form": "A",
+      "type": "mcq",
+      "difficulty": 3,
+      "prompt": "During the morning check of a CT scanner, the image of the water phantom (test object) shows clear rings. The rings remain after the normal calibration. The first patient is stable and waiting. What should you do?",
+      "options": [
+        "Scan the patient off-center, so the rings miss the area of interest",
+        "Scan the patient with a higher dose, so the rings are harder to see",
+        "Hold patient scans, report the fault and use another scanner",
+        "Scan the patient with a smoother image filter and report it later"
+      ],
+      "answerIndex": 2,
+      "explanation": "Rings that remain after calibration suggest a detector fault that can hide or imitate disease. The patient is stable, so there is no reason to accept poor images or extra dose.",
+      "points": 1
+    },
+    {
+      "id": "onet-29-2034-00-15",
+      "skillId": "work-4-a-3-b-6-f-4",
+      "form": "A",
+      "type": "mcq",
+      "difficulty": 1,
+      "prompt": "You have finished a CT scan with contrast given into a vein. What must you record about the contrast?",
+      "options": [
+        "Its name, amount, injection site and any reaction",
+        "Only that the patient was comfortable during the scan",
+        "Only the name, because the amount is always the same",
+        "Your opinion on whether it helped to show the disease"
+      ],
+      "answerIndex": 0,
+      "explanation": "These details let other staff treat a late reaction and plan future scans. Amounts differ between patients, so the name alone is not enough.",
+      "points": 1
+    },
+    {
+      "id": "onet-29-2034-00-16",
+      "skillId": "work-4-a-3-b-6-f-4",
+      "form": "A",
+      "type": "mcq",
+      "difficulty": 2,
+      "prompt": "A doctor requested three views of an injured elbow. The patient could not straighten the arm because of pain, so you took two good views. What should you write in the examination record?",
+      "options": [
+        "That the examination was completed as the doctor requested",
+        "That the patient was uncooperative during the examination",
+        "Nothing more, because the two views will speak for themselves",
+        "Which view was not taken, and that pain prevented it"
+      ],
+      "answerIndex": 3,
+      "explanation": "The radiologist needs to know what is missing and why before reading the images. Calling the patient uncooperative is unfair and hides the useful fact of severe pain.",
+      "points": 1
+    },
+    {
+      "id": "onet-29-2034-00-17",
+      "skillId": "work-4-a-4-a-1-e-5",
+      "form": "A",
+      "type": "short",
+      "difficulty": 2,
+      "prompt": "A patient is about to have her first CT scan with contrast given into a vein. She is afraid because a friend told her it \"burns.\" Describe what you would say to prepare her.",
+      "checklist": [
+        "Explains what will happen in plain words, such as the moving table, keeping still or holding the breath",
+        "Says that a short warm feeling, or a strange taste, is common and passes quickly",
+        "Tells her to report pain, itching or trouble breathing at once, and that staff can see or hear her"
+      ],
+      "points": 3
+    },
+    {
+      "id": "onet-29-2034-00-18",
+      "skillId": "work-4-a-3-a-3-d-1",
+      "form": "A",
+      "type": "short",
+      "difficulty": 2,
+      "prompt": "You check a chest x-ray before sending it. The patient was turned to one side, and the bottom of both lungs is cut off. The doctor wants to rule out pneumonia. Explain what you would decide and do.",
+      "checklist": [
+        "Decides the image is not good enough because the missing lung bases could hide disease",
+        "Repeats it after correcting both faults: patient straight and full lungs inside the image area",
+        "Records the rejected image and reason, or explains the repeat to the patient"
+      ],
+      "points": 3
+    },
+    {
+      "id": "onet-29-2034-00-19",
+      "skillId": "onet-medicine-and-dentistry",
+      "form": "A",
+      "type": "short",
+      "difficulty": 2,
+      "prompt": "A patient arrives from a road accident lying flat with a neck collar on. The doctor has asked for neck x-rays and has not ruled out a spine injury. Describe how you would take the images safely.",
+      "checklist": [
+        "Keeps the collar on and does not bend, turn or lift the neck until a doctor allows it",
+        "Moves the x-ray tube and detector around the patient, for example for a side view with the patient lying flat",
+        "Watches for and reports changes such as numbness, weakness or trouble breathing"
+      ],
+      "points": 3
+    },
+    {
+      "id": "onet-29-2034-00-20",
+      "skillId": "work-4-a-1-a-2-e-7",
+      "form": "A",
+      "type": "practical",
+      "difficulty": 3,
+      "prompt": "Practical task: A weak older patient arrives from a ward on a stretcher for a CT scan with contrast. He is awake and has oxygen and a drip. List the steps you would take, in order, to keep him safe from arrival until he returns to the ward.",
+      "checklist": [
+        "Confirms his identity and the requested scan, and gets a handover of his usual condition and vital signs",
+        "Checks contrast risks, such as past reactions, allergies and kidney problems, before the injection",
+        "Moves him with enough help, and secures the oxygen, drip and tubing so nothing pulls when the table moves",
+        "Watches and speaks to him during the scan, checks the injection site, and stops if he is in distress",
+        "Checks him again after the scan, records contrast and events, and hands over to ward staff"
+      ],
+      "points": 5
+    }
+  ]
+}

@@ -1,0 +1,336 @@
+{
+  "questions": [
+    {
+      "answerIndex": 0,
+      "difficulty": 2,
+      "explanation": "Days 12 through 16 fall inside the allowed protocol window, so booking day 13 or day 15 keeps the visit compliant. Booking day 17 causes an avoidable protocol deviation even if the closure is noted.",
+      "form": "A",
+      "id": "onet-11-9121-01-01",
+      "options": [
+        "Book the visit on day 13 or day 15 inside the window",
+        "Book day 17 and note the clinic closure in the study file",
+        "Ask the participant to skip this visit until the next month",
+        "Change the dosing date in study charts"
+      ],
+      "points": 1,
+      "prompt": "A study protocol requires a follow-up visit 14 days after treatment, plus or minus 2 days. Day 14 falls on a holiday when the clinic is closed. What should you do?",
+      "skillId": "work-4-a-2-b-5-a-4",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 2,
+      "difficulty": 3,
+      "explanation": "The timed blood draw cannot be moved without ruining protocol data, whereas a routine screening exam has no fixed post-dose clock and can be rescheduled. Moving the blood draw to noon would create a protocol deviation.",
+      "form": "A",
+      "id": "onet-11-9121-01-02",
+      "options": [
+        "Give the 9:00 slot to Participant B and move the blood draw to noon",
+        "Book both participants at 9:00 and split the procedure room space",
+        "Give the 9:00 slot to Participant A and reschedule Participant B",
+        "Cancel Participant A's blood draw and record a missed study sample"
+      ],
+      "points": 1,
+      "prompt": "Two participants need the same procedure room tomorrow morning. Participant A already took a study dose and needs a timed blood draw at 9:00. Participant B needs a routine screening exam. Only the 9:00 slot is open. What should you do?",
+      "skillId": "work-4-a-2-b-5-a-4",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 1,
+      "difficulty": 1,
+      "explanation": "Collecting the date and type of surgery gives the study doctor the facts needed to check eligibility. Leaving it out could lead to enrolling someone who does not meet study rules.",
+      "form": "A",
+      "id": "onet-11-9121-01-03",
+      "options": [
+        "Leave it out since it is not in the chart",
+        "Ask for the date and type of surgery and log it for review",
+        "End the screening interview now and tell them they do not qualify",
+        "Ask them to sign the study consent form before checking further"
+      ],
+      "points": 1,
+      "prompt": "During a screening interview, a potential participant says they had a minor surgery last year, but their clinic chart does not show it. What should you do?",
+      "skillId": "work-4-a-1-a-1-w-1",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 3,
+      "difficulty": 2,
+      "explanation": "A neutral, open question encourages the participant to report all symptoms without bias. Leading questions or asking whether the drug caused a symptom can distort the safety record.",
+      "form": "A",
+      "id": "onet-11-9121-01-04",
+      "options": [
+        "You did not get the headache the study booklet warned about, right?",
+        "Did the study drug make you feel dizzy or nauseated this past week?",
+        "Can you confirm you felt completely fine after every single dose?",
+        "Have you noticed any health changes since your last clinic visit?"
+      ],
+      "points": 1,
+      "prompt": "You are interviewing a participant during a follow-up visit to check for side effects since their last dose. Which question collects the most accurate information?",
+      "skillId": "work-4-a-1-a-1-w-1",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 3,
+      "difficulty": 2,
+      "explanation": "Reporting screen failure counts, the specific lab reason, and timeline impact gives the investigator clear facts to address recruitment delays. Leaving out failures hides the bottleneck, and including patient names breaks privacy.",
+      "form": "A",
+      "id": "onet-11-9121-01-05",
+      "options": [
+        "Only the count of enrolled participants so the numbers look good",
+        "A recommendation to drop the lab test without asking the sponsor",
+        "Full patient names and phone numbers for every screened person",
+        "Screen failure counts, the lab reason, and impact on timelines"
+      ],
+      "points": 1,
+      "prompt": "You are preparing a monthly study status report for the lead investigator. Half of the screened patients failed eligibility due to an out-of-range lab test. What should you include in the report?",
+      "skillId": "work-4-a-3-b-6-o-6",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 1,
+      "difficulty": 3,
+      "explanation": "Ethics boards review both safety events and protocol deviations in periodic progress reports to oversee participant protection. Leaving out late visits or waiting until closeout hides compliance patterns.",
+      "form": "A",
+      "id": "onet-11-9121-01-06",
+      "options": [
+        "Report only the serious health event because late visits are minor",
+        "Include summaries of both the serious event and the two late visits",
+        "Leave both items out because they were already written in daily charts",
+        "Hold all safety and visit issues until the final study closeout report"
+      ],
+      "points": 1,
+      "prompt": "You are drafting an annual progress report for the ethics review board. During the year, one participant had a serious health event and two visits occurred outside the schedule window. How should you report these?",
+      "skillId": "work-4-a-3-b-6-o-6",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 2,
+      "difficulty": 1,
+      "explanation": "COUNTIF counts only the cells in the range that match the word Enrolled. COUNTA counts every non-empty cell in the range regardless of its text.",
+      "form": "A",
+      "id": "onet-11-9121-01-07",
+      "options": [
+        "=SUMIF(C2:C50, \"Enrolled\")",
+        "=COUNTA(C2:C50, \"Enrolled\")",
+        "=COUNTIF(C2:C50, \"Enrolled\")",
+        "=VLOOKUP(\"Enrolled\", C2:C50, 1)"
+      ],
+      "points": 1,
+      "prompt": "You keep a Microsoft Excel log with one row per participant and a status column showing Enrolled, Screen Failed, or Withdrawn. You want a quick count of Enrolled participants. Which formula should you use?",
+      "skillId": "excel",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 0,
+      "difficulty": 2,
+      "explanation": "Excel stores dates as day numbers, so adding 28 to a relative reference like B2 computes each participant's date 28 days later. Locking row 2 with a dollar sign repeats the first row's date down the column.",
+      "form": "A",
+      "id": "onet-11-9121-01-08",
+      "options": [
+        "=B2+28",
+        "=B$2+28",
+        "=DAY(B2)+28",
+        "=$B$2+28"
+      ],
+      "points": 1,
+      "prompt": "In a Microsoft Excel visit tracker, column B holds each participant's baseline date. You want column C to show the exact target date 28 days later. Which formula in C2 works when copied down?",
+      "skillId": "excel",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 2,
+      "difficulty": 2,
+      "explanation": "Editing the Slide Master places the title and label in the exact same spot across every slide using that layout. Copying and pasting text boxes onto each slide takes longer and is hard to update later.",
+      "form": "A",
+      "id": "onet-11-9121-01-09",
+      "options": [
+        "Copy and paste the text boxes onto each slide after finishing the deck",
+        "Type the text into the Notes pane on the first slide and sync slides",
+        "Add the text boxes to the Slide Master layout in Master view",
+        "Save the first slide as a picture and insert it on every slide"
+      ],
+      "points": 1,
+      "prompt": "You are building a Microsoft PowerPoint deck to train clinic nurses on a new study protocol. Every slide needs the study title and confidentiality label in the same bottom corner. What is the fastest way to set this up?",
+      "skillId": "sw-microsoft-powerpoint",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 0,
+      "difficulty": 3,
+      "explanation": "Linking data connects the PowerPoint chart to the Excel file so monthly updates carry over while keeping the original formatting. Embedding the workbook creates an isolated copy that ignores future changes in the Excel file.",
+      "form": "A",
+      "id": "onet-11-9121-01-10",
+      "options": [
+        "Paste the chart using Keep Source Formatting and Link Data",
+        "Paste the chart as a static picture from the clipboard",
+        "Paste the chart using Embed Workbook so it stays inside slides",
+        "Take a screenshot of the Excel table and crop it on the slide"
+      ],
+      "points": 1,
+      "prompt": "You present monthly recruitment numbers in Microsoft PowerPoint using a chart stored in an Excel workbook. You want the slide chart to update automatically whenever you update the Excel file next month, without broken text formatting. What should you do?",
+      "skillId": "sw-microsoft-powerpoint",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 3,
+      "difficulty": 1,
+      "explanation": "Informed consent means participation is always voluntary, and a participant can leave the study at any time without penalty. Telling them they need sponsor approval or must finish all visits is incorrect.",
+      "form": "A",
+      "id": "onet-11-9121-01-11",
+      "options": [
+        "They must finish all scheduled clinic visits",
+        "They can leave only if the study sponsor gives written approval",
+        "They can pause visits, but leaving counts as breaking clinic rules",
+        "Participation is voluntary and they may withdraw at any time"
+      ],
+      "points": 1,
+      "prompt": "A patient is interested in joining a clinical study but worries they must stay in it even if side effects become uncomfortable. What should you tell them?",
+      "skillId": "onet-customer-and-personal-service",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 1,
+      "difficulty": 2,
+      "explanation": "An apology, a clear wait estimate, and practical options respect the participant's time and help keep them engaged in the study. Dismissing their concern or asking them to wait without an update escalates frustration.",
+      "form": "A",
+      "id": "onet-11-9121-01-12",
+      "options": [
+        "Explain that research visits often run late and clinic waits happen",
+        "Apologize, give a clear wait estimate, and discuss next options",
+        "Ask them to wait quietly in the lobby until lab staff call their name",
+        "Tell them the lab is busy and walk away to check other patient files"
+      ],
+      "points": 1,
+      "prompt": "A participant arrives on time for a two-hour study visit, but the clinic lab is delayed by 45 minutes and the participant is upset about missing work. How should you respond first?",
+      "skillId": "onet-customer-and-personal-service",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 1,
+      "difficulty": 2,
+      "explanation": "A single line keeps the original entry readable, and your initials and date create a clear audit trail. Using correction fluid or discarding the original page hides what changed and breaks study record standards.",
+      "form": "A",
+      "id": "onet-11-9121-01-13",
+      "options": [
+        "Cover the wrong number with white correction fluid and rewrite it",
+        "Draw one line through it, add the fix, initial, and date it",
+        "Discard the marked worksheet and copy the data onto a blank page",
+        "Erase the wrong number and write it over"
+      ],
+      "points": 1,
+      "prompt": "While reviewing a paper study worksheet, you notice you wrote the wrong heart rate number yesterday. How should you fix the entry?",
+      "skillId": "onet-administrative",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 3,
+      "difficulty": 3,
+      "explanation": "A new participant must always review and sign the currently approved consent form so they know all current risks before joining. Using an outdated version and re-consenting later is a preventable compliance error.",
+      "form": "A",
+      "id": "onet-11-9121-01-14",
+      "options": [
+        "Have the participant sign the old copy today and switch later",
+        "Cross out the old date on the paper form and write today's date",
+        "Screen the participant without consent and get signatures next week",
+        "Print the newly approved consent version before obtaining consent"
+      ],
+      "points": 1,
+      "prompt": "An ethics board approved a revised consent form yesterday with a new risk added. Today, a new participant arrives for screening and you realize the binder only has copies of the old version. What should you do?",
+      "skillId": "onet-administrative",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 0,
+      "difficulty": 1,
+      "explanation": "The protocol requires blood pressure to be measured before any blood draw, so drawing blood first breaks the sequence. Resting five minutes does not make the reversed order compliant.",
+      "form": "A",
+      "id": "onet-11-9121-01-15",
+      "options": [
+        "No, because blood pressure must be taken before the blood draw",
+        "Yes, as long as the participant rested for five minutes first",
+        "Yes, because lab waiting times override the order of procedures",
+        "No, because the participant should stand during blood pressure"
+      ],
+      "points": 1,
+      "prompt": "A protocol states: 'Measure sitting blood pressure after the participant rests quietly for five minutes, and before any blood draw.' A nurse draws blood first because the lab tech is waiting. Was this compliant?",
+      "skillId": "onet-reading-comprehension",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 2,
+      "difficulty": 2,
+      "explanation": "The protocol explicitly allows nasal steroid sprays, and this candidate has a healthy liver. Candidates with recent oral steroids or active liver disease meet the exclusion rules.",
+      "form": "A",
+      "id": "onet-11-9121-01-16",
+      "options": [
+        "A candidate with active liver disease who takes no steroid medicines",
+        "A candidate who took oral steroids 10 days ago",
+        "A candidate using a daily nasal steroid spray with a healthy liver",
+        "A candidate who took steroid tablets 20 days ago and feels fine now"
+      ],
+      "points": 1,
+      "prompt": "A protocol reads: 'Exclude patients who took systemic steroids within 30 days OR who have active liver disease. Nasal steroid sprays are allowed.' Which candidate is eligible to enroll?",
+      "skillId": "onet-reading-comprehension",
+      "type": "mcq"
+    },
+    {
+      "checklist": [
+        "Asks the exact sequence and times of the injection and the ECG",
+        "Asks what caused the mistake, such as a missing checklist or handoff gap",
+        "Keeps a neutral, fact-finding tone without blaming the nurse"
+      ],
+      "difficulty": 2,
+      "form": "A",
+      "id": "onet-11-9121-01-17",
+      "points": 3,
+      "prompt": "A clinic nurse tells you a participant received their study injection before the required baseline electrocardiogram (ECG) was done. Write in 2 to 5 sentences how you would interview the nurse to gather the facts needed for the deviation report.",
+      "skillId": "work-4-a-1-a-1-w-1",
+      "type": "short"
+    },
+    {
+      "checklist": [
+        "Includes current enrollment totals, withdrawals, and upcoming scheduled visits",
+        "Lists open data queries, unsigned case report forms, or pending safety reports",
+        "Notes any open protocol deviations, consent updates, or drug supply gaps"
+      ],
+      "difficulty": 2,
+      "form": "A",
+      "id": "onet-11-9121-01-18",
+      "points": 3,
+      "prompt": "A study monitor will visit your site next week, and your principal investigator wants a short operational status report beforehand. Write 2 to 5 sentences explaining what key operational items you would include in that report.",
+      "skillId": "work-4-a-3-b-6-o-6",
+      "type": "short"
+    },
+    {
+      "checklist": [
+        "Selects the relevant rows or due-date cells and opens Conditional Formatting",
+        "Uses a formula or rule checking that the due date is before today (such as TODAY())",
+        "Also checks that Visit Completed is not Yes so finished visits stay unflagged"
+      ],
+      "difficulty": 2,
+      "form": "A",
+      "id": "onet-11-9121-01-19",
+      "points": 3,
+      "prompt": "You track 80 participants in a Microsoft Excel sheet with columns for Participant ID, Next Visit Due Date, and Visit Completed (Yes or No). Explain in 2 to 5 sentences how you would set up Excel to automatically highlight overdue visits in red.",
+      "skillId": "excel",
+      "type": "short"
+    },
+    {
+      "checklist": [
+        "Checks exact protocol timing rules and allowed visit windows for Week 4",
+        "Checks morning lab, ECG machine, and exam room availability for next week",
+        "Moves the two afternoon visits to morning slots and reserves ECG slots for all five",
+        "Contacts affected participants to confirm new times and give fasting instructions",
+        "Updates the clinic calendar, study schedule log, and staff handoff notes"
+      ],
+      "difficulty": 3,
+      "form": "A",
+      "id": "onet-11-9121-01-20",
+      "points": 5,
+      "prompt": "Practical task: A protocol update adds a fasting blood draw and a 30-minute electrocardiogram (ECG) to Week 4 visits starting Monday. Five participants already have Week 4 appointments next week, including two afternoon bookings without ECG slots. List the steps, in order, to fix the schedule.",
+      "skillId": "work-4-a-2-b-5-a-4",
+      "type": "practical"
+    }
+  ],
+  "reviewed": false,
+  "roleId": "onet-11-9121-01"
+}

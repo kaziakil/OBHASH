@@ -1,0 +1,336 @@
+{
+  "questions": [
+    {
+      "answerIndex": 0,
+      "difficulty": 2,
+      "explanation": "Adding a new row with a new surrogate key and effective dates preserves historical links to the customer's past city while recording the new city. Overwriting the row in place erases history and makes past orders look like they happened in the new city.",
+      "form": "A",
+      "id": "onet-15-1243-01-01",
+      "options": [
+        "Add a new row with a new surrogate key and effective dates on each change",
+        "Overwrite the existing city value in place whenever the source system updates",
+        "Store the customer city directly inside the sales fact table instead of a dimension",
+        "Create a separate customer table for every calendar year to freeze old city values"
+      ],
+      "points": 1,
+      "prompt": "A warehouse tracks customer orders in a fact table linked to a customer dimension. Analysts need reports showing the customer's city at the time of each past order, even after the customer moves. How should you model the customer dimension?",
+      "skillId": "work-4-a-3-b-2-d-2",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 2,
+      "difficulty": 3,
+      "explanation": "A conformed customer dimension with a warehouse surrogate key links both source keys into one unified entity for cross-process analysis. Keeping separate customer dimensions prevents unified reporting without fragile runtime matching on names or emails.",
+      "form": "A",
+      "id": "onet-15-1243-01-02",
+      "options": [
+        "Keep separate customer dimensions for billing and support using each source system key",
+        "Join billing and support facts directly in reports by matching customer names and emails",
+        "Create one conformed customer dimension mapping both source keys to a surrogate key",
+        "Load billing customers first and discard any support records with conflicting identifiers"
+      ],
+      "points": 1,
+      "prompt": "Your company combines billing and support data in one warehouse. Both sources store customer records, but each uses different customer identifiers and schedules. Analysts need unified reports across both processes. How should you model the customer entity?",
+      "skillId": "work-4-a-3-b-2-d-2",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 1,
+      "difficulty": 1,
+      "explanation": "Comparing row counts and sales totals between source and target directly verifies that all transactions arrived without drops or duplicates. Checking only the job completion log confirms the script finished, not that the data itself is complete.",
+      "form": "A",
+      "id": "onet-15-1243-01-03",
+      "options": [
+        "Confirm that the nightly warehouse job log shows a completed status message",
+        "Compare row counts and sales totals between the source and target tables",
+        "Check that every column in the target table has the expected data type",
+        "Verify that business users can open the sales dashboard without any errors"
+      ],
+      "points": 1,
+      "prompt": "A nightly warehouse load finishes without technical errors, and you must verify data accuracy before releasing daily sales reports. Which check best confirms that no source transactions were dropped or duplicated during extraction?",
+      "skillId": "work-4-a-2-a-2-a-6",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 3,
+      "difficulty": 2,
+      "explanation": "Inserting a placeholder product row keeps referential integrity intact and preserves all sales amounts until the full product record arrives. Deleting those order rows or storing null keys causes reports to undercount valid daily sales.",
+      "form": "A",
+      "id": "onet-15-1243-01-04",
+      "options": [
+        "Delete the incoming order rows with missing products so reports stay clean",
+        "Drop foreign key relationships and store null product keys in the fact table",
+        "Halt the entire warehouse load until the source system sends updated product records",
+        "Insert a placeholder product row in the dimension and link those orders to it"
+      ],
+      "points": 1,
+      "prompt": "During a daily warehouse load, order fact rows arrive with product codes that do not yet exist in the product dimension table. Which data quality handling approach preserves all sales totals without leaving broken joins?",
+      "skillId": "work-4-a-2-a-2-a-6",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 3,
+      "difficulty": 2,
+      "explanation": "Documenting sources, staging tables, transformations, targets, and flow direction gives engineers complete data lineage from report metrics back to origin tables. Physical server rack diagrams show infrastructure layout rather than how data values are transformed.",
+      "form": "A",
+      "id": "onet-15-1243-01-05",
+      "options": [
+        "The physical server rack positions and network hardware cables for each database host",
+        "Only the final dashboard chart layouts and the names of finance report viewers",
+        "A list of individual SQL permissions granted to each warehouse team member",
+        "Each source, staging table, transformation step, target table, and flow direction"
+      ],
+      "points": 1,
+      "prompt": "You are creating a system flow diagram to document how claims data moves from billing software into quarterly finance marts. What must the diagram show so engineers can trace any metric back to its origin?",
+      "skillId": "work-4-a-2-b-2-o-13",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 1,
+      "difficulty": 3,
+      "explanation": "Independent source extractions can run in parallel to save time, while dimensions must finish before facts so keys resolve, and facts must finish before marts refresh. Running every stage in parallel breaks foreign key dependencies and produces incomplete marts.",
+      "form": "A",
+      "id": "onet-15-1243-01-06",
+      "options": [
+        "Run source extractions, dimension loads, fact loads, and mart refreshes all in parallel",
+        "Extract sources in parallel, load dimensions, load facts, then refresh the marts",
+        "Run each source extraction one by one, then load facts before loading any dimensions",
+        "Refresh data marts right after extraction, then populate dimension and fact tables"
+      ],
+      "points": 1,
+      "prompt": "A batch pipeline extracts three sources, loads conformed dimensions, loads a sales fact table, and refreshes two data marts. You are drawing the execution flow chart to minimize runtime without breaking dependencies. Which dependency order is correct?",
+      "skillId": "work-4-a-2-b-2-o-13",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 2,
+      "difficulty": 1,
+      "explanation": "Specifying `dtype={'account_code': str}` prevents pandas from parsing numeric-looking codes as integers, which preserves leading zeros. Sorting or dropping blank rows runs after reading the file, when the leading zeros are already lost.",
+      "form": "A",
+      "id": "onet-15-1243-01-07",
+      "options": [
+        "Pass `skiprows=1` so pandas ignores rows with leading zeros",
+        "Call `dropna()` on the DataFrame right after loading the file",
+        "Set `dtype={'account_code': str}` in `pandas.read_csv()`",
+        "Sort the DataFrame by account code before saving to staging"
+      ],
+      "points": 1,
+      "prompt": "You load a billing extract CSV with `pandas.read_csv()` before inserting rows into a warehouse staging table. Account codes like `00412` turn into `412`, breaking joins. How do you preserve the leading zeros?",
+      "skillId": "python-pandas",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 0,
+      "difficulty": 2,
+      "explanation": "Sorting ascending by `updated_at` and keeping the `'last'` duplicate per `customer_id` guarantees only the latest record survives. Calling `drop_duplicates` before sorting keeps whichever row appeared first in the source file rather than the newest timestamp.",
+      "form": "A",
+      "id": "onet-15-1243-01-08",
+      "options": [
+        "`df.sort_values('updated_at').drop_duplicates('customer_id', keep='last')`",
+        "`df.drop_duplicates('customer_id', keep='first').sort_values('updated_at')`",
+        "`df.sort_values('customer_id').drop_duplicates('updated_at', keep='last')`",
+        "`df.sort_values('updated_at').drop_duplicates('customer_id', keep=False)`"
+      ],
+      "points": 1,
+      "prompt": "An incremental extract DataFrame `df` contains multiple rows for the same `customer_id` with different `updated_at` timestamps. You must keep only the newest row per customer before merging into the warehouse. Which code does this correctly?",
+      "skillId": "python-pandas",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 2,
+      "difficulty": 2,
+      "explanation": "Unmatched left-table rows have null values in right-table columns, so filtering `order_year = 2025` in the `WHERE` clause drops those unmatched customers. Placing the year filter in the `ON` clause keeps zero-order customers while filtering orders.",
+      "form": "A",
+      "id": "onet-15-1243-01-09",
+      "options": [
+        "A `LEFT JOIN` excludes rows whenever the right table has no matching keys",
+        "`GROUP BY` automatically drops groups that contain zero matching fact rows",
+        "The `WHERE` clause discards joined rows where `order_year` is null",
+        "SQL requires `RIGHT JOIN` whenever you keep unmatched left-table rows"
+      ],
+      "points": 1,
+      "prompt": "You write a SQL query to list every customer from `dim_customer` and their 2025 order totals from `fact_orders`, including customers with zero orders. Using `LEFT JOIN fact_orders` with `WHERE fact_orders.order_year = 2025` still hides customers without orders. Why?",
+      "skillId": "sql",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 0,
+      "difficulty": 3,
+      "explanation": "Pre-aggregating items and payments to the `order_id` grain in separate subqueries prevents the one-to-many join from multiplying rows before summing. Using `SUM(DISTINCT payment_amount)` fails whenever two legitimate payments on the same order have identical amounts.",
+      "form": "A",
+      "id": "onet-15-1243-01-10",
+      "options": [
+        "Aggregate items and payments by `order_id` in separate subqueries first",
+        "Use `SUM(DISTINCT payment_amount)` so duplicate payment rows count once",
+        "Switch both table joins to `LEFT JOIN` to avoid multiplying payment rows",
+        "Move the join conditions from `ON` into `WHERE` before summing payments"
+      ],
+      "points": 1,
+      "prompt": "An order can have multiple line items and multiple payments. A query joins `fact_orders`, `fact_order_items`, and `fact_payments` on `order_id`, causing `SUM(payment_amount)` to double-count payments. How should you fix the SQL query?",
+      "skillId": "sql",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 3,
+      "difficulty": 1,
+      "explanation": "When available memory fills during a large hash join, the database spills intermediate join data to temporary disk storage, driving disk activity to 100% and slowing execution. Storage array parity rebuilds happen independently of a single query's memory usage.",
+      "form": "A",
+      "id": "onet-15-1243-01-11",
+      "options": [
+        "The network card is compressing result rows before sending them to storage",
+        "The CPU is idling because solid-state drives cannot perform sequential reads",
+        "The storage controller is rebuilding redundant array parity during the join",
+        "The database is spilling intermediate hash join data from memory onto disk"
+      ],
+      "points": 1,
+      "prompt": "A warehouse server runs a large hash join in SQL, and query time spikes tenfold while disk activity hits 100%. Server memory is full. What is happening?",
+      "skillId": "onet-computers-and-electronics",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 1,
+      "difficulty": 2,
+      "explanation": "Columnar storage stores each column separately on disk, allowing queries to scan only the 3 requested columns and achieve higher compression on uniform values. Row storage still requires reading the full width of every row, and neither format keeps billions of rows in CPU cache.",
+      "form": "A",
+      "id": "onet-15-1243-01-12",
+      "options": [
+        "Removes the need for network transfers between storage and compute nodes",
+        "Reads only the 3 needed columns from disk with tighter compression",
+        "Stores every row inside CPU cache so disk storage is never accessed",
+        "Converts all table joins into single-row lookups in system memory"
+      ],
+      "points": 1,
+      "prompt": "An analytical warehouse table has 120 columns and billions of rows, but most dashboard queries read only 3 columns. Storing the table in columnar format instead of row format reduces query time mainly because it:",
+      "skillId": "onet-computers-and-electronics",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 1,
+      "difficulty": 2,
+      "explanation": "The specification limits the mart to `SETTLED` invoices and requires `VOID` invoices to stay in staging for 90 days. Loading `VOID` invoices into the mart or deleting them immediately violates that requirement.",
+      "form": "A",
+      "id": "onet-15-1243-01-13",
+      "options": [
+        "Delete VOID invoices immediately after extraction so staging stays small",
+        "Hold VOID invoices in staging for 90 days and exclude them from the mart",
+        "Load both SETTLED and VOID invoices into the mart and filter them in reports",
+        "Wait 90 days before extracting any SETTLED invoices from the source system"
+      ],
+      "points": 1,
+      "prompt": "A warehouse specification states: 'Load sales facts nightly at 02:00. Only post-audit invoices with status SETTLED enter the mart; VOID invoices remain in staging for 90 days for compliance review.' Which invoice handling follows this rule?",
+      "skillId": "onet-reading-comprehension",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 3,
+      "difficulty": 3,
+      "explanation": "Because the deployment is a hotfix for data corruption, the exception rule applies, requiring manager sign-off and same-day notice. Waiting 14 days applies only to standard breaking schema changes, not corruption hotfixes.",
+      "form": "A",
+      "id": "onet-15-1243-01-14",
+      "options": [
+        "Wait 14 days to deploy because the fix breaks the existing table schema",
+        "Deploy the fix right away and send notice during the next weekly summary",
+        "Obtain manager sign-off and wait 14 days before applying the schema change",
+        "Obtain manager sign-off and send a same-day notice for the hotfix"
+      ],
+      "points": 1,
+      "prompt": "Policy: 'Breaking schema changes require 14 days advance notice, except hotfixes for data corruption, which need manager sign-off and same-day notice.' You must deploy a schema-breaking hotfix today to stop data corruption in a revenue table. What must you do?",
+      "skillId": "onet-reading-comprehension",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 0,
+      "difficulty": 1,
+      "explanation": "Consistent schema organization and layer prefixes make every table's purpose immediately clear across teams. Merging staging and reporting tables into one schema without naming standards increases confusion.",
+      "form": "A",
+      "id": "onet-15-1243-01-15",
+      "options": [
+        "Enforce consistent schema and prefix naming rules for each layer",
+        "Let each developer name tables freely using their project initials",
+        "Grant every analyst write access so they can rename confusing tables",
+        "Merge all staging and reporting tables into a single shared schema"
+      ],
+      "points": 1,
+      "prompt": "Multiple developers are adding new tables to the enterprise data warehouse, and analysts cannot tell staging tables from final reporting tables. Which data management standard solves this?",
+      "skillId": "work-4-a-3-b-2-f-1",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 2,
+      "difficulty": 2,
+      "explanation": "Deleting or merging the 7-day reprocessing window keeps reloads idempotent for late updates without erasing historical partitions. Truncating the entire multi-year table destroys old data or wastes heavy compute on every nightly run.",
+      "form": "A",
+      "id": "onet-15-1243-01-16",
+      "options": [
+        "Append all incoming records directly to the target table every night",
+        "Truncate the entire multi-year warehouse table before every daily load",
+        "Delete or merge the affected 7-day date window before inserting rows",
+        "Run a manual script to edit mismatched totals directly inside reports"
+      ],
+      "points": 1,
+      "prompt": "A source system sometimes sends corrected billing records up to 7 days late, causing mismatches in past daily partitions. You must write a standard reload procedure so re-running a date never duplicates rows. Which procedure is best?",
+      "skillId": "work-4-a-3-b-2-f-1",
+      "type": "mcq"
+    },
+    {
+      "checklist": [
+        "Compares row counts and revenue sums at each stage from source to staging to target",
+        "Checks for duplicate join keys or missing status filters such as voided or refunded invoices",
+        "Verifies date boundaries and time zones match between the billing query and warehouse load"
+      ],
+      "difficulty": 2,
+      "form": "A",
+      "id": "onet-15-1243-01-17",
+      "points": 3,
+      "prompt": "After a warehouse update, finance reports show 8% higher monthly revenue than the billing source system. In 2 to 5 sentences, describe the data quality checks you would run to find the cause.",
+      "skillId": "work-4-a-2-a-2-a-6",
+      "type": "short"
+    },
+    {
+      "checklist": [
+        "Includes a retry or backoff branch for source connection failures before alerting and stopping",
+        "Includes a validation decision branch that routes bad rows to a quarantine or error table",
+        "Defines logging and operator alert steps when failures exceed limits or block downstream loads"
+      ],
+      "difficulty": 2,
+      "form": "A",
+      "id": "onet-15-1243-01-18",
+      "points": 3,
+      "prompt": "You need to draw an operational flowchart for a nightly extraction job that pulls billing data and validates records before loading. In 2 to 5 sentences, describe the failure paths and decision branches your flowchart must include.",
+      "skillId": "work-4-a-2-b-2-o-13",
+      "type": "short"
+    },
+    {
+      "checklist": [
+        "Parses mixed date strings into a standard datetime type using `pandas.to_datetime` with error handling",
+        "Strips whitespace and normalizes case on region codes using string methods like `.str.strip()` and `.str.upper()`",
+        "Converts claim amounts to numeric and handles blanks explicitly, such as filling zeros or flagging nulls"
+      ],
+      "difficulty": 2,
+      "form": "A",
+      "id": "onet-15-1243-01-19",
+      "points": 3,
+      "prompt": "A Python script reads a customer claims extract into a pandas DataFrame before loading warehouse staging. Dates use mixed formats, region codes have extra spaces and lowercase letters, and some claim amounts are blank. In 2 to 5 sentences, explain how you clean these columns in pandas.",
+      "skillId": "python-pandas",
+      "type": "short"
+    },
+    {
+      "checklist": [
+        "Declares the shipment fact table grain, such as one row per shipped line item",
+        "Designs dimension tables such as product, warehouse, and date using surrogate keys",
+        "Defines the fact table linking dimension keys to numeric measures like delivery duration",
+        "Maps source columns from order and dispatch logs to target columns with transformation rules",
+        "Specifies the load order (dimensions before facts) and access optimizations like partitioning or indexing"
+      ],
+      "difficulty": 3,
+      "form": "A",
+      "id": "onet-15-1243-01-20",
+      "points": 5,
+      "prompt": "Practical task: You must model a new shipment data mart from raw order and warehouse dispatch logs so analysts can track delivery times by product, warehouse, and date. List the modeling and loading steps you would follow, in order.",
+      "skillId": "work-4-a-3-b-2-d-2",
+      "type": "practical"
+    }
+  ],
+  "reviewed": false,
+  "roleId": "onet-15-1243-01"
+}

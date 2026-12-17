@@ -1,0 +1,336 @@
+{
+  "questions": [
+    {
+      "answerIndex": 2,
+      "difficulty": 2,
+      "explanation": "Always verify the cash count against the sales report yourself and leave the starting cash for the next shift before sealing a deposit. Relying only on the cashier's written total can hide counting errors or shortages.",
+      "form": "A",
+      "id": "onet-11-9051-00-01",
+      "options": [
+        "Lock the drawer in the office safe and check all totals the next morning",
+        "Place all bills into the bank bag and count the starting cash later",
+        "Check the cash against the sales report and leave the starting cash",
+        "Sign the closing slip right away using only the cashier's written total"
+      ],
+      "points": 1,
+      "prompt": "At closing, a cashier hands you a counted cash drawer. What should you do before sealing the bank deposit?",
+      "skillId": "work-4-a-4-c-3-d-3",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 0,
+      "difficulty": 3,
+      "explanation": "You should quote the additional cost clearly and require payment before service unless the client has pre-approved credit terms. Serving first and invoicing later without approval risks nonpayment and billing disputes.",
+      "form": "A",
+      "id": "onet-11-9051-00-02",
+      "options": [
+        "Quote the added cost and collect payment now unless credit terms are approved",
+        "Serve the extra guests first and mail an invoice next week to protect goodwill",
+        "Decline the extra guests because the event invoice cannot be changed on site",
+        "Ask the kitchen to divide existing food into smaller portions at no extra charge"
+      ],
+      "points": 1,
+      "prompt": "Two hours before a catered banquet, a client adds 15 guests and asks to pay the extra cost next month. What is the best action?",
+      "skillId": "work-4-a-4-c-3-d-3",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 3,
+      "difficulty": 1,
+      "explanation": "Clear, specific rules shared during onboarding and shift huddles ensure every server knows what is expected. General phrases like looking neat leave room for confusion and uneven enforcement.",
+      "form": "A",
+      "id": "onet-11-9051-00-03",
+      "options": [
+        "List general goals like looking neat without giving specific clothing examples",
+        "Post the policy only in the manager office and review it once a year",
+        "Leave clothing rules unwritten so supervisors can decide each shift",
+        "State clear, specific rules and explain them during onboarding and huddles"
+      ],
+      "points": 1,
+      "prompt": "You are writing a new dress and hygiene policy for dining room servers. What makes the policy easiest for staff to follow?",
+      "skillId": "work-4-a-2-b-4-a-1",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 1,
+      "difficulty": 2,
+      "explanation": "Standardized recipes paired with measuring tools and spot-checks remove guesswork and keep portions consistent. Telling cooks to eyeball smaller servings still leads to uneven costs and guest complaints.",
+      "form": "A",
+      "id": "onet-11-9051-00-04",
+      "options": [
+        "Ask servers to remind guests to order only what they plan to finish",
+        "Require standard recipes with portion tools and spot-check plating",
+        "Tell cooks to eyeball slightly smaller servings during busy dinner shifts",
+        "Cut several menu items without changing how cooks measure ingredients"
+      ],
+      "points": 1,
+      "prompt": "Food costs are rising because cooks guess portion sizes during busy dinners. Which policy change best fixes this problem?",
+      "skillId": "work-4-a-2-b-4-a-1",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 1,
+      "difficulty": 2,
+      "explanation": "Compliance logs must reflect actual checks made at the scheduled times so unsafe conditions are caught early. Filling in a week's records later creates inaccurate documentation and risks food safety.",
+      "form": "A",
+      "id": "onet-11-9051-00-05",
+      "options": [
+        "Allow Friday entry as long as the cooler felt cold during each shift",
+        "Require logs to be written at each scheduled check in real time",
+        "Enter the week's numbers yourself from the digital cooler display",
+        "Skip daily logs and record readings only before scheduled inspections"
+      ],
+      "points": 1,
+      "prompt": "A kitchen cook offers to fill in the whole week of cold-storage temperature logs on Friday afternoon to save time. How should you respond?",
+      "skillId": "work-4-a-3-b-6-n-4",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 3,
+      "difficulty": 3,
+      "explanation": "Subsidy records must be backed by verifiable proof of meals actually served. Estimating missing counts or shifting them to another day creates false compliance records.",
+      "form": "A",
+      "id": "onet-11-9051-00-06",
+      "options": [
+        "Estimate the missing 12 meals from last week's average so funding is not lost",
+        "Submit the form as is and add the 12 meals onto tomorrow's meal tally",
+        "Discard the afternoon tally sheet and report only the morning meal count",
+        "Cross-check serving or kitchen records and report only verified meal counts"
+      ],
+      "points": 1,
+      "prompt": "Your dining program receives government meal subsidies based on daily served meal counts. Today, a server notices 12 meal tickets are missing from the afternoon tally. What is the best action?",
+      "skillId": "work-4-a-3-b-6-n-4",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 0,
+      "difficulty": 1,
+      "explanation": "Allergen safety requires checking all ingredients for hidden allergens and preventing cross-contact with clean tools and surfaces. Simply choosing a dish without visible nuts can still trigger a severe reaction.",
+      "form": "A",
+      "id": "onet-11-9051-00-07",
+      "options": [
+        "Verify ingredients and use clean tools and surfaces to prep the meal",
+        "Choose a dish without visible nuts in the recipe and serve it as usual",
+        "Tell the guest to order only bottled drinks because the kitchen is busy",
+        "Have a cook pick out any nuts from a ready dish before sending it out"
+      ],
+      "points": 1,
+      "prompt": "A guest tells a server they have a severe nut allergy before ordering. What should you instruct staff to do?",
+      "skillId": "onet-customer-and-personal-service",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 2,
+      "difficulty": 2,
+      "explanation": "Honest wait estimates paired with updates and drink service build trust and keep waiting guests comfortable. Quoting shorter times than reality frustrates guests when the promised time passes.",
+      "form": "A",
+      "id": "onet-11-9051-00-08",
+      "options": [
+        "Keep quoting 15 minutes so waiting parties do not leave for another venue",
+        "Close the waitlist completely until at least half the tables have cleared",
+        "Give guests accurate wait times, share updates, and offer drinks",
+        "Seat waiting guests at dirty tables right away so they feel attended to"
+      ],
+      "points": 1,
+      "prompt": "The dining room is full and quoted wait times are now 35 minutes instead of 15. What should you have the host do?",
+      "skillId": "onet-customer-and-personal-service",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 0,
+      "difficulty": 2,
+      "explanation": "You should verify whether the extra hours were actually worked or caused by a missed clock-out before finalizing payroll. Deleting hours without checking risks underpaying staff, while approving them blindly wastes budget.",
+      "form": "A",
+      "id": "onet-11-9051-00-09",
+      "options": [
+        "Check timecards and shift logs with the supervisor before approving payroll",
+        "Delete the extra hours immediately so labor stays within the weekly budget",
+        "Approve the extra pay now and adjust next week's budget to cover the gap",
+        "Ask the server to work fewer hours next week without noting the payroll error"
+      ],
+      "points": 1,
+      "prompt": "While reviewing weekly payroll records, you notice a server's logged hours are much higher than scheduled, with no overtime approval. What should you do first?",
+      "skillId": "onet-administration-and-management",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 2,
+      "difficulty": 3,
+      "explanation": "When beverage costs rise while sales stay flat, you must pinpoint the source of loss across receiving, stock counts, and portioning. Raising prices or cutting orders treats the symptom and leaves waste or theft unsolved.",
+      "form": "A",
+      "id": "onet-11-9051-00-10",
+      "options": [
+        "Raise drink prices right away so the monthly profit margin recovers quickly",
+        "Cut next month's beverage order in half to force spending back under budget",
+        "Audit stock counts against sales, receiving checks, and portioning",
+        "Switch to a lower-cost beverage vendor before reviewing current operations"
+      ],
+      "points": 1,
+      "prompt": "Monthly inventory shows your beverage costs jumped sharply while sales stayed flat. Delivery invoices match what was ordered. What should you do next?",
+      "skillId": "onet-administration-and-management",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 1,
+      "difficulty": 1,
+      "explanation": "Warning the kitchen early, guiding guests to quick-prep dishes, and staggering orders prevent bottlenecks and keep service smooth. Sending every order at once overwhelms cooks and delays all tables.",
+      "form": "A",
+      "id": "onet-11-9051-00-11",
+      "options": [
+        "Have servers take every guest's full order at once before alerting the kitchen",
+        "Alert cooks early, suggest fast dishes, and stagger orders",
+        "Have cooks prepare every item one by one only as printed tickets arrive",
+        "Seat the entire bus immediately and wait for servers to bring back orders"
+      ],
+      "points": 1,
+      "prompt": "A large tour bus arrives unexpectedly for lunch. How do you coordinate the kitchen and dining teams?",
+      "skillId": "onet-coordination",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 3,
+      "difficulty": 2,
+      "explanation": "Sorting out usable greens for a featured special lets the kitchen use good stock economically and safely while servers promote it. Discarding everything wastes usable food, and using unsorted greens risks serving poor quality.",
+      "form": "A",
+      "id": "onet-11-9051-00-12",
+      "options": [
+        "Discard both full cases immediately so no guest ever sees aging produce",
+        "Use all remaining greens as usual without having cooks sort for quality",
+        "Freeze both cases of fresh salad greens overnight to save them for next week",
+        "Have cooks sort usable greens for a daily special and alert servers"
+      ],
+      "points": 1,
+      "prompt": "Morning inventory shows two cases of fresh greens nearing spoilage before dinner service. How should you coordinate the kitchen team?",
+      "skillId": "onet-coordination",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 3,
+      "difficulty": 2,
+      "explanation": "Scheduling based on expected guest volume prevents understaffing, while pairing new hires with experienced leads keeps service steady in both areas. Putting only new staff on a large party risks costly service errors.",
+      "form": "A",
+      "id": "onet-11-9051-00-13",
+      "options": [
+        "Copy this week's schedule without changes so staff know their hours",
+        "Place all new hires in the private party while senior staff run the main room",
+        "Keep equal staffing levels every evening regardless of party bookings",
+        "Match staffing to expected guests and pair new hires with senior leads"
+      ],
+      "points": 1,
+      "prompt": "You are creating next week's schedule, and Saturday night has a large private party plus regular dining. How should you assign staff?",
+      "skillId": "work-4-a-4-b-1-f-2",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 1,
+      "difficulty": 3,
+      "explanation": "Reassigning cross-trained kitchen staff, rotating dish coverage, and stepping in yourself keeps food moving and maintains clean dishware. Leaving dishes unwashed causes plate shortages mid-service, and pulling servers slows guest care.",
+      "form": "A",
+      "id": "onet-11-9051-00-14",
+      "options": [
+        "Cancel dinner reservations for the evening because two roles are unfilled",
+        "Move prep staff to the line, share dish turns, and pitch in yourself",
+        "Have servers wash dirty dishes between taking orders and serving plates",
+        "Leave the dish station unstaffed until closing and stack all dirty ware"
+      ],
+      "points": 1,
+      "prompt": "Thirty minutes before a busy dinner shift, a line cook and a dishwasher call in sick, and no replacements can arrive in time. What is the best staffing plan?",
+      "skillId": "work-4-a-4-b-1-f-2",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 2,
+      "difficulty": 1,
+      "explanation": "A sincere apology followed by removing the cold dish and rushing a hot replacement fixes the immediate problem for the guest. Explaining how busy the kitchen is sounds defensive and does not solve their meal.",
+      "form": "A",
+      "id": "onet-11-9051-00-15",
+      "options": [
+        "Explain that the kitchen is busy tonight and ask them to wait",
+        "Take the plate away without speaking so you can talk to the cook",
+        "Apologize sincerely, remove the dish, and rush a hot replacement",
+        "Offer a free dessert at the end while leaving the cold plate there"
+      ],
+      "points": 1,
+      "prompt": "A guest tells you their main dish arrived cold and delayed their meal. What should you do first?",
+      "skillId": "work-4-a-4-a-8-c-5",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 0,
+      "difficulty": 2,
+      "explanation": "Moving to a quieter spot lets you listen respectfully, verify and fix the bill, and address staff behavior privately afterward. Bringing the server to debate in front of waiting guests escalates the conflict.",
+      "form": "A",
+      "id": "onet-11-9051-00-16",
+      "options": [
+        "Listen calmly away from guests, fix any bill error, and follow up later",
+        "Call the server to the front stand right away so both sides can debate",
+        "Refund the whole table bill immediately without checking the order ticket",
+        "Ask the guest to send an email tomorrow because the dining room is busy"
+      ],
+      "points": 1,
+      "prompt": "A guest complains at the host stand that a server was rude and added an item they never ordered. How should you handle this?",
+      "skillId": "work-4-a-4-a-8-c-5",
+      "type": "mcq"
+    },
+    {
+      "checklist": [
+        "Requires inspecting item quality, condition or temperature, and quantities against the invoice before signing",
+        "Defines who is authorized to receive deliveries and how to reject or note damaged or missing items",
+        "Includes training staff on the receiving steps and spot-checking compliance"
+      ],
+      "difficulty": 2,
+      "form": "A",
+      "id": "onet-11-9051-00-17",
+      "points": 3,
+      "prompt": "Servers and kitchen staff often sign for food deliveries without checking boxes, leading to spoiled goods and missing items. In 2 to 5 sentences, describe the receiving policy you would create and how you would roll it out.",
+      "skillId": "work-4-a-2-b-4-a-1",
+      "type": "short"
+    },
+    {
+      "checklist": [
+        "Stops using the faulty dish machine and switches to a safe backup sanitizing method",
+        "Documents the equipment failure, the date and time, and the temporary sanitizing steps taken",
+        "Logs the repair and verifies the machine meets sanitizing standards before returning it to use"
+      ],
+      "difficulty": 2,
+      "form": "A",
+      "id": "onet-11-9051-00-18",
+      "points": 3,
+      "prompt": "During a routine sanitation check, you find a dish machine is not reaching its proper sanitizing level. In 2 to 5 sentences, explain what steps you take and what compliance records you update.",
+      "skillId": "work-4-a-3-b-6-n-4",
+      "type": "short"
+    },
+    {
+      "checklist": [
+        "Apologizes sincerely without blaming the guest or staff in front of the family",
+        "Arranges the fastest seating option and keeps the family comfortable while waiting",
+        "Adds a thoughtful personal touch for the birthday celebration"
+      ],
+      "difficulty": 2,
+      "form": "A",
+      "id": "onet-11-9051-00-19",
+      "points": 3,
+      "prompt": "A family arrives to celebrate a birthday, but their reservation was missed and the dining room is nearly full. In 2 to 5 sentences, describe how you handle the family to give them good personal service.",
+      "skillId": "onet-customer-and-personal-service",
+      "type": "short"
+    },
+    {
+      "checklist": [
+        "Settles or verifies the two open table checks before running final closing totals",
+        "Recounts the cash drawer, including checking under the tray and counting paid receipts",
+        "Reviews sales, void, discount, and payment-type reports to find entry errors or missing cash",
+        "Documents the verified shortage and separates the starting cash before preparing the deposit",
+        "Seals the deposit with a completed deposit slip, logs the amount, and secures it for the bank"
+      ],
+      "difficulty": 3,
+      "form": "A",
+      "id": "onet-11-9051-00-20",
+      "points": 5,
+      "prompt": "Practical task: At closing, one cash drawer is significantly short against the sales report, and two servers still have open table checks. List the steps you take, in order, to close all payments and prepare the bank deposit.",
+      "skillId": "work-4-a-4-c-3-d-3",
+      "type": "practical"
+    }
+  ],
+  "reviewed": false,
+  "roleId": "onet-11-9051-00"
+}

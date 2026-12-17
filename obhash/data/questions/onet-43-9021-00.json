@@ -1,0 +1,336 @@
+{
+  "roleId": "onet-43-9021-00",
+  "reviewed": false,
+  "questions": [
+    {
+      "id": "onet-43-9021-00-01",
+      "skillId": "work-4-a-2-a-2-a-8",
+      "form": "A",
+      "type": "mcq",
+      "difficulty": 2,
+      "prompt": "You typed a birth year as 1987, but the form says 1978. The system accepts both years. Which check is most likely to find this error?",
+      "options": [
+        "Keying the field again from the form and comparing",
+        "Running a check for required fields that are blank",
+        "Checking that every year typed has four digits",
+        "Counting the records to see that none is missing"
+      ],
+      "answerIndex": 0,
+      "explanation": "Entering the field a second time from the source shows any difference between the two entries. The wrong year still has four digits, so a digit check would pass it.",
+      "points": 1
+    },
+    {
+      "id": "onet-43-9021-00-02",
+      "skillId": "work-4-a-2-a-2-a-8",
+      "form": "A",
+      "type": "mcq",
+      "difficulty": 3,
+      "prompt": "You check 30 of 400 order records. In 3 of them, price and quantity are swapped. All 3 came from a new version of the form, where these two boxes changed places. What should you check next?",
+      "options": [
+        "Another random sample of 30 from all the records",
+        "The 3 wrong records, and then close the batch",
+        "Every record that came from the new form",
+        "Every record with an unusually high price"
+      ],
+      "answerIndex": 2,
+      "explanation": "The error has a clear cause, so every record from the new form is at risk. Looking only for high prices would miss swaps that give normal-looking numbers.",
+      "points": 1
+    },
+    {
+      "id": "onet-43-9021-00-03",
+      "skillId": "work-4-a-4-a-2-c-2",
+      "form": "A",
+      "type": "mcq",
+      "difficulty": 1,
+      "prompt": "A coworker will take over a batch of forms that you have half finished. What does the coworker most need to know?",
+      "options": [
+        "How many minutes you spent on the batch so far",
+        "How many other batches you were given this week",
+        "Which form you keyed last and any problems found",
+        "Which forms in the batch were the easiest to read"
+      ],
+      "answerIndex": 2,
+      "explanation": "The last form keyed shows where to start, so nothing is missed or entered twice. Time spent does not help the coworker continue correctly.",
+      "points": 1
+    },
+    {
+      "id": "onet-43-9021-00-04",
+      "skillId": "work-4-a-4-a-2-c-2",
+      "form": "A",
+      "type": "mcq",
+      "difficulty": 2,
+      "prompt": "Your supervisor asks you to tell the team that customer codes must now be typed with their leading zeros. Some of the team are on another shift. What is the best way to tell them?",
+      "options": [
+        "Tell those who are present and let them pass it on",
+        "Fix the codes typed by the others at the end of the day",
+        "Send everyone a short written note with an example",
+        "Wait, and tell each person after they make the mistake"
+      ],
+      "answerIndex": 2,
+      "explanation": "A written note reaches both shifts with the same message, and the example makes the rule clear. A message passed from person to person can be changed or forgotten.",
+      "points": 1
+    },
+    {
+      "id": "onet-43-9021-00-05",
+      "skillId": "work-4-a-2-a-2-c-3",
+      "form": "A",
+      "type": "mcq",
+      "difficulty": 2,
+      "prompt": "Three branches send delivery slips, and the slips arrive mixed together. Each branch must be entered as its own batch. A cover sheet from each branch says how many slips it sent. What should you do first?",
+      "options": [
+        "Key the slips as they are and sort the records later",
+        "Sort the slips by branch and count them against the sheets",
+        "Key the clearest slips first and leave the rest for later",
+        "Copy the numbers on the cover sheets into your work log"
+      ],
+      "answerIndex": 1,
+      "explanation": "Sorting makes the batches correct, and the count shows missing slips before any keying starts. Copying the cover numbers does not prove that the slips are there.",
+      "points": 1
+    },
+    {
+      "id": "onet-43-9021-00-06",
+      "skillId": "work-4-a-2-a-2-c-3",
+      "form": "A",
+      "type": "mcq",
+      "difficulty": 3,
+      "prompt": "You are joining two supplier lists into one. The same supplier is on both lists, with the same registration number but different addresses. Neither list shows a date. What should you do?",
+      "options": [
+        "Keep both records so that no address is lost",
+        "Keep the address from the list with more names",
+        "Keep the record that has fewer empty fields",
+        "Keep one record and ask which address is current"
+      ],
+      "answerIndex": 3,
+      "explanation": "The registration number shows it is one supplier, but nothing shows which address is right, so someone must confirm it. Keeping both records leaves a duplicate in the list.",
+      "points": 1
+    },
+    {
+      "id": "onet-43-9021-00-07",
+      "skillId": "excel",
+      "form": "A",
+      "type": "mcq",
+      "difficulty": 1,
+      "prompt": "In Excel, you type the product code 00451 and the cell shows 451. Which cell format should you set before typing the codes?",
+      "options": [
+        "Number",
+        "Currency",
+        "Text",
+        "Percentage"
+      ],
+      "answerIndex": 2,
+      "explanation": "The Text format keeps exactly what you type, including the zeros at the start. The Number format treats the code as a value and drops them.",
+      "points": 1
+    },
+    {
+      "id": "onet-43-9021-00-08",
+      "skillId": "excel",
+      "form": "A",
+      "type": "mcq",
+      "difficulty": 2,
+      "prompt": "An Excel sheet has 2,000 order numbers in column A. You must see which numbers appear more than once, without deleting anything. What should you use?",
+      "options": [
+        "Conditional Formatting for duplicate values",
+        "The Remove Duplicates button on column A",
+        "Data Validation that allows whole numbers only",
+        "Freeze Panes on column A, then scroll down"
+      ],
+      "answerIndex": 0,
+      "explanation": "Conditional Formatting colours the repeated values and leaves the data as it is. Remove Duplicates deletes rows before you can look at them.",
+      "points": 1
+    },
+    {
+      "id": "onet-43-9021-00-09",
+      "skillId": "onet-administrative",
+      "form": "A",
+      "type": "mcq",
+      "difficulty": 2,
+      "prompt": "After keying, you store paper claim forms. Other staff often ask to see a form again, and they always give you its claim number. How should you file the forms?",
+      "options": [
+        "By the date on which each was keyed",
+        "By claim number, in labelled boxes",
+        "By the name of the person who keyed",
+        "By the first name of the customer"
+      ],
+      "answerIndex": 1,
+      "explanation": "Filing by the number people ask for lets you find a form directly. Filing by keying date would mean looking up the date each time.",
+      "points": 1
+    },
+    {
+      "id": "onet-43-9021-00-10",
+      "skillId": "onet-administrative",
+      "form": "A",
+      "type": "mcq",
+      "difficulty": 3,
+      "prompt": "It is 1 pm. Payroll forms take 2 hours and are needed at 4 pm. Supplier bills take 1.5 hours and are needed at 5 pm. Address changes take 1 hour and are needed tomorrow. Survey forms take 5 hours and are needed next week. Which two should you do first, and in what order?",
+      "options": [
+        "Payroll forms, then supplier bills",
+        "Supplier bills, then payroll forms",
+        "Address changes, then payroll forms",
+        "Survey forms, then supplier bills"
+      ],
+      "answerIndex": 0,
+      "explanation": "Payroll is finished at 3 pm and the bills at 4:30 pm, so both are on time. Starting with the bills would finish payroll at 4:30 pm, which is too late.",
+      "points": 1
+    },
+    {
+      "id": "onet-43-9021-00-11",
+      "skillId": "onet-customer-and-personal-service",
+      "form": "A",
+      "type": "mcq",
+      "difficulty": 1,
+      "prompt": "A customer calls to say that their name is spelled wrong in your records. You are allowed to correct names. What should you do?",
+      "options": [
+        "Say that a small spelling error causes no problem",
+        "Change the name on the first record that looks similar",
+        "Ask the customer to call again on a quieter day",
+        "Check who is calling, correct it, and read it back"
+      ],
+      "answerIndex": 3,
+      "explanation": "Checking the caller protects the record, and reading the name back proves that it is now right. Changing the first similar record could damage another customer's data.",
+      "points": 1
+    },
+    {
+      "id": "onet-43-9021-00-12",
+      "skillId": "onet-customer-and-personal-service",
+      "form": "A",
+      "type": "mcq",
+      "difficulty": 2,
+      "prompt": "A branch clerk calls, upset that her branch's batch is not in the system. You stopped it because 6 forms have no account number. What is the best reply?",
+      "options": [
+        "Say that the branch caused the delay, and end the call",
+        "Say which 6 forms need numbers and when you can finish",
+        "Promise it for today, and look for the numbers afterwards",
+        "Say that it will be done, and key 6 temporary numbers"
+      ],
+      "answerIndex": 1,
+      "explanation": "The clerk learns what is needed from her and when the work will be ready. A promise made before you have the numbers may be broken.",
+      "points": 1
+    },
+    {
+      "id": "onet-43-9021-00-13",
+      "skillId": "onet-reading-comprehension",
+      "form": "A",
+      "type": "mcq",
+      "difficulty": 2,
+      "prompt": "Your instructions say: \"Enter the delivery date. If it is blank, enter the invoice date and mark the record D. If both are blank, set the form aside.\" A form has no delivery date. Its invoice date is 4 May. What should you do?",
+      "options": [
+        "Enter 4 May and leave the record unmarked",
+        "Enter 4 May and mark the record D",
+        "Set the form aside with no entry",
+        "Leave the date blank and mark it D"
+      ],
+      "answerIndex": 1,
+      "explanation": "Only the delivery date is blank, so the second rule applies: use the invoice date and mark the record D. The form is set aside only when both dates are blank.",
+      "points": 1
+    },
+    {
+      "id": "onet-43-9021-00-14",
+      "skillId": "onet-reading-comprehension",
+      "form": "A",
+      "type": "mcq",
+      "difficulty": 3,
+      "prompt": "Your guide says: \"Key returned goods on the Returns screen, except damaged goods, which go on the Claims screen. On either screen, more than 50 units need a supervisor code.\" A customer returns 60 damaged units. How do you key this?",
+      "options": [
+        "Claims screen, with a supervisor code",
+        "Claims screen, without a supervisor code",
+        "Returns screen, with a supervisor code",
+        "Returns screen, without a supervisor code"
+      ],
+      "answerIndex": 0,
+      "explanation": "Damaged goods go on the Claims screen, and 60 units is more than 50, so the code is needed. The code rule covers both screens, not only Returns.",
+      "points": 1
+    },
+    {
+      "id": "onet-43-9021-00-15",
+      "skillId": "work-4-a-2-a-2-a-9",
+      "form": "A",
+      "type": "mcq",
+      "difficulty": 1,
+      "prompt": "A receipt lists three items: 120, 45 and 35. The total written on it is 210. What should you do?",
+      "options": [
+        "Enter 210, because the written total is the official one",
+        "Enter 200, and say nothing about the difference",
+        "Add 10 to one item so that the total is 210",
+        "Flag it, because the items add up to only 200"
+      ],
+      "answerIndex": 3,
+      "explanation": "120 + 45 + 35 is 200, so either an item or the total is wrong and someone must check. Changing a number yourself would hide the error.",
+      "points": 1
+    },
+    {
+      "id": "onet-43-9021-00-16",
+      "skillId": "work-4-a-2-a-2-a-9",
+      "form": "A",
+      "type": "mcq",
+      "difficulty": 2,
+      "prompt": "A batch of payments includes one refund of 180, which must lower the total. The correct total is 5,280, but your screen shows 5,640. There is only one error. Which error explains the difference?",
+      "options": [
+        "The refund was left out",
+        "The refund was entered twice",
+        "A payment of 180 was left out",
+        "The refund was entered as a payment"
+      ],
+      "answerIndex": 3,
+      "explanation": "Adding 180 instead of subtracting it makes the total 360 too high, which is the exact difference. Leaving out the refund would make it only 180 too high.",
+      "points": 1
+    },
+    {
+      "id": "onet-43-9021-00-17",
+      "skillId": "work-4-a-4-a-2-c-2",
+      "form": "A",
+      "type": "short",
+      "difficulty": 2,
+      "prompt": "Your shift is ending. In Batch 14, you have keyed 60 of 120 forms in order. Two of the keyed forms had an amount you could not read. The supervisor needs the batch by 10 am tomorrow. Write the note you would leave for the next keyer.",
+      "checklist": [
+        "Says that 60 of the 120 forms are done, or that work starts at form 61",
+        "Says that two forms have an unreadable amount that must be checked",
+        "Says that the batch is needed by 10 am tomorrow"
+      ],
+      "points": 3
+    },
+    {
+      "id": "onet-43-9021-00-18",
+      "skillId": "work-4-a-2-a-2-c-3",
+      "form": "A",
+      "type": "short",
+      "difficulty": 2,
+      "prompt": "You must make one staff contact list from paper forms sent by five departments. Some forms are hard to read, and some people sent two forms. Describe how you would prepare the forms before you start keying.",
+      "checklist": [
+        "Sorts and counts or logs the forms from each department",
+        "Finds people with two forms and confirms which form is correct",
+        "Sets unclear forms aside and asks for the right details instead of guessing"
+      ],
+      "points": 3
+    },
+    {
+      "id": "onet-43-9021-00-19",
+      "skillId": "excel",
+      "form": "A",
+      "type": "short",
+      "difficulty": 2,
+      "prompt": "An Excel sheet has 800 orders. The Status column should contain only Open, Paid or Cancelled, but people have also typed \"PAID\", \"Payed\" and \"canceld\". Describe how you would correct the column and stop this from happening again.",
+      "checklist": [
+        "Uses a filter, sort or similar tool to find all the different spellings",
+        "Changes the wrong spellings to the correct word, for example with Find and Replace",
+        "Adds a drop-down list or Data Validation that allows only the three words"
+      ],
+      "points": 3
+    },
+    {
+      "id": "onet-43-9021-00-20",
+      "skillId": "work-4-a-2-a-2-a-8",
+      "form": "A",
+      "type": "practical",
+      "difficulty": 3,
+      "prompt": "Practical task: You keyed a batch of sales slips. The cover sheet says 150 slips with a total of 48,900. Your system shows 149 records with a total of 48,580. Write the steps you would take, in order, to find and correct the problem and close the batch.",
+      "checklist": [
+        "Counts the paper slips to confirm that there really are 150",
+        "Works out that the totals differ by 320 and looks for a slip of that amount",
+        "Compares the slips with the records to find the one that was not keyed",
+        "Keys the missing slip and checks that both the count and the total now match",
+        "Records the correction in the log, or tells the supervisor if it still does not match"
+      ],
+      "points": 5
+    }
+  ]
+}

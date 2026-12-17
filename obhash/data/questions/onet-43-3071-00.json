@@ -1,0 +1,336 @@
+{
+ "roleId": "onet-43-3071-00",
+ "reviewed": false,
+ "questions": [
+  {
+   "id": "onet-43-3071-00-01",
+   "skillId": "work-4-a-1-b-3-c-1",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 2,
+   "prompt": "You start your shift with 1,000 in your cash drawer. During the shift, you take in 3,450 in cash and pay out 2,900 in cash. How much should be in the drawer at the end?",
+   "options": [
+    "450",
+    "1,450",
+    "1,550",
+    "7,350"
+   ],
+   "answerIndex": 2,
+   "explanation": "1,000 + 3,450 - 2,900 = 1,550. The answer 450 comes from taking away the cash received and adding the cash paid out.",
+   "points": 1
+  },
+  {
+   "id": "onet-43-3071-00-02",
+   "skillId": "work-4-a-1-b-3-c-1",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 3,
+   "prompt": "At closing, the system says that your drawer should hold 2,400. You count 2,580 twice, so you have 180 too much. Which single mistake would explain this?",
+   "options": [
+    "A cash deposit of 360 was entered as 540",
+    "A cash deposit of 540 was entered as 360",
+    "A withdrawal of 360 was entered as 180",
+    "A withdrawal of 90 was entered twice"
+   ],
+   "answerIndex": 1,
+   "explanation": "You received 540 but recorded only 360, so the drawer holds 180 more than the system expects. The opposite mistake, 360 entered as 540, would leave you 180 short.",
+   "points": 1
+  },
+  {
+   "id": "onet-43-3071-00-03",
+   "skillId": "work-4-a-2-a-2-a-9",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 1,
+   "prompt": "A customer wants to cash a check. The amount in numbers is 150, but the amount in words is \"one hundred and five\". What should you do?",
+   "options": [
+    "Pay 150, because numbers are easier to read",
+    "Stop and follow the bank's steps for a mismatch",
+    "Ask the customer which is right and pay that",
+    "Pay the middle amount and make a note of it"
+   ],
+   "answerIndex": 1,
+   "explanation": "The two amounts must agree, so the check needs the bank's process before any money is paid. The customer gains from the payment, so their word alone does not settle it.",
+   "points": 1
+  },
+  {
+   "id": "onet-43-3071-00-04",
+   "skillId": "work-4-a-2-a-2-a-9",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 2,
+   "prompt": "A deposit slip lists 620 in cash and 380 in checks, with a total of 900. You count the cash and checks, and both amounts are right. The customer is at your window. What should you do?",
+   "options": [
+    "Process 900, because the customer wrote that total",
+    "Process 1,000 and keep quiet about the mistake",
+    "Give everything back and ask for a visit another day",
+    "Show the customer the error and correct it to 1,000"
+   ],
+   "answerIndex": 3,
+   "explanation": "620 + 380 = 1,000, so only the total on the slip is wrong. Correcting it with the customer keeps the slip, the receipt and the account in agreement.",
+   "points": 1
+  },
+  {
+   "id": "onet-43-3071-00-05",
+   "skillId": "work-4-a-4-c-3-d-1",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 2,
+   "prompt": "A customer hands you a bundle of cash and says that it is 500. You count 480. What should you do next?",
+   "options": [
+    "Deposit 480 and let the printed receipt show the difference",
+    "Deposit 500, because the customer has surely counted it",
+    "Count it again where the customer can see, and tell them",
+    "Take the bundle to a back room and count it again there"
+   ],
+   "answerIndex": 2,
+   "explanation": "A second count in full view settles the amount and protects both of you. If you take the cash out of sight, the customer may think that notes were removed.",
+   "points": 1
+  },
+  {
+   "id": "onet-43-3071-00-06",
+   "skillId": "work-4-a-4-c-3-d-1",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 3,
+   "prompt": "You and a colleague open a shop's night deposit bag together. The slip says 2,300 in cash, but you count 2,250. The shop owner is not there. What should you do?",
+   "options": [
+    "Credit 2,300 and record the 50 as your own shortage",
+    "Credit 2,250 and quietly change the number on the slip",
+    "Put the bag aside and wait until the owner next visits",
+    "Both recount, record the difference and tell the shop"
+   ],
+   "answerIndex": 3,
+   "explanation": "Two counts by two people prove the amount, and the record and message keep things open. Changing the slip quietly removes the proof of what the shop wrote.",
+   "points": 1
+  },
+  {
+   "id": "onet-43-3071-00-07",
+   "skillId": "onet-customer-and-personal-service",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 1,
+   "prompt": "A customer comes to your window while you are finishing the record of the last transaction. You need about one more minute. What should you do?",
+   "options": [
+    "Keep your eyes on the screen until you have finished",
+    "Leave the record unfinished and start serving at once",
+    "Put up a \"closed\" sign until the record is complete",
+    "Greet them and say that you will be ready in a minute"
+   ],
+   "answerIndex": 3,
+   "explanation": "A greeting shows that you have seen the customer, and you can still finish the record correctly. Leaving the record open can lead to mistakes between two customers.",
+   "points": 1
+  },
+  {
+   "id": "onet-43-3071-00-08",
+   "skillId": "onet-customer-and-personal-service",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 2,
+   "prompt": "After making a deposit, a customer asks you detailed questions about a home loan. Tellers at your bank do not handle loans, but a loan officer is free today. What should you do?",
+   "options": [
+    "Take the customer to the loan officer and say what they need",
+    "Answer from what you remember about your own home loan",
+    "Say that tellers do not deal with loans, and call the next person",
+    "Give the customer the bank's main phone number to call later"
+   ],
+   "answerIndex": 0,
+   "explanation": "The customer gets expert help now and need not start again. A phone number is correct information, but it creates delay when help is in the building.",
+   "points": 1
+  },
+  {
+   "id": "onet-43-3071-00-09",
+   "skillId": "empathy",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 2,
+   "prompt": "A customer says, \"You took a fee from my account, and now I can't pay my phone bill!\" You have not looked at the account yet. Which reply is best?",
+   "options": [
+    "I can hear this is a real problem. Let's look at the fee together.",
+    "The fees are explained in the papers you signed with the bank.",
+    "I'm sorry. I'll make sure that the fee is paid back to you today.",
+    "Please lower your voice, and then I'll be happy to help you."
+   ],
+   "answerIndex": 0,
+   "explanation": "It accepts how the customer feels and moves to the facts. Promising the money back sounds kind, but you do not yet know if the fee was wrong.",
+   "points": 1
+  },
+  {
+   "id": "onet-43-3071-00-10",
+   "skillId": "empathy",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 3,
+   "prompt": "A customer wants to withdraw all his savings in cash. His hands are shaking, and a voice on his phone keeps telling him to hurry. What should you do?",
+   "options": [
+    "Serve him quickly, so that he can leave and calm down",
+    "Tell him firmly that he is being tricked, and refuse",
+    "Pay out the cash and give him a leaflet about fraud",
+    "Talk to him calmly in private and involve a supervisor"
+   ],
+   "answerIndex": 3,
+   "explanation": "These are signs that someone may be pressuring him, and a calm private talk gives him space to say so. A leaflet after the payment comes too late to protect his savings.",
+   "points": 1
+  },
+  {
+   "id": "onet-43-3071-00-11",
+   "skillId": "work-4-a-4-c-1-c-4",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 1,
+   "prompt": "A person you do not know asks to withdraw cash from an account at your window. What must you do before you pay out?",
+   "options": [
+    "Ask what they are planning to do with the money",
+    "Count the cash twice and print the receipt",
+    "Check their identity and the account balance",
+    "Ask them to repeat the amount they want"
+   ],
+   "answerIndex": 2,
+   "explanation": "You must know that this person may use the account and that it holds enough money. Counting twice is good practice, but it does not stop you from paying the wrong person.",
+   "points": 1
+  },
+  {
+   "id": "onet-43-3071-00-12",
+   "skillId": "work-4-a-4-c-1-c-4",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 2,
+   "prompt": "A customer asks you to move 700 from her current account to her savings account. The current account holds 650 and is not allowed to go below zero. What should you do?",
+   "options": [
+    "Tell her the balance and ask what she would like to do",
+    "Move 650 and tell her that this was the most possible",
+    "Move 700 and let the next deposit cover the difference",
+    "Keep the form and make the transfer when money arrives"
+   ],
+   "answerIndex": 0,
+   "explanation": "The decision belongs to the customer once she knows the facts. Moving 650 may seem helpful, but she did not ask for it, and it would empty her account.",
+   "points": 1
+  },
+  {
+   "id": "onet-43-3071-00-13",
+   "skillId": "work-4-a-2-a-2-d-3",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 2,
+   "prompt": "You are preparing cash for a shipment. A full bundle has 100 notes of the same value. You have 340 notes of 20. What do you prepare?",
+   "options": [
+    "3 full bundles and 40 loose notes, worth 6,800 in all",
+    "3 full bundles and 4 loose notes, worth 6,080 in all",
+    "34 full bundles and no loose notes, worth 6,800 in all",
+    "4 full bundles and no loose notes, worth 8,000 in all"
+   ],
+   "answerIndex": 0,
+   "explanation": "340 notes make 3 bundles of 100 with 40 left, and 340 x 20 = 6,800. A fourth bundle would be 60 notes short.",
+   "points": 1
+  },
+  {
+   "id": "onet-43-3071-00-14",
+   "skillId": "work-4-a-2-a-2-d-3",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 3,
+   "prompt": "You run the same pile of worn notes through the counting machine three times. It shows 200, then 199, then 200. The pile must go into a sealed shipment. What should you do?",
+   "options": [
+    "Write 200 on the label, because two of the three counts agree",
+    "Check for stuck or torn notes and count the pile by hand",
+    "Write 199 on the label, because the lower count is safer",
+    "Keep running the machine until it shows 200 twice in a row"
+   ],
+   "answerIndex": 1,
+   "explanation": "The machine is not reading these notes reliably, so you need a different way to count. Repeating the count until you like the answer does not show which number is true.",
+   "points": 1
+  },
+  {
+   "id": "onet-43-3071-00-15",
+   "skillId": "work-4-a-3-b-1-f-6",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 1,
+   "prompt": "You search the system for a customer who is making a deposit. Two customers have exactly the same name. How do you choose the right record?",
+   "options": [
+    "Choose the record that was used most recently",
+    "Choose the record with the higher balance",
+    "Match the account number and proof of identity",
+    "Choose the first record and watch for a complaint"
+   ],
+   "answerIndex": 2,
+   "explanation": "The account number and proof of identity belong to one person only. The record used most recently could easily be the other customer.",
+   "points": 1
+  },
+  {
+   "id": "onet-43-3071-00-16",
+   "skillId": "work-4-a-3-b-1-f-6",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 2,
+   "prompt": "A customer deposits 100 in cash. You type 1,000 by mistake and print the receipt. You notice it while the customer is still at your window. What should you do?",
+   "options": [
+    "Enter a withdrawal of 900 to bring the balance back",
+    "Reverse the entry, post 100 and replace the receipt",
+    "Correct the receipt with a pen and fix the system later",
+    "Leave it, and report that the drawer is short at closing"
+   ],
+   "answerIndex": 1,
+   "explanation": "A reversal and a correct entry show exactly what happened. A withdrawal of 900 gives the right balance, but it records a payment that never took place.",
+   "points": 1
+  },
+  {
+   "id": "onet-43-3071-00-17",
+   "skillId": "work-4-a-2-a-2-a-9",
+   "form": "A",
+   "type": "short",
+   "difficulty": 2,
+   "prompt": "A customer says that the 300 she deposited in cash yesterday is not in her account. She has a receipt from your branch. How do you find out what happened?",
+   "checklist": [
+    "Checks the receipt for details such as date, amount and account number",
+    "Looks for the transaction in the system, including under a wrong account or amount",
+    "Corrects it through the bank's process or passes it to a supervisor, and tells the customer what will happen"
+   ],
+   "points": 3
+  },
+  {
+   "id": "onet-43-3071-00-18",
+   "skillId": "work-4-a-4-c-3-d-1",
+   "form": "A",
+   "type": "short",
+   "difficulty": 2,
+   "prompt": "A customer brings a deposit of cash and five checks in one envelope. There is no deposit slip, and people are waiting behind him. Describe how you take in this deposit correctly.",
+   "checklist": [
+    "Has the customer complete or confirm a slip with the account and amounts",
+    "Counts the cash in front of the customer and checks it against the stated amount",
+    "Examines each check, for example its date, amounts and signatures, before giving a receipt"
+   ],
+   "points": 3
+  },
+  {
+   "id": "onet-43-3071-00-19",
+   "skillId": "onet-customer-and-personal-service",
+   "form": "A",
+   "type": "short",
+   "difficulty": 2,
+   "prompt": "A customer has waited 30 minutes. At your window, you find that she needs a document from home to finish her request, and she is upset. Describe what you say and do.",
+   "checklist": [
+    "Apologises for the wait or recognises that she is upset",
+    "Explains clearly which document is needed and why",
+    "Makes the next visit easier, for example by writing a list, offering an appointment or doing part of the work now"
+   ],
+   "points": 3
+  },
+  {
+   "id": "onet-43-3071-00-20",
+   "skillId": "work-4-a-1-b-3-c-1",
+   "form": "A",
+   "type": "practical",
+   "difficulty": 3,
+   "prompt": "Practical task: You started the day with 2,000 in your drawer. The system shows 5,400 in cash received and 4,150 in cash paid out. At closing, you count 3,150. Work out the result. Then list the steps you would take, in order, to balance the drawer.",
+   "checklist": [
+    "Works out that the drawer should hold 3,250",
+    "Finds that the drawer is 100 short",
+    "Counts the cash again before looking for other causes",
+    "Compares the day's records with slips and receipts to find an entry or payment mistake",
+    "Reports and records the shortage by the bank's procedure if it cannot be explained"
+   ],
+   "points": 5
+  }
+ ]
+}

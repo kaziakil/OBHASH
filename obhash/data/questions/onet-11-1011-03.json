@@ -1,0 +1,336 @@
+{
+  "questions": [
+    {
+      "answerIndex": 0,
+      "difficulty": 2,
+      "explanation": "Comparing landfill waste per unit against a baseline directly measures whether the program reduced waste relative to production volume. Counting bins only tracks setup activity, not actual waste reduction.",
+      "form": "A",
+      "id": "onet-11-1011-03-01",
+      "options": [
+        "Compare landfill waste per unit produced against the pre-program baseline",
+        "Count how many color-coded recycling bins were placed across the factory floors",
+        "Ask floor supervisors whether workers seem satisfied with the sorting rules",
+        "Verify that the waste contractor signed the updated monthly pickup schedule"
+      ],
+      "points": 1,
+      "prompt": "A factory started a waste-sorting program six months ago. How should the sustainability officer evaluate whether the program is effective?",
+      "skillId": "work-4-a-2-a-1-b-1",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 2,
+      "difficulty": 3,
+      "explanation": "Adjusting energy use for occupancy separates real efficiency gains from savings caused by an emptier building. Publishing the raw drop as program success would overstate the program's true impact.",
+      "form": "A",
+      "id": "onet-11-1011-03-02",
+      "options": [
+        "Publish a report stating the office program exceeded its target this year",
+        "Roll out the same office program to every regional warehouse right away",
+        "Adjust electricity data for occupancy before judging program performance",
+        "Wait another twelve months before evaluating the office energy program"
+      ],
+      "points": 1,
+      "prompt": "An office energy program aimed to cut electricity use by 15 percent. Total electricity fell 18 percent this year, but half the staff worked remotely. What should the officer do next?",
+      "skillId": "work-4-a-2-a-1-b-1",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 1,
+      "difficulty": 1,
+      "explanation": "Updating approved vendor lists and training buyers removes friction and helps staff follow the rule immediately. Waiting for annual audits delays action and allows non-compliant purchases to continue.",
+      "form": "A",
+      "id": "onet-11-1011-03-03",
+      "options": [
+        "Wait for annual audits to see which teams bought recycled items",
+        "Update approved vendor lists and train staff who place orders",
+        "Send a brief email thanking employees for supporting green goals",
+        "Fine any department that orders standard paper during the first week"
+      ],
+      "points": 1,
+      "prompt": "A company adopts a new policy requiring departments to buy recycled office supplies. What is the most effective first step to put this policy into practice?",
+      "skillId": "work-4-a-2-b-1-i-1",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 3,
+      "difficulty": 2,
+      "explanation": "Finding practical workflow barriers and fixing the booking tool makes the new approval step easy to follow. Sending another reminder email rarely solves process friction inside daily booking systems.",
+      "form": "A",
+      "id": "onet-11-1011-03-04",
+      "options": [
+        "Rewrite the travel policy document using much stricter formal wording",
+        "Send another company-wide reminder email repeating the travel goals",
+        "Pause tracking travel emissions until the next fiscal quarter begins",
+        "Work with travel staff to remove barriers inside the booking system"
+      ],
+      "points": 1,
+      "prompt": "Six weeks after launching a lower-emission business travel policy, travel bookings still bypass the new approval step. What should the sustainability officer do?",
+      "skillId": "work-4-a-2-b-1-i-1",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 3,
+      "difficulty": 2,
+      "explanation": "Using life-cycle impact and recyclability data ensures packaging cuts total waste without causing product damage or non-recyclable streams. Switching materials without testing can increase waste if goods spoil in transit.",
+      "form": "A",
+      "id": "onet-11-1011-03-05",
+      "options": [
+        "Switch all shipping boxes to thin paper without checking transit damage",
+        "Allow each plant manager to choose whichever packaging vendor is nearest",
+        "Remove safety and product labels from outer cartons to save printing ink",
+        "Set packaging standards using life-cycle impact and recyclability data"
+      ],
+      "points": 1,
+      "prompt": "A food company wants to lower its packaging footprint across ten plants. Which approach best guides a lasting sustainable packaging policy?",
+      "skillId": "work-4-a-2-b-2-q-3",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 1,
+      "difficulty": 3,
+      "explanation": "Phased requirements paired with templates and training bring small suppliers into compliance while improving real data quality. Dropping them immediately disrupts supply, and excluding them ignores the largest emission source.",
+      "form": "A",
+      "id": "onet-11-1011-03-06",
+      "options": [
+        "Drop every small supplier immediately unless they submit audited carbon reports",
+        "Phase in reporting rules while offering simple templates and joint training",
+        "Exclude upstream suppliers from the policy and measure only factory energy",
+        "Require suppliers to buy carbon offsets instead of cutting factory emissions"
+      ],
+      "points": 1,
+      "prompt": "A manufacturer must design a new supplier sustainability policy. Most of its emissions happen at smaller upstream suppliers that lack tracking tools. What should the policy include?",
+      "skillId": "work-4-a-2-b-2-q-3",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 2,
+      "difficulty": 1,
+      "explanation": "The SUM function adds every monthly value across columns B through M to give total annual use. AVERAGE would return the mean monthly figure instead of the yearly total.",
+      "form": "A",
+      "id": "onet-11-1011-03-07",
+      "options": [
+        "=COUNT(B2:M2)",
+        "=AVERAGE(B2:M2)",
+        "=SUM(B2:M2)",
+        "=MAX(B2:M2)"
+      ],
+      "points": 1,
+      "prompt": "A sustainability officer tracks monthly electricity use across 12 buildings in an Excel sheet. Each row is a building and columns B to M hold monthly kilowatt-hours. Which formula calculates total yearly use for row 2?",
+      "skillId": "excel",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 0,
+      "difficulty": 2,
+      "explanation": "A PivotTable groups rows by Site, filters to landfill waste, and sums Weight automatically in seconds. Conditional Formatting only changes cell colors and does not calculate site totals.",
+      "form": "A",
+      "id": "onet-11-1011-03-08",
+      "options": [
+        "Use a PivotTable with Site as Rows, Waste Type as Filter, and Weight as Values",
+        "Sort the Weight column from largest to smallest and total the top rows manually",
+        "Apply Conditional Formatting rules to highlight every row marked as landfill waste",
+        "Turn on Freeze Panes on the header row and add up each site's rows by hand"
+      ],
+      "points": 1,
+      "prompt": "An Excel table lists 500 waste-disposal invoices with columns for Site, Waste Type, and Weight in tons. The officer needs total landfill tons for each site. Which Excel tool creates this summary fastest without manual formulas?",
+      "skillId": "excel",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 2,
+      "difficulty": 2,
+      "explanation": "A labeled line chart with a takeaway title lets board members see the five-year trend at a glance. Pasting raw spreadsheets or dense paragraphs hides the main message.",
+      "form": "A",
+      "id": "onet-11-1011-03-09",
+      "options": [
+        "Paste the full 200-row raw water meter spreadsheet directly onto the slide",
+        "Write five dense paragraphs explaining each facility's monthly water bills",
+        "Insert a clean line chart with labeled axes and one short takeaway title",
+        "Use ten overlapping shapes with different animations for every facility"
+      ],
+      "points": 1,
+      "prompt": "A sustainability officer is building a PowerPoint deck for the executive board about five-year water savings. How should the officer display the annual trend clearly on one slide?",
+      "skillId": "sw-microsoft-powerpoint",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 0,
+      "difficulty": 3,
+      "explanation": "Updating the Slide Master changes logos and typography across all linked slide layouts at once. Format Painter only copies styling between selected objects and does not update logos globally.",
+      "form": "A",
+      "id": "onet-11-1011-03-10",
+      "options": [
+        "Update the Slide Master so the logo and fonts apply to matching layouts",
+        "Paste the updated logo onto every slide manually in Normal Slide View",
+        "Switch to Slide Sorter view and drag the logo onto each slide thumbnail",
+        "Use Format Painter on the first slide and apply it to each text box"
+      ],
+      "points": 1,
+      "prompt": "A sustainability team updates a 30-slide quarterly PowerPoint report for investors. Every slide needs the updated sustainability logo and consistent font styles without editing slides one by one. What should the officer do?",
+      "skillId": "sw-microsoft-powerpoint",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 3,
+      "difficulty": 1,
+      "explanation": "Clear goals, defined roles, and a shared schedule align members from different departments and keep work accountable. Leaving tasks informal causes duplicated effort and missed deadlines.",
+      "form": "A",
+      "id": "onet-11-1011-03-11",
+      "options": [
+        "Ask members to pick tasks informally whenever they have spare time",
+        "Keep project budgets secret so members focus only on daily work",
+        "Schedule daily two-hour status meetings for every minor update",
+        "Define clear goals, roles, and a shared schedule with deadlines"
+      ],
+      "points": 1,
+      "prompt": "A sustainability officer leads a cross-department green team with employees from finance, operations, and facilities. What should the officer set first so the team works effectively?",
+      "skillId": "onet-administration-and-management",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 1,
+      "difficulty": 2,
+      "explanation": "Prioritizing remaining projects by cost and impact and seeking formal budget approval maintains financial control and transparency. Ordering unapproved work creates unbudgeted liabilities.",
+      "form": "A",
+      "id": "onet-11-1011-03-12",
+      "options": [
+        "Order both remaining upgrades anyway and report the overrun next year",
+        "Rank both upgrades by cost and impact, then request budget approval",
+        "Cut staff safety training from operations without informing plant heads",
+        "Cancel sustainability reporting so saved staff hours pay for equipment"
+      ],
+      "points": 1,
+      "prompt": "Halfway through the year, energy-retrofit costs exceed the sustainability budget because equipment prices rose. Two plant upgrades remain unstarted. What should the officer do?",
+      "skillId": "onet-administration-and-management",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 1,
+      "difficulty": 2,
+      "explanation": "Environmental claims must be backed by verified data and clear boundaries before publication to avoid misleading buyers and violating advertising rules. A small footnote does not cure an unverified headline claim.",
+      "form": "A",
+      "id": "onet-11-1011-03-13",
+      "options": [
+        "Publish the label now and verify the emissions numbers next year",
+        "Hold the claim until verified data and clear scope support it",
+        "Add a small footnote saying the claim reflects future company goals",
+        "Use a green leaf logo instead of text so no rules apply"
+      ],
+      "points": 1,
+      "prompt": "Marketing wants to label a product as carbon neutral before emissions data is verified. What should the sustainability officer advise?",
+      "skillId": "onet-law-and-government",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 3,
+      "difficulty": 3,
+      "explanation": "Mapping gaps early and building auditable controls with finance ensures reliable, verifiable data before mandatory deadlines arrive. Waiting for enforcement or drafting disclosures without operational data risks compliance failure.",
+      "form": "A",
+      "id": "onet-11-1011-03-14",
+      "options": [
+        "Wait until enforcement penalties begin before upgrading any reporting tools",
+        "Ask the legal team alone to write disclosures without operations input",
+        "Publish a short voluntary brochure ignoring regional reporting differences",
+        "Map compliance gaps now and build auditable controls with finance teams"
+      ],
+      "points": 1,
+      "prompt": "New government rules will require audited climate risk disclosures across all major operating regions within two years. How should the sustainability officer prepare the organization?",
+      "skillId": "onet-law-and-government",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 0,
+      "difficulty": 1,
+      "explanation": "Plain language with short, practical steps helps busy warehouse staff understand and apply changes on the floor. Technical citations or board-level policy memos obscure the daily actions needed.",
+      "form": "A",
+      "id": "onet-11-1011-03-15",
+      "options": [
+        "Use plain language, short steps, and clear examples from warehouse work",
+        "Include academic climate citations and technical chemical terms throughout",
+        "Write a ten-page policy memo covering corporate board governance rules",
+        "Use vague slogans like save the planet without giving action steps"
+      ],
+      "points": 1,
+      "prompt": "A sustainability officer is writing an internal guide to help warehouse staff cut packaging waste. Which writing approach works best?",
+      "skillId": "written-communication",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 2,
+      "difficulty": 2,
+      "explanation": "Transparently reporting the missed target, its cause, and corrective plans builds stakeholder trust and report credibility. Cherry-picking one facility or omitting unfavorable metrics undermines report integrity.",
+      "form": "A",
+      "id": "onet-11-1011-03-16",
+      "options": [
+        "Leave out the water target this year and highlight only energy successes",
+        "Claim the goal was met by reporting results from just one top facility",
+        "Show the missed target clearly, explain why it happened, and list fixes",
+        "Blame external weather shifts without publishing any actual water figures"
+      ],
+      "points": 1,
+      "prompt": "A company missed its annual water-reduction target by 4 percent because production grew rapidly. How should the sustainability officer present this in the public report?",
+      "skillId": "written-communication",
+      "type": "mcq"
+    },
+    {
+      "checklist": [
+        "Explains the change and sorting rules clearly to staff before removing desk bins",
+        "Places clearly labeled stations in convenient shared areas and updates custodial collection routines",
+        "Monitors sorting accuracy or contamination after launch and follows up with feedback"
+      ],
+      "difficulty": 2,
+      "form": "A",
+      "id": "onet-11-1011-03-17",
+      "points": 3,
+      "prompt": "Your company is replacing individual desk trash bins with centralized recycling and compost stations across a large office. In 2 to 5 sentences, describe how you would roll out this change so employees follow it consistently.",
+      "skillId": "work-4-a-2-b-1-i-1",
+      "type": "short"
+    },
+    {
+      "checklist": [
+        "Sets measurable targets for fuel reduction, lower-emission vehicles, or fleet electrification",
+        "Includes operational practices such as route optimization, anti-idling rules, or regular maintenance",
+        "Defines driver training and periodic fuel or emissions tracking to review progress"
+      ],
+      "difficulty": 2,
+      "form": "A",
+      "id": "onet-11-1011-03-18",
+      "points": 3,
+      "prompt": "A logistics firm wants to cut fuel use and air pollution from its 80 delivery vans. In 2 to 5 sentences, describe the key elements you would put into a sustainable fleet policy.",
+      "skillId": "work-4-a-2-b-2-q-3",
+      "type": "short"
+    },
+    {
+      "checklist": [
+        "Checks for missing or blank values and outliers using filters, sorting, or conditional checks",
+        "Converts all regional energy figures into one consistent unit using standardized formulas",
+        "Uses validation or lookup checks to verify site names and totals before aggregating"
+      ],
+      "difficulty": 2,
+      "form": "A",
+      "id": "onet-11-1011-03-19",
+      "points": 3,
+      "prompt": "Five regional offices send monthly utility spreadsheets, but some entries use different energy units or have blank cells. In 2 to 5 sentences, explain how you would prepare and check this data in Excel before calculating company totals.",
+      "skillId": "excel",
+      "type": "short"
+    },
+    {
+      "checklist": [
+        "Defines clear success metrics and compares each pilot site's food waste against its pre-pilot baseline",
+        "Normalizes waste data by meal volume or headcount and checks for external factors affecting results",
+        "Reviews full pilot costs, staff hours, and operational challenges alongside waste savings",
+        "Gathers feedback from cafeteria staff and diners on what worked and what caused friction",
+        "Delivers a clear recommendation to leadership on whether to scale, adjust, or stop the program"
+      ],
+      "difficulty": 3,
+      "form": "A",
+      "id": "onet-11-1011-03-20",
+      "points": 5,
+      "prompt": "Practical task: Your organization ran a six-month pilot program to cut food waste in three company cafeterias, and leadership must decide whether to expand it to all twenty sites. List, in order, the steps you would take to evaluate the pilot's effectiveness.",
+      "skillId": "work-4-a-2-a-1-b-1",
+      "type": "practical"
+    }
+  ],
+  "reviewed": false,
+  "roleId": "onet-11-1011-03"
+}

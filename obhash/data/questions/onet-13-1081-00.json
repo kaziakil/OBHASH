@@ -1,0 +1,336 @@
+{
+  "questions": [
+    {
+      "answerIndex": 0,
+      "difficulty": 2,
+      "explanation": "Replying promptly with an updated arrival time and next steps shows ownership and helps the customer plan receiving. Passing the task to the carrier or waiting until arrival damages trust during a disruption.",
+      "form": "A",
+      "id": "onet-13-1081-00-01",
+      "options": [
+        "Reply promptly with the updated arrival time and next steps.",
+        "Wait until the truck arrives so you can share exact times.",
+        "Forward the tracking link and note that weather caused the delay.",
+        "Ask the carrier to contact the warehouse manager directly instead."
+      ],
+      "points": 1,
+      "prompt": "A key customer's warehouse manager emails about a shipment delayed by bad weather. You cannot speed up the truck. What should you do first to keep a strong relationship?",
+      "skillId": "work-4-a-4-a-4-a-2",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 2,
+      "difficulty": 3,
+      "explanation": "Acknowledging the misses, sharing root causes, and agreeing on measurable fixes builds credibility and solves the issue together. Offering a fee credit before checking causes or defending annual averages leaves the customer unconvinced.",
+      "form": "A",
+      "id": "onet-13-1081-00-02",
+      "options": [
+        "Offer a fee credit immediately to settle the complaint before checking causes.",
+        "Show the full year's high on-time rate to prove those misses were rare.",
+        "Acknowledge the misses, share root causes, and agree on measurable fixes.",
+        "Replace the carrier on that lane and send an updated schedule next month."
+      ],
+      "points": 1,
+      "prompt": "A customer's new operations lead complains in a review meeting that your team missed two target delivery windows last month. What is the best way to rebuild trust?",
+      "skillId": "work-4-a-4-a-4-a-2",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 1,
+      "difficulty": 1,
+      "explanation": "Required temperature, dimensions, weight, and shelf life determine whether refrigerated trucks are needed, how much fits per load, and how fast it must move. Billing or payment terms matter for contracts, not vehicle selection.",
+      "form": "A",
+      "id": "onet-13-1081-00-03",
+      "options": [
+        "The customer's billing address and preferred invoice format.",
+        "Required temperature, unit weight, dimensions, and shelf life.",
+        "The factory's past freight costs for dry packaged products.",
+        "The customer's standard payment terms and tax registration code."
+      ],
+      "points": 1,
+      "prompt": "A customer asks you to plan regular shipments for a new frozen food product. Which product details do you need first before choosing trucks and routes?",
+      "skillId": "work-4-a-1-a-1-n-2",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 3,
+      "difficulty": 2,
+      "explanation": "Asking about docks, forklifts, and receiving hours ensures you send the right truck equipment at the right time. Invoice systems or past carriers do not prevent physical unloading delays at the site.",
+      "form": "A",
+      "id": "onet-13-1081-00-04",
+      "options": [
+        "Which accounting system does your office use to approve invoices?",
+        "How many repair orders did each shop complete during last quarter?",
+        "Which competitor carrier delivered your replacement parts last year?",
+        "Do the shops have docks, forklifts, and strict receiving hours?"
+      ],
+      "points": 1,
+      "prompt": "A customer wants weekly parts deliveries to three regional repair shops. During your discovery call, which question best prevents unloading delays at each site?",
+      "skillId": "work-4-a-1-a-1-n-2",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 3,
+      "difficulty": 2,
+      "explanation": "Item-level sales history and seasonal peaks per store show how much stock each location actually moves. Combined company revenue or store floor space cannot show how much of each product a store needs.",
+      "form": "A",
+      "id": "onet-13-1081-00-05",
+      "options": [
+        "Each store's total floor space and number of checkout counters.",
+        "Store manager contact lists and daily staff shift schedules.",
+        "Total annual company revenue combined across every sales region.",
+        "Past monthly item sales and seasonal peaks for each store."
+      ],
+      "points": 1,
+      "prompt": "A retail client asks you to set up a monthly restocking plan across five stores. What historical data should you collect first to estimate order sizes?",
+      "skillId": "work-4-a-1-a-1-n-5",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 1,
+      "difficulty": 3,
+      "explanation": "Averages across all orders hide where rush orders slow down. Logging timestamps split by order priority pinpoints the stage causing delays, unlike combined spend totals or memory-based summaries.",
+      "form": "A",
+      "id": "onet-13-1081-00-06",
+      "options": [
+        "Survey the customer's buyers on how fair they find current rush charges.",
+        "Log receipt, dispatch, and delivery times split by order priority.",
+        "Collect combined monthly freight spend across standard and rush orders.",
+        "Ask the shipping lead to list typical rush delays from memory weekly."
+      ],
+      "points": 1,
+      "prompt": "A customer says their rush orders often arrive late, but they only share average delivery times across all orders. What data should you collect next?",
+      "skillId": "work-4-a-1-a-1-n-5",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 2,
+      "difficulty": 1,
+      "explanation": "SUM adds every numeric value in the range D2 through D50 to give total shipment cost. COUNT only counts how many cells contain numbers rather than adding their amounts.",
+      "form": "A",
+      "id": "onet-13-1081-00-07",
+      "options": [
+        "=COUNT(D2:D50)",
+        "=AVERAGE(D2:D50)",
+        "=SUM(D2:D50)",
+        "=MAX(D2:D50)"
+      ],
+      "points": 1,
+      "prompt": "In Microsoft Excel, your shipment table lists cost in cells D2 through D50 and carrier names in column B. Which formula finds the total cost for all shipments?",
+      "skillId": "excel",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 0,
+      "difficulty": 2,
+      "explanation": "A PivotTable groups all rows by carrier and automatically totals the freight cost for each one. Highlighting duplicate names or sorting costs does not calculate subtotals per carrier.",
+      "form": "A",
+      "id": "onet-13-1081-00-08",
+      "options": [
+        "Insert a PivotTable with Carrier in Rows and Freight Cost in Values.",
+        "Apply Conditional Formatting to highlight duplicate carrier names in column B.",
+        "Use Freeze Panes on row 1 and scroll through column E manually.",
+        "Sort column E from largest to smallest and read the top ten rows."
+      ],
+      "points": 1,
+      "prompt": "In Microsoft Excel, you have 2,000 shipment rows with Carrier in column B and Freight Cost in column E. How can you quickly view total cost per carrier?",
+      "skillId": "excel",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 2,
+      "difficulty": 2,
+      "explanation": "A simple summary table or bar chart lets management compare current and proposed totals at a glance. Pasting raw spreadsheets or long paragraphs crowds the slide and hides the key decision.",
+      "form": "A",
+      "id": "onet-13-1081-00-09",
+      "options": [
+        "Paste the full 200-row spreadsheet onto the slide so every rate is visible.",
+        "Write three long paragraphs explaining each route's costs and schedules in detail.",
+        "Use a simple summary table or bar chart showing old versus proposed totals.",
+        "Put each warehouse address on a separate bullet line across four text boxes."
+      ],
+      "points": 1,
+      "prompt": "You are building a Microsoft PowerPoint deck to propose a new delivery route to management. How should you show the cost and transit-time comparison on one slide?",
+      "skillId": "sw-microsoft-powerpoint",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 0,
+      "difficulty": 3,
+      "explanation": "Keeping main slides focused on decisions while placing detailed tables in appendix slides serves both executives and analysts. Putting small tables on every main slide adds clutter, and walking through every item wastes executive time.",
+      "form": "A",
+      "id": "onet-13-1081-00-10",
+      "options": [
+        "Keep main slides on key decisions and place detailed tables in appendix slides.",
+        "Place small detailed tables in the corner of each main slide for analysts.",
+        "Leave key metrics off the slides and offer to email all numbers afterward.",
+        "Add extra main slides to walk through every item-level table during the meeting."
+      ],
+      "points": 1,
+      "prompt": "You must present a quarterly supply plan in Microsoft PowerPoint to executives, while their analysts want item-level backup numbers. What is the best slide structure?",
+      "skillId": "sw-microsoft-powerpoint",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 3,
+      "difficulty": 1,
+      "explanation": "Combining nearby deliveries onto one multi-stop truck route shares the vehicle cost across all three stores. Booking separate trucks or air freight for small nearby loads wastes capacity and money.",
+      "form": "A",
+      "id": "onet-13-1081-00-11",
+      "options": [
+        "Book a separate full truck for each store every week.",
+        "Send each pallet by next-day air freight to arrive faster.",
+        "Hire five separate courier vans for each individual pallet.",
+        "Combine the pallets into one multi-stop truck route."
+      ],
+      "points": 1,
+      "prompt": "You ship five small pallets weekly from one factory to three nearby stores along the same highway. Which transport setup usually cuts freight costs most?",
+      "skillId": "onet-transportation",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 1,
+      "difficulty": 2,
+      "explanation": "Air-freighting only the bridge quantity keeps the assembly line running at the lowest extra cost until the ocean cargo arrives. Moving all annual volume to air wastes money, and waiting halts production.",
+      "form": "A",
+      "id": "onet-13-1081-00-12",
+      "options": [
+        "Wait for the ocean container to clear port before taking any action.",
+        "Air-freight just enough parts to keep running until the ship arrives.",
+        "Move the entire annual volume from ocean shipping to air freight now.",
+        "Stop the assembly line early and reschedule customer orders for next month."
+      ],
+      "points": 1,
+      "prompt": "An ocean shipment of seasonal parts is delayed three weeks at port, and your assembly line will stop in five days. What should you do?",
+      "skillId": "onet-transportation",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 1,
+      "difficulty": 2,
+      "explanation": "Assigning both clerks to urgent exports protects customer delivery commitments, and routine stock counts can be rescheduled cleanly. Switching tasks every hour slows down both jobs.",
+      "form": "A",
+      "id": "onet-13-1081-00-13",
+      "options": [
+        "Let each clerk finish whichever task they started first before switching.",
+        "Put both clerks on urgent exports first, then shift stock counts.",
+        "Hold today's export pickups so the routine warehouse count finishes on time.",
+        "Split every hour evenly between loading export trucks and counting stock."
+      ],
+      "points": 1,
+      "prompt": "Two shipping clerks fall behind during a peak week: urgent customer exports and routine stock counts are both due today. How should you direct the team?",
+      "skillId": "onet-administration-and-management",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 3,
+      "difficulty": 3,
+      "explanation": "Evaluating total cost alongside error risk, references, and service guarantees prevents cheap rates from turning into costly delays and stock errors. Picking purely on the lowest rate ignores hidden failure costs.",
+      "form": "A",
+      "id": "onet-13-1081-00-14",
+      "options": [
+        "Pick the lowest bidder immediately to cut fixed monthly warehouse costs.",
+        "Choose the higher-priced bidder without checking how their rates scale.",
+        "Split the inventory evenly between both bidders before signing any terms.",
+        "Compare total cost including error risks, references, and service terms."
+      ],
+      "points": 1,
+      "prompt": "You need to pick a third-party warehouse subcontractor. One bidder offers the lowest storage rate, while another shows stronger accuracy scores and clear service guarantees. What should you do?",
+      "skillId": "onet-administration-and-management",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 0,
+      "difficulty": 1,
+      "explanation": "After reserving 350 of the 400 units, only 50 remain for the 120-unit urgent order, leaving a 70-unit shortage. Combining shipments onto one truck does not create extra stock.",
+      "form": "A",
+      "id": "onet-13-1081-00-15",
+      "options": [
+        "You are short 70 units and cannot fill both orders fully.",
+        "You have 50 extra units left over after filling both orders.",
+        "You must ship 470 units first and count the shelf later.",
+        "You have enough stock if both orders ship on the same truck."
+      ],
+      "points": 1,
+      "prompt": "Your report shows 400 units in stock, 350 reserved for a customer order, and 120 needed for an urgent order today. What is the real situation?",
+      "skillId": "critical-thinking",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 2,
+      "difficulty": 2,
+      "explanation": "Lower freight rates do not save money if damaged goods and replacement shipments cost more than the 12% discount. Measuring total cost prevents cutting one expense at the cost of higher losses elsewhere.",
+      "form": "A",
+      "id": "onet-13-1081-00-16",
+      "options": [
+        "Keep the cheaper carrier because a 12% rate drop beats minor claims.",
+        "Assume customers started filing false claims after the carrier switch.",
+        "Weigh replacement and claim costs against the 12% freight savings.",
+        "Increase product prices by 12% to offset the higher carton damage."
+      ],
+      "points": 1,
+      "prompt": "After switching to a cheaper carrier, freight costs dropped 12%, but customer claims for damaged cartons doubled. What is the best conclusion?",
+      "skillId": "critical-thinking",
+      "type": "mcq"
+    },
+    {
+      "checklist": [
+        "Identifies product handling needs such as size, weight, fragility, or temperature rules",
+        "Asks about clinic delivery schedules, receiving hours, or urgency levels",
+        "Asks about order volumes, frequency, or site unloading access and equipment"
+      ],
+      "difficulty": 2,
+      "form": "A",
+      "id": "onet-13-1081-00-17",
+      "points": 3,
+      "prompt": "A medical equipment supplier wants you to manage deliveries to 20 regional clinics. In 2 to 5 sentences, explain what product and delivery details you must gather from them before designing the distribution plan.",
+      "skillId": "work-4-a-1-a-1-n-2",
+      "type": "short"
+    },
+    {
+      "checklist": [
+        "Collects order, inventory, and shipment records from the past three months or longer",
+        "Tracks delivery lead times, order fill rates, or backorder dates by product",
+        "Compares actual store demand or sales spikes against planned stock levels"
+      ],
+      "difficulty": 2,
+      "form": "A",
+      "id": "onet-13-1081-00-18",
+      "points": 3,
+      "prompt": "A customer complains that stockouts at their main store have increased over the past three months. In 2 to 5 sentences, describe what data you would collect and how you would organize it to find the cause.",
+      "skillId": "work-4-a-1-a-1-n-5",
+      "type": "short"
+    },
+    {
+      "checklist": [
+        "Adds a helper column comparing actual delivery date to promised date for each order",
+        "Labels or scores each row as on time or late using a formula such as IF",
+        "Summarizes on-time percentage per carrier using a PivotTable or COUNTIFS formulas"
+      ],
+      "difficulty": 2,
+      "form": "A",
+      "id": "onet-13-1081-00-19",
+      "points": 3,
+      "prompt": "You receive a Microsoft Excel sheet with 500 customer orders showing order date, promised date, actual delivery date, and carrier name. In 2 to 5 sentences, explain how you would calculate on-time delivery rate per carrier in Excel.",
+      "skillId": "excel",
+      "type": "short"
+    },
+    {
+      "checklist": [
+        "Meets with the customer's key contacts to confirm exact daily delivery windows, volumes, and requirements",
+        "Reviews current carrier capacity and past performance against the new daily schedule",
+        "Arranges backup carrier options or adjusted routing and schedules to close timing gaps",
+        "Presents the updated delivery plan and service targets to the customer for agreement",
+        "Monitors early daily deliveries closely and reviews performance with the customer after launch"
+      ],
+      "difficulty": 3,
+      "form": "A",
+      "id": "onet-13-1081-00-20",
+      "points": 5,
+      "prompt": "Practical task: A major customer tells you their main factory is shifting to a tight daily delivery schedule next month, and they are worried your current carrier cannot keep up. List the steps you would take, in order, to protect the relationship and meet their new schedule.",
+      "skillId": "work-4-a-4-a-4-a-2",
+      "type": "practical"
+    }
+  ],
+  "reviewed": false,
+  "roleId": "onet-13-1081-00"
+}

@@ -1,0 +1,336 @@
+{
+  "questions": [
+    {
+      "answerIndex": 3,
+      "difficulty": 2,
+      "explanation": "Sending a formal invoice tied to the contract creates a clear payment record and enforces the agreed due date. Asking the musician to follow up shifts the agent's business duty onto the client.",
+      "form": "A",
+      "id": "onet-13-1011-00-01",
+      "options": [
+        "Ask the musician to contact the venue manager directly",
+        "Wait until the venue finishes its seasonal budget",
+        "Take the unpaid fee from the musician's next booking",
+        "Send a formal invoice referencing the signed contract"
+      ],
+      "points": 1,
+      "prompt": "A musician finishes a concert, and the venue delays paying the guaranteed fee. What should the agent do first to collect payment?",
+      "skillId": "work-4-a-4-c-3-d-3",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 1,
+      "difficulty": 3,
+      "explanation": "Commission applies only to the acting fee under the contract, so the full travel reimbursement belongs to the actor. Returning the combined payment unnecessarily delays paying the client when both amounts are already listed.",
+      "form": "A",
+      "id": "onet-13-1011-00-02",
+      "options": [
+        "Charge 10% on the full combined payment to simplify accounting",
+        "Take 10% of the acting fee and pay the rest to the actor",
+        "Return the payment and demand two separate bank transfers",
+        "Deduct agency office costs from the travel reimbursement"
+      ],
+      "points": 1,
+      "prompt": "An actor's contract gives the agent 10% commission on the acting fee, not on travel reimbursements. One combined payment arrives, with both amounts listed separately on the invoice. What should the agent do?",
+      "skillId": "work-4-a-4-c-3-d-3",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 0,
+      "difficulty": 1,
+      "explanation": "Sponsors want to see athletic performance, audience reach, and alignment with their brand before discussing terms. Sending a binding fee demand before pitching value can end talks early.",
+      "form": "A",
+      "id": "onet-13-1011-00-03",
+      "options": [
+        "A profile of match results, fan reach, and brand fit",
+        "A binding contract demanding the highest possible annual fee",
+        "A list of personal phone numbers for the player's family",
+        "A daily log of every training session from the last year"
+      ],
+      "points": 1,
+      "prompt": "A sports brand asks about sponsoring a young tennis player you represent. What should you prepare first to market the player to the brand?",
+      "skillId": "work-4-a-4-a-6-c-1",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 2,
+      "difficulty": 2,
+      "explanation": "Local press and targeted ads raise awareness among likely ticket buyers in that specific city. Waiting until show week leaves too little time to boost sales.",
+      "form": "A",
+      "id": "onet-13-1011-00-04",
+      "options": [
+        "Cancel the tour stop immediately before promotion begins",
+        "Double ticket prices so the event appears more exclusive",
+        "Book local media interviews and targeted online ads",
+        "Wait until the week of the show to advertise"
+      ],
+      "points": 1,
+      "prompt": "A comedy performer is launching a multi-city tour, and ticket sales are slow in one city. Which marketing step should the agent take?",
+      "skillId": "work-4-a-4-a-6-c-1",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 2,
+      "difficulty": 2,
+      "explanation": "Publishers review submissions according to their stated sample rules and expect a pitch explaining why the book fits their list. Sending an unsolicited full manuscript often leads to automatic rejection.",
+      "form": "A",
+      "id": "onet-13-1011-00-05",
+      "options": [
+        "Mail the full manuscript to all editors without a pitch letter",
+        "Send only a short bio and wait for them to request pages",
+        "Send a tailored pitch with each editor's requested sample",
+        "Post the full draft online and share the public link with them"
+      ],
+      "points": 1,
+      "prompt": "A literary agent wants to pitch a writer's new mystery novel to three publishing editors. What is the best way to send the work sample?",
+      "skillId": "work-4-a-4-a-6-c-9",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 0,
+      "difficulty": 3,
+      "explanation": "Sending a concise dramatic clip gives the casting director the exact material needed to judge fit for the role. Sending a long video or an unrelated comedy reel wastes review time and hurts the client's chances.",
+      "form": "A",
+      "id": "onet-13-1011-00-06",
+      "options": [
+        "One short dramatic clip tailored to the casting brief",
+        "The full comedy reel with a note listing dramatic credits",
+        "Every dramatic scene combined into a ten-minute video",
+        "Only a headshot and resume until the callback stage"
+      ],
+      "points": 1,
+      "prompt": "A casting director wants a one-minute dramatic clip for a film audition. Your actor client has both a five-minute comedy reel and several dramatic scenes. What should you send?",
+      "skillId": "work-4-a-4-a-6-c-9",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 1,
+      "difficulty": 1,
+      "explanation": "Clients rely on transparent updates about active work being done on their behalf, even when no offer is ready. Making false promises damages trust if an offer does not arrive.",
+      "form": "A",
+      "id": "onet-13-1011-00-07",
+      "options": [
+        "Avoid replying until a firm gallery offer arrives",
+        "Give an honest update on outreach done and next steps",
+        "Promise an offer next week so the painter stays calm",
+        "Blame local galleries for taking too long to answer emails"
+      ],
+      "points": 1,
+      "prompt": "A painter you represent worries they have not heard about any gallery offers this month. There are no new offers yet. How should you respond?",
+      "skillId": "onet-customer-and-personal-service",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 3,
+      "difficulty": 2,
+      "explanation": "Arranging travel and lodging is part of managing the client's business affairs, so fixing the booking quickly lets the athlete focus on the event. Telling the client to handle it alone fails basic service duties.",
+      "form": "A",
+      "id": "onet-13-1011-00-08",
+      "options": [
+        "Tell the athlete to pay for another hotel and claim it later",
+        "Ask the sponsor to cover a room before checking the contract",
+        "Advise the athlete to skip the event and fly home early",
+        "Secure a new room right away and update the athlete"
+      ],
+      "points": 1,
+      "prompt": "An athlete arrives at a sponsor event and learns the hotel room was not booked properly. How should the business manager handle this?",
+      "skillId": "onet-customer-and-personal-service",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 1,
+      "difficulty": 2,
+      "explanation": "If a fee does not match broad exclusivity, an agent either negotiates higher pay or narrows the restriction so the client can take other food deals. Accepting a low, broad deal locks out better offers.",
+      "form": "A",
+      "id": "onet-13-1011-00-09",
+      "options": [
+        "Decline the offer immediately without making a counteroffer",
+        "Propose a higher fee or narrow the deal to one product",
+        "Accept the low fee now and ask for more money next year",
+        "Sign the deal while pitching competing food brands privately"
+      ],
+      "points": 1,
+      "prompt": "A food brand wants a chef you represent to sign a broad food endorsement, but the offered fee is too low. How should you respond?",
+      "skillId": "onet-sales-and-marketing",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 3,
+      "difficulty": 3,
+      "explanation": "The school supplies line aligns with the illustrator's young audience and builds steady multi-year earnings. Adult party goods risk confusing the brand and hurting future children's market deals.",
+      "form": "A",
+      "id": "onet-13-1011-00-10",
+      "options": [
+        "Take the party goods deal for its higher immediate payout",
+        "Accept both deals to maximize income across two markets",
+        "Hold off on both deals to wait for an even larger brand offer",
+        "Choose the school supplies deal to match the core audience"
+      ],
+      "points": 1,
+      "prompt": "A children's book illustrator has two licensing offers: a large one-time fee for adult party goods, and a steady three-year deal for school supplies. What should the agent recommend?",
+      "skillId": "onet-sales-and-marketing",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 2,
+      "difficulty": 1,
+      "explanation": "Organizers choose main stage acts based on their ability to draw a large crowd, so local ticket and listener data directly supports the pitch. Issuing threats can ruin the booking relationship.",
+      "form": "A",
+      "id": "onet-13-1011-00-11",
+      "options": [
+        "Insist the band deserves the main stage because they worked hard",
+        "Threaten to pull the band out of all future regional events",
+        "Show past ticket sales and streaming numbers from that city",
+        "Send the band's full biography and list of personal hobbies"
+      ],
+      "points": 1,
+      "prompt": "You want a festival organizer to book your folk band for a main stage slot instead of a small tent. Which approach is most persuasive?",
+      "skillId": "onet-persuasion",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 0,
+      "difficulty": 2,
+      "explanation": "Guiding career strategy means explaining the long-term impact on casting reputation and offering realistic alternatives. Refusing to review the contract blocks communication instead of advising the client.",
+      "form": "A",
+      "id": "onet-13-1011-00-12",
+      "options": [
+        "Show how weak roles hurt future pay and share stronger leads",
+        "Refuse to review the contract so the actor cannot accept the job",
+        "Tell the actor their career will end if they take the job",
+        "Agree right away so the agency earns a quick commission"
+      ],
+      "points": 1,
+      "prompt": "A promising actor wants to take a low-paying, poorly written role just for quick cash. How should the agent persuade them to wait for a stronger part?",
+      "skillId": "onet-persuasion",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 0,
+      "difficulty": 2,
+      "explanation": "Studying current industry deals and consulting specialists ensures negotiations reflect today's royalty structures. Relying on outdated contract templates leaves clients exposed to unfair terms.",
+      "form": "A",
+      "id": "onet-13-1011-00-13",
+      "options": [
+        "Review recent deal terms and consult music contract specialists",
+        "Rely on five-year-old templates since core terms rarely shift",
+        "Wait until a client asks a question before reading new rules",
+        "Ask concert venue staff how streaming companies pay artists"
+      ],
+      "points": 1,
+      "prompt": "Streaming platforms have started changing how musicians earn royalties from live-recorded albums. What should a music agent do to stay prepared for upcoming contract talks?",
+      "skillId": "work-4-a-2-b-3-a-21",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 2,
+      "difficulty": 3,
+      "explanation": "Checking the official union notice gives verified, accurate pay and overtime terms before negotiation begins. Relying on the opposing producer risks incomplete or biased information.",
+      "form": "A",
+      "id": "onet-13-1011-00-14",
+      "options": [
+        "Ask the film studio's producer to confirm the new rates",
+        "Sign using last month's rates and request back pay later",
+        "Read the official union notice and update rate sheets",
+        "Follow comments from other agents on social media posts"
+      ],
+      "points": 1,
+      "prompt": "You hear that a major film union updated its minimum pay rates and overtime rules. You are negotiating a new film contract tomorrow. What is the best step?",
+      "skillId": "work-4-a-2-b-3-a-21",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 3,
+      "difficulty": 1,
+      "explanation": "An intake interview checks whether a performer has the talent, clear goals, and professional readiness the agency can market. Judging personal friendships or costume budgets does not predict career fit.",
+      "form": "A",
+      "id": "onet-13-1011-00-15",
+      "options": [
+        "Whether the dancer already owns expensive stage costumes",
+        "Whether the dancer's friends also work in entertainment",
+        "How many social media followers the dancer's parents have",
+        "The dancer's skill level, career goals, and readiness"
+      ],
+      "points": 1,
+      "prompt": "You are interviewing a young dancer who wants your agency to represent them. What is most important to evaluate during the meeting?",
+      "skillId": "work-4-a-4-c-2-a-2",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 1,
+      "difficulty": 2,
+      "explanation": "Existing management contracts often contain exclusivity clauses that prevent signing with another agent until resolved. Signing first or booking shows without checking risks contract disputes.",
+      "form": "A",
+      "id": "onet-13-1011-00-16",
+      "options": [
+        "Sign them right away and ask them to ignore the old manager",
+        "Review that agreement to check for exclusivity or conflicts",
+        "Book them for paid shows first, then settle the old contract",
+        "End the interview immediately without asking any follow-up"
+      ],
+      "points": 1,
+      "prompt": "During an intake interview, a singer mentions they signed a two-year agreement with another manager six months ago. What should you do before offering representation?",
+      "skillId": "work-4-a-4-c-2-a-2",
+      "type": "mcq"
+    },
+    {
+      "checklist": [
+        "Updates the violinist's press kit, bio, and promotional materials with the award win",
+        "Sends announcements or targeted pitches to concert halls, festivals, and music media",
+        "Shares the news on the violinist's official channels or coordinates interviews to build visibility"
+      ],
+      "difficulty": 2,
+      "form": "A",
+      "id": "onet-13-1011-00-17",
+      "points": 3,
+      "prompt": "A classical violinist you represent has just won a major music award, and you want to use this win to attract higher-paying bookings. In 2 to 5 sentences, describe the marketing actions you would take over the next two weeks.",
+      "skillId": "work-4-a-4-a-6-c-1",
+      "type": "short"
+    },
+    {
+      "checklist": [
+        "Includes curated work samples showing range and suitability for children's books",
+        "Includes a short bio or cover note and clear contact details for the agency",
+        "Targets publishers or art directors who actually commission children's book illustration"
+      ],
+      "difficulty": 2,
+      "form": "A",
+      "id": "onet-13-1011-00-18",
+      "points": 3,
+      "prompt": "An illustrator wants to get hired by children's book publishers, and you plan to send out promotional sample packets. In 2 to 5 sentences, explain what you will include and how you will choose who receives them.",
+      "skillId": "work-4-a-4-a-6-c-9",
+      "type": "short"
+    },
+    {
+      "checklist": [
+        "Acknowledges the band's frustration and apologizes for not informing them before declining",
+        "Explains clearly why the offer was declined, including the scheduling conflict",
+        "Agrees on a clear communication rule for handling future offers together"
+      ],
+      "difficulty": 2,
+      "form": "A",
+      "id": "onet-13-1011-00-19",
+      "points": 3,
+      "prompt": "A rock band you manage is upset because you turned down a festival offer without telling them first, even though the offer clashed with another booking. In 2 to 5 sentences, explain how you would handle this conversation with the band.",
+      "skillId": "onet-customer-and-personal-service",
+      "type": "short"
+    },
+    {
+      "checklist": [
+        "Reviews the signed endorsement contract for payment terms, deadlines, and cancellation or postponement rules",
+        "Gathers written proof, such as emails or schedules, showing the brand postponed the event",
+        "Sends a polite written response with the proof and a restated invoice for the full amount",
+        "Sets a clear payment deadline and updates the athlete on the dispute and actions taken",
+        "Escalates through formal demand or legal or dispute channels if the brand still refuses to pay"
+      ],
+      "difficulty": 3,
+      "form": "A",
+      "id": "onet-13-1011-00-20",
+      "points": 5,
+      "prompt": "Practical task: A clothing brand is 30 days late paying an athlete's endorsement fee. When contacted, the brand claims it owes less because an event was missed, even though the brand itself postponed that event. List the steps, in order, you would take to resolve the dispute and collect the full payment.",
+      "skillId": "work-4-a-4-c-3-d-3",
+      "type": "practical"
+    }
+  ],
+  "reviewed": false,
+  "roleId": "onet-13-1011-00"
+}

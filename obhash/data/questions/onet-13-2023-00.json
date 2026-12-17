@@ -1,0 +1,336 @@
+{
+  "questions": [
+    {
+      "answerIndex": 0,
+      "difficulty": 2,
+      "explanation": "A sale between family members below market price does not reflect open-market demand and distorts the value estimate. A slightly larger nearby house can still be used by making a size adjustment.",
+      "form": "A",
+      "id": "onet-13-2023-00-01",
+      "options": [
+        "A similar house sold between two siblings far below market price",
+        "A slightly larger house on the same street sold two months ago",
+        "A three-bedroom house two blocks away with a newly updated roof",
+        "A matching house on a corner lot that sold through a public agent"
+      ],
+      "points": 1,
+      "prompt": "You are appraising a three-bedroom house in good condition. Four nearby houses sold recently. Which sale should you exclude as a comparable property?",
+      "skillId": "work-4-a-2-a-1-i-3",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 2,
+      "difficulty": 3,
+      "explanation": "Buyers of tenanted office buildings focus on rental income and recent sales of similar properties, so those approaches deserve more weight in reconciliation. Averaging all three equally ignores how the market actually prices this property type.",
+      "form": "A",
+      "id": "onet-13-2023-00-02",
+      "options": [
+        "Average all three figures equally to avoid favoring one method",
+        "Discard the income figure because lease terms can change later",
+        "Give more weight to the income and sales figures and explain why",
+        "Report the cost figure alone because building materials rose in price"
+      ],
+      "points": 1,
+      "prompt": "You appraise a ten-year-old office building with long-term tenants. The cost approach gives a higher figure than the income and sales approaches. What should you do?",
+      "skillId": "work-4-a-2-a-1-i-3",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 1,
+      "difficulty": 1,
+      "explanation": "An appraisal report must show the valuation methods and market evidence that support the conclusion so reviewers can verify how the figure was reached. The seller's asking price is not objective proof of market value.",
+      "form": "A",
+      "id": "onet-13-2023-00-03",
+      "options": [
+        "The seller's preferred asking price from earlier listings",
+        "The valuation methods used and the supporting market data",
+        "A promise that the property value will rise next year",
+        "Personal notes about the owner's reasons for selling"
+      ],
+      "points": 1,
+      "prompt": "While drafting a written property appraisal report, you state the final estimated value. What must you include so the reader can trust the number?",
+      "skillId": "work-4-a-3-b-6-a-2",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 3,
+      "difficulty": 2,
+      "explanation": "Appraisers must reconstruct the operating statement using typical market rates for vacancies and maintenance, and document the change clearly. Using the owner's incomplete figures would overstate net income and value.",
+      "form": "A",
+      "id": "onet-13-2023-00-04",
+      "options": [
+        "Copy the owner's net income figure directly without any changes",
+        "Remove the remaining expenses so only gross annual rent appears",
+        "Raise the estimated market rent to balance out the missing items",
+        "Include market-based vacancy and repair allowances and note it"
+      ],
+      "points": 1,
+      "prompt": "You prepare an income and expense schedule for an apartment building appraisal. The owner's statement omits any allowance for routine repairs and future vacancies. What should you do?",
+      "skillId": "work-4-a-3-b-6-a-2",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 3,
+      "difficulty": 2,
+      "explanation": "Showing the front, rear, surrounding street, and any defects gives objective visual proof of the home's condition and setting. Skipping damaged areas hides facts needed to support condition adjustments.",
+      "form": "A",
+      "id": "onet-13-2023-00-05",
+      "options": [
+        "Close-up photos of decorative garden plants and patio furniture",
+        "One wide photo of the front door taken from across the street",
+        "Only photos of updated features, skipping worn siding or cracks",
+        "Front, rear, street-scene, and visible damage or repair photos"
+      ],
+      "points": 1,
+      "prompt": "You are taking inspection photos for a residential appraisal report. Which exterior photo set best supports your valuation findings?",
+      "skillId": "work-4-a-2-b-2-o-4",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 1,
+      "difficulty": 3,
+      "explanation": "Labeling each property with distances and key boundaries like highways helps readers judge whether comparable sales share the same market area. Unlabeled dots or tight crops hide location differences that affect value.",
+      "form": "A",
+      "id": "onet-13-2023-00-06",
+      "options": [
+        "Cropping the map tightly around the subject house without nearby roads",
+        "Marking each property, distance, and major boundary like a highway",
+        "Using identical unlabeled dots so the map looks clean and uncluttered",
+        "Adding bright marketing icons to highlight only the highest-priced home"
+      ],
+      "points": 1,
+      "prompt": "You are creating a location map for an appraisal report showing the subject property and five comparable sales across different neighborhoods. What makes the map most useful?",
+      "skillId": "work-4-a-2-b-2-o-4",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 2,
+      "difficulty": 1,
+      "explanation": "Dividing the sale price in B2 by the floor area in C2 gives the price per square meter. Multiplying or averaging those two unrelated units produces a meaningless number.",
+      "form": "A",
+      "id": "onet-13-2023-00-07",
+      "options": [
+        "=B2*C2",
+        "=SUM(B2:C2)",
+        "=B2/C2",
+        "=AVERAGE(B2,C2)"
+      ],
+      "points": 1,
+      "prompt": "In Microsoft Excel, column B lists sale prices and column C lists floor areas in square meters. Which formula in cell D2 calculates price per square meter for row 2?",
+      "skillId": "excel",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 0,
+      "difficulty": 2,
+      "explanation": "AVERAGEIF checks each row in B2:B201 against the neighborhood in G1 and averages only the matching prices in E2:E201. VLOOKUP returns only the first matching sale rather than an average.",
+      "form": "A",
+      "id": "onet-13-2023-00-08",
+      "options": [
+        "=AVERAGEIF(B2:B201, G1, E2:E201)",
+        "=VLOOKUP(G1, B2:E201, 4, FALSE)",
+        "=IF(B2:B201=G1, AVERAGE(E2:E201))",
+        "=AVERAGE(B2:B201, G1, E2:E201)"
+      ],
+      "points": 1,
+      "prompt": "An Excel sheet lists neighborhood names in B2:B201, sale prices in E2:E201, and \"Riverview\" in G1. Which formula calculates the average price for Riverview sales?",
+      "skillId": "excel",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 2,
+      "difficulty": 2,
+      "explanation": "A line chart clearly compares trends over time across districts, and a brief headline guides the board to the main point. A large table of monthly figures is hard to read during a presentation.",
+      "form": "A",
+      "id": "onet-13-2023-00-09",
+      "options": [
+        "A dense spreadsheet table showing all 150 monthly price figures",
+        "Three full paragraphs explaining every monthly change in detail",
+        "A clean line chart with one brief takeaway title at the top",
+        "A 3D pie chart displaying total five-year sales for each district"
+      ],
+      "points": 1,
+      "prompt": "You are building a Microsoft PowerPoint slide to show five-year sale price trends across three districts to a review board. Which layout presents this data most clearly?",
+      "skillId": "sw-microsoft-powerpoint",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 0,
+      "difficulty": 3,
+      "explanation": "Linking the table keeps the slide synchronized with last-minute calculation updates when refreshed before the meeting. Pasting a static image or retyping numbers risks showing outdated values if the spreadsheet changes.",
+      "form": "A",
+      "id": "onet-13-2023-00-10",
+      "options": [
+        "Link the table and refresh it right before the meeting",
+        "Paste the table as a static image so the layout stays locked",
+        "Embed the full multi-sheet workbook directly onto the slide",
+        "Retype the adjusted numbers into plain text boxes on the slide"
+      ],
+      "points": 1,
+      "prompt": "In Microsoft PowerPoint, you are presenting an appraisal review with a spreadsheet adjustment table that may still change before the meeting. How should you add the table?",
+      "skillId": "sw-microsoft-powerpoint",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 3,
+      "difficulty": 1,
+      "explanation": "Multiplying the rate of 2,400 per square meter by 125 square meters equals 300,000. Using 288,000 comes from multiplying by 120 square meters instead of 125.",
+      "form": "A",
+      "id": "onet-13-2023-00-11",
+      "options": [
+        "265,000",
+        "288,000",
+        "295,000",
+        "300,000"
+      ],
+      "points": 1,
+      "prompt": "Comparable homes in a neighborhood sell for 2,400 per square meter. A subject house has a floor area of 125 square meters. Based on this rate, what is its estimated value?",
+      "skillId": "onet-mathematics",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 1,
+      "difficulty": 2,
+      "explanation": "Subtracting the 5% vacancy loss (4,000) and 16,000 in operating expenses from 80,000 gives 60,000 in net income, which divided by 0.08 equals 750,000. Getting 800,000 happens when you forget to deduct the vacancy loss.",
+      "form": "A",
+      "id": "onet-13-2023-00-12",
+      "options": [
+        "480,000",
+        "750,000",
+        "800,000",
+        "950,000"
+      ],
+      "points": 1,
+      "prompt": "A small shop earns 80,000 in annual gross rent, has a 5% vacancy loss, and costs 16,000 per year to operate. Using an 8% capitalization rate, what is its estimated value?",
+      "skillId": "onet-mathematics",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 1,
+      "difficulty": 2,
+      "explanation": "Stair-step mortar cracks combined with sticking door frames are classic signs of uneven foundation settlement, which can severely affect property value. Seasonal trim expansion alone does not crack exterior brick mortar.",
+      "form": "A",
+      "id": "onet-13-2023-00-13",
+      "options": [
+        "Normal exterior paint peeling caused by strong sunlight",
+        "Possible foundation settlement needing expert check",
+        "Recent installation of heavier double-glazed windows",
+        "Routine seasonal expansion of interior wood molding"
+      ],
+      "points": 1,
+      "prompt": "While inspecting a masonry house, you spot stair-step cracks running through exterior brick mortar and doors that stick inside. What does this likely indicate?",
+      "skillId": "onet-building-and-construction",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 3,
+      "difficulty": 3,
+      "explanation": "Replacement cost estimates a modern building with equal utility using current materials and methods, avoiding obsolete features like thick stone walls. Pricing an exact replica measures reproduction cost instead and embeds outdated design costs.",
+      "form": "A",
+      "id": "onet-13-2023-00-14",
+      "options": [
+        "Price an exact replica using the same rare stone and low ceiling",
+        "Adjust the original sixty-year-old construction bill for tax",
+        "Apply current local residential construction rates per meter",
+        "Price a modern warehouse of equal utility at current rates"
+      ],
+      "points": 1,
+      "prompt": "You are estimating replacement cost for a 60-year-old warehouse with unusually thick stone walls and outdated low ceilings. How should you estimate the new building cost?",
+      "skillId": "onet-building-and-construction",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 0,
+      "difficulty": 1,
+      "explanation": "The notice restricts ground-floor units on Elm Street to retail shops only, allowing apartments or offices solely on upper floors. Higher tax payments do not override the zoning rule.",
+      "form": "A",
+      "id": "onet-13-2023-00-15",
+      "options": [
+        "No, because ground-floor spaces must stay retail",
+        "Yes, if the landlord pays a higher property tax",
+        "Yes, because apartments are allowed on all floors",
+        "No, because the notice bans offices on upper floors"
+      ],
+      "points": 1,
+      "prompt": "A zoning notice states: 'Ground-floor units on Elm Street must remain retail shops; upper floors may be offices or apartments.' A landlord plans to convert a ground-floor store into an apartment. Is this allowed?",
+      "skillId": "onet-reading-comprehension",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 2,
+      "difficulty": 2,
+      "explanation": "Because the lease assigns building insurance, property taxes, and roof repairs to the landlord, those costs reduce the landlord's net income. Electricity and interior cleaning are paid directly by the tenant.",
+      "form": "A",
+      "id": "onet-13-2023-00-16",
+      "options": [
+        "Monthly electricity bills for the shop",
+        "Daily interior floor cleaning charges",
+        "Annual building insurance premiums",
+        "The tenant's own shop display lighting"
+      ],
+      "points": 1,
+      "prompt": "A lease states: 'The tenant pays base rent plus electricity and interior cleaning. The landlord pays property taxes, building insurance, and roof repairs.' Under this lease, which expense reduces the landlord's net income?",
+      "skillId": "onet-reading-comprehension",
+      "type": "mcq"
+    },
+    {
+      "checklist": [
+        "Separates the value of the machinery from the real estate sale price",
+        "Verifies the transaction details with public records or the parties involved",
+        "Records the adjusted land-and-building price and explains the reason in the report"
+      ],
+      "difficulty": 2,
+      "form": "A",
+      "id": "onet-13-2023-00-17",
+      "points": 3,
+      "prompt": "While reviewing recent property transfer records for an assessment report, you see a recorded sale price that includes expensive farm machinery inside the deed amount. Describe how you would handle and document this record.",
+      "skillId": "work-4-a-3-b-6-a-2",
+      "type": "short"
+    },
+    {
+      "checklist": [
+        "Takes clear photos of both the water-stained ceiling and the updated kitchen",
+        "Includes wider room shots so the location and extent of each feature are clear",
+        "Labels every photo with the room name and whether it shows damage or an upgrade"
+      ],
+      "difficulty": 2,
+      "form": "A",
+      "id": "onet-13-2023-00-18",
+      "points": 3,
+      "prompt": "During an interior inspection of an older house, you notice water stains on the ceiling and an updated kitchen. Explain what photos you would capture and how you would label them for the report.",
+      "skillId": "work-4-a-2-b-2-o-4",
+      "type": "short"
+    },
+    {
+      "checklist": [
+        "Uses Conditional Formatting or COUNTIF to locate duplicate parcel IDs",
+        "Filters or sorts the sale price column to isolate blank or zero values",
+        "Verifies and corrects or excludes incomplete rows before running value calculations"
+      ],
+      "difficulty": 2,
+      "form": "A",
+      "id": "onet-13-2023-00-19",
+      "points": 3,
+      "prompt": "You receive a Microsoft Excel file of 500 recent property transfers to check data accuracy before valuation. Some rows have missing sale prices or duplicate parcel IDs. Explain the Excel tools or formulas you would use to find and fix these issues.",
+      "skillId": "excel",
+      "type": "short"
+    },
+    {
+      "checklist": [
+        "Inspects the shop, apartments, and worn roof to record condition and measurements",
+        "Collects public records, local market rents, and any available comparable sales",
+        "Estimates replacement cost minus physical depreciation for the aging building and roof",
+        "Calculates value using the income approach based on market rents and operating expenses",
+        "Reconciles the valuation results with clear weights and reasoning for the final value"
+      ],
+      "difficulty": 3,
+      "form": "A",
+      "id": "onet-13-2023-00-20",
+      "points": 5,
+      "prompt": "Practical task: A property owner asks you to appraise a 25-year-old retail shop with two upstairs apartments. Recent nearby sales are scarce, and the roof shows visible wear. List the steps, in order, to estimate its fair market value.",
+      "skillId": "work-4-a-2-a-1-i-3",
+      "type": "practical"
+    }
+  ],
+  "reviewed": false,
+  "roleId": "onet-13-2023-00"
+}

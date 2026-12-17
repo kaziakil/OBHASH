@@ -1,0 +1,336 @@
+{
+  "questions": [
+    {
+      "answerIndex": 1,
+      "difficulty": 2,
+      "explanation": "Stating the standard check-in time while noting that early entry depends on room readiness sets accurate expectations. Promising early access right away risks breaking a commitment if morning departures are delayed.",
+      "form": "A",
+      "id": "onet-11-9081-00-01",
+      "options": [
+        "Promise the room will be ready early so the guest confirms the reservation",
+        "State the regular check-in time and explain early entry depends on readiness",
+        "Ask the guest to check directly with the housekeeping supervisor upon arrival",
+        "Say early entry is never possible even if rooms are clean and unoccupied"
+      ],
+      "points": 1,
+      "prompt": "A guest calls to ask about early check-in before a morning wedding. Rooms are usually ready in the afternoon, and early entry depends on housekeeping turnover. What is the clearest reply?",
+      "skillId": "work-4-a-4-a-3-c-9",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 3,
+      "difficulty": 3,
+      "explanation": "Verifying the updated route with the driver or dispatch ensures the guest receives accurate information about a hotel service. Giving the usual schedule risks leaving the guest waiting at a skipped stop.",
+      "form": "A",
+      "id": "onet-11-9081-00-02",
+      "options": [
+        "Give the usual shuttle schedule and warn the guest about festival traffic",
+        "Suggest taking a taxi instead so the guest avoids any route confusion",
+        "Tell the guest to ask the shuttle driver directly when boarding outside",
+        "Confirm the festival route with the driver or dispatch before answering"
+      ],
+      "points": 1,
+      "prompt": "A guest asks if the hotel shuttle stops at the central train station during tonight's street festival. You heard the route changed, but no notice is at the desk. What should you do?",
+      "skillId": "work-4-a-4-a-3-c-9",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 2,
+      "difficulty": 1,
+      "explanation": "Apologizing, moving the guest to a clean room, and alerting maintenance solves the guest's discomfort immediately and prevents water damage. Asking the guest to use bath towels leaves them in an unsuitable room and risks carpet damage.",
+      "form": "A",
+      "id": "onet-11-9081-00-03",
+      "options": [
+        "Explain that cooling units often drip when outdoor humidity gets high",
+        "Ask the guest to place bath towels under the unit until morning shift",
+        "Apologize, move the guest to a clean room, and alert maintenance to fix it",
+        "Send a dining voucher right away without checking if the room is usable"
+      ],
+      "points": 1,
+      "prompt": "A guest calls the front desk to report that their air conditioner is leaking water onto the carpet. What should you do first?",
+      "skillId": "work-4-a-4-a-8-c-5",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 0,
+      "difficulty": 2,
+      "explanation": "Visiting the room with security or staff addresses an ongoing disturbance directly after a phone warning has failed. Calling again with the same reminder rarely stops repeat noise and leaves the affected guest awake.",
+      "form": "A",
+      "id": "onet-11-9081-00-04",
+      "options": [
+        "Visit the noisy room with security or staff to address the disturbance",
+        "Wait until morning and ask the noisy guests to check out a day early",
+        "Tell the caller to call local police because the front desk already tried",
+        "Call the noisy room again and remind them of quiet hours without going up"
+      ],
+      "points": 1,
+      "prompt": "At midnight, a guest calls upset about loud music from the room next door. Front desk already sent a polite warning 30 minutes ago, and the noise returned. What should you do?",
+      "skillId": "work-4-a-4-a-8-c-5",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 0,
+      "difficulty": 2,
+      "explanation": "Checking overtime, shift schedules, and cleaning time per room identifies why labor hours exceeded the plan at normal occupancy. Cutting next month's budget without finding the cause risks hurting room readiness.",
+      "form": "A",
+      "id": "onet-11-9081-00-05",
+      "options": [
+        "Overtime hours, shift scheduling, and minutes spent per cleaned room",
+        "Next year's marketing spend and front desk uniform replacement costs",
+        "Room rates charged to corporate groups during the first week of the month",
+        "Whether housekeeping should be cut by 18 percent next month across all shifts"
+      ],
+      "points": 1,
+      "prompt": "Housekeeping labor spending finished 18 percent over budget this month, even though room occupancy matched the forecast. What should you examine first to find the cause?",
+      "skillId": "work-4-a-4-b-4-h-5",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 2,
+      "difficulty": 3,
+      "explanation": "Seeking approval to move unspent funds from a discretionary decor upgrade keeps total spending balanced while fixing essential equipment. Proceeding with both items creates an avoidable budget overrun.",
+      "form": "A",
+      "id": "onet-11-9081-00-06",
+      "options": [
+        "Pay for the pump out of petty cash and leave budget lines unchanged",
+        "Proceed with both the pump and decor upgrade and report a year-end variance",
+        "Seek approval to reallocate funds from the decor upgrade to maintenance",
+        "Split the pump cost evenly across guest services and kitchen budgets"
+      ],
+      "points": 1,
+      "prompt": "Halfway through the year, urgent boiler repairs have used up the annual maintenance budget. You must replace a failing pump now, while a discretionary lobby decor upgrade remains unspent. What is the best step?",
+      "skillId": "work-4-a-4-b-4-h-5",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 3,
+      "difficulty": 1,
+      "explanation": "SUM adds all numeric values in the range B2 through B31 to give total monthly revenue. AVERAGE returns the daily mean instead of the monthly total.",
+      "form": "A",
+      "id": "onet-11-9081-00-07",
+      "options": [
+        "=COUNT(B2:B31)",
+        "=AVERAGE(B2:B31)",
+        "=MAX(B2:B31)",
+        "=SUM(B2:B31)"
+      ],
+      "points": 1,
+      "prompt": "In an Excel sheet, cells B2 to B31 list daily room revenue for June. Which formula calculates the total room revenue for the month?",
+      "skillId": "excel",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 1,
+      "difficulty": 2,
+      "explanation": "SUMIF checks each row in column C for Direct and adds the matching revenue from column F. VLOOKUP only returns the first matching booking instead of the total.",
+      "form": "A",
+      "id": "onet-11-9081-00-08",
+      "options": [
+        "=COUNTIF(C2:C500, \"Direct\")",
+        "=SUMIF(C2:C500, \"Direct\", F2:F500)",
+        "=SUM(C2:C500, \"Direct\", F2:F500)",
+        "=VLOOKUP(\"Direct\", C2:F500, 4, FALSE)"
+      ],
+      "points": 1,
+      "prompt": "Your Excel bookings log lists booking source in column C (Direct, Agency, Corporate) and room revenue in column F for rows 2 to 500. Which formula totals Direct booking revenue?",
+      "skillId": "excel",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 3,
+      "difficulty": 2,
+      "explanation": "Marking Room 304 as Out of Order removes it from sellable inventory and prompts staff to move any assigned reservation. Creating a fake check-in distorts occupancy and night audit records.",
+      "form": "A",
+      "id": "onet-11-9081-00-09",
+      "options": [
+        "Delete Room 304 from the hotel's permanent room inventory list",
+        "Lower the room rate of Room 304 so walk-in guests can book it cheap",
+        "Check in a test guest to Room 304 so the front desk skips it",
+        "Change Room 304 status to Out of Order and reassign assigned guests"
+      ],
+      "points": 1,
+      "prompt": "Before check-in begins, housekeeping reports that Room 304 needs urgent plumbing work and cannot be sold tonight. What should you update in the Property Management System (PMS) first?",
+      "skillId": "sw-property-management-system-pms-software",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 1,
+      "difficulty": 3,
+      "explanation": "Creating a separate booking for the extra nights updates room availability accurately and keeps agency billing separate from personal charges. Editing the original agency booking mixes billing rules and can distort commission records.",
+      "form": "A",
+      "id": "onet-11-9081-00-10",
+      "options": [
+        "Change the original agency booking dates so both stays remain on a single folio",
+        "Keep the agency stay separate and enter a new booking for the extra nights",
+        "Check the guest out early and rebook all nights under the walk-in desk rate",
+        "Post the two extra nights as manual room charges without updating stay dates"
+      ],
+      "points": 1,
+      "prompt": "A guest booked two rooms through an online agency and wants to extend one room by two nights, paying personally at the desk. How should you handle this in the Property Management System (PMS)?",
+      "skillId": "sw-property-management-system-pms-software",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 0,
+      "difficulty": 1,
+      "explanation": "A joint briefing aligns room turnover, check-in coverage, and banquet timing across departments before guests arrive. Sending separate memos on the morning of the events leaves teams little time to adjust staffing.",
+      "form": "A",
+      "id": "onet-11-9081-00-11",
+      "options": [
+        "Hold a joint briefing with desk, housekeeping, and banquet leads on timing",
+        "Send each department an automated memo on the morning of the busy events",
+        "Let each department plan its own schedule without sharing event arrival times",
+        "Ask front desk clerks to set up banquet tables if catering staff fall behind"
+      ],
+      "points": 1,
+      "prompt": "A large conference group checks in at 3:00 PM tomorrow while a wedding banquet starts at 5:00 PM. What is the best way to coordinate departments for smooth operations?",
+      "skillId": "onet-administration-and-management",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 2,
+      "difficulty": 2,
+      "explanation": "Reviewing arrival peaks, adjusting shift hours to match demand, and simplifying check-in fixes the capacity and process bottleneck. Simply warning staff to work faster does not resolve an understaffed rush period.",
+      "form": "A",
+      "id": "onet-11-9081-00-12",
+      "options": [
+        "Warn front desk staff that slower weekend check-ins will lower their reviews",
+        "Remove the survey question about wait times until peak travel season ends",
+        "Analyze Friday arrival peaks, shift staff hours, and streamline check-in",
+        "Turn off online check-in on Fridays so every guest uses the main desk line"
+      ],
+      "points": 1,
+      "prompt": "Guest surveys show check-in wait times doubled on Friday evenings over the past month. Which management step addresses the root cause best?",
+      "skillId": "onet-administration-and-management",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 2,
+      "difficulty": 2,
+      "explanation": "Pairing new hires with senior staff, showing the exact cleaning standards, and inspecting early rooms builds consistency and speed. Assigning a full floor alone on day one risks missed details and early frustration.",
+      "form": "A",
+      "id": "onet-11-9081-00-13",
+      "options": [
+        "Assign each new hire a full floor alone on day one to build speed fast",
+        "Have them read the cleaning handbook in the breakroom for five full days",
+        "Pair them with senior staff, show the standards, and inspect early rooms",
+        "Wait until guest complaints arrive before giving feedback on missed items"
+      ],
+      "points": 1,
+      "prompt": "You hire three new housekeepers before the busy season. How should you structure their first week so rooms meet hotel standards?",
+      "skillId": "onet-personnel-and-human-resources",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 0,
+      "difficulty": 3,
+      "explanation": "A private meeting with specific examples addresses the drop fairly while uncovering causes such as unclear new procedures or schedule strain. Issuing a written warning right away skips coaching and can damage trust.",
+      "form": "A",
+      "id": "onet-11-9081-00-14",
+      "options": [
+        "Meet privately to share specific examples, listen, and agree on an action plan",
+        "Issue a formal written warning right away to enforce rules equally for all",
+        "Ignore the mistakes for now because their past two years were consistently good",
+        "Ask their coworkers at the desk if they noticed why the agent is struggling"
+      ],
+      "points": 1,
+      "prompt": "A dependable front desk agent with two years of strong reviews starts making billing errors and arriving late this month. How should you handle this?",
+      "skillId": "onet-personnel-and-human-resources",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 1,
+      "difficulty": 1,
+      "explanation": "A warm welcome, brief empathy for the delay, and a fast check-in prioritizes tired guests' immediate comfort. Long explanations about tours can wait until the family is settled.",
+      "form": "A",
+      "id": "onet-11-9081-00-15",
+      "options": [
+        "Ask them to sit down while you finish filing morning shift reports first",
+        "Greet them warmly, express care about the delay, and check them in fast",
+        "Explain every hotel amenity and local tour before asking for their names",
+        "Point toward the self-service screen without greeting unless they ask first"
+      ],
+      "points": 1,
+      "prompt": "A tired family with young children walks into the lobby after a long delayed flight. What is the best way to start their check-in?",
+      "skillId": "onet-service-orientation",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 3,
+      "difficulty": 2,
+      "explanation": "Noting the milestone and sending a thoughtful gesture such as a signed card delights the guest without giving away costly inventory. Waiting until checkout misses the chance to enhance their stay.",
+      "form": "A",
+      "id": "onet-11-9081-00-16",
+      "options": [
+        "Give them a free suite upgrade for their entire five-night stay right away",
+        "Wait until they check out to wish them well if they stop by the front desk",
+        "Hand them a paid brochure for a pricey restaurant located across the city",
+        "Record the note and send a small gesture such as a signed welcome card"
+      ],
+      "points": 1,
+      "prompt": "During check-in, a guest casually mentions it is their partner's birthday, though they booked a standard rate with no special package. What shows strong service orientation?",
+      "skillId": "onet-service-orientation",
+      "type": "mcq"
+    },
+    {
+      "checklist": [
+        "Listens calmly and apologizes for the guest's frustration without arguing",
+        "Checks the guest folio and payment log to verify whether it is a duplicate charge or temporary hold",
+        "Explains the finding clearly and processes a refund or provides confirmation if an extra charge occurred"
+      ],
+      "difficulty": 2,
+      "form": "A",
+      "id": "onet-11-9081-00-17",
+      "points": 3,
+      "prompt": "At checkout, an angry guest says they were charged twice for one night on their card statement. In 2 to 5 sentences, describe how you would handle this problem.",
+      "skillId": "work-4-a-4-a-8-c-5",
+      "type": "short"
+    },
+    {
+      "checklist": [
+        "Reduces variable expenses tied to occupancy, such as part-time shifts or guest supplies",
+        "Delays non-urgent purchases or upgrades while maintaining safety and cleanliness standards",
+        "Reviews room pricing or promotions and monitors actual weekly spending against the revised budget"
+      ],
+      "difficulty": 2,
+      "form": "A",
+      "id": "onet-11-9081-00-18",
+      "points": 3,
+      "prompt": "Forecasted room bookings for next quarter are 20 percent lower than last year. In 2 to 5 sentences, explain how you would adjust the hotel's operating budget.",
+      "skillId": "work-4-a-4-b-4-h-5",
+      "type": "short"
+    },
+    {
+      "checklist": [
+        "Enters a subtraction formula comparing actual cost to budgeted cost for each department",
+        "Applies Conditional Formatting to the variance or actual cost cells",
+        "Sets a rule to highlight cells where actual spending exceeds the budget"
+      ],
+      "difficulty": 2,
+      "form": "A",
+      "id": "onet-11-9081-00-19",
+      "points": 3,
+      "prompt": "You have an Excel sheet with budgeted and actual monthly costs for five hotel departments. In 2 to 5 sentences, explain how to calculate each variance and automatically highlight departments over budget.",
+      "skillId": "excel",
+      "type": "short"
+    },
+    {
+      "checklist": [
+        "Confirms exact shutoff hours, affected areas, and backup options with maintenance first",
+        "Drafts a clear notice stating the times, how rooms are affected, and available alternatives",
+        "Delivers the notice to in-house guests before morning through room notices, messages, or desk alerts",
+        "Updates front desk staff and places lobby signs so visitors and arriving guests get consistent details",
+        "Announces when water service returns and checks that guests have no remaining questions"
+      ],
+      "difficulty": 3,
+      "form": "A",
+      "id": "onet-11-9081-00-20",
+      "points": 5,
+      "prompt": "Practical task: Emergency pipe work requires shutting off hotel water tomorrow from 9:00 AM to noon. In order, write the steps you take to inform guests and visitors clearly before and during the shutoff.",
+      "skillId": "work-4-a-4-a-3-c-9",
+      "type": "practical"
+    }
+  ],
+  "reviewed": false,
+  "roleId": "onet-11-9081-00"
+}

@@ -1,0 +1,336 @@
+{
+  "questions": [
+    {
+      "answerIndex": 3,
+      "difficulty": 2,
+      "explanation": "A fair review reflects all assigned duties and uses adjusted expectations for routine tasks. Comparing output directly against peers without validation duties ignores the extra workload you assigned.",
+      "form": "A",
+      "id": "onet-11-9121-00-01",
+      "options": [
+        "Score only the routine testing numbers against the standard target",
+        "Delay the performance review until the validation project finishes",
+        "Compare their testing volume directly with peers who do no validation",
+        "Assess both validation progress and adjusted routine testing goals"
+      ],
+      "points": 1,
+      "prompt": "A chemist's routine testing speed dropped after you assigned them to validate a new instrument. How should you evaluate their quarterly performance?",
+      "skillId": "work-4-a-2-a-1-d-4",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 1,
+      "difficulty": 3,
+      "explanation": "Performance reviews should separate strong research results from documentation gaps and set clear standards for improvement. Lowering the technical accuracy score misrepresents the issue instead of targeting record-keeping.",
+      "form": "A",
+      "id": "onet-11-9121-00-02",
+      "options": [
+        "Give top ratings overall and assign a technician to copy their methods",
+        "Credit the data while setting specific standards for complete lab records",
+        "Hold back their entire performance rating until every old notebook is updated",
+        "Lower their technical quality score even though the test results are accurate"
+      ],
+      "points": 1,
+      "prompt": "A senior researcher produces strong data, yet coworkers cannot repeat their methods because their lab notes are brief. What should you do during their review?",
+      "skillId": "work-4-a-2-a-1-d-4",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 0,
+      "difficulty": 1,
+      "explanation": "Before a new technician works alone with hazardous acids, a supervisor must confirm safety training and review the written procedure. Reassigning the task avoids building their competence, while letting them start unverified risks injury.",
+      "form": "A",
+      "id": "onet-11-9121-00-03",
+      "options": [
+        "Confirm their safety training and review the written procedure together",
+        "Reassign the samples to a senior chemist while the new hire watches nearby",
+        "Wait in your office and tell them to report only if an alarm sounds",
+        "Let them start immediately so they gain confidence working on their own"
+      ],
+      "points": 1,
+      "prompt": "A newly hired technician will run an acid digestion procedure alone for the first time today. What is your first step as supervisor?",
+      "skillId": "work-4-a-4-b-4-a-13",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 2,
+      "difficulty": 2,
+      "explanation": "A manager resolves technical stalemates by reviewing evidence with both leads and deciding on one standard method. Splitting samples across different methods introduces bias into the client's results.",
+      "form": "A",
+      "id": "onet-11-9121-00-04",
+      "options": [
+        "Split the client samples so each lead uses a different prep method",
+        "Pause the project for a week until both leads reach full agreement",
+        "Meet both leads, weigh the technical data, and pick one method",
+        "Side with the more senior lead right away to avoid a long discussion"
+      ],
+      "points": 1,
+      "prompt": "Two research leads disagree on sample prep order, delaying a joint client test. Neither will compromise. How should you step in?",
+      "skillId": "work-4-a-4-b-4-a-13",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 2,
+      "difficulty": 2,
+      "explanation": "Screening should measure every core requirement of the role, including both technical expertise and clear communication. Relying on publication counts or casual chats misses how well the candidate explains findings to regulators.",
+      "form": "A",
+      "id": "onet-11-9121-00-05",
+      "options": [
+        "Rank candidates mainly by how many academic papers they have published",
+        "Use a casual conversation alone to judge whether they seem personable",
+        "Score both lab expertise and plain explanation of sample findings",
+        "Require ten years of regulatory writing before checking lab skills"
+      ],
+      "points": 1,
+      "prompt": "You are hiring an analytical chemist who must also explain complex results to regulators. What should guide your candidate screening?",
+      "skillId": "work-4-a-4-c-2-a-3",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 0,
+      "difficulty": 3,
+      "explanation": "A team lead needs solid technical competence plus the ability to mentor and coordinate others. Hiring a solo specialist with poor teamwork feedback hurts group output even when their individual expertise is deep.",
+      "form": "A",
+      "id": "onet-11-9121-00-06",
+      "options": [
+        "Select Candidate B since team leadership depends on mentoring staff",
+        "Select Candidate A since deep individual skill is always top priority",
+        "Select Candidate A and ask human resources to handle any team friction",
+        "Cancel this hiring round and wait until a flawless specialist applies"
+      ],
+      "points": 1,
+      "prompt": "Two finalists apply to lead a five-person research team. Candidate A has deep solo expertise but poor teamwork feedback. Candidate B has solid skills and strong mentoring results. Whom should you hire?",
+      "skillId": "work-4-a-4-c-2-a-3",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 1,
+      "difficulty": 1,
+      "explanation": "SUMIF checks each department cell in column B and adds the matching cost from column C. COUNTIF only counts matching rows and does not accept a sum range.",
+      "form": "A",
+      "id": "onet-11-9121-00-07",
+      "options": [
+        "=SUM(B2:B50,\"Biology\",C2:C50)",
+        "=SUMIF(B2:B50,\"Biology\",C2:C50)",
+        "=COUNTIF(B2:B50,\"Biology\",C2:C50)",
+        "=AVERAGEIF(B2:B50,\"Biology\",C2:C50)"
+      ],
+      "points": 1,
+      "prompt": "Your Excel sheet lists lab supply costs in column C and department names in column B. Which formula totals costs for the Biology department only?",
+      "skillId": "excel",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 3,
+      "difficulty": 2,
+      "explanation": "A PivotTable groups thousands of rows by multiple fields and counts results dynamically without altering the source table. Adding manual rows after sorting breaks easily when new test records arrive.",
+      "form": "A",
+      "id": "onet-11-9121-00-08",
+      "options": [
+        "Sort by Project and add manual COUNT rows below each group",
+        "Copy each project onto a separate sheet and sum values there",
+        "Run Goal Seek on each project row to locate passing tests",
+        "Build a PivotTable with Project, Assay Type, and Result"
+      ],
+      "points": 1,
+      "prompt": "Your Excel table holds 2,000 lab test rows with Project, Assay Type, and Result columns. What is the fastest way to summarize pass counts by project and assay type?",
+      "skillId": "excel",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 1,
+      "difficulty": 2,
+      "explanation": "Executives scan slides for decisions, so each slide needs one clear takeaway supported by brief bullets and a readable chart. Pasting report paragraphs creates cluttered text that is hard to read during a briefing.",
+      "form": "A",
+      "id": "onet-11-9121-00-09",
+      "options": [
+        "Paste full paragraphs from the lab report so every detail appears on screen",
+        "Show one takeaway per slide using brief bullets and a simple chart",
+        "Animate every bar and label separately to keep executives watching",
+        "Combine all three timelines and budgets onto one crowded slide table"
+      ],
+      "points": 1,
+      "prompt": "You must present three research project timelines and budget statuses to executives in ten slides. How should you design each project slide in PowerPoint?",
+      "skillId": "sw-microsoft-powerpoint",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 3,
+      "difficulty": 3,
+      "explanation": "Slide Master controls shared fonts, colors, and logo placement across all layouts so the deck stays consistent and reusable. Editing each slide manually takes longer and fails to create a standard layout for future slides.",
+      "form": "A",
+      "id": "onet-11-9121-00-10",
+      "options": [
+        "Change fonts, colors, and logos manually on all twenty-five slides",
+        "Save slides as images and reinsert them onto plain blank backgrounds",
+        "Use Format Painter on the title box of the first slide only",
+        "Set fonts, colors, and logos in Slide Master and reapply layouts"
+      ],
+      "points": 1,
+      "prompt": "Four scientists added slides to a client deck using different fonts, colors, and logo positions. How should you fix the deck in PowerPoint for reuse?",
+      "skillId": "sw-microsoft-powerpoint",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 2,
+      "difficulty": 1,
+      "explanation": "An uninoculated control holds only sterile medium, so any growth proves contamination occurred during preparation or handling. It does not measure target organism growth or replace proper sterilization.",
+      "form": "A",
+      "id": "onet-11-9121-00-11",
+      "options": [
+        "To make cells divide faster inside the experimental test flasks",
+        "To avoid autoclaving glassware before starting the experiment",
+        "To confirm the medium is sterile and free of contamination",
+        "To measure the maximum growth rate of the target organism"
+      ],
+      "points": 1,
+      "prompt": "A biology team sets up an experiment testing a new growth medium. Why must you require an uninoculated negative control?",
+      "skillId": "onet-biology",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 0,
+      "difficulty": 2,
+      "explanation": "Aliquoting samples into single-use tubes lets staff thaw only what is needed for one run, protecting the main stock from freeze-thaw damage. Leaving DNA at room temperature or thawing the full stock accelerates degradation.",
+      "form": "A",
+      "id": "onet-11-9121-00-12",
+      "options": [
+        "Aliquot extracted DNA into single-use tubes before freezing",
+        "Store extracted DNA at room temperature between testing days",
+        "Thaw the entire master stock tube in warm water before each run",
+        "Add extra polymerase enzyme to overcome broken DNA strands"
+      ],
+      "points": 1,
+      "prompt": "Repeated freeze-thaw cycles caused DNA samples in a clinical study to degrade and fail amplification. Which lab policy prevents this issue?",
+      "skillId": "onet-biology",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 0,
+      "difficulty": 2,
+      "explanation": "Mapping the current workflow reveals where time is actually lost so you can build realistic milestones and resource plans. Buying equipment first or skipping quality checks wastes money and risks unreliable test results.",
+      "form": "A",
+      "id": "onet-11-9121-00-13",
+      "options": [
+        "Map current testing steps to find bottlenecks and set milestones",
+        "Tell staff to skip duplicate quality checks starting next Monday",
+        "Order new instruments right away before checking staff workloads",
+        "Promise clients faster delivery dates before testing any process changes"
+      ],
+      "points": 1,
+      "prompt": "Top management asks your research unit to cut product testing time by 20 percent this year. What is your first planning step?",
+      "skillId": "onet-administration-and-management",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 2,
+      "difficulty": 3,
+      "explanation": "Formal change control means measuring how extra work affects budget, staff, and timelines before offering clear options to the client. Cutting replicates to absorb the work compromises scientific validity and misses contractual scope.",
+      "form": "A",
+      "id": "onet-11-9121-00-14",
+      "options": [
+        "Add the three sites quietly so the client stays happy with your team",
+        "Refuse the request immediately without checking lab capacity or options",
+        "Assess cost and schedule impacts, then present revised scope options",
+        "Cut testing replicates at current sites to cover the added locations"
+      ],
+      "points": 1,
+      "prompt": "Halfway through a fixed-budget environmental study, a client requests three extra sampling sites without extending the deadline. How should you manage this?",
+      "skillId": "onet-administration-and-management",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 3,
+      "difficulty": 1,
+      "explanation": "Valid scientific claims require baseline comparisons and repeatable measurements, not just two isolated runs. Adjusting the percentage downward without proper data still produces an unsupported conclusion.",
+      "form": "A",
+      "id": "onet-11-9121-00-15",
+      "options": [
+        "Approve the draft report quickly since both runs showed strong filtering",
+        "Lower the headline claim to 95 percent so the numbers seem modest",
+        "Average both measurements and close out the project documentation",
+        "Require baseline controls and repeat runs before approving claims"
+      ],
+      "points": 1,
+      "prompt": "A draft report concludes a new filter removes 99 percent of particles based on two tests with no baseline run. What should you do?",
+      "skillId": "onet-science",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 1,
+      "difficulty": 2,
+      "explanation": "Scientific integrity requires investigating why an outlier occurred and recording both the check and the decision transparently. Quietly deleting or replacing unexpected points biases validation results and violates data standards.",
+      "form": "A",
+      "id": "onet-11-9121-00-16",
+      "options": [
+        "Delete the outlier quietly so the final standard deviation meets limits",
+        "Investigate root causes and document the finding before deciding",
+        "Repeat tests until twelve readings match, then erase earlier runs",
+        "Replace the unexpected value with the median of the other eleven"
+      ],
+      "points": 1,
+      "prompt": "During method validation, one of twelve replicate readings falls far outside the expected range. What is the proper scientific practice?",
+      "skillId": "onet-science",
+      "type": "mcq"
+    },
+    {
+      "checklist": [
+        "Meets privately with the technicians to understand why the step is skipped",
+        "Explains why daily calibration logs matter for data quality and compliance",
+        "Sets a clear expectation and a follow-up check to confirm compliance"
+      ],
+      "difficulty": 2,
+      "form": "A",
+      "id": "onet-11-9121-00-17",
+      "points": 3,
+      "prompt": "You notice two lab technicians skipping daily calibration log entries during busy afternoon shifts. In 2 to 5 sentences, explain how you would address this with them.",
+      "skillId": "work-4-a-4-b-4-a-13",
+      "type": "short"
+    },
+    {
+      "checklist": [
+        "Asks every candidate the same job-related technical and safety questions",
+        "Uses a shared scoring rubric defined before interviews begin",
+        "Includes a practical check or scenario based on daily lab tasks"
+      ],
+      "difficulty": 2,
+      "form": "A",
+      "id": "onet-11-9121-00-18",
+      "points": 3,
+      "prompt": "You need to hire a laboratory technician for routine chemical testing. In 2 to 5 sentences, describe how you will run a fair, structured interview process.",
+      "skillId": "work-4-a-4-c-2-a-3",
+      "type": "short"
+    },
+    {
+      "checklist": [
+        "Applies conditional formatting comparing current stock to the reorder threshold",
+        "Uses a formula such as IF or MAX to calculate units needed when stock is low",
+        "Uses cell references for thresholds instead of typing fixed numbers into formulas"
+      ],
+      "difficulty": 2,
+      "form": "A",
+      "id": "onet-11-9121-00-19",
+      "points": 3,
+      "prompt": "You track lab reagent stock levels and reorder thresholds in an Excel sheet. In 2 to 5 sentences, explain how to highlight low-stock items automatically and calculate reorder quantities.",
+      "skillId": "excel",
+      "type": "short"
+    },
+    {
+      "checklist": [
+        "Gathers specific examples of missed deadlines and incomplete analyses before the meeting",
+        "Meets privately with the scientist to share facts and ask about root causes or blockers",
+        "Defines measurable targets, quality standards, and deadlines in a written plan",
+        "Schedules regular check-ins to monitor progress and provide feedback or support",
+        "Reviews final outcomes against the plan targets to decide next employment steps"
+      ],
+      "difficulty": 3,
+      "form": "A",
+      "id": "onet-11-9121-00-20",
+      "points": 5,
+      "prompt": "Practical task: A project scientist on your team has missed three consecutive report deadlines and delivered incomplete test analyses, delaying client reviews. List the steps, in order, to evaluate and manage this performance issue.",
+      "skillId": "work-4-a-2-a-1-d-4",
+      "type": "practical"
+    }
+  ],
+  "reviewed": false,
+  "roleId": "onet-11-9121-00"
+}

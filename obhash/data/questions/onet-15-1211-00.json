@@ -1,0 +1,336 @@
+{
+  "questions": [
+    {
+      "answerIndex": 2,
+      "difficulty": 2,
+      "explanation": "Checking the integration logs and queue shows whether orders are failing to send, transform, or arrive. Restoring an old database backup would erase recent orders before finding the cause.",
+      "form": "A",
+      "id": "onet-15-1211-00-01",
+      "options": [
+        "Ask warehouse staff to re-enter the missing orders manually in the app",
+        "Restore the sales portal database from the backup taken last week",
+        "Check the integration logs and data queue between both systems",
+        "Restart the web browsers on every computer in the sales office"
+      ],
+      "points": 1,
+      "prompt": "After a software update, orders entered in the sales portal stop appearing in the warehouse system. Both systems still open normally for staff. What should you check first to find where orders are failing?",
+      "skillId": "work-4-a-3-b-1-d-2",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 0,
+      "difficulty": 3,
+      "explanation": "Doubled volume keeps database connections busy longer and increases lock waits, which triggers timeouts while smaller runs pass. Daily memory leaks or an expired certificate would not fail only under doubled load and recover the next day.",
+      "form": "A",
+      "id": "onet-15-1211-00-02",
+      "options": [
+        "Doubled volume causes lock waits and exhausts database connection limits",
+        "Daily memory leaks accumulate over seven days and crash the job on Tuesday",
+        "The billing script has a broken loop that fails on every input batch size",
+        "An expired service certificate rejects all connections from the billing app"
+      ],
+      "points": 1,
+      "prompt": "A nightly billing job fails with a connection timeout on Tuesdays, when batch volume doubles, while daily runs succeed. Testing on a small sample works fine. What is the most likely cause?",
+      "skillId": "work-4-a-3-b-1-d-2",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 3,
+      "difficulty": 1,
+      "explanation": "Getting the exact error text and reproduction steps helps you isolate the cause quickly. Asking for a user's password violates security rules, and deleting reports risks losing accounting records.",
+      "form": "A",
+      "id": "onet-15-1211-00-03",
+      "options": [
+        "Ask them to uninstall the expense app and reinstall their operating system",
+        "Ask them to share their personal password so you can log in as them",
+        "Ask them to delete their previous expense reports to free up space",
+        "Ask for the exact error message and the steps taken before it appeared"
+      ],
+      "points": 1,
+      "prompt": "An accounting clerk calls to say an expense app shows an error when saving a report. You cannot see their screen. What should you ask the clerk for first?",
+      "skillId": "work-4-a-4-b-6-d-2",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 1,
+      "difficulty": 2,
+      "explanation": "Testing with pilot users catches workflow issues early, and a short change guide helps staff adapt smoothly. Pushing updates unannounced or waiting for tickets creates avoidable confusion and support backlogs.",
+      "form": "A",
+      "id": "onet-15-1211-00-04",
+      "options": [
+        "Push the update overnight without notifying department managers or staff",
+        "Pilot the update with key users and share a short guide on the changes",
+        "Send all employees the developer's full code changelog to read on Monday",
+        "Wait until support tickets arrive before creating any user instructions"
+      ],
+      "points": 1,
+      "prompt": "You plan to roll out a major update to the company's time-tracking software across five departments. Which action best reduces support calls after the release?",
+      "skillId": "work-4-a-4-b-6-d-2",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 1,
+      "difficulty": 2,
+      "explanation": "A database processor near 100% while the web server sits at 15% shows the database is struggling to keep up with queries. Adding web server capacity would not relieve the database slowdown.",
+      "form": "A",
+      "id": "onet-15-1211-00-05",
+      "options": [
+        "The web server processor is maxed out trying to build web pages",
+        "The database server is overloaded by requests from the portal",
+        "Staff laptops do not have enough memory to run the web browser",
+        "The office wireless router is dropping packets during morning logins"
+      ],
+      "points": 1,
+      "prompt": "During morning login peak, staff report that the employee portal takes 20 seconds to load pages. Monitoring shows database processor (CPU) at 98%, while web server processor use is 15%. Where is the bottleneck?",
+      "skillId": "work-4-a-1-a-2-j-3",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 3,
+      "difficulty": 3,
+      "explanation": "Tracking sustained slow responses, errors, and queue backlogs catches real service trouble while ignoring harmless brief bursts. Relying only on ping checks or 24-hour averages misses partial failures and daytime overload.",
+      "form": "A",
+      "id": "onet-15-1211-00-06",
+      "options": [
+        "Send an alert whenever processor usage exceeds 70% for five seconds",
+        "Send an alert only when the server stops answering network ping checks",
+        "Send an alert only if the full 24-hour average processor usage passes 80%",
+        "Alert on sustained slow responses, rising error rates, or queue backlogs"
+      ],
+      "points": 1,
+      "prompt": "You are setting up alerts for an order-processing server whose traffic varies widely between day and night. Which monitoring approach best catches real problems without flooding staff with false alarms?",
+      "skillId": "work-4-a-1-a-2-j-3",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 0,
+      "difficulty": 1,
+      "explanation": "Boolean indexing with `==` compares each value in the `status` column and returns matching rows. Using a single `=` causes a syntax error because it attempts assignment instead of comparison.",
+      "form": "A",
+      "id": "onet-15-1211-00-07",
+      "options": [
+        "`df[df[\"status\"] == \"ERROR\"]`",
+        "`df[df[\"status\"] = \"ERROR\"]`",
+        "`df.filter(\"status\" == \"ERROR\")`",
+        "`df.groupby(\"status\" == \"ERROR\")`"
+      ],
+      "points": 1,
+      "prompt": "You load a system audit export into a pandas DataFrame named `df`. Which line returns only the rows where the `status` column equals `\"ERROR\"`?",
+      "skillId": "python-pandas",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 2,
+      "difficulty": 2,
+      "explanation": "`groupby(\"dept\")` splits the rows by department before `sum()` adds up `minutes` for each group. Sorting by department first and calling `sum()` returns one grand total instead of per-department totals.",
+      "form": "A",
+      "id": "onet-15-1211-00-08",
+      "options": [
+        "`tickets.sort_values(\"dept\")[\"minutes\"].sum()`",
+        "`tickets[\"dept\"].value_counts()[\"minutes\"]`",
+        "`tickets.groupby(\"dept\")[\"minutes\"].sum()`",
+        "`tickets.merge(\"dept\", on=\"minutes\").sum()`"
+      ],
+      "points": 1,
+      "prompt": "You have a pandas DataFrame `tickets` with columns `dept` and `minutes`. You need the total support minutes for each department. Which code produces this?",
+      "skillId": "python-pandas",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 0,
+      "difficulty": 2,
+      "explanation": "`WHERE` filters rows to failed events first, then `GROUP BY` and `HAVING COUNT(*) > 5` keep users above five failures. Putting `COUNT` inside `WHERE` fails because SQL evaluates `WHERE` before grouping rows.",
+      "form": "A",
+      "id": "onet-15-1211-00-09",
+      "options": [
+        "`SELECT user_id FROM login_events WHERE status = 'FAILED' GROUP BY user_id HAVING COUNT(*) > 5;`",
+        "`SELECT user_id FROM login_events WHERE status = 'FAILED' AND COUNT(user_id) > 5 GROUP BY user_id;`",
+        "`SELECT user_id FROM login_events GROUP BY status HAVING COUNT(user_id) > 5;`",
+        "`SELECT COUNT(user_id) FROM login_events WHERE status = 'FAILED' GROUP BY user_id;`"
+      ],
+      "points": 1,
+      "prompt": "Table `login_events` has columns `user_id` and `status`. You need the `user_id` of users with more than 5 `'FAILED'` events. Which query works?",
+      "skillId": "sql",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 2,
+      "difficulty": 3,
+      "explanation": "A `LEFT JOIN` keeps unmatched customers with `NULL` order columns, and `WHERE o.status = 'PAID'` then filters those `NULL` rows out. Moving that condition into the `ON` clause preserves customers with zero paid orders.",
+      "form": "A",
+      "id": "onet-15-1211-00-10",
+      "options": [
+        "`COUNT(o.id)` filters out any customer record that has zero matching orders",
+        "`GROUP BY c.name` automatically removes any groups whose order count is zero",
+        "`WHERE o.status = 'PAID'` discards null rows kept by the left join",
+        "`LEFT JOIN` only keeps customers who already have at least one order row"
+      ],
+      "points": 1,
+      "prompt": "You run `SELECT c.name, COUNT(o.id) FROM customers c LEFT JOIN orders o ON c.id = o.customer_id WHERE o.status = 'PAID' GROUP BY c.name;` expecting all customers, even those with zero paid orders. Why are zero-order customers missing?",
+      "skillId": "sql",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 1,
+      "difficulty": 1,
+      "explanation": "Disk swapping happens when the system runs out of memory and must move active data onto much slower disk storage. Adding storage capacity or processor cores does not stop memory exhaustion.",
+      "form": "A",
+      "id": "onet-15-1211-00-11",
+      "options": [
+        "Upgrade the central processor to a model with more cores",
+        "Install more memory so active data fits without swapping",
+        "Add a larger hard drive to increase total file storage space",
+        "Replace the network card with a higher-bandwidth adapter"
+      ],
+      "points": 1,
+      "prompt": "An analyst reviews a database server that slows down whenever large data models load into memory. Monitoring shows heavy disk swapping even though processor use is low. Which hardware upgrade helps most?",
+      "skillId": "onet-computers-and-electronics",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 3,
+      "difficulty": 2,
+      "explanation": "Loading the app by IP address proves the network path, firewall rules, and web server work. Only name-to-address lookup is failing, which points to a missing or wrong Domain Name System record.",
+      "form": "A",
+      "id": "onet-15-1211-00-12",
+      "options": [
+        "The firewall rule blocking incoming web traffic on the server",
+        "The database password stored inside the application settings",
+        "The network cable connecting the server to the office switch",
+        "The Domain Name System record linking the hostname to the IP"
+      ],
+      "points": 1,
+      "prompt": "An internal web app loads when users enter its numerical Internet Protocol (IP) address, but fails with a host-not-found error when they type its name. Which service is most likely misconfigured?",
+      "skillId": "onet-computers-and-electronics",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 3,
+      "difficulty": 2,
+      "explanation": "Acknowledging the impact and observing the supervisor's workflow shows respect and uncovers the exact bottleneck. Blaming the plan or sending a manual dismisses a real usability problem.",
+      "form": "A",
+      "id": "onet-15-1211-00-13",
+      "options": [
+        "Explain that the design followed management's plan so it cannot change",
+        "Send them the full system manual and ask them to retrain their team",
+        "Close the message because the software works without crashing",
+        "Acknowledge the delay and arrange to watch their packing workflow"
+      ],
+      "points": 1,
+      "prompt": "A warehouse supervisor emails you, upset that a new inventory screen slows down order packing. How should you respond first?",
+      "skillId": "onet-customer-and-personal-service",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 1,
+      "difficulty": 3,
+      "explanation": "Reviewing business impact and aligning priority with leadership ensures the organization gets the highest-value change first without wasted work. Splitting effort on conflicting changes leaves both departments with unfinished tools.",
+      "form": "A",
+      "id": "onet-15-1211-00-14",
+      "options": [
+        "Accept whichever request arrived in your inbox first to stay strictly fair",
+        "Review business impact with both and align priority with leadership",
+        "Divide your team's hours equally so both departments receive partial changes",
+        "Build the faster change quietly first without telling the other manager"
+      ],
+      "points": 1,
+      "prompt": "Two department heads both demand top priority for custom system changes that conflict with each other, and your team can only build one this month. What should you do?",
+      "skillId": "onet-customer-and-personal-service",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 2,
+      "difficulty": 1,
+      "explanation": "Finance managers need to understand business outcomes like report speed and accuracy in plain language. Reading raw scripts or using undefined acronyms makes it hard for them to follow and decide.",
+      "form": "A",
+      "id": "onet-15-1211-00-15",
+      "options": [
+        "Cover every server configuration detail quickly so nothing is left out",
+        "Read the raw database migration script line by line during the meeting",
+        "Explain the effect on report speed and accuracy in plain language",
+        "Use technical acronyms without defining them to keep the talk brief"
+      ],
+      "points": 1,
+      "prompt": "You are presenting a proposed database change to finance managers who do not have a technical background. Which speaking approach works best?",
+      "skillId": "onet-speaking",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 0,
+      "difficulty": 2,
+      "explanation": "Summarizing each idea and testing it against log evidence moves the group from debate to an agreed action plan with clear ownership. Ending discussion abruptly or letting it drift leaves the issue unresolved.",
+      "form": "A",
+      "id": "onet-15-1211-00-16",
+      "options": [
+        "Summarize each idea, compare it with system logs, and agree on one owner",
+        "Select the first fix mentioned so the meeting finishes right on schedule",
+        "Ask everyone to stop talking and forward their disagreements to management",
+        "Let the debate continue without structure until the meeting time runs out"
+      ],
+      "points": 1,
+      "prompt": "In a live call, three team members propose different fixes for a broken billing interface and start talking over each other. How should you guide the conversation?",
+      "skillId": "onet-speaking",
+      "type": "mcq"
+    },
+    {
+      "checklist": [
+        "Confirms report filters, date range, and example refund records with the user",
+        "Checks whether refunds synced into the reporting data source or query",
+        "Has the user re-run and verify the updated report numbers before closing"
+      ],
+      "difficulty": 2,
+      "form": "A",
+      "id": "onet-15-1211-00-17",
+      "points": 3,
+      "prompt": "A sales coordinator asks for help because a monthly report in the internal app is missing recent customer refunds. In 2 to 5 sentences, describe how you would support them and confirm the issue is fixed.",
+      "skillId": "work-4-a-4-b-6-d-2",
+      "type": "short"
+    },
+    {
+      "checklist": [
+        "Tracks server resource usage such as processor, memory, and disk space",
+        "Checks application error logs and failed transaction counts for new issues",
+        "Monitors response times or job completion durations against normal baselines"
+      ],
+      "difficulty": 2,
+      "form": "A",
+      "id": "onet-15-1211-00-18",
+      "points": 3,
+      "prompt": "Your team just installed a new inventory tracking module on a shared application server. In 2 to 5 sentences, explain what you would monitor over the first week to confirm healthy operation.",
+      "skillId": "work-4-a-1-a-2-j-3",
+      "type": "short"
+    },
+    {
+      "checklist": [
+        "Standardizes `email` text (such as converting to lowercase) in both DataFrames",
+        "Finds unmatched rows using `~isin()` or a `merge` keeping left-only rows",
+        "Inspects or exports the resulting list of inactive accounts for follow-up"
+      ],
+      "difficulty": 2,
+      "form": "A",
+      "id": "onet-15-1211-00-19",
+      "points": 3,
+      "prompt": "You load two system exports into pandas: `hr_users` (active staff) and `app_users` (system accounts), both with an `email` column that may vary in uppercase/lowercase. In 2 to 5 sentences, explain how you would use pandas to find `app_users` missing from `hr_users`.",
+      "skillId": "python-pandas",
+      "type": "short"
+    },
+    {
+      "checklist": [
+        "Gathers affected branch examples, timestamps, and error details to define scope",
+        "Reviews weekend upgrade changes, configuration settings, and application or print logs",
+        "Traces how invoices map to branch addresses and prevents further wrong prints",
+        "Tests the configuration or code fix before applying it to the live system",
+        "Confirms correct invoice printing with regional staff and documents the resolution"
+      ],
+      "difficulty": 3,
+      "form": "A",
+      "id": "onet-15-1211-00-20",
+      "points": 5,
+      "prompt": "Practical task: After a weekend database upgrade, regional offices report that some customer invoices fail to print while others show another branch's address. List the steps you would take, in order, to diagnose and restore normal operation.",
+      "skillId": "work-4-a-3-b-1-d-2",
+      "type": "practical"
+    }
+  ],
+  "reviewed": false,
+  "roleId": "onet-15-1211-00"
+}

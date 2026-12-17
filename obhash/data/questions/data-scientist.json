@@ -1,0 +1,336 @@
+{
+ "roleId": "data-scientist",
+ "reviewed": false,
+ "questions": [
+  {
+   "id": "data-scientist-01",
+   "skillId": "python-pandas",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 2,
+   "prompt": "You have a pandas DataFrame `orders` with columns `customer_id`, `order_date`, and `amount`. You need each customer's total spending as a DataFrame with columns `customer_id` and `amount`. Which code gives this?",
+   "options": [
+    "`orders.groupby(\"customer_id\", as_index=False)[\"amount\"].sum()`",
+    "`orders.groupby(\"customer_id\")[\"amount\"].count()`",
+    "`orders.pivot_table(index=\"customer_id\", values=\"amount\", aggfunc=\"mean\")`",
+    "`orders.sort_values(\"customer_id\")[\"amount\"].cumsum()`"
+   ],
+   "answerIndex": 0,
+   "explanation": "Grouping with `as_index=False` and calling `.sum()` returns a DataFrame containing `customer_id` and total `amount`. Using `pivot_table` defaults to the mean and keeps `customer_id` in the index instead of as a column.",
+   "points": 1
+  },
+  {
+   "id": "data-scientist-02",
+   "skillId": "python-pandas",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 3,
+   "prompt": "You merge a `sales` table (10,000 rows) with a `stores` table (50 rows) using `pd.merge(sales, stores, on=\"store_id\", how=\"left\")`. The result has 12,500 rows. What most likely happened?",
+   "options": [
+    "Some `store_id` values in `sales` are missing from the `stores` table",
+    "A left join keeps unmatched rows from both `sales` and `stores`",
+    "Some `store_id` values appear more than once in the `stores` table",
+    "The `sales` table contains duplicate rows with the same `store_id`"
+   ],
+   "answerIndex": 2,
+   "explanation": "A left join keeps every row from `sales` and duplicates rows whenever `store_id` appears multiple times in `stores`. Missing keys in `stores` produce null columns without increasing the row count.",
+   "points": 1
+  },
+  {
+   "id": "data-scientist-03",
+   "skillId": "sql",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 1,
+   "prompt": "A table `visits` has columns `user_id` and `visit_date`. You need to count how many unique users visited in January 2024. Which SQL query is correct?",
+   "options": [
+    "`SELECT COUNT(user_id) FROM visits WHERE visit_date >= '2024-01-01' AND visit_date < '2024-02-01';`",
+    "`SELECT COUNT(DISTINCT user_id) FROM visits WHERE visit_date >= '2024-01-01' AND visit_date < '2024-02-01';`",
+    "`SELECT SUM(DISTINCT user_id) FROM visits WHERE visit_date >= '2024-01-01' AND visit_date < '2024-02-01';`",
+    "`SELECT COUNT(user_id) FROM visits WHERE visit_date >= '2024-01-01' AND visit_date < '2024-02-01' GROUP BY user_id;`"
+   ],
+   "answerIndex": 1,
+   "explanation": "`COUNT(DISTINCT user_id)` counts each user once within the January date filter. Using `COUNT(user_id)` without `DISTINCT` counts repeat visits, and grouping by `user_id` returns one row per user instead of a single total.",
+   "points": 1
+  },
+  {
+   "id": "data-scientist-04",
+   "skillId": "sql",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 2,
+   "prompt": "You have `customers` and `orders` tables. You want a list of all customers, including those with zero orders, showing only orders placed in 2024. Where should the `order_year = 2024` condition go?",
+   "options": [
+    "In a `WHERE` clause after the `LEFT JOIN`",
+    "In a `HAVING` clause after `GROUP BY customer_id`",
+    "In an `INNER JOIN` condition instead of `LEFT JOIN`",
+    "In the `ON` clause of the `LEFT JOIN`"
+   ],
+   "answerIndex": 3,
+   "explanation": "Filtering `order_year = 2024` inside the `ON` clause filters `orders` before joining while keeping customers who have no matching orders. Putting that filter in the `WHERE` clause removes rows with null order years and drops those customers.",
+   "points": 1
+  },
+  {
+   "id": "data-scientist-05",
+   "skillId": "statistics",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 2,
+   "prompt": "You run an A/B test on website checkout speed. The new design changes conversion from 4.0% to 4.3%, with a 95% confidence interval for the lift of [-0.1%, +0.7%]. What should you conclude?",
+   "options": [
+    "The new design definitely increased conversion by 0.3 percentage points",
+    "You should launch the new design because the point estimate is positive",
+    "There is a 95% probability that the true conversion lift equals 0.3%",
+    "The result is not statistically significant at the 5% level"
+   ],
+   "answerIndex": 3,
+   "explanation": "Because the 95% confidence interval includes zero, the observed lift cannot be separated from random variation at the 5% significance level. Launching based only on the positive point estimate ignores this uncertainty.",
+   "points": 1
+  },
+  {
+   "id": "data-scientist-06",
+   "skillId": "statistics",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 3,
+   "prompt": "An A/B test sends 50% of traffic to Control and 50% to Treatment. After one week, Control has 52,000 users and Treatment has 48,000 users, with p = 0.01 for higher conversion in Treatment. What should you do first?",
+   "options": [
+    "Launch Treatment because a 100,000-user sample gives high statistical power",
+    "Investigate the logging and randomization bug causing unequal group sizes",
+    "Reweight Treatment users by 52/48 before computing the conversion rate",
+    "Extend the test for another week until both groups reach equal sizes"
+   ],
+   "answerIndex": 1,
+   "explanation": "A 52,000 to 48,000 split under 50/50 assignment signals a severe sample ratio mismatch caused by broken tracking or assignment. Reweighting or launching cannot fix biased groups, so the data pipeline must be checked first.",
+   "points": 1
+  },
+  {
+   "id": "data-scientist-07",
+   "skillId": "data-cleaning",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 1,
+   "prompt": "A customer dataset has a `country` column containing `\"USA\"`, `\"usa\"`, `\"U.S.A.\"`, and `\"United States\"`. You need accurate counts of customers per country. What should you do first?",
+   "options": [
+    "Drop all rows that do not match the most common spelling",
+    "Replace the text values with random unique numeric IDs",
+    "Standardize all variants to one consistent label",
+    "Split the column into separate columns for each spelling"
+   ],
+   "answerIndex": 2,
+   "explanation": "Standardizing text variants into a single label merges equivalent entries without losing any customer records. Dropping rows that use less common spellings throws away valid data and skews the counts.",
+   "points": 1
+  },
+  {
+   "id": "data-scientist-08",
+   "skillId": "data-cleaning",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 2,
+   "prompt": "You are building a model to predict whether a loan will default. In historical data, `closing_fee` is missing for 80% of defaulted loans and 0% of repaid loans because fees are charged only when a loan finishes. How should you handle this column?",
+   "options": [
+    "Exclude `closing_fee` as a feature because it leaks future outcome information",
+    "Impute missing values in `closing_fee` with the column median before training",
+    "Replace missing values in `closing_fee` with zero to keep all training rows",
+    "Drop all rows where `closing_fee` is missing so the model trains on clean rows"
+   ],
+   "answerIndex": 0,
+   "explanation": "`closing_fee` is recorded only after the loan outcome occurs, so using it causes target leakage that will fail on new loans. Replacing missing values with zero still leaks whether the loan finished, and dropping missing rows removes most defaults.",
+   "points": 1
+  },
+  {
+   "id": "data-scientist-09",
+   "skillId": "data-visualization",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 2,
+   "prompt": "You need to show monthly revenue trends over three years for four product lines to company executives. Which chart type is clearest?",
+   "options": [
+    "A stacked pie chart showing one ring per year",
+    "A scatter plot with time on the horizontal axis and ungrouped revenue points",
+    "A line chart with time on the horizontal axis and one line per product",
+    "A 3D bar chart with product, month, and revenue on three axes"
+   ],
+   "answerIndex": 2,
+   "explanation": "A multi-line chart clearly shows how each product line rises or falls over time and makes comparisons easy across 36 months. A 3D bar chart hides smaller bars behind taller ones and distorts values.",
+   "points": 1
+  },
+  {
+   "id": "data-scientist-10",
+   "skillId": "data-visualization",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 3,
+   "prompt": "You are presenting customer churn rates across five regions, ranging from 18.2% to 19.4%, to senior managers. A teammate suggests starting the bar chart's vertical axis at 18% to make differences stand out. What should you do?",
+   "options": [
+    "Start the vertical axis at 0% so bar lengths match the true proportions",
+    "Start the vertical axis at 18% because small differences still matter",
+    "Remove the vertical axis labels and write only percentages above bars",
+    "Switch to a pie chart because all values are percentages under 100%"
+   ],
+   "answerIndex": 0,
+   "explanation": "Bar charts encode values by bar length from zero, so starting at 18% visually makes 19.4% look seven times larger than 18.2%. Starting at 0% avoids misleading managers about how close the regional rates actually are.",
+   "points": 1
+  },
+  {
+   "id": "data-scientist-11",
+   "skillId": "onet-mathematics",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 1,
+   "prompt": "A linear regression model predicts house price as `price = 50000 + 200 * area_sqm`. If a house has 10 square meters more area than another house, how does the predicted price change?",
+   "options": [
+    "It increases by 50,000",
+    "It increases by 200",
+    "It increases by 52,000",
+    "It increases by 2,000"
+   ],
+   "answerIndex": 3,
+   "explanation": "Each additional square meter adds 200 to the predicted price, so 10 square meters adds 2,000. The constant 50,000 is the baseline intercept and does not change when comparing two houses.",
+   "points": 1
+  },
+  {
+   "id": "data-scientist-12",
+   "skillId": "onet-mathematics",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 2,
+   "prompt": "A medical test detects a rare disease present in 1% of people. The test catches 90% of sick people and gives a false positive for 5% of healthy people. About what share of positive tests are truly sick?",
+   "options": [
+    "About 90%, because the test detects 90% of all sick people",
+    "About 15%, because healthy people outnumber sick people",
+    "About 95%, because only 5% of healthy people test positive",
+    "About 50%, because true positives and false positives match"
+   ],
+   "answerIndex": 1,
+   "explanation": "Among 1,000 people, 9 of 10 sick people test positive while 49.5 of 990 healthy people test positive, giving 9 / 58.5 or about 15%. Confusing this share with the 90% detection rate ignores the low base rate of 1%.",
+   "points": 1
+  },
+  {
+   "id": "data-scientist-13",
+   "skillId": "sw-scikit-learn",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 2,
+   "prompt": "You want to scale numeric features with `StandardScaler` before training a logistic regression model in `scikit-learn`. When should you call `fit_transform` on the training set and `transform` on the test set?",
+   "options": [
+    "Scale the full dataset first, then split into training and test sets",
+    "Split first, call `fit_transform` on train and `transform` on test",
+    "Split first, then call `fit_transform` separately on train and test",
+    "Call `fit` on the test set and `transform` on the training set first"
+   ],
+   "answerIndex": 1,
+   "explanation": "Splitting first and fitting the scaler only on the training set prevents test statistics from leaking into training. Calling `fit_transform` on the full dataset leaks test mean and variance before evaluation.",
+   "points": 1
+  },
+  {
+   "id": "data-scientist-14",
+   "skillId": "sw-scikit-learn",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 3,
+   "prompt": "You are predicting rare fraud (1% of transactions) with `scikit-learn`. You tune hyperparameters using 5-fold `GridSearchCV` with `scoring=\"accuracy\"` and get 99% accuracy, but the model misses almost every fraud case. What is the best fix?",
+   "options": [
+    "Increase `cv` from 5 to 10 folds so the search tests more data splits",
+    "Switch from `GridSearchCV` to `RandomizedSearchCV` to search more values",
+    "Wrap the classifier in a `Pipeline` with `StandardScaler` before tuning",
+    "Change `scoring` to `\"average_precision\"` or `\"f1\"` for the rare class"
+   ],
+   "answerIndex": 3,
+   "explanation": "When only 1% of rows are fraud, predicting no fraud at all reaches 99% accuracy, so accuracy rewards ignoring the rare class. Switching `scoring` to `\"average_precision\"` or `\"f1\"` steers tuning toward catching fraud rather than merely trying more splits.",
+   "points": 1
+  },
+  {
+   "id": "data-scientist-15",
+   "skillId": "critical-thinking",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 1,
+   "prompt": "A retail chain finds that cities with more umbrellas sold also have more car accidents. A manager suggests limiting umbrella sales to improve road safety. What is wrong with this reasoning?",
+   "options": [
+    "A hidden factor, such as rain, drives both outcomes",
+    "The correlation needs a larger sample of cities first",
+    "Sales and accidents must be measured in the same units",
+    "Car accidents must come before umbrella sales in time"
+   ],
+   "answerIndex": 0,
+   "explanation": "Correlation does not prove causation because a confounding variable like rainy weather increases both umbrella purchases and road accidents. Gathering more cities will not turn that confounded link into a causal effect.",
+   "points": 1
+  },
+  {
+   "id": "data-scientist-16",
+   "skillId": "critical-thinking",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 2,
+   "prompt": "You build a churn model using customer support tickets. It achieves 95% accuracy in offline testing, but when deployed, it fails to flag churning users early enough to retain them. What is the most likely issue?",
+   "options": [
+    "Accuracy of 95% is too low for deploying a churn model in production",
+    "The model needs deeper hyperparameter tuning on the offline test set",
+    "Tickets spike right before cancellation, leaving no time to act",
+    "Customer churn models must be retrained every hour after deployment"
+   ],
+   "answerIndex": 2,
+   "explanation": "If support tickets surge only moments before a customer cancels, the model predicts accurately but offers no lead time for retention actions. Tuning hyperparameters further will not fix a prediction horizon that is too short.",
+   "points": 1
+  },
+  {
+   "id": "data-scientist-17",
+   "skillId": "sql",
+   "form": "A",
+   "type": "short",
+   "difficulty": 2,
+   "prompt": "You have a table `subscriptions` with columns `user_id`, `plan`, `start_date`, and `end_date` (which is NULL if active). A manager asks for the count of currently active users per plan, sorted from largest to smallest. Explain the SQL query you would write.",
+   "checklist": [
+    "Filters for active subscriptions using `end_date IS NULL`",
+    "Groups by `plan` and counts users per group",
+    "Orders results by user count in descending order"
+   ],
+   "points": 3
+  },
+  {
+   "id": "data-scientist-18",
+   "skillId": "statistics",
+   "form": "A",
+   "type": "short",
+   "difficulty": 2,
+   "prompt": "A marketing team runs a newsletter experiment. Open rate rises from 20% to 22% with p = 0.04 across 50,000 emails, but revenue per email does not change. Explain what statistical significance vs practical impact means here and what you recommend.",
+   "checklist": [
+    "Explains that p = 0.04 shows the open-rate lift is unlikely due to chance",
+    "Notes that unchanged revenue means practical business impact is missing",
+    "Recommends not shipping based on opens alone or checking why extra opens did not buy"
+   ],
+   "points": 3
+  },
+  {
+   "id": "data-scientist-19",
+   "skillId": "data-cleaning",
+   "form": "A",
+   "type": "short",
+   "difficulty": 2,
+   "prompt": "You receive a CSV file of daily store transactions with `transaction_id`, `store_id`, `date`, and `amount`. Before analyzing trends, you notice negative amounts, mixed date formats, and duplicate rows. Describe how you would inspect and clean these three issues.",
+   "checklist": [
+    "Checks whether negative amounts are refunds or errors before removing or separating them",
+    "Parses all dates into one standard format and flags or fixes invalid dates",
+    "Identifies and removes exact duplicate rows or duplicate `transaction_id` records"
+   ],
+   "points": 3
+  },
+  {
+   "id": "data-scientist-20",
+   "skillId": "python-pandas",
+   "form": "A",
+   "type": "practical",
+   "difficulty": 3,
+   "prompt": "Practical task: You are given a 2-million-row pandas DataFrame of customer clicks with `user_id`, `timestamp`, `page`, and `purchased` (0 or 1). You must prepare clean user-level features for a purchase prediction model without leaking future clicks. List the steps in order.",
+   "checklist": [
+    "Inspects data types, missing values, and removes duplicate click rows",
+    "Converts `timestamp` to datetime and sorts clicks by `user_id` and `timestamp`",
+    "Splits data by a cutoff time before computing features so future clicks do not leak",
+    "Aggregates clicks before the cutoff per `user_id`, such as click counts or unique pages",
+    "Joins the `purchased` target measured after the cutoff and checks for missing or extreme values"
+   ],
+   "points": 5
+  }
+ ]
+}

@@ -1,0 +1,336 @@
+{
+  "questions": [
+    {
+      "answerIndex": 2,
+      "difficulty": 2,
+      "explanation": "Documenting conditions, checking labels, and reviewing the permit terms establishes whether a violation exists. Ignoring unpermitted outdoor storage risks missing a leak or rule breach, while shutting down operations first lacks evidence.",
+      "form": "A",
+      "id": "onet-13-1041-01-01",
+      "options": [
+        "Move the drums inside yourself so the site meets its permit rules",
+        "Ignore the drums unless you see liquid leaking onto the ground",
+        "Photograph the drums, check labels, and review the permit terms",
+        "Shut down the facility right away before checking any site records"
+      ],
+      "points": 1,
+      "prompt": "During a routine check, you see chemical drums stored outside a covered area shown on the facility permit. How should you investigate this issue?",
+      "skillId": "work-4-a-1-a-1-c-4",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 0,
+      "difficulty": 3,
+      "explanation": "Matching sample test results against purchasing and waste manifests gives objective evidence linking the drums to a source. Relying only on statements or blaming both shops without proof will not hold up in enforcement.",
+      "form": "A",
+      "id": "onet-13-1041-01-02",
+      "options": [
+        "Compare chemical tests of the drums with each shop's supply and waste logs",
+        "Ask both managers to sign sworn statements and accept the earlier timeline",
+        "Issue identical violation notices to both shops because they share the yard",
+        "Have the property landlord remove the drums before checking shop operations"
+      ],
+      "points": 1,
+      "prompt": "Two workshops share a loading yard where unlabeled solvent drums were dumped overnight. Both managers deny owning the drums. How should you determine responsibility?",
+      "skillId": "work-4-a-1-a-1-c-4",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 3,
+      "difficulty": 1,
+      "explanation": "An inspection report must state objective facts, exact location, date, and the specific requirement not met. Personal opinions about motives weaken the legal record.",
+      "form": "A",
+      "id": "onet-13-1041-01-03",
+      "options": [
+        "Your personal opinion on why the plant manager neglected repairs",
+        "An informal note from the operator promising future maintenance",
+        "Only the maximum fine amount the court could charge later on",
+        "Factual observations, location, date, and the unmet requirement"
+      ],
+      "points": 1,
+      "prompt": "You finish inspecting a wastewater plant and found a broken flow meter. What must your inspection report record about this finding?",
+      "skillId": "work-4-a-3-b-6-n-1",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 1,
+      "difficulty": 2,
+      "explanation": "Chain-of-custody records prove samples were not tampered with by tracking sample codes, times, seal details, and transfer signatures. Including caller names or legal conclusions does not belong on custody forms.",
+      "form": "A",
+      "id": "onet-13-1041-01-04",
+      "options": [
+        "The full name of the anonymous caller who reported the spill",
+        "Sample codes, times, seal details, and signatures at transfer",
+        "Only the shipping box weight and the estimated cleanup budget",
+        "Your personal conclusions on which chemical rule was violated"
+      ],
+      "points": 1,
+      "prompt": "You collect soil samples at a suspected pesticide spill and transfer them to a lab courier. What must you record on the chain-of-custody form?",
+      "skillId": "work-4-a-3-b-6-n-1",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 1,
+      "difficulty": 2,
+      "explanation": "In legal proceedings, you must testify only to facts you directly observed or documented. Guessing or repeating informal comments can damage your credibility and weaken the enforcement case.",
+      "form": "A",
+      "id": "onet-13-1041-01-05",
+      "options": [
+        "Give your best estimate so you appear confident to the hearing officer",
+        "State clearly that you did not run that test and only cite your records",
+        "Repeat rumors you heard from lab staff during an informal hallway chat",
+        "Refuse to answer any further questions from the lawyer for the whole day"
+      ],
+      "points": 1,
+      "prompt": "During an enforcement hearing, a facility lawyer asks you a technical question about a test method you did not perform yourself. How should you answer?",
+      "skillId": "work-4-a-4-a-3-a-1",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 3,
+      "difficulty": 3,
+      "explanation": "Giving a truthful answer and asking the hearing officer for permission to clarify prevents a misleading record without losing composure. A bare yes or no can distort facts, while arguing with counsel hurts credibility.",
+      "form": "A",
+      "id": "onet-13-1041-01-06",
+      "options": [
+        "Give only a strict yes or no reply even when it creates a false impression",
+        "Refuse to answer until the lawyer agrees to ask open-ended questions",
+        "Read the whole inspection log aloud so nothing can be taken out of turn",
+        "Give a truthful answer and ask the hearing officer to let you clarify"
+      ],
+      "points": 1,
+      "prompt": "At a compliance hearing, a company lawyer asks a yes-or-no question about an inspection date that omits key context from your report. What should you do?",
+      "skillId": "work-4-a-4-a-3-a-1",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 0,
+      "difficulty": 1,
+      "explanation": "COUNTIF counts only cells in the range that match the word Open. COUNTA counts every non-empty cell regardless of status, and COUNT only counts numbers.",
+      "form": "A",
+      "id": "onet-13-1041-01-07",
+      "options": [
+        "Use `=COUNTIF(D2:D501, \"Open\")` in a blank cell",
+        "Use `=SUMIF(D2:D501, \"Open\")` in a blank cell",
+        "Use `=COUNTA(D2:D501)` to count matching words",
+        "Use `=COUNT(D2:D501)` to tally text entries in D"
+      ],
+      "points": 1,
+      "prompt": "You track 500 facility inspections in Microsoft Excel, with Column D listing status as Open or Closed. How do you count only the Open cases?",
+      "skillId": "excel",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 2,
+      "difficulty": 2,
+      "explanation": "Conditional Formatting with `=C2<TODAY()` updates automatically each day and highlights dates earlier than today. A typed static date will not advance on future days, and Data Validation restricts entry rather than changing cell colors.",
+      "form": "A",
+      "id": "onet-13-1041-01-08",
+      "options": [
+        "Conditional Formatting comparing `C2` to a typed static date",
+        "Data Validation checking the rule `=C2<TODAY()` on each row",
+        "Conditional Formatting using the formula rule `=C2<TODAY()`",
+        "Conditional Formatting using the formula rule `=C2>TODAY()`"
+      ],
+      "points": 1,
+      "prompt": "In Microsoft Excel, every cell in `C2:C80` holds a follow-up inspection due date. You want dates earlier than the current day to turn red automatically. Which feature and rule works?",
+      "skillId": "excel",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 0,
+      "difficulty": 2,
+      "explanation": "Short key bullets paired with a clear diagram help listeners grasp compliance rules quickly. Keeping dense legal paragraphs or pasting small text screenshots makes the slide hard to read during a briefing.",
+      "form": "A",
+      "id": "onet-13-1041-01-09",
+      "options": [
+        "Shorten text to key bullets and add a clear storage diagram",
+        "Reduce the font size so all five paragraphs fit comfortably",
+        "Keep the full legal text on the slide so nothing is left out",
+        "Paste a screenshot of the regulation page over the paragraphs"
+      ],
+      "points": 1,
+      "prompt": "You are building a Microsoft PowerPoint deck to explain new waste storage rules to local business owners. One slide has five dense paragraphs. What is the best improvement?",
+      "skillId": "sw-microsoft-powerpoint",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 2,
+      "difficulty": 3,
+      "explanation": "Saving a copy and deleting the internal slides removes the draft figures from the sent file while keeping your original deck intact. Using Hide Slide only skips slides during a presentation and leaves them visible to anyone who opens the file.",
+      "form": "A",
+      "id": "onet-13-1041-01-10",
+      "options": [
+        "Use Hide Slide on the 3 internal slides before attaching the file",
+        "Change the text color on the 3 internal slides to match the background",
+        "Save a copy, delete the 3 internal slides, and send the copy",
+        "Move the 3 internal slides to the end after a blank thank-you slide"
+      ],
+      "points": 1,
+      "prompt": "Your Microsoft PowerPoint briefing has 15 slides for a public workshop plus 3 internal slides with draft penalty figures. You need to email the deck to workshop attendees. What should you do?",
+      "skillId": "sw-microsoft-powerpoint",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 1,
+      "difficulty": 1,
+      "explanation": "Documenting the refusal and notifying your supervisor or legal office preserves the record so the agency can pursue lawful entry, such as an administrative warrant. Forcing entry or making unlawful threats violates legal procedure.",
+      "form": "A",
+      "id": "onet-13-1041-01-11",
+      "options": [
+        "Climb over the back fence while staff are busy inside the office",
+        "Document the refusal and contact your supervisor or legal office",
+        "Threaten to arrest the owner on the spot for blocking inspection",
+        "Cancel the file and remove the complaint from your agency records"
+      ],
+      "points": 1,
+      "prompt": "During an inspection, a factory owner refuses to let you enter the chemical storage area, even though you show your official credentials. What is the proper action?",
+      "skillId": "onet-law-and-government",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 3,
+      "difficulty": 2,
+      "explanation": "Notifying the water agency promptly ensures the right authorities respond to the river impact and coordinate evidence and enforcement. Waiting for a monthly report delays urgent protection, and acting alone risks conflicting actions.",
+      "form": "A",
+      "id": "onet-13-1041-01-12",
+      "options": [
+        "Stop your investigation completely and erase your field notes",
+        "Handle the river cleanup yourself without telling any other office",
+        "Wait until your agency's monthly report to mention the river spill",
+        "Notify the water agency promptly and coordinate enforcement steps"
+      ],
+      "points": 1,
+      "prompt": "While investigating a roadside chemical spill, you see the substance has also entered a navigable river overseen by a national water agency. What should you do?",
+      "skillId": "onet-law-and-government",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 3,
+      "difficulty": 2,
+      "explanation": "The permit requires secondary containment for tanks over 500 liters unless they are inside a sealed, roofed building without floor drains. An open canopy is not a sealed building, yet outdoor tanks are allowed if properly contained.",
+      "form": "A",
+      "id": "onet-13-1041-01-13",
+      "options": [
+        "Yes, because the open canopy already acts as a roofed building",
+        "Yes, because the rule only applies when multiple tanks are used",
+        "No, because tanks over 500 liters are banned from all outdoor sites",
+        "No, because it has neither containment nor a sealed building"
+      ],
+      "points": 1,
+      "prompt": "A permit states: 'Used oil tanks over 500 liters must sit inside secondary containment holding 110 percent of the largest tank, unless housed in a sealed, roofed building with no floor drains.' A site has one 800-liter tank outdoors under an open canopy with no containment wall. Does it comply?",
+      "skillId": "onet-reading-comprehension",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 1,
+      "difficulty": 3,
+      "explanation": "The 24-hour log exception only applies when mineral oil under 100 liters stays inside paved containment. Because 60 liters spilled onto a dirt lot, the general 2-hour reporting rule applies.",
+      "form": "A",
+      "id": "onet-13-1041-01-14",
+      "options": [
+        "Record the event in a written log within 24 hours without reporting",
+        "Report the spill within 2 hours because it was not on pavement",
+        "Skip reporting completely since mineral oil is exempt below 100 liters",
+        "Wait 24 hours to report because the spill volume is below 100 liters"
+      ],
+      "points": 1,
+      "prompt": "A rule says: 'Facilities must report spills over 20 liters within 2 hours, except mineral oil spills under 100 liters inside paved containment, which require a written log within 24 hours.' A worker spills 60 liters of mineral oil on a dirt lot. What is required?",
+      "skillId": "onet-reading-comprehension",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 2,
+      "difficulty": 1,
+      "explanation": "Checking the official permit ID ensures the violation is attached to the true facility record without creating duplicates or erasing inspection history. Deleting older records would destroy required compliance history.",
+      "form": "A",
+      "id": "onet-13-1041-01-15",
+      "options": [
+        "Create a third facility profile using the spelling on today's form",
+        "Delete both existing profiles immediately so only your entry stays",
+        "Verify the official permit ID and link the notice to that record",
+        "Leave the facility name empty and save the notice under your name"
+      ],
+      "points": 1,
+      "prompt": "You are entering a new violation notice into the agency database and notice two existing records for the same factory with slightly different spellings. What should you do?",
+      "skillId": "work-4-a-3-b-6-h-14",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 0,
+      "difficulty": 2,
+      "explanation": "Updating the entry while adding a dated correction note keeps the compliance data accurate and preserves a transparent audit trail. Silently altering numbers or deleting records undermines legal reliability.",
+      "form": "A",
+      "id": "onet-13-1041-01-16",
+      "options": [
+        "Update the value and add a dated note explaining the typo fix",
+        "Erase the whole inspection record and build a brand new entry",
+        "Leave the wrong reading alone so past monthly totals stay intact",
+        "Change the number silently without noting who made the edit"
+      ],
+      "points": 1,
+      "prompt": "While reviewing last month's database entries, you find a data entry typo in a closed inspection record: the pH value says 2.0 instead of 7.0. How should you update the system?",
+      "skillId": "work-4-a-3-b-6-h-14",
+      "type": "mcq"
+    },
+    {
+      "checklist": [
+        "Identifies the facility, inspection date, and specific location of the leaking unlabeled drums",
+        "States the exact legal or permit requirements violated (labeling, containment, or spill rules)",
+        "Specifies required corrective actions and a clear deadline for compliance or response"
+      ],
+      "difficulty": 2,
+      "form": "A",
+      "id": "onet-13-1041-01-17",
+      "points": 3,
+      "prompt": "During an inspection of a repair shop, you find three unlabeled chemical drums leaking onto bare soil. In 2 to 5 sentences, describe what key details you must include in a written notice of violation.",
+      "skillId": "work-4-a-3-b-6-n-1",
+      "type": "short"
+    },
+    {
+      "checklist": [
+        "Reviews the original inspection report, field notes, photographs, and sample or lab records",
+        "Verifies timelines, dates, permit terms, and chain-of-custody records for accuracy",
+        "Coordinates with agency legal staff to review expected questions and organize exhibits"
+      ],
+      "difficulty": 2,
+      "form": "A",
+      "id": "onet-13-1041-01-18",
+      "points": 3,
+      "prompt": "You must testify next week at an enforcement hearing about a factory violation you documented six months ago. In 2 to 5 sentences, explain how you prepare before the hearing.",
+      "skillId": "work-4-a-4-a-3-a-1",
+      "type": "short"
+    },
+    {
+      "checklist": [
+        "Filters the pollutant column or adds a helper formula (such as IF) to flag readings above the limit",
+        "Uses a PivotTable or COUNTIFS formula to tally exceeded readings by factory name",
+        "Checks data formatting or missing values so no factory readings are skipped"
+      ],
+      "difficulty": 2,
+      "form": "A",
+      "id": "onet-13-1041-01-19",
+      "points": 3,
+      "prompt": "You receive a Microsoft Excel workbook with 400 monthly water discharge readings from 25 factories, including columns for factory name, date, and pollutant level. In 2 to 5 sentences, explain how you find which factories had readings above the permit limit and summarize the counts.",
+      "skillId": "excel",
+      "type": "short"
+    },
+    {
+      "checklist": [
+        "Reviews prior permits, complaints, and agency jurisdiction before going to the site",
+        "Assesses site hazards and puts on appropriate protective gear before approaching the ditch",
+        "Inspects the ditch and wash area, taking photos, measurements, and labeled samples with chain of custody",
+        "Interviews managers or workers separately and reviews wash logs or chemical records",
+        "Documents findings, issues any needed notice of violation or stop-discharge order, and schedules follow-up"
+      ],
+      "difficulty": 3,
+      "form": "A",
+      "id": "onet-13-1041-01-20",
+      "points": 5,
+      "prompt": "Practical task: A caller reports that a farm supply business is washing pesticide sprayers into a ditch feeding a public creek. List, in order, the steps you take to investigate and handle this case.",
+      "skillId": "work-4-a-1-a-1-c-4",
+      "type": "practical"
+    }
+  ],
+  "reviewed": false,
+  "roleId": "onet-13-1041-01"
+}

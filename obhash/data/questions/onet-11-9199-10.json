@@ -1,0 +1,336 @@
+{
+  "questions": [
+    {
+      "answerIndex": 1,
+      "difficulty": 2,
+      "explanation": "Updating the schedule based on required concrete curing time keeps the foundation safe and avoids costly crane standby charges. Keeping the crane crew waiting on site wastes budget without speeding up the pour.",
+      "form": "A",
+      "id": "onet-11-9199-10-01",
+      "options": [
+        "Tell the crane crew to stay on site and wait until the concrete dries",
+        "Check curing times and shift the crane schedule with both contractors",
+        "Ask the concrete crew to pour the foundations in the standing water",
+        "Cancel the crane contract and hire a new lifting contractor later"
+      ],
+      "points": 1,
+      "prompt": "Heavy rain delays concrete pouring for three turbine foundations by four days. The crane crew is scheduled to arrive next week. What should you do first?",
+      "skillId": "work-4-a-4-b-4-i-7",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 3,
+      "difficulty": 3,
+      "explanation": "Adding specialized rock-trenching equipment and resequencing work keeps turbine installation on schedule without breaking permit conditions. Redesigning for overhead lines usually requires new permits and land approvals, causing far longer delays.",
+      "form": "A",
+      "id": "onet-11-9199-10-02",
+      "options": [
+        "Redesign the site for overhead power lines to avoid digging through rock",
+        "Ask the turbine supplier to hold all factory shipments for two months",
+        "Stop all foundation and road crews so everyone helps clear rock trenches",
+        "Add rock-trenching machines and sequence cabling by turbine arrival"
+      ],
+      "points": 1,
+      "prompt": "During wind farm construction, trenching crews hit hard rock across half the site, slowing underground cable work. Turbine deliveries start in three weeks. What is your best action?",
+      "skillId": "work-4-a-4-b-4-i-7",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 2,
+      "difficulty": 1,
+      "explanation": "Updating the design with buffer zones early prevents permit rejection and protects wildlife habitats. Submitting unchanged plans risks delays or denial during environmental review.",
+      "form": "A",
+      "id": "onet-11-9199-10-03",
+      "options": [
+        "Submit the permit application first and relocate turbines after approval",
+        "Remove the nesting area note from the report to speed up review",
+        "Adjust turbine locations and add buffer zones in the project design",
+        "Start clearing access roads while waiting for the final bird study"
+      ],
+      "points": 1,
+      "prompt": "An early site study finds a sensitive bird nesting area inside the proposed turbine layout. What should you do before applying for construction permits?",
+      "skillId": "work-4-a-4-b-4-j-7",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 0,
+      "difficulty": 2,
+      "explanation": "Targeted curtailment at low wind speeds protects bats while sacrificing very little energy production. Shutting turbines down for the entire summer causes unnecessary energy and revenue loss.",
+      "form": "A",
+      "id": "onet-11-9199-10-04",
+      "options": [
+        "Program automatic curtailment during those low-wind risk hours",
+        "Run the turbines at full speed and submit only yearly wildlife summaries",
+        "Shut down those three turbines completely for the entire summer season",
+        "Install brighter flashing warning lights on top of the turbine nacelles"
+      ],
+      "points": 1,
+      "prompt": "Environmental studies show high bat activity near three turbines during warm, low-wind nights. How should you address this in the operating plan?",
+      "skillId": "work-4-a-4-b-4-j-7",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 0,
+      "difficulty": 2,
+      "explanation": "Checking competitive bids and trimming only non-essential scope keeps testing costs under control without risking foundation safety. Skipping soil tests on half the pads can lead to costly foundation failures.",
+      "form": "A",
+      "id": "onet-11-9199-10-05",
+      "options": [
+        "Compare competing bids and review the scope to remove unneeded tests",
+        "Approve the quote immediately and cover the gap from the marketing budget",
+        "Skip soil testing on half the turbine pads to match the original budget",
+        "Sign the quote now and raise the power sale price later to recover costs"
+      ],
+      "points": 1,
+      "prompt": "A site survey contractor quotes 30% more than your budgeted amount for soil testing. What should you do before approving the contract?",
+      "skillId": "work-4-a-4-b-4-h-5",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 2,
+      "difficulty": 3,
+      "explanation": "Updating the project forecast, looking for safe cost offsets, and informing owners early supports sound budget decisions. Dropping a turbine or exhausting all contingency creates larger financial and delivery risks.",
+      "form": "A",
+      "id": "onet-11-9199-10-06",
+      "options": [
+        "Allocate all remaining contingency immediately and operate without a reserve",
+        "Drop one turbine from the site layout to absorb the higher substation cost",
+        "Update the forecast, explore design savings, and notify project owners",
+        "Freeze all other site spending until transformer market prices drop again"
+      ],
+      "points": 1,
+      "prompt": "Transformer prices jump, pushing substation costs 15% over budget and straining your total project contingency. What is the best budget action?",
+      "skillId": "work-4-a-4-b-4-h-5",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 3,
+      "difficulty": 1,
+      "explanation": "A clear scope of work defines deliverables, technical standards, and milestones so bidders price the same work accurately. Leaving out requirements leads to unmatched bids and costly change orders.",
+      "form": "A",
+      "id": "onet-11-9199-10-07",
+      "options": [
+        "The confidential bid prices submitted by competing engineering firms",
+        "An open agreement to pay extra for all unapproved design changes",
+        "Only the wind farm name and the planned commercial operation date",
+        "Required deliverables, design standards, and milestone dates"
+      ],
+      "points": 1,
+      "prompt": "You are hiring an engineering firm to design wind farm access roads. What must you include in the scope of work before asking for bids?",
+      "skillId": "onet-administration-and-management",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 1,
+      "difficulty": 2,
+      "explanation": "Bringing both teams together ensures the final layout balances energy production against construction cost and safety. Letting teams work separately creates conflicting designs that stall permitting and building.",
+      "form": "A",
+      "id": "onet-11-9199-10-08",
+      "options": [
+        "Let each team finalize its own layout separately to save meeting time",
+        "Hold a joint review to weigh energy gains against road and pad costs",
+        "Always follow the wind resource team because energy yield comes first",
+        "Reject all layout changes once the initial project plan is written"
+      ],
+      "points": 1,
+      "prompt": "Your wind resource team moves two turbine sites for better wind flow, but the civil engineer says those spots sit on steep slopes. How should you manage this?",
+      "skillId": "onet-administration-and-management",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 3,
+      "difficulty": 2,
+      "explanation": "Crushed or soft crane pads and narrow roads can cause equipment tip-overs and severe delays during heavy lifts. Verifying widths, grades, and bearing strength protects safety and schedule.",
+      "form": "A",
+      "id": "onet-11-9199-10-09",
+      "options": [
+        "That all temporary wind measurement towers have been taken down",
+        "That roadside grass seeding has fully sprouted along every route",
+        "That permanent utility billing meters are already active on site",
+        "That road widths, grades, and soil bearing capacity meet specs"
+      ],
+      "points": 1,
+      "prompt": "Before heavy cranes arrive to lift turbine towers, what must you verify about the access roads and crane pads?",
+      "skillId": "onet-building-and-construction",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 1,
+      "difficulty": 3,
+      "explanation": "Halting erection on that pad protects safety while engineers run core tests to see if the foundation is safe or needs repair. Demolishing immediately can waste time and money if the concrete still meets load limits.",
+      "form": "A",
+      "id": "onet-11-9199-10-10",
+      "options": [
+        "Lift the tower onto the pad tomorrow to avoid delaying the crane crew",
+        "Hold tower lifting on that pad until structural engineers test cores",
+        "Demolish and re-pour the whole foundation immediately without testing",
+        "Add a thin concrete layer on top of the pad before setting the tower"
+      ],
+      "points": 1,
+      "prompt": "A 28-day concrete strength test on one turbine foundation comes back 12% below design specifications. The tower arrives tomorrow. What should you do?",
+      "skillId": "onet-building-and-construction",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 0,
+      "difficulty": 1,
+      "explanation": "An unusually low bid often signals missing scope, wrong assumptions, or a misread specification that will cause expensive change orders later. Signing quickly without checking the scope creates budget and delivery risk.",
+      "form": "A",
+      "id": "onet-11-9199-10-11",
+      "options": [
+        "Whether the low bidder omitted major scope or misread the specs",
+        "How quickly you can sign the low bid before the contractor raises it",
+        "Whether the three higher bidders are all pricing luxury materials",
+        "How soon the low bidder can start digging before permits are ready"
+      ],
+      "points": 1,
+      "prompt": "Four civil contractors bid on site work. Three bids are close in price, while one bid is 45% lower than the others. What should you check first?",
+      "skillId": "critical-thinking",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 2,
+      "difficulty": 2,
+      "explanation": "Higher wind speeds do not guarantee a better project if grid connection and construction costs outweigh the extra energy revenue. Evaluating full revenue against connection and build costs gives a reliable comparison.",
+      "form": "A",
+      "id": "onet-11-9199-10-12",
+      "options": [
+        "Only which site lets you install the tallest wind turbine towers",
+        "Only which site has lower land lease fees during the first year",
+        "Total net energy revenue minus grid connection and build costs",
+        "Only which site produces higher peak power during winter storms"
+      ],
+      "points": 1,
+      "prompt": "Site A has 8% stronger wind than Site B, but Site A sits far from power lines and needs a long new substation link. What must you evaluate to compare them?",
+      "skillId": "critical-thinking",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 2,
+      "difficulty": 2,
+      "explanation": "Tying obligations to turbine availability and expected wind ranges protects the project from weather risk while reassuring the buyer. Accepting strict volume penalties in low-wind years can make the project unfinanceable.",
+      "form": "A",
+      "id": "onet-11-9199-10-13",
+      "options": [
+        "Accept the penalty immediately to close the contract ahead of schedule",
+        "Walk away from negotiations since buyers never accept wind variation",
+        "Propose output bands tied to actual wind availability and maintenance",
+        "Promise a fixed power volume by buying backup diesel generators instead"
+      ],
+      "points": 1,
+      "prompt": "You are negotiating a power purchase agreement (PPA) with a buyer who wants a strict fixed delivery penalty if winds are low. How should you respond?",
+      "skillId": "work-4-a-4-a-7-b-8",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 0,
+      "difficulty": 3,
+      "explanation": "A cable-only easement removes the landowner's noise concern while keeping the route open to the other leased farms. Offering higher fees for a turbine does not resolve the core objection.",
+      "form": "A",
+      "id": "onet-11-9199-10-14",
+      "options": [
+        "Seek a cable-only easement with noise setbacks and fair fees",
+        "Drop all three nearby farms from the project design right away",
+        "Offer a slightly higher turbine fee without addressing noise worries",
+        "Build a second substation just to connect those three isolated farms"
+      ],
+      "points": 1,
+      "prompt": "A central landowner refuses a turbine lease over noise worries, blocking cable routes to three nearby leased farms. What is your best negotiation step?",
+      "skillId": "work-4-a-4-a-7-b-8",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 1,
+      "difficulty": 1,
+      "explanation": "Using spill kits, sealed containment, and certified recyclers prevents soil and water pollution during turbine servicing. Washing oil into the ground or using open barrels violates environmental standards.",
+      "form": "A",
+      "id": "onet-11-9199-10-15",
+      "options": [
+        "Keep used gearbox oil in uncovered drums along the gravel access roads",
+        "Mandate spill kits, sealed storage, and certified oil recycling",
+        "Dispose of old gearbox lubricants in regular municipal trash bins",
+        "Wash small oil drips into the soil using high-pressure water hoses"
+      ],
+      "points": 1,
+      "prompt": "You are writing the operating procedures for routine turbine gearbox maintenance across a new wind farm. Which rule best supports sustainable operations?",
+      "skillId": "work-4-a-2-b-2-q-1",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 3,
+      "difficulty": 2,
+      "explanation": "A credible decommissioning plan sets aside funding, prioritizes recycling turbine components, and restores topsoil for future land use. Leaving removal unfunded or restoring nothing often blocks permit approval.",
+      "form": "A",
+      "id": "onet-11-9199-10-16",
+      "options": [
+        "A note leaving all removal decisions to landowners after year 25",
+        "A plan to abandon all steel towers and foundations on site forever",
+        "A promise to hand the site to scrap buyers without soil restoration",
+        "Funded removal steps, component recycling, and soil restoration"
+      ],
+      "points": 1,
+      "prompt": "Local officials ask how your wind project will handle worn-out turbines after 25 years. What should your sustainability plan include?",
+      "skillId": "work-4-a-2-b-2-q-1",
+      "type": "mcq"
+    },
+    {
+      "checklist": [
+        "Reviews road routes with engineers to avoid or bridge the wetland boundaries",
+        "Adds erosion and sediment controls such as silt fences or drainage buffers",
+        "Updates permit documents and coordinates with environmental agencies or consultants"
+      ],
+      "difficulty": 2,
+      "form": "A",
+      "id": "onet-11-9199-10-17",
+      "points": 3,
+      "prompt": "An environmental consultant finds wetlands near two planned wind turbine access roads. In 2 to 5 sentences, explain how you will manage this issue to protect the wetlands and keep permitting on track.",
+      "skillId": "work-4-a-4-b-4-j-7",
+      "type": "short"
+    },
+    {
+      "checklist": [
+        "Recalculates monthly cash flow and total cost forecast for the three-month delay",
+        "Identifies ways to pause non-urgent consultant work or reduce carrying costs",
+        "Reports the revised budget, contingency impact, and schedule to owners or management"
+      ],
+      "difficulty": 2,
+      "form": "A",
+      "id": "onet-11-9199-10-18",
+      "points": 3,
+      "prompt": "A grid interconnection delay pushes your wind project schedule back by three months, increasing staff and consultant costs. In 2 to 5 sentences, explain how you update and manage the project budget.",
+      "skillId": "work-4-a-4-b-4-h-5",
+      "type": "short"
+    },
+    {
+      "checklist": [
+        "Reviews the missed deliverables and data gaps against the signed scope of work",
+        "Agrees on a written recovery plan with clear deadlines and quality checks",
+        "Tracks progress closely and escalates or withholds payment per contract if targets fail"
+      ],
+      "difficulty": 2,
+      "form": "A",
+      "id": "onet-11-9199-10-19",
+      "points": 3,
+      "prompt": "A contractor installing wind measurement masts misses two deadlines and submits incomplete data reports. In 2 to 5 sentences, explain how you manage the contractor to fix performance.",
+      "skillId": "onet-administration-and-management",
+      "type": "short"
+    },
+    {
+      "checklist": [
+        "Ensure emergency and safety checks at the bridge and pause transport traffic",
+        "Inspect the damaged blade and document findings with the supplier and insurer",
+        "Arrange route repair or an approved alternate haul route with local authorities",
+        "Redirect on-site erection crews to available turbines or other site tasks",
+        "Update the construction schedule, replacement blade order, and owner status report"
+      ],
+      "difficulty": 3,
+      "form": "A",
+      "id": "onet-11-9199-10-20",
+      "points": 5,
+      "prompt": "Practical task: A blade transport truck strikes a narrow bridge near your wind farm, damaging one blade and blocking the delivery route for three turbines. Erection crews are working on site. List the steps you will take, in order, to manage safety, logistics, and the construction schedule.",
+      "skillId": "work-4-a-4-b-4-i-7",
+      "type": "practical"
+    }
+  ],
+  "reviewed": false,
+  "roleId": "onet-11-9199-10"
+}

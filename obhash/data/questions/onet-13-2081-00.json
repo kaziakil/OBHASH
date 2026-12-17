@@ -1,0 +1,336 @@
+{
+  "questions": [
+    {
+      "answerIndex": 2,
+      "difficulty": 2,
+      "explanation": "The notice must clearly state the overpayment amount and explain how the refund will be issued. Keeping the funds as a reserve credit or rejecting the whole return fails to resolve the verified overpayment.",
+      "form": "A",
+      "id": "onet-13-2081-00-01",
+      "options": [
+        "That the business must pay a correction fee before receiving funds",
+        "That the agency will keep the extra amount as a reserve credit",
+        "The overpaid amount found and how the refund will be issued",
+        "That the return is rejected and must be prepared from scratch"
+      ],
+      "points": 1,
+      "prompt": "While checking a business tax return, you find an addition error showing the business paid 450 more than it owed. What should your written notice tell the business?",
+      "skillId": "work-4-a-4-a-3-c-6",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 0,
+      "difficulty": 3,
+      "explanation": "Because key records are still missing, you should report that the review remains open and specify what documents are needed. Treating an incomplete figure as final or refusing an authorized representative causes avoidable disputes.",
+      "form": "A",
+      "id": "onet-13-2081-00-02",
+      "options": [
+        "State that the review is still open and list the missing records",
+        "Give the unpaid amount now as final so they can pay immediately",
+        "Refuse to discuss the case status until the business owner calls in",
+        "Promise that no tax will be owed once the remaining records arrive"
+      ],
+      "points": 1,
+      "prompt": "Your preliminary review shows a business owes unpaid tax, but key bank records are still missing. The business's authorized representative calls asking for your final finding. What should you communicate?",
+      "skillId": "work-4-a-4-a-3-c-6",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 3,
+      "difficulty": 1,
+      "explanation": "Taxpayers must report all sales and support cash totals with daily records such as register logs. Estimating round figures or omitting cash sales leads to inaccurate returns and later penalties.",
+      "form": "A",
+      "id": "onet-13-2081-00-03",
+      "options": [
+        "Advise leaving out small cash sales if no invoice was given",
+        "Suggest entering an estimated round figure at year end instead",
+        "Fill out the sales section yourself using a rough monthly average",
+        "Explain how to report all cash sales using daily register logs"
+      ],
+      "points": 1,
+      "prompt": "A new shop owner asks how to report cash sales on a business tax form because they have no formal invoices for small sales. How should you explain the procedure?",
+      "skillId": "work-4-a-4-a-1-b-4",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 1,
+      "difficulty": 2,
+      "explanation": "Explaining formal payment plans, offers of compromise, and the required financial documentation helps the taxpayer resolve the debt within agency rules. Stating full payment is the only option or promising automatic forgiveness misleads the taxpayer.",
+      "form": "A",
+      "id": "onet-13-2081-00-04",
+      "options": [
+        "State that full payment is always required, so nothing can be arranged now",
+        "Explain installment or compromise options and what proof is needed",
+        "Promise immediate debt forgiveness if they write a brief hardship letter",
+        "Suggest waiting until wage garnishment starts before discussing payment"
+      ],
+      "points": 1,
+      "prompt": "A taxpayer says they cannot pay their verified tax debt in full by the due date and asks what options exist. What is the best explanation to give?",
+      "skillId": "work-4-a-4-a-1-b-4",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 1,
+      "difficulty": 2,
+      "explanation": "Case records for potential enforcement need objective facts: when the call happened, who spoke, the phone number used, and what actions were agreed upon. Recording personal impressions or omitting call details leaves gaps if the case goes to court.",
+      "form": "A",
+      "id": "onet-13-2081-00-05",
+      "options": [
+        "Only a brief note about whether the taxpayer seemed cooperative today",
+        "Date, time, phone number, speaker name, and actions agreed on",
+        "A copy of the original tax return without mentioning the phone call",
+        "Only the final unpaid balance without noting any spoken statements"
+      ],
+      "points": 1,
+      "prompt": "You call a delinquent taxpayer to discuss an overdue tax balance before starting collection action. What should you record in the case file right after the call?",
+      "skillId": "work-4-a-3-b-6-b-7",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 3,
+      "difficulty": 3,
+      "explanation": "Adding a dated correction backed by objective proof preserves the full audit trail and ensures accurate facts for the hearing. Silently deleting an entry can look like record tampering, while leaving an error uncorrected weakens the case.",
+      "form": "A",
+      "id": "onet-13-2081-00-06",
+      "options": [
+        "Delete the incorrect entry quietly and type the corrected date over it",
+        "Leave the wrong date untouched so the file shows no later edits",
+        "Remove the earlier log pages so only the postal receipt remains",
+        "Add a dated correction entry referencing the postal proof"
+      ],
+      "points": 1,
+      "prompt": "Before a tax debt hearing, you notice a note in your earlier case log lists the wrong date for a mailed final notice. How should you handle the record?",
+      "skillId": "work-4-a-3-b-6-b-7",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 0,
+      "difficulty": 1,
+      "explanation": "SUM adds all 12 monthly amounts so Excel can compare that total directly with B14 and return TRUE or FALSE. COUNT only counts how many cells contain numbers rather than totaling the sales values.",
+      "form": "A",
+      "id": "onet-13-2081-00-07",
+      "options": [
+        "=SUM(B2:B13)=B14",
+        "=COUNT(B2:B13)=B14",
+        "=AVERAGE(B2:B13)=B14",
+        "=MAX(B2:B13)=B14"
+      ],
+      "points": 1,
+      "prompt": "In Microsoft Excel, cells B2 through B13 hold monthly sales from 12 receipts, and cell B14 holds the total reported on the tax return. Which formula checks if they match?",
+      "skillId": "excel",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 2,
+      "difficulty": 2,
+      "explanation": "SUMIF checks every row in column A for the ID in D2 and adds all matching amounts from column B. VLOOKUP returns only the first matching payment instead of totaling multiple payments.",
+      "form": "A",
+      "id": "onet-13-2081-00-08",
+      "options": [
+        "=COUNTIF(A:A, D2, B:B)",
+        "=VLOOKUP(D2, A:B, 2, FALSE)",
+        "=SUMIF(A:A, D2, B:B)",
+        "=IF(A:A=D2, SUM(B:B), 0)"
+      ],
+      "points": 1,
+      "prompt": "In Microsoft Excel, one sheet lists tax payments by taxpayer ID in column A and amounts in column B. Which formula totals all payments for the ID in cell D2?",
+      "skillId": "excel",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 0,
+      "difficulty": 2,
+      "explanation": "Linking the table keeps it connected to the source spreadsheet so updated tax figures appear on the slide. A screenshot or static picture freezes old numbers and risks presenting outdated totals.",
+      "form": "A",
+      "id": "onet-13-2081-00-09",
+      "options": [
+        "Paste Special with Paste Link so slide numbers refresh",
+        "Insert a cropped screenshot of the table onto the slide",
+        "Paste as a static picture so table borders never shift",
+        "Retype all totals manually into a blank text box"
+      ],
+      "points": 1,
+      "prompt": "You are building a Microsoft PowerPoint slide showing quarterly delinquent tax totals from a spreadsheet that will update before your meeting. How should you add the table?",
+      "skillId": "sw-microsoft-powerpoint",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 2,
+      "difficulty": 3,
+      "explanation": "Deleting the worksheet removes the confidential names from the embedded workbook completely. Hiding the worksheet or saving as a PowerPoint Show leaves the underlying data intact for recipients to inspect.",
+      "form": "A",
+      "id": "onet-13-2081-00-10",
+      "options": [
+        "Save the deck as a read-only PowerPoint Show file",
+        "Hide the extra taxpayer worksheet inside the embedded workbook",
+        "Delete the taxpayer sheet from the embedded workbook",
+        "Set the presentation status to Mark as Final"
+      ],
+      "points": 1,
+      "prompt": "Your Microsoft PowerPoint chart summarizes overdue balances by region, yet its embedded workbook still contains a sheet of individual taxpayer names. Before emailing externally, what removes that data?",
+      "skillId": "sw-microsoft-powerpoint",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 1,
+      "difficulty": 1,
+      "explanation": "Starting with a calm tone and asking which part is unclear lowers tension and helps identify the taxpayer's actual question. Blaming the caller or transferring immediately makes service worse.",
+      "form": "A",
+      "id": "onet-13-2081-00-11",
+      "options": [
+        "Tell them to read the notice again carefully before calling back",
+        "Speak calmly, show patience, and ask what part seems unclear",
+        "Transfer them right away to legal collections without explaining",
+        "Remind them that missing a deadline is solely their own fault"
+      ],
+      "points": 1,
+      "prompt": "An elderly taxpayer calls, confused and upset by a delinquency notice they do not understand. How should you start the conversation?",
+      "skillId": "onet-customer-and-personal-service",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 3,
+      "difficulty": 2,
+      "explanation": "Confidentiality rules bar sharing account details with unauthorized callers, even family members. Politely declining while explaining how the owner can grant authorization protects privacy and maintains good service.",
+      "form": "A",
+      "id": "onet-13-2081-00-12",
+      "options": [
+        "Give the balance anyway to avoid an argument and resolve the debt",
+        "Hang up immediately because unauthorized callers waste agency time",
+        "Share only the penalty amount without mentioning the total owed",
+        "Refuse account details politely and explain how to get access"
+      ],
+      "points": 1,
+      "prompt": "A caller says they are a business owner's spouse and demands the balance of a delinquent tax account, but they are not listed as authorized. How should you respond?",
+      "skillId": "onet-customer-and-personal-service",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 3,
+      "difficulty": 2,
+      "explanation": "Subtracting 5,000 in exempt sales leaves 20,000 in taxable sales, so 6% tax equals 1,200. Because 1,500 was paid, the shop overpaid by 300 rather than owing more or breaking even.",
+      "form": "A",
+      "id": "onet-13-2081-00-13",
+      "options": [
+        "An underpayment of 300",
+        "No balance; payment matches tax",
+        "An overpayment of 1,200",
+        "An overpayment of 300"
+      ],
+      "points": 1,
+      "prompt": "A shop reports 25,000 in gross sales, including 5,000 in tax-exempt sales. The tax rate is 6% on taxable sales. The shop already paid 1,500. What is the overpayment or underpayment?",
+      "skillId": "onet-mathematics",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 1,
+      "difficulty": 3,
+      "explanation": "The 5% penalty (200) and 3 months of 1% simple interest (120) both apply to the 4,000 tax, totaling 4,320 before subtracting the 1,000 payment to leave 3,320. Computing interest on the penalty or on the post-payment balance gives an incorrect total.",
+      "form": "A",
+      "id": "onet-13-2081-00-14",
+      "options": [
+        "3,240",
+        "3,320",
+        "3,326",
+        "4,320"
+      ],
+      "points": 1,
+      "prompt": "A taxpayer owes 4,000 in unpaid tax. A 5% penalty and 1% monthly simple interest both apply only to the 4,000 tax. After 3 months, they pay 1,000. What balance remains?",
+      "skillId": "onet-mathematics",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 2,
+      "difficulty": 1,
+      "explanation": "The rule requires exclusive business use and explicitly disqualifies spaces also used by the family. Working there daily does not overcome the shared family use.",
+      "form": "A",
+      "id": "onet-13-2081-00-15",
+      "options": [
+        "Yes, because the work happens every day without fail",
+        "Yes, if the consultant deducts only half the room size",
+        "No, because the space is not used only for business",
+        "No, unless the family meals happen after work hours"
+      ],
+      "points": 1,
+      "prompt": "Policy excerpt: 'Home-office expenses are deductible only if the space is used exclusively and regularly for business. Spaces also used as family rooms do not qualify.' A consultant works daily at a dining table used for family meals. Does the table qualify?",
+      "skillId": "onet-reading-comprehension",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 0,
+      "difficulty": 2,
+      "explanation": "The rule requires both a valid reason, such as proven hardship, and all past returns on file. Satisfying hardship alone does not allow acceptance while returns remain unfiled.",
+      "form": "A",
+      "id": "onet-13-2081-00-16",
+      "options": [
+        "The offer cannot be accepted until those two returns are filed",
+        "The offer must be accepted because proven hardship is shown",
+        "The offer is accepted only if the two missing returns show zero tax",
+        "The offer is rejected permanently with no chance to reapply"
+      ],
+      "points": 1,
+      "prompt": "Rule: 'An offer to settle tax debt for less than owed may be accepted only when full payment creates proven hardship or tax liability is in doubt, and all past returns are filed.' A taxpayer proves hardship but still has two unfiled returns. What applies?",
+      "skillId": "onet-reading-comprehension",
+      "type": "mcq"
+    },
+    {
+      "checklist": [
+        "States the exact reason and rule under which the travel deduction was disallowed",
+        "Explains the formal review or appeal steps and any supporting documents required",
+        "Gives the deadline and contact method for submitting the disagreement"
+      ],
+      "difficulty": 2,
+      "form": "A",
+      "id": "onet-13-2081-00-17",
+      "points": 3,
+      "prompt": "A taxpayer disagrees with your decision to disallow a travel deduction and asks how to challenge it. Write what you would explain to them about the procedure.",
+      "skillId": "work-4-a-4-a-1-b-4",
+      "type": "short"
+    },
+    {
+      "checklist": [
+        "Records dates and proof of delivery for all prior delinquency and warning notices",
+        "Documents the verified tax debt total, including tax, penalties, and interest",
+        "Includes verified employer or income source details and the taxpayer's response history"
+      ],
+      "difficulty": 2,
+      "form": "A",
+      "id": "onet-13-2081-00-18",
+      "points": 3,
+      "prompt": "A delinquent account is moving to legal wage garnishment after ignored notices. Describe what information you must document in the case file to support this legal step.",
+      "skillId": "work-4-a-3-b-6-b-7",
+      "type": "short"
+    },
+    {
+      "checklist": [
+        "Uses a lookup or match formula (such as XLOOKUP, VLOOKUP, or COUNTIF) comparing invoice numbers between the two tables",
+        "Filters or sorts the formula results to isolate errors or zero counts showing missing matches",
+        "Reviews the isolated rows to confirm which claimed expenses lack bank payment proof"
+      ],
+      "difficulty": 2,
+      "form": "A",
+      "id": "onet-13-2081-00-19",
+      "points": 3,
+      "prompt": "You have two Microsoft Excel tables for an audit: 300 claimed expense invoices and 280 bank payments, each with an invoice number. Explain how you use Excel to find claimed invoices that have no matching bank payment.",
+      "skillId": "excel",
+      "type": "short"
+    },
+    {
+      "checklist": [
+        "Reviews the case file to confirm the delinquent balance, missed deadline, and exact missing receipts",
+        "Prepares and sends a formal written notice stating the overdue status and 1,200 balance",
+        "Lists the specific expense receipts needed and gives a clear deadline to submit them",
+        "Explains payment options or how the owner can resolve or discuss the balance",
+        "Logs the notice date, contact details, and required follow-up date in the case record"
+      ],
+      "difficulty": 3,
+      "form": "A",
+      "id": "onet-13-2081-00-20",
+      "points": 5,
+      "prompt": "Practical task: A small shop's account is delinquent after missing a payment deadline, and your review shows a 1,200 balance plus missing expense receipts for a claimed deduction. List, in order, the steps you take to inform the owner of these findings and next actions.",
+      "skillId": "work-4-a-4-a-3-c-6",
+      "type": "practical"
+    }
+  ],
+  "reviewed": false,
+  "roleId": "onet-13-2081-00"
+}

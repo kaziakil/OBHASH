@@ -1,0 +1,336 @@
+{
+  "questions": [
+    {
+      "answerIndex": 3,
+      "difficulty": 2,
+      "explanation": "Job requirements must match actual duties so they do not unfairly screen out qualified applicants. Applying an unrelated rule equally still creates compliance risk when it lacks a valid job reason.",
+      "form": "A",
+      "id": "onet-13-1041-03-01",
+      "options": [
+        "Keep the rule because it applies equally to all applicants",
+        "Ask applicants to sign a waiver for the driving check",
+        "Exempt only internal staff from the driving record check",
+        "Remove the rule unless driving is an actual job duty"
+      ],
+      "points": 1,
+      "prompt": "You review a hiring policy that requires every warehouse applicant to hold a five-year driving record, even for roles that never use vehicles. What should you recommend?",
+      "skillId": "work-4-a-1-a-2-k-7",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 1,
+      "difficulty": 3,
+      "explanation": "Evaluating personnel practices requires gathering objective evidence across records before concluding bias occurred or taking action. Canceling the hiring round and replacing the manager immediately skips verification and may miss wider issues.",
+      "form": "A",
+      "id": "onet-13-1041-03-02",
+      "options": [
+        "Cancel the hiring round and replace the manager immediately",
+        "Audit past hiring records and interview notes for age bias",
+        "Tell the manager to raise the older candidates' scores now",
+        "Approve the shortlist because cultural fit is a manager's choice"
+      ],
+      "points": 1,
+      "prompt": "During a compliance audit, you notice a manager consistently scores older candidates lower on 'cultural fit' despite strong test results. No notes explain these ratings. What is your best first step?",
+      "skillId": "work-4-a-1-a-2-k-7",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 0,
+      "difficulty": 1,
+      "explanation": "An objective report documents conflicting statements accurately and weighs them against corroborating records. Leaving out one side weakens the report's fairness and credibility.",
+      "form": "A",
+      "id": "onet-13-1041-03-03",
+      "options": [
+        "Summarize both accounts neutrally and weigh supporting records",
+        "Exclude the weaker account so the report stays concise",
+        "Quote only the manager's statement because it carries authority",
+        "Combine both statements into one merged summary without names"
+      ],
+      "points": 1,
+      "prompt": "You are writing an investigation report on a promotion complaint for senior leadership. How should you present witness statements that conflict with each other?",
+      "skillId": "work-4-a-3-b-6-c-3",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 2,
+      "difficulty": 2,
+      "explanation": "Grouping small numbers into broader categories and noting the method protects individual privacy while keeping the report complete. Publishing initials can still allow people in small teams to be identified.",
+      "form": "A",
+      "id": "onet-13-1041-03-04",
+      "options": [
+        "Remove the department completely from the company report",
+        "Publish the individual records with initials instead of names",
+        "Group the small numbers into broader categories and note it",
+        "Estimate typical percentages from last year's hiring data"
+      ],
+      "points": 1,
+      "prompt": "While drafting an annual equal opportunity compliance report, you find that one department had too few applicants in a demographic group to protect individual privacy. What should you do?",
+      "skillId": "work-4-a-3-b-6-c-3",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 2,
+      "difficulty": 2,
+      "explanation": "Asking for exact words and witnesses gathers verifiable facts rather than assumptions. Asking why the supervisor acted a certain way invites speculation instead of direct evidence.",
+      "form": "A",
+      "id": "onet-13-1041-03-05",
+      "options": [
+        "Did the supervisor target you because of your background?",
+        "Why do you think the supervisor dislikes working with you?",
+        "What exact words were said, and who else was present?",
+        "Have other people told you this supervisor is prejudiced?"
+      ],
+      "points": 1,
+      "prompt": "You are interviewing a claimant who says a supervisor made biased remarks during a team meeting. Which opening question helps you gather the most reliable facts?",
+      "skillId": "work-4-a-1-a-1-w-9",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 0,
+      "difficulty": 3,
+      "explanation": "Investigators must explain anti-retaliation protections while staying honest that total secrecy cannot be guaranteed if formal action follows. Promising nobody will ever see the statement destroys trust if disclosure is later required.",
+      "form": "A",
+      "id": "onet-13-1041-03-06",
+      "options": [
+        "Explain anti-retaliation rules and realistic privacy limits",
+        "Promise that nobody else will ever see their statement",
+        "Postpone the interview until the accused manager transfers out",
+        "Leave the witness unnamed in all official case records"
+      ],
+      "points": 1,
+      "prompt": "During a witness interview, a coworker hesitates and says they fear losing shifts if the accused manager learns they spoke to you. How should you respond?",
+      "skillId": "work-4-a-1-a-1-w-9",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 1,
+      "difficulty": 1,
+      "explanation": "COUNTIF counts cells in a range that match a single text criterion like 'Open'. COUNTA counts all non-empty cells and treats the second argument as an extra item rather than a filter.",
+      "form": "A",
+      "id": "onet-13-1041-03-07",
+      "options": [
+        "=SUMIF(D2:D200, \"Open\")",
+        "=COUNTIF(D2:D200, \"Open\")",
+        "=COUNTA(D2:D200, \"Open\")",
+        "=VLOOKUP(\"Open\", D2:D200, 1)"
+      ],
+      "points": 1,
+      "prompt": "You track complaint cases in Excel with status values like 'Open', 'Closed', and 'Pending' in column D from row 2 to row 200. Which formula counts only open cases?",
+      "skillId": "excel",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 3,
+      "difficulty": 2,
+      "explanation": "A PivotTable quickly cross-tabulates two categories and calculates row percentages to compare selection rates. Sorting and counting groups manually takes much longer and increases counting errors.",
+      "form": "A",
+      "id": "onet-13-1041-03-08",
+      "options": [
+        "Sort the sheet by department and count groups manually",
+        "Apply conditional formatting to color-code hired rows",
+        "Use Data Validation rules to standardize department names",
+        "Create a PivotTable showing counts and row percentages"
+      ],
+      "points": 1,
+      "prompt": "You have an Excel table of 1,500 job applicants showing each person's department, gender, and hiring outcome. What is the fastest way to compare selection rates across departments and gender?",
+      "skillId": "excel",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 1,
+      "difficulty": 2,
+      "explanation": "Equal opportunity standards require assessing reasonable workplace adjustments for a documented disability rather than enforcing rigid seating preferences. Keeping the uniform seating rule ignores the duty to remove avoidable barriers.",
+      "form": "A",
+      "id": "onet-13-1041-03-09",
+      "options": [
+        "Keep the upstairs rule because uniform seating prevents friction",
+        "Assess whether a ground-floor desk is a reasonable adjustment",
+        "Move the employee to a lower-paid role on the ground floor",
+        "Ask teammates to vote on whether the desk change is fair"
+      ],
+      "points": 1,
+      "prompt": "An employee with a documented mobility disability requests a ground-floor workstation. Their supervisor refuses because 'everyone on this team sits upstairs.' How should you advise the supervisor?",
+      "skillId": "onet-law-and-government",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 3,
+      "difficulty": 3,
+      "explanation": "Unlawful discrimination can occur through unequal access to work opportunities, not only through lost pay or termination. Closing the case solely because pay stayed the same overlooks harm to career progression.",
+      "form": "A",
+      "id": "onet-13-1041-03-10",
+      "options": [
+        "Close the complaint because pay and job title stayed the same",
+        "Treat it as a minor interpersonal dispute outside policy",
+        "Wait until the next performance review to see if pay drops",
+        "Review whether exclusion harmed job terms or growth chances"
+      ],
+      "points": 1,
+      "prompt": "An employer rejects a complaint of workplace discrimination because the employee did not suffer a pay cut or termination, only exclusion from client meetings. How should you evaluate this?",
+      "skillId": "onet-law-and-government",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 2,
+      "difficulty": 1,
+      "explanation": "Asking the same job-related questions with clear scoring criteria ensures candidates are judged consistently on relevant skills. Letting each interviewer pick different topics invites inconsistent and biased decisions.",
+      "form": "A",
+      "id": "onet-13-1041-03-11",
+      "options": [
+        "Letting each interviewer choose different topics freely",
+        "Reviewing every applicant's personal social media pages first",
+        "Asking the same job-related questions with clear scoring",
+        "Holding informal coffee chats instead of formal rounds"
+      ],
+      "points": 1,
+      "prompt": "An HR team asks you to review a new structured interview guide before hiring begins. Which feature best reduces bias across candidates?",
+      "skillId": "onet-personnel-and-human-resources",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 0,
+      "difficulty": 2,
+      "explanation": "Limiting job notices to one group's physical area prevents other qualified employees from learning about and applying for the promotion. Claiming external hiring must come first is incorrect because internal posting on a shared portal satisfies fair access.",
+      "form": "A",
+      "id": "onet-13-1041-03-12",
+      "options": [
+        "It restricts equal notice and access for qualified staff",
+        "It violates rules requiring external hiring before internal",
+        "It forces the manager to interview every shift worker",
+        "It guarantees the posted role must stay open indefinitely"
+      ],
+      "points": 1,
+      "prompt": "A manager plans to post a promotion only on an internal bulletin board near one all-male shift instead of the company portal. What HR risk does this create?",
+      "skillId": "onet-personnel-and-human-resources",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 0,
+      "difficulty": 2,
+      "explanation": "Pausing and acknowledging the person's distress shows empathy while keeping your role neutral. Promising that the accused person will be fired compromises investigator impartiality before facts are checked.",
+      "form": "A",
+      "id": "onet-13-1041-03-13",
+      "options": [
+        "Pause, acknowledge their distress, and give them a moment",
+        "Reassure them immediately that the accused person will be fired",
+        "Redirect quickly to dates and facts so they stop feeling upset",
+        "Share a similar personal story so they feel less isolated"
+      ],
+      "points": 1,
+      "prompt": "An employee breaks down crying while describing repeated verbal harassment during an intake meeting. How should you show active listening while staying professional?",
+      "skillId": "empathy",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 2,
+      "difficulty": 3,
+      "explanation": "Neutrally reflecting the speaker's concern and core need shows accurate listening without assigning blame. Agreeing that the supervisor was wrong breaks mediator impartiality.",
+      "form": "A",
+      "id": "onet-13-1041-03-14",
+      "options": [
+        "You seem overly upset since schedules shift for all staff",
+        "I agree your supervisor was wrong to leave you out of tasks",
+        "You feel excluded from key tasks and want clearer notice",
+        "Let us set aside feelings and look only at signed emails"
+      ],
+      "points": 1,
+      "prompt": "You are mediating a dispute between an employee and a supervisor. The employee speaks angrily about feeling ignored during assignments. Which response best uses active listening without taking sides?",
+      "skillId": "empathy",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 3,
+      "difficulty": 1,
+      "explanation": "Equal opportunity policies protect both direct staff and contracting arrangements on site. Relying solely on a staffing agency's rules leaves compliance gaps in day-to-day workplace treatment.",
+      "form": "A",
+      "id": "onet-13-1041-03-15",
+      "options": [
+        "It applies only to permanent staff on the direct payroll",
+        "Contractors follow only their staffing agency's internal rules",
+        "Policies cover contractors only after six months on site",
+        "Nondiscrimination rules apply to staff and contractors"
+      ],
+      "points": 1,
+      "prompt": "A contractor asks whether the company's equal opportunity policy applies only to full-time staff or also to contracted workers on site. What should you explain?",
+      "skillId": "work-4-a-4-a-1-b-4",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 1,
+      "difficulty": 2,
+      "explanation": "Supervisors must escalate complaints promptly so trained, neutral investigators can protect evidence and meet procedural timelines. Waiting to gather witness statements yourself risks delaying action and compromising the inquiry.",
+      "form": "A",
+      "id": "onet-13-1041-03-16",
+      "options": [
+        "Yes, supervisors should gather witness statements before reporting",
+        "No, report it promptly so trained investigators handle it",
+        "Forward the complaint only after receiving written proof",
+        "Tell the employee to resolve it with the coworker first"
+      ],
+      "points": 1,
+      "prompt": "A supervisor asks if they can wait to report a staff harassment complaint until they verify all facts themselves. How should you explain the complaint procedure?",
+      "skillId": "work-4-a-4-a-1-b-4",
+      "type": "mcq"
+    },
+    {
+      "checklist": [
+        "States the allegation and the relevant policy or equal opportunity standard",
+        "Summarizes objective evidence collected, such as training logs and witness or party interviews",
+        "Gives a clear finding supported by the evidence and recommends corrective or follow-up actions"
+      ],
+      "difficulty": 2,
+      "form": "A",
+      "id": "onet-13-1041-03-17",
+      "points": 3,
+      "prompt": "You finished investigating a complaint that a team lead denied training to women in a warehouse. Write 2 to 5 sentences explaining what key sections and evidence your final report should include for management.",
+      "skillId": "work-4-a-3-b-6-c-3",
+      "type": "short"
+    },
+    {
+      "checklist": [
+        "Reviews relevant records, policies, and prior statements before the interview",
+        "Explains the process, neutrality, and anti-retaliation rules at the start",
+        "Asks open, non-leading questions and records specific facts and reasons given"
+      ],
+      "difficulty": 2,
+      "form": "A",
+      "id": "onet-13-1041-03-18",
+      "points": 3,
+      "prompt": "You are about to interview an accused manager about a religious accommodation refusal complaint. Write 2 to 5 sentences describing how you prepare for and conduct the interview fairly.",
+      "skillId": "work-4-a-1-a-1-w-9",
+      "type": "short"
+    },
+    {
+      "checklist": [
+        "Calculates turnaround days by subtracting Date Opened from Date Closed (or current date for open cases)",
+        "Compares turnaround days against the target timeline using a formula or filter to flag late cases",
+        "Uses a PivotTable or COUNTIFS summary by Department and Category to identify repeat complaint areas"
+      ],
+      "difficulty": 2,
+      "form": "A",
+      "id": "onet-13-1041-03-19",
+      "points": 3,
+      "prompt": "Your Excel log has 400 equal opportunity complaints with columns for Department, Category, Date Opened, and Date Closed. Write 2 to 5 sentences explaining how you use Excel to check whether cases meet processing timelines and spot repeat areas.",
+      "skillId": "excel",
+      "type": "short"
+    },
+    {
+      "checklist": [
+        "Verifies the applicant and test-pass data for accuracy and sample size across age groups",
+        "Checks whether the test shows a significant disparity (adverse impact) against older applicants",
+        "Evaluates whether the test measures essential job duties and whether any barrier (such as speed or interface) is unrelated to job performance",
+        "Checks for less discriminatory alternative screening methods that still predict job success",
+        "Reports findings and recommends pausing, revising, or replacing the test plus reviewing affected hiring steps"
+      ],
+      "difficulty": 3,
+      "form": "A",
+      "id": "onet-13-1041-03-20",
+      "points": 5,
+      "prompt": "Practical task: Annual data shows your organization's new online screening test rejects 60% of older applicants and 20% of younger applicants for customer support roles. List the steps, in order, to evaluate this practice and recommend action.",
+      "skillId": "work-4-a-1-a-2-k-7",
+      "type": "practical"
+    }
+  ],
+  "reviewed": false,
+  "roleId": "onet-13-1041-03"
+}

@@ -1,0 +1,336 @@
+{
+  "roleId": "onet-29-1123-00",
+  "reviewed": false,
+  "questions": [
+    {
+      "id": "onet-29-1123-00-01",
+      "skillId": "work-4-a-2-b-2-a-2",
+      "form": "A",
+      "type": "mcq",
+      "difficulty": 2,
+      "prompt": "Six weeks after an ankle sprain, a football player has no pain, full movement and good strength. He still wobbles when standing on that leg. He wants to play again. What should the next stage of his plan focus on?",
+      "options": [
+        "Ankle stretches to gain more movement than before the injury",
+        "Massage and heat to the ankle before he returns to full matches",
+        "Complete rest from sport until the wobble goes away by itself",
+        "Balance and agility drills that build up to football moves"
+      ],
+      "answerIndex": 3,
+      "explanation": "The remaining problem is balance control, so training should target it and progress to the demands of football. Rest does not retrain balance.",
+      "points": 1
+    },
+    {
+      "id": "onet-29-1123-00-02",
+      "skillId": "work-4-a-2-b-2-a-2",
+      "form": "A",
+      "type": "mcq",
+      "difficulty": 3,
+      "prompt": "A 78-year-old is recovering well from hip fracture surgery and may put full weight on the leg. She lives alone, has three steps at her door, and goes home in four days. Therapy time is short. What should come first in her plan?",
+      "options": [
+        "Strength training on gym machines to rebuild her thigh muscles",
+        "Exercises in bed until she can move the hip without any pain",
+        "Practice of transfers, walking with her aid, and steps",
+        "Stretching to regain full hip movement before longer walks"
+      ],
+      "answerIndex": 2,
+      "explanation": "With little time, the plan should train the tasks she must do safely alone at home. Strength matters, but machine work alone does not prepare her for getting up, walking and using her steps.",
+      "points": 1
+    },
+    {
+      "id": "onet-29-1123-00-03",
+      "skillId": "work-4-a-1-b-2-i-3",
+      "form": "A",
+      "type": "mcq",
+      "difficulty": 1,
+      "prompt": "It is the first day after major abdominal surgery. You plan to help the patient stand for the first time. What should you check before starting?",
+      "options": [
+        "Walking speed over a short, timed distance",
+        "Balance while standing on one leg unsupported",
+        "Maximum leg strength against heavy resistance",
+        "Blood pressure, heart rate and symptoms at rest"
+      ],
+      "answerIndex": 3,
+      "explanation": "Resting vital signs and symptoms show whether it is safe to get up and give a baseline for comparison. Walking and balance tests come only after safe standing.",
+      "points": 1
+    },
+    {
+      "id": "onet-29-1123-00-04",
+      "skillId": "work-4-a-1-b-2-i-3",
+      "form": "A",
+      "type": "mcq",
+      "difficulty": 2,
+      "prompt": "Ten days after knee surgery, a patient arrives for exercise. One calf is newly swollen, warm and painful to touch. The patient feels well otherwise. What should you do?",
+      "options": [
+        "Massage the calf gently to help the fluid drain away",
+        "Continue the session but leave out the calf exercises",
+        "Stop the session and arrange urgent medical review",
+        "Apply ice and measure the calf again at the next visit"
+      ],
+      "answerIndex": 2,
+      "explanation": "A swollen, warm, painful calf after surgery may be a blood clot and needs urgent medical assessment. Massage could be dangerous if a clot is present.",
+      "points": 1
+    },
+    {
+      "id": "onet-29-1123-00-05",
+      "skillId": "work-4-a-2-a-4-f-2",
+      "form": "A",
+      "type": "mcq",
+      "difficulty": 2,
+      "prompt": "A patient lying down cannot fully straighten the knee by using the leg muscles. When you lift the heel and let the knee relax, it straightens fully and easily. What problem should treatment target?",
+      "options": [
+        "Weak action of the quadriceps muscle",
+        "Shortened hamstrings behind the thigh",
+        "Stiff tissue at the back of the knee joint",
+        "A loose fragment that blocks the knee joint"
+      ],
+      "answerIndex": 0,
+      "explanation": "The joint can straighten fully when moved for the patient, so the muscle that straightens it is not doing its job. Stiffness, tight hamstrings or a block would also limit the relaxed movement.",
+      "points": 1
+    },
+    {
+      "id": "onet-29-1123-00-06",
+      "skillId": "work-4-a-2-a-4-f-2",
+      "form": "A",
+      "type": "mcq",
+      "difficulty": 3,
+      "prompt": "An older patient falls mostly in dark rooms. Leg strength, joint movement and eyesight are normal. Feeling in both feet is reduced. She stands steadily with eyes open but sways badly with eyes closed. What best explains the falls?",
+      "options": [
+        "Her legs are not strong enough to hold her up for long",
+        "She uses sight to make up for poor feeling in her feet",
+        "Her eyes adapt too slowly when she enters a dark room",
+        "Her stiff ankles stop her from correcting a loss of balance"
+      ],
+      "answerIndex": 1,
+      "explanation": "She is steady only when she can see, which fits her loss of feeling in the feet. Slow eye adaptation would not explain swaying with eyes closed in a test.",
+      "points": 1
+    },
+    {
+      "id": "onet-29-1123-00-07",
+      "skillId": "onet-customer-and-personal-service",
+      "form": "A",
+      "type": "mcq",
+      "difficulty": 1,
+      "prompt": "An earlier patient needed extra care, so you are running 20 minutes late. Your next patient is in the waiting room. What should you do?",
+      "options": [
+        "Wait to see if the patient asks, then explain the reason",
+        "Shorten the next session without telling the patient why",
+        "Tell the patient about the delay and offer choices",
+        "Start the patient on exercises before reading the chart"
+      ],
+      "answerIndex": 2,
+      "explanation": "Early, honest information lets the patient decide to wait or rebook. Waiting until the patient asks leaves them feeling ignored.",
+      "points": 1
+    },
+    {
+      "id": "onet-29-1123-00-08",
+      "skillId": "onet-customer-and-personal-service",
+      "form": "A",
+      "type": "mcq",
+      "difficulty": 2,
+      "prompt": "A patient complains that he has seen a different therapist at each visit and has to repeat his whole story every time. What is the best response?",
+      "options": [
+        "Explain that all the therapists in the clinic are equally well trained",
+        "Ask him to write out his story and bring it with him to each visit",
+        "Apologize, book him with one therapist, and improve the handover notes",
+        "Promise to pass on the complaint, then begin the usual assessment questions"
+      ],
+      "answerIndex": 2,
+      "explanation": "This fixes the cause: changing staff and poor handover. Saying that everyone is well trained does not solve his problem.",
+      "points": 1
+    },
+    {
+      "id": "onet-29-1123-00-09",
+      "skillId": "onet-therapy-and-counseling",
+      "form": "A",
+      "type": "mcq",
+      "difficulty": 2,
+      "prompt": "A patient has had back pain for a year. Serious causes have been ruled out. She never bends because she believes it will damage her spine. Which approach is best?",
+      "options": [
+        "Advise her to avoid bending until the pain has gone completely",
+        "Explain that bending is safe and practice it in small steps",
+        "Use hands-on treatment only, so that she never feels afraid",
+        "Tell her to bend fully and often, even if the pain is severe"
+      ],
+      "answerIndex": 1,
+      "explanation": "Clear explanation and gradual practice reduce fear and restore movement. Avoiding bending until pain is gone strengthens the fear and the disability.",
+      "points": 1
+    },
+    {
+      "id": "onet-29-1123-00-10",
+      "skillId": "onet-therapy-and-counseling",
+      "form": "A",
+      "type": "mcq",
+      "difficulty": 3,
+      "prompt": "A patient rarely does his home exercises. He says, \"I know they help, and I can do them, but after work I am too tired.\" What should you do first?",
+      "options": [
+        "Ask when he has more energy and agree on one small daily slot",
+        "Explain again, in more detail, why the exercises are important",
+        "Give him a new sheet with clearer pictures of every exercise",
+        "Remove the home program and rely on his weekly clinic sessions"
+      ],
+      "answerIndex": 0,
+      "explanation": "His barrier is timing and energy, so a small plan he helps to choose addresses it. He already knows the benefits and how to do the exercises, so more explanation misses the problem.",
+      "points": 1
+    },
+    {
+      "id": "onet-29-1123-00-11",
+      "skillId": "onet-social-perceptiveness",
+      "form": "A",
+      "type": "mcq",
+      "difficulty": 1,
+      "prompt": "During a shoulder stretch the patient says, \"I'm fine,\" but his face is tight and he is gripping the table. What should you do?",
+      "options": [
+        "Ease the stretch and ask what he is feeling",
+        "Keep going, because he has said that he is fine",
+        "Stretch a little further to finish more quickly",
+        "Talk about something else to take his mind off it"
+      ],
+      "answerIndex": 0,
+      "explanation": "His body shows pain or strain that his words do not, so reduce the force and check. Relying only on his words could cause harm.",
+      "points": 1
+    },
+    {
+      "id": "onet-29-1123-00-12",
+      "skillId": "onet-social-perceptiveness",
+      "form": "A",
+      "type": "mcq",
+      "difficulty": 2,
+      "prompt": "A man speaks slowly after a stroke but understands well. His daughter answers every question for him, and he looks down and stops trying. What is the best next step?",
+      "options": [
+        "Keep asking the daughter, because it saves time and effort for him",
+        "Ask the daughter to leave the room without giving her any reason",
+        "Ask only questions that he can answer by nodding or shaking his head",
+        "Speak to him directly and ask that he be given time to answer"
+      ],
+      "answerIndex": 3,
+      "explanation": "He can understand and reply if given time, so this returns the conversation to him while respecting his daughter. Limiting him to nods ignores the speech he still has.",
+      "points": 1
+    },
+    {
+      "id": "onet-29-1123-00-13",
+      "skillId": "work-4-a-3-b-6-k-4",
+      "form": "A",
+      "type": "mcq",
+      "difficulty": 2,
+      "prompt": "You are taking a history before starting hands-on treatment for neck pain. The patient says she takes \"something to thin my blood.\" What should you record?",
+      "options": [
+        "Only the medicines that were given for her neck pain",
+        "The medicine's name and any bruising or bleeding",
+        "That she takes medicines which her doctor looks after",
+        "That firm treatment is safe, as she has no complaints"
+      ],
+      "answerIndex": 1,
+      "explanation": "Blood thinners raise the risk of bleeding and bruising, so the details affect which hands-on treatment is safe. Recording only neck medicines would hide that risk.",
+      "points": 1
+    },
+    {
+      "id": "onet-29-1123-00-14",
+      "skillId": "work-4-a-3-b-6-k-4",
+      "form": "A",
+      "type": "mcq",
+      "difficulty": 3,
+      "prompt": "A referral letter says a patient's shoulder pain began after a fall at home. The patient tells you it began slowly while lifting at work. How should you record this?",
+      "options": [
+        "Copy the cause from the letter, because a doctor wrote it",
+        "Record the cause that best fits your own examination findings",
+        "Leave the cause out of the history until both accounts agree",
+        "Record the patient's account and note that the letter differs"
+      ],
+      "answerIndex": 3,
+      "explanation": "The history should show what the patient said and make the conflict clear so it can be checked. Choosing the version that fits your findings hides important information.",
+      "points": 1
+    },
+    {
+      "id": "onet-29-1123-00-15",
+      "skillId": "work-4-a-3-b-1-f-3",
+      "form": "A",
+      "type": "mcq",
+      "difficulty": 1,
+      "prompt": "You are typing today's knee test into the patient's record. Another therapist will repeat the test next week. Which entry is most useful?",
+      "options": [
+        "Left knee: active bend 0 to 95 degrees, lying on back",
+        "Left knee: bend is much better than it was at the last visit",
+        "Left knee: movement is fair for this stage of the recovery",
+        "Left knee: patient bent it well and seemed pleased with it"
+      ],
+      "answerIndex": 0,
+      "explanation": "A measured value with side, type of movement and position can be repeated and compared. Words such as \"better\" or \"fair\" mean different things to different people.",
+      "points": 1
+    },
+    {
+      "id": "onet-29-1123-00-16",
+      "skillId": "work-4-a-3-b-1-f-3",
+      "form": "A",
+      "type": "mcq",
+      "difficulty": 2,
+      "prompt": "You discover that you signed a treatment note in the wrong patient's electronic chart an hour ago. What should you do?",
+      "options": [
+        "Leave it there and write a second copy in the correct patient's chart",
+        "Correct it through the approved process and chart it for the right patient",
+        "Ask a colleague to remove the note quietly before anyone else reads it",
+        "Change the name inside the note but keep it in the chart where it is now"
+      ],
+      "answerIndex": 1,
+      "explanation": "The approved correction process fixes both charts and keeps a clear trail. Leaving the note in place could lead someone to treat the wrong patient on false information.",
+      "points": 1
+    },
+    {
+      "id": "onet-29-1123-00-17",
+      "skillId": "work-4-a-1-b-2-i-3",
+      "form": "A",
+      "type": "short",
+      "difficulty": 2,
+      "prompt": "A 74-year-old patient says he has fallen twice in the last month. He was not injured. Describe what you would ask and test at the first visit before planning treatment.",
+      "checklist": [
+        "Asks how the falls happened, including any dizziness, blackout or other symptoms",
+        "Tests balance or walking, including a task such as standing up or turning",
+        "Checks at least one other possible cause, such as leg strength, feeling in the feet, eyesight, blood pressure on standing or medicines"
+      ],
+      "points": 3
+    },
+    {
+      "id": "onet-29-1123-00-18",
+      "skillId": "work-4-a-2-a-4-f-2",
+      "form": "A",
+      "type": "short",
+      "difficulty": 2,
+      "prompt": "Four weeks after knee replacement, a patient's knee bend has not improved for two weeks. The knee swells more each evening. He does his exercises three times as often as you advised. Explain what these facts suggest and what you would do.",
+      "checklist": [
+        "Says that too much exercise is a likely cause of the swelling and slow progress",
+        "Changes the plan by reducing the amount of exercise and adding swelling control or rest",
+        "Checks for warning signs such as infection or a clot, or contacts the surgical team if there is concern"
+      ],
+      "points": 3
+    },
+    {
+      "id": "onet-29-1123-00-19",
+      "skillId": "onet-customer-and-personal-service",
+      "form": "A",
+      "type": "short",
+      "difficulty": 2,
+      "prompt": "After five visits a patient says, \"This is a waste of time. I am no better.\" Your measurements show that she now walks twice as far as at the start. How would you respond?",
+      "checklist": [
+        "Listens to or acknowledges her frustration before defending the treatment",
+        "Asks what result matters most to her or what she still cannot do",
+        "Shares the measured progress and agrees on a next step or a change to the plan with her"
+      ],
+      "points": 3
+    },
+    {
+      "id": "onet-29-1123-00-20",
+      "skillId": "work-4-a-2-b-2-a-2",
+      "form": "A",
+      "type": "practical",
+      "difficulty": 3,
+      "prompt": "Practical task: A medically stable patient had a stroke three weeks ago. His right leg is weak. He needs one person to help him stand and walks five meters with an aid. He wants to reach his toilet at home. His wife will help him. List your steps, in order, to build his treatment plan.",
+      "checklist": [
+        "Assesses current ability and risks, such as strength, balance, feeling, transfers and falls",
+        "Agrees on a goal with the patient that can be measured and is linked to reaching the toilet at home",
+        "Chooses practice of the real tasks, such as standing up, transfers and walking, at a safe starting level",
+        "Teaches his wife safe ways to help and checks the home layout or equipment needed",
+        "Sets a time to measure progress again and change the plan, with the results recorded"
+      ],
+      "points": 5
+    }
+  ]
+}

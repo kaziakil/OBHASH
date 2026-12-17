@@ -1,0 +1,336 @@
+{
+ "roleId": "onet-17-2051-00",
+ "reviewed": false,
+ "questions": [
+  {
+   "id": "onet-17-2051-00-01",
+   "skillId": "work-4-a-4-b-1-g-2",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 2,
+   "prompt": "After heavy rain, a silt fence on your road project has fallen. Muddy water is running into a stream that the project's environmental permit protects. What should you arrange first?",
+   "options": [
+    "Wait for dry weather, then plant grass on the bare soil",
+    "Take photos and raise the matter at the next monthly meeting",
+    "Stop the muddy flow, repair the fence and report as the permit requires",
+    "Pump clean water into the stream until the muddy colour is gone"
+   ],
+   "answerIndex": 2,
+   "explanation": "Harm is happening now, so the flow must be controlled and the event reported. Photos are useful, but waiting for a meeting lets more soil enter the stream.",
+   "points": 1
+  },
+  {
+   "id": "onet-17-2051-00-02",
+   "skillId": "work-4-a-4-b-1-g-2",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 3,
+   "prompt": "You see a fresh crack in the ground along the edge of a deep trench. Two workers are inside laying the last pipe. The supervisor says that they need only 20 more minutes. What should you do?",
+   "options": [
+    "Let them finish while one person watches the crack from above",
+    "Ask them to work faster and to wear helmets until they finish",
+    "Move the digging machine closer so that it can support the edge",
+    "Get them out now and keep everyone out until the trench is made safe"
+   ],
+   "answerIndex": 3,
+   "explanation": "A new crack is a warning that the trench side may fall in, which can happen without more notice. A person who watches the crack cannot give workers enough time to escape.",
+   "points": 1
+  },
+  {
+   "id": "onet-17-2051-00-03",
+   "skillId": "work-4-a-4-b-4-i-3",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 1,
+   "prompt": "Concrete for a foundation will arrive tomorrow morning. What must be confirmed before the concrete is poured?",
+   "options": [
+    "That the paint colour for the walls has been chosen",
+    "That the roof materials have arrived on the site",
+    "That the steel bars and formwork passed inspection",
+    "That the road outside has been given its final surface"
+   ],
+   "answerIndex": 2,
+   "explanation": "After the pour, the steel cannot be seen or moved, so it and the formwork must be checked first. The other items belong to later stages of the project.",
+   "points": 1
+  },
+  {
+   "id": "onet-17-2051-00-04",
+   "skillId": "work-4-a-4-b-4-i-3",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 2,
+   "prompt": "A road crew is booked to lay asphalt on Section A tomorrow. A drain pipe under Section A is delayed by one week. Section B is ready for asphalt, and its drains are tested. What should you direct?",
+   "options": [
+    "Lay Section A as planned and dig it up when the pipe arrives",
+    "Move the crew to Section B and plan Section A after the drain",
+    "Send the crew home for the week until Section A is ready",
+    "Lay Section A without the drain and watch it during the rain"
+   ],
+   "answerIndex": 1,
+   "explanation": "Changing the order keeps the crew working and protects the finished surface. Paving first means cutting new asphalt to place the pipe, which costs more and weakens the road.",
+   "points": 1
+  },
+  {
+   "id": "onet-17-2051-00-05",
+   "skillId": "work-4-a-1-b-2-e-12",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 2,
+   "prompt": "The specification says that every compaction test on the fill must reach at least 95%. Three tests in different areas give 97%, 98% and 91%. What should you require?",
+   "options": [
+    "Compact the failed area again and repeat the test there",
+    "Accept the fill, because the average is above 95%",
+    "Repeat only the two good tests to confirm the results",
+    "Cover the low area with a thicker layer of road surface"
+   ],
+   "answerIndex": 0,
+   "explanation": "Every test must pass, so one good average does not make up for a weak area. A thicker surface would still settle over poorly compacted fill.",
+   "points": 1
+  },
+  {
+   "id": "onet-17-2051-00-06",
+   "skillId": "work-4-a-1-b-2-e-12",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 3,
+   "prompt": "When the formwork is removed from a concrete column, you see holes between the stones and some bare steel bars. The contractor offers to cover the area with mortar today and continue with the floor above. What should you do?",
+   "options": [
+    "Accept the offer if the mortar is the same colour as the concrete",
+    "Allow the floor above to continue and repair the column at the end",
+    "Order the column to be broken out today without further checks",
+    "Stop loading work and have the depth and repair method assessed"
+   ],
+   "answerIndex": 3,
+   "explanation": "The holes may go deep and reduce the column's strength, so they must be assessed before it carries more load. Breaking it out may prove necessary, but that is not known yet.",
+   "points": 1
+  },
+  {
+   "id": "onet-17-2051-00-07",
+   "skillId": "excel",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 1,
+   "prompt": "In an Excel cost estimate, B2 holds the number of cubic metres of gravel and C2 holds the price for one cubic metre. Which formula gives the total cost of the gravel?",
+   "options": [
+    "`=B2+C2`",
+    "`=SUM(B2:C2)`",
+    "`=B2*C2`",
+    "`=B2/C2`"
+   ],
+   "answerIndex": 2,
+   "explanation": "Total cost is quantity multiplied by unit price. `SUM` adds the two numbers together, which has no meaning here.",
+   "points": 1
+  },
+  {
+   "id": "onet-17-2051-00-08",
+   "skillId": "excel",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 2,
+   "prompt": "In an Excel pipe list, A2:A80 holds pipe diameters in millimetres and B2:B80 holds lengths in metres. All are numbers. Which formula gives the total length of 300 mm pipe?",
+   "options": [
+    "`=COUNTIF(A2:A80,300)`",
+    "`=SUMIF(A2:A80,300,B2:B80)`",
+    "`=SUMIF(B2:B80,300,A2:A80)`",
+    "`=SUM(B2:B80)/300`"
+   ],
+   "answerIndex": 1,
+   "explanation": "`SUMIF` looks for 300 in the diameter column and adds the matching lengths. `COUNTIF` gives the number of rows with 300 mm pipe, not their length.",
+   "points": 1
+  },
+  {
+   "id": "onet-17-2051-00-09",
+   "skillId": "sw-autodesk-autocad",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 2,
+   "prompt": "Five AutoCAD drawings for a new road all need the same site survey as a background. The survey file will be updated several times. How should you add it to the five drawings?",
+   "options": [
+    "Copy and paste the survey lines into each drawing",
+    "Attach the survey to each as an external reference",
+    "Trace the main survey lines by hand in each drawing",
+    "Insert a screenshot of the survey into each drawing"
+   ],
+   "answerIndex": 1,
+   "explanation": "An external reference points to one survey file, so all five drawings can show its latest version. Pasted lines stay as they were and must be replaced five times.",
+   "points": 1
+  },
+  {
+   "id": "onet-17-2051-00-10",
+   "skillId": "sw-autodesk-autocad",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 3,
+   "prompt": "Your AutoCAD site plan is drawn in metres. A drainage drawing from another company appears 1,000 times too large when you insert it. Pipe levels and positions will be taken from the combined plan. What should you do?",
+   "options": [
+    "Check its units, insert it at the correct scale and measure a known length",
+    "Enlarge your own site plan 1,000 times so that the two drawings match",
+    "Shrink the drainage drawing by eye until the pipes fit inside the site",
+    "Keep both sizes and write the correct distances as text on the plan"
+   ],
+   "answerIndex": 0,
+   "explanation": "The size suggests that it was drawn in millimetres, and a known length proves that the correction is right. Fitting by eye can look correct and still put pipes in the wrong place.",
+   "points": 1
+  },
+  {
+   "id": "onet-17-2051-00-11",
+   "skillId": "onet-design",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 1,
+   "prompt": "You are designing a large paved car park. How should the surface be shaped so that rainwater does not stay on it?",
+   "options": [
+    "Completely flat, so that the water spreads evenly",
+    "Lowest in the middle, with no drain at that point",
+    "With a gentle slope towards the drains",
+    "With a steep slope towards the building"
+   ],
+   "answerIndex": 2,
+   "explanation": "A gentle slope moves water to the drains and is still comfortable for people and cars. A flat surface has small low areas where water collects.",
+   "points": 1
+  },
+  {
+   "id": "onet-17-2051-00-12",
+   "skillId": "onet-design",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 2,
+   "prompt": "A column passes a central load of 600 kN to the soil, including the weight of its footing. The soil's allowable bearing pressure is 150 kN per square metre. What is the smallest footing area that keeps within this limit?",
+   "options": [
+    "2.5 square metres",
+    "4 square metres",
+    "6 square metres",
+    "9 square metres"
+   ],
+   "answerIndex": 1,
+   "explanation": "Area is load divided by allowable pressure: 600 / 150 = 4 square metres. With 2.5 square metres, the pressure would be 240 kN per square metre, which is too high.",
+   "points": 1
+  },
+  {
+   "id": "onet-17-2051-00-13",
+   "skillId": "onet-engineering-and-technology",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 2,
+   "prompt": "A sewer pipe starts at a level of 24.50 m and runs downhill for 120 m at a slope of 1.5%. What is the level of the pipe at the lower end?",
+   "options": [
+    "23.00 m",
+    "24.32 m",
+    "26.30 m",
+    "22.70 m"
+   ],
+   "answerIndex": 3,
+   "explanation": "The fall is 120 x 0.015 = 1.80 m, so the level is 24.50 - 1.80 = 22.70 m. The answer 26.30 m adds the fall, which would make the pipe run uphill.",
+   "points": 1
+  },
+  {
+   "id": "onet-17-2051-00-14",
+   "skillId": "onet-engineering-and-technology",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 3,
+   "prompt": "After a wet season, an old retaining wall has started to lean outwards. The drain holes in the wall are blocked and the soil behind it is soaked. The area in front is already closed. Which response deals with the likely cause?",
+   "options": [
+    "Restore the drainage behind the wall and check its stability",
+    "Seal the front of the wall so that no water can come through",
+    "Add more soil behind the top of the wall to fill the gap",
+    "Measure the lean again after the next wet season is over"
+   ],
+   "answerIndex": 0,
+   "explanation": "Trapped water pushes hard on the wall, so it needs a way out, and the leaning wall must be checked. Sealing the front would keep even more water behind it.",
+   "points": 1
+  },
+  {
+   "id": "onet-17-2051-00-15",
+   "skillId": "empathy",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 1,
+   "prompt": "At a public meeting, a resident speaks angrily about noise from your bridge project at night. What should you do first?",
+   "options": [
+    "Let the person finish, then repeat the concern to check it",
+    "Explain at once that the noise is within the permitted level",
+    "Ask the person to send a letter so the meeting can go on",
+    "Describe the benefits that the new bridge will bring"
+   ],
+   "answerIndex": 0,
+   "explanation": "Listening and repeating the concern shows respect and makes sure that you understood it. Facts about permitted levels can come later, but as a first reply they sound like a refusal to listen.",
+   "points": 1
+  },
+  {
+   "id": "onet-17-2051-00-16",
+   "skillId": "empathy",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 2,
+   "prompt": "You show the new work programme to the site team. The foreman, who is usually direct, looks away and says, \"I suppose we can make it work.\" What is the best response?",
+   "options": [
+    "Thank the foreman for agreeing and move to the next item",
+    "Tell the foreman in front of the team to be more positive",
+    "Add two weeks to the programme without asking any more",
+    "Ask the foreman privately which part of the plan is a worry"
+   ],
+   "answerIndex": 3,
+   "explanation": "The words and the behaviour suggest a doubt that has not been spoken, and a private question makes it easier to share. Taking the answer as full agreement may hide a real problem.",
+   "points": 1
+  },
+  {
+   "id": "onet-17-2051-00-17",
+   "skillId": "work-4-a-4-b-4-i-3",
+   "form": "A",
+   "type": "short",
+   "difficulty": 2,
+   "prompt": "Very heavy rain is forecast for the next two days. Your crew has an open pipe trench, and a delivery of cement in paper bags arrives this afternoon. Explain what you would tell the team to do before the rain and after it.",
+   "checklist": [
+    "Makes the trench safe, for example by filling or supporting it, leading water away and keeping people out",
+    "Keeps the cement dry, for example under cover and off the ground, or delays the delivery",
+    "Has the trench and the ground inspected after the rain before anyone goes back to work in it"
+   ],
+   "points": 3
+  },
+  {
+   "id": "onet-17-2051-00-18",
+   "skillId": "work-4-a-1-b-2-e-12",
+   "form": "A",
+   "type": "short",
+   "difficulty": 2,
+   "prompt": "A contractor says that a new 400-metre concrete footpath is finished and asks you to accept it. Describe what you would check on site and what you would do about any faults.",
+   "checklist": [
+    "Compares measurements such as width, slope and level with the drawings or specification",
+    "Looks for faults such as cracks, uneven joints, trip points or standing water",
+    "Records each fault with its place and has it corrected and checked again before acceptance"
+   ],
+   "points": 3
+  },
+  {
+   "id": "onet-17-2051-00-19",
+   "skillId": "excel",
+   "form": "A",
+   "type": "short",
+   "difficulty": 2,
+   "prompt": "You have the length, width and depth in metres of 40 rectangular concrete footings. Describe how you would set up an Excel sheet that gives the total concrete to order, with an extra percentage for waste that can be changed easily.",
+   "checklist": [
+    "Uses one row for each footing and a formula that multiplies length, width and depth",
+    "Puts the waste percentage in its own cell and refers to that cell in the calculation",
+    "Adds up all the volumes and checks the result, for example by working out one footing by hand"
+   ],
+   "points": 3
+  },
+  {
+   "id": "onet-17-2051-00-20",
+   "skillId": "work-4-a-4-b-1-g-2",
+   "form": "A",
+   "type": "practical",
+   "difficulty": 3,
+   "prompt": "Practical task: You are in charge of replacing a water main under the street in front of a school. The work takes four weeks, and the school stays open. List, in order, the steps you would take to keep people safe and meet the rules, before and during the work.",
+   "checklist": [
+    "Finds out which permits and safety rules apply and gets approvals before work starts",
+    "Identifies the dangers, including buried cables and pipes, traffic, the open trench and children nearby",
+    "Agrees a plan with the school and road authority for safe walking routes, traffic and delivery times",
+    "Puts barriers, signs and trench protection in place and briefs all workers",
+    "Inspects the site regularly, keeps records and corrects problems or stops work when it is unsafe"
+   ],
+   "points": 5
+  }
+ ]
+}

@@ -1,0 +1,336 @@
+{
+  "questions": [
+    {
+      "answerIndex": 2,
+      "difficulty": 2,
+      "explanation": "Effective impact analysis checks how a proposed law affects all regulated groups, practical alternatives, and existing laws before a vote. Counting similar bans elsewhere shows precedent rather than local economic or legal effects.",
+      "form": "A",
+      "id": "onet-11-1031-00-01",
+      "options": [
+        "Survey only large restaurant chains on how the rule affects their yearly profits",
+        "Count how many neighboring towns passed a similar packaging rule in past years",
+        "Assess small-vendor costs, supply options, and overlap with existing rules",
+        "Pass the bill first and ask city enforcement staff to handle any complaints"
+      ],
+      "points": 1,
+      "prompt": "A draft bill bans single-use plastic packaging for all food vendors starting next quarter. Before voting, how should a legislator assess its impact?",
+      "skillId": "work-4-a-2-a-4-i-3",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 0,
+      "difficulty": 3,
+      "explanation": "Analyzing a bill's broader impact means tracing side effects across shared budgets and fixing conflicts in the text before passage. Relying on informal pledges from mayors leaves clinic funding legally unprotected.",
+      "form": "A",
+      "id": "onet-11-1031-00-02",
+      "options": [
+        "Model the funding shift across programs and draft an amendment protecting clinics",
+        "Vote yes as written because severe urban housing shortages require urgent funding",
+        "Delay the housing bill indefinitely until demand for rural healthcare clinics drops",
+        "Ask city mayors to pledge they will voluntarily share grants with rural clinics later"
+      ],
+      "points": 1,
+      "prompt": "A proposed national housing subsidy increases grants for big cities, but a legislator notices it lowers funding formulas for rural clinics using the same tax pool. What should the legislator do?",
+      "skillId": "work-4-a-2-a-4-i-3",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 3,
+      "difficulty": 1,
+      "explanation": "Confirming an appointment requires verifying that the nominee is qualified, capable, and free of conflicts of interest. Approving right away to avoid a delay skips essential oversight of public leadership.",
+      "form": "A",
+      "id": "onet-11-1031-00-03",
+      "options": [
+        "Confirm whether the nominee belongs to the committee chair's political party",
+        "Approve the nominee immediately so the agency avoids any leadership delay",
+        "Ask local reporters which candidate they think the public prefers most",
+        "Review the nominee's qualifications, past record, and potential conflicts"
+      ],
+      "points": 1,
+      "prompt": "An assembly committee must approve a nominee to lead the public transit agency. Before voting on the appointment, what is the committee's most important step?",
+      "skillId": "work-4-a-4-c-2-a-3",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 1,
+      "difficulty": 2,
+      "explanation": "A practical work sample and reference check directly test whether the aide can analyze bills under time pressure. Relying on university prestige alone misses how well a candidate actually drafts and communicates policy.",
+      "form": "A",
+      "id": "onet-11-1031-00-04",
+      "options": [
+        "Select the finalist recommended by a major campaign donor to build strong goodwill",
+        "Give both a short bill-briefing test and contact past work references",
+        "Hire whichever candidate graduated from the highest-ranked university program",
+        "Choose the finalist who agrees with the legislator on every personal topic"
+      ],
+      "points": 1,
+      "prompt": "A legislator is hiring a policy aide to draft bills and brief them before floor debates. Two finalists have strong resumes. What best helps choose between them?",
+      "skillId": "work-4-a-4-c-2-a-3",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 1,
+      "difficulty": 2,
+      "explanation": "Conferring privately with colleagues uncovers specific objections and allows compromise or strategy adjustments before the floor vote. Pressuring them publicly often hardens opposition and damages working relationships.",
+      "form": "A",
+      "id": "onet-11-1031-00-05",
+      "options": [
+        "Publicly criticize the three colleagues in a press statement to pressure their votes",
+        "Meet with the colleagues early to hear their objections and align strategy",
+        "Pull the entire budget bill off the agenda before asking what they dislike",
+        "Ignore their concerns and hope enough supporters show up on voting day"
+      ],
+      "points": 1,
+      "prompt": "Before a floor vote on a budget bill, a legislator learns that three committee colleagues plan to oppose a key clause. What should the legislator do next?",
+      "skillId": "work-4-a-4-a-2-c-14",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 3,
+      "difficulty": 3,
+      "explanation": "Bringing both committee chairs and staff together resolves the conflicting dates before floor debate and preserves support for the policy. Sending both versions to the floor risks passing contradictory legal deadlines.",
+      "form": "A",
+      "id": "onet-11-1031-00-06",
+      "options": [
+        "Ask the chamber speaker to send both conflicting bills to the floor as written",
+        "Back the bill from the larger committee and tell the other chair to step aside",
+        "Delay both bills until the next legislative term so tensions between chairs cool",
+        "Hold a joint meeting of both chairs and staff to merge timelines into one bill"
+      ],
+      "points": 1,
+      "prompt": "Two legislative committees drafted separate water-safety bills with conflicting compliance dates. Both chairs want their version passed first. How should a member coordinating the session resolve this?",
+      "skillId": "work-4-a-4-a-2-c-14",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 0,
+      "difficulty": 1,
+      "explanation": "An investigative hearing must gather complete, balanced evidence through structured questioning of all sides. Hearing only one viewpoint prevents the committee from uncovering legal or practical problems with the rule.",
+      "form": "A",
+      "id": "onet-11-1031-00-07",
+      "options": [
+        "Give opposing witnesses fair time and ask focused fact-finding questions",
+        "Invite only witnesses who already agree with repealing the licensing rule",
+        "Announce the committee's final decision before hearing all witness evidence",
+        "Allow audience members to interrupt witnesses whenever they dispute a claim"
+      ],
+      "points": 1,
+      "prompt": "A legislative committee is holding a hearing to investigate complaints that a licensing rule unfairly blocks qualified workers. What is the chair's main role during testimony?",
+      "skillId": "work-4-a-1-a-1-c-6",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 2,
+      "difficulty": 2,
+      "explanation": "Asking for specific dates and source records allows the committee to test conflicting claims against objective evidence. Assuming a public official is always right undermines independent legislative oversight.",
+      "form": "A",
+      "id": "onet-11-1031-00-08",
+      "options": [
+        "Accept the agency official's version automatically because they hold public office",
+        "End the hearing immediately because the two witnesses cannot agree on the facts",
+        "Ask both for specific dates and written records to verify each timeline",
+        "Tell the two witnesses to resolve their dispute privately outside the room"
+      ],
+      "points": 1,
+      "prompt": "During an oversight hearing on municipal procurement, an agency official and a contractor give opposite accounts of a contract award. What should the questioning legislator do?",
+      "skillId": "work-4-a-1-a-1-c-6",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 0,
+      "difficulty": 2,
+      "explanation": "Nonpartisan research and regulatory reports give a legislator accurate technical grounding without commercial bias. Relying solely on one utility's talking points risks overlooking consumer costs or competing technologies.",
+      "form": "A",
+      "id": "onet-11-1031-00-09",
+      "options": [
+        "Read nonpartisan policy briefs, regulator reports, and independent research",
+        "Rely only on talking points prepared by the region's largest electric utility",
+        "Wait until energy bills reach the floor and read only the short vote summaries",
+        "Track daily social media posts from political commentators about power bills"
+      ],
+      "points": 1,
+      "prompt": "A legislator just joined the energy and utilities committee with little prior background in power grids. How should they build reliable subject knowledge?",
+      "skillId": "work-4-a-2-b-3-a-8",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 2,
+      "difficulty": 3,
+      "explanation": "International trade shifts can change supply chains and alter whether a local tax incentive achieves its goal. Canceling the bill based only on an initial headline reacts before checking the actual economic impact.",
+      "form": "A",
+      "id": "onet-11-1031-00-10",
+      "options": [
+        "Ignore the foreign announcement because local tax bills apply only within borders",
+        "Cancel the tax credit immediately based on the first news headline about trade",
+        "Check trade briefings to see how the restrictions affect local plant viability",
+        "Ask local voters in a quick poll how they feel about international trade rules"
+      ],
+      "points": 1,
+      "prompt": "While a legislature debates a local semiconductor tax credit, a major trading partner announces new export restrictions on chip equipment. What should a committee member do?",
+      "skillId": "work-4-a-2-b-3-a-8",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 1,
+      "difficulty": 1,
+      "explanation": "Direct visits, rider conversations, and feedback logs reveal whether the barrier is confusing forms, hours, or technology. Assuming price is the problem can miss the real operational obstacle.",
+      "form": "A",
+      "id": "onet-11-1031-00-11",
+      "options": [
+        "Assume riders dislike the ticket price and propose cutting fees without asking",
+        "Visit renewal counters, talk with riders, and review local feedback logs",
+        "Read only the transit agency's annual brochure praising its own service",
+        "Ask fellow council members who never ride transit what changes they prefer"
+      ],
+      "points": 1,
+      "prompt": "Residents complain that a city transit pass is hard to renew. How can a council member best learn what specific problems riders face?",
+      "skillId": "work-4-a-1-a-1-n-2",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 3,
+      "difficulty": 2,
+      "explanation": "Working parents often cannot attend daytime meetings, so outreach at different hours and locations is needed to capture real district needs. Relying only on five attendees would skew the grant toward one group.",
+      "form": "A",
+      "id": "onet-11-1031-00-12",
+      "options": [
+        "Design the grant solely around the five attendees' requests since they showed up",
+        "Conclude that families in other neighborhoods do not need childcare support",
+        "Cancel the childcare grant program because meeting attendance was too low",
+        "Hold evening outreach calls and visit workplaces across other neighborhoods"
+      ],
+      "points": 1,
+      "prompt": "A town hall about a new childcare grant draws only five daytime attendees, all from one neighborhood. What should the legislator do to understand district-wide needs?",
+      "skillId": "work-4-a-1-a-1-n-2",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 3,
+      "difficulty": 2,
+      "explanation": "Categorizing calls by issue and area creates reliable data showing which needs are growing and where. Relying on memory causes staff to overcount recent or dramatic calls instead of true trends.",
+      "form": "A",
+      "id": "onet-11-1031-00-13",
+      "options": [
+        "Delete call notes weekly so staff stay focused on the newest callers",
+        "Record only calls from residents who threaten to vote against the member",
+        "Rely on staff memory at the end of the year to recall frequent topics",
+        "Log each call by issue type and neighborhood in a shared tracking sheet"
+      ],
+      "points": 1,
+      "prompt": "A legislator's office receives hundreds of constituent calls each month about different problems. How should the office collect data to spot the biggest community needs?",
+      "skillId": "work-4-a-1-a-1-n-5",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 1,
+      "difficulty": 3,
+      "explanation": "A random household sample using multiple accessible formats reaches both current library users and residents who cannot visit a branch. Surveying only inside the library misses people who may rely most on mobile vans.",
+      "form": "A",
+      "id": "onet-11-1031-00-14",
+      "options": [
+        "Post an open online poll on a single advocacy blog and share the link once",
+        "Survey a random sample of households by mail, phone, and multilingual forms",
+        "Survey only people already checking out books inside the main library branch",
+        "Ask neighborhood association presidents to guess which service residents want"
+      ],
+      "points": 1,
+      "prompt": "A legislator wants survey data on whether residents prefer extended library hours or mobile book vans. Which collection method gives the most accurate picture of district needs?",
+      "skillId": "work-4-a-1-a-1-n-5",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 2,
+      "difficulty": 1,
+      "explanation": "Budget decisions should target resources where service data reveals a clear gap. Splitting new funds equally across all districts leaves the east district's severe response delay unaddressed.",
+      "form": "A",
+      "id": "onet-11-1031-00-15",
+      "options": [
+        "Split new ambulance funds equally across every district to avoid floor debate",
+        "Reduce east district street funding until ambulance response speeds improve",
+        "Propose placing a new ambulance unit or station in the east district",
+        "Ignore the gap because the overall citywide average still meets its target"
+      ],
+      "points": 1,
+      "prompt": "City data shows emergency ambulance response times are twice as long in the east district as elsewhere. How should an alderman use this data during budget talks?",
+      "skillId": "work-4-a-2-a-4-g-12",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 0,
+      "difficulty": 2,
+      "explanation": "Comparing raw counts against the total number of businesses shows District B applies at a higher rate than District A. Moving all staff to District A based on raw totals would misread actual demand.",
+      "form": "A",
+      "id": "onet-11-1031-00-16",
+      "options": [
+        "District B has a higher application rate, so check barriers in both areas",
+        "District B owners do not want loans, so move all outreach staff to District A",
+        "District A is overloaded, so pause loan applications from District B firms",
+        "Both districts need identical outreach because raw totals always tell the story"
+      ],
+      "points": 1,
+      "prompt": "A legislator sees that District A had 400 small-business loan applications while District B had 120. District A has four times as many businesses. What does this mean for outreach?",
+      "skillId": "work-4-a-2-a-4-g-12",
+      "type": "mcq"
+    },
+    {
+      "checklist": [
+        "Reviews the nominee's relevant qualifications and past ethics or governance record",
+        "Examines potential conflicts of interest from former lobbying clients",
+        "Questions the nominee on cooling-off rules or recusal plans before voting"
+      ],
+      "difficulty": 2,
+      "form": "A",
+      "id": "onet-11-1031-00-17",
+      "points": 3,
+      "prompt": "An executive nominates a former lobbyist to chair the public ethics board, and your committee must vote on the appointment. In 2 to 5 sentences, describe how you would evaluate this nominee before voting.",
+      "skillId": "work-4-a-4-c-2-a-3",
+      "type": "short"
+    },
+    {
+      "checklist": [
+        "Meets with opposing-party colleagues early to identify their transit priorities",
+        "Proposes a shared compromise or amendment linking rural and urban transport needs",
+        "Confirms vote commitments and floor strategy with coalition members before debate"
+      ],
+      "difficulty": 2,
+      "form": "A",
+      "id": "onet-11-1031-00-18",
+      "points": 3,
+      "prompt": "You want to pass a rural road repair bill, but members of the opposing party control half the votes and favor urban transit. In 2 to 5 sentences, explain how you would confer with colleagues to reach a workable agreement.",
+      "skillId": "work-4-a-4-a-2-c-14",
+      "type": "short"
+    },
+    {
+      "checklist": [
+        "Invites balanced witnesses, including tenants, landlords, and housing enforcement officials",
+        "Collects relevant lease templates, eviction notices, or agency records beforehand",
+        "Sets clear time rules and asks fact-based questions to identify specific legal gaps"
+      ],
+      "difficulty": 2,
+      "form": "A",
+      "id": "onet-11-1031-00-19",
+      "points": 3,
+      "prompt": "Residents report that landlords are using legal loopholes to evict tenants without notice. Your committee will hold an investigative hearing. In 2 to 5 sentences, explain how you would prepare and run the hearing.",
+      "skillId": "work-4-a-1-a-1-c-6",
+      "type": "short"
+    },
+    {
+      "checklist": [
+        "Identifies existing zoning, building safety, and utility laws that conflict with the bill",
+        "Estimates impacts on water, sewer, parking, and local school or transit capacity",
+        "Assesses financial effects on homeowners, renters, and nearby property services",
+        "Gathers input from city planners, housing groups, and affected neighborhood residents",
+        "Summarizes trade-offs and drafts any needed amendments before committee debate"
+      ],
+      "difficulty": 3,
+      "form": "A",
+      "id": "onet-11-1031-00-20",
+      "points": 5,
+      "prompt": "Practical task: A bill proposes allowing small backyard rental homes on every residential lot to ease housing shortages. Before committee debate, list in order the steps you would take to analyze the legal and community impact of this change.",
+      "skillId": "work-4-a-2-a-4-i-3",
+      "type": "practical"
+    }
+  ],
+  "reviewed": false,
+  "roleId": "onet-11-1031-00"
+}

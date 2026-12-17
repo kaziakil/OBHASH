@@ -1,0 +1,336 @@
+{
+ "roleId": "junior-data-analyst",
+ "reviewed": false,
+ "questions": [
+  {
+   "id": "junior-data-analyst-01",
+   "skillId": "sql",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 2,
+   "prompt": "You need a monthly sales report showing every product category, even categories with zero sales in the `orders` table. You join `categories` to `orders` on `category_id`. Which join keeps all categories?",
+   "options": [
+    "An INNER JOIN from categories to orders",
+    "A LEFT JOIN from categories to orders",
+    "A RIGHT JOIN from categories to orders",
+    "A CROSS JOIN between categories and orders"
+   ],
+   "answerIndex": 1,
+   "explanation": "A LEFT JOIN keeps every row from the first table (`categories`) and fills unmatched `orders` columns with NULL. A RIGHT JOIN keeps all rows from `orders` instead and drops categories with no sales.",
+   "points": 1
+  },
+  {
+   "id": "junior-data-analyst-02",
+   "skillId": "sql",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 3,
+   "prompt": "Your query joins `customers` (left) and `orders` (right) with `LEFT JOIN`, then adds `WHERE orders.status = 'paid'`. Why does the report now omit customers without orders?",
+   "options": [
+    "LEFT JOIN automatically drops rows that have NULL keys",
+    "Status values must be filtered using the HAVING clause",
+    "Customer IDs require a PRIMARY KEY before joining tables",
+    "Filtering the right table in WHERE drops NULL rows"
+   ],
+   "answerIndex": 3,
+   "explanation": "In a LEFT JOIN, unmatched right-table columns are NULL, so testing `orders.status = 'paid'` in `WHERE` removes those rows. Moving that condition into the `ON` clause preserves customers without orders.",
+   "points": 1
+  },
+  {
+   "id": "junior-data-analyst-03",
+   "skillId": "excel",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 1,
+   "prompt": "In Microsoft Excel, you have 5,000 sales rows with columns for Region, Product, and Revenue. You want to quickly summarize total revenue by Region and Product for a weekly update. Which feature is best?",
+   "options": [
+    "Apply Conditional Formatting with color scales",
+    "Use Find and Replace on the Region column",
+    "Insert a PivotTable grouped by both fields",
+    "Sort the Revenue column from high to low"
+   ],
+   "answerIndex": 2,
+   "explanation": "A PivotTable groups rows by Region and Product and calculates revenue totals without manual formulas. Sorting or conditional formatting changes display order or colors without computing group totals.",
+   "points": 1
+  },
+  {
+   "id": "junior-data-analyst-04",
+   "skillId": "excel",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 2,
+   "prompt": "You copy an Excel formula `=VLOOKUP(A2, D2:F50, 3, FALSE)` down a column, and lower rows return `#N/A` even though matching values exist near the top of `D2:F50`. Why?",
+   "options": [
+    "The lookup range shifted down without dollar signs",
+    "The third column must be sorted alphabetically first",
+    "FALSE requires an exact match on column numbers only",
+    "VLOOKUP only works across two separate workbooks"
+   ],
+   "answerIndex": 0,
+   "explanation": "Relative references shift when copied down, so `D2:F50` moves past the top rows of the lookup table. Locking the range as `$D$2:$F$50` keeps it fixed, and `FALSE` does not require sorting.",
+   "points": 1
+  },
+  {
+   "id": "junior-data-analyst-05",
+   "skillId": "data-cleaning",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 2,
+   "prompt": "A product revenue column imported from a vendor spreadsheet has currency symbols, commas, and extra spaces, so your tool reads it as text. What should you do before summing revenue?",
+   "options": [
+    "Strip symbols and spaces, then convert to numeric",
+    "Sort the column alphabetically to group similar strings",
+    "Replace all blank cells with zero before running totals",
+    "Format the cells as currency without changing values"
+   ],
+   "answerIndex": 0,
+   "explanation": "Display formatting does not change underlying text values, so calculations still fail or ignore them. Removing non-numeric characters and spaces, then casting to a numeric type, allows accurate aggregation.",
+   "points": 1
+  },
+  {
+   "id": "junior-data-analyst-06",
+   "skillId": "data-cleaning",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 3,
+   "prompt": "A customer table has duplicate accounts for the same person: one has an updated email and blank phone, and the other has an old email and a valid phone. What is the best cleaning approach?",
+   "options": [
+    "Delete both rows and wait for the next monthly sync",
+    "Keep whichever row appears first and drop the other",
+    "Merge the latest email and valid phone into one",
+    "Leave both rows in place so no phone data is lost"
+   ],
+   "answerIndex": 2,
+   "explanation": "Merging keeps the most recent email and the valid phone in one complete record. Simply keeping the first row discards valid contact details, while leaving both rows inflates customer counts.",
+   "points": 1
+  },
+  {
+   "id": "junior-data-analyst-07",
+   "skillId": "data-visualization",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 1,
+   "prompt": "An executive asks to see monthly subscription revenue over the past 24 months to spot seasonal patterns and overall growth. Which chart type shows this trend most clearly?",
+   "options": [
+    "A pie chart split into 24 monthly slices",
+    "A scatter plot with no connecting lines",
+    "A horizontal bar chart sorted by revenue",
+    "A line chart with months along the x-axis"
+   ],
+   "answerIndex": 3,
+   "explanation": "A line chart connects sequential time points so executives can immediately see upward growth and seasonal dips. Sorting bars by revenue breaks time order, and a 24-slice pie chart is unreadable.",
+   "points": 1
+  },
+  {
+   "id": "junior-data-analyst-08",
+   "skillId": "data-visualization",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 2,
+   "prompt": "You build a bar chart comparing quarterly support ticket counts across four regions: 1,020, 1,040, 1,050, and 1,080. A teammate suggests starting the y-axis at 1,000 to make differences stand out. Why should you avoid this?",
+   "options": [
+    "Bar charts cannot display values above one thousand",
+    "A non-zero axis exaggerates small differences",
+    "Starting at zero hides seasonal ticket patterns",
+    "Gridlines stop working when axes start above zero"
+   ],
+   "answerIndex": 1,
+   "explanation": "Bar length encodes value, so starting a bar chart above zero makes a 6% difference look several times larger. Keeping the y-axis at zero prevents stakeholders from misreading minor variations as major shifts.",
+   "points": 1
+  },
+  {
+   "id": "junior-data-analyst-09",
+   "skillId": "power-bi",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 2,
+   "prompt": "In Power BI, you add a Region slicer from the `Stores` table. Two sales visuals update when you select a region, but a `Returns` table visual stays unchanged. What should you check first?",
+   "options": [
+    "Whether the report's scheduled refresh ran today",
+    "Whether Row-Level Security hides the `Returns` page",
+    "Whether the `Returns` visual is sorted by date",
+    "Whether `Stores` relates to `Returns` in the model"
+   ],
+   "answerIndex": 3,
+   "explanation": "For a slicer on `Stores` to filter `Returns`, an active relationship must connect those tables in the data model. Scheduled refresh controls data freshness rather than cross-table filtering.",
+   "points": 1
+  },
+  {
+   "id": "junior-data-analyst-10",
+   "skillId": "power-bi",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 3,
+   "prompt": "In Power BI, you create a calculated column `Margin % = Profit / Revenue` on each order row, then display its average by region. Why do regional totals look wrong compared to `DIVIDE(SUM(Profit), SUM(Revenue))`?",
+   "options": [
+    "Calculated columns ignore regional slicers at runtime",
+    "Averaging row ratios gives equal weight to tiny orders",
+    "DIVIDE rounds every regional percentage to a whole number",
+    "SUM cannot aggregate columns inside a Power BI visual"
+   ],
+   "answerIndex": 1,
+   "explanation": "Averaging a row-level ratio gives small and large orders equal weight, skewing the regional margin. A measure dividing total profit by total revenue weights each order by its actual revenue.",
+   "points": 1
+  },
+  {
+   "id": "junior-data-analyst-11",
+   "skillId": "statistics",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 1,
+   "prompt": "You analyze order values for an online store. Most orders are between 20 and 60, but three corporate orders are over 15,000. Which metric best represents a typical order value?",
+   "options": [
+    "The median order value",
+    "The mean order value",
+    "The range of order values",
+    "The standard deviation"
+   ],
+   "answerIndex": 0,
+   "explanation": "The median shows the middle order value and resists extreme corporate orders. The mean is pulled upward by those outliers and overstates what a typical customer spends.",
+   "points": 1
+  },
+  {
+   "id": "junior-data-analyst-12",
+   "skillId": "statistics",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 2,
+   "prompt": "Your analysis finds a strong positive correlation (r = 0.85) between monthly ice cream sales and monthly sunscreen sales. What is the safest conclusion to put in your strategy report?",
+   "options": [
+    "Buying ice cream directly causes customers to buy sunscreen",
+    "Cutting sunscreen prices will directly boost ice cream sales",
+    "Both rise together, possibly driven by a third factor",
+    "An r of 0.85 proves there is no relationship at all"
+   ],
+   "answerIndex": 2,
+   "explanation": "Correlation measures how two variables move together, not whether one causes the other. A shared factor such as warm weather can drive higher sales of both products at the same time.",
+   "points": 1
+  },
+  {
+   "id": "junior-data-analyst-13",
+   "skillId": "python-pandas",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 2,
+   "prompt": "In Python pandas, `df` holds daily transactions with columns `region` and `revenue`. You want total revenue for each region as a summary table. Which expression produces this?",
+   "options": [
+    "`df.sort_values('region')['revenue']`",
+    "`df.merge('region', on='revenue')`",
+    "`df.groupby('region')['revenue'].sum()`",
+    "`df.pivot_table('region', values='sum')`"
+   ],
+   "answerIndex": 2,
+   "explanation": "`groupby('region')['revenue'].sum()` groups the rows by region and sums revenue for each group. `sort_values` only reorders rows without aggregating them.",
+   "points": 1
+  },
+  {
+   "id": "junior-data-analyst-14",
+   "skillId": "python-pandas",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 3,
+   "prompt": "In pandas, `orders` has 1,000 rows (`order_id`, `customer_id`, `amount`) and `contacts` has 1,200 rows with multiple contacts per `customer_id`. After `pd.merge(orders, contacts, on='customer_id', how='left')`, total `amount` doubles. Why?",
+   "options": [
+    "One-to-many matches duplicated order rows",
+    "Left merges always sum duplicate amounts",
+    "Missing customer IDs became negative amounts",
+    "The merge sorted both tables alphabetically"
+   ],
+   "answerIndex": 0,
+   "explanation": "When a customer has multiple rows in `contacts`, a left merge repeats that customer's order row for each contact, inflating `amount` totals. Deduplicating `contacts` before merging prevents this fan-out.",
+   "points": 1
+  },
+  {
+   "id": "junior-data-analyst-15",
+   "skillId": "critical-thinking",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 1,
+   "prompt": "Before sending your weekly sales report, you notice total revenue jumped 300% yesterday while order count stayed normal. What should you do first?",
+   "options": [
+    "Send the report immediately so managers see the win",
+    "Check yesterday's rows for errors or bulk buys",
+    "Delete yesterday's data and use last week's number",
+    "Change the chart scale so the spike looks smaller"
+   ],
+   "answerIndex": 1,
+   "explanation": "A sudden 300% revenue jump without matching order volume often signals a data error, duplicate load, or unusual bulk purchase. Inspecting the underlying rows prevents sending wrong numbers to leadership.",
+   "points": 1
+  },
+  {
+   "id": "junior-data-analyst-16",
+   "skillId": "critical-thinking",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 2,
+   "prompt": "A manager asks why East region revenue fell 15% from March to April. You find that East closed 3 of its 10 stores on April 1, while the 7 open stores grew 5%. How should you report this?",
+   "options": [
+    "Report only the 15% drop to keep it brief",
+    "Exclude April completely from the regional table",
+    "Report only the 5% growth to reassure leadership",
+    "Show both the 15% drop and the 5% store growth"
+   ],
+   "answerIndex": 3,
+   "explanation": "Reporting both total revenue and same-store performance explains that the 15% drop came from store closures rather than falling demand. Showing only one number would mislead strategic decisions.",
+   "points": 1
+  },
+  {
+   "id": "junior-data-analyst-17",
+   "skillId": "excel",
+   "form": "A",
+   "type": "short",
+   "difficulty": 2,
+   "prompt": "A manager wants an Excel summary table showing total revenue for each Region and Product Category, plus revenue per order. Some combinations currently have zero orders and show `#DIV/0!`. Explain in 2 to 5 sentences which formulas you would use to calculate both values cleanly.",
+   "checklist": [
+    "Uses SUMIFS and COUNTIFS to compute total revenue and order count by both Region and Product Category",
+    "Divides total revenue by order count to calculate revenue per order",
+    "Wraps the division in IFERROR (or an IF check for zero count) to avoid `#DIV/0!` errors"
+   ],
+   "points": 3
+  },
+  {
+   "id": "junior-data-analyst-18",
+   "skillId": "data-cleaning",
+   "form": "A",
+   "type": "short",
+   "difficulty": 2,
+   "prompt": "You receive a regional sales CSV from field offices. Dates appear in mixed formats like `04/05/2025` and `2025-05-04`, some `quantity` cells are negative, and several `region` cells are blank. In 2 to 5 sentences, describe how you would clean and validate this file before reporting.",
+   "checklist": [
+    "Standardizes all dates into one consistent format and verifies day-month order",
+    "Investigates or flags negative quantities to separate valid returns from data-entry errors",
+    "Fills blank regions from lookup records or assigns an explicit Unknown category before aggregating"
+   ],
+   "points": 3
+  },
+  {
+   "id": "junior-data-analyst-19",
+   "skillId": "data-visualization",
+   "form": "A",
+   "type": "short",
+   "difficulty": 2,
+   "prompt": "A colleague built an executive sales dashboard with 12 colorful 3D pie charts on one screen, no chart titles, and raw column names like `cust_seg_cd`. In 2 to 5 sentences, describe three specific improvements you would make so executives can read it quickly.",
+   "checklist": [
+    "Replaces 3D pie charts with simpler charts such as bar or line charts for clearer comparisons",
+    "Reduces visual clutter by trimming excess charts and limiting colors to highlight key metrics",
+    "Adds descriptive chart titles and replaces raw technical field names with plain business labels"
+   ],
+   "points": 3
+  },
+  {
+   "id": "junior-data-analyst-20",
+   "skillId": "sql",
+   "form": "A",
+   "type": "practical",
+   "difficulty": 3,
+   "prompt": "Practical task: A stakeholder reports that your monthly SQL revenue query shows double the expected total for one region and omits regions with zero sales. You join `regions`, `orders`, and `order_items`. List the steps, in order, you would take to diagnose, fix, and verify the query.",
+   "checklist": [
+    "Checks table granularity and join keys to find one-to-many fan-out duplicating order rows",
+    "Aggregates `order_items` before joining (or sums item totals directly) to stop double-counting",
+    "Uses a LEFT JOIN starting from `regions` and places right-table filters in the ON clause so zero-sales regions stay",
+    "Checks and filters out cancelled or test orders according to business rules",
+    "Verifies the updated totals against raw order sums or a trusted reference before publishing"
+   ],
+   "points": 5
+  }
+ ]
+}

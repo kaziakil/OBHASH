@@ -1,0 +1,336 @@
+{
+  "questions": [
+    {
+      "answerIndex": 2,
+      "difficulty": 2,
+      "explanation": "Solvents from underground tanks can leak into soil and groundwater even when surface concrete looks intact, so targeted sampling is needed. Removing soil before testing wastes budget on unknown conditions.",
+      "form": "A",
+      "id": "onet-11-9199-11-01",
+      "options": [
+        "Approve the site for light construction since the concrete floor shows no cracks",
+        "Remove the concrete floor immediately and haul all underlying soil off-site",
+        "Collect soil gas and groundwater samples near the former tank locations",
+        "Interview neighbors only and skip sampling unless odors are reported"
+      ],
+      "points": 1,
+      "prompt": "During an initial review of a former dry-cleaning property, historical records show underground solvent tanks were once used. The concrete floor looks intact. What should you do next to check for contamination?",
+      "skillId": "work-4-a-1-a-1-j-6",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 0,
+      "difficulty": 3,
+      "explanation": "Rainwater can carry contaminants from buried slag downhill into shallow groundwater and nearby stream sediment. Sampling uphill bedrock or the clean front entrance misses the active migration pathway.",
+      "form": "A",
+      "id": "onet-11-9199-11-02",
+      "options": [
+        "Stream sediment and shallow groundwater downgradient from the buried slag",
+        "Air quality inside the existing front office building near the main road",
+        "Additional surface soil spots along the paved entrance used by delivery trucks",
+        "Deep bedrock wells uphill from the former foundry structures and slag pile"
+      ],
+      "points": 1,
+      "prompt": "A former foundry site has clean shallow soil samples near the main road, but buried slag lies under the back lot next to a stream. Heavy rain just ended. Where should you prioritize sampling now?",
+      "skillId": "work-4-a-1-a-1-j-6",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 3,
+      "difficulty": 1,
+      "explanation": "Fencing, dust controls, and active safety plans protect workers and neighbors once digging disturbs contaminated soil. Hauling unsorted soil or installing park features first creates safety and cost problems.",
+      "form": "A",
+      "id": "onet-11-9199-11-03",
+      "options": [
+        "Order playground equipment early so park installation faces no shipping delays",
+        "Haul all surface dirt off-site before checking which zones are actually clean",
+        "Plant native shrubs along the property fence before heavy trucks enter the lot",
+        "Verify site fencing, dust controls, and safety plans are active on site"
+      ],
+      "points": 1,
+      "prompt": "A crew is starting soil cleanup on a former factory lot that will become a public park. What is your first step before heavy digging begins?",
+      "skillId": "work-4-a-4-b-4-j-7",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 1,
+      "difficulty": 2,
+      "explanation": "When cleanup progress stalls, reviewing monitoring data lets the team diagnose why contaminants persist and adapt the design. Blindly increasing pumping or ignoring stalled wells wastes money and risks regulatory failure.",
+      "form": "A",
+      "id": "onet-11-9199-11-04",
+      "options": [
+        "Shut down the treatment system early and close out the project records",
+        "Review well data with engineers to adjust the treatment approach",
+        "Double the pumping rate right away without checking system capacity",
+        "Stop testing the stalled wells and sample only clean perimeter wells"
+      ],
+      "points": 1,
+      "prompt": "Six months into a groundwater treatment project, monitoring wells show contaminant levels have stopped dropping. What should you do to keep the project on track?",
+      "skillId": "work-4-a-4-b-4-j-7",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 1,
+      "difficulty": 2,
+      "explanation": "Grant reviewers fund projects with realistic budgets, clear schedules, and measurable community benefits such as new jobs or housing. Raw lab tables or vague reuse plans leave reviewers unsure whether the project will succeed.",
+      "form": "A",
+      "id": "onet-11-9199-11-05",
+      "options": [
+        "A promise that city leaders will pick a reuse idea after cleanup finishes",
+        "Realistic cleanup cost estimates tied to a clear reuse plan and jobs",
+        "Raw laboratory data tables attached without explaining the site risks",
+        "A broad budget request with no fixed milestones or cleanup timeline"
+      ],
+      "points": 1,
+      "prompt": "You are preparing a grant application to fund soil cleanup at a vacant riverfront warehouse. Which detail strengthens the funding request most?",
+      "skillId": "work-4-a-3-b-6-g-4",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 3,
+      "difficulty": 3,
+      "explanation": "Reviewers reject applications that cannot pay for a complete cleanup, so pairing the grant with committed matching funds or clear phases proves viability. Cutting testing or asking to waive program caps undermines project feasibility.",
+      "form": "A",
+      "id": "onet-11-9199-11-06",
+      "options": [
+        "Cut essential soil testing from the budget so the total fits the grant cap",
+        "Submit the full project cost and ask the grant program to waive its cap",
+        "Apply only for early planning money and leave cleanup funding unaddressed",
+        "Pair the grant request with committed matching funds or a phased cleanup"
+      ],
+      "points": 1,
+      "prompt": "A brownfield cleanup will cost more than a single grant's maximum limit. How should you structure the funding proposal so reviewers see a viable project?",
+      "skillId": "work-4-a-3-b-6-g-4",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 0,
+      "difficulty": 1,
+      "explanation": "A spreadsheet lets you line up each cost item side by side and calculate totals accurately across bids. Slides, prose summaries, or email threads cannot automatically compare or recalculate line items.",
+      "form": "A",
+      "id": "onet-11-9199-11-07",
+      "options": [
+        "A spreadsheet with task rows and formulas to total each bid",
+        "A slide deck containing pasted images of each contractor quote",
+        "A word processor summarizing each contractor bid in short paragraphs",
+        "An email thread forwarding each contractor quote directly to finance"
+      ],
+      "points": 1,
+      "prompt": "You need to compare cleanup cost estimates from three environmental contractors across excavation, hauling, and testing tasks. Which software tool is best for organizing and totaling these bids?",
+      "skillId": "sw-business-software-applications",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 2,
+      "difficulty": 2,
+      "explanation": "Task dependencies ensure that a delay in well installation updates later sampling and grading dates automatically. They track sequence and timing rather than dividing budgets or hiding unfinished work.",
+      "form": "A",
+      "id": "onet-11-9199-11-08",
+      "options": [
+        "To hide unfinished tasks from regulators during monthly progress updates",
+        "To divide the total remediation budget evenly across every calendar month",
+        "To automatically shift downstream dates if well installation falls behind",
+        "To assign every field task to a single contractor without overlapping work"
+      ],
+      "points": 1,
+      "prompt": "In project scheduling software, your team links groundwater well installation, sampling, and lab review before final site grading. Why should you link these tasks as dependencies?",
+      "skillId": "sw-business-software-applications",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 0,
+      "difficulty": 2,
+      "explanation": "Listening respectfully and checking whether crews are following traffic and dust rules resolves issues quickly while keeping compliance on track. Dismissing concerns or shifting blame to drivers damages community trust.",
+      "form": "A",
+      "id": "onet-11-9199-11-09",
+      "options": [
+        "Listen calmly, check the site truck and dust plan, and follow up promptly",
+        "Tell the owner that cleanup work takes priority over local businesses",
+        "Ask the truck drivers to resolve parking complaints directly with callers",
+        "Pause all cleanup work for a month until the bakery closes for repairs"
+      ],
+      "points": 1,
+      "prompt": "A nearby bakery owner calls upset that remediation trucks are blocking customer parking and raising dust. What should you do first?",
+      "skillId": "onet-customer-and-personal-service",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 2,
+      "difficulty": 3,
+      "explanation": "Clients need transparent updates on safety and legal risks along with realistic schedule or phasing alternatives. Cutting cleanup depth creates liability, while staying silent until final costs arrive delays key decisions.",
+      "form": "A",
+      "id": "onet-11-9199-11-10",
+      "options": [
+        "Agree to the original handover date and reduce cleanup depth to finish fast",
+        "Wait to reply until every lab test confirms the final extra project cost",
+        "Explain the safety and compliance risks clearly and offer revised options",
+        "Tell the client to hire another manager if the original schedule matters"
+      ],
+      "points": 1,
+      "prompt": "Midway through cleanup, soil testing reveals deeper contamination that will delay a client's planned building opening. The client asks you to keep the original handover date anyway. How should you respond?",
+      "skillId": "onet-customer-and-personal-service",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 1,
+      "difficulty": 1,
+      "explanation": "Cleanup standards for industrial sites assume lower human exposure than homes, where residents and children spend more time. Changing to housing requires additional cleanup or protective measures approved by environmental regulators.",
+      "form": "A",
+      "id": "onet-11-9199-11-11",
+      "options": [
+        "The builder only needs to add fresh topsoil and grass over the old cap",
+        "Further cleanup and agency approval for residential use are required",
+        "No extra steps are needed once the industrial closure letter is issued",
+        "City staff can allow housing right away if neighbors sign a local petition"
+      ],
+      "points": 1,
+      "prompt": "A brownfield site is cleaned up only to industrial standards, leaving low-level contamination safely capped under pavement. What must happen before someone builds homes there later?",
+      "skillId": "onet-law-and-government",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 3,
+      "difficulty": 2,
+      "explanation": "Stopping work nearby, securing the area, and notifying regulators protects workers and meets mandatory reporting laws for unknown hazardous releases. Diluting, ignoring, or trashing leaking drums violates environmental law.",
+      "form": "A",
+      "id": "onet-11-9199-11-12",
+      "options": [
+        "Mix the drum contents into clean fill soil to dilute any odor",
+        "Finish digging around the drums and leave them until project end",
+        "Load the leaking drums into regular municipal trash dumpsters",
+        "Stop digging nearby, secure the zone, and notify regulators"
+      ],
+      "points": 1,
+      "prompt": "While excavating soil at a former warehouse, a crew uncovers corroded metal drums leaking an unknown chemical. What does environmental compliance require next?",
+      "skillId": "onet-law-and-government",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 3,
+      "difficulty": 2,
+      "explanation": "Removing the mobile solvent hotspot stops deeper groundwater spread, while a protective cap blocks contact with low-level surface metals within budget. Spreading contaminated soil is illegal and leaves risks in place.",
+      "form": "A",
+      "id": "onet-11-9199-11-13",
+      "options": [
+        "Leave the solvent hotspot untreated and pave only the clean entrance road",
+        "Spread the solvent soil across the whole lot to lower average test values",
+        "Remove only the surface weeds and cancel all groundwater monitoring plans",
+        "Remove the solvent hotspot and place a protective cap over the metals"
+      ],
+      "points": 1,
+      "prompt": "A former factory lot has a small pocket of heavy solvent contamination and wide, low-level metals near the surface. Full soil removal exceeds the budget. Which cleanup strategy solves both safely?",
+      "skillId": "onet-complex-problem-solving",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 1,
+      "difficulty": 3,
+      "explanation": "Installing a vapor barrier and sub-slab venting system before pouring concrete blocks indoor vapor buildup while keeping redevelopment on schedule. Relying on open windows is unreliable, and a multi-year halt is unnecessary.",
+      "form": "A",
+      "id": "onet-11-9199-11-14",
+      "options": [
+        "Pour a standard concrete slab right away and instruct staff to open windows",
+        "Add a vapor barrier and sub-slab venting system before pouring concrete",
+        "Halt the entire community center for five years to wait out groundwater",
+        "Skip indoor air planning because outdoor samples already look safe"
+      ],
+      "points": 1,
+      "prompt": "Soil cleanup is done at a future community center, yet deep groundwater still releases volatile vapors. The builder plans to pour the concrete slab next week. What is the best solution?",
+      "skillId": "onet-complex-problem-solving",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 2,
+      "difficulty": 1,
+      "explanation": "Training crews on the new template and making complete logs a condition for payment ensures consistent adoption. Sending an unexplained file or waiting until year-end lets errors keep slowing approvals.",
+      "form": "A",
+      "id": "onet-11-9199-11-15",
+      "options": [
+        "Rewrite past completed project logs yourself without telling contractors",
+        "Wait until year-end reviews to mention missing fields to contractors",
+        "Brief crews on the template and require it before approving invoices",
+        "Send the blank template once by email with no instructions or follow-up"
+      ],
+      "points": 1,
+      "prompt": "Your team keeps receiving incomplete field sampling logs from contractors, slowing project approvals. You create a standard log template. What helps the new process stick?",
+      "skillId": "work-4-a-2-b-1-i-1",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 0,
+      "difficulty": 2,
+      "explanation": "Integrating meeting milestones into standard schedules and providing a clear guide removes guesswork and prevents last-minute delays. Allowing leads to skip meetings or holding them after cleanup defeats the policy.",
+      "form": "A",
+      "id": "onet-11-9199-11-16",
+      "options": [
+        "Add meeting milestones to timelines and provide a standard guide",
+        "Allow each project lead to quietly skip meetings when schedules look tight",
+        "Wait to hold community meetings until all cleanup digging is fully finished",
+        "Require meetings while keeping old deadlines unchanged for every project"
+      ],
+      "points": 1,
+      "prompt": "Your agency adopts a new policy requiring early community meetings on every brownfield project. Project leads worry this will delay schedules. How should you roll out the change?",
+      "skillId": "work-4-a-2-b-1-i-1",
+      "type": "mcq"
+    },
+    {
+      "checklist": [
+        "Installs perimeter controls such as silt fences or berms between work zones and the wetland",
+        "Covers or stabilizes exposed soil stockpiles and limits digging during heavy rain",
+        "Inspects drainage paths and collects or treats dirty stormwater before any discharge"
+      ],
+      "difficulty": 2,
+      "form": "A",
+      "id": "onet-11-9199-11-17",
+      "points": 3,
+      "prompt": "A former bus depot next to a wetland is being graded for reuse, and heavy rain is forecast this week. In 2 to 5 sentences, describe how you will manage on-site crews to prevent contaminated runoff from reaching the wetland.",
+      "skillId": "work-4-a-4-b-4-j-7",
+      "type": "short"
+    },
+    {
+      "checklist": [
+        "Collects existing site assessment results showing the types and extent of contamination",
+        "Estimates cleanup, disposal, and monitoring costs based on the planned reuse",
+        "Confirms site ownership, legal access, and any required matching funds or partners"
+      ],
+      "difficulty": 2,
+      "form": "A",
+      "id": "onet-11-9199-11-18",
+      "points": 3,
+      "prompt": "Your city wants grant funding to clean up an abandoned paint factory for a new job-training center. In 2 to 5 sentences, explain what cost and site information you must gather before writing the funding request.",
+      "skillId": "work-4-a-3-b-6-g-4",
+      "type": "short"
+    },
+    {
+      "checklist": [
+        "Uses spreadsheet or budget software to track and chart planned versus actual cleanup spending",
+        "Uses presentation software to summarize key milestones, risks, and next steps clearly",
+        "Includes maps or schedule visuals to show site locations, cleanup zones, or timeline status"
+      ],
+      "difficulty": 2,
+      "form": "A",
+      "id": "onet-11-9199-11-19",
+      "points": 3,
+      "prompt": "You must present cleanup progress and budget status for four brownfield sites to city leaders. In 2 to 5 sentences, explain which business software tools you would use to prepare the update and what each tool shows.",
+      "skillId": "sw-business-software-applications",
+      "type": "short"
+    },
+    {
+      "checklist": [
+        "Reviews historical site records, permits, and past fuel or chemical storage locations",
+        "Inspects the property for stained soil, floor drains, tanks, and potential migration paths",
+        "Collects targeted soil, groundwater, and soil-gas samples near suspected source areas",
+        "Tests off-site groundwater or neighboring drinking wells if contamination may have spread",
+        "Assesses human health risks for future clinic users and nearby residents against safety standards"
+      ],
+      "difficulty": 3,
+      "form": "A",
+      "id": "onet-11-9199-11-20",
+      "points": 5,
+      "prompt": "Practical task: Your city acquired an old fuel depot with stained soil and floor drains next to homes using well water, and plans to build a clinic. List the steps, in order, to identify all environmental concerns and health risks before designing cleanup.",
+      "skillId": "work-4-a-1-a-1-j-6",
+      "type": "practical"
+    }
+  ],
+  "reviewed": false,
+  "roleId": "onet-11-9199-11"
+}

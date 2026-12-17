@@ -1,0 +1,336 @@
+{
+  "questions": [
+    {
+      "answerIndex": 2,
+      "difficulty": 2,
+      "explanation": "Reporters respond best when you show you read their work and offer useful context rather than an immediate sales pitch. Sending a full catalog or pushing for coverage too early damages trust before any relationship exists.",
+      "form": "A",
+      "id": "onet-11-2032-00-01",
+      "options": [
+        "Send them your full company catalog and ask when they plan to publish a story",
+        "Ask your sales team to call their desk daily until they agree to a meeting",
+        "Send a short note on their recent story and offer useful industry facts",
+        "Wait until launch day and send a mass invite to your public press event"
+      ],
+      "points": 1,
+      "prompt": "A local business reporter often covers your industry, but you have never spoken to them. You want to build a working relationship before your company launches a new service. What should you do first?",
+      "skillId": "work-4-a-4-a-4-a-4",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 0,
+      "difficulty": 3,
+      "explanation": "Separating community feedback from a sales pitch protects trust with the official while keeping future business options open. Combining a pitch into a feedback call makes the relationship feel purely transactional.",
+      "form": "A",
+      "id": "onet-11-2032-00-02",
+      "options": [
+        "Focus the call on event results and set a separate time for business pitches",
+        "Add a brief service overview at the end of the call to save everyone time",
+        "Invite the sales director to join the feedback call and share package options",
+        "Send event feedback by email and invite the official to reach out to sales later"
+      ],
+      "points": 1,
+      "prompt": "A city official who helped your company run a community health fair asks for feedback before planning next year's event. Your sales team wants to pitch paid services during that call. What is your best move?",
+      "skillId": "work-4-a-4-a-4-a-4",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 3,
+      "difficulty": 1,
+      "explanation": "Comparing first drafts with final edited releases directly shows clarity, accuracy, and how much correction the writer needed. Hours spent at a desk measure presence rather than writing quality.",
+      "form": "A",
+      "id": "onet-11-2032-00-03",
+      "options": [
+        "The total number of hours they spent at their desk over six months",
+        "How enthusiastically they speak during Monday team check-ins",
+        "The number of personal followers they gained on social media",
+        "Samples of their drafts compared against final edited releases"
+      ],
+      "points": 1,
+      "prompt": "You are reviewing a junior public relations specialist who wrote press releases for six months. What is the best evidence to use when evaluating their writing quality?",
+      "skillId": "work-4-a-2-a-1-d-4",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 1,
+      "difficulty": 2,
+      "explanation": "A fair quarterly review considers the entire period, recognizing high-impact media wins while still addressing missed deadlines. Rating solely on last week's interview ignores reliability problems that affect the wider team.",
+      "form": "A",
+      "id": "onet-11-2032-00-04",
+      "options": [
+        "Give a top rating because television coverage outweighs routine deadlines",
+        "Review both the strong interview win and the missed deadlines together",
+        "Focus only on the missed deadlines so they learn to improve next quarter",
+        "Skip the review this quarter and wait to see if the pattern continues"
+      ],
+      "points": 1,
+      "prompt": "A media coordinator secured one major television interview last week, but missed three press deadlines earlier in the quarter. How should you evaluate their quarterly performance?",
+      "skillId": "work-4-a-2-a-1-d-4",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 1,
+      "difficulty": 2,
+      "explanation": "Setting one clear owner with a sign-off step removes confusion and prevents mixed messages. Copying you on every message creates a bottleneck without fixing who is responsible.",
+      "form": "A",
+      "id": "onet-11-2032-00-05",
+      "options": [
+        "Take over all client messages yourself for the rest of the launch",
+        "Assign one clear owner for client updates and set a shared sign-off step",
+        "Ask both staff members to copy you on every message they send to clients",
+        "Pause all client updates until the product launch is completely finished"
+      ],
+      "points": 1,
+      "prompt": "Two public relations staff members are posting conflicting updates to clients during a product launch because neither knows who owns client messages. What should you do?",
+      "skillId": "work-4-a-4-b-4-a-13",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 3,
+      "difficulty": 3,
+      "explanation": "Reviewing their workload addresses the root cause of rushing while a peer check protects public accuracy right away. Issuing a warning or adding self-checks alone does not relieve an unrealistic schedule.",
+      "form": "A",
+      "id": "onet-11-2032-00-06",
+      "options": [
+        "Reassign all press releases to another writer right away to protect accuracy",
+        "Add a checklist rule requiring them to triple-check dates before submitting",
+        "Schedule a formal warning so they treat factual accuracy more seriously",
+        "Review their task list together, rebalance deadlines, and add a peer check"
+      ],
+      "points": 1,
+      "prompt": "A skilled writer on your team has rushed two recent press releases, leaving wrong event dates that you caught before publishing. They say their workload feels too heavy. How should you handle this?",
+      "skillId": "work-4-a-4-b-4-a-13",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 0,
+      "difficulty": 1,
+      "explanation": "Subtracting actual spending from the planned budget gives the amount left over. Reversing the order shows how much you went over budget as a positive number, which flips the meaning.",
+      "form": "A",
+      "id": "onet-11-2032-00-07",
+      "options": [
+        "=B2-C2",
+        "=SUM(B2,C2)",
+        "=C2-B2",
+        "=AVERAGE(B2:C2)"
+      ],
+      "points": 1,
+      "prompt": "You track event expenses in Microsoft Excel with planned budgets in column B and actual spending in column C. Which formula in column D calculates how much budget remains?",
+      "skillId": "excel",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 2,
+      "difficulty": 2,
+      "explanation": "SUMIF checks the category column for Events and adds the matching costs from the cost column. COUNTIF only counts how many event rows exist, while VLOOKUP returns just the first matching row.",
+      "form": "A",
+      "id": "onet-11-2032-00-08",
+      "options": [
+        "COUNTIF(B2:B50, \"Events\")",
+        "SUM(D2:D50)",
+        "SUMIF(B2:B50, \"Events\", D2:D50)",
+        "VLOOKUP(\"Events\", B2:D50, 3, FALSE)"
+      ],
+      "points": 1,
+      "prompt": "Your Microsoft Excel campaign sheet lists each expense row with a category in column B (Print, Digital, Events) and cost in column D. Which function adds up only the Events costs?",
+      "skillId": "excel",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 0,
+      "difficulty": 2,
+      "explanation": "Editing the Slide Master updates shared logos, fonts, and colors across all matching layouts at once. Find and Replace changes text rather than replacing graphic logo files across slides.",
+      "form": "A",
+      "id": "onet-11-2032-00-09",
+      "options": [
+        "Slide Master to update the logo, fonts, and colors at once",
+        "Find and Replace to swap out the old logo image across all slides",
+        "Presenter View to preview how the new colors look during your talk",
+        "Slide Sorter to rearrange each slide layout into a new sequence"
+      ],
+      "points": 1,
+      "prompt": "Your company refreshed its logo and brand colors. You need to update a 30-slide Microsoft PowerPoint media kit deck so every slide matches the new identity quickly and consistently. What should you use?",
+      "skillId": "sw-microsoft-powerpoint",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 2,
+      "difficulty": 3,
+      "explanation": "Brief slides with clear visuals keep reporters focused on the executive speaking, while Speaker Notes preserve detailed facts for handouts. Putting full paragraphs on slides makes audiences read ahead instead of listening.",
+      "form": "A",
+      "id": "onet-11-2032-00-10",
+      "options": [
+        "Place full spoken paragraphs on every slide so reporters get all details",
+        "Remove all text from slides and put only photos in the exported handout",
+        "Keep slides brief with key visuals, and put full context in Speaker Notes",
+        "Animate every bullet point so the audience reads each line one by one"
+      ],
+      "points": 1,
+      "prompt": "You are building a Microsoft PowerPoint deck for your executive's live press briefing, and reporters will also receive the file afterward as a handout. How should you structure the slides?",
+      "skillId": "sw-microsoft-powerpoint",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 1,
+      "difficulty": 1,
+      "explanation": "Journalists often scan only the top of a press release, so putting key facts in the opening paragraph ensures the news is not missed. Placing core details at the end risks editors stopping before they see the story.",
+      "form": "A",
+      "id": "onet-11-2032-00-11",
+      "options": [
+        "In the final paragraph as a closing summary",
+        "In the opening paragraph right after the headline",
+        "Inside the company boilerplate section at the bottom",
+        "Only in an attached fact sheet to keep the release short"
+      ],
+      "points": 1,
+      "prompt": "You are drafting a press release announcing a new community grant program. Where should you place the most important facts\u2014who, what, when, and where?",
+      "skillId": "onet-communications-and-media",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 3,
+      "difficulty": 2,
+      "explanation": "Matching each audience to its reachable channel ensures residents without reliable internet still get clear notice while local reporters have timely facts. Relying on online-only or national outlets misses the people directly affected.",
+      "form": "A",
+      "id": "onet-11-2032-00-12",
+      "options": [
+        "Post the closure schedule only on your company's online investor news page",
+        "Send a short video announcement exclusively to national trade magazines",
+        "Share a single post on one youth-focused social app during business hours",
+        "Deliver printed notices to nearby homes and brief local news desks"
+      ],
+      "points": 1,
+      "prompt": "Your company needs to inform both older neighborhood residents with limited internet access and local journalists about road closures near a factory upgrade. Which media mix works best?",
+      "skillId": "onet-communications-and-media",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 3,
+      "difficulty": 2,
+      "explanation": "Trimming lower-priority print items and using lower-cost channels keeps key messages moving without overspending. Overspending into next year's budget or halting all outreach creates bigger operational problems.",
+      "form": "A",
+      "id": "onet-11-2032-00-13",
+      "options": [
+        "Continue printing as planned and cover the deficit from next year's funds",
+        "Stop all external communications until prices drop back down",
+        "Spend the rest of the budget now before other costs rise too",
+        "Cut lower-priority print runs and shift updates to lower-cost channels"
+      ],
+      "points": 1,
+      "prompt": "Midway through the year, printing costs rise by 20 percent and your communications budget cannot increase. What is the most responsible management step?",
+      "skillId": "onet-administration-and-management",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 1,
+      "difficulty": 3,
+      "explanation": "Coordinating one shared approval flow ensures timely updates without conflicting claims from different teams. Letting departments post independently causes contradictions, while staying silent for two days lets rumors grow.",
+      "form": "A",
+      "id": "onet-11-2032-00-14",
+      "options": [
+        "Let each team publish its own statement right away so customers see fast updates",
+        "Run one shared approval flow so all teams release aligned, accurate updates",
+        "Hold every public statement for two days until all root causes are confirmed",
+        "Tell support staff to answer privately and avoid issuing any public notice"
+      ],
+      "points": 1,
+      "prompt": "During a factory power outage, customer support, legal, and operations each ask to release separate public updates on their own timelines. As Public Relations Manager, what should you do?",
+      "skillId": "onet-administration-and-management",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 2,
+      "difficulty": 1,
+      "explanation": "Plain language and short pauses let radio listeners absorb your main message clearly. Heavy jargon and rapid statistics make listeners tune out because they cannot go back and reread.",
+      "form": "A",
+      "id": "onet-11-2032-00-15",
+      "options": [
+        "Using technical industry terms to show deep expertise",
+        "Speaking quickly to fit as many statistics as possible",
+        "Stating key points in plain language with brief pauses",
+        "Reading a full written script word for word without stopping"
+      ],
+      "points": 1,
+      "prompt": "You are coaching a company director before a live radio interview about a new training program. What speaking habit helps listeners follow the main message?",
+      "skillId": "onet-speaking",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 0,
+      "difficulty": 2,
+      "explanation": "A calm, fact-based correction respects the audience and stops the rumor without escalating conflict. Scolding the questioner makes the company look defensive, while skipping the question makes the rumor seem true.",
+      "form": "A",
+      "id": "onet-11-2032-00-16",
+      "options": [
+        "Stay calm, correct the rumor with clear facts, and share your record",
+        "Remind the resident that they should verify rumors before asking in public",
+        "Skip the question quickly and call on a friendlier person in the crowd",
+        "Promise an immediate freeze on all water use just to end the tension"
+      ],
+      "points": 1,
+      "prompt": "At a public town hall, a resident asks a hostile question based on an untrue rumor about your company's water use. How should you respond?",
+      "skillId": "onet-speaking",
+      "type": "mcq"
+    },
+    {
+      "checklist": [
+        "States both a strength (content quality) and a clear gap (slow partner replies)",
+        "Uses specific examples or response-time evidence rather than vague opinions",
+        "Sets a clear improvement target or follow-up plan for faster partner replies"
+      ],
+      "difficulty": 2,
+      "form": "A",
+      "id": "onet-11-2032-00-17",
+      "points": 3,
+      "prompt": "A community relations specialist on your team creates great social posts, yet community partners complain they reply slowly to questions. In 2 to 5 sentences, explain how you would conduct their performance review.",
+      "skillId": "work-4-a-2-a-1-d-4",
+      "type": "short"
+    },
+    {
+      "checklist": [
+        "Divides clear scope or topics between the two staff members to avoid overlap",
+        "Specifies the required format, deadline, and credible sources to check",
+        "Schedules an interim check-in to review early findings before the speech draft"
+      ],
+      "difficulty": 2,
+      "form": "A",
+      "id": "onet-11-2032-00-18",
+      "points": 3,
+      "prompt": "You need two junior staff members to track economic and social trends for an executive's upcoming speech. In 2 to 5 sentences, describe how you will assign and supervise this task.",
+      "skillId": "work-4-a-4-b-4-a-13",
+      "type": "short"
+    },
+    {
+      "checklist": [
+        "Organizes columns clearly for planned budget, actual spend, and variance by department or month",
+        "Uses a formula (such as subtraction or percentage difference) to compute variance",
+        "Applies conditional formatting to flag cells that exceed the planned budget"
+      ],
+      "difficulty": 2,
+      "form": "A",
+      "id": "onet-11-2032-00-19",
+      "points": 3,
+      "prompt": "You manage 12 monthly public relations budgets in Microsoft Excel and need to spot overspending fast across departments. In 2 to 5 sentences, explain how you would set up the sheet and highlight problems.",
+      "skillId": "excel",
+      "type": "short"
+    },
+    {
+      "checklist": [
+        "Contacts the client promptly to apologize directly and take responsibility without blaming staff",
+        "Works with the reporter immediately to hold, pause, or correct unapproved draft details",
+        "Meets with the client to listen to concerns and review what happened",
+        "Puts a clear client sign-off rule in place before sharing future drafts externally",
+        "Follows up with the client on next milestones to rebuild trust over time"
+      ],
+      "difficulty": 3,
+      "form": "A",
+      "id": "onet-11-2032-00-20",
+      "points": 5,
+      "prompt": "Practical task: A key client is upset because your team shared draft campaign ideas with a reporter before the client approved them. List, in order, the steps you would take to repair the working relationship and keep the account.",
+      "skillId": "work-4-a-4-a-4-a-4",
+      "type": "practical"
+    }
+  ],
+  "reviewed": false,
+  "roleId": "onet-11-2032-00"
+}

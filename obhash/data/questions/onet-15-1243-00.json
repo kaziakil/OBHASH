@@ -1,0 +1,336 @@
+{
+  "questions": [
+    {
+      "answerIndex": 3,
+      "difficulty": 2,
+      "explanation": "Range partitioning by transaction date lets queries scan only recent partitions and lets old partitions be dropped quickly without heavy row locks. A wide composite index would bloat storage and still require slow, lock-heavy deletes to purge old rows.",
+      "form": "A",
+      "id": "onet-15-1243-00-01",
+      "options": [
+        "Create a single composite index that covers every column in the table",
+        "Store each day of transactions inside one large text column per customer",
+        "Copy older rows into a database view immediately after each new insert",
+        "Partition the table by range using the transaction date column"
+      ],
+      "points": 1,
+      "prompt": "An application stores billions of daily transaction rows. Queries usually read only the last month, and data older than two years must be removed each month without locking the table. Which design choice best meets both needs?",
+      "skillId": "work-4-a-2-b-2-f-4",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 1,
+      "difficulty": 3,
+      "explanation": "Versioning dimension rows with effective dates lets every sale join directly to the store attributes valid on that date. Duplicating the whole table every month wastes storage and complicates cross-year queries.",
+      "form": "A",
+      "id": "onet-15-1243-00-02",
+      "options": [
+        "Overwrite the store region in place and rely on old backups for past reports",
+        "Version store rows with effective dates and link sales to the matching row",
+        "Duplicate the entire store dimension table each month and switch views yearly",
+        "Keep only the current region in the dimension and adjust past totals manually"
+      ],
+      "points": 1,
+      "prompt": "You design a sales data warehouse where store managers change regions over time. Finance reports must show past sales under the region each store belonged to on the sale date. How should you model the store dimension?",
+      "skillId": "work-4-a-2-b-2-f-4",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 0,
+      "difficulty": 1,
+      "explanation": "A data dictionary must define each column's technical rules and business meaning so everyone uses it consistently. Sample rows alone cannot show allowed values, constraints, or how edge cases behave.",
+      "form": "A",
+      "id": "onet-15-1243-00-03",
+      "options": [
+        "Its data type, nullability rules, constraints, and business meaning",
+        "Only the column name and the screen where the field first appears",
+        "A copy of the first ten sample rows inserted during initial testing",
+        "The hardware model of the server hosting the development environment"
+      ],
+      "points": 1,
+      "prompt": "You are writing a data dictionary for a new customer database so developers and analysts interpret columns the same way. What must you document for each column?",
+      "skillId": "work-4-a-3-b-6-i-4",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 2,
+      "difficulty": 2,
+      "explanation": "Operations teams need volume estimates, refresh schedules, and recovery targets to size resources and handle failures. Recording only source column names leaves out the timing and recovery rules required in production.",
+      "form": "A",
+      "id": "onet-15-1243-00-04",
+      "options": [
+        "Screenshots of sample dashboard charts created during the kickoff workshop",
+        "Source column names only, leaving refresh timing and error handling unwritten",
+        "Expected data volume, refresh schedule, and recovery time targets",
+        "Copies of individual user requests collected before scope was approved"
+      ],
+      "points": 1,
+      "prompt": "You are documenting the technical specification for a new data pipeline feeding a reporting warehouse. Which requirement is essential to include so operations teams can run it reliably?",
+      "skillId": "work-4-a-3-b-6-i-4",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 2,
+      "difficulty": 2,
+      "explanation": "Bringing both teams together clarifies actual query and flexibility requirements so one shared schema can support both workloads. Building an unstructured column alone forces slow, brittle text parsing on every analytics query.",
+      "form": "A",
+      "id": "onet-15-1243-00-05",
+      "options": [
+        "Build the unstructured text column now and let analytics parse it in reports",
+        "Reject the software architect's request immediately without suggesting options",
+        "Meet both teams to weigh query needs and propose typed columns for key fields",
+        "Create two separate unlinked databases so each team can store its own copy"
+      ],
+      "points": 1,
+      "prompt": "A software architect asks you to store all user profile attributes in one unstructured text column for speed. The analytics team needs to filter users by country and signup date. What should you do first?",
+      "skillId": "work-4-a-4-a-2-h-7",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 0,
+      "difficulty": 3,
+      "explanation": "Aligning the teams on a single owning service with controlled interfaces prevents schema coupling and conflicting updates. Deferring the split while both services write directly makes future separation much harder and riskier.",
+      "form": "A",
+      "id": "onet-15-1243-00-06",
+      "options": [
+        "Facilitate a joint review to assign one owner and define clean access interfaces",
+        "Grant both services direct write access now and split the tables in a later phase",
+        "Allow direct writes from both services as long as they use different database users",
+        "Let each service keep its own copy of billing tables and reconcile conflicts weekly"
+      ],
+      "points": 1,
+      "prompt": "Two product teams want their separate services to read and write directly to the same billing tables to deliver faster. Platform architects warn this will break service boundaries. How should you resolve this?",
+      "skillId": "work-4-a-4-a-2-h-7",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 1,
+      "difficulty": 1,
+      "explanation": "`duplicated().sum()` counts repeated `customer_id` values that would violate a unique key constraint. `isna().sum()` only counts missing values and misses repeated non-null keys.",
+      "form": "A",
+      "id": "onet-15-1243-00-07",
+      "options": [
+        "`df['customer_id'].isna().sum()`",
+        "`df['customer_id'].duplicated().sum()`",
+        "`df['customer_id'].sort_values().head()`",
+        "`df['customer_id'].astype(str).count()`"
+      ],
+      "points": 1,
+      "prompt": "Before loading a comma-separated (CSV) export into a warehouse table with a unique `customer_id` key, you inspect a pandas DataFrame `df`. Which check finds duplicate keys?",
+      "skillId": "python-pandas",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 3,
+      "difficulty": 2,
+      "explanation": "Setting `validate='many_to_one'` verifies that `store_id` is unique in `stores` and stops the load if duplicates exist. Using `how='inner'` only filters unmatched keys and still multiplies rows when `stores` has duplicate keys.",
+      "form": "A",
+      "id": "onet-15-1243-00-08",
+      "options": [
+        "Pass `how='inner'` to `pd.merge` so unmatched rows are dropped",
+        "Pass `sort=True` to `pd.merge` so matching keys stay grouped together",
+        "Pass `indicator=True` to `pd.merge` to flag rows from both tables",
+        "Pass `validate='many_to_one'` to `pd.merge` to enforce key uniqueness"
+      ],
+      "points": 1,
+      "prompt": "You use pandas `merge` to enrich a sales DataFrame `sales` with store metadata from `stores` on `store_id` before loading a warehouse. How do you ensure duplicate keys in `stores` raise an error instead of duplicating sales rows?",
+      "skillId": "python-pandas",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 1,
+      "difficulty": 2,
+      "explanation": "Comparing `created_at` directly to a half-open date range lets the engine perform an index range scan on `created_at`. Wrapping `created_at` in `DATE_TRUNC` or string functions forces a full scan unless a matching expression index exists.",
+      "form": "A",
+      "id": "onet-15-1243-00-09",
+      "options": [
+        "`WHERE SUBSTRING(CAST(created_at AS VARCHAR), 1, 4) = '2025'`",
+        "`WHERE created_at >= '2025-01-01' AND created_at < '2026-01-01'`",
+        "`WHERE DATE_TRUNC('year', created_at) = TIMESTAMP '2025-01-01'`",
+        "`WHERE TO_CHAR(created_at, 'YYYY-MM') BETWEEN '2025-01' AND '2025-12'`"
+      ],
+      "points": 1,
+      "prompt": "A large `orders` table has a standard B-tree index on `created_at` (a timestamp column). Which `WHERE` clause filters orders from 2025 while allowing the database to use that index?",
+      "skillId": "sql",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 3,
+      "difficulty": 3,
+      "explanation": "Putting `tenant_id` first narrows the B-tree to one tenant, and `created_at` second lets the engine read the newest 50 matching rows in index order without sorting. Placing `status` between them prevents a direct range scan and ordered read on `created_at` for this query.",
+      "form": "A",
+      "id": "onet-15-1243-00-10",
+      "options": [
+        "`(created_at, tenant_id)` so newest events sit together globally",
+        "`(tenant_id, status, created_at)` to support other status queries too",
+        "`(payload, tenant_id, created_at)` to include the selected payload column",
+        "`(tenant_id, created_at)` placing equality before the range column"
+      ],
+      "points": 1,
+      "prompt": "A multi-tenant `events` table has columns `(event_id, tenant_id, status, created_at, payload)`. The most frequent query runs `WHERE tenant_id = :t AND created_at >= :start ORDER BY created_at DESC LIMIT 50`. Which B-tree index key order best supports this query?",
+      "skillId": "sql",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 2,
+      "difficulty": 1,
+      "explanation": "Transactional databases perform many small random reads and writes, where SSDs have no moving parts and respond in microseconds instead of milliseconds. SSDs still fail and still require regular backups.",
+      "form": "A",
+      "id": "onet-15-1243-00-11",
+      "options": [
+        "SSDs store transaction data safely so database backups are no longer needed",
+        "SSDs automatically rewrite slow SQL queries into faster execution plans",
+        "SSDs handle random reads and writes with far lower latency",
+        "SSDs remove the need for server memory when caching frequently read tables"
+      ],
+      "points": 1,
+      "prompt": "A database server runs heavy online transaction workloads with thousands of small reads and writes per second. Why do you specify solid-state drives (SSDs) instead of spinning hard disk drives (HDDs)?",
+      "skillId": "onet-computers-and-electronics",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 0,
+      "difficulty": 2,
+      "explanation": "Synchronous replication requires acknowledgment from the remote site before committing, so speed-of-light round-trip latency slows every write. Higher network bandwidth increases throughput, not the minimum time for a single packet to cross 3,000 kilometers.",
+      "form": "A",
+      "id": "onet-15-1243-00-12",
+      "options": [
+        "Every commit waits for a round-trip signal delayed by physical distance",
+        "Network bandwidth caps prevent small write logs from leaving the server",
+        "Storage controllers block all local read queries during remote writes",
+        "The standby server must re-run every SQL query before acknowledging writes"
+      ],
+      "points": 1,
+      "prompt": "A critical payment database requires zero data loss, and an engineer proposes synchronous replication between two data centers 3,000 kilometers apart. What hardware and network limit makes this choice risky for write performance?",
+      "skillId": "onet-computers-and-electronics",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 0,
+      "difficulty": 2,
+      "explanation": "Adding the new column and keeping both synchronized lets old and new application versions run safely until every instance switches over. Renaming the column in place breaks running servers that still query the old name.",
+      "form": "A",
+      "id": "onet-15-1243-00-13",
+      "options": [
+        "Add the new column, sync both columns, switch apps, then remove the old one",
+        "Rename the column in place during peak traffic using one direct alter command",
+        "Lock the table, export all rows, rebuild the table structure, and reload data",
+        "Deploy application code for the new column name before updating the database"
+      ],
+      "points": 1,
+      "prompt": "You need to rename a heavily used column in a production database without stopping the application servers that still read the old name. Which engineering approach avoids downtime?",
+      "skillId": "onet-engineering-and-technology",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 2,
+      "difficulty": 3,
+      "explanation": "Routing immediate post-write reads to the primary gives users read-your-writes consistency while keeping heavy reporting and general reads on replicas. Removing all replicas solves the lag but overloads the primary database.",
+      "form": "A",
+      "id": "onet-15-1243-00-14",
+      "options": [
+        "Remove all read replicas and run heavy reporting queries on the primary node",
+        "Send profile updates directly to a read replica while keeping other writes separate",
+        "Route a user's immediate post-write reads to the primary database node",
+        "Extend the web tier cache lifetime so users wait longer before refreshing pages"
+      ],
+      "points": 1,
+      "prompt": "Your system uses a primary database for writes and asynchronous read replicas for reporting and reads. Users sometimes see old data right after saving a profile update. Which fix preserves scalability while solving this?",
+      "skillId": "onet-engineering-and-technology",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 3,
+      "difficulty": 1,
+      "explanation": "Checking locks, input volume changes, and execution plans against normal baselines quickly reveals whether the job is blocked, overloaded by a data spike, or using a poor plan. Dropping indexes or deleting history mid-run risks breaking queries and losing data before finding the root cause.",
+      "form": "A",
+      "id": "onet-15-1243-00-15",
+      "options": [
+        "Drop every index on the target warehouse tables while the load is still running",
+        "Delete older years of historical fact data without checking any error logs",
+        "Rewrite the entire warehouse schema before gathering any runtime metrics",
+        "Inspect active locks, input data volume, and execution plans against baselines"
+      ],
+      "points": 1,
+      "prompt": "Analysts report that a nightly warehouse load that normally takes 20 minutes is still running after three hours. What should you check first to narrow down the cause?",
+      "skillId": "onet-complex-problem-solving",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 1,
+      "difficulty": 2,
+      "explanation": "Enforcing a single consistent locking order breaks the circular wait that causes deadlocks. Retrying endlessly or lowering isolation only masks the conflict or risks corrupting billing records.",
+      "form": "A",
+      "id": "onet-15-1243-00-16",
+      "options": [
+        "Increase the database server's memory so both locks stay cached longer",
+        "Enforce one consistent table and row update order across both jobs",
+        "Disable transaction isolation so neither job waits for locks at all",
+        "Schedule both jobs to retry endlessly every second without changing code"
+      ],
+      "points": 1,
+      "prompt": "Two billing jobs run concurrently: Job A updates `invoices` then `customers`, while Job B updates `customers` then `invoices` for the same accounts. Under heavy load, jobs fail with deadlock errors. What resolves the root cause?",
+      "skillId": "onet-complex-problem-solving",
+      "type": "mcq"
+    },
+    {
+      "checklist": [
+        "Lists the core tables or entities and their columns with data types",
+        "Defines primary keys, foreign keys, and relationship cardinalities between tables",
+        "Specifies constraints and naming standards, such as nullability or uniqueness rules"
+      ],
+      "difficulty": 2,
+      "form": "A",
+      "id": "onet-15-1243-00-17",
+      "points": 3,
+      "prompt": "You are writing the database schema specification for a new library lending application so developers can build the tables consistently. In 2 to 5 sentences, state the key details you will include in the document.",
+      "skillId": "work-4-a-3-b-6-i-4",
+      "type": "short"
+    },
+    {
+      "checklist": [
+        "Meets with product or business analysts to align on customer definitions and business rules",
+        "Works with application or data engineers to map source fields, keys, and data quality gaps",
+        "Confirms privacy, access, and retention requirements with security or compliance stakeholders"
+      ],
+      "difficulty": 2,
+      "form": "A",
+      "id": "onet-15-1243-00-18",
+      "points": 3,
+      "prompt": "Your company acquired another product, and you must design the database strategy to integrate its customer data into your core platform. In 2 to 5 sentences, describe how you would collaborate with other teams to finalize the design specifications.",
+      "skillId": "work-4-a-4-a-2-h-7",
+      "type": "short"
+    },
+    {
+      "checklist": [
+        "Checks column data types and value formats, such as dates or numeric ranges, to choose SQL types",
+        "Counts missing or null values per column to decide nullability and default rules",
+        "Tests candidate key columns for duplicates or uniqueness before defining primary or unique keys"
+      ],
+      "difficulty": 2,
+      "form": "A",
+      "id": "onet-15-1243-00-19",
+      "points": 3,
+      "prompt": "You receive a large comma-separated (CSV) file of product inventory from a partner before designing the staging and target database tables. In 2 to 5 sentences, describe how you would use Python and pandas to profile the data before finalizing the table schema.",
+      "skillId": "python-pandas",
+      "type": "short"
+    },
+    {
+      "checklist": [
+        "Gathers workload requirements, including read/write patterns, expected growth, and data retention rules",
+        "Designs the normalized logical and physical data model with primary keys, foreign keys, and constraints",
+        "Plans performance structures such as targeted indexes and table partitioning on high-volume tables",
+        "Defines security controls including least-privilege roles and encryption for sensitive customer fields",
+        "Validates the schema with realistic test data and load checks, then documents the final design"
+      ],
+      "difficulty": 3,
+      "form": "A",
+      "id": "onet-15-1243-00-20",
+      "points": 5,
+      "prompt": "Practical task: An online marketplace needs a new relational database for orders, payments, and shipments that must scale to millions of rows per month while protecting sensitive customer data. List, in order, the steps you would take to design and create this database.",
+      "skillId": "work-4-a-2-b-2-f-4",
+      "type": "practical"
+    }
+  ],
+  "reviewed": false,
+  "roleId": "onet-15-1243-00"
+}

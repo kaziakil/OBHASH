@@ -1,0 +1,336 @@
+{
+  "questions": [
+    {
+      "answerIndex": 0,
+      "difficulty": 2,
+      "explanation": "Isolated backups survive attacks on the live server, and regular restore tests prove the files are usable. Checking backup file sizes only confirms data was written, not that it can be recovered cleanly.",
+      "form": "A",
+      "id": "onet-15-1212-00-01",
+      "options": [
+        "Keep isolated backups and test restoring them regularly",
+        "Run daily backups to the same server as the live files",
+        "Verify backup success only by checking the log file size",
+        "Grant every finance clerk full write access to backups"
+      ],
+      "points": 1,
+      "prompt": "You are updating the backup policy for critical finance files so the team can recover quickly after data corruption or ransomware. Which policy rule is most effective?",
+      "skillId": "work-4-a-3-b-2-f-9",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 2,
+      "difficulty": 3,
+      "explanation": "Temporary elevated rights with logged approval balance productivity with least-privilege control and clear accountability. Granting permanent rights after a waiver leaves laptops exposed to malware even when admin tools are not needed.",
+      "form": "A",
+      "id": "onet-15-1212-00-02",
+      "options": [
+        "Grant permanent admin rights once a manager signs a waiver",
+        "Ban all developer tools that require elevated permissions",
+        "Provide temporary elevated rights with logged approval",
+        "Give each team one shared admin account for local installs"
+      ],
+      "points": 1,
+      "prompt": "Several developers ask for permanent administrator rights on their work laptops to install testing tools faster. You must write a policy rule for this request. What should the policy require?",
+      "skillId": "work-4-a-3-b-2-f-9",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 1,
+      "difficulty": 1,
+      "explanation": "Checking whether your antivirus signatures already cover the reported threat lets you update protection before an infection occurs. Waiting for an annual audit leaves systems exposed to active attacks.",
+      "form": "A",
+      "id": "onet-15-1212-00-03",
+      "options": [
+        "Wait for the annual security audit to review the report",
+        "Verify that antivirus signatures include the new threat",
+        "Ask every staff member to reply if they saw the threat",
+        "Delete the threat feed alert once you have read its title"
+      ],
+      "points": 1,
+      "prompt": "A trusted threat feed reports a new virus spreading through PDF attachments. What should you check first after reading the report?",
+      "skillId": "work-4-a-2-b-3-a-7",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 3,
+      "difficulty": 2,
+      "explanation": "Authenticator apps and security keys do not rely on mobile carrier routing, so carrier tricks cannot intercept them. Shortening how long an SMS code stays valid still fails if an attacker receives the text.",
+      "form": "A",
+      "id": "onet-15-1212-00-04",
+      "options": [
+        "Change the SMS login code length from six digits to eight",
+        "Tell employees not to read text messages during work hours",
+        "Keep SMS codes and only shorten how long they stay valid",
+        "Move remote login to an authenticator app or security key"
+      ],
+      "points": 1,
+      "prompt": "You read an industry bulletin warning that attackers are bypassing SMS text message login codes by tricking mobile carriers. Your company uses SMS codes for remote login. What should you recommend?",
+      "skillId": "work-4-a-2-b-3-a-7",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 3,
+      "difficulty": 2,
+      "explanation": "Encrypting the transfer protects payroll data from eavesdropping on the public internet, and IP address restrictions block unauthorized senders. Sending files late at night does not stop attackers from intercepting traffic.",
+      "form": "A",
+      "id": "onet-15-1212-00-05",
+      "options": [
+        "Compress the payroll files into a standard zip archive",
+        "Rename the payroll files to hide what they contain",
+        "Send the files after midnight when network traffic is low",
+        "Encrypt the transfer and restrict access by server IP address"
+      ],
+      "points": 1,
+      "prompt": "A branch office will send payroll files nightly to headquarters over the public internet. How should you secure the file transfer?",
+      "skillId": "work-4-a-3-b-1-b-1",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 1,
+      "difficulty": 3,
+      "explanation": "Access must match a person's current role, so Finance permissions should be removed immediately when they transfer. Keeping old access for a transition period leaves sensitive salary data exposed unnecessarily.",
+      "form": "A",
+      "id": "onet-15-1212-00-06",
+      "options": [
+        "Keep Finance access for thirty days in case questions arise",
+        "Remove Finance access and grant required Marketing roles",
+        "Give the user a second login for Marketing and keep the old one",
+        "Move the user to a general group with access to both teams"
+      ],
+      "points": 1,
+      "prompt": "An analyst moves from Finance to Marketing on Monday. Marketing needs new dashboard access, and Finance reports contain sensitive salaries. How should you update their account?",
+      "skillId": "work-4-a-3-b-1-b-1",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 2,
+      "difficulty": 1,
+      "explanation": "Comparing `logs['action'] == 'BLOCK'` creates a true-or-false series, and `.sum()` counts every true row. Passing `'BLOCK'` to `groupby` fails because `'BLOCK'` is a value inside a column, not a column name.",
+      "form": "A",
+      "id": "onet-15-1212-00-07",
+      "options": [
+        "`logs[logs['action'] = 'BLOCK'].count()`",
+        "`logs['action'].value_counts('BLOCK')`",
+        "`(logs['action'] == 'BLOCK').sum()`",
+        "`logs.groupby('BLOCK').size()`"
+      ],
+      "points": 1,
+      "prompt": "You load firewall logs into a pandas DataFrame named `logs` with columns `src_ip` and `action`. Which line counts how many rows have `action` equal to `'BLOCK'`?",
+      "skillId": "python-pandas",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 0,
+      "difficulty": 2,
+      "explanation": "`value_counts()` counts how many times each IP appears in the filtered rows and sorts the counts from highest to lowest. Calling `nunique()` only tells you how many distinct IPs failed, not how many times each IP failed.",
+      "form": "A",
+      "id": "onet-15-1212-00-08",
+      "options": [
+        "`failed['ip'].value_counts()`",
+        "`failed['ip'].nunique()`",
+        "`failed.sort_values('ip', ascending=False)`",
+        "`failed.groupby('status').size()`"
+      ],
+      "points": 1,
+      "prompt": "You have a pandas DataFrame `auth` with columns `user`, `ip`, and `status`. You filter `failed = auth[auth['status'] == 'FAIL']`. How do you find each `ip`'s failed login count, highest first?",
+      "skillId": "python-pandas",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 2,
+      "difficulty": 2,
+      "explanation": "`COUNTIF` returns `0` when the username in `A2` does not appear anywhere in `Staff!A:A`, allowing `IF` to output `\"Remove\"`. Using `VLOOKUP(...)=\"\"` fails because a missing username returns an `#N/A` error instead of an empty string.",
+      "form": "A",
+      "id": "onet-15-1212-00-09",
+      "options": [
+        "=IF(COUNTIF(Staff!A:A, A2)>0, \"Remove\", \"Keep\")",
+        "=IF(VLOOKUP(A2, Staff!A:A, 1, FALSE)=\"\", \"Remove\", \"Keep\")",
+        "=IF(COUNTIF(Staff!A:A, A2)=0, \"Remove\", \"Keep\")",
+        "=IF(A2<>Staff!A2, \"Remove\", \"Keep\")"
+      ],
+      "points": 1,
+      "prompt": "Sheet `Accounts` lists system usernames in column A. Sheet `Staff` lists active employee usernames in column A. Which formula in `Accounts` row 2 returns `\"Remove\"` if `A2` is missing from `Staff`?",
+      "skillId": "excel",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 0,
+      "difficulty": 3,
+      "explanation": "Adding two `COUNTIFS` formulas counts `\"Open\"` rows for each severity separately without requiring one cell to equal both values. Putting `\"Critical\"` and `\"High\"` on the same range in one `COUNTIFS` always returns zero.",
+      "form": "A",
+      "id": "onet-15-1212-00-10",
+      "options": [
+        "=COUNTIFS(C:C,\"Critical\",D:D,\"Open\")+COUNTIFS(C:C,\"High\",D:D,\"Open\")",
+        "=COUNTIFS(C:C,\"Critical\",C:C,\"High\",D:D,\"Open\")",
+        "=COUNTIF(C:C,\"Critical\",D:D,\"Open\")+COUNTIF(C:C,\"High\",D:D,\"Open\")",
+        "=COUNTIFS(C:C,\"Critical\",D:D,\"Open\")+COUNTIFS(C:C,\"High\")"
+      ],
+      "points": 1,
+      "prompt": "A scan sheet has `Severity` in column C and `Status` in column D. Which formula counts rows that are `\"Open\"` and have severity `\"Critical\"` or `\"High\"`?",
+      "skillId": "excel",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 3,
+      "difficulty": 1,
+      "explanation": "A firewall inspects traffic headers and blocks or allows connections by IP address and port number. An unmanaged switch only forwards frames between ports on the local network without filtering TCP ports.",
+      "form": "A",
+      "id": "onet-15-1212-00-11",
+      "options": [
+        "A basic unmanaged network switch",
+        "A network cable tester device",
+        "A rack power distribution unit",
+        "A host or network firewall"
+      ],
+      "points": 1,
+      "prompt": "You need to block incoming web traffic on ports 80 and 443 to an internal database server. Which network device or control enforces port rules?",
+      "skillId": "onet-computers-and-electronics",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 1,
+      "difficulty": 2,
+      "explanation": "Quick formats and drive-letter changes only hide directory pointers, leaving raw data on the flash chips. A certified secure erase or physical destruction prevents anyone from recovering customer records.",
+      "form": "A",
+      "id": "onet-15-1212-00-12",
+      "options": [
+        "Remove the drive letters and clear the recycle bin",
+        "Run a certified secure erase or destroy the drives",
+        "Run a second quick format from a different computer",
+        "Leave the drives powered off in an unlocked drawer"
+      ],
+      "points": 1,
+      "prompt": "A server is being retired, and its solid-state drives (SSDs) previously held customer records. Deleting files and quick-formatting the drives is not enough. What should you do before disposal?",
+      "skillId": "onet-computers-and-electronics",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 1,
+      "difficulty": 2,
+      "explanation": "Testing in staging catches compatibility issues early, and scheduling a maintenance window lets payroll teams plan around brief downtime. Rebooting a live server during payroll processing risks corrupting transactions and disrupting work.",
+      "form": "A",
+      "id": "onet-15-1212-00-13",
+      "options": [
+        "Reboot the live server immediately during payroll processing",
+        "Schedule a maintenance window and test in staging first",
+        "Email employees to stop saving files for the entire week",
+        "Ask the vendor to install the patch without change records"
+      ],
+      "points": 1,
+      "prompt": "A vendor releases a critical security patch for your payroll server. You need to deploy it without causing unexpected downtime. What should you coordinate first?",
+      "skillId": "onet-administration-and-management",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 3,
+      "difficulty": 3,
+      "explanation": "Reviewing the violation directly, fixing the remote-access gap safely, and documenting the incident keeps customer data protected and stops repeat mistakes. Granting an informal exception leaves sensitive spreadsheets exposed on personal accounts.",
+      "form": "A",
+      "id": "onet-15-1212-00-14",
+      "options": [
+        "Lock the manager's account permanently without discussion",
+        "Allow an informal exception since the manager works evenings",
+        "Post the manager's name in a public staff security warning",
+        "Discuss the risk, set up secure remote access, and log it"
+      ],
+      "points": 1,
+      "prompt": "A sales manager repeatedly emails unencrypted customer spreadsheets to personal accounts to work from home, bypassing company policy. How should you handle this violation?",
+      "skillId": "onet-administration-and-management",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 0,
+      "difficulty": 1,
+      "explanation": "The notice specifies that internal servers with External Login disabled are not vulnerable. Treating all version 4.2 servers as equally affected ignores the condition stated in the notice.",
+      "form": "A",
+      "id": "onet-15-1212-00-15",
+      "options": [
+        "The server is not vulnerable under this notice",
+        "The server requires an emergency reboot today",
+        "External Login must be enabled before checking",
+        "All version 4.2 servers are vulnerable equally"
+      ],
+      "points": 1,
+      "prompt": "A vendor notice states: 'Version 4.2 requires an emergency reboot only when External Login is enabled; internal servers with External Login disabled are not vulnerable.' Your internal server has External Login disabled. According to the notice, what applies?",
+      "skillId": "onet-reading-comprehension",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 2,
+      "difficulty": 2,
+      "explanation": "Because unencrypted files were found, the 24-hour exception for medical USB drives does not apply, so the standard 2-hour isolation rule governs. Waiting 24 hours overlooks the `'unless'` condition in the policy.",
+      "form": "A",
+      "id": "onet-15-1212-00-16",
+      "options": [
+        "Wait up to 24 hours for a standard review",
+        "Leave the drive plugged in while encrypting",
+        "Isolate the USB drive within 2 hours",
+        "Skip isolation because it is a medical device"
+      ],
+      "points": 1,
+      "prompt": "Policy states: 'Flagged USB drives must be isolated within 2 hours. Medical USB drives get 24 hours for review instead, unless unencrypted files are found.' A flagged medical USB drive has unencrypted files. What applies?",
+      "skillId": "onet-reading-comprehension",
+      "type": "mcq"
+    },
+    {
+      "checklist": [
+        "Mentions monitoring trusted security sources, such as threat feeds or security advisories, for updates on voice-cloning attacks",
+        "Describes strengthening reset procedures, such as adding multi-factor or out-of-band identity verification before password resets",
+        "Includes briefing or training help-desk staff to recognize and report suspicious reset requests"
+      ],
+      "difficulty": 2,
+      "form": "A",
+      "id": "onet-15-1212-00-17",
+      "points": 3,
+      "prompt": "New reports show attackers are using realistic cloned-voice phone calls to trick help-desk staff into resetting passwords. In 2 to 5 sentences, describe how you would stay informed on this threat and update team practices.",
+      "skillId": "work-4-a-2-b-3-a-7",
+      "type": "short"
+    },
+    {
+      "checklist": [
+        "Encrypts uploaded documents both during transfer and while stored",
+        "Enforces strong user authentication and strict access controls on stored files",
+        "Tests the portal for vulnerabilities before launch to verify security controls work"
+      ],
+      "difficulty": 2,
+      "form": "A",
+      "id": "onet-15-1212-00-18",
+      "points": 3,
+      "prompt": "Your company is launching a new web portal where customers upload identity documents. In 2 to 5 sentences, explain the security measures you would implement before launch.",
+      "skillId": "work-4-a-3-b-1-b-1",
+      "type": "short"
+    },
+    {
+      "checklist": [
+        "Groups rows by user and date and sums megabytes to calculate daily upload totals",
+        "Compares each user's daily total against a threshold or statistical baseline, such as a high percentile or mean plus standard deviations",
+        "Filters and sorts the flagged records to list top outlier users for investigation"
+      ],
+      "difficulty": 2,
+      "form": "A",
+      "id": "onet-15-1212-00-19",
+      "points": 3,
+      "prompt": "A pandas DataFrame `transfers` has columns `user`, `date`, and `megabytes` from proxy logs. In 2 to 5 sentences, explain how you would use pandas to find users uploading unusually large daily totals.",
+      "skillId": "python-pandas",
+      "type": "short"
+    },
+    {
+      "checklist": [
+        "Reviews current vendor access needs and risks with internal teams and outside vendors",
+        "Defines policy rules requiring unique individual accounts, least privilege, and multi-factor authentication",
+        "Documents procedures for approving, monitoring, and revoking vendor access when contracts end",
+        "Obtains management approval and communicates the new policy to staff and vendors",
+        "Audits accounts to remove shared logins and verify the new controls work"
+      ],
+      "difficulty": 3,
+      "form": "A",
+      "id": "onet-15-1212-00-20",
+      "points": 5,
+      "prompt": "Practical task: An audit found outside vendors sharing one login to reach internal servers. Describe, in order, the steps you would take to develop, document, and roll out a new vendor access policy.",
+      "skillId": "work-4-a-3-b-2-f-9",
+      "type": "practical"
+    }
+  ],
+  "reviewed": false,
+  "roleId": "onet-15-1212-00"
+}

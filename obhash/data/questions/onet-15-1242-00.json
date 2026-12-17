@@ -1,0 +1,336 @@
+{
+  "questions": [
+    {
+      "answerIndex": 2,
+      "difficulty": 2,
+      "explanation": "A foreign key in the Orders table cleanly models a one-to-many relationship without duplicating customer details. Copying customer fields into every order causes update errors when a customer's address changes.",
+      "form": "A",
+      "id": "onet-15-1242-00-01",
+      "options": [
+        "Store a comma-separated list of order IDs in each customer row",
+        "Copy the full customer name and address into each order row",
+        "Put a customer ID foreign key column in the Orders table",
+        "Create a separate join table for every individual customer"
+      ],
+      "points": 1,
+      "prompt": "You are designing a new database with a Customers table and an Orders table. Each customer can have many orders, and each order belongs to one customer. How should you link them?",
+      "skillId": "work-4-a-2-b-2-f-4",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 0,
+      "difficulty": 3,
+      "explanation": "Date partitioning speeds up date-range queries and lets you drop old partitions cleanly, while an account ID index supports fast lookups. Indexing every column would severely slow down millions of daily inserts.",
+      "form": "A",
+      "id": "onet-15-1242-00-02",
+      "options": [
+        "Partition the table by date and index account ID",
+        "Add a separate index to every column in the table",
+        "Store all event fields inside one JSON text column",
+        "Create a separate event table for each account ID"
+      ],
+      "points": 1,
+      "prompt": "You are building a new events database expected to receive millions of rows daily, with queries filtering mostly by event date and account ID. Which design choice best supports long-term performance and cleanup?",
+      "skillId": "work-4-a-2-b-2-f-4",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 3,
+      "difficulty": 1,
+      "explanation": "Running a SELECT with the same WHERE filter confirms you target only the intended 200 rows before modifying data. Running an UPDATE without a WHERE clause risks overwriting the entire table.",
+      "form": "A",
+      "id": "onet-15-1242-00-03",
+      "options": [
+        "Restart the database server to clear active connections",
+        "Drop all indexes on the table so the update runs faster",
+        "Run the UPDATE without a WHERE clause and roll back later",
+        "Test the exact WHERE filter with a SELECT query first"
+      ],
+      "points": 1,
+      "prompt": "You need to run an UPDATE command to fix a status value for 200 rows in a live production table. What should you do first to avoid changing the wrong rows?",
+      "skillId": "work-4-a-3-b-1-f-5",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 1,
+      "difficulty": 2,
+      "explanation": "Adding the column as nullable avoids blocking writes or failing on existing rows, allowing safe batch backfilling before enforcing NOT NULL. Dropping or renaming the table would take the system offline.",
+      "form": "A",
+      "id": "onet-15-1242-00-04",
+      "options": [
+        "Drop the live table, recreate it with the column, and reload rows",
+        "Add the column as nullable, backfill values, then set NOT NULL",
+        "Add the NOT NULL column with no default during peak traffic",
+        "Rename the table to pause user writes while altering columns"
+      ],
+      "points": 1,
+      "prompt": "An application team asks you to add a new required column to a busy 50-million-row table without taking the system offline. What is the safest way to update the schema?",
+      "skillId": "work-4-a-3-b-1-f-5",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 1,
+      "difficulty": 2,
+      "explanation": "Least privilege gives the analyst only the SELECT permissions on the specific sales tables they need. Granting full admin rights or sharing logins creates unnecessary security and audit risks.",
+      "form": "A",
+      "id": "onet-15-1242-00-05",
+      "options": [
+        "Full database administrator access so they never get blocked",
+        "Read-only SELECT access limited to the needed sales tables",
+        "Read and write access to all schemas in the database",
+        "Shared login credentials used by the rest of the team"
+      ],
+      "points": 1,
+      "prompt": "A junior analyst needs to read sales reports from one schema in the production database. Which access permission should you grant?",
+      "skillId": "work-4-a-3-b-1-b-1",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 3,
+      "difficulty": 3,
+      "explanation": "Masking or anonymizing personal data removes sensitive customer details while keeping realistic data structure for debugging. Copying production as-is or granting direct production access exposes sensitive records to unnecessary risk.",
+      "form": "A",
+      "id": "onet-15-1242-00-06",
+      "options": [
+        "Copy the full database as-is and ask developers to delete it later",
+        "Grant developers direct read access to production instead of copying",
+        "Turn off database password checks in the test environment only",
+        "Mask or anonymize personal fields before loading into test"
+      ],
+      "points": 1,
+      "prompt": "Developers ask for a copy of the production customer database to debug a bug in the test environment. How should you handle sensitive personal data?",
+      "skillId": "work-4-a-3-b-1-b-1",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 0,
+      "difficulty": 1,
+      "explanation": "`.isna()` returns a boolean mask of missing values, so `df[df['email'].isna()]` selects the incomplete rows. `value_counts()` summarizes existing values rather than returning the missing rows.",
+      "form": "A",
+      "id": "onet-15-1242-00-07",
+      "options": [
+        "`df[df['email'].isna()]`",
+        "`df[df['email'] == 0]`",
+        "`df.drop('email', axis=1)`",
+        "`df['email'].value_counts()`"
+      ],
+      "points": 1,
+      "prompt": "Before importing a customer CSV file into a database with pandas, you want to find rows with missing email values in DataFrame `df`. Which expression identifies those rows?",
+      "skillId": "python-pandas",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 2,
+      "difficulty": 2,
+      "explanation": "Specifying `dtype={'zip': str}` keeps `zip` as text when reading the CSV so leading zeros are preserved. Using `index_col` only moves the column to the index without preventing integer conversion.",
+      "form": "A",
+      "id": "onet-15-1242-00-08",
+      "options": [
+        "Call `df.dropna()` right after reading the CSV file",
+        "Pass `index_col='zip'` inside `pd.read_csv()`",
+        "Pass `dtype={'zip': str}` inside `pd.read_csv()`",
+        "Set `parse_dates=['zip']` inside `pd.read_csv()`"
+      ],
+      "points": 1,
+      "prompt": "You load a CSV export with a `zip` column containing codes like `02139` into pandas for a database migration, but leading zeros disappear. How do you prevent this?",
+      "skillId": "python-pandas",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 0,
+      "difficulty": 2,
+      "explanation": "A `LEFT JOIN` keeps all rows from `orders`, and filtering for `c.id IS NULL` isolates orders with no matching customer. An `INNER JOIN` drops unmatched orders before the `WHERE` clause runs.",
+      "form": "A",
+      "id": "onet-15-1242-00-09",
+      "options": [
+        "`SELECT o.* FROM orders o LEFT JOIN customers c ON o.customer_id = c.id WHERE c.id IS NULL;`",
+        "`SELECT o.* FROM orders o INNER JOIN customers c ON o.customer_id = c.id WHERE c.id IS NULL;`",
+        "`SELECT o.* FROM orders o RIGHT JOIN customers c ON o.customer_id = c.id WHERE o.id IS NULL;`",
+        "`SELECT o.* FROM orders o FULL JOIN customers c ON o.customer_id = c.id WHERE o.customer_id IS NOT NULL;`"
+      ],
+      "points": 1,
+      "prompt": "You suspect some rows in `orders` reference a `customer_id` that no longer exists in `customers`. Which query finds those orphaned order rows?",
+      "skillId": "sql",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 2,
+      "difficulty": 3,
+      "explanation": "Comparing the raw `order_date` column against a date range allows the database to use the B-tree index. Wrapping `order_date` in functions like `YEAR`, `CAST`, or `EXTRACT` usually forces a table scan.",
+      "form": "A",
+      "id": "onet-15-1242-00-10",
+      "options": [
+        "`WHERE CAST(order_date AS VARCHAR(10)) LIKE '2025-%'`",
+        "`WHERE EXTRACT(YEAR FROM order_date) = 2025 AND order_date IS NOT NULL`",
+        "`WHERE order_date >= '2025-01-01' AND order_date < '2026-01-01'`",
+        "`WHERE COALESCE(YEAR(order_date), 0) = 2025`"
+      ],
+      "points": 1,
+      "prompt": "An indexed `orders` table has millions of rows, and a query with `WHERE YEAR(order_date) = 2025` runs very slowly using a full table scan. How should you rewrite the filter?",
+      "skillId": "sql",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 1,
+      "difficulty": 1,
+      "explanation": "Reading and writing swapped pages on disk is orders of magnitude slower than accessing RAM, causing query latency to spike. Swapping degrades speed rather than deleting backups or switching to read-only mode.",
+      "form": "A",
+      "id": "onet-15-1242-00-11",
+      "options": [
+        "The database switches itself to read-only mode",
+        "Query response times become much slower",
+        "Cached indexes permanently corrupt on disk",
+        "Backup files are deleted to free up memory"
+      ],
+      "points": 1,
+      "prompt": "Your database server's memory (RAM) is completely full, and the operating system starts swapping active database pages to a slow hard disk. What immediate symptom will users notice?",
+      "skillId": "onet-computers-and-electronics",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 3,
+      "difficulty": 2,
+      "explanation": "RAID 10 combines mirroring and striping, giving high write performance and surviving a disk failure. RAID 0 offers speed without redundancy, so losing one disk destroys the data.",
+      "form": "A",
+      "id": "onet-15-1242-00-12",
+      "options": [
+        "RAID 0 striping across two disks for faster writes",
+        "A single high-capacity disk with no mirroring",
+        "Storing live files on a temporary memory disk (RAM)",
+        "RAID 10 mirroring and striping across four disks"
+      ],
+      "points": 1,
+      "prompt": "You are choosing disk storage for a production transaction database that needs both high write speed and protection if one disk fails. Which storage setup fits best?",
+      "skillId": "onet-computers-and-electronics",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 3,
+      "difficulty": 2,
+      "explanation": "Acknowledging the problem, investigating, and giving a clear update builds trust without overwhelming a non-technical user. Sending raw execution logs or technical jargon leaves the manager unable to act.",
+      "form": "A",
+      "id": "onet-15-1242-00-13",
+      "options": [
+        "Forward them the database server's raw execution plan logs",
+        "Tell them to read the SQL manual and fix their report",
+        "Explain internal B-tree locking rules in technical detail",
+        "Acknowledge the issue, check the cause, and update them"
+      ],
+      "points": 1,
+      "prompt": "A non-technical finance manager asks why their monthly report takes 10 minutes to run today instead of 10 seconds. How should you respond first?",
+      "skillId": "onet-customer-and-personal-service",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 1,
+      "difficulty": 3,
+      "explanation": "Giving analysts a reporting copy protects live checkouts while training them on efficient queries addresses the root cause. Disabling accounts without warning stops legitimate work, and running every query manually does not scale.",
+      "form": "A",
+      "id": "onet-15-1242-00-14",
+      "options": [
+        "Disable all analyst database accounts permanently without warning",
+        "Set up a reporting copy and teach safer query habits",
+        "Allow the heavy queries and tell checkout staff to wait",
+        "Require analysts to email every query for you to run manually"
+      ],
+      "points": 1,
+      "prompt": "You are training new analysts who keep writing heavy queries on the live database during busy hours, slowing down customer checkouts. What is the best way to handle this?",
+      "skillId": "onet-customer-and-personal-service",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 2,
+      "difficulty": 1,
+      "explanation": "Checking the specific queries behind the slow screen isolates the problem quickly without disrupting healthy parts of the system. Restarting the service or upgrading hardware first wastes time and risks unnecessary downtime.",
+      "form": "A",
+      "id": "onet-15-1242-00-15",
+      "options": [
+        "Upgrade all database server memory and processors right away",
+        "Restart the database service during busy business hours",
+        "Identify and test the slow queries used by that screen",
+        "Rebuild every table and index across the whole database"
+      ],
+      "points": 1,
+      "prompt": "Users report that one specific screen in an app has become very slow, while all other screens load normally. What is the best first step to narrow down the cause?",
+      "skillId": "onet-complex-problem-solving",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 0,
+      "difficulty": 2,
+      "explanation": "When disk usage spikes without matching row growth, transaction logs, temporary sort files, or uncleaned backups are the primary suspects. Rebuilding tables while disk is nearly full can exhaust the remaining space and crash the database.",
+      "form": "A",
+      "id": "onet-15-1242-00-16",
+      "options": [
+        "Transaction log growth, temp files, or stuck backups on disk",
+        "Whether an analyst renamed a column in a small lookup table",
+        "Whether a recent report uses a slightly slower join order in RAM",
+        "Running a full table rebuild before checking disk usage"
+      ],
+      "points": 1,
+      "prompt": "The database server alerts that disk space jumped from 60% to 98% in two hours, even though table row counts barely changed. What should you investigate first?",
+      "skillId": "onet-complex-problem-solving",
+      "type": "mcq"
+    },
+    {
+      "checklist": [
+        "Identifies only the affected rows using the time window or bug criteria",
+        "Protects against mistakes by taking a backup or running inside a testable transaction",
+        "Verifies the corrected values before or after committing the change"
+      ],
+      "difficulty": 2,
+      "form": "A",
+      "id": "onet-15-1242-00-17",
+      "points": 3,
+      "prompt": "A buggy app release wrote incorrect discount values to the `orders` table over the last three hours. In 2 to 5 sentences, explain how you would safely update those rows back to the correct values.",
+      "skillId": "work-4-a-3-b-1-f-5",
+      "type": "short"
+    },
+    {
+      "checklist": [
+        "Rotates or changes the exposed database password immediately",
+        "Reviews database access logs for unauthorized connections or queries",
+        "Restricts network access or updates applications to use a secure secret store"
+      ],
+      "difficulty": 2,
+      "form": "A",
+      "id": "onet-15-1242-00-18",
+      "points": 3,
+      "prompt": "A developer accidentally commits the production database password to a public code repository. In 2 to 5 sentences, describe the immediate security steps you would take as the database administrator.",
+      "skillId": "work-4-a-3-b-1-b-1",
+      "type": "short"
+    },
+    {
+      "checklist": [
+        "Loads the CSV with pandas and checks for duplicate or missing `product_id` values",
+        "Filters or flags rows where `price` is zero, negative, or non-numeric",
+        "Logs or exports the invalid rows for review before inserting clean rows"
+      ],
+      "difficulty": 2,
+      "form": "A",
+      "id": "onet-15-1242-00-19",
+      "points": 3,
+      "prompt": "You have a CSV file of 50,000 new product records to load into a database table where `product_id` must be unique and `price` must be positive. In 2 to 5 sentences, explain how you would use Python and pandas to validate and clean this data before loading it.",
+      "skillId": "python-pandas",
+      "type": "short"
+    },
+    {
+      "checklist": [
+        "Gathers data, volume, and query requirements from stakeholders",
+        "Designs normalized tables, primary and foreign keys, and data types",
+        "Adds indexes and constraints to support expected queries and data integrity",
+        "Configures user roles, least-privilege permissions, and automated backups",
+        "Tests the schema with sample data and load before production launch"
+      ],
+      "difficulty": 3,
+      "form": "A",
+      "id": "onet-15-1242-00-20",
+      "points": 5,
+      "prompt": "Practical task: Your company is launching a new employee training portal and asked you to create the production database from scratch. List, in order, the steps you would take from gathering requirements to handing over a ready database.",
+      "skillId": "work-4-a-2-b-2-f-4",
+      "type": "practical"
+    }
+  ],
+  "reviewed": false,
+  "roleId": "onet-15-1242-00"
+}

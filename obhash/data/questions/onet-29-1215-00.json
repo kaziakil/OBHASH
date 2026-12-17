@@ -1,0 +1,336 @@
+{
+  "roleId": "onet-29-1215-00",
+  "reviewed": false,
+  "questions": [
+    {
+      "id": "onet-29-1215-00-01",
+      "skillId": "work-4-a-4-a-5-c-7",
+      "form": "A",
+      "type": "mcq",
+      "difficulty": 2,
+      "prompt": "A one-year-old is due for routine vaccines today. She has a runny nose but no fever, is playing, and is feeding well. She has no allergies or long-term illness. What should you do?",
+      "options": [
+        "Delay all of the vaccines until her nose is clear",
+        "Give one vaccine now and delay the others for a month",
+        "Give all of the vaccines that are due today",
+        "Give a smaller amount of each vaccine due today"
+      ],
+      "answerIndex": 2,
+      "explanation": "A mild cold is not a reason to delay routine vaccines. Waiting leaves the child unprotected and often leads to missed doses.",
+      "points": 1
+    },
+    {
+      "id": "onet-29-1215-00-02",
+      "skillId": "work-4-a-4-a-5-c-7",
+      "form": "A",
+      "type": "mcq",
+      "difficulty": 3,
+      "prompt": "A patient takes strong drugs that greatly weaken the immune system. He travels in two weeks to an area where a disease is common. The only vaccine for it is live. What is the best plan?",
+      "options": [
+        "Give the live vaccine now, since the travel risk is greater",
+        "Stop his drugs for a few days, then give the live vaccine",
+        "Avoid the live vaccine and get specialist travel advice",
+        "Give the live vaccine and watch him closely in the clinic"
+      ],
+      "answerIndex": 2,
+      "explanation": "A live vaccine can cause serious infection when immunity is strongly suppressed. Stopping the drugs for a few days does not restore immunity and may worsen his illness.",
+      "points": 1
+    },
+    {
+      "id": "onet-29-1215-00-03",
+      "skillId": "work-4-a-4-c-3-f-1",
+      "form": "A",
+      "type": "mcq",
+      "difficulty": 1,
+      "prompt": "A healthy adult has had low back pain for three days after gardening. Examination shows no warning signs and no nerve problems. What should you advise?",
+      "options": [
+        "Stay active and return slowly to normal tasks",
+        "Rest in bed until the pain has completely gone",
+        "Wear a stiff back brace during the day and night",
+        "Have a spine scan before going back to normal tasks"
+      ],
+      "answerIndex": 0,
+      "explanation": "Simple back pain recovers better with normal movement. Bed rest slows recovery, and a scan is not needed without warning signs.",
+      "points": 1
+    },
+    {
+      "id": "onet-29-1215-00-04",
+      "skillId": "work-4-a-4-c-3-f-1",
+      "form": "A",
+      "type": "mcq",
+      "difficulty": 2,
+      "prompt": "An adult has slept badly for six months. You find no physical or mental illness and no medicine causing it. He wants a lasting solution. Which treatment should you offer first?",
+      "options": [
+        "A sleeping tablet each night for the long term",
+        "Cognitive behavioral therapy for insomnia",
+        "Extra hours in bed to make up for the lost sleep",
+        "A long nap each afternoon to reduce his tiredness"
+      ],
+      "answerIndex": 1,
+      "explanation": "Cognitive behavioral therapy is the recommended first treatment for long-term insomnia and its effect lasts. Nightly tablets can cause dependence and do not treat the cause.",
+      "points": 1
+    },
+    {
+      "id": "onet-29-1215-00-05",
+      "skillId": "work-4-a-4-c-3-f-3",
+      "form": "A",
+      "type": "mcq",
+      "difficulty": 2,
+      "prompt": "A patient started an ACE inhibitor for high blood pressure two months ago. His pressure is now well controlled, but he has a constant dry cough. You find no other cause. He has no drug allergies. What should you do?",
+      "options": [
+        "Add a cough medicine and continue the ACE inhibitor",
+        "Change to a different drug in the ACE inhibitor group",
+        "Give an antibiotic course and continue the ACE inhibitor",
+        "Change to an angiotensin receptor blocker"
+      ],
+      "answerIndex": 3,
+      "explanation": "Dry cough is a common side effect of ACE inhibitors, and angiotensin receptor blockers rarely cause it. Another ACE inhibitor would probably cause the same cough.",
+      "points": 1
+    },
+    {
+      "id": "onet-29-1215-00-06",
+      "skillId": "work-4-a-4-c-3-f-3",
+      "form": "A",
+      "type": "mcq",
+      "difficulty": 3,
+      "prompt": "A patient with heart failure and chronic kidney disease asks for ibuprofen tablets for knee arthritis pain. She already takes an ACE inhibitor and a diuretic (water tablet). Her liver is healthy. What is the safest first plan?",
+      "options": [
+        "A short course of ibuprofen with a stomach-protecting drug",
+        "A different anti-inflammatory tablet at the lowest strength",
+        "Ibuprofen when needed, with more frequent kidney blood tests",
+        "Paracetamol (acetaminophen) and an exercise plan"
+      ],
+      "answerIndex": 3,
+      "explanation": "Anti-inflammatory tablets can worsen both heart failure and kidney disease, especially with her current drugs. Stomach protection or extra blood tests do not remove that risk.",
+      "points": 1
+    },
+    {
+      "id": "onet-29-1215-00-07",
+      "skillId": "sw-epic-systems",
+      "form": "A",
+      "type": "mcq",
+      "difficulty": 1,
+      "prompt": "You start your day in Epic. You want one place that shows new test results, refill requests and patient messages waiting for you, for all your patients. Where do you look?",
+      "options": [
+        "Storyboard",
+        "In Basket",
+        "Problem List",
+        "Care Everywhere"
+      ],
+      "answerIndex": 1,
+      "explanation": "In Basket collects the messages, results and requests that need your action. Storyboard is a summary of the single patient whose chart is open.",
+      "points": 1
+    },
+    {
+      "id": "onet-29-1215-00-08",
+      "skillId": "sw-epic-systems",
+      "form": "A",
+      "type": "mcq",
+      "difficulty": 2,
+      "prompt": "Several times a day you type the same paragraph of foot care advice into Epic notes. You want to insert it quickly and edit it for each patient. What should you use?",
+      "options": [
+        "A copy of the last patient's note, with the name changed",
+        "A Problem List entry that contains the whole paragraph",
+        "An In Basket message that you send to yourself each day",
+        "A SmartPhrase that you insert by typing its dot name"
+      ],
+      "answerIndex": 3,
+      "explanation": "A SmartPhrase stores reusable text and drops it into any note for editing. Copying another patient's note risks putting wrong information in the chart.",
+      "points": 1
+    },
+    {
+      "id": "onet-29-1215-00-09",
+      "skillId": "onet-medicine-and-dentistry",
+      "form": "A",
+      "type": "mcq",
+      "difficulty": 2,
+      "prompt": "Over several months a patient has become tired, gained weight, and developed constipation and dry skin. She always feels cold. Her pulse is slow. Which test best checks the most likely cause?",
+      "options": [
+        "A thyroid function blood test",
+        "A blood test for food allergies",
+        "An ultrasound scan of the liver",
+        "A breathing test for lung function"
+      ],
+      "answerIndex": 0,
+      "explanation": "This group of symptoms with a slow pulse points to an underactive thyroid. The other tests look at problems that do not explain the whole picture.",
+      "points": 1
+    },
+    {
+      "id": "onet-29-1215-00-10",
+      "skillId": "onet-medicine-and-dentistry",
+      "form": "A",
+      "type": "mcq",
+      "difficulty": 3,
+      "prompt": "A 72-year-old has a new headache, a tender scalp and jaw pain when chewing. Yesterday one eye lost sight for a few minutes. Blood tests show strong inflammation. What should you do?",
+      "options": [
+        "Refer for an artery biopsy and treat once it is confirmed",
+        "Start corticosteroids now and refer the same day",
+        "Treat as migraine and review the response in two weeks",
+        "Refer to a dentist for the jaw pain before other action"
+      ],
+      "answerIndex": 1,
+      "explanation": "This strongly suggests giant cell arteritis, which can cause permanent blindness within days. A biopsy is useful, but treatment must not wait for it.",
+      "points": 1
+    },
+    {
+      "id": "onet-29-1215-00-11",
+      "skillId": "onet-therapy-and-counseling",
+      "form": "A",
+      "type": "mcq",
+      "difficulty": 1,
+      "prompt": "A patient says he has felt hopeless for weeks and that his family would be better off without him. What should you do next?",
+      "options": [
+        "Ask him calmly and directly about thoughts of suicide",
+        "Avoid the word suicide, so that you do not give him the idea",
+        "Tell him that everyone feels this way and that it will soon pass",
+        "Ask about his sleep and appetite, and leave this for another visit"
+      ],
+      "answerIndex": 0,
+      "explanation": "His words suggest risk, and asking directly is safe and lets you act. Asking about suicide does not plant the idea.",
+      "points": 1
+    },
+    {
+      "id": "onet-29-1215-00-12",
+      "skillId": "onet-therapy-and-counseling",
+      "form": "A",
+      "type": "mcq",
+      "difficulty": 2,
+      "prompt": "A patient who smokes says, \"I enjoy it, but I worry about what it does to my children.\" He has not decided to stop. Which reply best helps him move toward change?",
+      "options": [
+        "\"What worries you most about your children?\"",
+        "\"You have to stop now, or you may get lung cancer.\"",
+        "\"Come back when you are certain that you want to stop.\"",
+        "\"Most people find it easy once they make up their mind.\""
+      ],
+      "answerIndex": 0,
+      "explanation": "An open question about his own concern helps him build his own reasons to change. Warnings and orders often make an undecided person defend smoking.",
+      "points": 1
+    },
+    {
+      "id": "onet-29-1215-00-13",
+      "skillId": "critical-thinking",
+      "form": "A",
+      "type": "mcq",
+      "difficulty": 2,
+      "prompt": "A 60-year-old was told he has heartburn. The medicine has not helped. He now says the chest discomfort comes when he walks uphill and stops within minutes of resting. What should you conclude?",
+      "options": [
+        "The heartburn medicine needs a few more weeks to work",
+        "The pain is from a chest muscle, because it comes with effort",
+        "The heartburn is worse, so he needs a stronger medicine",
+        "The diagnosis may be wrong, so assess his heart now"
+      ],
+      "answerIndex": 3,
+      "explanation": "Discomfort that comes with effort and goes with rest is typical of angina, so the first diagnosis must be questioned. A stronger heartburn medicine would delay care for a serious problem.",
+      "points": 1
+    },
+    {
+      "id": "onet-29-1215-00-14",
+      "skillId": "critical-thinking",
+      "form": "A",
+      "type": "mcq",
+      "difficulty": 3,
+      "prompt": "A healthy patient with no symptoms or risk factors had a screening test for a very rare disease. The result is positive. The test is right in 95 of 100 people. What is the best reading of this result?",
+      "options": [
+        "There is a 95% chance that the patient has this disease",
+        "The result can be ignored, as the patient has no symptoms",
+        "It is probably a false positive, so do a confirming test",
+        "Treatment should start now, and a second test can follow"
+      ],
+      "answerIndex": 2,
+      "explanation": "When a disease is very rare, most positive results come from healthy people, even with a good test. The 95% figure describes the test, not this patient's chance of having the disease.",
+      "points": 1
+    },
+    {
+      "id": "onet-29-1215-00-15",
+      "skillId": "work-4-a-2-a-4-f-3",
+      "form": "A",
+      "type": "mcq",
+      "difficulty": 1,
+      "prompt": "A chest x-ray was done for a long-lasting cough. The report reads: \"New mass in the right lung. Further assessment advised.\" The patient's next visit is in three months. What should you do?",
+      "options": [
+        "Discuss the report with the patient at the planned visit",
+        "Contact the patient and arrange urgent assessment",
+        "Prescribe cough medicine and repeat the x-ray in a year",
+        "File the report and wait for the patient to call about it"
+      ],
+      "answerIndex": 1,
+      "explanation": "A new lung mass may be cancer, so the patient needs to know and be assessed quickly. Waiting for the planned visit would delay a serious diagnosis.",
+      "points": 1
+    },
+    {
+      "id": "onet-29-1215-00-16",
+      "skillId": "work-4-a-2-a-4-f-3",
+      "form": "A",
+      "type": "mcq",
+      "difficulty": 2,
+      "prompt": "A 66-year-old man is tired. Blood tests show anemia and low iron stores. He eats well, takes no medicines and has seen no bleeding. What should you do besides replacing iron?",
+      "options": [
+        "Give vitamin B12 injections and repeat the count in a year",
+        "Advise more iron-rich food and look for no other cause",
+        "Arrange tests for hidden bleeding in the digestive tract",
+        "Start long-term iron and test again only if he feels worse"
+      ],
+      "answerIndex": 2,
+      "explanation": "Iron deficiency in an older man is often caused by slow bleeding in the gut, sometimes from cancer. Iron alone can correct the count while hiding the cause.",
+      "points": 1
+    },
+    {
+      "id": "onet-29-1215-00-17",
+      "skillId": "work-4-a-4-c-3-f-1",
+      "form": "A",
+      "type": "short",
+      "difficulty": 2,
+      "prompt": "A healthy three-year-old has had a cough and runny nose for two days. Examination shows a simple viral cold. The parent asks for an antibiotic. Describe the treatment plan you would give and how you would explain it.",
+      "checklist": [
+        "Explains that antibiotics do not work on a viral cold or can cause harm without benefit",
+        "Advises comfort care, such as fluids, rest and fever or pain relief suitable for the child's age",
+        "Names warning signs, such as trouble breathing, poor drinking or getting worse, and says to return if they appear"
+      ],
+      "points": 3
+    },
+    {
+      "id": "onet-29-1215-00-18",
+      "skillId": "work-4-a-4-c-3-f-3",
+      "form": "A",
+      "type": "short",
+      "difficulty": 2,
+      "prompt": "An 80-year-old takes nine medicines, including two for blood pressure and one for sleep. She feels dizzy when she stands and has nearly fallen twice. Describe how you would review her medicines.",
+      "checklist": [
+        "Makes a full list of what she really takes, including non-prescription products and how she takes them",
+        "Measures blood pressure lying or sitting and then standing, or looks for other causes of the dizziness",
+        "Plans to reduce, stop or change medicines that may cause dizziness, with a follow-up check"
+      ],
+      "points": 3
+    },
+    {
+      "id": "onet-29-1215-00-19",
+      "skillId": "sw-epic-systems",
+      "form": "A",
+      "type": "short",
+      "difficulty": 2,
+      "prompt": "A patient visits you a week after leaving another hospital, where her medicines were changed. That hospital also uses Epic. Describe how you would use Epic in this visit to bring her chart up to date.",
+      "checklist": [
+        "Opens the other hospital's records, for example through Care Everywhere, and reads the discharge summary",
+        "Compares and updates the medication list with the patient (medication reconciliation)",
+        "Updates another part of the chart, such as the Problem List or allergies, or places orders for the follow-up needed"
+      ],
+      "points": 3
+    },
+    {
+      "id": "onet-29-1215-00-20",
+      "skillId": "work-4-a-4-a-5-c-7",
+      "form": "A",
+      "type": "practical",
+      "difficulty": 3,
+      "prompt": "Practical task: A parent brings a healthy four-year-old who has missed several vaccines. The parent has an incomplete record and is worried about side effects. List the steps you would take, in order, from the start of the visit until the family leaves.",
+      "checklist": [
+        "Checks the vaccine history from the parent's record and other sources, and works out which doses are due",
+        "Screens for reasons not to vaccinate, such as a past severe reaction, allergy, immune problem or serious illness today",
+        "Listens to the parent's worries, explains benefits and common side effects honestly, and gets consent",
+        "Gives the correct vaccines safely, with the child observed afterward and emergency treatment for a severe reaction ready",
+        "Records the vaccines given and books the next catch-up doses, with advice on when to seek help"
+      ],
+      "points": 5
+    }
+  ]
+}

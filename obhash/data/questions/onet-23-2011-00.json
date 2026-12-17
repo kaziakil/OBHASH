@@ -1,0 +1,336 @@
+{
+  "roleId": "onet-23-2011-00",
+  "reviewed": false,
+  "questions": [
+    {
+      "id": "onet-23-2011-00-01",
+      "skillId": "work-4-a-3-b-6-n-3",
+      "form": "A",
+      "type": "mcq",
+      "difficulty": 2,
+      "prompt": "Your office saves all court papers for a case in one shared folder. You want the files to line up in date order and be easy to identify. Which file name is best?",
+      "options": [
+        "2025-03-12_Motion-to-Extend_Filed.pdf",
+        "Motion to extend, final, new, USE THIS ONE.pdf",
+        "12 March motion, sent to court by Sam.pdf",
+        "Scan_000418_Motion_Court_Document.pdf"
+      ],
+      "answerIndex": 0,
+      "explanation": "Starting with year, month and day makes files sort in date order, and the rest says what the paper is. \"12 March\" gives a date, but it has no year and will not sort correctly.",
+      "points": 1
+    },
+    {
+      "id": "onet-23-2011-00-02",
+      "skillId": "work-4-a-3-b-6-n-3",
+      "form": "A",
+      "type": "mcq",
+      "difficulty": 3,
+      "prompt": "Tomorrow morning, 300 documents go to the other side. While making a final check, you find a private letter of legal advice from your lawyer to the client among them. What should you do?",
+      "options": [
+        "Send the set as planned, because the lawyer has already approved it",
+        "Take the letter out and send the rest, because the deadline is close",
+        "Black out the advice in the letter and leave it in its place in the set",
+        "Take it out, tell the lawyer, and check the rest of the set for others"
+      ],
+      "answerIndex": 3,
+      "explanation": "One private letter in the set suggests that the first review missed things, and the lawyer must know. Removing only this letter could still send other protected papers to the other side.",
+      "points": 1
+    },
+    {
+      "id": "onet-23-2011-00-03",
+      "skillId": "work-4-a-3-b-6-n-9",
+      "form": "A",
+      "type": "mcq",
+      "difficulty": 1,
+      "prompt": "You prepare a lease by copying one that was made for another client last year. What is the most important check before it goes to the lawyer?",
+      "options": [
+        "That the old client's names, dates and terms are replaced",
+        "That the font and the page margins match the old lease",
+        "That the new lease has the same number of pages as before",
+        "That the file is saved in the same folder as the old one"
+      ],
+      "answerIndex": 0,
+      "explanation": "Details left over from an old client can make the document wrong and reveal private information. Matching layout looks tidy, but it does not make the terms correct.",
+      "points": 1
+    },
+    {
+      "id": "onet-23-2011-00-04",
+      "skillId": "work-4-a-3-b-6-n-9",
+      "form": "A",
+      "type": "mcq",
+      "difficulty": 2,
+      "prompt": "You have typed an affidavit (a sworn written statement) from your notes of a witness interview. The lawyer has approved the draft. What must happen next?",
+      "options": [
+        "You sign it for the witness, because you took the notes",
+        "The witness signs the last page now and reads the rest later",
+        "The lawyer files it unsigned and explains it at the hearing",
+        "The witness reads it, corrects errors and swears that it is true"
+      ],
+      "answerIndex": 3,
+      "explanation": "The affidavit is the witness's own evidence, so the witness must know and confirm every word. Signing first and reading later means swearing to something unchecked.",
+      "points": 1
+    },
+    {
+      "id": "onet-23-2011-00-05",
+      "skillId": "work-4-a-1-a-1-e-2",
+      "form": "A",
+      "type": "mcq",
+      "difficulty": 2,
+      "prompt": "The lawyer asks for the exact notice period that a law sets for ending a tenancy. A law firm's blog from three years ago says 60 days. What should you do?",
+      "options": [
+        "Give the blog's figure, because a law firm wrote it",
+        "Look up the current text of the law and cite that",
+        "Find a second blog with the same figure, then use it",
+        "Give the figure and note that it came from a blog"
+      ],
+      "answerIndex": 1,
+      "explanation": "Only the current text shows what the law says today. A second blog may repeat the same old figure, so agreement between blogs proves little.",
+      "points": 1
+    },
+    {
+      "id": "onet-23-2011-00-06",
+      "skillId": "work-4-a-1-a-1-e-2",
+      "form": "A",
+      "type": "mcq",
+      "difficulty": 3,
+      "prompt": "A lawyer asks you to find cases that support a client's argument. You find five that help and one recent decision from a higher court that goes against it. What should your research memo do?",
+      "options": [
+        "List the five helpful cases only, because that is what was asked for",
+        "List the five cases, and mention the other one if the lawyer asks",
+        "Say the argument cannot succeed, and leave out the five cases",
+        "Present the five cases and clearly flag the one that goes against them"
+      ],
+      "answerIndex": 3,
+      "explanation": "The lawyer must plan for the bad case before the other side or the judge raises it. Giving only what was asked for would leave the lawyer exposed in court.",
+      "points": 1
+    },
+    {
+      "id": "onet-23-2011-00-07",
+      "skillId": "excel",
+      "form": "A",
+      "type": "mcq",
+      "difficulty": 1,
+      "prompt": "Your exhibit list in Excel has columns for Number, Date and Description. You want the list in date order, with every description still beside its own date. What should you do?",
+      "options": [
+        "Select only the Date column and sort that column alone",
+        "Cut and paste the dates until they are in the right order",
+        "Select the whole table and sort it by the Date column",
+        "Sort the Date column, then sort the Description column"
+      ],
+      "answerIndex": 2,
+      "explanation": "Sorting the whole table moves each row as one unit. Sorting a single column moves the dates but leaves the descriptions behind, so they no longer match.",
+      "points": 1
+    },
+    {
+      "id": "onet-23-2011-00-08",
+      "skillId": "excel",
+      "form": "A",
+      "type": "mcq",
+      "difficulty": 2,
+      "prompt": "In your deadline sheet, cell B2 holds the date when a paper was served. The lawyer tells you the reply is due 21 calendar days after that date. Which formula gives the due date?",
+      "options": [
+        "=DAY(B2)+21",
+        "=SUM(B2:B21)",
+        "=B2+21",
+        "=WORKDAY(B2,21)"
+      ],
+      "answerIndex": 2,
+      "explanation": "Excel stores dates as day numbers, so adding 21 moves the date forward by 21 calendar days. WORKDAY skips weekends, so it would give a date that is too late.",
+      "points": 1
+    },
+    {
+      "id": "onet-23-2011-00-09",
+      "skillId": "sw-thomson-reuters-westlaw",
+      "form": "A",
+      "type": "mcq",
+      "difficulty": 2,
+      "prompt": "You open a case in Westlaw that fits your lawyer's argument. KeyCite shows a red flag on it. What does this tell you?",
+      "options": [
+        "The case is not included in your office's Westlaw plan",
+        "The case is very long and has an official summary",
+        "The case is no longer good law on at least one point",
+        "The case comes from a court outside your search area"
+      ],
+      "answerIndex": 2,
+      "explanation": "A red flag warns that at least one point of law in the case is no longer good. You should open the negative history to see which point is affected before you use it.",
+      "points": 1
+    },
+    {
+      "id": "onet-23-2011-00-10",
+      "skillId": "sw-thomson-reuters-westlaw",
+      "form": "A",
+      "type": "mcq",
+      "difficulty": 3,
+      "prompt": "You need cases from your own court system about whether a landlord is liable when a tenant's dog bites someone. A plain search in Westlaw returns 4,800 results. Which next search is most useful?",
+      "options": [
+        "`landlord /p dog /p bit!`, limited to your court system",
+        "`landlord or dog or bite`, limited to your court system",
+        "`\"landlord liable for dog bite\"`, in all court systems",
+        "`dog /p bit!`, in all court systems, newest cases first"
+      ],
+      "answerIndex": 0,
+      "explanation": "It asks for all three ideas in the same paragraph, covers bite, bites and bitten, and keeps to the right courts. The exact phrase looks precise, but it misses every case that uses other wording.",
+      "points": 1
+    },
+    {
+      "id": "onet-23-2011-00-11",
+      "skillId": "onet-law-and-government",
+      "form": "A",
+      "type": "mcq",
+      "difficulty": 1,
+      "prompt": "A client phones while the lawyer is out. She asks you, the paralegal, \"Should I accept the settlement offer?\" What should you do?",
+      "options": [
+        "Say the lawyer must advise on that, and pass the question on",
+        "Tell her what most clients in the same position choose to do",
+        "Give your own view, but ask her not to repeat it to anyone",
+        "Tell her to refuse for now, because first offers are often low"
+      ],
+      "answerIndex": 0,
+      "explanation": "Whether to accept an offer is legal advice, and that must come from the lawyer. Telling her what others choose still steers her decision, so it is advice in another form.",
+      "points": 1
+    },
+    {
+      "id": "onet-23-2011-00-12",
+      "skillId": "onet-law-and-government",
+      "form": "A",
+      "type": "mcq",
+      "difficulty": 2,
+      "prompt": "You have filed a new civil claim with the court for your client. The other party does not know about it yet. What normally has to happen before that party can be expected to respond?",
+      "options": [
+        "The court must hear evidence from your witnesses",
+        "The claim must be formally delivered to that party",
+        "The judge must decide that the claim is likely to win",
+        "The two sides must first exchange all their documents"
+      ],
+      "answerIndex": 1,
+      "explanation": "A party must be given formal notice of a claim, often called service, before the time to respond runs. Evidence and document exchange normally come later.",
+      "points": 1
+    },
+    {
+      "id": "onet-23-2011-00-13",
+      "skillId": "onet-administrative",
+      "form": "A",
+      "type": "mcq",
+      "difficulty": 2,
+      "prompt": "A court notice arrives by post. It sets a hearing in five weeks, with papers due one week before it. What is the best way to handle the notice?",
+      "options": [
+        "Put it on the lawyer's desk and file it once it has been read",
+        "Enter both dates in the calendar with reminders, and tell the lawyer",
+        "Enter the hearing date now, and add the papers date nearer the time",
+        "Email the client the hearing date and then place the notice in the file"
+      ],
+      "answerIndex": 1,
+      "explanation": "Both dates matter, and early reminders leave time to prepare the papers. Entering only the hearing date makes it easy to miss the earlier deadline.",
+      "points": 1
+    },
+    {
+      "id": "onet-23-2011-00-14",
+      "skillId": "onet-administrative",
+      "form": "A",
+      "type": "mcq",
+      "difficulty": 3,
+      "prompt": "It is 2 p.m. A finished court paper must be filed by 4 p.m. today. A senior lawyer asks you to label 40 folders \"right away\" for a meeting tomorrow. A client wants a copy of an old letter this week. What should you do?",
+      "options": [
+        "Label the folders first, because a senior lawyer asked for them",
+        "Send the client's letter first, because it is the quickest job",
+        "File the paper first, and tell the lawyer when the folders will be ready",
+        "Ask the senior lawyer to choose the order, and wait for the reply"
+      ],
+      "answerIndex": 2,
+      "explanation": "A missed court deadline can harm the client's case, while the folders are needed tomorrow. Waiting for a reply uses up the two hours that you have.",
+      "points": 1
+    },
+    {
+      "id": "onet-23-2011-00-15",
+      "skillId": "written-communication",
+      "form": "A",
+      "type": "mcq",
+      "difficulty": 1,
+      "prompt": "A client must sign a form and return it so that you can file it on time. Which sentence should be in your email?",
+      "options": [
+        "\"The attached requires execution and return at your earliest convenience.\"",
+        "\"Kindly see attached and do the needful so that we may proceed further.\"",
+        "\"Please look at the attached form and let us have your thoughts on it.\"",
+        "\"Please sign page 4 of the attached form and email it to me by Friday.\""
+      ],
+      "answerIndex": 3,
+      "explanation": "It says what to do, where, how and by when. \"At your earliest convenience\" sounds polite, but it gives no deadline, so the form may come too late.",
+      "points": 1
+    },
+    {
+      "id": "onet-23-2011-00-16",
+      "skillId": "written-communication",
+      "form": "A",
+      "type": "mcq",
+      "difficulty": 2,
+      "prompt": "The other side agreed to send bank records by 3 May. On 10 May, they have not arrived. Your lawyer asks you to draft a letter about it. Which opening is best?",
+      "options": [
+        "\"As usual, your office has failed to do what it promised to do.\"",
+        "\"You agreed to send the bank records by 3 May. We have not received them.\"",
+        "\"We are just checking whether there is any news about some documents.\"",
+        "\"We will ask the court to punish your client unless we hear from you today.\""
+      ],
+      "answerIndex": 1,
+      "explanation": "It states the agreement, the date and the problem in a neutral way, so the letter can later be shown to a court. The \"just checking\" version is polite, but it does not say what is missing or late.",
+      "points": 1
+    },
+    {
+      "id": "onet-23-2011-00-17",
+      "skillId": "work-4-a-3-b-6-n-9",
+      "form": "A",
+      "type": "short",
+      "difficulty": 2,
+      "prompt": "A client gives you three pages of handwritten notes about a car accident. The lawyer asks you to turn them into a draft affidavit (a sworn written statement). Explain how you would prepare the draft.",
+      "checklist": [
+        "Puts the facts in a clear order, such as by date, in numbered paragraphs",
+        "Keeps to what the client personally saw, heard or did, and leaves out guesses and argument",
+        "Asks about gaps or unclear points, and has the lawyer and the client review it before it is sworn"
+      ],
+      "points": 3
+    },
+    {
+      "id": "onet-23-2011-00-18",
+      "skillId": "work-4-a-1-a-1-e-2",
+      "form": "A",
+      "type": "short",
+      "difficulty": 2,
+      "prompt": "A lawyer asks, \"Can our client leave her rented flat early because water keeps leaking through the roof?\" Explain how you would research this and report back.",
+      "checklist": [
+        "Reads the client's lease for terms about repairs and ending early",
+        "Finds the current law and court decisions on repairs from the right place or court system",
+        "Reports the findings in a short memo that cites each source and confirms it is still in force"
+      ],
+      "points": 3
+    },
+    {
+      "id": "onet-23-2011-00-19",
+      "skillId": "excel",
+      "form": "A",
+      "type": "short",
+      "difficulty": 2,
+      "prompt": "You must log 600 documents for a case in Excel. Several people will use the log to find documents by date, sender or topic. Explain how you would set up the sheet.",
+      "checklist": [
+        "Uses one row per document and a unique number for each document",
+        "Has separate columns for details such as date, sender, topic and file location",
+        "Makes it easy to search and keep consistent, such as with filters, one date format or drop-down lists"
+      ],
+      "points": 3
+    },
+    {
+      "id": "onet-23-2011-00-20",
+      "skillId": "work-4-a-3-b-6-n-3",
+      "form": "A",
+      "type": "practical",
+      "difficulty": 3,
+      "prompt": "Practical task: A trial starts in two weeks. You receive 900 mixed documents: emails, invoices, photos and letters. Some are copies, and some may be private advice from the lawyer. The lawyer must be able to find any exhibit within seconds in court. Give the steps, in order, to organise them.",
+      "checklist": [
+        "Keeps the originals safe and unchanged, and works on copies",
+        "Removes or marks duplicates and sets aside possible private legal advice for the lawyer to decide",
+        "Sorts the documents by a clear system, such as issue, witness or date",
+        "Numbers each exhibit and makes an index that shows its number, date and description",
+        "Prepares and tests the final trial set with the lawyer before the trial, with copies ready"
+      ],
+      "points": 5
+    }
+  ]
+}

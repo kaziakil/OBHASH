@@ -1,0 +1,336 @@
+{
+ "roleId": "onet-27-3091-00",
+ "reviewed": false,
+ "questions": [
+  {
+   "id": "onet-27-3091-00-01",
+   "skillId": "work-4-a-1-a-2-g-13",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 2,
+   "prompt": "You will interpret a conference from a soundproof booth, speaking while the speakers talk. You arrive 40 minutes early. What should you do first with this time?",
+   "options": [
+    "Test the headset and microphone with the technician",
+    "Ask listeners to raise a hand later if the sound is bad",
+    "Turn the headset to full volume so that no word is missed",
+    "Check the sound when the first speaker begins to talk"
+   ],
+   "answerIndex": 0,
+   "explanation": "Faults found before the start can be fixed without anyone missing anything. Waiting for the first speaker means that listeners lose part of the talk, and full volume can hurt your hearing.",
+   "points": 1
+  },
+  {
+   "id": "onet-27-3091-00-02",
+   "skillId": "work-4-a-1-a-2-g-13",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 3,
+   "prompt": "You are interpreting in a conference booth. The speaker plays a video with speech, but its sound does not reach your headset. You can see the pictures. What should you do?",
+   "options": [
+    "Describe what you think is being said from the pictures",
+    "Stay silent until the video ends, then carry on as normal",
+    "Leave the booth to listen beside a loudspeaker in the hall",
+    "Tell listeners you cannot hear it, and alert the technician"
+   ],
+   "answerIndex": 3,
+   "explanation": "Listeners learn why the interpretation stopped, and the fault can be fixed. Guessing from pictures may give them false information.",
+   "points": 1
+  },
+  {
+   "id": "onet-27-3091-00-03",
+   "skillId": "work-4-a-3-a-1-k-7",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 1,
+   "prompt": "You took notes while interpreting a private medical visit. The visit is over, and nobody needs the notes. What should you do with them?",
+   "options": [
+    "Keep them at home to study the medical words",
+    "Leave them on the desk for the next visit",
+    "Drop them in the paper recycling bin outside",
+    "Destroy them securely, as the clinic does"
+   ],
+   "answerIndex": 3,
+   "explanation": "The notes contain private details, so they must be destroyed securely. Paper in an open bin can still be read by others.",
+   "points": 1
+  },
+  {
+   "id": "onet-27-3091-00-04",
+   "skillId": "work-4-a-3-a-1-k-7",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 2,
+   "prompt": "A client sends you a confidential contract to translate. A free online translation tool would save you time. What is the right way to work?",
+   "options": [
+    "Use only tools that the client has approved",
+    "Paste it in small parts, so no part shows the whole deal",
+    "Remove the client's name and paste in the rest",
+    "Use the tool, then clear your browser history"
+   ],
+   "answerIndex": 0,
+   "explanation": "Text pasted into a free tool may be stored by another company. Removing the name is not enough, because prices and terms can still reveal the deal.",
+   "points": 1
+  },
+  {
+   "id": "onet-27-3091-00-05",
+   "skillId": "work-4-a-4-a-1-c-1",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 2,
+   "prompt": "In a business meeting, a manager says, \"We are all in the same boat.\" A word-for-word version would confuse people in your target language. What should you do?",
+   "options": [
+    "Translate each word and let the listeners work it out",
+    "Use a natural phrase that means they share the problem",
+    "Leave the sentence out, because it is only an expression",
+    "Say that the manager used an idiom you cannot translate"
+   ],
+   "answerIndex": 1,
+   "explanation": "An interpreter carries the meaning, not the single words. Leaving it out would hide something that the manager chose to say.",
+   "points": 1
+  },
+  {
+   "id": "onet-27-3091-00-06",
+   "skillId": "work-4-a-4-a-1-c-1",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 3,
+   "prompt": "You interpret a doctor's technical term correctly. The patient's answer shows that she has misunderstood it, and the doctor has not noticed. What should you do?",
+   "options": [
+    "Tell the doctor that the term may not be clear",
+    "Explain the term to the patient in your own words",
+    "Carry on, because your interpretation was correct",
+    "Change her answer so that it fits the question"
+   ],
+   "answerIndex": 0,
+   "explanation": "The doctor is the right person to explain, and everyone stays aware of the problem. Explaining it yourself means giving medical information outside your role.",
+   "points": 1
+  },
+  {
+   "id": "onet-27-3091-00-07",
+   "skillId": "excel",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 1,
+   "prompt": "You keep a glossary of 900 terms in Excel. During a job, you need to find one term quickly. What is the fastest way?",
+   "options": [
+    "Scroll down the column until you see the term",
+    "Press Ctrl+F (or Cmd+F) and type the term",
+    "Print the glossary and search it by hand",
+    "Press Ctrl+H (or Cmd+H) and replace the term"
+   ],
+   "answerIndex": 1,
+   "explanation": "Find takes you straight to the cell that holds the term. Replace also searches, but it is made for changing the text, so it could damage your glossary.",
+   "points": 1
+  },
+  {
+   "id": "onet-27-3091-00-08",
+   "skillId": "excel",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 2,
+   "prompt": "Your glossary has source terms in column A and translations in column B. It is not in alphabetical order. You type a term in D2. Which formula returns the translation of exactly that term?",
+   "options": [
+    "=VLOOKUP(D2,A:B,2,TRUE)",
+    "=VLOOKUP(D2,A:B,1,FALSE)",
+    "=VLOOKUP(D2,A:B,2,FALSE)",
+    "=VLOOKUP(A:B,D2,2,FALSE)"
+   ],
+   "answerIndex": 2,
+   "explanation": "The 2 returns the second column, and FALSE asks for an exact match. TRUE looks for a near match in a sorted list, so here it could return the wrong translation.",
+   "points": 1
+  },
+  {
+   "id": "onet-27-3091-00-09",
+   "skillId": "sw-microsoft-powerpoint",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 2,
+   "prompt": "You translate a PowerPoint slide for a talk in a large hall. The translation is longer than the original, and the last line falls outside its text box. What is the best fix?",
+   "options": [
+    "Shrink the text until it fits, even if it becomes tiny",
+    "Delete the last point so that the others fit",
+    "Leave it, because the speaker will say it aloud",
+    "Use shorter wording, then adjust the box if needed"
+   ],
+   "answerIndex": 3,
+   "explanation": "Shorter wording keeps the whole message and stays easy to read. Tiny text fits the box, but people in a large hall cannot read it.",
+   "points": 1
+  },
+  {
+   "id": "onet-27-3091-00-10",
+   "skillId": "sw-microsoft-powerpoint",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 3,
+   "prompt": "A client asks for a price to translate a 60-slide PowerPoint file. You look quickly at the slides and see charts and pictures with words in them. What should you do before you give a price?",
+   "options": [
+    "Count the words in Outline View and use that number",
+    "Check notes, charts and pictures, and agree what to include",
+    "Multiply the words on the first slide by 60 slides",
+    "Price the main slide text and mention the other text at delivery"
+   ],
+   "answerIndex": 1,
+   "explanation": "Text can sit in speaker notes, charts and pictures, and the client must decide if it is included. Outline View shows titles and main text but misses those other places.",
+   "points": 1
+  },
+  {
+   "id": "onet-27-3091-00-11",
+   "skillId": "onet-foreign-language",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 1,
+   "prompt": "While translating, you see a foreign word that looks almost the same as an English word. You are not sure that it has the same meaning. What should you do?",
+   "options": [
+    "Use the English word, because they look alike",
+    "Leave the foreign word as it is in the translation",
+    "Check its meaning in a dictionary and in the sentence",
+    "Skip the word if the sentence is clear without it"
+   ],
+   "answerIndex": 2,
+   "explanation": "Words that look alike in two languages can have very different meanings. A dictionary and the sentence around the word show which meaning fits.",
+   "points": 1
+  },
+  {
+   "id": "onet-27-3091-00-12",
+   "skillId": "onet-foreign-language",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 2,
+   "prompt": "You translate a hospital's letter to its adult patients. The target language has a polite \"you\" for strangers and an informal \"you\" for friends and children. Which should you use?",
+   "options": [
+    "The informal form, because it sounds warmer",
+    "Both forms in turn, so that every reader feels included",
+    "The informal form, because English has only one \"you\"",
+    "The polite form, and keep to it in the whole letter"
+   ],
+   "answerIndex": 3,
+   "explanation": "A hospital writing to adults it does not know needs the polite form, used in the same way throughout. The informal form may feel warm to the writer but disrespectful to the reader.",
+   "points": 1
+  },
+  {
+   "id": "onet-27-3091-00-13",
+   "skillId": "onet-customer-and-personal-service",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 2,
+   "prompt": "You interpret between a tenant and a housing officer. The tenant turns to you and asks, \"What would you do in my place?\" What is the best response?",
+   "options": [
+    "Give your honest opinion, but keep it short",
+    "Say you cannot advise, and interpret it for the officer",
+    "Pretend that you did not hear the question",
+    "Tell the tenant quietly to agree with the officer"
+   ],
+   "answerIndex": 1,
+   "explanation": "An interpreter stays neutral and keeps both sides informed. Even a short opinion could change the tenant's decision.",
+   "points": 1
+  },
+  {
+   "id": "onet-27-3091-00-14",
+   "skillId": "onet-customer-and-personal-service",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 3,
+   "prompt": "An agency offers you a job interpreting at a legal meeting. You see that one of the two sides is your cousin. You are sure that you could be fair. What should you do?",
+   "options": [
+    "Accept, and be extra careful to stay neutral",
+    "Accept, and tell your cousin in private",
+    "Tell the agency about it before accepting",
+    "Accept, and mention it if somebody asks"
+   ],
+   "answerIndex": 2,
+   "explanation": "The people who rely on you must know about the family link before the job is agreed. Even if you are fair, the other side could doubt the interpretation later.",
+   "points": 1
+  },
+  {
+   "id": "onet-27-3091-00-15",
+   "skillId": "onet-speaking",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 1,
+   "prompt": "You interpret for 30 people in a room without a microphone. People at the back say that they cannot hear you well. What should you do?",
+   "options": [
+    "Speak faster so that you finish each part sooner",
+    "Ask people at the front to repeat it to the back",
+    "Face the group and speak louder at a steady pace",
+    "Carry on, because most people can hear you"
+   ],
+   "answerIndex": 2,
+   "explanation": "Facing the group with a stronger voice and steady pace lets everyone follow. Asking others to pass it on adds mistakes and noise.",
+   "points": 1
+  },
+  {
+   "id": "onet-27-3091-00-16",
+   "skillId": "onet-speaking",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 2,
+   "prompt": "You interpret for a witness at a formal hearing. She says in her language, \"I was afraid.\" What should you say in the language of the hearing?",
+   "options": [
+    "I was afraid.",
+    "She was afraid.",
+    "She says that she was afraid.",
+    "The witness was feeling afraid."
+   ],
+   "answerIndex": 0,
+   "explanation": "Interpreters normally speak in the first person, as if they were the speaker. Saying \"she\" turns her own words into a report about her and can cause confusion.",
+   "points": 1
+  },
+  {
+   "id": "onet-27-3091-00-17",
+   "skillId": "work-4-a-3-a-1-k-7",
+   "form": "A",
+   "type": "short",
+   "difficulty": 2,
+   "prompt": "You are travelling, and a hospital asks you to translate a patient's report today. The only place to work is a busy café with public Wi-Fi. How do you protect the patient's information?",
+   "checklist": [
+    "Stops other people from seeing the screen or the report, or finds a more private place",
+    "Avoids sending the report over the public Wi-Fi without protection, for example by using a secure connection",
+    "Uses only approved tools or storage, or tells the hospital if the work cannot be done safely"
+   ],
+   "points": 3
+  },
+  {
+   "id": "onet-27-3091-00-18",
+   "skillId": "work-4-a-4-a-1-c-1",
+   "form": "A",
+   "type": "short",
+   "difficulty": 2,
+   "prompt": "You interpret at a meeting after each part of a speech. The speaker talks for several minutes without stopping, and then says a number that you do not hear clearly. Describe what you do.",
+   "checklist": [
+    "Asks the speaker to repeat or confirm the number and does not guess",
+    "Asks the speaker to stop more often or agrees on a signal for pauses",
+    "Gives the full message, for example by using notes of the key points"
+   ],
+   "points": 3
+  },
+  {
+   "id": "onet-27-3091-00-19",
+   "skillId": "excel",
+   "form": "A",
+   "type": "short",
+   "difficulty": 2,
+   "prompt": "Three translators share one Excel glossary for a long machine manual. You find the same source term with two different translations. How would you find all such cases and stop new ones?",
+   "checklist": [
+    "Finds repeated source terms, for example by sorting, conditional formatting or COUNTIF",
+    "Agrees on one approved translation for each term and marks or removes the others",
+    "Sets a rule for new terms, such as checking the list first or letting one person approve changes"
+   ],
+   "points": 3
+  },
+  {
+   "id": "onet-27-3091-00-20",
+   "skillId": "work-4-a-1-a-2-g-13",
+   "form": "A",
+   "type": "practical",
+   "difficulty": 3,
+   "prompt": "Practical task: You will interpret for 15 visitors on a factory tour. The factory is noisy, and some machines are moving. A guide will speak, and you will interpret. List the steps you would take, in order, before and during the tour, so that everyone is safe and can follow.",
+   "checklist": [
+    "Asks the factory about its safety rules and protective equipment before the tour",
+    "Arranges and tests a way to be heard, such as portable headsets",
+    "Interprets the safety instructions to all visitors before they enter",
+    "Agrees with the guide to stop and speak in safe or quieter places",
+    "Watches the group and tells the guide at once about danger or people who cannot hear"
+   ],
+   "points": 5
+  }
+ ]
+}

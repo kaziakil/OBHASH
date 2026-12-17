@@ -1,0 +1,336 @@
+{
+  "questions": [
+    {
+      "answerIndex": 0,
+      "difficulty": 2,
+      "explanation": "Physical isolation with locks and tags prevents anyone from opening water gates or energizing the unit while crew members are inside. Remote closing or warning signs alone do not stop unexpected startup.",
+      "form": "A",
+      "id": "onet-11-3051-06-01",
+      "options": [
+        "Isolate water and power sources, then lock and tag every control valve and breaker",
+        "Close the intake gate remotely from the control room while keeping the unit ready",
+        "Post a warning sign outside the turbine hall and assign a lookout near the panel",
+        "Lower the turbine output to idle speed so water flow pushes debris away safely"
+      ],
+      "points": 1,
+      "prompt": "A crew needs to replace a worn seal inside a hydroelectric turbine unit. What must you require before they enter the turbine housing?",
+      "skillId": "work-4-a-4-b-4-j-25",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 2,
+      "difficulty": 3,
+      "explanation": "Lowering load protects the bearing while notifying dispatch lets grid operators balance supply safely before a forced outage. Keeping full load risks severe damage, and tripping without warning can destabilize the grid.",
+      "form": "A",
+      "id": "onet-11-3051-06-02",
+      "options": [
+        "Cancel Unit 1 cleaning right away and restart it without running final checks",
+        "Keep Unit 2 at full load until evening so customer power supply stays unaffected",
+        "Lower Unit 2 load to safe limits, notify grid dispatch, and prepare inspection",
+        "Trip Unit 2 offline immediately without warning dispatch to protect the bearing"
+      ],
+      "points": 1,
+      "prompt": "Unit 2 shows rising bearing temperatures during peak electricity demand, while Unit 1 is offline for planned stator cleaning. What should you do first?",
+      "skillId": "work-4-a-4-b-4-j-25",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 1,
+      "difficulty": 1,
+      "explanation": "Grid dispatchers must schedule generation changes in advance to keep power supply matched to customer demand. Park staff and equipment suppliers do not manage real-time electricity balancing.",
+      "form": "A",
+      "id": "onet-11-3051-06-03",
+      "options": [
+        "Local park staff who maintain public walking trails beside the downstream river",
+        "The grid dispatch center that balances power supply and customer demand",
+        "The equipment supplier that sold the cooling pumps for the main turbines",
+        "Plant security staff who verify visitor passes at the facility entrance"
+      ],
+      "points": 1,
+      "prompt": "Heavy upstream rain will raise reservoir inflow tonight, allowing extra generation. Who needs this updated output forecast first?",
+      "skillId": "work-4-a-4-a-2-a-2",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 3,
+      "difficulty": 2,
+      "explanation": "Incoming staff need full context on faulty sensors, backup modes, operating limits, and open repairs to run the plant safely. Reporting only output totals leaves them unaware of reduced protection.",
+      "form": "A",
+      "id": "onet-11-3051-06-04",
+      "options": [
+        "Only the total megawatts produced during your shift and the current river flow rate",
+        "Only the name of the technician who noticed the sensor problem earlier in the day",
+        "Nothing about the sensor since manual backup is working and alarms are cleared",
+        "The sensor fault, manual backup status, any active limits, and pending repair work"
+      ],
+      "points": 1,
+      "prompt": "During shift handover, a spillway gate sensor gave false readings before your crew switched it to manual backup. What must you communicate to the incoming shift?",
+      "skillId": "work-4-a-4-a-2-a-2",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 3,
+      "difficulty": 2,
+      "explanation": "Formal logs of contained leaks, causes, and disposal show environmental compliance and help prevent repeat failures. Skipping logs because no oil reached the river leaves gaps in regulatory and maintenance records.",
+      "form": "A",
+      "id": "onet-11-3051-06-05",
+      "options": [
+        "Skip logging the leak because floor containment stopped oil from reaching the river",
+        "Jot a short reminder in your personal notebook in case a supervisor asks later",
+        "Wait until the annual review and group it under routine hydraulic filter changes",
+        "Log the leak, volume, cause, cleanup actions, and waste disposal in plant logs"
+      ],
+      "points": 1,
+      "prompt": "A hydraulic line leaks oil onto a sump floor, and operators contain and clean it up before any enters the river. How should you record this?",
+      "skillId": "work-4-a-3-b-6-h-4",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 1,
+      "difficulty": 3,
+      "explanation": "Restoring verified gauge readings with a dated correction note keeps environmental records accurate and auditable. Copying earlier numbers fabricates data, and deleting the day hides real river conditions.",
+      "form": "A",
+      "id": "onet-11-3051-06-06",
+      "options": [
+        "Copy the previous hour's flow numbers into the gap so the daily report looks neat",
+        "Recover the raw gauge data, add a dated correction note, and preserve the original log",
+        "Delete the whole storm day from the monthly summary so incomplete numbers do not skew totals",
+        "Leave the two-hour gap blank forever because modifying historical logs is never allowed"
+      ],
+      "points": 1,
+      "prompt": "You notice last month's downstream flow log has two missing hours during a storm, while automated reservoir gauges still hold the raw readings. What should you do?",
+      "skillId": "work-4-a-3-b-6-h-4",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 2,
+      "difficulty": 1,
+      "explanation": "Wicket gates pivot together around the runner to adjust water flow and control turbine power output. Exciter slip rings supply field current to the generator rather than regulating water.",
+      "form": "A",
+      "id": "onet-11-3051-06-07",
+      "options": [
+        "The transformer cooling radiator mounted outside the powerhouse wall",
+        "The exciter slip rings attached to the upper generator shaft",
+        "The wicket gates arranged in a ring around the turbine runner",
+        "The draft tube concrete liner below the tailrace water level"
+      ],
+      "points": 1,
+      "prompt": "On a reaction hydro-turbine, what component opens and closes around the runner to control water flow and power output?",
+      "skillId": "onet-mechanical",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 0,
+      "difficulty": 2,
+      "explanation": "Cavitation occurs when local water pressure drops low enough to form vapor bubbles that collapse violently, sounding like gravel and pitting blade metal. Bearing oil starvation causes heat and wear at the bearing, not runner blade pitting.",
+      "form": "A",
+      "id": "onet-11-3051-06-08",
+      "options": [
+        "Cavitation from vapor bubbles forming and collapsing on the blades",
+        "Oil starvation inside the upper thrust bearing during normal rotation",
+        "Mechanical rubbing between the generator rotor and stator core laminations",
+        "Air leaking past the main shaft seal into the upper turbine pit"
+      ],
+      "points": 1,
+      "prompt": "Operators report a crackling sound like gravel inside a turbine running at very low load, and inspection shows pitted metal on runner blades. What is the likely cause?",
+      "skillId": "onet-mechanical",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 2,
+      "difficulty": 2,
+      "explanation": "Downstream people face sudden drowning hazards when river levels rise fast, so warnings and visual checks must happen before releasing water. Logging afterward or posting an internal note does not protect people on the river.",
+      "form": "A",
+      "id": "onet-11-3051-06-09",
+      "options": [
+        "Open the spillway gate fully at once so the surge passes the river quickly",
+        "Post a brief note on the plant bulletin board before starting the release",
+        "Sound warning sirens, check downstream zones, and alert local responders",
+        "Record the gate opening time after the release ends to update water logs"
+      ],
+      "points": 1,
+      "prompt": "You must open a spillway gate to release rising reservoir water, which will quickly raise downstream river levels. What safety step comes before opening the gate?",
+      "skillId": "onet-public-safety-and-security",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 0,
+      "difficulty": 3,
+      "explanation": "A cut fence and unlocked relay house indicate a possible intruder or tampering with protective equipment, so staff safety and law enforcement response come first. Sending someone alone or waiting until morning puts personnel and grid security at risk.",
+      "form": "A",
+      "id": "onet-11-3051-06-10",
+      "options": [
+        "Keep staff clear, call security and police, and inspect for tampering safely",
+        "Tell one operator to walk the relay house alone and lock the door immediately",
+        "Wait until morning daylight to inspect because generation output looks normal",
+        "Patch the fence with temporary wire right away and resume routine rounds"
+      ],
+      "points": 1,
+      "prompt": "Night shift reports a cut perimeter fence near the switchyard and an unlocked relay house door, though all units run normally. What should you do first?",
+      "skillId": "onet-public-safety-and-security",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 3,
+      "difficulty": 1,
+      "explanation": "Listening calmly and acknowledging the homeowner's safety concern builds trust before you verify and share accurate release schedules. Lecturing with formulas or dismissing their worry escalates conflict.",
+      "form": "A",
+      "id": "onet-11-3051-06-11",
+      "options": [
+        "Explain complex turbine flow formulas in detail until they stop talking",
+        "Tell them the plant follows all permits and close the call right away",
+        "Promise to shut down all plant turbines immediately to calm them down",
+        "Listen calmly, acknowledge their concern, and verify release schedules"
+      ],
+      "points": 1,
+      "prompt": "A downstream homeowner calls, upset about sudden river level changes near their dock. How should you respond first?",
+      "skillId": "empathy",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 1,
+      "difficulty": 2,
+      "explanation": "Listening privately without judgment respects the operator's wellbeing and keeps an overwhelmed person off safety-critical controls. Forcing them back to the console or questioning them publicly increases stress and error risk.",
+      "form": "A",
+      "id": "onet-11-3051-06-12",
+      "options": [
+        "Send them back to the control console at once so they build confidence quickly",
+        "Hear them out privately, relieve them from console duty, and arrange support",
+        "Question them in front of the full shift crew to identify any errors quickly",
+        "Dismiss the remark because feeling rattled after an emergency trip is normal"
+      ],
+      "points": 1,
+      "prompt": "After a stressful emergency unit trip, a junior operator looks shaken and says they feel unfit to finish their shift. What should you do?",
+      "skillId": "empathy",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 1,
+      "difficulty": 2,
+      "explanation": "Checking mechanical compatibility, water quality impact, outage windows, and crew training ensures the upgrade protects the river without harming turbine reliability. Focusing only on appearance or skipping coordination risks delays and failures.",
+      "form": "A",
+      "id": "onet-11-3051-06-13",
+      "options": [
+        "Only the paint color of the new bushing housings to match the turbine pit",
+        "Water quality, mechanical fit, outage timing, and staff training needs",
+        "How to hide the upgrade schedule from environmental regulators until completion",
+        "Whether old petroleum grease drums can be burned on site after removal"
+      ],
+      "points": 1,
+      "prompt": "You are leading a project to switch turbine wicket-gate bushings to water-lubricated units to prevent grease entering the river. What should you review first during planning?",
+      "skillId": "work-4-a-4-b-4-j-7",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 3,
+      "difficulty": 3,
+      "explanation": "Skipping baseline flow tests could harm fish and leave design defects hidden just to meet a calendar date. Adjusting the schedule for safe verification protects river life and avoids costly rework.",
+      "form": "A",
+      "id": "onet-11-3051-06-14",
+      "options": [
+        "Skip the baseline tests and verify fish survival next year after full operation",
+        "Cancel the fish-passage project permanently because high water makes planning hard",
+        "Pay overtime to install gates underwater without checking flow speeds first",
+        "Delay launch until safe flow tests confirm the system protects fish as designed"
+      ],
+      "points": 1,
+      "prompt": "A project to improve downstream fish survival falls behind schedule because river flows stayed high. Contractors suggest skipping baseline flow tests to meet the launch date. What should you decide?",
+      "skillId": "work-4-a-4-b-4-j-7",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 0,
+      "difficulty": 1,
+      "explanation": "Transformer oil insulates and cools high-voltage windings, so a leak creates risks of equipment failure, fire, and soil or water contamination. Cosmetic fixes like painting concrete ignore the root hazard.",
+      "form": "A",
+      "id": "onet-11-3051-06-15",
+      "options": [
+        "Fire, electrical fault, and oil spill hazards needing safe isolation",
+        "Whether weeds along the outer switchyard fence need cutting this week",
+        "Updating the facility tour guide with newer switchyard safety posters",
+        "Ordering extra gray paint to cover dark stains on the concrete pad"
+      ],
+      "points": 1,
+      "prompt": "During a routine inspection of the plant switchyard, you spot oil pooling beneath a high-voltage step-up transformer. What is your first concern?",
+      "skillId": "work-4-a-1-a-2-b-17",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 2,
+      "difficulty": 2,
+      "explanation": "A high pressure drop across an intake screen shows debris is blocking water flow, which can starve cooling systems and reduce turbine efficiency. Adjusting transformer taps will not clear a physical blockage.",
+      "form": "A",
+      "id": "onet-11-3051-06-16",
+      "options": [
+        "Generator voltage is higher than normal and needs transformer tap adjustment",
+        "Spillway gates are stuck partially open and raising downstream river water levels",
+        "Debris is clogging the intake screen and restricting water flow to cooling lines",
+        "Battery chargers in the relay house are failing to keep backup power full"
+      ],
+      "points": 1,
+      "prompt": "While inspecting intake screens after heavy rain, you see a large pressure drop across the trash rack and rising turbine cooling temperatures. What does this indicate?",
+      "skillId": "work-4-a-1-a-2-b-17",
+      "type": "mcq"
+    },
+    {
+      "checklist": [
+        "Alerts grid dispatch immediately with the lost output and outage status",
+        "Informs plant operations and maintenance crews of the fault and safety boundaries",
+        "Provides an initial inspection timeline or expected restoration update schedule"
+      ],
+      "difficulty": 2,
+      "form": "A",
+      "id": "onet-11-3051-06-17",
+      "points": 3,
+      "prompt": "A main step-up transformer trips offline unexpectedly, dropping half of your plant's power output during peak demand. In 2 to 5 sentences, explain what information you communicate immediately and to whom.",
+      "skillId": "work-4-a-4-a-2-a-2",
+      "type": "short"
+    },
+    {
+      "checklist": [
+        "Records time-stamped water temperatures, flow releases, and power generation levels",
+        "Documents any load reductions or operating adjustments made to stay within limits",
+        "Logs equipment temperatures, limit warnings, and notifications sent to regulators or dispatch"
+      ],
+      "difficulty": 2,
+      "form": "A",
+      "id": "onet-11-3051-06-18",
+      "points": 3,
+      "prompt": "During a summer heat wave, river water temperatures approach environmental limits while electricity demand is high. In 2 to 5 sentences, describe what operational and compliance records your team must keep during this period.",
+      "skillId": "work-4-a-3-b-6-h-4",
+      "type": "short"
+    },
+    {
+      "checklist": [
+        "Checks bearing oil level, oil pressure, and cooling water flow",
+        "Compares vibration readings against baseline limits and checks for alignment or looseness",
+        "Inspects the turbine runner or intake area for debris, imbalance, or rubbing"
+      ],
+      "difficulty": 2,
+      "form": "A",
+      "id": "onet-11-3051-06-19",
+      "points": 3,
+      "prompt": "During a routine check, a hydro-turbine unit shows steadily rising shaft vibration and warmer guide-bearing oil. In 2 to 5 sentences, explain what mechanical checks you direct before deciding whether to shut the unit down.",
+      "skillId": "onet-mechanical",
+      "type": "short"
+    },
+    {
+      "checklist": [
+        "Coordinates with grid dispatch and reduces or shuts down Unit 1 safely",
+        "Directs isolation, lockout, and tagout of the leaking pipe and unit power",
+        "Controls sump water levels and protects nearby electrical equipment from moisture",
+        "Oversees pipe repair, pressure testing, and moisture checks before re-energizing",
+        "Removes locks safely, runs startup checks, and notifies dispatch of unit readiness"
+      ],
+      "difficulty": 3,
+      "form": "A",
+      "id": "onet-11-3051-06-20",
+      "points": 5,
+      "prompt": "Practical task: A pressurized cooling-water pipe develops a growing leak inside the turbine pit of Unit 1, raising sump water levels near electrical sensors. Write the steps you direct, in order, to stop the hazard, repair the pipe, and return Unit 1 to service.",
+      "skillId": "work-4-a-4-b-4-j-25",
+      "type": "practical"
+    }
+  ],
+  "reviewed": false,
+  "roleId": "onet-11-3051-06"
+}

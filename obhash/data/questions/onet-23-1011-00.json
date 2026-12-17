@@ -1,0 +1,336 @@
+{
+  "roleId": "onet-23-1011-00",
+  "reviewed": false,
+  "questions": [
+    {
+      "id": "onet-23-1011-00-01",
+      "skillId": "work-4-a-4-b-6-h-1",
+      "form": "A",
+      "type": "mcq",
+      "difficulty": 2,
+      "prompt": "A client wants to end a supply contract today because one delivery was late. The contract says a party may end it for late delivery only after giving written notice and 14 days to fix the problem. No notice has been sent. What should you advise?",
+      "options": [
+        "End the contract today, because the supplier broke it first",
+        "Stop paying the supplier now and wait for them to react",
+        "Phone the supplier today and say that the contract is over",
+        "Send the written notice now and allow the 14 days to run"
+      ],
+      "answerIndex": 3,
+      "explanation": "The right to end depends on notice and time to fix, so skipping them could put the client in breach. The supplier's late delivery does not remove the steps that both sides agreed.",
+      "points": 1
+    },
+    {
+      "id": "onet-23-1011-00-02",
+      "skillId": "work-4-a-4-b-6-h-1",
+      "form": "A",
+      "type": "mcq",
+      "difficulty": 3,
+      "prompt": "A client asks, \"Will I win?\" The documents support her claim, but her only witness has changed his story twice. She must decide this week whether to go to trial. Which answer serves her best?",
+      "options": [
+        "\"The documents are on your side, so you can feel confident about the trial.\"",
+        "\"Nobody can ever predict what a court will do, so I cannot give you a view.\"",
+        "\"With a witness like that, a trial is not worth it, so you should drop the claim.\"",
+        "\"The documents help you, but the witness is a real risk. Let me explain both.\""
+      ],
+      "answerIndex": 3,
+      "explanation": "She needs an honest view of the strengths and the risks to make her own decision. Refusing to give any view is safe for the lawyer, but leaves her without the advice she asked for.",
+      "points": 1
+    },
+    {
+      "id": "onet-23-1011-00-03",
+      "skillId": "work-4-a-2-a-4-h-1",
+      "form": "A",
+      "type": "mcq",
+      "difficulty": 1,
+      "prompt": "Your case is in a trial court, in a system where lower courts must follow higher courts. You find four rulings on exactly your legal point, and they conflict. Which one should carry the most weight?",
+      "options": [
+        "An older ruling by another trial court in the same city",
+        "A recent ruling by a respected court in another country",
+        "A ruling by the middle appeal court from ten years ago",
+        "A recent ruling by the highest court in the same system"
+      ],
+      "answerIndex": 3,
+      "explanation": "The highest court's ruling binds every court below it, and here it is also recent. The middle appeal court's older ruling must give way where the two conflict.",
+      "points": 1
+    },
+    {
+      "id": "onet-23-1011-00-04",
+      "skillId": "work-4-a-2-a-4-h-1",
+      "form": "A",
+      "type": "mcq",
+      "difficulty": 2,
+      "prompt": "The other side relies on a binding case where a shop was liable for a fall. That court stressed that staff had known about the wet floor for an hour. In your case, the spill happened seconds before the fall. How should you deal with the case?",
+      "options": [
+        "Leave it out and hope that the judge does not ask about it",
+        "Show that the facts differ on the point the ruling turned on",
+        "Argue that the judge is free to ignore the earlier decision",
+        "Argue that the two cases differ because the shops sell different goods"
+      ],
+      "answerIndex": 1,
+      "explanation": "The earlier result depended on how long staff knew, so this difference matters to the rule. The type of goods sold is also a difference, but it played no part in the court's reasoning.",
+      "points": 1
+    },
+    {
+      "id": "onet-23-1011-00-05",
+      "skillId": "work-4-a-1-a-1-w-7",
+      "form": "A",
+      "type": "mcq",
+      "difficulty": 2,
+      "prompt": "You are meeting a claimant who was hurt by a machine at work. You want a full and reliable account. How should you begin asking about the accident?",
+      "options": [
+        "\"The guard on the machine was missing, wasn't it?\"",
+        "\"How much money do you want for this injury?\"",
+        "\"Tell me what happened that day, from the start.\"",
+        "\"Was it your own fault or your employer's fault?\""
+      ],
+      "answerIndex": 2,
+      "explanation": "An open start lets the claimant give the account in their own words before you ask about details. The question about the guard suggests the answer, so the account may be shaped by you.",
+      "points": 1
+    },
+    {
+      "id": "onet-23-1011-00-06",
+      "skillId": "work-4-a-1-a-1-w-7",
+      "form": "A",
+      "type": "mcq",
+      "difficulty": 3,
+      "prompt": "Your client says he never knew about a fault in the car he sold. While preparing, you find his own email to a mechanic that describes the fault before the sale. What should you do first?",
+      "options": [
+        "Show him the email in private and ask him to explain the difference",
+        "Say nothing about it and prepare the case on what he told you",
+        "Tell him which version of events would help his case the most",
+        "End your work for him at once, because he has not been honest"
+      ],
+      "answerIndex": 0,
+      "explanation": "There may be an explanation, and you need the truth before you can advise or plan. Dropping him now acts on a guess, and suggesting a helpful version would be coaching him.",
+      "points": 1
+    },
+    {
+      "id": "onet-23-1011-00-07",
+      "skillId": "onet-law-and-government",
+      "form": "A",
+      "type": "mcq",
+      "difficulty": 1,
+      "prompt": "A client is charged with theft, in a system where an accused person is presumed innocent. He asks, \"What do I have to prove at trial?\" What is the correct basic answer?",
+      "options": [
+        "He must prove that he did not take the goods",
+        "The prosecution must prove that he is guilty",
+        "He must prove that another person took them",
+        "The judge must find evidence for both sides"
+      ],
+      "answerIndex": 1,
+      "explanation": "With a presumption of innocence, the side that brings the charge must prove it. He may offer evidence, but he does not start with a duty to prove he is innocent.",
+      "points": 1
+    },
+    {
+      "id": "onet-23-1011-00-08",
+      "skillId": "onet-law-and-government",
+      "form": "A",
+      "type": "mcq",
+      "difficulty": 2,
+      "prompt": "A law lets a ministry make rules \"about hygiene in food shops\". The ministry uses it to ban food shops from advertising on the radio. Your client, a food shop, wants to challenge the ban. What is the strongest ground?",
+      "options": [
+        "The ban will reduce the profits of many food shops",
+        "The ban goes beyond the power that the law gave",
+        "The ban was made by officials who were not elected",
+        "The ban is newer than the law that it is based on"
+      ],
+      "answerIndex": 1,
+      "explanation": "A ministry can make only the rules its law allows, and radio advertising is not hygiene. Rules made by unelected officials are normal and valid when they stay within the power given.",
+      "points": 1
+    },
+    {
+      "id": "onet-23-1011-00-09",
+      "skillId": "onet-customer-and-personal-service",
+      "form": "A",
+      "type": "mcq",
+      "difficulty": 2,
+      "prompt": "Several clients complain that they hear nothing for weeks. In most of these cases, nothing has happened because the court has not set a date. What is the best change to make?",
+      "options": [
+        "Contact clients only when there is a real event to report",
+        "Send a short update at agreed times, even with no news",
+        "Tell clients at the start that the courts are always slow",
+        "Ask clients to phone the office whenever they feel worried"
+      ],
+      "answerIndex": 1,
+      "explanation": "A regular short message shows the client that the case has not been forgotten. A warning at the start helps a little, but weeks of silence still feel like neglect.",
+      "points": 1
+    },
+    {
+      "id": "onet-23-1011-00-10",
+      "skillId": "onet-customer-and-personal-service",
+      "form": "A",
+      "type": "mcq",
+      "difficulty": 3,
+      "prompt": "Your client's brother pays her legal bills. He phones and politely asks how her case is going. She has never said whether you may talk to him. What should you do?",
+      "options": [
+        "Give him a short summary, because he is the person paying the bills",
+        "Share only the good news, so that the family does not worry",
+        "Thank him, and say you need her permission before you can discuss it",
+        "Tell him that nothing has happened yet, to end the call politely"
+      ],
+      "answerIndex": 2,
+      "explanation": "The duty of confidence is owed to the client, and paying the bill does not change that. Even a short summary or only good news would share her information without permission.",
+      "points": 1
+    },
+    {
+      "id": "onet-23-1011-00-11",
+      "skillId": "onet-speaking",
+      "form": "A",
+      "type": "mcq",
+      "difficulty": 1,
+      "prompt": "You have asked the court for an interim injunction to stop a neighbour building on your client's land. The client has no legal training and asks what that means. Which answer is best?",
+      "options": [
+        "\"It is interlocutory relief pending final determination.\"",
+        "\"It is a legal matter, so please leave that part to me.\"",
+        "\"It is an order to stop the building until the case is decided.\"",
+        "\"It is a final judgment that the land now belongs to you.\""
+      ],
+      "answerIndex": 2,
+      "explanation": "It is correct, and it uses words that the client already knows. The first answer is accurate, but it swaps one legal term for several more.",
+      "points": 1
+    },
+    {
+      "id": "onet-23-1011-00-12",
+      "skillId": "onet-speaking",
+      "form": "A",
+      "type": "mcq",
+      "difficulty": 2,
+      "prompt": "You are in the middle of a planned argument when the judge interrupts with a question about a point you meant to cover last. What should you do?",
+      "options": [
+        "Answer the question now, then return to your argument",
+        "Say you will come to that point later, and continue as planned",
+        "Ask the judge to hold all questions until you have finished",
+        "Start your argument again, so that the point is in its place"
+      ],
+      "answerIndex": 0,
+      "explanation": "The question shows what is troubling the judge at that moment, so a direct answer is your best chance to persuade. Putting it off looks evasive and leaves the doubt in place.",
+      "points": 1
+    },
+    {
+      "id": "onet-23-1011-00-13",
+      "skillId": "work-4-a-4-a-3-a-2",
+      "form": "A",
+      "type": "mcq",
+      "difficulty": 2,
+      "prompt": "The other side in a civil claim offers to settle. You think the offer is too low, and your client has given you no instructions about offers. What should you do?",
+      "options": [
+        "Tell the client about the offer and give your advice on it",
+        "Refuse it at once, because a quick reply shows strength",
+        "Send back a higher figure, then tell the client the result",
+        "Hold it back from the client until a better offer arrives"
+      ],
+      "answerIndex": 0,
+      "explanation": "The decision to settle belongs to the client, who needs both the offer and your view of it. Sending a higher figure first may be good tactics, but you have no authority to do it.",
+      "points": 1
+    },
+    {
+      "id": "onet-23-1011-00-14",
+      "skillId": "work-4-a-4-a-3-a-2",
+      "form": "A",
+      "type": "mcq",
+      "difficulty": 3,
+      "prompt": "You have 15 minutes to argue an appeal. Your written argument covers one strong point and three weaker ones, and the judges have read it. How should you use the time?",
+      "options": [
+        "Lead with the strong point and rely on the written argument for the rest",
+        "Give each of the four points an equal share of time, so none looks abandoned",
+        "Build up from the weakest point, so that the strong one comes as the finish",
+        "Speak mostly about the weaker points, because the strong one needs no help"
+      ],
+      "answerIndex": 0,
+      "explanation": "Judges may use up your time with questions, so the point most likely to win must come first. Saving it for the end risks never reaching it.",
+      "points": 1
+    },
+    {
+      "id": "onet-23-1011-00-15",
+      "skillId": "work-4-a-1-a-1-e-2",
+      "form": "A",
+      "type": "mcq",
+      "difficulty": 1,
+      "prompt": "You find an eight-year-old decision that fits your argument perfectly. What must you check before you rely on it in court?",
+      "options": [
+        "Whether the judge who wrote it is still working",
+        "Whether a newspaper reported on it at the time",
+        "Whether a later case or law has changed its effect",
+        "Whether the winning side in it was also a claimant"
+      ],
+      "answerIndex": 2,
+      "explanation": "A decision can be overturned or replaced by a new law, and then it no longer supports you. It does not lose its force because the judge has retired.",
+      "points": 1
+    },
+    {
+      "id": "onet-23-1011-00-16",
+      "skillId": "work-4-a-1-a-1-e-2",
+      "form": "A",
+      "type": "mcq",
+      "difficulty": 2,
+      "prompt": "Your client signed a loan four years ago. The lending law was changed last year. You must work out which rules apply to the loan. What should you research?",
+      "options": [
+        "Only the law as it stands today, because old versions have no effect",
+        "Only the version from four years ago, because that is the signing date",
+        "The version that is better for your client, because you act for them",
+        "Both versions, and what the change says about agreements made earlier"
+      ],
+      "answerIndex": 3,
+      "explanation": "Some changes cover existing agreements and some do not, so you must read both versions and any rules on timing. The signing date often matters, but it does not settle the question alone.",
+      "points": 1
+    },
+    {
+      "id": "onet-23-1011-00-17",
+      "skillId": "work-4-a-2-a-4-h-1",
+      "form": "A",
+      "type": "short",
+      "difficulty": 2,
+      "prompt": "A binding case made a landlord liable for a fall because he was told twice about broken stairs and did nothing for a month. Your client fell on broken stairs. Her landlord was told once, two days earlier. Explain how this case helps her and where it is weak.",
+      "checklist": [
+        "Says the case helps because this landlord also knew about the broken stairs before the fall",
+        "Says the weak point is the difference in facts: one warning and two days, not two warnings and a month",
+        "Says how to deal with the weak point, such as arguing that two days was enough to act, or finding more facts or cases"
+      ],
+      "points": 3
+    },
+    {
+      "id": "onet-23-1011-00-18",
+      "skillId": "work-4-a-1-a-1-w-7",
+      "form": "A",
+      "type": "short",
+      "difficulty": 2,
+      "prompt": "A new client says she lost her job because she complained about unsafe work. Explain what you would find out from her in the first interview to judge whether she has a claim.",
+      "checklist": [
+        "Asks for a timeline: when she complained, to whom, and when she was dismissed",
+        "Asks what reason the employer gave and whether there are other possible reasons",
+        "Asks for evidence, such as messages, the contract, letters or names of witnesses"
+      ],
+      "points": 3
+    },
+    {
+      "id": "onet-23-1011-00-19",
+      "skillId": "onet-law-and-government",
+      "form": "A",
+      "type": "short",
+      "difficulty": 2,
+      "prompt": "A government agency writes to your client, a small bakery, saying its licence will be suspended because it did not file a safety form. The owner says the form was sent on time. Explain what you would check before you reply to the agency.",
+      "checklist": [
+        "Checks the law or rule that the agency relies on and whether it gives the power to suspend",
+        "Checks the deadline and the process for replying, asking for a hearing or appealing",
+        "Gets proof that the form was sent, such as a receipt, an email or a copy"
+      ],
+      "points": 3
+    },
+    {
+      "id": "onet-23-1011-00-20",
+      "skillId": "work-4-a-4-b-6-h-1",
+      "form": "A",
+      "type": "practical",
+      "difficulty": 3,
+      "prompt": "Practical task: A client wants to buy a small café business. The seller gives her a two-page contract, says the business has no debts, and wants a signature in three days. She asks you, \"Is it safe to sign?\" Give the steps, in order, that you would take to advise her.",
+      "checklist": [
+        "Finds out her goals and what she thinks she is buying, such as equipment, name, lease and staff",
+        "Tells her not to sign or pay until the checks are done, or to ask for more time",
+        "Checks the seller's claims using records, such as accounts, debts, ownership, the lease and permits",
+        "Reviews the contract and proposes changes, such as a written promise about debts",
+        "Explains the risks and choices in plain words and leaves the final decision to her"
+      ],
+      "points": 5
+    }
+  ]
+}

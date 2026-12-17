@@ -1,0 +1,336 @@
+{
+ "roleId": "onet-27-3031-00",
+ "reviewed": false,
+ "questions": [
+  {
+   "id": "onet-27-3031-00-01",
+   "skillId": "work-4-a-4-a-3-b-4",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 2,
+   "prompt": "A town starts a new recycling service. Many residents put the wrong items in the bins. You are making a one-page leaflet for every home. What should fill most of the page?",
+   "options": [
+    "An account of how the town planned the service",
+    "The full text of the town's recycling policy",
+    "Pictures of accepted items and collection days",
+    "A message from the mayor about the service's goals"
+   ],
+   "answerIndex": 2,
+   "explanation": "Residents need to know what to put in the bin and when. The full policy is complete, but few people would read it or find the answer quickly.",
+   "points": 1
+  },
+  {
+   "id": "onet-27-3031-00-02",
+   "skillId": "work-4-a-4-a-3-b-4",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 3,
+   "prompt": "Your client, a food company, is recalling one batch of soup. The affected batch is confirmed, but the cause is still being investigated. Shoppers are asking questions. What should the first public notice do?",
+   "options": [
+    "Name the batch, say what to do with it and promise updates",
+    "Wait for the cause, so that one complete notice can be sent",
+    "Give the cause that the factory team thinks is most likely",
+    "Stress the brand's good record and say most soup is safe"
+   ],
+   "answerIndex": 0,
+   "explanation": "People need the confirmed facts and a clear action at once. Waiting for the cause leaves shoppers holding the affected soup.",
+   "points": 1
+  },
+  {
+   "id": "onet-27-3031-00-03",
+   "skillId": "work-4-a-2-b-2-c-5",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 1,
+   "prompt": "A library asks you to promote its new reading club. What should you settle first?",
+   "options": [
+    "Which colours and fonts the posters will use",
+    "Who should join and what they need to do",
+    "How many posts to publish every day",
+    "Which local celebrity could attend the launch"
+   ],
+   "answerIndex": 1,
+   "explanation": "The audience and the wanted action guide every later choice. The number of posts means little until you know who they are for.",
+   "points": 1
+  },
+  {
+   "id": "onet-27-3031-00-04",
+   "skillId": "work-4-a-2-b-2-c-5",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 2,
+   "prompt": "A charity with a small budget wants retired people in one town to volunteer. A survey shows that this group mostly listens to local radio and visits community centres. Which plan fits best?",
+   "options": [
+    "Local radio interviews and talks at community centres",
+    "A national television advert shown for one evening",
+    "Short daily videos on an app popular with teenagers",
+    "Paid banners on business news websites for a month"
+   ],
+   "answerIndex": 0,
+   "explanation": "This plan uses the places where the audience already is, at low cost. National television would spend the budget on people outside the town.",
+   "points": 1
+  },
+  {
+   "id": "onet-27-3031-00-05",
+   "skillId": "work-4-a-3-b-6-p-3",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 2,
+   "prompt": "You are writing a press release for a health charity. Reporters may read only the first line. Which first line is best?",
+   "options": [
+    "Hillside Health is proud to share some very exciting news with the whole community.",
+    "Founded many years ago, Hillside Health has always cared about people's eyesight.",
+    "Good eyesight is something that many of us forget to value in our busy daily lives.",
+    "Hillside Health opens a free eye clinic for people over 60 in Northtown on Monday."
+   ],
+   "answerIndex": 3,
+   "explanation": "It tells reporters who, what, where and when in one sentence. Saying the news is exciting gives them nothing to report.",
+   "points": 1
+  },
+  {
+   "id": "onet-27-3031-00-06",
+   "skillId": "work-4-a-3-b-6-p-3",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 3,
+   "prompt": "A client wants to advertise its new box as green. The only evidence is a test showing that the new box contains 30% less plastic than its old box. Which sentence can you safely publish?",
+   "options": [
+    "Our new box uses 30% less plastic than other boxes.",
+    "Our new box uses 30% less plastic than our old box.",
+    "Our new box is 30% better for the environment.",
+    "Our new box is the greenest choice you can make."
+   ],
+   "answerIndex": 1,
+   "explanation": "This says exactly what the test showed. Less plastic than the old box does not prove that the box beats rivals or is 30% better for the environment overall.",
+   "points": 1
+  },
+  {
+   "id": "onet-27-3031-00-07",
+   "skillId": "excel",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 1,
+   "prompt": "Your media list has the outlet in column A, the reporter in column B and the email in column C. You want outlets in alphabetical order, with every reporter still beside the right outlet. What should you do?",
+   "options": [
+    "Select only column A and sort it from A to Z",
+    "Filter column A so that some outlets are hidden",
+    "Select the whole table and sort it by column A",
+    "Sort each of the three columns from A to Z in turn"
+   ],
+   "answerIndex": 2,
+   "explanation": "Sorting the whole table moves each row as one unit. Sorting the columns separately would match reporters with the wrong outlets.",
+   "points": 1
+  },
+  {
+   "id": "onet-27-3031-00-08",
+   "skillId": "excel",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 2,
+   "prompt": "Cell B2 holds website visits before a campaign (4,000). Cell C2 holds visits after it (5,000). Cell D2 is formatted as a percentage. Which formula in D2 shows the growth in visits?",
+   "options": [
+    "=(C2-B2)/C2",
+    "=C2/B2",
+    "=(B2-C2)/B2",
+    "=(C2-B2)/B2"
+   ],
+   "answerIndex": 3,
+   "explanation": "Growth is the change divided by the starting value: 1,000 / 4,000 = 25%. Dividing C2 by B2 gives 125%, which is the new level and not the growth.",
+   "points": 1
+  },
+  {
+   "id": "onet-27-3031-00-09",
+   "skillId": "sw-adobe-photoshop",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 2,
+   "prompt": "You have a wide photo of a client's award winner. A social media post needs a square picture, and the person must not look stretched. What should you do in Photoshop?",
+   "options": [
+    "Unlink width and height in Image Size and make them equal",
+    "Set the Crop tool to a 1:1 ratio and frame the person",
+    "Use Free Transform to squeeze the photo into a square",
+    "Raise the resolution until the width matches the height"
+   ],
+   "answerIndex": 1,
+   "explanation": "A 1:1 crop cuts off the extra width and keeps the person's shape. Forcing the width and height to be equal squeezes everything in the photo.",
+   "points": 1
+  },
+  {
+   "id": "onet-27-3031-00-10",
+   "skillId": "sw-adobe-photoshop",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 3,
+   "prompt": "A client often asks for small brightness changes to a campaign photo, weeks after you closed the file. Which way of working lets you change only the setting each time, without redoing the edit?",
+   "options": [
+    "Brighten a copy of the photo layer and keep the original hidden",
+    "Brighten the photo, and step back later in the History panel",
+    "Brighten the photo and save it as a high-quality JPEG",
+    "Brighten it with an adjustment layer and save as PSD"
+   ],
+   "answerIndex": 3,
+   "explanation": "An adjustment layer stores the setting, so you can open it and change it at any time. A brightened copy protects the original, but you must redo the edit for every new request.",
+   "points": 1
+  },
+  {
+   "id": "onet-27-3031-00-11",
+   "skillId": "onet-communications-and-media",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 1,
+   "prompt": "A reporter phones with a technical question about your company's new factory. Her deadline is in two hours. You do not know the answer. What should you do?",
+   "options": [
+    "Give your best guess so that she meets her deadline",
+    "Note her question and deadline, then find an expert",
+    "Say that the company never comments on technical matters",
+    "Ask her to search the company website for the answer"
+   ],
+   "answerIndex": 1,
+   "explanation": "Finding the right source gives her a correct answer in time. A guess could be printed as a fact from your company.",
+   "points": 1
+  },
+  {
+   "id": "onet-27-3031-00-12",
+   "skillId": "onet-communications-and-media",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 2,
+   "prompt": "A news site reports that your company will cut 500 jobs. The true number is 50, and the company has already published it. What is the best first step?",
+   "options": [
+    "Post online that the news site cannot be trusted",
+    "Wait, because most readers will soon forget the story",
+    "Send the reporter proof and ask for a correction",
+    "Stop answering questions from that news site"
+   ],
+   "answerIndex": 2,
+   "explanation": "Most errors are fixed fastest by giving the reporter clear proof. Attacking the site in public harms the relationship and may spread the wrong number further.",
+   "points": 1
+  },
+  {
+   "id": "onet-27-3031-00-13",
+   "skillId": "onet-administration-and-management",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 2,
+   "prompt": "You are planning a press event in three weeks. Invitations must show the venue, which is not booked. The printed programme needs the list of speakers, which will be final next week. What should the team do today?",
+   "options": [
+    "Send the invitations with the venue left out",
+    "Print the programme with the speakers you expect",
+    "Book the venue so that invitations can go out",
+    "Write the thank-you notes to send to guests later"
+   ],
+   "answerIndex": 2,
+   "explanation": "The venue is holding up the invitations, so it comes first. The programme cannot be printed correctly until the speakers are final.",
+   "points": 1
+  },
+  {
+   "id": "onet-27-3031-00-14",
+   "skillId": "onet-administration-and-management",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 3,
+   "prompt": "A campaign aims to get sign-ups. Halfway through, online adverts have used 60% of the money spent and brought 10% of sign-ups. The email newsletter has used 10% and brought 55%. What should you advise?",
+   "options": [
+    "Keep the plan as it is until the campaign ends",
+    "Cut every channel's budget by the same amount",
+    "Spend more on the adverts so that they catch up",
+    "Move some advert money to email and track the results"
+   ],
+   "answerIndex": 3,
+   "explanation": "Email brings far more sign-ups for each unit of money, so it makes sense to test more there. Putting more into the adverts would feed the weakest channel.",
+   "points": 1
+  },
+  {
+   "id": "onet-27-3031-00-15",
+   "skillId": "empathy",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 1,
+   "prompt": "At a community meeting, a resident speaks angrily about night noise from your client's building site. What should you do first?",
+   "options": [
+    "Let her finish, then repeat her main concern back to her",
+    "Explain at once that the site follows all the noise rules",
+    "Ask her to send her complaint in writing after the meeting",
+    "Remind everyone that the building will bring new jobs"
+   ],
+   "answerIndex": 0,
+   "explanation": "Repeating her concern shows that you listened and checks that you understood. Defending the site straight away makes her feel ignored, even if the facts are true.",
+   "points": 1
+  },
+  {
+   "id": "onet-27-3031-00-16",
+   "skillId": "empathy",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 2,
+   "prompt": "You are coaching a scientist for her first television interview. She says, \"I'm afraid they'll ask something and I'll look foolish.\" Which reply helps her most?",
+   "options": [
+    "Which questions worry you most? Let's practise those first.",
+    "Don't worry about it. Everyone feels nervous the first time.",
+    "You know this subject better than anyone, so you'll be fine.",
+    "If you feel that way, I can ask someone else to do it."
+   ],
+   "answerIndex": 0,
+   "explanation": "It takes her fear seriously, finds the cause and offers real help. Telling her not to worry is kind, but it ends the talk without solving anything.",
+   "points": 1
+  },
+  {
+   "id": "onet-27-3031-00-17",
+   "skillId": "work-4-a-2-b-2-c-5",
+   "form": "A",
+   "type": "short",
+   "difficulty": 2,
+   "prompt": "A city museum is popular with older visitors, but few families with young children come. You have three months and a small budget. Describe your plan to attract these families.",
+   "checklist": [
+    "Gives a message or offer that suits families with young children",
+    "Names at least one channel or partner that reaches these families, such as schools or parent groups",
+    "Says how success will be measured, such as the number of family visits before and after"
+   ],
+   "points": 3
+  },
+  {
+   "id": "onet-27-3031-00-18",
+   "skillId": "work-4-a-3-b-6-p-3",
+   "form": "A",
+   "type": "short",
+   "difficulty": 2,
+   "prompt": "Write the first 2 or 3 sentences of a press release from these facts: Green Lane Garden opens on Saturday at 9 am. Entry is free. Volunteers turned an empty car park into 40 vegetable plots. Local residents can apply for a plot.",
+   "checklist": [
+    "The first sentence says what is opening and when",
+    "Says that local residents can apply for a plot or that entry is free",
+    "Uses only the facts given and adds no claims, such as \"the best garden in the city\""
+   ],
+   "points": 3
+  },
+  {
+   "id": "onet-27-3031-00-19",
+   "skillId": "excel",
+   "form": "A",
+   "type": "short",
+   "difficulty": 2,
+   "prompt": "Three media lists were joined into one Excel sheet of 600 contacts. Some people appear twice, and the same region is spelled in different ways. You must email only the contacts in one region. How do you prepare the list?",
+   "checklist": [
+    "Removes repeated contacts, using the email address to find them",
+    "Makes each region's spelling the same, for example with Find and Replace",
+    "Filters or sorts by region to get only the contacts needed"
+   ],
+   "points": 3
+  },
+  {
+   "id": "onet-27-3031-00-20",
+   "skillId": "work-4-a-4-a-3-b-4",
+   "form": "A",
+   "type": "practical",
+   "difficulty": 3,
+   "prompt": "Practical task: The main bridge in a town will close for six weeks of repairs, starting in one month. Drivers, bus users, shops and emergency services are affected. You lead public information for the project. List the steps you would take, in order, before and during the closure.",
+   "checklist": [
+    "Confirms the dates, other routes and reasons with the project team before publishing",
+    "Identifies the different groups affected and what each one needs to know",
+    "Writes a short, clear message that gives the dates and the other routes",
+    "Shares the message through more than one channel before the closure starts",
+    "Gives a contact for questions and updates the public if plans change"
+   ],
+   "points": 5
+  }
+ ]
+}

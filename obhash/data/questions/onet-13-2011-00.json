@@ -1,0 +1,336 @@
+{
+  "questions": [
+    {
+      "answerIndex": 2,
+      "difficulty": 2,
+      "explanation": "Only the unrecorded bank fee needs a ledger entry because the deposit in transit is already recorded in the books and is waiting to clear the bank. Subtracting both items would understate cash by 600.",
+      "form": "A",
+      "id": "onet-13-2011-00-01",
+      "options": [
+        "Add 600 to cash for the deposit",
+        "Deduct 700 from cash for both items",
+        "Deduct 100 from cash for the fee",
+        "Add 100 to cash for the fee"
+      ],
+      "points": 1,
+      "prompt": "While reconciling the monthly bank statement, you see a bank balance of 14,500 and a cash ledger balance of 15,200. You find an unrecorded bank fee of 100 and a deposit in transit of 600. Which adjustment should you record in the cash ledger?",
+      "skillId": "work-4-a-2-a-3-c-2",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 0,
+      "difficulty": 3,
+      "explanation": "Because the goods arrived before year-end, the obligation exists on December 31 and must be accrued in that period. Waiting for the January 5 invoice date understates both inventory and liabilities at year-end.",
+      "form": "A",
+      "id": "onet-13-2011-00-02",
+      "options": [
+        "Accrue the liability in December",
+        "Wait until January 5 to record it",
+        "Record it as a January cash purchase",
+        "List it as a prepaid asset in December"
+      ],
+      "points": 1,
+      "prompt": "While reviewing year-end books, you find inventory goods received on December 29. The supplier invoice arrived on January 5, and payment went out on January 20. How should you treat this purchase for the year ending December 31?",
+      "skillId": "work-4-a-2-a-3-c-2",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 3,
+      "difficulty": 1,
+      "explanation": "Gross profit fell from 80,000 to 66,000, so dividing by sales gives 30% this year compared to 40% last year. Cost of goods sold grew faster than sales, which reduced the margin.",
+      "form": "A",
+      "id": "onet-13-2011-00-03",
+      "options": [
+        "It increased from 40% to 50%",
+        "It increased from 30% to 40%",
+        "It stayed steady at 40%",
+        "It fell from 40% to 30%"
+      ],
+      "points": 1,
+      "prompt": "Last year, a company had sales of 200,000 and cost of goods sold of 120,000. This year, sales rose to 220,000 and cost of goods sold rose to 154,000. What happened to the gross profit margin?",
+      "skillId": "work-4-a-2-a-4-k-4",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 1,
+      "difficulty": 2,
+      "explanation": "When receivables grow much faster than sales, customers are taking longer to pay, which reduces available cash and raises bad-debt risk. Supplier discounts relate to payables rather than customer receivables.",
+      "form": "A",
+      "id": "onet-13-2011-00-04",
+      "options": [
+        "Suppliers may stop offering early payment discounts",
+        "Slowing customer collections could hurt cash flow",
+        "Inventory holding costs are rising above budget",
+        "Payroll liabilities are overstated on the ledger"
+      ],
+      "points": 1,
+      "prompt": "A company's sales increased by 5% this quarter, while accounts receivable increased by 45% over the same period. What risk should you highlight first to management?",
+      "skillId": "work-4-a-2-a-4-k-4",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 1,
+      "difficulty": 2,
+      "explanation": "SUMIFS puts the range to add first, followed by each criteria range and its condition. Using SUMIF with multiple conditions fails, and putting the amount range last in SUMIFS causes an error.",
+      "form": "A",
+      "id": "onet-13-2011-00-05",
+      "options": [
+        "=SUMIF(A2:A100, 5100, B2:B100, \"Sales\", C2:C100)",
+        "=SUMIFS(C2:C100, A2:A100, 5100, B2:B100, \"Sales\")",
+        "=COUNTIFS(A2:A100, 5100, B2:B100, \"Sales\", C2:C100)",
+        "=SUMIFS(A2:A100, 5100, B2:B100, \"Sales\", C2:C100)"
+      ],
+      "points": 1,
+      "prompt": "You have an Excel ledger with columns for Account Code in A, Department in B, and Amount in C. You need the total expense for account 5100 in the Sales department. Which formula gives this total?",
+      "skillId": "excel",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 3,
+      "difficulty": 3,
+      "explanation": "Omitting the fourth argument defaults VLOOKUP to an approximate match, which pulls a nearby value when an exact ID is missing. Duplicate IDs would return the first matching row rather than affecting unmatched IDs.",
+      "form": "A",
+      "id": "onet-13-2011-00-06",
+      "options": [
+        "The lookup table starts on row 1 instead of row 2",
+        "Column 4 stores text rather than numeric amounts",
+        "Duplicate invoice IDs exist in the lookup column",
+        "Omitting FALSE makes Excel use approximate match"
+      ],
+      "points": 1,
+      "prompt": "You use =VLOOKUP(A2, Ledger!A:D, 4) in Excel to match unsorted invoice IDs and pull invoice amounts. Some unmatched IDs return amounts from nearby rows instead of #N/A. Why does this happen?",
+      "skillId": "excel",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 0,
+      "difficulty": 1,
+      "explanation": "Editing the Slide Master places the logo and label in one consistent position across all slides using that layout. Format Painter only copies styling between selected objects rather than placing shared elements.",
+      "form": "A",
+      "id": "onet-13-2011-00-07",
+      "options": [
+        "Slide Master to set the shared layout",
+        "Format Painter on the final slide only",
+        "Animation Painter across each text box",
+        "Notes Page view to lock the slide edge"
+      ],
+      "points": 1,
+      "prompt": "You are preparing a PowerPoint deck to present quarterly financial results to managers. You want every slide to show the company logo and quarter label in the exact same spot. What should you use?",
+      "skillId": "sw-microsoft-powerpoint",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 2,
+      "difficulty": 2,
+      "explanation": "Linking connects the PowerPoint chart to the source Excel file so updates flow through when refreshed. Embedding stores a separate copy inside the presentation that stops updating when the original file changes.",
+      "form": "A",
+      "id": "onet-13-2011-00-08",
+      "options": [
+        "Paste the chart as a static picture",
+        "Embed a local copy of the workbook",
+        "Link the chart to the Excel source",
+        "Paste values as plain slide text"
+      ],
+      "points": 1,
+      "prompt": "You are building a PowerPoint presentation for an audit committee using an Excel workbook whose numbers are still being updated. You want the slide charts to update automatically when the Excel file changes. Which paste option should you choose?",
+      "skillId": "sw-microsoft-powerpoint",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 0,
+      "difficulty": 2,
+      "explanation": "Three months of service were delivered from October through December, so 3,000 of the 12,000 liability becomes earned revenue. Recording 9,000 would recognize the unearned portion that belongs to next year.",
+      "form": "A",
+      "id": "onet-13-2011-00-09",
+      "options": [
+        "Debit Unearned Revenue 3,000 and credit Revenue 3,000",
+        "Debit Revenue 3,000 and credit Unearned Revenue 3,000",
+        "Debit Unearned Revenue 9,000 and credit Revenue 9,000",
+        "Debit Cash 3,000 and credit Unearned Revenue 3,000"
+      ],
+      "points": 1,
+      "prompt": "A client collects 12,000 in advance for a 12-month maintenance contract starting October 1 and records it as unearned revenue. What adjusting entry is needed on December 31?",
+      "skillId": "onet-economics-and-accounting",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 2,
+      "difficulty": 3,
+      "explanation": "Because the factory has idle capacity, total fixed overhead stays the same and is irrelevant to this order. Each unit sold at 21 covers its 18 variable cost and adds 3 toward profit, whereas comparing to the 25 full cost counts unavoidable fixed overhead.",
+      "form": "A",
+      "id": "onet-13-2011-00-10",
+      "options": [
+        "No, because 21 is below the 25 full unit cost",
+        "No, because fixed overhead rises with each unit",
+        "Yes, because 21 exceeds the 18 variable cost",
+        "Yes, because fixed costs drop to zero here"
+      ],
+      "points": 1,
+      "prompt": "A factory with idle capacity makes a product with a variable cost of 18 per unit and allocated fixed overhead of 7 per unit. A buyer offers 21 per unit for a one-time order that will not affect regular sales. Should the company accept?",
+      "skillId": "onet-economics-and-accounting",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 1,
+      "difficulty": 1,
+      "explanation": "The dinner cost 35 and included no alcohol, so it falls under the 50 threshold where no receipt is needed. Treating it as needing an itemized receipt ignores the 50 limit.",
+      "form": "A",
+      "id": "onet-13-2011-00-11",
+      "options": [
+        "The meal needs an itemized receipt anyway",
+        "No receipt was required for this meal",
+        "The meal must be split across two days",
+        "Only half of the meal can be reimbursed"
+      ],
+      "points": 1,
+      "prompt": "An expense policy states: 'Travel meals over 50 require an itemized receipt. Meals under 50 need no receipt unless alcohol was purchased.' An employee submits a 35 dinner receipt showing one soda and one meal. What applies?",
+      "skillId": "onet-reading-comprehension",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 3,
+      "difficulty": 2,
+      "explanation": "Renewing for five years on October 20 meets the November 1 deadline, so the two-year rent freeze applies and no increase occurs next January. A five-year freeze confuses the renewal term with the freeze period.",
+      "form": "A",
+      "id": "onet-13-2011-00-12",
+      "options": [
+        "Rent increases by 3% next January",
+        "Rent stays frozen for five full years",
+        "Rent increases by 5% next January",
+        "Rent stays unchanged next January"
+      ],
+      "points": 1,
+      "prompt": "A lease clause states: 'Rent increases 3% each January unless the tenant renews for five years before November 1, which freezes rent for two years.' A tenant renews for five years on October 20. What happens to rent next January?",
+      "skillId": "onet-reading-comprehension",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 3,
+      "difficulty": 2,
+      "explanation": "First subtract the 500 return to get a net balance of 4,500, then take the 2% discount of 90 to pay 4,410. Taking 2% on the original 5,000 gives a discount on goods that were returned.",
+      "form": "A",
+      "id": "onet-13-2011-00-13",
+      "options": [
+        "4,900 after the discount only",
+        "4,500 after the return only",
+        "4,400 using discount on 5,000",
+        "4,410 on the net balance"
+      ],
+      "points": 1,
+      "prompt": "A vendor sends an invoice for 5,000 offering a 2% discount if paid within 10 days. Two days later, the company returns defective goods worth 500 and pays within the discount period. How much should you pay?",
+      "skillId": "work-4-a-4-c-1-c-7",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 1,
+      "difficulty": 3,
+      "explanation": "The 400 tax on the refunded sale is no longer owed, leaving 8,000 to remit, while the non-creditable 1,200 paid on supplies remains part of supply expenses. Deducting the 1,200 would underpay the tax authority.",
+      "form": "A",
+      "id": "onet-13-2011-00-14",
+      "options": [
+        "8,400 for all collected tax",
+        "8,000 net of the refund",
+        "7,200 net of supply tax",
+        "6,800 net of both amounts"
+      ],
+      "points": 1,
+      "prompt": "A business collected 8,400 in sales tax from customers this month, including 400 on an order that was later canceled and fully refunded. It also paid 1,200 in sales tax on its own office supplies, which local rules do not allow as a credit. How much tax should you remit?",
+      "skillId": "work-4-a-4-c-1-c-7",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 2,
+      "difficulty": 1,
+      "explanation": "Combining vendor setup, invoice approval, and payment release breaks segregation of duties and allows one person to pay a fictitious vendor undetected. The other issues are unrelated to payment authorization controls.",
+      "form": "A",
+      "id": "onet-13-2011-00-15",
+      "options": [
+        "Monthly bank statements may arrive late",
+        "Software licenses may expire during audits",
+        "The clerk can create and pay fake vendors",
+        "Depreciation expense could be misclassified"
+      ],
+      "points": 1,
+      "prompt": "During an internal control review, you see that the same clerk who adds new vendors to the system also approves vendor invoices and releases payments. What is the main control risk?",
+      "skillId": "work-4-a-2-a-3-c-1",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 0,
+      "difficulty": 2,
+      "explanation": "Tracing from shipping documents forward to the sales ledger detects unrecorded shipments, which directly tests completeness. Vouching from recorded sales back to shipping files tests whether recorded sales actually occurred, not whether any were omitted.",
+      "form": "A",
+      "id": "onet-13-2011-00-16",
+      "options": [
+        "Trace shipping notes forward to the sales ledger",
+        "Vouch recorded sales back to shipping documents",
+        "Ask the sales manager whether shipments were missed",
+        "Compare office rent expense against last year's budget"
+      ],
+      "points": 1,
+      "prompt": "You are auditing revenue to check whether all shipments made during the year were actually recorded in sales. Which audit test gives the strongest evidence for completeness?",
+      "skillId": "work-4-a-2-a-3-c-1",
+      "type": "mcq"
+    },
+    {
+      "checklist": [
+        "Points out that offsetting variances can hide operational problems even when total spending matches budget",
+        "Checks why overtime pay rose 40%, such as scheduling issues, staffing gaps, or coding errors",
+        "Checks whether maintenance was genuinely saved or just delayed, creating future repair risk or unrecorded accruals"
+      ],
+      "difficulty": 2,
+      "form": "A",
+      "id": "onet-13-2011-00-17",
+      "points": 3,
+      "prompt": "During a monthly budget review, total operating expenses match the budget, so the department head sees no issue. Looking closer, you see overtime pay is 40% over budget while equipment maintenance is 40% under budget. In 2 to 5 sentences, explain what you would investigate and report.",
+      "skillId": "work-4-a-2-a-4-k-4",
+      "type": "short"
+    },
+    {
+      "checklist": [
+        "Identifies matching fields to compare, such as vendor, invoice number, and payment amount",
+        "Uses a specific Excel method such as Conditional Formatting, COUNTIFS, a helper key, or a PivotTable to flag repeats",
+        "Checks for formatting differences such as extra spaces or text versus numbers before concluding no duplicates exist"
+      ],
+      "difficulty": 2,
+      "form": "A",
+      "id": "onet-13-2011-00-18",
+      "points": 3,
+      "prompt": "You receive an Excel export of 5,000 vendor payments and suspect some invoices were paid twice with different payment IDs. In 2 to 5 sentences, describe how you would use Excel features or formulas to find possible duplicate payments.",
+      "skillId": "excel",
+      "type": "short"
+    },
+    {
+      "checklist": [
+        "Starts with an executive summary slide highlighting the highest-risk findings and overall impact",
+        "Keeps main slides concise with key numbers or visuals instead of pasting dense raw tables",
+        "Places detailed testing tables in appendix or backup slides and pairs each finding with a clear action or owner"
+      ],
+      "difficulty": 2,
+      "form": "A",
+      "id": "onet-13-2011-00-19",
+      "points": 3,
+      "prompt": "You need to present five audit findings and detailed testing tables to executives in PowerPoint within 10 minutes. In 2 to 5 sentences, explain how you would structure the slides so leaders quickly understand the key risks and actions.",
+      "skillId": "sw-microsoft-powerpoint",
+      "type": "short"
+    },
+    {
+      "checklist": [
+        "Confirms the aging report and general ledger were run for the exact same cutoff date and currency",
+        "Searches the general ledger for manual journal entries posted directly to accounts payable without a vendor subledger entry",
+        "Checks for unposted batches, failed interface syncs, or timing differences between subledger and general ledger",
+        "Looks for entries matching 6,500 or combinations of open items, unapplied credits, or duplicate postings",
+        "Records or corrects the misplaced entry through the proper subledger or reversing journal and re-verifies that both totals match"
+      ],
+      "difficulty": 3,
+      "form": "A",
+      "id": "onet-13-2011-00-20",
+      "points": 5,
+      "prompt": "Practical task: At month-end close, the general ledger accounts payable balance is 128,400, while the accounts payable aging report totals 121,900. List the steps, in order, you would take to find and fix the 6,500 difference.",
+      "skillId": "work-4-a-2-a-3-c-2",
+      "type": "practical"
+    }
+  ],
+  "reviewed": false,
+  "roleId": "onet-13-2011-00"
+}

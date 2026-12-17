@@ -1,0 +1,336 @@
+{
+  "questions": [
+    {
+      "answerIndex": 1,
+      "difficulty": 2,
+      "explanation": "A written notice listing the violation and deadline creates an official record and tells the business how to comply. Waiting without notice or leaving only a verbal message delays enforcement and lacks proof.",
+      "form": "A",
+      "id": "onet-13-1041-00-01",
+      "options": [
+        "Wait thirty days to see if they renew the permit first",
+        "Send a written notice with the violation and deadline",
+        "Leave a brief verbal message with the front desk clerk",
+        "Post the penalty online before contacting the business"
+      ],
+      "points": 1,
+      "prompt": "During a site inspection, you find a shop using an expired permit. You already spoke to the manager. How should you formally inform the business of your finding?",
+      "skillId": "work-4-a-4-a-3-c-6",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 3,
+      "difficulty": 3,
+      "explanation": "Confirming only that the outside check is pending gives an accurate status update while protecting the confidential review. Reading out an unverified complaint can compromise the inquiry and disclose unconfirmed claims.",
+      "form": "A",
+      "id": "onet-13-1041-00-02",
+      "options": [
+        "Issue a temporary license while the outside check finishes",
+        "Read the confidential complaint aloud so they can explain it",
+        "Tell them the review is finished and approval is on the way",
+        "Confirm the check is pending without sharing the complaint"
+      ],
+      "points": 1,
+      "prompt": "An applicant calls about their delayed license renewal. An outside agency check is still pending, and a confidential complaint is under review. What should you tell the applicant?",
+      "skillId": "work-4-a-4-a-3-c-6",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 2,
+      "difficulty": 1,
+      "explanation": "An unsigned application is incomplete and cannot be approved, so you must hold it until the applicant signs. Approving it early or signing on their behalf violates basic record rules.",
+      "form": "A",
+      "id": "onet-13-1041-00-03",
+      "options": [
+        "Write the applicant's initials on the line to save time",
+        "Approve the application now and request a signature later",
+        "Hold the application and ask the applicant to sign it",
+        "Deny the application permanently without contacting them"
+      ],
+      "points": 1,
+      "prompt": "You are reviewing a new driver license application. The applicant filled out every box, paid the fee, but left the signature line blank. What should you do?",
+      "skillId": "work-4-a-2-a-3-a-5",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 0,
+      "difficulty": 2,
+      "explanation": "Pausing the review to get a written explanation lets you find out whether the omission was a mistake or a false statement. Approving despite conflicting records or editing the form yourself breaks compliance standards.",
+      "form": "A",
+      "id": "onet-13-1041-00-04",
+      "options": [
+        "Pause the review and request an explanation in writing",
+        "Approve the permit because the older suspension expired",
+        "Change the application answer yourself to match the record",
+        "Ignore the record if the applicant paid the full fee"
+      ],
+      "points": 1,
+      "prompt": "A business permit application states the owner has no past license suspensions. During your check, an official record shows a suspension two years ago. What should you do?",
+      "skillId": "work-4-a-2-a-3-a-5",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 0,
+      "difficulty": 2,
+      "explanation": "Matching each permit to its receipt shows whether a payment was missed, waived, or entered wrong. Adding petty cash or removing a log entry covers up the discrepancy instead of finding its cause.",
+      "form": "A",
+      "id": "onet-13-1041-00-05",
+      "options": [
+        "Match each issued permit to its payment receipt",
+        "Add 50 from petty cash so the daily totals match",
+        "Remove one permit entry from the log to fix the count",
+        "Wait until next week to see if the totals balance out"
+      ],
+      "points": 1,
+      "prompt": "At the end of the day, your office issued 14 permits with a fee of 50 each. The payment drawer and card totals equal 650. What should you check first?",
+      "skillId": "work-4-a-2-a-3-c-2",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 2,
+      "difficulty": 3,
+      "explanation": "Bank statements can include loans, transfers, or non-fee deposits, so itemized invoices are needed to confirm whether licensable revenue was underreported. Charging a penalty before reconciling the records risks an inaccurate finding.",
+      "form": "A",
+      "id": "onet-13-1041-00-06",
+      "options": [
+        "Charge a penalty right away using the bank statement total",
+        "Accept the summary sheet because a manager signed it",
+        "Ask for itemized invoices to explain the difference",
+        "Average the two totals and bill the middle amount"
+      ],
+      "points": 1,
+      "prompt": "You audit a licensee's fee reports for the past year. Bank statements show higher revenue than the summary sheet used to calculate license fees. What is the best next step?",
+      "skillId": "work-4-a-2-a-3-c-2",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 3,
+      "difficulty": 1,
+      "explanation": "Filtering Column D hides non-matching rows so you can inspect Expired licenses without changing any data. Deleting Active rows removes needed records, while Find only highlights one cell at a time.",
+      "form": "A",
+      "id": "onet-13-1041-00-07",
+      "options": [
+        "Use Find to highlight every cell containing Expired",
+        "Freeze the top row so Expired items stay visible",
+        "Delete all rows that say Active from the worksheet",
+        "Turn on Filter and select Expired in Column D"
+      ],
+      "points": 1,
+      "prompt": "You track 400 business licenses in Microsoft Excel. Column D shows each license's status, such as Active or Expired. How do you view only the Expired rows?",
+      "skillId": "excel",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 1,
+      "difficulty": 2,
+      "explanation": "SUMIF checks Column B for Driver and adds the matching fees from Column C. COUNTIF only counts matching entries and does not accept a separate range of values to sum.",
+      "form": "A",
+      "id": "onet-13-1041-00-08",
+      "options": [
+        "=SUM(B2:B500, \"Driver\", C2:C500)",
+        "=SUMIF(B2:B500, \"Driver\", C2:C500)",
+        "=COUNTIF(B2:B500, \"Driver\", C2:C500)",
+        "=IF(B2:B500=\"Driver\", C2:C500)"
+      ],
+      "points": 1,
+      "prompt": "In Microsoft Excel, Column B lists license types in rows 2 to 500, and Column C lists the fee paid. Which formula totals fees only for Driver licenses?",
+      "skillId": "excel",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 3,
+      "difficulty": 2,
+      "explanation": "Short bullets keep the slide easy for board members to scan while Notes hold the full rule text for your spoken reference. Shrinking the font makes the slide hard to read during a meeting.",
+      "form": "A",
+      "id": "onet-13-1041-00-09",
+      "options": [
+        "Shrink the text size so the entire paragraph fits on the slide",
+        "Add fast spinning animations to keep people watching the slide",
+        "Copy the full paragraph across two extra slides without edits",
+        "Use short bullet points and place full details in Notes"
+      ],
+      "points": 1,
+      "prompt": "You are building a Microsoft PowerPoint deck to brief a licensing board on 12 violation trends. One slide has a long paragraph of rules. How should you improve it?",
+      "skillId": "sw-microsoft-powerpoint",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 1,
+      "difficulty": 3,
+      "explanation": "Saving a separate copy and deleting the 3 slides permanently removes confidential case details from the shared deck while keeping your original file intact. Hiding slides or covering text with boxes leaves the data inside the file.",
+      "form": "A",
+      "id": "onet-13-1041-00-10",
+      "options": [
+        "Mark the 3 slides with Hide Slide before saving the file",
+        "Save a copy and delete the 3 slides before sending",
+        "Cover the sensitive text on those slides with white boxes",
+        "Move the 3 slides to the very end of the presentation"
+      ],
+      "points": 1,
+      "prompt": "Your 20-slide Microsoft PowerPoint compliance briefing includes 3 slides with confidential case details for staff. You must email the deck to outside partners. What is the safest way to exclude those 3 slides?",
+      "skillId": "sw-microsoft-powerpoint",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 0,
+      "difficulty": 1,
+      "explanation": "Compliance officers must enforce mandatory regulations consistently and cannot waive inspections based on past performance. Accepting a written promise instead of an inspection fails to verify safety standards.",
+      "form": "A",
+      "id": "onet-13-1041-00-11",
+      "options": [
+        "Complete the required inspection as written in the regulation",
+        "Waive the inspection since their past record is completely clean",
+        "Skip the visit now and inspect twice as often next year",
+        "Let the owner sign a note promising their shop is safe"
+      ],
+      "points": 1,
+      "prompt": "A business owner asks you to waive a mandatory safety inspection because they have had no complaints for ten years. What should you do?",
+      "skillId": "onet-law-and-government",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 2,
+      "difficulty": 2,
+      "explanation": "Disclosing the family relationship and transferring the file prevents a conflict of interest and protects public trust in the decision. Approving or rejecting the application yourself compromises impartiality.",
+      "form": "A",
+      "id": "onet-13-1041-00-12",
+      "options": [
+        "Approve it right away since every document meets the rules",
+        "Deny the application automatically to avoid any favoritism",
+        "Disclose the relationship and transfer the case",
+        "Have your sibling sign a note confirming fair treatment"
+      ],
+      "points": 1,
+      "prompt": "You receive a license application from a driving school owned by your sibling. The paperwork looks complete and meets every rule. What should you do?",
+      "skillId": "onet-law-and-government",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 2,
+      "difficulty": 2,
+      "explanation": "Staying calm while explaining the score and retest steps gives clear guidance and defuses tension. Telling the applicant to leave without help escalates the conflict, and changing the score breaks exam rules.",
+      "form": "A",
+      "id": "onet-13-1041-00-13",
+      "options": [
+        "Tell them to leave the counter until they calm down",
+        "Pass them anyway since they missed by only two points",
+        "Stay calm, explain the score, and review retest steps",
+        "Show them another applicant's passing sheet as an example"
+      ],
+      "points": 1,
+      "prompt": "An applicant becomes upset at the counter after failing a written license exam by two points. They demand to know why you are blocking their license. How should you respond?",
+      "skillId": "onet-customer-and-personal-service",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 0,
+      "difficulty": 3,
+      "explanation": "Explaining each option in plain language helps the applicant understand the rules while ensuring they make their own legal declaration. Choosing a box for them creates liability and violates application rules.",
+      "form": "A",
+      "id": "onet-13-1041-00-14",
+      "options": [
+        "Explain each option clearly so they can choose themselves",
+        "Select the most common box for them so the line keeps moving",
+        "Tell them to read the full rulebook online and return tomorrow",
+        "Pick the stricter box for them to prevent future penalties"
+      ],
+      "points": 1,
+      "prompt": "An applicant who struggles with the form's language asks you to pick which legal declaration box they should check so they can finish quickly. What should you do?",
+      "skillId": "onet-customer-and-personal-service",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 1,
+      "difficulty": 1,
+      "explanation": "The rule directly states that temporary permits cannot be renewed. Proof of insurance is required before a permanent license is issued, not afterward.",
+      "form": "A",
+      "id": "onet-13-1041-00-15",
+      "options": [
+        "They can extend it once for 30 more days",
+        "They cannot renew the temporary permit",
+        "They need insurance only after permanent approval",
+        "They receive a permanent license automatically"
+      ],
+      "points": 1,
+      "prompt": "A rule states: 'Temporary permits are valid for 30 days and cannot be renewed. Applicants must submit proof of insurance before any permanent license is issued.' An applicant has a 30-day temporary permit and asks to extend it. What is correct?",
+      "skillId": "onet-reading-comprehension",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 3,
+      "difficulty": 2,
+      "explanation": "Brakes that fail to stop the van pose an immediate danger to the public, which triggers the policy exception requiring immediate suspension. Issuing only a warning ignores the immediate danger clause.",
+      "form": "A",
+      "id": "onet-13-1041-00-16",
+      "options": [
+        "Issue only a written warning since it is a first violation",
+        "Warn the driver about the brakes and check again next week",
+        "Suspend the permit only if the reflector is still missing",
+        "Suspend the permit immediately due to the brake failure"
+      ],
+      "points": 1,
+      "prompt": "A policy says: 'Issue a written warning for a first minor violation, unless it creates an immediate public danger, which requires immediate suspension.' On inspection, a commercial van has a missing reflector and brakes that fail to stop it. What must you do?",
+      "skillId": "onet-reading-comprehension",
+      "type": "mcq"
+    },
+    {
+      "checklist": [
+        "Holds or pauses the application instead of approving or denying it right away",
+        "Contacts the applicant or issuing fire authority to verify the original certificate and address",
+        "Documents the discrepancies and verification steps in the application file"
+      ],
+      "difficulty": 2,
+      "form": "A",
+      "id": "onet-13-1041-00-17",
+      "points": 3,
+      "prompt": "You review a restaurant permit application. The attached fire safety certificate lists a different street address, and the expiration date looks altered. In 2 to 5 sentences, describe what you should do before making a licensing decision.",
+      "skillId": "work-4-a-2-a-3-a-5",
+      "type": "short"
+    },
+    {
+      "checklist": [
+        "Checks bank or payment processor records for all incoming payments and outgoing refunds for that applicant",
+        "Matches each refund entry to its approval signature and supporting receipt",
+        "Reports the unsupported refunds to a supervisor or audit unit while keeping all records intact"
+      ],
+      "difficulty": 2,
+      "form": "A",
+      "id": "onet-13-1041-00-18",
+      "points": 3,
+      "prompt": "During a monthly check of your office's license fee records, you see three fee refunds marked 'duplicate payment' for the same applicant, but only one original fee payment exists in the log. In 2 to 5 sentences, explain how you would investigate this.",
+      "skillId": "work-4-a-2-a-3-c-2",
+      "type": "short"
+    },
+    {
+      "checklist": [
+        "Uses Conditional Formatting on Column E to highlight dates within the next 30 days",
+        "Sorts Column E from oldest to newest so the earliest expiration dates appear first",
+        "Selects the full data range or table headers before sorting so each permit stays matched to its row data"
+      ],
+      "difficulty": 2,
+      "form": "A",
+      "id": "onet-13-1041-00-19",
+      "points": 3,
+      "prompt": "Your Microsoft Excel sheet tracks 300 active permits with their expiration dates in Column E. In 2 to 5 sentences, explain how you would use Excel features to highlight permits expiring in the next 30 days and view the most urgent ones first.",
+      "skillId": "excel",
+      "type": "short"
+    },
+    {
+      "checklist": [
+        "Explains both findings clearly to the school director or person in charge at the site",
+        "States the immediate action required for the expired instructor license, such as stopping instruction until renewed",
+        "Issues a written inspection notice listing each violation, the rule broken, and deadlines to fix them",
+        "Reports the findings and notice to the licensing board or agency per procedure",
+        "Schedules or conducts a follow-up check after the deadline to confirm compliance"
+      ],
+      "difficulty": 3,
+      "form": "A",
+      "id": "onet-13-1041-00-20",
+      "points": 5,
+      "prompt": "Practical task: During an inspection of a licensed training school, you find an instructor working with an expired license and a minor recordkeeping gap. List, in order, the steps you take to inform the school, document your findings, and handle follow-up.",
+      "skillId": "work-4-a-4-a-3-c-6",
+      "type": "practical"
+    }
+  ],
+  "reviewed": false,
+  "roleId": "onet-13-1041-00"
+}

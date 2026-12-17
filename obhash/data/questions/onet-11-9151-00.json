@@ -1,0 +1,336 @@
+{
+  "questions": [
+    {
+      "answerIndex": 0,
+      "difficulty": 2,
+      "explanation": "Mapping the current intake process shows the real bottlenecks before you change rules or staffing. Adding evening hours or cutting questions right away treats guesses instead of the actual delay.",
+      "form": "A",
+      "id": "onet-11-9151-00-01",
+      "options": [
+        "Map current intake steps to find where delays happen",
+        "Assign all caseworkers extra evening hours right away",
+        "Ask clients to submit their own forms online before visiting",
+        "Cut the number of intake questions without staff input"
+      ],
+      "points": 1,
+      "prompt": "The board sets a goal to cut client intake wait times from three weeks to five days. What should you do first to build an operating procedure?",
+      "skillId": "work-4-a-2-b-4-a-2",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 2,
+      "difficulty": 3,
+      "explanation": "Launching the missing ride service and referring food needs to partners meets an unfilled community gap without duplicating work. Splitting funds or adding another pantry wastes limited resources on services already available.",
+      "form": "A",
+      "id": "onet-11-9151-00-02",
+      "options": [
+        "Open a third food pantry near the largest clinic to raise visibility",
+        "Split funding evenly between a new pantry and a part-time ride service",
+        "Launch a medical ride service and refer food requests to partners",
+        "Survey only your current donors to pick whichever service they prefer"
+      ],
+      "points": 1,
+      "prompt": "Your community needs food support and medical rides. Two partner agencies already run strong food pantries nearby, while no group offers medical rides. Which strategy best guides your new program plan?",
+      "skillId": "work-4-a-2-b-4-a-2",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 1,
+      "difficulty": 1,
+      "explanation": "A single shared system lets authorized backup staff find current client notes immediately during absences. Relying on sick staff to email files or delaying urgent visits puts client safety at risk.",
+      "form": "A",
+      "id": "onet-11-9151-00-03",
+      "options": [
+        "Ask absent staff to email files from home each morning",
+        "Require all staff to log notes in one shared system",
+        "Have receptionists rewrite every file into paper binders",
+        "Delay urgent client visits until the assigned worker returns"
+      ],
+      "points": 1,
+      "prompt": "Caseworkers store client notes in personal folders, so backup staff cannot find key updates when someone is absent. What administrative rule should you set?",
+      "skillId": "work-4-a-4-b-4-j-17",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 3,
+      "difficulty": 2,
+      "explanation": "One standard form with required fields prevents missing data at intake and keeps monthly reporting on schedule. Estimating missing counts or paying auditors each month fails to fix the root workflow problem.",
+      "form": "A",
+      "id": "onet-11-9151-00-04",
+      "options": [
+        "Hire an outside auditor to rebuild the team numbers every month",
+        "Let each team keep its form and estimate any missing client counts",
+        "Ask supervisors to retype every paper form into a master sheet",
+        "Adopt one standard form with required fields across all teams"
+      ],
+      "points": 1,
+      "prompt": "Monthly grant reports are often late because three outreach teams use different intake forms with missing fields. How should you fix this support workflow?",
+      "skillId": "work-4-a-4-b-4-j-17",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 3,
+      "difficulty": 2,
+      "explanation": "A private meeting with specific examples addresses the behavior directly while uncovering workload or personal barriers you can help resolve. Sending a group reminder avoids the issue and often frustrates the rest of the team.",
+      "form": "A",
+      "id": "onet-11-9151-00-05",
+      "options": [
+        "Send a group email reminding everyone about workplace politeness",
+        "Reassign all volunteer shifts to another manager right away",
+        "Wait another month to see if the behavior stops on its own",
+        "Meet privately to share examples and learn what is wrong"
+      ],
+      "points": 1,
+      "prompt": "A reliable volunteer coordinator has missed two deadlines and spoken harshly to new volunteers this week. As their supervisor, what is your best next step?",
+      "skillId": "work-4-a-4-b-4-a-13",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 1,
+      "difficulty": 3,
+      "explanation": "Evaluating the family's needs against program criteria grounds the decision in policy and client welfare while keeping both workers engaged. Choosing by seniority or taking a team vote ignores the specific case facts.",
+      "form": "A",
+      "id": "onet-11-9151-00-06",
+      "options": [
+        "Side with the caseworker who has worked at the agency longer",
+        "Review the family's needs against program criteria together",
+        "Take a majority vote with the whole team at Friday's meeting",
+        "Reassign the family to a third caseworker to stop the debate"
+      ],
+      "points": 1,
+      "prompt": "Two experienced caseworkers disagree on a family's transition plan and ask you to decide. One favors immediate housing support; the other recommends extended transitional care. How should you handle this?",
+      "skillId": "work-4-a-4-b-4-a-13",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 2,
+      "difficulty": 1,
+      "explanation": "SUM adds all numeric values in the range D2:D50 and safely ignores blank cells. COUNT only tells you how many cells contain numbers, not the total hours worked.",
+      "form": "A",
+      "id": "onet-11-9151-00-07",
+      "options": [
+        "=COUNT(D2:D50)",
+        "=AVERAGE(D2:D50)",
+        "=SUM(D2:D50)",
+        "=MAX(D2:D50)"
+      ],
+      "points": 1,
+      "prompt": "In Microsoft Excel, cells D2 through D50 list volunteer hours worked this month, with a few blank cells. Which formula calculates the total hours?",
+      "skillId": "excel",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 0,
+      "difficulty": 2,
+      "explanation": "SUMIF checks column B for Youth Counseling and adds the matching costs from column E. VLOOKUP only returns the first matching row rather than adding all sessions together.",
+      "form": "A",
+      "id": "onet-11-9151-00-08",
+      "options": [
+        "=SUMIF(B2:B401, \"Youth Counseling\", E2:E401)",
+        "=VLOOKUP(\"Youth Counseling\", B2:E401, 4, FALSE)",
+        "=AVERAGEIF(B2:B401, \"Youth Counseling\", E2:E401)",
+        "=COUNTIFS(B2:B401, \"Youth Counseling\", E2:E401, \">0\")"
+      ],
+      "points": 1,
+      "prompt": "An Excel sheet has 400 service logs with Program Name in column B and Session Cost in column E. Which formula finds the total cost for Youth Counseling only?",
+      "skillId": "excel",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 2,
+      "difficulty": 2,
+      "explanation": "Listening calmly de-escalates tension, and checking intake logs verifies whether the agency actually received the record. Defending staff before checking or telling the parent to reapply wastes time and harms trust.",
+      "form": "A",
+      "id": "onet-11-9151-00-09",
+      "options": [
+        "Tell them to submit a brand-new application next month",
+        "Explain that front-desk staff rarely misplace paper forms",
+        "Listen calmly and check intake logs for their record",
+        "Ask security to remove them before checking their file"
+      ],
+      "points": 1,
+      "prompt": "A distressed parent arrives at your center because their childcare aid was denied for a missing pay record they insist they submitted. What should you do first?",
+      "skillId": "onet-customer-and-personal-service",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 0,
+      "difficulty": 3,
+      "explanation": "Recording the household change and granting a supervisor-approved emergency exception meets the family's urgent need while keeping inventory and eligibility records accurate. Giving boxes off the books breaks audit tracking, and rigid refusal leaves children without food.",
+      "form": "A",
+      "id": "onet-11-9151-00-10",
+      "options": [
+        "Log the household change and grant an emergency exception",
+        "Give extra boxes quietly without recording the adjustment",
+        "Refuse the request because household caps are always fixed",
+        "Have them wait until next month's intake to update the file"
+      ],
+      "points": 1,
+      "prompt": "A regular client asks for extra food boxes because three grandchildren are staying with them unexpectedly. Your program caps boxes per household unless a supervisor approves an emergency note. What should you do?",
+      "skillId": "onet-customer-and-personal-service",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 3,
+      "difficulty": 1,
+      "explanation": "Staffing levels must match confirmed funding and realistic client demand so the agency can meet payroll and deliver services all year. Planning around unconfirmed grants or wish lists risks mid-year layoffs.",
+      "form": "A",
+      "id": "onet-11-9151-00-11",
+      "options": [
+        "Ideal staffing counts from an unapproved team wish list",
+        "Last year's highest grant figure before renewal is signed",
+        "Total city population instead of expected program clients",
+        "Confirmed funding sources and expected client demand"
+      ],
+      "points": 1,
+      "prompt": "You are preparing next year's program budget for the board of directors. Which item is essential to review before locking in staffing numbers?",
+      "skillId": "onet-administration-and-management",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 1,
+      "difficulty": 2,
+      "explanation": "Pausing extra event spending protects core mentoring services while bringing costs back inside grant limits. Moving restricted funds without donor approval violates grant terms, and cutting core sessions harms clients.",
+      "form": "A",
+      "id": "onet-11-9151-00-12",
+      "options": [
+        "Cancel all core mentoring sessions until the next fiscal year",
+        "Pause extra event spending and adjust the remaining budget",
+        "Transfer funds from another restricted grant without notice",
+        "Keep the current pace and ask the board for emergency loans"
+      ],
+      "points": 1,
+      "prompt": "A mid-year check shows your youth mentoring program has spent 75% of its annual grant in five months due to extra event costs. What management action should you take?",
+      "skillId": "onet-administration-and-management",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 1,
+      "difficulty": 2,
+      "explanation": "Checking in privately shows you noticed their discomfort and lets them share real worries about workload or training safely. Putting them on the spot in a group often causes defensiveness or shuts down feedback.",
+      "form": "A",
+      "id": "onet-11-9151-00-13",
+      "options": [
+        "Call on them in front of the team to defend their reaction",
+        "Check in privately afterward to ask about their concerns",
+        "Ignore the signals since staff usually adjust to new tools",
+        "Issue a formal warning for showing poor meeting engagement"
+      ],
+      "points": 1,
+      "prompt": "During a meeting on a new case tracking tool, an experienced social worker stays quiet, avoids eye contact, and sighs when faster deadlines are mentioned. What is the best response?",
+      "skillId": "onet-social-perceptiveness",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 3,
+      "difficulty": 3,
+      "explanation": "Switching to small group tables notices the discomfort in the room and lowers the barrier for tense parents to speak without embarrassing anyone. Silencing leaders abruptly creates conflict, and reminding quiet guests to raise hands rarely works.",
+      "form": "A",
+      "id": "onet-11-9151-00-14",
+      "options": [
+        "Wrap up early since the vocal leaders covered the agenda items",
+        "Tell the two vocal leaders to stop talking for the rest of the hour",
+        "Remind quiet attendees that anyone is free to speak up publicly",
+        "Shift to small group tables so quiet parents can speak safely"
+      ],
+      "points": 1,
+      "prompt": "At a community listening session on teen support, two vocal leaders dominate the discussion while affected parents sit silently in the back looking tense. What should you do next?",
+      "skillId": "onet-social-perceptiveness",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 0,
+      "difficulty": 1,
+      "explanation": "Tracking actual client attendance and job placement against agreed targets gives objective proof of partner performance. Waiting for complaints misses silent dropouts, and brochure counts do not measure client results.",
+      "form": "A",
+      "id": "onet-11-9151-00-15",
+      "options": [
+        "Track client attendance and job outcomes against agreed goals",
+        "Ask the partner once a year if they feel the program went well",
+        "Count how many agency brochures the partner distributes monthly",
+        "Assume performance is solid unless clients file formal complaints"
+      ],
+      "points": 1,
+      "prompt": "Your agency refers clients to an outside job-training partner under a formal agreement. What is the most reliable way to monitor the partner's performance?",
+      "skillId": "work-4-a-1-a-2-f-1",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 2,
+      "difficulty": 2,
+      "explanation": "Reviewing case complexity and client outcomes alongside visit counts reveals whether the worker handles harder cases thoroughly or uses a method the team can learn from. Punishing visit volume alone misses program quality.",
+      "form": "A",
+      "id": "onet-11-9151-00-16",
+      "options": [
+        "Issue a warning immediately for falling below the visit average",
+        "Lower everyone else's visit expectations to match the lower count",
+        "Review case complexity and outcomes alongside visit counts",
+        "Ignore the visit data completely because client feedback is good"
+      ],
+      "points": 1,
+      "prompt": "Quarterly data shows one caseworker completes 40% fewer home visits than peers, yet their clients stay stable and rarely return in crisis. How should you evaluate this worker?",
+      "skillId": "work-4-a-1-a-2-f-1",
+      "type": "mcq"
+    },
+    {
+      "checklist": [
+        "Reviews Monday intake volume and peak hours to adjust staff or volunteer coverage",
+        "Sets a clear triage step to flag and route urgent client referrals first",
+        "Creates one standard log or tracking system so messages are not lost"
+      ],
+      "difficulty": 2,
+      "form": "A",
+      "id": "onet-11-9151-00-17",
+      "points": 3,
+      "prompt": "Your agency's reception desk and intake team are overwhelmed every Monday morning, causing long waits and lost messages for urgent client referrals. In 2 to 5 sentences, describe how you would reorganize this administrative support process.",
+      "skillId": "work-4-a-4-b-4-j-17",
+      "type": "short"
+    },
+    {
+      "checklist": [
+        "Meets privately with the employee to discuss the missed trainings and incomplete checks",
+        "Identifies gaps in skills, tools, or workload and schedules needed training or coaching",
+        "Sets clear expectations for safety checks and schedules a follow-up review"
+      ],
+      "difficulty": 2,
+      "form": "A",
+      "id": "onet-11-9151-00-18",
+      "points": 3,
+      "prompt": "A newly hired outreach worker has missed two team trainings and submitted incomplete client safety checks this week. In 2 to 5 sentences, explain how you would supervise and support this employee to correct the problem.",
+      "skillId": "work-4-a-4-b-4-a-13",
+      "type": "short"
+    },
+    {
+      "checklist": [
+        "Filters or checks for Active status so closed cases are excluded from the count",
+        "Uses a PivotTable or COUNTIFS formula grouped by Program Type to count active clients",
+        "Verifies data consistency, such as checking for duplicate Client IDs or misspelled labels"
+      ],
+      "difficulty": 2,
+      "form": "A",
+      "id": "onet-11-9151-00-19",
+      "points": 3,
+      "prompt": "You maintain an Excel workbook tracking 200 clients, with columns for Client ID, Program Type, Intake Date, and Status (Active or Closed). In 2 to 5 sentences, explain how you would use Excel tools to prepare a monthly count of active clients by program for your board.",
+      "skillId": "excel",
+      "type": "short"
+    },
+    {
+      "checklist": [
+        "Assesses client needs and maps existing local clinic services to avoid duplication",
+        "Defines clear program goals, participant eligibility rules, and service limits",
+        "Builds the budget, staffing plan, and referral procedures with partner clinics",
+        "Trains staff and sets standard intake, documentation, and safety workflows",
+        "Defines measurable targets and a schedule to review quality and outcomes after launch"
+      ],
+      "difficulty": 3,
+      "form": "A",
+      "id": "onet-11-9151-00-20",
+      "points": 5,
+      "prompt": "Practical task: Your agency's board asks you to launch a new transitional care program for adults leaving hospitals within 60 days, while avoiding service overlap with local clinics. List the steps you will take, in order, to develop the operating plan and procedures.",
+      "skillId": "work-4-a-2-b-4-a-2",
+      "type": "practical"
+    }
+  ],
+  "reviewed": false,
+  "roleId": "onet-11-9151-00"
+}

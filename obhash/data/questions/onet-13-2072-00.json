@@ -1,0 +1,336 @@
+{
+  "questions": [
+    {
+      "answerIndex": 1,
+      "difficulty": 2,
+      "explanation": "Tax returns and multi-year bank statements show actual cash flow across both busy and slow seasons. Verbal sales estimates are unverified guesses that cannot replace historical records.",
+      "form": "A",
+      "id": "onet-13-2072-00-01",
+      "options": [
+        "A verbal estimate of next month's best-case sales from the owner",
+        "Tax returns and business bank statements from the last two years",
+        "A signed personal promise to repay even if winter sales fall short",
+        "Contact details for three regular buyers who visit the shop weekly"
+      ],
+      "points": 1,
+      "prompt": "A shop owner applies for a business loan and says monthly income changes with the seasons. What should you ask for during the intake interview to verify earnings?",
+      "skillId": "work-4-a-1-a-1-w-3",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 3,
+      "difficulty": 3,
+      "explanation": "A loan from a relative adds to the applicant's monthly debt, while a true gift does not. Asking about future deposits does not clarify whether this money creates a repayment obligation.",
+      "form": "A",
+      "id": "onet-13-2072-00-02",
+      "options": [
+        "Whether the relative plans to live in the home after purchase",
+        "How long the relative has kept an account at the same bank",
+        "If the applicant expects to receive more money later this year",
+        "Whether the money is a gift or a loan that must be repaid"
+      ],
+      "points": 1,
+      "prompt": "During a home loan interview, an applicant mentions a large recent deposit came from a relative. Before recording this as part of their savings, what should you ask first?",
+      "skillId": "work-4-a-1-a-1-w-3",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 2,
+      "difficulty": 1,
+      "explanation": "Dividing 1,600 in monthly debt payments by 4,000 in gross monthly income gives 0.40, or 40 percent. Sixty percent represents the remaining income after debt payments, not the debt ratio.",
+      "form": "A",
+      "id": "onet-13-2072-00-03",
+      "options": [
+        "25 percent of gross monthly pay",
+        "35 percent of gross monthly pay",
+        "40 percent of gross monthly pay",
+        "60 percent of gross monthly pay"
+      ],
+      "points": 1,
+      "prompt": "An applicant earns 4,000 per month before taxes and pays 1,600 per month toward existing loan and credit card debts. What is their debt-to-income ratio?",
+      "skillId": "work-4-a-2-a-1-i-2",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 0,
+      "difficulty": 2,
+      "explanation": "Because the requested loan is higher than the appraised value, the property does not cover the loan risk. Relying on salary alone or raising the interest rate does not fix the collateral shortfall.",
+      "form": "A",
+      "id": "onet-13-2072-00-04",
+      "options": [
+        "The loan exceeds the home value, so the buyer must add cash or lower the price",
+        "The loan can still be approved at full value if the buyer's salary is high enough",
+        "The lender should raise the interest rate slightly to cover the lower valuation",
+        "The buyer must automatically wait six months and hire another valuation company"
+      ],
+      "points": 1,
+      "prompt": "A client wants a 180,000 mortgage to buy a house priced at 200,000, but the independent property valuation comes back at 170,000. How does this affect loan feasibility?",
+      "skillId": "work-4-a-2-a-1-i-2",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 0,
+      "difficulty": 2,
+      "explanation": "Loans above your authority limit must go to management with your completed review. Splitting one request into two loans to stay under your limit violates lending controls.",
+      "form": "A",
+      "id": "onet-13-2072-00-05",
+      "options": [
+        "Finish the review and refer the application to management for approval",
+        "Approve 50,000 today and process a separate 15,000 loan next week",
+        "Approve the full 65,000 directly because the applicant has strong credit",
+        "Decline the application right away because it goes over your limit"
+      ],
+      "points": 1,
+      "prompt": "Your personal approval limit is 50,000 per loan. A strong, low-risk applicant asks for 65,000, and all documents are complete. What action should you take?",
+      "skillId": "work-4-a-2-b-1-c-2",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 2,
+      "difficulty": 3,
+      "explanation": "Approval conditions protect the lender and must be met before any money is released. Releasing funds with a promise to follow up later exposes the lender to uninsured loss.",
+      "form": "A",
+      "id": "onet-13-2072-00-06",
+      "options": [
+        "Release the funds now and set a reminder to collect the policy next week",
+        "Release half of the funds today and hold the rest until proof arrives",
+        "Hold the funds until the borrower provides verified proof of insurance",
+        "Cancel the approved loan and ask the borrower to submit a new application"
+      ],
+      "points": 1,
+      "prompt": "A commercial loan is approved on condition that the borrower provides proof of business insurance. On closing day, the contract is signed, but insurance proof is still missing. What should you do?",
+      "skillId": "work-4-a-2-b-1-c-2",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 3,
+      "difficulty": 1,
+      "explanation": "The PMT function computes the constant payment for a loan based on fixed payments and a constant interest rate. The RATE function solves for the interest rate instead of the payment amount.",
+      "form": "A",
+      "id": "onet-13-2072-00-07",
+      "options": [
+        "The SUM function",
+        "The RATE function",
+        "The COUNT function",
+        "The PMT function"
+      ],
+      "points": 1,
+      "prompt": "You are building a spreadsheet in Microsoft Excel to show an applicant's fixed monthly payment for a car loan. Which function calculates this payment from the interest rate, number of months, and loan amount?",
+      "skillId": "excel",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 1,
+      "difficulty": 2,
+      "explanation": "Without dollar signs, copying the formula shifts B2 down into blank cells, producing zero. Changing the reference to $B$2 keeps every row pointing to the shared rate cell.",
+      "form": "A",
+      "id": "onet-13-2072-00-08",
+      "options": [
+        "Reformat column A as currency before copying",
+        "Change B2 to an absolute reference using $B$2",
+        "Wrap the multiplication inside the SUM function",
+        "Turn on automatic calculation in sheet settings"
+      ],
+      "points": 1,
+      "prompt": "In a Microsoft Excel sheet, cell B2 holds one shared interest rate, and cells below B2 are blank. You multiply each loan in column A by B2, then copy the formula down. The copied cells show zero. What fixes this?",
+      "skillId": "excel",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 3,
+      "difficulty": 2,
+      "explanation": "Acknowledging the client's frustration calms the call while checking the file moves the loan toward closing. Passing the caller straight to a manager delays resolution when you can check the missing item yourself.",
+      "form": "A",
+      "id": "onet-13-2072-00-09",
+      "options": [
+        "Transfer the caller straight to a manager so they can handle the complaint",
+        "Remind the caller that closing delays happen and follow bank policy",
+        "Ask the caller to resend the entire loan package to be completely safe",
+        "Acknowledge their frustration and check which exact item is missing"
+      ],
+      "points": 1,
+      "prompt": "A borrower calls angrily because their loan closing was delayed by two days due to a missing document they thought they had sent. What should you do first?",
+      "skillId": "onet-customer-and-personal-service",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 1,
+      "difficulty": 3,
+      "explanation": "Matching payments to real cash flow protects the client from falling behind, while extra-payment flexibility still supports faster payoff. Choosing the shortest term just to save interest risks missed payments if money is tight.",
+      "form": "A",
+      "id": "onet-13-2072-00-10",
+      "options": [
+        "Grant the short-term loan anyway to reward their many years as a loyal customer",
+        "Show a longer term with safer payments and penalty-free extra payment options",
+        "Tell them to apply again later only after they find a higher-paying job",
+        "Push the shortest term possible because paying less total interest is always best"
+      ],
+      "points": 1,
+      "prompt": "A longtime client wants a short-term loan with high monthly payments to clear debt fast, but their cash flow is tight. What is the best service response?",
+      "skillId": "onet-customer-and-personal-service",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 0,
+      "difficulty": 1,
+      "explanation": "A balance sheet presents assets, liabilities, and owner's equity at a single point in time. An income statement reports revenues and expenses over a period rather than a snapshot of what is owned and owed.",
+      "form": "A",
+      "id": "onet-13-2072-00-11",
+      "options": [
+        "Balance sheet",
+        "Income statement",
+        "Cash flow forecast",
+        "Bank reconciliation"
+      ],
+      "points": 1,
+      "prompt": "You are reviewing a small company's financial statements for a loan application. Which document shows what the business owns, what it owes, and the owner's equity on a specific date?",
+      "skillId": "onet-economics-and-accounting",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 2,
+      "difficulty": 2,
+      "explanation": "Under accrual accounting, sales count as profit before customers actually pay, and cash spent on unsold stock does not reduce profit until sold. Depreciation is a non-cash expense, so it does not drain the bank account.",
+      "form": "A",
+      "id": "onet-13-2072-00-12",
+      "options": [
+        "Whether the company's tax rate is lower than competitors in its industry",
+        "Whether staff are paid every two weeks instead of once each month",
+        "Whether unpaid customer bills or unsold goods are tying up cash",
+        "Whether the owner chose straight-line depreciation for old vehicles"
+      ],
+      "points": 1,
+      "prompt": "A business applying for a loan shows high annual profit on its income statement, yet its bank balance keeps falling. What accounting detail should you check first?",
+      "skillId": "onet-economics-and-accounting",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 2,
+      "difficulty": 2,
+      "explanation": "Showing understanding while asking about their current recovery builds trust and gathers helpful context for the application. Promising that late payments will be ignored is dishonest and creates false expectations.",
+      "form": "A",
+      "id": "onet-13-2072-00-13",
+      "options": [
+        "Move straight to the next form question so the client feels less awkward",
+        "Warn them right away that past late payments usually block loan approval",
+        "Acknowledge how hard that period was and ask what changed since then",
+        "Reassure them warmly and promise those late payments will be ignored"
+      ],
+      "points": 1,
+      "prompt": "During a loan meeting, a client lowers their voice and apologizes for missing credit payments during a past illness. How should you respond?",
+      "skillId": "empathy",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 0,
+      "difficulty": 3,
+      "explanation": "Reflecting back the client's stated goals and asking them to prioritize confirms you heard them accurately before recommending a loan. Jumping straight to one loan product assumes their top priority without checking.",
+      "form": "A",
+      "id": "onet-13-2072-00-14",
+      "options": [
+        "Summarize their goals and ask which priority matters most today",
+        "Present your lowest-rate consolidation loan right away to save time",
+        "Hand them brochures for every loan product so they can decide at home",
+        "Ask them to leave and return once they have chosen one single goal"
+      ],
+      "points": 1,
+      "prompt": "A client talks rapidly about consolidating debt, saving for college, and cutting monthly bills, then asks for 'whatever loan works best.' What demonstrates active listening?",
+      "skillId": "empathy",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 1,
+      "difficulty": 1,
+      "explanation": "With a longer term, each payment covers a smaller slice of the balance, while interest continues accruing over more months. The full principal is still repaid, so total interest paid is higher.",
+      "form": "A",
+      "id": "onet-13-2072-00-15",
+      "options": [
+        "Longer loans always include extra monthly service fees in the payment",
+        "More months means smaller bills, but interest adds up for longer",
+        "Lenders always apply a higher annual rate when terms go past three years",
+        "Monthly payments drop because the borrower repays less of the original loan"
+      ],
+      "points": 1,
+      "prompt": "A first-time borrower asks why a longer loan term lowers the monthly payment but increases the total cost of the loan. How should you explain this?",
+      "skillId": "work-4-a-4-a-1-d-2",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 3,
+      "difficulty": 2,
+      "explanation": "The annual percentage rate combines the base interest rate with loan fees to show the true yearly cost. Two loans with the same base rate can differ because one carries larger fees.",
+      "form": "A",
+      "id": "onet-13-2072-00-16",
+      "options": [
+        "The higher rate loan takes more years to pay off completely",
+        "The higher rate loan charges extra interest if paid on time",
+        "The higher rate loan uses a variable rate that rises every year",
+        "The higher rate loan includes larger upfront or ongoing fees"
+      ],
+      "points": 1,
+      "prompt": "A client compares two business loans with the same base interest rate, but one has a higher annual percentage rate (APR). How should you explain the difference?",
+      "skillId": "work-4-a-4-a-1-d-2",
+      "type": "mcq"
+    },
+    {
+      "checklist": [
+        "Identifies the conflict between steady income and signs of financial strain (overdrafts or maxed-out credit cards)",
+        "Mentions checking overall monthly debt obligations against income (debt-to-income ratio)",
+        "Proposes a concrete follow-up action, such as asking the applicant for context, lowering the loan amount, or referring the file for review"
+      ],
+      "difficulty": 2,
+      "form": "A",
+      "id": "onet-13-2072-00-17",
+      "points": 3,
+      "prompt": "An applicant for a personal loan has steady salary slips and good credit, but their recent bank statements show frequent overdraft fees and maxed-out credit cards. In 2 to 5 sentences, explain how you assess their financial status and what next steps you take.",
+      "skillId": "work-4-a-2-a-1-i-2",
+      "type": "short"
+    },
+    {
+      "checklist": [
+        "Holds final authorization and fund release until all errors are corrected",
+        "Updates the vehicle identification number on the loan agreement and verifies it against official vehicle records",
+        "Obtains the applicant's signature on the missing disclosure page before finalizing or funding"
+      ],
+      "difficulty": 2,
+      "form": "A",
+      "id": "onet-13-2072-00-18",
+      "points": 3,
+      "prompt": "You are ready to approve a car loan within your limit, but notice the applicant's signature is missing on one disclosure page and the vehicle identification number has a typo. In 2 to 5 sentences, describe what you do before authorizing the loan.",
+      "skillId": "work-4-a-2-b-1-c-2",
+      "type": "short"
+    },
+    {
+      "checklist": [
+        "Uses an IF formula (or similar logical rule) to compare loan amount or debt-to-income ratio against policy limits",
+        "Outputs a clear status label or applies conditional formatting to highlight flagged rows",
+        "Uses sorting or filtering to group flagged applications for review or referral"
+      ],
+      "difficulty": 2,
+      "form": "A",
+      "id": "onet-13-2072-00-19",
+      "points": 3,
+      "prompt": "You manage a Microsoft Excel sheet listing loan applications with columns for requested amount and debt-to-income ratio. In 2 to 5 sentences, explain how you use formulas or tools in Microsoft Excel to flag files that need manager approval or extra review.",
+      "skillId": "excel",
+      "type": "short"
+    },
+    {
+      "checklist": [
+        "Opens by clarifying the loan amount needed, business expansion purpose, and desired repayment timeline",
+        "Asks structured questions about all income sources (both personal and catering business) and monthly expenses",
+        "Lists and verifies all existing personal and business debts, balances, and monthly payments",
+        "Requests missing financial records, such as business bank statements, tax returns, and credit check permission",
+        "Summarizes the gathered details back to the client, provides a clear document checklist, and explains next steps"
+      ],
+      "difficulty": 3,
+      "form": "A",
+      "id": "onet-13-2072-00-20",
+      "points": 5,
+      "prompt": "Practical task: A client wants a loan to expand their small catering business, but they brought only recent personal pay stubs and seem unsure how much they owe on existing debts. List the steps you follow, in order, to conduct this intake interview and gather complete financial information.",
+      "skillId": "work-4-a-1-a-1-w-3",
+      "type": "practical"
+    }
+  ],
+  "reviewed": false,
+  "roleId": "onet-13-2072-00"
+}

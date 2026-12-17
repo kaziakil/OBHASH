@@ -1,0 +1,336 @@
+{
+  "questions": [
+    {
+      "answerIndex": 3,
+      "difficulty": 2,
+      "explanation": "Clear offer terms, a valid expiry date, and the right store address prevent customer confusion and wasted print runs. Checking the font family is a minor style step compared with accuracy of the offer.",
+      "form": "A",
+      "id": "onet-11-2011-00-01",
+      "options": [
+        "Confirm the graphic artist used the company's newest font family",
+        "Count how many product photos appear on the front page",
+        "Ask the sales team which printer ink costs the least",
+        "Verify the offer terms, expiry date, and store address match"
+      ],
+      "points": 1,
+      "prompt": "Your team is creating a printed coupon flyer to bring new shoppers into a store. Before sending the layout to print, which check is most important for the promotion to work?",
+      "skillId": "work-4-a-2-b-2-j-1",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 1,
+      "difficulty": 3,
+      "explanation": "Leading with the customer problem and product benefit hooks viewers before they scroll away. Adding music or brighter colors to the history section does not fix a slow opening.",
+      "form": "A",
+      "id": "onet-11-2011-00-02",
+      "options": [
+        "Shorten the whole video to ten seconds and remove every spoken line",
+        "Lead with the customer problem and key product benefit right away",
+        "Add upbeat background music and brighter colors to the history section",
+        "Keep the history opening and add the product link inside the caption"
+      ],
+      "points": 1,
+      "prompt": "A draft promotional video opens with 20 seconds of company history before showing the product or problem it solves. Online viewers usually drop off fast. What should you ask the writer to change?",
+      "skillId": "work-4-a-2-b-2-j-1",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 0,
+      "difficulty": 1,
+      "explanation": "Promotional claims must be backed by evidence, so unsupported statements must be removed or replaced with verified facts. Putting an untrue claim in smaller text still violates advertising rules.",
+      "form": "A",
+      "id": "onet-11-2011-00-03",
+      "options": [
+        "Remove the unsupported claim or replace it with tested facts",
+        "Print the claim in smaller text near the bottom edge",
+        "Add a bright star icon beside the one-second claim",
+        "Ask the graphic designer whether the wording sounds believable enough"
+      ],
+      "points": 1,
+      "prompt": "A draft poster claims a new cleaning spray kills all germs in one second, but no lab test supports that speed. What must you do before approving the poster?",
+      "skillId": "work-4-a-2-a-3-a-1",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 2,
+      "difficulty": 2,
+      "explanation": "Using a customer's likeness or quote in an advertisement requires documented permission before publication. Replacing the name with initials does not remove the need for consent when the photo still identifies the person.",
+      "form": "A",
+      "id": "onet-11-2011-00-04",
+      "options": [
+        "Publish the ad now and request consent later",
+        "Blur the background while keeping the full name",
+        "Hold the ad until the customer signs a release",
+        "Swap the full name for initials and post the photo"
+      ],
+      "points": 1,
+      "prompt": "A social media ad uses a customer's face and full name in a quote praising your service. You check the file and find no signed consent form. What should you do?",
+      "skillId": "work-4-a-2-a-3-a-1",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 2,
+      "difficulty": 2,
+      "explanation": "Moving unused funds to a high-converting channel improves campaign return while staying within total budget, provided finance approves the shift. Freezing all spending or forcing money into print would waste strong search demand.",
+      "form": "A",
+      "id": "onet-11-2011-00-05",
+      "options": [
+        "Freeze all remaining campaign spending until the third month ends",
+        "Double the print ad budget immediately to even out both channels",
+        "Move unused print funds to paid search after finance approval",
+        "Wait for final campaign invoices before mentioning the spend gap"
+      ],
+      "points": 1,
+      "prompt": "Halfway through a three-month campaign, paid search has spent 75 percent of its budget while print ads spent only 20 percent. Search leads convert at twice the target rate. What should you recommend?",
+      "skillId": "work-4-a-4-b-4-h-2",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 0,
+      "difficulty": 3,
+      "explanation": "Adjusting a flexible launch date removes the rush charge and brings costs within budget without cutting media reach. Approving an avoidable overrun or mislabeling fees creates financial and compliance risks.",
+      "form": "A",
+      "id": "onet-11-2011-00-06",
+      "options": [
+        "Move the launch by two weeks to drop the rush charge",
+        "Cut all media buying so only production fees remain",
+        "Approve the overrun now and reduce next year's ad budget",
+        "Ask the agency to bill the rush fee as media buying"
+      ],
+      "points": 1,
+      "prompt": "An outside agency submits a campaign estimate that includes production fees, media buying, and a 25 percent rush charge, pushing total costs 15 percent over budget. The launch date can move by two weeks. What is your best financial step?",
+      "skillId": "work-4-a-4-b-4-h-2",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 1,
+      "difficulty": 1,
+      "explanation": "SUM adds all numbers in the spend column from row 2 to row 10. COUNT only counts how many cells contain numbers, and TOTAL is not an Excel function.",
+      "form": "A",
+      "id": "onet-11-2011-00-07",
+      "options": [
+        "=COUNT(B2:B10)",
+        "=SUM(B2:B10)",
+        "=AVERAGE(B2:C10)",
+        "=TOTAL(B2:B10)"
+      ],
+      "points": 1,
+      "prompt": "In Microsoft Excel, column B holds campaign spend and column C holds sales revenue for each ad channel in rows 2 through 10. Which formula calculates total spend across all channels?",
+      "skillId": "excel",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 3,
+      "difficulty": 2,
+      "explanation": "A PivotTable groups every channel automatically and sums its costs without changing the raw data. Deleting duplicate rows would remove real placements and undercount spending.",
+      "form": "A",
+      "id": "onet-11-2011-00-08",
+      "options": [
+        "Sort column A from A to Z and delete all duplicate channel rows",
+        "Use Conditional Formatting to color the highest placement costs",
+        "Run Find and Replace to combine rows that share a channel name",
+        "Build a PivotTable with Channel in Rows and Cost in Values"
+      ],
+      "points": 1,
+      "prompt": "Your Microsoft Excel sheet lists 400 ad placements. Column A holds the channel name, such as Radio or Social, and column D holds the cost. You want one summary table showing total cost per channel without editing raw rows. Which tool is best?",
+      "skillId": "excel",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 1,
+      "difficulty": 2,
+      "explanation": "Updating the Slide Master applies the logo and footer across all matching layouts at once and keeps them locked in position. Copying onto individual slides takes longer and often leaves alignment uneven.",
+      "form": "A",
+      "id": "onet-11-2011-00-09",
+      "options": [
+        "Paste the logo on slide one and duplicate it across every slide",
+        "Place the logo and footer once in Slide Master view",
+        "Save each slide as an image and add the logo in a photo editor",
+        "Insert a text box with the logo inside Speaker Notes on slide one"
+      ],
+      "points": 1,
+      "prompt": "You are building a 30-slide campaign pitch in Microsoft PowerPoint and need the client's updated logo and footer to appear in the exact same spot on every slide. What is the fastest, cleanest way?",
+      "skillId": "sw-microsoft-powerpoint",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 3,
+      "difficulty": 3,
+      "explanation": "A simple chart communicates the main performance trend quickly from across the room, while an appendix preserves detailed numbers for questions. Splitting raw tables across multiple slides forces the audience to scan too much data.",
+      "form": "A",
+      "id": "onet-11-2011-00-10",
+      "options": [
+        "Reduce the table margins slightly and make every header row bold",
+        "Split the exact same raw table across four separate slides in a row",
+        "Add a zoom animation so each row expands when you click during talk",
+        "Show a simple channel chart and move full numbers to an appendix"
+      ],
+      "points": 1,
+      "prompt": "An executive campaign review in Microsoft PowerPoint currently has one slide with a 12-column, 20-row spreadsheet table of daily ad clicks. People in the back cannot read it. What should you do?",
+      "skillId": "sw-microsoft-powerpoint",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 2,
+      "difficulty": 1,
+      "explanation": "Coordinating with sales and inventory teams ensures stock can meet the extra demand created by the discount. Launching ads before checking inventory risks running out of items on day one.",
+      "form": "A",
+      "id": "onet-11-2011-00-11",
+      "options": [
+        "The outside graphic design agency",
+        "The local newspaper billing office",
+        "The sales and inventory teams",
+        "The office building security desk"
+      ],
+      "points": 1,
+      "prompt": "Your company plans a three-day discount campaign to boost sales of a seasonal jacket. Which group should you coordinate with first to confirm enough stock is ready before ads launch?",
+      "skillId": "onet-sales-and-marketing",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 0,
+      "difficulty": 2,
+      "explanation": "High click volume with low sales usually signals an issue after the click, such as confusing pricing or a broken checkout step. Doubling ad spend before checking page drop-off wastes budget.",
+      "form": "A",
+      "id": "onet-11-2011-00-12",
+      "options": [
+        "Check where visitors exit the product and checkout pages",
+        "Double the daily ad spend to bring twice as many clicks",
+        "Swap the ad headline font without reviewing the landing page",
+        "Cancel all online advertising and switch solely to print flyers"
+      ],
+      "points": 1,
+      "prompt": "An online ad campaign gets thousands of clicks and brings visitors to the product page, yet very few people finish buying. What is the best next step to find the cause?",
+      "skillId": "onet-sales-and-marketing",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 0,
+      "difficulty": 2,
+      "explanation": "Drive-time radio and business podcasts reach small-business owners during the exact time and activity described. Channels aimed at teens, college sports fans, or retirees miss the target buyers.",
+      "form": "A",
+      "id": "onet-11-2011-00-13",
+      "options": [
+        "Morning drive-time radio and business podcasts",
+        "Afternoon lifestyle magazines for retired travelers",
+        "Late-night streaming ads on teen gaming channels",
+        "Printed flyers at weekend college sports stadiums"
+      ],
+      "points": 1,
+      "prompt": "You are promoting an accounting software update aimed at small-business owners who listen to business news during their morning commute. Which media buy best matches this audience?",
+      "skillId": "onet-communications-and-media",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 2,
+      "difficulty": 3,
+      "explanation": "Pausing the paid ad and removing the post stops further damage right away while you prepare an honest response. Deleting comments or arguing with critics usually escalates public backlash.",
+      "form": "A",
+      "id": "onet-11-2011-00-14",
+      "options": [
+        "Delete every critical comment and keep running the paid ads",
+        "Wait three days to see if complaints stop on their own",
+        "Pause the ad, pull the post, and prepare a clear apology",
+        "Reply to each user arguing that they misread the slogan"
+      ],
+      "points": 1,
+      "prompt": "A promotional post goes live and customers quickly comment that one slogan sounds offensive to local families. Complaints are spreading fast. What should you do first?",
+      "skillId": "onet-communications-and-media",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 3,
+      "difficulty": 1,
+      "explanation": "Restating the client's concern and asking which elements feel cold confirms you understood them and uncovers actionable feedback. Defending the design or pointing to a signed brief shuts down collaboration.",
+      "form": "A",
+      "id": "onet-11-2011-00-15",
+      "options": [
+        "Explain why your design team prefers a modern cold look",
+        "Change the topic quickly to next month's media budget",
+        "Remind the client that they signed the brief last week",
+        "Restate their concern and ask which elements feel cold"
+      ],
+      "points": 1,
+      "prompt": "During a campaign review, a client interrupts and says the new posters feel cold and do not match their brand's friendly style. What shows active listening?",
+      "skillId": "empathy",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 1,
+      "difficulty": 2,
+      "explanation": "Hearing both constraints shows respect for each role and leads to a shared schedule with clear cutoff times. Silencing either side leaves the underlying workflow conflict unresolved.",
+      "form": "A",
+      "id": "onet-11-2011-00-16",
+      "options": [
+        "Tell the graphic artist to accept all rush edits without comment",
+        "Hear both constraints, then agree on clear edit cutoff times",
+        "Ask both staff members to work separately without speaking",
+        "Ban the sales lead from suggesting any updates to ad designs"
+      ],
+      "points": 1,
+      "prompt": "Your graphic artist feels burnt out from last-minute sales changes, while the sales lead says ads must match daily stock shifts. How should you run their meeting?",
+      "skillId": "empathy",
+      "type": "mcq"
+    },
+    {
+      "checklist": [
+        "Identifies the mismatch between the 'free' flyer headline and the purchase requirement",
+        "Requires adding clear contest rules, including entry dates and eligibility conditions",
+        "Ensures the radio script and printed flyer state consistent terms before approval"
+      ],
+      "difficulty": 2,
+      "form": "A",
+      "id": "onet-11-2011-00-17",
+      "points": 3,
+      "prompt": "A team member submits a radio script and flyer for a prize giveaway. The flyer says 'Free Gift for Everyone', while the script mentions a purchase requirement and omits entry dates. In 2 to 5 sentences, explain what you will check and fix before approving this material.",
+      "skillId": "work-4-a-2-a-3-a-1",
+      "type": "short"
+    },
+    {
+      "checklist": [
+        "Breaks down expected costs by item or channel, such as production, media, and booth fees",
+        "Includes a reserve or approval limit for unexpected price changes",
+        "Tracks actual invoices against the budget regularly during the campaign"
+      ],
+      "difficulty": 2,
+      "form": "A",
+      "id": "onet-11-2011-00-18",
+      "points": 3,
+      "prompt": "You are preparing a cost estimate for a quarterly product launch campaign that uses print, digital ads, and an event booth. In 2 to 5 sentences, describe how you will build the estimate and control spending once the campaign starts.",
+      "skillId": "work-4-a-4-b-4-h-2",
+      "type": "short"
+    },
+    {
+      "checklist": [
+        "Adds a formula column to divide spend by leads or revenue by spend for each row",
+        "Uses a summary table or chart to compare the efficiency metric across channels",
+        "Uses the comparison to spot top-performing and underperforming channels"
+      ],
+      "difficulty": 2,
+      "form": "A",
+      "id": "onet-11-2011-00-19",
+      "points": 3,
+      "prompt": "In Microsoft Excel, you have monthly rows for Email, Video, and Search showing ad spend, leads, and sales revenue. In 2 to 5 sentences, explain how you would calculate channel efficiency and compare results in one view.",
+      "skillId": "excel",
+      "type": "short"
+    },
+    {
+      "checklist": [
+        "Confirms campaign goals, target audience, offer details, and budget with sales and finance",
+        "Writes a creative brief and schedule with deadlines for graphic arts and copywriters",
+        "Reviews draft posters, social ads, and emails for brand accuracy, specifications, and compliance",
+        "Shares final approved materials with sales and media teams before launch",
+        "Monitors early launch performance and feedback to fix issues quickly"
+      ],
+      "difficulty": 3,
+      "form": "A",
+      "id": "onet-11-2011-00-20",
+      "points": 5,
+      "prompt": "Practical task: Your company is launching a home repair membership next month and needs posters, social ads, and a launch email ready in three weeks. You work with graphic arts, sales, and finance. List the steps you will take, in order, from initial brief to launch.",
+      "skillId": "work-4-a-2-b-2-j-1",
+      "type": "practical"
+    }
+  ],
+  "reviewed": false,
+  "roleId": "onet-11-2011-00"
+}

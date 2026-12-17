@@ -1,0 +1,336 @@
+{
+ "roleId": "onet-27-4032-00",
+ "reviewed": false,
+ "questions": [
+  {
+   "id": "onet-27-4032-00-01",
+   "skillId": "work-4-a-2-b-1-k-1",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 2,
+   "prompt": "You cut a long pause out of a one-camera interview. The sound is now smooth, but the speaker's head jumps at the cut. The director wants the cut to be invisible. What should you do?",
+   "options": [
+    "Add a louder music track that starts exactly at the cut",
+    "Put a two-second fade to black at the point of the cut",
+    "Cover the cut with a related shot while the speech continues",
+    "Slow down the picture on both sides of the cut by half"
+   ],
+   "answerIndex": 2,
+   "explanation": "A related shot, such as the speaker's hands or work, hides the jump while the voice continues. A fade to black tells viewers that something was cut.",
+   "points": 1
+  },
+  {
+   "id": "onet-27-4032-00-02",
+   "skillId": "work-4-a-2-b-1-k-1",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 3,
+   "prompt": "In a two-person scene, an actor's best performance is in take 4, but a microphone is visible for one second. Take 2 has a clean picture but a weak performance. You also have silent close-ups of the other actor listening. What is the best edit?",
+   "options": [
+    "Use take 2 for the whole scene, because its picture has no fault",
+    "Use take 4, and show the listening actor while the microphone is visible",
+    "Use the picture from take 2 with the sound from take 4 throughout",
+    "Use take 4 as it is, because most viewers look only at the actor's face"
+   ],
+   "answerIndex": 1,
+   "explanation": "The close-up hides the fault for one second and keeps the strong performance. Sound from one take rarely matches the lips in another take for a whole scene.",
+   "points": 1
+  },
+  {
+   "id": "onet-27-4032-00-03",
+   "skillId": "work-4-a-2-b-2-r-2",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 1,
+   "prompt": "A charity wants a one-minute video that shows what its volunteers do. You have three hours of footage. Which shots should form the main part of the video?",
+   "options": [
+    "The outside of the charity's office building",
+    "The director reading the charity's yearly report",
+    "Volunteers at work and speaking about what they do",
+    "The audience clapping at the charity's yearly dinner"
+   ],
+   "answerIndex": 2,
+   "explanation": "These shots show the subject of the video directly. Shots of the building or the dinner may add a little background, but they do not show what volunteers do.",
+   "points": 1
+  },
+  {
+   "id": "onet-27-4032-00-04",
+   "skillId": "work-4-a-2-b-2-r-2",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 2,
+   "prompt": "You edit a 60-second news report on a flood. You have rescue footage from today, an interview about weather history, and a wide shot of the dry town from last year. How should the report begin?",
+   "options": [
+    "With the dry town, so that the events are shown in time order",
+    "With the weather history, so that viewers know the background",
+    "With the rescue footage and the main facts of what happened",
+    "With a ten-second title sequence and the names of the team"
+   ],
+   "answerIndex": 2,
+   "explanation": "A short news report should give the most important new facts at once. Background helps viewers, but it can come later and may be cut if time is short.",
+   "points": 1
+  },
+  {
+   "id": "onet-27-4032-00-05",
+   "skillId": "work-4-a-4-b-1-d-1",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 2,
+   "prompt": "A documentary must be exactly 28 minutes long for its broadcast slot. Your approved edit is 28 minutes and 40 seconds. What is the best way to reach the right length?",
+   "options": [
+    "Cut off the last 40 seconds and keep the rest unchanged",
+    "Send it as it is and let the broadcaster remove the extra time",
+    "Remove the end credits, because few viewers read them",
+    "Trim weaker moments and show the producer the changes"
+   ],
+   "answerIndex": 3,
+   "explanation": "Small trims keep the story complete, and the producer can confirm that nothing important is gone. Cutting the last 40 seconds would lose the ending, and credits are usually promised to people.",
+   "points": 1
+  },
+  {
+   "id": "onet-27-4032-00-06",
+   "skillId": "work-4-a-4-b-1-d-1",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 3,
+   "prompt": "One hour before broadcast, you notice that a guest in a recorded interview says that a named shop owner steals from customers. Nobody on the team has checked this claim. What should you do?",
+   "options": [
+    "Tell the producer and keep the claim out until it is checked",
+    "Keep the claim, because the guest said it and not the programme",
+    "Keep the claim and add music so that it sounds less serious",
+    "Remove the claim without a word, because there is little time"
+   ],
+   "answerIndex": 0,
+   "explanation": "An unchecked claim about a named person can cause serious harm, and the producer must know about it. Broadcasting it can be the programme's responsibility even when a guest said it.",
+   "points": 1
+  },
+  {
+   "id": "onet-27-4032-00-07",
+   "skillId": "sw-adobe-photoshop",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 1,
+   "prompt": "In Photoshop, you make a channel logo that will sit on top of moving video. Only the logo should be visible, with no box around it. You need one flat image file. Which way of saving it is right?",
+   "options": [
+    "A JPG with a white background",
+    "A JPG with a black background",
+    "A PNG with a green background",
+    "A PNG with a transparent background"
+   ],
+   "answerIndex": 3,
+   "explanation": "PNG can store transparency, so the video shows around the logo. JPG cannot store transparency and always shows a box of colour.",
+   "points": 1
+  },
+  {
+   "id": "onet-27-4032-00-08",
+   "skillId": "sw-adobe-photoshop",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 2,
+   "prompt": "Your video is 1920 x 1080 pixels. You want to zoom slowly into a photo until half of its width fills the screen, without losing sharpness. The original photo is 6000 x 4000 pixels. At what size should you save it from Photoshop?",
+   "options": [
+    "At least 3840 pixels wide",
+    "1920 pixels wide at 300 pixels per inch",
+    "1920 pixels wide at 72 pixels per inch",
+    "960 pixels wide at 600 pixels per inch"
+   ],
+   "answerIndex": 0,
+   "explanation": "At the end of the zoom, half the photo must still give 1920 pixels, so the full width needs 2 x 1920 = 3840. Pixels per inch matters for print, not for video.",
+   "points": 1
+  },
+  {
+   "id": "onet-27-4032-00-09",
+   "skillId": "sw-adobe-creative-cloud-software",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 2,
+   "prompt": "You edit in Premiere Pro and make an animated title in After Effects. The client changes the title text almost every day. How can you avoid exporting and importing the title after each change?",
+   "options": [
+    "Record the After Effects screen and import the recording",
+    "Use Dynamic Link to place the composition in the sequence",
+    "Export each letter of the title as a separate image file",
+    "Copy the Premiere Pro project into the After Effects folder"
+   ],
+   "answerIndex": 1,
+   "explanation": "Dynamic Link shows the After Effects composition in Premiere Pro, so saved changes appear without a new export. Keeping the files in one folder does not connect them.",
+   "points": 1
+  },
+  {
+   "id": "onet-27-4032-00-10",
+   "skillId": "sw-adobe-creative-cloud-software",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 3,
+   "prompt": "Large 4K files play badly in Premiere Pro on your laptop, even with playback resolution set low. You have a week of editing to do, and the final video must be full 4K quality. What is the best solution?",
+   "options": [
+    "Convert the files to a small size and delete the originals",
+    "Change the sequence to a small size and export it from there",
+    "Create proxies for editing and export from the originals",
+    "Edit without playing the video and check it after the export"
+   ],
+   "answerIndex": 2,
+   "explanation": "Proxies are small copies that play smoothly, while the export still uses the full-quality files. Converting and deleting the originals also plays well, but 4K quality is lost for good.",
+   "points": 1
+  },
+  {
+   "id": "onet-27-4032-00-11",
+   "skillId": "onet-communications-and-media",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 1,
+   "prompt": "A short interview will be posted on social media, where many people watch with the sound off. What should you add so that they can follow it?",
+   "options": [
+    "Captions that show the spoken words",
+    "Music that matches the speaker's mood",
+    "A longer title at the start of the video",
+    "A faster change between camera angles"
+   ],
+   "answerIndex": 0,
+   "explanation": "Captions carry the spoken message without sound, and they also help people who are deaf. A longer title gives the topic but not what the person says.",
+   "points": 1
+  },
+  {
+   "id": "onet-27-4032-00-12",
+   "skillId": "onet-communications-and-media",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 2,
+   "prompt": "A client has a three-minute widescreen film about a new museum. They also want a 30-second version for a phone app that shows tall, vertical videos. What is the best approach?",
+   "options": [
+    "Use the first 30 seconds of the film and add black bars",
+    "Choose the key moments and reframe each shot for a tall screen",
+    "Play the whole film six times faster so that it lasts 30 seconds",
+    "Stretch the wide picture until it fills the height of the phone"
+   ],
+   "answerIndex": 1,
+   "explanation": "A short version needs its own story, and each shot needs a new crop so that the subject stays visible. The first 30 seconds of a longer film are often only the introduction.",
+   "points": 1
+  },
+  {
+   "id": "onet-27-4032-00-13",
+   "skillId": "onet-computers-and-electronics",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 2,
+   "prompt": "You move all footage to a new drive to free space. When you open the editing project, every clip is shown as missing or offline. The files open normally from the new drive. What should you do?",
+   "options": [
+    "Start a new project and repeat the edit from the beginning",
+    "Film the missing shots again with the same camera settings",
+    "Reinstall the editing program and open the project again",
+    "Point the project to the folder where the files are now"
+   ],
+   "answerIndex": 3,
+   "explanation": "The project stores the address of each file and not the footage itself, so the clips must be linked to their new place. The edit and the files are both undamaged.",
+   "points": 1
+  },
+  {
+   "id": "onet-27-4032-00-14",
+   "skillId": "onet-computers-and-electronics",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 3,
+   "prompt": "Two memory cards hold the only copy of a wedding shoot. The camera team needs both cards empty for a job tomorrow. You have two external drives with enough space. What should you do before the cards are erased?",
+   "options": [
+    "Copy card one to the first drive and card two to the second drive",
+    "Copy both cards to two folders on one drive and keep the other free",
+    "Copy both cards to one drive and check that the first clip plays",
+    "Copy both cards to each drive and verify that all files are complete"
+   ],
+   "answerIndex": 3,
+   "explanation": "With a full copy on each drive, the loss of one drive does not lose the shoot, and checking finds bad copies in time. Two folders on one drive are lost together when that drive fails.",
+   "points": 1
+  },
+  {
+   "id": "onet-27-4032-00-15",
+   "skillId": "empathy",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 1,
+   "prompt": "A director watches your first edit and quickly lists many changes while walking around the room. You are not sure that you understood them all. What should you do before you start work?",
+   "options": [
+    "Make the changes that you remember and wait for comments",
+    "Repeat the main changes and ask if you understood correctly",
+    "Tell the director to write everything down before speaking",
+    "Choose the changes that you agree with and begin with those"
+   ],
+   "answerIndex": 1,
+   "explanation": "Repeating the points shows that you listened and finds misunderstandings before they cost time. Working from memory risks missing something that matters to the director.",
+   "points": 1
+  },
+  {
+   "id": "onet-27-4032-00-16",
+   "skillId": "empathy",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 2,
+   "prompt": "After a screening, the director says sharply, \"This scene is dead. I don't feel anything.\" You worked on it for three days. What is the best reply?",
+   "options": [
+    "\"Where does it lose you, and what should we feel there?\"",
+    "\"I followed the script, so the problem is in the writing.\"",
+    "\"I worked on it for three days and I think that it works.\"",
+    "\"Fine, I will cut the scene out and we can move on.\""
+   ],
+   "answerIndex": 0,
+   "explanation": "The question turns a strong feeling into a place and a goal that you can work on. Defending the edit or cutting the scene ends the talk before you know what is wrong.",
+   "points": 1
+  },
+  {
+   "id": "onet-27-4032-00-17",
+   "skillId": "work-4-a-2-b-2-r-2",
+   "form": "A",
+   "type": "short",
+   "difficulty": 2,
+   "prompt": "You have five hours of footage from a street festival and must make a three-minute film for people who have never been there. Explain how you would decide what to include and in what order.",
+   "checklist": [
+    "Decides on the main message or feeling for this audience, or agrees it with the client, before choosing shots",
+    "Watches the footage and marks the strongest shots, with a mix of wide views, people and details",
+    "Gives the film a clear order, such as a strong opening, a build-up and an ending, and leaves out repeated shots"
+   ],
+   "points": 3
+  },
+  {
+   "id": "onet-27-4032-00-18",
+   "skillId": "work-4-a-4-b-1-d-1",
+   "form": "A",
+   "type": "short",
+   "difficulty": 2,
+   "prompt": "A company video must be delivered tomorrow at noon. The producer asks you to shorten the opening. The client asks you separately to make the opening longer. Explain what you would do.",
+   "checklist": [
+    "Tells the producer about the two opposite requests instead of choosing one alone",
+    "Asks for one final decision by a clear time that still allows delivery at noon",
+    "Saves the present version and continues with work that does not depend on the decision, or prepares both openings"
+   ],
+   "points": 3
+  },
+  {
+   "id": "onet-27-4032-00-19",
+   "skillId": "sw-adobe-photoshop",
+   "form": "A",
+   "type": "short",
+   "difficulty": 2,
+   "prompt": "A documentary has 15 speakers. Each needs a name and job title at the bottom of the screen, all in the same style. Describe how you would prepare these graphics in Photoshop so that they are easy to read and easy to change.",
+   "checklist": [
+    "Makes one template at the video's pixel size and uses it for all 15 speakers",
+    "Keeps the text editable on its own layers, separate from the background shape, and saves the PSD file",
+    "Makes the text readable with enough size and contrast, away from the screen edges, and with a transparent background"
+   ],
+   "points": 3
+  },
+  {
+   "id": "onet-27-4032-00-20",
+   "skillId": "work-4-a-2-b-1-k-1",
+   "form": "A",
+   "type": "practical",
+   "difficulty": 3,
+   "prompt": "Practical task: A 40-minute interview was filmed with two cameras, and the good sound was recorded on a separate device. You must deliver a five-minute video with music and titles. List, in order, the steps you would take from receiving the files to delivery.",
+   "checklist": [
+    "Backs up all files and organises them in the project with clear names",
+    "Synchronises both cameras with the separate sound, for example by clap, timecode or sound wave",
+    "Chooses the best answers and builds a five-minute story before adding details",
+    "Cuts between the two cameras, adds titles and music, and balances the sound so that speech stays clear",
+    "Watches the whole video for errors, gets approval, then exports it in the required format and checks the file"
+   ],
+   "points": 5
+  }
+ ]
+}

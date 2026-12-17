@@ -1,0 +1,336 @@
+{
+  "questions": [
+    {
+      "answerIndex": 1,
+      "difficulty": 2,
+      "explanation": "Putting spoilage liability in writing protects your company until the shipment is inspected and accepted. A verbal promise from a sales agent is hard to enforce if a large shipment is ruined.",
+      "form": "A",
+      "id": "onet-13-1022-00-01",
+      "options": [
+        "A clause letting the supplier pick any freight carrier without approval",
+        "A term making the supplier pay for spoilage before delivery acceptance",
+        "A verbal promise from the sales agent to credit any spoiled shipments",
+        "A plan to raise retail prices slightly to absorb occasional transit loss"
+      ],
+      "points": 1,
+      "prompt": "You are finalizing an annual supply contract with a frozen food distributor. The draft leaves out who pays if goods thaw in transit. What should you add before signing?",
+      "skillId": "work-4-a-4-a-7-b-10",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 3,
+      "difficulty": 3,
+      "explanation": "An annual volume target lets you order less during slow summer months and more during peak seasons while still earning the discount. Asking for a deeper discount without changing the monthly minimum still leaves you with spoiled or heavily marked-down stock.",
+      "form": "A",
+      "id": "onet-13-1022-00-02",
+      "options": [
+        "Accept the fixed monthly minimum and use heavy summer discounts to clear excess",
+        "Decline any contract and place separate spot orders each week at full price",
+        "Request an 8% price cut while keeping the fixed monthly minimum unchanged",
+        "Propose an annual volume target instead of a fixed monthly minimum order"
+      ],
+      "points": 1,
+      "prompt": "A bakery vendor offers a 6% price cut if you sign a two-year contract with a fixed monthly minimum order. Sales of their loaves drop sharply in summer. What is the best contract counterproposal?",
+      "skillId": "work-4-a-4-a-7-b-10",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 2,
+      "difficulty": 1,
+      "explanation": "Dividing total landed cost by the number of bottles gives 4.00 per bottle for Supplier A and 4.50 for Supplier B. Looking only at the base case price ignores both the smaller pack size and the delivery charge.",
+      "form": "A",
+      "id": "onet-13-1022-00-03",
+      "options": [
+        "Supplier B, because the base price per case is 8.00 lower",
+        "Neither, because both work out to 4.50 for each bottle",
+        "Supplier A, at 4.00 per bottle compared with 4.50",
+        "Supplier B, at 4.00 per bottle compared with 4.40"
+      ],
+      "points": 1,
+      "prompt": "Supplier A charges 48.00 for a case of 12 bottles of olive oil with free delivery. Supplier B charges 40.00 for a case of 10 bottles plus 5.00 delivery per case. Which option has the lower cost per bottle?",
+      "skillId": "work-4-a-2-b-1-a-2",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 0,
+      "difficulty": 2,
+      "explanation": "Dividing price by the usable share (0.75 for Brand A and 0.90 for Brand B) shows Brand B costs 11.00 per sellable kilogram while Brand A costs 12.00. Comparing only the purchase price ignores how much unsellable trim you pay for.",
+      "form": "A",
+      "id": "onet-13-1022-00-04",
+      "options": [
+        "Brand B, at 11.00 per sellable kilogram instead of 12.00",
+        "Brand A, because its purchase price is 0.90 lower per kilogram",
+        "Brand A, because removing 25% waste gives a net cost of 6.75",
+        "Both have equal value, since lower waste offsets the higher cost"
+      ],
+      "points": 1,
+      "prompt": "You inspect two brands of cooked deli ham for store slicing. Brand A costs 9.00 per kilogram but loses 25% to trim waste. Brand B costs 9.90 per kilogram and loses 10% to trim waste. Which gives better value per sellable kilogram?",
+      "skillId": "work-4-a-2-b-1-a-2",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 0,
+      "difficulty": 2,
+      "explanation": "Starting a mark-down early captures remaining holiday shoppers and recovers cash before demand vanishes. Holding full price until the last day leaves you with unsellable stock and steeper post-holiday write-offs.",
+      "form": "A",
+      "id": "onet-13-1022-00-05",
+      "options": [
+        "Apply an immediate mark-down now and deepen it in the final days if needed",
+        "Hold the full retail price until the final day to protect the initial margin",
+        "Raise the display price slightly so customers assume the gift boxes are premium",
+        "Order extra matching boxes to build a larger floor display near the entrance"
+      ],
+      "points": 1,
+      "prompt": "A store manager asks how to price slow-moving holiday gift boxes two weeks before the holiday ends. Inventory is still high and will not sell afterward. What should you recommend?",
+      "skillId": "work-4-a-4-b-6-e-10",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 2,
+      "difficulty": 3,
+      "explanation": "Shifting open-to-buy funds toward faster-selling snacks while letting excess soup stock sell down improves cash flow and avoids overstocking. Spending more on a stalling category with high inventory ties up limited capital.",
+      "form": "A",
+      "id": "onet-13-1022-00-06",
+      "options": [
+        "Keep the current budget split until year-end to protect vendor volume rebates",
+        "Use the remaining soup budget to test new soup brands and boost slow sales",
+        "Move unused soup funds into snacks and pause soup reorders until stock drops",
+        "Maintain normal soup orders to keep shelves full while requesting extra funds"
+      ],
+      "points": 1,
+      "prompt": "Your quarterly buying budget is fixed. Sales records show gourmet snacks are outgrowing forecasts while canned soups are stalling with high stock on hand. What should you advise the merchandise manager?",
+      "skillId": "work-4-a-4-b-6-e-10",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 3,
+      "difficulty": 1,
+      "explanation": "Locking cell E1 with dollar signs keeps the formula pointing to the discount cell when copied down, and multiplying by (1-$E$1) subtracts 10% from the line total. Without dollar signs, E1 shifts to E2 and E3 on lower rows.",
+      "form": "A",
+      "id": "onet-13-1022-00-07",
+      "options": [
+        "=B2*C2*(1-E1)",
+        "=B2*C2-E1",
+        "=SUM(B2:C2)*(1-$E$1)",
+        "=B2*C2*(1-$E$1)"
+      ],
+      "points": 1,
+      "prompt": "In an Excel purchase order, B2 holds unit price, C2 holds quantity, and E1 holds a 10% discount for every item. Which formula in D2 calculates net line cost and copies down cleanly?",
+      "skillId": "excel",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 1,
+      "difficulty": 2,
+      "explanation": "SUMIFS handles multiple conditions and requires the sum range first, followed by each criteria range and its matching value. Putting the sum range last works in SUMIF for one condition, but causes an error in SUMIFS.",
+      "form": "A",
+      "id": "onet-13-1022-00-08",
+      "options": [
+        "=SUMIF(A2:A200, \"Apex Foods\", B2:B200, \"Bakery\", C2:C200)",
+        "=SUMIFS(C2:C200, A2:A200, \"Apex Foods\", B2:B200, \"Bakery\")",
+        "=SUMIFS(A2:A200, \"Apex Foods\", B2:B200, \"Bakery\", C2:C200)",
+        "=COUNTIFS(A2:A200, \"Apex Foods\", B2:B200, \"Bakery\", C2:C200)"
+      ],
+      "points": 1,
+      "prompt": "Your Excel workbook lists orders with Supplier in A2:A200, Category in B2:B200, and Order Cost in C2:C200. Which formula calculates total spending on Bakery orders from Apex Foods?",
+      "skillId": "excel",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 3,
+      "difficulty": 2,
+      "explanation": "Slide Master lets you define shared logos and placeholders once, so every product slide stays consistent and updates together. Copying individual slides forces manual fixes on every page later, while Handout Master only affects printed handouts.",
+      "form": "A",
+      "id": "onet-13-1022-00-09",
+      "options": [
+        "Copy one finished slide 19 times and manually align boxes if the layout changes",
+        "Paste the logo onto the Handout Master so it appears across all main slides",
+        "Place the logo and text boxes in the Slide Sorter view before adding products",
+        "Build a custom layout in Slide Master with placeholders for logo and details"
+      ],
+      "points": 1,
+      "prompt": "You are building a 20-slide PowerPoint deck to introduce new frozen items to store managers. Each product slide needs the same logo, price box, and layout. What is the best way to set this up?",
+      "skillId": "sw-microsoft-powerpoint",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 1,
+      "difficulty": 3,
+      "explanation": "Highlighting key outliers in a chart lets managers grasp the main takeaway quickly while keeping full backup numbers available in an appendix. Splitting the table across four slides makes side-by-side comparison much harder.",
+      "form": "A",
+      "id": "onet-13-1022-00-10",
+      "options": [
+        "Split the full 12-row table across four slides using larger, readable font sizes",
+        "Chart only the key outliers on the slide and place full data in an appendix",
+        "Keep the full table and apply row-by-row animations to guide viewer attention",
+        "Save the full table as a sharp image and zoom into sections during the meeting"
+      ],
+      "points": 1,
+      "prompt": "You are presenting a PowerPoint review to managers comparing margin, sales, and waste across 12 bakery items. Your draft slide shows a dense 12-row Excel table. How should you improve it?",
+      "skillId": "sw-microsoft-powerpoint",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 0,
+      "difficulty": 1,
+      "explanation": "Three-way matching confirms you are billed only for the items, quantities, and prices you ordered and actually received. Checking future supplier stock or past retail sales targets does not verify whether this delivery was accurate.",
+      "form": "A",
+      "id": "onet-13-1022-00-11",
+      "options": [
+        "Match the invoice against the purchase order and warehouse receiving report",
+        "Check whether last month's retail soup sales met the store's target",
+        "Confirm the supplier has enough stock ready for next month's reorder",
+        "Verify the shelf display plan was sent to all store department heads"
+      ],
+      "points": 1,
+      "prompt": "You receive a supplier invoice for 200 cases of canned soup. Before authorizing payment, what must you check first?",
+      "skillId": "onet-administration-and-management",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 2,
+      "difficulty": 2,
+      "explanation": "Advancing reorder deadlines builds in buffer for the three-week delay, and weekly status checks catch problems early. Taking over routine entry wastes your time, while canceling suppliers before verifying backups risks empty shelves.",
+      "form": "A",
+      "id": "onet-13-1022-00-12",
+      "options": [
+        "Take over all data entry yourself until the holiday season ends",
+        "Let the assistant delay all orders until delivery times improve",
+        "Move up reorder deadlines and set weekly supplier status checks",
+        "Cancel both suppliers immediately without checking backup lead times"
+      ],
+      "points": 1,
+      "prompt": "You supervise an assistant buyer who is placing seasonal holiday orders for five stores. Two suppliers recently delayed shipments by three weeks. What management step should you take now?",
+      "skillId": "onet-administration-and-management",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 2,
+      "difficulty": 2,
+      "explanation": "Checking request details with sales staff and running a small trial validates real demand before committing major shelf space. Replacing half the shelf immediately risks heavy waste if sales are slower than expected.",
+      "form": "A",
+      "id": "onet-13-1022-00-13",
+      "options": [
+        "Ignore the feedback unless formal customer surveys show high demand",
+        "Ask store staff to suggest regular wheat loaves as a substitute instead",
+        "Gather request details from staff and source samples for a small trial",
+        "Replace half the regular bread shelf space with gluten-free loaves now"
+      ],
+      "points": 1,
+      "prompt": "Store sales staff report that customers keep asking for gluten-free bakery loaves, which your stores do not carry. How should you respond as the buyer?",
+      "skillId": "onet-customer-and-personal-service",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 0,
+      "difficulty": 3,
+      "explanation": "Inspecting stock at both locations shows whether the bags have a manufacturing flaw or suffered isolated handling damage. Taking the vendor's word without checking risks ongoing customer returns and lost trust.",
+      "form": "A",
+      "id": "onet-13-1022-00-14",
+      "options": [
+        "Inspect remaining store and warehouse stock to trace where bags tear",
+        "Accept the vendor's explanation and remind warehouse staff to be careful",
+        "Stop selling the brand across all stores and demand a full refund",
+        "Offer customers a partial discount on torn bags to clear current stock"
+      ],
+      "points": 1,
+      "prompt": "Retail store managers report several customer returns on a new gourmet coffee brand due to torn bags. The vendor says warehouse handling caused the damage. What should you do first?",
+      "skillId": "onet-customer-and-personal-service",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 1,
+      "difficulty": 1,
+      "explanation": "Checking competing quotes and cost drivers gives you solid facts to push back on an oversized increase. Offering an immediate split or revealing your maximum budget gives away leverage before talks even start.",
+      "form": "A",
+      "id": "onet-13-1022-00-15",
+      "options": [
+        "Accept a 6% increase right away to finish the talk quickly",
+        "Gather competing quotes and check how much freight drives their cost",
+        "Threaten to drop all their products before hearing their numbers",
+        "Share your maximum approved budget so they set a fair price"
+      ],
+      "points": 1,
+      "prompt": "A frozen seafood supplier asks to raise prices by 12% due to higher fuel costs. What is your best step before your negotiation meeting?",
+      "skillId": "onet-negotiation",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 3,
+      "difficulty": 2,
+      "explanation": "Total deal value includes cash-flow terms, shipping costs, and promotional support, not just unit price. Walking away or accepting cheaper ingredients hurts your assortment and store quality.",
+      "form": "A",
+      "id": "onet-13-1022-00-16",
+      "options": [
+        "End the meeting early and walk away without testing alternative terms",
+        "Order twice your usual volume at full price hoping for goodwill later",
+        "Ask the vendor to use cheaper ingredients while keeping the same label",
+        "Trade for longer payment terms, free delivery, or marketing support"
+      ],
+      "points": 1,
+      "prompt": "A gourmet pasta vendor refuses to lower its unit price during renewal talks, saying raw ingredient costs are fixed. How can you still improve the deal for your stores?",
+      "skillId": "onet-negotiation",
+      "type": "mcq"
+    },
+    {
+      "checklist": [
+        "Compares the minimum order quantity against expected store sales rate before expiration",
+        "Includes likely markdown or spoilage losses in the true cost calculation",
+        "Checks sample quality and likely retail selling price to confirm acceptable profit margin"
+      ],
+      "difficulty": 2,
+      "form": "A",
+      "id": "onet-13-1022-00-17",
+      "points": 3,
+      "prompt": "A vendor offers a new line of packaged bakery snacks at a low unit price, but with a short shelf life and high minimum order. In 2 to 5 sentences, explain how you would determine whether this offer is good value for your stores.",
+      "skillId": "work-4-a-2-b-1-a-2",
+      "type": "short"
+    },
+    {
+      "checklist": [
+        "Recommends checking competitor retail prices and customer price sensitivity before raising shelf prices",
+        "Suggests reviewing alternative suppliers or private-label substitutes to protect margin",
+        "Advises whether to absorb part of the increase, stage smaller price rises, or promote higher-margin alternatives"
+      ],
+      "difficulty": 2,
+      "form": "A",
+      "id": "onet-13-1022-00-18",
+      "points": 3,
+      "prompt": "A major supplier raises costs by 15% on a popular packaged coffee you buy. Store managers ask whether to raise retail prices immediately. In 2 to 5 sentences, explain what advice you would give them.",
+      "skillId": "work-4-a-4-b-6-e-10",
+      "type": "short"
+    },
+    {
+      "checklist": [
+        "Calculates average weekly sales and divides current inventory by it to get weeks of supply",
+        "Uses an IF formula or conditional formatting to flag items below reorder lead time as low stock",
+        "Flags items with high weeks of supply above target thresholds as slow-moving overstock"
+      ],
+      "difficulty": 2,
+      "form": "A",
+      "id": "onet-13-1022-00-19",
+      "points": 3,
+      "prompt": "You export six months of weekly sales and current inventory by item into Excel. In 2 to 5 sentences, explain how you would set up the sheet to spot both low-stock items needing reorders and slow-moving overstock.",
+      "skillId": "excel",
+      "type": "short"
+    },
+    {
+      "checklist": [
+        "Reviews past delivery performance records and invoice surcharges to document specific issues",
+        "Collects benchmark quotes and lead times from competing suppliers as fallback options",
+        "Defines target terms including volume discounts for the 20% growth, fixed freight caps, and on-time delivery penalties",
+        "Presents the documented issues and higher volume commitment together to negotiate concessions and written service levels",
+        "Verifies that final pricing, delivery standards, and dispute or termination clauses are written into the contract before signing"
+      ],
+      "difficulty": 3,
+      "form": "A",
+      "id": "onet-13-1022-00-20",
+      "points": 5,
+      "prompt": "Practical task: Your contract with a key paper-goods supplier expires next month. Last year they had frequent late deliveries and surprise freight surcharges, while your order volume will grow 20% next year. List the steps, in order, you would take to prepare and negotiate the new contract.",
+      "skillId": "work-4-a-4-a-7-b-10",
+      "type": "practical"
+    }
+  ],
+  "reviewed": false,
+  "roleId": "onet-13-1022-00"
+}

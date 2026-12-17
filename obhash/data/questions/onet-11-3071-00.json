@@ -1,0 +1,336 @@
+{
+  "questions": [
+    {
+      "answerIndex": 2,
+      "difficulty": 2,
+      "explanation": "An uninspected forklift is an immediate safety hazard, so the operator must complete the check before driving and receive direct coaching. Filing a disciplinary report first leaves the unsafe vehicle running, and delaying feedback allows the habit to continue.",
+      "form": "A",
+      "id": "onet-11-3071-00-01",
+      "options": [
+        "Ask a maintenance technician to inspect the forklift after the shift ends",
+        "Submit a formal disciplinary report to human resources before doing anything",
+        "Require the check before driving and address the habit privately",
+        "Bring up the rule as a general reminder at next week's team meeting"
+      ],
+      "points": 1,
+      "prompt": "A warehouse supervisor notices a forklift operator skipping daily pre-shift safety checks for the second time this week. What should the supervisor do first?",
+      "skillId": "work-4-a-4-b-4-a-13",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 0,
+      "difficulty": 3,
+      "explanation": "Because the lead was reliable before the software change, observing their workflow first identifies whether a training or process gap is causing the slowdown. Reassigning tasks or starting a formal performance plan treats the symptom without finding the root cause.",
+      "form": "A",
+      "id": "onet-11-3071-00-02",
+      "options": [
+        "Watch how the lead uses the new software to find the bottleneck",
+        "Transfer the lead to a lower-volume dock until deadlines are met",
+        "Place the lead on a formal performance plan with weekly reviews",
+        "Reassign the team's final loading tasks to a faster shift lead"
+      ],
+      "points": 1,
+      "prompt": "A reliable shipping team lead has missed three loading deadlines this month after new sorting software launched. Other leads are meeting targets. What should the manager do first?",
+      "skillId": "work-4-a-4-b-4-a-13",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 3,
+      "difficulty": 1,
+      "explanation": "Training workers and testing the workflow with sample orders prevents receiving delays and errors when the new scanners go live. Waiting for mistakes or letting shifts switch on different dates creates inconsistent records.",
+      "form": "A",
+      "id": "onet-11-3071-00-03",
+      "options": [
+        "Remove all paper packing slips from every dock before announcing it",
+        "Let each warehouse shift choose its own date to start scanning",
+        "Wait for scanning mistakes to appear before scheduling any training",
+        "Train staff on the scanners and test the steps with sample orders"
+      ],
+      "points": 1,
+      "prompt": "A distribution center is switching from paper packing slips to handheld barcode scanners next month. What should the manager do before the switch?",
+      "skillId": "work-4-a-2-b-1-i-1",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 1,
+      "difficulty": 2,
+      "explanation": "Process changes fail when connected departments follow old rules, so logistics and sales must align order-entry cut-off times together. Absorbing late orders with overtime or holding orders silently undermines the policy and hurts customer service.",
+      "form": "A",
+      "id": "onet-11-3071-00-04",
+      "options": [
+        "Schedule extra warehouse overtime every day to absorb the late promises",
+        "Work with the sales manager to update order-entry cut-off rules",
+        "Hold all late orders automatically without notifying the sales team",
+        "Cancel the new policy and return to last month's shipping schedule"
+      ],
+      "points": 1,
+      "prompt": "A new company policy cuts same-day shipping cut-off times by one hour, but the sales team keeps promising late deliveries to customers. What should the logistics manager do?",
+      "skillId": "work-4-a-2-b-1-i-1",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 1,
+      "difficulty": 2,
+      "explanation": "Separating people from moving trucks with marked walkways and barriers removes the hazard directly. Relying on truck horns or brighter shirts still leaves pedestrians inside the path of backing vehicles.",
+      "form": "A",
+      "id": "onet-11-3071-00-05",
+      "options": [
+        "Instruct truck drivers to sound their horns twice before backing into docks",
+        "Mark separate walkways with barriers and ban walking in active lanes",
+        "Tell warehouse workers to wear brighter shirts when crossing dock lanes",
+        "Restrict pedestrian crossing in truck lanes to quieter night-shift hours"
+      ],
+      "points": 1,
+      "prompt": "Several near-misses occurred where workers walked across active loading dock lanes while trucks were backing in. Which safety procedure should the manager establish?",
+      "skillId": "work-4-a-2-b-2-e-2",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 3,
+      "difficulty": 3,
+      "explanation": "No-blame reporting encourages drivers to report hits right away, and unloading damaged bays prevents a rack collapse before an inspection occurs. Automatic warnings discourage reporting, while waiting for quarterly audits or hammering dents leaves weakened racks under load.",
+      "form": "A",
+      "id": "onet-11-3071-00-06",
+      "options": [
+        "Issue automatic warnings for any rack contact to discourage careless driving",
+        "Log minor rack scrapes for repair during the next quarterly inspection",
+        "Have maintenance staff straighten small rack dents at the end of each shift",
+        "Require no-blame incident reports and unload affected bays until inspected"
+      ],
+      "points": 1,
+      "prompt": "A warehouse manager is writing a safety standard for forklift impacts on storage racks. Workers avoid reporting minor bumps because they fear blame. What should the policy include?",
+      "skillId": "work-4-a-2-b-2-e-2",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 0,
+      "difficulty": 1,
+      "explanation": "A PivotTable groups rows by category, such as Carrier, and sums the Cost column in seconds. Conditional Formatting only changes cell appearance based on rules and does not calculate grouped totals.",
+      "form": "A",
+      "id": "onet-11-3071-00-07",
+      "options": [
+        "Create a PivotTable grouping by Carrier and summing Cost",
+        "Apply Conditional Formatting to highlight the Cost column",
+        "Turn on Data Validation across the Carrier name column",
+        "Use Freeze Panes to lock the top header row in place"
+      ],
+      "points": 1,
+      "prompt": "A shipping manager has an Excel sheet listing 400 daily orders with columns for Carrier, Weight, and Cost. Which feature quickly shows total Cost for each Carrier?",
+      "skillId": "excel",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 2,
+      "difficulty": 2,
+      "explanation": "Relative references shift when copied down, so G1 becomes G2, G3, and so on, multiplying weights by empty cells. Locking the cell as $G$1 keeps every row pointing to the fuel rate.",
+      "form": "A",
+      "id": "onet-11-3071-00-08",
+      "options": [
+        "Excel requires the PRODUCT function when copying formulas down",
+        "Column B must be converted from general format to currency first",
+        "Without $G$1, the reference G1 shifts down to blank cells",
+        "Excel stops calculating after one row unless AutoSum is turned on"
+      ],
+      "points": 1,
+      "prompt": "A manager calculates fuel fees in Excel using `=B2*G1` for order weight in B2 and a single fuel rate in G1. Copied down, the results show zero. Why?",
+      "skillId": "excel",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 0,
+      "difficulty": 2,
+      "explanation": "Editing the Slide Master applies the logo and footer uniformly across all existing and new slides at once. Duplicating slide one does not update an existing 25-slide deck, and manual pasting often creates alignment differences.",
+      "form": "A",
+      "id": "onet-11-3071-00-09",
+      "options": [
+        "Add the logo and footer on the main Slide Master",
+        "Copy and paste the logo manually onto all 25 slides",
+        "Place the logo on slide one and use Duplicate Slide",
+        "Insert the logo as a slide transition background"
+      ],
+      "points": 1,
+      "prompt": "A logistics director is updating a 25-slide warehouse performance deck in PowerPoint and wants the company logo and footer to appear identically on every slide. What is the best method?",
+      "skillId": "sw-microsoft-powerpoint",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 2,
+      "difficulty": 3,
+      "explanation": "Linking the chart connects PowerPoint to the external Excel workbook so weekly updates flow into the slide automatically. Embedding creates an independent copy inside the presentation that stops reflecting updates to the original workbook.",
+      "form": "A",
+      "id": "onet-11-3071-00-10",
+      "options": [
+        "Paste the chart as a picture so the slide layout never shifts",
+        "Embed a copy of the Excel workbook inside the PowerPoint slide",
+        "Paste the chart with the Link Data option to the Excel file",
+        "Build the chart natively in PowerPoint and retype weekly numbers"
+      ],
+      "points": 1,
+      "prompt": "A distribution manager presents weekly freight cost charts in PowerPoint using data from an updated Excel workbook. The manager wants the slides to stay current without rebuilding charts each week. What should they do?",
+      "skillId": "sw-microsoft-powerpoint",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 1,
+      "difficulty": 1,
+      "explanation": "Consolidating non-urgent shipments heading to the same city onto one truck reduces total trips and carrier fees. Using expedited air service or splitting loads into separate vans increases transport costs.",
+      "form": "A",
+      "id": "onet-11-3071-00-11",
+      "options": [
+        "Move all three store orders to expedited overnight air service",
+        "Combine the three orders into a single consolidated shipment",
+        "Split the three orders across smaller vans on separate routes",
+        "Have each store place smaller daily orders for faster handling"
+      ],
+      "points": 1,
+      "prompt": "A warehouse ships three small, non-urgent orders to stores in the same city on Monday, Tuesday, and Wednesday using separate trucks. How can the manager cut shipping costs?",
+      "skillId": "onet-transportation",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 3,
+      "difficulty": 2,
+      "explanation": "Writing the exact damage and affected counts on the delivery receipt before signing protects the company's right to file a freight claim. Signing a clean receipt\u2014even with photos\u2014makes it look as though the freight arrived undamaged.",
+      "form": "A",
+      "id": "onet-11-3071-00-12",
+      "options": [
+        "Sign the clean receipt immediately and call the carrier later that day",
+        "Reject the entire truckload without inspecting the undamaged pallets",
+        "Photograph the crushed cartons and leave the receipt blank when signing",
+        "Record the damage and count on the delivery receipt before signing"
+      ],
+      "points": 1,
+      "prompt": "A truck arrives with crushed cartons on two pallets, and the driver asks the receiving clerk to sign a clean delivery receipt quickly. What should the manager instruct the clerk to do?",
+      "skillId": "onet-transportation",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 3,
+      "difficulty": 2,
+      "explanation": "Effective logistics management balances total storage and handling costs against the business risk of stockouts and late deliveries. Choosing purely for the lowest fee can cause missed sales that cost far more than temporary storage.",
+      "form": "A",
+      "id": "onet-11-3071-00-13",
+      "options": [
+        "Picking the lowest storage fee even if key products go out of stock",
+        "Signing a temporary lease before reviewing actual inventory flow",
+        "Keeping current shift schedules unchanged regardless of order volume",
+        "Comparing total storage cost against stockout and delivery risks"
+      ],
+      "points": 1,
+      "prompt": "Seasonal orders will double next month, but permanent warehouse space is full. The manager can lease temporary nearby storage or delay supplier deliveries. Which factor should guide the decision first?",
+      "skillId": "onet-administration-and-management",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 1,
+      "difficulty": 3,
+      "explanation": "Lower freight rates can be offset by higher inventory holding costs, crowded staging docks, and slower customer delivery times. Checking pallet supply or invoice timing misses the broader financial and service impact of less frequent pickups.",
+      "form": "A",
+      "id": "onet-11-3071-00-14",
+      "options": [
+        "Whether the shipping team has enough pallets for larger truckloads",
+        "Extra storage needs, dock crowding, and slower customer delivery",
+        "How quickly the carrier can apply the discount to monthly invoices",
+        "Whether the carrier gives a matching discount on returned items"
+      ],
+      "points": 1,
+      "prompt": "A carrier offers 12% lower freight rates if the warehouse switches from daily pickups to twice-weekly pickups. Before accepting, what must the manager evaluate?",
+      "skillId": "onet-administration-and-management",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 2,
+      "difficulty": 1,
+      "explanation": "Because the shipment weighs 950 kilograms\u2014above the 900 kilogram threshold\u2014the 'or' condition triggers both the label and no-stacking rules. Separate manifests apply only to hazardous goods.",
+      "form": "A",
+      "id": "onet-11-3071-00-15",
+      "options": [
+        "It requires a separate manifest and allows double stacking",
+        "It needs no special label and allows normal stacking",
+        "It needs a top-load-prohibited label and cannot be stacked",
+        "It requires a separate manifest without any warning label"
+      ],
+      "points": 1,
+      "prompt": "A carrier notice states: 'All pallets over 2 meters tall or 900 kilograms require top-load-prohibited labels and cannot be stacked. Hazardous items need separate manifests.' A shipment is 1.8 meters tall, 950 kilograms, and non-hazardous. Which rule applies?",
+      "skillId": "onet-reading-comprehension",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 0,
+      "difficulty": 2,
+      "explanation": "Because the task is a forklift shift, the certification exception overrides seniority even for routine work. The four-hour emergency clause does not apply here and does not permit uncertified staff to take forklift overtime.",
+      "form": "A",
+      "id": "onet-11-3071-00-16",
+      "options": [
+        "A forklift-certified worker, regardless of seniority",
+        "The senior worker, because it is not an emergency",
+        "The senior worker, because the delay is under four hours",
+        "Any available worker, because seniority rules are skipped"
+      ],
+      "points": 1,
+      "prompt": "A warehouse agreement states: 'Overtime goes to senior staff first unless a task requires forklift certification. Emergency recalls skip seniority rules when shipment delays exceed four hours.' An uncertified senior worker requests overtime for a routine two-hour forklift shift. Who gets the overtime?",
+      "skillId": "onet-reading-comprehension",
+      "type": "mcq"
+    },
+    {
+      "checklist": [
+        "Explains the goal and new cycle-count steps to supervisors and staff before starting",
+        "Runs a small pilot or schedules counts during low-picking hours to protect order speed",
+        "Tracks count accuracy and picking speed after launch to adjust the process"
+      ],
+      "difficulty": 2,
+      "form": "A",
+      "id": "onet-11-3071-00-17",
+      "points": 3,
+      "prompt": "Your distribution center is replacing its annual inventory shutdown with daily cycle counts of selected shelves. Some supervisors worry this will slow down order picking. In 2 to 5 sentences, explain how you would roll out and sustain this change.",
+      "skillId": "work-4-a-2-b-1-i-1",
+      "type": "short"
+    },
+    {
+      "checklist": [
+        "Requires all visitors and drivers to sign in at a designated gate or reception and wear visible identification",
+        "Restricts entry to active warehouse zones unless escorted or wearing required safety gear",
+        "Sets a separate waiting area or marked safe route away from moving forklifts and equipment"
+      ],
+      "difficulty": 2,
+      "form": "A",
+      "id": "onet-11-3071-00-18",
+      "points": 3,
+      "prompt": "Outside delivery drivers and repair contractors often walk directly onto your busy warehouse floor without checking in. In 2 to 5 sentences, describe the key rules you would put into a new site access safety and security policy.",
+      "skillId": "work-4-a-2-b-2-e-2",
+      "type": "short"
+    },
+    {
+      "checklist": [
+        "Uses a lookup formula such as XLOOKUP or VLOOKUP to pull both quantities onto one sheet by item code",
+        "Calculates the variance between physical count and system quantity with a subtraction formula",
+        "Applies Conditional Formatting or filtering to highlight rows where the difference is not zero"
+      ],
+      "difficulty": 2,
+      "form": "A",
+      "id": "onet-11-3071-00-19",
+      "points": 3,
+      "prompt": "You have two Excel sheets: one shows physical stock counts by item code, and the other shows system stock quantities. In 2 to 5 sentences, explain how you would use Excel to find and highlight count mismatches.",
+      "skillId": "excel",
+      "type": "short"
+    },
+    {
+      "checklist": [
+        "Stops the shortcut immediately and requires all staged unshipped orders to be re-checked before loading",
+        "Identifies affected orders that already shipped and coordinates with customer service or carriers to resolve them",
+        "Meets with the packing teams and supervisors to explain the impact of errors and retrain on the check steps",
+        "Reviews whether daily quotas or staffing levels are realistic and adjusts targets or support if needed",
+        "Schedules follow-up spot checks over the next days to confirm the verification steps remain in place"
+      ],
+      "difficulty": 3,
+      "form": "A",
+      "id": "onet-11-3071-00-20",
+      "points": 5,
+      "prompt": "Practical task: Halfway through a busy shift, you discover two packing teams are skipping final label and weight checks to meet daily shipping quotas, and three customers already received wrong items. Write the steps you would take, in order, to handle the situation.",
+      "skillId": "work-4-a-4-b-4-a-13",
+      "type": "practical"
+    }
+  ],
+  "reviewed": false,
+  "roleId": "onet-11-3071-00"
+}

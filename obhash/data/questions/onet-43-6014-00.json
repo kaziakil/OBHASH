@@ -1,0 +1,336 @@
+{
+ "roleId": "onet-43-6014-00",
+ "reviewed": false,
+ "questions": [
+  {
+   "id": "onet-43-6014-00-01",
+   "skillId": "work-4-a-4-a-3-c-11",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 2,
+   "prompt": "A supplier phones for your manager, who is travelling today. Your manager will call back tonight from another city. Which message is most useful to her?",
+   "options": [
+    "A supplier called this morning and would like to talk to you soon.",
+    "Omar called. He has your number and will try again some time.",
+    "Please call Omar at Brightline. He said that it is important.",
+    "Omar, Brightline, 555 0142. Called 10:20 about a late delivery."
+   ],
+   "answerIndex": 3,
+   "explanation": "It gives the name, company, number, time and reason, so she can prepare and call back. Knowing only that the call is important leaves her without a number or a subject.",
+   "points": 1
+  },
+  {
+   "id": "onet-43-6014-00-02",
+   "skillId": "work-4-a-4-a-3-c-11",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 3,
+   "prompt": "Your manager asked not to be disturbed in a meeting. A client phones. An offer that your manager wants to accept ends in 20 minutes, and only she can accept it. The meeting lasts another hour. What should you do?",
+   "options": [
+    "Take a message and give it to her after the meeting ends",
+    "Accept the offer for her, because you know what she wants",
+    "Hand her a short note with the facts and let her decide",
+    "Put the call through to the meeting room's loudspeaker"
+   ],
+   "answerIndex": 2,
+   "explanation": "A silent note causes little disturbance and gives her the choice in time. A message after the meeting follows her words, but the offer would be gone.",
+   "points": 1
+  },
+  {
+   "id": "onet-43-6014-00-03",
+   "skillId": "work-4-a-4-a-3-c-4",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 1,
+   "prompt": "You work in the office of a training centre. A man calls and asks how much his adult sister still owes for her course. Her file does not say that he may have this information. What should you do?",
+   "options": [
+    "Tell him the amount, because he is family",
+    "Tell him only whether she has paid or not",
+    "Explain that you need his sister's permission first",
+    "Tell him the amount if he knows her birthday"
+   ],
+   "answerIndex": 2,
+   "explanation": "Her account is private, even from her family, until she agrees. Saying only whether she has paid still gives away private information.",
+   "points": 1
+  },
+  {
+   "id": "onet-43-6014-00-04",
+   "skillId": "work-4-a-4-a-3-c-4",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 2,
+   "prompt": "A student asks about her course account. The course costs 600. The record shows payments of 200 and 150, and no other charges. What should you tell her?",
+   "options": [
+    "You have paid 350, and 350 is still due.",
+    "You have paid 350, and 250 is still due.",
+    "You have paid 200, and 400 is still due.",
+    "You have paid 150, and 450 is still due."
+   ],
+   "answerIndex": 1,
+   "explanation": "200 + 150 = 350 paid, and 600 - 350 = 250 is left. The other answers leave out a payment or subtract wrongly.",
+   "points": 1
+  },
+  {
+   "id": "onet-43-6014-00-05",
+   "skillId": "work-4-a-4-a-5-a-1",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 2,
+   "prompt": "An employee says that her door card has stopped working. Other people's cards still open the same door. The staff directory lists four teams and their duties. Where should you send her?",
+   "options": [
+    "Security, which issues and replaces door cards",
+    "Facilities, which repairs doors, locks and lights",
+    "IT support, which fixes computers and printers",
+    "HR, which keeps contracts and holiday records"
+   ],
+   "answerIndex": 0,
+   "explanation": "The door works for others, so the problem is her card, and Security looks after cards. Facilities would be right if the door failed for everyone.",
+   "points": 1
+  },
+  {
+   "id": "onet-43-6014-00-06",
+   "skillId": "work-4-a-4-a-5-a-1",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 3,
+   "prompt": "A caller says that he has been passed between three departments and has told his story each time. You are not sure who can help him. What should you do?",
+   "options": [
+    "Transfer him to the department that seems closest to his topic",
+    "Give him a list of all the department numbers to try himself",
+    "Find the right person, explain his case, then connect him",
+    "Apologise and ask him to send an email to the general address"
+   ],
+   "answerIndex": 2,
+   "explanation": "Checking first and passing on his story means that he does not start again. Another guess, even a good one, could become his fourth wrong transfer.",
+   "points": 1
+  },
+  {
+   "id": "onet-43-6014-00-07",
+   "skillId": "excel",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 1,
+   "prompt": "You are making a schedule in Excel and need the next 30 dates, one in each row. You have typed the first date in A2. What is the quickest way to add the rest?",
+   "options": [
+    "Drag the small square at the corner of A2 down",
+    "Type each of the other dates by hand in the rows",
+    "Copy A2 and paste it into the next 29 rows",
+    "Merge A2 with the 29 empty cells below it"
+   ],
+   "answerIndex": 0,
+   "explanation": "Dragging the small square, called the fill handle, makes Excel continue the dates day by day. Copy and paste would repeat the same date in every row.",
+   "points": 1
+  },
+  {
+   "id": "onet-43-6014-00-08",
+   "skillId": "excel",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 2,
+   "prompt": "Ten people type into a shared Excel sheet. The same department appears as \"HR\", \"H.R.\" and \"Human Res.\". You want people to enter only the approved names from now on. What works best?",
+   "options": [
+    "Colour the cells where a wrong name is found",
+    "Put a note at the top with the approved names",
+    "Lock the column so that nobody can type in it",
+    "Add a drop-down list using Data Validation"
+   ],
+   "answerIndex": 3,
+   "explanation": "A drop-down list lets people choose a name and rejects anything else. A note helps only those who read it and does not stop a wrong entry.",
+   "points": 1
+  },
+  {
+   "id": "onet-43-6014-00-09",
+   "skillId": "sw-microsoft-powerpoint",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 2,
+   "prompt": "Your company has a new logo. A 40-slide PowerPoint file shows the old logo in the same corner of every slide. The old logo was placed on the Slide Master. What is the best way to change it?",
+   "options": [
+    "Cover the old logo on each slide with the new picture",
+    "Change it on one slide, then copy that slide 39 times",
+    "Open the Slide Master and replace the logo there",
+    "Use Find and Replace to change the logo's name"
+   ],
+   "answerIndex": 2,
+   "explanation": "One change on the Slide Master updates all the slides that use it. Covering the logo takes 40 separate edits, and new slides would still show the old one.",
+   "points": 1
+  },
+  {
+   "id": "onet-43-6014-00-10",
+   "skillId": "sw-microsoft-powerpoint",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 3,
+   "prompt": "Your manager gives you slides full of long paragraphs for a talk to a large audience. She says, \"People must be able to read it, but I need all the details while I speak.\" What should you do?",
+   "options": [
+    "Put short points on the slides and the details in the notes",
+    "Make the text smaller so that the paragraphs take less space",
+    "Show each paragraph one sentence at a time with animation",
+    "Cut the details, because they do not fit on a good slide"
+   ],
+   "answerIndex": 0,
+   "explanation": "The audience sees a few clear points, and she can read the details in the speaker notes. Cutting the details makes good slides, but it removes what she said she needs.",
+   "points": 1
+  },
+  {
+   "id": "onet-43-6014-00-11",
+   "skillId": "onet-administrative",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 1,
+   "prompt": "You are writing the notes of a team meeting. The team agreed that some work must be done. What should you record for each task?",
+   "options": [
+    "What was said about it, word for word",
+    "What must be done, by whom and by when",
+    "Who first suggested it and who agreed",
+    "How many minutes the team spent on it"
+   ],
+   "answerIndex": 1,
+   "explanation": "A task, a person and a date let everyone act and follow up. A word-for-word record is long and hides what must happen next.",
+   "points": 1
+  },
+  {
+   "id": "onet-43-6014-00-12",
+   "skillId": "onet-administrative",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 2,
+   "prompt": "A shared folder holds the minutes of weekly meetings from many years. You want the files to line up by date when sorted by name. Which way of naming files works best?",
+   "options": [
+    "14-March-2025_Minutes",
+    "2025-03-14_Minutes",
+    "Minutes_March-14-2025",
+    "Minutes_Week-of-14-March"
+   ],
+   "answerIndex": 1,
+   "explanation": "With the year first, then month and day as numbers, name order is also date order. If the name starts with the day, all the files from the 14th of any month come together.",
+   "points": 1
+  },
+  {
+   "id": "onet-43-6014-00-13",
+   "skillId": "onet-computers-and-electronics",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 2,
+   "prompt": "You send a letter to the shared office printer, but nothing comes out. Your colleagues are printing on it without trouble. What should you check first?",
+   "options": [
+    "Which printer you chose, and your print queue",
+    "Whether the printer needs a new ink cartridge",
+    "Whether the repair company can come today",
+    "Whether the office internet must be restarted"
+   ],
+   "answerIndex": 0,
+   "explanation": "The printer works for others, so the problem is probably on your computer. An empty cartridge or a broken printer would affect everyone.",
+   "points": 1
+  },
+  {
+   "id": "onet-43-6014-00-14",
+   "skillId": "onet-computers-and-electronics",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 3,
+   "prompt": "You get an email with your director's name on it. It asks you to open a link and enter your password to see a staff bonus list \"before noon\". You were not expecting it. What should you do?",
+   "options": [
+    "Open the link, but leave if the page looks strange",
+    "Reply to the email and ask if it is really the director",
+    "Forward it to your colleagues as a warning to them",
+    "Report it to IT, and check with the director by phone"
+   ],
+   "answerIndex": 3,
+   "explanation": "An unexpected link, a password request and time pressure are signs of a fake email. A reply goes back to the sender, who may be the attacker, and forwarding spreads the dangerous link.",
+   "points": 1
+  },
+  {
+   "id": "onet-43-6014-00-15",
+   "skillId": "empathy",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 1,
+   "prompt": "A colleague sits down next to you and says, \"I have three reports to finish, and I don't even know where to start.\" Which reply shows that you are listening?",
+   "options": [
+    "I had five reports to finish last month, and I managed.",
+    "You should have started working on them much earlier.",
+    "Everyone is busy this week. It will soon be over.",
+    "That sounds like a lot. Which one is due first?"
+   ],
+   "answerIndex": 3,
+   "explanation": "It accepts how the colleague feels and asks a helpful question. Talking about your own five reports moves the attention to you.",
+   "points": 1
+  },
+  {
+   "id": "onet-43-6014-00-16",
+   "skillId": "empathy",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 2,
+   "prompt": "A visitor gives you a long, upset explanation. She missed the date to return a form because her son was ill, and she wants to know if she can still send it. What should you say first?",
+   "options": [
+    "The date was printed on the form, so it was clear to everyone.",
+    "Your son was ill, and you'd like to know if it's too late. Is that right?",
+    "I'm sure it will be fine. They nearly always accept late forms here.",
+    "I see. You need to speak to the office upstairs about late forms, please."
+   ],
+   "answerIndex": 1,
+   "explanation": "Saying her problem back in a few words shows that you listened and checks the facts. Telling her that it will be fine is comforting, but you do not know that yet.",
+   "points": 1
+  },
+  {
+   "id": "onet-43-6014-00-17",
+   "skillId": "work-4-a-4-a-3-c-4",
+   "form": "A",
+   "type": "short",
+   "difficulty": 2,
+   "prompt": "A club member calls about an extra charge on his account. The record shows that it is a late fee, because his payment came nine days after the due date. He asks you to remove it, but only the finance team can do that. How do you respond?",
+   "checklist": [
+    "Confirms that the caller is the account holder before giving details",
+    "Explains in plain words that the charge is a late fee and why it was added",
+    "Does not promise to remove it, and passes the request to the finance team"
+   ],
+   "points": 3
+  },
+  {
+   "id": "onet-43-6014-00-18",
+   "skillId": "work-4-a-4-a-5-a-1",
+   "form": "A",
+   "type": "short",
+   "difficulty": 2,
+   "prompt": "A visitor asks about renting your organization's hall for a wedding. You have never had this request and do not know who deals with it. Describe what you do.",
+   "checklist": [
+    "Asks for the details needed, such as the date, the number of guests or contact details",
+    "Finds out who is responsible, for example from the directory or a colleague",
+    "Connects the visitor to that person, or says who will contact them and when"
+   ],
+   "points": 3
+  },
+  {
+   "id": "onet-43-6014-00-19",
+   "skillId": "excel",
+   "form": "A",
+   "type": "short",
+   "difficulty": 2,
+   "prompt": "You must keep the attendance record for 30 staff in Excel. Each month, your manager wants to know how many days each person was absent. Describe how you would set up the sheet and get the numbers.",
+   "checklist": [
+    "Lists the staff in rows and the dates in columns, or uses one row for each person and date",
+    "Uses the same short code each time, such as P for present and A for absent",
+    "Counts the absences for each person with a formula such as COUNTIF or with a PivotTable"
+   ],
+   "points": 3
+  },
+  {
+   "id": "onet-43-6014-00-20",
+   "skillId": "work-4-a-4-a-3-c-11",
+   "form": "A",
+   "type": "practical",
+   "difficulty": 3,
+   "prompt": "Practical task: A storm forces your office to cancel tomorrow's training day for 80 people. The new date is not decided. You answer the main phone line and expect many calls. List the steps you would take, in order, to prepare for the calls and to handle them.",
+   "checklist": [
+    "Confirms the facts with the organizer, including what may be said about a new date",
+    "Writes a short standard answer so that every caller gets the same information",
+    "Updates the recorded phone message, email or website so that fewer people need to call",
+    "Tells callers clearly that the event is cancelled, without guessing the new date",
+    "Records names, contact details and special questions for follow-up"
+   ],
+   "points": 5
+  }
+ ]
+}

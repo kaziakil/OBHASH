@@ -1,0 +1,336 @@
+{
+  "questions": [
+    {
+      "answerIndex": 3,
+      "difficulty": 2,
+      "explanation": "Dividing landfill waste by production output removes the effect of volume changes so you can track real reductions. Total landfill weight rises and falls with production, making trends hard to judge.",
+      "form": "A",
+      "id": "onet-13-1199-05-01",
+      "options": [
+        "Total weight of all waste sent to landfill",
+        "Number of waste pickups scheduled each month",
+        "Total weight of materials collected for recycling",
+        "Landfill waste weight per unit of output"
+      ],
+      "points": 1,
+      "prompt": "You need to track whether a factory is cutting landfill waste even though production output changes each month. Which indicator should you monitor?",
+      "skillId": "work-4-a-1-a-2-c-6",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 1,
+      "difficulty": 3,
+      "explanation": "An unexplained drop with steady occupancy often signals a faulty meter or estimated billing, so verify data accuracy first. Surveying staff or updating dashboards before checking the source risks acting on false numbers.",
+      "form": "A",
+      "id": "onet-13-1199-05-02",
+      "options": [
+        "Survey staff in that building to identify recent habit changes",
+        "Check meter logs and bills for reading or estimation errors",
+        "Compare the building's spending against last year's water budget",
+        "Highlight the drop in the quarterly sustainability dashboard"
+      ],
+      "points": 1,
+      "prompt": "Monthly tracking shows one campus building's water use dropped 40 percent in two months, while occupancy and operations stayed the same. What should you do first?",
+      "skillId": "work-4-a-1-a-2-c-6",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 0,
+      "difficulty": 1,
+      "explanation": "Cost effectiveness depends on full lifetime costs weighed against the savings a project delivers. Looking only at the upfront purchase price misses ongoing maintenance and energy savings.",
+      "form": "A",
+      "id": "onet-13-1199-05-03",
+      "options": [
+        "Lifetime purchase and upkeep costs compared with energy savings",
+        "Lowest upfront purchase price for the fixtures before installation",
+        "Highest share of recycled content used inside the light fixtures",
+        "Shortest delivery and installation schedule offered by the vendor"
+      ],
+      "points": 1,
+      "prompt": "You are comparing two efficient lighting systems that have the same expected lifespan. Which measure best shows their cost effectiveness?",
+      "skillId": "work-4-a-2-a-1-g-1",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 2,
+      "difficulty": 2,
+      "explanation": "Reusable items add ongoing dishwashing, sorting, and utility costs that must be weighed against disposal and purchase savings. Past spending on single-use items is a sunk cost and should not affect the decision.",
+      "form": "A",
+      "id": "onet-13-1199-05-04",
+      "options": [
+        "Money already spent on single-use containers over past years",
+        "The original cost of building the cafeteria kitchen years ago",
+        "Ongoing labor, water, energy, and detergent for washing them",
+        "Prices paid for single-use packaging by unrelated suppliers"
+      ],
+      "points": 1,
+      "prompt": "Your organization wants to replace single-use cafeteria containers with reusable ones. Beyond the container purchase price and waste disposal savings, which factor must you include in the cost-effectiveness analysis?",
+      "skillId": "work-4-a-2-a-1-g-1",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 2,
+      "difficulty": 2,
+      "explanation": "Testing right-sized boxes and recyclable fillers on common shipments lowers waste while checking that goods stay protected. Removing cushioning immediately or reusing damaged cartons increases product damage and replacement waste.",
+      "form": "A",
+      "id": "onet-13-1199-05-05",
+      "options": [
+        "Remove all inner cushioning immediately and track customer complaints",
+        "Switch every shipment to reusable wooden crates regardless of destination",
+        "Test right-sized boxes and recyclable fillers on common orders first",
+        "Ask shipping staff to reuse damaged cartons from incoming deliveries"
+      ],
+      "points": 1,
+      "prompt": "A warehouse manager wants to cut shipping packaging waste without causing more damaged goods during delivery. What is the best operational advice to give?",
+      "skillId": "work-4-a-4-b-6-e-10",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 0,
+      "difficulty": 3,
+      "explanation": "Focusing on high-impact purchases and pre-approved vendors cuts ordering delays while delivering real environmental gains. Immediate blanket rules create paperwork bottlenecks, while delaying or splitting rules stalls progress.",
+      "form": "A",
+      "id": "onet-13-1199-05-06",
+      "options": [
+        "Prioritize high-impact categories first and pre-approve reliable vendors",
+        "Postpone the policy for all items until green prices match standard ones",
+        "Enforce the rule on every item at once and require formal exception forms",
+        "Let each department write its own informal green purchasing rules instead"
+      ],
+      "points": 1,
+      "prompt": "Procurement staff push back on a new green buying policy because approved items take longer to order and often cost more. What should you advise?",
+      "skillId": "work-4-a-4-b-6-e-10",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 1,
+      "difficulty": 1,
+      "explanation": "SUMIF checks each cell in column B for Recycled and adds the matching weights from column C. VLOOKUP returns only the first match, and COUNTIF counts rows rather than summing weights.",
+      "form": "A",
+      "id": "onet-13-1199-05-07",
+      "options": [
+        "=COUNTIF(B2:B200, \"Recycled\")",
+        "=SUMIF(B2:B200, \"Recycled\", C2:C200)",
+        "=AVERAGEIF(B2:B200, \"Recycled\", C2:C200)",
+        "=VLOOKUP(\"Recycled\", B2:C200, 2, FALSE)"
+      ],
+      "points": 1,
+      "prompt": "You track monthly waste weights in Microsoft Excel, with waste type in column B and weight in kilograms in column C for rows 2 to 200. Which formula calculates total recycled weight?",
+      "skillId": "excel",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 3,
+      "difficulty": 2,
+      "explanation": "Without dollar signs, E2 is a relative reference that moves to empty cells E3 and E4 as you copy down, yielding zero. Locking the building column instead would repeat only the first building's usage.",
+      "form": "A",
+      "id": "onet-13-1199-05-08",
+      "options": [
+        "Cell E2 must be wrapped inside a SUM function to repeat across rows",
+        "The building kilowatt-hour reference in column B should be locked as $B$2",
+        "Excel requires a PivotTable before multiplying two columns together",
+        "The reference E2 shifted down by row instead of staying fixed as $E$2"
+      ],
+      "points": 1,
+      "prompt": "In Microsoft Excel, you multiply each building's energy use in column B by a shared emission factor in cell E2. When you drag the formula down, lower rows show zero. Why?",
+      "skillId": "excel",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 1,
+      "difficulty": 2,
+      "explanation": "Executives grasp trends faster from a focused chart paired with a clear headline takeaway than from raw rows of numbers. Shrinking text or adding background photos makes the slide harder to read.",
+      "form": "A",
+      "id": "onet-13-1199-05-09",
+      "options": [
+        "Shrink the table font size to fit extra monthly notes beside it",
+        "Replace the dense table with a trend chart and one key takeaway",
+        "Split the 12 monthly rows across six slides with animated fades",
+        "Place a bright facility photo behind the table for visual appeal"
+      ],
+      "points": 1,
+      "prompt": "You are preparing a Microsoft PowerPoint presentation for executives on annual waste-reduction progress. One slide has a 12-row table of monthly figures. How should you improve it?",
+      "skillId": "sw-microsoft-powerpoint",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 3,
+      "difficulty": 3,
+      "explanation": "Slide Master controls title fonts, margins, and locked logos from one place across every slide layout. Format Painter and copied template slides require manual rework and still allow elements to shift.",
+      "form": "A",
+      "id": "onet-13-1199-05-10",
+      "options": [
+        "Copy a blank slide with the logo and title onto each new slide manually",
+        "Run Format Painter on every slide right before sending the final file",
+        "Save the presentation as a PDF and ask reviewers not to edit slides",
+        "Configure title fonts, logos, and margins once in Slide Master layouts"
+      ],
+      "points": 1,
+      "prompt": "Several sustainability coordinators edit one 30-slide Microsoft PowerPoint report, leaving mismatched title fonts, shifted logos, and uneven margins across slides. What is the best way to standardize the deck?",
+      "skillId": "sw-microsoft-powerpoint",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 2,
+      "difficulty": 1,
+      "explanation": "Successful program rollout starts with clear ownership, realistic milestones, and coordination with facilities and waste vendors. Ordering bins before coordinating operations creates storage, collection, and contamination problems.",
+      "form": "A",
+      "id": "onet-13-1199-05-11",
+      "options": [
+        "Order all composting bins before checking with facilities staff",
+        "Let each department pick its own start date and pickup rules",
+        "Assign roles, set milestones, and align facilities and vendor steps",
+        "Send an email announcing the program without setting pickup plans"
+      ],
+      "points": 1,
+      "prompt": "Leadership approves your proposal to launch an office composting program across four departments. What is the best first management step?",
+      "skillId": "onet-administration-and-management",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 0,
+      "difficulty": 2,
+      "explanation": "Stalled cross-team projects need explicit accountability, so bringing both teams together to assign ownership and shared targets unblocks work. Waiting for volunteers or dropping the project leaves energy savings unrealized.",
+      "form": "A",
+      "id": "onet-13-1199-05-12",
+      "options": [
+        "Hold a joint meeting to assign ownership and agree on shared targets",
+        "Make the technical cooling adjustments yourself to keep things moving",
+        "Drop server-room cooling from the sustainability plan to avoid conflict",
+        "Send weekly status reminders until one team volunteers to own the task"
+      ],
+      "points": 1,
+      "prompt": "You coordinate a sustainability committee, but facilities and IT disagree on who owns server-room cooling upgrades, stalling the project. What should you do?",
+      "skillId": "onet-administration-and-management",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 0,
+      "difficulty": 2,
+      "explanation": "Storm drains often lead directly to local waterways, so stopping the pour, containing any spill safely, and alerting compliance staff prevents further pollution. Flushing with water spreads contaminants, and putting solvents in general trash violates waste rules.",
+      "form": "A",
+      "id": "onet-13-1199-05-13",
+      "options": [
+        "Stop the pouring safely, contain the spill, and alert compliance staff",
+        "Flush the storm drain with clean water right away to dilute the mixture",
+        "Wait for the monthly inspection to log the incident in a routine report",
+        "Tell the workers to put remaining liquid cans in general trash instead"
+      ],
+      "points": 1,
+      "prompt": "During a site walk, you see workers pouring leftover paint and solvent into an outdoor storm drain. What should you do first?",
+      "skillId": "onet-law-and-government",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 2,
+      "difficulty": 3,
+      "explanation": "Organizations often keep a legal duty of care for regulated waste, so checking active permits and requiring final disposal certificates proves compliant handling. A private contract clause cannot waive public environmental laws.",
+      "form": "A",
+      "id": "onet-13-1199-05-14",
+      "options": [
+        "Review the hauler's published sustainability brochure and client list",
+        "Add a contract line shifting all liability to the hauler after pickup",
+        "Verify active regulatory permits and require final disposal records",
+        "Confirm the hauler carries standard road insurance on delivery trucks"
+      ],
+      "points": 1,
+      "prompt": "Before hiring a contractor to remove regulated waste, which step best protects your organization from regulatory penalties if the waste is dumped illegally?",
+      "skillId": "onet-law-and-government",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 3,
+      "difficulty": 1,
+      "explanation": "The policy requires LED fixtures on all new projects, plus downward shielding and dusk-to-dawn timers for outdoor lights. Manual switches, unshielded lights, and fluorescent tubes each break one of those rules.",
+      "form": "A",
+      "id": "onet-13-1199-05-15",
+      "options": [
+        "Unshielded LED floodlights outside running all day",
+        "Fluorescent tubes with occupancy sensors in storage rooms",
+        "Downward-shielded exterior LEDs controlled by manual switches",
+        "Downward-shielded exterior LEDs set on dusk-to-dawn timers"
+      ],
+      "points": 1,
+      "prompt": "Policy excerpt: 'All new lighting projects must use LED fixtures with occupancy sensors in storage rooms. Exterior lights must be shielded downward and run on dusk-to-dawn timers.' Based on this policy, which upgrade meets the rules?",
+      "skillId": "onet-reading-comprehension",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 1,
+      "difficulty": 2,
+      "explanation": "All three conditions must be met: a delay over 14 days, an order under 500 reams, and written approval. Buying 600 reams breaks the volume limit, and a 10-day delay is too short.",
+      "form": "A",
+      "id": "onet-13-1199-05-16",
+      "options": [
+        "Whenever certified paper costs more than standard stock items",
+        "With written approval for 300 reams during a 20-day delay",
+        "With written approval for 600 reams during a 20-day delay",
+        "With written approval for 300 reams during a 10-day delay"
+      ],
+      "points": 1,
+      "prompt": "Guideline: 'Buy certified recycled paper unless it is delayed over 14 days; then, non-certified orders under 500 reams are allowed with written approval.' When is non-certified paper allowed?",
+      "skillId": "onet-reading-comprehension",
+      "type": "mcq"
+    },
+    {
+      "checklist": [
+        "Identifies full project costs, including sensor purchase, installation, and maintenance",
+        "Estimates expected energy cost savings based on room usage and utility rates",
+        "Calculates payback period or compares lifetime savings against total costs"
+      ],
+      "difficulty": 2,
+      "form": "A",
+      "id": "onet-13-1199-05-17",
+      "points": 3,
+      "prompt": "Facilities proposes installing occupancy sensors to turn off lights and cooling in meeting rooms when empty. In 2 to 5 sentences, explain how you would assess whether this project is cost effective.",
+      "skillId": "work-4-a-2-a-1-g-1",
+      "type": "short"
+    },
+    {
+      "checklist": [
+        "Advises matching food quantities to confirmed attendance to prevent over-ordering",
+        "Suggests replacing single-use packets and items with bulk dispensers or reusable serviceware",
+        "Recommends clearly labeled waste sorting bins or surplus food donation plans"
+      ],
+      "difficulty": 2,
+      "form": "A",
+      "id": "onet-13-1199-05-18",
+      "points": 3,
+      "prompt": "A catering team asks how to cut food and packaging waste at large office meetings without slowing meal service. In 2 to 5 sentences, explain what operational advice you would give.",
+      "skillId": "work-4-a-4-b-6-e-10",
+      "type": "short"
+    },
+    {
+      "checklist": [
+        "Checks that columns have clear headers and consistent text labels before summarizing",
+        "Inserts a PivotTable (or builds a summary grid with SUMIFS) grouped by building and utility type",
+        "Aggregates usage and cost using Sum and filters or groups by year to display annual totals"
+      ],
+      "difficulty": 2,
+      "form": "A",
+      "id": "onet-13-1199-05-19",
+      "points": 3,
+      "prompt": "You have a Microsoft Excel sheet with 1,500 monthly utility rows showing building name, utility type, usage, and cost. In 2 to 5 sentences, explain how you would summarize annual totals by building and utility type.",
+      "skillId": "excel",
+      "type": "short"
+    },
+    {
+      "checklist": [
+        "Verifies meter readings, utility bills, and unit conversions across the three offices to rule out data errors",
+        "Checks operational factors such as weather, operating hours, and new equipment loads during the quarter",
+        "Coordinates site checks with facilities staff to find faults such as stuck schedules or continuously running equipment",
+        "Quantifies the main drivers and recommends prioritized corrective actions with estimated savings and costs",
+        "Reports findings to leadership and tracks follow-up indicator data to confirm usage returns to baseline"
+      ],
+      "difficulty": 3,
+      "form": "A",
+      "id": "onet-13-1199-05-20",
+      "points": 5,
+      "prompt": "Practical task: Quarterly indicators show electricity use across three regional offices rose 18 percent above baseline, even though headcount stayed flat. List the steps you would take, in order, to investigate the cause and guide corrective action.",
+      "skillId": "work-4-a-1-a-2-c-6",
+      "type": "practical"
+    }
+  ],
+  "reviewed": false,
+  "roleId": "onet-13-1199-05"
+}

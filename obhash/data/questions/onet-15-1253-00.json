@@ -1,0 +1,336 @@
+{
+  "roleId": "onet-15-1253-00",
+  "reviewed": false,
+  "questions": [
+    {
+      "id": "onet-15-1253-00-01",
+      "skillId": "work-4-a-2-a-4-g-14",
+      "form": "A",
+      "type": "mcq",
+      "difficulty": 2,
+      "prompt": "After a release, 120 automated checkout tests fail. Every failure log shows an authentication token expired error, even though login tests passed earlier. What should you check first?",
+      "options": [
+        "Log 120 separate bug reports for the failing checkout cases",
+        "Rerun only the failing checkout tests without changing setup",
+        "Inspect the checkout button layout and styling for changes",
+        "Check if the token timeout or test server clock changed"
+      ],
+      "answerIndex": 3,
+      "explanation": "A single shared token timeout or clock mismatch explains why every checkout test fails with an expired token after login passes. Logging 120 separate defects creates duplicate work before finding the root cause.",
+      "points": 1
+    },
+    {
+      "id": "onet-15-1253-00-02",
+      "skillId": "work-4-a-2-a-4-g-14",
+      "form": "A",
+      "type": "mcq",
+      "difficulty": 3,
+      "prompt": "Production logs show 70% of app crashes occur on one older phone model with low memory, while automated emulator tests pass 100%. What should you do next?",
+      "options": [
+        "Add extra UI assertions to the current emulator test suite",
+        "Test and profile memory use on that physical phone model",
+        "Check backend API response times during peak traffic hours",
+        "Update the emulator operating system to the newest version"
+      ],
+      "answerIndex": 1,
+      "explanation": "Emulators often have more memory and different hardware than older physical phones, so testing on the target device reveals device-specific crashes. Checking backend response times would not explain why failures cluster on one phone model.",
+      "points": 1
+    },
+    {
+      "id": "onet-15-1253-00-03",
+      "skillId": "work-4-a-3-b-1-d-2",
+      "form": "A",
+      "type": "mcq",
+      "difficulty": 1,
+      "prompt": "A tester reports that the search page shows no results after a code update, but it works on your computer. What should you check first?",
+      "options": [
+        "Ask developers to roll back the entire code update right away",
+        "Close the bug report because it works on your machine",
+        "Delete the local search index and rebuild the database",
+        "Compare your browser, test account, and environment"
+      ],
+      "answerIndex": 3,
+      "explanation": "Differences in browser version, user permissions, or test environment often explain why a bug appears on one machine only. Closing the ticket prematurely can hide a real defect that affects specific users.",
+      "points": 1
+    },
+    {
+      "id": "onet-15-1253-00-04",
+      "skillId": "work-4-a-3-b-1-d-2",
+      "form": "A",
+      "type": "mcq",
+      "difficulty": 2,
+      "prompt": "During regression testing, clicking Save on a form returns a 500 Internal Server Error only when the notes field contains an apostrophe. What is the most likely cause?",
+      "options": [
+        "The browser cache is full and blocks form submissions",
+        "The server fails to escape or handle special characters",
+        "The Save button styling hides the form after submission",
+        "The network connection timed out before reaching the API"
+      ],
+      "answerIndex": 1,
+      "explanation": "A 500 error triggered specifically by an apostrophe points to unescaped input or query syntax breaking on the server. A network timeout would happen across different inputs, not only with one character.",
+      "points": 1
+    },
+    {
+      "id": "onet-15-1253-00-05",
+      "skillId": "work-4-a-3-b-6-h-11",
+      "form": "A",
+      "type": "mcq",
+      "difficulty": 2,
+      "prompt": "You find a bug where discounts fail to apply on orders over 100 items. Which detail makes the bug report easiest for a developer to act on?",
+      "options": [
+        "A general note saying the discount feature seems broken",
+        "Exact steps, sample order data, expected, and actual results",
+        "Only a screenshot of the final checkout screen without text",
+        "A copy of the entire test plan document for the full release"
+      ],
+      "answerIndex": 1,
+      "explanation": "Clear reproduction steps, input data, and expected versus actual behavior let developers locate and fix the defect quickly. A screenshot alone rarely shows what inputs triggered the discount failure.",
+      "points": 1
+    },
+    {
+      "id": "onet-15-1253-00-06",
+      "skillId": "work-4-a-3-b-6-h-11",
+      "form": "A",
+      "type": "mcq",
+      "difficulty": 3,
+      "prompt": "A known minor display bug in the billing screen will not be fixed before release, and the product team accepts the risk. How should you document it?",
+      "options": [
+        "Delete the ticket so the open bug count drops to zero",
+        "Mark the bug as verified fixed so release gates pass",
+        "Keep the bug in testing status without updating any notes",
+        "Log the deferred status, approval, and workaround notes"
+      ],
+      "answerIndex": 3,
+      "explanation": "Documenting the deferred status, stakeholder sign-off, and any workaround keeps an accurate audit trail and informs support teams. Marking an unfixed bug as verified hides known defects in production.",
+      "points": 1
+    },
+    {
+      "id": "onet-15-1253-00-07",
+      "skillId": "python-pandas",
+      "form": "A",
+      "type": "mcq",
+      "difficulty": 1,
+      "prompt": "You load a CSV of 500 automated test runs into a pandas DataFrame named `df` with a `status` column. Which code counts how many runs passed and failed?",
+      "options": [
+        "`df['status'].value_counts()`",
+        "`df['status'].drop_duplicates()`",
+        "`df['status'].sort_values()`",
+        "`df['status'].reset_index()`"
+      ],
+      "answerIndex": 0,
+      "explanation": "The `value_counts` method counts each unique value in the `status` column, giving totals for passed and failed runs. Using `drop_duplicates` only returns unique status labels without their counts.",
+      "points": 1
+    },
+    {
+      "id": "onet-15-1253-00-08",
+      "skillId": "python-pandas",
+      "form": "A",
+      "type": "mcq",
+      "difficulty": 2,
+      "prompt": "In a Python test, `assert items == expected` fails because two lists of user dictionaries with unique `id` keys are in different orders. How should you fix this?",
+      "options": [
+        "Compare `str(items) == str(expected)` directly",
+        "Check only `len(items) == len(expected)`",
+        "Compare `items[0] == expected[0]` only",
+        "Sort both lists by `id` before comparing"
+      ],
+      "answerIndex": 3,
+      "explanation": "Sorting both lists by a unique key like `id` ensures identical items match regardless of API return order. Checking only the list length would pass even if user data inside the dictionaries were wrong.",
+      "points": 1
+    },
+    {
+      "id": "onet-15-1253-00-09",
+      "skillId": "sql",
+      "form": "A",
+      "type": "mcq",
+      "difficulty": 2,
+      "prompt": "After testing user registration, you want to verify in SQL that no duplicate email addresses were saved in the `users` table. Which query finds duplicates?",
+      "options": [
+        "`SELECT DISTINCT email FROM users ORDER BY email;`",
+        "`SELECT email FROM users WHERE email IS NOT NULL;`",
+        "`SELECT email FROM users GROUP BY email HAVING COUNT(*) > 1;`",
+        "`SELECT COUNT(email) FROM users WHERE COUNT(*) > 1;`"
+      ],
+      "answerIndex": 2,
+      "explanation": "Grouping by `email` and filtering with `HAVING COUNT(*) > 1` returns only emails stored more than once. Using `SELECT DISTINCT email` lists unique values once without showing which ones are duplicated.",
+      "points": 1
+    },
+    {
+      "id": "onet-15-1253-00-10",
+      "skillId": "sql",
+      "form": "A",
+      "type": "mcq",
+      "difficulty": 3,
+      "prompt": "You want all orders, including unpaid ones, showing paid status if available. You run `SELECT o.id, p.status FROM orders o LEFT JOIN payments p ON o.id = p.order_id WHERE p.status = 'PAID';`, but unpaid orders vanish. Why?",
+      "options": [
+        "`LEFT JOIN` returns only rows that match in both tables",
+        "The `WHERE` check on `p.status` removes unmatched NULL rows",
+        "Putting `o.id = p.order_id` in `ON` skips orders without payments",
+        "Selecting `p.status` without `DISTINCT` hides unpaid orders"
+      ],
+      "answerIndex": 1,
+      "explanation": "Filtering on the right-table column in `WHERE` removes rows where `p.status` is `NULL`, turning the `LEFT JOIN` into an inner join. Moving that condition into the `ON` clause keeps unpaid orders.",
+      "points": 1
+    },
+    {
+      "id": "onet-15-1253-00-11",
+      "skillId": "onet-computers-and-electronics",
+      "form": "A",
+      "type": "mcq",
+      "difficulty": 1,
+      "prompt": "A web app runs smoothly on your desktop with 16 GB of memory, but freezes on test tablets with 2 GB of memory. Which tool helps confirm if the app is running out of memory?",
+      "options": [
+        "The tablet resource monitor or memory profiler",
+        "A network ping test to the application server",
+        "The tablet screen resolution and zoom settings",
+        "A cable tester checking the Wi-Fi router ports"
+      ],
+      "answerIndex": 0,
+      "explanation": "A resource monitor or memory profiler shows actual memory usage and leaks while the app runs on the tablet. Checking network latency or screen resolution does not reveal memory exhaustion.",
+      "points": 1
+    },
+    {
+      "id": "onet-15-1253-00-12",
+      "skillId": "onet-computers-and-electronics",
+      "form": "A",
+      "type": "mcq",
+      "difficulty": 2,
+      "prompt": "You start a test web server on port 8080 on your machine. It works via `localhost:8080` on that machine, but a second test phone on the same Wi-Fi gets a connection timeout. What is the most likely cause?",
+      "options": [
+        "The phone battery saver blocks all Wi-Fi HTTP requests",
+        "The web server code has an HTML syntax error on the page",
+        "The local firewall blocks incoming port 8080 connections",
+        "The test server needs an external public DNS entry first"
+      ],
+      "answerIndex": 2,
+      "explanation": "When a local server works on `localhost` but times out from another device on the same network, the machine's firewall is often dropping incoming traffic on port 8080. Public DNS is not required when connecting by local IP address.",
+      "points": 1
+    },
+    {
+      "id": "onet-15-1253-00-13",
+      "skillId": "onet-reading-comprehension",
+      "form": "A",
+      "type": "mcq",
+      "difficulty": 2,
+      "prompt": "A requirement states: 'Passwords must be 8 to 20 characters, include at least one number, and cannot contain spaces. Special characters are optional.' Which test input should pass?",
+      "options": [
+        "Pass 1234",
+        "SecurePass!",
+        "Summer2026",
+        "Alpha12"
+      ],
+      "answerIndex": 2,
+      "explanation": "`Summer2026` is 10 characters long, contains numbers, and has no spaces, meeting every rule because special characters are optional. `SecurePass!` fails because it lacks a number.",
+      "points": 1
+    },
+    {
+      "id": "onet-15-1253-00-14",
+      "skillId": "onet-reading-comprehension",
+      "form": "A",
+      "type": "mcq",
+      "difficulty": 3,
+      "prompt": "A rule states: 'Uploads are auto-approved for accounts over 30 days old if the file is under 10 MB; all other uploads go to manual review.' An account created exactly 30 days ago uploads a 5 MB file. What should happen?",
+      "options": [
+        "It is auto-approved since 30 days meets the age rule",
+        "It is rejected with an error until the account ages",
+        "It goes to manual review because 30 is not over 30",
+        "It skips review because only one rule needs to pass"
+      ],
+      "answerIndex": 2,
+      "explanation": "The rule requires accounts to be strictly over 30 days old, so an account that is exactly 30 days old falls under all other uploads and goes to manual review. Assuming 30 meets an 'over 30' rule is a common boundary mistake.",
+      "points": 1
+    },
+    {
+      "id": "onet-15-1253-00-15",
+      "skillId": "work-4-a-2-a-2-c-2",
+      "form": "A",
+      "type": "mcq",
+      "difficulty": 1,
+      "prompt": "You are creating a test procedure document so any new QA analyst can run the weekly payment checks the same way. What must you include?",
+      "options": [
+        "Setup steps, exact test actions, and expected outcomes",
+        "Only the names of managers who approved the project",
+        "Only the final pass or fail counts from the last release",
+        "Raw server memory dumps collected from older builds"
+      ],
+      "answerIndex": 0,
+      "explanation": "Including setup prerequisites, exact actions, and expected outcomes ensures different testers repeat the procedure consistently. Recording only past pass or fail counts does not tell a new analyst how to run the checks.",
+      "points": 1
+    },
+    {
+      "id": "onet-15-1253-00-16",
+      "skillId": "work-4-a-2-a-2-c-2",
+      "form": "A",
+      "type": "mcq",
+      "difficulty": 2,
+      "prompt": "You are updating the team's known-defects database after a release. Several bugs were fixed in the new version, while others remain open. What should you do?",
+      "options": [
+        "Verify fixes first and record the tested build version",
+        "Delete all fixed bug records to shrink the database",
+        "Close all bugs automatically using developer chat notes",
+        "Copy open bugs to a new sheet without version numbers"
+      ],
+      "answerIndex": 0,
+      "explanation": "A known-defects database stays reliable only when QA verifies fixes and records the exact build version where each status changed. Closing tickets based solely on developer notes risks leaving unfixed bugs undocumented.",
+      "points": 1
+    },
+    {
+      "id": "onet-15-1253-00-17",
+      "skillId": "work-4-a-3-b-1-d-2",
+      "form": "A",
+      "type": "short",
+      "difficulty": 2,
+      "prompt": "Users report that uploading profile photos fails with a generic error message. In 2 to 5 sentences, explain how you would troubleshoot this issue to isolate the cause before filing a defect.",
+      "checklist": [
+        "Tests different file types, sizes, or dimensions to find what triggers the error",
+        "Checks browser developer tools or server logs for exact HTTP status codes and error messages",
+        "Tests across another browser, device, or user account to rule out local or permission issues"
+      ],
+      "points": 3
+    },
+    {
+      "id": "onet-15-1253-00-18",
+      "skillId": "work-4-a-3-b-6-h-11",
+      "form": "A",
+      "type": "short",
+      "difficulty": 2,
+      "prompt": "After fixing a payment timeout bug, a developer asks you to retest and close the ticket. In 2 to 5 sentences, describe what you must document in the bug tracker when closing or reopening it.",
+      "checklist": [
+        "Records the exact build or environment version where the retest was run",
+        "States the test steps or scenarios verified along with actual observed results",
+        "Includes regression check notes and sets the ticket status based on pass or fail outcome"
+      ],
+      "points": 3
+    },
+    {
+      "id": "onet-15-1253-00-19",
+      "skillId": "python-pandas",
+      "form": "A",
+      "type": "short",
+      "difficulty": 2,
+      "prompt": "You have a pandas DataFrame named `tests` with columns `module`, `status` (`PASS` or `FAIL`), and `duration_sec`. In 2 to 5 sentences, explain how you would use Python and pandas to find which module has the most failures.",
+      "checklist": [
+        "Filters the DataFrame to rows where `status` equals `FAIL`",
+        "Groups by `module` or uses `value_counts` on `module` to count failures per module",
+        "Sorts the failure counts in descending order or uses `idxmax` to identify the top failing module"
+      ],
+      "points": 3
+    },
+    {
+      "id": "onet-15-1253-00-20",
+      "skillId": "work-4-a-2-a-4-g-14",
+      "form": "A",
+      "type": "practical",
+      "difficulty": 3,
+      "prompt": "Practical task: Over the last week, automated nightly regression tests dropped from 99% to 75% pass rate, with failures spread across login, search, and billing suites. List, in order, the steps you would take to analyze the failure data and resolve the operational problem.",
+      "checklist": [
+        "Reviews failure logs and error messages across all three suites to identify shared errors or patterns",
+        "Checks recent changes in code commits, test environment configuration, test data, or external services",
+        "Runs targeted isolated tests to verify whether the root cause is a shared environment issue or product bugs",
+        "Applies or requests the fix, or separates environment fixes from product defects with clear bug reports",
+        "Reruns the full regression suite after the fix to confirm the pass rate returns to normal"
+      ],
+      "points": 5
+    }
+  ]
+}

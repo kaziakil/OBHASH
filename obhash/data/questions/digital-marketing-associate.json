@@ -1,0 +1,336 @@
+{
+  "questions": [
+    {
+      "answerIndex": 2,
+      "difficulty": 2,
+      "explanation": "High likes with few clicks show people see the post but lack a clear reason to visit the link. Boosting the post or adding hashtags only brings more views without fixing the weak call to action.",
+      "form": "A",
+      "id": "digital-marketing-associate-01",
+      "options": [
+        "Add more general hashtags to grow total post impressions",
+        "Pay to boost the post so it reaches a wider new audience",
+        "Update the call to action to show what the guide offers",
+        "Post the same message again during busier evening hours"
+      ],
+      "points": 1,
+      "prompt": "You manage a company's social media posts to drive traffic to a new product guide. One post has high likes but almost no link clicks. What should you test first?",
+      "skillId": "social-media",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 0,
+      "difficulty": 3,
+      "explanation": "Channel choices should follow where target buyers spend time rather than a competitor's view counts. Copying a rival's videos or committing a weekly schedule wastes effort where few buyers exist.",
+      "form": "A",
+      "id": "digital-marketing-associate-02",
+      "options": [
+        "Keep resources on channels your target buyers actually use",
+        "Copy the rival's video style to capture similar view counts",
+        "Launch a full weekly video schedule on that platform at once",
+        "Use the rival's view numbers as your main target for growth"
+      ],
+      "points": 1,
+      "prompt": "A rival gets high views on a video platform, but your survey shows only 3% of your target buyers use it. Which recommendation should you make?",
+      "skillId": "social-media",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 3,
+      "difficulty": 1,
+      "explanation": "Knowing who you are writing for and what action you want them to take guides topics, tone, and structure. Setting publish dates or word counts too early leads to content that misses buyer needs.",
+      "form": "A",
+      "id": "digital-marketing-associate-03",
+      "options": [
+        "The exact calendar dates and hours for publishing each post",
+        "The font sizes, colors, and header layout of the blog page",
+        "The minimum word count and paragraph length for each draft",
+        "The target audience and main goal for the article series"
+      ],
+      "points": 1,
+      "prompt": "Before writing a set of blog articles for a product launch, what should you define first?",
+      "skillId": "content-marketing",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 1,
+      "difficulty": 2,
+      "explanation": "Visitors on a comparison page are already evaluating options, so answering common doubts beside a clear demo button makes acting easy. Hiding pricing or gating the page adds friction that reduces requests.",
+      "form": "A",
+      "id": "digital-marketing-associate-04",
+      "options": [
+        "Hide product pricing so visitors must ask sales",
+        "Add a clear demo button beside key buyer answers",
+        "Broaden the topic so unrelated readers click in",
+        "Put the page inside a gated file download form"
+      ],
+      "points": 1,
+      "prompt": "Your product comparison page gets steady search visits, yet few visitors request a demo from it. What is the best change to test first?",
+      "skillId": "content-marketing",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 1,
+      "difficulty": 2,
+      "explanation": "Ad A brought 400 clicks and 4 conversions, while Ad B brought 200 clicks and 10 conversions. Judging only by click-through rate misses which ad actually turned visitors into leads or buyers.",
+      "form": "A",
+      "id": "digital-marketing-associate-05",
+      "options": [
+        "Ad A, because it generated twice as many ad clicks overall",
+        "Ad B, because it delivered ten conversions versus four",
+        "Both ads performed equally because budgets were identical",
+        "Neither can be compared without knowing total ad impressions"
+      ],
+      "points": 1,
+      "prompt": "Two search ads ran with equal budgets for two weeks. Ad A has a 4% click-through rate and 1% conversion rate. Ad B has a 2% click-through rate and 5% conversion rate. Both had 10,000 impressions. Which ad drove more conversions?",
+      "skillId": "campaign-analytics",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 3,
+      "difficulty": 3,
+      "explanation": "Sales often jump in November due to seasonal shopping or promotions in email and other channels. Checking prior-year trends and non-ad traffic prevents giving one campaign credit for unrelated growth.",
+      "form": "A",
+      "id": "digital-marketing-associate-06",
+      "options": [
+        "Whether the ads achieved higher quality scores than last month",
+        "Whether ad impressions increased at the same rate as clicks",
+        "Whether the campaign finished below its planned monthly budget",
+        "Whether seasonal trends and other channels also lifted sales"
+      ],
+      "points": 1,
+      "prompt": "Online sales rose 35% in November while your paid search clicks doubled. Before crediting search ads for the full lift, what is most important to check?",
+      "skillId": "campaign-analytics",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 0,
+      "difficulty": 1,
+      "explanation": "Search engines look at the page title, main heading, and early body text to understand what a page covers. Stuffing keywords in footers or unused meta tags does not build relevant rankings.",
+      "form": "A",
+      "id": "digital-marketing-associate-07",
+      "options": [
+        "In the page title, main heading, and opening text",
+        "Repeated many times in the footer of every web page",
+        "Inside the hidden meta keywords tag only, not the text",
+        "In the URL parameters added for tracking ad campaigns"
+      ],
+      "points": 1,
+      "prompt": "You are updating a product guide page to help it rank better in search engines. Where should the main target keyword appear first?",
+      "skillId": "seo",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 2,
+      "difficulty": 2,
+      "explanation": "When two pages compete for the same phrase, consolidating them into one thorough page with a redirect pools their ranking signals. Publishing another similar page or repeating keywords makes the split worse.",
+      "form": "A",
+      "id": "digital-marketing-associate-08",
+      "options": [
+        "Repeat the shared search phrase more often across both pages",
+        "Remove both pages completely and start over from scratch",
+        "Merge the best content into one page and redirect the other",
+        "Publish a third page on the same topic to win more clicks"
+      ],
+      "points": 1,
+      "prompt": "Two pages on your company site target the exact same search phrase and split search traffic between them. What should you do?",
+      "skillId": "seo",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 0,
+      "difficulty": 2,
+      "explanation": "Grouping subscribers by past behavior lets you match offers to what each audience actually needs. Sending the same email more often or making it longer usually increases unsubscribes.",
+      "form": "A",
+      "id": "digital-marketing-associate-09",
+      "options": [
+        "Segment the list by buyer activity and tailor each message",
+        "Send the exact same email three times a week to raise clicks",
+        "Write a much longer email so every reader finds something",
+        "Buy a fresh list of outside email addresses to replace them"
+      ],
+      "points": 1,
+      "prompt": "You send one newsletter to all subscribers, and both active buyers and cold leads receive the same offer. Clicks are low. What should you do next?",
+      "skillId": "email-marketing",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 2,
+      "difficulty": 3,
+      "explanation": "Version B more than doubled the share of subscribers clicking through to the webinar page, which directly supports sign-ups. A higher open rate alone does not help if the subject line fails to attract interested readers.",
+      "form": "A",
+      "id": "digital-marketing-associate-10",
+      "options": [
+        "Version A, because a higher open rate always brings more sign-ups",
+        "Both versions split evenly, because neither metric proves success",
+        "Version B, because it sends more readers toward the sign-up page",
+        "Neither version, because email click rates cannot predict sign-ups"
+      ],
+      "points": 1,
+      "prompt": "You test two email subject lines to drive webinar sign-ups. Version A gets a 38% open rate and 1.2% click rate. Version B gets a 29% open rate and 3.1% click rate. Which should you send to the rest of the list?",
+      "skillId": "email-marketing",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 1,
+      "difficulty": 1,
+      "explanation": "Busy managers need key takeaways and clear recommendations right away so they can make decisions quickly. Putting full questionnaires or raw tables first buries the main point.",
+      "form": "A",
+      "id": "digital-marketing-associate-11",
+      "options": [
+        "With a full list of every survey question you wrote",
+        "With the main findings and recommended actions first",
+        "With raw tables showing all respondent answers in order",
+        "With a long history of how your team planned the study"
+      ],
+      "points": 1,
+      "prompt": "You are writing an executive summary of a 20-page market research report for busy managers. How should you start the summary?",
+      "skillId": "written-communication",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 3,
+      "difficulty": 2,
+      "explanation": "Clear business writing states what the data shows directly and neutrally so teams can fix the root cause. Blaming users or calling the finding mixed hides an actionable problem.",
+      "form": "A",
+      "id": "digital-marketing-associate-12",
+      "options": [
+        "Trial users failed to understand the product's main benefits",
+        "Survey data revealed mixed feedback across recent trial users",
+        "Only 38% finished setup, so marketing must bring in more leads",
+        "Most trial dropouts occur because setup takes too much time"
+      ],
+      "points": 1,
+      "prompt": "A survey shows 62% of trial users quit because setup takes too long. How should you phrase this finding in a report to the product team?",
+      "skillId": "written-communication",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 3,
+      "difficulty": 2,
+      "explanation": "A multi-line chart makes it easy to compare how each channel rises or falls over time. One combined pie chart hides monthly changes, and twelve pie charts make trends hard to follow.",
+      "form": "A",
+      "id": "digital-marketing-associate-13",
+      "options": [
+        "A single pie chart combining all twelve months together",
+        "Twelve separate pie charts placed in one grid slide",
+        "A scatter plot comparing search visits to email clicks",
+        "A multi-line chart with months along the bottom axis"
+      ],
+      "points": 1,
+      "prompt": "You want to show how website traffic from search, email, and social channels changed each month over one full year. Which chart fits best?",
+      "skillId": "data-visualization",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 1,
+      "difficulty": 3,
+      "explanation": "Bar charts represent totals by bar length, so starting above zero exaggerates a four-point gain. Using a zero baseline shows the true size of the change while labels can still note the exact figures.",
+      "form": "A",
+      "id": "digital-marketing-associate-14",
+      "options": [
+        "Keep the 75% start and add bold callouts to show the gain",
+        "Start the bar axis at zero so bar heights match the values",
+        "Convert the two scores into a 3D pie chart to fill the page",
+        "Hide the axis numbers so the four-point gain stands out more"
+      ],
+      "points": 1,
+      "prompt": "A colleague builds a bar chart showing customer satisfaction rose from 78% to 82%, starting the vertical axis at 75% to make the jump look dramatic. What should you advise?",
+      "skillId": "data-visualization",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 2,
+      "difficulty": 1,
+      "explanation": "`SUMIF` adds only the rows in column D where the city in column B matches your chosen criteria. `COUNT` only counts entries, and `VLOOKUP` stops at the first match instead of adding all rows.",
+      "form": "A",
+      "id": "digital-marketing-associate-15",
+      "options": [
+        "Use `COUNT` on column B and multiply by column D",
+        "Use `VLOOKUP` on column D to return every city name",
+        "Use `SUMIF` to add column D where column B matches",
+        "Use `AVERAGE` on column D after sorting column A"
+      ],
+      "points": 1,
+      "prompt": "In Microsoft Excel, you have 500 rows of customer survey responses with their city in column B and purchase amount in column D. How do you find total sales for one city?",
+      "skillId": "excel",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 0,
+      "difficulty": 2,
+      "explanation": "A PivotTable automatically groups thousands of rows by campaign name and sums clicks and cost in seconds. Writing manual formulas for every campaign takes far longer and is easy to break when rows change.",
+      "form": "A",
+      "id": "digital-marketing-associate-16",
+      "options": [
+        "Build a PivotTable grouped by campaign name",
+        "Type a separate `SUM` formula for each row",
+        "Use `Find and Replace` on the campaign column",
+        "Apply `Conditional Formatting` to highlight costs"
+      ],
+      "points": 1,
+      "prompt": "In Microsoft Excel, you have 3,000 rows of daily ad data with campaign name, clicks, and cost. What is the fastest way to see total clicks and cost for each campaign?",
+      "skillId": "excel",
+      "type": "mcq"
+    },
+    {
+      "checklist": [
+        "Proposes creating content such as guides, help pages, or posts that directly answers the top three questions",
+        "Names where or how the content will reach the target audience such as website pages, email, or social channels",
+        "Includes a measurable way to track success such as page views, clicks, conversions, or fewer support questions"
+      ],
+      "difficulty": 2,
+      "form": "A",
+      "id": "digital-marketing-associate-17",
+      "points": 3,
+      "prompt": "You completed a survey of 400 customers showing their top three product questions. In 2 to 5 sentences, explain how you would turn those findings into useful content and check if it works.",
+      "skillId": "content-marketing",
+      "type": "short"
+    },
+    {
+      "checklist": [
+        "Checks whether the landing page, form, or tracking link has a technical error or slow load time",
+        "Reviews whether the ad message still matches the landing page offer or if the traffic audience changed",
+        "Compares funnel steps such as clicks, page visits, form starts, and completions to locate where visitors drop off"
+      ],
+      "difficulty": 2,
+      "form": "A",
+      "id": "digital-marketing-associate-18",
+      "points": 3,
+      "prompt": "A paid campaign brings steady ad clicks to a landing page, but sign-ups dropped by half this week. In 2 to 5 sentences, describe what you would check to find the cause.",
+      "skillId": "campaign-analytics",
+      "type": "short"
+    },
+    {
+      "checklist": [
+        "Checks search ranking and click-through rate changes for the page's main keywords",
+        "Checks for recent page edits, broken links, indexing blocks, or technical errors on the site",
+        "Reviews competitor pages ranking above it to see what fresher or deeper content they offer"
+      ],
+      "difficulty": 2,
+      "form": "A",
+      "id": "digital-marketing-associate-19",
+      "points": 3,
+      "prompt": "Organic search traffic to your main service page dropped 30% over two months while overall industry demand stayed steady. In 2 to 5 sentences, explain how you would investigate the drop.",
+      "skillId": "seo",
+      "type": "short"
+    },
+    {
+      "checklist": [
+        "Researches target buyers and competitors to choose the right social channels, message, and posting angles",
+        "Sets clear goals and campaign tracking links to measure trial sign-ups before posting",
+        "Creates and schedules a balanced content calendar leading up to and during the launch",
+        "Monitors comments and messages during launch to answer buyer questions and adjust weak posts",
+        "Reviews sign-up and engagement results against the goal and reports findings to the team"
+      ],
+      "difficulty": 3,
+      "form": "A",
+      "id": "digital-marketing-associate-20",
+      "points": 5,
+      "prompt": "Practical task: Your company is launching a new online tool in four weeks and wants social media to drive trial sign-ups. List the steps you would take, in order, from research to post-launch review.",
+      "skillId": "social-media",
+      "type": "practical"
+    }
+  ],
+  "reviewed": false,
+  "roleId": "digital-marketing-associate"
+}

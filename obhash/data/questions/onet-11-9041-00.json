@@ -1,0 +1,336 @@
+{
+  "questions": [
+    {
+      "answerIndex": 0,
+      "difficulty": 2,
+      "explanation": "Coordinating both leads before installation prevents costly rework and delays. Telling one crew to install first creates avoidable tear-out when the second system cannot fit.",
+      "form": "A",
+      "id": "onet-11-9041-00-01",
+      "options": [
+        "Hold a joint review with both leads to adjust the routing before installation",
+        "Tell the electrical team to install their cable trays first and reroute later",
+        "Ask the client to choose which system stays in the original location",
+        "Wait until ductwork finishes so the electrical crew can measure remaining space"
+      ],
+      "points": 1,
+      "prompt": "During building construction, the electrical contractor reports that new ductwork blocks a planned cable tray route. Both teams are ready to install next week. What should the engineering manager do first?",
+      "skillId": "work-4-a-4-b-4-i-7",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 2,
+      "difficulty": 3,
+      "explanation": "Loading a foundation that missed its target risks safety, while immediate demolition may be unnecessary. Having the structural engineer evaluate the results protects safety and avoids wasted rework.",
+      "form": "A",
+      "id": "onet-11-9041-00-02",
+      "options": [
+        "Allow steel erection tomorrow because concrete normally gains strength later",
+        "Order immediate removal of the concrete before running any additional tests",
+        "Hold column work there until the structural engineer reviews the data",
+        "Ask the concrete supplier to sign a waiver covering any future structural risk"
+      ],
+      "points": 1,
+      "prompt": "Concrete strength tests from a foundation pour fall 8% below the design target at seven days. The site supervisor wants to erect steel columns tomorrow to stay on schedule. What should you do?",
+      "skillId": "work-4-a-4-b-4-i-7",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 1,
+      "difficulty": 1,
+      "explanation": "Feasibility depends on whether the site can support the equipment and whether costs match expected savings. Vendor lists and outside building examples do not show if the project fits your plant.",
+      "form": "A",
+      "id": "onet-11-9041-00-03",
+      "options": [
+        "Photos of the old units and a list of local equipment vendors",
+        "Current energy use, upgrade cost, and available power capacity",
+        "Opinions from marketing staff on how customers view green upgrades",
+        "A summary of chiller models used by unrelated office buildings"
+      ],
+      "points": 1,
+      "prompt": "Your team is reviewing a proposal to replace old factory chillers. Which data set best helps decide if the upgrade is technically and financially feasible?",
+      "skillId": "work-4-a-2-a-1-j-2",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 3,
+      "difficulty": 2,
+      "explanation": "Even with strong demand, a near-full testing lab will delay schedules or require extra spending to expand capacity. Approving the project immediately ignores a critical resource constraint.",
+      "form": "A",
+      "id": "onet-11-9041-00-04",
+      "options": [
+        "The project is fully feasible and ready for immediate production launch",
+        "Customer demand forecasts are invalid because the lab is nearly full",
+        "Payback periods do not matter whenever projected margins are positive",
+        "The lab bottleneck must be resolved and costed before approval"
+      ],
+      "points": 1,
+      "prompt": "A feasibility study for a new product line shows strong customer demand, high profit margins, and a 14-month payback. However, the existing testing lab is already at 98% capacity. What does this indicate?",
+      "skillId": "work-4-a-2-a-1-j-2",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 3,
+      "difficulty": 2,
+      "explanation": "The eight-week sensor lead time is on the critical path, so ordering immediately and doing assembly in parallel shortens the schedule. Waiting for assembly to finish before ordering adds three unnecessary weeks.",
+      "form": "A",
+      "id": "onet-11-9041-00-05",
+      "options": [
+        "Complete mechanical assembly first, then place the custom sensor order",
+        "Run final hardware testing early before the custom sensors are delivered",
+        "Postpone all assembly tasks until the sensors arrive on site",
+        "Order the sensors immediately and run assembly in parallel"
+      ],
+      "points": 1,
+      "prompt": "In a prototype development project, custom sensor delivery takes eight weeks while mechanical assembly takes three weeks. Both are needed for final testing. How should you schedule these tasks?",
+      "skillId": "work-4-a-4-b-4-j-12",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 1,
+      "difficulty": 3,
+      "explanation": "Formal change control ensures heavier motors, guards, budget, and timeline shifts are weighed before committing. Automatic approval causes unbudgeted overruns, while automatic rejection may miss an essential operational need.",
+      "form": "A",
+      "id": "onet-11-9041-00-06",
+      "options": [
+        "Accept the speed increase immediately to keep operations satisfied",
+        "Review cost, schedule, and safety impacts before deciding",
+        "Reject the request automatically because the original scope is locked",
+        "Tell the vendor to install larger motors without updating budgets"
+      ],
+      "points": 1,
+      "prompt": "Midway through an automated warehouse project, the operations team asks to double conveyor speed. This requires heavier motors and new safety guards. What is the best management response?",
+      "skillId": "work-4-a-4-b-4-j-12",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 2,
+      "difficulty": 1,
+      "explanation": "A PivotTable automatically groups rows by discipline and sums their costs without manual calculation. Conditional Formatting only changes visual appearance and does not calculate totals.",
+      "form": "A",
+      "id": "onet-11-9041-00-07",
+      "options": [
+        "Use Conditional Formatting to highlight each discipline in a different color",
+        "Sort the sheet alphabetically and manually add each group with a calculator",
+        "Create a PivotTable with discipline as rows and cost as summed values",
+        "Freeze the top header row and apply a basic text filter to costs"
+      ],
+      "points": 1,
+      "prompt": "You have an Excel table with 400 project cost items, each labeled with a discipline such as Civil, Electrical, or Mechanical. Which feature quickly totals costs for each discipline?",
+      "skillId": "excel",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 0,
+      "difficulty": 2,
+      "explanation": "Without dollar signs, copying `=C5*B2` down shifts B2 to B3, B4, and other empty cells, producing zeros. Using `$B$2` locks the contingency cell reference across every row.",
+      "form": "A",
+      "id": "onet-11-9041-00-08",
+      "options": [
+        "The formula used a relative reference to B2 instead of `$B$2`",
+        "Excel cannot multiply a number-formatted column by a percentage cell",
+        "Copying a formula down automatically clears formatting in column D",
+        "The percentage in B2 must be written as text before multiplying"
+      ],
+      "points": 1,
+      "prompt": "In Excel, cell B2 holds a 15% contingency rate. Column C lists task estimates starting at C5. You enter `=C5*B2` in D5 and copy it down, getting zeros below row 5. Why?",
+      "skillId": "excel",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 2,
+      "difficulty": 2,
+      "explanation": "Executives scan slides for key decisions, so concise summary metrics keep the message clear while the appendix preserves full data. Shrinking text to 8 point makes the slide unreadable.",
+      "form": "A",
+      "id": "onet-11-9041-00-09",
+      "options": [
+        "Shrink the font to 8 point so every detail fits on one slide",
+        "Keep the full text on the slide and read each paragraph aloud",
+        "Show key numbers on the slide and move details to an appendix",
+        "Delete the cost numbers and replace them with decorative stock photos"
+      ],
+      "points": 1,
+      "prompt": "You are preparing a PowerPoint deck to present a factory redesign proposal to executives. One slide has a 12-row equipment table and three paragraphs of technical notes. What is the best fix?",
+      "skillId": "sw-microsoft-powerpoint",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 0,
+      "difficulty": 3,
+      "explanation": "Updating the Slide Master sets fonts, logos, and footers once across all matching layouts. Using Format Painter or pasting footers manually leaves slides out of sync after later edits.",
+      "form": "A",
+      "id": "onet-11-9041-00-10",
+      "options": [
+        "Edit the Slide Master layouts and share one template file",
+        "Use Format Painter manually on every text box before exporting",
+        "Convert each engineer's slides into images before merging decks",
+        "Copy the footer box onto every slide after merging the files"
+      ],
+      "points": 1,
+      "prompt": "Four engineering leads are building sections of one PowerPoint client proposal, and fonts, logos, and footer dates keep changing across slides. What feature fixes this consistently?",
+      "skillId": "sw-microsoft-powerpoint",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 3,
+      "difficulty": 1,
+      "explanation": "Clear functional requirements, spatial limits, and safety rules define the design boundaries before drafting begins. Choosing paint colors or printing setups comes much later and cannot guide layout decisions.",
+      "form": "A",
+      "id": "onet-11-9041-00-11",
+      "options": [
+        "Which office printer will produce the final paper drawing set",
+        "The exact brand of paint to apply to finished steel frames",
+        "How many backup folders to create for archived project files",
+        "Client functional needs, space limits, and safety rules"
+      ],
+      "points": 1,
+      "prompt": "Before your team starts detailed engineering drawings for a new production line, what must be confirmed first?",
+      "skillId": "onet-design",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 1,
+      "difficulty": 2,
+      "explanation": "Good design balances build cost against lifecycle maintainability; welding shut an area inspected monthly creates ongoing downtime and cutting costs. A 4% part saving does not offset repeated maintenance labor.",
+      "form": "A",
+      "id": "onet-11-9041-00-12",
+      "options": [
+        "Yes, because any reduction in manufacturing part cost improves value",
+        "No, because welding blocks regular access needed for maintenance",
+        "Yes, as long as the weld passes a single factory visual inspection",
+        "No, because bolted steel panels are always stronger than welded plates"
+      ],
+      "points": 1,
+      "prompt": "A mechanical lead proposes replacing a bolted steel access panel with a welded plate to cut part costs by 4%. Maintenance teams inspect inside that housing monthly. Should you approve this change?",
+      "skillId": "onet-design",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 1,
+      "difficulty": 2,
+      "explanation": "Critical systems require an independent backup so one failed component cannot cause an uncontrolled release. Combining normal control and emergency shutoff in one valve creates a single point of failure.",
+      "form": "A",
+      "id": "onet-11-9041-00-13",
+      "options": [
+        "The tank needs a larger motor to push fluid faster through the valve",
+        "The design has a single point of failure with no independent backup",
+        "Using one valve uses more electrical power than using two valves",
+        "Emergency shutoff valves must always remain open during power outages"
+      ],
+      "points": 1,
+      "prompt": "An engineer designs a chemical mixing tank where one valve controls both normal flow and emergency shutoff. If that valve sticks open, nothing else stops the flow. What is the main flaw?",
+      "skillId": "onet-engineering-and-technology",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 3,
+      "difficulty": 3,
+      "explanation": "Open-standard sensors connect directly with existing software and allow future replacements from multiple suppliers. Paying less upfront for proprietary hardware often adds custom integration costs and long-term lock-in.",
+      "form": "A",
+      "id": "onet-11-9041-00-14",
+      "options": [
+        "Proprietary sensors cannot measure structural vibration accurately",
+        "Higher purchase prices always guarantee longer hardware battery life",
+        "Wireless sensors never work outdoors without dedicated fiber cables",
+        "Open standards ease system integration and avoid vendor lock-in"
+      ],
+      "points": 1,
+      "prompt": "To upgrade an aging bridge monitoring network, Vendor A offers proprietary wireless sensors at low cost, while Vendor B offers open-standard sensors costing 15% more. Your existing control software uses open protocols. Which factor favors Vendor B?",
+      "skillId": "onet-engineering-and-technology",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 0,
+      "difficulty": 1,
+      "explanation": "The specification requires water-jet protection, no external cooling, and the full -10\u00b0C to 45\u00b0C range. A range of -15\u00b0C to 50\u00b0C covers that span, whereas 0\u00b0C to 50\u00b0C fails in freezing conditions.",
+      "form": "A",
+      "id": "onet-11-9041-00-15",
+      "options": [
+        "Water-jet sealed, -15\u00b0C to 50\u00b0C, passive cooling",
+        "Light-rain vented, -10\u00b0C to 45\u00b0C, with cooling fan",
+        "Water-jet sealed, 0\u00b0C to 50\u00b0C, passive cooling",
+        "Dust-only sealed, -20\u00b0C to 45\u00b0C, passive cooling"
+      ],
+      "points": 1,
+      "prompt": "A client specification states: 'All outdoor control cabinets must resist water jets from any direction and operate from -10\u00b0C to 45\u00b0C without external cooling.' Which cabinet meets this rule?",
+      "skillId": "onet-reading-comprehension",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 2,
+      "difficulty": 2,
+      "explanation": "Because the change delays handover, the second rule adds client sign-off on top of engineering manager approval. Focusing only on the 3,200 cost misses the schedule-delay condition.",
+      "form": "A",
+      "id": "onet-11-9041-00-16",
+      "options": [
+        "Only the lead engineer's signature is needed to proceed",
+        "Only the engineering manager's approval is needed under 5,000",
+        "Both manager approval and client sign-off are needed",
+        "Only client sign-off is needed because handover is delayed"
+      ],
+      "points": 1,
+      "prompt": "A project policy states: 'Design changes under 5,000 cost units need engineering manager approval. Changes of 5,000 or more, or any change delaying handover, also require client sign-off.' A lead submits a change costing 3,200 units that delays handover by three days. What is required?",
+      "skillId": "onet-reading-comprehension",
+      "type": "mcq"
+    },
+    {
+      "checklist": [
+        "Compares full capital and operating costs for both building options",
+        "Checks technical site limits such as structure, power, and space",
+        "Evaluates schedule impact and required team or equipment resources"
+      ],
+      "difficulty": 2,
+      "form": "A",
+      "id": "onet-11-9041-00-17",
+      "points": 3,
+      "prompt": "Upper management asks whether your company should build a new assembly wing or retrofit an existing building. In 2 to 5 sentences, explain what data you would analyze to determine which option is feasible.",
+      "skillId": "work-4-a-2-a-1-j-2",
+      "type": "short"
+    },
+    {
+      "checklist": [
+        "Documents standard operating procedures and technical specs from the pilot",
+        "Plans phased schedules, equipment readiness, and staff training per plant",
+        "Tracks pilot-to-plant performance metrics and resolves issues before full rollout"
+      ],
+      "difficulty": 2,
+      "form": "A",
+      "id": "onet-11-9041-00-18",
+      "points": 3,
+      "prompt": "Your engineering team completed a pilot packaging process in Lab A, and management wants to roll it out to three production plants next quarter. In 2 to 5 sentences, describe how you will manage this rollout project.",
+      "skillId": "work-4-a-4-b-4-j-12",
+      "type": "short"
+    },
+    {
+      "checklist": [
+        "Stores planned and actual hours in structured columns by project, team, and month",
+        "Uses variance formulas (such as actual minus planned) to calculate overruns",
+        "Applies conditional formatting or summary totals to flag projects exceeding budget"
+      ],
+      "difficulty": 2,
+      "form": "A",
+      "id": "onet-11-9041-00-19",
+      "points": 3,
+      "prompt": "You manage four engineering teams and must track monthly planned hours versus actual hours across 12 projects in Excel. In 2 to 5 sentences, describe how you would structure the workbook and formulas to spot overruns early.",
+      "skillId": "excel",
+      "type": "short"
+    },
+    {
+      "checklist": [
+        "Secures the excavation area and stops nearby digging to protect safety and the pipe",
+        "Identifies the pipe owner and gathers survey data to assess rerouting or design changes",
+        "Separates the unmapped pipe issue from the client's generator request in tracking and contracts",
+        "Evaluates cost, technical integration, and schedule impacts for both changes with engineering leads",
+        "Presents updated plans, costs, and schedule options to the client for formal approval before resuming"
+      ],
+      "difficulty": 3,
+      "form": "A",
+      "id": "onet-11-9041-00-20",
+      "points": 5,
+      "prompt": "Practical task: Halfway through constructing a water treatment plant, excavation uncovers an unmapped underground pipe crossing the pump station site, forcing work to stop. Meanwhile, the client asks to add a backup generator. List the steps you would take, in order, to manage both issues.",
+      "skillId": "work-4-a-4-b-4-i-7",
+      "type": "practical"
+    }
+  ],
+  "reviewed": false,
+  "roleId": "onet-11-9041-00"
+}

@@ -1,0 +1,336 @@
+{
+ "roleId": "onet-17-2071-00",
+ "reviewed": false,
+ "questions": [
+  {
+   "id": "onet-17-2071-00-01",
+   "skillId": "work-4-a-3-b-2-b-4",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 2,
+   "prompt": "You review the layout of a new electrical room. The architect has drawn storage shelves across the front of the main switchboard to save space. What should you ask for?",
+   "options": [
+    "Shelves made of wood instead of metal",
+    "Shelves with wheels and a warning sign",
+    "Clear working space in front of the board",
+    "A lock on the room to protect the stored items"
+   ],
+   "answerIndex": 2,
+   "explanation": "People must be able to reach, operate and escape from the switchboard quickly and safely. Shelves on wheels would still be in the way during a fault.",
+   "points": 1
+  },
+  {
+   "id": "onet-17-2071-00-02",
+   "skillId": "work-4-a-3-b-2-b-4",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 3,
+   "prompt": "A water treatment plant must keep running if one power feeder is damaged. The plan has two full-size feeders from separate sources, but both cables lie in the same trench. What is the best improvement?",
+   "options": [
+    "Use thicker cables for both feeders in the shared trench",
+    "Run the two feeders along separate routes to the plant",
+    "Add a third cable to the same trench as an extra spare",
+    "Put warning tape above both feeders in the shared trench"
+   ],
+   "answerIndex": 1,
+   "explanation": "One digging accident or fire in a shared trench can cut both feeders. A third cable in the same place can be lost in the same event.",
+   "points": 1
+  },
+  {
+   "id": "onet-17-2071-00-03",
+   "skillId": "work-4-a-3-b-2-e-2",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 1,
+   "prompt": "In a draft design, a circuit has an 18 A load, a cable that can safely carry 25 A, and a 40 A circuit breaker. What is wrong with this design?",
+   "options": [
+    "The cable could overheat before the breaker trips",
+    "The cable is too large for the load that it feeds",
+    "The breaker will trip each time the load is used",
+    "The load will draw 40 A because of the breaker"
+   ],
+   "answerIndex": 0,
+   "explanation": "A 40 A breaker allows currents far above the cable's 25 A limit to continue, so the cable is not protected. A breaker does not force the load to take more current.",
+   "points": 1
+  },
+  {
+   "id": "onet-17-2071-00-04",
+   "skillId": "work-4-a-3-b-2-e-2",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 2,
+   "prompt": "A 24 V DC sensor sits 200 metres from its power supply. It needs at least 21 V but receives only 18 V when it operates. The supply itself stays at 24 V. Which design change fixes this?",
+   "options": [
+    "Use a cable with thicker insulation",
+    "Use a 24 V supply with a higher current rating",
+    "Use a cable with larger copper conductors",
+    "Use a smaller fuse at the start of the cable"
+   ],
+   "answerIndex": 2,
+   "explanation": "The voltage is lost in the resistance of the long cable, and larger conductors have less resistance. The supply already holds 24 V, so a higher current rating changes nothing.",
+   "points": 1
+  },
+  {
+   "id": "onet-17-2071-00-05",
+   "skillId": "work-4-a-3-b-5-c-4",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 2,
+   "prompt": "You need to replace a board inside an industrial power supply. You have switched off the power, locked the switch and waited the time given in the manual. What must you do before touching the parts inside?",
+   "options": [
+    "Turn the switch on and off once to clear the circuit",
+    "Check that the front panel lights are no longer on",
+    "Put on dry gloves and begin with the smallest parts",
+    "Test for voltage with a tester that you know works"
+   ],
+   "answerIndex": 3,
+   "explanation": "Only a test shows that the parts are dead, because capacitors or a second supply may still hold voltage. Panel lights can be off while dangerous voltage remains.",
+   "points": 1
+  },
+  {
+   "id": "onet-17-2071-00-06",
+   "skillId": "work-4-a-3-b-5-c-4",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 3,
+   "prompt": "A motor drive in a dusty workshop stops with an over-temperature alarm on most afternoons. The motor current is normal, and the drive runs well again after it cools. What should you do first?",
+   "options": [
+    "Inspect the drive's fan, filters and air openings",
+    "Raise the temperature limit in the drive's settings",
+    "Order a new drive and replace this one at once",
+    "Have an operator reset the drive every afternoon"
+   ],
+   "answerIndex": 0,
+   "explanation": "Normal current and a dusty room point to poor cooling, which is quick and cheap to check. Raising the limit removes the protection and may destroy the drive.",
+   "points": 1
+  },
+  {
+   "id": "onet-17-2071-00-07",
+   "skillId": "excel",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 1,
+   "prompt": "Cells B2:B500 in an Excel sheet hold current readings from a feeder. You need the highest current that was measured. Which formula should you use?",
+   "options": [
+    "`=SUM(B2:B500)`",
+    "`=COUNT(B2:B500)`",
+    "`=AVERAGE(B2:B500)`",
+    "`=MAX(B2:B500)`"
+   ],
+   "answerIndex": 3,
+   "explanation": "`MAX` returns the largest value in the range. `AVERAGE` would hide the peak, which is the value that matters when you check the feeder's capacity.",
+   "points": 1
+  },
+  {
+   "id": "onet-17-2071-00-08",
+   "skillId": "excel",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 2,
+   "prompt": "In Excel, column B lists load currents and F1 holds the supply voltage. In C2 you type `=B2*F1` and copy it down. C2 is right, but C3 and below show 0. Which formula in C2 can be copied down correctly?",
+   "options": [
+    "`=$B$2*F1`",
+    "`=$B$2*$F$1`",
+    "`=B2*$F$1`",
+    "`=SUM(B2,F1)`"
+   ],
+   "answerIndex": 2,
+   "explanation": "The dollar signs keep the formula pointing at F1 while B2 moves down to B3, B4 and so on. Fixing B2 as well would repeat the first result in every row.",
+   "points": 1
+  },
+  {
+   "id": "onet-17-2071-00-09",
+   "skillId": "sw-autodesk-autocad",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 2,
+   "prompt": "In an AutoCAD lighting plan, the building walls print as dark as your wiring, so the wiring is hard to see. All walls are on one layer, and all objects take their settings from their layer. What is the best fix?",
+   "options": [
+    "Delete the walls that are close to the wiring",
+    "Give the wall layer a lighter plotted line",
+    "Draw each wire twice to make it look darker",
+    "Change the wall lines one at a time to grey"
+   ],
+   "answerIndex": 1,
+   "explanation": "One change to the layer makes all the walls lighter and keeps them as a background. Changing lines one at a time is slow and breaks the link to the layer settings.",
+   "points": 1
+  },
+  {
+   "id": "onet-17-2071-00-10",
+   "skillId": "sw-autodesk-autocad",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 3,
+   "prompt": "The electrician is already working from revision B of your AutoCAD power plan. You now move two sockets. How should you issue this change?",
+   "options": [
+    "Save over revision B with the same letter and send the file again",
+    "Mark the changed area, record the change and issue it as revision C",
+    "Phone the electrician about the sockets and leave the drawing as it is",
+    "Issue a new drawing that shows the two sockets without the other work"
+   ],
+   "answerIndex": 1,
+   "explanation": "A new revision with a marked change shows everyone what is different and which drawing is current. Two different drawings that are both called revision B will cause mistakes on site.",
+   "points": 1
+  },
+  {
+   "id": "onet-17-2071-00-11",
+   "skillId": "onet-engineering-and-technology",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 1,
+   "prompt": "A simple electric heater uses 2,000 W on a 200 V supply. How much current does it draw?",
+   "options": [
+    "0.1 A",
+    "5 A",
+    "10 A",
+    "20 A"
+   ],
+   "answerIndex": 2,
+   "explanation": "Current is power divided by voltage: 2,000 / 200 = 10 A. The answer 0.1 A comes from dividing the voltage by the power.",
+   "points": 1
+  },
+  {
+   "id": "onet-17-2071-00-12",
+   "skillId": "onet-engineering-and-technology",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 2,
+   "prompt": "An indicator LED drops 2 V and should run at 20 mA (0.02 A). It is connected in series with one resistor to a 12 V DC supply. What resistor value is needed?",
+   "options": [
+    "100 ohms",
+    "500 ohms",
+    "600 ohms",
+    "700 ohms"
+   ],
+   "answerIndex": 1,
+   "explanation": "The resistor must drop 12 - 2 = 10 V, and 10 / 0.02 = 500 ohms. The answer 600 ohms forgets the 2 V across the LED.",
+   "points": 1
+  },
+  {
+   "id": "onet-17-2071-00-13",
+   "skillId": "onet-computers-and-electronics",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 2,
+   "prompt": "A microcontroller counts presses of a mechanical push button. One press is often counted as three or four within a few milliseconds. The wiring is correct. What is the best change to the program?",
+   "options": [
+    "Ignore further changes for a short time after a press",
+    "Divide the final number of presses by three",
+    "Read the button more often to get a better count",
+    "Restart the microcontroller after every press"
+   ],
+   "answerIndex": 0,
+   "explanation": "The metal contacts bounce for a few milliseconds and make several signals, so the program should wait until they settle. Reading more often would count even more of these bounces.",
+   "points": 1
+  },
+  {
+   "id": "onet-17-2071-00-14",
+   "skillId": "onet-computers-and-electronics",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 3,
+   "prompt": "A temperature reading jumps around only while a nearby motor drive is running. The sensor's unshielded, low-voltage cable is tied to the motor's power cable for 30 metres. Which action best removes the cause?",
+   "options": [
+    "Move the signal away from the power cable and use shielded cable",
+    "Average the readings in software over a much longer period of time",
+    "Replace the sensor with a new one of the same type and rating",
+    "Use a converter that reads the same signal with more decimal places"
+   ],
+   "answerIndex": 0,
+   "explanation": "The motor cable puts electrical noise into the signal cable, so distance and shielding deal with the source. Averaging can hide the noise, but it slows the reading and leaves the cause.",
+   "points": 1
+  },
+  {
+   "id": "onet-17-2071-00-15",
+   "skillId": "written-communication",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 1,
+   "prompt": "You are writing a maintenance instruction for technicians. Which sentence is the clearest?",
+   "options": [
+    "\"Power should be considered before any work on the cover is done.\"",
+    "\"It is important that the relevant breaker is in a suitable position.\"",
+    "\"The cover may be opened when the usual safety steps are complete.\"",
+    "\"Switch off and lock breaker Q3 before you open the cover.\""
+   ],
+   "answerIndex": 3,
+   "explanation": "It says exactly what to do, to which breaker and when. Words such as \"usual\", \"relevant\" and \"suitable\" leave the technician to guess.",
+   "points": 1
+  },
+  {
+   "id": "onet-17-2071-00-16",
+   "skillId": "written-communication",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 2,
+   "prompt": "A shop owner with no technical training asks when the power will be back. A transformer has failed, and its replacement arrives on Tuesday. Which message is best?",
+   "options": [
+    "\"The transformer has a winding fault with low insulation resistance. A new unit is on order for Tuesday.\"",
+    "\"We are aware of the fault and are working on it. We will send you more news as soon as we can.\"",
+    "\"There was a problem with the equipment, which is not unusual at this age. Thank you for waiting.\"",
+    "\"A main part has failed. The new one comes on Tuesday, and we expect your power back on Wednesday.\""
+   ],
+   "answerIndex": 3,
+   "explanation": "It answers the question in plain words and gives the expected day. The technical message is accurate, but the owner still does not know when the power will return.",
+   "points": 1
+  },
+  {
+   "id": "onet-17-2071-00-17",
+   "skillId": "work-4-a-3-b-2-e-2",
+   "form": "A",
+   "type": "short",
+   "difficulty": 2,
+   "prompt": "You must design the electrical supply for a water pump that stands outdoors, 150 metres from the nearest panel. Explain what you need to find out and how it affects the cable and the protection you choose.",
+   "checklist": [
+    "Finds the pump's voltage, running current or power, and starting current",
+    "Sizes the cable for both the current and the voltage drop over 150 metres",
+    "Chooses protection against overload, short circuit and electric shock, and equipment suited to outdoor use"
+   ],
+   "points": 3
+  },
+  {
+   "id": "onet-17-2071-00-18",
+   "skillId": "work-4-a-3-b-5-c-4",
+   "form": "A",
+   "type": "short",
+   "difficulty": 2,
+   "prompt": "A battery backup unit for a control room showed \"OK\" on its screen. In a real power cut, it failed after one minute instead of thirty. Explain the likely cause and how you would change the maintenance plan.",
+   "checklist": [
+    "Names aged or weak batteries, or a load above the design value, as a likely cause",
+    "Adds regular tests under load, with the running time recorded, instead of trusting the screen",
+    "Plans battery replacement by age or test results, and arranges tests so that the control room is not put at risk"
+   ],
+   "points": 3
+  },
+  {
+   "id": "onet-17-2071-00-19",
+   "skillId": "excel",
+   "form": "A",
+   "type": "short",
+   "difficulty": 2,
+   "prompt": "An Excel sheet lists 60 electrical loads with the panel name and current of each. There are five single-phase panels with different current limits. Describe how you would find the total for each panel and show which panels are near their limit.",
+   "checklist": [
+    "Adds the currents by panel with `SUMIF`, a PivotTable or a similar method",
+    "Compares each total with that panel's own limit, for example as a percentage",
+    "Highlights panels above a chosen level with a formula or conditional formatting"
+   ],
+   "points": 3
+  },
+  {
+   "id": "onet-17-2071-00-20",
+   "skillId": "work-4-a-3-b-2-b-4",
+   "form": "A",
+   "type": "practical",
+   "difficulty": 3,
+   "prompt": "Practical task: A company is building a small workshop with ten machines, lighting, and two offices. You must design its electrical installation. List, in order, the steps you would take from the first information to the final check on site.",
+   "checklist": [
+    "Collects the list of loads, the building layout, future needs and the local rules",
+    "Calculates the total demand, allowing for loads that do not run together, and confirms that the supply is large enough",
+    "Divides the loads into circuits and places panels where people can reach them safely",
+    "Selects cables, protective devices and earthing (grounding) with calculations",
+    "Prepares drawings and specifications, then has the finished work inspected and tested before use"
+   ],
+   "points": 5
+  }
+ ]
+}

@@ -1,0 +1,336 @@
+{
+  "questions": [
+    {
+      "answerIndex": 3,
+      "difficulty": 2,
+      "explanation": "Preserving objective video and shipping records first protects evidence before any suspect can alter logs or cover their tracks. Confronting the worker immediately without verified evidence can alert them and weaken the investigation.",
+      "form": "A",
+      "id": "onet-11-9199-08-01",
+      "options": [
+        "Call the worker in immediately to ask for a written confession",
+        "Post a notice in the breakroom warning staff about stolen goods",
+        "Ask other dock staff during shift change if they saw anything",
+        "Preserve the video footage and shipping logs for review"
+      ],
+      "points": 1,
+      "prompt": "Receiving logs show high-value electronics missing on the night shift over three weeks. You notice one dock worker signs off on every affected shipment. What should you do first?",
+      "skillId": "work-4-a-1-a-1-c-3",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 1,
+      "difficulty": 3,
+      "explanation": "Notifying human resources and regional leadership keeps the investigation independent and confidential when a store manager is implicated. Asking the store manager directly would tip them off and risk altered records.",
+      "form": "A",
+      "id": "onet-11-9199-08-02",
+      "options": [
+        "The store assistant manager so they can monitor the register",
+        "Human resources and your regional leader to protect independence",
+        "The store cashiers so they start reporting unusual void requests",
+        "The store manager directly to ask for an explanation of the voids"
+      ],
+      "points": 1,
+      "prompt": "Exception reports show repeated voided sales at one store. Your review suggests the store manager may be approving their own voids. Who should you notify before starting the investigation?",
+      "skillId": "work-4-a-1-a-1-c-3",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 0,
+      "difficulty": 1,
+      "explanation": "Using customer service gathers information safely without risking false detention when you did not witness concealment yourself. Blocking the exit or searching a bag without direct proof creates serious legal and safety risks.",
+      "form": "A",
+      "id": "onet-11-9199-08-03",
+      "options": [
+        "Use customer service and never accuse without direct proof",
+        "Block the store exit and insist on checking the shopper's bag",
+        "Take the shopper's bag to inspect the items at the front desk",
+        "Hold the shopper in the back office while calling the police"
+      ],
+      "points": 1,
+      "prompt": "A clerk says a shopper may have hidden items in a bag near the exit, but you did not see it happen. What should you do?",
+      "skillId": "work-4-a-1-a-1-c-7",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 2,
+      "difficulty": 2,
+      "explanation": "Gathering timestamps, video, and return logs across stores links related incidents and builds evidence of organized return fraud. Stopping all customer returns penalizes legitimate shoppers without uncovering who is behind the pattern.",
+      "form": "A",
+      "id": "onet-11-9199-08-04",
+      "options": [
+        "Stop accepting all customer returns at those stores immediately",
+        "Tell store cashiers to refuse all sales of that power tool",
+        "Gather timestamps, video, and return logs from each store",
+        "Post photos of the visitors on the front doors as a warning"
+      ],
+      "points": 1,
+      "prompt": "Over two weeks, different visitors make repeated returns without receipts for the same high-value tool at nearby stores. What should you do to investigate this pattern?",
+      "skillId": "work-4-a-1-a-1-c-7",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 2,
+      "difficulty": 2,
+      "explanation": "Shared cash drawers prevent tracing shortages to a single cashier, making accountability and compliance checks impossible. Assuming a specific cashier is stealing without individual drawer tracking risks accusing the wrong employee.",
+      "form": "A",
+      "id": "onet-11-9199-08-05",
+      "options": [
+        "The morning cashier is definitely taking cash before opening",
+        "The register software is rounding daily sales totals wrongly",
+        "Shared drawer access hides who caused the cash shortage",
+        "Small shortages are normal and require no policy follow-up"
+      ],
+      "points": 1,
+      "prompt": "Daily cash logs show one register is short by a small amount every Friday, while three different cashiers share that drawer. What does this record pattern show?",
+      "skillId": "work-4-a-2-a-3-c-5",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 0,
+      "difficulty": 3,
+      "explanation": "Multiple invoices just below the 500 approval limit to the same vendor on one day indicate split transactions meant to bypass oversight. Wrong expense categories or budget overruns would not explain splitting four identical amounts on one day.",
+      "form": "A",
+      "id": "onet-11-9199-08-06",
+      "options": [
+        "Expenses may have been split to avoid regional approval",
+        "The vendor may have billed multiple store locations together",
+        "The store manager may have used the wrong expense category",
+        "The store budget for the quarter may already be exceeded"
+      ],
+      "points": 1,
+      "prompt": "Company policy requires regional approval for any maintenance expense over 500. Store records show four separate 480 invoices to one vendor on the same day. What is the main compliance concern?",
+      "skillId": "work-4-a-2-a-3-c-5",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 1,
+      "difficulty": 1,
+      "explanation": "Conditional Formatting automatically highlights cells in red whenever their values meet a rule such as being worse than -100. Data Validation controls what values users can enter rather than changing cell colors based on thresholds.",
+      "form": "A",
+      "id": "onet-11-9199-08-07",
+      "options": [
+        "Data Validation rules on the column",
+        "Conditional Formatting on the cells",
+        "Freeze Panes on the top header row",
+        "Remove Duplicates on the store list"
+      ],
+      "points": 1,
+      "prompt": "You have an Excel sheet listing each store's weekly cash shortages. You want cells with a shortage worse than -100 to turn red automatically. Which Excel feature should you use?",
+      "skillId": "excel",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 3,
+      "difficulty": 2,
+      "explanation": "A PivotTable quickly groups 4,000 rows by cashier ID and totals the void amounts without manual work or formula errors. Using Subtotal without sorting first breaks groups apart instead of giving one clean total per cashier.",
+      "form": "A",
+      "id": "onet-11-9199-08-08",
+      "options": [
+        "Use Subtotal without sorting the cashier ID column first",
+        "Use VLOOKUP to combine all void rows into a single cell",
+        "Apply AutoFilter and copy each cashier's rows one by one",
+        "Build a PivotTable summing void amounts by cashier ID"
+      ],
+      "points": 1,
+      "prompt": "Your Excel workbook has 4,000 point-of-sale void rows showing cashier ID, date, and amount. You need a quick summary table showing total void amounts by each cashier ID. Which tool works best?",
+      "skillId": "excel",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 1,
+      "difficulty": 2,
+      "explanation": "A clean chart of four quarterly totals with one key takeaway lets managers see the downward trend immediately. Pasting a twenty-row table forces the audience to read raw numbers instead of seeing the pattern.",
+      "form": "A",
+      "id": "onet-11-9199-08-09",
+      "options": [
+        "A dense paragraph listing every store's weekly loss totals",
+        "A clean chart of the four quarters with one key takeaway",
+        "A twenty-row data table copied straight onto the slide",
+        "Twelve long bullet points covering all new store rules"
+      ],
+      "points": 1,
+      "prompt": "You are building a PowerPoint slide to show store managers how theft losses fell over four quarters. Which slide layout communicates this trend best during a briefing?",
+      "skillId": "sw-microsoft-powerpoint",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 3,
+      "difficulty": 3,
+      "explanation": "Running Document Inspector on a copy permanently removes presentation notes before the file leaves your hands. Using Hide Slide or changing font color leaves the sensitive text inside the file where recipients can still read it.",
+      "form": "A",
+      "id": "onet-11-9199-08-10",
+      "options": [
+        "Turn off Presenter View before saving the presentation file",
+        "Change the speaker notes text color to white on every slide",
+        "Click Hide Slide on slides that contain investigation notes",
+        "Run Document Inspector on a copy to remove all notes"
+      ],
+      "points": 1,
+      "prompt": "Your PowerPoint deck for leadership includes speaker notes with sensitive investigation details. You must email the slides to store managers who should not see those notes. What should you do before sending?",
+      "skillId": "sw-microsoft-powerpoint",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 2,
+      "difficulty": 1,
+      "explanation": "Clearing the path restores safe emergency egress while an alarmed exit bar deters unauthorized opening for theft. Locking the exit with a padlock violates fire safety standards and endangers everyone inside.",
+      "form": "A",
+      "id": "onet-11-9199-08-11",
+      "options": [
+        "Lock the fire exit with a heavy padlock during store hours",
+        "Leave the boxes there until the holiday rush ends next week",
+        "Clear the exit path at once and use an alarmed exit bar",
+        "Turn off the exit sign so customers do not walk that way"
+      ],
+      "points": 1,
+      "prompt": "During a store inspection, you find holiday boxes stacked in front of an emergency fire exit to prevent employee theft through that door. What must you require?",
+      "skillId": "onet-public-safety-and-security",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 0,
+      "difficulty": 2,
+      "explanation": "Moving staff and shoppers away from the glass entrance protects lives, which always outweighs merchandise or sales during a disturbance. Sending guards outside to argue or filming in the doorway increases the risk of injury.",
+      "form": "A",
+      "id": "onet-11-9199-08-12",
+      "options": [
+        "Move staff and shoppers to safety away from the entrance",
+        "Send security guards outside to argue with the crowd leaders",
+        "Record close-up videos of protesters from the open doorway",
+        "Keep cashiers at the front registers to finish all sales"
+      ],
+      "points": 1,
+      "prompt": "A loud protest forms outside your store entrance, and a few people begin banging on the front glass. What is your top priority as Loss Prevention Manager?",
+      "skillId": "onet-public-safety-and-security",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 0,
+      "difficulty": 2,
+      "explanation": "Verifying the request through company legal process protects sensitive personal data while supporting a lawful investigation. Emailing private customer and staff records right away risks violating privacy policies and data protection rules.",
+      "form": "A",
+      "id": "onet-11-9199-08-13",
+      "options": [
+        "Follow company legal process to verify the formal request",
+        "Email the full customer and staff records without delay",
+        "Print the private files and hand them to any store officer",
+        "Refuse all police requests to avoid any privacy risk"
+      ],
+      "points": 1,
+      "prompt": "A local police detective calls and asks you to email customer credit card records and staff home addresses for a theft case. What should you do?",
+      "skillId": "onet-law-and-government",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 2,
+      "difficulty": 3,
+      "explanation": "Allowing the employee to leave freely and recording it prevents false imprisonment or unlawful detention claims. Requiring them to wait in the room against their will creates serious legal liability even if theft is suspected.",
+      "form": "A",
+      "id": "onet-11-9199-08-14",
+      "options": [
+        "Remind them that leaving now violates policy and block the door",
+        "Have a supervisor sit outside the door so they stay inside",
+        "Allow them to leave freely and note the time in your report",
+        "Require them to wait in the room until human resources arrives"
+      ],
+      "points": 1,
+      "prompt": "You are interviewing an employee about suspected cash theft in a back office. Halfway through, the employee stands up and asks to leave. What should you do?",
+      "skillId": "onet-law-and-government",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 3,
+      "difficulty": 1,
+      "explanation": "An amount of 150 is over 50, so it requires a manager PIN, but it is not over 200, so a receipt and ID are not required by this policy. Requiring a receipt and ID applies only to refunds above 200.",
+      "form": "A",
+      "id": "onet-11-9199-08-15",
+      "options": [
+        "Only the cashier's approval",
+        "A manager PIN, a receipt, and customer ID",
+        "Only a receipt and customer ID",
+        "A manager PIN, with no receipt needed"
+      ],
+      "points": 1,
+      "prompt": "Store policy states: 'Cashiers may approve refunds up to 50. Refunds over 50 require a manager PIN. Refunds over 200 also require a receipt and customer ID.' A customer brings a 150 item without a receipt. What is required?",
+      "skillId": "onet-reading-comprehension",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 1,
+      "difficulty": 2,
+      "explanation": "Camera clips from Tuesday afternoon are nearly 72 hours old on Friday morning, so saving them before auto-delete is the most urgent deadline. Reporting the shortage within 24 hours of Friday's discovery still leaves a full day.",
+      "form": "A",
+      "id": "onet-11-9199-08-16",
+      "options": [
+        "Checking the storage room before reporting the shortage",
+        "Saving Tuesday camera clips before they auto-delete",
+        "Reporting the shortage within 24 hours of discovery",
+        "Waiting 72 hours after Friday to file the audit note"
+      ],
+      "points": 1,
+      "prompt": "A loss policy states: 'Report new shortages within 24 hours of discovery. Save camera clips within 72 hours of an event before auto-delete.' On Friday morning, an audit finds stock missing since Tuesday afternoon. Which deadline is closest?",
+      "skillId": "onet-reading-comprehension",
+      "type": "mcq"
+    },
+    {
+      "checklist": [
+        "Reviews existing records first, such as shipping logs, inventory counts, or access badge data",
+        "Plans discreet monitoring or camera review for the reported day and time",
+        "Keeps the investigation confidential and avoids notifying warehouse staff prematurely"
+      ],
+      "difficulty": 2,
+      "form": "A",
+      "id": "onet-11-9199-08-17",
+      "points": 3,
+      "prompt": "An anonymous hotline tip claims a warehouse supervisor loads extra pallets into an unmarked van after closing every Thursday. In 2 to 5 sentences, explain how you would investigate this tip without alerting the suspect.",
+      "skillId": "work-4-a-1-a-1-c-7",
+      "type": "short"
+    },
+    {
+      "checklist": [
+        "Breaks down the exceptions by cashier, shift, and manager approval ID",
+        "Matches flagged transactions against receipts, logs, or camera footage to confirm valid reasons",
+        "Identifies whether policy rules, such as supervisor approvals or limits, were followed"
+      ],
+      "difficulty": 2,
+      "form": "A",
+      "id": "onet-11-9199-08-18",
+      "points": 3,
+      "prompt": "A monthly exception report shows one store has three times the company average of manual price overrides and no-sale drawer opens. In 2 to 5 sentences, explain how you would examine these records for policy compliance.",
+      "skillId": "work-4-a-2-a-3-c-5",
+      "type": "short"
+    },
+    {
+      "checklist": [
+        "Adds a formula column to calculate unit variance and total loss value per row",
+        "Summarizes or groups losses by product across stores using a PivotTable or SUMIF",
+        "Sorts the results from highest loss to lowest to rank the top items"
+      ],
+      "difficulty": 2,
+      "form": "A",
+      "id": "onet-11-9199-08-19",
+      "points": 3,
+      "prompt": "You receive an Excel file with 2,000 product rows across 20 stores, listing expected units, counted units, and unit cost. In 2 to 5 sentences, explain how you would use Excel to find the highest-loss products.",
+      "skillId": "excel",
+      "type": "short"
+    },
+    {
+      "checklist": [
+        "Preserves and verifies all supporting evidence, including point-of-sale logs, refund receipts, and video footage",
+        "Coordinates confidentially with human resources and store or regional leadership before any contact",
+        "Plans and conducts a structured, policy-compliant interview with a witness present",
+        "Documents the interview, timeline, total loss, and evidence in a formal case report",
+        "Follows company policy on employment action, restitution or law enforcement referral, and control fixes"
+      ],
+      "difficulty": 3,
+      "form": "A",
+      "id": "onet-11-9199-08-20",
+      "points": 5,
+      "prompt": "Practical task: Audit logs show a head cashier processed 18 fake cash refunds over two months, always when no manager was nearby. List, in order, the steps you would take to complete this internal investigation from evidence gathering through resolution.",
+      "skillId": "work-4-a-1-a-1-c-3",
+      "type": "practical"
+    }
+  ],
+  "reviewed": false,
+  "roleId": "onet-11-9199-08"
+}

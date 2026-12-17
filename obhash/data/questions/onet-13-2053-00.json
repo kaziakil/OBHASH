@@ -1,0 +1,336 @@
+{
+  "questions": [
+    {
+      "answerIndex": 1,
+      "difficulty": 2,
+      "explanation": "Businesses with tight cash flow often delay repairs, which increases safety hazards, and may miss premium payments. Strong sales alone do not offset weak cash reserves when bills go unpaid.",
+      "form": "A",
+      "id": "onet-13-2053-00-01",
+      "options": [
+        "Higher sales prove the business will stay profitable through policy renewal",
+        "Cash shortages raise the risk of poor maintenance and missed premiums",
+        "Unpaid supplier bills transfer directly to the insurer after a property loss",
+        "Overdue debts reduce the building replacement value by the owed amount"
+      ],
+      "points": 1,
+      "prompt": "A small shop applies for commercial property coverage. Its sales grew 15 percent this year, but its cash reserves fell and supplier bills are three months overdue. Why does this matter for underwriting?",
+      "skillId": "work-4-a-2-a-1-i-2",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 3,
+      "difficulty": 3,
+      "explanation": "Life coverage must match a real financial loss, such as income replacement or debt protection, to prevent overinsurance. Standard health or a higher rate does not justify coverage far beyond financial need.",
+      "form": "A",
+      "id": "onet-13-2053-00-02",
+      "options": [
+        "Approve the requested coverage amount once a medical exam confirms standard health",
+        "Apply a higher premium rate to offset the risk of the large face value",
+        "Issue the policy now and review the financial justification at next renewal",
+        "Ask for financial justification and offer a lower limit matching real need"
+      ],
+      "points": 1,
+      "prompt": "An applicant requests life coverage equal to 100 times their annual income. They have no dependents, no business loans, and no major debts. What is the best underwriting action?",
+      "skillId": "work-4-a-2-a-1-i-2",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 2,
+      "difficulty": 1,
+      "explanation": "Vague health notes do not show whether an issue was minor or serious, so you must verify the facts with medical records. Assuming it was routine or declining without evidence leads to poor risk selection.",
+      "form": "A",
+      "id": "onet-13-2053-00-03",
+      "options": [
+        "Assume the checkup was routine and approve standard rates",
+        "Decline the policy immediately because any chest visit means heart disease",
+        "Request medical records or details about the visit and results",
+        "Ignore the note because the applicant said everything was fine"
+      ],
+      "points": 1,
+      "prompt": "A life insurance applicant writes 'chest checkup, fine' on a form, with no dates, doctor name, or test results. What should you do before deciding?",
+      "skillId": "work-4-a-2-a-4-f-1",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 0,
+      "difficulty": 2,
+      "explanation": "A single elevated reading may be temporary, so underwriters assess multi-year trends and physician notes to judge control. Taking medication shows treatment, not zero risk, and declining on one reading is premature.",
+      "form": "A",
+      "id": "onet-13-2053-00-04",
+      "options": [
+        "Review the full trend and doctor notes before rating the risk",
+        "Use only the highest reading and decline the application right away",
+        "Remove the blood pressure rating because the applicant uses daily pills",
+        "Delay the decision for five years to see if readings stay normal"
+      ],
+      "points": 1,
+      "prompt": "An applicant takes daily medication for high blood pressure. One clinic reading was slightly high, while four earlier checks over two years were normal. How should you evaluate this risk?",
+      "skillId": "work-4-a-2-a-4-f-1",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 0,
+      "difficulty": 2,
+      "explanation": "Reinsurance transfers excess risk above the company's retention limit so one major loss does not threaten financial stability. Splitting policies does not reduce total exposure on a single building.",
+      "form": "A",
+      "id": "onet-13-2053-00-05",
+      "options": [
+        "Arrange reinsurance for the amount above the company retention limit",
+        "Issue the full policy on your own books because safety checks passed",
+        "Split the building value into two policies to hide the total exposure",
+        "Increase the deductible to zero so the company collects more premium"
+      ],
+      "points": 1,
+      "prompt": "A commercial applicant wants coverage equal to twice your company's maximum retention limit for a single building. The building passes all safety checks. What financial action should you authorize?",
+      "skillId": "work-4-a-2-b-1-c-2",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 2,
+      "difficulty": 3,
+      "explanation": "Checking total block exposure prevents excessive catastrophe loss on closely related risks, and a sublimit or reinsurance caps the flood exposure. Declining outright ignores safer structuring options, while fire safety does not reduce flood risk.",
+      "form": "A",
+      "id": "onet-13-2053-00-06",
+      "options": [
+        "Approve standard flood coverage because the building passed all fire inspections",
+        "Decline the entire property policy immediately due to the nearby buildings",
+        "Check total block exposure and require a flood sublimit or reinsurance",
+        "Double the fire premium to cover potential flood losses on that block"
+      ],
+      "points": 1,
+      "prompt": "A warehouse meets fire codes but sits in a moderate flood zone, and your company already insures three nearby buildings on the same block. What financial action should you authorize?",
+      "skillId": "work-4-a-2-b-1-c-2",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 3,
+      "difficulty": 1,
+      "explanation": "SUMIF adds only the Insured Value cells whose Region matches your target region. VLOOKUP returns a single matched entry rather than summing all matching rows.",
+      "form": "A",
+      "id": "onet-13-2053-00-07",
+      "options": [
+        "Use COUNT to count all rows in the Insured Value column",
+        "Use AVERAGE to calculate the mean value across every region",
+        "Use VLOOKUP to combine all matching rows in the sheet",
+        "Use SUMIF to add Insured Value rows for that region"
+      ],
+      "points": 1,
+      "prompt": "You have an Excel sheet listing 500 policies with columns for Region, Property Type, and Insured Value. You need total Insured Value for one specific region. Which function works best?",
+      "skillId": "excel",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 1,
+      "difficulty": 2,
+      "explanation": "Without dollar signs, D1 is a relative reference that shifts down on each row, comparing policy limits to empty cells. Using $D$1 locks the reference to the retention limit cell.",
+      "form": "A",
+      "id": "onet-13-2053-00-08",
+      "options": [
+        "The IF function cannot evaluate numbers larger than one thousand",
+        "Cell D1 shifted to D2 and D3 instead of staying fixed as $D$1",
+        "Text labels like Reinsure must appear before the logical test",
+        "Column B must be sorted from highest to lowest before copying"
+      ],
+      "points": 1,
+      "prompt": "In Excel, cell D1 holds your company's retention limit. Column B lists each policy's limit. You write =IF(B2>D1,\"Reinsure\",\"Keep\") in C2 and copy it down, but rows below give wrong results. Why?",
+      "skillId": "excel",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 3,
+      "difficulty": 2,
+      "explanation": "Editing the Slide Master applies logos and footers consistently across all linked slide layouts at once. Copying items onto each slide manually wastes time and causes uneven placement.",
+      "form": "A",
+      "id": "onet-13-2053-00-09",
+      "options": [
+        "Copy and paste the logo manually onto each individual slide now",
+        "Add the logo only to the Presenter Notes pane on slide one",
+        "Group all slide text boxes and save the deck as a read-only file",
+        "Update the Slide Master so every layout inherits the design"
+      ],
+      "points": 1,
+      "prompt": "You are building a 25-slide presentation on new underwriting guidelines. You want the same logo and footer layout to appear automatically on every slide. What should you edit in PowerPoint?",
+      "skillId": "sw-microsoft-powerpoint",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 1,
+      "difficulty": 3,
+      "explanation": "Linking the chart to the Excel source lets PowerPoint refresh the visuals automatically if figures change before the meeting. A static screenshot stays frozen and must be recreated after every edit.",
+      "form": "A",
+      "id": "onet-13-2053-00-10",
+      "options": [
+        "Take a static screenshot of the Excel chart after hiding extra rows",
+        "Paste the chart linked to the Excel file so updates carry over",
+        "Retype every yearly ratio into a plain text box on the slide",
+        "Paste the full 50-row underwriting worksheet directly onto one slide"
+      ],
+      "points": 1,
+      "prompt": "You must present five years of commercial loss ratios to the underwriting committee in PowerPoint, and the numbers may change before the meeting. How should you add the Excel chart?",
+      "skillId": "sw-microsoft-powerpoint",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 0,
+      "difficulty": 1,
+      "explanation": "Explaining the exact underwriting hazard and what would make the risk acceptable respects the agent and protects the company. Approving an unsafe risk or cutting off communication damages trust and creates losses.",
+      "form": "A",
+      "id": "onet-13-2053-00-11",
+      "options": [
+        "Listen calmly and explain the specific safety reason and fix needed",
+        "End the call quickly because underwriting decisions cannot be discussed",
+        "Approve the application temporarily so the agent stays satisfied",
+        "Blame company management so the agent does not argue with you"
+      ],
+      "points": 1,
+      "prompt": "An agent calls upset because you declined their client's restaurant application for unsafe wiring. How should you respond first?",
+      "skillId": "onet-customer-and-personal-service",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 2,
+      "difficulty": 2,
+      "explanation": "Giving the agent a clear list of missing items and a firm response timeline moves the quote forward without guessing risk factors. Guessing details or binding coverage before verifying fire protection exposes the insurer to severe loss.",
+      "form": "A",
+      "id": "onet-13-2053-00-12",
+      "options": [
+        "Guess the missing details using a similar plant so the quote goes out today",
+        "Place the file at the bottom of your queue without notifying the agent",
+        "Thank the agent, list the exact items missing, and give a clear turnaround",
+        "Issue a binding policy now and ask for fire details after coverage starts"
+      ],
+      "points": 1,
+      "prompt": "A field agent asks for a rush quote today on a manufacturing plant, but the application lacks fire protection and loss-history details. What is the best service response?",
+      "skillId": "onet-customer-and-personal-service",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 2,
+      "difficulty": 2,
+      "explanation": "The rule requires both a security alarm and weekly inspections after 60 days of vacancy. Because the alarm is missing, the manual directs adding a vandalism exclusion rather than declining or waiving terms.",
+      "form": "A",
+      "id": "onet-13-2053-00-13",
+      "options": [
+        "Approve standard coverage because daily owner checks satisfy both rules",
+        "Decline the policy automatically because vacancy exceeded 60 days",
+        "Add the vandalism exclusion because there is no security alarm",
+        "Waive the rules because the building was empty under 100 days"
+      ],
+      "points": 1,
+      "prompt": "An underwriting manual states: 'Vacant buildings over 60 days require a security alarm and weekly inspections; otherwise, add a vandalism exclusion.' A shop has been empty for 90 days with no alarm, though the owner visits daily. What must you apply?",
+      "skillId": "onet-reading-comprehension",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 0,
+      "difficulty": 3,
+      "explanation": "To override the 20-year age limit, the inspector must certify at least 5 years of remaining life and no active leaks. With only 4 years left, the exception is not met.",
+      "form": "A",
+      "id": "onet-13-2053-00-14",
+      "options": [
+        "The roof is ineligible because remaining life is under 5 years",
+        "The roof qualifies because the recent leak has already been patched",
+        "The roof qualifies if you raise the deductible by 5 percent",
+        "The roof is eligible because 22 years is close to the 20-year limit"
+      ],
+      "points": 1,
+      "prompt": "A guideline says: 'Flat roofs over 20 years old are ineligible unless an inspector certifies at least 5 years of remaining life and no active leaks.' An inspection notes a 22-year-old flat roof with a small patched leak from last month and 4 years of remaining life. What applies?",
+      "skillId": "onet-reading-comprehension",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 1,
+      "difficulty": 1,
+      "explanation": "Windstorms can damage many insured properties in one event, so higher deductibles keep premiums affordable and share catastrophe risk. Promising fixed renewal rates or claiming deductibles are random misleads the client.",
+      "form": "A",
+      "id": "onet-13-2053-00-15",
+      "options": [
+        "Tell the client that deductibles are assigned randomly to prevent policy changes",
+        "Explain that wide storms cause clustered losses, so higher cost sharing applies",
+        "Say that the higher deductible guarantees their renewal rate will never increase",
+        "Advise the client to ignore the wind deductible unless total damage exceeds half"
+      ],
+      "points": 1,
+      "prompt": "A client asks why their commercial policy has a higher wind deductible than their fire deductible. How should you explain this underwriting policy?",
+      "skillId": "work-4-a-4-a-1-b-4",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 3,
+      "difficulty": 2,
+      "explanation": "Once a policy is bound, the insurer is legally responsible for covered claims even before an inspection finishes. Explaining this risk clearly shows why verifying safety first protects both the company and the client.",
+      "form": "A",
+      "id": "onet-13-2053-00-16",
+      "options": [
+        "Allow temporary binding now and plan to cancel later if hazards appear",
+        "Ask the representative to sign a personal waiver covering any early fire losses",
+        "Skip the inspection rule once because the client promises to send reports",
+        "Explain that binding commits the insurer before safety risks are verified"
+      ],
+      "points": 1,
+      "prompt": "A sales representative asks to bind a large factory policy before the safety inspection arrives, promising to send it next week. Company procedure requires inspection first. How should you explain this?",
+      "skillId": "work-4-a-4-a-1-b-4",
+      "type": "mcq"
+    },
+    {
+      "checklist": [
+        "Requests medical records or a statement from the prescribing doctor",
+        "Contacts the applicant or agent to clarify the undisclosed asthma treatment",
+        "Evaluates both asthma severity and application truthfulness before setting terms or declining"
+      ],
+      "difficulty": 2,
+      "form": "A",
+      "id": "onet-13-2053-00-17",
+      "points": 3,
+      "prompt": "A life insurance applicant checked 'no' for any past medical treatments, but a pharmacy report shows daily asthma inhalers filled over the last two years. In 2 to 5 sentences, describe what you should do next and how this affects your risk review.",
+      "skillId": "work-4-a-2-a-4-f-1",
+      "type": "short"
+    },
+    {
+      "checklist": [
+        "Applies a higher premium rate or higher deductible to reflect elevated fire frequency",
+        "Adds a protective safeguard endorsement or reduces coverage limits until the hood is upgraded",
+        "States that coverage should be declined if the applicant refuses safety upgrades or revised terms"
+      ],
+      "difficulty": 2,
+      "form": "A",
+      "id": "onet-13-2053-00-18",
+      "points": 3,
+      "prompt": "A commercial bakery has had three small grease-fire claims in two years and has not upgraded its kitchen hood system. In 2 to 5 sentences, explain what financial actions or policy terms you would authorize to handle this substandard risk.",
+      "skillId": "work-4-a-2-b-1-c-2",
+      "type": "short"
+    },
+    {
+      "checklist": [
+        "Checks for duplicate policy rows or blank or misspelled Zone Code entries before summarizing",
+        "Builds a PivotTable or uses SUMIF grouped by Zone Code to total Insured Value",
+        "Sorts zone totals from highest to lowest or flags zones exceeding a risk threshold"
+      ],
+      "difficulty": 2,
+      "form": "A",
+      "id": "onet-13-2053-00-19",
+      "points": 3,
+      "prompt": "You receive an Excel workbook with 1,000 active policies showing Policy Number, Zone Code, and Insured Value. You need to find which zones hold dangerous concentrations of coverage. In 2 to 5 sentences, explain how you would analyze this data in Excel.",
+      "skillId": "excel",
+      "type": "short"
+    },
+    {
+      "checklist": [
+        "Gathers recent financial statements, including balance sheets, income statements, and debt schedules",
+        "Evaluates liquidity and debt-service capacity to verify the company can pay premiums and loan obligations",
+        "Compares requested property and business-interruption limits against verified asset values and operating profit",
+        "Checks payment history, credit reports, or overdue vendor and tax bills for signs of financial distress",
+        "Approves standard terms, adjusts limits, deductibles, or reinsurance, or declines coverage based on financial risk findings"
+      ],
+      "difficulty": 3,
+      "form": "A",
+      "id": "onet-13-2053-00-20",
+      "points": 5,
+      "prompt": "Practical task: A logistics company asks for high-limit property and business-interruption coverage after expanding to three new warehouses using heavy short-term loans. List the steps you would take, in order, to assess the company's financial status and decide on underwriting terms.",
+      "skillId": "work-4-a-2-a-1-i-2",
+      "type": "practical"
+    }
+  ],
+  "reviewed": false,
+  "roleId": "onet-13-2053-00"
+}

@@ -1,0 +1,336 @@
+{
+  "questions": [
+    {
+      "answerIndex": 3,
+      "difficulty": 2,
+      "explanation": "Duty is 5% of 20,000, which equals 1,000. The 10% import tax applies to 21,000, adding 2,100 for a total of 3,100, whereas 3,000 leaves duty out of the tax base.",
+      "form": "A",
+      "id": "onet-13-1041-08-01",
+      "options": [
+        "2,100",
+        "3,000",
+        "3,150",
+        "3,100"
+      ],
+      "points": 1,
+      "prompt": "A shipment has a customs value of 20,000. The duty rate is 5%, and a 10% import tax applies to the customs value plus duty. What total amount of duty and tax is owed?",
+      "skillId": "work-4-a-4-c-1-c-7",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 1,
+      "difficulty": 3,
+      "explanation": "Each customs entry is settled separately, so you must pay today's full duty and file a refund claim for the earlier entry. Deducting the overpayment from a new entry creates an underpayment and delays release.",
+      "form": "A",
+      "id": "onet-13-1041-08-02",
+      "options": [
+        "Deduct the overpaid amount from today's duty payment for the same client",
+        "Pay today's full duty and file a refund claim for the earlier entry",
+        "Lower today's declared customs value so the total payments balance out",
+        "Delay today's clearance until customs transfers the earlier overpayment"
+      ],
+      "points": 1,
+      "prompt": "Last month's shipment paid 10% duty instead of a 2% preferential rate because the origin certificate arrived late. Today, the same client has a new shipment ready to clear. How should you handle the overpayment?",
+      "skillId": "work-4-a-4-c-1-c-7",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 0,
+      "difficulty": 1,
+      "explanation": "Tariff classification depends on what an item is made of and what it does, so vague labels like spare parts are not enough. Gross weight, insured value, or payment proof cannot identify the tariff code.",
+      "form": "A",
+      "id": "onet-13-1041-08-03",
+      "options": [
+        "Product details showing the material and function of each part",
+        "A packing list showing only the total gross weight and box count",
+        "An insurance policy showing the total insured value of the freight",
+        "A bank transfer receipt proving the buyer already paid the seller"
+      ],
+      "points": 1,
+      "prompt": "A supplier's commercial invoice describes an incoming shipment only as \"spare parts.\" What information must you get from the client or supplier before you can classify the goods accurately?",
+      "skillId": "work-4-a-2-a-3-a-3",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 2,
+      "difficulty": 2,
+      "explanation": "Untreated wood packaging poses a pest risk, so quarantine or agricultural agencies may hold, treat, or refuse the shipment. It does not change the tariff code of the machines packed inside.",
+      "form": "A",
+      "id": "onet-13-1041-08-04",
+      "options": [
+        "Customs will reclassify the machine parts under a wood tariff code",
+        "The exporter must pay a late fee before the bill of lading is valid",
+        "Agricultural or quarantine officials may hold or refuse the cargo",
+        "The buyer must purchase extra marine cargo insurance before arrival"
+      ],
+      "points": 1,
+      "prompt": "You review product and packaging details for imported machine parts packed in untreated raw wooden crates, with no pest-treatment mark or plant health certificate. What compliance issue should you flag?",
+      "skillId": "work-4-a-2-a-3-a-3",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 2,
+      "difficulty": 2,
+      "explanation": "A customs release alone does not allow gate pickup; carrier freight release and terminal fees must also be cleared. Payment between the importer and supplier does not control terminal release.",
+      "form": "A",
+      "id": "onet-13-1041-08-05",
+      "options": [
+        "That the importer has paid the foreign supplier in full",
+        "That the trucker carries a notarized copy of the sales contract",
+        "That carrier freight release and terminal fees are cleared",
+        "That the overseas shipper has signed the delivery receipt"
+      ],
+      "points": 1,
+      "prompt": "Customs has approved release for an imported sea container, and your client wants immediate delivery. Before sending a truck to the port terminal, what else must you confirm?",
+      "skillId": "work-4-a-4-b-4-j-9",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 0,
+      "difficulty": 3,
+      "explanation": "Setting up a line release program streamlines clearance for frequent shippers of identical, low-risk loads. Moving cargo into a bonded warehouse or waiting until unloading adds cost and delays delivery.",
+      "form": "A",
+      "id": "onet-13-1041-08-06",
+      "options": [
+        "Set up a line release program for the client's repeat low-risk loads",
+        "Move all containers into a bonded warehouse and clear them once monthly",
+        "Wait to file customs entries until every container is unloaded at dock",
+        "Request a physical customs inspection in advance for every single load"
+      ],
+      "points": 1,
+      "prompt": "A client imports identical low-risk metal fasteners in multi-container loads every week, and routine clearance delays are slowing delivery. What operational step should you arrange?",
+      "skillId": "work-4-a-4-b-4-j-9",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 1,
+      "difficulty": 1,
+      "explanation": "=SUM(D2:D41) adds all numeric values in the range. =TOTAL(...) is not a valid Excel function, and =COUNT(...) only counts how many cells contain numbers.",
+      "form": "A",
+      "id": "onet-13-1041-08-07",
+      "options": [
+        "=COUNT(D2:D41)",
+        "=SUM(D2:D41)",
+        "=AVERAGE(D2:D41)",
+        "=TOTAL(D2:D41)"
+      ],
+      "points": 1,
+      "prompt": "In Microsoft Excel, you list 40 commercial invoice line items with customs values in cells D2 through D41. Which formula calculates the total customs value in cell D42?",
+      "skillId": "excel",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 3,
+      "difficulty": 2,
+      "explanation": "Using $F$1 locks both the column and row on the exchange rate while B2 updates down each row. Writing $F1 only locks the column, so the row still shifts to blank cells below F1.",
+      "form": "A",
+      "id": "onet-13-1041-08-08",
+      "options": [
+        "Change the formula to =$B$2*$F1",
+        "Change the formula to =B2*$F1",
+        "Change the formula to =B$2*F1",
+        "Change the formula to =B2*$F$1"
+      ],
+      "points": 1,
+      "prompt": "In Microsoft Excel, column B holds foreign currency invoice values and cell F1 holds the customs exchange rate. You put =B2*F1 in C2 and copy it down, but C3 onward show 0. How should you fix C2?",
+      "skillId": "excel",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 1,
+      "difficulty": 2,
+      "explanation": "Slides should present clear summaries while full line-by-line data belongs in a handout or appendix. Shrinking the font or stretching a screenshot still leaves the table unreadable in a meeting.",
+      "form": "A",
+      "id": "onet-13-1041-08-09",
+      "options": [
+        "Shrink the table font to 6 point so every single row fits on one slide",
+        "Show a summary table on the slide and share full rows in a handout",
+        "Take a screenshot of the entire sheet and stretch it across the slide",
+        "Animate all 40 rows to scroll quickly across the screen during the talk"
+      ],
+      "points": 1,
+      "prompt": "You are creating a Microsoft PowerPoint deck to brief a client on tariff changes. Pasting a 40-row spreadsheet table onto one slide makes the text too small to read. What should you do?",
+      "skillId": "sw-microsoft-powerpoint",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 3,
+      "difficulty": 3,
+      "explanation": "Updating the Slide Master applies the logo and header font consistently across the presentation. Notes Master only affects speaker notes pages, and Format Painter cannot copy a logo object onto other slides.",
+      "form": "A",
+      "id": "onet-13-1041-08-10",
+      "options": [
+        "Use the Notes Master view to add the logo and update the header font",
+        "Use Format Painter on the title box to copy the logo and font across slides",
+        "Change the Slide Sorter view settings to display the logo on every slide",
+        "Update the Slide Master to add the logo and set the header font"
+      ],
+      "points": 1,
+      "prompt": "You have a 20-slide Microsoft PowerPoint customs training deck. You need to add your company logo to every slide and standardize all slide header fonts at once. Which feature should you use?",
+      "skillId": "sw-microsoft-powerpoint",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 2,
+      "difficulty": 1,
+      "explanation": "A signed power of attorney legally authorizes the broker to sign customs documents and represent the client. A commercial invoice or warehouse receipt describes goods or storage, not legal authority.",
+      "form": "A",
+      "id": "onet-13-1041-08-11",
+      "options": [
+        "A commercial invoice signed by the overseas seller",
+        "A warehouse receipt issued by the local port terminal",
+        "A valid power of attorney signed by the client",
+        "A freight quote approved by the shipping carrier"
+      ],
+      "points": 1,
+      "prompt": "Before a customs broker can legally sign customs declarations and represent an importing company before customs officials, what document must be in place?",
+      "skillId": "onet-law-and-government",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 0,
+      "difficulty": 2,
+      "explanation": "Customs authorities can audit entries and require supporting proof after release. Shipping lines and port terminals do not enforce document retention for freight insurance or billing.",
+      "form": "A",
+      "id": "onet-13-1041-08-12",
+      "options": [
+        "Customs agencies can audit entries and request proof after release",
+        "Carriers require brokers to store old files for freight insurance",
+        "Suppliers depend on brokers to archive their annual sales ledgers",
+        "Port terminals automatically fine brokers who delete delivery slips"
+      ],
+      "points": 1,
+      "prompt": "After a shipment is delivered, a client asks you to delete all its customs declarations, invoices, and origin certificates to save space. Why must you keep those records?",
+      "skillId": "onet-law-and-government",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 0,
+      "difficulty": 2,
+      "explanation": "A proforma invoice is only a draft quote and is not valid for final customs entry, so you must flag the file incomplete and request the final invoice. Altering a supplier document or filing a draft causes compliance errors.",
+      "form": "A",
+      "id": "onet-13-1041-08-13",
+      "options": [
+        "Flag the file incomplete and request a final commercial invoice",
+        "Submit the entry with the proforma invoice and mark the file complete",
+        "Place the packet on hold without notifying anyone until next month",
+        "Edit the proforma document yourself to remove the draft watermark"
+      ],
+      "points": 1,
+      "prompt": "You receive shipping documents for cargo arriving tomorrow: a bill of lading, a packing list, and an invoice marked \"Proforma - Draft Only.\" What is the right administrative action?",
+      "skillId": "onet-administrative",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 2,
+      "difficulty": 3,
+      "explanation": "Handling the held container with a customs deadline tomorrow stops daily port storage fees and resolves an active hold. Next week's entries and a prospective sales quote are less time-critical.",
+      "form": "A",
+      "id": "onet-13-1041-08-14",
+      "options": [
+        "Finish the urgent duty quote first to help win the prospective client",
+        "Process next week's sea entries early while documents are on your desk",
+        "Respond to customs on the held container to stop daily storage fees",
+        "Send a reminder to the warehouse about last month's open billing log"
+      ],
+      "points": 1,
+      "prompt": "Customs sends a request for missing origin documents due by tomorrow for a held container accruing daily port storage. At the same time, a salesperson asks for an urgent duty quote for a prospective client, and two routine sea shipments arrive next week. What should you do first?",
+      "skillId": "onet-administrative",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 3,
+      "difficulty": 1,
+      "explanation": "The notice requires an origin certificate only when the value is over 2,500. Shipments valued at exactly 2,500 or less only need a commercial invoice.",
+      "form": "A",
+      "id": "onet-13-1041-08-15",
+      "options": [
+        "For every wooden furniture shipment of any value",
+        "Only when the shipment has no commercial invoice",
+        "When wooden furniture is valued at exactly 2,500",
+        "When wooden furniture is valued above 2,500"
+      ],
+      "points": 1,
+      "prompt": "Read this customs notice: \"Wooden furniture classified under code 9403 requires an origin certificate when valued over 2,500. Shipments of 2,500 or less only need a commercial invoice.\" When is an origin certificate required?",
+      "skillId": "onet-reading-comprehension",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 1,
+      "difficulty": 2,
+      "explanation": "Only motors strictly under 40 watts and not pre-installed inside household fans qualify as duty-free. A 30-watt motor inside a fan fails the exception, and 40 watts is not under 40.",
+      "form": "A",
+      "id": "onet-13-1041-08-16",
+      "options": [
+        "A 60-watt motor shipped separately in a wooden crate",
+        "A 25-watt motor shipped loose for an office printer",
+        "A 30-watt motor pre-installed inside a household fan",
+        "A 40-watt motor imported as a spare industrial part"
+      ],
+      "points": 1,
+      "prompt": "A customs bulletin says: \"Electric motors under heading 8501 face a 6% duty, except motors rated under 40 watts, which enter duty-free unless pre-installed inside household fans.\" Which motor enters duty-free?",
+      "skillId": "onet-reading-comprehension",
+      "type": "mcq"
+    },
+    {
+      "checklist": [
+        "Checks exact ingredients or contents to determine tariff classification and spot restricted items",
+        "Verifies whether food, health, or agricultural agency permits or certificates are required",
+        "Confirms product labeling, origin, or packaging details match the invoice and import rules"
+      ],
+      "difficulty": 2,
+      "form": "A",
+      "id": "onet-13-1041-08-17",
+      "points": 3,
+      "prompt": "A client imports packaged herbal tea blends for retail sale and asks you to clear the shipment. Explain in 2 to 5 sentences what product information you would examine to verify regulatory compliance before filing.",
+      "skillId": "work-4-a-2-a-3-a-3",
+      "type": "short"
+    },
+    {
+      "checklist": [
+        "Contacts customs or inspection officials to identify the reason for the hold and required actions or documents",
+        "Coordinates with the client or airport warehouse to supply missing records or arrange inspection access",
+        "Updates the client and schedules pickup with the carrier or trucker once customs grants release"
+      ],
+      "difficulty": 2,
+      "form": "A",
+      "id": "onet-13-1041-08-18",
+      "points": 3,
+      "prompt": "A customs inspection holds an urgent air shipment of machine parts at the airport warehouse, and the client needs the cargo at their factory quickly. In 2 to 5 sentences, describe how you would coordinate with the parties involved to resolve the hold and arrange delivery.",
+      "skillId": "work-4-a-4-b-4-j-9",
+      "type": "short"
+    },
+    {
+      "checklist": [
+        "Removes extra spaces or duplicate entries using features such as TRIM or Remove Duplicates",
+        "Uses a lookup formula such as XLOOKUP, VLOOKUP, or INDEX/MATCH to pull duty rates from the master table",
+        "Checks for lookup errors or unmatched items before finalizing the tariff rates"
+      ],
+      "difficulty": 2,
+      "form": "A",
+      "id": "onet-13-1041-08-19",
+      "points": 3,
+      "prompt": "A client sends an Excel sheet with 500 product rows containing duplicate items and extra spaces. You must match each item to a master tariff table to pull its duty rate. In 2 to 5 sentences, explain how you would clean and match the data in Excel.",
+      "skillId": "excel",
+      "type": "short"
+    },
+    {
+      "checklist": [
+        "Separates shipment values by product and tariff code to calculate each duty, import tax, and the inspection fee",
+        "Checks whether preferential rates, exemptions, or special charges affect the total owed",
+        "Requests advance funds from the new client before advancing brokerage money",
+        "Submits payment of duties, taxes, and fees to customs and the port authority before release",
+        "Verifies payment receipts, reconciles actual charges against client funds, and sends a final itemized statement"
+      ],
+      "difficulty": 3,
+      "form": "A",
+      "id": "onet-13-1041-08-20",
+      "points": 5,
+      "prompt": "Practical task: A new client imports two different products in one shipment, each with its own tariff rate, plus a port inspection fee. No advance funds have been received yet. List the steps, in order, to calculate, collect, pay, and document all duties, taxes, and fees.",
+      "skillId": "work-4-a-4-c-1-c-7",
+      "type": "practical"
+    }
+  ],
+  "reviewed": false,
+  "roleId": "onet-13-1041-08"
+}

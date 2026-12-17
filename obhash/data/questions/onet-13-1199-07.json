@@ -1,0 +1,336 @@
+{
+  "questions": [
+    {
+      "answerIndex": 1,
+      "difficulty": 2,
+      "explanation": "Measuring risk requires identifying which valuable assets are exposed and estimating the likelihood and impact of harm. Pricing new hardware or checking camera screens comes after you understand the actual risk.",
+      "form": "A",
+      "id": "onet-13-1199-07-01",
+      "options": [
+        "The exact price of installing new motorized bay doors",
+        "Which valuable assets are exposed and how likely harm is",
+        "Which delivery company hires the most temporary truck drivers",
+        "How many cameras the guard can watch on one screen"
+      ],
+      "points": 1,
+      "prompt": "You are assessing physical security risks at a busy distribution warehouse. Two loading bay doors are left open for airflow, and delivery drivers walk through storage aisles unsupervised. What should you assess first to measure the risk?",
+      "skillId": "work-4-a-2-a-4-c-1",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 3,
+      "difficulty": 3,
+      "explanation": "An unguarded rear gate with heavy vehicle traffic lacks compensating controls and creates severe exposure to theft or harm. The lobby turnstile is already backed by a staffed desk, so it carries lower residual risk.",
+      "form": "A",
+      "id": "onet-13-1199-07-02",
+      "options": [
+        "The lobby turnstile because employees complain about walking around it",
+        "The faded visitor badges because every outside guest wears one daily",
+        "The lobby turnstile because repairing one unit takes very little time",
+        "The rear gate because unmonitored vehicle entry carries high impact"
+      ],
+      "points": 1,
+      "prompt": "An audit finds three gaps at a headquarters: an unguarded rear gate with high vehicle traffic, faded visitor badges, and a broken lobby turnstile near a staffed desk. Operations has budget to fix one item immediately. Which risk should you prioritize?",
+      "skillId": "work-4-a-2-a-4-c-1",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 2,
+      "difficulty": 1,
+      "explanation": "Protecting human life by getting occupants out safely and alerting emergency responders is always the first priority. Entering a suspected gas leak to inspect or silencing the alarm puts you and others in danger.",
+      "form": "A",
+      "id": "onet-13-1199-07-03",
+      "options": [
+        "Inspect the storage room yourself before calling emergency services",
+        "Reset the alarm panel so the loud siren stops disturbing neighbors",
+        "Ensure the cleaners evacuate safely and alert emergency responders",
+        "Write a detailed incident report for morning management review"
+      ],
+      "points": 1,
+      "prompt": "You are on call when an overnight sensor triggers a possible gas leak alarm in a building where night cleaners are working. What is your first priority?",
+      "skillId": "work-4-a-4-a-5-e-2",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 0,
+      "difficulty": 2,
+      "explanation": "Deploying guards to key entry points with manual logs keeps access controlled when electronic systems fail. Waiting for utility crews or taping doors open leaves the facility unprotected once backup power runs out.",
+      "form": "A",
+      "id": "onet-13-1199-07-04",
+      "options": [
+        "Station guards at key doors and start manual entry logs",
+        "Tape every exterior door latch open until power returns",
+        "Ask all office staff to stay inside without opening doors",
+        "Wait for the utility crew before changing normal procedures"
+      ],
+      "points": 1,
+      "prompt": "A sudden power outage disables all electronic card readers and cameras at a busy multi-floor office. Backup batteries will last only one hour. What should you do next?",
+      "skillId": "work-4-a-4-a-5-e-2",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 0,
+      "difficulty": 2,
+      "explanation": "Keeping the lock active with a fast temporary badge process maintains access control and individual accountability without delaying shifts. Leaving doors unlocked or sharing badges creates predictable security gaps.",
+      "form": "A",
+      "id": "onet-13-1199-07-05",
+      "options": [
+        "Keep the lock active and add quick temporary badge checks",
+        "Leave the doors unlocked for two hours each morning shift",
+        "Remove badge readers from all warehouse doors permanently",
+        "Issue one shared spare badge to each warehouse work team"
+      ],
+      "points": 1,
+      "prompt": "Warehouse supervisors complain that a new badge rule slows down morning shift changes because workers forget cards at home. They ask you to disable the door lock during peak hours. What should you advise?",
+      "skillId": "work-4-a-4-b-6-e-10",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 2,
+      "difficulty": 3,
+      "explanation": "Advanced cameras only record theft after someone enters; fixing propped perimeter gates and missing sign-out logs closes the main entry and accountability gaps first. Buying cameras immediately leaves those root vulnerabilities open.",
+      "form": "A",
+      "id": "onet-13-1199-07-06",
+      "options": [
+        "Install the hallway cameras right away and review gate habits later",
+        "Buy the facial-recognition cameras and add extra hallway motion sensors",
+        "Fix gate controls and sign-out logs before buying new cameras",
+        "Replace all interior door locks while testing one hallway camera unit"
+      ],
+      "points": 1,
+      "prompt": "Executives want to buy expensive facial-recognition cameras for interior hallways to stop equipment theft. Your recent audit showed exterior gates are often propped open and storage cages have no sign-out logs. What should you advise?",
+      "skillId": "work-4-a-4-b-6-e-10",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 3,
+      "difficulty": 1,
+      "explanation": "`SUMIF` checks the site names in Column C for North Site and adds only the matching costs in Column E. `VLOOKUP` returns only the first matching row rather than a combined total.",
+      "form": "A",
+      "id": "onet-13-1199-07-07",
+      "options": [
+        "`=COUNTIF(C2:C501, \"North Site\", E2:E501)`",
+        "`=SUM(C2:C501, \"North Site\", E2:E501)`",
+        "`=VLOOKUP(\"North Site\", C2:E501, 3, FALSE)`",
+        "`=SUMIF(C2:C501, \"North Site\", E2:E501)`"
+      ],
+      "points": 1,
+      "prompt": "You exported 500 building incident records into Microsoft Excel. Column C lists the site name and Column E lists the repair cost. Which formula totals the repair costs for the North Site?",
+      "skillId": "excel",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 1,
+      "difficulty": 2,
+      "explanation": "`COUNTIF` checks each former employee's badge number against the active list on Sheet1 and flags any match still active. Comparing column sums or scrolling manually misses individual badge mismatches.",
+      "form": "A",
+      "id": "onet-13-1199-07-08",
+      "options": [
+        "Scroll through both sheets manually and highlight matching badge numbers",
+        "Use `COUNTIF` to check if each former badge appears on Sheet1",
+        "Use `SUM` on both badge columns to compare the final totals",
+        "Use `AVERAGE` on both columns to check if the middle numbers match"
+      ],
+      "points": 1,
+      "prompt": "During an access-card audit in Microsoft Excel, Sheet1 lists all active badge numbers in Column A. Sheet2 lists badge numbers of former staff who left the company. How can you quickly flag former staff who still have active badges?",
+      "skillId": "excel",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 3,
+      "difficulty": 2,
+      "explanation": "Short bullets let executives grasp the main risks quickly while speaker notes keep technical details ready for questions. Shrinking fonts or pasting raw spreadsheets makes slides hard to read during a briefing.",
+      "form": "A",
+      "id": "onet-13-1199-07-09",
+      "options": [
+        "Shrink the font size so all technical sensor specs fit on one slide",
+        "Add entrance animations to every paragraph to keep executives focused",
+        "Paste the raw audit log spreadsheet directly onto the main summary slide",
+        "Use short risk bullets on slides and put specs in speaker notes"
+      ],
+      "points": 1,
+      "prompt": "You are building a Microsoft PowerPoint deck to brief executives on five critical building vulnerabilities. Each slide currently has three dense paragraphs explaining technical sensor specs. How should you improve the slides for the briefing?",
+      "skillId": "sw-microsoft-powerpoint",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 1,
+      "difficulty": 3,
+      "explanation": "Editing the Slide Master updates the logo position and footer across all existing and future slides in the template consistently. Pasting objects onto individual slides takes longer and does not update reusable template layouts.",
+      "form": "A",
+      "id": "onet-13-1199-07-10",
+      "options": [
+        "Create a custom slide show containing only the updated layout slides",
+        "Edit the Slide Master so all linked slides update automatically",
+        "Group the logo and footer text, then paste them on all 40 slides",
+        "Apply the footer change only to the first slide using Slide Sorter"
+      ],
+      "points": 1,
+      "prompt": "You maintain a Microsoft PowerPoint template used by regional security analysts for quarterly site audit briefings. Management asks you to add a confidentiality footer and move the company logo on all 40 slides at once. What is the best way?",
+      "skillId": "sw-microsoft-powerpoint",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 0,
+      "difficulty": 1,
+      "explanation": "Badge-controlled turnstiles physically block unauthorized entry beyond the lobby until visitors check in. A sign or mirror relies on voluntary compliance or passive observation without stopping entry.",
+      "form": "A",
+      "id": "onet-13-1199-07-11",
+      "options": [
+        "Add badge-controlled turnstiles before the elevator bank",
+        "Place a small sign asking guests to check in at reception",
+        "Mount a wide-angle mirror on the wall behind the front desk",
+        "Dim the lobby lights near the elevators after normal hours"
+      ],
+      "points": 1,
+      "prompt": "You are inspecting a new office lobby before opening day. Visitors can walk past the reception desk directly into the elevator bank without checking in. Which physical security control best fixes this gap?",
+      "skillId": "onet-public-safety-and-security",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 2,
+      "difficulty": 2,
+      "explanation": "Changing the camera angle and backlight settings removes glare while keeping essential perimeter lighting active. Turning off streetlamps creates a dark zone that weakens overall site security.",
+      "form": "A",
+      "id": "onet-13-1199-07-12",
+      "options": [
+        "Turn off all perimeter streetlamps during nighttime hours",
+        "Increase the video recording frame rate on the server",
+        "Reposition the camera angle and adjust backlight settings",
+        "Paint the fence posts black to reduce light reflection"
+      ],
+      "points": 1,
+      "prompt": "During acceptance testing of a new perimeter camera system, you check the footage at night. Bright streetlamps outside the fence cause glare that hides anyone walking through the main vehicle gate. What should you recommend?",
+      "skillId": "onet-public-safety-and-security",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 2,
+      "difficulty": 2,
+      "explanation": "Explaining the rule calmly and offering to contact the host upholds security policy while helping the visitor proceed. Granting an exception or issuing an unverified badge breaks access control.",
+      "form": "A",
+      "id": "onet-13-1199-07-13",
+      "options": [
+        "Let the client enter this once so the senior manager is not upset",
+        "Tell the client to leave the lobby immediately and reschedule",
+        "Explain the rule politely and offer to call their host to meet them",
+        "Write down the client's name from memory and issue an all-access badge"
+      ],
+      "points": 1,
+      "prompt": "A visiting client arrives at a secure facility without government identification and insists on entering immediately for a meeting with a senior manager. Your policy requires valid ID for all visitors. How should you handle this?",
+      "skillId": "onet-customer-and-personal-service",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 0,
+      "difficulty": 3,
+      "explanation": "Addressing mailroom delays with a prioritized screening lane meets urgent business needs without weakening security. Dismissing complaints often pushes staff to bypass controls through unmonitored side doors.",
+      "form": "A",
+      "id": "onet-13-1199-07-14",
+      "options": [
+        "Review mailroom bottlenecks and set a fast lane for urgent items",
+        "Remind department heads that security rules cannot be questioned",
+        "Allow urgent deliveries to enter through side doors without checks",
+        "Stop screening all packages until complaints stop coming in"
+      ],
+      "points": 1,
+      "prompt": "You launch a stricter package-screening rule at the main mailroom. Department heads complain that urgent legal deliveries are delayed by two hours and threaten to use unscreened side doors. What is your best service response?",
+      "skillId": "onet-customer-and-personal-service",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 1,
+      "difficulty": 1,
+      "explanation": "Listening calmly and validating their concern builds trust and helps a distressed employee share accurate details. Interrupting immediately or minimizing the event can make them shut down.",
+      "form": "A",
+      "id": "onet-13-1199-07-15",
+      "options": [
+        "Interrupt them immediately to ask for the car model and license plate",
+        "Listen calmly, validate their concern, and let them finish",
+        "Reassure them that nothing happened so they should return to work",
+        "Hand them a blank form and ask them to submit a report tomorrow"
+      ],
+      "points": 1,
+      "prompt": "An employee comes to your office visibly shaken and says a former coworker waited near their car in the parking lot. They speak quickly and keep repeating details. What should you do first?",
+      "skillId": "empathy",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 3,
+      "difficulty": 2,
+      "explanation": "Calm, open questions focused on understanding the sequence of events lower defensiveness and reveal how the breach happened. Making promises you cannot guarantee or lecturing upfront harms trust and accuracy.",
+      "form": "A",
+      "id": "onet-13-1199-07-16",
+      "options": [
+        "Point out every policy rule they broke before asking any questions",
+        "Say nothing during silences and stare at your notes until they speak",
+        "Promise that no disciplinary action will ever happen if they answer",
+        "Ask open questions calmly and focus on understanding what happened"
+      ],
+      "points": 1,
+      "prompt": "You are interviewing a receptionist who accidentally let an unauthorized visitor into a restricted floor. The receptionist looks defensive and worries about losing their job. How do you encourage an honest account?",
+      "skillId": "empathy",
+      "type": "mcq"
+    },
+    {
+      "checklist": [
+        "Contacts local emergency services or police before anyone enters the building",
+        "Advises any on-site guards or staff to stay clear and secure themselves safely",
+        "Preserves camera footage and logs key times and actions for investigators"
+      ],
+      "difficulty": 2,
+      "form": "A",
+      "id": "onet-13-1199-07-17",
+      "points": 3,
+      "prompt": "You are on call at night when a motion alarm triggers inside a closed research lab and a camera shows a forced side door. In 2 to 5 sentences, describe how you respond and coordinate assistance.",
+      "skillId": "work-4-a-4-a-5-e-2",
+      "type": "short"
+    },
+    {
+      "checklist": [
+        "Identifies the risk of unmonitored access to sensitive areas or shared cards",
+        "Recommends limiting card access to only needed doors and work hours",
+        "Requires regular review, sign-in verification, or prompt deactivation when a contractor leaves"
+      ],
+      "difficulty": 2,
+      "form": "A",
+      "id": "onet-13-1199-07-18",
+      "points": 3,
+      "prompt": "Facilities wants to give building access cards to cleaning and maintenance contractors for six months at a time with no escort. In 2 to 5 sentences, explain what risks you would flag and what operational controls you would recommend.",
+      "skillId": "work-4-a-4-b-6-e-10",
+      "type": "short"
+    },
+    {
+      "checklist": [
+        "Filters the data to isolate false alarms from real alarm events",
+        "Uses a PivotTable to group and count alarms by Entrance Name and Shift",
+        "Sorts the summary counts from highest to lowest to highlight problem locations"
+      ],
+      "difficulty": 2,
+      "form": "A",
+      "id": "onet-13-1199-07-19",
+      "points": 3,
+      "prompt": "You have a Microsoft Excel sheet with 2,000 door-alarm events showing Date, Entrance Name, Alarm Type, and Shift. In 2 to 5 sentences, describe how you would use Excel features to find which entrances and shifts have the most false alarms.",
+      "skillId": "excel",
+      "type": "short"
+    },
+    {
+      "checklist": [
+        "Identifies critical assets, sensitive rooms, and business impact of theft or disruption",
+        "Inspects the building perimeter, shared hallways, loading dock, and suite entry points",
+        "Assesses realistic threats and likelihood of unauthorized access from tenants or outsiders",
+        "Evaluates existing controls and rates overall risk severity to prioritize gaps",
+        "Recommends layered countermeasures with procedures and ongoing monitoring or testing"
+      ],
+      "difficulty": 3,
+      "form": "A",
+      "id": "onet-13-1199-07-20",
+      "points": 5,
+      "prompt": "Practical task: Your company is moving high-value prototypes into a ground-floor suite inside a shared multi-tenant building with public hallways and shared loading docks. List the steps, in order, to assess the operational risks and prepare your security recommendations.",
+      "skillId": "work-4-a-2-a-4-c-1",
+      "type": "practical"
+    }
+  ],
+  "reviewed": false,
+  "roleId": "onet-13-1199-07"
+}

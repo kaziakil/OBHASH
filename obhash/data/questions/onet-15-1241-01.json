@@ -1,0 +1,336 @@
+{
+  "questions": [
+    {
+      "answerIndex": 1,
+      "difficulty": 2,
+      "explanation": "Installers need voltage, plug type, and wattage to match power circuits and backup units safely. Knowing only the model name forces installers to look up specs separately and risk ordering the wrong power cords.",
+      "form": "A",
+      "id": "onet-15-1241-01-01",
+      "options": [
+        "Only the gateway model name and the office street address",
+        "Input voltage, plug type, and maximum power draw in watts",
+        "Names of the support staff who will answer user trouble tickets",
+        "Estimated monthly call minutes and employee extension numbers"
+      ],
+      "points": 1,
+      "prompt": "You are writing technical specifications for a new voice gateway rack in a regional office. What must the specification include so installers bring compatible power hardware?",
+      "skillId": "work-4-a-3-b-6-i-4",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 3,
+      "difficulty": 3,
+      "explanation": "Measurable thresholds for packet loss, jitter, and failover time let engineers test and verify voice quality before accepting the link. Vague terms like high-quality antennas cannot be objectively tested during sign-off.",
+      "form": "A",
+      "id": "onet-15-1241-01-02",
+      "options": [
+        "State that the vendor should install high-quality antennas on both roofs",
+        "Require weekly visual checks of the indoor cable labels by facility staff",
+        "List the retail purchase price of each radio unit in the project summary",
+        "Define maximum packet loss, jitter limits, and automatic failover time"
+      ],
+      "points": 1,
+      "prompt": "You are writing operating standards for a new microwave backup link between two hospital buildings. Which requirement best ensures the link meets voice service needs before sign-off?",
+      "skillId": "work-4-a-3-b-6-i-4",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 2,
+      "difficulty": 1,
+      "explanation": "When every remote device appears down right after a server reboot, the monitoring service or server link usually failed to start. Ordering remote hardware wastes time before checking the local server.",
+      "form": "A",
+      "id": "onet-15-1241-01-03",
+      "options": [
+        "Order replacement power supplies for every remote site router right away",
+        "Reinstall the operating system on every desktop computer in the support room",
+        "Check if the polling service and server network interface are up",
+        "Ask all remote branch users to restart their desk phones at once"
+      ],
+      "points": 1,
+      "prompt": "After a server reboot, the network monitoring application opens, but all remote site routers show as unreachable. What should you check first?",
+      "skillId": "work-4-a-3-b-1-d-2",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 0,
+      "difficulty": 2,
+      "explanation": "Calls that drop at thirty seconds with one-way audio usually fail because network address translation blocks setup acknowledgments and media return paths. Low computer memory can slow an app down, but it does not drop calls at an exact timer.",
+      "form": "A",
+      "id": "onet-15-1241-01-04",
+      "options": [
+        "Call setup acknowledgments or audio ports are blocked by address translation",
+        "The local Ethernet switch port is negotiating at gigabit speed instead of fast",
+        "The user computer is running low on available memory while opening email files",
+        "The office address server lease time is shorter than an average daily work shift"
+      ],
+      "points": 1,
+      "prompt": "Users report that their desktop softphone app signs in normally, but outbound calls drop after exactly thirty seconds with one-way audio. What is the most likely cause?",
+      "skillId": "work-4-a-3-b-1-d-2",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 0,
+      "difficulty": 2,
+      "explanation": "Switches place IP phones onto the voice network using a voice VLAN assignment on the port. If the phone powers on without errors, the patch cable and power budget are already working.",
+      "form": "A",
+      "id": "onet-15-1241-01-05",
+      "options": [
+        "The voice virtual local area network (VLAN) setting on the switch port",
+        "The total length of the copper patch cable between the wall and the phone",
+        "The Ethernet link speed setting on the user desktop computer network card",
+        "The power budget limit configured on the floor switch uninterruptible supply"
+      ],
+      "points": 1,
+      "prompt": "A newly installed IP phone at a user desk powers on, shows no error on screen, but receives an IP address from the computer network instead of the voice network. What should you check?",
+      "skillId": "work-4-a-4-b-6-d-5",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 2,
+      "difficulty": 3,
+      "explanation": "Average utilization looks low over long polling intervals, so short traffic bursts or missing priority queues still drop real-time video packets while file downloads recover. Changing the domain name server only affects initial lookups, not active video streams.",
+      "form": "A",
+      "id": "onet-15-1241-01-06",
+      "options": [
+        "Replace the branch fiber patch cables to eliminate hidden signal attenuation",
+        "Increase the maximum transmission unit size on every user desktop computer",
+        "Check queuing policies and microburst packet drops on the uplink",
+        "Switch the branch domain name server to an external public resolver address"
+      ],
+      "points": 1,
+      "prompt": "Branch staff report choppy video calls every afternoon, while file downloads remain fast. Switch port counters show zero errors and link utilization stays below forty percent. What should you investigate next?",
+      "skillId": "work-4-a-4-b-6-d-5",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 3,
+      "difficulty": 1,
+      "explanation": "Multiplying unit price by quantity gives the line total, which is written as =B2*C2. Using SUM adds the price and quantity together instead of multiplying them.",
+      "form": "A",
+      "id": "onet-15-1241-01-07",
+      "options": [
+        "=ADD(B2,C2)",
+        "=SUM(B2:C2)",
+        "=COUNT(B2*C2)",
+        "=B2*C2"
+      ],
+      "points": 1,
+      "prompt": "In Microsoft Excel, you list antenna models in column A, unit prices in column B, and quantities in column C for a site build. Which formula calculates the total cost in row 2?",
+      "skillId": "excel",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 1,
+      "difficulty": 2,
+      "explanation": "Setting the fourth argument to FALSE forces an exact match on the site ID and returns column C, the third column in the range. Using TRUE returns an approximate match, which can pull the wrong site's bandwidth if IDs are not sorted.",
+      "form": "A",
+      "id": "onet-15-1241-01-08",
+      "options": [
+        "=VLOOKUP(A2,Circuits!A:C,3,TRUE)",
+        "=VLOOKUP(A2,Circuits!A:C,3,FALSE)",
+        "=VLOOKUP(A2,Circuits!A:C,2,FALSE)",
+        "=INDEX(Circuits!A:C,A2,3)"
+      ],
+      "points": 1,
+      "prompt": "In Microsoft Excel, your main sheet lists site IDs in column A. A second sheet named Circuits has site IDs in column A and bandwidth in column C. Which formula pulls the bandwidth for cell A2?",
+      "skillId": "excel",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 3,
+      "difficulty": 2,
+      "explanation": "Restricting both the source address to the provider gateway and the destination to the video server on port 5061 minimizes exposure. Opening port 5061 to the entire internet invites unauthorized scanning and call-signaling attacks.",
+      "form": "A",
+      "id": "onet-15-1241-01-09",
+      "options": [
+        "Allow all TCP and UDP ports from any external source address",
+        "Allow TCP port 5061 from any external source address on the internet",
+        "Allow all TCP ports from 198.51.100.10 to every internal subnet",
+        "Allow TCP port 5061 only from 198.51.100.10 to the video server"
+      ],
+      "points": 1,
+      "prompt": "You are configuring firewall software for a new office video conferencing server that needs inbound signaling on TCP port 5061 from the provider gateway at 198.51.100.10. Which rule is safest?",
+      "skillId": "sw-firewall-software",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 1,
+      "difficulty": 3,
+      "explanation": "Most firewalls evaluate rules from top to bottom and stop at the first match, so the broad block rule drops operations traffic before the allow rule is checked. Stateful firewalls automatically permit return traffic once the initial connection is allowed.",
+      "form": "A",
+      "id": "onet-15-1241-01-10",
+      "options": [
+        "Stateful firewalls drop return packets unless an outbound mirror rule is added",
+        "Rules are checked in order from the top, so the first block rule wins",
+        "The firewall waits for a scheduled maintenance restart to load new allow rules",
+        "Remote desktop traffic requires turning off address translation on all ports"
+      ],
+      "points": 1,
+      "prompt": "A site firewall has a top rule blocking remote desktop access from all internal subnets, followed by a rule allowing it from the network operations subnet. Operations engineers still cannot connect. Why?",
+      "skillId": "sw-firewall-software",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 0,
+      "difficulty": 1,
+      "explanation": "Single-mode fiber carries 10-gigabit signals across hundreds of meters between buildings without electrical ground issues. Unshielded twisted pair copper is limited to 100 meters for Ethernet links.",
+      "form": "A",
+      "id": "onet-15-1241-01-11",
+      "options": [
+        "Single-mode optical fiber cable",
+        "Category 6 unshielded twisted pair",
+        "RG-6 coaxial television cable",
+        "Two-wire telephone station cable"
+      ],
+      "points": 1,
+      "prompt": "You need to connect two telecom closets in separate buildings located 450 meters apart with a reliable 10-gigabit link. Which cable type should you specify?",
+      "skillId": "onet-telecommunications",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 2,
+      "difficulty": 2,
+      "explanation": "Tree leaves contain water that absorbs and scatters radio waves when branches grow into the Fresnel zone around the line of sight. Higher temperatures do not lower Ethernet voltage enough to drop a radio link.",
+      "form": "A",
+      "id": "onet-15-1241-01-12",
+      "options": [
+        "Spring rainfall reverses the polarity of the roof radio antennas",
+        "Higher outdoor temperatures lower the Ethernet cable voltage level",
+        "Foliage enters the Fresnel zone and absorbs the radio signal",
+        "Seasonal daylight shifts interfere with the bridge clock timing"
+      ],
+      "points": 1,
+      "prompt": "A point-to-point wireless bridge between two warehouses loses signal every spring as nearby trees grow leaves. What is the main cause?",
+      "skillId": "onet-telecommunications",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 2,
+      "difficulty": 2,
+      "explanation": "The existing devices use 360 watts, and adding 150 watts brings the total to 510 watts, which exceeds the 480-watt safe limit. Running right up to the 600-watt maximum leaves no headroom for startup surges or battery charging.",
+      "form": "A",
+      "id": "onet-15-1241-01-13",
+      "options": [
+        "Yes, because 510 watts is still below the 600-watt rating",
+        "Yes, because the radio only draws power when sending voice calls",
+        "No, because 510 watts exceeds the 480-watt safe load limit",
+        "No, because the two switches already exceed the 480-watt limit"
+      ],
+      "points": 1,
+      "prompt": "A remote telecom cabinet holds two switches using 150 watts each and a radio using 60 watts. Your backup power supply is rated for 600 watts with an 80 percent safe load limit. Can you safely add a 150-watt router?",
+      "skillId": "onet-computers-and-electronics",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 0,
+      "difficulty": 3,
+      "explanation": "Long-range optical transceivers transmit strong light signals meant to survive kilometers of fiber loss, so a short patch cord can overload the receiver and cause link drops. Fiber does not need a minimum distance to carry light, but strong transmitters need attenuation on short runs.",
+      "form": "A",
+      "id": "onet-15-1241-01-14",
+      "options": [
+        "The high launch power saturates the nearby optical receivers",
+        "Single-mode fiber requires at least 100 meters to carry light",
+        "The switch backplane cannot process optical links inside one rack",
+        "Three-meter patch cords reflect too much voltage back to the port"
+      ],
+      "points": 1,
+      "prompt": "A technician connects two 40-kilometer single-mode optical transceivers across the same rack using a 3-meter fiber patch cord, and the link keeps flapping. What is the most likely cause?",
+      "skillId": "onet-computers-and-electronics",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 1,
+      "difficulty": 1,
+      "explanation": "The notice states that analog port forwarding is disabled until manual reconfiguration, so it stops working right after the upgrade. It does not say the settings transfer automatically or that digital services fail.",
+      "form": "A",
+      "id": "onet-15-1241-01-15",
+      "options": [
+        "All analog ports automatically copy their old forwarding settings",
+        "Analog port forwarding stops working until you reconfigure it",
+        "The memory leak worsens unless you replace the gateway hardware",
+        "Model X gateways lose all digital voice and data connectivity"
+      ],
+      "points": 1,
+      "prompt": "A vendor notice states: 'Firmware 4.2 fixes the memory leak on Model X gateways, but disables legacy analog port forwarding until manual reconfiguration.' What happens right after upgrading to 4.2?",
+      "skillId": "onet-reading-comprehension",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 3,
+      "difficulty": 2,
+      "explanation": "The procedure requires both normal site power and a five-minute outage before switching links. Failing over at three minutes violates the wait rule and risks unnecessary disruption during a brief blip.",
+      "form": "A",
+      "id": "onet-15-1241-01-16",
+      "options": [
+        "Fail over to the backup wireless link right away",
+        "Shut down site power before failing over the link",
+        "Order replacement fiber equipment before checking status",
+        "Wait and keep monitoring until five minutes pass"
+      ],
+      "points": 1,
+      "prompt": "Your disaster recovery plan states: 'Fail over to the backup wireless link only after the primary fiber stays down for five minutes and site power is confirmed normal.' Site power is normal, and fiber has been down for three minutes. What should you do?",
+      "skillId": "onet-reading-comprehension",
+      "type": "mcq"
+    },
+    {
+      "checklist": [
+        "Checks application error logs or service status for recording and storage write failures",
+        "Verifies available disk space, mount status, or folder write permissions on the storage target",
+        "Checks connectivity or authentication between the recording app, call server, and storage"
+      ],
+      "difficulty": 2,
+      "form": "A",
+      "id": "onet-15-1241-01-17",
+      "points": 3,
+      "prompt": "After a nightly patch, the call-recording application starts normally, yet new calls are not being saved to storage. In 2 to 5 sentences, explain how you would troubleshoot this issue.",
+      "skillId": "work-4-a-3-b-1-d-2",
+      "type": "short"
+    },
+    {
+      "checklist": [
+        "Checks whether the laptop received a valid IP address, subnet mask, and default gateway",
+        "Tests reachability to the gateway or internal server and checks DNS name resolution",
+        "Verifies whether the new access point uses the correct wireless network VLAN or firewall policy"
+      ],
+      "difficulty": 2,
+      "form": "A",
+      "id": "onet-15-1241-01-18",
+      "points": 3,
+      "prompt": "A user moves to a renovated conference room and reports that their laptop connects to Wi-Fi, yet cannot reach the internal phone directory or internet. In 2 to 5 sentences, explain how you would diagnose the network issue.",
+      "skillId": "work-4-a-4-b-6-d-5",
+      "type": "short"
+    },
+    {
+      "checklist": [
+        "Uses a PivotTable or SUMIF/SUMIFS formula rather than adding rows manually",
+        "Groups or matches rows by the equipment type column",
+        "Sums the downtime minutes column for each equipment category"
+      ],
+      "difficulty": 2,
+      "form": "A",
+      "id": "onet-15-1241-01-19",
+      "points": 3,
+      "prompt": "In Microsoft Excel, you have a table of 300 branch trouble tickets with site name, equipment type, and downtime minutes. In 2 to 5 sentences, explain how you would find the total downtime for each equipment type.",
+      "skillId": "excel",
+      "type": "short"
+    },
+    {
+      "checklist": [
+        "Surveys existing room dimensions, rack space, cabling paths, cooling, and electrical capacity",
+        "Gathers user, voice, data, and redundancy requirements from stakeholders and system plans",
+        "Specifies hardware models, port counts, power draw, and environmental or safety standards",
+        "Includes updated rack layouts, port maps, or floor-plan network diagrams and test criteria",
+        "Reviews the draft specification with engineering, facilities, or installers for sign-off before ordering"
+      ],
+      "difficulty": 3,
+      "form": "A",
+      "id": "onet-15-1241-01-20",
+      "points": 5,
+      "prompt": "Practical task: Your company is upgrading an office telecom closet with new voice gateways, switches, and battery backup. List the steps, in order, to gather requirements and produce the technical specification document for installers.",
+      "skillId": "work-4-a-3-b-6-i-4",
+      "type": "practical"
+    }
+  ],
+  "reviewed": false,
+  "roleId": "onet-15-1241-01"
+}

@@ -1,0 +1,336 @@
+{
+  "questions": [
+    {
+      "answerIndex": 3,
+      "difficulty": 2,
+      "explanation": "Adding deliverables without extra time or funds creates delivery risk, so you must review scope, schedule, and budget tradeoffs under the change policy. Adding the work quietly hides that risk and prevents informed approval.",
+      "form": "A",
+      "id": "onet-13-1082-00-01",
+      "options": [
+        "Which quality reviews to skip so the team can still hit the deadline",
+        "How to move the new requests into the team's daily tasks quietly",
+        "Why the project must stop completely until next year's budget cycle",
+        "Tradeoffs in scope, schedule, or budget under the change policy"
+      ],
+      "points": 1,
+      "prompt": "A department manager asks you to add two unscheduled deliverables to an active project without changing the deadline or budget. What should you discuss with the manager?",
+      "skillId": "work-4-a-4-a-2-e-5",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 1,
+      "difficulty": 3,
+      "explanation": "Sharing the schedule impact and asking about a formal waiver respects company rules while addressing the project delay. Splitting orders to stay under the limit violates procurement policy and creates audit risk.",
+      "form": "A",
+      "id": "onet-13-1082-00-02",
+      "options": [
+        "Ask to split the purchase into smaller orders below the bidding threshold",
+        "Show the timeline impact and ask whether a formal policy waiver applies",
+        "Order from the current vendor now and document the urgency afterward",
+        "Request a permanent policy change for all departments starting this week"
+      ],
+      "points": 1,
+      "prompt": "A new company rule requires three vendor bids for major purchases, which will delay a critical project order by two weeks. You meet with senior managers to discuss this. What should you propose?",
+      "skillId": "work-4-a-4-a-2-e-5",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 0,
+      "difficulty": 1,
+      "explanation": "Resource selection starts with the work to be done, when it is due, and what skills or tools it requires. Checking who had fewer hours earlier does not tell you what the upcoming tasks actually need.",
+      "form": "A",
+      "id": "onet-13-1082-00-03",
+      "options": [
+        "The phase deliverables, schedule, and technical requirements",
+        "The list of staff who had the fewest hours last quarter",
+        "The equipment vendors located closest to your main office",
+        "The presentation slides from last year's company kickoff meeting"
+      ],
+      "points": 1,
+      "prompt": "You are planning staffing and equipment for the next phase of a project. What should you review first to decide which resources are needed?",
+      "skillId": "work-4-a-2-b-1-j-11",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 2,
+      "difficulty": 2,
+      "explanation": "A short-term certified contractor covers the skill gap quickly without permanent payroll cost or missing the deadline. Recruiting a full-time employee takes too long for a three-day task.",
+      "form": "A",
+      "id": "onet-13-1082-00-04",
+      "options": [
+        "Recruit a permanent full-time engineer before the test starts",
+        "Assign an available staff member to learn the tool on the job",
+        "Book a certified contractor for the three-day testing window",
+        "Delay the testing until internal staff finish next quarter's course"
+      ],
+      "points": 1,
+      "prompt": "A project task requires specialized network testing for three days, and no internal staff hold that certification. The deadline is in two weeks. Which resource choice fits best?",
+      "skillId": "work-4-a-2-b-1-j-11",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 2,
+      "difficulty": 2,
+      "explanation": "Before asking a client for formal approval, you must confirm the deliverable matches the agreed scope and quality standards. Attaching internal meeting notes adds clutter without proving the work meets requirements.",
+      "form": "A",
+      "id": "onet-13-1082-00-05",
+      "options": [
+        "That all internal meeting notes are attached to the final file",
+        "That the client has approved next quarter's project budget",
+        "That the work meets all agreed scope and quality standards",
+        "That the team can begin the next phase without client feedback"
+      ],
+      "points": 1,
+      "prompt": "Your team finished a milestone deliverable, and you are preparing to present it to the client for formal approval. What should you verify before submitting it?",
+      "skillId": "work-4-a-4-a-1-a-1",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 0,
+      "difficulty": 3,
+      "explanation": "Because the agreed work meets requirements, you should seek formal sign-off now and handle the new requests through a separate change request. Building extras before sign-off delays milestone closure and adds unapproved scope.",
+      "form": "A",
+      "id": "onet-13-1082-00-06",
+      "options": [
+        "Request sign-off on the completed work and log the extras as a change request",
+        "Accept the delay and have the team build both extras before asking for sign-off",
+        "Tell the client the contract forbids any extra features after the project starts",
+        "Mark the milestone as approved in your tracker and start the next phase quietly"
+      ],
+      "points": 1,
+      "prompt": "During a milestone review, the client agrees the current deliverable meets all requirements, but refuses to sign off unless you add two extra features now. What is the best response?",
+      "skillId": "work-4-a-4-a-1-a-1",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 1,
+      "difficulty": 1,
+      "explanation": "The SUM function adds all numbers in the selected range to give total spending. TOTAL is not a valid Excel function, and COUNT only counts how many cells contain numbers.",
+      "form": "A",
+      "id": "onet-13-1082-00-07",
+      "options": [
+        "=COUNT(D2:D26)",
+        "=SUM(D2:D26)",
+        "=AVERAGE(D2:D26)",
+        "=TOTAL(D2:D26)"
+      ],
+      "points": 1,
+      "prompt": "You track actual spending for 25 project tasks in Excel column D, from D2 to D26. Which formula calculates the total actual spending?",
+      "skillId": "excel",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 3,
+      "difficulty": 2,
+      "explanation": "COUNTIF counts the cells in a range that match a specific text condition. SUMIF is for adding numbers rather than counting text entries, and COUNT does not accept a text criterion.",
+      "form": "A",
+      "id": "onet-13-1082-00-08",
+      "options": [
+        "=SUMIF(C2:C50, \"Delayed\")",
+        "=COUNT(C2:C50, \"Delayed\")",
+        "=VLOOKUP(\"Delayed\", C2:C50, 1)",
+        "=COUNTIF(C2:C50, \"Delayed\")"
+      ],
+      "points": 1,
+      "prompt": "In your Excel task tracker, column C shows each task's status, such as Delayed or Complete. Which formula counts how many tasks in rows 2 through 50 are Delayed?",
+      "skillId": "excel",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 1,
+      "difficulty": 2,
+      "explanation": "Changes made in the Slide Master apply automatically across all slides using those layouts, keeping the deck consistent and easy to update. Notes Master only affects printed speaker notes pages, not the presentation slides.",
+      "form": "A",
+      "id": "onet-13-1082-00-09",
+      "options": [
+        "Copy and paste the logo onto each slide manually every week",
+        "Add the logo and footer style in the Slide Master",
+        "Place the logo inside the Notes Master for each slide",
+        "Apply a Transition effect to carry the logo across slides"
+      ],
+      "points": 1,
+      "prompt": "You are building a 25-slide client status presentation in PowerPoint and need the project logo and footer date style to appear consistently on every slide. Which tool should you use?",
+      "skillId": "sw-microsoft-powerpoint",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 3,
+      "difficulty": 3,
+      "explanation": "A summary chart communicates key budget trends quickly in a short update, while an appendix slide keeps full line items available if executives ask questions. Splitting a dense table across six main slides slows down the briefing.",
+      "form": "A",
+      "id": "onet-13-1082-00-10",
+      "options": [
+        "Paste a screenshot of all 30 spreadsheet rows onto one main slide",
+        "Split the 30-row table across six consecutive slides in the main talk",
+        "Embed the workbook file and exit Slide Show to open Excel mid-meeting",
+        "Use a summary chart on the main slide and put details in an appendix"
+      ],
+      "points": 1,
+      "prompt": "You must present 30 budget line items from Excel during a 5-minute executive status update in PowerPoint, while keeping details ready if asked. What is the best slide approach?",
+      "skillId": "sw-microsoft-powerpoint",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 2,
+      "difficulty": 1,
+      "explanation": "Naming one owner, deliverable, and due date for each task creates accountability and prevents gaps or overlap. Listing tasks without owners often leaves critical work undone because everyone assumes someone else will handle it.",
+      "form": "A",
+      "id": "onet-13-1082-00-11",
+      "options": [
+        "Let specialists pick tasks informally during each morning call",
+        "Send a group message listing all tasks without naming any owners",
+        "Give each task one clear owner, deliverable, and due date",
+        "Hold all tasks yourself and assign them right before they are due"
+      ],
+      "points": 1,
+      "prompt": "You are kicking off a new project with a team of five specialists. What is the best way to assign duties so nothing is missed or duplicated?",
+      "skillId": "onet-administration-and-management",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 0,
+      "difficulty": 2,
+      "explanation": "Bringing both leads together uncovers why the delay happened and lets you adjust dependencies or recovery steps quickly. Waiting passively lets the delay grow, while starting tests without designs causes rework.",
+      "form": "A",
+      "id": "onet-13-1082-00-12",
+      "options": [
+        "Meet both leads to identify the blocker and replan",
+        "Tell the testing team to start without the design files",
+        "Wait four more days before asking for a status update",
+        "Drop the testing phase from the schedule to save time"
+      ],
+      "points": 1,
+      "prompt": "Your testing team cannot start work because the design team is four days behind on a linked deliverable. What should you do first?",
+      "skillId": "onet-administration-and-management",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 0,
+      "difficulty": 2,
+      "explanation": "Keeping a single shared master file with clear version numbers ensures every team sees the latest schedule. Reusing the same file name in emails causes confusion over which attachment is current.",
+      "form": "A",
+      "id": "onet-13-1082-00-13",
+      "options": [
+        "Store one master file in a shared folder using version numbers",
+        "Send new attachments daily while keeping the exact same file name",
+        "Ask each team lead to maintain a private schedule on their drive",
+        "Delete all prior versions immediately without keeping change notes"
+      ],
+      "points": 1,
+      "prompt": "Three teams are working from an updated project schedule, but two teams keep using an outdated copy saved on their desktops. How do you prevent this?",
+      "skillId": "onet-administrative",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 2,
+      "difficulty": 3,
+      "explanation": "Confirming the exact date with both managers ensures the official minutes reflect a shared agreement before anyone acts on them. Omitting the deadline leaves a critical commitment undocumented and causes confusion later.",
+      "form": "A",
+      "id": "onet-13-1082-00-14",
+      "options": [
+        "Distribute the minutes right away with the latest date you recall",
+        "Omit the vendor deadline from the notes to prevent a follow-up dispute",
+        "Verify the exact agreed date with both managers before sending notes",
+        "Use the earlier email date in the minutes and ignore the verbal change"
+      ],
+      "points": 1,
+      "prompt": "After a stakeholder meeting, two managers reach a verbal compromise on a vendor deadline, but your notes show conflicting details from earlier emails. What should you do before distributing the minutes?",
+      "skillId": "onet-administrative",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 3,
+      "difficulty": 1,
+      "explanation": "Summarizing what you heard and asking focused follow-up questions shows you understand their concern and helps uncover the real problem. Jumping straight into defending the schedule shuts down open communication.",
+      "form": "A",
+      "id": "onet-13-1082-00-15",
+      "options": [
+        "Remind them that everyone has tight deadlines and move to the next item",
+        "Interrupt to list three reasons why the schedule cannot be changed",
+        "Stay silent and change the topic to next month's budget forecast",
+        "Summarize their concern and ask what specific tasks are blocking them"
+      ],
+      "points": 1,
+      "prompt": "During a weekly check-in, a technical lead sounds overwhelmed and says the current testing deadline feels impossible. What shows active listening?",
+      "skillId": "empathy",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 1,
+      "difficulty": 2,
+      "explanation": "Acknowledging the client's frustration and confirming what they need shows you are listening and lowers tension before solving the problem. Offering excuses about staff illness right away often makes an upset client feel unheard.",
+      "form": "A",
+      "id": "onet-13-1082-00-16",
+      "options": [
+        "Explain right away that an analyst was out sick earlier this week",
+        "Acknowledge their frustration and confirm what they need fixed",
+        "Point out that the client sent their data later than planned",
+        "Promise a contract credit before hearing the rest of their concern"
+      ],
+      "points": 1,
+      "prompt": "In a status call, a client speaks angrily because a report arrived two days late and missed a key chart. What is the best first response?",
+      "skillId": "empathy",
+      "type": "mcq"
+    },
+    {
+      "checklist": [
+        "Identifies which tasks or skills are affected by the developer's leave",
+        "Reviews current team availability or reallocates tasks before spending extra funds",
+        "Matches any temporary backup or adjusted scope to the four-week deadline and budget"
+      ],
+      "difficulty": 2,
+      "form": "A",
+      "id": "onet-13-1082-00-17",
+      "points": 3,
+      "prompt": "You must deliver a client software setup in four weeks, but one developer is on leave for two weeks and your budget is tight. In 2 to 5 sentences, explain how you will identify and select the resources needed to finish on time.",
+      "skillId": "work-4-a-2-b-1-j-11",
+      "type": "short"
+    },
+    {
+      "checklist": [
+        "Matches each completed deliverable against the original client requirements",
+        "Summarizes test results or quality checks in plain business language",
+        "Requests written approval and records any minor follow-up items with due dates"
+      ],
+      "difficulty": 2,
+      "form": "A",
+      "id": "onet-13-1082-00-18",
+      "points": 3,
+      "prompt": "You are presenting a completed system rollout to a client's senior leadership team for final approval. In 2 to 5 sentences, describe how you structure the presentation and secure formal sign-off.",
+      "skillId": "work-4-a-4-a-1-a-1",
+      "type": "short"
+    },
+    {
+      "checklist": [
+        "Uses a subtraction formula comparing Actual Cost and Planned Cost in a variance column",
+        "Applies Conditional Formatting to highlight cells where Actual Cost exceeds Planned Cost",
+        "Includes a summary row or total to track overall budget status"
+      ],
+      "difficulty": 2,
+      "form": "A",
+      "id": "onet-13-1082-00-19",
+      "points": 3,
+      "prompt": "You manage a project budget sheet in Excel with Planned Cost in column B and Actual Cost in column C. In 2 to 5 sentences, explain how you would calculate cost variance and highlight tasks that are over budget.",
+      "skillId": "excel",
+      "type": "short"
+    },
+    {
+      "checklist": [
+        "Reviews the project budget and schedule to find where cuts affect deliverables",
+        "Prepares clear options showing cost savings against milestone and quality risks",
+        "Schedules a discussion with relevant managers and shares key data beforehand",
+        "Presents options during the meeting and listens to management priorities",
+        "Confirms the approved decision, updates project plans, and records policy alignment"
+      ],
+      "difficulty": 3,
+      "form": "A",
+      "id": "onet-13-1082-00-20",
+      "points": 5,
+      "prompt": "Practical task: Senior leadership introduces a new cost-cutting policy requiring a 15% spending cut across active projects, which threatens your project's key client milestone. List the steps, in order, to prepare for and conduct a discussion with managers to align on next steps.",
+      "skillId": "work-4-a-4-a-2-e-5",
+      "type": "practical"
+    }
+  ],
+  "reviewed": false,
+  "roleId": "onet-13-1082-00"
+}

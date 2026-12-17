@@ -1,0 +1,336 @@
+{
+  "roleId": "onet-51-6031-00",
+  "reviewed": false,
+  "questions": [
+    {
+      "id": "onet-51-6031-00-01",
+      "skillId": "work-4-a-1-a-2-a-7",
+      "form": "A",
+      "type": "mcq",
+      "difficulty": 2,
+      "prompt": "Your machine was sewing well. Then the needle hit a metal pin, and now the seam has skipped stitches. What should you do first?",
+      "options": [
+        "Sew faster, so that the stitches close up",
+        "Choose a longer stitch to hide the gaps",
+        "Stop and replace the needle with a new one",
+        "Sew over the same seam a second time"
+      ],
+      "answerIndex": 2,
+      "explanation": "Hitting a pin often bends or blunts the needle, and that causes skipped stitches. Sewing the seam again with the same needle will skip again.",
+      "points": 1
+    },
+    {
+      "id": "onet-51-6031-00-02",
+      "skillId": "work-4-a-1-a-2-a-7",
+      "form": "A",
+      "type": "mcq",
+      "difficulty": 3,
+      "prompt": "On a lockstitch machine, big loose loops of needle thread appear on the underside of the fabric. The bobbin is wound well and fitted correctly. What should you do first?",
+      "options": [
+        "Loosen the needle thread tension and sew on",
+        "Tighten the bobbin tension until the loops go",
+        "Rethread the needle thread and check its tension",
+        "Fit a thicker needle and lengthen the stitch"
+      ],
+      "answerIndex": 2,
+      "explanation": "Loops underneath mean that the needle thread is not held tightly enough, often because it missed the tension discs. A tighter bobbin pulls even more needle thread down.",
+      "points": 1
+    },
+    {
+      "id": "onet-51-6031-00-03",
+      "skillId": "work-4-a-3-a-1-f-10",
+      "form": "A",
+      "type": "mcq",
+      "difficulty": 1,
+      "prompt": "You are threading the needle thread on a standard sewing machine. In what position should the presser foot be, and why?",
+      "options": [
+        "Raised, so the thread can enter the tension discs",
+        "Lowered, so the thread is gripped as you pull it",
+        "Lowered, so the needle stays in the same place",
+        "Removed, so the needle plate is easier to see"
+      ],
+      "answerIndex": 0,
+      "explanation": "On a standard machine, raising the foot opens the tension discs so that the thread can sit between them. With the foot down the discs are closed, and the thread may stay outside them.",
+      "points": 1
+    },
+    {
+      "id": "onet-51-6031-00-04",
+      "skillId": "work-4-a-3-a-1-f-10",
+      "form": "A",
+      "type": "mcq",
+      "difficulty": 2,
+      "prompt": "You are about to sew a long decorative seam that customers will see. A join in the middle would look bad. What should you check about the bobbin before you start?",
+      "options": [
+        "That its tension is loose, so the thread lasts longer",
+        "That it holds enough thread to finish the seam",
+        "That it is filled past its edge with extra thread",
+        "That its thread is thicker than the needle thread"
+      ],
+      "answerIndex": 1,
+      "explanation": "If the bobbin has enough thread, the seam can be sewn without a join. A bobbin filled past its edge can jam and gives uneven stitches.",
+      "points": 1
+    },
+    {
+      "id": "onet-51-6031-00-05",
+      "skillId": "work-4-a-3-a-2-f-1",
+      "form": "A",
+      "type": "mcq",
+      "difficulty": 2,
+      "prompt": "You sew two equal side panels together. At the end of the seam, the top layer sticks out past the bottom layer. How should you sew the next pair?",
+      "options": [
+        "Match the notches and guide both layers evenly",
+        "Pull both layers from behind the needle as you sew",
+        "Cut off the extra top fabric at the end of the seam",
+        "Start the top layer lower, so that the ends meet"
+      ],
+      "answerIndex": 0,
+      "explanation": "The feed moves the bottom layer faster than the top, so matching the notches and guiding both keeps them together. Cutting the extra off hides the error and leaves the panels twisted.",
+      "points": 1
+    },
+    {
+      "id": "onet-51-6031-00-06",
+      "skillId": "work-4-a-3-a-2-f-1",
+      "form": "A",
+      "type": "mcq",
+      "difficulty": 3,
+      "prompt": "The hems you sew on stretchy knit T-shirts come out wavy. Thread, needle and stitch type are correct for the fabric. What should you try first?",
+      "options": [
+        "More presser foot pressure, so the fabric lies flat",
+        "Less presser foot pressure, and no pulling on the fabric",
+        "A firm pull on the hem from behind as it feeds",
+        "A slight stretch of the fabric in front of the foot"
+      ],
+      "answerIndex": 1,
+      "explanation": "Waves appear when the knit is stretched while it is sewn, and high foot pressure also stretches it. Pulling from the front or the back makes the waves worse.",
+      "points": 1
+    },
+    {
+      "id": "onet-51-6031-00-07",
+      "skillId": "work-4-a-3-a-2-f-3",
+      "form": "A",
+      "type": "mcq",
+      "difficulty": 1,
+      "prompt": "You have placed the fabric under the needle at the start mark. What must you do before you press the pedal to sew?",
+      "options": [
+        "Raise the needle plate",
+        "Lower the presser foot",
+        "Loosen the needle screw",
+        "Take out the bobbin case"
+      ],
+      "answerIndex": 1,
+      "explanation": "The presser foot holds the fabric against the feed so that it moves evenly. If you sew with the foot up, the thread tangles and the fabric does not feed.",
+      "points": 1
+    },
+    {
+      "id": "onet-51-6031-00-08",
+      "skillId": "work-4-a-3-a-2-f-3",
+      "form": "A",
+      "type": "mcq",
+      "difficulty": 2,
+      "prompt": "You must sew a pocket in exactly the same place on 200 shirts. What is the best way to position each pocket?",
+      "options": [
+        "Copy the position by eye from the shirt before",
+        "Measure the first and last shirts, and trust the rest",
+        "Pin each pocket where it looks level on the shirt",
+        "Mark each shirt with the same template before sewing"
+      ],
+      "answerIndex": 3,
+      "explanation": "A template puts the mark in the same place every time and is quick to use. When each shirt copies the one before it, small errors grow.",
+      "points": 1
+    },
+    {
+      "id": "onet-51-6031-00-09",
+      "skillId": "work-4-a-3-a-2-f-4",
+      "form": "A",
+      "type": "mcq",
+      "difficulty": 2,
+      "prompt": "You are sewing a visible line of stitches around a square flap and reach a sharp corner. How should you turn it?",
+      "options": [
+        "Keep sewing slowly and swing the fabric around",
+        "Stop with the needle up and pull the fabric around",
+        "Cut the thread and start again on the next side",
+        "Stop with the needle down, lift the foot and turn"
+      ],
+      "answerIndex": 3,
+      "explanation": "The needle in the fabric holds the exact corner point while you turn. With the needle up, the fabric can move and the corner will have a loose or wrong stitch.",
+      "points": 1
+    },
+    {
+      "id": "onet-51-6031-00-10",
+      "skillId": "work-4-a-3-a-2-f-4",
+      "form": "A",
+      "type": "mcq",
+      "difficulty": 3,
+      "prompt": "You are sewing a sleeve into an armhole. The pattern makes the sleeve edge slightly longer on purpose. Small folds keep forming near the end of the seam. What should you do?",
+      "options": [
+        "Trim the sleeve edge until it equals the armhole",
+        "Stretch the armhole for the last part of the seam",
+        "Spread the extra evenly between the notches as you sew",
+        "Push the extra fabric under the foot near the end"
+      ],
+      "answerIndex": 2,
+      "explanation": "The extra length gives the sleeve its shape, so it must be shared along the seam instead of collecting at the end. Trimming it would spoil the shape and fit.",
+      "points": 1
+    },
+    {
+      "id": "onet-51-6031-00-11",
+      "skillId": "work-4-a-3-a-2-s-4",
+      "form": "A",
+      "type": "mcq",
+      "difficulty": 1,
+      "prompt": "You need to take out a worn needle and fit a new one. What should you do first?",
+      "options": [
+        "Switch off the machine",
+        "Loosen the needle screw",
+        "Press the pedal lightly",
+        "Oil the needle bar"
+      ],
+      "answerIndex": 0,
+      "explanation": "With the machine off, it cannot start while your fingers are near the needle. Loosening the screw comes after the machine is safe.",
+      "points": 1
+    },
+    {
+      "id": "onet-51-6031-00-12",
+      "skillId": "work-4-a-3-a-2-s-4",
+      "form": "A",
+      "type": "mcq",
+      "difficulty": 2,
+      "prompt": "A needle breaks while you are sewing a child's jacket. You have switched off the machine. What should you do next?",
+      "options": [
+        "Find every piece of the broken needle",
+        "Fit a new needle and finish the jacket",
+        "Shake the jacket well and carry on sewing",
+        "Put the jacket with the finished pieces"
+      ],
+      "answerIndex": 0,
+      "explanation": "A hidden piece of metal could injure the child or damage the machine, so all the pieces must be found. Shaking the jacket does not prove that nothing is left inside.",
+      "points": 1
+    },
+    {
+      "id": "onet-51-6031-00-13",
+      "skillId": "work-4-a-3-a-2-an-3",
+      "form": "A",
+      "type": "mcq",
+      "difficulty": 2,
+      "prompt": "You have finished a seam on a machine without an automatic thread cutter. How should you take the fabric out?",
+      "options": [
+        "Pull the fabric hard until both threads break",
+        "Lift the foot, then pull with the needle still down",
+        "Raise the needle and foot, slide it out, cut the threads",
+        "Cut the threads under the foot as the machine slows down"
+      ],
+      "answerIndex": 2,
+      "explanation": "With the needle and foot up, the fabric comes out freely and the threads can be cut cleanly. Pulling while the needle is down can bend the needle and tear the fabric.",
+      "points": 1
+    },
+    {
+      "id": "onet-51-6031-00-14",
+      "skillId": "work-4-a-3-a-2-an-3",
+      "form": "A",
+      "type": "mcq",
+      "difficulty": 3,
+      "prompt": "As you take finished pieces from your machine, you see an oil spot on one of them. The next worker is waiting for your bundle of 20. The other 19 are clean. What should you do?",
+      "options": [
+        "Send all 20, because the next worker will see the spot",
+        "Tag and hold the one piece, and send the 19 with a note",
+        "Hold all 20 until the spot has been cleaned and has dried",
+        "Send all 20, with the spotted piece folded at the bottom"
+      ],
+      "answerIndex": 1,
+      "explanation": "The work keeps moving, the fault is clear to everyone and the count is still correct. Holding all 20 stops the line because of one piece.",
+      "points": 1
+    },
+    {
+      "id": "onet-51-6031-00-15",
+      "skillId": "work-4-a-1-b-2-j-1",
+      "form": "A",
+      "type": "mcq",
+      "difficulty": 1,
+      "prompt": "The order asks for 4 stitches in every centimetre. You count 20 stitches along 5 centimetres of seam. What does this show?",
+      "options": [
+        "The seam has too few stitches",
+        "The seam has too many stitches",
+        "The stitches are twice too long",
+        "The seam matches the order"
+      ],
+      "answerIndex": 3,
+      "explanation": "20 stitches divided by 5 centimetres is 4 stitches in each centimetre, which is what the order asks for.",
+      "points": 1
+    },
+    {
+      "id": "onet-51-6031-00-16",
+      "skillId": "work-4-a-1-b-2-j-1",
+      "form": "A",
+      "type": "mcq",
+      "difficulty": 2,
+      "prompt": "Before sewing, you notice that the sleeves look slightly darker than the shirt bodies. Both bundles have the same style and size. What should you check first?",
+      "options": [
+        "The number of pieces in each bundle",
+        "The length of the sleeves on the order",
+        "The thread colour listed for the shirt",
+        "The dye lot numbers on both bundles"
+      ],
+      "answerIndex": 3,
+      "explanation": "Fabric from different dye lots can differ slightly in shade, so the lot numbers must match before sewing. The thread colour does not explain why the fabric pieces differ.",
+      "points": 1
+    },
+    {
+      "id": "onet-51-6031-00-17",
+      "skillId": "work-4-a-3-a-1-f-10",
+      "form": "A",
+      "type": "short",
+      "difficulty": 2,
+      "prompt": "Your machine was used for thin cotton. The next order is thick denim, with a different thread. Describe how you would load the machine and make sure that it is ready.",
+      "checklist": [
+        "Fits a needle and thread that suit thick fabric",
+        "Threads every guide correctly and fits the matching bobbin the right way",
+        "Sews a test seam on scrap denim and adjusts the settings if needed"
+      ],
+      "points": 3
+    },
+    {
+      "id": "onet-51-6031-00-18",
+      "skillId": "work-4-a-3-a-2-f-1",
+      "form": "A",
+      "type": "short",
+      "difficulty": 2,
+      "prompt": "You must sew two layers of thin, slippery fabric together. The layers keep sliding apart, and the seam puckers (forms small folds). Describe how you would feed the fabric to get a flat, even seam.",
+      "checklist": [
+        "Lines up the edges or notches and holds the layers with pins, clips or similar",
+        "Sews at a controlled speed and guides the layers without pulling or pushing",
+        "Tests on scrap and adjusts the needle, tension or foot pressure for thin fabric"
+      ],
+      "points": 3
+    },
+    {
+      "id": "onet-51-6031-00-19",
+      "skillId": "work-4-a-3-a-2-f-3",
+      "form": "A",
+      "type": "short",
+      "difficulty": 2,
+      "prompt": "You are going to sew a zip into the back of a skirt. Describe how you would position and hold the zip and the fabric before you start sewing.",
+      "checklist": [
+        "Matches the zip to the marks or notches so that it is straight and level",
+        "Holds the zip in place with pins, basting (loose stitches) or tape",
+        "Fits a zip foot, or sets the fabric so the needle runs beside the teeth and not on them"
+      ],
+      "points": 3
+    },
+    {
+      "id": "onet-51-6031-00-20",
+      "skillId": "work-4-a-1-a-2-a-7",
+      "form": "A",
+      "type": "practical",
+      "difficulty": 3,
+      "prompt": "Practical task: You are sewing a large order, and the needle thread now breaks every few minutes. It worked well this morning. Write the steps you would take, in order, to find the cause and return to safe, good-quality sewing.",
+      "checklist": [
+        "Stops sewing and switches off the machine before working near the needle",
+        "Takes out the needle thread and threads it again, checking every guide",
+        "Checks that the needle is undamaged, the right size and fitted correctly",
+        "Checks the thread tension, the thread quality and for rough spots on the thread path",
+        "Tests on scrap fabric, checks the pieces already sewn, and calls a mechanic if it still breaks"
+      ],
+      "points": 5
+    }
+  ]
+}

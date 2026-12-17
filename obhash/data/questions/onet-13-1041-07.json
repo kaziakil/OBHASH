@@ -1,0 +1,336 @@
+{
+  "questions": [
+    {
+      "answerIndex": 2,
+      "difficulty": 2,
+      "explanation": "All sections of a technical file must match the latest validated data before submission. Submitting an outdated draft or planning to fix it after approval can delay review or lead to rejection.",
+      "form": "A",
+      "id": "onet-13-1041-07-01",
+      "options": [
+        "Submit the draft file now and update the summary after approval",
+        "Keep the draft summary because it passed earlier internal review",
+        "Revise the summary and links so the file matches the new data",
+        "Delete the sterilization section until the next annual review"
+      ],
+      "points": 1,
+      "prompt": "You are compiling a technical file for a medical device before market approval. Manufacturing sends updated sterilization validation data that differs from the summary in the draft file. What should you do next?",
+      "skillId": "work-4-a-3-b-6-n-5",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 0,
+      "difficulty": 3,
+      "explanation": "Once minimum case details are present, serious unexpected reactions must be reported on time while you request follow-up information. Holding the report for extra details risks missing a mandatory safety deadline.",
+      "form": "A",
+      "id": "onet-13-1041-07-02",
+      "options": [
+        "File the initial report on time and follow up for details",
+        "Hold the report until the doctor provides the missing data",
+        "Close the case as incomplete and log it internally only",
+        "Submit the report later as part of the annual safety summary"
+      ],
+      "points": 1,
+      "prompt": "A doctor reports a serious unexpected reaction for a patient using your company's drug, giving the patient's initials, drug name, and event, but omitting age and other medicines. The agency deadline is near. What should you do?",
+      "skillId": "work-4-a-3-b-6-n-5",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 3,
+      "difficulty": 1,
+      "explanation": "Providing a shared plan with standard templates and due dates keeps multi-team contributions consistent and on schedule. Allowing separate submissions or unformatted notes creates gaps and delays compilation.",
+      "form": "A",
+      "id": "onet-13-1041-07-03",
+      "options": [
+        "Permission for each team to submit its own files directly",
+        "Instructions to send raw notes without formatting or review",
+        "A summary of commercial launch plans and sales targets",
+        "A shared plan setting standard templates and due dates"
+      ],
+      "points": 1,
+      "prompt": "You are coordinating a product registration dossier with inputs from chemistry, clinical, and labeling teams. Each team uses different document templates and file names. What should you provide at the start?",
+      "skillId": "work-4-a-4-b-1-g-1",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 1,
+      "difficulty": 2,
+      "explanation": "Logging the request and checking both records before delivery ensures accurate, traceable responses during an inspection. Sending an inspector unguided or withholding training logs creates compliance risks.",
+      "form": "A",
+      "id": "onet-13-1041-07-04",
+      "options": [
+        "Ask the inspector to wait until after the closing meeting",
+        "Log the request, gather both records, and check completeness",
+        "Send the inspector to each department to collect files alone",
+        "Provide only the batch record since training logs are internal"
+      ],
+      "points": 1,
+      "prompt": "During a regulatory inspection, an inspector asks for a batch record and a training log that are stored in two different departments. How should you handle the request?",
+      "skillId": "work-4-a-4-b-1-g-1",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 1,
+      "difficulty": 2,
+      "explanation": "Changing an active-ingredient supplier can affect product quality and requires supporting data plus agency authorization before commercial sale. Waiting for a routine renewal or only updating internal systems violates approval conditions.",
+      "form": "A",
+      "id": "onet-13-1041-07-05",
+      "options": [
+        "Update the warehouse system and start commercial shipping",
+        "Gather supplier data and obtain agency change authorization",
+        "Wait until the next routine license renewal to notify the agency",
+        "Ask marketing to announce the new supplier on the website"
+      ],
+      "points": 1,
+      "prompt": "A manufacturing team plans to switch to a new active-ingredient supplier for an approved product. What documentation step must happen before selling product made with the new supplier?",
+      "skillId": "work-4-a-1-a-1-q-1",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 3,
+      "difficulty": 3,
+      "explanation": "A pre-submission meeting confirms the regulatory pathway and required tests before expensive validation begins. Running tests first risks repeating studies if the agency requires different endpoints or controls.",
+      "form": "A",
+      "id": "onet-13-1041-07-06",
+      "options": [
+        "Submit a marketing application using a standard device template",
+        "Let engineering run validation tests now and pick a pathway afterward",
+        "Market the device without approval by calling it a research tool",
+        "Request a pre-submission meeting to confirm pathway and tests"
+      ],
+      "points": 1,
+      "prompt": "Your company designed a novel diagnostic device that does not clearly fit any existing approval pathway. The engineering team wants to start expensive validation testing right away. What should you do first?",
+      "skillId": "work-4-a-1-a-1-q-1",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 0,
+      "difficulty": 1,
+      "explanation": "Filtering the expiry date column displays only rows within your chosen date range without altering the underlying data. Converting dates to text breaks date filtering and sorting.",
+      "form": "A",
+      "id": "onet-13-1041-07-07",
+      "options": [
+        "Filter on the expiry date column",
+        "Merge cells across the date rows",
+        "Protect the workbook with a password",
+        "Convert all dates into plain text"
+      ],
+      "points": 1,
+      "prompt": "You track 150 product licenses in an Excel sheet with columns for product name, country, and expiry date. You want to see only licenses expiring in the next 90 days. What tool should you use?",
+      "skillId": "excel",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 2,
+      "difficulty": 2,
+      "explanation": "COUNTBLANK counts empty cells in the status range, showing how many files are missing. COUNTA does the opposite by counting cells that already contain values.",
+      "form": "A",
+      "id": "onet-13-1041-07-08",
+      "options": [
+        "=COUNT(B2:B41)",
+        "=COUNTA(B2:B41)",
+        "=COUNTBLANK(B2:B41)",
+        "=SUM(B2:B41)"
+      ],
+      "points": 1,
+      "prompt": "Your Excel submission tracker lists 40 documents in rows 2 to 41. Column B shows review status, and missing files have blank cells in column B. Which formula counts how many files are missing?",
+      "skillId": "excel",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 0,
+      "difficulty": 2,
+      "explanation": "Editing the Slide Master applies consistent branding and slide numbering across all slides linked to those layouts. Editing only the title slide or notes pane leaves the rest of the deck unchanged.",
+      "form": "A",
+      "id": "onet-13-1041-07-09",
+      "options": [
+        "The Slide Master layout",
+        "Each slide's notes pane",
+        "The Slide Sorter view",
+        "Only the title slide text"
+      ],
+      "points": 1,
+      "prompt": "You are building a PowerPoint deck for an agency pre-submission meeting. To keep company branding and slide numbers uniform across 30 slides, what should you edit?",
+      "skillId": "sw-microsoft-powerpoint",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 2,
+      "difficulty": 3,
+      "explanation": "Inspect Document scans the deck for comments, hidden slides, and metadata so you can remove them before sharing. Setting a read-only recommendation does not delete internal notes from the file.",
+      "form": "A",
+      "id": "onet-13-1041-07-10",
+      "options": [
+        "Compress Pictures for email sharing",
+        "Save As with a read-only recommendation",
+        "Inspect Document to clear hidden data",
+        "Hide Slide on slides that have comments"
+      ],
+      "points": 1,
+      "prompt": "Your team reviewed a PowerPoint strategy deck using comments and hidden slides containing internal legal notes. You must send an editable file to an external regulatory consultant without sharing internal remarks. What should you run first?",
+      "skillId": "sw-microsoft-powerpoint",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 1,
+      "difficulty": 1,
+      "explanation": "Approved labeling is part of the legal product authorization, so dose changes require regulatory review and agency approval where applicable. Changing package text freely after launch violates regulatory compliance.",
+      "form": "A",
+      "id": "onet-13-1041-07-11",
+      "options": [
+        "Marketing teams only need internal design sign-off for text",
+        "Product labels are governed by official agency approval",
+        "Dose updates only require telling local retail pharmacies",
+        "Package text can change freely once sales have started"
+      ],
+      "points": 1,
+      "prompt": "A company holds marketing approval for a medicine and wants to change its approved dose instructions on the package label. Why must Regulatory Affairs review this change?",
+      "skillId": "onet-law-and-government",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 3,
+      "difficulty": 2,
+      "explanation": "Guidance reflects the agency's current expectations rather than strict law, so companies either follow it or scientifically justify an equivalent approach. Ignoring guidance completely risks delays during submission review.",
+      "form": "A",
+      "id": "onet-13-1041-07-12",
+      "options": [
+        "Ignore guidance completely because it has no effect on reviews",
+        "Treat guidance as a criminal law that forbids all alternatives",
+        "Wait five years before reading any new guidance documents",
+        "Follow the agency's thinking, or justify an equivalent method"
+      ],
+      "points": 1,
+      "prompt": "A regulatory agency publishes a new guidance document proposing a different testing method than your company uses. How should you treat guidance compared to a binding regulation?",
+      "skillId": "onet-law-and-government",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 3,
+      "difficulty": 2,
+      "explanation": "Potential glass particles in a sterile injection pose a direct patient safety hazard, requiring immediate quarantine, risk assessment, and recall action. Waiting for complaints or continuing sales puts patients at risk.",
+      "form": "A",
+      "id": "onet-13-1041-07-13",
+      "options": [
+        "Keep selling the batches while quietly testing retained samples",
+        "Wait for customer complaints before notifying the agency",
+        "Replace the labels on unsold stock and ship them normally",
+        "Quarantine stock, assess risk, and prepare a market recall"
+      ],
+      "points": 1,
+      "prompt": "Quality control finds that three distributed batches of a sterile injection may contain glass particles. Sales warns that stopping shipments will cause a shortage. What should you recommend?",
+      "skillId": "onet-judgment-and-decision-making",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 1,
+      "difficulty": 3,
+      "explanation": "Submissions must contain final, verified data, even when conclusions appear unchanged. Filing a known draft table or planning an informal swap later compromises data integrity and can trigger a refusal.",
+      "form": "A",
+      "id": "onet-13-1041-07-14",
+      "options": [
+        "Submit now and quietly swap the page during agency review",
+        "Pause filing, replace with the final table, and re-verify",
+        "Submit as is and add a footnote explaining the draft table",
+        "Remove the statistical table completely to avoid conflict"
+      ],
+      "points": 1,
+      "prompt": "Two days before a major submission deadline, you find that a clinical study report cites a draft statistical table instead of the final locked table, though the main conclusion is unchanged. Marketing urges submitting on time. What should you do?",
+      "skillId": "onet-judgment-and-decision-making",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 2,
+      "difficulty": 1,
+      "explanation": "Official agency bulletins and international standards organizations publish authoritative regulatory updates. Competitor press releases or forum posts are unofficial and may omit critical compliance details.",
+      "form": "A",
+      "id": "onet-13-1041-07-15",
+      "options": [
+        "Competitor press releases and social media posts",
+        "Internal sales forecasts and quarterly revenue reports",
+        "Official agency bulletins and international standards",
+        "Unverified blog summaries from industry forums"
+      ],
+      "points": 1,
+      "prompt": "To keep your company's regulatory knowledge base accurate for products sold in multiple regions, which source should you monitor regularly?",
+      "skillId": "work-4-a-2-b-3-a-6",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 0,
+      "difficulty": 2,
+      "explanation": "Performing a gap analysis identifies which tests or files need updating within the standard's transition period. Simply swapping the standard number creates false compliance claims, while waiting for an audit risks missing deadlines.",
+      "form": "A",
+      "id": "onet-13-1041-07-16",
+      "options": [
+        "Run a gap analysis against current files and alert teams",
+        "Save the PDF in a folder and wait for the next audit",
+        "Recall all three approved devices from hospitals at once",
+        "Replace the old standard number without changing test data"
+      ],
+      "points": 1,
+      "prompt": "An international safety standard referenced in three of your company's approved medical devices is updated with stricter testing rules. After reading the new standard, what should you do next?",
+      "skillId": "work-4-a-2-b-3-a-6",
+      "type": "mcq"
+    },
+    {
+      "checklist": [
+        "Assigns each question to the responsible team with internal due dates earlier than the agency deadline",
+        "Reviews and combines all answers into one consistent, complete response package",
+        "Tracks progress and checks that supporting data matches every answer before filing"
+      ],
+      "difficulty": 2,
+      "form": "A",
+      "id": "onet-13-1041-07-17",
+      "points": 3,
+      "prompt": "A regulatory agency sends a list of 12 questions about your pending product submission, with a strict response deadline. Several questions involve chemistry, clinical, and labeling teams. In 2 to 5 sentences, explain how you will coordinate the team to prepare the response.",
+      "skillId": "work-4-a-4-b-1-g-1",
+      "type": "short"
+    },
+    {
+      "checklist": [
+        "Checks the agency's renewal rules, required forms, fees, and filing deadline",
+        "Collects updated product, quality, and safety documents from internal teams",
+        "Submits the complete renewal package early enough for agency review before expiry"
+      ],
+      "difficulty": 2,
+      "form": "A",
+      "id": "onet-13-1041-07-18",
+      "points": 3,
+      "prompt": "Your company plans to keep selling an approved diagnostic kit in another country, and its marketing license expires in six months. In 2 to 5 sentences, explain what you do to obtain the renewal authorization on time.",
+      "skillId": "work-4-a-1-a-1-q-1",
+      "type": "short"
+    },
+    {
+      "checklist": [
+        "Finds and removes duplicate case IDs using Remove Duplicates or conditional formatting",
+        "Standardizes the date column into one consistent Excel date format",
+        "Uses filters or sorting to check for blank fields or unexpected values before summarizing"
+      ],
+      "difficulty": 2,
+      "form": "A",
+      "id": "onet-13-1041-07-19",
+      "points": 3,
+      "prompt": "You receive an Excel sheet of 500 adverse event cases from regional offices to prepare an annual safety summary. Some rows have duplicate case IDs and inconsistent date formats. In 2 to 5 sentences, describe the Excel steps you take to clean and verify the data.",
+      "skillId": "excel",
+      "type": "short"
+    },
+    {
+      "checklist": [
+        "Gathers batch numbers, distribution records, quantities shipped, and stability test results",
+        "Drafts the formal recall notification and health risk summary for the regulatory agency",
+        "Prepares clear recall letters and return instructions for distributors, pharmacies, or customers",
+        "Logs internal corrective action and quarantine records for remaining inventory",
+        "Compiles reconciliation and effectiveness check reports to document closure for the agency"
+      ],
+      "difficulty": 3,
+      "form": "A",
+      "id": "onet-13-1041-07-20",
+      "points": 5,
+      "prompt": "Practical task: Stability testing reveals an approved medicine loses potency before its printed expiry date across two distributed batches. Management decides to recall both batches. List, in order, the steps you take to prepare the required regulatory and compliance documentation.",
+      "skillId": "work-4-a-3-b-6-n-5",
+      "type": "practical"
+    }
+  ],
+  "reviewed": false,
+  "roleId": "onet-13-1041-07"
+}

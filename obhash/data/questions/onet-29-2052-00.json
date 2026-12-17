@@ -1,0 +1,336 @@
+{
+  "roleId": "onet-29-2052-00",
+  "reviewed": false,
+  "questions": [
+    {
+      "id": "onet-29-2052-00-01",
+      "skillId": "work-4-a-2-a-2-e-4",
+      "form": "A",
+      "type": "mcq",
+      "difficulty": 2,
+      "prompt": "Two patients with the same full name have medicine ready to collect. A woman gives that name at the counter. What is the safest way to choose the right bag?",
+      "options": [
+        "Read out the address on one bag and ask her if it is correct",
+        "Ask her to tell you her date of birth and check it on the bag",
+        "Ask her if she is the patient whose name is printed on the bag",
+        "Give her the bag that was made ready first and check the receipt"
+      ],
+      "answerIndex": 1,
+      "explanation": "She must supply a second detail herself, which you then match. If you read details aloud, a person may agree without listening carefully.",
+      "points": 1
+    },
+    {
+      "id": "onet-29-2052-00-02",
+      "skillId": "work-4-a-2-a-2-e-4",
+      "form": "A",
+      "type": "mcq",
+      "difficulty": 3,
+      "prompt": "You receive a prescription for a penicillin antibiotic. The profile says \"no known allergies.\" The patient mentions that a similar medicine once gave him a rash. What should you do?",
+      "options": [
+        "Add the rash to his profile, then fill the prescription as written",
+        "Ask how bad the rash was, and fill the prescription if it was mild",
+        "Tell the pharmacist now and wait for a decision before filling",
+        "Fill the prescription and add a label that warns about rashes"
+      ],
+      "answerIndex": 2,
+      "explanation": "A possible allergy needs the pharmacist's judgement before the medicine is prepared. Deciding that the rash was mild enough is not a technician's decision.",
+      "points": 1
+    },
+    {
+      "id": "onet-29-2052-00-03",
+      "skillId": "work-4-a-4-c-1-a-6",
+      "form": "A",
+      "type": "mcq",
+      "difficulty": 1,
+      "prompt": "A clinic phones for the pharmacist, who is busy with a patient. The caller agrees to leave a message. What should you write down?",
+      "options": [
+        "That a clinic called and will probably call again later today",
+        "The caller's name only, because the pharmacist knows the clinic",
+        "The caller's name, number, reason and the time of the call",
+        "Your own guess at the answer, so the pharmacist can confirm it"
+      ],
+      "answerIndex": 2,
+      "explanation": "The pharmacist can then return the call quickly and know what it is about. A name alone does not show how urgent it is or where to call.",
+      "points": 1
+    },
+    {
+      "id": "onet-29-2052-00-04",
+      "skillId": "work-4-a-4-c-1-a-6",
+      "form": "A",
+      "type": "mcq",
+      "difficulty": 2,
+      "prompt": "A supplier delivers medicines. The invoice lists ten boxes of one item, but you count eight. What should you do?",
+      "options": [
+        "Sign for ten boxes and expect the other two in the next delivery",
+        "Enter ten boxes into stock, so that the records match the invoice",
+        "Send back the whole delivery and wait for a completely new one",
+        "Record eight boxes received and report the shortage promptly"
+      ],
+      "answerIndex": 3,
+      "explanation": "Records must show what really arrived, and the shortage must be followed up. Entering ten would make the stock count false and could hide a loss.",
+      "points": 1
+    },
+    {
+      "id": "onet-29-2052-00-05",
+      "skillId": "work-4-a-3-b-1-f-6",
+      "form": "A",
+      "type": "mcq",
+      "difficulty": 2,
+      "prompt": "A prescription says: \"Take 1 tablet three times a day for 10 days, then 1 tablet twice a day for 5 days.\" What quantity should you enter?",
+      "options": [
+        "40 tablets",
+        "45 tablets",
+        "30 tablets",
+        "35 tablets"
+      ],
+      "answerIndex": 0,
+      "explanation": "The first part needs 3 x 10 = 30 and the second needs 2 x 5 = 10, which makes 40. An entry of 45 wrongly uses three a day for all 15 days.",
+      "points": 1
+    },
+    {
+      "id": "onet-29-2052-00-06",
+      "skillId": "work-4-a-3-b-1-f-6",
+      "form": "A",
+      "type": "mcq",
+      "difficulty": 3,
+      "prompt": "You are entering a handwritten prescription. The drug name could be read as either of two medicines. Both come in the strength written. The patient has taken one of them before. What should you do?",
+      "options": [
+        "Enter the one on the patient's profile, since it was used before",
+        "Stop and ask the pharmacist to confirm it with the prescriber",
+        "Enter the more common one and leave a note for the final check",
+        "Ask the patient what the doctor is treating and choose from that"
+      ],
+      "answerIndex": 1,
+      "explanation": "Only the prescriber can say which medicine was meant. The profile is tempting, but the doctor may have changed the treatment on purpose.",
+      "points": 1
+    },
+    {
+      "id": "onet-29-2052-00-07",
+      "skillId": "excel",
+      "form": "A",
+      "type": "mcq",
+      "difficulty": 1,
+      "prompt": "Your Excel stock list has columns for medicine, quantity and expiry date. You want the items that expire soonest at the top. What should you do?",
+      "options": [
+        "Sort the whole list by expiry date, newest to oldest",
+        "Sort the whole list by expiry date, oldest to newest",
+        "Sort the expiry date column alone, oldest to newest",
+        "Sort the whole list by quantity, smallest to largest"
+      ],
+      "answerIndex": 1,
+      "explanation": "The earliest dates come first and each row stays together. Sorting the date column alone would attach dates to the wrong medicines.",
+      "points": 1
+    },
+    {
+      "id": "onet-29-2052-00-08",
+      "skillId": "excel",
+      "form": "A",
+      "type": "mcq",
+      "difficulty": 2,
+      "prompt": "In an Excel sheet, B2 holds current stock and C2 holds the minimum level. You must order when stock is at or below the minimum. Which formula gives the right status?",
+      "options": [
+        "=IF(B2<C2,\"Order\",\"OK\")",
+        "=IF(B2>=C2,\"Order\",\"OK\")",
+        "=IF(B2<=C2,\"Order\",\"OK\")",
+        "=IF(C2<=B2,\"Order\",\"OK\")"
+      ],
+      "answerIndex": 2,
+      "explanation": "The sign <= covers both \"below\" and \"at\" the minimum. Using only < would miss items that have just reached the minimum.",
+      "points": 1
+    },
+    {
+      "id": "onet-29-2052-00-09",
+      "skillId": "sw-microsoft-powerpoint",
+      "form": "A",
+      "type": "mcq",
+      "difficulty": 2,
+      "prompt": "You are making a 30-slide PowerPoint to train new pharmacy staff. The pharmacy logo must be in the same place on every slide, including slides added later. What is the best way?",
+      "options": [
+        "Add the logo once in the Slide Master",
+        "Paste the logo on each slide one at a time",
+        "Add the logo to the notes area of each slide",
+        "Paste the logo on slide one and use a transition"
+      ],
+      "answerIndex": 0,
+      "explanation": "The Slide Master controls what appears on all slides that use it, including new ones. Pasting by hand is slow, uneven, and misses slides added later.",
+      "points": 1
+    },
+    {
+      "id": "onet-29-2052-00-10",
+      "skillId": "sw-microsoft-powerpoint",
+      "form": "A",
+      "type": "mcq",
+      "difficulty": 3,
+      "prompt": "You will present the steps for receiving refrigerated medicines to 15 colleagues. Your one slide has 12 long lines in small text. Staff must also be able to follow the steps later. What is the best change?",
+      "options": [
+        "Keep the slide and read every line aloud slowly during the talk",
+        "Keep the slide and make each line appear with its own animation",
+        "Reduce the font size further, so that there is more empty space",
+        "Use a few short slides with photos, and hand out the full steps"
+      ],
+      "answerIndex": 3,
+      "explanation": "Short slides are easy to follow in the room, and the handout gives the detail later. Animation reveals the lines one by one but leaves the text too long and small.",
+      "points": 1
+    },
+    {
+      "id": "onet-29-2052-00-11",
+      "skillId": "onet-customer-and-personal-service",
+      "form": "A",
+      "type": "mcq",
+      "difficulty": 1,
+      "prompt": "A customer holds two cold remedies and asks you which one is safe with her blood pressure tablets. What should you do?",
+      "options": [
+        "Ask the pharmacist to advise her",
+        "Choose the one with fewer ingredients",
+        "Read both labels and choose one for her",
+        "Suggest the one that most customers buy"
+      ],
+      "answerIndex": 0,
+      "explanation": "Advice on whether medicines are safe together is the pharmacist's job. Reading the labels yourself may seem helpful, but some cold remedies can raise blood pressure.",
+      "points": 1
+    },
+    {
+      "id": "onet-29-2052-00-12",
+      "skillId": "onet-customer-and-personal-service",
+      "form": "A",
+      "type": "mcq",
+      "difficulty": 2,
+      "prompt": "A customer was told that his medicine would be ready at 5 p.m. He arrives, but the item is out of stock until tomorrow. He is annoyed. What is the best response?",
+      "options": [
+        "Say that the supplier is to blame and that nothing can be done",
+        "Ask him to take a seat and hope that the delivery comes early",
+        "Tell him to come back tomorrow and then serve the next customer",
+        "Apologize, explain the delay, and find out what options he has"
+      ],
+      "answerIndex": 3,
+      "explanation": "He needs honesty and a way forward, such as a part supply or another pharmacy, if the pharmacist agrees. Sending him away does not check whether he will run out of medicine.",
+      "points": 1
+    },
+    {
+      "id": "onet-29-2052-00-13",
+      "skillId": "onet-medicine-and-dentistry",
+      "form": "A",
+      "type": "mcq",
+      "difficulty": 2,
+      "prompt": "A delivery includes unopened insulin pens. They arrived cold and in good condition. Where should you store them?",
+      "options": [
+        "In the freezer, so that they stay usable for longer",
+        "On the normal shelf, next to the other diabetes items",
+        "In the medicine refrigerator, away from any ice",
+        "In the locked cupboard, kept at room temperature"
+      ],
+      "answerIndex": 2,
+      "explanation": "Unopened insulin is kept refrigerated but must not freeze, because freezing damages it. A freezer does not extend its life; frozen insulin must be discarded.",
+      "points": 1
+    },
+    {
+      "id": "onet-29-2052-00-14",
+      "skillId": "onet-medicine-and-dentistry",
+      "form": "A",
+      "type": "mcq",
+      "difficulty": 3,
+      "prompt": "A patient cannot swallow his new tablets and plans to crush them into yogurt. You see that the label says \"extended release.\" What should you do?",
+      "options": [
+        "Tell him that yogurt is fine if he eats all of it at once",
+        "Tell him to cut each tablet in half, because that is gentler",
+        "Tell him to crush them but take them at longer intervals",
+        "Tell him not to crush them, and bring in the pharmacist"
+      ],
+      "answerIndex": 3,
+      "explanation": "Crushing an extended-release tablet can release the whole dose at once, which may be dangerous. The pharmacist can arrange a form that he can swallow.",
+      "points": 1
+    },
+    {
+      "id": "onet-29-2052-00-15",
+      "skillId": "empathy",
+      "form": "A",
+      "type": "mcq",
+      "difficulty": 1,
+      "prompt": "A customer collecting her first diabetes medicine says quietly, \"I only found out yesterday. I can't believe it.\" What is the best reply?",
+      "options": [
+        "\"Don't worry. Lots of people have it and they are fine.\"",
+        "\"That sounds hard. Would it help to talk it through?\"",
+        "\"At least they found it early. It could be much worse.\"",
+        "\"I see. Please sign here and I will get your medicine.\""
+      ],
+      "answerIndex": 1,
+      "explanation": "It shows that you heard her feeling and offers support, including time with the pharmacist. Telling her not to worry is meant kindly but brushes her feeling aside.",
+      "points": 1
+    },
+    {
+      "id": "onet-29-2052-00-16",
+      "skillId": "empathy",
+      "form": "A",
+      "type": "mcq",
+      "difficulty": 2,
+      "prompt": "A man phones and says angrily that his tablets look different this month and that nobody listens to him. What should you do first?",
+      "options": [
+        "Let him finish, then repeat the problem back to him to check it",
+        "Interrupt politely to say that tablet makers often change colors",
+        "Ask him to call back later, when he is ready to speak calmly",
+        "Transfer him at once, so that he can tell someone else about it"
+      ],
+      "answerIndex": 0,
+      "explanation": "Listening and repeating the problem shows that he has been heard and gets the facts right for the pharmacist. A quick explanation may be wrong, because the change could be a real error.",
+      "points": 1
+    },
+    {
+      "id": "onet-29-2052-00-17",
+      "skillId": "work-4-a-4-c-1-a-6",
+      "form": "A",
+      "type": "short",
+      "difficulty": 2,
+      "prompt": "A person phones and says she works at a hospital. She asks you to email a patient's full medicine list to a personal email address right away. You do not know her. Describe how you would handle this request.",
+      "checklist": [
+        "Does not share any patient information before the caller and the need are confirmed",
+        "Checks the caller, for example by calling the hospital back on a number from a trusted source",
+        "Involves the pharmacist and uses an approved, secure way to send information, or records the request"
+      ],
+      "points": 3
+    },
+    {
+      "id": "onet-29-2052-00-18",
+      "skillId": "work-4-a-3-b-1-f-6",
+      "form": "A",
+      "type": "short",
+      "difficulty": 2,
+      "prompt": "You are entering a new prescription. It shows the patient, the medicine and the strength, but the directions say only \"use as directed.\" The patient says she was not told how to take it. Explain what you would do.",
+      "checklist": [
+        "Does not guess or enter usual directions from memory",
+        "Passes it to the pharmacist so that the directions can be confirmed with the prescriber",
+        "Enters the confirmed directions exactly and records the clarification"
+      ],
+      "points": 3
+    },
+    {
+      "id": "onet-29-2052-00-19",
+      "skillId": "excel",
+      "form": "A",
+      "type": "short",
+      "difficulty": 2,
+      "prompt": "An Excel sheet lists 600 expired items thrown away this year, one row each, with medicine name and quantity. Some names are spelled in two or three ways. Your manager wants the total quantity wasted for each medicine. How would you do it?",
+      "checklist": [
+        "Makes the medicine names consistent before adding up",
+        "Uses a PivotTable or SUMIF to total the quantity for each medicine",
+        "Checks the result, for example by comparing the grand total with the sum of the original column"
+      ],
+      "points": 3
+    },
+    {
+      "id": "onet-29-2052-00-20",
+      "skillId": "work-4-a-2-a-2-e-4",
+      "form": "A",
+      "type": "practical",
+      "difficulty": 3,
+      "prompt": "Practical task: A new patient gives you a written prescription for two medicines. She has never used your pharmacy. List the steps you would take, in order, from receiving the prescription until the medicines are handed to her. Show how you make sure that her information is right.",
+      "checklist": [
+        "Confirms her full name and a second detail, such as date of birth, and creates a profile with contact details",
+        "Asks about and records allergies, current medicines and health conditions",
+        "Checks that the prescription is complete and readable, and passes any problem to the pharmacist",
+        "Enters and prepares the medicines, checks label and product against the prescription, and gets the pharmacist's final check",
+        "Confirms her identity again when handing over and offers time with the pharmacist for advice"
+      ],
+      "points": 5
+    }
+  ]
+}

@@ -1,0 +1,336 @@
+{
+  "questions": [
+    {
+      "answerIndex": 1,
+      "difficulty": 2,
+      "explanation": "A bank reconciliation separates normal timing differences, like pending customer transfers, from real errors or missing entries. Writing off the gap or moving reserves before verifying the items can distort financial records.",
+      "form": "A",
+      "id": "onet-11-3031-01-01",
+      "options": [
+        "Record the full difference immediately as an uncategorized bank fee",
+        "List cleared and pending items in a bank reconciliation",
+        "Ask the bank to freeze and reverse both supplier payments",
+        "Transfer reserve cash immediately to eliminate the ledger gap"
+      ],
+      "points": 1,
+      "prompt": "Your daily bank balance is 25,000 lower than your accounting cash ledger at month-end. Two large supplier payments cleared the bank today, and one customer transfer has not arrived. What should you do first?",
+      "skillId": "work-4-a-1-a-2-c-4",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 3,
+      "difficulty": 3,
+      "explanation": "The cash strain comes from cash tied up in unpaid invoices and extra stock, so speeding collections and pacing purchases restores liquidity. Lowering the reserve target only hides the liquidity drop without fixing the cash cycle.",
+      "form": "A",
+      "id": "onet-11-3031-01-02",
+      "options": [
+        "Borrow long-term debt to fund routine weekly operating expenses",
+        "Lower the cash reserve policy until sales growth slows down",
+        "Give customers longer payment terms to keep sales growing",
+        "Speed up invoice collections and pace inventory purchases"
+      ],
+      "points": 1,
+      "prompt": "Sales grew 20% this quarter, yet operating cash fell below your minimum reserve. Customer payment times doubled to 60 days while inventory purchases rose. Which action best fixes the root cash strain?",
+      "skillId": "work-4-a-1-a-2-c-4",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 2,
+      "difficulty": 1,
+      "explanation": "Controllers are responsible for ensuring regulatory reports are accurate, complete, and submitted before deadlines. Filing unverified estimates or skipping internal review creates compliance penalties and reporting errors.",
+      "form": "A",
+      "id": "onet-11-3031-01-03",
+      "options": [
+        "Ask external auditors to sign the report without internal review",
+        "Submit estimated numbers early and correct them after the deadline",
+        "Verify the report is accurate, complete, and filed on time",
+        "Delegate the filing to sales staff to reduce finance workload"
+      ],
+      "points": 1,
+      "prompt": "Your organization must submit an annual financial report to a government regulator by a fixed deadline. As controller, what is your primary responsibility regarding this filing?",
+      "skillId": "work-4-a-1-a-2-k-4",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 0,
+      "difficulty": 2,
+      "explanation": "Combining vendor setup, invoice approval, and payment release removes independent checks, making fraud easy to hide. Fast payments or extra bank logins are not the core control failure.",
+      "form": "A",
+      "id": "onet-11-3031-01-04",
+      "options": [
+        "A single person can create fake vendors and steal funds",
+        "Bank fees will increase because one user logs in repeatedly",
+        "Vendor discounts are missed because invoices clear too quickly",
+        "Auditors will require daily inventory counts for every vendor"
+      ],
+      "points": 1,
+      "prompt": "During a compliance check, you find that one clerk creates new vendor profiles, approves their invoices, and releases bank payments. What compliance risk does this create?",
+      "skillId": "work-4-a-1-a-2-k-4",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 0,
+      "difficulty": 2,
+      "explanation": "A short-term credit line matches the three-month gap and lets you repay as seasonal cash arrives. Long-term debt locks in unnecessary interest costs long after the inventory sells.",
+      "form": "A",
+      "id": "onet-11-3031-01-05",
+      "options": [
+        "Use a short-term credit line and repay after peak sales",
+        "Issue twenty-year debt to cover the three-month purchase",
+        "Sell core factory machines to raise temporary cash quickly",
+        "Delay employee payroll taxes until peak season finishes"
+      ],
+      "points": 1,
+      "prompt": "A seasonal business expects a three-month cash shortfall while buying inventory before peak sales, followed by strong cash inflows. Which funding option best fits this need?",
+      "skillId": "work-4-a-2-b-1-h-5",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 2,
+      "difficulty": 3,
+      "explanation": "Matching 400,000 to a four-month liquid instrument protects the upcoming purchase while letting the 100,000 earn higher returns. Locking everything for two years risks penalties or a cash shortage at month four.",
+      "form": "A",
+      "id": "onet-11-3031-01-06",
+      "options": [
+        "Lock all 500,000 in a two-year deposit to maximize interest income",
+        "Spend all 500,000 early on extra equipment to avoid price increases",
+        "Match 400,000 to four-month liquid assets and 100,000 longer",
+        "Keep all 500,000 in a zero-interest account to preserve flexibility"
+      ],
+      "points": 1,
+      "prompt": "Your organization holds 500,000 in cash above its reserve target. You need 400,000 in four months for a scheduled equipment purchase, and the remaining 100,000 has no planned use for two years. How should you allocate the surplus?",
+      "skillId": "work-4-a-2-b-1-h-5",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 3,
+      "difficulty": 1,
+      "explanation": "SUMIF checks each row in A2:A25 for Marketing and adds the matching amounts from B2:B25. COUNTIF only counts how many matching rows exist rather than totaling the amounts.",
+      "form": "A",
+      "id": "onet-11-3031-01-07",
+      "options": [
+        "Use VLOOKUP to combine all Marketing expense values",
+        "Use COUNTIF to add up the Marketing expense amounts",
+        "Use SUM to total the entire B2:B25 expense range",
+        "Use SUMIF on A2:A25 for Marketing and sum B2:B25"
+      ],
+      "points": 1,
+      "prompt": "In Microsoft Excel, you track monthly expenses in cells B2:B25 and want the total only for rows where column A says \"Marketing\". Which function should you use?",
+      "skillId": "excel",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 1,
+      "difficulty": 2,
+      "explanation": "Adding dollar signs creates an absolute reference ($B$2) so the formula always points to cell B2 when copied across columns. Formatting as text prevents calculation rather than locking references.",
+      "form": "A",
+      "id": "onet-11-3031-01-08",
+      "options": [
+        "Use B2:M2 inside the formula to keep one rate",
+        "Write $B$2 in the formula to lock the cell reference",
+        "Format cell B2 as text before copying the formula right",
+        "Wrap the formula in IFERROR to block cell shifting"
+      ],
+      "points": 1,
+      "prompt": "In a Microsoft Excel cash flow model, cell B2 holds one fixed interest rate used across twelve monthly columns. When you copy =B5*B2 across columns C to M, the reference shifts to C2 and D2. What fixes this?",
+      "skillId": "excel",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 3,
+      "difficulty": 2,
+      "explanation": "A simple bar chart lets executives compare actual and budgeted cash flow at a glance. Pasting a dense ledger or a sixteen-slice pie chart hides the main variance.",
+      "form": "A",
+      "id": "onet-11-3031-01-09",
+      "options": [
+        "Paste the full forty-row accounting ledger onto one slide",
+        "Read the raw numbers aloud while showing only a blank slide",
+        "Use a pie chart with sixteen tiny slices for weekly expenses",
+        "Show a simple bar chart comparing actual and budget figures"
+      ],
+      "points": 1,
+      "prompt": "You are building a Microsoft PowerPoint slide for executives to show quarterly operating cash flow against budget. Which visual approach communicates the variance most clearly?",
+      "skillId": "sw-microsoft-powerpoint",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 1,
+      "difficulty": 3,
+      "explanation": "Hidden slides, Speaker Notes, and matching-color text remain inside the PowerPoint file and can be read by email recipients. Keeping confidential salary details in a separate document ensures they are never shared in the file.",
+      "form": "A",
+      "id": "onet-11-3031-01-10",
+      "options": [
+        "Place salary details onto hidden slides inside the deck",
+        "Store private salary notes outside the PowerPoint file",
+        "Put salary details in Speaker Notes for Presenter View",
+        "Set salary text color to match the slide background"
+      ],
+      "points": 1,
+      "prompt": "You are preparing a Microsoft PowerPoint budget deck for department heads that will also be emailed afterward. You want private salary details visible to you while presenting, but never in the emailed file. What should you do?",
+      "skillId": "sw-microsoft-powerpoint",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 0,
+      "difficulty": 1,
+      "explanation": "Under accrual accounting, revenue is recorded when services are delivered, not when cash arrives later. Recording it in January follows cash accounting and misstates December performance.",
+      "form": "A",
+      "id": "onet-11-3031-01-11",
+      "options": [
+        "December, when the service was delivered",
+        "January, when the customer payment arrives",
+        "Equally split between December and January",
+        "February, after the annual audit starts"
+      ],
+      "points": 1,
+      "prompt": "In accrual accounting, your company delivers consulting services in December, sends the invoice in December, and receives cash in January. In which month should the revenue be recorded?",
+      "skillId": "onet-economics-and-accounting",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 2,
+      "difficulty": 2,
+      "explanation": "A 6% annual rate costs only about 0.5% over 30 days, which is much smaller than the 2% discount saved. Comparing 6% directly to 2% ignores that one rate is annual and the other is for 30 days.",
+      "form": "A",
+      "id": "onet-11-3031-01-12",
+      "options": [
+        "Skip the discount because borrowing always lowers net profit",
+        "Skip the discount because 6% annual interest exceeds 2%",
+        "Take the discount because 6% a year costs less for 30 days",
+        "Pay after 60 days so you avoid paying interest altogether"
+      ],
+      "points": 1,
+      "prompt": "A supplier offers a 2% discount for paying 30 days early. Your company has access to a short-term credit line at 6% annual interest. Should you take the discount?",
+      "skillId": "onet-economics-and-accounting",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 2,
+      "difficulty": 2,
+      "explanation": "Clear written limits, dual sign-offs, and regular log reviews let managers handle routine payments while preventing unauthorized transfers. Verbal approvals or unlimited access remove accountability and audit trails.",
+      "form": "A",
+      "id": "onet-11-3031-01-13",
+      "options": [
+        "Give managers unlimited transfer access to speed up daily work",
+        "Allow verbal approvals by phone to reduce paperwork delays",
+        "Set written limits, require two sign-offs, and review logs",
+        "Let each manager write their own approval limits each month"
+      ],
+      "points": 1,
+      "prompt": "As corporate treasurer, you want to delegate routine invoice payments up to 5,000 to two regional finance managers without weakening financial control. What policy should you put in place?",
+      "skillId": "onet-administration-and-management",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 0,
+      "difficulty": 3,
+      "explanation": "Requiring a quantified forecast lets leadership weigh whether the extra travel spending justifies cutting other budgets or raising targets. Automatic rejection risks missing growth, while immediate approval bypasses budget discipline.",
+      "form": "A",
+      "id": "onet-11-3031-01-14",
+      "options": [
+        "Ask for a revenue forecast and review budget trade-offs",
+        "Approve the full increase immediately so sales are not delayed",
+        "Reject the request automatically just because it arrived late",
+        "Shift funds silently from another department to cover the gap"
+      ],
+      "points": 1,
+      "prompt": "Two weeks before annual budget approval, a division head submits a late request to double travel spending, arguing sales will drop otherwise. How should you handle this as controller?",
+      "skillId": "onet-administration-and-management",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 1,
+      "difficulty": 1,
+      "explanation": "Reviewing bills and usage logs identifies whether the spike came from a billing error, equipment leak, or extra shifts. Raising the budget or switching vendors without facts risks fixing the wrong problem.",
+      "form": "A",
+      "id": "onet-11-3031-01-15",
+      "options": [
+        "Increase next year's utility budget by 40% right away",
+        "Check meter bills, usage logs, and billing errors first",
+        "Blame the plant manager and freeze all plant hiring",
+        "Switch utility providers before reviewing this month's bill"
+      ],
+      "points": 1,
+      "prompt": "Monthly utility costs in one plant jumped 40% above budget with no rate change reported. What should you do first to solve this issue?",
+      "skillId": "onet-complex-problem-solving",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 3,
+      "difficulty": 2,
+      "explanation": "Using the backup bank's credit line covers the temporary gap so all staff are paid on time, avoiding wage compliance breaches. Paying only managers or waiting days creates legal and morale problems.",
+      "form": "A",
+      "id": "onet-11-3031-01-16",
+      "options": [
+        "Wait silently until the main bank restores service next week",
+        "Pay senior managers in full and delay all other employees",
+        "Cancel the payroll run and pay double next month instead",
+        "Draw the backup credit line to pay everyone on time"
+      ],
+      "points": 1,
+      "prompt": "Your main bank has a system outage on payroll day, blocking transfers. A backup bank holds half the needed cash, and you have an unused credit line there. What should you do?",
+      "skillId": "onet-complex-problem-solving",
+      "type": "mcq"
+    },
+    {
+      "checklist": [
+        "Reviews the split transactions to verify legitimacy and identify policy breaches",
+        "Reports the policy violation to senior leadership or the audit committee",
+        "Tightens controls, such as tracking cumulative vendor spend or requiring higher-level review"
+      ],
+      "difficulty": 2,
+      "form": "A",
+      "id": "onet-11-3031-01-17",
+      "points": 3,
+      "prompt": "You discover several managers split large equipment purchases into smaller invoices just below the board approval limit. In 2 to 5 sentences, explain how you address this compliance issue.",
+      "skillId": "work-4-a-1-a-2-k-4",
+      "type": "short"
+    },
+    {
+      "checklist": [
+        "Builds a month-by-month cash flow projection of upfront setup costs, ongoing expenses, and expected inflows",
+        "Calculates the peak cash deficit plus a safety buffer or minimum reserve requirement",
+        "Compares internal cash reserves against external financing options such as loans or leases"
+      ],
+      "difficulty": 2,
+      "form": "A",
+      "id": "onet-11-3031-01-18",
+      "points": 3,
+      "prompt": "Sales leadership wants to open two new warehouses next year, requiring upfront leases, equipment, and staff before revenue starts. In 2 to 5 sentences, explain how you determine the funding needed.",
+      "skillId": "work-4-a-2-b-1-h-5",
+      "type": "short"
+    },
+    {
+      "checklist": [
+        "Creates a PivotTable using the expense table as the data source",
+        "Places Department and Month in Rows or Columns and Amount in Values set to Sum",
+        "Checks the PivotTable grand total against a SUM of the raw Amount column to confirm no rows were missed"
+      ],
+      "difficulty": 2,
+      "form": "A",
+      "id": "onet-11-3031-01-19",
+      "points": 3,
+      "prompt": "In Microsoft Excel, you have a table of 2,000 expense lines with Department, Month, and Amount columns, and need a quick summary by department and month. In 2 to 5 sentences, explain how you build and verify it.",
+      "skillId": "excel",
+      "type": "short"
+    },
+    {
+      "checklist": [
+        "Verifies exact cash balances across all bank accounts and confirms the timing and size of the 150,000 shortfall",
+        "Contacts the delayed customer to confirm a firm payment date and escalate collection",
+        "Reviews upcoming payments to prioritize mandatory obligations like loan payments and critical suppliers while negotiating brief deferrals on non-urgent bills",
+        "Arranges temporary liquidity by drawing on an existing credit line or moving accessible surplus reserves",
+        "Updates the rolling cash forecast and briefs senior management on the gap, actions taken, and recovery timeline"
+      ],
+      "difficulty": 3,
+      "form": "A",
+      "id": "onet-11-3031-01-20",
+      "points": 5,
+      "prompt": "Practical task: Your rolling 30-day cash forecast shows a major customer delayed payment, leaving you 150,000 short for next week's supplier and loan payments. List the steps, in order, that you take as treasurer to manage this shortfall.",
+      "skillId": "work-4-a-1-a-2-c-4",
+      "type": "practical"
+    }
+  ],
+  "reviewed": false,
+  "roleId": "onet-11-3031-01"
+}

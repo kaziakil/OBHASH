@@ -1,0 +1,336 @@
+{
+  "questions": [
+    {
+      "answerIndex": 3,
+      "difficulty": 2,
+      "explanation": "Engineers need clear workflow steps and exact data fields to build a useful screen. Sending only a glossary leaves out how nurses work, and copying another hospital's form may not match local care steps.",
+      "form": "A",
+      "id": "onet-15-1211-01-01",
+      "options": [
+        "Send the engineers a full glossary of all wound care terms used on the ward",
+        "Ask the engineers to copy a standard form template from another hospital",
+        "Tell the engineers to watch the night shift nurses for two weeks first",
+        "Describe the nursing workflow steps and the clinical fields needed"
+      ],
+      "points": 1,
+      "prompt": "Ward nurses ask for a faster way to record wound dressing changes. How should you pass this request to the software engineers?",
+      "skillId": "work-4-a-4-a-2-h-9",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 1,
+      "difficulty": 3,
+      "explanation": "Sharing the new date and interim workflow impact lets each group adjust training and staffing safely. Sending raw developer bug notes overwhelms clinical teams with technical details they cannot act on.",
+      "form": "A",
+      "id": "onet-15-1211-01-02",
+      "options": [
+        "Send every clinical and support department the complete developer bug report with technical notes",
+        "Share the new date and explain how temporary workflows affect each group's daily duties",
+        "Inform department directors now and wait until launch week to notify frontline nursing staff",
+        "Tell teams only that the launch is paused until engineers confirm a completely fixed build"
+      ],
+      "points": 1,
+      "prompt": "Testing finds a bug that delays the new electronic medication chart by two weeks. You must inform clinical leaders and support staff. What is best?",
+      "skillId": "work-4-a-4-a-2-h-9",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 0,
+      "difficulty": 1,
+      "explanation": "A visible banner with two patient identifiers helps nurses verify the right chart before saving data. Showing only a room number at the bottom is easy to miss and becomes wrong if a patient moves.",
+      "form": "A",
+      "id": "onet-15-1211-01-03",
+      "options": [
+        "Keep a clear banner with full name and birth date at the top",
+        "Show the patient's room number only at the bottom of the entry screen",
+        "Require nurses to type a brief note whenever they save vital signs",
+        "Change the screen background color at the start of every nursing shift"
+      ],
+      "points": 1,
+      "prompt": "Nurses keep typing vital signs under the wrong patient because two records look similar on screen. Which IT change prevents this mistake best?",
+      "skillId": "work-4-a-2-b-2-b-12",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 2,
+      "difficulty": 2,
+      "explanation": "Tiering alerts reduces alert fatigue so clinicians pay attention to life-threatening drug reactions. Requiring passwords on every popup slows urgent care without filtering out low-value warnings.",
+      "form": "A",
+      "id": "onet-15-1211-01-04",
+      "options": [
+        "Turn off all automatic allergy alerts and rely on manual chart reading",
+        "Require a supervisor password to dismiss any dietary or drug warning popup",
+        "Separate severe drug alerts from diet notes so key warnings stand out",
+        "Keep all current warnings active and add loud audio chimes to every alert"
+      ],
+      "points": 1,
+      "prompt": "Doctors and nurses ignore 90 percent of allergy warnings because the system flags mild food preferences alongside severe drug allergies. What should you do?",
+      "skillId": "work-4-a-2-b-2-b-12",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 2,
+      "difficulty": 2,
+      "explanation": "Least-privilege access limits users to the minimum data needed for their role, keeping clinical records private. Read-only clinical access still exposes sensitive patient information volunteers do not need.",
+      "form": "A",
+      "id": "onet-15-1211-01-05",
+      "options": [
+        "Read-only access to all patient lab results and nursing care notes",
+        "A shared ward account logged in under the charge nurse's name",
+        "Only the visitor directory screen, with clinical records blocked",
+        "Temporary full record access that automatically expires each week"
+      ],
+      "points": 1,
+      "prompt": "Hospital volunteers help guide visitors and deliver flowers, and they need access to a ward computer. Which access level should you set for them?",
+      "skillId": "work-4-a-3-b-1-b-1",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 0,
+      "difficulty": 3,
+      "explanation": "Badge-tap sign-in cuts login friction during emergencies while keeping short timeouts and individual audit trails. Disabling timeouts or sharing one account hides who viewed or changed patient records.",
+      "form": "A",
+      "id": "onet-15-1211-01-06",
+      "options": [
+        "Use fast badge tap login with short timeouts and individual user audit logs",
+        "Disable screen auto-lock on emergency computers during the busy daytime shifts",
+        "Create one shared emergency account for the ward and rotate its password daily",
+        "Keep long password logins active and ask nurses to type faster in emergencies"
+      ],
+      "points": 1,
+      "prompt": "Emergency nurses say screen auto-lock slows urgent care, so some staff leave one shared session open. Which security design solves this safely?",
+      "skillId": "work-4-a-3-b-1-b-1",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 1,
+      "difficulty": 1,
+      "explanation": "`groupby('ward')` splits rows by ward before summing the `falls` column for each group. Sorting by `ward` first and calling `.sum()` returns one grand total instead of ward totals.",
+      "form": "A",
+      "id": "onet-15-1211-01-07",
+      "options": [
+        "`df.sort_values('ward')['falls'].sum()`",
+        "`df.groupby('ward')['falls'].sum()`",
+        "`df.filter('ward')['falls'].count()`",
+        "`df.pivot('ward')['falls'].total()`"
+      ],
+      "points": 1,
+      "prompt": "A pandas DataFrame `df` holds patient fall reports with columns `ward` and `falls`. Which code gives the total falls for each ward?",
+      "skillId": "python-pandas",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 3,
+      "difficulty": 2,
+      "explanation": "Pandas uses `.isna()` to find missing float values and `|` with parentheses for element-wise OR filtering. Using `== None` misses `NaN` values, and Python's `or` cannot combine Series.",
+      "form": "A",
+      "id": "onet-15-1211-01-08",
+      "options": [
+        "`vitals[(vitals['temp_c'].isna()) & (vitals['temp_c'] > 42.0)]`",
+        "`vitals[vitals['temp_c'].isna() or (vitals['temp_c'] > 42.0)]`",
+        "`vitals[(vitals['temp_c'] == None) | (vitals['temp_c'] > 42.0)]`",
+        "`vitals[(vitals['temp_c'].isna()) | (vitals['temp_c'] > 42.0)]`"
+      ],
+      "points": 1,
+      "prompt": "In pandas, `vitals` has columns `patient_id`, `temp_c`, and `recorded_at`. You need rows with missing temperatures or values over 42.0. Which filter works?",
+      "skillId": "python-pandas",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 1,
+      "difficulty": 2,
+      "explanation": "`HAVING` filters grouped rows after `GROUP BY` and `COUNT(DISTINCT patient_id)` counts unique patients rather than repeat visits. Putting `COUNT` inside `WHERE` causes an error because `WHERE` runs before grouping.",
+      "form": "A",
+      "id": "onet-15-1211-01-09",
+      "options": [
+        "`SELECT ward, COUNT(DISTINCT patient_id) FROM admissions WHERE patient_id IS NOT NULL GROUP BY ward HAVING COUNT(*) >= 10;`",
+        "`SELECT ward, COUNT(DISTINCT patient_id) FROM admissions GROUP BY ward HAVING COUNT(DISTINCT patient_id) >= 10;`",
+        "`SELECT ward, COUNT(DISTINCT patient_id) FROM admissions WHERE COUNT(DISTINCT patient_id) >= 10 GROUP BY ward;`",
+        "`SELECT ward, COUNT(patient_id) FROM admissions GROUP BY ward HAVING COUNT(patient_id) >= 10;`"
+      ],
+      "points": 1,
+      "prompt": "Table `admissions` has `patient_id` and `ward`. You need each ward's count of distinct patients, showing only wards with at least 10 patients. Which query works?",
+      "skillId": "sql",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 3,
+      "difficulty": 3,
+      "explanation": "Putting the date filter inside the `LEFT JOIN ... ON` clause preserves patients who had no orders on that date. Putting it in `WHERE` removes those patients because `o.order_date` is `NULL`.",
+      "form": "A",
+      "id": "onet-15-1211-01-10",
+      "options": [
+        "`SELECT p.id, o.ordered_at FROM patients p INNER JOIN orders o ON p.id = o.patient_id WHERE o.order_date = '2026-05-01';`",
+        "`SELECT p.id, o.ordered_at FROM patients p LEFT JOIN orders o ON p.id = o.patient_id WHERE o.order_date = '2026-05-01';`",
+        "`SELECT p.id, o.ordered_at FROM patients p RIGHT JOIN orders o ON p.id = o.patient_id AND o.order_date = '2026-05-01';`",
+        "`SELECT p.id, o.ordered_at FROM patients p LEFT JOIN orders o ON p.id = o.patient_id AND o.order_date = '2026-05-01';`"
+      ],
+      "points": 1,
+      "prompt": "You want every admitted patient from `patients`, plus their `ordered_at` time from `orders` if ordered on `2026-05-01`, keeping patients without orders. Which query works?",
+      "skillId": "sql",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 2,
+      "difficulty": 1,
+      "explanation": "Checking the device connection and testing in a plain text editor quickly shows whether the problem is the scanner link or the health record software. Reprinting wristbands or reinstalling server software wastes time before basic hardware checks.",
+      "form": "A",
+      "id": "onet-15-1211-01-11",
+      "options": [
+        "Reinstall the electronic health record server software across the ward",
+        "Reprint and replace the barcode labels on every patient wristband first",
+        "Check the USB or wireless link and test scanning in a plain text box",
+        "Ask the pharmacy team to resend all active medication orders to the ward"
+      ],
+      "points": 1,
+      "prompt": "A medication cart barcode scanner stops typing patient wristband numbers into the chart screen, even though its laser light turns on. What should you check first?",
+      "skillId": "onet-computers-and-electronics",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 0,
+      "difficulty": 2,
+      "explanation": "Moving carts drop connections when there is weak Wi-Fi coverage or a delay handing off between access points. Screen brightness or keyboard speed would not cut the network link only during movement.",
+      "form": "A",
+      "id": "onet-15-1211-01-12",
+      "options": [
+        "A wireless access point gap or slow roaming handoff between areas",
+        "The cart monitor brightness is set higher than recommended settings",
+        "Nurses are typing patient notes faster than the keyboard buffer allows",
+        "The hospital database does not allow two nurses to log in at once"
+      ],
+      "points": 1,
+      "prompt": "Mobile nursing carts lose connection to the central chart system whenever nurses wheel them between two rooms. What is the most likely technical cause?",
+      "skillId": "onet-computers-and-electronics",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 0,
+      "difficulty": 2,
+      "explanation": "A blood pressure of 80/45 mmHg is low and requires timely rechecking and clinician notification. Blocking the nurse from saving the value would delay care and remove critical clinical data.",
+      "form": "A",
+      "id": "onet-15-1211-01-13",
+      "options": [
+        "Flag low blood pressure and prompt rechecking and doctor review",
+        "Automatically schedule an urgent transfer without notifying the ward team",
+        "Block saving the reading until a second nurse enters a normal value",
+        "Hide abnormal readings from the trend graph to keep the view uncluttered"
+      ],
+      "points": 1,
+      "prompt": "When nurses record a blood pressure reading of 80/45 mmHg in the electronic chart, which clinical decision support rule helps patient safety most?",
+      "skillId": "onet-medicine-and-dentistry",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 2,
+      "difficulty": 3,
+      "explanation": "Recording the exact reaction separates true allergies from manageable side effects like nausea, keeping patients safe without blocking needed pain relief. Deleting the note removes useful history, while treating nausea as a severe allergy causes unnecessary restrictions.",
+      "form": "A",
+      "id": "onet-15-1211-01-14",
+      "options": [
+        "Delete the nausea entry completely so doctors can prescribe any pain drug freely",
+        "Keep all nausea entries as severe allergies to avoid every possible risk",
+        "Separate true allergies from side effects and record the exact reaction type",
+        "Remove all allergy checks on surgical wards to speed up pain medication orders"
+      ],
+      "points": 1,
+      "prompt": "Nurses record nausea from an opioid as a severe drug allergy, so the system blocks all opioids for post-surgery pain. How should the chart handle this?",
+      "skillId": "onet-medicine-and-dentistry",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 3,
+      "difficulty": 1,
+      "explanation": "The policy allows viewing another ward's active orders only when covering an emergency transfer. Checking charts during a quiet shift or shift change is outside the stated exception.",
+      "form": "A",
+      "id": "onet-15-1211-01-15",
+      "options": [
+        "Any nurse checking a friend's chart during a quiet shift",
+        "All ward nurses whenever they are logged into a shared workstation",
+        "Every nurse on duty during the final hour of a shift change",
+        "A bedside nurse who is actively handling an emergency transfer"
+      ],
+      "points": 1,
+      "prompt": "A system policy states: 'Bedside nurses may view active orders for their assigned ward only, unless covering an emergency transfer.' Who may view another ward's orders?",
+      "skillId": "onet-reading-comprehension",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 1,
+      "difficulty": 2,
+      "explanation": "The release note requires both conditions for silence: palliative care status and enabled alert suppression. Without suppression enabled, two abnormal vitals within four hours still trigger the alert.",
+      "form": "A",
+      "id": "onet-15-1211-01-16",
+      "options": [
+        "Whenever a palliative care patient shows two abnormal vital signs in one day",
+        "For a palliative care patient who has alert suppression enabled",
+        "For any hospital patient whose abnormal vitals happen within four hours",
+        "When a non-palliative patient has one normal vital before two abnormal ones"
+      ],
+      "points": 1,
+      "prompt": "Release note: 'The sepsis alert triggers when two abnormal vitals occur within four hours, except in palliative care patients who have alert suppression enabled.' When does the alert stay silent?",
+      "skillId": "onet-reading-comprehension",
+      "type": "mcq"
+    },
+    {
+      "checklist": [
+        "Connects bedside monitors directly to the electronic health record so readings flow in automatically",
+        "Includes a nurse review or confirmation step before saving values to the official chart",
+        "Tests data accuracy and timing with nurses on the ward before full rollout"
+      ],
+      "difficulty": 2,
+      "form": "A",
+      "id": "onet-15-1211-01-17",
+      "points": 3,
+      "prompt": "Nurses on a busy ward currently type blood pressure readings from bedside monitors into the electronic health record by hand, causing delays and typing errors. In 2 to 5 sentences, describe an IT solution you would implement and how you would verify it works.",
+      "skillId": "work-4-a-2-b-2-b-12",
+      "type": "short"
+    },
+    {
+      "checklist": [
+        "Removes direct patient identifiers such as names, birth dates, and record numbers",
+        "Protects the file with encryption or password-protected internal storage rather than open email",
+        "Restricts access strictly to the authorized quality team members who need the data"
+      ],
+      "difficulty": 2,
+      "form": "A",
+      "id": "onet-15-1211-01-18",
+      "points": 3,
+      "prompt": "A nursing quality team asks you for a spreadsheet of patient fall incidents from the last six months to improve ward safety. In 2 to 5 sentences, explain the security measures you would apply before sharing the file.",
+      "skillId": "work-4-a-3-b-1-b-1",
+      "type": "short"
+    },
+    {
+      "checklist": [
+        "Handles or removes rows with missing or negative `overtime_hours` before calculating",
+        "Groups the cleaned DataFrame by the `ward` column using `groupby`",
+        "Computes the mean of `overtime_hours` for each ward"
+      ],
+      "difficulty": 2,
+      "form": "A",
+      "id": "onet-15-1211-01-19",
+      "points": 3,
+      "prompt": "You have a pandas DataFrame `df` of nursing shift logs with columns `nurse_id`, `ward`, and `overtime_hours`, including some missing or negative `overtime_hours` values. In 2 to 5 sentences, describe the steps in pandas to clean the data and compute average overtime per ward.",
+      "skillId": "python-pandas",
+      "type": "short"
+    },
+    {
+      "checklist": [
+        "Meets with ward nurses and managers early to listen to workflow worries and explain why the change helps care",
+        "Shares a clear rollout schedule, what changes in daily handover, and how feedback updates the screen",
+        "Delivers role-focused training sessions and quick reference guides before the launch date",
+        "Provides on-ward support during launch to solve issues and answer questions quickly",
+        "Follows up after launch to gather nurse feedback and communicate fixes or workflow improvements"
+      ],
+      "difficulty": 3,
+      "form": "A",
+      "id": "onet-15-1211-01-20",
+      "points": 5,
+      "prompt": "Practical task: Your hospital is replacing paper nursing handover notes with a new electronic handover screen across four wards next month, and some senior nurses are worried it will slow care. Write the steps you would take, in order, to communicate the plan, address concerns, and prepare all teams for launch.",
+      "skillId": "work-4-a-4-a-2-h-9",
+      "type": "practical"
+    }
+  ],
+  "reviewed": false,
+  "roleId": "onet-15-1211-01"
+}

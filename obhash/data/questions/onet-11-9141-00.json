@@ -1,0 +1,336 @@
+{
+  "questions": [
+    {
+      "answerIndex": 3,
+      "difficulty": 2,
+      "explanation": "Finding and fixing the source of water stops further structural damage before interior repairs are made. Replacing drywall or painting first hides the problem and lets moisture ruin new materials.",
+      "form": "A",
+      "id": "onet-11-9141-00-01",
+      "options": [
+        "Paint over the damp stain immediately so residents do not complain",
+        "Wait until the next dry season before inspecting the roof surface",
+        "Replace the damaged hallway drywall before checking the roof area",
+        "Have a technician inspect the roof to locate the leak source"
+      ],
+      "points": 1,
+      "prompt": "During a routine inspection, you find peeling paint and a damp spot on a hallway ceiling below a flat roof. What should you do first?",
+      "skillId": "work-4-a-4-b-4-j-27",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 1,
+      "difficulty": 3,
+      "explanation": "Comparing remaining lifespan, warranty coverage, and energy efficiency shows whether repairing or replacing gives better long-term value. Choosing repair just to cut short-term spending can waste money if the old boiler fails again soon.",
+      "form": "A",
+      "id": "onet-11-9141-00-02",
+      "options": [
+        "Choose the repair immediately to keep this year's operating expenses low",
+        "Compare expected lifespan, warranty, and energy costs of both options",
+        "Wait for another breakdown next winter before proposing replacement",
+        "Order a new unit right away because repairs never last on old boilers"
+      ],
+      "points": 1,
+      "prompt": "A building's 18-year-old boiler fails. Repairing it costs half as much as replacing it. What should guide your recommendation to the owner?",
+      "skillId": "work-4-a-4-b-4-j-27",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 0,
+      "difficulty": 1,
+      "explanation": "Inspecting the unit and completing cleaning and repairs first ensures the home is safe, clean, and ready on move-in day. Waiting until after a lease is signed risks delays and disputes over prior damage.",
+      "form": "A",
+      "id": "onet-11-9141-00-03",
+      "options": [
+        "Inspect the unit and schedule needed cleaning and repairs",
+        "Offer the keys to the next applicant before checking damage",
+        "Wait until a new tenant signs a lease to schedule cleaning",
+        "Postpone minor repairs until the annual building inspection"
+      ],
+      "points": 1,
+      "prompt": "A residential tenant moves out at the end of the month. What should you do before advertising the apartment as move-in ready?",
+      "skillId": "work-4-a-4-b-4-j-39",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 2,
+      "difficulty": 2,
+      "explanation": "Advance notice and safe alternate routes keep tenants informed and prevent safety hazards during work. Letting contractors pick hours daily or closing access without warning disrupts business operations.",
+      "form": "A",
+      "id": "onet-11-9141-00-04",
+      "options": [
+        "Close the main entrance without notice so contractors finish faster",
+        "Let contractors choose work hours each morning upon arrival",
+        "Notify tenants in advance and arrange safe alternate entry routes",
+        "Delay notifying tenants until noise complaints start coming in"
+      ],
+      "points": 1,
+      "prompt": "You are scheduling a four-day lobby renovation in an occupied office building. How should you coordinate the project?",
+      "skillId": "work-4-a-4-b-4-j-39",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 2,
+      "difficulty": 2,
+      "explanation": "Checking recent bills and inspecting for leaks identifies whether the jump comes from a billing error, higher usage, or pipe damage. Cutting other budgets or raising rents mid-lease without knowing the cause can create bigger problems.",
+      "form": "A",
+      "id": "onet-11-9141-00-05",
+      "options": [
+        "Raise tenant rents right away to recover the extra utility cost",
+        "Wait until year-end close to examine why the bills increased",
+        "Review recent utility bills and inspect for plumbing leaks",
+        "Cut other property maintenance budgets before checking the cause"
+      ],
+      "points": 1,
+      "prompt": "Midway through the year, water expenses for an apartment complex are 30 percent over budget. What should you do first?",
+      "skillId": "work-4-a-4-b-4-h-2",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 0,
+      "difficulty": 3,
+      "explanation": "Presenting structured funding choices lets the board balance cash needs, roof urgency, and owner impact responsibly. Draining operating cash risks missing regular bills, while delaying a needed roof increases water damage.",
+      "form": "A",
+      "id": "onet-11-9141-00-06",
+      "options": [
+        "Compare higher dues, a special assessment, or phased work for the board",
+        "Spend the daily operating cash to pay for the entire roof project right away",
+        "Postpone the roof project indefinitely until current dues rebuild the reserve",
+        "Stop routine cleaning and grounds contracts to cover the full roof cost"
+      ],
+      "points": 1,
+      "prompt": "A community association's reserve fund is below target before a planned roof replacement next year. What should you recommend to the board?",
+      "skillId": "work-4-a-4-b-4-h-2",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 1,
+      "difficulty": 1,
+      "explanation": "SUM adds all numeric values in the range C2:C51 to give the total monthly rent. COUNT only counts how many cells contain numbers rather than adding their amounts.",
+      "form": "A",
+      "id": "onet-11-9141-00-07",
+      "options": [
+        "=COUNT(C2:C51)",
+        "=SUM(C2:C51)",
+        "=AVERAGE(C2:C51)",
+        "=MAX(C2:C51)"
+      ],
+      "points": 1,
+      "prompt": "In an Excel rent roll, column C lists monthly rent for apartments in rows 2 through 51. Which formula calculates the total expected monthly rent?",
+      "skillId": "excel",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 3,
+      "difficulty": 2,
+      "explanation": "SUMIF checks each cell in B2:B100 for Plumbing and adds the matching cost from D2:D100. VLOOKUP only returns the first matching row rather than adding all Plumbing expenses.",
+      "form": "A",
+      "id": "onet-11-9141-00-08",
+      "options": [
+        "=SUM(D2:D100)",
+        "=COUNTIF(B2:B100, \"Plumbing\")",
+        "=VLOOKUP(\"Plumbing\", B2:D100, 3, FALSE)",
+        "=SUMIF(B2:B100, \"Plumbing\", D2:D100)"
+      ],
+      "points": 1,
+      "prompt": "In an Excel expense sheet, column B lists category names like Plumbing, and column D lists costs in rows 2 through 100. Which formula totals only Plumbing costs?",
+      "skillId": "excel",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 1,
+      "difficulty": 2,
+      "explanation": "Posting a credit or reversal corrects the tenant's balance while keeping a clear accounting audit trail in Yardi. Changing the base rent on the lease alters future billing rather than fixing the posted fee.",
+      "form": "A",
+      "id": "onet-11-9141-00-09",
+      "options": [
+        "Lower the tenant's base monthly rent amount on the lease screen",
+        "Post a credit or reversal on the tenant's ledger for that fee",
+        "Delete the tenant profile and re-enter the lease from scratch",
+        "Adjust the prior month's bank deposit record to hide the charge"
+      ],
+      "points": 1,
+      "prompt": "In Yardi, you discover a late fee was posted by mistake to a tenant's ledger after the batch posted. How should you fix the balance?",
+      "skillId": "sw-yardi-software",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 3,
+      "difficulty": 3,
+      "explanation": "Setting dated charge schedule lines lets Yardi bill each yearly rate automatically on time and keeps multi-year revenue forecasts accurate. Entering one flat charge and relying on manual updates risks missed rent increases.",
+      "form": "A",
+      "id": "onet-11-9141-00-10",
+      "options": [
+        "Enter one flat recurring charge and update it manually each year",
+        "Create a separate tenant profile for each year of the lease term",
+        "Post all thirty-six monthly rent charges to the tenant ledger today",
+        "Add dated charge schedule lines for each yearly rate on the lease"
+      ],
+      "points": 1,
+      "prompt": "In Yardi, a tenant signs a three-year lease renewal with an annual rent increase each year. How should you set up the rent schedule?",
+      "skillId": "sw-yardi-software",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 2,
+      "difficulty": 1,
+      "explanation": "Listening calmly and documenting the details de-escalates the situation and gives you facts to act on under building rules. Promising eviction on the spot creates commitments you cannot keep without proper review.",
+      "form": "A",
+      "id": "onet-11-9141-00-11",
+      "options": [
+        "Tell the resident to knock on the neighbor's door and settle it",
+        "End the call and tell them to write an email during office hours",
+        "Listen calmly, note the details, and explain your next steps",
+        "Promise to end the neighbor's lease before the end of the week"
+      ],
+      "points": 1,
+      "prompt": "An angry resident calls about loud noise from a neighbor's apartment late at night. How should you respond first?",
+      "skillId": "onet-customer-and-personal-service",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 0,
+      "difficulty": 2,
+      "explanation": "Proactive updates and temporary cooling options show accountability and keep the resident comfortable while waiting. Waiting silently until the part arrives leaves the resident frustrated and feeling ignored.",
+      "form": "A",
+      "id": "onet-11-9141-00-12",
+      "options": [
+        "Share the new delivery date early and offer temporary cooling help",
+        "Wait until the part arrives so you only call the resident with good news",
+        "Give the supplier's private phone number so the resident tracks shipping",
+        "Close the work order now and open a new one when the part finally ships"
+      ],
+      "points": 1,
+      "prompt": "A replacement part for a broken apartment air conditioner is delayed by five days. How should you handle communication with the resident?",
+      "skillId": "onet-customer-and-personal-service",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 0,
+      "difficulty": 2,
+      "explanation": "A private meeting helps uncover root causes, such as workload or missing parts, and sets clear turnaround expectations. Public criticism damages morale, while waiting for an annual review lets move-in delays continue.",
+      "form": "A",
+      "id": "onet-11-9141-00-13",
+      "options": [
+        "Meet privately to review missed deadlines, find causes, and set clear goals",
+        "Reassign all unit turnovers to outside contractors without telling the technician",
+        "Mention the technician's delays during the next all-staff morning meeting",
+        "Wait until the annual performance review to bring up the late turnovers"
+      ],
+      "points": 1,
+      "prompt": "An on-site maintenance technician keeps missing scheduled unit turnovers, delaying new move-ins. What should you do first as their manager?",
+      "skillId": "onet-administration-and-management",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 2,
+      "difficulty": 3,
+      "explanation": "Showing the owner how an immediate remodel affects budgets, timelines, and renewal staffing lets them choose informed priorities. Pulling staff off renewals without warning risks lost income, while flatly refusing hurts the client relationship.",
+      "form": "A",
+      "id": "onet-11-9141-00-14",
+      "options": [
+        "Agree right away and pull staff off lease renewals to begin the work",
+        "Decline the project flatly because unplanned work disrupts the budget",
+        "Show the owner the cost, schedule, and staffing impact to set priorities",
+        "Have leasing agents manage contractor bids after hours to protect renewals"
+      ],
+      "points": 1,
+      "prompt": "A property owner asks your team to start an unplanned lobby remodel right away, during your busiest lease-renewal month. What is the best response?",
+      "skillId": "onet-administration-and-management",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 3,
+      "difficulty": 1,
+      "explanation": "The lease assigns interior plumbing to the tenant and the roof to the landlord. Assigning both repairs to the landlord ignores the tenant's responsibility for interior plumbing.",
+      "form": "A",
+      "id": "onet-11-9141-00-15",
+      "options": [
+        "The landlord handles both the kitchen pipe and the roof drain",
+        "The tenant handles both the kitchen pipe and the roof drain",
+        "The landlord fixes the kitchen pipe; the tenant fixes the roof",
+        "The tenant fixes the kitchen pipe; the landlord fixes the roof"
+      ],
+      "points": 1,
+      "prompt": "A lease states: 'Tenant maintains interior plumbing and lighting. Landlord maintains the roof, outer walls, and shared parking lot.' A sink pipe leaks inside the tenant's kitchen, and a roof drain leaks into the lobby. Who handles each repair?",
+      "skillId": "onet-reading-comprehension",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 1,
+      "difficulty": 2,
+      "explanation": "June 10 is only 20 days before June 30, which misses the required 30-day notice window, so the agreement renews automatically. Sending written notice today does not stop renewal because the deadline already passed.",
+      "form": "A",
+      "id": "onet-11-9141-00-16",
+      "options": [
+        "Written notice sent today ends the contract on June 30",
+        "The contract renews because notice is under thirty days",
+        "Hiring a new vendor cancels the agreement without notice",
+        "The agreement automatically pauses while collecting new bids"
+      ],
+      "points": 1,
+      "prompt": "A landscape contract states: 'This 12-month agreement renews automatically unless either party sends written notice at least 30 days before the June 30 end date.' Today is June 10, and the owner wants to switch vendors on July 1. What is true under this clause?",
+      "skillId": "onet-reading-comprehension",
+      "type": "mcq"
+    },
+    {
+      "checklist": [
+        "Inspects the trash area and reviews the pickup schedule and contract terms",
+        "Contacts the waste vendor or maintenance staff to correct missed pickups or capacity",
+        "Communicates any schedule changes or sorting rules clearly to residents"
+      ],
+      "difficulty": 2,
+      "form": "A",
+      "id": "onet-11-9141-00-17",
+      "points": 3,
+      "prompt": "You manage a residential complex where several residents report slow trash pickup and overflowing bins. In 2 to 5 sentences, describe how you would investigate and resolve this operational issue.",
+      "skillId": "work-4-a-4-b-4-j-39",
+      "type": "short"
+    },
+    {
+      "checklist": [
+        "Reviews prior-year income and actual operating expenses as a baseline",
+        "Estimates upcoming changes such as planned rent rates, vacancy, and vendor or utility increases",
+        "Includes scheduled maintenance or capital reserves and submits the draft for owner review"
+      ],
+      "difficulty": 2,
+      "form": "A",
+      "id": "onet-11-9141-00-18",
+      "points": 3,
+      "prompt": "An owner asks you to draft next year's operating budget for a 50-unit apartment building. In 2 to 5 sentences, explain the main steps and information you use to build the budget.",
+      "skillId": "work-4-a-4-b-4-h-2",
+      "type": "short"
+    },
+    {
+      "checklist": [
+        "Uses a date filter or a formula referencing TODAY() to identify dates within 90 days",
+        "Applies conditional formatting or an IF status column to flag expiring leases visually",
+        "Sorts the sheet by lease end date or days remaining to prioritize upcoming renewals"
+      ],
+      "difficulty": 2,
+      "form": "A",
+      "id": "onet-11-9141-00-19",
+      "points": 3,
+      "prompt": "You track 80 commercial leases in Excel, with lease end dates in column E. In 2 to 5 sentences, explain how you use Excel features to spot leases expiring within the next 90 days.",
+      "skillId": "excel",
+      "type": "short"
+    },
+    {
+      "checklist": [
+        "Shuts off the affected water valve and checks for electrical or slip hazards first",
+        "Checks impacted units for resident safety and moves or protects belongings where possible",
+        "Calls emergency plumbing and water-remediation contractors to stop damage and dry affected areas",
+        "Notifies affected residents and the property owner with status updates and access needs",
+        "Inspects completed repairs, documents damage for insurance or records, and closes out vendor invoices"
+      ],
+      "difficulty": 3,
+      "form": "A",
+      "id": "onet-11-9141-00-20",
+      "points": 5,
+      "prompt": "Practical task: A third-floor supply pipe bursts in an apartment building, sending water into units below. List, in order, the steps you take from the first alert through repair completion.",
+      "skillId": "work-4-a-4-b-4-j-27",
+      "type": "practical"
+    }
+  ],
+  "reviewed": false,
+  "roleId": "onet-11-9141-00"
+}

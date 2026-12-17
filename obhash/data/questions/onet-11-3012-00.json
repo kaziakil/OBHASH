@@ -1,0 +1,336 @@
+{
+  "questions": [
+    {
+      "answerIndex": 0,
+      "difficulty": 2,
+      "explanation": "Checking with the mailroom supervisor ensures the report stays accurate before the Friday deadline. Estimating from past averages can hide real bottlenecks or staffing issues.",
+      "form": "A",
+      "id": "onet-11-3012-00-01",
+      "options": [
+        "Ask the mailroom supervisor for the missing figures before submitting the report.",
+        "Estimate the missing figures using last month's average to meet the deadline.",
+        "Remove the mailroom section from this week's report without telling leadership.",
+        "Wait until next Friday to include both weeks' mailroom figures together."
+      ],
+      "points": 1,
+      "prompt": "Your weekly office operations report goes to senior leadership every Friday. While checking the data on Thursday, you find that mailroom output numbers are missing. What should you do first?",
+      "skillId": "work-4-a-3-b-6-o-6",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 2,
+      "difficulty": 3,
+      "explanation": "Explaining the reason behind a sharp cost change helps leaders decide if action is needed. Listing every past order adds clutter without showing why spending spiked.",
+      "form": "A",
+      "id": "onet-11-3012-00-02",
+      "options": [
+        "A complete list of every single item ordered during the previous twelve months.",
+        "Names of the individual clerical workers who requested supplies during the month.",
+        "The main cause, such as bulk restocking or higher vendor unit prices.",
+        "A general note stating that department costs change slightly from month to month."
+      ],
+      "points": 1,
+      "prompt": "Your monthly report shows office supply spending rose 25% while staff headcount stayed flat. Which detail is most useful to include next to that figure?",
+      "skillId": "work-4-a-3-b-6-o-6",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 1,
+      "difficulty": 1,
+      "explanation": "A strong operational goal states a clear, measurable target so the team knows when it succeeds. Telling staff to answer faster when they have time gives no standard to track.",
+      "form": "A",
+      "id": "onet-11-3012-00-03",
+      "options": [
+        "Encourage staff to answer incoming office requests faster when they have time.",
+        "Reduce average response time for incoming requests from two days to one day.",
+        "Make the office support team work harder on all requests starting next week.",
+        "Remind employees that fast customer service is important for the whole organization."
+      ],
+      "points": 1,
+      "prompt": "You want to set a clear goal to improve how fast your team handles incoming office requests. Which goal statement is best?",
+      "skillId": "work-4-a-2-b-2-v-2",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 3,
+      "difficulty": 2,
+      "explanation": "Quarterly milestones tied to each unit's actual workload keep the target realistic and trackable. Applying identical cuts to every team ignores valid differences in daily paper needs.",
+      "form": "A",
+      "id": "onet-11-3012-00-04",
+      "options": [
+        "Ban all printing across the building immediately without checking team workflows.",
+        "Set the same monthly reduction target for every team regardless of job type.",
+        "Wait until year-end to measure total paper purchases and review the results.",
+        "Break the target into quarterly milestones based on each unit's printing needs."
+      ],
+      "points": 1,
+      "prompt": "Leadership asks your support department to cut paper waste by half this year. How should you translate this into team objectives?",
+      "skillId": "work-4-a-2-b-2-v-2",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 3,
+      "difficulty": 2,
+      "explanation": "Raising the reorder point accounts for delivery lead time so new stock arrives before shelves empty. Asking staff to print less does not fix the ordering schedule gap.",
+      "form": "A",
+      "id": "onet-11-3012-00-05",
+      "options": [
+        "Ask staff to print fewer pages without changing how toner is ordered.",
+        "Switch to a cheaper brand of toner without checking printer compatibility.",
+        "Double the storage room size so you can hold a full year of toner.",
+        "Raise the reorder point so new orders trigger earlier before stock runs out."
+      ],
+      "points": 1,
+      "prompt": "Your storage room regularly runs out of printer toner before new shipments arrive, even though total monthly orders match usage. What should you adjust?",
+      "skillId": "work-4-a-4-c-3-a-3",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 1,
+      "difficulty": 3,
+      "explanation": "Investigating receipts, issue records, and nearby storage reveals whether boxes were misplaced or left unlogged. Changing the log immediately hides potential tracking errors or shrinkage.",
+      "form": "A",
+      "id": "onet-11-3012-00-06",
+      "options": [
+        "Update the log to 40 boxes right away so both numbers match.",
+        "Check recent receipts, issue records, and satellite closets to trace the gap.",
+        "Order 25 replacement boxes immediately to bring physical stock back up to 65.",
+        "Lock the supply room and restrict all paper requests until next month."
+      ],
+      "points": 1,
+      "prompt": "A routine count shows 40 boxes of copy paper in the supply room, while the inventory log shows 65 boxes. What should you do first?",
+      "skillId": "work-4-a-4-c-3-a-3",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 2,
+      "difficulty": 1,
+      "explanation": "`SUMIF` adds every value in the cost range that matches the chosen category. `COUNTIF` only counts matching rows instead of totaling their costs.",
+      "form": "A",
+      "id": "onet-11-3012-00-07",
+      "options": [
+        "Use `COUNTIF` to count how many rows contain that category name.",
+        "Use `AVERAGE` to calculate the mean cost across the entire cost column.",
+        "Use `SUMIF` to total column D where column B matches the category.",
+        "Use `VLOOKUP` to return the first cost listed for that category."
+      ],
+      "points": 1,
+      "prompt": "You track department supply spending in an Excel sheet with categories in column B and costs in column D. Which function adds costs for one category?",
+      "skillId": "excel",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 0,
+      "difficulty": 2,
+      "explanation": "A PivotTable groups all rows by department and sums their costs automatically without manual formulas. Sorting by date still requires calculating each department's total by hand.",
+      "form": "A",
+      "id": "onet-11-3012-00-08",
+      "options": [
+        "Create a PivotTable with Department as rows and Cost summed as values.",
+        "Sort the sheet by Date and manually highlight each department's rows.",
+        "Apply conditional formatting to shade the highest single order in green.",
+        "Freeze the top header row so the column titles stay visible when scrolling."
+      ],
+      "points": 1,
+      "prompt": "In Excel, you have a table of 500 office supply orders with columns for Date, Department, Item, and Cost. How can you quickly summarize total cost per department?",
+      "skillId": "excel",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 2,
+      "difficulty": 2,
+      "explanation": "Short bullet points keep slides readable while letting trainees focus on your explanation. Pasting full policy text onto slides overwhelms the audience and encourages reading instead of listening.",
+      "form": "A",
+      "id": "onet-11-3012-00-09",
+      "options": [
+        "Paste the entire written policy manual onto slides so staff have every word.",
+        "Use a different font style and background color on each slide for variety.",
+        "Show a few clear bullet points per slide and cover full details verbally.",
+        "Put all mailroom rules on one crowded slide so trainees see everything once."
+      ],
+      "points": 1,
+      "prompt": "You are building a PowerPoint presentation to train new administrative staff on mailroom procedures. What is the best way to design each slide?",
+      "skillId": "sw-microsoft-powerpoint",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 0,
+      "difficulty": 3,
+      "explanation": "Editing the Slide Master updates shared layout elements like logos and footers across all matching slides at once. Find and Replace only searches text and cannot swap image files.",
+      "form": "A",
+      "id": "onet-11-3012-00-10",
+      "options": [
+        "Open Slide Master to replace the logo and update the footer once.",
+        "Copy and paste the new logo onto each of the 35 slides one by one.",
+        "Use Find and Replace to swap the old logo image for the new file.",
+        "Export the deck to PDF and edit the logo on each page separately."
+      ],
+      "points": 1,
+      "prompt": "You need to update the company logo and footer date across 35 slides in an existing PowerPoint deck before a leadership review. What is the fastest reliable method?",
+      "skillId": "sw-microsoft-powerpoint",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 3,
+      "difficulty": 1,
+      "explanation": "Listening and apologizing for the disruption calms the situation before you trace the shipment. Blaming the courier right away sounds defensive and does not solve the department's problem.",
+      "form": "A",
+      "id": "onet-11-3012-00-11",
+      "options": [
+        "Explain immediately that the courier company caused the delay, not your team.",
+        "Ask them to submit a formal complaint ticket before you look into it.",
+        "Tell them late deliveries happen sometimes and cannot always be avoided.",
+        "Listen to their concern, apologize for the delay, and check tracking status."
+      ],
+      "points": 1,
+      "prompt": "An internal department head calls upset because an urgent courier package you arranged arrived a day late. How should you respond first?",
+      "skillId": "onet-customer-and-personal-service",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 1,
+      "difficulty": 2,
+      "explanation": "Finding out exactly where users struggle lets you fix confusing steps or instructions. Simply telling staff to read harder ignores a process issue affecting multiple people.",
+      "form": "A",
+      "id": "onet-11-3012-00-12",
+      "options": [
+        "Send a firm reminder telling employees to follow the posted instructions closely.",
+        "Gather specific examples of where users get stuck and simplify those steps.",
+        "Remove the booking process completely so anyone can take any open room.",
+        "Wait three months to see whether staff eventually figure out the new steps."
+      ],
+      "points": 1,
+      "prompt": "Several employees tell your support desk that the new meeting-room booking process is confusing. What should you do next?",
+      "skillId": "onet-customer-and-personal-service",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 1,
+      "difficulty": 2,
+      "explanation": "Documenting specific failures creates a clear record for a formal corrective meeting under the agreement. Withholding payment without notice can create contract disputes instead of fixing service.",
+      "form": "A",
+      "id": "onet-11-3012-00-13",
+      "options": [
+        "Ask your administrative clerks to handle the missed cleaning tasks themselves.",
+        "Document the missed items and hold a formal review with the vendor.",
+        "Stop paying all vendor invoices immediately without sending any written notice.",
+        "Ignore the missed tasks as long as the main lobby still looks clean."
+      ],
+      "points": 1,
+      "prompt": "A third-party cleaning vendor repeatedly misses tasks listed in their service agreement, even after two informal phone reminders. What should you do next?",
+      "skillId": "onet-administration-and-management",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 3,
+      "difficulty": 3,
+      "explanation": "Listing core job duties and using standard questions helps compare candidates fairly on actual work skills. Relying on personal referrals or unguided questions risks hiring someone poorly matched to the role.",
+      "form": "A",
+      "id": "onet-11-3012-00-14",
+      "options": [
+        "Ask current clerks to recommend friends so you can fill the seat quickly.",
+        "Schedule group interviews first to see who speaks loudest in a crowd.",
+        "Prepare general personality questions without reviewing the daily duties.",
+        "Define the core tasks and standard interview questions tied to the job."
+      ],
+      "points": 1,
+      "prompt": "You need to hire a new administrative clerk to handle records filing and front-desk coverage. Which step is most important before interviewing candidates?",
+      "skillId": "onet-administration-and-management",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 0,
+      "difficulty": 1,
+      "explanation": "Tasks with immediate deadlines that affect other teams take top priority. Finishing quick surveys or next month's organizing first risks delaying same-day dispatches.",
+      "form": "A",
+      "id": "onet-11-3012-00-15",
+      "options": [
+        "Approve today's courier dispatch so scheduled deliveries leave on time.",
+        "Organize next month's supply drawer because physical clutter slows work.",
+        "Answer the newsletter survey because it only takes five quick minutes.",
+        "Read industry news first to stay informed before starting daily tasks."
+      ],
+      "points": 1,
+      "prompt": "At 9:00 AM, you have four tasks: approve today's courier dispatch, answer a routine newsletter survey, organize next month's supply drawer, and read industry news. Which comes first?",
+      "skillId": "onet-time-management",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 2,
+      "difficulty": 2,
+      "explanation": "Blocking dedicated time protects your schedule work while still letting truly urgent issues through via triage. Handling every interruption immediately pushes core planning into overtime.",
+      "form": "A",
+      "id": "onet-11-3012-00-16",
+      "options": [
+        "Turn off your email and phone all day Monday without telling anyone.",
+        "Ask your clerks to build the whole schedule without reviewing it yourself.",
+        "Block focused calendar time for the schedule and triage incoming requests.",
+        "Handle every incoming request immediately and finish the schedule late at night."
+      ],
+      "points": 1,
+      "prompt": "Every Monday, unexpected requests from other managers interrupt your work on the weekly operations schedule. How can you manage this better?",
+      "skillId": "onet-time-management",
+      "type": "mcq"
+    },
+    {
+      "checklist": [
+        "Breaks the six-month transition into staged milestones or phases with clear dates",
+        "Assigns clear owners or responsibilities to team members for specific tasks",
+        "Includes a way to track progress or train staff on the new digital workflow"
+      ],
+      "difficulty": 2,
+      "form": "A",
+      "id": "onet-11-3012-00-17",
+      "points": 3,
+      "prompt": "Your organization is moving from paper forms to digital records over the next six months. In 2 to 5 sentences, explain how you would set goals and deadlines for your administrative team.",
+      "skillId": "work-4-a-2-b-2-v-2",
+      "type": "short"
+    },
+    {
+      "checklist": [
+        "Audits current stock and reviews actual usage rates for each supply item",
+        "Sets minimum reorder points for high-use items and reduces or stops orders of unused items",
+        "Establishes regular inventory checks or an updated tracking log for incoming and issued supplies"
+      ],
+      "difficulty": 2,
+      "form": "A",
+      "id": "onet-11-3012-00-18",
+      "points": 3,
+      "prompt": "Staff frequently complain that common office supplies run out while unused specialty items pile up in storage. In 2 to 5 sentences, describe how you would fix the supply inventory process.",
+      "skillId": "work-4-a-4-c-3-a-3",
+      "type": "short"
+    },
+    {
+      "checklist": [
+        "Uses a variance formula (such as actual minus planned) to measure overspending",
+        "Applies conditional formatting or a flag to highlight rows where actual exceeds planned",
+        "Verifies cell ranges or totals (for example, checking SUM ranges or testing sample values)"
+      ],
+      "difficulty": 2,
+      "form": "A",
+      "id": "onet-11-3012-00-19",
+      "points": 3,
+      "prompt": "You manage an Excel budget tracker with monthly columns for planned and actual spending across office contracts and supplies. In 2 to 5 sentences, explain how you would highlight overspending and check formula accuracy.",
+      "skillId": "excel",
+      "type": "short"
+    },
+    {
+      "checklist": [
+        "Defines the required metrics and reporting period before collecting inputs",
+        "Collects operational, budget, and vendor logs from supervisors or source systems across all three floors",
+        "Checks data for completeness, calculation errors, or unusual spikes and resolves gaps with sources",
+        "Summarizes key trends, budget variances, and main causes or recommended actions clearly",
+        "Reviews the draft for accuracy and delivers the report to leadership before the deadline"
+      ],
+      "difficulty": 3,
+      "form": "A",
+      "id": "onet-11-3012-00-20",
+      "points": 5,
+      "prompt": "Practical task: Leadership asked for a quarterly status report covering mailroom turnaround, supply budget performance, and vendor service issues across three office floors. Describe, in order, the steps you would take to gather the data, verify it, and deliver the final report.",
+      "skillId": "work-4-a-3-b-6-o-6",
+      "type": "practical"
+    }
+  ],
+  "reviewed": false,
+  "roleId": "onet-11-3012-00"
+}

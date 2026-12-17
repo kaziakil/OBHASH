@@ -1,0 +1,336 @@
+{
+  "questions": [
+    {
+      "answerIndex": 0,
+      "difficulty": 2,
+      "explanation": "Listening privately and apologizing shows respect and helps uncover what went wrong before deciding on a fix. Questioning the therapist at the front desk embarrasses staff in front of guests.",
+      "form": "A",
+      "id": "onet-11-9179-02-01",
+      "options": [
+        "Listen calmly in a private area and apologize for the delay",
+        "Offer a free product sample and end the checkout quickly",
+        "Ask the therapist at the front desk why the session was short",
+        "Explain that late starts happen during busy weekend hours"
+      ],
+      "points": 1,
+      "prompt": "A guest says at checkout that their massage started ten minutes late and felt rushed. What should you do first?",
+      "skillId": "work-4-a-4-a-8-c-5",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 2,
+      "difficulty": 3,
+      "explanation": "Showing empathy and explaining how combining peels irritates skin keeps trust while offering a fair credit. Issuing an unrecorded refund hides safety patterns, and demanding a doctor's note escalates conflict.",
+      "form": "A",
+      "id": "onet-11-9179-02-02",
+      "options": [
+        "Point to the intake note and deny any refund or further help",
+        "Issue a full refund at once without recording the skin issue",
+        "Show empathy, explain the peel overlap, and offer a spa credit",
+        "Delay any support until the guest brings a signed doctor's note"
+      ],
+      "points": 1,
+      "prompt": "A member blames your facial cream for skin redness and demands a refund, though intake notes show they used a strong home peel today. What is best?",
+      "skillId": "work-4-a-4-a-8-c-5",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 1,
+      "difficulty": 1,
+      "explanation": "Recounting and checking receipts or voids helps find honest math or entry mistakes before the deposit goes out. Changing the report or adding personal cash hides real discrepancies.",
+      "form": "A",
+      "id": "onet-11-9179-02-03",
+      "options": [
+        "Add personal cash to the drawer so the deposit matches",
+        "Recount the cash and check receipts for errors or voids",
+        "Change the register report total to match the counted cash",
+        "Leave the cash untouched until the next morning shift"
+      ],
+      "points": 1,
+      "prompt": "At closing, the cash drawer has less money than the register report shows. What should you do before preparing the bank deposit?",
+      "skillId": "work-4-a-3-b-6-j-3",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 3,
+      "difficulty": 2,
+      "explanation": "Prepaid packages are owed services, so logging them as a prepaid balance prevents overstating daily revenue before sessions happen. Recording the full sum today inflates current income and skews monthly statements.",
+      "form": "A",
+      "id": "onet-11-9179-02-04",
+      "options": [
+        "Split at once into therapist pay and product sales",
+        "Leave it off all records until the fifth visit ends",
+        "Record the full amount as earned service revenue today",
+        "Log it as a prepaid balance until each visit occurs"
+      ],
+      "points": 1,
+      "prompt": "A guest buys a five-massage package upfront for future visits. How should this payment appear in your financial records on the purchase day?",
+      "skillId": "work-4-a-3-b-6-j-3",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 3,
+      "difficulty": 2,
+      "explanation": "Adding a 20-minute buffer guarantees proper sanitation without delaying the next guest. Booking back-to-back creates delays and rushes hygiene steps.",
+      "form": "A",
+      "id": "onet-11-9179-02-05",
+      "options": [
+        "Book sessions back-to-back and ask guests to wait in the hall",
+        "Leave the room open only in the morning to avoid cleaning rush",
+        "Let therapists clean the room during the next guest's treatment",
+        "Build a 20-minute buffer after every hydrotherapy booking"
+      ],
+      "points": 1,
+      "prompt": "Your spa has only one hydrotherapy room, and cleaning it takes 20 minutes between guests. How should you set the booking schedule?",
+      "skillId": "work-4-a-2-b-5-a-1",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 1,
+      "difficulty": 3,
+      "explanation": "Moving prep work to quiet Tuesday mornings frees staff focus while off-peak offers shift flexible guests out of the Saturday room bottleneck. Adding therapists to full rooms wastes payroll, and trimming reset times risks poor sanitation.",
+      "form": "A",
+      "id": "onet-11-9179-02-06",
+      "options": [
+        "Add more Saturday therapists even when every room is booked",
+        "Shift prep work to Tuesday and promote off-peak bookings",
+        "Trim Saturday room reset times so more guests fit per hour",
+        "Close on Tuesday mornings and pause all weekday promotions"
+      ],
+      "points": 1,
+      "prompt": "Saturday afternoon requests exceed your treatment rooms, while Tuesday mornings have empty rooms and idle staff. What scheduling change helps most?",
+      "skillId": "work-4-a-2-b-5-a-1",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 2,
+      "difficulty": 1,
+      "explanation": "Screening for allergies, skin issues, or health risks prevents harm during heat or product treatments. Marketing data is secondary and never replaces client safety.",
+      "form": "A",
+      "id": "onet-11-9179-02-07",
+      "options": [
+        "To collect their address for future holiday mailings",
+        "To rank which guests spend the most at the spa",
+        "To screen for allergies or health risks before care",
+        "To decide how much tip to add to the final bill"
+      ],
+      "points": 1,
+      "prompt": "A first-time guest arrives for a body wrap and says they are in a rush. Why must they still complete the health intake form first?",
+      "skillId": "onet-customer-and-personal-service",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 0,
+      "difficulty": 2,
+      "explanation": "Sharing the preference with the therapist ahead of time delivers smooth, personalized service without putting effort back on the guest. Skipping the health check would create a safety risk.",
+      "form": "A",
+      "id": "onet-11-9179-02-08",
+      "options": [
+        "Flag the note on the therapist's schedule before arrival",
+        "Tell the guest at check-in to remind the therapist inside",
+        "Ask the front desk to speak softly during checkout only",
+        "Skip the pre-service health check so the room stays quiet"
+      ],
+      "points": 1,
+      "prompt": "A returning guest notes on their booking that they prefer silent treatments without small talk. How should you prepare the team?",
+      "skillId": "onet-customer-and-personal-service",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 2,
+      "difficulty": 2,
+      "explanation": "Linking home-care advice to what the therapist noticed during the service feels helpful rather than pushy and lifts retail sales. Adding unrequested items or strict quotas breaks guest trust.",
+      "form": "A",
+      "id": "onet-11-9179-02-09",
+      "options": [
+        "Have front desk staff add a popular cleanser to each checkout bill",
+        "Set a strict rule that every guest must buy one item at checkout",
+        "Coach staff to suggest home care tied to the guest's session",
+        "Stop setting retail goals so therapists focus only on treatments"
+      ],
+      "points": 1,
+      "prompt": "Retail skincare sales are low because estheticians feel awkward pushing products at checkout. How should you guide them to reach retail goals?",
+      "skillId": "onet-sales-and-marketing",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 0,
+      "difficulty": 3,
+      "explanation": "Adding value on slow weekdays and rewarding repeat visits attracts loyal guests while protecting margins. Year-round half-price cuts erode profits, and discounting peak Saturdays lowers revenue you would earn anyway.",
+      "form": "A",
+      "id": "onet-11-9179-02-10",
+      "options": [
+        "Offer weekday add-ons and loyalty perks for repeat visits",
+        "Cut prices by half all year to keep new guests coming back",
+        "Limit new promotions to Saturday evenings when demand peaks",
+        "End all special offers and raise every menu price at once"
+      ],
+      "points": 1,
+      "prompt": "Deep discount coupons brought many one-time visitors last quarter, but few returned at full price and profits dropped. What marketing shift works better?",
+      "skillId": "onet-sales-and-marketing",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 3,
+      "difficulty": 1,
+      "explanation": "Repeatedly checking the time and sighing shows growing frustration, so a prompt update and apology helps calm the situation. Assuming they are content ignores clear discomfort.",
+      "form": "A",
+      "id": "onet-11-9179-02-11",
+      "options": [
+        "The guest prefers to switch to a longer treatment today",
+        "The guest is enjoying the quiet lounge and wants no rush",
+        "The guest already paid for the visit and wants to leave",
+        "The guest feels impatient and needs a polite update now"
+      ],
+      "points": 1,
+      "prompt": "In the relaxation lounge, a guest keeps checking their watch and sighing while waiting for a delayed room. What does this signal?",
+      "skillId": "onet-social-perceptiveness",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 1,
+      "difficulty": 2,
+      "explanation": "A private check-in uncovers burnout, physical strain, or personal stress early while showing respect. Calling someone out in a group or issuing a warning right away damages morale.",
+      "form": "A",
+      "id": "onet-11-9179-02-12",
+      "options": [
+        "Reassign their regular clients to newer staff without asking",
+        "Meet privately to check in and listen for stress or strain",
+        "Ask the whole team during huddle why the therapist is moody",
+        "Send a formal warning notice about attitude and shift swaps"
+      ],
+      "points": 1,
+      "prompt": "A usually upbeat massage therapist becomes quiet in team huddles, avoids eye contact, and asks to swap out of afternoon shifts. What should you do?",
+      "skillId": "onet-social-perceptiveness",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 1,
+      "difficulty": 2,
+      "explanation": "Recognizing strong care while coaching on room reset and session pacing fixes the delay without hurting service quality. Cutting hands-on time shortchanges the guest, and waiting months lets habits worsen.",
+      "form": "A",
+      "id": "onet-11-9179-02-13",
+      "options": [
+        "Tell them to cut five minutes from every massage hands-on time",
+        "Praise their care and review room turnover and pacing steps",
+        "Wait until the annual review to mention the late finishes",
+        "Cancel their bonus pay until every session ends on time"
+      ],
+      "points": 1,
+      "prompt": "A therapist has high client satisfaction scores, but their rooms consistently run ten minutes late into the next booking. How should you coach them?",
+      "skillId": "work-4-a-2-a-1-d-4",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 3,
+      "difficulty": 3,
+      "explanation": "Combining metrics with a private review of checkout steps reveals causes like missed follow-up prompts or schedule gaps. Probation ignores strong care, while ignoring the trend misses lost repeat business.",
+      "form": "A",
+      "id": "onet-11-9179-02-14",
+      "options": [
+        "Place them on probation immediately based on the lower number",
+        "Ignore the rebooking drop because written reviews remain positive",
+        "Compare them against top sellers in front of the whole team",
+        "Review checkout habits and discuss barriers together in private"
+      ],
+      "points": 1,
+      "prompt": "A senior esthetician's rebooking rate dropped over two months, though they still receive warm written guest reviews. What is your best evaluation step?",
+      "skillId": "work-4-a-2-a-1-d-4",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 0,
+      "difficulty": 1,
+      "explanation": "Clearing damp towels and sanitizing tools before opening prevents bacteria growth and skin irritation. Waiting until closing or masking odors puts guests at immediate hygiene risk.",
+      "form": "A",
+      "id": "onet-11-9179-02-15",
+      "options": [
+        "Remove the towels and sanitize the pot before opening",
+        "Leave a note for the closing team to clean both items tonight",
+        "Keep the treatment room open and note it for next week",
+        "Spray air freshener in the room so guests notice no odor"
+      ],
+      "points": 1,
+      "prompt": "During a morning walkthrough, you see damp towels stored in a closed bin next to a warm, uncleaned wax pot. What should you do first?",
+      "skillId": "work-4-a-1-a-2-b-3",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 2,
+      "difficulty": 2,
+      "explanation": "A burning smell and random shutoffs point to an electrical or heating fault, so the unit must stay off until inspected and repaired. Continuing to use or reset it risks fire or injury.",
+      "form": "A",
+      "id": "onet-11-9179-02-16",
+      "options": [
+        "Tell staff to run shorter sessions in that room today",
+        "Unplug it between guests so the motor cools down fast",
+        "Take the unit out of service until qualified repair",
+        "Ask the therapist to reset the breaker if it trips"
+      ],
+      "points": 1,
+      "prompt": "A therapist reports that a steam unit occasionally shuts off mid-session and smells faintly of hot plastic. What should you do?",
+      "skillId": "work-4-a-1-a-2-b-3",
+      "type": "mcq"
+    },
+    {
+      "checklist": [
+        "Compares budgeted expenses to actual costs such as labor, supplies, or facility bills",
+        "Checks revenue details for heavy discounting, refunds, or unpaid bookings",
+        "Reviews vendor invoices or product inventory records for waste, over-ordering, or billing errors"
+      ],
+      "difficulty": 2,
+      "form": "A",
+      "id": "onet-11-9179-02-17",
+      "points": 3,
+      "prompt": "At month-end, your spa's treatment revenue met its target, yet total profit fell well short of budget. In 2 to 5 sentences, explain how you would investigate the gap using your financial records.",
+      "skillId": "work-4-a-3-b-6-j-3",
+      "type": "short"
+    },
+    {
+      "checklist": [
+        "Checks which available or on-call staff hold valid credentials for those booked services",
+        "Reassigns or shifts appointment times and treatment rooms to keep as many bookings as possible",
+        "Contacts affected guests promptly to confirm adjusted times or reschedule"
+      ],
+      "difficulty": 2,
+      "form": "A",
+      "id": "onet-11-9179-02-18",
+      "points": 3,
+      "prompt": "Two full-time therapists call in sick an hour before a fully booked afternoon. In 2 to 5 sentences, describe how you adjust the facility and staff schedule to minimize lost bookings.",
+      "skillId": "work-4-a-2-b-5-a-1",
+      "type": "short"
+    },
+    {
+      "checklist": [
+        "Greets the couple warmly, apologizes clearly for the scheduling error without blaming staff",
+        "Offers practical alternatives, such as side-by-side nearby rooms at the same time or a slightly later couples room",
+        "Provides a thoughtful goodwill gesture, such as lounge refreshments or an upgrade, to preserve the celebration"
+      ],
+      "difficulty": 2,
+      "form": "A",
+      "id": "onet-11-9179-02-19",
+      "points": 3,
+      "prompt": "A first-time guest booked a couples massage to celebrate an anniversary, but only one massage room is free at their arrival time due to a system glitch. In 2 to 5 sentences, explain how you handle their experience.",
+      "skillId": "onet-customer-and-personal-service",
+      "type": "short"
+    },
+    {
+      "checklist": [
+        "Moves the group to a quiet lounge area, apologizes calmly, and listens to all details",
+        "Checks booking records and payment logs to confirm the missing appointments and duplicate charges",
+        "Arranges available therapists and rooms or adjusted times so the wedding party can be served together",
+        "Processes or initiates refunds for the duplicate online charges and confirms receipts with the guests",
+        "Logs the incident and reviews booking system controls with staff to prevent repeat errors"
+      ],
+      "difficulty": 3,
+      "form": "A",
+      "id": "onet-11-9179-02-20",
+      "points": 5,
+      "prompt": "Practical task: A wedding party of four arrives for booked spa packages, but the front desk has only two appointments on record and two guests were charged twice online. List the steps you take, in order, to resolve this.",
+      "skillId": "work-4-a-4-a-8-c-5",
+      "type": "practical"
+    }
+  ],
+  "reviewed": false,
+  "roleId": "onet-11-9179-02"
+}

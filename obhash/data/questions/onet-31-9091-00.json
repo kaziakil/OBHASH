@@ -1,0 +1,336 @@
+{
+  "roleId": "onet-31-9091-00",
+  "reviewed": false,
+  "questions": [
+    {
+      "id": "onet-31-9091-00-01",
+      "skillId": "work-4-a-3-a-1-i-2",
+      "form": "A",
+      "type": "mcq",
+      "difficulty": 2,
+      "prompt": "Used metal scalers have dried blood on them. They must be ready for another patient later today. What is the correct way to process them?",
+      "options": [
+        "Put them straight into the autoclave, because heat kills all germs",
+        "Wipe them with alcohol, and then place them in a clean drawer",
+        "Soak them in surface disinfectant, and then rinse and dry them",
+        "Clean off all debris, then pack and sterilize them in the autoclave"
+      ],
+      "answerIndex": 3,
+      "explanation": "Dried blood can protect germs from the steam, so cleaning must come before sterilizing. Disinfectant or alcohol does not sterilize instruments that enter tissue.",
+      "points": 1
+    },
+    {
+      "id": "onet-31-9091-00-02",
+      "skillId": "work-4-a-3-a-1-i-2",
+      "form": "A",
+      "type": "mcq",
+      "difficulty": 3,
+      "prompt": "The autoclave cycle and drying time have finished. The color indicators have changed, but several paper packs are wet. The next patient is due soon. What should you do with the wet packs?",
+      "options": [
+        "Leave them on a clean shelf to dry, and then store them",
+        "Treat them as not sterile and process them again",
+        "Use them first, because their indicators have changed",
+        "Dry the outside with a clean towel and then use them"
+      ],
+      "answerIndex": 1,
+      "explanation": "Germs can pass through wet paper, so the contents can no longer be trusted as sterile. The indicator shows only that the pack met the heat conditions, not that it stayed sterile.",
+      "points": 1
+    },
+    {
+      "id": "onet-31-9091-00-03",
+      "skillId": "work-4-a-3-a-2-k-2",
+      "form": "A",
+      "type": "mcq",
+      "difficulty": 1,
+      "prompt": "The next patient is here for a routine check of teeth and gums only. Which instruments belong on the basic tray?",
+      "options": [
+        "Extraction forceps, elevator, gauze and suture needle",
+        "High-speed handpiece, burs, matrix band and filling tool",
+        "Impression tray, mixing bowl, spatula and bite wax",
+        "Mirror, explorer, periodontal probe and tweezers"
+      ],
+      "answerIndex": 3,
+      "explanation": "These let the dentist see the teeth, check surfaces and measure the gums. The other sets are for extractions, fillings and impressions.",
+      "points": 1
+    },
+    {
+      "id": "onet-31-9091-00-04",
+      "skillId": "work-4-a-3-a-2-k-2",
+      "form": "A",
+      "type": "mcq",
+      "difficulty": 2,
+      "prompt": "You take a sterilized instrument pouch from storage. It is dry and its indicator has changed color, but there is a small tear in one corner. What should you do?",
+      "options": [
+        "Set it aside for reprocessing and use an intact pouch",
+        "Use it, because the indicator shows it has been sterilized",
+        "Cover the tear with tape and use it for the next patient",
+        "Wipe the instrument with disinfectant before you use it"
+      ],
+      "answerIndex": 0,
+      "explanation": "A torn pouch lets germs in, so the instrument can no longer be treated as sterile. The indicator shows what happened in the autoclave, not what happened during storage.",
+      "points": 1
+    },
+    {
+      "id": "onet-31-9091-00-05",
+      "skillId": "work-4-a-4-a-5-k-1",
+      "form": "A",
+      "type": "mcq",
+      "difficulty": 2,
+      "prompt": "You are assisting with a bonded white filling. The tooth has been etched, rinsed and dried. Just before the bonding liquid goes on, you see saliva touch the surface. What should you do?",
+      "options": [
+        "Blow the saliva dry with air and say nothing, to save time",
+        "Tell the dentist now, so that the surface can be treated again",
+        "Wait until the filling is finished, and then tell the dentist",
+        "Wipe the surface with a dry cotton roll and pass the bonding"
+      ],
+      "answerIndex": 1,
+      "explanation": "Saliva on an etched surface weakens the bond, so the dentist must clean and prepare it again. Drying or wiping still leaves a film on the tooth.",
+      "points": 1
+    },
+    {
+      "id": "onet-31-9091-00-06",
+      "skillId": "work-4-a-4-a-5-k-1",
+      "form": "A",
+      "type": "mcq",
+      "difficulty": 3,
+      "prompt": "Just after a local anesthetic injection, a sitting patient turns pale and sweaty and says he feels faint. He is breathing normally and has no rash. What should you do first?",
+      "options": [
+        "Alert the dentist and lay him flat with his legs raised",
+        "Sit him fully upright and give him a glass of cold water",
+        "Help him to stand and walk to a window for fresh air",
+        "Let him rest as he is while you look up his health history"
+      ],
+      "answerIndex": 0,
+      "explanation": "These are signs of a simple faint, and lying flat with raised legs returns blood to the brain. Sitting upright or standing makes a faint more likely.",
+      "points": 1
+    },
+    {
+      "id": "onet-31-9091-00-07",
+      "skillId": "sw-henry-schein-dentrix",
+      "form": "A",
+      "type": "mcq",
+      "difficulty": 1,
+      "prompt": "A patient calls to arrange a cleaning next week. Which part of Dentrix do you open to find a free time and schedule the visit?",
+      "options": [
+        "The Ledger",
+        "The Patient Chart",
+        "The Appointment Book",
+        "The Collections Manager"
+      ],
+      "answerIndex": 2,
+      "explanation": "The Appointment Book shows the schedule by day and treatment room. The Ledger is for charges and payments.",
+      "points": 1
+    },
+    {
+      "id": "onet-31-9091-00-08",
+      "skillId": "sw-henry-schein-dentrix",
+      "form": "A",
+      "type": "mcq",
+      "difficulty": 2,
+      "prompt": "In Dentrix, a filling was entered earlier as treatment-planned. The dentist has now finished that filling. How should you record it?",
+      "options": [
+        "Add a new filling to the chart as existing work by another dentist",
+        "Delete the planned filling and describe the work in a clinical note",
+        "Select the planned filling in the chart and set it as completed",
+        "Enter a payment in the Ledger so that the plan closes by itself"
+      ],
+      "answerIndex": 2,
+      "explanation": "Changing the planned procedure to completed updates the chart and posts the charge to the Ledger. Work marked as existing would not be recorded as done and charged by your office.",
+      "points": 1
+    },
+    {
+      "id": "onet-31-9091-00-09",
+      "skillId": "onet-customer-and-personal-service",
+      "form": "A",
+      "type": "mcq",
+      "difficulty": 2,
+      "prompt": "At the front desk, a patient says loudly that his bill is higher than the estimate he was given. Other patients are listening. What should you do?",
+      "options": [
+        "Lower the bill to match the estimate so that he leaves happy",
+        "Explain to him at the desk that estimates are often wrong",
+        "Move to a private spot and go through the charges with him",
+        "Ask him to pay now and to send in his questions afterward"
+      ],
+      "answerIndex": 2,
+      "explanation": "Privacy calms the situation, and a line-by-line review shows whether there is an error or a real change. Changing a bill without checking it is not a fair or correct solution.",
+      "points": 1
+    },
+    {
+      "id": "onet-31-9091-00-10",
+      "skillId": "onet-customer-and-personal-service",
+      "form": "A",
+      "type": "mcq",
+      "difficulty": 3,
+      "prompt": "The dentist has left the room after recommending a crown. The patient asks you, \"Do I really need it, or would a filling do?\" What is the best response?",
+      "options": [
+        "Tell her that a crown is always the better choice for a tooth",
+        "Tell her that a filling would probably last for a few more years",
+        "Tell her to wait and see whether the tooth begins to hurt",
+        "Offer to bring the dentist back to go over her options"
+      ],
+      "answerIndex": 3,
+      "explanation": "Advice on which treatment she needs must come from the dentist, and she should understand her options before she decides. Giving your own view on either treatment is outside your role.",
+      "points": 1
+    },
+    {
+      "id": "onet-31-9091-00-11",
+      "skillId": "onet-medicine-and-dentistry",
+      "form": "A",
+      "type": "mcq",
+      "difficulty": 1,
+      "prompt": "An adult patient with several new cavities asks you for the most useful daily habit to prevent more. What should you tell him?",
+      "options": [
+        "Brush hard with a stiff brush right after every meal",
+        "Brush twice a day with a fluoride toothpaste",
+        "Rinse with water at bedtime instead of brushing",
+        "Use a toothpick after meals instead of brushing"
+      ],
+      "answerIndex": 1,
+      "explanation": "Fluoride toothpaste twice a day removes plaque and strengthens enamel. Hard brushing with a stiff brush can wear teeth and damage gums.",
+      "points": 1
+    },
+    {
+      "id": "onet-31-9091-00-12",
+      "skillId": "onet-medicine-and-dentistry",
+      "form": "A",
+      "type": "mcq",
+      "difficulty": 2,
+      "prompt": "Three hours after a simple tooth removal, a healthy patient phones. The socket is still oozing a little blood. Following the dentist's standard instructions, what should you tell her to do now?",
+      "options": [
+        "Rinse hard with warm salt water until the blood is gone",
+        "Suck on an ice cube and spit out the blood as it collects",
+        "Bite firmly on clean, damp gauze without lifting it to look",
+        "Wipe the socket every few minutes to keep the area clean"
+      ],
+      "answerIndex": 2,
+      "explanation": "Steady pressure helps a clot to form and stay in place. Hard rinsing, sucking, spitting or wiping can pull the clot away and restart the bleeding.",
+      "points": 1
+    },
+    {
+      "id": "onet-31-9091-00-13",
+      "skillId": "empathy",
+      "form": "A",
+      "type": "mcq",
+      "difficulty": 2,
+      "prompt": "While you seat a new patient, he says, \"I hate this. My last dentist really hurt me.\" What is the best reply?",
+      "options": [
+        "\"I'm sorry. What happened, and what would help today?\"",
+        "\"Our dentist is very gentle, so you will not feel anything.\"",
+        "\"Nobody likes the dentist. It will be over before you know it.\"",
+        "\"That was another office. Please sit back so that we can start.\""
+      ],
+      "answerIndex": 0,
+      "explanation": "It accepts his experience and asks what he needs, so the team can adjust. Promising that he will feel nothing may prove false and break his trust.",
+      "points": 1
+    },
+    {
+      "id": "onet-31-9091-00-14",
+      "skillId": "empathy",
+      "form": "A",
+      "type": "mcq",
+      "difficulty": 3,
+      "prompt": "A woman covers her mouth as she speaks. She says, \"You will be shocked. I have not seen a dentist for 12 years.\" Which reply is most helpful?",
+      "options": [
+        "\"I'm glad you came. What matters most to you today?\"",
+        "\"Don't be silly. I am sure that your teeth are perfectly fine.\"",
+        "\"Twelve years is a long time. What kept you away from us?\"",
+        "\"We see much worse than this, so please don't be embarrassed.\""
+      ],
+      "answerIndex": 0,
+      "explanation": "It welcomes her without judgement and lets her lead. Saying that you see worse sounds kind, but it compares her to others and suggests that her teeth are bad.",
+      "points": 1
+    },
+    {
+      "id": "onet-31-9091-00-15",
+      "skillId": "work-4-a-3-b-6-k-5",
+      "form": "A",
+      "type": "mcq",
+      "difficulty": 1,
+      "prompt": "The dentist has just finished a filling and asks you to write the treatment entry. Which information must it contain?",
+      "options": [
+        "The amount paid, the payment method and the receipt number",
+        "The treatment that is planned for the patient's next visit",
+        "A general comment that the visit went well for the patient",
+        "The date, tooth, work done and materials or anesthetic used"
+      ],
+      "answerIndex": 3,
+      "explanation": "The entry must show exactly what was done, where and with what, so that later care is safe. A general comment or a future plan does not record today's treatment.",
+      "points": 1
+    },
+    {
+      "id": "onet-31-9091-00-16",
+      "skillId": "work-4-a-3-b-6-k-5",
+      "form": "A",
+      "type": "mcq",
+      "difficulty": 2,
+      "prompt": "A patient is here for a tooth removal. She says her health history has not changed. Then she mentions starting a medicine for weak bones last year. It is not in her record. What should you do?",
+      "options": [
+        "Leave the record as it is, because she said nothing has changed",
+        "Record the medicine and tell the dentist before treatment starts",
+        "Record the medicine after the visit, when you have more time",
+        "Ask her to tell the dentist about it if she thinks it matters"
+      ],
+      "answerIndex": 1,
+      "explanation": "Some bone medicines affect how the jaw heals after a tooth is removed, so the dentist must know first. Patients often do not realize which medicines matter for dental care.",
+      "points": 1
+    },
+    {
+      "id": "onet-31-9091-00-17",
+      "skillId": "work-4-a-3-a-2-k-2",
+      "form": "A",
+      "type": "short",
+      "difficulty": 2,
+      "prompt": "Your next patient will have a tooth filled. The treatment room has already been cleaned. Describe how you would prepare the room, instruments and equipment before the patient sits down.",
+      "checklist": [
+        "Reads the record for the tooth, the planned procedure and alerts such as allergies",
+        "Sets out the correct sterile instruments after checking that the packs are dry, sealed and in order",
+        "Gets materials and equipment ready and tested, such as handpiece, suction, light, barriers and protective wear"
+      ],
+      "points": 3
+    },
+    {
+      "id": "onet-31-9091-00-18",
+      "skillId": "work-4-a-4-a-5-k-1",
+      "form": "A",
+      "type": "short",
+      "difficulty": 2,
+      "prompt": "The dentist is drilling a lower back tooth with a water-cooled handpiece. You are assisting at the chair. Describe what you do during the drilling to help the dentist and protect the patient.",
+      "checklist": [
+        "Uses suction to remove water and debris and keep the throat clear",
+        "Keeps the tongue or cheek away and the view clear without blocking the dentist",
+        "Watches the patient for pain, distress or a raised hand, and alerts the dentist"
+      ],
+      "points": 3
+    },
+    {
+      "id": "onet-31-9091-00-19",
+      "skillId": "sw-henry-schein-dentrix",
+      "form": "A",
+      "type": "short",
+      "difficulty": 2,
+      "prompt": "A patient calls to cancel tomorrow's crown appointment. He cannot choose a new date yet. Describe how you would handle this in Dentrix so that his treatment is not forgotten.",
+      "checklist": [
+        "Finds the appointment in the Appointment Book and confirms that it is the right patient",
+        "Breaks the appointment or moves it to the Unscheduled List instead of deleting it",
+        "Adds a note or reminder to contact him, or tries to fill the open time"
+      ],
+      "points": 3
+    },
+    {
+      "id": "onet-31-9091-00-20",
+      "skillId": "work-4-a-3-a-1-i-2",
+      "form": "A",
+      "type": "practical",
+      "difficulty": 3,
+      "prompt": "Practical task: A minor surgical procedure has just finished and the patient has left. The tray holds used metal instruments, a used needle, a scalpel blade and bloody gauze. List the steps you would take, in order, until the metal instruments are ready in storage.",
+      "checklist": [
+        "Puts on protective wear, including strong utility gloves, mask and eye protection",
+        "Puts the needle and blade in a sharps container at once and the gauze in the correct waste",
+        "Carries the instruments safely to the dirty area, then cleans, rinses and dries them and checks for debris",
+        "Packs them with an indicator and a label or date, and loads the sterilizer without overcrowding",
+        "Runs the correct cycle, checks that it worked and the packs are dry, then stores them sealed in a clean, dry place"
+      ],
+      "points": 5
+    }
+  ]
+}

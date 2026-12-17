@@ -1,0 +1,336 @@
+{
+  "roleId": "onet-49-9021-00",
+  "reviewed": false,
+  "questions": [
+    {
+      "id": "onet-49-9021-00-01",
+      "skillId": "work-4-a-4-a-2-j-4",
+      "form": "A",
+      "type": "mcq",
+      "difficulty": 2,
+      "prompt": "A customer calls and says only, \"My air conditioner does not cool well.\" Which question helps you most to narrow down the fault?",
+      "options": [
+        "Who installed it, and how much did you pay?",
+        "Would you like a price for a larger new unit?",
+        "When did it start, and is every room affected?",
+        "Have you thought about using a fan as well?"
+      ],
+      "answerIndex": 2,
+      "explanation": "The time and the rooms show whether the fault is sudden or slow, and in one area or the whole system. Offering a new unit comes too early, before the cause is known.",
+      "points": 1
+    },
+    {
+      "id": "onet-49-9021-00-02",
+      "skillId": "work-4-a-4-a-2-j-4",
+      "form": "A",
+      "type": "mcq",
+      "difficulty": 3,
+      "prompt": "In one open office, some staff say it is too hot and others say it is too cold. The thermostat shows the set temperature. What should you do first?",
+      "options": [
+        "Lower the setting, because most of the complaints are about heat",
+        "Explain that the system is fine, as the thermostat is correct",
+        "Move the thermostat to the desk where it feels the warmest",
+        "Ask who sits where, and measure the air at those places"
+      ],
+      "answerIndex": 3,
+      "explanation": "The thermostat shows only one spot, so you need facts from the places where people feel the problem. Changing the setting would make it worse for those who are already cold.",
+      "points": 1
+    },
+    {
+      "id": "onet-49-9021-00-03",
+      "skillId": "work-4-a-1-b-2-l-9",
+      "form": "A",
+      "type": "mcq",
+      "difficulty": 1,
+      "prompt": "With the power off, you take a fuse out of a furnace control board and test it for continuity. The meter shows no continuity. What does this mean?",
+      "options": [
+        "The fuse is good",
+        "The board is live",
+        "The fuse is too big",
+        "The fuse is blown"
+      ],
+      "answerIndex": 3,
+      "explanation": "A good fuse is an unbroken path, so no continuity means that it has blown. You should also look for the reason before fitting a new one.",
+      "points": 1
+    },
+    {
+      "id": "onet-49-9021-00-04",
+      "skillId": "work-4-a-1-b-2-l-9",
+      "form": "A",
+      "type": "mcq",
+      "difficulty": 2,
+      "prompt": "An outdoor unit does not start. You measure the correct control voltage across the coil of its contactor (the switch for the compressor), but the contactor does not pull in. What is faulty?",
+      "options": [
+        "The contactor itself",
+        "The room thermostat",
+        "The control transformer",
+        "The thermostat wiring"
+      ],
+      "answerIndex": 0,
+      "explanation": "The coil gets the right voltage, so everything before it is working and the contactor has failed. A fault in the thermostat or transformer would leave no correct voltage at the coil.",
+      "points": 1
+    },
+    {
+      "id": "onet-49-9021-00-05",
+      "skillId": "work-4-a-3-b-4-a-6",
+      "form": "A",
+      "type": "mcq",
+      "difficulty": 2,
+      "prompt": "The indoor coil of an air conditioner is covered in ice. You find the air filter black with dirt. What should you do first?",
+      "options": [
+        "Melt the ice, fit a clean filter and check the airflow",
+        "Add refrigerant until the ice on the coil disappears",
+        "Break the ice off with a screwdriver and restart it",
+        "Set the thermostat lower so that the fan runs longer"
+      ],
+      "answerIndex": 0,
+      "explanation": "A blocked filter cuts the airflow, so the coil gets too cold and freezes. Adding refrigerant without testing can overcharge a system that was not low.",
+      "points": 1
+    },
+    {
+      "id": "onet-49-9021-00-06",
+      "skillId": "work-4-a-3-b-4-a-6",
+      "form": "A",
+      "type": "mcq",
+      "difficulty": 3,
+      "prompt": "Your tests show that a sealed cooling system is low on refrigerant. The customer wants it cold again today. What is the right approach?",
+      "options": [
+        "Find and repair the leak, then charge it as the maker says",
+        "Add refrigerant today, and check it again next summer",
+        "Add a little more than normal to make up for the leak",
+        "Let out what is left into the air, then fill it again"
+      ],
+      "answerIndex": 0,
+      "explanation": "Refrigerant is not used up in a sealed system, so a low charge means a leak. Only adding more lets it leak out again, which wastes money and harms the environment.",
+      "points": 1
+    },
+    {
+      "id": "onet-49-9021-00-07",
+      "skillId": "onet-building-and-construction",
+      "form": "A",
+      "type": "mcq",
+      "difficulty": 1,
+      "prompt": "Where should you place the outdoor unit of an air conditioner?",
+      "options": [
+        "In a closed shed, where rain cannot reach it",
+        "On a firm, level base with open space around it",
+        "Behind thick plants, where it cannot be seen",
+        "On soft ground, close to where roof water falls"
+      ],
+      "answerIndex": 1,
+      "explanation": "The unit needs support and free air to give off heat. A closed shed keeps off the rain but traps the hot air, so cooling is poor.",
+      "points": 1
+    },
+    {
+      "id": "onet-49-9021-00-08",
+      "skillId": "onet-building-and-construction",
+      "form": "A",
+      "type": "mcq",
+      "difficulty": 2,
+      "prompt": "A metal supply duct crosses a very hot roof space. Air leaves the unit cold, but it is warm when it reaches the room. The airflow is correct and the joints do not leak. What is the best fix?",
+      "options": [
+        "Fit a bigger fan motor in the outdoor unit",
+        "Insulate the duct where it crosses the roof space",
+        "Close the air vents in all the other rooms",
+        "Paint the duct a dark colour to hide the heat"
+      ],
+      "answerIndex": 1,
+      "explanation": "The cold air picks up heat through the bare metal, and insulation slows this down. The airflow is already correct, so changing a fan or closing vents does not remove the cause.",
+      "points": 1
+    },
+    {
+      "id": "onet-49-9021-00-09",
+      "skillId": "onet-customer-and-personal-service",
+      "form": "A",
+      "type": "mcq",
+      "difficulty": 2,
+      "prompt": "Your morning repair is taking longer than planned. You will be an hour late for the next customer. What should you do?",
+      "options": [
+        "Finish, then explain the delay when you arrive",
+        "Call now, say why, and agree a new time",
+        "Skip the final tests here so you can leave now",
+        "Cancel the visit and let the customer book again"
+      ],
+      "answerIndex": 1,
+      "explanation": "An early call lets the customer change their plans and choose a time that suits them. Explaining at the door is too late, as they have already waited an hour.",
+      "points": 1
+    },
+    {
+      "id": "onet-49-9021-00-10",
+      "skillId": "onet-customer-and-personal-service",
+      "form": "A",
+      "type": "mcq",
+      "difficulty": 3,
+      "prompt": "A customer asks you to repair an old cooling unit. The compressor has failed, and the repair would cost almost as much as a new unit. What should you do?",
+      "options": [
+        "Explain both choices and their costs, and let them decide",
+        "Do the repair, because that is what the customer asked for",
+        "Order a new unit, and explain the reason when it arrives",
+        "Refuse the repair, because old units are not worth fixing"
+      ],
+      "answerIndex": 0,
+      "explanation": "The customer pays, so they need the facts before they choose. Simply doing the repair hides something important, even though it follows the request.",
+      "points": 1
+    },
+    {
+      "id": "onet-49-9021-00-11",
+      "skillId": "onet-operations-monitoring",
+      "form": "A",
+      "type": "mcq",
+      "difficulty": 1,
+      "prompt": "You watch the temperature of a food cold room. It has gone up a little every hour this morning, although the door stayed closed. What should you do?",
+      "options": [
+        "Wait until the food itself starts to feel warm",
+        "Write down the numbers and check them next week",
+        "Change the display so that it shows a lower number",
+        "Look for a fault in the cooling system now"
+      ],
+      "answerIndex": 3,
+      "explanation": "A steady rise with the door closed is an early sign of a cooling fault, and the food is at risk. Waiting until the food is warm is too late to save it.",
+      "points": 1
+    },
+    {
+      "id": "onet-49-9021-00-12",
+      "skillId": "onet-operations-monitoring",
+      "form": "A",
+      "type": "mcq",
+      "difficulty": 2,
+      "prompt": "A running air conditioner shows a much higher pressure than normal on its high side. The outdoor fan works, but the outdoor coil is thick with dust. What best explains the reading?",
+      "options": [
+        "Low refrigerant pushes the high-side pressure up",
+        "The dust stops the coil from giving off its heat",
+        "A dirty indoor filter sends more heat outside",
+        "A low thermostat setting slows the outdoor fan"
+      ],
+      "answerIndex": 1,
+      "explanation": "When the outdoor coil cannot give off heat, the pressure on the high side rises. Low refrigerant normally makes the pressure fall, not rise.",
+      "points": 1
+    },
+    {
+      "id": "onet-49-9021-00-13",
+      "skillId": "work-4-a-3-b-4-c-3",
+      "form": "A",
+      "type": "mcq",
+      "difficulty": 2,
+      "prompt": "You will replace a swollen capacitor (a part that stores electricity) in an outdoor unit. The power is off and locked. What must you do before you touch its terminals?",
+      "options": [
+        "Switch the unit on briefly to empty it",
+        "Pull the wires off quickly with your fingers",
+        "Discharge it safely and test it with a meter",
+        "Wipe the terminals with a wet cloth"
+      ],
+      "answerIndex": 2,
+      "explanation": "A capacitor can hold a dangerous charge after the power is off, so discharge it with a suitable tool and prove it with a meter. Pulling the wires off quickly does not prevent a shock.",
+      "points": 1
+    },
+    {
+      "id": "onet-49-9021-00-14",
+      "skillId": "work-4-a-3-b-4-c-3",
+      "form": "A",
+      "type": "mcq",
+      "difficulty": 3,
+      "prompt": "The indoor fan motor of a system has burnt out twice in one year. Both motors were the correct type. What should you do before fitting a third one?",
+      "options": [
+        "Choose a motor with more power than the maker specifies",
+        "Buy the same motor from a different supplier this time",
+        "Plan to replace the motor every six months from now on",
+        "Check the fan, voltage and airflow for a cause of failure"
+      ],
+      "answerIndex": 3,
+      "explanation": "Two failures of the correct motor suggest that something else is overloading or overheating it. A stronger motor would leave that cause in place and may not suit the system.",
+      "points": 1
+    },
+    {
+      "id": "onet-49-9021-00-15",
+      "skillId": "work-4-a-3-b-4-c-5",
+      "form": "A",
+      "type": "mcq",
+      "difficulty": 1,
+      "prompt": "An indoor fan wheel shakes. The power is off, and you see thick, uneven dirt on the blades but no damage. What should you do?",
+      "options": [
+        "Bend some blades until the wheel stops shaking",
+        "Run the fan faster so that the dirt flies off",
+        "Clean the wheel and check that it runs smoothly",
+        "Pack cloth around the motor to stop the shaking"
+      ],
+      "answerIndex": 2,
+      "explanation": "Uneven dirt puts the wheel out of balance, so cleaning removes the cause. Bending blades that are not damaged creates a new fault.",
+      "points": 1
+    },
+    {
+      "id": "onet-49-9021-00-16",
+      "skillId": "work-4-a-3-b-4-c-5",
+      "form": "A",
+      "type": "mcq",
+      "difficulty": 2,
+      "prompt": "A brazed joint in a copper refrigerant pipe leaks, and the system still holds some refrigerant. What must you do before and during the repair with a torch?",
+      "options": [
+        "Heat the joint quickly while the system is under pressure",
+        "Seal the joint with tape, then heat the tape with the torch",
+        "Recover the refrigerant, then flow nitrogen while brazing",
+        "Recover the refrigerant, then flow oxygen while brazing"
+      ],
+      "answerIndex": 2,
+      "explanation": "The refrigerant must be out before heating, and a slow flow of nitrogen keeps the inside of the pipe clean. Oxygen with oil in the pipes can explode and must never be used.",
+      "points": 1
+    },
+    {
+      "id": "onet-49-9021-00-17",
+      "skillId": "work-4-a-1-b-2-l-9",
+      "form": "A",
+      "type": "short",
+      "difficulty": 2,
+      "prompt": "A furnace fan motor does not run, although the thermostat is asking for heat. Describe how you would test the electrical parts to find the fault.",
+      "checklist": [
+        "Checks that power reaches the unit, including the switch, fuse or breaker",
+        "Uses the wiring diagram to check for voltage at the control parts and the motor",
+        "Turns off and locks the power before testing the motor or wires for continuity"
+      ],
+      "points": 3
+    },
+    {
+      "id": "onet-49-9021-00-18",
+      "skillId": "work-4-a-3-b-4-a-6",
+      "form": "A",
+      "type": "short",
+      "difficulty": 2,
+      "prompt": "You are doing the yearly service of a home air conditioner that has no known faults. Describe the main work you would do.",
+      "checklist": [
+        "Cleans or replaces the filter and cleans the coils",
+        "Clears the water drain and checks that water flows away",
+        "Runs the unit and compares readings, such as temperatures, with what is normal"
+      ],
+      "points": 3
+    },
+    {
+      "id": "onet-49-9021-00-19",
+      "skillId": "onet-building-and-construction",
+      "form": "A",
+      "type": "short",
+      "difficulty": 2,
+      "prompt": "You will hang the indoor unit of an air conditioner on a wall and drill a hole for its pipes. Describe what you would check before you choose the place.",
+      "checklist": [
+        "Checks that the wall and fixings can carry the weight of the unit",
+        "Checks for wires and pipes hidden where you will drill",
+        "Checks that the drain can slope down and that there is space for air and service"
+      ],
+      "points": 3
+    },
+    {
+      "id": "onet-49-9021-00-20",
+      "skillId": "work-4-a-4-a-2-j-4",
+      "form": "A",
+      "type": "practical",
+      "difficulty": 3,
+      "prompt": "Practical task: A customer with a warm-air heating system says that two bedrooms stay cold, although the heating runs all day. Write the steps you would take, in order, from your first talk with the customer until you leave.",
+      "checklist": [
+        "Asks when it started, which rooms are affected and whether anything was changed",
+        "Checks the thermostat setting and compares the cold rooms with the warm ones",
+        "Checks simple causes, such as closed vents, a dirty filter or a loose duct",
+        "Explains the cause, the choices and the cost in plain words before the repair",
+        "Confirms with the customer after the repair that the bedrooms are getting warm"
+      ],
+      "points": 5
+    }
+  ]
+}

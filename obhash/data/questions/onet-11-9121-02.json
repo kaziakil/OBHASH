@@ -1,0 +1,336 @@
+{
+  "questions": [
+    {
+      "answerIndex": 1,
+      "difficulty": 2,
+      "explanation": "Sampling both the inlet and outlet across multiple storms shows the actual pollutant reduction under varying flows. Testing only the outlet ignores incoming pollutant loads and cannot measure removal.",
+      "form": "A",
+      "id": "onet-11-9121-02-01",
+      "options": [
+        "Sample water only at the outlet pipe during a single heavy rainstorm.",
+        "Sample water at both the inlet and outlet across several rainstorms.",
+        "Measure the water depth inside the wetland basin once each month.",
+        "Inspect plant survival along the wetland banks after the dry season."
+      ],
+      "points": 1,
+      "prompt": "You are running a pilot test on a constructed wetland designed to filter runoff from a parking area. What is the best way to measure how well the system removes pollutants?",
+      "skillId": "work-4-a-1-b-2-b-1",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 3,
+      "difficulty": 3,
+      "explanation": "Comparing infiltration before and after vacuum sweeping isolates surface sediment clogging from deeper subbase failure without damaging the strip. High-pressure flushing can drive fine particles deeper and worsen clogging.",
+      "form": "A",
+      "id": "onet-11-9121-02-02",
+      "options": [
+        "Replace the entire subbase gravel layer before running any more drainage tests.",
+        "Apply high-pressure water to flush trapped soil particles deeper into the base.",
+        "End the field trial early and recommend standard paved surfaces for the site.",
+        "Compare infiltration rates before and after vacuum sweeping a small test patch."
+      ],
+      "points": 1,
+      "prompt": "During a six-month field trial, a permeable pavement test strip begins draining much slower than its design rate after nearby soil work. What should you do first to test the cause?",
+      "skillId": "work-4-a-1-b-2-b-1",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 2,
+      "difficulty": 1,
+      "explanation": "Redirecting downspouts into rain gardens or cisterns captures runoff at the source, reducing sewer volume and reusing water. Widening pipes or raising curbs only moves runoff elsewhere without lowering volume.",
+      "form": "A",
+      "id": "onet-11-9121-02-03",
+      "options": [
+        "Widen the underground concrete sewer pipes to carry peak roof runoff faster.",
+        "Install screens over street catch basins to collect large floating leaves.",
+        "Redirect roof downspouts into rain gardens or storage cisterns for reuse.",
+        "Raise street curbs so stormwater stays inside the roadway gutters longer."
+      ],
+      "points": 1,
+      "prompt": "While reviewing a town's stormwater system, you see roof downspouts from large public buildings draining straight into storm sewers. Which green initiative best addresses this?",
+      "skillId": "work-4-a-1-b-1-b-1",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 0,
+      "difficulty": 2,
+      "explanation": "Reusing treated water for irrigation replaces pumped groundwater and reduces demand on local aquifers. Drilling deeper wells still extracts groundwater instead of using an available recycled source.",
+      "form": "A",
+      "id": "onet-11-9121-02-04",
+      "options": [
+        "Reuse the treated plant water for park irrigation to save groundwater.",
+        "Drill deeper wells at the park so irrigation avoids shallow water tables.",
+        "Route park runoff into underground concrete vaults before sewer discharge.",
+        "Extend the plant outfall pipe farther downstream along the main creek."
+      ],
+      "points": 1,
+      "prompt": "A wastewater plant discharges highly treated water into a creek while a nearby park pumps groundwater to water its fields. What green opportunity should you propose?",
+      "skillId": "work-4-a-1-b-1-b-1",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 0,
+      "difficulty": 2,
+      "explanation": "Missing required samples violates monitoring rules and leaves periods of discharge unverified. Staying below a limit, submitting early, and calibrating meters reflect normal compliance.",
+      "form": "A",
+      "id": "onet-11-9121-02-05",
+      "options": [
+        "Several required weekly pollutant samples are missing from the log.",
+        "Discharge temperature stayed just below the permit limit all month.",
+        "The facility sent its compliance report two days before the due date.",
+        "Flow meters were calibrated by a certified technician last quarter."
+      ],
+      "points": 1,
+      "prompt": "You are reviewing a factory's monthly discharge logs against its water permit. What indicates a compliance gap that needs immediate follow-up?",
+      "skillId": "work-4-a-2-a-3-b-2",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 2,
+      "difficulty": 3,
+      "explanation": "Standard environmental rules prohibit diluting wastewater with clean water to mask pollutants instead of removing them. Meeting outlet concentration limits through dilution still releases the full pollutant load.",
+      "form": "A",
+      "id": "onet-11-9121-02-06",
+      "options": [
+        "Approve the practice because outlet concentrations stay under numeric permit limits.",
+        "Allow the practice temporarily while requesting extra downstream aquatic testing.",
+        "Flag it as non-compliant because dilution cannot replace real pollutant removal.",
+        "Accept the results as long as the incoming river intake has a separate meter."
+      ],
+      "points": 1,
+      "prompt": "A plant adds clean river water to its treated wastewater before the outlet so pollutant concentrations stay under permit limits. Your review finds total pollutant mass leaving the pipe did not drop. How should you judge this operation?",
+      "skillId": "work-4-a-2-a-3-b-2",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 3,
+      "difficulty": 1,
+      "explanation": "`SUM` adds all numeric values in `B2:B31` to calculate total monthly rainfall. `COUNT` only counts how many cells contain numbers, and `AVERAGE` finds the mean.",
+      "form": "A",
+      "id": "onet-11-9121-02-07",
+      "options": [
+        "=COUNT(B2:B31)",
+        "=AVERAGE(B2:B31)",
+        "=MAX(B2:B31)",
+        "=SUM(B2:B31)"
+      ],
+      "points": 1,
+      "prompt": "In Microsoft Excel, column B lists daily rainfall totals in rows 2 through 31. Which formula calculates the total rainfall for the month?",
+      "skillId": "excel",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 1,
+      "difficulty": 2,
+      "explanation": "Joining `\">\"` with `E1` using `&` inserts the numeric threshold from `E1` into the `COUNTIF` condition. Putting `\">E1\"` inside quotes compares values against the literal text \"E1\" instead of the number.",
+      "form": "A",
+      "id": "onet-11-9121-02-08",
+      "options": [
+        "=COUNTIF(B2:B366, \">E1\")",
+        "=COUNTIF(B2:B366, \">\"&E1)",
+        "=SUMIF(B2:B366, \">\"&E1)",
+        "=COUNT(B2:B366, \">\"&E1)"
+      ],
+      "points": 1,
+      "prompt": "In Microsoft Excel, column B lists daily creek turbidity values in `B2:B366`, and cell `E1` holds the threshold limit. You want to count how many days exceeded `E1`. Which formula works?",
+      "skillId": "excel",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 3,
+      "difficulty": 2,
+      "explanation": "A single comparison chart lets residents grasp the flood-reduction benefit immediately. Full hourly spreadsheets and hydraulic equations crowd the slide and hide the main message.",
+      "form": "A",
+      "id": "onet-11-9121-02-09",
+      "options": [
+        "Paste the full spreadsheet of hourly flood levels so residents can check every number.",
+        "List all hydraulic equations used by the model in small text at the bottom.",
+        "Add animated sound effects and spinning transitions to keep the audience interested.",
+        "Show one simple chart comparing flood depths before and after the proposed project."
+      ],
+      "points": 1,
+      "prompt": "You are building a Microsoft PowerPoint presentation to explain a flood control proposal to community residents. What is the best way to present technical modeling results on a slide?",
+      "skillId": "sw-microsoft-powerpoint",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 1,
+      "difficulty": 3,
+      "explanation": "Embedding the chart stores its data inside the presentation file, and testing offline verifies it works on another machine. Relying on an external link risks missing visuals if the source file path fails.",
+      "form": "A",
+      "id": "onet-11-9121-02-10",
+      "options": [
+        "Leave the external link unchanged and try downloading the Excel file at the podium.",
+        "Embed the chart inside the deck and test the file on a second computer offline.",
+        "Delete the chart from the slide and read all reservoir numbers aloud from notes.",
+        "Turn off Slide Show mode and switch manually between PowerPoint and raw tables."
+      ],
+      "points": 1,
+      "prompt": "You linked an Excel chart of reservoir levels into your Microsoft PowerPoint deck for a public board meeting. Just before presenting on another computer, you worry the link might break. What should you do?",
+      "skillId": "sw-microsoft-powerpoint",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 0,
+      "difficulty": 1,
+      "explanation": "An armored emergency spillway safely routes excess water out before it can overtop and erode the earth embankment. A wider inlet brings more water in faster without protecting the bank.",
+      "form": "A",
+      "id": "onet-11-9121-02-11",
+      "options": [
+        "An armored emergency spillway set below the top of the bank",
+        "A steeper grass slope on the outside face of the basin bank",
+        "A wider inlet pipe bringing water into the basin from streets",
+        "A deeper layer of decorative gravel along the basin floor"
+      ],
+      "points": 1,
+      "prompt": "You are reviewing the design of an outdoor stormwater detention basin built to slow peak runoff. What feature prevents water from spilling over the earth embankment during an unusually extreme storm?",
+      "skillId": "onet-engineering-and-technology",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 2,
+      "difficulty": 2,
+      "explanation": "Impervious pavement prevents water from soaking into soil and carries runoff rapidly to channels, concentrating flow into a sharper peak. Soil absorption and plant uptake decrease rather than increase.",
+      "form": "A",
+      "id": "onet-11-9121-02-12",
+      "options": [
+        "Pavement absorbs more rainwater underground and releases it slowly later.",
+        "Paved surfaces increase plant uptake and evaporate water faster during storms.",
+        "Pavement stops soil infiltration and speeds runoff into streams at once.",
+        "Paved surfaces cool storm air and cause heavier rain over the entire basin."
+      ],
+      "points": 1,
+      "prompt": "A watershed model predicts higher peak stream flows after a forested area is paved, even though total rainfall stays the same. Why does paving raise peak flow?",
+      "skillId": "onet-engineering-and-technology",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 2,
+      "difficulty": 2,
+      "explanation": "Subtract the 450 cubic meters drained from the 1,200 cubic meters entering to find 750 cubic meters stored, then divide by 500 square meters for 1.5 meters. Dividing 1,200 by 500 ignores the outflow.",
+      "form": "A",
+      "id": "onet-11-9121-02-13",
+      "options": [
+        "0.9 meters",
+        "2.4 meters",
+        "1.5 meters",
+        "3.3 meters"
+      ],
+      "points": 1,
+      "prompt": "A rectangular detention pond has a flat bottom of 500 square meters and vertical walls. During a storm, it receives 1,200 cubic meters of runoff while its outlet drains 450 cubic meters. How deep is the stored water?",
+      "skillId": "onet-mathematics",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 0,
+      "difficulty": 3,
+      "explanation": "Weight each concentration by its flow rate: (3 \u00d7 4 + 1 \u00d7 12) divided by total flow (3 + 1) equals 6 milligrams per liter. Taking the simple average of 8 ignores that the main creek carries three times more water.",
+      "form": "A",
+      "id": "onet-11-9121-02-14",
+      "options": [
+        "6 milligrams per liter",
+        "8 milligrams per liter",
+        "10 milligrams per liter",
+        "16 milligrams per liter"
+      ],
+      "points": 1,
+      "prompt": "A creek flowing at 3 cubic meters per second with 4 milligrams per liter of sediment meets a side stream flowing at 1 cubic meter per second with 12 milligrams per liter. Assuming complete mixing, what is the downstream concentration?",
+      "skillId": "onet-mathematics",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 1,
+      "difficulty": 1,
+      "explanation": "The memo exempts only emergency flood repairs from installing silt fences before clearing soil. The other projects are non-emergency construction within 30 meters of the riverbank.",
+      "form": "A",
+      "id": "onet-11-9121-02-15",
+      "options": [
+        "A park trail built 20 meters from the riverbank",
+        "An emergency repair to a flood-damaged riverbank wall",
+        "A small parking lot paved 25 meters from the riverbank",
+        "A community dock added along the edge of the riverbank"
+      ],
+      "points": 1,
+      "prompt": "A watershed memo states: 'All construction within 30 meters of the riverbank must install silt fences before clearing soil. Exemptions apply only to emergency flood repairs.' Which project may skip silt fences before soil clearing?",
+      "skillId": "onet-reading-comprehension",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 3,
+      "difficulty": 2,
+      "explanation": "The brief states that biofilters clogged in clay soils unless coarse sand was mixed in beforehand. Claiming 45% removal across all soils overlooks that this figure came only from sandy soil trials.",
+      "form": "A",
+      "id": "onet-11-9121-02-16",
+      "options": [
+        "Biofilters remove 45% of phosphorus across every soil type tested.",
+        "Biofilters cannot work in clay soils even after soil mixing.",
+        "Sandy soils clog biofilters faster than untreated clay soils do.",
+        "Clay sites need coarse sand mixed in to avoid early clogging."
+      ],
+      "points": 1,
+      "prompt": "A technical brief notes: 'Biofilters cut dissolved phosphorus by 45% in sandy soil trials, but clogged within eight months in clay soils unless coarse sand was mixed in first.' What does the brief support?",
+      "skillId": "onet-reading-comprehension",
+      "type": "mcq"
+    },
+    {
+      "checklist": [
+        "Proposes at least two green stormwater practices suitable for paved areas, such as permeable pavement, rain gardens, bioswales, or tree trenches",
+        "Explains how the practices reduce runoff volume or peak flooding by letting water soak into the ground or holding it temporarily",
+        "Explains how filtering or cooling runoff improves stream water quality and reduces thermal or pollutant harm"
+      ],
+      "difficulty": 2,
+      "form": "A",
+      "id": "onet-11-9121-02-17",
+      "points": 3,
+      "prompt": "You inspect an older commercial district where wide asphalt lots flood nearby streets during heavy rain and warm runoff harms a local stream. In 2 to 5 sentences, describe green initiatives you would propose and how they help.",
+      "skillId": "work-4-a-1-b-1-b-1",
+      "type": "short"
+    },
+    {
+      "checklist": [
+        "Compares field conditions such as water draining time, sediment buildup, and outlet blockages against the approved design and permit standards",
+        "Reviews inspection and maintenance logs to verify required upkeep schedules were followed",
+        "Recommends testing outflow quality or volumes, or ordering corrective maintenance if performance falls below permit requirements"
+      ],
+      "difficulty": 2,
+      "form": "A",
+      "id": "onet-11-9121-02-18",
+      "points": 3,
+      "prompt": "A town built bioswales and detention ponds to meet its stormwater permit, but residents complain they look overgrown and hold stagnant water. In 2 to 5 sentences, explain how you would evaluate whether the program still complies with standards.",
+      "skillId": "work-4-a-2-a-3-b-2",
+      "type": "short"
+    },
+    {
+      "checklist": [
+        "Checks and cleans errors, blanks, or non-numeric flags so missing readings do not distort averages",
+        "Uses a PivotTable or summary formulas such as AVERAGEIFS to group readings by station and month or season",
+        "Creates a chart, such as a line chart by station, to display seasonal patterns clearly"
+      ],
+      "difficulty": 2,
+      "form": "A",
+      "id": "onet-11-9121-02-19",
+      "points": 3,
+      "prompt": "You receive a Microsoft Excel workbook with 5,000 rows of water quality readings from six creek stations across two years, including missing values. In 2 to 5 sentences, explain how you would prepare and summarize this data to spot seasonal trends.",
+      "skillId": "excel",
+      "type": "short"
+    },
+    {
+      "checklist": [
+        "Defines clear success criteria and measurable targets such as pollutant removal rates, flow capacity, and operating costs",
+        "Sets up a side-by-side test receiving the same runoff source under matching weather and flow conditions",
+        "Collects paired inlet and outlet samples and measures flow rates across multiple storm or runoff events",
+        "Compares pollutant removal, clogging or maintenance needs, and lifecycle cost between the biochar filter and grass buffer",
+        "Writes a clear recommendation stating test limits, maintenance requirements, and whether to expand, adjust, or reject the technology"
+      ],
+      "difficulty": 3,
+      "form": "A",
+      "id": "onet-11-9121-02-20",
+      "points": 5,
+      "prompt": "Practical task: Your agency wants to test whether a pilot biochar filter removes nitrogen and sediment from farm runoff better than a standard grass buffer strip before funding watershed-wide use. List the steps you would take, in order, to run a fair test and report a recommendation.",
+      "skillId": "work-4-a-1-b-2-b-1",
+      "type": "practical"
+    }
+  ],
+  "reviewed": false,
+  "roleId": "onet-11-9121-02"
+}

@@ -1,0 +1,336 @@
+{
+  "questions": [
+    {
+      "answerIndex": 1,
+      "difficulty": 2,
+      "explanation": "Placing printers at each station removes wasted walking motion while keeping current accuracy intact. Carrying multiple boxes or adding staff works around the delay instead of eliminating the unnecessary travel.",
+      "form": "A",
+      "id": "onet-13-1081-01-01",
+      "options": [
+        "Hire temporary workers to assist the packing line during peak shifts",
+        "Place a dedicated label printer directly at each packing station",
+        "Require packers to carry several sealed boxes on every printer trip",
+        "Relocate the finished goods staging area closer to the dock doors"
+      ],
+      "points": 1,
+      "prompt": "During a warehouse tour, you see packers walk 30 meters to a shared printer after sealing each box. Order accuracy is high, but throughput is slow. What is the best change to test first?",
+      "skillId": "work-4-a-1-b-1-b-6",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 3,
+      "difficulty": 3,
+      "explanation": "Consolidating routine replenishments onto fixed schedules raises truck fill rates without hurting urgent orders. Holding every truck until full risks missing critical deadlines for urgent customer requests.",
+      "form": "A",
+      "id": "onet-13-1081-01-02",
+      "options": [
+        "Move every branch replenishment shipment from freight trucks to parcel carriers",
+        "Hold every outbound truck at the dock until it reaches full capacity",
+        "Cut safety stock targets at each branch to shrink total shipment volume",
+        "Shift routine stock to fixed delivery days and keep urgent rush options"
+      ],
+      "points": 1,
+      "prompt": "Outbound trucks leave your plant 45% full because every branch expects daily deliveries. Most branch orders are routine stock replenishments, not urgent customer requests. Which change reduces transport cost with the least service impact?",
+      "skillId": "work-4-a-1-b-1-b-6",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 2,
+      "difficulty": 1,
+      "explanation": "Separating exception time and its cause preserves true unloading speed while exposing how much time label issues waste. Pausing the timer or deleting delays hides a real operational bottleneck.",
+      "form": "A",
+      "id": "onet-13-1081-01-03",
+      "options": [
+        "Delete those observations so only clean loads appear in the baseline data",
+        "Blend the delay into normal unloading times without noting label issues",
+        "Log the delay separately as exception time along with its root cause",
+        "Pause the stopwatch during delays and restart once normal scanning resumes"
+      ],
+      "points": 1,
+      "prompt": "You are conducting a time study on truck unloading at a receiving dock. Several shipments arrive with missing labels, causing long delays. How should you record those delay periods?",
+      "skillId": "work-4-a-2-a-4-g-7",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 0,
+      "difficulty": 2,
+      "explanation": "An ABC velocity analysis groups items by pick frequency so high-turn items can move closest to packing. Carrier rate or forklift analyses examine transport and equipment costs rather than pick travel paths.",
+      "form": "A",
+      "id": "onet-13-1081-01-04",
+      "options": [
+        "ABC velocity analysis ranking items by pick frequency",
+        "Zero-base staffing analysis of night shift dock loaders",
+        "Carrier rate analysis comparing regional freight lanes",
+        "Break-even analysis of forklift lease versus purchase costs"
+      ],
+      "points": 1,
+      "prompt": "Order data shows 20% of item codes generate 80% of daily picks, yet those items sit in the farthest aisle. Which analysis should guide your warehouse re-slotting plan?",
+      "skillId": "work-4-a-2-a-4-g-7",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 0,
+      "difficulty": 2,
+      "explanation": "Tracking on-time fill rate alongside inventory turns prevents managers from inflating stock simply to hit delivery targets. Pairing fill rate with pick volume ignores excess inventory buildup.",
+      "form": "A",
+      "id": "onet-13-1081-01-05",
+      "options": [
+        "On-time order fill rate paired with inventory turns",
+        "Total warehouse floor space paired with headcount",
+        "On-time order fill rate paired with daily pick volume",
+        "Gross order revenue paired with truck maintenance hours"
+      ],
+      "points": 1,
+      "prompt": "A company wants higher on-time delivery without letting inventory holding costs climb. You must design balanced key performance indicators for warehouse managers. Which pair of metrics best prevents gaming?",
+      "skillId": "work-4-a-2-b-2-c-1",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 2,
+      "difficulty": 3,
+      "explanation": "Supplying a regional hub with full bulk loads lowers unit transport costs while enabling fast local delivery. Shipping single orders or using air freight keeps per-unit transport costs unnecessarily high.",
+      "form": "A",
+      "id": "onet-13-1081-01-06",
+      "options": [
+        "Ship every individual customer order directly from the distant home factory",
+        "Use air freight exclusively from the main plant to skip regional facilities",
+        "Open a regional hub supplied by full bulk loads from the main plant",
+        "Build a second full manufacturing plant in the new region right away"
+      ],
+      "points": 1,
+      "prompt": "Your firm plans to enter a distant region with steady demand but high customer sensitivity to delivery speed. Transport rates are rising, while land is cheap. Which network strategy fits best?",
+      "skillId": "work-4-a-2-b-2-c-1",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 3,
+      "difficulty": 1,
+      "explanation": "A PivotTable aggregates thousands of rows by multiple categories in seconds without fragile manual formulas. Nested IF formulas are slow to build and break easily when new carriers appear.",
+      "form": "A",
+      "id": "onet-13-1081-01-07",
+      "options": [
+        "Apply Conditional Formatting rules to highlight high-cost rows",
+        "Use Find and Replace to merge carrier names across the table",
+        "Write nested IF formulas down an extra helper column manually",
+        "Insert a PivotTable grouping by Region, Carrier, and Cost"
+      ],
+      "points": 1,
+      "prompt": "You have an Excel sheet with 15,000 shipment rows showing Carrier, Region, Weight, and Freight Cost. You need a quick table showing total cost by Carrier and Region. Which tool is fastest?",
+      "skillId": "excel",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 1,
+      "difficulty": 2,
+      "explanation": "SUMIFS handles multiple conditions and requires the sum range as its first argument. Putting the sum range last is a common mistake borrowed from single-condition SUMIF.",
+      "form": "A",
+      "id": "onet-13-1081-01-08",
+      "options": [
+        "=SUMIF(A:A, \"North\", B:B, \"Rail\", C:C)",
+        "=SUMIFS(C:C, A:A, \"North\", B:B, \"Rail\")",
+        "=SUMIFS(A:A, \"North\", B:B, \"Rail\", C:C)",
+        "=COUNTIFS(A:A, \"North\", B:B, \"Rail\")"
+      ],
+      "points": 1,
+      "prompt": "In Excel, Sheet1 lists shipments with Origin in column A, Mode in column B, and Weight in column C. You want total Weight for Origin 'North' and Mode 'Rail'. Which formula works?",
+      "skillId": "excel",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 3,
+      "difficulty": 2,
+      "explanation": "Executives need the main takeaway at a glance, with detailed backup available in the appendix if questioned. Shrinking fonts or adding heavy text forces the audience to read instead of listen.",
+      "form": "A",
+      "id": "onet-13-1081-01-09",
+      "options": [
+        "Shrink the font size so every number stays visible on one slide",
+        "Add entrance animations to each table row to pace their reading",
+        "Insert a voice recording reading every paragraph word for word",
+        "Show a key summary chart and move full tables to an appendix"
+      ],
+      "points": 1,
+      "prompt": "You must present a 10-minute warehouse layout proposal to senior operations leaders in Microsoft PowerPoint. Your draft slide has a dense 12-row data table and six full paragraphs. What should you change?",
+      "skillId": "sw-microsoft-powerpoint",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 1,
+      "difficulty": 3,
+      "explanation": "Linking charts updates visuals directly from the spreadsheet, and exporting to PDF ensures clients cannot open underlying cost sheets. Embedding or hiding tabs still leaves raw workbook data accessible inside the file.",
+      "form": "A",
+      "id": "onet-13-1081-01-10",
+      "options": [
+        "Embed the full spreadsheet workbook inside each chart in the presentation",
+        "Link charts to the spreadsheet, refresh them, then send clients a PDF",
+        "Paste charts as static screenshots and rebuild data labels each week",
+        "Hide sensitive spreadsheet tabs before emailing the embedded presentation"
+      ],
+      "points": 1,
+      "prompt": "You manage a weekly logistics KPI deck in Microsoft PowerPoint powered by a large spreadsheet workbook. Leaders want the charts updated automatically from your spreadsheet, but external clients must not receive the underlying raw cost sheet. What should you do?",
+      "skillId": "sw-microsoft-powerpoint",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 0,
+      "difficulty": 1,
+      "explanation": "In a serial sortation line, the slowest zone sets the maximum sustained output. Using the average or highest zone rate overstates real capacity and causes bottlenecks ahead of sorting.",
+      "form": "A",
+      "id": "onet-13-1081-01-11",
+      "options": [
+        "900 cartons per hour",
+        "1,200 cartons per hour",
+        "1,500 cartons per hour",
+        "3,600 cartons per hour"
+      ],
+      "points": 1,
+      "prompt": "A plant distribution center has three sequential conveyor zones: induction handles 1,200 cartons per hour, sorting handles 900, and shipping handles 1,500. What is the maximum sustained line output?",
+      "skillId": "onet-engineering-and-technology",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 2,
+      "difficulty": 2,
+      "explanation": "Single-deep selective racking gives direct access to every item type when pallet counts per item are low. Deep drive-in or push-back lanes trap different items behind one another and slow picking.",
+      "form": "A",
+      "id": "onet-13-1081-01-12",
+      "options": [
+        "Deep drive-in racking storing eight pallets deep in every lane",
+        "Bulk floor stacking up to five pallets high with no rack frames",
+        "Single-deep selective pallet racking for direct pallet access",
+        "Push-back gravity racking storing four pallets deep in each lane"
+      ],
+      "points": 1,
+      "prompt": "You are designing a distribution center storing 4,000 different item types, with only one or two pallets kept per item. Orders need fast access to any item. Which storage system fits best?",
+      "skillId": "onet-engineering-and-technology",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 2,
+      "difficulty": 2,
+      "explanation": "Dividing 1,080 pallets by 24 pallets per load gives 45 weekly trips, and dividing by 3 trips per truck requires 15 trucks. Answering 45 gives total weekly trips rather than fleet size.",
+      "form": "A",
+      "id": "onet-13-1081-01-13",
+      "options": [
+        "12 trucks",
+        "45 trucks",
+        "15 trucks",
+        "135 trucks"
+      ],
+      "points": 1,
+      "prompt": "A factory ships 1,080 pallets per week to a regional hub. Each truck holds 24 pallets, and each truck completes 3 round trips per week. What is the minimum number of trucks needed?",
+      "skillId": "onet-mathematics",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 0,
+      "difficulty": 3,
+      "explanation": "Keeping 15% of 2,400 spaces open leaves 2,040 usable spaces, meaning 240 spaces remain above 1,800 pallets and fill in 4 weeks. Getting 10 weeks ignores the 15% operational buffer.",
+      "form": "A",
+      "id": "onet-13-1081-01-14",
+      "options": [
+        "4 weeks",
+        "8 weeks",
+        "10 weeks",
+        "12 weeks"
+      ],
+      "points": 1,
+      "prompt": "A warehouse has 2,400 pallet spaces. Management requires 15% of spaces kept empty for smooth putaway. Currently 1,800 pallets are stored, and weekly intake exceeds shipments by 60 pallets. After how many weeks will usable capacity be full?",
+      "skillId": "onet-mathematics",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 1,
+      "difficulty": 1,
+      "explanation": "Contracts, forecasts, and barcode rules establish the operational requirements a system must support before you evaluate vendors. Negotiating fees or planning training comes after confirming what the software must do.",
+      "form": "A",
+      "id": "onet-13-1081-01-15",
+      "options": [
+        "To negotiate lower annual software maintenance fees from vendors",
+        "To define clear operational requirements the software must meet",
+        "To train warehouse staff on handheld scanner menus beforehand",
+        "To reserve server hardware installation dates ahead of testing"
+      ],
+      "points": 1,
+      "prompt": "Before selecting a new warehouse management system, you review customer contracts, order volume forecasts, and barcode standards. Why is this step necessary first?",
+      "skillId": "onet-systems-analysis",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 3,
+      "difficulty": 2,
+      "explanation": "Large purchase batches cut unit buying price but surge inbound volume beyond dock and inspection capacity. Adding overtime treats the symptom instead of balancing batch size against total system capacity.",
+      "form": "A",
+      "id": "onet-13-1081-01-16",
+      "options": [
+        "The inspection team needs more handheld barcode scanners",
+        "Quarterly purchasing always lowers total supply chain cost",
+        "Receiving staff must simply work longer overtime shifts each week",
+        "Optimizing one function locally can overload downstream capacity"
+      ],
+      "points": 1,
+      "prompt": "Procurement switches to ordering raw materials in large quarterly batches to get volume discounts. Soon after, receiving docks overflow and inspection backlogs delay production. What does this show?",
+      "skillId": "onet-systems-analysis",
+      "type": "mcq"
+    },
+    {
+      "checklist": [
+        "Breaks the fulfillment timeline into stages such as order release, picking, packing, and carrier handoff",
+        "Compares actual cycle times and backlog queues at each stage against baseline targets",
+        "Segments delayed orders by factors such as product type, shift, or carrier to isolate the root cause"
+      ],
+      "difficulty": 2,
+      "form": "A",
+      "id": "onet-13-1081-01-17",
+      "points": 3,
+      "prompt": "Late customer shipments at your distribution center doubled last month. In 2 to 5 sentences, explain how you would analyze the order fulfillment process data to find the bottleneck.",
+      "skillId": "work-4-a-2-a-4-g-7",
+      "type": "short"
+    },
+    {
+      "checklist": [
+        "Sets a clear cutoff time after which released orders cannot be changed without formal approval",
+        "Routes all change requests through one central order system instead of direct emails to floor staff",
+        "Defines clear criteria and handling priority for true emergency exceptions"
+      ],
+      "difficulty": 2,
+      "form": "A",
+      "id": "onet-13-1081-01-18",
+      "points": 3,
+      "prompt": "Sales representatives frequently email urgent order changes directly to floor supervisors, disrupting planned picking waves. In 2 to 5 sentences, describe the business rules and standard operating procedure you would establish.",
+      "skillId": "work-4-a-2-b-2-c-1",
+      "type": "short"
+    },
+    {
+      "checklist": [
+        "Removes or flags duplicate tracking numbers using Remove Duplicates or a duplicate check formula",
+        "Cleans text spacing and inconsistent labels using functions such as TRIM or Find and Replace",
+        "Converts text-formatted weights into numbers and checks totals against expected shipment counts"
+      ],
+      "difficulty": 2,
+      "form": "A",
+      "id": "onet-13-1081-01-19",
+      "points": 3,
+      "prompt": "You receive a monthly carrier spreadsheet with duplicate tracking numbers, extra spaces in city names, and text-formatted weights. In 2 to 5 sentences, describe how you clean and validate it in Excel before analysis.",
+      "skillId": "excel",
+      "type": "short"
+    },
+    {
+      "checklist": [
+        "Observes dock and staging workflows and interviews material handlers and line supervisors to map current issues",
+        "Collects and analyzes arrival schedules, unloading times, dwell times, and material flow paths to locate bottlenecks",
+        "Models layout or scheduling improvements such as appointment windows, point-of-use staging, or smaller delivery batches",
+        "Runs a controlled pilot with updated standard operating procedures and trains staff on the new process",
+        "Tracks key metrics such as dock turnaround time and line stoppages to verify gains before full rollout"
+      ],
+      "difficulty": 3,
+      "form": "A",
+      "id": "onet-13-1081-01-20",
+      "points": 5,
+      "prompt": "Practical task: A plant receiving dock and line-side staging area are congested, causing forklift delays and assembly stoppages. Write the steps, in order, to diagnose the problem and implement an operational efficiency solution.",
+      "skillId": "work-4-a-1-b-1-b-6",
+      "type": "practical"
+    }
+  ],
+  "reviewed": false,
+  "roleId": "onet-13-1081-01"
+}

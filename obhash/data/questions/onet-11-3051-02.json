@@ -1,0 +1,336 @@
+{
+  "questions": [
+    {
+      "answerIndex": 1,
+      "difficulty": 2,
+      "explanation": "Containment keeps dissolved salts and trace minerals out of local waterways and soil. Sending unfiltered rinse water to the cooling tower would foul the system and upset water treatment.",
+      "form": "A",
+      "id": "onet-11-3051-02-01",
+      "options": [
+        "Wash the solids into the ditch to dilute them quickly",
+        "Capture the runoff in a lined basin for proper disposal",
+        "Pump the rinse water directly into the plant cooling tower",
+        "Spread the damp solids across the gravel access road"
+      ],
+      "points": 1,
+      "prompt": "A field crew is flushing mineral scale from a separator pad near a rainwater ditch. What should you direct them to do with the rinse water and solids?",
+      "skillId": "work-4-a-4-b-4-a-19",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 3,
+      "difficulty": 3,
+      "explanation": "Matching production to the working injection pump protects reservoir pressure and keeps the emergency pond free for sudden upsets. Using the pond for days risks overflow, while a full shutdown unnecessarily halts clean power and stresses wells.",
+      "form": "A",
+      "id": "onet-11-3051-02-02",
+      "options": [
+        "Use the emergency pond since it was built to hold excess brine",
+        "Use the pond while adding fresh water to lower the temperature",
+        "Shut down every production well completely until the repair ends",
+        "Lower production flow to match the remaining injection pump"
+      ],
+      "points": 1,
+      "prompt": "One of two reinjection pumps needs a three-day repair. A supervisor suggests routing extra brine to the emergency pond to keep full output. How should you respond?",
+      "skillId": "work-4-a-4-b-4-a-19",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 2,
+      "difficulty": 1,
+      "explanation": "Adding steam from standby wells gradually supplies the extra energy needed without causing pressure surges. Raising the separator brine level risks carrying liquid water into the turbine.",
+      "form": "A",
+      "id": "onet-11-3051-02-03",
+      "options": [
+        "Close the cooling tower bypass valves to cut water flow",
+        "Raise the brine level inside the main steam separator",
+        "Bring standby production wells online gradually",
+        "Slow down the main condensate return pump immediately"
+      ],
+      "points": 1,
+      "prompt": "Grid operators request an extra five megawatts from your geothermal plant for the evening peak. Which action best supports this increase?",
+      "skillId": "work-4-a-4-b-4-j-10",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 0,
+      "difficulty": 2,
+      "explanation": "Geothermal steam carries non-condensable gases that raise condenser pressure if the ejectors or vacuum pumps fail to remove them. Wellhead valves control incoming steam, which is already normal here.",
+      "form": "A",
+      "id": "onet-11-3051-02-04",
+      "options": [
+        "Gas removal ejectors and vacuum pumps",
+        "Production wellhead control valve settings",
+        "Generator stator cooling air fans",
+        "Brine reinjection pump discharge gauges"
+      ],
+      "points": 1,
+      "prompt": "Turbine output is falling because condenser pressure is rising, even though steam flow, cooling water flow, and water temperature are normal. What should operators inspect first?",
+      "skillId": "work-4-a-4-b-4-j-10",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 0,
+      "difficulty": 2,
+      "explanation": "Geothermal vessels hold hot steam and toxic gases like hydrogen sulfide, so full isolation, cooling, and gas testing are mandatory before entry. Closing only an inlet valve leaves workers exposed to trapped pressure and gas.",
+      "form": "A",
+      "id": "onet-11-3051-02-05",
+      "options": [
+        "Isolate lines, vent steam, cool the vessel, and test for toxic gas",
+        "Close the inlet valve, drain the brine, and wear thermal gloves only",
+        "Keep a small steam purge flowing to push any heavy gas out",
+        "Lock out the electrical breaker and start scraping scale immediately"
+      ],
+      "points": 1,
+      "prompt": "Technicians need to open a geothermal steam separator for internal scale inspection during an outage. What must happen before anyone enters the vessel?",
+      "skillId": "work-4-a-4-b-4-j-25",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 2,
+      "difficulty": 3,
+      "explanation": "Frequent thickness checks track the corrosion rate while preparing a safe, planned elbow replacement before failure occurs. Waiting eight months risks a hot brine leak, and external wrap does not stop internal wall loss.",
+      "form": "A",
+      "id": "onet-11-3051-02-06",
+      "options": [
+        "Wait for the annual overhaul so power generation continues smoothly",
+        "Cover the outside with epoxy wrap as a permanent pipeline repair",
+        "Monitor wall thickness often and schedule an early replacement",
+        "Increase brine flow speed to keep corrosive solids from settling"
+      ],
+      "points": 1,
+      "prompt": "Ultrasonic checks show a geothermal brine pipe elbow has thinned near its minimum safe thickness, with the next annual overhaul eight months away. How should you direct maintenance?",
+      "skillId": "work-4-a-4-b-4-j-25",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 3,
+      "difficulty": 1,
+      "explanation": "Hot brine near its boiling point can flash into vapor bubbles at the pump inlet, causing cavitation noise and unsteady pressure. Loose coupling bolts cause vibration, not the classic gravel sound of collapsing vapor.",
+      "form": "A",
+      "id": "onet-11-3051-02-07",
+      "options": [
+        "The drive motor is spinning backward from reversed wiring",
+        "The shaft coupling bolts between motor and pump are loose",
+        "The pump discharge check valve is jammed wide open",
+        "Vapor bubbles are forming and collapsing in the pump"
+      ],
+      "points": 1,
+      "prompt": "Operators hear a rattling sound like gravel inside a hot brine pump, and its discharge pressure fluctuates. What mechanical problem is most likely occurring?",
+      "skillId": "onet-mechanical",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 1,
+      "difficulty": 2,
+      "explanation": "Geothermal pipes expand as they heat up, so bound supports or stiff sections force the pipe to bow and lift. Steam headers operate above atmospheric pressure, so outside air cannot leak in.",
+      "form": "A",
+      "id": "onet-11-3051-02-08",
+      "options": [
+        "Steam flow inside the pipeline has reversed direction",
+        "Thermal expansion is binding and lifting the pipe",
+        "Air has leaked into the pressurized steam header",
+        "Mineral scale inside the line has dissolved the steel"
+      ],
+      "points": 1,
+      "prompt": "During a field walkdown, you notice a geothermal steam pipeline has lifted off its sliding support shoe near an anchor point. What mechanical issue does this indicate?",
+      "skillId": "onet-mechanical",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 3,
+      "difficulty": 2,
+      "explanation": "A single standard logbook paired with a joint walkdown ensures every incoming shift sees active trends and abnormal conditions. Skipping logs during steady output misses slow changes like gradual scaling or pressure drift.",
+      "form": "A",
+      "id": "onet-11-3051-02-09",
+      "options": [
+        "Allow operators to keep informal notes on loose clipboards",
+        "Skip written shift logs whenever plant output stays steady",
+        "Have maintenance crews record only major equipment repairs",
+        "Use one standard logbook with a joint walkdown check"
+      ],
+      "points": 1,
+      "prompt": "Two new operators join your geothermal plant shift team. How should you structure their shift handover routine so plant condition records stay reliable?",
+      "skillId": "onet-administration-and-management",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 1,
+      "difficulty": 3,
+      "explanation": "Updating the budget now lets you clean the well during low demand before mineral scale bridges the wellbore completely. Waiting solely to meet short-term budget targets risks far higher repair costs and lost capacity later.",
+      "form": "A",
+      "id": "onet-11-3051-02-10",
+      "options": [
+        "Delay cleaning until next year so quarterly budget targets stay untouched",
+        "Request a budget revision now and schedule cleaning during low demand",
+        "Cancel scheduled turbine safety checks to pay for the well cleaning",
+        "Open the wellhead valve wider to force more fluid through the scale"
+      ],
+      "points": 1,
+      "prompt": "Scale buildup is steadily cutting steam flow from a key production well, though current plant output still meets demand. Well cleaning was not budgeted this quarter. What should you do?",
+      "skillId": "onet-administration-and-management",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 0,
+      "difficulty": 1,
+      "explanation": "When one sensor spikes while related temperatures and flows stay normal, a transmitter fault is likely, so verifying locally avoids an unnecessary outage. Closing the reinjection valve immediately could overpressure upstream brine lines.",
+      "form": "A",
+      "id": "onet-11-3051-02-11",
+      "options": [
+        "Verify the sensor wiring and read a local gauge",
+        "Shut down the main turbine generator right away",
+        "Close the reinjection wellhead valve immediately",
+        "Drain the cooling tower basin to lower the heat"
+      ],
+      "points": 1,
+      "prompt": "A control screen shows a sudden spike in brine pipe temperature, while nearby sensors and flow gauges stay steady. What should you check first?",
+      "skillId": "critical-thinking",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 2,
+      "difficulty": 2,
+      "explanation": "Because steam supply is steady and nighttime output recovers, the drop tracks higher daytime air temperatures that limit condenser cooling. Reservoir cooling or broken turbine blades would reduce output day and night.",
+      "form": "A",
+      "id": "onet-11-3051-02-12",
+      "options": [
+        "Permanent cooling of the underground geothermal reservoir",
+        "Severe mineral scale blocking the production wellbores",
+        "Reduced cooling efficiency in warm afternoon air",
+        "Broken blades inside the main steam turbine rotor"
+      ],
+      "points": 1,
+      "prompt": "Over two months, afternoon power output has dropped noticeably, while production steam flow and turbine inlet pressure stayed steady. Nighttime output remains normal. What is the likely cause?",
+      "skillId": "critical-thinking",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 2,
+      "difficulty": 2,
+      "explanation": "Field workers need advance warning of venting schedules, hearing-protection zones, and potential gas drift so they stay clear and wear proper gear. Waiting until after the test or relying on monthly reports leaves crews unprotected.",
+      "form": "A",
+      "id": "onet-11-3051-02-13",
+      "options": [
+        "Update field crews after venting ends so their current task stays focused",
+        "Include the venting details later in the monthly production report",
+        "Give advance notice of timing, noise hazards, and gas zones",
+        "Tell crews to check wind direction themselves whenever they hear steam"
+      ],
+      "points": 1,
+      "prompt": "Operators must vent steam from a wellhead silencer for two hours during a pressure test. What must you communicate to nearby field crews beforehand?",
+      "skillId": "work-4-a-4-a-2-a-2",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 0,
+      "difficulty": 3,
+      "explanation": "Updating the grid operator and plant teams right away lets dispatchers arrange backup power and helps shifts plan around the longer derate. Keeping an outdated four-hour estimate causes unexpected supply gaps.",
+      "form": "A",
+      "id": "onet-11-3051-02-14",
+      "options": [
+        "Send a revised outage timeline and load limit right away",
+        "Wait until repairs finish so you only send final numbers",
+        "Keep the four-hour estimate in case mechanics finish early",
+        "Notify only the night shift supervisor during routine handover"
+      ],
+      "points": 1,
+      "prompt": "A cooling pump failure cut plant output in half. Mechanics now estimate repairs will take 36 hours instead of 4. How should you update the grid operator and plant staff?",
+      "skillId": "work-4-a-4-a-2-a-2",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 1,
+      "difficulty": 1,
+      "explanation": "Clogged nozzles block water from wetting parts of the fill, creating visible dry streaks that cut cooling performance. An even plume and clear basin with steady pressure indicate normal operation.",
+      "form": "A",
+      "id": "onet-11-3051-02-15",
+      "options": [
+        "White steam rises evenly across the top fan stacks",
+        "Dry streaks appear across sections of the tower fill",
+        "Basin water remains clear with steady pump pressure",
+        "Airflow into the lower air louvers feels cool and steady"
+      ],
+      "points": 1,
+      "prompt": "During a routine inspection of a geothermal cooling tower, what sign tells you the water distribution nozzles are partially clogged?",
+      "skillId": "work-4-a-1-a-2-a-8",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 3,
+      "difficulty": 2,
+      "explanation": "Rising pressure at constant flow shows increased resistance as mineral scale or suspended solids plug the wellbore and rock pores. Wider fractures would lower the required injection pressure.",
+      "form": "A",
+      "id": "onet-11-3051-02-16",
+      "options": [
+        "The injection pump impeller is spinning faster than normal",
+        "The underground reservoir rock has opened wider fractures",
+        "The brine temperature has dropped below the freezing point",
+        "Mineral scale or solids are plugging the injection well"
+      ],
+      "points": 1,
+      "prompt": "Over several weeks, an injection well accepts the same brine flow only at steadily rising wellhead pressure. What does this trend indicate?",
+      "skillId": "work-4-a-1-a-2-a-8",
+      "type": "mcq"
+    },
+    {
+      "checklist": [
+        "Directs operators to open or check the separator brine drain valve to lower liquid level",
+        "Orders reduced production well flow or turbine load, or a unit trip if level hits the limit, to stop liquid carryover",
+        "Requires checking the local sight glass or gauge and inspecting why the drain system failed"
+      ],
+      "difficulty": 2,
+      "form": "A",
+      "id": "onet-11-3051-02-17",
+      "points": 3,
+      "prompt": "A high-level alarm sounds on the main steam separator while the turbine is running at full load. If brine enters the steam line, it can damage turbine blades. In 2 to 5 sentences, explain how you direct operators to respond.",
+      "skillId": "work-4-a-4-b-4-j-10",
+      "type": "short"
+    },
+    {
+      "checklist": [
+        "Directs careful scale removal using an approved method that avoids damaging the turbine blades",
+        "Orders replacement of the worn shaft seals and checks clearances or alignment before reassembly",
+        "Requires checking steam separator performance to prevent future carryover and testing safety trips before restart"
+      ],
+      "difficulty": 2,
+      "form": "A",
+      "id": "onet-11-3051-02-18",
+      "points": 3,
+      "prompt": "During scheduled preventative maintenance, mechanics find heavy mineral scale on the first-stage steam turbine blades and worn shaft seals. In 2 to 5 sentences, explain how you direct the repair and follow-up checks before restarting the unit.",
+      "skillId": "work-4-a-4-b-4-j-25",
+      "type": "short"
+    },
+    {
+      "checklist": [
+        "Identifies at least two likely mechanical causes such as worn bearings, shaft misalignment, rotor unbalance, or poor lubrication",
+        "Orders oil inspection and vibration or alignment checks to find the fault",
+        "Directs switching to a standby pump or scheduling a controlled shutdown before bearing failure damages the shaft"
+      ],
+      "difficulty": 2,
+      "form": "A",
+      "id": "onet-11-3051-02-19",
+      "points": 3,
+      "prompt": "A large cooling-water pump shows rising bearing temperature and higher vibration during a routine check, though flow rate is still normal. In 2 to 5 sentences, explain the likely mechanical causes and what checks you would order.",
+      "skillId": "onet-mechanical",
+      "type": "short"
+    },
+    {
+      "checklist": [
+        "Alerts downwind crews immediately to stop work, evacuate upwind, and check personal gas monitors",
+        "Directs operators to switch to backup gas treatment or reduce geothermal steam flow to limit emissions",
+        "Requires isolation and protective breathing gear before technicians inspect the failed treatment equipment",
+        "Supervises the repair and verifies hydrogen sulfide readings return to normal before restoring full output",
+        "Logs the upset, reports the emission event, and schedules preventive checks to prevent repeat failures"
+      ],
+      "difficulty": 3,
+      "form": "A",
+      "id": "onet-11-3051-02-20",
+      "points": 5,
+      "prompt": "Practical task: A failure stops the hydrogen sulfide gas treatment system while emissions rise and maintenance crews work downwind. List the steps, in order, to supervise the crew's safety, emission control, and recovery.",
+      "skillId": "work-4-a-4-b-4-a-19",
+      "type": "practical"
+    }
+  ],
+  "reviewed": false,
+  "roleId": "onet-11-3051-02"
+}

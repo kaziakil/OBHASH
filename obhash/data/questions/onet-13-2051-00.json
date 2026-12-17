@@ -1,0 +1,336 @@
+{
+  "questions": [
+    {
+      "answerIndex": 3,
+      "difficulty": 2,
+      "explanation": "With steady cash flows and low borrowing rates, long-term debt matches the asset life and avoids diluting owners at a low share price. Issuing new shares locks in an unfavorable valuation, while short-term credit creates refinancing risk.",
+      "form": "A",
+      "id": "onet-13-2051-00-01",
+      "options": [
+        "Issue new shares now to avoid paying interest on a loan",
+        "Fund the long-term plant using short-term working capital credit",
+        "Wait several years until retained earnings cover the full cost",
+        "Use long-term debt instead of selling undervalued shares"
+      ],
+      "points": 1,
+      "prompt": "A manufacturing client with steady cash flow needs capital for a plant upgrade. Loan interest rates are low, and the client's share price is currently depressed. What funding mix should you recommend?",
+      "skillId": "work-4-a-4-b-6-e-10",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 1,
+      "difficulty": 3,
+      "explanation": "Freeing cash tied up in slow inventory and cutting fixed overhead directly lowers the cash burn and breakeven point. Increasing production would build even more unsold inventory and drain cash faster.",
+      "form": "A",
+      "id": "onet-13-2051-00-02",
+      "options": [
+        "Increase production volume to spread fixed factory overhead across more units",
+        "Tighten inventory turnover and cut excess fixed overhead costs",
+        "Offer steep discounts on custom orders to accelerate near-term sales",
+        "Take on new long-term debt to fund higher finished-goods stockpiles"
+      ],
+      "points": 1,
+      "prompt": "A distressed manufacturer earns solid margins on custom orders, yet runs out of cash each quarter. Inventory sits unsold for months while fixed factory overhead climbs. What should you advise management to address first?",
+      "skillId": "work-4-a-4-b-6-e-10",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 0,
+      "difficulty": 1,
+      "explanation": "Operating cash flow differs from net income because of working capital swings and non-cash items like one-time gains. Dividends, buybacks, and loan proceeds belong in financing cash flows, not operating cash flow.",
+      "form": "A",
+      "id": "onet-13-2051-00-03",
+      "options": [
+        "Changes in accounts receivable, inventory, and non-cash gains",
+        "Whether the company paid out higher dividends to shareholders",
+        "How much cash the company spent buying back its own stock",
+        "Whether new long-term loans increased cash in financing activities"
+      ],
+      "points": 1,
+      "prompt": "A company reports higher net income this year than last year, yet operating cash flow turned negative. Before recommending the stock, what should you check in the financial statements?",
+      "skillId": "work-4-a-2-a-4-k-4",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 2,
+      "difficulty": 2,
+      "explanation": "Valuation multiples should reflect ongoing earning power, so non-recurring asset sale gains are removed. Keeping the gain overstates repeatable profits and inflates the business valuation.",
+      "form": "A",
+      "id": "onet-13-2051-00-04",
+      "options": [
+        "Keep the gain because the cash actually entered the bank account",
+        "Add the warehouse sale price onto next year's revenue forecast",
+        "Remove the one-time gain to measure recurring operating profit",
+        "Double the valuation multiple to reflect the extra asset value"
+      ],
+      "points": 1,
+      "prompt": "You are valuing a private logistics firm using earnings multiples. Last year's profit includes a large one-time gain from selling an unused warehouse. How should you adjust that figure?",
+      "skillId": "work-4-a-2-a-4-k-4",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 2,
+      "difficulty": 2,
+      "explanation": "When capital is available for mutually exclusive projects of similar risk, the higher net present value creates more total wealth. Focusing only on upfront cost or faster payback can leave long-term value behind.",
+      "form": "A",
+      "id": "onet-13-2051-00-05",
+      "options": [
+        "The lighting upgrade because lower upfront spending eliminates project risk",
+        "The lighting upgrade because faster payback always beats total dollar value",
+        "The full envelope upgrade because higher net present value adds more value",
+        "The lighting upgrade because smaller investments always earn better returns"
+      ],
+      "points": 1,
+      "prompt": "A client has funds for either of two green retrofits of similar risk. The lighting upgrade costs less upfront, while the full envelope upgrade yields a higher net present value after energy savings. Which should you recommend?",
+      "skillId": "work-4-a-1-b-1-b-4",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 0,
+      "difficulty": 3,
+      "explanation": "When acquiring a customer costs more than their lifetime value and churn is rising, faster growth compounds losses. Rapid revenue growth alone cannot justify a higher multiple if unit economics remain negative.",
+      "form": "A",
+      "id": "onet-13-2051-00-06",
+      "options": [
+        "Current growth destroys value unless retention and unit economics improve",
+        "Rapid top-line growth justifies paying a higher revenue valuation multiple",
+        "Expanding sales staff will automatically lower cost per retained customer",
+        "Strong revenue momentum offsets rising churn over the long investment term"
+      ],
+      "points": 1,
+      "prompt": "A client wants to buy a fast-growing software vendor. Its revenue doubles yearly, yet customer acquisition costs exceed lifetime customer value and churn is rising. What should you conclude?",
+      "skillId": "work-4-a-1-b-1-b-4",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 1,
+      "difficulty": 1,
+      "explanation": "Because `B1` is a relative reference, dragging the formula right changes it to `C1`, `D1`, and `E1` instead of locking `$B$1`. `B4` is meant to shift across columns so each year compounds on the prior year.",
+      "form": "A",
+      "id": "onet-13-2051-00-07",
+      "options": [
+        "The `B4` revenue cell stops moving forward to the next column",
+        "The `B1` growth rate shifts across columns without `$B$1`",
+        "Excel cannot multiply a percentage rate by a currency amount",
+        "Dragging right converts multiplication into simple addition"
+      ],
+      "points": 1,
+      "prompt": "In Microsoft Excel, you build a five-year revenue forecast. Year-one revenue is in `B4`, and the fixed annual growth rate is in `B1`. You enter `=B4*(1+B1)` in `C4` and drag it right to `F4`. What breaks?",
+      "skillId": "excel",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 3,
+      "difficulty": 2,
+      "explanation": "Excel's `NPV` function assumes the first value occurs at the end of period one, so `B5` gets discounted instead of staying at time zero. The initial outflow should be added outside the function as `=B5+NPV(B2,C5:G5)`.",
+      "form": "A",
+      "id": "onet-13-2051-00-08",
+      "options": [
+        "Excel's `NPV` function rejects negative cash flows inside a cell range",
+        "Excel's `NPV` function cannot read a percentage discount rate from `B2`",
+        "Excel's `NPV` function treats every cash flow in `B5:G5` as year zero",
+        "Excel's `NPV` function discounts `B5` as if it arrived at year one"
+      ],
+      "points": 1,
+      "prompt": "In Microsoft Excel, cell `B5` holds today's initial investment outflow, and `C5:G5` hold annual cash inflows for years one through five. Why does `=NPV(B2, B5:G5)` give the wrong net present value?",
+      "skillId": "excel",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 1,
+      "difficulty": 2,
+      "explanation": "Editing the Slide Master updates fonts, logos, and footers consistently across all slides using those layouts. The Handout Master only controls printed handout pages, not the presentation slides.",
+      "form": "A",
+      "id": "onet-13-2051-00-09",
+      "options": [
+        "Copy and paste the logo and footer onto all forty slides",
+        "Configure the font, logo, and footer in Slide Master",
+        "Configure the font, logo, and footer in Handout Master",
+        "Lock the objects using the Selection Pane on slide one"
+      ],
+      "points": 1,
+      "prompt": "In Microsoft PowerPoint, you need to apply one consistent logo, font, and footer layout across an entire 40-slide client refinancing deck before a deadline. What should you edit?",
+      "skillId": "sw-microsoft-powerpoint",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 3,
+      "difficulty": 3,
+      "explanation": "Breaking external links or pasting charts as images prevents broken-link errors on the client's machine and keeps confidential workbook paths out of the file. Embedding the workbook would expose internal model data.",
+      "form": "A",
+      "id": "onet-13-2051-00-10",
+      "options": [
+        "Keep links active so the client can refresh numbers on their computer",
+        "Embed the entire internal workbook inside the PowerPoint presentation",
+        "Turn off automatic link updates inside your local PowerPoint settings",
+        "Break external links or paste the final charts as static images"
+      ],
+      "points": 1,
+      "prompt": "Your Microsoft PowerPoint client presentation contains charts linked to a confidential internal financial workbook on a shared drive. Before emailing the editable deck externally, what should you do?",
+      "skillId": "sw-microsoft-powerpoint",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 2,
+      "difficulty": 1,
+      "explanation": "Physical facility defects translate directly into near-term repair spending and potential downtime, which reduce projected cash flows. Ignoring structural damage overstates the investment's value.",
+      "form": "A",
+      "id": "onet-13-2051-00-11",
+      "options": [
+        "Increase projected revenue because the plant operates at full capacity",
+        "Ignore the damage because roof repairs are only an operational detail",
+        "Budget near-term capital expenditure for roof repairs and downtime",
+        "Lower the discount rate because older buildings carry lower risk"
+      ],
+      "points": 1,
+      "prompt": "During an investment site visit at a manufacturing plant, you notice water stains on the ceiling and rusted roof trusses. How should this affect your financial model?",
+      "skillId": "work-4-a-2-a-1-i-1",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 0,
+      "difficulty": 2,
+      "explanation": "Major systems near end of life require large capital replacements that headline rental yield ignores, so valuation must be adjusted downward. Expecting tenants or routine maintenance budgets to absorb major replacements understates true costs.",
+      "form": "A",
+      "id": "onet-13-2051-00-12",
+      "options": [
+        "Estimate replacement costs and adjust your acquisition valuation down",
+        "Accept the advertised yield because current rents already cover expenses",
+        "Raise projected rent growth assuming new tenants will fund upgrades",
+        "Treat the aging equipment as a minor routine cleaning expense"
+      ],
+      "points": 1,
+      "prompt": "A client is assessing a commercial office building advertised at an attractive rental yield. During inspection, the heating system and elevators are near end of life. What should you do next?",
+      "skillId": "work-4-a-2-a-1-i-1",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 0,
+      "difficulty": 2,
+      "explanation": "Refinancing discussions must start with cash projections, existing covenant limits, and viable lender options so the client can negotiate early. Raising dividends drains cash needed to satisfy lenders, while delaying talks risks default.",
+      "form": "A",
+      "id": "onet-13-2051-00-13",
+      "options": [
+        "Cash forecasts, covenant limits, and lender options",
+        "Raising dividend payouts to reassure current bondholders",
+        "Delaying lender talks until after the maturity date passes",
+        "Replacing audited accounts with informal sales estimates"
+      ],
+      "points": 1,
+      "prompt": "You meet a client whose company faces a large debt maturity next quarter, while lenders are tightening credit terms. What should you cover first in the refinancing meeting?",
+      "skillId": "work-4-a-4-b-1-c-8",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 2,
+      "difficulty": 3,
+      "explanation": "Pricing slightly higher to secure an oversubscribed order book clears the full bond issue and supports stable trading afterward. Forcing an under-subscribed low coupon leaves unsold bonds or forces emergency repricing.",
+      "form": "A",
+      "id": "onet-13-2051-00-14",
+      "options": [
+        "Hold the low coupon and rely on the underwriting bank to hold unsold bonds",
+        "Cut the issue size in half without testing investor appetite at higher yield",
+        "Raise the coupon modestly to build an oversubscribed order book",
+        "Wait several months in hopes that market interest rates fall sharply"
+      ],
+      "points": 1,
+      "prompt": "Before pricing a new corporate bond issue, investor orders fall short at the client's low interest-rate target, though demand doubles at a slightly higher coupon. What should you advise in the pricing call?",
+      "skillId": "work-4-a-4-b-1-c-8",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 3,
+      "difficulty": 1,
+      "explanation": "Analysts add the most value to banking pitches by benchmarking the prospect's performance and valuation against industry peers. Reusing unadjusted multiples or drafting premature legal terms weakens the pitch.",
+      "form": "A",
+      "id": "onet-13-2051-00-15",
+      "options": [
+        "Writing general company slogans unrelated to financial data",
+        "Drafting binding legal contracts before winning the mandate",
+        "Reusing another industry's valuation multiples without edits",
+        "Benchmarking the prospect's financials and valuation peers"
+      ],
+      "points": 1,
+      "prompt": "You are helping investment bankers prepare a pitch to win a new corporate client. What should your analytical contribution focus on?",
+      "skillId": "work-4-a-4-a-2-e-1",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 1,
+      "difficulty": 2,
+      "explanation": "Every figure and claim in investor communications must tie back to verified financial records to keep messaging accurate and credible. Omitting weak periods or skipping analyst review risks misleading investors.",
+      "form": "A",
+      "id": "onet-13-2051-00-16",
+      "options": [
+        "Remove all numbers so the update avoids any financial scrutiny",
+        "Check that every claim matches audited figures and reconciles",
+        "Highlight only the best quarter and omit weaker full-year results",
+        "Let public relations publish projections without analyst review"
+      ],
+      "points": 1,
+      "prompt": "You are working with public relations specialists on a client's quarterly investor update. How should you verify the marketing summary before release?",
+      "skillId": "work-4-a-4-a-2-e-1",
+      "type": "mcq"
+    },
+    {
+      "checklist": [
+        "Checks leverage using a debt-to-earnings or debt-to-equity ratio",
+        "Checks interest or debt-service coverage against operating cash flow or earnings",
+        "Reviews upcoming debt maturity dates and liquidity against cash reserves"
+      ],
+      "difficulty": 2,
+      "form": "A",
+      "id": "onet-13-2051-00-17",
+      "points": 3,
+      "prompt": "A client wants to invest in a mid-sized retailer whose debt recently doubled while revenue grew modestly. In 2 to 5 sentences, explain which financial ratios and cash flow checks you would calculate to judge whether the company can handle its debt.",
+      "skillId": "work-4-a-2-a-4-k-4",
+      "type": "short"
+    },
+    {
+      "checklist": [
+        "Compares expected purchase price and integration costs against projected cash flows",
+        "Evaluates realistic revenue or cost synergies and facility capacity utilization",
+        "Checks customer concentration, contract stability, or competitive risks of the target"
+      ],
+      "difficulty": 2,
+      "form": "A",
+      "id": "onet-13-2051-00-18",
+      "points": 3,
+      "prompt": "A packaging client is considering buying a smaller regional competitor to expand capacity. In 2 to 5 sentences, describe what financial and operational factors you would examine to decide if the deal creates value.",
+      "skillId": "work-4-a-1-b-1-b-4",
+      "type": "short"
+    },
+    {
+      "checklist": [
+        "Separates growth and borrowing rate inputs into an assumption block without hardcoding",
+        "Builds a two-variable Data Table or structured scenario toggle testing both inputs together",
+        "Verifies that linked statements balance and outputs shift in the expected direction"
+      ],
+      "difficulty": 2,
+      "form": "A",
+      "id": "onet-13-2051-00-19",
+      "points": 3,
+      "prompt": "Your manager asks you to test how a valuation model in Microsoft Excel responds if sales growth drops and borrowing rates rise together. In 2 to 5 sentences, explain how you would set up and verify that test.",
+      "skillId": "excel",
+      "type": "short"
+    },
+    {
+      "checklist": [
+        "Gathers recent financial statements, cash forecasts, and loan covenant terms",
+        "Identifies specific drivers of margin decline and near-term cash shortfalls",
+        "Models turnaround options such as cost cuts, asset sales, or working-capital release",
+        "Evaluates debt restructuring or refinancing terms with lenders and legal or tax advisors",
+        "Presents prioritized recommendations with cash impact and execution timeline to management"
+      ],
+      "difficulty": 3,
+      "form": "A",
+      "id": "onet-13-2051-00-20",
+      "points": 5,
+      "prompt": "Practical task: A client's manufacturing unit faces falling margins, rising short-term debt, and a likely loan covenant breach next quarter. List the steps, in order, you would take to diagnose the problem, design remedies, and advise management.",
+      "skillId": "work-4-a-4-b-6-e-10",
+      "type": "practical"
+    }
+  ],
+  "reviewed": false,
+  "roleId": "onet-13-2051-00"
+}

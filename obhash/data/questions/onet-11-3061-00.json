@@ -1,0 +1,336 @@
+{
+  "questions": [
+    {
+      "answerIndex": 1,
+      "difficulty": 2,
+      "explanation": "Hands-on training and a small test batch build buyer confidence and expose workflow issues before full launch. Keeping both channels open without a deadline stalls adoption and splits order records.",
+      "form": "A",
+      "id": "onet-11-3061-00-01",
+      "options": [
+        "Turn off email orders today so staff switch faster",
+        "Run hands-on training and test a small batch of orders",
+        "Ask vendors to call buyers whenever an order looks late",
+        "Keep both email and online ordering open with no deadline"
+      ],
+      "points": 1,
+      "prompt": "You are replacing emailed purchase orders with a new online purchasing system next month. Buyers say they are worried about delays during busy weeks. What should you do first to support the change?",
+      "skillId": "work-4-a-2-b-1-i-1",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 3,
+      "difficulty": 3,
+      "explanation": "Diagnosing the bottleneck and meeting with department leads fixes the practical barrier while keeping policy controls intact. Sending another reminder email ignores why staff are bypassing the workflow.",
+      "form": "A",
+      "id": "onet-11-3061-00-02",
+      "options": [
+        "Cancel every active vendor agreement started without the form",
+        "Send another company email reminding staff of the policy rules",
+        "Remove the review step for any order marked as urgent",
+        "Review where the form slows orders down and meet with leads"
+      ],
+      "points": 1,
+      "prompt": "Two weeks after a new contract-review policy starts, department leads still send urgent requests directly to vendors. They say the new form takes too long. What is your best next step?",
+      "skillId": "work-4-a-2-b-1-i-1",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 2,
+      "difficulty": 1,
+      "explanation": "Requiring disclosure of personal ties prevents conflicts of interest and keeps bidding fair. Allowing buyers to skip quote comparisons favors familiar vendors over objective evaluation.",
+      "form": "A",
+      "id": "onet-11-3061-00-03",
+      "options": [
+        "Allow buyers to choose familiar vendors without comparing quotes",
+        "Let staff accept vendor gifts before a bid winner is chosen",
+        "Require staff to declare any personal ties to bidding vendors",
+        "Use verbal agreements instead of signed contracts for large orders"
+      ],
+      "points": 1,
+      "prompt": "You are writing a new company purchasing policy to ensure fair vendor selection. Which rule belongs in this policy?",
+      "skillId": "work-4-a-2-b-4-a-1",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 0,
+      "difficulty": 2,
+      "explanation": "Tiered approval limits speed up low-risk routine orders while keeping senior review for large spending. Splitting invoices hides true order size and weakens financial controls.",
+      "form": "A",
+      "id": "onet-11-3061-00-04",
+      "options": [
+        "Set tiered approval limits based on order value and risk",
+        "Require board sign-off on all recurring supply purchases",
+        "Let every employee buy supplies with no spending limits",
+        "Ask vendors to split large orders into smaller invoices"
+      ],
+      "points": 1,
+      "prompt": "Your company is growing, and small supply orders wait days for executive sign-off. You need to update the purchasing policy without losing spending control. What should the policy do?",
+      "skillId": "work-4-a-2-b-4-a-1",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 0,
+      "difficulty": 2,
+      "explanation": "Consolidating branch demand increases order volume and gives buyers leverage to secure lower unit prices. Separate branch negotiations split spending power and yield weaker discounts.",
+      "form": "A",
+      "id": "onet-11-3061-00-05",
+      "options": [
+        "Combine branch demand to negotiate volume pricing",
+        "Ask each branch to place smaller orders more often",
+        "Switch to a new uncontracted vendor every single month",
+        "Tell each branch manager to negotiate separate discounts"
+      ],
+      "points": 1,
+      "prompt": "Several branches buy the same packaging supplies separately at full catalog prices. You want to build a cost-reduction plan. Which strategy will deliver the strongest savings?",
+      "skillId": "work-4-a-2-b-4-a-2",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 2,
+      "difficulty": 3,
+      "explanation": "Giving primary volume to the discounted vendor while qualifying a backup protects production if supply fails. Accepting a sole-source deal saves money short term but leaves operations exposed to a single failure.",
+      "form": "A",
+      "id": "onet-11-3061-00-06",
+      "options": [
+        "Accept the sole-source deal to lock in the full discount",
+        "Cancel all contracts and buy parts only on the spot market",
+        "Award most volume to them and qualify a backup vendor",
+        "Split the order evenly across five untested suppliers"
+      ],
+      "points": 1,
+      "prompt": "A single vendor offers a 15% discount if you buy all critical factory parts from them for two years. Missing parts would halt production. Which sourcing strategy is best?",
+      "skillId": "work-4-a-2-b-4-a-2",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 3,
+      "difficulty": 1,
+      "explanation": "SUMIF checks column B for the vendor name and adds the matching amounts from column E. COUNTIF only counts matching order rows instead of totaling their spend.",
+      "form": "A",
+      "id": "onet-11-3061-00-07",
+      "options": [
+        "Use COUNTIF on column B to count how many times the vendor appears",
+        "Use VLOOKUP on column E to return the total for every vendor row",
+        "Use MAX on column E to show the largest order from that vendor",
+        "Use SUMIF with column B as the range and column E to sum"
+      ],
+      "points": 1,
+      "prompt": "In Microsoft Excel, you have a sheet of purchase orders with Vendor Name in column B and Order Amount in column E. How can you calculate total spending for one vendor?",
+      "skillId": "excel",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 1,
+      "difficulty": 2,
+      "explanation": "A PivotTable groups thousands of rows and totals Spend by Category and Vendor in seconds. Running Remove Duplicates would delete order rows instead of summing their values.",
+      "form": "A",
+      "id": "onet-11-3061-00-08",
+      "options": [
+        "Turn on Filter and sort the Spend column from high to low",
+        "Insert a PivotTable using Category, Vendor, and Spend",
+        "Run Remove Duplicates on the Category and Vendor columns",
+        "Apply Conditional Formatting to highlight duplicate vendors"
+      ],
+      "points": 1,
+      "prompt": "You exported 4,000 purchase orders into Microsoft Excel. Each row shows Department, Category, Vendor, and Spend. You need a quick summary table of total spend by Category and Vendor. What feature should you use?",
+      "skillId": "excel",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 3,
+      "difficulty": 2,
+      "explanation": "Board members need readable key scores to decide quickly, with full data available in an appendix if questions arise. Splitting a crowded raw table across four slides still buries the main comparison.",
+      "form": "A",
+      "id": "onet-11-3061-00-09",
+      "options": [
+        "Shrink the slide margins so all 12 columns fit on one single slide",
+        "Keep the small table and read every single score aloud in the meeting",
+        "Split the full 12-column table across four identical crowded slides",
+        "Show summary scores on the slide and put details in an appendix"
+      ],
+      "points": 1,
+      "prompt": "You are building a Microsoft PowerPoint deck for the board to approve a major bid award. Your vendor scoring table has 12 columns and tiny text. What is the best way to present it?",
+      "skillId": "sw-microsoft-powerpoint",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 1,
+      "difficulty": 3,
+      "explanation": "Pasting the chart as an image in a new deck removes the underlying Excel workbook so rival bids cannot be opened. Hiding columns only hides them visually and leaves confidential data inside the file.",
+      "form": "A",
+      "id": "onet-11-3061-00-10",
+      "options": [
+        "Hide the rival vendor columns inside the embedded Excel sheet",
+        "Paste the chart as an image in a new deck for the vendor",
+        "Turn off Data Labels on the chart so no values appear",
+        "Mark the PowerPoint file as Final before emailing the slide"
+      ],
+      "points": 1,
+      "prompt": "You created a Microsoft PowerPoint chart from a multi-vendor bid sheet and now want to share one slide with a winning vendor. The chart still holds the embedded Excel sheet with rival bids. What should you do?",
+      "skillId": "sw-microsoft-powerpoint",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 0,
+      "difficulty": 1,
+      "explanation": "Separating order approval from delivery confirmation ensures one person cannot invent or alter a purchase without detection. Letting one buyer handle the entire cycle removes independent verification.",
+      "form": "A",
+      "id": "onet-11-3061-00-11",
+      "options": [
+        "Separate who approves orders from who confirms delivery",
+        "Let one buyer create, approve, and pay each vendor invoice",
+        "Approve blank purchase orders early to speed up delivery",
+        "Skip matching invoices to receipts for trusted suppliers"
+      ],
+      "points": 1,
+      "prompt": "You manage four buyers who handle high-value equipment orders. To prevent errors and fraud, which internal control should you put in place?",
+      "skillId": "onet-administration-and-management",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 2,
+      "difficulty": 2,
+      "explanation": "Reviewing the signed contract and purchase order shows whether extra shipping charges were agreed upon and comply with policy. Approving payment right away risks paying unapproved costs.",
+      "form": "A",
+      "id": "onet-11-3061-00-12",
+      "options": [
+        "Approve the extra fee right away to protect the relationship",
+        "Ask the supplier to move the fee onto next quarter's invoice",
+        "Check whether the signed contract and PO allow extra fees",
+        "Split the extra fee equally with the supplier right away"
+      ],
+      "points": 1,
+      "prompt": "A supplier sends a claim for extra shipping fees after delivering custom machinery. Your buyer recommends paying it to keep a good relationship. What should you check first?",
+      "skillId": "onet-administration-and-management",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 2,
+      "difficulty": 2,
+      "explanation": "Discussing technical requirements ensures the pump fits operational needs while letting you evaluate the lower-cost option together. Ordering the cheaper model without consulting maintenance could cause compatibility failures.",
+      "form": "A",
+      "id": "onet-11-3061-00-13",
+      "options": [
+        "Reject the requisition right away because it costs more",
+        "Order the requested brand immediately without asking why",
+        "Discuss their technical needs and compare both options",
+        "Order the cheaper model without telling maintenance first"
+      ],
+      "points": 1,
+      "prompt": "The maintenance manager urgently requests a specific brand of pump, even though your approved vendor offers an equal model for less. How should you handle this internal customer?",
+      "skillId": "onet-customer-and-personal-service",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 0,
+      "difficulty": 3,
+      "explanation": "Sharing concrete recovery steps and backup options keeps the launch moving while addressing the director's urgency. Canceling the contract before securing another source could extend the delay.",
+      "form": "A",
+      "id": "onet-11-3061-00-14",
+      "options": [
+        "Share delivery recovery steps and review backup options",
+        "Cancel the vendor contract before securing another source",
+        "Forward the vendor's excuse email and let the director reply",
+        "Promise overnight delivery before checking with the carrier"
+      ],
+      "points": 1,
+      "prompt": "A vendor misses a delivery date for seasonal display units, delaying a store team's launch. The store director demands you fire the vendor today. What is the best response?",
+      "skillId": "onet-customer-and-personal-service",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 1,
+      "difficulty": 1,
+      "explanation": "Reviewing a sample quote shows whether the candidate can actually catch missing terms and evaluate vendor offers. Relying only on general career questions misses practical buying skills.",
+      "form": "A",
+      "id": "onet-11-3061-00-15",
+      "options": [
+        "Hire the candidate who speaks most confidently about sales",
+        "Have candidates review a sample quote for missing terms",
+        "Ask candidates only general questions about long-term career goals",
+        "Pick the person who asks the fewest questions in the interview"
+      ],
+      "points": 1,
+      "prompt": "You are hiring a new junior buyer to process requisitions and talk with vendors. Which interview task best tests if they can do the daily work?",
+      "skillId": "onet-management-of-personnel-resources",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 3,
+      "difficulty": 2,
+      "explanation": "Reviewing a recent bid together gives specific coaching, and adjusting workload prevents rushed mistakes. Taking over all complex bids removes the chance for the buyer to improve.",
+      "form": "A",
+      "id": "onet-11-3061-00-16",
+      "options": [
+        "Take over all complex bid packages yourself from now on",
+        "Wait until the annual performance review to mention the errors",
+        "Send a team-wide warning email without naming the buyer",
+        "Review a recent bid together and adjust their workload"
+      ],
+      "points": 1,
+      "prompt": "One of your experienced buyers keeps making errors on complex bid packages while rushing to finish before deadlines. How should you address this?",
+      "skillId": "onet-management-of-personnel-resources",
+      "type": "mcq"
+    },
+    {
+      "checklist": [
+        "Defines clear metrics to track, such as on-time delivery and order accuracy",
+        "Sets a regular schedule to review vendor scores and share feedback",
+        "States actions or consequences for repeated poor performance, such as probation or replacement"
+      ],
+      "difficulty": 2,
+      "form": "A",
+      "id": "onet-11-3061-00-17",
+      "points": 3,
+      "prompt": "Your company works with dozens of suppliers, and some repeatedly deliver late or send wrong quantities. In 2 to 5 sentences, describe a vendor performance policy you would put in place to manage supplier quality.",
+      "skillId": "work-4-a-2-b-4-a-1",
+      "type": "short"
+    },
+    {
+      "checklist": [
+        "Requires clear, standard specifications and a uniform quote format before issuing bids",
+        "Defines weighted scoring criteria, such as price, quality, and delivery time, in advance",
+        "Sets one submission deadline so all bids are evaluated under the same rules"
+      ],
+      "difficulty": 2,
+      "form": "A",
+      "id": "onet-11-3061-00-18",
+      "points": 3,
+      "prompt": "Your team often receives vendor bids that are hard to compare because each supplier uses a different format. In 2 to 5 sentences, describe the bidding procedure you would establish to fix this.",
+      "skillId": "work-4-a-2-b-4-a-2",
+      "type": "short"
+    },
+    {
+      "checklist": [
+        "Uses a lookup formula such as VLOOKUP, XLOOKUP, or INDEX/MATCH to pull Agreed Price by Item Code",
+        "Calculates the difference between Billed Price and Agreed Price on each row",
+        "Filters or highlights rows where Billed Price is higher than Agreed Price"
+      ],
+      "difficulty": 2,
+      "form": "A",
+      "id": "onet-11-3061-00-19",
+      "points": 3,
+      "prompt": "You have an Invoice sheet with Item Code and Billed Price, and a Contract sheet with Item Code and Agreed Price. In 2 to 5 sentences, explain how you would check for overcharges in Microsoft Excel.",
+      "skillId": "excel",
+      "type": "short"
+    },
+    {
+      "checklist": [
+        "Meets with department managers to identify common purchases and urgent order needs",
+        "Designs the central workflow, including fast-track rules for genuine urgent purchases",
+        "Communicates the policy, timeline, and benefits clearly and trains staff before launch",
+        "Pilots the new process with one group and fixes bottlenecks before full rollout",
+        "Enforces the cutoff date and tracks off-contract spending to ensure compliance"
+      ],
+      "difficulty": 3,
+      "form": "A",
+      "id": "onet-11-3061-00-20",
+      "points": 5,
+      "prompt": "Practical task: Company leadership wants every department to stop making off-contract purchases and use one central purchase-order process within 60 days. Department managers worry this will slow urgent work. List, in order, the steps you would take to roll out this change.",
+      "skillId": "work-4-a-2-b-1-i-1",
+      "type": "practical"
+    }
+  ],
+  "reviewed": false,
+  "roleId": "onet-11-3061-00"
+}

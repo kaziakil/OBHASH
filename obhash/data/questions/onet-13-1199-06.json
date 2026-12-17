@@ -1,0 +1,336 @@
+{
+  "questions": [
+    {
+      "answerIndex": 0,
+      "difficulty": 2,
+      "explanation": "Three mugs total 60.00, and a 10% item discount leaves 54.00 before adding 8.00 for shipping to reach 62.00. Discounting the shipping fee too gives 61.20, which misapplies an item-only discount.",
+      "form": "A",
+      "id": "onet-13-1199-06-01",
+      "options": [
+        "62.00",
+        "61.20",
+        "66.00",
+        "54.00"
+      ],
+      "points": 1,
+      "prompt": "A customer orders three mugs at 20 each. You apply a 10% discount to the item subtotal, then add 8 for shipping. What total should the invoice show?",
+      "skillId": "work-4-a-4-c-1-c-4",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 2,
+      "difficulty": 3,
+      "explanation": "Because the payment is only an authorization hold, capturing just the shipped item's total settles the sale accurately and releases the unused hold. Capturing the full amount and refunding later ties up the buyer's funds unnecessarily.",
+      "form": "A",
+      "id": "onet-13-1199-06-02",
+      "options": [
+        "Capture the full hold now and issue a partial refund next week",
+        "Leave the full hold open until the missing item is restocked",
+        "Capture only the total for the single item that will ship",
+        "Void the hold and place a paper invoice inside the parcel"
+      ],
+      "points": 1,
+      "prompt": "A buyer orders two items, which places a payment authorization hold. One item is out of stock, and the buyer agrees to take only the available item. How should you settle the payment?",
+      "skillId": "work-4-a-4-c-1-c-4",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 1,
+      "difficulty": 1,
+      "explanation": "Confirming that funds have cleared protects you from losing merchandise on an unpaid transfer. Shipping immediately or marking a pending transfer as paid risks financial loss and inaccurate records.",
+      "form": "A",
+      "id": "onet-13-1199-06-03",
+      "options": [
+        "Pack and ship the order immediately so delivery is not delayed",
+        "Wait until the payment clears before shipping the merchandise",
+        "Mark the order as paid manually to speed up order processing",
+        "Send the buyer a shipping tracking number before payment arrives"
+      ],
+      "points": 1,
+      "prompt": "An online customer chooses bank transfer at checkout, and your order system shows the payment status as pending. What should you do before shipping the item?",
+      "skillId": "work-4-a-4-c-3-d-3",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 3,
+      "difficulty": 2,
+      "explanation": "A secure online payment link or updated invoice lets the customer pay through an encrypted checkout without exposing card details. Collecting card numbers over email or chat creates serious security risks even across separate messages.",
+      "form": "A",
+      "id": "onet-13-1199-06-04",
+      "options": [
+        "Ask them to send the card number in two separate emails for safety",
+        "Have them read the security code over chat and save it in your notes",
+        "Ship the extra item free now and collect cash on the next order",
+        "Send a secure online payment link or updated invoice for checkout"
+      ],
+      "points": 1,
+      "prompt": "A regular customer emails to add an extra item to an unpaid order and offers to reply with their card number and security code. How should you collect the payment?",
+      "skillId": "work-4-a-4-c-3-d-3",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 3,
+      "difficulty": 2,
+      "explanation": "Checking physical condition and recent completed sale prices minus platform and shipping fees shows true resale profit. Asking prices on unsold listings often overstate what buyers actually pay.",
+      "form": "A",
+      "id": "onet-13-1199-06-05",
+      "options": [
+        "Only the original retail price listed when the jackets were brand new",
+        "The highest asking price currently shown on unsold online listings",
+        "How quickly you can upload photos before checking item defects",
+        "Actual item condition and recent completed sale prices minus fees"
+      ],
+      "points": 1,
+      "prompt": "You plan to buy a batch of used jackets from a supplier to resell on an auction site. What should you check before paying for the batch?",
+      "skillId": "work-4-a-4-c-3-e-6",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 1,
+      "difficulty": 3,
+      "explanation": "Supplier B avoids tying up cash in three months of non-returnable stock and covers defective units that cause returns and poor ratings. Supplier A's lower unit price can easily be wiped out by damaged or slow-moving inventory.",
+      "form": "A",
+      "id": "onet-13-1199-06-06",
+      "options": [
+        "Supplier A, because the lower unit price guarantees higher net profit on every sale",
+        "Supplier B, because smaller orders free cash and defect cover protects ratings",
+        "Supplier A, because buying twelve weeks of stock eliminates future shipping work",
+        "Supplier B, because a higher supplier cost lets you raise your retail prices"
+      ],
+      "points": 1,
+      "prompt": "Your store sells 40 phone cases weekly. Supplier A charges 4.00 per case with a 500-unit minimum and no returns. Supplier B charges 4.50 with a 50-unit minimum and replaces defects. Which option is better and why?",
+      "skillId": "work-4-a-4-c-3-e-6",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 2,
+      "difficulty": 1,
+      "explanation": "Multiplying C2 by D2 calculates the line total and updates row numbers automatically when copied down. Using dollar signs locks every row to row 2, while SUM adds price and quantity together.",
+      "form": "A",
+      "id": "onet-13-1199-06-07",
+      "options": [
+        "=SUM(C2:D2)",
+        "=$C$2*$D$2",
+        "=C2*D2",
+        "=C2/D2"
+      ],
+      "points": 1,
+      "prompt": "In an Excel order sheet, column C holds item prices and column D holds quantities ordered. You want cell E2 to show the line total for row 2, then copy it down. Which formula should you enter in E2?",
+      "skillId": "excel",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 0,
+      "difficulty": 2,
+      "explanation": "SUMIF checks the channel range B2:B200 for Auction and adds the matching order totals in E2:E200. Reversing the ranges searches the numeric totals column for text and returns zero.",
+      "form": "A",
+      "id": "onet-13-1199-06-08",
+      "options": [
+        "=SUMIF(B2:B200,\"Auction\",E2:E200)",
+        "=COUNTIF(B2:B200,\"Auction\",E2:E200)",
+        "=SUM(B2:B200,\"Auction\",E2:E200)",
+        "=SUMIF(E2:E200,\"Auction\",B2:B200)"
+      ],
+      "points": 1,
+      "prompt": "Your Excel sales log lists order channels (Website or Auction) in B2:B200 and order totals in E2:E200. Which formula calculates total sales from the Auction channel only?",
+      "skillId": "excel",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 2,
+      "difficulty": 2,
+      "explanation": "Linking the pasted Excel chart keeps it connected to the source workbook so updated numbers refresh on the slide. A screenshot stays static and will display outdated figures after the sheet changes.",
+      "form": "A",
+      "id": "onet-13-1199-06-09",
+      "options": [
+        "Paste a screenshot of the Excel chart as a static picture on the slide",
+        "Retype the quarterly sales numbers manually into a plain PowerPoint box",
+        "Paste the Excel chart with linked data so updates refresh in the slide",
+        "Save the Excel workbook as a PDF and paste its filename onto the slide"
+      ],
+      "points": 1,
+      "prompt": "You are building a PowerPoint presentation on quarterly store sales from an Excel sheet that will be updated before the meeting. How should you add the Excel chart?",
+      "skillId": "sw-microsoft-powerpoint",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 0,
+      "difficulty": 3,
+      "explanation": "Showing key outliers visually keeps a 10-minute review clear, while an appendix slide preserves full detail for follow-up questions. Packing 25 rows onto one slide makes numbers too small to read and hides trends.",
+      "form": "A",
+      "id": "onet-13-1199-06-10",
+      "options": [
+        "Show top outlier products in a chart and put the full table in an appendix slide",
+        "Paste all 25 rows onto one main slide in small font so every number stays visible",
+        "Spread the raw 25-row table across four plain slides with no summary chart or note",
+        "Put all 25 product numbers into one long bullet list across two consecutive slides"
+      ],
+      "points": 1,
+      "prompt": "You must present monthly store conversion and return rates for 25 products in a 10-minute PowerPoint review. How should you show the product data?",
+      "skillId": "sw-microsoft-powerpoint",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 3,
+      "difficulty": 1,
+      "explanation": "Online shoppers need sizing, material, and waterproof performance details to feel confident buying a coat they cannot try on. Internal shelf codes or supplier names do not help a customer choose the right product.",
+      "form": "A",
+      "id": "onet-13-1199-06-11",
+      "options": [
+        "Your internal warehouse shelf code and wholesale supplier invoice number",
+        "A multi-paragraph history of how winter coats were sewn in past centuries",
+        "Only the packed parcel weight without mentioning fit, fabric, or sizing",
+        "Key benefits, material, sizing guide, and waterproof rating details"
+      ],
+      "points": 1,
+      "prompt": "You are writing an online product description for a waterproof winter coat. What should you include near the top of the listing to help shoppers buy?",
+      "skillId": "onet-sales-and-marketing",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 1,
+      "difficulty": 2,
+      "explanation": "High traffic with low sales means shoppers are clicking in, then hesitating on the offer or page content. Comparing total price, photos, and specifications against competitors helps find what blocks the purchase, whereas raising the price further usually lowers conversion.",
+      "form": "A",
+      "id": "onet-13-1199-06-12",
+      "options": [
+        "Pause all store marketing because high views prove shoppers dislike your brand",
+        "Compare your total price, photos, and listing details against competing offers",
+        "Rename your internal inventory codes without changing anything buyers see",
+        "Double the retail price immediately so buyers assume the quality is luxury"
+      ],
+      "points": 1,
+      "prompt": "Analytics show one backpack listing gets thousands of views each week, yet almost no one buys it compared to similar items. What should you test first?",
+      "skillId": "onet-sales-and-marketing",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 1,
+      "difficulty": 2,
+      "explanation": "The seller is responsible for delivering intact goods, so apologizing and offering a replacement or refund resolves the issue quickly. Telling the customer to chase the carrier alone damages trust and often triggers payment disputes.",
+      "form": "A",
+      "id": "onet-13-1199-06-13",
+      "options": [
+        "Tell the customer they must file a claim with the shipping carrier alone",
+        "Apologize for the trouble and arrange a replacement or refund promptly",
+        "Require the buyer to pay return postage before you inspect their photo",
+        "Explain that items become the buyer's risk once the carrier picks them up"
+      ],
+      "points": 1,
+      "prompt": "An online customer emails a clear photo of an item that arrived broken in a crushed shipping box. How should you respond?",
+      "skillId": "onet-customer-and-personal-service",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 3,
+      "difficulty": 3,
+      "explanation": "Proactive communication with a clear new date and a choice to wait or take a refund respects buyers and reduces disputes. Waiting silently until stock arrives or canceling without asking frustrates customers who still want the item.",
+      "form": "A",
+      "id": "onet-13-1199-06-14",
+      "options": [
+        "Wait until the stock arrives so you only have to email customers once with tracking",
+        "Cancel and refund all five orders immediately without asking the customers first",
+        "Mark the orders as shipped today so the automated system stops sending reminders",
+        "Email customers now with the new date and offer either waiting or a full refund"
+      ],
+      "points": 1,
+      "prompt": "A popular item is delayed at your supplier by ten days, so five paid orders will miss the promised delivery date. What should you do?",
+      "skillId": "onet-customer-and-personal-service",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 0,
+      "difficulty": 1,
+      "explanation": "The order meets both rules because every order needs tracking within two business days and orders over 100 need signature delivery. Waiting five business days or skipping signature confirmation breaks the policy.",
+      "form": "A",
+      "id": "onet-13-1199-06-15",
+      "options": [
+        "Upload tracking in two business days and add signature delivery",
+        "Upload tracking in five business days and skip signature delivery",
+        "Ship within two business days without adding any tracking number",
+        "Add signature delivery only if the customer emails a request first"
+      ],
+      "points": 1,
+      "prompt": "A marketplace rule states: 'Sellers must upload tracking within 2 business days of payment. Orders over 100 require signature confirmation at delivery.' An order totals 125 and is paid on Monday. What is required?",
+      "skillId": "onet-reading-comprehension",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 2,
+      "difficulty": 2,
+      "explanation": "The buyer asks to drop only the blue hat, keep the scarf, and change delivery to their office without delay. Shipping to the original home address or canceling the whole order misses explicit instructions.",
+      "form": "A",
+      "id": "onet-13-1199-06-16",
+      "options": [
+        "Cancel all of order 408 and ask the buyer to reorder both items later",
+        "Remove the blue hat and ship the scarf to the original home address",
+        "Remove the blue hat and ship the scarf to the buyer's office address",
+        "Hold the whole order until the blue hat and scarf can ship together"
+      ],
+      "points": 1,
+      "prompt": "A buyer writes: 'Please cancel the blue hat from order 408, keep the scarf, and send it to my office instead of my home address. Do not wait if the hat delays shipping.' What should you do?",
+      "skillId": "onet-reading-comprehension",
+      "type": "mcq"
+    },
+    {
+      "checklist": [
+        "Checks the payment gateway to see whether the second entry is a pending hold or a settled duplicate charge",
+        "Refunds any settled duplicate charge to the original payment method or explains when a pending hold drops",
+        "Updates the customer with clear status details and records the finding on the order"
+      ],
+      "difficulty": 2,
+      "form": "A",
+      "id": "onet-13-1199-06-17",
+      "points": 3,
+      "prompt": "A customer messages that their card was charged twice for one order, though your store shows only one paid order. In 2 to 5 sentences, explain how you check and handle this.",
+      "skillId": "work-4-a-4-c-3-d-3",
+      "type": "short"
+    },
+    {
+      "checklist": [
+        "Inspects units for physical damage, missing parts, and working condition",
+        "Checks total cost and selling fees against current online resale prices",
+        "Verifies item count and confirms terms for defective or unsellable units"
+      ],
+      "difficulty": 2,
+      "form": "A",
+      "id": "onet-13-1199-06-18",
+      "points": 3,
+      "prompt": "You plan to buy 30 returned kitchen blenders from a liquidator to resell online. In 2 to 5 sentences, explain how you check the lot before paying.",
+      "skillId": "work-4-a-4-c-3-e-6",
+      "type": "short"
+    },
+    {
+      "checklist": [
+        "Removes duplicate order rows using the Remove Duplicates tool on the order ID column",
+        "Summarizes units sold by product using a PivotTable or SUMIF formula",
+        "Checks that product names match consistently so items are not split across groups"
+      ],
+      "difficulty": 2,
+      "form": "A",
+      "id": "onet-13-1199-06-19",
+      "points": 3,
+      "prompt": "You export last month's online orders into Excel, but some order IDs appear twice and you need total units sold per product. In 2 to 5 sentences, explain how you clean and summarize the data in Excel.",
+      "skillId": "excel",
+      "type": "short"
+    },
+    {
+      "checklist": [
+        "Verifies desk light stock and recalculates subtotal, tax, and shipping to find the refund amount",
+        "Confirms the swap price and partial refund with the customer before finalizing changes",
+        "Updates the order or invoice and processes the partial refund via the payment service",
+        "Packages both items with updated documentation and ships the order",
+        "Sends updated transaction and tracking confirmation by email and updates financial or inventory records"
+      ],
+      "difficulty": 3,
+      "form": "A",
+      "id": "onet-13-1199-06-20",
+      "points": 5,
+      "prompt": "Practical task: A customer paid for two lamps online, but one lamp fails final packing inspection and no replacement is in stock. The buyer asks to keep the good lamp and swap the second for a cheaper desk light. List the steps you take, in order, to finish the sale and financial records.",
+      "skillId": "work-4-a-4-c-1-c-4",
+      "type": "practical"
+    }
+  ],
+  "reviewed": false,
+  "roleId": "onet-13-1199-06"
+}

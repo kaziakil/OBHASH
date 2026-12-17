@@ -1,0 +1,336 @@
+{
+  "questions": [
+    {
+      "answerIndex": 3,
+      "difficulty": 2,
+      "explanation": "Securing the machine and checking its internal log preserves accurate spin and payout data before any money changes hands. Rebooting the machine right away can erase diagnostic details needed to verify the claim.",
+      "form": "A",
+      "id": "onet-11-9071-00-01",
+      "options": [
+        "Pay the player from the table bank to end the dispute",
+        "Reboot the machine right away to clear the screen error",
+        "Ask nearby players whether they saw the winning spin happen",
+        "Hold the machine out of service and review its event log"
+      ],
+      "points": 1,
+      "prompt": "A slot player reports that a machine froze on a winning spin and did not pay out. What should you do first?",
+      "skillId": "work-4-a-4-a-8-c-5",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 1,
+      "difficulty": 3,
+      "explanation": "Reviewing surveillance footage gives an objective record of the hand before issuing or denying a payout. Automatically refunding a regular player or splitting the bet sets a poor precedent and weakens payout controls.",
+      "form": "A",
+      "id": "onet-11-9071-00-02",
+      "options": [
+        "Refund the bet at once because keeping a regular player happy protects revenue",
+        "Pause play, request a surveillance video review, and decide from the footage",
+        "Back the dealer publicly because staff authority matters more than one bet",
+        "Split the disputed bet evenly between the house and player to settle quickly"
+      ],
+      "points": 1,
+      "prompt": "A regular player claims a dealer took their winning bet, and the dealer already cleared the cards. Both sound certain. What should you do?",
+      "skillId": "work-4-a-4-a-8-c-5",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 0,
+      "difficulty": 1,
+      "explanation": "Posted table limits must be enforced before the hand begins by reducing the wager to the allowed maximum. Allowing the hand to play and capping winnings later creates unfairness and payout disputes.",
+      "form": "A",
+      "id": "onet-11-9071-00-03",
+      "options": [
+        "Have the excess chips removed so the bet meets the posted limit",
+        "Allow the bet this time and raise the table limit for later hands",
+        "Let the hand play out and cap any winnings at the table maximum",
+        "Move the chips to a nearby player's spot to split the total bet"
+      ],
+      "points": 1,
+      "prompt": "A guest places a wager above the posted table maximum just before the dealer deals the cards. What should you ensure happens?",
+      "skillId": "work-4-a-3-a-1-k-10",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 2,
+      "difficulty": 2,
+      "explanation": "Adding chips after betting closes is cheating, so the altered wager must be voided and security brought in to remove the player. Quietly deducting chips allows a cheater to stay at the tables.",
+      "form": "A",
+      "id": "onet-11-9071-00-04",
+      "options": [
+        "Deduct the extra chips quietly and allow the player to stay at the table",
+        "Collect a penalty from the player's stack equal to the added chips",
+        "Void the altered bet, end their play, and notify security",
+        "Poll the other seated players to confirm when the chips were placed"
+      ],
+      "points": 1,
+      "prompt": "Surveillance confirms a player added chips to a winning bet after betting closed. What should you do?",
+      "skillId": "work-4-a-3-a-1-k-10",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 2,
+      "difficulty": 2,
+      "explanation": "Self-excluded guests must stop gambling at once, with security verifying identity and compliance records updated. Letting the player finish the shoe violates exclusion rules and exposes the casino to regulatory penalties.",
+      "form": "A",
+      "id": "onet-11-9071-00-05",
+      "options": [
+        "Let the player finish the current shoe so other guests are not disturbed",
+        "Ask the dealer to collect the player's ID while you continue floor rounds",
+        "Halt their play, confirm identity with security, and log the breach",
+        "Let the player cash out at the table before asking them to leave"
+      ],
+      "points": 1,
+      "prompt": "Security flags a player at a blackjack table who matches the casino's self-exclusion list. How should you coordinate the response?",
+      "skillId": "work-4-a-4-b-4-k-4",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 0,
+      "difficulty": 3,
+      "explanation": "Splitting buy-ins across tables can indicate structured cash activity, so surveillance and compliance must aggregate the totals and document them without alerting the guest. Confronting the guest directly can tip them off and create safety risks.",
+      "form": "A",
+      "id": "onet-11-9071-00-06",
+      "options": [
+        "Have surveillance and compliance track totals and log a suspicious report",
+        "Confront the guest at the exit and demand proof of where the cash came from",
+        "Instruct all dealers to refuse any further cash buy-ins from this guest",
+        "Wait until the guest comes back to the cage to cash out before acting"
+      ],
+      "points": 1,
+      "prompt": "A pit supervisor reports a guest buying chips with moderate cash amounts at four different tables within twenty minutes, then leaving with chips. What should you do?",
+      "skillId": "work-4-a-4-b-4-k-4",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 1,
+      "difficulty": 1,
+      "explanation": "The SUM function adds all numeric values in the range C2 to C15. COUNT only returns how many cells contain numbers, not their combined total.",
+      "form": "A",
+      "id": "onet-11-9071-00-07",
+      "options": [
+        "=COUNT(C2:C15)",
+        "=SUM(C2:C15)",
+        "=AVERAGE(C2:C15)",
+        "=TOTAL(C2:C15)"
+      ],
+      "points": 1,
+      "prompt": "You track daily chip fills for each table in an Excel sheet, with amounts in cells C2 to C15. Which formula gives the total fills?",
+      "skillId": "excel",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 3,
+      "difficulty": 2,
+      "explanation": "SUMIF checks each row in column B for \"Roulette\" and adds the matching drop values from column D. VLOOKUP only returns the first matching row rather than the combined total.",
+      "form": "A",
+      "id": "onet-11-9071-00-08",
+      "options": [
+        "=COUNTIF(B2:B50, \"Roulette\")",
+        "=IF(B2:B50=\"Roulette\", D2:D50)",
+        "=VLOOKUP(\"Roulette\", B2:D50, 3, FALSE)",
+        "=SUMIF(B2:B50, \"Roulette\", D2:D50)"
+      ],
+      "points": 1,
+      "prompt": "In a shift log, column B lists the game type and column D lists table drop. Which Excel formula totals the drop only for Roulette tables?",
+      "skillId": "excel",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 1,
+      "difficulty": 2,
+      "explanation": "Listening calmly and explaining the bet builds trust while keeping the valid game outcome intact. Refunding a valid loss breaks gaming controls, and brushing the guest off damages customer service.",
+      "form": "A",
+      "id": "onet-11-9071-00-09",
+      "options": [
+        "Refund the lost bet right away so the guest leaves with a better impression",
+        "Listen calmly, explain how the bet works, and point out simpler options",
+        "Direct the guest to the posted rule sign and remind them to read it first",
+        "Have the dealer pause the game and review every rule before rolling again"
+      ],
+      "points": 1,
+      "prompt": "A guest new to craps is upset after losing a bet they did not realize stayed active across rolls. How should you respond?",
+      "skillId": "onet-customer-and-personal-service",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 3,
+      "difficulty": 3,
+      "explanation": "Keeping limits consistent protects fairness at busy tables, while guiding the guest to a matching table preserves goodwill. Giving one seat a lower minimum creates resentment among other players paying the full limit.",
+      "form": "A",
+      "id": "onet-11-9071-00-10",
+      "options": [
+        "Lower the minimum for that player only while keeping higher limits for everyone else",
+        "Refuse flatly with no alternatives because table limits can never change mid-shift",
+        "Ask the other seated players to vote on whether to lower the table minimum together",
+        "Keep the posted limit at the full table and escort them to a lower-limit table"
+      ],
+      "points": 1,
+      "prompt": "On a busy weekend night, a regular player asks you to lower the table minimum just for them at a full high-limit table. What should you do?",
+      "skillId": "onet-customer-and-personal-service",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 2,
+      "difficulty": 1,
+      "explanation": "Checking expected traffic, staffing coverage, and table bankrolls ensures games open on time with enough chips and dealers. Annual files and quarterly contracts do not address immediate shift readiness.",
+      "form": "A",
+      "id": "onet-11-9071-00-11",
+      "options": [
+        "The previous year's marketing flyers and guest prize drawings",
+        "Individual dealer commission rates and annual performance files",
+        "Expected crowd size, staff coverage, and table bank levels",
+        "Long-term equipment purchase contracts for the next quarter"
+      ],
+      "points": 1,
+      "prompt": "Before a busy holiday weekend shift starts, what should you review first to prepare table operations?",
+      "skillId": "onet-administration-and-management",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 0,
+      "difficulty": 2,
+      "explanation": "Closing excess tables while keeping core games open controls labor costs without hurting guest choice. Leaving empty tables staffed wastes payroll, and dealers are not authorized for slot cash drops.",
+      "form": "A",
+      "id": "onet-11-9071-00-12",
+      "options": [
+        "Close excess tables, keep key games open, and offer early outs",
+        "Keep every table open all shift so the floor looks busy to walking guests",
+        "Reassign table dealers to repair slot machines and perform cash drops",
+        "Remove all minimum bet rules on empty tables until players sit down"
+      ],
+      "points": 1,
+      "prompt": "Midweek table play is much slower than forecast, and four tables sit empty with dealers waiting. What is the best management decision?",
+      "skillId": "onet-administration-and-management",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 0,
+      "difficulty": 2,
+      "explanation": "Contacting substitutes while adjusting rotations keeps the highest-demand tables running without overworking staff. Skipping dealer breaks increases fatigue and leads to costly dealing errors.",
+      "form": "A",
+      "id": "onet-11-9071-00-13",
+      "options": [
+        "Call on-call substitutes and adjust rotations to staff priority games",
+        "Open every table as planned and skip dealer breaks for the first four hours",
+        "Have untrained slot attendants deal card games until extra staff arrive",
+        "Keep the entire table pit closed until both absent dealers find replacements"
+      ],
+      "points": 1,
+      "prompt": "Two dealers call in sick an hour before a busy evening shift, leaving three tables short. What should you do first?",
+      "skillId": "onet-management-of-personnel-resources",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 2,
+      "difficulty": 3,
+      "explanation": "Moving the dealer to a simpler game stops floor errors immediately while targeted coaching builds skill. Leaving them under heavy pressure causes further payout mistakes and guest frustration.",
+      "form": "A",
+      "id": "onet-11-9071-00-14",
+      "options": [
+        "Correct the dealer loudly at the table so guests see errors are taken seriously",
+        "Send the dealer home for the rest of the shift and write a final warning",
+        "Move them to a simpler game, arrange coaching, and check progress later",
+        "Leave the dealer at the busy table all shift so they learn under pressure"
+      ],
+      "points": 1,
+      "prompt": "A new dealer keeps miscalculating side-bet payouts at a busy table, slowing the game and drawing complaints. What is the best action?",
+      "skillId": "onet-management-of-personnel-resources",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 3,
+      "difficulty": 1,
+      "explanation": "Every movement of chips to a table requires a documented fill request, verification, and signatures to keep chip inventories accurate. Moving loose chips from another table breaks audit controls and causes count errors.",
+      "form": "A",
+      "id": "onet-11-9071-00-15",
+      "options": [
+        "The dealer walks to the cage to pick up chips between hands",
+        "You gather loose chips from a nearby empty table and place them in the tray",
+        "The pit clerk updates the paper count without moving any physical chips",
+        "A documented chip fill is requested, verified, and signed into the log"
+      ],
+      "points": 1,
+      "prompt": "A blackjack table is running low on high-value chips during play. What must happen to replenish the table bank?",
+      "skillId": "work-4-a-1-a-2-c-4",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 1,
+      "difficulty": 2,
+      "explanation": "Recounting the chips, auditing the fill and credit slips, and reviewing surveillance isolates counting errors from mispays or theft. Altering the next shift's opening count hides the variance instead of resolving it.",
+      "form": "A",
+      "id": "onet-11-9071-00-16",
+      "options": [
+        "Adjust the opening chip count for the next shift so the numbers match",
+        "Recount the rack, verify all fill and credit slips, and check surveillance",
+        "Deduct the missing chip value equally from the dealers who worked the table",
+        "Wait until the weekly audit to see if another table has an equal overage"
+      ],
+      "points": 1,
+      "prompt": "At shift close, a roulette table's chip inventory is short by a large amount compared to the fill and credit slips. What should you do?",
+      "skillId": "work-4-a-1-a-2-c-4",
+      "type": "mcq"
+    },
+    {
+      "checklist": [
+        "Asks surveillance to monitor the players and verify the signaling before acting",
+        "Stops the players from continuing in the game once collusion is confirmed",
+        "Documents the incident and notifies security or shift leadership"
+      ],
+      "difficulty": 2,
+      "form": "A",
+      "id": "onet-11-9071-00-17",
+      "points": 3,
+      "prompt": "A dealer tells you a player at a poker table appears to be secretly signaling hand strength to a friend across the table. In 2 to 5 sentences, explain how you would handle this situation.",
+      "skillId": "work-4-a-3-a-1-k-10",
+      "type": "short"
+    },
+    {
+      "checklist": [
+        "Holds the payout and secures the machine until identity is verified",
+        "Coordinates with the cage, compliance, or security on approved verification steps",
+        "Explains the requirement to the guest and documents the hold or payout"
+      ],
+      "difficulty": 2,
+      "form": "A",
+      "id": "onet-11-9071-00-18",
+      "points": 3,
+      "prompt": "A guest wins a large jackpot that requires identity verification under gaming rules, but they do not have photo ID with them. In 2 to 5 sentences, explain how you coordinate the response.",
+      "skillId": "work-4-a-4-b-4-k-4",
+      "type": "short"
+    },
+    {
+      "checklist": [
+        "Uses a formula that divides net house win by total cash dropped for each table",
+        "Applies percentage formatting to the formula column",
+        "Uses conditional formatting or sorting and filtering to highlight tables below a target threshold"
+      ],
+      "difficulty": 2,
+      "form": "A",
+      "id": "onet-11-9071-00-19",
+      "points": 3,
+      "prompt": "You keep an Excel sheet with one row per table showing shift, total cash dropped, and net house win. In 2 to 5 sentences, explain how you would calculate each table's win percentage and highlight low-performing tables.",
+      "skillId": "excel",
+      "type": "short"
+    },
+    {
+      "checklist": [
+        "Pauses play at the table and calms both guests before handling any chips",
+        "Leaves the chips and marker untouched on the layout and requests a surveillance review",
+        "Questions the dealer about how the bets were placed while waiting for surveillance",
+        "Applies the surveillance finding, pays the rightful winner, and explains the decision clearly",
+        "Documents the dispute and addresses any guest service or dealer follow-up afterward"
+      ],
+      "difficulty": 3,
+      "form": "A",
+      "id": "onet-11-9071-00-20",
+      "points": 5,
+      "prompt": "Practical task: At a crowded roulette table, two guests loudly claim the same winning inside bet, and the dealer is unsure which stack belonged to whom. Other players are getting upset at the delay. List the steps you will take, in order, to resolve this problem.",
+      "skillId": "work-4-a-4-a-8-c-5",
+      "type": "practical"
+    }
+  ],
+  "reviewed": false,
+  "roleId": "onet-11-9071-00"
+}

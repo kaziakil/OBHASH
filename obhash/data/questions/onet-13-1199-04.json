@@ -1,0 +1,336 @@
+{
+  "questions": [
+    {
+      "answerIndex": 2,
+      "difficulty": 2,
+      "explanation": "Contingency plans keep critical operations running and pause non-critical units when resources are scarce. Splitting power equally risks overloading the generator and failing to sustain essential work.",
+      "form": "A",
+      "id": "onet-13-1199-04-01",
+      "options": [
+        "Split the backup power equally across all active office departments",
+        "Give priority to the teams that employ the largest number of staff",
+        "Power critical operations first and pause non-critical functions",
+        "Let individual department heads claim generator circuits as needed"
+      ],
+      "points": 1,
+      "prompt": "A flood knocks out power to half of an office building, leaving only limited generator capacity. When writing the contingency plan for this site, how should you allocate the backup power?",
+      "skillId": "work-4-a-2-b-2-p-3",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 0,
+      "difficulty": 3,
+      "explanation": "A shared telecom hub creates a single point of failure that could knock out communications at both sites at once. Adding generators or spare hardware at the partner site does not restore lost telecom connectivity.",
+      "form": "A",
+      "id": "onet-13-1199-04-02",
+      "options": [
+        "Use a backup site connected to a different telecom hub",
+        "Install an extra diesel generator at the partner facility",
+        "Schedule a relocation drill to speed up team transition",
+        "Stockpile spare workstations at the partner office location"
+      ],
+      "points": 1,
+      "prompt": "A company plans to shift customer support to a partner site 10 kilometers away if its main office loses power. During review, you learn both sites rely on the same telecom hub. What is your best next step?",
+      "skillId": "work-4-a-2-b-2-p-3",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 3,
+      "difficulty": 1,
+      "explanation": "A backup caller prevents a broken link if the primary caller is unavailable or affected by the incident. The goal is reliable message delivery, not sending duplicate alerts to every employee.",
+      "form": "A",
+      "id": "onet-13-1199-04-03",
+      "options": [
+        "To send every employee two identical alerts from different managers",
+        "To shrink the master directory of emergency employee phone numbers",
+        "To let non-essential departments opt out of routine readiness drills",
+        "To keep alerts moving if a primary caller cannot be reached"
+      ],
+      "points": 1,
+      "prompt": "You are setting up an emergency call tree to alert staff during a facility shutdown. Why should you assign a backup caller for each branch of the tree?",
+      "skillId": "work-4-a-2-b-2-p-4",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 1,
+      "difficulty": 2,
+      "explanation": "Mock exercises expose gaps in roles and decision making so the documented procedure can be clarified before a real crisis. Leaving the decision to improvisation during an event causes delays and confusion.",
+      "form": "A",
+      "id": "onet-13-1199-04-04",
+      "options": [
+        "Cancel future tabletop exercises until staff settle on roles",
+        "Update the response procedure to assign decision authority",
+        "Let the first manager on site improvise during real incidents",
+        "Remove the temporary depot step to simplify the checklist"
+      ],
+      "points": 1,
+      "prompt": "During a tabletop exercise for a warehouse fire, team leads disagree on who authorizes evacuating shipments to a temporary depot. What should you do after the exercise?",
+      "skillId": "work-4-a-2-b-2-p-4",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 1,
+      "difficulty": 2,
+      "explanation": "Comparing the upgrade cost against the financial and operational losses avoided shows whether the investment delivers real business value. Copying competitors or waiting for total failure ignores actual business impact.",
+      "form": "A",
+      "id": "onet-13-1199-04-05",
+      "options": [
+        "Check if rival companies have upgraded their billing hardware",
+        "Compare the upgrade cost against avoided downtime losses",
+        "Ask the server vendor to recommend their newest hardware model",
+        "Wait until the server fails permanently before budgeting funds"
+      ],
+      "points": 1,
+      "prompt": "An outdated billing server crashes twice a year, halting invoicing for 12 hours per outage. How should you evaluate whether upgrading to a redundant system is a sound investment?",
+      "skillId": "work-4-a-1-b-1-b-4",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 3,
+      "difficulty": 3,
+      "explanation": "Building resilient failover and compliant backup storage during design mitigates interruption and retention risks from day one at lower cost. Insurance and post-launch drills do not prevent downtime or retention failures in the architecture.",
+      "form": "A",
+      "id": "onet-13-1199-04-06",
+      "options": [
+        "Buy expanded cyber insurance once the portal passes its launch audit",
+        "Write manual workaround guides for support teams after launch day",
+        "Schedule an annual failover test six months after the portal opens",
+        "Fund resilient failover and compliant backup storage in the design"
+      ],
+      "points": 1,
+      "prompt": "Your company is building a new cloud customer portal with strict uptime and data-retention rules. Which strategic investment should you propose during the design phase?",
+      "skillId": "work-4-a-1-b-1-b-4",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 0,
+      "difficulty": 1,
+      "explanation": "MIN returns the smallest numeric value in the selected range. SMALL requires a second argument to specify position, and LOW is not a valid Excel function.",
+      "form": "A",
+      "id": "onet-13-1199-04-07",
+      "options": [
+        "=MIN(D2:D25)",
+        "=LOW(D2:D25)",
+        "=COUNT(D2:D25)",
+        "=SMALL(D2:D25)"
+      ],
+      "points": 1,
+      "prompt": "You track department Recovery Time Objectives (maximum allowed downtime in hours) in an Excel sheet, with hours listed in column D from D2 to D25. Which formula finds the shortest recovery target?",
+      "skillId": "excel",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 2,
+      "difficulty": 2,
+      "explanation": "Conditional Formatting automatically applies fill colors or styles to cells or rows based on their values. Data Validation restricts what users can enter rather than highlighting existing entries.",
+      "form": "A",
+      "id": "onet-13-1199-04-08",
+      "options": [
+        "Data Validation rules",
+        "Table Slicer controls",
+        "Conditional Formatting",
+        "Goal Seek analysis tool"
+      ],
+      "points": 1,
+      "prompt": "Your Excel call-tree workbook has an employee list on Sheet1 and an incident status log on Sheet2. You want Excel to highlight any row in the status log where the 'Contacted' column says 'No'. Which tool should you use?",
+      "skillId": "excel",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 0,
+      "difficulty": 2,
+      "explanation": "Presenter View displays the slides to the audience while keeping speaker notes, timers, and the next slide private on your laptop. Reading View plays the deck without private speaker notes.",
+      "form": "A",
+      "id": "onet-13-1199-04-09",
+      "options": [
+        "Presenter View",
+        "Slide Sorter",
+        "Reading View",
+        "Rehearse Timings"
+      ],
+      "points": 1,
+      "prompt": "You are presenting a continuity exercise briefing in PowerPoint on a room projector while keeping your timing cues private on your laptop screen. Which feature should you enable?",
+      "skillId": "sw-microsoft-powerpoint",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 2,
+      "difficulty": 3,
+      "explanation": "Exporting to PDF lets field teams view the steps offline on any tablet without PowerPoint installed and prevents accidental edits. A PowerPoint Show still requires PowerPoint software to run properly.",
+      "form": "A",
+      "id": "onet-13-1199-04-10",
+      "options": [
+        "PowerPoint Presentation (.pptx)",
+        "PowerPoint Template (.potx)",
+        "PDF Document (.pdf)",
+        "PowerPoint Show (.ppsx)"
+      ],
+      "points": 1,
+      "prompt": "You must distribute an offline emergency quick-reference deck in PowerPoint to field teams whose tablets lack PowerPoint and reliable internet. You also want the steps protected from accidental edits. Which export format works best?",
+      "skillId": "sw-microsoft-powerpoint",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 1,
+      "difficulty": 1,
+      "explanation": "Life safety always comes first in any emergency response before property, data, or customer communications. Securing servers or documenting losses can wait until personnel are safe.",
+      "form": "A",
+      "id": "onet-13-1199-04-11",
+      "options": [
+        "Securing server racks and backup drives",
+        "Protecting staff safety and evacuation",
+        "Notifying customers of service delays",
+        "Logging equipment losses for insurance"
+      ],
+      "points": 1,
+      "prompt": "A chemical spill occurs near the main entrance of your office building during work hours. What must your emergency plan prioritize first?",
+      "skillId": "onet-public-safety-and-security",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 3,
+      "difficulty": 2,
+      "explanation": "Disruptions increase the risk of unauthorized entry, so identity verification and access logs must remain enforced at recovery sites. Leaving doors unlocked or relying on verbal vouching creates serious security gaps.",
+      "form": "A",
+      "id": "onet-13-1199-04-12",
+      "options": [
+        "Let team managers vouch verbally for any unfamiliar workers",
+        "Keep exterior doors unlocked during the first recovery week",
+        "Reuse temporary paper passes without checking photo IDs",
+        "Verify employee identity and maintain active access logs"
+      ],
+      "points": 1,
+      "prompt": "After a fire forces staff out of headquarters, employees begin working from an alternate recovery site. Which security step must you enforce before issuing building access at the recovery site?",
+      "skillId": "onet-public-safety-and-security",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 3,
+      "difficulty": 2,
+      "explanation": "Applications depend on supporting services like authentication and directory servers, which must also recover in the right order. Re-restoring payroll alone will not fix an unrecovered login service.",
+      "form": "A",
+      "id": "onet-13-1199-04-13",
+      "options": [
+        "Restore the payroll database a second time from backup",
+        "Declare the drill successful since payroll data loaded",
+        "Instruct staff to create brand-new user accounts manually",
+        "Check upstream dependencies such as the identity service"
+      ],
+      "points": 1,
+      "prompt": "During a disaster recovery drill, the payroll system restores on time, yet staff still cannot run payroll because user logins fail. What is the best first step to diagnose the issue?",
+      "skillId": "onet-complex-problem-solving",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 1,
+      "difficulty": 3,
+      "explanation": "Shifting critical workloads to an unaffected site while cutting non-critical loads extends generator runtime and protects essential services. Turning off cooling risks overheating, and waiting for road clearance risks an uncontrolled shutdown.",
+      "form": "A",
+      "id": "onet-13-1199-04-14",
+      "options": [
+        "Power down all systems immediately to preserve remaining diesel",
+        "Shift critical workloads off-site and cut non-critical loads",
+        "Keep all systems running and request emergency road clearance",
+        "Turn off facility air conditioning to lower generator usage"
+      ],
+      "points": 1,
+      "prompt": "A regional storm cuts main grid power, leaving your backup data center on generator fuel that lasts 24 hours, while fuel deliveries are blocked for 48 hours. How should you resolve this gap?",
+      "skillId": "onet-complex-problem-solving",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 2,
+      "difficulty": 1,
+      "explanation": "Blueprints and dependency records must be updated as part of change management so recovery teams do not follow outdated network details during a crisis. Waiting until an audit or outage leaves plans broken when needed.",
+      "form": "A",
+      "id": "onet-13-1199-04-15",
+      "options": [
+        "After an actual outage takes place",
+        "At the next three-year audit cycle",
+        "When the system change takes place",
+        "Only if the vendor stops support"
+      ],
+      "points": 1,
+      "prompt": "Your company replaces an older finance server and changes its network address. When should you update the business continuity system blueprint and dependency database?",
+      "skillId": "work-4-a-3-b-6-h-14",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 0,
+      "difficulty": 2,
+      "explanation": "Connecting or regularly syncing the emergency database with human resources updates keeps role and phone changes current. Removing contacts who missed an alert or relying on memory weakens emergency reach.",
+      "form": "A",
+      "id": "onet-13-1199-04-16",
+      "options": [
+        "Sync the contact database with human resources updates",
+        "Ask staff to memorize their manager's personal phone number",
+        "Remove employees who miss a test alert from the database",
+        "Keep a single printed phone list in the reception binder"
+      ],
+      "points": 1,
+      "prompt": "You maintain the emergency contact database used by the automated call-tree system. Several employees switched departments and phone numbers last quarter, causing missed test alerts. What process prevents this?",
+      "skillId": "work-4-a-3-b-6-h-14",
+      "type": "mcq"
+    },
+    {
+      "checklist": [
+        "Isolate infected machines or network segments to stop the spread",
+        "Escalate to the incident response team and leadership using out-of-band communication",
+        "Switch critical customer support operations to the pre-planned manual or backup workaround"
+      ],
+      "difficulty": 2,
+      "form": "A",
+      "id": "onet-13-1199-04-17",
+      "points": 3,
+      "prompt": "A ransomware attack locks workstations in your customer support center. In 2 to 5 sentences, describe the key elements you would include in the emergency response procedure for the first hour.",
+      "skillId": "work-4-a-2-b-2-p-4",
+      "type": "short"
+    },
+    {
+      "checklist": [
+        "Quantifies the outage risk and financial losses from losing the single warehouse",
+        "Compares the partner contract cost against the avoided downtime losses",
+        "Explains how the backup partner removes a single point of failure or protects key customer commitments"
+      ],
+      "difficulty": 2,
+      "form": "A",
+      "id": "onet-13-1199-04-18",
+      "points": 3,
+      "prompt": "Your organization relies on one aging warehouse for all order fulfillment. In 2 to 5 sentences, explain how you would build a business case for investing in a secondary fulfillment partner.",
+      "skillId": "work-4-a-1-b-1-b-4",
+      "type": "short"
+    },
+    {
+      "checklist": [
+        "Uses a PivotTable or SUMIF formula to total hourly outage costs by department",
+        "Sorts the summarized department totals from highest to lowest",
+        "Applies a filter or chart to highlight the highest-risk departments for leadership"
+      ],
+      "difficulty": 2,
+      "form": "A",
+      "id": "onet-13-1199-04-19",
+      "points": 3,
+      "prompt": "You have an Excel table listing 40 business processes, their department, hourly outage cost, and Recovery Time Objective (maximum allowed downtime). In 2 to 5 sentences, describe how you would use Excel features to summarize total hourly risk by department and rank the top departments.",
+      "skillId": "excel",
+      "type": "short"
+    },
+    {
+      "checklist": [
+        "Confirm staff safety and safely shut down or protect affected data center equipment",
+        "Activate the emergency response team and notify stakeholders using the call tree",
+        "Trigger failover of critical systems to the backup site or cloud environment based on recovery priorities",
+        "Verify that critical business functions and dependencies are operating at the recovery site",
+        "Track restoration of the primary site and document lessons learned after returning to normal operations"
+      ],
+      "difficulty": 3,
+      "form": "A",
+      "id": "onet-13-1199-04-20",
+      "points": 5,
+      "prompt": "Practical task: A major water pipe bursts above your main data center, forcing an emergency shutdown for at least 72 hours. List, in order, the steps you would take as Business Continuity Planner to coordinate continuity and recovery.",
+      "skillId": "work-4-a-2-b-2-p-3",
+      "type": "practical"
+    }
+  ],
+  "reviewed": false,
+  "roleId": "onet-13-1199-04"
+}

@@ -1,0 +1,336 @@
+{
+  "questions": [
+    {
+      "answerIndex": 2,
+      "difficulty": 2,
+      "explanation": "Analyzing shift logs separates ongoing staffing gaps from one-time events so you can budget accurately for relief coverage or event allowances. Increasing overtime across every shift wastes funds on areas that stayed within budget.",
+      "form": "A",
+      "id": "onet-11-3013-01-01",
+      "options": [
+        "Reduce daytime lobby guard coverage by a quarter next period",
+        "Increase every shift's overtime budget by the exact same rate",
+        "Analyze shift logs to separate ongoing gaps from one-time events",
+        "Delay routine access-card system maintenance to offset labor costs"
+      ],
+      "points": 1,
+      "prompt": "Guard overtime for daytime lobby posts exceeded budget by 25% last quarter, mainly due to unplanned medical leave and special events. What should you do first when preparing next quarter's operational budget?",
+      "skillId": "work-4-a-4-b-4-h-4",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 0,
+      "difficulty": 3,
+      "explanation": "Comparing past repair frequency against replacement prices prevents overpaying to insure aging units that should be upgraded. Buying the multi-year service plan for every camera locks in high fees for older devices near the end of their lifespan.",
+      "form": "A",
+      "id": "onet-11-3013-01-02",
+      "options": [
+        "Compare repair history with replacement prices to fund targeted upgrades",
+        "Buy the multi-year service plan for every camera to keep costs predictable",
+        "Switch to pay-per-repair for all units and shift funds to guard patrols",
+        "Replace all perimeter cameras immediately from this quarter's repair fund"
+      ],
+      "points": 1,
+      "prompt": "Your facility's perimeter camera warranty expires next quarter, and the vendor offers either a costly multi-year service plan or pay-per-repair pricing. Half the cameras are six years old. How should you budget for the coming year?",
+      "skillId": "work-4-a-4-b-4-h-4",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 3,
+      "difficulty": 1,
+      "explanation": "Dispatching an officer secures the blind spot right away and confirms whether the cameras failed or were tampered with. Waiting for scheduled maintenance leaves a critical entry point unmonitored.",
+      "form": "A",
+      "id": "onet-11-3013-01-03",
+      "options": [
+        "Ask the loading-dock driver if anything unusual happened outside",
+        "Wait until the next scheduled maintenance visit to report the fault",
+        "Delete the older recorded clips to free up storage on the server",
+        "Send an officer to check the dock and verify the camera feed"
+      ],
+      "points": 1,
+      "prompt": "During a routine review of control room screens, you notice two loading-dock cameras show frozen images from earlier in the day. What should you do first?",
+      "skillId": "work-4-a-1-a-2-g-7",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 1,
+      "difficulty": 2,
+      "explanation": "Live camera tracking keeps the person in sight so officers can intercept them safely before they reach sensitive areas. Only disabling the badge stops future door entry while leaving an intruder already inside unmonitored.",
+      "form": "A",
+      "id": "onet-11-3013-01-04",
+      "options": [
+        "Disable the badge remotely and assume the person will leave on their own",
+        "Track the person across live cameras while guiding officers to intercept",
+        "Send all on-duty officers to the main lobby entrance at the same time",
+        "Leave the console to search the executive wing hallways by yourself"
+      ],
+      "points": 1,
+      "prompt": "A terminated employee whose access badge was not yet disabled enters the main lobby and walks toward the executive wing. How should your control room maintain surveillance?",
+      "skillId": "work-4-a-1-a-2-g-7",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 1,
+      "difficulty": 2,
+      "explanation": "Pairing door-ajar alarms with clear rules and supervisor checks stops propping while keeping the emergency exit functional. Disabling the push bar creates a serious life-safety hazard during an evacuation.",
+      "form": "A",
+      "id": "onet-11-3013-01-05",
+      "options": [
+        "Disable the emergency push bar so the door only opens with a key",
+        "Combine door-ajar alarms with clear rules and supervisor checks",
+        "Remove the badge reader so employees use the door without propping",
+        "Post a small reminder sign and review compliance once each year"
+      ],
+      "points": 1,
+      "prompt": "Employees frequently prop open a side fire door for fresh air, bypassing badge readers. What is the most effective policy step to stop this practice?",
+      "skillId": "work-4-a-2-b-2-e-2",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 3,
+      "difficulty": 3,
+      "explanation": "A single core standard backed by training ensures uniform protection while centrally approved add-ons handle real layout differences. Letting each site write its own rules creates inconsistent gaps that unauthorized visitors can exploit.",
+      "form": "A",
+      "id": "onet-11-3013-01-06",
+      "options": [
+        "Let each warehouse manager create separate local rules to fit daily traffic",
+        "Require multi-day background checks for every delivery driver at the gate",
+        "Email a unified policy manual and instruct gate guards to enforce all rules",
+        "Set one core standard, train staff, and approve local changes centrally"
+      ],
+      "points": 1,
+      "prompt": "You are updating the company's visitor and contractor access procedure across three warehouses after an unauthorized person entered a loading bay. Which approach best ensures consistent compliance?",
+      "skillId": "work-4-a-2-b-2-e-2",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 0,
+      "difficulty": 1,
+      "explanation": "The SUM function adds all numeric entries in the range and automatically ignores text values such as 'Pending'. The COUNT function only counts how many cells contain numbers rather than totaling the minutes.",
+      "form": "A",
+      "id": "onet-11-3013-01-07",
+      "options": [
+        "=SUM(D2:D41)",
+        "=COUNT(D2:D41)",
+        "=D2+D41",
+        "=COUNTA(D2:D41)"
+      ],
+      "points": 1,
+      "prompt": "In an Excel incident log, column D lists response times in minutes for rows 2 to 41, with 'Pending' typed in unfinished rows. Which formula calculates the total response minutes?",
+      "skillId": "excel",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 2,
+      "difficulty": 2,
+      "explanation": "A PivotTable with Building as rows, Result as columns, and a count of entries summarizes denied events for every building in seconds. Conditional formatting highlights cells visually but does not produce totals per building.",
+      "form": "A",
+      "id": "onet-11-3013-01-08",
+      "options": [
+        "Sort the entire table by Door name and count each denied row by hand",
+        "Use Find and Replace to change every 'Denied' cell into a blank space",
+        "Build a PivotTable using Building rows, Result columns, and count",
+        "Freeze the header row and apply red conditional formatting to 'Denied'"
+      ],
+      "points": 1,
+      "prompt": "You exported 3,000 door-access events into an Excel sheet showing Date, Building, Door, and Result ('Granted' or 'Denied'). How can you quickly summarize denied entries per building?",
+      "skillId": "excel",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 0,
+      "difficulty": 2,
+      "explanation": "Executives need fast decisions, so one clear takeaway per slide with a simple chart and short labels communicates risks cleanly. Pasting full audit tables onto crowded slides hides priorities and makes numbers unreadable.",
+      "form": "A",
+      "id": "onet-11-3013-01-09",
+      "options": [
+        "Put one main takeaway per slide with a clear chart and brief labels",
+        "Paste the complete table of 80 audit findings onto two crowded slides",
+        "Add spinning animations to every bullet point to hold audience attention",
+        "Copy full policy paragraphs into small text boxes and read them aloud"
+      ],
+      "points": 1,
+      "prompt": "You are building a 15-minute PowerPoint briefing for executives on physical security risks across five offices. What is the best slide layout practice for the risk summary?",
+      "skillId": "sw-microsoft-powerpoint",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 2,
+      "difficulty": 3,
+      "explanation": "Deleting trainer notes from a distribution copy and exporting a standard PDF ensures sensitive guard locations are not left inside the file. Saving as a PowerPoint Show or marking a file Read-Only still allows recipients to open and view Speaker Notes.",
+      "form": "A",
+      "id": "onet-11-3013-01-10",
+      "options": [
+        "Save as a PowerPoint Show file so it opens directly in full screen",
+        "Hide sensitive slides in the deck before emailing the PowerPoint file",
+        "Remove trainer notes on a copy and export it as a standard PDF",
+        "Mark the PowerPoint file as Read-Only so staff cannot edit notes"
+      ],
+      "points": 1,
+      "prompt": "Your PowerPoint deck for an all-staff emergency drill contains detailed guard-post locations in Speaker Notes for trainers only. You must share the slides with all employees before the drill. How should you distribute the file?",
+      "skillId": "sw-microsoft-powerpoint",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 1,
+      "difficulty": 1,
+      "explanation": "Notifying emergency services and launching the bomb-threat procedure ensures trained responders guide evacuation and search decisions safely. Sending guards to open locked closets or inspect packages puts staff in direct danger.",
+      "form": "A",
+      "id": "onet-11-3013-01-11",
+      "options": [
+        "Send guards to open locked closets and inspect unattended packages",
+        "Contact emergency services and launch the bomb-threat procedure",
+        "Wait half an hour to check whether the caller rings back again",
+        "Ask the receptionist to walk the lobby looking for suspicious bags"
+      ],
+      "points": 1,
+      "prompt": "A receptionist receives a phone call claiming a bomb is hidden in the main building. What is the first priority for the security manager?",
+      "skillId": "onet-public-safety-and-security",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 3,
+      "difficulty": 2,
+      "explanation": "Fire safety standards require secured exit doors to release automatically during an alarm so occupants can evacuate without delay. The release is an intentional life-safety interlock rather than an accidental power outage.",
+      "form": "A",
+      "id": "onet-11-3013-01-12",
+      "options": [
+        "The badge readers only unlocked because the building lost main power",
+        "Officers opened every door manually so staff could re-enter quickly",
+        "The alarm pauses access control logs to protect server memory space",
+        "Life safety takes priority, so doors release for fast evacuation"
+      ],
+      "points": 1,
+      "prompt": "During a fire alarm, an employee asks why badge-controlled exit doors automatically unlocked across the building. How should you explain this security design?",
+      "skillId": "onet-public-safety-and-security",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 3,
+      "difficulty": 2,
+      "explanation": "Recording discovery details, sealing the device, and logging every handoff protects the chain of custody so police and courts can rely on the evidence. Browsing the phone's messages can alter data and undermine its legal value.",
+      "form": "A",
+      "id": "onet-11-3013-01-13",
+      "options": [
+        "Browse the phone's messages right away to identify the suspect's name",
+        "Wipe fingerprints off the screen before locking it in a shared drawer",
+        "Let multiple supervisors carry the phone around to ask who owns it",
+        "Document where it was found, seal it, and log everyone who holds it"
+      ],
+      "points": 1,
+      "prompt": "After a laptop theft from a locked office, your team recovers an unlocked phone left near the broken door. How should you handle the device for a possible police case?",
+      "skillId": "onet-law-and-government",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 1,
+      "difficulty": 3,
+      "explanation": "Private security officers generally lack police arrest authority, so avoiding physical force while preserving camera clips and alerting police prevents injury and unlawful-detention liability. Blocking exits or seizing personal property exposes the organization to serious legal risk.",
+      "form": "A",
+      "id": "onet-11-3013-01-14",
+      "options": [
+        "Physically block the lobby doors until the contractor opens the box",
+        "Avoid force, record details and camera clips, and escalate to police",
+        "Seize the contractor's personal phone as collateral until managers arrive",
+        "Lock all lobby turnstiles so nobody can enter or exit the building"
+      ],
+      "points": 1,
+      "prompt": "An outside contractor refuses a routine exit bag check at the lobby desk and begins walking out with a heavy box. What should you instruct your lobby officer to do?",
+      "skillId": "onet-law-and-government",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 2,
+      "difficulty": 1,
+      "explanation": "Checking the sensor, door latch, and logs around the exact alarm timestamp identifies whether faulty hardware, wind, or scheduled activity triggers the alert. Muting the alarm leaves the warehouse unprotected against real break-ins.",
+      "form": "A",
+      "id": "onet-11-3013-01-15",
+      "options": [
+        "Mute the rear door alarm during night hours so patrols are not disturbed",
+        "Replace the entire facility alarm panel before checking the rear door",
+        "Inspect the door sensor, latch, and nearby activity logs around 2:15 a.m.",
+        "Assume a guard is causing the alarm and issue a written warning to the team"
+      ],
+      "points": 1,
+      "prompt": "A rear warehouse door triggers intrusion alarms every night at 2:15 a.m., yet patrols find no forced entry. What is the most logical next step?",
+      "skillId": "critical-thinking",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 0,
+      "difficulty": 2,
+      "explanation": "Comparing incident rates per person and incident severity shows Building B has a much higher theft rate despite a smaller staff. Relying on raw totals ignores headcount differences and treats minor badge errors the same as thefts.",
+      "form": "A",
+      "id": "onet-11-3013-01-16",
+      "options": [
+        "Building B shows higher risk per person and more severe incidents",
+        "Building A needs all new security funding because 40 is five times 8",
+        "Building B is performing well because its overall incident count is small",
+        "Both buildings face equal risk since each reported security problems"
+      ],
+      "points": 1,
+      "prompt": "An audit shows Building A had 40 security incidents this year while Building B had 8. Building A employs 1,000 staff and logs minor badge errors; Building B holds 50 staff and reported 8 thefts. Which conclusion is sound?",
+      "skillId": "critical-thinking",
+      "type": "mcq"
+    },
+    {
+      "checklist": [
+        "Places cameras at entry points and parking areas while addressing low light or blind spots",
+        "Specifies how live monitoring or recorded footage review will be staffed and run",
+        "Includes retention, access control, or maintenance rules to protect footage and reliability"
+      ],
+      "difficulty": 2,
+      "form": "A",
+      "id": "onet-11-3013-01-17",
+      "points": 3,
+      "prompt": "Your company is opening a satellite office with a poorly lit parking lot and a shared main lobby. In 2 to 5 sentences, explain how you would plan camera surveillance and monitoring for this site.",
+      "skillId": "work-4-a-1-a-2-g-7",
+      "type": "short"
+    },
+    {
+      "checklist": [
+        "Provides clear, accessible channels so staff know how and where to report threats quickly",
+        "Explains how security assesses urgency and puts immediate protection steps in place",
+        "Defines documentation requirements and escalation to human resources or law enforcement"
+      ],
+      "difficulty": 2,
+      "form": "A",
+      "id": "onet-11-3013-01-18",
+      "points": 3,
+      "prompt": "Several employees say they would not know how to report threatening messages from an upset former client. In 2 to 5 sentences, describe the key parts of a threat-reporting procedure you would create.",
+      "skillId": "work-4-a-2-b-2-e-2",
+      "type": "short"
+    },
+    {
+      "checklist": [
+        "Compares expiration dates in column E against the current date using TODAY()",
+        "Flags dates within 30 days using Conditional Formatting or an IF status column",
+        "Filters or sorts flagged rows so managers can schedule timely recertification"
+      ],
+      "difficulty": 2,
+      "form": "A",
+      "id": "onet-11-3013-01-19",
+      "points": 3,
+      "prompt": "You keep an Excel roster of 120 security officers with their first-aid certification expiration dates in column E. In 2 to 5 sentences, explain how to set up Excel to flag certifications expiring within 30 days.",
+      "skillId": "excel",
+      "type": "short"
+    },
+    {
+      "checklist": [
+        "Reviews current operational spending lines to identify major cost drivers and waste",
+        "Assesses site risks to protect critical controls while ranking lower-risk items",
+        "Identifies specific savings such as schedule changes, overtime cuts, vendor negotiation, or technology",
+        "Builds the revised budget meeting the 15% target and documents remaining risk trade-offs",
+        "Presents the revised budget to leadership for approval and tracks ongoing spending against it"
+      ],
+      "difficulty": 3,
+      "form": "A",
+      "id": "onet-11-3013-01-20",
+      "points": 5,
+      "prompt": "Practical task: Executive leadership asks you to cut your annual operational security budget by 15% next year without leaving high-risk areas exposed. List the steps you would take, in order, to build the revised budget.",
+      "skillId": "work-4-a-4-b-4-h-4",
+      "type": "practical"
+    }
+  ],
+  "reviewed": false,
+  "roleId": "onet-11-3013-01"
+}

@@ -1,0 +1,336 @@
+{
+ "roleId": "onet-15-1255-00",
+ "reviewed": false,
+ "questions": [
+  {
+   "id": "onet-15-1255-00-01",
+   "skillId": "work-4-a-3-b-1-d-2",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 2,
+   "prompt": "After a banner update, the dropdown menu opens behind the banner. Both are positioned elements in the same stacking context. The menu has `z-index: 5` and the banner has `z-index: 10`. What fixes the menu without moving anything?",
+   "options": [
+    "Add a larger bottom margin to the menu",
+    "Set the opacity of the banner to 0.9",
+    "Give the menu a `z-index` above 10",
+    "Put the menu's CSS lower in the file"
+   ],
+   "answerIndex": 2,
+   "explanation": "In the same stacking context, the element with the higher `z-index` is drawn on top. The order in the CSS file does not matter when the `z-index` values are different.",
+   "points": 1
+  },
+  {
+   "id": "onet-15-1255-00-02",
+   "skillId": "work-4-a-3-b-1-d-2",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 3,
+   "prompt": "Since a release that cannot be reversed, sign-ups have dropped by half on one phone browser only. Other browsers are unchanged and no errors are logged. What is the best next step?",
+   "options": [
+    "Redesign the form with fewer fields and release it on every browser",
+    "Go through the sign-up on that browser and phone, watching each step",
+    "Send a survey to all recent visitors to ask what they think of the form",
+    "Show a message that asks those visitors to change to another browser"
+   ],
+   "answerIndex": 1,
+   "explanation": "The drop is limited to one browser, so repeating the steps there is the fastest way to find the fault. A redesign changes the form for everyone before the cause is known.",
+   "points": 1
+  },
+  {
+   "id": "onet-15-1255-00-03",
+   "skillId": "work-4-a-3-b-1-d-3",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 1,
+   "prompt": "A team photo shows on your computer but is broken on the live site. The file was uploaded to the site's `images` folder. The code is `<img src=\"C:/Users/me/site/images/team.jpg\">`. What should you change?",
+   "options": [
+    "Change the photo from JPG to PNG format",
+    "Add `width` and `height` to the image tag",
+    "Upload the photo again with a shorter name",
+    "Use the photo's path on the site in `src`"
+   ],
+   "answerIndex": 3,
+   "explanation": "The path points to a folder on your own computer, which visitors cannot reach. The format and the file name are not the problem, because the file is already on the site.",
+   "points": 1
+  },
+  {
+   "id": "onet-15-1255-00-04",
+   "skillId": "work-4-a-3-b-1-d-3",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 2,
+   "prompt": "On narrow phones, long email addresses run outside the edge of a profile card. Users must still be able to read the full address at a normal text size. Which CSS change is best?",
+   "options": [
+    "`overflow: hidden` on the card",
+    "`text-overflow: ellipsis` on the address",
+    "`font-size: 8px` on the address",
+    "`overflow-wrap: anywhere` on the address"
+   ],
+   "answerIndex": 3,
+   "explanation": "This lets a long address break onto a new line, so all of it stays readable inside the card. Hiding the overflow or using an ellipsis cuts off part of the address.",
+   "points": 1
+  },
+  {
+   "id": "onet-15-1255-00-05",
+   "skillId": "work-4-a-4-b-1-a-3",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 2,
+   "prompt": "While testing, you find that site search gives no results for names with accents, such as \"José\". A back-end developer must fix it. Which message helps the developer most?",
+   "options": [
+    "\"Searching 'José' gives 0 results on the test site, but 'Jose' gives 4. I expected the same 4.\"",
+    "\"Search is broken again. Please look at it before the release, because users will complain about it.\"",
+    "\"Some names do not work in search. I think the database is set up wrongly and should be replaced.\"",
+    "\"I tried search on the test site several times today and the results are often not what I expected.\""
+   ],
+   "answerIndex": 0,
+   "explanation": "It gives the exact input, the place, the actual result and the expected result, so the developer can repeat the fault. Guessing at the cause without an example sends the developer the wrong way.",
+   "points": 1
+  },
+  {
+   "id": "onet-15-1255-00-06",
+   "skillId": "work-4-a-4-b-1-a-3",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 3,
+   "prompt": "You designed a product filter with a complex animation. The developer says that the filter takes three days and the animation two more weeks. Release is in one week. User tests showed that people need the filter; nobody mentioned the animation. What should you propose?",
+   "options": [
+    "Delay the release until the filter matches the full design",
+    "Leave out the filter and release both parts together later",
+    "Ask the developer to build the animation first, as it is harder",
+    "Release the filter now and decide on the animation later"
+   ],
+   "answerIndex": 3,
+   "explanation": "Users get the part that they need on time, and the costly extra can be judged later. Leaving out the filter removes the one thing that testing showed to be important.",
+   "points": 1
+  },
+  {
+   "id": "onet-15-1255-00-07",
+   "skillId": "sw-javascript",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 1,
+   "prompt": "A normal script in the page's `<head>` runs `document.querySelector(\".menu-button\")` and gets `null`. The button is in the page body and its class name is correct. What is the cause?",
+   "options": [
+    "The class name must be written without a dot",
+    "The script runs before the button has been loaded",
+    "Buttons can only be found by their `id`",
+    "Scripts in the `<head>` cannot change a page"
+   ],
+   "answerIndex": 1,
+   "explanation": "The browser runs the script before it reaches the body, so the button does not exist yet. Adding `defer` to the script or moving it to the end of the body solves this.",
+   "points": 1
+  },
+  {
+   "id": "onet-15-1255-00-08",
+   "skillId": "sw-javascript",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 2,
+   "prompt": "Your code is `button.addEventListener(\"click\", openGallery())`. The gallery opens as soon as the page loads, and clicking the button does nothing. `openGallery` returns nothing. What should you change?",
+   "options": [
+    "Pass `openGallery` without the brackets",
+    "Change `\"click\"` to `\"onclick\"`",
+    "Add `return false` to `openGallery`",
+    "Put `await` in front of `openGallery()`"
+   ],
+   "answerIndex": 0,
+   "explanation": "The brackets call the function at once and pass its empty result to the listener. Passing the function name lets the browser call it on each click.",
+   "points": 1
+  },
+  {
+   "id": "onet-15-1255-00-09",
+   "skillId": "sw-atlassian-jira",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 2,
+   "prompt": "Your Jira issue for a new checkout page cannot continue until another team finishes its own issue for payment icons. How should you show this in Jira so that everyone can see the connection?",
+   "options": [
+    "Mark your issue as Done and open a new one later",
+    "Change the other team's issue into a subtask of yours",
+    "Copy the text of the other issue into your description",
+    "Link the two issues with \"is blocked by\" on yours"
+   ],
+   "answerIndex": 3,
+   "explanation": "The link shows the dependency on both issues and leads to the current status. Copied text goes out of date, and the other team's work should stay in its own plan.",
+   "points": 1
+  },
+  {
+   "id": "onet-15-1255-00-10",
+   "skillId": "sw-atlassian-jira",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 3,
+   "prompt": "Each week your team reviews all open accessibility bugs. They are spread over several Jira epics and marked with the label `accessibility`. The list must always be up to date with little manual work. What is the best setup?",
+   "options": [
+    "Export the open bugs to a spreadsheet before each weekly meeting",
+    "Move all of the bugs out of their epics into one accessibility epic",
+    "Save a filter for open issues with that label and add it to a dashboard",
+    "Create one issue that lists the bug numbers and edit it when they change"
+   ],
+   "answerIndex": 2,
+   "explanation": "A saved filter finds matching issues each time it is opened, so it stays current. Moving the bugs would lose their connection to the features they belong to.",
+   "points": 1
+  },
+  {
+   "id": "onet-15-1255-00-11",
+   "skillId": "onet-computers-and-electronics",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 1,
+   "prompt": "A home page loads slowly on phones. Its main photo is 6000 pixels wide and 8 MB, but it is never shown wider than 1200 pixels. What should you do first?",
+   "options": [
+    "Resize and compress the photo",
+    "Move the photo lower on the page",
+    "Set the photo's width to 1200px in CSS",
+    "Ask visitors to use a faster connection"
+   ],
+   "answerIndex": 0,
+   "explanation": "A smaller file means less data to download. Setting the width in CSS only changes how the photo looks, and the phone still downloads all 8 MB.",
+   "points": 1
+  },
+  {
+   "id": "onet-15-1255-00-12",
+   "skillId": "onet-computers-and-electronics",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 2,
+   "prompt": "A simple two-colour icon looks blurred on high-resolution screens. It must stay sharp at every size and keep a small file size. Which file should you use on the website?",
+   "options": [
+    "A JPG saved at the highest quality",
+    "A GIF saved with only two colours",
+    "An SVG made from the original shapes",
+    "A PNG saved at the current small size"
+   ],
+   "answerIndex": 2,
+   "explanation": "SVG stores shapes instead of pixels, so it stays sharp at any size, and simple shapes make a small file. The other formats have a fixed number of pixels and blur when enlarged.",
+   "points": 1
+  },
+  {
+   "id": "onet-15-1255-00-13",
+   "skillId": "onet-customer-and-personal-service",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 2,
+   "prompt": "A user emails: \"I have looked three times and I still can't find where to change my password.\" The setting is under Profile, then Security. Which reply is best?",
+   "options": [
+    "\"The password setting is easy to find. Please look again in the menu and read the help pages.\"",
+    "\"Sorry for the trouble. Open Profile, then Security, then Change password. Reply if you get stuck.\"",
+    "\"Thank you for your message. We value all feedback and will think about it in a later update.\"",
+    "\"Sorry about that. Send me your current password and the new one, and I will change it for you.\""
+   ],
+   "answerIndex": 1,
+   "explanation": "It is polite, gives the exact path and offers more help. Staff should never ask for a password, even when they want to be helpful.",
+   "points": 1
+  },
+  {
+   "id": "onet-15-1255-00-14",
+   "skillId": "onet-customer-and-personal-service",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 3,
+   "prompt": "A shop site gets 200 emails a week. Half ask \"Where is my order?\", which the tracking page answers. The rest are varied, and some are urgent. You set up automatic replies. Which plan serves customers best?",
+   "options": [
+    "Send every sender a link to the help pages and close the email",
+    "Send no automatic replies and answer all emails in order of arrival",
+    "Send the tracking link for order questions and pass the rest to staff",
+    "Send a thank-you message to everyone and answer only second emails"
+   ],
+   "answerIndex": 2,
+   "explanation": "Common questions get an answer at once, which gives staff time for varied and urgent ones. Closing every email after a help link leaves people with unusual problems without help.",
+   "points": 1
+  },
+  {
+   "id": "onet-15-1255-00-15",
+   "skillId": "onet-reading-comprehension",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 1,
+   "prompt": "A brief says: \"On phones, the search box moves into the menu. On all wider screens, it stays visible in the header.\" On a laptop, you can only find the search box by opening the menu. What does this mean?",
+   "options": [
+    "The page follows the brief on every screen",
+    "The laptop version does not follow the brief",
+    "The brief does not say what laptops should show",
+    "The search box should be removed from the menu on phones"
+   ],
+   "answerIndex": 1,
+   "explanation": "A laptop screen is wider than a phone, so the search box should be visible in the header. The menu position is only correct on phones.",
+   "points": 1
+  },
+  {
+   "id": "onet-15-1255-00-16",
+   "skillId": "onet-reading-comprehension",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 2,
+   "prompt": "A test report says: \"All five people wanted to see prices. Four opened Services first, found none, and then opened Plans. One used search. Everyone understood the prices once they reached Plans.\" Which change does this report support most?",
+   "options": [
+    "Add a clear link to prices on Services",
+    "Rewrite the price table on Plans",
+    "Remove the search box from the site",
+    "Lower the prices shown on Plans"
+   ],
+   "answerIndex": 0,
+   "explanation": "The problem was finding the prices, and most people looked under Services first. The price table needs no rewrite, because everyone understood it.",
+   "points": 1
+  },
+  {
+   "id": "onet-15-1255-00-17",
+   "skillId": "work-4-a-3-b-1-d-3",
+   "form": "A",
+   "type": "short",
+   "difficulty": 2,
+   "prompt": "On small phones, a cookie notice fixed to the bottom of the screen covers the Pay button. Users cannot scroll past it. Describe how you would fix this and how you would check that the fix works.",
+   "checklist": [
+    "Changes the layout so that the Pay button can always be reached, for example a smaller notice or extra space below the button",
+    "Makes sure that the notice can still be read and closed or answered",
+    "Tests the payment page on small screens, with the notice open and after it is closed"
+   ],
+   "points": 3
+  },
+  {
+   "id": "onet-15-1255-00-18",
+   "skillId": "work-4-a-4-b-1-a-3",
+   "form": "A",
+   "type": "short",
+   "difficulty": 2,
+   "prompt": "A front-end developer has built your page design, but the spacing, some colours and the button states are different from your design. The developer says the design file was unclear. How would you work with the developer to solve this?",
+   "checklist": [
+    "Reviews the built page and the design together with the developer, without blame",
+    "Gives exact values or examples for spacing, colours and button states",
+    "Agrees which differences to fix first, or a way to avoid the problem next time, such as shared styles or a handover check"
+   ],
+   "points": 3
+  },
+  {
+   "id": "onet-15-1255-00-19",
+   "skillId": "sw-javascript",
+   "form": "A",
+   "type": "short",
+   "difficulty": 2,
+   "prompt": "A help page has 15 questions. Each answer should be hidden until the user selects its question, and hidden again on the next selection. Describe how you would build this with JavaScript so that it also works for keyboard and screen reader users.",
+   "checklist": [
+    "Listens for a click on each question, or on the whole list, and shows or hides the matching answer",
+    "Uses real button elements, or the built-in details element, so that the keyboard works",
+    "Tells screen readers whether the answer is open, for example by updating `aria-expanded` or by using the details element"
+   ],
+   "points": 3
+  },
+  {
+   "id": "onet-15-1255-00-20",
+   "skillId": "work-4-a-3-b-1-d-2",
+   "form": "A",
+   "type": "practical",
+   "difficulty": 3,
+   "prompt": "Practical task: The day after a new navigation menu goes live, 12 customers write that \"the site is broken\". It works on your own computer. The messages give no details. List, in order, the steps you would take to find the problem and solve it.",
+   "checklist": [
+    "Asks the customers for details such as device, browser, page and what they were doing, or finds these in site data",
+    "Repeats the problem on a matching device and browser",
+    "Looks for the cause with browser tools or by comparing with the version before the menu change",
+    "Fixes the problem or passes it to the right person with clear steps, and reverses the menu change if the harm is serious",
+    "Tests the fix on several devices and tells the customers that it is solved"
+   ],
+   "points": 5
+  }
+ ]
+}

@@ -1,0 +1,336 @@
+{
+  "questions": [
+    {
+      "answerIndex": 1,
+      "difficulty": 2,
+      "explanation": "Comparing logs and order mix across sites finds the root cause of the drop before changing staffing or pay. Cutting shift hours or replacing a manager first risks making a hidden bottleneck worse.",
+      "form": "A",
+      "id": "onet-11-1021-00-01",
+      "options": [
+        "Cut shift hours at the slower warehouse to match its lower output",
+        "Compare order mix, delays, and supervisor logs across all three sites",
+        "Replace the warehouse manager before reviewing the weekly shift records",
+        "Increase overtime pay across all three warehouses to boost daily speed"
+      ],
+      "points": 1,
+      "prompt": "Monthly reports show output per shift fell 15% at one warehouse while staying flat at two others. Staffing and equipment did not change. What should an operations manager check first?",
+      "skillId": "work-4-a-2-a-4-g-12",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 3,
+      "difficulty": 3,
+      "explanation": "A strong on-time score can mask serious cost problems when a quarter of shipments require expensive rush handling. Assuming the supplier needs no review ignores why normal schedules are failing.",
+      "form": "A",
+      "id": "onet-11-1021-00-02",
+      "options": [
+        "The warehouse team should stop placing rush orders and wait for normal schedules",
+        "The supplier is performing well and needs no change to its service agreement",
+        "Freight rates should be cut by switching all deliveries to slower sea shipping",
+        "The high on-time rate hides planning gaps or supply delays driving costly rush fees"
+      ],
+      "points": 1,
+      "prompt": "A supplier's on-time delivery rate is 96%, which meets target. However, urgent rush orders make up 25% of shipments and double freight costs. What does this data show?",
+      "skillId": "work-4-a-2-a-4-g-12",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 2,
+      "difficulty": 1,
+      "explanation": "When sales rise but profit falls, reviewing operating expenses and cost of goods sold shows where costs grew faster than revenue. Customer comments from last year will not explain this quarter's cost jump.",
+      "form": "A",
+      "id": "onet-11-1021-00-03",
+      "options": [
+        "The company's public mission statement and board meeting dates",
+        "Next year's recruitment plan for new entry-level sales staff",
+        "Line-item operating expenses and cost of goods sold for the quarter",
+        "Customer satisfaction survey comments from the previous year"
+      ],
+      "points": 1,
+      "prompt": "A quarterly income statement shows sales grew 10%, but net profit fell 5%. Which record should the general manager review next to find why profit dropped?",
+      "skillId": "work-4-a-2-a-4-k-7",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 0,
+      "difficulty": 2,
+      "explanation": "Labor cost per order rises when overtime, poor shift timing during slow hours, or high turnover drives up payroll without adding output. Display layouts and parking do not explain payroll efficiency.",
+      "form": "A",
+      "id": "onet-11-1021-00-04",
+      "options": [
+        "Overtime hours, shift timing, and staff turnover rates",
+        "Store display layouts, lighting quality, and parking space",
+        "Brand awareness scores from regional social media campaigns",
+        "Product warranty terms offered by main packaging suppliers"
+      ],
+      "points": 1,
+      "prompt": "Two store branches earned the same revenue, but Branch B spent 18% more on labor per order. What should the operations manager check in Branch B's records?",
+      "skillId": "work-4-a-2-a-4-k-7",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 0,
+      "difficulty": 2,
+      "explanation": "A steep promotion spikes orders and inquiries, so warehouse stock, shipping capacity, and support staffing must be ready. Checking supplier renewals six months later ignores immediate launch bottlenecks.",
+      "form": "A",
+      "id": "onet-11-1021-00-05",
+      "options": [
+        "Stock levels, shipping capacity, and support staffing",
+        "Annual performance reviews and office parking assignments",
+        "Equipment depreciation schedules for the next fiscal year",
+        "Supplier contract renewals set for six months after launch"
+      ],
+      "points": 1,
+      "prompt": "Marketing wants to launch a half-price weekend promotion on top-selling items. Before approving it, what must the general manager coordinate with warehouse and service managers?",
+      "skillId": "work-4-a-4-b-4-j-3",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 2,
+      "difficulty": 3,
+      "explanation": "Linking incentives to profit margin and aligning discounts with service capacity fixes the root conflict between sales volume, profitability, and workload. Keeping current rules protects revenue at the expense of profit and service quality.",
+      "form": "A",
+      "id": "onet-11-1021-00-06",
+      "options": [
+        "Cancel all customer discounts immediately and raise list prices across every product line",
+        "Keep current discount rules since the sales team is already meeting monthly revenue goals",
+        "Link sales incentives to profit margin and align discounts with service capacity",
+        "Ask the customer support manager to hire extra staff without changing any sales policies"
+      ],
+      "points": 1,
+      "prompt": "Sales reps offer deep custom discounts to win deals, hitting revenue targets while squeezing profit margins and overloading support with complex requests. What should the operations director do?",
+      "skillId": "work-4-a-4-b-4-j-3",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 3,
+      "difficulty": 1,
+      "explanation": "SUMIF checks column A for North and adds the matching costs from column B. COUNTIF only counts how many rows match North instead of totaling their costs.",
+      "form": "A",
+      "id": "onet-11-1021-00-07",
+      "options": [
+        "=COUNTIF(A2:A50,\"North\")",
+        "=VLOOKUP(\"North\",A2:B50,1,FALSE)",
+        "=AVERAGE(B2:B50)",
+        "=SUMIF(A2:A50,\"North\",B2:B50)"
+      ],
+      "points": 1,
+      "prompt": "An operations manager tracks monthly expenses for five regions in Excel, with region names in column A and costs in column B. Which formula totals only the North region's costs?",
+      "skillId": "excel",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 1,
+      "difficulty": 2,
+      "explanation": "A PivotTable automatically groups thousands of rows and calculates totals across both categories in seconds. Conditional formatting only highlights cells and does not produce summary totals.",
+      "form": "A",
+      "id": "onet-11-1021-00-08",
+      "options": [
+        "Sort the sheet by date and scroll through rows to add the totals manually",
+        "Insert a PivotTable grouping units by warehouse and product line",
+        "Apply conditional formatting to highlight every shipment above the average",
+        "Freeze the top header row and hide columns containing the shipment dates"
+      ],
+      "points": 1,
+      "prompt": "A spreadsheet lists 2,000 daily shipments across four warehouses and three product lines. How can a general manager quickly compare total units shipped by warehouse and product line?",
+      "skillId": "excel",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 3,
+      "difficulty": 2,
+      "explanation": "An action title paired with one clear chart lets busy executives grasp the cost trend immediately. Pasting a full spreadsheet table forces readers to hunt for the key message.",
+      "form": "A",
+      "id": "onet-11-1021-00-09",
+      "options": [
+        "Put the full monthly expense spreadsheet table in small text on one slide",
+        "Use five different slide transition animations between each cost chart",
+        "Write three full paragraphs explaining every shipping invoice in detail",
+        "State the main takeaway in the title and show one clear chart"
+      ],
+      "points": 1,
+      "prompt": "An operations director is building a PowerPoint deck to explain rising delivery costs to board members. What makes the data slide easiest for executives to scan?",
+      "skillId": "sw-microsoft-powerpoint",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 1,
+      "difficulty": 3,
+      "explanation": "Slide Master controls shared logos, footers, and heading styles across every linked slide from one place. Format Painter only copies formatting between selected items and takes repeated manual work each month.",
+      "form": "A",
+      "id": "onet-11-1021-00-10",
+      "options": [
+        "Duplicate the first slide thirty times and manually paste elements onto each new slide",
+        "Edit the Slide Master and its layouts so shared branding updates across all slides",
+        "Save the deck as a read-only file and type new text boxes over old headers each month",
+        "Use the Format Painter tool one slide at a time after finishing all monthly charts"
+      ],
+      "points": 1,
+      "prompt": "A general manager updates a 30-slide operations deck every month for regional reviews and must ensure the company logo, footer date, and heading style stay consistent. Which PowerPoint feature helps most?",
+      "skillId": "sw-microsoft-powerpoint",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 0,
+      "difficulty": 1,
+      "explanation": "Operations managers work through subordinate supervisors; bypassing them confuses staff about who is in charge and consumes time needed for planning. Direct tasking does not standardize wages across sites.",
+      "form": "A",
+      "id": "onet-11-1021-00-11",
+      "options": [
+        "It undermines supervisors' authority and pulls focus from broader planning",
+        "It guarantees every frontline worker receives identical hourly wages across sites",
+        "It removes the need for written operating procedures in any of the departments",
+        "It allows supervisors to skip safety inspections during busy production weeks"
+      ],
+      "points": 1,
+      "prompt": "A newly promoted operations manager oversees four department supervisors and keeps stepping in to assign daily tasks directly to frontline workers. What problem does this create?",
+      "skillId": "onet-administration-and-management",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 2,
+      "difficulty": 2,
+      "explanation": "Reviewing core steps with supervisors keeps the standard intact while fitting real shift workflows, and training plus audits build consistent habits. Issuing rules by email without input or training often leads to quiet noncompliance.",
+      "form": "A",
+      "id": "onet-11-1021-00-12",
+      "options": [
+        "Email the checklist and discipline any worker who misses a step on day one",
+        "Let each shift write completely separate rules with no shared handoff standard",
+        "Review core steps with supervisors, train all shifts, and audit handoffs",
+        "Wait six months to see if handoff errors fix themselves before writing rules"
+      ],
+      "points": 1,
+      "prompt": "A center manager needs all three shifts to follow a new handoff checklist, but supervisors say each shift works differently. What is the best way to roll out the policy?",
+      "skillId": "onet-administration-and-management",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 2,
+      "difficulty": 2,
+      "explanation": "Polite calls cannot solve delays caused by broken repair scheduling or missing parts. Coaching agents to apologize longer treats the symptom while leaving customers waiting.",
+      "form": "A",
+      "id": "onet-11-1021-00-13",
+      "options": [
+        "Tell phone agents to offer longer apologies during each complaint call",
+        "Stop tracking repair complaints so weekly service scores look higher",
+        "Fix scheduling and parts bottlenecks delaying the actual repairs",
+        "Give polite phone agents a bonus without reviewing repair turnaround times"
+      ],
+      "points": 1,
+      "prompt": "Weekly reports show repeat customer complaints about late repairs, even though frontline staff answer calls politely. What should the district manager focus on?",
+      "skillId": "onet-customer-and-personal-service",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 0,
+      "difficulty": 3,
+      "explanation": "Retaining a key account requires owning the disruption and making promises operations can truly keep. Promising unverified priority risks another missed delivery, which would damage trust permanently.",
+      "form": "A",
+      "id": "onet-11-1021-00-14",
+      "options": [
+        "Acknowledge the failure, check capacity, and offer a verified backup plan",
+        "Promise immediate top priority for every future order before checking warehouse limits",
+        "Refuse any help because the carrier strike was outside the company's direct control",
+        "Send a standard coupon and avoid calling the client until next quarter's review"
+      ],
+      "points": 1,
+      "prompt": "A major corporate client threatens to leave after two missed deliveries caused by a carrier strike. Refunding the order is allowed, but they demand guaranteed priority next month. What should the general manager do?",
+      "skillId": "onet-customer-and-personal-service",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 1,
+      "difficulty": 1,
+      "explanation": "The memo waives the 10% fee when a late change only lowers quantities. Focusing solely on the 48-hour cutoff misses the stated exception for quantity reductions.",
+      "form": "A",
+      "id": "onet-11-1021-00-15",
+      "options": [
+        "A 10% fee applies because the change occurred within 48 hours",
+        "No fee applies because the change only reduced item quantities",
+        "The supplier must cancel the entire order and issue a new contract",
+        "A 10% fee applies unless the manager adds 50 different items"
+      ],
+      "points": 1,
+      "prompt": "A supplier memo states: 'Orders changed less than 48 hours before pickup carry a 10% fee unless the change only reduces item quantities.' A manager cuts an order from 200 to 150 units 24 hours before pickup. What applies?",
+      "skillId": "onet-reading-comprehension",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 3,
+      "difficulty": 2,
+      "explanation": "Even though 1,800 is under the 2,000 limit, spending 1,800 with only 1,500 left exceeds the budget and triggers director sign-off. Checking only the 2,000 cap misses the second condition.",
+      "form": "A",
+      "id": "onet-11-1021-00-16",
+      "options": [
+        "The department head can approve it alone because 1,800 is under 2,000",
+        "Board approval is required because the printer costs more than 1,500",
+        "No approval is needed if the manager waits until next Monday to buy",
+        "The operations director must sign off because it exceeds budget"
+      ],
+      "points": 1,
+      "prompt": "A company policy says: 'Department heads may approve equipment purchases up to 2,000, provided funds remain in their annual budget. Purchases above 2,000, or any purchase exceeding budget, need the operations director's sign-off.' A manager with 1,500 left in budget wants a 1,800 printer. What is required?",
+      "skillId": "onet-reading-comprehension",
+      "type": "mcq"
+    },
+    {
+      "checklist": [
+        "Checks supplier invoices or unit prices to see if material rates rose",
+        "Reviews waste, scrap, or inventory logs to find excessive material loss",
+        "Proposes a concrete efficiency fix, such as supplier renegotiation, staff retraining, or tighter inventory controls"
+      ],
+      "difficulty": 2,
+      "form": "A",
+      "id": "onet-11-1021-00-17",
+      "points": 3,
+      "prompt": "Your quarterly departmental budget report shows packaging material costs ran 22% over budget while finished output stayed on target. In 2 to 5 sentences, describe what financial and operational records you would review and what actions you would take to improve efficiency.",
+      "skillId": "work-4-a-2-a-4-k-7",
+      "type": "short"
+    },
+    {
+      "checklist": [
+        "Investigates why clients stopped ordering by reviewing feedback or lost-account data",
+        "Coordinates sales outreach with customer service support, such as onboarding help or temporary phone assistance",
+        "Sets measurable follow-up targets to track whether account orders recover"
+      ],
+      "difficulty": 2,
+      "form": "A",
+      "id": "onet-11-1021-00-18",
+      "points": 3,
+      "prompt": "Sales dropped in two districts after a new self-service ordering portal replaced phone orders for regular clients. In 2 to 5 sentences, explain how you would direct sales and customer service supervisors to recover those accounts.",
+      "skillId": "work-4-a-4-b-4-j-3",
+      "type": "short"
+    },
+    {
+      "checklist": [
+        "Uses a subtraction or percentage formula (such as actual minus budget) to calculate variance for each department",
+        "Uses conditional formatting or an IF formula to highlight departments that exceed budget",
+        "Summarizes total budget and actual spending with SUM formulas to check overall performance"
+      ],
+      "difficulty": 2,
+      "form": "A",
+      "id": "onet-11-1021-00-19",
+      "points": 3,
+      "prompt": "You receive monthly budget and actual spending tables from six department supervisors in Excel. In 2 to 5 sentences, explain how you would structure formulas and formatting in a summary sheet to calculate variances and spot overspending quickly.",
+      "skillId": "excel",
+      "type": "short"
+    },
+    {
+      "checklist": [
+        "Gathers comparable data across all four centers, including order volume by day or hour, delivery times, overtime, and staffing capacity",
+        "Analyzes root causes of delays and overtime at the overloaded centers versus unused capacity at the others",
+        "Evaluates rebalancing options, such as shifting orders, adjusting staff schedules, or changing delivery territories, including cost impacts",
+        "Coordinates the chosen plan with subordinate supervisors and updates schedules and procedures",
+        "Monitors key metrics like on-time rate and overtime after the change to verify improvement"
+      ],
+      "difficulty": 3,
+      "form": "A",
+      "id": "onet-11-1021-00-20",
+      "points": 5,
+      "prompt": "Practical task: Two of your four distribution centers have rising late deliveries, high overtime, and uneven daily order volume, while the other two run below capacity. Describe, in order, the steps you would take using operational data to decide how to rebalance work across the four centers.",
+      "skillId": "work-4-a-2-a-4-g-12",
+      "type": "practical"
+    }
+  ],
+  "reviewed": false,
+  "roleId": "onet-11-1021-00"
+}

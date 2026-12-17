@@ -1,0 +1,336 @@
+{
+  "questions": [
+    {
+      "answerIndex": 1,
+      "difficulty": 2,
+      "explanation": "Open purchase orders commit funds before cash leaves the account, leaving only 15% available for the rest of the year. Reporting the department as under budget based only on cash spent hides an impending shortfall.",
+      "form": "A",
+      "id": "onet-13-2031-00-01",
+      "options": [
+        "The department is under budget because actual cash spending is below half.",
+        "Available funds are nearly exhausted once committed orders are included.",
+        "The remaining supply budget should be cut immediately to match current spending.",
+        "Open purchase orders should be ignored until the goods are delivered and paid."
+      ],
+      "points": 1,
+      "prompt": "Halfway through the year, a department has spent 45% of its annual supply budget, but open purchase orders cover another 40%. What should you report to management?",
+      "skillId": "work-4-a-2-a-4-k-1",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 3,
+      "difficulty": 3,
+      "explanation": "Separating one-time storm damage from recurring repairs keeps temporary spikes from inflating the permanent operating baseline. Averaging the spike into the growth rate would still overfund routine operations every future year.",
+      "form": "A",
+      "id": "onet-13-2031-00-02",
+      "options": [
+        "Apply the 30% jump to next year's baseline so the unit stays protected against another severe storm.",
+        "Average the 30% spike with the 3% routine growth rate to set a balanced annual increase across lines.",
+        "Hold next year's maintenance budget at the storm-year total without separating recurring costs.",
+        "Exclude the one-time storm repair from the baseline and apply the 3% trend to routine costs."
+      ],
+      "points": 1,
+      "prompt": "A unit's maintenance spending jumped 30% last year after a single storm damaged a roof, while routine repairs grew 3% yearly. How should you project next year's maintenance budget?",
+      "skillId": "work-4-a-2-a-4-k-1",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 2,
+      "difficulty": 1,
+      "explanation": "Funding an ongoing salary with temporary money creates an unfunded commitment once the grant ends. Planning to cut other teams next year shifts the deficit instead of preventing it.",
+      "form": "A",
+      "id": "onet-13-2031-00-03",
+      "options": [
+        "Approve the permanent hire now and expect to cut other teams next year.",
+        "Spend the full grant quickly on permanent staff before the deadline ends.",
+        "Warn that ongoing pay needs recurring funding after the grant expires.",
+        "Record the permanent salary as a one-time supply cost on the budget form."
+      ],
+      "points": 1,
+      "prompt": "A manager asks to hire a permanent employee using a one-time grant that ends in one year. What financial advice should you give?",
+      "skillId": "work-4-a-4-b-6-k-3",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 0,
+      "difficulty": 2,
+      "explanation": "Program changes require an approved budget adjustment that quantifies extra costs and identifies a valid funding source. Waiting until year-end lets spending exceed authorized limits without approval.",
+      "form": "A",
+      "id": "onet-13-2031-00-04",
+      "options": [
+        "Submit a formal budget adjustment showing the added travel costs and funding source.",
+        "Wait until year-end close and explain the overspend in the annual variance report.",
+        "Reduce staff salary budgets automatically without discussing the change with leadership.",
+        "Charge the extra training travel to an unrelated office supply account for now."
+      ],
+      "points": 1,
+      "prompt": "A manager expands a training program mid-year to reach twice as many clients, which will raise travel costs. How should you advise them?",
+      "skillId": "work-4-a-4-b-6-k-3",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 0,
+      "difficulty": 2,
+      "explanation": "Estimating a new center requires records for all major cost drivers, including personnel, facilities, equipment, and operations. Gathering only equipment prices or headcounts leaves out major recurring expenses.",
+      "form": "A",
+      "id": "onet-13-2031-00-05",
+      "options": [
+        "Pay and benefit rates, lease quotes, equipment bids, and utility costs.",
+        "Only prior-year general cash balances without collecting staffing or rent quotes.",
+        "Initial equipment purchase prices while leaving out recurring payroll and lease costs.",
+        "Planned staff headcount numbers without collecting pay grades, benefits, or bids."
+      ],
+      "points": 1,
+      "prompt": "You must estimate the full first-year cost of launching a new client service center. Which set of records should you gather first?",
+      "skillId": "work-4-a-1-a-1-d-4",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 2,
+      "difficulty": 3,
+      "explanation": "Source transaction records such as invoices, journal entries, and purchase orders show every charge posted to the general ledger and reveal misclassified or missing items. Manager emails alone cannot verify which accounting entries are valid.",
+      "form": "A",
+      "id": "onet-13-2031-00-06",
+      "options": [
+        "Only the department's internal budget notes and email approvals from managers.",
+        "Prior-year software budget totals to see which number looks closer to history.",
+        "Paid invoices, journal entries, and purchase orders posted to that account.",
+        "Updated software price lists from vendors to estimate expected annual charges."
+      ],
+      "points": 1,
+      "prompt": "A department's spreadsheet shows $80,000 spent on software, but the general ledger shows $95,000. What records should you collect to resolve the difference?",
+      "skillId": "work-4-a-1-a-1-d-4",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 3,
+      "difficulty": 1,
+      "explanation": "SUMIF adds all amounts in column D that match the Finance criterion in column B. VLOOKUP only pulls the first matching entry instead of totaling every transaction.",
+      "form": "A",
+      "id": "onet-13-2031-00-07",
+      "options": [
+        "Use COUNTIF to count how many rows list Finance in column B.",
+        "Use VLOOKUP to return the first Finance amount found in column D.",
+        "Use AVERAGEIF to find the typical transaction size for Finance.",
+        "Use SUMIF to add column D values where column B equals Finance."
+      ],
+      "points": 1,
+      "prompt": "Your expense table lists Department in column B and Amount in column D. Which Excel function calculates total spending for only the Finance department?",
+      "skillId": "excel",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 1,
+      "difficulty": 2,
+      "explanation": "Without dollar signs, copying horizontally shifts B1 to empty cells like C1 and D1, which evaluate as zero. Formatting cells as currency changes display only and does not affect cell references.",
+      "form": "A",
+      "id": "onet-13-2031-00-08",
+      "options": [
+        "The formula needs SUM wrapped around B1 before copying across the columns.",
+        "The reference B1 shifted to C1 and D1 instead of locking $B$1.",
+        "Row 5 cells must be formatted as currency before copying formulas sideways.",
+        "The sheet needs manual recalculation turned off before dragging across columns."
+      ],
+      "points": 1,
+      "prompt": "You put a 4% inflation rate in cell B1 and multiply each line item in row 5 by B1. When copied across columns, later months return zero. Why?",
+      "skillId": "excel",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 3,
+      "difficulty": 2,
+      "explanation": "Executives need the big picture first, so grouping lines into a clear visual chart highlights key drivers while keeping backup data available in the appendix. A 40-row slide table is unreadable from across a room.",
+      "form": "A",
+      "id": "onet-13-2031-00-09",
+      "options": [
+        "Paste all 40 rows into a tiny dense table so executives can inspect every line.",
+        "Read all 40 budget figures aloud from speaker notes while showing a title slide.",
+        "Split all 40 raw lines across eight consecutive slides using identical small tables.",
+        "Summarize key categories in a chart and move full line details to an appendix."
+      ],
+      "points": 1,
+      "prompt": "You are presenting a 40-line department budget breakdown to executives in PowerPoint. How should you display the data on a slide?",
+      "skillId": "sw-microsoft-powerpoint",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 1,
+      "difficulty": 3,
+      "explanation": "Using Hidden Slides or a Custom Slide Show keeps one deck current while tailoring the flow to each audience. Maintaining two separate files risks conflicting numbers when last-minute budget edits occur.",
+      "form": "A",
+      "id": "onet-13-2031-00-10",
+      "options": [
+        "Delete the detailed slides before the executive meeting and rebuild them later.",
+        "Keep one deck and use Hidden Slides or a Custom Slide Show for executives.",
+        "Maintain two separate PowerPoint files and manually retype updates into both.",
+        "Shrink the detailed budget tables onto the bottom of the main executive slides."
+      ],
+      "points": 1,
+      "prompt": "You must present the same budget deck to executives who want a 10-minute overview and to department heads who need detailed line slides. How should you structure the PowerPoint file?",
+      "skillId": "sw-microsoft-powerpoint",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 0,
+      "difficulty": 1,
+      "explanation": "Accrual accounting spreads prepaid costs across the periods that receive the benefit, so January carries one-twelfth of $12,000. Recording the entire $12,000 in January follows cash-basis accounting instead.",
+      "form": "A",
+      "id": "onet-13-2031-00-11",
+      "options": [
+        "$1,000, matching one month of the 12-month service period.",
+        "$12,000, because the full cash payment cleared in January.",
+        "$0, because software costs wait until the contract expires.",
+        "$6,000, because half of a prepaid bill is booked at signing."
+      ],
+      "points": 1,
+      "prompt": "An organization pays $12,000 upfront in January for a 12-month software license. Under accrual accounting, how much expense belongs to January?",
+      "skillId": "onet-economics-and-accounting",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 2,
+      "difficulty": 2,
+      "explanation": "The $50,000 already spent is a sunk cost that neither choice can recover, so only future cash flows matter. Staying with the old system just to justify past spending costs $5,000 more going forward.",
+      "form": "A",
+      "id": "onet-13-2031-00-12",
+      "options": [
+        "Repairing the old software, because $30,000 is less than the $50,000 already paid.",
+        "Repairing the old software, because switching abandons the $50,000 investment.",
+        "Buying the new software, because it costs $25,000 versus $30,000 to repair.",
+        "Buying the new software, because its $25,000 price recovers the $50,000 spent."
+      ],
+      "points": 1,
+      "prompt": "An agency already spent $50,000 on old software that now needs $30,000 in repairs. New software costs $25,000 total and meets all needs. Which is cheaper going forward?",
+      "skillId": "onet-economics-and-accounting",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 2,
+      "difficulty": 2,
+      "explanation": "Divide the $12,000 overspend by the $240,000 original budget to get 5.00%. Dividing $12,000 by the $252,000 actual spend gives 4.76%, which uses the wrong base.",
+      "form": "A",
+      "id": "onet-13-2031-00-13",
+      "options": [
+        "4.76% over budget",
+        "12.00% over budget",
+        "5.00% over budget",
+        "0.50% over budget"
+      ],
+      "points": 1,
+      "prompt": "A unit budgeted $240,000 for staff wages and spent $252,000. What is the percentage variance over budget?",
+      "skillId": "onet-mathematics",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 0,
+      "difficulty": 3,
+      "explanation": "Full annual compensation is $75,000 ($60,000 salary plus $15,000 benefits), and 8 remaining months out of 12 equal two-thirds, or $50,000. Budgeting $55,000 wrongly charges a full year of benefits for an 8-month hire.",
+      "form": "A",
+      "id": "onet-13-2031-00-14",
+      "options": [
+        "$50,000",
+        "$40,000",
+        "$55,000",
+        "$25,000"
+      ],
+      "points": 1,
+      "prompt": "A new role pays $60,000 per year plus 25% for benefits, and starts after the first 4 months of a 12-month fiscal year. What is the first-year budget?",
+      "skillId": "onet-mathematics",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 1,
+      "difficulty": 1,
+      "explanation": "Budget estimates must balance mathematically and reflect the department's actual plan before review. Changing the total yourself risks cutting a real item the submitter forgot to list.",
+      "form": "A",
+      "id": "onet-13-2031-00-15",
+      "options": [
+        "Approve the $500,000 total and place the missing $25,000 in miscellaneous.",
+        "Ask the department to fix the $25,000 gap before processing.",
+        "Lower the summary total to $475,000 without telling the department.",
+        "Forward the unbalanced request to leadership and note the gap later."
+      ],
+      "points": 1,
+      "prompt": "A department submits an annual budget request that lists total spending of $500,000, but its itemized lines only add up to $475,000. What should you do first?",
+      "skillId": "work-4-a-2-a-2-a-5",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 3,
+      "difficulty": 2,
+      "explanation": "Opposite variances of the exact same amount almost always point to a misclassified transaction posted to the wrong account code. Assuming an automatic budget transfer or matching price swing overlooks a posting error.",
+      "form": "A",
+      "id": "onet-13-2031-00-16",
+      "options": [
+        "Utility rates dropped sharply in the same month office supply prices surged.",
+        "The department reduced energy usage by purchasing extra supplies in bulk.",
+        "The accounting system automatically transfers leftover utility funds into supplies.",
+        "A utility bill was posted to the office supplies account code by mistake."
+      ],
+      "points": 1,
+      "prompt": "During a quarterly review, a department's utility expense looks unusually low while its office supply expense spiked by the exact same amount. What is the most likely cause?",
+      "skillId": "work-4-a-2-a-2-a-5",
+      "type": "mcq"
+    },
+    {
+      "checklist": [
+        "Advises targeted cuts based on program priorities or impact instead of an across-the-board 10% cut",
+        "Points out that some costs (such as contracts, leases, or essential staff) are fixed and cannot easily drop by 10%",
+        "Recommends reviewing cost-benefit or service impact before finalizing which lines to reduce"
+      ],
+      "difficulty": 2,
+      "form": "A",
+      "id": "onet-13-2031-00-17",
+      "points": 3,
+      "prompt": "A department director must cut 10% from next year's operating budget and asks whether to reduce every line item by 10% or cut specific activities. In 2 to 5 sentences, explain what you would advise and why.",
+      "skillId": "work-4-a-4-b-6-k-3",
+      "type": "short"
+    },
+    {
+      "checklist": [
+        "Collects payroll or timekeeping records showing overtime hours and pay rates by unit and period",
+        "Gathers staffing records (such as vacancies, turnover, or headcount) to see if understaffing drove overtime",
+        "Includes workload or output data (such as service volume or project schedules) and budget-to-actual reports for context"
+      ],
+      "difficulty": 2,
+      "form": "A",
+      "id": "onet-13-2031-00-18",
+      "points": 3,
+      "prompt": "Leadership asks you to investigate why overtime spending has risen across three operations units over the past two years. In 2 to 5 sentences, describe which financial and operational records you would gather and why.",
+      "skillId": "work-4-a-1-a-1-d-4",
+      "type": "short"
+    },
+    {
+      "checklist": [
+        "Applies Data Validation (such as dropdown lists for account codes or numeric rules for amounts) on input cells",
+        "Separates notes into a dedicated text column instead of mixing text into numeric amount cells",
+        "Locks formula and header cells with sheet protection while leaving only input cells unlocked"
+      ],
+      "difficulty": 2,
+      "form": "A",
+      "id": "onet-13-2031-00-19",
+      "points": 3,
+      "prompt": "Department managers keep typing text notes and invalid account codes into your Excel budget submission sheet, breaking your summary formulas. In 2 to 5 sentences, explain how you would redesign the sheet to prevent these errors.",
+      "skillId": "excel",
+      "type": "short"
+    },
+    {
+      "checklist": [
+        "Verifies the spending and open commitment figures against general ledger and purchase order records to rule out coding or duplicate errors",
+        "Separates one-time costs from ongoing monthly run-rate expenses and projects total spending through year-end",
+        "Meets with the department manager to identify what drove the overrun and which open commitments can be delayed or canceled",
+        "Evaluates funding options such as freezing non-essential spending, transferring funds from under-spent lines, or requesting a budget adjustment",
+        "Prepares a summary report with the projected shortfall, options, and a clear recommendation for leadership approval"
+      ],
+      "difficulty": 3,
+      "form": "A",
+      "id": "onet-13-2031-00-20",
+      "points": 5,
+      "prompt": "Practical task: Nine months into the fiscal year, a large department has spent 85% of its annual budget and also holds open commitments for another 10%. List, in order, the steps you would take to analyze the problem and recommend a solution to leadership.",
+      "skillId": "work-4-a-2-a-4-k-1",
+      "type": "practical"
+    }
+  ],
+  "reviewed": false,
+  "roleId": "onet-13-2031-00"
+}

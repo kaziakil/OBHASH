@@ -1,0 +1,336 @@
+{
+ "roleId": "onet-43-3031-00",
+ "reviewed": false,
+ "questions": [
+  {
+   "id": "onet-43-3031-00-01",
+   "skillId": "work-4-a-3-b-1-e-1",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 2,
+   "prompt": "Your accounting software will not save a journal entry. It shows debits of 1,250 and credits of 1,520. The paper voucher has one debit and one credit for the same amount. What should you do?",
+   "options": [
+    "Add a debit line of 270 to a spare account",
+    "Delete the credit line and save the debit alone",
+    "Check the voucher and correct the mistyped line",
+    "Change both lines to the average of the two amounts"
+   ],
+   "answerIndex": 2,
+   "explanation": "The two amounts have swapped digits, so one was typed wrongly, and the voucher shows which. Adding 270 elsewhere makes the entry balance but hides the error.",
+   "points": 1
+  },
+  {
+   "id": "onet-43-3031-00-02",
+   "skillId": "work-4-a-3-b-1-e-1",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 3,
+   "prompt": "You import a file of 80 bank transactions into the accounting software twice by mistake. Nothing has been matched yet, and the software can undo a whole import. What is the best fix?",
+   "options": [
+    "Post one adjusting entry for the total of the 80 transactions",
+    "Undo the second import and check the balance with the bank",
+    "Look down the list and delete each item that seems repeated",
+    "Leave them and explain the difference at the end of the month"
+   ],
+   "answerIndex": 1,
+   "explanation": "Undoing the import removes exactly the repeated items, and the balance check proves it. Deleting by eye is slow and may remove two real payments of the same amount.",
+   "points": 1
+  },
+  {
+   "id": "onet-43-3031-00-03",
+   "skillId": "work-4-a-2-a-2-a-9",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 1,
+   "prompt": "A supplier's invoice lists 12 boxes of paper at 15.00 each. There are no other charges. The invoice total is 190.00. What do you find?",
+   "options": [
+    "The total is right at 190.00",
+    "The total should be 170.00",
+    "The total should be 150.00",
+    "The total should be 180.00"
+   ],
+   "answerIndex": 3,
+   "explanation": "12 x 15.00 = 180.00, so the supplier has charged 10.00 too much. You should ask for a corrected invoice before payment.",
+   "points": 1
+  },
+  {
+   "id": "onet-43-3031-00-04",
+   "skillId": "work-4-a-2-a-2-a-9",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 2,
+   "prompt": "The bank statement shows a balance of 8,400. A deposit of 500 in your books has not reached the bank yet. Checks of 900 that you wrote have not been cashed yet. What balance should your books show?",
+   "options": [
+    "7,000",
+    "8,800",
+    "8,000",
+    "9,800"
+   ],
+   "answerIndex": 2,
+   "explanation": "Add the deposit and take away the checks: 8,400 + 500 - 900 = 8,000. The answer 8,800 comes from adding the checks and taking away the deposit.",
+   "points": 1
+  },
+  {
+   "id": "onet-43-3031-00-05",
+   "skillId": "work-4-a-1-a-2-k-4",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 2,
+   "prompt": "Company policy says that two managers must approve any purchase over 1,000. You receive two invoices for 950 each from one supplier. They have the same date and are for parts of one machine. One manager has approved them. What should you do?",
+   "options": [
+    "Pay both, because each one is below the limit",
+    "Pay one now and the other next month",
+    "Ask the supplier to send one invoice for 1,900",
+    "Hold them and tell your supervisor about the split"
+   ],
+   "answerIndex": 3,
+   "explanation": "The two invoices look like one purchase of 1,900 that was split to avoid the second approval. Each one is below the limit, but paying them would help someone break the policy.",
+   "points": 1
+  },
+  {
+   "id": "onet-43-3031-00-06",
+   "skillId": "work-4-a-1-a-2-k-4",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 3,
+   "prompt": "A regular supplier emails you new bank details and asks for payment today. The email looks normal and has a signature with a phone number. Your company requires you to check all changes of bank details. How should you check?",
+   "options": [
+    "Reply to the email and ask the sender to confirm",
+    "Call the phone number shown in the email",
+    "Call the number already in your supplier records",
+    "Send a small payment and ask if it arrived"
+   ],
+   "answerIndex": 2,
+   "explanation": "A number you already had cannot have been planted by the sender. If the email is fake, the reply and the number inside it both lead to the same thief.",
+   "points": 1
+  },
+  {
+   "id": "onet-43-3031-00-07",
+   "skillId": "excel",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 1,
+   "prompt": "You paste 20 payment amounts into Excel. The SUM formula returns 0. Excel marks the amounts as numbers stored as text. What should you do?",
+   "options": [
+    "Make the column wider to show the full amounts",
+    "Sort the column from smallest to largest",
+    "Type the total over the formula by hand",
+    "Convert the amounts from text to numbers"
+   ],
+   "answerIndex": 3,
+   "explanation": "SUM ignores text in a range, even when it looks like a number. Typing the total hides the problem and will be wrong when an amount changes.",
+   "points": 1
+  },
+  {
+   "id": "onet-43-3031-00-08",
+   "skillId": "excel",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 2,
+   "prompt": "In your invoice list, A2:A90 holds the customer, C2:C90 the amount and D2:D90 the status. Which formula gives the total amount that Delta Ltd has not paid?",
+   "options": [
+    "=SUMIFS(C2:C90,A2:A90,\"Delta Ltd\",D2:D90,\"Unpaid\")",
+    "=SUMIFS(A2:A90,\"Delta Ltd\",D2:D90,\"Unpaid\",C2:C90)",
+    "=COUNTIFS(A2:A90,\"Delta Ltd\",D2:D90,\"Unpaid\")",
+    "=SUMIF(A2:A90,\"Delta Ltd\",C2:C90)"
+   ],
+   "answerIndex": 0,
+   "explanation": "SUMIFS starts with the range to add, and then takes each range with its condition. SUMIF with only the customer name would also add the invoices that are already paid.",
+   "points": 1
+  },
+  {
+   "id": "onet-43-3031-00-09",
+   "skillId": "sw-sap-software",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 2,
+   "prompt": "SAP blocks a supplier invoice for payment. The purchase order and the invoice are for 100 chairs, but the goods receipt shows 80. What should you do first?",
+   "options": [
+    "Release the invoice, because it matches the order",
+    "Post a goods receipt for 20 chairs yourself",
+    "Change the purchase order to 80 chairs",
+    "Ask the warehouse if the other 20 chairs arrived"
+   ],
+   "answerIndex": 3,
+   "explanation": "The block exists because only 80 chairs are recorded as received, and the warehouse knows the truth. Releasing the invoice could mean paying for 20 chairs that never came.",
+   "points": 1
+  },
+  {
+   "id": "onet-43-3031-00-10",
+   "skillId": "sw-sap-software",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 3,
+   "prompt": "You posted an unpaid supplier invoice in SAP to the wrong supplier account. The accounting period is still open. What is the correct way to fix it?",
+   "options": [
+    "Open the posted document and change the supplier number",
+    "Reverse the document and post it to the right supplier",
+    "Post it again to the right supplier and leave the first one",
+    "Delete the document so that no trace of the error remains"
+   ],
+   "answerIndex": 1,
+   "explanation": "A reversal cancels the wrong posting and keeps a clear record of both steps. SAP does not let you change the supplier on a posted document or delete it.",
+   "points": 1
+  },
+  {
+   "id": "onet-43-3031-00-11",
+   "skillId": "onet-customer-and-personal-service",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 1,
+   "prompt": "A customer calls and asks why this month's bill is higher than last month's. You have her account open and have confirmed who she is. What should you do?",
+   "options": [
+    "Compare the two bills and explain what changed",
+    "Tell her that the system works out bills by itself",
+    "Offer her a discount so that she feels better",
+    "Ask her to wait and see what the next bill says"
+   ],
+   "answerIndex": 0,
+   "explanation": "Comparing the bills answers her question and may reveal an error. A discount does not explain the bill, and you may not be allowed to give one.",
+   "points": 1
+  },
+  {
+   "id": "onet-43-3031-00-12",
+   "skillId": "onet-customer-and-personal-service",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 2,
+   "prompt": "You call a customer about an overdue invoice. He says that he paid it by bank transfer last week. Your records do not show the payment. What is the best reply?",
+   "options": [
+    "Could you send me the date and reference so I can trace it?",
+    "Our records show no payment, so please pay the invoice again.",
+    "I'll mark the invoice as paid, since you say you sent it.",
+    "Please call your bank, because the fault must be on their side."
+   ],
+   "answerIndex": 0,
+   "explanation": "The date and reference let you find a payment that may have gone to the wrong account in your books. Marking it as paid without proof makes your records wrong.",
+   "points": 1
+  },
+  {
+   "id": "onet-43-3031-00-13",
+   "skillId": "onet-administrative",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 2,
+   "prompt": "Auditors often ask for a paid invoice and give you the supplier's name and the invoice number. How should you file paid invoices so that you can find them fastest?",
+   "options": [
+    "By amount, from the largest to the smallest",
+    "In one folder, in the order they were scanned",
+    "By supplier, and then by invoice number",
+    "By the name of the person who approved them"
+   ],
+   "answerIndex": 2,
+   "explanation": "The files follow the same two facts that the auditors give you. Scan order is easy for the person filing, but it forces you to search the whole folder.",
+   "points": 1
+  },
+  {
+   "id": "onet-43-3031-00-14",
+   "skillId": "onet-administrative",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 3,
+   "prompt": "It is 1 pm. Your bank reconciliation is due at 3 pm and needs two full hours. A supplier asks for a copy of a statement by Friday, and a colleague wants help with filing today. What should you do?",
+   "options": [
+    "Do the reconciliation and tell the others when you can help",
+    "Do the two small tasks first, so that they are out of the way",
+    "Give each of the three tasks an equal share of the two hours",
+    "Help the supplier first, because outside people come first"
+   ],
+   "answerIndex": 0,
+   "explanation": "The reconciliation needs all the time left before 3 pm, and the other tasks can wait. Clearing small tasks first feels quick, but it makes the fixed deadline impossible.",
+   "points": 1
+  },
+  {
+   "id": "onet-43-3031-00-15",
+   "skillId": "work-4-a-3-a-3-a-1",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 1,
+   "prompt": "You add 40 receipts on a calculator that prints a paper tape. Your total does not match the total on the batch sheet. What should you do?",
+   "options": [
+    "Write your total on the batch sheet instead",
+    "Check each amount on the tape against the receipts",
+    "Change one receipt so that the totals match",
+    "Throw away the tape and use the batch sheet total"
+   ],
+   "answerIndex": 1,
+   "explanation": "The tape shows every amount you typed, so you can find a wrong or missing one. Replacing one total with the other does not show which is right.",
+   "points": 1
+  },
+  {
+   "id": "onet-43-3031-00-16",
+   "skillId": "work-4-a-3-a-3-a-1",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 2,
+   "prompt": "You put 25 single-sided invoice pages in the scanner's feeder. The scanner reports 24 pages scanned. The paper originals will be destroyed later. What should you do?",
+   "options": [
+    "File the scan with a note that a page may be missing",
+    "Find the page that was missed and scan it",
+    "Scan the last page again so that the count is 25",
+    "Accept it, because scanner counts are often wrong"
+   ],
+   "answerIndex": 1,
+   "explanation": "Two pages probably went through together, so you must find the one that is missing. Scanning the last page again gives the right count but leaves the gap.",
+   "points": 1
+  },
+  {
+   "id": "onet-43-3031-00-17",
+   "skillId": "work-4-a-2-a-2-a-9",
+   "form": "A",
+   "type": "short",
+   "difficulty": 2,
+   "prompt": "A petty cash box should always hold 200 in cash and receipts together. You count 55 in cash and receipts that add up to 135. Explain what you find and what you do next.",
+   "checklist": [
+    "Finds that the box is 10 short, because 55 + 135 = 190",
+    "Counts again or looks for a missing receipt or an adding error",
+    "Records and reports the difference and does not hide it or add personal money"
+   ],
+   "points": 3
+  },
+  {
+   "id": "onet-43-3031-00-18",
+   "skillId": "work-4-a-1-a-2-k-4",
+   "form": "A",
+   "type": "short",
+   "difficulty": 2,
+   "prompt": "A repair was done and billed this month. A manager asks you to record the bill next month, so that this month's profit looks better. Company policy says that costs are recorded in the month they happen. What do you do?",
+   "checklist": [
+    "Does not move the cost, and records it in the month it happened",
+    "Explains to the manager politely that this is the policy or that the reports would be misleading",
+    "Takes the matter to a supervisor or another suitable person if the manager insists"
+   ],
+   "points": 3
+  },
+  {
+   "id": "onet-43-3031-00-19",
+   "skillId": "excel",
+   "form": "A",
+   "type": "short",
+   "difficulty": 2,
+   "prompt": "You have two Excel lists for the same month: payments in your books and payments on the bank statement. Each has a reference number and an amount. How would you use Excel to find payments that are missing or different?",
+   "checklist": [
+    "Matches the lists by reference number, for example with XLOOKUP, VLOOKUP or COUNTIF",
+    "Compares the amounts of matching payments, for example with a subtraction column",
+    "Checks in both directions, so that items missing from either list are found"
+   ],
+   "points": 3
+  },
+  {
+   "id": "onet-43-3031-00-20",
+   "skillId": "work-4-a-3-b-1-e-1",
+   "form": "A",
+   "type": "practical",
+   "difficulty": 3,
+   "prompt": "Practical task: You were entering 30 supplier invoices when the accounting software stopped. It works again now, but you do not know which invoices were saved. You have the paper invoices and their total on a calculator tape. List the steps you would take, in order.",
+   "checklist": [
+    "Opens the list of invoices saved in the software before entering anything",
+    "Compares the saved invoices with the paper ones by supplier and invoice number",
+    "Checks that the last invoice before the stop was saved completely and correctly",
+    "Enters only the invoices that are missing",
+    "Compares the final number and total in the software with the 30 invoices and the tape"
+   ],
+   "points": 5
+  }
+ ]
+}

@@ -1,0 +1,336 @@
+{
+  "questions": [
+    {
+      "answerIndex": 1,
+      "difficulty": 2,
+      "explanation": "Comparing energy gained in the product against extra steam energy consumed reveals whether the process improves net output. Approving based on lipid yield alone ignores utility losses that can make the process energy-negative.",
+      "form": "A",
+      "id": "onet-11-9041-01-01",
+      "options": [
+        "Approve scale-up immediately because higher lipid yield proves better process performance",
+        "Calculate the net energy ratio to see if extra steam outweighs the fuel gain",
+        "Reject the solvent process completely without checking if heat recovery can cut steam use",
+        "Report only the lipid yield increase to senior leaders and omit steam readings"
+      ],
+      "points": 1,
+      "prompt": "During a pilot solvent extraction run, crude lipid yield rose by 8%, while steam used for solvent recovery rose by 25%. How should you evaluate this trial?",
+      "skillId": "work-4-a-2-a-4-g-4",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 3,
+      "difficulty": 3,
+      "explanation": "Unchanged yield per ton of dry starch proves the fermentation and recovery steps worked normally, so the raw grain simply contained less starch. Blaming yeast activity or distillation losses overlooks that starch conversion did not drop.",
+      "form": "A",
+      "id": "onet-11-9041-01-02",
+      "options": [
+        "The fermentation yeast lost activity and needs a stronger nutrient blend",
+        "The distillation unit is losing alcohol vapor through a faulty condenser seal",
+        "The overall conversion efficiency of starch into ethanol has dropped sharply",
+        "The cheaper grain holds less starch, while conversion efficiency held steady"
+      ],
+      "points": 1,
+      "prompt": "Pilot data shows ethanol yield per ton of raw grain dropped 10% on a cheaper batch, while yield per ton of dry starch stayed unchanged. What does this data show?",
+      "skillId": "work-4-a-2-a-4-g-4",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 2,
+      "difficulty": 1,
+      "explanation": "Counter-current washing reuses lightly loaded final rinse water for the initial dirty wash, cutting total freshwater demand. Doubling wash volume increases water consumption and wastewater load.",
+      "form": "A",
+      "id": "onet-11-9041-01-03",
+      "options": [
+        "Send all untreated wash water directly into nearby municipal storm drains",
+        "Double the wash water volume on each batch to speed up separation",
+        "Reuse final rinse water for the first wash of the next batch",
+        "Add extra methanol to every batch instead of performing water washes"
+      ],
+      "points": 1,
+      "prompt": "Your team is writing a standard procedure to reduce freshwater use during biodiesel washing. Which operating step supports this goal directly?",
+      "skillId": "work-4-a-2-b-2-q-1",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 0,
+      "difficulty": 2,
+      "explanation": "Distilling spent solvent for closed-loop reuse cuts chemical waste, while anaerobic digestion turns wet biomass residue into biogas. Landfilling cake or diluting solvent wastes recoverable energy and materials.",
+      "form": "A",
+      "id": "onet-11-9041-01-04",
+      "options": [
+        "Distill solvent for reuse and test the cake in a digester",
+        "Burn the wet biomass cake outdoors and hold spent solvent in drums",
+        "Buy fresh solvent for every run and haul all biomass cake to landfill",
+        "Dilute spent solvent with rinse water before discharging to treatment"
+      ],
+      "points": 1,
+      "prompt": "A lab-scale algae extraction process generates large volumes of spent solvent and wet biomass cake. Which operating plan best aligns with sustainable plant operations?",
+      "skillId": "work-4-a-2-b-2-q-1",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 0,
+      "difficulty": 2,
+      "explanation": "Uncontrolled mixing can cause heat release, foaming, or incompatible waste that cannot be recovered safely. Sealing reactive streams in a drum risks dangerous pressure buildup.",
+      "form": "A",
+      "id": "onet-11-9041-01-05",
+      "options": [
+        "Keep streams separate until tested under approved treatment steps",
+        "Mix both streams slowly inside an open bucket in the laboratory hood",
+        "Pour both streams together down the floor drain with running cold water",
+        "Combine both liquids in a tightly sealed drum and label it mixed waste"
+      ],
+      "points": 1,
+      "prompt": "A junior technician wants to mix acidic pretreatment waste with alkaline biodiesel wash water to save storage space before disposal. What should you direct them to do?",
+      "skillId": "work-4-a-4-b-4-a-19",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 2,
+      "difficulty": 3,
+      "explanation": "Halting the bypass stops catalyst loss and wastewater contamination, while checking why the filter slowed work addresses the operational bottleneck. Punishing staff without fixing filter issues invites repeated workarounds.",
+      "form": "A",
+      "id": "onet-11-9041-01-06",
+      "options": [
+        "Allow the bypass during peak weeks as long as daily fuel quotas are met",
+        "Issue immediate written warnings without checking why the filter slowed runs",
+        "Stop the bypass, review filter clogging causes, and retrain staff on steps",
+        "Remove the recovery filter permanently so evening teams keep a steady pace"
+      ],
+      "points": 1,
+      "prompt": "Two technicians bypass the spent-catalyst recovery filter during evening runs to finish batches faster, sending catalyst solids into wastewater. How should you address this?",
+      "skillId": "work-4-a-4-b-4-a-19",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 3,
+      "difficulty": 1,
+      "explanation": "Free fatty acids and water react with alkali catalysts to create soap, which consumes catalyst and forms hard-to-separate emulsions. High water or acid levels do not raise cetane numbers.",
+      "form": "A",
+      "id": "onet-11-9041-01-07",
+      "options": [
+        "They increase the cetane number above standard engine limits",
+        "They prevent methanol from mixing with hot oil during pumping",
+        "They turn finished biodiesel directly into solid wax at room heat",
+        "They react with the base catalyst to form soap and lower yield"
+      ],
+      "points": 1,
+      "prompt": "You plan to make biodiesel from used cooking oil using a sodium hydroxide catalyst. Why must the oil's water and free fatty acid levels be checked first?",
+      "skillId": "onet-chemistry",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 1,
+      "difficulty": 2,
+      "explanation": "Excessive heat and acid break down released sugars into furans and organic acids that poison fermenting microbes. Woody biomass does not form biodiesel or starch under acid pretreatment.",
+      "form": "A",
+      "id": "onet-11-9041-01-08",
+      "options": [
+        "Cellulose turned directly into biodiesel instead of fermentable sugar",
+        "Sugars degraded into inhibitory compounds such as furfural and acids",
+        "Lignin dissolved completely into pure ethanol inside the reactor",
+        "Water evaporated and left behind excess starch that yeast cannot eat"
+      ],
+      "points": 1,
+      "prompt": "During dilute-acid pretreatment of woody biomass before fermentation, temperature is pushed too high. Yeast fermentation then stalls. Which chemical issue most likely occurred?",
+      "skillId": "onet-chemistry",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 3,
+      "difficulty": 2,
+      "explanation": "As tank volume grows, outer wall area grows more slowly than liquid volume, leaving too little cooling surface per liter. Steel actually conducts heat better than glass, so wall material is not the bottleneck.",
+      "form": "A",
+      "id": "onet-11-9041-01-09",
+      "options": [
+        "The larger vessel has a higher surface-area-to-volume ratio than the flask",
+        "Steel vessel walls block heat transfer more strongly than laboratory glass",
+        "Microbes release much less metabolic heat per liter inside large bioreactors",
+        "Surface-area-to-volume ratio dropped, limiting outer jacket cooling"
+      ],
+      "points": 1,
+      "prompt": "You scale an exothermic biomass fermentation from a 2-liter jacketed flask to a 500-liter tank using only an outer cooling jacket. The batch overheats. What engineering factor caused this?",
+      "skillId": "onet-engineering-and-technology",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 1,
+      "difficulty": 3,
+      "explanation": "Ethanol and water form an azeotrope where vapor and liquid share the same composition, so extra trays cannot separate them further. Reaching fuel-grade purity requires dehydration steps such as molecular sieves.",
+      "form": "A",
+      "id": "onet-11-9041-01-10",
+      "options": [
+        "Adding trays lowers column pressure and freezes the ethanol-water feed",
+        "An azeotrope limits fractional distillation near 95.6% ethanol purity",
+        "Ethanol breaks down into methanol whenever a column uses too many trays",
+        "Extra trays cause severe heat loss that pushes ethanol down to the reboiler"
+      ],
+      "points": 1,
+      "prompt": "A distillation engineer proposes adding 20 extra trays to a standard ethanol-water column to reach fuel-grade purity above 99.5% ethanol. Why should you reject this design change?",
+      "skillId": "onet-engineering-and-technology",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 0,
+      "difficulty": 1,
+      "explanation": "Reviewing process records and testing for incomplete conversion isolates the root cause before making costly changes. Blindly doubling catalyst can worsen soap formation without fixing the underlying fault.",
+      "form": "A",
+      "id": "onet-11-9041-01-11",
+      "options": [
+        "Review batch logs and check samples for unconverted glycerides",
+        "Double the catalyst dose on the next batch and repeat the test",
+        "Shut down the pilot unit and order a brand-new reactor vessel",
+        "Blend extra methanol into the finished fuel until cloud point drops"
+      ],
+      "points": 1,
+      "prompt": "Three consecutive pilot biodiesel batches fail cloud-point tests for cold weather, even though raw oil specs look normal. What is the best first troubleshooting step?",
+      "skillId": "onet-complex-problem-solving",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 2,
+      "difficulty": 2,
+      "explanation": "Staged separation removes bulk cell debris first so the fine filter stays clear while keeping the higher oil yield. Exceeding pump pressure limits risks equipment damage and rupturing the filter.",
+      "form": "A",
+      "id": "onet-11-9041-01-12",
+      "options": [
+        "Return to coarse grinding and accept the 12% oil yield loss",
+        "Remove the filter media completely and pump slurry straight to distillation",
+        "Add a coarse pre-filtration or centrifuge step before the fine filter",
+        "Increase pump pressure past rated limits to force solids through"
+      ],
+      "points": 1,
+      "prompt": "During algae oil extraction, switching to finer cell grinding raised oil yield by 12%, but the downstream filter now clogs within twenty minutes. Which solution solves both problems?",
+      "skillId": "onet-complex-problem-solving",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 2,
+      "difficulty": 2,
+      "explanation": "Cold-flow limits ensure the fuel will not wax or clog engine filters in winter operation. Crude glycerin color or mixer brands do not define finished fuel performance.",
+      "form": "A",
+      "id": "onet-11-9041-01-13",
+      "options": [
+        "Color shade of the unwashed crude glycerin byproduct",
+        "Exact retail pump price set by regional fuel stations",
+        "Cold-flow limits such as cloud point and pour point",
+        "Brand name of the laboratory mixer used during trials"
+      ],
+      "points": 1,
+      "prompt": "Your team is drafting final product specifications for a new biodiesel blend aimed at cold-climate fleets. Which property must be specified alongside energy content?",
+      "skillId": "work-4-a-3-b-2-a-2",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 0,
+      "difficulty": 3,
+      "explanation": "Consistent conversion across scales requires matching how long material reacts and how evenly heat and reagents mix. Scaling by vessel volume alone often creates hot spots and unwanted side-reactions.",
+      "form": "A",
+      "id": "onet-11-9041-01-14",
+      "options": [
+        "Yield and side-reactions depend on uniform heat and contact",
+        "Pilot reactors are normally built without temperature or pressure gauges",
+        "Vessel size only matters for product storage and never affects reactions",
+        "Mixing targets stop operators from changing feedstocks during later runs"
+      ],
+      "points": 1,
+      "prompt": "You are writing process specifications to transfer a new biomass pretreatment method from lab bench to pilot plant. Why must you specify residence time distributions and mixing intensity instead of vessel size alone?",
+      "skillId": "work-4-a-3-b-2-a-2",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 1,
+      "difficulty": 1,
+      "explanation": "A reusable catalyst must maintain conversion across many cycles to be commercially viable. Measuring glassware cleaning time does not test the catalyst's technical performance.",
+      "form": "A",
+      "id": "onet-11-9041-01-15",
+      "options": [
+        "Color changes on laboratory benches after drying finished fuel",
+        "Catalyst activity and fuel conversion across repeated cycles",
+        "How many minutes technicians spend wiping down reactor glassware",
+        "Whether the catalyst dissolves completely into the wash water"
+      ],
+      "points": 1,
+      "prompt": "You are testing a new reusable solid catalyst to replace liquid alkali in biodiesel production. What must your test plan measure across multiple batches?",
+      "skillId": "work-4-a-1-b-2-b-1",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 3,
+      "difficulty": 2,
+      "explanation": "Using the same feedstock lot and matched operating conditions isolates the enzyme's true effect. Testing on different substrates or unequal times biases the result and prevents valid conclusions.",
+      "form": "A",
+      "id": "onet-11-9041-01-16",
+      "options": [
+        "Give the new enzyme double the reaction time to show its full potential",
+        "Test the new enzyme on pure glucose and the old enzyme on raw stover",
+        "Run both enzymes without recording temperature or acidity readings",
+        "Use the same prepared feedstock batch and matched test conditions"
+      ],
+      "points": 1,
+      "prompt": "You are testing a new enzyme blend for breaking down corn stover into sugars alongside an existing commercial enzyme. How do you ensure a fair comparison?",
+      "skillId": "work-4-a-1-b-2-b-1",
+      "type": "mcq"
+    },
+    {
+      "checklist": [
+        "Screens incoming oil batches for water, solids, and free fatty acid levels before processing",
+        "Applies pretreatment or adjusts catalyst and acid steps based on the incoming test results",
+        "Includes a filtering or drying step to remove impurities before starting transesterification"
+      ],
+      "difficulty": 2,
+      "form": "A",
+      "id": "onet-11-9041-01-17",
+      "points": 3,
+      "prompt": "Your biodiesel pilot plant plans to switch from refined vegetable oil to variable waste oils from local restaurants. In 2 to 5 sentences, explain the operating procedure you would put in place to prevent wasted batches and excess chemical use.",
+      "skillId": "work-4-a-2-b-2-q-1",
+      "type": "short"
+    },
+    {
+      "checklist": [
+        "Sets a clear shutdown or standby checklist for heating and utility equipment between runs",
+        "Trains staff on proper waste sorting or treatment rules for spent fermentation broth",
+        "Monitors compliance through routine lab walkthroughs or shift sign-off logs"
+      ],
+      "difficulty": 2,
+      "form": "A",
+      "id": "onet-11-9041-01-18",
+      "points": 3,
+      "prompt": "While supervising a team running weekly biomass fermentation trials, you notice technicians leave heating loops running overnight between batches and place spent broth in general trash. In 2 to 5 sentences, describe how you would correct these practices.",
+      "skillId": "work-4-a-4-b-4-a-19",
+      "type": "short"
+    },
+    {
+      "checklist": [
+        "Identifies oxidation at unsaturated carbon double bonds in the fuel molecules",
+        "Recommends adding antioxidant additives or blending with more saturated feedstocks",
+        "Mentions limiting air, heat, light, or trace metals during processing and storage"
+      ],
+      "difficulty": 2,
+      "form": "A",
+      "id": "onet-11-9041-01-19",
+      "points": 3,
+      "prompt": "Biodiesel made from a high-polyunsaturated algal oil forms gums and acidity during storage, failing stability tests. In 2 to 5 sentences, explain the chemical cause and what process or formulation steps you can take to fix it.",
+      "skillId": "onet-chemistry",
+      "type": "short"
+    },
+    {
+      "checklist": [
+        "Checks meter calibrations and removes obvious sensor errors or missing log entries",
+        "Aligns feedstock inputs, fuel output, and utility energy data over matching steady-state periods",
+        "Accounts for feedstock quality differences and incomplete batches or startup transitions",
+        "Calculates net energy efficiency and compares results against baseline process performance",
+        "Summarizes validated findings, uncertainties, and a clear scale-up recommendation for management"
+      ],
+      "difficulty": 3,
+      "form": "A",
+      "id": "onet-11-9041-01-20",
+      "points": 5,
+      "prompt": "Practical task: Your team tested a new continuous biodiesel reactor for one week, but daily energy efficiency numbers swing widely. Senior management wants a recommendation by Friday. List the steps you would take, in order, to validate the data and prepare your decision.",
+      "skillId": "work-4-a-2-a-4-g-4",
+      "type": "practical"
+    }
+  ],
+  "reviewed": false,
+  "roleId": "onet-11-9041-01"
+}

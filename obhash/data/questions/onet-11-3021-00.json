@@ -1,0 +1,336 @@
+{
+  "questions": [
+    {
+      "answerIndex": 3,
+      "difficulty": 2,
+      "explanation": "Shifting existing schedules matches staffing to known peak demand without raising headcount. Hiring full-time staff adds permanent cost when total weekly volume has not grown.",
+      "form": "A",
+      "id": "onet-11-3021-00-01",
+      "options": [
+        "Hire two additional full-time support technicians immediately",
+        "Close the support phone line on Monday mornings",
+        "Ask developers to answer help desk calls all week",
+        "Shift existing staff schedules to cover Monday peaks"
+      ],
+      "points": 1,
+      "prompt": "Your IT support log shows ticket volume doubles every Monday morning, while total weekly tickets stay steady. Average wait time reaches three hours on Mondays. What operational change best addresses this?",
+      "skillId": "work-4-a-2-a-4-g-12",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 1,
+      "difficulty": 3,
+      "explanation": "Low average processor use with freezes during batch runs points to storage bottlenecks or database locking. Upgrading hardware first risks spending money without fixing the actual bottleneck.",
+      "form": "A",
+      "id": "onet-11-3021-00-02",
+      "options": [
+        "Upgrade the server memory and processor right away to add capacity",
+        "Check disk wait times and query locks during the payroll window",
+        "Schedule an automatic nightly server reboot before business hours",
+        "Spread payroll processing across several days to reduce user load"
+      ],
+      "points": 1,
+      "prompt": "Monthly incident reports show one aging database server caused 40% of downtime, though its average processor use is 35%. Users report brief freezes during daily payroll runs. What should you examine next?",
+      "skillId": "work-4-a-2-a-4-g-12",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 0,
+      "difficulty": 1,
+      "explanation": "A strong departmental objective sets a specific target metric and a clear deadline. Vague goals like running smoothly cannot be measured fairly at year-end.",
+      "form": "A",
+      "id": "onet-11-3021-00-03",
+      "options": [
+        "Raise core application uptime from 98.5% to 99.5% by year-end",
+        "Try to keep all company servers running smoothly every month",
+        "Ask system administrators to respond to server issues faster",
+        "Eliminate every possible software defect across all vendor tools"
+      ],
+      "points": 1,
+      "prompt": "Company leadership wants IT to improve system reliability this year. Which objective is best written for your department plan?",
+      "skillId": "work-4-a-2-b-2-v-2",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 2,
+      "difficulty": 2,
+      "explanation": "Department goals must match business growth plans, including user counts, timelines, and support requirements. Ordering equipment early risks buying the wrong capacity or missing key requirements.",
+      "form": "A",
+      "id": "onet-11-3021-00-04",
+      "options": [
+        "Order standard laptops and network gear for three offices now",
+        "Keep current IT maintenance targets unchanged until offices open",
+        "Meet business leaders to align IT capacity with expansion needs",
+        "Focus goals on upgrading headquarters servers before branch plans"
+      ],
+      "points": 1,
+      "prompt": "Your company plans to open three regional offices next year. As IT manager, what should you do first when setting next year's IT goals?",
+      "skillId": "work-4-a-2-b-2-v-2",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 2,
+      "difficulty": 2,
+      "explanation": "When a technical disagreement stalls delivery near a deadline, the manager must step in to evaluate options and decide the path forward. Writing the code yourself bypasses your team and creates a bottleneck.",
+      "form": "A",
+      "id": "onet-11-3021-00-05",
+      "options": [
+        "Push the project deadline back two weeks without telling clients",
+        "Write the interface code yourself tonight to hit the deadline",
+        "Meet both programmers, select one approach, and clarify tasks",
+        "Let them keep debating until both agree on the best design"
+      ],
+      "points": 1,
+      "prompt": "Two programmers are stuck on an interface change while the project deadline is five days away. They disagree on the design and have stopped coding. What should you do?",
+      "skillId": "work-4-a-4-b-4-j-39",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 0,
+      "difficulty": 3,
+      "explanation": "A critical flaw on a customer-facing system carries higher risk than delaying a planned feature release, and testing prevents a bad patch from causing an outage. Deploying without testing risks breaking live services.",
+      "form": "A",
+      "id": "onet-11-3021-00-06",
+      "options": [
+        "Delay the routine release and test the security patch first",
+        "Deploy the security patch immediately without testing it first",
+        "Proceed with the routine release and patch the server next month",
+        "Deploy both changes tonight and monitor logs the next morning"
+      ],
+      "points": 1,
+      "prompt": "A routine software release is set for tonight, when a critical security patch arrives for a customer-facing server. Your small team cannot safely test both today. What should you do?",
+      "skillId": "work-4-a-4-b-4-j-39",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 1,
+      "difficulty": 1,
+      "explanation": "Enterprise application integration software connects separate business applications so data flows automatically without manual retyping. It links existing systems rather than replacing them with spreadsheets or backups.",
+      "form": "A",
+      "id": "onet-11-3021-00-07",
+      "options": [
+        "To replace all three systems with one shared desktop spreadsheet",
+        "To route and transform data automatically between the systems",
+        "To restrict staff from viewing inventory and billing screens",
+        "To back up employee laptops onto the central sales server"
+      ],
+      "points": 1,
+      "prompt": "Your company runs separate software for sales orders, warehouse inventory, and billing. Staff currently retype order data between systems each day. Why would you adopt enterprise application integration (EAI) software?",
+      "skillId": "sw-enterprise-application-integration-eai-software",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 3,
+      "difficulty": 2,
+      "explanation": "A message queue holds incoming transactions safely while the target system is down and delivers them after recovery. Raising browser timeouts fails during a two-hour outage and stalls customer checkout.",
+      "form": "A",
+      "id": "onet-11-3021-00-08",
+      "options": [
+        "Increasing the web browser timeout settings for online shoppers",
+        "Discarding failed order requests so the error log stays clean",
+        "Sending order messages once without tracking delivery status",
+        "Storing orders in a message queue until the warehouse returns"
+      ],
+      "points": 1,
+      "prompt": "Your enterprise application integration (EAI) middleware links an online store to a warehouse system. When the warehouse system goes offline for two hours of maintenance, what feature keeps online orders from being lost?",
+      "skillId": "sw-enterprise-application-integration-eai-software",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 1,
+      "difficulty": 2,
+      "explanation": "An UPDATE without a specific WHERE filter modifies every row in the table, and a backup lets you restore data after a mistake. Sorting clauses do not protect rows in an update.",
+      "form": "A",
+      "id": "onet-11-3021-00-09",
+      "options": [
+        "That the query ends with an `ORDER BY` sorting clause",
+        "That a `WHERE` clause limits rows and a backup exists",
+        "That `SELECT *` appears inside the `UPDATE` statement",
+        "That all table indexes are dropped before running the query"
+      ],
+      "points": 1,
+      "prompt": "An analyst wants to run a SQL `UPDATE` command on a live table to mark 50 old tickets closed. Before approving the change on production, what should you check first?",
+      "skillId": "sql",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 3,
+      "difficulty": 3,
+      "explanation": "Indexes let the database locate matching dates and customer keys quickly instead of scanning millions of rows. A cross join multiplies every order by every customer, making results wrong and much slower.",
+      "form": "A",
+      "id": "onet-11-3021-00-10",
+      "options": [
+        "Replace `INNER JOIN` with `CROSS JOIN` to simplify matching",
+        "Remove the `WHERE` filter and sort results in the spreadsheet",
+        "Store customer names directly inside every row of `orders`",
+        "Add indexes on `order_date` and the `customer_id` columns"
+      ],
+      "points": 1,
+      "prompt": "A daily report joins an `orders` table (5 million rows) with `customers` (200,000 rows) on `customer_id` and filters by `order_date`. The query takes 12 minutes. What change improves speed most directly?",
+      "skillId": "sql",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 2,
+      "difficulty": 1,
+      "explanation": "An uninterruptible power supply provides instant battery power during voltage drops so servers stay online or shut down cleanly. A standard surge strip blocks voltage spikes but cannot supply power during an outage.",
+      "form": "A",
+      "id": "onet-11-3021-00-11",
+      "options": [
+        "A managed network switch with extra Ethernet ports",
+        "A standard surge-protected power strip on the wall",
+        "An uninterruptible power supply (UPS) battery unit",
+        "A second cooling fan installed at the top of the rack"
+      ],
+      "points": 1,
+      "prompt": "Your small office server rack experiences frequent brief power drops that force unexpected server restarts. Which hardware device prevents sudden shutdowns during short outages?",
+      "skillId": "onet-computers-and-electronics",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 0,
+      "difficulty": 2,
+      "explanation": "Drive mirroring protects against one disk failing, not accidental file deletion, malware, or data corruption, which copy immediately to both disks. Striped storage increases failure risk rather than adding protection.",
+      "form": "A",
+      "id": "onet-11-3021-00-12",
+      "options": [
+        "Keep daily backups because mirroring does not stop file deletion",
+        "Drop daily backups because mirroring keeps separate older versions",
+        "Switch to striped storage (RAID 0) to protect against drive failure",
+        "Turn off mirroring so both drives can act as independent backups"
+      ],
+      "points": 1,
+      "prompt": "A technician suggests configuring two server drives as mirrored storage (RAID 1) so the team can stop running daily backups. How should you respond?",
+      "skillId": "onet-computers-and-electronics",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 0,
+      "difficulty": 2,
+      "explanation": "Acknowledging the business impact and setting clear update times builds trust during an outage. Giving deep technical excuses or defending the team does not help an upset stakeholder waiting on payroll.",
+      "form": "A",
+      "id": "onet-11-3021-00-13",
+      "options": [
+        "Acknowledge the impact, state the timeline, and promise updates",
+        "Explain the code error in full detail and defend your team's work",
+        "Ask the director to wait quietly until the system starts working",
+        "Point out that the vendor caused the bug and close the request"
+      ],
+      "points": 1,
+      "prompt": "A finance director is upset because a broken payroll export delayed staff paychecks, and the fix will take three hours. What is the best first response?",
+      "skillId": "onet-customer-and-personal-service",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 2,
+      "difficulty": 3,
+      "explanation": "Meeting a written target does not guarantee the service fits business needs, so consulting stakeholders reveals which tickets truly block their work. Marking everything high priority destroys triage and delays real emergencies.",
+      "form": "A",
+      "id": "onet-11-3021-00-14",
+      "options": [
+        "Require technicians to work overtime to finish low-priority tickets faster",
+        "Send department heads a copy of the 48-hour agreement to close complaints",
+        "Meet department heads to learn which delays hurt their daily work",
+        "Mark all incoming tickets as high priority so response targets drop"
+      ],
+      "points": 1,
+      "prompt": "Several departments complain that IT resolves low-priority requests too slowly, yet your team meets its 48-hour service agreement. What should you do next?",
+      "skillId": "onet-customer-and-personal-service",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 3,
+      "difficulty": 1,
+      "explanation": "Five loyal customers are too few and too favorable to represent typical results across other organizations. Rejecting all vendor software ignores real benefits, while small biased samples cannot prove claims.",
+      "form": "A",
+      "id": "onet-11-3021-00-15",
+      "options": [
+        "The vendor did not explain the user interface colors",
+        "Support teams should never use software from outside vendors",
+        "Cutting support calls by 70% is always mathematically impossible",
+        "The sample is tiny and biased toward satisfied customers"
+      ],
+      "points": 1,
+      "prompt": "A software vendor claims their new tool cuts IT support calls by 70%, based on a survey of five loyal clients. What is the main weakness in this claim?",
+      "skillId": "critical-thinking",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 1,
+      "difficulty": 2,
+      "explanation": "File storage preserves documents but does not automatically rebuild servers, databases, or network configurations quickly after an outage. Challenging whether backups restore full system operations reveals the hidden downtime risk.",
+      "form": "A",
+      "id": "onet-11-3021-00-16",
+      "options": [
+        "Cloud storage providers charge money for monthly data use",
+        "File backups alone can restore running apps and databases",
+        "Disaster recovery drills take staff time away from coding",
+        "Company staff already know how to save files to shared folders"
+      ],
+      "points": 1,
+      "prompt": "A colleague proposes cutting costs by dropping your disaster recovery site and relying only on cloud file storage. Which assumption should you challenge first?",
+      "skillId": "critical-thinking",
+      "type": "mcq"
+    },
+    {
+      "checklist": [
+        "Consults security or support data to identify the main remote-work phishing risks",
+        "Defines measurable targets with a clear deadline, such as reduced click rates or completed staff training",
+        "Assigns clear ownership and schedules regular progress checks with the IT team"
+      ],
+      "difficulty": 2,
+      "form": "A",
+      "id": "onet-11-3021-00-17",
+      "points": 3,
+      "prompt": "Your company recently moved half its staff to remote work, and phishing incidents have doubled. In 2 to 5 sentences, describe how you would set new departmental security objectives for the next quarter.",
+      "skillId": "work-4-a-2-b-2-v-2",
+      "type": "short"
+    },
+    {
+      "checklist": [
+        "Reviews the project plan to identify tasks dependent on the absent analyst",
+        "Reassigns critical duties among available staff or brings in temporary specialist support",
+        "Communicates any timeline or scope risks early to finance leadership and updates milestones"
+      ],
+      "difficulty": 2,
+      "form": "A",
+      "id": "onet-11-3021-00-18",
+      "points": 3,
+      "prompt": "Your team is migrating the finance department to a new billing system next month, but your lead database analyst just took unplanned medical leave. In 2 to 5 sentences, explain how you would adjust operations to keep the project on track.",
+      "skillId": "work-4-a-4-b-4-j-39",
+      "type": "short"
+    },
+    {
+      "checklist": [
+        "Maps the old and new field names inside the EAI transformation rules",
+        "Tests the updated integration end-to-end in a non-production environment with payroll staff",
+        "Prepares a rollback or pause plan and monitors logs during the cutover"
+      ],
+      "difficulty": 2,
+      "form": "A",
+      "id": "onet-11-3021-00-19",
+      "points": 3,
+      "prompt": "Your human resources system will upgrade next week and rename several employee fields used by your enterprise application integration (EAI) software with payroll. In 2 to 5 sentences, explain how you would manage this change before going live.",
+      "skillId": "sw-enterprise-application-integration-eai-software",
+      "type": "short"
+    },
+    {
+      "checklist": [
+        "Collects billing, server utilization, and license activity logs across departments",
+        "Identifies unused licenses, idle servers, or over-provisioned resources from the data",
+        "Consults department heads and technical leads to verify which workloads are critical",
+        "Prioritizes cost cuts starting with unused or low-risk items and plans right-sizing",
+        "Tracks spending and system performance metrics after changes to confirm savings without outages"
+      ],
+      "difficulty": 3,
+      "form": "A",
+      "id": "onet-11-3021-00-20",
+      "points": 5,
+      "prompt": "Practical task: Your IT operating budget grew 25% this year due to rising cloud server and software license bills, and leadership asked you to cut 15% without harming reliability. List the steps you would take, in order, using usage and operational data.",
+      "skillId": "work-4-a-2-a-4-g-12",
+      "type": "practical"
+    }
+  ],
+  "reviewed": false,
+  "roleId": "onet-11-3021-00"
+}

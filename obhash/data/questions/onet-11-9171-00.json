@@ -1,0 +1,336 @@
+{
+  "questions": [
+    {
+      "answerIndex": 2,
+      "difficulty": 2,
+      "explanation": "Funeral managers must give accurate technical information and never claim a casket or vault stops natural decomposition. Confirming preservation or suggesting a vault for that purpose misleads the family.",
+      "form": "A",
+      "id": "onet-11-9171-00-01",
+      "options": [
+        "Confirm that a tightly sealed casket stops all natural breakdown forever",
+        "Suggest adding a concrete outer burial vault to guarantee preservation",
+        "Explain clearly that seals only slow outside moisture and not decay",
+        "Avoid technical details and redirect the discussion toward flower choices"
+      ],
+      "points": 1,
+      "prompt": "A family asks if buying a gasketed metal casket will permanently prevent the body from decomposing. How should you advise them?",
+      "skillId": "work-4-a-4-b-6-b-2",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 0,
+      "difficulty": 3,
+      "explanation": "Irreversible steps like cremation or scheduling cannot proceed while legal authorization is disputed. Relying on whoever called first ignores legal priority rules and exposes the funeral home to liability.",
+      "form": "A",
+      "id": "onet-11-9171-00-02",
+      "options": [
+        "Pause irreversible steps and explain how authorized decision-making must be resolved first",
+        "Follow the instructions of the sibling who contacted the funeral home first to avoid delay",
+        "Recommend cremation right away because it is easier to transport the remains afterward",
+        "Proceed with embalming and schedule the public service while they continue deciding"
+      ],
+      "points": 1,
+      "prompt": "Two adult children disagree on whether their late parent should be buried or cremated, and each asks you to proceed with their choice. What is the best procedural advice?",
+      "skillId": "work-4-a-4-b-6-b-2",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 3,
+      "difficulty": 1,
+      "explanation": "Confirming a service requires checking room, vehicle, and staff availability plus setup and turnover time. The obituary draft can be completed afterward without blocking the time slot.",
+      "form": "A",
+      "id": "onet-11-9171-00-03",
+      "options": [
+        "That next month's casket and supply order is already approved",
+        "That the family has finished writing and editing the obituary",
+        "That all staff vacation schedules for next year are finalized",
+        "That the chapel, vehicles, and staff have free buffer time"
+      ],
+      "points": 1,
+      "prompt": "You are booking a large funeral service in your main chapel for Friday morning. What must you verify on the schedule before confirming with the family?",
+      "skillId": "work-4-a-2-b-5-a-4",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 1,
+      "difficulty": 2,
+      "explanation": "Staggering start times lets you serve both families while managing parking, traffic, and staff support. Booking both at the exact same hour overwhelms limited parking and risks mixing mourners.",
+      "form": "A",
+      "id": "onet-11-9171-00-04",
+      "options": [
+        "Book both at the exact same time and ask guests to park on nearby streets",
+        "Stagger the start times so arrivals, parking, and staff do not overlap",
+        "Cancel one family's viewing and move it to the following Tuesday morning",
+        "Place both families in the same chapel and divide the room with curtains"
+      ],
+      "points": 1,
+      "prompt": "Two families request viewings in adjacent chapels at the same hour on Saturday. Both expect large crowds, and your parking lot has limited space. What is the best scheduling decision?",
+      "skillId": "work-4-a-2-b-5-a-4",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 1,
+      "difficulty": 2,
+      "explanation": "Tracking who received the certificate and confirming a collection window keeps the filing on schedule. Leaving it in a general tray risks misplacement and delays burial or cremation permits.",
+      "form": "A",
+      "id": "onet-11-9171-00-05",
+      "options": [
+        "Drop it in the clinic's general mail tray without asking who handles certificates",
+        "Give it to designated staff, record their name, and confirm when to collect",
+        "Ask the clinic receptionist to sign the medical section if the doctor is away",
+        "Leave the personal details section blank until the physician completes the form"
+      ],
+      "points": 1,
+      "prompt": "You deliver a death certificate to a medical clinic for the attending doctor's signature. What should you do at the clinic to prevent delays or lost paperwork?",
+      "skillId": "work-4-a-3-a-1-j-5",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 3,
+      "difficulty": 3,
+      "explanation": "Chain-of-custody rules require releasing cremated remains only to the authorizing person or someone they designate. Checking a shared surname or taking a new receipt does not establish release authority.",
+      "form": "A",
+      "id": "onet-11-9171-00-06",
+      "options": [
+        "Release the urn right away after checking that their photo ID shares the surname",
+        "Hand over the urn once they sign a standard pickup receipt at the front desk",
+        "Refuse release until they obtain a formal court order granting custody rights",
+        "Verify approval from the authorizing relative before releasing the urn"
+      ],
+      "points": 1,
+      "prompt": "A family member arrives unexpectedly at reception to pick up a loved one's cremated remains, but a different relative signed the cremation authorization. What should you do?",
+      "skillId": "work-4-a-3-a-1-j-5",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 0,
+      "difficulty": 1,
+      "explanation": "Total inventory value equals quantity multiplied by unit cost, which uses the asterisk operator in =C2*D2. Using SUM adds the quantity and the price together instead of multiplying them.",
+      "form": "A",
+      "id": "onet-11-9171-00-07",
+      "options": [
+        "=C2*D2",
+        "=SUM(C2:D2)",
+        "=C2+D2",
+        "=AVERAGE(C2,D2)"
+      ],
+      "points": 1,
+      "prompt": "In Microsoft Excel, your casket inventory sheet lists the quantity in stock in column C and unit cost in column D. Which formula calculates total value for row 2?",
+      "skillId": "excel",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 2,
+      "difficulty": 2,
+      "explanation": "SUMIF checks the service column first, matches \"Cremation\", and then adds the corresponding values from column F. Swapping the two ranges puts text criteria against balance numbers and returns zero.",
+      "form": "A",
+      "id": "onet-11-9171-00-08",
+      "options": [
+        "Use =SUMIF(F2:F100, \"Cremation\", B2:B100) in the summary cell",
+        "Use =COUNTIF(B2:B100, \"Cremation\", F2:F100) in the summary cell",
+        "Use =SUMIF(B2:B100, \"Cremation\", F2:F100) in the summary cell",
+        "Use =AVERAGEIF(B2:B100, \"Cremation\", F2:F100) for the total"
+      ],
+      "points": 1,
+      "prompt": "You track cases in Microsoft Excel with service type in column B (\"Burial\" or \"Cremation\") and balance due in column F. How do you total unpaid balances only for cremation cases?",
+      "skillId": "excel",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 0,
+      "difficulty": 2,
+      "explanation": "A memorial loop needs both an automatic advance time on every slide and the loop setting turned on. Turning on loop while leaving transitions on mouse click leaves the screen stuck on the first slide.",
+      "form": "A",
+      "id": "onet-11-9171-00-09",
+      "options": [
+        "Set automatic slide advance timings and select Loop continuously until Esc",
+        "Select Loop continuously until Esc while leaving slides set to On Mouse Click",
+        "Set automatic slide timings and leave the presentation to stop after one run",
+        "Insert all photos as linked files so the deck advances only when clicked"
+      ],
+      "points": 1,
+      "prompt": "You are building a memorial tribute slideshow in Microsoft PowerPoint to loop silently on a chapel screen during a two-hour visitation. Which setup ensures it runs continuously without manual clicks?",
+      "skillId": "sw-microsoft-powerpoint",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 2,
+      "difficulty": 3,
+      "explanation": "Editing the Slide Master updates shared graphic elements like logos alongside layout placeholders across the deck. Find and Replace and the Header and Footer dialog only handle text, not images.",
+      "form": "A",
+      "id": "onet-11-9171-00-10",
+      "options": [
+        "Run Find and Replace across the deck so every slide element updates together",
+        "Open the Header and Footer box to replace both the phone text and logo image",
+        "Update the Slide Master layouts so the logo and footer change across slides",
+        "Change the first slide manually and copy its formatting with Format Painter"
+      ],
+      "points": 1,
+      "prompt": "Your community pre-planning deck in Microsoft PowerPoint has 40 slides, and you must update both the funeral home's logo and phone number across every slide consistently. What should you edit?",
+      "skillId": "sw-microsoft-powerpoint",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 1,
+      "difficulty": 1,
+      "explanation": "Expressing sympathy and guiding the family through decisions one step at a time builds trust and reduces overwhelm. Pushing merchandise catalogs or payment forms first makes a stressful meeting harder.",
+      "form": "A",
+      "id": "onet-11-9171-00-11",
+      "options": [
+        "Hand them the full merchandise catalog immediately and ask them to pick a package",
+        "Offer condolences, listen to their wishes, and guide them step by step",
+        "Ask them to complete all legal and payment forms before discussing the service",
+        "Recommend your highest-priced package first to save them time choosing options"
+      ],
+      "points": 1,
+      "prompt": "A grieving family arrives for an arrangement meeting and seems overwhelmed by decisions. What is the best way to begin the conversation?",
+      "skillId": "onet-customer-and-personal-service",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 3,
+      "difficulty": 2,
+      "explanation": "Empathy, direct accountability, and a practical remedy such as corrected keepsake programs help restore trust with a grieving family. Blaming the proof approval or shifting blame to a printer worsens their distress.",
+      "form": "A",
+      "id": "onet-11-9171-00-12",
+      "options": [
+        "Explain that they approved the draft proof, so the funeral home bears no blame",
+        "Offer a small discount only if they agree not to post a public review online",
+        "Ask the printing vendor to call the family directly to apologize for the error",
+        "Acknowledge their feelings, apologize sincerely, and offer corrected reprints"
+      ],
+      "points": 1,
+      "prompt": "After a burial service, a family calls upset because the printed programs listed their mother's middle name incorrectly. They feel the mistake hurt the service. How should you respond?",
+      "skillId": "onet-customer-and-personal-service",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 3,
+      "difficulty": 2,
+      "explanation": "Addressing the behavior directly with the team and auditing completed logs keeps fleet safety reliable before services. Doing the checks yourself or removing the form bypasses accountability and increases breakdown risk.",
+      "form": "A",
+      "id": "onet-11-9171-00-13",
+      "options": [
+        "Complete the inspection checklist yourself before every service so staff can rest",
+        "Remove the checklist from the garage so staff can depart faster for services",
+        "Wait until a vehicle breaks down during a procession before addressing the habit",
+        "Meet with the attendants to reinforce the checklist rule and review logs weekly"
+      ],
+      "points": 1,
+      "prompt": "You notice two funeral attendants repeatedly skipping the vehicle inspection checklist before funeral processions to save time. How should you address this as manager?",
+      "skillId": "onet-administration-and-management",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 1,
+      "difficulty": 3,
+      "explanation": "Adapting service offerings with meaningful memorial, gathering, and keepsake options for cremation families meets real community demand while improving revenue. Dropping cremation or pricing it higher than burial drives families to competitors.",
+      "form": "A",
+      "id": "onet-11-9171-00-14",
+      "options": [
+        "Stop offering direct cremation altogether so families must choose traditional burials",
+        "Create meaningful cremation memorial packages and tribute options for families",
+        "Raise the base price of direct cremation above traditional burial to recover lost margin",
+        "Cut embalming and facility maintenance budgets immediately without reviewing client demand"
+      ],
+      "points": 1,
+      "prompt": "Over the past year, direct cremations rose sharply at your funeral home while traditional casketed burials declined, lowering revenue per case. As manager, what is the best strategic response?",
+      "skillId": "onet-administration-and-management",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 2,
+      "difficulty": 1,
+      "explanation": "Proactively greeting the guest, assisting with their coat, and escorting them removes stress and supports the family. Waiting to be asked or pulling the family away from guests leaves visitors uncomfortable.",
+      "form": "A",
+      "id": "onet-11-9171-00-15",
+      "options": [
+        "Wait at your desk until the guest walks over to ask for directions",
+        "Point silently down the hallway toward the chapel from across the lobby",
+        "Approach warmly, offer to take their coat, and guide them to a seat",
+        "Ask a member of the grieving family to stop greeting guests and help them"
+      ],
+      "points": 1,
+      "prompt": "During a busy visitation, you see an elderly guest looking confused near the lobby and holding a heavy coat while searching for the chapel. What should you do?",
+      "skillId": "onet-service-orientation",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 0,
+      "difficulty": 2,
+      "explanation": "Learning about the family's customs and accommodating their preparation rituals within safe facility procedures honors their needs. Forcing a standard routine or refusing support dismisses what matters most to them.",
+      "form": "A",
+      "id": "onet-11-9171-00-16",
+      "options": [
+        "Ask respectfully about their customs and arrange space to support them",
+        "Follow your standard preparation routine so the schedule stays unchanged",
+        "Explain that outside rituals are not permitted inside the preparation area",
+        "Tell the family to handle all rituals off-site before bringing the body back"
+      ],
+      "points": 1,
+      "prompt": "A family from a faith tradition unfamiliar to your staff requests specific washing and dressing rituals before the funeral. How should you show strong service orientation?",
+      "skillId": "onet-service-orientation",
+      "type": "mcq"
+    },
+    {
+      "checklist": [
+        "Confirms a new date and time with the cemetery, officiant, and internal staff before promising it to the family",
+        "Contacts the family promptly to explain the weather change and confirm the updated schedule",
+        "Updates facility bookings, vehicles, and external vendors such as florists or obituary notices"
+      ],
+      "difficulty": 2,
+      "form": "A",
+      "id": "onet-11-9171-00-17",
+      "points": 3,
+      "prompt": "A cemetery calls to say heavy rain has flooded the burial plot, so tomorrow's graveside service must move by two days. In 2 to 5 sentences, explain how you would reschedule the activities and notify everyone.",
+      "skillId": "work-4-a-2-b-5-a-4",
+      "type": "short"
+    },
+    {
+      "checklist": [
+        "Verifies that all items and certificate copies match the inventory log and are undamaged",
+        "Confirms the recipient's identity and authorization to receive the belongings and documents",
+        "Obtains a dated signature or written receipt documenting the handoff in the case file"
+      ],
+      "difficulty": 2,
+      "form": "A",
+      "id": "onet-11-9171-00-18",
+      "points": 3,
+      "prompt": "You need to deliver a deceased person's wedding ring, glasses, and three certified copies of the death certificate to the authorized family representative. In 2 to 5 sentences, describe how you prepare, deliver, and record this handoff.",
+      "skillId": "work-4-a-3-a-1-j-5",
+      "type": "short"
+    },
+    {
+      "checklist": [
+        "Uses a formula or conditional formatting to flag rows where stock count is at or below the reorder level",
+        "Converts the data to a table or selects all columns before sorting or filtering so item rows stay intact",
+        "Filters or sorts by the flagged status or low stock values to generate the weekly order list"
+      ],
+      "difficulty": 2,
+      "form": "A",
+      "id": "onet-11-9171-00-19",
+      "points": 3,
+      "prompt": "Your funeral home tracks 200 memorial merchandise items in Microsoft Excel, including stock counts and reorder levels in separate columns. In 2 to 5 sentences, explain how you would highlight low-stock items and sort them for weekly ordering.",
+      "skillId": "excel",
+      "type": "short"
+    },
+    {
+      "checklist": [
+        "Contact the medical office first to get an estimated release timeline before advising the family",
+        "Explain the procedural hold clearly and honestly to the family without guessing an exact release hour",
+        "Advise the family on practical options, such as holding a memorial service without the body or postponing the viewing",
+        "Confirm the family's chosen option and update all affected bookings, including chapel, officiant, and cemetery",
+        "Communicate the revised schedule to traveling relatives or obituary contacts and monitor the medical office for release updates"
+      ],
+      "difficulty": 3,
+      "form": "A",
+      "id": "onet-11-9171-00-20",
+      "points": 5,
+      "prompt": "Practical task: An official medical review delays release of a body, and the family already has relatives flying in for a funeral in two days. List the steps, in order, to advise the family and adjust the plan.",
+      "skillId": "work-4-a-4-b-6-b-2",
+      "type": "practical"
+    }
+  ],
+  "reviewed": false,
+  "roleId": "onet-11-9171-00"
+}

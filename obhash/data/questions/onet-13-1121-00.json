@@ -1,0 +1,336 @@
+{
+  "questions": [
+    {
+      "answerIndex": 1,
+      "difficulty": 2,
+      "explanation": "A clear reply that cites the signed agreement answers the client directly and sets accurate expectations. Promising to waive fees without approval can create billing conflicts with the caterer.",
+      "form": "A",
+      "id": "onet-13-1121-00-01",
+      "options": [
+        "Tell the client to check the original catering contract themselves",
+        "Explain the late guest fee clearly using the signed agreement",
+        "Promise to waive the extra fee before asking the catering team",
+        "Forward the client message directly to the venue kitchen manager"
+      ],
+      "points": 1,
+      "prompt": "A client emails to ask why their catering bill increased after they added 15 late guests. What should your reply do first?",
+      "skillId": "work-4-a-4-a-8-c-6",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 3,
+      "difficulty": 3,
+      "explanation": "Addressing the immediate comfort issue by dispatching building staff and confirming the fix resolves the complaint quickly. Promising a future discount alone leaves attendees uncomfortable during the event.",
+      "form": "A",
+      "id": "onet-13-1121-00-02",
+      "options": [
+        "Apologize warmly and promise to adjust the bill after the event ends",
+        "Explain that venue staff control the heating and share their contact",
+        "Wait until evening to reply so you can inspect every room together",
+        "Apologize, send building staff to fix the heat, and confirm the fix"
+      ],
+      "points": 1,
+      "prompt": "A conference client emails angrily that a morning breakout room was freezing and wants immediate action. How should you respond?",
+      "skillId": "work-4-a-4-a-8-c-6",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 2,
+      "difficulty": 1,
+      "explanation": "Checking the setup sheet against the latest confirmed requirements and floor plan ensures staff prepare the exact layout requested. Early sales estimates often change during planning.",
+      "form": "A",
+      "id": "onet-13-1121-00-03",
+      "options": [
+        "Last year's setup notes from a similar client event",
+        "The verbal estimate you gave during the first sales call",
+        "The client's latest confirmed requirements and floor plan",
+        "A sample layout template saved by the marketing department"
+      ],
+      "points": 1,
+      "prompt": "Before sending the final room setup sheet to venue staff, what should you check it against?",
+      "skillId": "work-4-a-2-a-2-a-1",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 0,
+      "difficulty": 2,
+      "explanation": "Comparing every billed item and rate against the contract and site logs catches overcharges or unapproved equipment. Staying within the total budget does not guarantee individual charges are accurate.",
+      "form": "A",
+      "id": "onet-13-1121-00-04",
+      "options": [
+        "Match each billed item and rate to the contract and site logs",
+        "Confirm that the invoice total fits inside the client's overall budget",
+        "Ask the venue reception desk whether the crew arrived on both mornings",
+        "Verify that the supplier's mailing address matches your vendor contact list"
+      ],
+      "points": 1,
+      "prompt": "You receive the final invoice from an audio-visual supplier after a two-day conference. How do you verify its accuracy?",
+      "skillId": "work-4-a-2-a-2-a-1",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 0,
+      "difficulty": 2,
+      "explanation": "You must confirm that extra charges were authorized and priced as agreed before approving payment. Paying immediately without verification wastes budget, while altering an invoice silently causes disputes.",
+      "form": "A",
+      "id": "onet-13-1121-00-05",
+      "options": [
+        "After verifying the change was requested and matches agreed rates",
+        "Immediately, so the supplier keeps working with you on future events",
+        "Only after the client has paid their final post-event balance in full",
+        "After removing the extra charge yourself without notifying the vendor"
+      ],
+      "points": 1,
+      "prompt": "A stage decorator's invoice includes an extra charge for a last-minute backdrop change. When should you approve payment?",
+      "skillId": "work-4-a-2-b-1-c-2",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 2,
+      "difficulty": 3,
+      "explanation": "Releasing funds without a signed contract creates financial risk if terms are disputed or the speaker cancels. Securing signatures first lets you authorize the deposit safely while holding the date.",
+      "form": "A",
+      "id": "onet-13-1121-00-06",
+      "options": [
+        "Release the deposit now so you do not lose the speaker's date",
+        "Drop the speaker immediately and hire a backup without client input",
+        "Get the contract signed first, then approve the deposit payment",
+        "Tell the speaker they must wait until one month after the event ends"
+      ],
+      "points": 1,
+      "prompt": "A speaker requests an advance deposit today, before signing the agreement, to hold your event date. What should you do?",
+      "skillId": "work-4-a-2-b-1-c-2",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 3,
+      "difficulty": 1,
+      "explanation": "Using the minus operator subtracts the actual cost in D4 from the planned cost in C4. SUM adds both amounts together instead of finding the remaining budget.",
+      "form": "A",
+      "id": "onet-13-1121-00-07",
+      "options": [
+        "=SUM(C4:D4)",
+        "=D4+C4",
+        "=COUNT(C4:D4)",
+        "=C4-D4"
+      ],
+      "points": 1,
+      "prompt": "In an Excel event budget, cell C4 holds the planned cost and D4 holds the actual cost. Which formula subtracts actual from planned?",
+      "skillId": "excel",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 1,
+      "difficulty": 2,
+      "explanation": "COUNTIF counts every cell in the range that matches the word Vegetarian. COUNT only counts numeric values rather than matching text entries.",
+      "form": "A",
+      "id": "onet-13-1121-00-08",
+      "options": [
+        "=COUNT(F2:F250,\"Vegetarian\")",
+        "=COUNTIF(F2:F250,\"Vegetarian\")",
+        "=SUMIF(F2:F250,\"Vegetarian\")",
+        "=VLOOKUP(\"Vegetarian\",F2:F250,1)"
+      ],
+      "points": 1,
+      "prompt": "An Excel guest list has meal choices in cells F2:F250. Which formula counts how many guests chose \"Vegetarian\"?",
+      "skillId": "excel",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 3,
+      "difficulty": 2,
+      "explanation": "Adding the logo in Slide Master view places it consistently across all slides using that layout. Pasting it onto individual slides by eye takes longer and causes uneven placement.",
+      "form": "A",
+      "id": "onet-13-1121-00-09",
+      "options": [
+        "Paste the logo onto each individual slide and align it by eye",
+        "Insert the logo into the speaker notes pane under every slide",
+        "Group the logo with the title text box on the opening slide only",
+        "Add the logo to the main layout inside Slide Master view"
+      ],
+      "points": 1,
+      "prompt": "You are building a sponsor pitch deck in PowerPoint and want the event logo in the same corner of every slide. What should you use?",
+      "skillId": "sw-microsoft-powerpoint",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 1,
+      "difficulty": 3,
+      "explanation": "Keep Source Formatting preserves each speaker's original theme, fonts, and editable content. Pasting slides as static images locks colors but breaks animations and blocks last-minute edits.",
+      "form": "A",
+      "id": "onet-13-1121-00-10",
+      "options": [
+        "Select Use Destination Theme so PowerPoint adjusts every slide",
+        "Choose Keep Source Formatting when pasting each slide",
+        "Paste every slide as a static image so the colors cannot shift",
+        "Click Reset Slide Layout on each page right after pasting it"
+      ],
+      "points": 1,
+      "prompt": "You combine four speakers' PowerPoint decks into one main file, and each slide changes to match your template colors. How do you preserve their original look?",
+      "skillId": "sw-microsoft-powerpoint",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 0,
+      "difficulty": 1,
+      "explanation": "Understanding the client's goals, audience size, and budget guides every venue and vendor choice. Booking a ballroom beforehand risks choosing a space that does not fit their needs.",
+      "form": "A",
+      "id": "onet-13-1121-00-11",
+      "options": [
+        "Ask about their event goals, audience, and budget",
+        "Book a hotel ballroom right away before rooms fill up",
+        "Send a catering menu from another client's recent gala",
+        "Print name badges using last year's employee directory"
+      ],
+      "points": 1,
+      "prompt": "You meet a new client for the first time to plan a company seminar. What should you do first?",
+      "skillId": "onet-customer-and-personal-service",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 2,
+      "difficulty": 2,
+      "explanation": "Coordinating accessible seating and a stage ramp ahead of time ensures both the guest and panelist can participate fully. Waiting until event morning risks missing equipment or unsafe setups.",
+      "form": "A",
+      "id": "onet-13-1121-00-12",
+      "options": [
+        "Ask the panelist to sit in the front row instead of joining the stage",
+        "Wait until event morning to ask venue staff where ramps are stored",
+        "Confirm accessible seating and a safe stage ramp with the venue",
+        "Tell the guest to arrive two hours early to find an open aisle seat"
+      ],
+      "points": 1,
+      "prompt": "A week before a conference, a guest requests step-free seating and a panelist needs wheelchair stage access. What should you do?",
+      "skillId": "onet-customer-and-personal-service",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 2,
+      "difficulty": 2,
+      "explanation": "Combining door signage, digital alerts, and briefed staff reaches attendees whether they check phones or follow hallways. Relying on printed schedules or late emails leaves guests at the wrong room.",
+      "form": "A",
+      "id": "onet-13-1121-00-13",
+      "options": [
+        "Rely on the printed morning schedule and let guests ask at the desk",
+        "Tell only the workshop presenter and wait for attendees to arrive",
+        "Post signs at the old room, send an app alert, and brief staff",
+        "Include a note about the room change in the next morning's email"
+      ],
+      "points": 1,
+      "prompt": "An afternoon workshop must move to a larger room after registration overflows. How should you inform attendees clearly?",
+      "skillId": "onet-communications-and-media",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 0,
+      "difficulty": 3,
+      "explanation": "Sharing a prompt, transparent announcement with the confirmed replacement maintains trust with attendees, sponsors, and media. Waiting until opening remarks surprises guests and undermines credibility.",
+      "form": "A",
+      "id": "onet-13-1121-00-14",
+      "options": [
+        "Send a clear update naming the new speaker across all channels",
+        "Wait until opening remarks on stage to introduce the new speaker",
+        "Remove the old name quietly from the website without notifying guests",
+        "Cancel press access for the summit to avoid questions about the change"
+      ],
+      "points": 1,
+      "prompt": "A public summit's headline speaker cancels two days before opening, and a qualified replacement is confirmed. How should you announce this?",
+      "skillId": "onet-communications-and-media",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 1,
+      "difficulty": 1,
+      "explanation": "Seventy-two hours before Friday at 18:00 is Tuesday at 18:00, and late additions depend on available stock. The clause does not guarantee acceptance of extra guests after the deadline.",
+      "form": "A",
+      "id": "onet-13-1121-00-15",
+      "options": [
+        "You are guaranteed approval to add 25 guests on Friday morning",
+        "The count is due Tuesday 18:00; late adds depend on stock",
+        "No guest count is required until guests sit down on Friday night",
+        "The caterer promises to cover any late guest increases on Thursday"
+      ],
+      "points": 1,
+      "prompt": "A catering contract states: \"Final guest count is due 72 hours before service; increases under 10% may be accepted later if stock allows.\" For a 100-guest dinner on Friday at 18:00, what does this mean?",
+      "skillId": "onet-reading-comprehension",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 3,
+      "difficulty": 2,
+      "explanation": "The agreement forbids a podium and requires technicians to advance slides from offstage. Providing a podium and giving the speaker a clicker breaks both requirements.",
+      "form": "A",
+      "id": "onet-13-1121-00-16",
+      "options": [
+        "Giving the speaker a wireless lapel mic clipped to their collar",
+        "Setting a floor display at the front edge facing toward the stage",
+        "Having an offstage audio-visual technician advance the slide deck",
+        "Placing a podium on stage with a remote clicker for the speaker"
+      ],
+      "points": 1,
+      "prompt": "A speaker agreement states: \"Provide one wireless lapel microphone, a front-stage screen showing current slides, and no podium. Technicians must advance slides from offstage.\" Which setup fails to follow this?",
+      "skillId": "onet-reading-comprehension",
+      "type": "mcq"
+    },
+    {
+      "checklist": [
+        "Cross-checks registration entries against payment records and hotel rooming lists",
+        "Verifies spelling of names, session choices, and special dietary or access needs",
+        "Contacts attendees or updates the master record before sending lists to printers and hotel staff"
+      ],
+      "difficulty": 2,
+      "form": "A",
+      "id": "onet-13-1121-00-17",
+      "points": 3,
+      "prompt": "Two days before a three-day summit, you must verify the final attendee registration list before printing badges and confirming hotel room blocks. In 2 to 5 sentences, explain what records you would cross-check and how you would fix mismatches.",
+      "skillId": "work-4-a-2-a-2-a-1",
+      "type": "short"
+    },
+    {
+      "checklist": [
+        "Obtains written price quotes from the venue and security supplier before confirming",
+        "Gets written approval from an authorized client representative for the extra cost",
+        "Records the approved change order and updates the event financial log for billing"
+      ],
+      "difficulty": 2,
+      "form": "A",
+      "id": "onet-13-1121-00-18",
+      "points": 3,
+      "prompt": "Halfway through a corporate seminar, the client asks you onsite to add two extra hours of security and an afternoon coffee break not in the budget. In 2 to 5 sentences, explain how you verify costs and authorize these additions.",
+      "skillId": "work-4-a-2-b-1-c-2",
+      "type": "short"
+    },
+    {
+      "checklist": [
+        "Places each supplier in its own row or column with matching cost categories",
+        "Multiplies the per-person rate by 200 guests using a formula",
+        "Uses SUM to calculate each supplier's full total for side-by-side comparison"
+      ],
+      "difficulty": 2,
+      "form": "A",
+      "id": "onet-13-1121-00-19",
+      "points": 3,
+      "prompt": "You receive catering quotes from three suppliers for a 200-guest dinner, each listing room rental, per-person food, and service fees separately. In 2 to 5 sentences, describe how you would structure and calculate a fair comparison in Excel.",
+      "skillId": "excel",
+      "type": "short"
+    },
+    {
+      "checklist": [
+        "Acknowledges the client's email promptly and thanks them for sharing specific concerns",
+        "Reviews registration logs, catering orders, and audio-visual contracts to check each claim",
+        "Interviews onsite staff or suppliers to confirm what caused the check-in and meal issues",
+        "Determines fair remedies or billing adjustments with suppliers and internal approvers",
+        "Sends a clear written reply explaining findings, fixes made, and next steps for the bill"
+      ],
+      "difficulty": 3,
+      "form": "A",
+      "id": "onet-13-1121-00-20",
+      "points": 5,
+      "prompt": "Practical task: After a two-day conference, your main client emails complaining about slow check-in, missing vegetarian meals, and an unexpected audio-visual charge. List the steps, in order, you would take to investigate and respond professionally.",
+      "skillId": "work-4-a-4-a-8-c-6",
+      "type": "practical"
+    }
+  ],
+  "reviewed": false,
+  "roleId": "onet-13-1121-00"
+}

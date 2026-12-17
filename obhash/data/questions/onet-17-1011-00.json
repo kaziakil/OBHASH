@@ -1,0 +1,336 @@
+{
+ "roleId": "onet-17-1011-00",
+ "reviewed": false,
+ "questions": [
+  {
+   "id": "onet-17-1011-00-01",
+   "skillId": "work-4-a-2-b-2-o-16",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 2,
+   "prompt": "A contractor cannot tell from your floor plans how much headroom there is under a stair landing, or how thick the floors are. Which drawing should you add?",
+   "options": [
+    "A larger-scale floor plan of the stair",
+    "A section cut through the stair and floors",
+    "An elevation of the outside wall by the stair",
+    "A reflected ceiling plan of the stair hall"
+   ],
+   "answerIndex": 1,
+   "explanation": "A section cuts through the building vertically, so it shows headroom and floor thickness. A larger plan gives more detail but still looks straight down.",
+   "points": 1
+  },
+  {
+   "id": "onet-17-1011-00-02",
+   "skillId": "work-4-a-2-b-2-o-16",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 3,
+   "prompt": "Tomorrow a client must choose between two window positions for a living room. The client finds plans hard to read and cares most about how the room will feel. You have half a day to prepare. What should you show?",
+   "options": [
+    "One highly realistic image of the option that you prefer",
+    "Simple eye-level views of both options from the same point",
+    "Enlarged plans of both options with all dimensions added",
+    "Outside elevations of both options with materials shown"
+   ],
+   "answerIndex": 1,
+   "explanation": "Matching eye-level views let the client compare how the room feels without reading plans. One polished image of your favourite pushes the client and gives nothing to compare.",
+   "points": 1
+  },
+  {
+   "id": "onet-17-1011-00-03",
+   "skillId": "work-4-a-3-b-2-b-2",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 1,
+   "prompt": "An office in a hot, sunny place has large windows that face strong sun. The client wants to use less energy for cooling. Which design choice helps most before the heat enters the building?",
+   "options": [
+    "Heavy curtains hung inside the glass",
+    "Shading fixed on the outside of the glass",
+    "A larger air conditioning unit on the roof",
+    "Dark floor tiles next to the windows"
+   ],
+   "answerIndex": 1,
+   "explanation": "Outside shading stops the sun before it passes through the glass. Curtains block the light, but much of the heat is already inside the room by then.",
+   "points": 1
+  },
+  {
+   "id": "onet-17-1011-00-04",
+   "skillId": "work-4-a-3-b-2-b-2",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 2,
+   "prompt": "A school design will collect rain from the roof to flush toilets and water the garden. The water will not be treated for drinking. Which feature must the design include?",
+   "options": [
+    "A joint that lets rainwater fill the drinking taps in dry months",
+    "A clear tank placed in full sun to keep the stored water warm",
+    "Separate, labelled pipes that keep it apart from drinking water",
+    "An open tank at ground level so that pupils can see the water"
+   ],
+   "answerIndex": 2,
+   "explanation": "Untreated rainwater can make people ill, so it must never mix with or be mistaken for drinking water. Warm, sunlit or open tanks help algae and insects to grow.",
+   "points": 1
+  },
+  {
+   "id": "onet-17-1011-00-05",
+   "skillId": "work-4-a-4-a-2-j-6",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 2,
+   "prompt": "The client approved the office layout last month. At today's drawing review, the client asks for one more meeting room. The engineers have already started work on the approved layout. How should you respond?",
+   "options": [
+    "Agree at once and add the room to the next drawing issue",
+    "Say that approved layouts cannot be changed at this stage",
+    "Add the room and tell the client about the extra cost later",
+    "Explain the effect on space, cost and time, then ask for a decision"
+   ],
+   "answerIndex": 3,
+   "explanation": "The client may change the design, but needs to know the effects before deciding. Agreeing at once hides the cost of redoing the engineers' work.",
+   "points": 1
+  },
+  {
+   "id": "onet-17-1011-00-06",
+   "skillId": "work-4-a-4-a-2-j-6",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 3,
+   "prompt": "A client's director wants a fully open office so that teams talk more. Staff at the same meeting say that noise already makes their work difficult. The floor area is fixed. What is the best next step?",
+   "options": [
+    "Draw the open plan, because the director pays for the project",
+    "Draw closed rooms for all staff, because they use the space daily",
+    "Ask the client to settle the matter and call you with the result",
+    "Ask which tasks need quiet, then show layouts with both kinds of space"
+   ],
+   "answerIndex": 3,
+   "explanation": "Both needs are real, so learning about the tasks lets you test layouts that meet both. Following only one side leaves a known problem in the design.",
+   "points": 1
+  },
+  {
+   "id": "onet-17-1011-00-07",
+   "skillId": "sw-autodesk-autocad",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 1,
+   "prompt": "In AutoCAD, you want to print one floor plan with furniture for the client and the same plan without furniture for the builder. How should you draw the furniture?",
+   "options": [
+    "In a lighter colour on the same layer as the walls",
+    "In a second copy of the whole floor plan",
+    "On its own layer that can be turned off",
+    "With thinner lines grouped with the walls"
+   ],
+   "answerIndex": 2,
+   "explanation": "A separate layer can be switched off for one print and on for the other. A second copy works at first, but every later wall change must then be made twice.",
+   "points": 1
+  },
+  {
+   "id": "onet-17-1011-00-08",
+   "skillId": "sw-autodesk-autocad",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 2,
+   "prompt": "A simple door symbol was inserted 60 times in an AutoCAD plan as the same block. The shape of the symbol must now change everywhere, while every door stays in its place. What is the best way?",
+   "options": [
+    "Edit the block definition once",
+    "Explode all 60 doors and edit the lines",
+    "Scale each door until the shape looks right",
+    "Draw the new symbol over each old one"
+   ],
+   "answerIndex": 0,
+   "explanation": "All copies of a block follow its definition, so one edit updates every door. Exploding breaks this link and leaves 60 separate drawings to edit.",
+   "points": 1
+  },
+  {
+   "id": "onet-17-1011-00-09",
+   "skillId": "sw-autodesk-revit",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 2,
+   "prompt": "In Revit, 40 windows use one type, and their width is a type parameter. The client wants 12 of them to be wider. The other 28 must stay the same. What should you do?",
+   "options": [
+    "Change the width in the type that all 40 windows use",
+    "Draw detail lines around the 12 windows to show the new width",
+    "Type the new width by hand in the window schedule on the sheet",
+    "Duplicate the type, set the new width and apply it to the 12"
+   ],
+   "answerIndex": 3,
+   "explanation": "A type parameter changes every window of that type, so the 12 need a type of their own. Changing the width in the existing type would widen all 40.",
+   "points": 1
+  },
+  {
+   "id": "onet-17-1011-00-10",
+   "skillId": "sw-autodesk-revit",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 3,
+   "prompt": "Your Revit model links the structural engineer's model. After you reload the latest version, a column stands in the middle of a doorway. What should you do?",
+   "options": [
+    "Open the engineer's model and move the column to clear the door",
+    "Hide the column in your plan views so that the drawings look right",
+    "Report the clash to the engineer and agree which element will move",
+    "Copy the column into your model and place the copy beside the door"
+   ],
+   "answerIndex": 2,
+   "explanation": "The column carries load and belongs to the engineer, so the solution must be agreed. Hiding or copying it leaves two sets of drawings that do not match.",
+   "points": 1
+  },
+  {
+   "id": "onet-17-1011-00-11",
+   "skillId": "onet-design",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 1,
+   "prompt": "In the plan for a small clinic, visitors must walk past the treatment rooms before they find the reception desk. What is the best change to the layout?",
+   "options": [
+    "Put more signs on the doors of the treatment rooms",
+    "Place the reception desk in clear view of the entrance",
+    "Make the corridor past the treatment rooms wider",
+    "Put a second waiting area beside the treatment rooms"
+   ],
+   "answerIndex": 1,
+   "explanation": "Visitors find help at once, and patients in treatment keep their privacy. Signs help people to find the way, but they still walk through the private area.",
+   "points": 1
+  },
+  {
+   "id": "onet-17-1011-00-12",
+   "skillId": "onet-design",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 2,
+   "prompt": "In a school plan, classroom doors must open outwards. When open, they block part of a busy corridor, and the corridor cannot be widened. Which design change solves this best?",
+   "options": [
+    "Make each classroom door narrower than planned",
+    "Paint the swing of each door on the corridor floor",
+    "Set the doors back into recesses in the classroom wall",
+    "Fit stronger closers so that the doors shut faster"
+   ],
+   "answerIndex": 2,
+   "explanation": "In a recess, the open door stays out of the path, and it still opens outwards. Narrower doors would make it harder for people, including wheelchair users, to get through.",
+   "points": 1
+  },
+  {
+   "id": "onet-17-1011-00-13",
+   "skillId": "onet-building-and-construction",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 2,
+   "prompt": "After rain, water enters the wall below several new windows. On site, you see that the outside sills slope towards the building. What should you ask the contractor to do?",
+   "options": [
+    "Add a second coat of paint to the inside wall",
+    "Put thicker insulation in the wall below the windows",
+    "Fit heavier glass in the windows that leak",
+    "Re-lay the sills so that they slope outwards"
+   ],
+   "answerIndex": 3,
+   "explanation": "A sill must carry water away from the wall, and these ones lead it in. Paint on the inside hides the stain while the wall stays wet.",
+   "points": 1
+  },
+  {
+   "id": "onet-17-1011-00-14",
+   "skillId": "onet-building-and-construction",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 3,
+   "prompt": "On a site visit, you see a large new hole cut through a concrete beam for an air duct. The hole is not on any drawing. The ceiling below will be closed tomorrow. What should you do first?",
+   "options": [
+    "Have work there stopped and ask the structural engineer to assess it",
+    "Let the ceiling be closed and put the hole on the final record drawings",
+    "Tell the contractor to fill the hole with mortar before the ceiling closes",
+    "Put the hole in your monthly site report so that the client is informed"
+   ],
+   "answerIndex": 0,
+   "explanation": "A hole can weaken a beam, and only the structural engineer can judge whether it is safe. Filling it with mortar hides the damage without showing that the beam is still strong enough.",
+   "points": 1
+  },
+  {
+   "id": "onet-17-1011-00-15",
+   "skillId": "critical-thinking",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 1,
+   "prompt": "The client's old site plan shows a plot 30 metres wide. A new survey shows 28.5 metres. Your building almost fills the width. What should you do?",
+   "options": [
+    "Ask the surveyor to confirm the width before you continue",
+    "Use 30 metres, because the client supplied that plan",
+    "Use the average of the two widths in your drawings",
+    "Continue with the design and let the builder measure it"
+   ],
+   "answerIndex": 0,
+   "explanation": "The difference decides whether the building fits, so the correct width must be known first. An average is a number that neither source supports.",
+   "points": 1
+  },
+  {
+   "id": "onet-17-1011-00-16",
+   "skillId": "critical-thinking",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 2,
+   "prompt": "A contractor wants to replace the specified wall cladding with a cheaper one and says that it \"performs the same\". The only proof is a sales brochure. What should you do before you decide?",
+   "options": [
+    "Compare its test results with each point in the specification",
+    "Accept it if the colour and the panel size are the same",
+    "Ask the contractor to confirm the claim again by email",
+    "Reject it, because a cheaper product is always worse"
+   ],
+   "answerIndex": 0,
+   "explanation": "Test results show whether the product meets the needs for fire, weather and life span. A second statement from the contractor is still only a claim.",
+   "points": 1
+  },
+  {
+   "id": "onet-17-1011-00-17",
+   "skillId": "work-4-a-3-b-2-b-2",
+   "form": "A",
+   "type": "short",
+   "difficulty": 2,
+   "prompt": "You are designing a one-storey village school in a hot, humid climate. The budget for air conditioning is very small. Describe how the building's shape, position and materials can keep the classrooms comfortable.",
+   "checklist": [
+    "Uses cross-ventilation, for example openings on opposite sides that catch the wind",
+    "Reduces sun on walls and windows through orientation, roof overhangs or trees",
+    "Reduces heat from the roof, for example with insulation, a light colour or a ventilated roof space"
+   ],
+   "points": 3
+  },
+  {
+   "id": "onet-17-1011-00-18",
+   "skillId": "work-4-a-4-a-2-j-6",
+   "form": "A",
+   "type": "short",
+   "difficulty": 2,
+   "prompt": "A family asks you to design a house extension. Their list of wishes would cost about twice their budget. Describe how you would handle the next meeting with them.",
+   "checklist": [
+    "Tells the family clearly and early that the list costs more than the budget",
+    "Helps them to separate what they need from what they would like",
+    "Offers options, such as a smaller design or building in stages, and records what is agreed"
+   ],
+   "points": 3
+  },
+  {
+   "id": "onet-17-1011-00-19",
+   "skillId": "sw-autodesk-autocad",
+   "form": "A",
+   "type": "short",
+   "difficulty": 2,
+   "prompt": "Your AutoCAD file has a floor plan drawn at full size. You need one printed sheet with the whole plan at 1:100 and one stair detail at 1:20. Explain how you would set up the sheet and check the print.",
+   "checklist": [
+    "Uses a layout with the correct paper size and two viewports, without resizing the drawing itself",
+    "Sets one viewport to 1:100 and the other to 1:20, and locks them or otherwise protects the scale",
+    "Prints at 1:1 from the layout and measures a known length on paper to check the scale"
+   ],
+   "points": 3
+  },
+  {
+   "id": "onet-17-1011-00-20",
+   "skillId": "work-4-a-2-b-2-o-16",
+   "form": "A",
+   "type": "practical",
+   "difficulty": 3,
+   "prompt": "Practical task: A town council has approved your hand sketch for a two-storey community library. In three weeks, you must present drawings that show the council how it will look and help the engineers to start work. List, in order, the steps you would take to prepare the drawings.",
+   "checklist": [
+    "Checks the site survey, the list of required rooms and the local building rules before drawing",
+    "Draws accurate plans to scale for both floors, including stairs, a lift or other step-free access, and structure",
+    "Prepares sections and elevations that match the plans",
+    "Adds images or a model that help people without training to understand the design",
+    "Checks that all drawings agree with each other and have scales, dimensions and titles before issuing them"
+   ],
+   "points": 5
+  }
+ ]
+}

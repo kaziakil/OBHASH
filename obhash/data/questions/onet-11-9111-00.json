@@ -1,0 +1,336 @@
+{
+  "questions": [
+    {
+      "answerIndex": 2,
+      "difficulty": 2,
+      "explanation": "Reviewing specific errors and workflow changes helps find the root cause, such as unclear rules or a software update. Moving tasks to senior staff only hides the problem without fixing it.",
+      "form": "A",
+      "id": "onet-11-9111-00-01",
+      "options": [
+        "Compare the clerk's total errors against staff in a different clinic",
+        "Move all complex coding tasks to senior staff for the next three months",
+        "Review sample errors together and ask about recent workflow changes",
+        "Require the clerk to retake the hiring test before returning to work"
+      ],
+      "points": 1,
+      "prompt": "A clinic manager sees that a medical records clerk made twice as many coding errors last month as usual. Before setting a penalty, what should the manager do first during the review?",
+      "skillId": "work-4-a-2-a-1-d-4",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 0,
+      "difficulty": 3,
+      "explanation": "An annual evaluation should reflect the whole review period, with the recent mistake addressed as a specific coaching item. Lowering the entire year's score lets one recent event distort a full year of strong work.",
+      "form": "A",
+      "id": "onet-11-9111-00-02",
+      "options": [
+        "Weight the full year's documented performance and note the missed chart separately",
+        "Lower the overall annual rating so the nurse takes chart notes more seriously next year",
+        "Delay the annual review for three months to see if any other chart mistakes happen",
+        "Ask coworkers on the same shift to vote on whether the annual rating should drop"
+      ],
+      "points": 1,
+      "prompt": "A ward nurse met every patient-care target all year, but missed one chart note two days before the annual review. How should the clinical director score the nurse's year?",
+      "skillId": "work-4-a-2-a-1-d-4",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 3,
+      "difficulty": 1,
+      "explanation": "Bringing in qualified backup staff and moving non-urgent scans protects patient safety and keeps urgent care running. Asking untrained staff to run diagnostic equipment is unsafe and violates clinic standards.",
+      "form": "A",
+      "id": "onet-11-9111-00-03",
+      "options": [
+        "Cancel every imaging appointment for the entire week until staff return",
+        "Ask an untrained front-desk clerk to run the second scanner today",
+        "Keep everyone waiting until midday before deciding which scans to drop",
+        "Call trained on-call staff and reschedule non-urgent appointments"
+      ],
+      "points": 1,
+      "prompt": "Two imaging technicians call in sick before the morning shift at a busy clinic, leaving only one working scanner staffed. What should the clinic manager do first?",
+      "skillId": "work-4-a-4-b-4-a-13",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 1,
+      "difficulty": 2,
+      "explanation": "Clarifying responsibilities with both team leads removes the root cause of the conflict and prevents transfer delays. Warning staff or moving one worker leaves the unclear workflow in place.",
+      "form": "A",
+      "id": "onet-11-9111-00-04",
+      "options": [
+        "Tell both teams to resolve the disagreement informally during their shift",
+        "Meet both leads to set clear stretcher duties and share the rule",
+        "Move one porter to another unit without changing the transfer process",
+        "Send a memo warning both teams that further disputes will hurt reviews"
+      ],
+      "points": 1,
+      "prompt": "Nurses and porters argue daily over who moves clean stretchers back to the emergency bay, delaying patient transfers. What should the health services manager do?",
+      "skillId": "work-4-a-4-b-4-a-13",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 1,
+      "difficulty": 2,
+      "explanation": "Gathering workflow and reporting requirements from the staff who use the system ensures the chosen software fits daily clinical and records work. Buying on price alone often forces expensive workarounds later.",
+      "form": "A",
+      "id": "onet-11-9111-00-05",
+      "options": [
+        "Buy the software package with the lowest upfront price before staff review",
+        "Map clinic workflows and report needs with clinical and clerical staff",
+        "Ask the vendor to decide which patient record fields the clinics should keep",
+        "Delete old paper archives before testing how the new software handles data"
+      ],
+      "points": 1,
+      "prompt": "A health information manager is planning a new electronic records system for outpatient clinics. What should happen before choosing a software vendor?",
+      "skillId": "work-4-a-2-b-2-b-2",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 3,
+      "difficulty": 3,
+      "explanation": "Delaying the switchover to fix and re-test the data mapping protects patient safety and record accuracy. Launching with missing dates forces error-prone manual fixes during busy clinic hours.",
+      "form": "A",
+      "id": "onet-11-9111-00-06",
+      "options": [
+        "Launch on schedule and ask nurses to retype missing dates during clinic hours",
+        "Hide the date column on summary reports until the vendor fixes the display",
+        "Launch only for new patients and leave older records unreadable for now",
+        "Delay the cutover, fix the migration mapping, and re-verify test reports"
+      ],
+      "points": 1,
+      "prompt": "During a records system upgrade, test reports show 15% of lab orders have missing dates after data migration. Launch is in two days. What should the manager do?",
+      "skillId": "work-4-a-2-b-2-b-2",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 0,
+      "difficulty": 1,
+      "explanation": "`SUM` adds all numeric values in the selected range. `COUNT` only counts how many cells contain numbers, and `TOTAL` is not a valid Excel function.",
+      "form": "A",
+      "id": "onet-11-9111-00-07",
+      "options": [
+        "`=SUM(B2:B25)`",
+        "`=COUNT(B2:B25)`",
+        "`=TOTAL(B2:B25)`",
+        "`=AVERAGE(B2:B25)`"
+      ],
+      "points": 1,
+      "prompt": "A clinic manager tracks monthly supply spending in Excel, with amounts in cells `B2` through `B25`. Which formula calculates the total spending?",
+      "skillId": "excel",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 2,
+      "difficulty": 2,
+      "explanation": "A PivotTable automatically groups rows by `Department` and sums `OvertimeHours` in seconds without manual sorting. Adding rows manually or splitting tabs takes much longer and invites errors.",
+      "form": "A",
+      "id": "onet-11-9111-00-08",
+      "options": [
+        "Sort the sheet by `OvertimeHours` and add each department's numbers manually",
+        "Use conditional formatting to color every row with more than two overtime hours",
+        "Create a PivotTable with `Department` in Rows and `OvertimeHours` in Values",
+        "Copy each department into its own tab and apply a filter on the `Role` column"
+      ],
+      "points": 1,
+      "prompt": "A hospital manager has an Excel table with 4,000 shift rows listing `Department`, `Role`, and `OvertimeHours`. What is the fastest way to view total overtime per department?",
+      "skillId": "excel",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 0,
+      "difficulty": 2,
+      "explanation": "A single clean chart paired with an action-oriented title lets board members see the trend immediately. Dense tables or long paragraphs are hard to read from across a boardroom.",
+      "form": "A",
+      "id": "onet-11-9111-00-09",
+      "options": [
+        "One clear line chart with a takeaway headline per slide",
+        "A full paragraph explaining every weekly clinic number in small text",
+        "A pasted screenshot of a 30-column spreadsheet covering the full slide",
+        "Three unrelated charts crowded onto one slide with spinning animations"
+      ],
+      "points": 1,
+      "prompt": "A healthcare director prepares a PowerPoint deck for the quarterly governing board meeting. Which slide design helps board members grasp wait-time trends fastest?",
+      "skillId": "sw-microsoft-powerpoint",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 2,
+      "difficulty": 3,
+      "explanation": "Linking a chart connects it to the external Excel workbook so refreshing updates the slide automatically. Embedding creates an independent copy inside PowerPoint that will not reflect later edits to the Excel file.",
+      "form": "A",
+      "id": "onet-11-9111-00-10",
+      "options": [
+        "Paste each chart as a static image so the layout stays fixed",
+        "Embed a separate copy of the Excel data inside PowerPoint",
+        "Link each slide chart directly to the external Excel workbook",
+        "Type the new numbers into a PowerPoint table before meetings"
+      ],
+      "points": 1,
+      "prompt": "A clinical director presents monthly quality metrics in PowerPoint to department heads. The numbers change in an Excel file right before each meeting. Which PowerPoint choice updates the slide charts with the least rework?",
+      "skillId": "sw-microsoft-powerpoint",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 1,
+      "difficulty": 1,
+      "explanation": "Checking discharge delays, turnover times, and staffing shows whether existing beds can be used more effectively before committing to expansion. Closing services or putting beds in hallways risks care quality without solving patient flow.",
+      "form": "A",
+      "id": "onet-11-9111-00-11",
+      "options": [
+        "Purchase extra beds immediately and place them in clinic hallways",
+        "Discharge bottlenecks, bed turnover time, and staffing coverage",
+        "Permanently close all outpatient services to redirect every nurse",
+        "Reduce diagnostic lab hours so fewer patients get admitted daily"
+      ],
+      "points": 1,
+      "prompt": "Inpatient bed occupancy has stayed near 98% for three months, causing emergency room delays. What should the healthcare director analyze first before proposing a costly building expansion?",
+      "skillId": "onet-administration-and-management",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 3,
+      "difficulty": 2,
+      "explanation": "Comparing shift schedules against patient arrival times shows why overtime rose even as volume fell. Raising fees or skipping equipment maintenance hides poor scheduling and creates safety or retention risks.",
+      "form": "A",
+      "id": "onet-11-9111-00-12",
+      "options": [
+        "Raise patient service fees right away to cover the extra payroll cost",
+        "Cancel annual maintenance on clinic equipment to balance the budget",
+        "Stop reporting monthly financial numbers until visits increase again",
+        "Shift scheduling versus peak visit hours and unapproved overtime"
+      ],
+      "points": 1,
+      "prompt": "A clinic's quarterly budget report shows overtime pay is 25% over plan while total patient visits dropped 10%. What should the manager investigate first?",
+      "skillId": "onet-administration-and-management",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 3,
+      "difficulty": 2,
+      "explanation": "Listening calmly, confirming the caller's identity, and checking the transfer log protects privacy while resolving the delay quickly. Deflecting the caller or blaming couriers without checking facts damages patient trust.",
+      "form": "A",
+      "id": "onet-11-9111-00-13",
+      "options": [
+        "Tell the patient to call the specialist's office directly instead",
+        "Explain that record transfers always take time and end the call",
+        "Blame the courier company before checking any clinic sending logs",
+        "Listen, verify identity, and check the record transfer log"
+      ],
+      "points": 1,
+      "prompt": "A patient calls the medical records office upset because a specialist still has not received test results sent last week. What should the medical records manager do first?",
+      "skillId": "onet-customer-and-personal-service",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 1,
+      "difficulty": 3,
+      "explanation": "Coaching front-desk staff reduces the rushed check-in experience, and written visit guides prevent confusion about follow-up steps. Putting scheduling work onto doctors slows clinical care, and unassisted kiosks often confuse stressed patients.",
+      "form": "A",
+      "id": "onet-11-9111-00-14",
+      "options": [
+        "Ask physicians to answer all registration and scheduling questions in exams",
+        "Coach front-desk staff on pacing and hand out written next-visit guides",
+        "Remove front-desk questions from future surveys while keeping clinical scores",
+        "Replace check-in staff with self-service kiosks and no in-person help"
+      ],
+      "points": 1,
+      "prompt": "Survey scores show cancer center patients feel rushed at check-in and confused about next visits, though clinical care scores are high. Which change addresses both issues best?",
+      "skillId": "onet-customer-and-personal-service",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 2,
+      "difficulty": 1,
+      "explanation": "Plain language, clear role-specific actions, and open questions ensure every department understands what to do in a short briefing. Reading dense policy text or using jargon leaves non-clinical staff unsure of their duties.",
+      "form": "A",
+      "id": "onet-11-9111-00-15",
+      "options": [
+        "Read the entire 20-page policy manual word for word without pausing",
+        "Use dense clinical jargon so staff view the rule as strictly formal",
+        "Use plain words, name each group's steps, and invite questions",
+        "Address only senior doctors and ask other teams to read emails later"
+      ],
+      "points": 1,
+      "prompt": "A clinical director must explain a new infection-control rule in a 10-minute briefing to nurses, technicians, and cleaners. What speaking approach works best?",
+      "skillId": "onet-speaking",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 0,
+      "difficulty": 2,
+      "explanation": "Staying calm, acknowledging concerns, and setting a clear moment for discussion keeps the meeting respectful and productive. Raising your voice or rushing through slides escalates tension and blocks agreement.",
+      "form": "A",
+      "id": "onet-11-9111-00-16",
+      "options": [
+        "Acknowledge their concern calmly and invite input after the point",
+        "Speak louder over the chiefs to assert authority in the meeting room",
+        "Stop the meeting right away and drop the shift-sharing plan entirely",
+        "Ignore the interruption and talk faster to finish the slides early"
+      ],
+      "points": 1,
+      "prompt": "During a department-head meeting, two clinical chiefs interrupt angrily while the health director presents a new shift-sharing plan. How should the director respond verbally?",
+      "skillId": "onet-speaking",
+      "type": "mcq"
+    },
+    {
+      "checklist": [
+        "Meets privately with the clerk to review the specific late dates and listen for any underlying barriers",
+        "Explains clearly how the lateness delays morning clinic operations and states expected arrival times",
+        "Sets a follow-up check-in date and notes next steps if lateness continues"
+      ],
+      "difficulty": 2,
+      "form": "A",
+      "id": "onet-11-9111-00-17",
+      "points": 3,
+      "prompt": "A medical records clerk has arrived 20 minutes late three times this month, delaying morning chart prep. In 2 to 5 sentences, explain how you would address this as their manager.",
+      "skillId": "work-4-a-4-b-4-a-13",
+      "type": "short"
+    },
+    {
+      "checklist": [
+        "Limits system access by job role so staff only view or edit records needed for their work",
+        "Tests generated schedules and compliance reports against real sample data to confirm accuracy",
+        "Plans staff training and a support contact for reporting system errors after launch"
+      ],
+      "difficulty": 2,
+      "form": "A",
+      "id": "onet-11-9111-00-18",
+      "points": 3,
+      "prompt": "Your hospital is adding a staff scheduling and training tracker to its records system. In 2 to 5 sentences, describe what access rules and report checks you would set up before launch.",
+      "skillId": "work-4-a-2-b-2-b-2",
+      "type": "short"
+    },
+    {
+      "checklist": [
+        "Uses a subtraction formula (such as `=C2-B2` or `=B2-C2`) in a new column to calculate the variance for each department",
+        "Applies conditional formatting to highlight cells where actual spending exceeds the budget",
+        "Adds a percentage variance formula or total row to compare overspending across departments"
+      ],
+      "difficulty": 2,
+      "form": "A",
+      "id": "onet-11-9111-00-19",
+      "points": 3,
+      "prompt": "You track five clinic departments in Excel with `Budget` in column B and `ActualSpend` in column C. In 2 to 5 sentences, explain how you would calculate variance and flag overspending automatically.",
+      "skillId": "excel",
+      "type": "short"
+    },
+    {
+      "checklist": [
+        "Gathers objective unit data such as turnaround times, staffing levels, and workload logs before forming conclusions",
+        "Collects balanced feedback from direct observations and staff while keeping individual complaints confidential",
+        "Meets privately with the supervisor to review the data, hear their perspective, and identify root causes",
+        "Agrees on a written improvement plan with measurable targets, coaching support, and clear timelines",
+        "Schedules regular follow-up check-ins to track progress, document results, and adjust support or escalate if needed"
+      ],
+      "difficulty": 3,
+      "form": "A",
+      "id": "onet-11-9111-00-20",
+      "points": 5,
+      "prompt": "Practical task: Over two quarters, an outpatient lab's sample turnaround times worsened and two staff complained about uneven feedback from the lab supervisor. List the steps, in order, to evaluate the supervisor's performance fairly and improve unit results.",
+      "skillId": "work-4-a-2-a-1-d-4",
+      "type": "practical"
+    }
+  ],
+  "reviewed": false,
+  "roleId": "onet-11-9111-00"
+}

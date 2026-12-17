@@ -1,0 +1,336 @@
+{
+ "roleId": "onet-17-2141-00",
+ "reviewed": false,
+ "questions": [
+  {
+   "id": "onet-17-2141-00-01",
+   "skillId": "work-4-a-1-a-1-b-8",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 2,
+   "prompt": "A drawing gives a shaft diameter of 40.00 mm with a tolerance of +0.00 / -0.02 mm. The finished shaft measures 40.01 mm. What does the drawing tell you?",
+   "options": [
+    "The shaft is too large and does not meet the drawing",
+    "The shaft is fine, because the error is less than 0.02 mm",
+    "The shaft is too small and must be made again",
+    "The shaft is fine, because 40.02 mm is the upper limit"
+   ],
+   "answerIndex": 0,
+   "explanation": "The allowed range is 39.98 to 40.00 mm, so 40.01 mm is over the limit. The 0.02 mm is allowed only below the stated size, not above it.",
+   "points": 1
+  },
+  {
+   "id": "onet-17-2141-00-02",
+   "skillId": "work-4-a-1-a-1-b-8",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 3,
+   "prompt": "You plan the installation of a pressure vessel cover. The assembly drawing shows 8 bolts, but the parts list shows 6. Both documents are marked as current. Work starts in three days. What should you do?",
+   "options": [
+    "Order 8 bolts, because a drawing is always more reliable than a list",
+    "Ask the design owner to confirm the number and correct the documents",
+    "Order 6 bolts now and add two more if the cover leaks in the test",
+    "Let the installers decide when they see the holes in the cover"
+   ],
+   "answerIndex": 1,
+   "explanation": "The bolts hold pressure, so the correct number must come from the person responsible for the design, and there is time to ask. Assuming that the drawing is right may be wrong and leaves the error in place.",
+   "points": 1
+  },
+  {
+   "id": "onet-17-2141-00-03",
+   "skillId": "work-4-a-2-a-1-g-7",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 1,
+   "prompt": "You need a crane to lift 500 kg, including the lifting gear, at a distance of 3 m. Which crane is suitable according to its load data?",
+   "options": [
+    "One rated for 800 kg at 2 m and 300 kg at 3 m",
+    "One rated for 900 kg at 2 m and 600 kg at 3 m",
+    "One rated for 700 kg at 2 m and 450 kg at 3 m",
+    "One rated for 1,000 kg at 1 m and 400 kg at 3 m"
+   ],
+   "answerIndex": 1,
+   "explanation": "Only this crane can lift more than 500 kg at 3 m. The others have large ratings close to the crane, but their limit at 3 m is below 500 kg.",
+   "points": 1
+  },
+  {
+   "id": "onet-17-2141-00-04",
+   "skillId": "work-4-a-2-a-1-g-7",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 2,
+   "prompt": "A centrifugal pump has started to rattle as if it contains small stones. Its flow has dropped, and the pressure at its inlet is very low. The inlet filter is partly blocked. What is the most likely problem?",
+   "options": [
+    "The motor is turning the pump in the wrong direction",
+    "The pump is too small for the pipe at its outlet",
+    "The outlet valve is open too far for this pump",
+    "Vapour bubbles form and collapse inside the pump"
+   ],
+   "answerIndex": 3,
+   "explanation": "The blocked filter lowers the inlet pressure, so the liquid forms bubbles that collapse with a rattling noise. This is called cavitation, and it damages the pump. Wrong rotation would not begin by itself.",
+   "points": 1
+  },
+  {
+   "id": "onet-17-2141-00-05",
+   "skillId": "work-4-a-3-b-2-c-1",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 2,
+   "prompt": "On a new filling line, jars leave the filler at 70 °C. The labels stick only when the jars are below 40 °C. The filling temperature cannot change. How should you design the line?",
+   "options": [
+    "Put the labelling machine directly after the filler",
+    "Add a cooling section between filling and labelling",
+    "Run the labelling machine at twice the filling speed",
+    "Heat the labels to 70 °C before they touch the jars"
+   ],
+   "answerIndex": 1,
+   "explanation": "The jars must lose heat before the labelling step, so the line needs a cooling stage there. Hot labels do not solve the problem, because the jar surface is still too hot for the glue.",
+   "points": 1
+  },
+  {
+   "id": "onet-17-2141-00-06",
+   "skillId": "work-4-a-3-b-2-c-1",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 3,
+   "prompt": "A packing line has three steps in order: filling at 40 units per minute, capping at 25 and boxing at 35. The line must reach a steady 35 units per minute. Which investment makes sense?",
+   "options": [
+    "Add capping capacity so that this step reaches at least 35",
+    "Replace the filler with one that can fill 60 units per minute",
+    "Add a storage table for waiting units between filling and capping",
+    "Raise the speed of the conveyor belts between all three steps"
+   ],
+   "answerIndex": 0,
+   "explanation": "Capping is the slowest step, so it limits the whole line, and the other steps already reach 35. A storage table only holds the waiting units and does not make capping faster.",
+   "points": 1
+  },
+  {
+   "id": "onet-17-2141-00-07",
+   "skillId": "excel",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 1,
+   "prompt": "Cells C2:C25 in an Excel sheet hold one bearing temperature for each hour of a test. Which formula gives the mean temperature of the test?",
+   "options": [
+    "`=SUM(C2:C25)`",
+    "`=AVERAGE(C2:C25)`",
+    "`=MAX(C2:C25)`",
+    "`=C2+C25/2`"
+   ],
+   "answerIndex": 1,
+   "explanation": "`AVERAGE` adds all the readings and divides by how many there are. The formula with C2 and C25 uses only two readings and also divides only one of them.",
+   "points": 1
+  },
+  {
+   "id": "onet-17-2141-00-08",
+   "skillId": "excel",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 2,
+   "prompt": "B2 in Excel holds a measured pin diameter. The pin passes from 9.9 to 10.1 mm, with both limits included. Any other size fails. Which formula gives the right result?",
+   "options": [
+    "`=IF(AND(B2<9.9,B2>10.1),\"Fail\",\"Pass\")`",
+    "`=IF(AND(B2>=9.9,B2<=10.1),\"Fail\",\"Pass\")`",
+    "`=IF(OR(B2<9.9,B2>10.1),\"Fail\",\"Pass\")`",
+    "`=IF(OR(B2>=9.9,B2<=10.1),\"Pass\",\"Fail\")`"
+   ],
+   "answerIndex": 2,
+   "explanation": "A pin fails when it is below the lower limit or above the upper limit, so `OR` is needed. With `AND`, one pin would have to be too small and too large at once, so nothing would ever fail.",
+   "points": 1
+  },
+  {
+   "id": "onet-17-2141-00-09",
+   "skillId": "sw-autodesk-autocad",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 2,
+   "prompt": "In AutoCAD, you have drawn one bolt hole on a round flange. The flange needs eight equal holes, evenly spaced around its centre. What is the best way to draw the rest?",
+   "options": [
+    "Use a polar array around the flange centre",
+    "Use a rectangular array with eight columns",
+    "Use offset seven times from the first hole",
+    "Use copy and place each hole by eye"
+   ],
+   "answerIndex": 0,
+   "explanation": "A polar array repeats an object at equal angles around a point. A rectangular array places copies in straight rows, and placing by eye gives unequal angles.",
+   "points": 1
+  },
+  {
+   "id": "onet-17-2141-00-10",
+   "skillId": "sw-autodesk-autocad",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 3,
+   "prompt": "A plate must be 100 mm wide. In the AutoCAD file, the dimension reads 100, but you measure the drawn plate as 98 mm. Someone typed the dimension text by hand. A laser cutter will use this file. What should you do?",
+   "options": [
+    "Redraw the plate at 100 mm and restore the measured dimension",
+    "Leave the file as it is, because the dimension shows 100 mm",
+    "Scale the whole drawing up until the plate measures 100 mm",
+    "Add a note to the drawing that the true width is 100 mm"
+   ],
+   "answerIndex": 0,
+   "explanation": "The cutter follows the drawn lines, so it would make a 98 mm plate whatever the text says. Scaling the whole drawing would fix the width but also change every other size that was correct.",
+   "points": 1
+  },
+  {
+   "id": "onet-17-2141-00-11",
+   "skillId": "onet-engineering-and-technology",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 1,
+   "prompt": "The nuts on a vibrating machine are tightened correctly but come loose every week. Which change is the most suitable?",
+   "options": [
+    "Put oil on the threads before tightening",
+    "Use longer bolts of the same thickness",
+    "Tighten the nuts less to reduce the stress",
+    "Use nuts that are made to lock in place"
+   ],
+   "answerIndex": 3,
+   "explanation": "Locking nuts resist turning when the machine shakes. Oil and lower tightness make it easier for the nuts to come loose.",
+   "points": 1
+  },
+  {
+   "id": "onet-17-2141-00-12",
+   "skillId": "onet-engineering-and-technology",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 2,
+   "prompt": "A motor turns at 1,500 revolutions per minute. A gear with 20 teeth on its shaft drives a gear with 60 teeth. How fast does the larger gear turn?",
+   "options": [
+    "4,500 revolutions per minute",
+    "1,500 revolutions per minute",
+    "750 revolutions per minute",
+    "500 revolutions per minute"
+   ],
+   "answerIndex": 3,
+   "explanation": "The larger gear has three times as many teeth, so it turns at one third of the speed: 1,500 x 20 / 60 = 500. The answer 4,500 uses the ratio the wrong way round.",
+   "points": 1
+  },
+  {
+   "id": "onet-17-2141-00-13",
+   "skillId": "onet-reading-comprehension",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 2,
+   "prompt": "A fan manual says: \"Grease the bearings every 500 running hours. In dusty places, halve this interval. Stop the fan before greasing.\" Your fan runs 50 hours a week in a dusty place. What should the plan say?",
+   "options": [
+    "Grease every 10 weeks, with the fan stopped",
+    "Grease every 5 weeks, with the fan running",
+    "Grease every 5 weeks, with the fan stopped",
+    "Grease every 20 weeks, with the fan stopped"
+   ],
+   "answerIndex": 2,
+   "explanation": "Half of 500 hours is 250 hours, and at 50 hours a week that is 5 weeks. The 10-week plan misses the sentence about dusty places.",
+   "points": 1
+  },
+  {
+   "id": "onet-17-2141-00-14",
+   "skillId": "onet-reading-comprehension",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 3,
+   "prompt": "A test rule says: \"Run the gearbox at full load for 4 hours. Oil must stay below 80 °C. After any stop longer than 10 minutes, start the full test again.\" The gearbox ran 2 hours, stopped for 15 minutes, then ran 2 hours. The highest oil temperature was 76 °C. What is the result?",
+   "options": [
+    "It passed, because it ran for 4 hours in total below 80 °C",
+    "It failed, because 76 °C is too close to the limit of 80 °C",
+    "The test is not complete and needs a new 4-hour run",
+    "The test needs only 15 more minutes to make up for the stop"
+   ],
+   "answerIndex": 2,
+   "explanation": "The stop was longer than 10 minutes, so the rule says that the full test must start again. The total of 4 hours looks right, but the oil cooled during the stop and the hours cannot be added.",
+   "points": 1
+  },
+  {
+   "id": "onet-17-2141-00-15",
+   "skillId": "work-4-a-2-b-1-i-6",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 1,
+   "prompt": "Operators must lean over a hot pipe to read a pressure gauge every hour. Which improvement is best?",
+   "options": [
+    "Ask the operators to read the gauge more quickly",
+    "Put a warning sign on the wall beside the pipe",
+    "Read the gauge once a day instead of every hour",
+    "Move the gauge to a place that is safe to reach"
+   ],
+   "answerIndex": 3,
+   "explanation": "Moving the gauge removes the danger and keeps the hourly check. A sign only reminds people of the danger while they still have to lean over the pipe.",
+   "points": 1
+  },
+  {
+   "id": "onet-17-2141-00-16",
+   "skillId": "work-4-a-2-b-1-i-6",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 2,
+   "prompt": "Brackets on 40 identical machines crack after about two months. Your calculations suggest that a thicker bracket will last. The factory can stop only a few machines at a time. How should you introduce the change?",
+   "options": [
+    "Fit the new bracket to all 40 machines before any testing",
+    "Keep the old bracket and replace it every month from now on",
+    "Try it on a few machines, check the results, then fit the rest",
+    "Wait until all 40 old brackets have cracked, then replace them"
+   ],
+   "answerIndex": 2,
+   "explanation": "A trial shows whether the bracket works in real use, with little cost if the calculation missed something. Monthly replacement treats the result and never removes the cause.",
+   "points": 1
+  },
+  {
+   "id": "onet-17-2141-00-17",
+   "skillId": "work-4-a-2-a-1-g-7",
+   "form": "A",
+   "type": "short",
+   "difficulty": 2,
+   "prompt": "A factory must choose between two air compressors. One costs less to buy. The other uses less electricity. The compressor will run 16 hours a day for about ten years. Explain how you would compare them and advise the factory.",
+   "checklist": [
+    "Checks that both can supply the air flow and pressure that the factory needs",
+    "Compares the total cost over ten years, including electricity and maintenance, not only the price",
+    "Considers reliability or service, such as spare parts, repair time, noise or warranty"
+   ],
+   "points": 3
+  },
+  {
+   "id": "onet-17-2141-00-18",
+   "skillId": "work-4-a-3-b-2-c-1",
+   "form": "A",
+   "type": "short",
+   "difficulty": 2,
+   "prompt": "You must design a system that cools machine oil from 80 °C to 50 °C with water and then returns the oil to the machine. Describe the information you need and the main parts of the system.",
+   "checklist": [
+    "Asks for the oil flow rate and the temperature and available flow of the cooling water",
+    "Includes a heat exchanger sized for the heat to be removed, and a pump to move the oil",
+    "Includes control or protection, such as a temperature sensor, a filter, a relief valve or an alarm"
+   ],
+   "points": 3
+  },
+  {
+   "id": "onet-17-2141-00-19",
+   "skillId": "excel",
+   "form": "A",
+   "type": "short",
+   "difficulty": 2,
+   "prompt": "Every week, a technician measures the vibration of 20 motors and types the values into Excel. You want to find motors that are getting worse before they fail. Describe how you would arrange the sheet and what you would look for.",
+   "checklist": [
+    "Arranges the data so that each reading has a motor name and a date, for example one column for each motor",
+    "Uses a line chart or a formula to show the change over time for each motor",
+    "Marks motors that rise steadily or pass a set limit, for example with conditional formatting, so that they are inspected"
+   ],
+   "points": 3
+  },
+  {
+   "id": "onet-17-2141-00-20",
+   "skillId": "work-4-a-1-a-1-b-8",
+   "form": "A",
+   "type": "practical",
+   "difficulty": 3,
+   "prompt": "Practical task: You have drawings of the existing pipework, the maker's manual for a new pump, and the plant's safety rules. The old pump must be replaced during one planned shutdown day. List, in order, how you would use these documents to plan the work.",
+   "checklist": [
+    "Checks that all documents are the latest versions and that the drawings match the real pipework on site",
+    "Compares the new pump's size, connections, base and power needs with the existing ones and finds any changes needed",
+    "Lists the parts, tools, lifting equipment and people needed, and gets them ready before the shutdown",
+    "Plans the safe isolation of power, pressure and liquid according to the safety rules",
+    "Writes the order of work with times, including alignment, leak checks and a test run from the manual"
+   ],
+   "points": 5
+  }
+ ]
+}

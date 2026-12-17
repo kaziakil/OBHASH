@@ -1,0 +1,336 @@
+{
+  "questions": [
+    {
+      "answerIndex": 2,
+      "difficulty": 2,
+      "explanation": "Calling in reserve carriers or dividing open routes keeps daily delivery on schedule. Delaying all standard letters creates a backlog and hurts service reliability.",
+      "form": "A",
+      "id": "onet-11-9131-00-01",
+      "options": [
+        "Close the public service counter for the day so clerks can rest indoors",
+        "Hold all standard letters until tomorrow and deliver only express parcels",
+        "Call in reserve carriers or split the open routes among working staff",
+        "Ask the absent carriers to work half a shift before going back home"
+      ],
+      "points": 1,
+      "prompt": "Two mail carriers call in sick right before the morning dispatch at your post office. Parcel volume is normal. What is the best first step to cover the routes?",
+      "skillId": "work-4-a-4-b-1-f-2",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 0,
+      "difficulty": 3,
+      "explanation": "Cross-training and deferring non-urgent office tasks cover peak demand while controlling overtime and fatigue. Relying only on senior clerks risks burnout and higher error rates.",
+      "form": "A",
+      "id": "onet-11-9131-00-02",
+      "options": [
+        "Shift non-urgent office work and spread peak shifts across cross-trained staff",
+        "Give all extra shifts to the fastest senior clerks so sorting finishes early",
+        "Schedule every staff member for twelve-hour shifts all six days next week",
+        "Keep the regular weekly schedule unchanged and clear leftover mail next month"
+      ],
+      "points": 1,
+      "prompt": "Holiday parcel volume will double next week, and your senior clerks already worked extra hours this week. How should you build next week's schedule?",
+      "skillId": "work-4-a-4-b-1-f-2",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 3,
+      "difficulty": 1,
+      "explanation": "Sorting priority mail as soon as each truck unloads protects delivery deadlines despite late arrivals. Waiting for every truck wastes valuable sorting time.",
+      "form": "A",
+      "id": "onet-11-9131-00-03",
+      "options": [
+        "Wait until every late truck arrives before opening any incoming bags",
+        "Send all delivery carriers home early and cancel afternoon collections",
+        "Move all sorting tables outside onto the loading dock for faster access",
+        "Direct staff to sort priority mail first as each truck unloads"
+      ],
+      "points": 1,
+      "prompt": "Incoming trucks arrive late, leaving less time to sort mail before carriers depart. What should you do first on the workroom floor?",
+      "skillId": "work-4-a-4-b-4-j-39",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 1,
+      "difficulty": 2,
+      "explanation": "Inspecting the branch workflow finds the root bottleneck so you can fix staffing or dispatch timing. Moving work to the main office hides the operational issue.",
+      "form": "A",
+      "id": "onet-11-9131-00-04",
+      "options": [
+        "Stop sending collection trucks to that branch until performance improves",
+        "Review the branch workflow and adjust its sorting or pickup timing",
+        "Have main office clerks re-sort all of that branch's outgoing mail daily",
+        "Tell the branch manager to stay late off the clock until mail clears"
+      ],
+      "points": 1,
+      "prompt": "You oversee a main post office and two smaller branch offices. One branch keeps missing its daily dispatch cutoff. What is the best action?",
+      "skillId": "work-4-a-4-b-4-j-39",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 1,
+      "difficulty": 2,
+      "explanation": "Checking route notes and following up shows ownership and fixes the underlying delivery error. Disciplining a carrier before checking facts is unfair and may miss a labeling issue.",
+      "form": "A",
+      "id": "onet-11-9131-00-05",
+      "options": [
+        "Ask the business owner to collect their mail directly from the neighbor",
+        "Apologize, check the route notes and carrier assignment, and follow up",
+        "Explain that delivery errors are normal during busy weeks and end the call",
+        "Promise to discipline the carrier immediately before checking the facts"
+      ],
+      "points": 1,
+      "prompt": "A business owner calls upset because their mail has been delivered to a neighboring shop three times this month. How should you respond?",
+      "skillId": "work-4-a-4-a-8-c-5",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 3,
+      "difficulty": 3,
+      "explanation": "Stepping aside lowers tension while verifying facts lets you apply postal rules fairly. Granting unverified exceptions breaks policy, while rigid refusal escalates the conflict.",
+      "form": "A",
+      "id": "onet-11-9131-00-06",
+      "options": [
+        "Refuse right away and point to the printed shipping rules posted on the wall",
+        "Grant free overnight shipping right away just to keep the counter line moving",
+        "Tell the customer to write a formal letter and come back another day",
+        "Move aside to listen, verify the receipt details, and explain fair options"
+      ],
+      "points": 1,
+      "prompt": "At the service counter, an angry customer demands free overnight shipping for a delayed standard parcel, claiming a clerk promised faster delivery. What should you do?",
+      "skillId": "work-4-a-4-a-8-c-5",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 0,
+      "difficulty": 1,
+      "explanation": "`SUM` adds all numeric values in the selected range of cells. `COUNT` only counts how many cells contain numbers, not the total hours.",
+      "form": "A",
+      "id": "onet-11-9131-00-07",
+      "options": [
+        "`=SUM(B2:B16)`",
+        "`=TOTAL(B2:B16)`",
+        "`=COUNT(B2:B16)`",
+        "`=AVERAGE(B2:B16)`"
+      ],
+      "points": 1,
+      "prompt": "In Microsoft Excel, you track daily carrier hours in cells B2 through B16. Which formula calculates the total hours worked for that period?",
+      "skillId": "excel",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 2,
+      "difficulty": 2,
+      "explanation": "`COUNTIF` counts cells in a range that match a specific text condition. `COUNTA` counts every filled cell in column D, including On Time routes.",
+      "form": "A",
+      "id": "onet-11-9131-00-08",
+      "options": [
+        "Use `=COUNTA(D2:D401)` to count every cell with text",
+        "Use `=SUMIF(D2:D401, \"Delayed\")` to add the text labels",
+        "Use `=COUNTIF(D2:D401, \"Delayed\")` in a summary cell",
+        "Use `=IF(D2:D401=\"Delayed\", 1)` in a single header cell"
+      ],
+      "points": 1,
+      "prompt": "In a Microsoft Excel log of 400 mail routes, column D lists each route's status as On Time or Delayed. How can you count only the Delayed routes?",
+      "skillId": "excel",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 0,
+      "difficulty": 2,
+      "explanation": "Immediate coaching with follow-up builds the clerk's skill and prevents ongoing revenue or delivery errors. Waiting for an annual review lets mistakes continue for months.",
+      "form": "A",
+      "id": "onet-11-9131-00-09",
+      "options": [
+        "Observe their steps, provide hands-on coaching, and check back next week",
+        "Move them to back-room cleaning without explaining the weighing errors",
+        "Correct their parcel weights yourself after the counter closes each evening",
+        "Wait until the yearly performance review to bring up the weighing mistakes"
+      ],
+      "points": 1,
+      "prompt": "A new postal clerk keeps making errors when weighing international parcels, slowing the front counter. What is the best management step?",
+      "skillId": "onet-administration-and-management",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 2,
+      "difficulty": 3,
+      "explanation": "Checking the official rotation records resolves the dispute with facts and upholds agreed labor rules. Dismissing the claim or freezing overtime damages trust and breaks agreements.",
+      "form": "A",
+      "id": "onet-11-9131-00-10",
+      "options": [
+        "Dismiss the complaint because supervisors may always choose the fastest staff",
+        "Freeze all overtime across the entire post office until staff drop the issue",
+        "Review the rotation records with both sides and restore any missed turns",
+        "Tell the supervisor to apologize quietly without checking the past records"
+      ],
+      "points": 1,
+      "prompt": "Carriers file a grievance saying a supervisor assigned overtime by favoritism rather than the agreed rotation list. How should you handle the dispute?",
+      "skillId": "onet-administration-and-management",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 1,
+      "difficulty": 1,
+      "explanation": "Protecting people first by clearing the area and isolating the parcel prevents exposure while trained responders handle the hazard. Opening or wrapping it risks injury.",
+      "form": "A",
+      "id": "onet-11-9131-00-11",
+      "options": [
+        "Carry the parcel to the parking lot and open it to identify the liquid",
+        "Clear nearby staff, isolate the parcel, and call safety responders",
+        "Seal the wet box in heavy plastic wrap and load it onto the next truck",
+        "Leave the parcel in a locked storage room until the end of the shift"
+      ],
+      "points": 1,
+      "prompt": "A sorting clerk alerts you to a parcel on the belt that is leaking an unknown chemical smell. What is your first action?",
+      "skillId": "onet-public-safety-and-security",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 3,
+      "difficulty": 2,
+      "explanation": "Securing the door immediately protects mail from theft or weather, and reviewing rules prevents repeat gaps. Waiting until a monthly meeting leaves mail at risk.",
+      "form": "A",
+      "id": "onet-11-9131-00-12",
+      "options": [
+        "Leave the dock door propped open for fresh air and check it before closing",
+        "Stack the outgoing mailbags closer to the open door for faster afternoon loading",
+        "Wait until next month's staff safety meeting to bring up dock access habits",
+        "Close and lock the door now, check the area, and review access rules with staff"
+      ],
+      "points": 1,
+      "prompt": "You notice the rear loading dock door is propped open during lunch with no staff nearby, leaving sorted mail exposed. What should you do?",
+      "skillId": "onet-public-safety-and-security",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 3,
+      "difficulty": 2,
+      "explanation": "A private, respectful check-in respects dignity and uncovers workload or personal issues before safety or service suffers. Public criticism or gossip harms morale.",
+      "form": "A",
+      "id": "onet-11-9131-00-13",
+      "options": [
+        "Correct the carrier in front of the whole team at tomorrow's morning briefing",
+        "Ignore the change completely unless customers file formal delivery complaints",
+        "Ask other carriers in the break room why their coworker seems so distracted",
+        "Speak privately with the carrier, listen, and share available work support"
+      ],
+      "points": 1,
+      "prompt": "A usually steady mail carrier has seemed quiet, missed two morning briefings, and looked exhausted all week. What is the best way to approach this?",
+      "skillId": "onet-social-perceptiveness",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 1,
+      "difficulty": 3,
+      "explanation": "Facilitating a joint discussion addresses the root friction and builds shared handoff rules. Threatening suspension or separating teams deepens resentment without fixing morning delays.",
+      "form": "A",
+      "id": "onet-11-9131-00-14",
+      "options": [
+        "Separate their break times permanently so neither group has to interact",
+        "Meet with both sides to hear concerns and agree on clear handoff steps",
+        "Send a memo warning that anyone leaving notes will receive a suspension",
+        "Tell carriers to sort their own mail carts without help from the clerks"
+      ],
+      "points": 1,
+      "prompt": "Clerks and carriers have stopped speaking directly and leave sharp notes on mail carts, delaying morning handoffs. What should you do?",
+      "skillId": "onet-social-perceptiveness",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 2,
+      "difficulty": 1,
+      "explanation": "Ordering based on stock counts before running out keeps counter and sorting operations moving smoothly. Waiting until stock hits zero causes avoidable service delays.",
+      "form": "A",
+      "id": "onet-11-9131-00-15",
+      "options": [
+        "Wait until the last box of labels is empty before submitting a restock order",
+        "Ask counter customers to buy tape elsewhere and bring their own shipping forms",
+        "Verify remaining stock counts and submit a supply order before the rush",
+        "Take labels from carrier route stations and leave those work desks empty"
+      ],
+      "points": 1,
+      "prompt": "Your post office is running low on shipping labels and packing tape before a busy week. What should you do?",
+      "skillId": "work-4-a-4-b-4-j-17",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 0,
+      "difficulty": 2,
+      "explanation": "Confirming actual hours worked ensures accurate pay and clean payroll records. Guessing eight-hour shifts or withholding earned pay creates compliance and trust problems.",
+      "form": "A",
+      "id": "onet-11-9131-00-16",
+      "options": [
+        "Confirm actual exit times with the clerk and floor lead, then fix the log",
+        "Leave those three shifts unpaid until the clerk reports a short paycheck",
+        "Enter standard eight-hour shifts automatically without checking departure times",
+        "Hold the clerk's entire weekly paycheck until next month's payroll review"
+      ],
+      "points": 1,
+      "prompt": "While reviewing weekly attendance logs for payroll, you find three missing clock-out punches for one clerk. What is the right administrative step?",
+      "skillId": "work-4-a-4-b-4-j-17",
+      "type": "mcq"
+    },
+    {
+      "checklist": [
+        "Checks the repair estimate or contacts maintenance while shifting staff to manual sorting",
+        "Prioritizes urgent or time-sensitive mail first so key dispatch deadlines are met",
+        "Communicates schedule updates to carriers or supervisors and notes the disruption in daily reports"
+      ],
+      "difficulty": 2,
+      "form": "A",
+      "id": "onet-11-9131-00-17",
+      "points": 3,
+      "prompt": "Your post office's main letter-sorting machine stops working two hours before carrier dispatch. In 2 to 5 sentences, describe how you direct operations to keep mail moving.",
+      "skillId": "work-4-a-4-b-4-j-39",
+      "type": "short"
+    },
+    {
+      "checklist": [
+        "Apologizes to the customer and inspects or records the damage and delivery details",
+        "Explains the official claim or replacement process clearly to the customer",
+        "Reviews safe parcel placement rules with the carrier to prevent repeat damage"
+      ],
+      "difficulty": 2,
+      "form": "A",
+      "id": "onet-11-9131-00-18",
+      "points": 3,
+      "prompt": "A residential customer reports that a carrier left their parcel in the rain instead of under the porch, damaging the contents. In 2 to 5 sentences, explain how you handle the complaint.",
+      "skillId": "work-4-a-4-a-8-c-5",
+      "type": "short"
+    },
+    {
+      "checklist": [
+        "Uses consistent columns for date, office location, mail volume, and overtime hours",
+        "Summarizes totals or averages by office using functions such as SUM, AVERAGE, or a PivotTable",
+        "Highlights offices with unusual delays or high overtime for quick review"
+      ],
+      "difficulty": 2,
+      "form": "A",
+      "id": "onet-11-9131-00-19",
+      "points": 3,
+      "prompt": "You manage an Excel workbook tracking daily mail volume and staff overtime across three post offices. In 2 to 5 sentences, explain how you organize and summarize the data for a weekly report to your director.",
+      "skillId": "excel",
+      "type": "short"
+    },
+    {
+      "checklist": [
+        "Reviews forecasted mail volume and daily coverage needs for sorting, counter, and delivery from Monday to Saturday",
+        "Marks approved leave, labor limits, and required rest periods before assigning any shifts",
+        "Schedules peak staffing and cross-trained coverage for Wednesday and Thursday's heavy mailings",
+        "Pairs the new hire with an experienced clerk during manageable counter hours for supervised training",
+        "Checks total hours for payroll compliance, posts the schedule early, and confirms staff understand their assignments"
+      ],
+      "difficulty": 3,
+      "form": "A",
+      "id": "onet-11-9131-00-20",
+      "points": 5,
+      "prompt": "Practical task: You must build next week's Monday-to-Saturday schedule for your post office. Two experienced clerks are on approved leave, a new hire needs supervised counter training, and heavy local mailings arrive Wednesday and Thursday. List, in order, the steps you take to create and finalize the schedule.",
+      "skillId": "work-4-a-4-b-1-f-2",
+      "type": "practical"
+    }
+  ],
+  "reviewed": false,
+  "roleId": "onet-11-9131-00"
+}

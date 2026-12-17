@@ -1,0 +1,336 @@
+{
+  "questions": [
+    {
+      "answerIndex": 2,
+      "difficulty": 2,
+      "explanation": "Funding long-term fixed loans with overnight debt creates rollover and liquidity risk when credit lines shrink. Rising rates usually slow borrower prepayments rather than speed them up.",
+      "form": "A",
+      "id": "onet-13-2054-00-01",
+      "options": [
+        "Borrowers will repay their long-term loans faster than scheduled",
+        "Fixed-rate loans will automatically reset to lower interest rates",
+        "The lender may lack cash to repay maturing short-term debt",
+        "External auditors will reclassify equity into short-term debt"
+      ],
+      "points": 1,
+      "prompt": "A lender relies on short-term overnight borrowing to fund ten-year fixed-rate loans. Market rates jump sharply and lenders cut credit lines. What is the main immediate risk?",
+      "skillId": "work-4-a-2-a-4-c-1",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 0,
+      "difficulty": 3,
+      "explanation": "Calm periods miss extreme tail events and the sudden correlation spikes that happen during market crashes. Using recent calm data biases risk estimates downward rather than upward.",
+      "form": "A",
+      "id": "onet-13-2054-00-02",
+      "options": [
+        "Calm data hides severe tail losses and correlation spikes",
+        "A two-year window weights older crashes too heavily today",
+        "Recent calm data biases estimated volatility upward too far",
+        "Historical data cannot estimate losses on bond portfolios"
+      ],
+      "points": 1,
+      "prompt": "A firm calibrates its Value at Risk model using only the past two calm years to set desk limits. Why is this risky before a market shock?",
+      "skillId": "work-4-a-2-a-4-c-1",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 3,
+      "difficulty": 1,
+      "explanation": "Holding larger cash reserves leaves less money for lending and lowers potential interest earnings. Raising branch fees or shifting deposits into risky assets does not measure the rule's impact on risk and returns.",
+      "form": "A",
+      "id": "onet-13-2054-00-03",
+      "options": [
+        "How to raise branch fees to cover routine staff expenses",
+        "Whether to delay quarterly financial reporting to clients",
+        "How to shift customer deposits into high-risk equity funds",
+        "How the rule affects lending capacity and bank earnings"
+      ],
+      "points": 1,
+      "prompt": "A new regulation raises the minimum cash reserve banks must hold against customer deposits. What should a risk specialist evaluate first?",
+      "skillId": "work-4-a-2-a-4-i-4",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 1,
+      "difficulty": 2,
+      "explanation": "Posting more cash collateral protects against a counterparty failing to pay, but ties up cash needed during market stress. It does not remove market risks like interest rate changes.",
+      "form": "A",
+      "id": "onet-13-2054-00-04",
+      "options": [
+        "It removes counterparty default risk on all equity positions",
+        "It cuts counterparty credit risk but raises liquidity needs",
+        "It removes the need to hedge interest rate exposure on bonds",
+        "It lets the firm lower its overall regulatory capital buffer"
+      ],
+      "points": 1,
+      "prompt": "Regulators pass a rule requiring firms to post extra cash collateral on un-cleared derivative trades. How does this affect a trading portfolio's risk profile?",
+      "skillId": "work-4-a-2-a-4-i-4",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 1,
+      "difficulty": 2,
+      "explanation": "Discussing rate sensitivity and liquidity shows how quickly a leveraged position can breach limits in a downturn. Focusing only on broker fees ignores the main risk to capital.",
+      "form": "A",
+      "id": "onet-13-2054-00-05",
+      "options": [
+        "Which external broker charges the lowest execution commission",
+        "How rate spikes and thin liquidity could magnify losses",
+        "Whether the trade should be split across desks to hide size",
+        "How the trade's expected profit compares with last quarter"
+      ],
+      "points": 1,
+      "prompt": "A trader plans a large leveraged bond position that stays just under the desk limit. What should you discuss with the trader first?",
+      "skillId": "work-4-a-4-b-1-c-8",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 3,
+      "difficulty": 3,
+      "explanation": "Past profits often hide rare downside risks, so walking through stress scenarios builds shared understanding of where losses can occur. Raising limits based on recent returns ignores tail risk.",
+      "form": "A",
+      "id": "onet-13-2054-00-06",
+      "options": [
+        "Raise the desk's risk limit temporarily while reviewing next quarter",
+        "Freeze all trades on the desk immediately before hearing their view",
+        "Replace your stress model with the desk's historical profit figures",
+        "Review stress scenarios together to explain hidden tail exposures"
+      ],
+      "points": 1,
+      "prompt": "A desk head challenges your risk report because their strategy earned steady profits for two years. How should you handle the meeting?",
+      "skillId": "work-4-a-4-b-1-c-8",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 0,
+      "difficulty": 1,
+      "explanation": "STDEV.S computes the sample standard deviation, which risk analysts use to measure return volatility. VAR.S returns variance rather than standard deviation, which is in squared units.",
+      "form": "A",
+      "id": "onet-13-2054-00-07",
+      "options": [
+        "=STDEV.S(B2:B501)",
+        "=VAR.S(B2:B501)",
+        "=AVERAGE(B2:B501)",
+        "=MEDIAN(B2:B501)"
+      ],
+      "points": 1,
+      "prompt": "You have 500 daily portfolio return values in Excel cells B2:B501. Which formula calculates the sample standard deviation of daily returns?",
+      "skillId": "excel",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 2,
+      "difficulty": 2,
+      "explanation": "SUMPRODUCT multiplies each loan's exposure, default probability, and loss rate row by row, then adds them up. Multiplying three separate SUM formulas gives a huge, meaningless number.",
+      "form": "A",
+      "id": "onet-13-2054-00-08",
+      "options": [
+        "=SUM(B2:B201)*SUM(C2:C201)*SUM(D2:D201)",
+        "=PRODUCT(B2:B201,C2:C201,D2:D201)",
+        "=SUMPRODUCT(B2:B201,C2:C201,D2:D201)",
+        "=SUMIFS(B2:B201,C2:C201,D2:D201)"
+      ],
+      "points": 1,
+      "prompt": "An Excel sheet lists 200 loans with Exposure in column B, Default Probability in C, and Loss Given Default in D. Which formula calculates total expected loss in one cell?",
+      "skillId": "excel",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 0,
+      "difficulty": 2,
+      "explanation": "A sorted bar chart lets committee members compare loss levels across sectors at a glance. Dense text or tiny spreadsheet screenshots hide the key risk drivers.",
+      "form": "A",
+      "id": "onet-13-2054-00-09",
+      "options": [
+        "A sorted bar chart showing each sector's loss rate",
+        "Four paragraphs of text listing every loan metric",
+        "A tilted 3D pie chart with twenty tiny segments",
+        "A screenshot of raw spreadsheet cells in small font"
+      ],
+      "points": 1,
+      "prompt": "You are building a PowerPoint deck for the quarterly risk committee. One slide compares credit losses across five loan sectors. Which layout communicates the risk most clearly?",
+      "skillId": "sw-microsoft-powerpoint",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 2,
+      "difficulty": 3,
+      "explanation": "Pasting as a picture keeps the visual intact without attaching hidden spreadsheet tabs or broken file paths. Embedding the workbook copies the entire source file inside the presentation.",
+      "form": "A",
+      "id": "onet-13-2054-00-10",
+      "options": [
+        "Paste using Link Data pointing to your local workbook",
+        "Paste using Embed Workbook so themes stay consistent",
+        "Paste as a picture so no hidden tabs are included",
+        "Insert the Excel workbook as an embedded slide object"
+      ],
+      "points": 1,
+      "prompt": "You will email a PowerPoint risk summary to outside directors, and your source Excel workbook contains confidential client tabs. How should you add the chart?",
+      "skillId": "sw-microsoft-powerpoint",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 1,
+      "difficulty": 1,
+      "explanation": "Financial journals introduce newer statistical methods and risk-modeling techniques that can improve measurement accuracy. They do not replace internal limits or the need to validate models on firm data.",
+      "form": "A",
+      "id": "onet-13-2054-00-11",
+      "options": [
+        "To pick individual stocks expected to rise next week",
+        "To find better risk models and statistical methods",
+        "To replace internal risk limits with magazine opinions",
+        "To skip validating existing risk models on firm data"
+      ],
+      "points": 1,
+      "prompt": "A risk specialist reads recent peer-reviewed finance journals each month. What is the main practical purpose of this habit?",
+      "skillId": "work-4-a-2-b-3-a-21",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 3,
+      "difficulty": 2,
+      "explanation": "New methods from research papers must be backtested on the organization's own data and compared with the existing model first. Switching immediately risks inaccurate limits if the paper's assumptions do not fit the portfolio.",
+      "form": "A",
+      "id": "onet-13-2054-00-12",
+      "options": [
+        "Replace the current model at once across all desks",
+        "Ask traders to vote on whether they like the paper",
+        "Publish the paper's sample numbers as your own forecast",
+        "Backtest it on firm data alongside the current model"
+      ],
+      "points": 1,
+      "prompt": "You read a research paper showing a new way to model sudden credit defaults. What should you do before using it in daily risk reports?",
+      "skillId": "work-4-a-2-b-3-a-21",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 3,
+      "difficulty": 2,
+      "explanation": "A firm-wide risk system needs common definitions and automated quality checks so exposures add up accurately across desks. Allowing different definitions per desk prevents reliable aggregation.",
+      "form": "A",
+      "id": "onet-13-2054-00-13",
+      "options": [
+        "Font themes and custom chart colors for every user",
+        "Different risk definitions tailored to each trading desk",
+        "Manual copy-paste steps from each trader's spreadsheet",
+        "Common data definitions and automated daily checks"
+      ],
+      "points": 1,
+      "prompt": "Your team is building a centralized risk dashboard to replace five separate desk spreadsheets. What should you specify for the data pipeline first?",
+      "skillId": "work-4-a-3-b-2-f-4",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 1,
+      "difficulty": 3,
+      "explanation": "Flagging the missing feed alerts analysts to stale data while an approved fallback rule keeps the bond inside total risk. Dropping the bond understates exposure, and silent carryover hides stale prices.",
+      "form": "A",
+      "id": "onet-13-2054-00-14",
+      "options": [
+        "Exclude the bond from total risk until a fresh price arrives",
+        "Flag the missing feed and apply an approved fallback rule",
+        "Carry yesterday's price forward silently with no warning flag",
+        "Halt all trading across the entire firm until the vendor replies"
+      ],
+      "points": 1,
+      "prompt": "You are designing error handling for a risk system when an illiquid bond's daily market price feed fails to arrive. What rule should you specify?",
+      "skillId": "work-4-a-3-b-2-f-4",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 2,
+      "difficulty": 1,
+      "explanation": "When green technology uses unproven components, faster-than-expected wear lowers energy output and weakens loan repayment capacity. Small shifts in closing fees do not drive long-term technology risk.",
+      "form": "A",
+      "id": "onet-13-2054-00-15",
+      "options": [
+        "Audit and legal closing fees may slightly exceed initial estimates",
+        "Short-term interbank interest rates might dip by a tiny margin",
+        "Early cell degradation could cut power sales and debt coverage",
+        "Competitors might launch an advertising campaign in another region"
+      ],
+      "points": 1,
+      "prompt": "Your firm evaluates a loan to a solar-plus-battery project using new unproven battery cells. What is a key technology risk to repayment?",
+      "skillId": "work-4-a-2-a-4-c-2",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 0,
+      "difficulty": 2,
+      "explanation": "Temporary subsidies can be cut or expire, so testing debt repayment without them shows true standalone credit risk. Modeling doubled subsidies tests upside rather than downside risk.",
+      "form": "A",
+      "id": "onet-13-2054-00-16",
+      "options": [
+        "If the project can repay debt without those subsidies",
+        "If the plant can switch back to coal if gas prices drop",
+        "How high returns would climb if government subsidies double",
+        "Whether local regulators will waive collateral requirements"
+      ],
+      "points": 1,
+      "prompt": "A clean-hydrogen plant looks profitable in projections, but 60 percent of its expected revenue comes from temporary government subsidies. What should you test?",
+      "skillId": "work-4-a-2-a-4-c-2",
+      "type": "mcq"
+    },
+    {
+      "checklist": [
+        "Measures how much extra capital the current commercial property loan book requires",
+        "Assesses the effect on lending profitability, capital ratios, or growth capacity",
+        "Recommends concrete adjustments such as repricing loans, tightening limits, or shifting portfolio mix"
+      ],
+      "difficulty": 2,
+      "form": "A",
+      "id": "onet-13-2054-00-17",
+      "points": 3,
+      "prompt": "A new rule increases the equity capital a bank must hold against commercial property loans. In two to five sentences, explain how you would assess the impact on the bank and what actions you might recommend.",
+      "skillId": "work-4-a-2-a-4-i-4",
+      "type": "short"
+    },
+    {
+      "checklist": [
+        "Presents the combined firm-wide exposure across both desks rather than viewing each desk alone",
+        "Quantifies potential losses under a surprise rate move scenario",
+        "Proposes or agrees on specific risk-reduction steps, such as hedging or trimming positions before the event"
+      ],
+      "difficulty": 2,
+      "form": "A",
+      "id": "onet-13-2054-00-18",
+      "points": 3,
+      "prompt": "Two trading desks hold large positions that will both lose money if a major central bank surprises markets tomorrow. In two to five sentences, describe how you would confer with the traders before the announcement.",
+      "skillId": "work-4-a-4-b-1-c-8",
+      "type": "short"
+    },
+    {
+      "checklist": [
+        "Uses an Excel percentile or small-rank function (such as PERCENTILE.INC at 5% or SMALL) on the 250 daily values",
+        "States clearly that the 5th percentile represents the loss threshold exceeded on only 5% of days",
+        "Checks the data for errors, missing dates, or unrepresentative calm periods before reporting the figure"
+      ],
+      "difficulty": 2,
+      "form": "A",
+      "id": "onet-13-2054-00-19",
+      "points": 3,
+      "prompt": "You have 250 daily profit-and-loss figures for a portfolio in an Excel column. In two to five sentences, explain how you would calculate the 95% one-day Value at Risk and check that the result is reliable.",
+      "skillId": "excel",
+      "type": "short"
+    },
+    {
+      "checklist": [
+        "Gathers current positions, cash balances, and credit exposures across all desks and borrowers",
+        "Quantifies immediate market, credit, and liquidity losses using updated stress scenarios",
+        "Identifies urgent funding shortfalls, margin calls, or breached risk limits",
+        "Recommends immediate risk-reducing actions such as raising liquidity, hedging, or cutting exposed positions",
+        "Communicates findings and activates the contingency plan with traders and senior management"
+      ],
+      "difficulty": 3,
+      "form": "A",
+      "id": "onet-13-2054-00-20",
+      "points": 5,
+      "prompt": "Practical task: A major market shock hits, cutting asset prices and freezing short-term funding while several key borrowers miss payments. List, in order, the steps you would take as a financial risk specialist to assess the damage and protect the firm.",
+      "skillId": "work-4-a-2-a-4-c-1",
+      "type": "practical"
+    }
+  ],
+  "reviewed": false,
+  "roleId": "onet-13-2054-00"
+}

@@ -1,0 +1,336 @@
+{
+  "questions": [
+    {
+      "answerIndex": 0,
+      "difficulty": 2,
+      "explanation": "Linking supply lines to expected enrollment lets the budget adjust when attendance grows. Copying only last year's receipts ignores how variable expenses scale with higher participation.",
+      "form": "A",
+      "id": "onet-11-9072-00-01",
+      "options": [
+        "A variable cost line tied to expected camper enrollment",
+        "Only the fixed cost amounts printed on last year's receipts",
+        "A single lump sum with no breakdown of staffing or supplies",
+        "An estimate using only the lowest prices from off-season ads"
+      ],
+      "points": 1,
+      "prompt": "You are preparing next season's budget for a park day camp. Last year, supply costs rose mid-summer when extra families signed up. What should you include in the new budget?",
+      "skillId": "work-4-a-3-b-6-a-2",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 2,
+      "difficulty": 3,
+      "explanation": "A variance report explains the link between higher skater volume, added operating costs, and extra ticket revenue for decision-makers. Cutting instructor hours right away could reduce the sessions generating higher income.",
+      "form": "A",
+      "id": "onet-11-9072-00-02",
+      "options": [
+        "Cut all remaining skate instructor hours immediately to offset the power bill",
+        "Wait until year-end close so the extra revenue and costs balance out",
+        "Prepare a variance report showing how higher attendance drove both figures",
+        "Move part of the utility expense into next quarter's maintenance account"
+      ],
+      "points": 1,
+      "prompt": "Halfway through the quarter, your ice arena's utility expenses are 18% over budget while public skate ticket revenue is 12% above target. What is your best financial step before the quarterly review?",
+      "skillId": "work-4-a-3-b-6-a-2",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 1,
+      "difficulty": 1,
+      "explanation": "Addressing the specific team, waiting for confirmation, and keeping the message brief keeps the shared channel clear. Holding the talk button blocks everyone else from transmitting or replying.",
+      "form": "A",
+      "id": "onet-11-9072-00-03",
+      "options": [
+        "Read out the full festival schedule and wait for anyone to interrupt",
+        "Call the stage crew by name, wait for reply, then ask briefly",
+        "Hold the talk button down continuously until the crew finishes answering",
+        "Broadcast the question without naming anyone so every team hears it"
+      ],
+      "points": 1,
+      "prompt": "While managing an outdoor park festival, you need to ask the stage crew by two-way radio if sound checks are done. How should you speak on the radio?",
+      "skillId": "work-4-a-4-a-2-c-20",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 3,
+      "difficulty": 2,
+      "explanation": "Recording the closed hole and expected reopening time in the shared shift report gives every incoming worker reliable details. Leaving a sticky note without a reopening time forces staff to guess when advising golfers.",
+      "form": "A",
+      "id": "onet-11-9072-00-04",
+      "options": [
+        "Tell one groundskeeper in passing and let them update the clubhouse staff",
+        "Wait until guests complain at the pro shop before alerting the afternoon team",
+        "Leave a short sticky note on the breakroom fridge without a reopening time",
+        "Log the closed hole and expected reopening time in the shared shift report"
+      ],
+      "points": 1,
+      "prompt": "At a golf course, morning maintenance closes hole 7 for irrigation repair until late afternoon. As the morning manager, how do you inform the incoming afternoon shift?",
+      "skillId": "work-4-a-4-a-2-c-20",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 3,
+      "difficulty": 2,
+      "explanation": "Stating the safety requirements clearly while offering an age-appropriate pool keeps guests informed and welcomed. Saying no without offering an alternative leaves the family frustrated, and handing over a full binder is unhelpful.",
+      "form": "A",
+      "id": "onet-11-9072-00-05",
+      "options": [
+        "Tell them to watch the lifeguard stand and figure out the height rule",
+        "Hand over the full facility pool policy binder without pointing to the slide section",
+        "Say only that kids cannot use it, without mentioning alternative splash areas",
+        "Explain the slide height and swim rules clearly, and suggest the shallow play pool"
+      ],
+      "points": 1,
+      "prompt": "A family asks if their young child can ride the deep-water pool slide. What is the best way to give them the facility rules?",
+      "skillId": "work-4-a-4-a-3-c-3",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 1,
+      "difficulty": 3,
+      "explanation": "Announcing the change right away and guiding guests at the deck entrances prevents confusion in the rain. Waiting until the scheduled start time leaves crowds gathering at the wrong outdoor venue.",
+      "form": "A",
+      "id": "onet-11-9072-00-06",
+      "options": [
+        "Wait until the scheduled start time to announce the move while crew finish setting up",
+        "Send an immediate announcement and station staff at deck doors to redirect guests",
+        "Cancel the performance immediately and tell guests to read tomorrow's printed bulletin",
+        "Open the smaller lounge silently and turn away guests once every seat is taken"
+      ],
+      "points": 1,
+      "prompt": "Sudden rain forces your cruise ship's evening deck show to move indoors to a smaller lounge. Many guests are already heading outside. What should you do first?",
+      "skillId": "work-4-a-4-a-3-c-3",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 2,
+      "difficulty": 1,
+      "explanation": "The `SUM` function adds all numbers in the selected cell range to give total sales. `COUNT` only counts how many cells contain numbers rather than adding their values.",
+      "form": "A",
+      "id": "onet-11-9072-00-07",
+      "options": [
+        "`=COUNT(B2:B31)`",
+        "`=AVERAGE(B2:B31)`",
+        "`=SUM(B2:B31)`",
+        "`=MAX(B2:B31)`"
+      ],
+      "points": 1,
+      "prompt": "In Microsoft Excel, your recreation center's daily admission sales are listed in cells B2 through B31. Which formula calculates the total sales for the month?",
+      "skillId": "excel",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 0,
+      "difficulty": 2,
+      "explanation": "`SUMIF` adds only the costs in rows that match the \"Aquatics\" category without altering the sheet. Deleting other rows destroys data you still need for the rest of the budget.",
+      "form": "A",
+      "id": "onet-11-9072-00-08",
+      "options": [
+        "Use `SUMIF` matching \"Aquatics\" in Program Type to sum Cost",
+        "Use `VLOOKUP` on the Cost column to find the largest single invoice",
+        "Sort the Cost column lowest to highest and add only the first five rows",
+        "Delete all other program rows from the master sheet before running `SUM`"
+      ],
+      "points": 1,
+      "prompt": "You track park program expenses in an Excel sheet with columns for Program Type and Cost. How can you automatically total costs for only the Aquatics program?",
+      "skillId": "excel",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 2,
+      "difficulty": 2,
+      "explanation": "Listening calmly, acknowledging the guest's experience, and gathering details shows respect and lets you investigate fairly. Bringing the instructor out to argue or making promises before checking facts escalates the issue.",
+      "form": "A",
+      "id": "onet-11-9072-00-09",
+      "options": [
+        "Explain that staff are very busy and ask the guest to try another time",
+        "Call the instructor to the front desk right away to defend their timing",
+        "Listen calmly, apologize for the poor experience, and note the details",
+        "Promise to fire the instructor before checking what happened during class"
+      ],
+      "points": 1,
+      "prompt": "A guest complains at the front desk that a fitness instructor started class late and rushed the cool-down. How should you handle the guest first?",
+      "skillId": "onet-customer-and-personal-service",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 0,
+      "difficulty": 3,
+      "explanation": "Protecting the next group's confirmed booking while offering open picnic tables treats both guests fairly. Moving the arriving group or making guests negotiate with each other damages trust in your scheduling.",
+      "form": "A",
+      "id": "onet-11-9072-00-10",
+      "options": [
+        "Politely decline the extension and offer nearby open picnic tables instead",
+        "Allow the extra hour and move the arriving group to an unshaded lawn area",
+        "Tell the member to ask the arriving group directly if they mind waiting outside",
+        "Let them stay as long as they want because repeat members always take priority"
+      ],
+      "points": 1,
+      "prompt": "A loyal member asks to keep their birthday party in a booked park pavilion for an extra hour, but another group has reserved that slot next. What should you do?",
+      "skillId": "onet-customer-and-personal-service",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 3,
+      "difficulty": 1,
+      "explanation": "Demonstrating activities and having new counselors practice builds confidence and checks safety habits before campers arrive. Relying only on a rulebook or on-the-spot trial risks unsafe or disorganized sessions.",
+      "form": "A",
+      "id": "onet-11-9072-00-11",
+      "options": [
+        "Give them a list of game names and let them learn during the first camp day",
+        "Ask them to read a thick rulebook at home without practicing together",
+        "Assign them only to cleaning tasks so they never have to lead activities",
+        "Model key games, review safety steps, and run short practice sessions"
+      ],
+      "points": 1,
+      "prompt": "You just hired several seasonal camp counselors who have never run group games before. What is the best way to train them before campers arrive?",
+      "skillId": "onet-education-and-training",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 1,
+      "difficulty": 2,
+      "explanation": "Observing the worker, modeling a fast sizing check, and giving direct feedback builds their skill at the counter. Taking over the counter yourself solves one rush but never teaches the employee.",
+      "form": "A",
+      "id": "onet-11-9072-00-12",
+      "options": [
+        "Take over the rental counter yourself whenever a line starts to form",
+        "Observe their routine, model a clear sizing check, and give feedback",
+        "Post a warning memo in the breakroom naming them as the cause of delays",
+        "Move them to back-office filing permanently without discussing the sizing issue"
+      ],
+      "points": 1,
+      "prompt": "An ice rink attendant keeps giving guests unclear skate-rental sizing advice, causing long lines at the counter. How should you coach this employee?",
+      "skillId": "onet-education-and-training",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 1,
+      "difficulty": 2,
+      "explanation": "Stopping suddenly and looking pale often signal fatigue or physical discomfort, so pausing to check quietly protects their safety. Calling them out across the room can embarrass them and delay needed help.",
+      "form": "A",
+      "id": "onet-11-9072-00-13",
+      "options": [
+        "Assume they are bored with the music and increase the exercise pace",
+        "Recognize signs of fatigue or discomfort and check on them calmly",
+        "Call out across the room asking why they stopped following along",
+        "Ignore them until class ends so you do not interrupt the routine"
+      ],
+      "points": 1,
+      "prompt": "While leading a community senior fitness class, you notice two participants stop exercising, look pale, and step back toward the wall. What should you recognize and do?",
+      "skillId": "onet-social-perceptiveness",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 3,
+      "difficulty": 3,
+      "explanation": "Stepping in calmly and dividing tasks restores service right away while letting you address the root issue out of guests' earshot. Reprimanding staff publicly or leaving them arguing worsens tension for teams in line.",
+      "form": "A",
+      "id": "onet-11-9072-00-14",
+      "options": [
+        "Tell both workers to keep working and resolve their argument after the tournament",
+        "Reprimand them in front of the teams so guests see strict discipline",
+        "Take over both roles yourself while leaving the workers standing at the table",
+        "Step in calmly, split their tasks briefly, and address the bottleneck privately"
+      ],
+      "points": 1,
+      "prompt": "During a crowded weekend tournament, two scorekeepers snap at each other near visiting teams while the check-in line stalls. What is the best way to respond?",
+      "skillId": "onet-social-perceptiveness",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 0,
+      "difficulty": 1,
+      "explanation": "Confirming venue availability, permits, and core staffing ensures the event can legally and safely run on that date. Picking small details like ribbon colors before securing the site risks rescheduling.",
+      "form": "A",
+      "id": "onet-11-9072-00-15",
+      "options": [
+        "Park availability, required permits, and core staff coverage",
+        "The exact colors of ribbons for the afternoon youth games",
+        "Which background songs will play during booth cleanup time",
+        "Where to store leftover flyers after the festival concludes"
+      ],
+      "points": 1,
+      "prompt": "You are planning a one-day community park festival with music, food booths, and youth games. What should you confirm first before setting the event date?",
+      "skillId": "work-4-a-2-b-6-a-2",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 2,
+      "difficulty": 2,
+      "explanation": "Reviewing space requirements and staggering times or days prevents overcrowding and safety hazards in a shared gym. Canceling at the last minute or forcing incompatible events onto half-courts disrupts both programs.",
+      "form": "A",
+      "id": "onet-11-9072-00-16",
+      "options": [
+        "Book both events at the same hour and ask teams to share half a court",
+        "Wait until Saturday morning to see which group arrives with more players",
+        "Check expected court needs and stagger start times or use separate days",
+        "Confirm both bookings now and cancel the smaller event two hours ahead"
+      ],
+      "points": 1,
+      "prompt": "You are building the weekend schedule for a recreation center that has one main gym. Both a youth basketball clinic and an adult pickleball tournament want Saturday morning. How should you plan the schedule?",
+      "skillId": "work-4-a-2-b-6-a-2",
+      "type": "mcq"
+    },
+    {
+      "checklist": [
+        "Alerts field staff immediately by radio using clear, brief instructions to pause outdoor activities",
+        "Confirms receipt from each area lead (such as fields and watercraft) so no area is missed",
+        "Sends a written update via computer or team messaging app with shelter steps and reopening updates"
+      ],
+      "difficulty": 2,
+      "form": "A",
+      "id": "onet-11-9072-00-17",
+      "points": 3,
+      "prompt": "Dark storm clouds are approaching your outdoor park while soccer games and kayak rentals are running. In 2 to 5 sentences, explain how you use radios and electronic messages to coordinate your staff.",
+      "skillId": "work-4-a-4-a-2-c-20",
+      "type": "short"
+    },
+    {
+      "checklist": [
+        "Shares exact activity times, locations, and any registration or check-in requirements",
+        "Explains required gear, age or skill guidelines, and key facility safety rules",
+        "Provides clear directions to the rooms or courts and mentions where to ask for help"
+      ],
+      "difficulty": 2,
+      "form": "A",
+      "id": "onet-11-9072-00-18",
+      "points": 3,
+      "prompt": "A newcomer visits your recreation center asking how weekend drop-in sports and arts classes work. In 2 to 5 sentences, explain what information you share so they can take part smoothly.",
+      "skillId": "work-4-a-4-a-3-c-3",
+      "type": "short"
+    },
+    {
+      "checklist": [
+        "Organizes rows or columns clearly by program and month with separate fields for budget and actual amounts",
+        "Uses formulas such as SUM for totals and subtraction formulas to calculate budget variance",
+        "Calculates net result (revenue minus expenses) so over-budget programs are easy to spot"
+      ],
+      "difficulty": 2,
+      "form": "A",
+      "id": "onet-11-9072-00-19",
+      "points": 3,
+      "prompt": "You need a Microsoft Excel sheet to track monthly expenses and ticket revenue across three recreation programs against their budgets. In 2 to 5 sentences, describe how you structure the sheet and formulas.",
+      "skillId": "excel",
+      "type": "short"
+    },
+    {
+      "checklist": [
+        "Lists all startup and recurring expenses, including kayak gear, safety equipment, and staff hours",
+        "Estimates realistic participant numbers and ticket fees across the four weekends",
+        "Compares projected revenue against total costs to confirm the program at least breaks even",
+        "Adds a small contingency reserve for unexpected repairs or weather cancellations",
+        "Formats a clear summary report stating assumptions and submits it to the director for approval"
+      ],
+      "difficulty": 3,
+      "form": "A",
+      "id": "onet-11-9072-00-20",
+      "points": 5,
+      "prompt": "Practical task: Your park director asks for a budget to launch a four-week weekend kayak tour program that must cover its own costs. List the steps you take, in order, to prepare and submit this budget.",
+      "skillId": "work-4-a-3-b-6-a-2",
+      "type": "practical"
+    }
+  ],
+  "reviewed": false,
+  "roleId": "onet-11-9072-00"
+}

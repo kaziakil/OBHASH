@@ -1,0 +1,336 @@
+{
+  "questions": [
+    {
+      "answerIndex": 3,
+      "difficulty": 2,
+      "explanation": "Stopping the conveyors and clearing workers prevents a combustible dust fire or explosion while you safely locate the heat source. Blowing dust with compressed air or keeping conveyors running can suspend fine dust into an explosive cloud.",
+      "form": "A",
+      "id": "onet-11-3051-04-01",
+      "options": [
+        "Tell operators to blow the dust off the beams with compressed air",
+        "Wait until the shift ends so maintenance can sweep the gallery",
+        "Open all gallery doors to vent the smell while conveyors keep running",
+        "Stop the conveyors, clear the area, and check for hidden hotspots"
+      ],
+      "points": 1,
+      "prompt": "During a walk-through of the enclosed wood-chip conveyor gallery, you notice fine wood dust coating the overhead beams and a faint burnt smell. What should you do first?",
+      "skillId": "work-4-a-1-a-2-g-1",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 1,
+      "difficulty": 3,
+      "explanation": "Carbon monoxide is odorless and can incapacitate workers before symptoms appear, so immediate evacuation and area isolation are essential. Asking workers to check the sensor first or relying on exhaust fans keeps them exposed to toxic gas.",
+      "form": "A",
+      "id": "onet-11-3051-04-02",
+      "options": [
+        "Ask them to check the sensor readout with a handheld meter before leaving",
+        "Order immediate evacuation and secure the zone until air tests safe",
+        "Increase building exhaust fans and let them finish the valve check",
+        "Wait for a second nearby detector to alarm before stopping work"
+      ],
+      "points": 1,
+      "prompt": "A fixed carbon monoxide alarm activates near the gasifier deck where two technicians are checking valves. They radio that they feel fine and smell nothing. What should you order?",
+      "skillId": "work-4-a-1-a-2-g-1",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 0,
+      "difficulty": 1,
+      "explanation": "A turned-off control switch does not prevent unexpected startup, so work must stop until the shredder is properly isolated and locked out. Watching the panel or camera cannot replace physical energy isolation.",
+      "form": "A",
+      "id": "onet-11-3051-04-03",
+      "options": [
+        "Stop the work and require full energy isolation and lockout first",
+        "Stand by the control panel to ensure nobody turns the switch on",
+        "Let the contractor finish clearing the jam if the job takes seconds",
+        "Ask the control room operator to watch the shredder on the camera"
+      ],
+      "points": 1,
+      "prompt": "You see a contractor reaching into a jammed wood-shredder chute while the control panel switch is only turned off, without a lock applied. What must you do?",
+      "skillId": "work-4-a-3-a-1-k-10",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 2,
+      "difficulty": 2,
+      "explanation": "Hot-work permits verify that combustibles are cleared, atmosphere checks are complete, and a fire watch is assigned before welding begins. Verbal approval or keeping a fire hose nearby skips required fire-prevention checks.",
+      "form": "A",
+      "id": "onet-11-3051-04-04",
+      "options": [
+        "Allow the welding without a permit as long as a fire hose is ready",
+        "Approve the welding verbally and complete the permit paperwork later",
+        "Refuse the shortcut and require a permit and fire watch before work",
+        "Tell the crew to sweep nearby wood dust aside before starting to weld"
+      ],
+      "points": 1,
+      "prompt": "During a boiler outage, a maintenance lead asks to skip the hot-work permit to weld an ash chute quickly and restore generation sooner. How should you respond?",
+      "skillId": "work-4-a-3-a-1-k-10",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 2,
+      "difficulty": 2,
+      "explanation": "Burning painted demolition timber introduces prohibited coatings and heavy metals that breach untreated-wood permit limits. Blending the material or running an unauthorized test burn still violates the operating permit.",
+      "form": "A",
+      "id": "onet-11-3051-04-05",
+      "options": [
+        "Accept the timber and blend it at a low ratio with clean wood chips",
+        "Burn a small test batch first to see if stack opacity stays normal",
+        "Reject the shipment because painted wood violates the fuel permit",
+        "Accept the load and increase scrubber flow to capture extra metals"
+      ],
+      "points": 1,
+      "prompt": "Your plant permit allows only untreated wood biomass. A fuel supplier offers chipped demolition timber containing painted boards at half price. What should you do?",
+      "skillId": "work-4-a-2-a-3-b-2",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 0,
+      "difficulty": 3,
+      "explanation": "Environmental permit limits take precedence over generation revenue, so boiler load must be reduced once emissions controls reach capacity. Averaging spikes or delaying reports risks violations, and excess feedwater harms boiler control.",
+      "form": "A",
+      "id": "onet-11-3051-04-06",
+      "options": [
+        "Reduce boiler load immediately to keep emissions within permit limits",
+        "Maintain full load and average the spike against lower night readings",
+        "Hold full load until the shift ends and report the excursion tomorrow",
+        "Inject extra boiler feedwater to cool combustion while keeping full load"
+      ],
+      "points": 1,
+      "prompt": "Stack nitrogen oxide readings climb near the permit ceiling during high grid demand. Lowering boiler load will cut revenue, while ammonia injection is already at maximum. What is the right decision?",
+      "skillId": "work-4-a-2-a-3-b-2",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 1,
+      "difficulty": 1,
+      "explanation": "Squealing paired with a hot-rubber smell points directly to loose or misaligned drive belts slipping on pulleys. Slightly high gear oil or drier chips would not create rubber friction at the belt drive.",
+      "form": "A",
+      "id": "onet-11-3051-04-07",
+      "options": [
+        "The conveyor gear reducer oil level is slightly high",
+        "The drive belts are loose or misaligned on pulleys",
+        "The hydraulic tensioner pressure is above normal",
+        "The wood-chip moisture content dropped below target"
+      ],
+      "points": 1,
+      "prompt": "During a field check, a belt-driven biomass feed conveyor squeals loudly and smells like hot rubber, though the motor current is normal. What is the most likely cause?",
+      "skillId": "onet-mechanical",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 3,
+      "difficulty": 2,
+      "explanation": "A torn baghouse bag lets fly ash pass downstream to the induced-draft fan, where uneven ash deposits or blade erosion unbalance the rotor and stress bearings. A clogged drive filter or shifted damper would not cause progressive rotor vibration.",
+      "form": "A",
+      "id": "onet-11-3051-04-08",
+      "options": [
+        "An electrical phase imbalance is overheating the motor",
+        "The outlet damper actuator shifted out of calibration",
+        "The variable frequency drive cabinet filter is clogged",
+        "Ash buildup or wear left the fan impeller unbalanced"
+      ],
+      "points": 1,
+      "prompt": "An induced-draft fan shows rising bearing temperatures and higher vibration over two shifts after a baghouse filter tear was repaired. What is the most likely mechanical issue?",
+      "skillId": "onet-mechanical",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 1,
+      "difficulty": 2,
+      "explanation": "Blending drier fuel lowers the heat wasted evaporating water, while higher combustion air preheat supports ignition without adding excess cold air. Pushing more total excess air cools the furnace further and carries heat up the stack.",
+      "form": "A",
+      "id": "onet-11-3051-04-09",
+      "options": [
+        "Increase total excess air to drive off fuel moisture faster",
+        "Blend drier fuel and increase combustion air preheat",
+        "Bypass the economizer to keep flue gas temperatures higher",
+        "Lower steam drum pressure to reduce boiler heat absorption"
+      ],
+      "points": 1,
+      "prompt": "Wet wood chips lower furnace temperature and cut steam output. Which engineering change best stabilizes combustion without increasing stack heat loss?",
+      "skillId": "onet-engineering-and-technology",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 3,
+      "difficulty": 3,
+      "explanation": "Agricultural fuels contain alkali metals that melt onto boiler tubes at high temperatures, so blending cleaner wood and moderating peak flame temperature keeps ash below its fusion point. Raising temperature or starving excess air worsens melting and tube corrosion.",
+      "form": "A",
+      "id": "onet-11-3051-04-10",
+      "options": [
+        "Raise furnace peak temperatures to burn off tube deposits",
+        "Run sootblowers less often to protect the tube surfaces",
+        "Cut excess air sharply to slow flue-gas flow across tubes",
+        "Blend low-alkali wood and lower peak flame temperatures"
+      ],
+      "points": 1,
+      "prompt": "Switching to agricultural residue biomass increases sticky ash slag on superheater tubes and cuts boiler output. Which engineering change best reduces slagging while keeping capacity?",
+      "skillId": "onet-engineering-and-technology",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 2,
+      "difficulty": 1,
+      "explanation": "Stating each person's assignment clearly and having crew members repeat back key steps confirms shared understanding before testing begins. Waiting for silence after asking for questions often hides uncertainty.",
+      "form": "A",
+      "id": "onet-11-3051-04-11",
+      "options": [
+        "Read the entire multi-page test procedure aloud without pausing",
+        "Explain only the manager's duties and let crews sort out details",
+        "State each person's task clearly and ask them to repeat key steps",
+        "Ask if anyone has questions and start immediately if all stay quiet"
+      ],
+      "points": 1,
+      "prompt": "Before starting a complex turbine oil-system test, you brief the operations and maintenance crews together. What is the best way to ensure everyone understands their role?",
+      "skillId": "onet-speaking",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 0,
+      "difficulty": 2,
+      "explanation": "Asking both leads for concrete evidence and anchoring the decision on safety criteria resolves disagreement objectively and prevents an unsafe restart. Siding immediately with production or silencing maintenance risks repeating equipment damage.",
+      "form": "A",
+      "id": "onet-11-3051-04-12",
+      "options": [
+        "Ask both leads to share concrete evidence and state safety criteria",
+        "Side with operations first so power generation resumes without delay",
+        "Hold separate private talks so the two leads do not argue openly",
+        "Tell maintenance to stay quiet until the unit is back online"
+      ],
+      "points": 1,
+      "prompt": "After a boiler trip, your operations lead urges an immediate restart, while the maintenance lead wants to inspect a suspect valve. How should you lead the discussion?",
+      "skillId": "onet-speaking",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 0,
+      "difficulty": 2,
+      "explanation": "When gas flow remains steady, a sharp drop in differential pressure indicates a breach such as torn or dislodged filter bags allowing ash to bypass to the stack. Normal pulse-jet cleaning leaves baseline filter resistance.",
+      "form": "A",
+      "id": "onet-11-3051-04-13",
+      "options": [
+        "Filter bags likely tore or failed, letting ash bypass",
+        "Pulse-jet cleaning removed all dust resistance completely",
+        "The wood fuel switched to a type with zero ash content",
+        "The induced-draft fan stopped pulling flue gas forward"
+      ],
+      "points": 1,
+      "prompt": "While reviewing control room trends, you see the baghouse differential pressure drop sharply toward zero while boiler load and fan speed stay steady. What does this signal?",
+      "skillId": "work-4-a-1-a-2-a-8",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 2,
+      "difficulty": 3,
+      "explanation": "Rising temperature with carbon monoxide indicates deep-seated smoldering, so sealing air ingress, stopping discharge, and inerting prevents oxygen from triggering a fire or dust explosion. Blowing air or running the auger supplies oxygen and spreads embers.",
+      "form": "A",
+      "id": "onet-11-3051-04-14",
+      "options": [
+        "Open the roof vents and blow air inside to cool the chips down",
+        "Run the bottom auger at full speed to empty the silo quickly",
+        "Seal air openings, stop discharge, and begin inerting and monitoring",
+        "Wait two more days to see if silo moisture cools the pile naturally"
+      ],
+      "points": 1,
+      "prompt": "Temperature probes inside a wood-chip silo climb steadily for three days while headspace carbon monoxide rises. What is the safest response?",
+      "skillId": "work-4-a-1-a-2-a-8",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 3,
+      "difficulty": 1,
+      "explanation": "Compliance logs require actual measured values and timestamps to prove analyzer accuracy, so an 'OK' entry must be rejected with a retest and operator retraining. Copying older readings would falsify compliance documentation.",
+      "form": "A",
+      "id": "onet-11-3051-04-15",
+      "options": [
+        "File the sheet as compliant because no alarm occurred that week",
+        "Copy the previous week's gas readings onto the form for completeness",
+        "Ask the operator to sign the bottom of the sheet and keep it",
+        "Reject the log, require a proper retest, and retrain the operator"
+      ],
+      "points": 1,
+      "prompt": "You review weekly stack emissions calibration logs and notice an operator wrote 'OK' in every box without recording actual test gas readings or timestamps. What should you do?",
+      "skillId": "work-4-a-2-a-3-a-4",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 1,
+      "difficulty": 2,
+      "explanation": "Fly ash concentrates different contaminants than bottom ash, so mixing them invalidates a clean bottom-ash classification and requires holding the load for testing or proper disposal. Signing a misclassified manifest risks environmental violations.",
+      "form": "A",
+      "id": "onet-11-3051-04-16",
+      "options": [
+        "Approve the load since bottom ash makes up most of the weight",
+        "Hold the shipment and require testing or compliant waste disposal",
+        "Sign the manifest now and separate the two ash streams next month",
+        "Change the label to wood chips so the hauler can leave on schedule"
+      ],
+      "points": 1,
+      "prompt": "Before signing an ash disposal manifest, you see fly ash and bottom ash were loaded together under a clean bottom-ash code for agricultural spreading. What should you do?",
+      "skillId": "work-4-a-2-a-3-a-4",
+      "type": "mcq"
+    },
+    {
+      "checklist": [
+        "Stops the entry immediately before the operator enters the ash hopper",
+        "Requires confined-space procedures including atmospheric testing, isolation, a permit, and a trained attendant outside",
+        "Addresses the violation with coaching or disciplinary follow-up and verifies safe blockage-clearing methods"
+      ],
+      "difficulty": 2,
+      "form": "A",
+      "id": "onet-11-3051-04-17",
+      "points": 3,
+      "prompt": "An operator plans to climb inside an empty ash hopper alone for two minutes to clear a blockage, without testing the air or assigning an attendant. In 2 to 5 sentences, explain how you enforce plant rules here.",
+      "skillId": "work-4-a-3-a-1-k-10",
+      "type": "short"
+    },
+    {
+      "checklist": [
+        "Identifies that untreated wood-pile runoff can carry tannins, organics, or solids that violate water-discharge standards",
+        "Takes immediate containment action to block or divert the bypass flow back to the retention or treatment system",
+        "Reviews yard drainage maintenance and reporting obligations to prevent recurrence and stay compliant"
+      ],
+      "difficulty": 2,
+      "form": "A",
+      "id": "onet-11-3051-04-18",
+      "points": 3,
+      "prompt": "During a quarterly audit, you find rainwater runoff from the outdoor wood-chip storage yard bypassing the retention pond and flowing into a storm drain. In 2 to 5 sentences, explain how you evaluate this compliance issue and respond.",
+      "skillId": "work-4-a-2-a-3-b-2",
+      "type": "short"
+    },
+    {
+      "checklist": [
+        "Identifies pump cavitation (vapor bubbles forming and collapsing) as the likely cause",
+        "Orders checks on the suction side, such as a clogged suction strainer, partially closed suction valve, or low deaerator level",
+        "Orders checking feedwater temperature or suction pressure and inspecting the impeller for damage before full-load operation"
+      ],
+      "difficulty": 2,
+      "form": "A",
+      "id": "onet-11-3051-04-19",
+      "points": 3,
+      "prompt": "A boiler feedwater pump makes a crackling noise like gravel, and its discharge pressure and flow fluctuate sharply. In 2 to 5 sentences, identify the likely mechanical problem and the checks you order.",
+      "skillId": "onet-mechanical",
+      "type": "short"
+    },
+    {
+      "checklist": [
+        "Raises the alarm and directs personnel to evacuate upwind, avoiding the downwind workshop and plume",
+        "Accounts for all staff and contractors at a safe upwind assembly point",
+        "Secures the area perimeter and restricts entry or non-essential activity near the leak",
+        "Isolates the ammonia supply remotely or through trained responders with breathing and chemical protection",
+        "Monitors air concentrations until safe and investigates the leak cause before restarting dosing"
+      ],
+      "difficulty": 3,
+      "form": "A",
+      "id": "onet-11-3051-04-20",
+      "points": 5,
+      "prompt": "Practical task: An ammonia leak alarm sounds at the boiler emissions dosing tank while wind blows toward the main workshop. List, in order, the steps you take to protect personnel and regain safe conditions.",
+      "skillId": "work-4-a-1-a-2-g-1",
+      "type": "practical"
+    }
+  ],
+  "reviewed": false,
+  "roleId": "onet-11-3051-04"
+}

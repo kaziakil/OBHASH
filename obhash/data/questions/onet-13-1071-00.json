@@ -1,0 +1,336 @@
+{
+  "questions": [
+    {
+      "answerIndex": 1,
+      "difficulty": 2,
+      "explanation": "Explaining the written notice rule and future steps helps the employee understand the decision fairly. Overriding a policy-compliant denial undermines consistent rules across teams.",
+      "form": "A",
+      "id": "onet-13-1071-00-01",
+      "options": [
+        "Ask the employee to resubmit the exact same dates in the leave system",
+        "Point to the notice rule and explain how to request leave in advance",
+        "Override the manager's decision to keep the employee from getting upset",
+        "Tell the employee that managers can reject any leave without a reason"
+      ],
+      "points": 1,
+      "prompt": "An employee asks why their manager denied a vacation request. The company handbook requires two weeks' notice during busy seasons, and they gave three days. How should you respond?",
+      "skillId": "work-4-a-4-a-1-b-4",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 3,
+      "difficulty": 3,
+      "explanation": "HR must uphold required progressive discipline steps so rules apply fairly and consistently. Documenting the late arrivals in writing does not replace the mandatory warning step.",
+      "form": "A",
+      "id": "onet-13-1071-00-02",
+      "options": [
+        "They can skip the warning if they document both late arrivals clearly",
+        "They should ask the worker to resign instead of starting discipline",
+        "They can fire the worker now as long as payroll pays out unused leave",
+        "They must issue a written warning first to follow the required steps"
+      ],
+      "points": 1,
+      "prompt": "A manager wants to fire a worker immediately for arriving late twice. Company policy requires a written warning first unless the act is severe misconduct. What should you explain?",
+      "skillId": "work-4-a-4-a-1-b-4",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 2,
+      "difficulty": 1,
+      "explanation": "Screening against stated job requirements narrows the pool to qualified candidates before interviews. Sending every resume forward or picking earliest submissions wastes time and can miss strong applicants.",
+      "form": "A",
+      "id": "onet-13-1071-00-03",
+      "options": [
+        "Schedule initial phone interviews with all 45 people before reading resumes",
+        "Select the first ten applications received to save review time",
+        "Screen applications against the required schedule and typing skill",
+        "Forward all 45 resumes directly to the hiring manager to sort"
+      ],
+      "points": 1,
+      "prompt": "You receive 45 applications for a customer support role that requires weekend shifts and fluent typing. What should you do first to build a shortlist?",
+      "skillId": "work-4-a-4-c-2-a-8",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 0,
+      "difficulty": 2,
+      "explanation": "A written offer gives clear, agreed terms on pay, schedule, and conditions before the candidate leaves their current job. Relying on a verbal promise risks misunderstandings later.",
+      "form": "A",
+      "id": "onet-13-1071-00-04",
+      "options": [
+        "A written offer showing pay, schedule, duties, and conditions",
+        "A verbal promise by phone while saving written terms for later",
+        "A payroll portal login before they have accepted the role",
+        "A copy of the staff handbook with pay left open until day one"
+      ],
+      "points": 1,
+      "prompt": "A hiring manager picks a top candidate for a warehouse supervisor job. Before the candidate gives notice at their current job, what should you send them?",
+      "skillId": "work-4-a-4-c-2-a-8",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 0,
+      "difficulty": 2,
+      "explanation": "Once a hiring question is banned, HR must remove it immediately and align interviewers so the process stays compliant. Keeping the field optional or asking verbally still creates legal risk.",
+      "form": "A",
+      "id": "onet-13-1071-00-05",
+      "options": [
+        "Remove the question from forms and brief hiring managers",
+        "Keep the field on the form and label it as optional for now",
+        "Wait until the next scheduled annual review to edit the form",
+        "Tell interviewers to ask for past salary verbally instead"
+      ],
+      "points": 1,
+      "prompt": "Your region passes a new law banning questions about past salary during hiring. You notice the current job application form still has a salary history box. What should you do?",
+      "skillId": "work-4-a-2-b-3-a-6",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 2,
+      "difficulty": 3,
+      "explanation": "Secondary summaries can miss exceptions or effective dates, so HR should verify regulatory updates from the official source before changing policies. Waiting for an annual audit risks noncompliance.",
+      "form": "A",
+      "id": "onet-13-1071-00-06",
+      "options": [
+        "Update the employee handbook immediately using the blog summary",
+        "Wait until your annual policy audit next year to check the rule",
+        "Check the official agency notice for exact rules and dates",
+        "Poll nearby companies to see if they plan to change breaks"
+      ],
+      "points": 1,
+      "prompt": "A labor agency updates rules on paid rest breaks for shift workers. You see a summary on social media from an industry blog. What is the best next step before changing company schedules?",
+      "skillId": "work-4-a-2-b-3-a-6",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 3,
+      "difficulty": 1,
+      "explanation": "COUNTIF takes the cell range first and the matching text second, returning the count of Sales rows. Using VLOOKUP looks up a single value instead of counting all matches.",
+      "form": "A",
+      "id": "onet-13-1071-00-07",
+      "options": [
+        "=SUMIF(D2:D50,\"Sales\")",
+        "=COUNTIF(\"Sales\",D2:D50)",
+        "=VLOOKUP(\"Sales\",D2:D50,1,FALSE)",
+        "=COUNTIF(D2:D50,\"Sales\")"
+      ],
+      "points": 1,
+      "prompt": "You track new hires in Microsoft Excel. Column D lists the department name for each person in rows 2 to 50. Which formula counts how many new hires are in Sales?",
+      "skillId": "excel",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 1,
+      "difficulty": 2,
+      "explanation": "Format mismatches such as text versus numbers cause lookup errors, and duplicate IDs return only the first match. Unlike older lookup functions, XLOOKUP does not require left-most columns or sorted data.",
+      "form": "A",
+      "id": "onet-13-1071-00-08",
+      "options": [
+        "That both sheets have the exact same number of rows",
+        "That Employee IDs match in format and have no duplicates",
+        "That the Employee ID column sits on the far left of each sheet",
+        "That both tables are sorted alphabetically by employee name"
+      ],
+      "points": 1,
+      "prompt": "You export two employee lists into Microsoft Excel: one with email addresses and one with job titles, both sharing an Employee ID column. What should you check before using XLOOKUP to combine them?",
+      "skillId": "excel",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 3,
+      "difficulty": 2,
+      "explanation": "Editing the Slide Master updates shared layout elements like logos across every linked slide at once. Replacing the image slide by slide takes longer and risks uneven placement.",
+      "form": "A",
+      "id": "onet-13-1071-00-09",
+      "options": [
+        "Delete the old logo and paste the new one on all 30 slides",
+        "Place the new logo in the speaker notes pane for every slide",
+        "Group all slide shapes together and drag a new logo on top",
+        "Replace the logo on the Slide Master layout so all update"
+      ],
+      "points": 1,
+      "prompt": "You manage a 30-slide new-hire orientation deck in Microsoft PowerPoint. The company updates its logo, and you need the new logo in the same corner of every content slide. What is the fastest clean way?",
+      "skillId": "sw-microsoft-powerpoint",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 1,
+      "difficulty": 3,
+      "explanation": "Slides work best with short, scannable key points while detailed policy wording goes in a handout or notes. Squeezing text into columns or boxes keeps the slide crowded and hard to read.",
+      "form": "A",
+      "id": "onet-13-1071-00-10",
+      "options": [
+        "Split the text into two columns and reduce line spacing",
+        "Show short bullet points and share full rules in a handout",
+        "Move half the text into a bright callout box on the slide",
+        "Keep all full sentences so managers cannot miss any word"
+      ],
+      "points": 1,
+      "prompt": "You are building a Microsoft PowerPoint slide for managers summarizing five new hiring rules. Your draft slide has 140 words in small text so everything fits. What is the best fix?",
+      "skillId": "sw-microsoft-powerpoint",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 0,
+      "difficulty": 1,
+      "explanation": "Medical records are confidential and must stay restricted to HR, while managers only need operational details such as leave dates. Sharing the diagnosis or full note violates employee privacy.",
+      "form": "A",
+      "id": "onet-13-1071-00-11",
+      "options": [
+        "Keep the note private and share only approved leave dates",
+        "Email a copy of the note to the team lead for scheduling",
+        "Save the medical note in the shared team project folder",
+        "Tell the team lead the diagnosis verbally without sending it"
+      ],
+      "points": 1,
+      "prompt": "An employee submits a doctor's note for a three-week medical leave. Their team lead asks to see the note to understand the health issue. What should you do?",
+      "skillId": "onet-personnel-and-human-resources",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 2,
+      "difficulty": 2,
+      "explanation": "HR should first listen privately, gather specific facts, and document the report so a fair review can begin. Moving the reporter or telling staff to handle it alone can worsen harm.",
+      "form": "A",
+      "id": "onet-13-1071-00-12",
+      "options": [
+        "Tell the coworker to stop before speaking with the reporter",
+        "Move the reporting employee to a different shift right away",
+        "Meet privately to hear facts and document the complaint",
+        "Ask both employees to settle the disagreement on their own"
+      ],
+      "points": 1,
+      "prompt": "An employee reports that a coworker repeatedly makes unwanted jokes about their background. What is your first step as an HR specialist?",
+      "skillId": "onet-personnel-and-human-resources",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 2,
+      "difficulty": 2,
+      "explanation": "Archiving outdated forms prevents accidental reuse, while version dates and clear notices ensure everyone adopts the current process. Leaving old files active or updating quietly causes mixed submissions.",
+      "form": "A",
+      "id": "onet-13-1071-00-13",
+      "options": [
+        "Leave both versions online in case managers prefer the old one",
+        "Overwrite the file quietly without sending a notice to staff",
+        "Archive the old form, add a version date, and notify staff",
+        "Email the form to one department and ask them to forward it"
+      ],
+      "points": 1,
+      "prompt": "You updated the employee travel reimbursement form with new approval steps. How should you roll out the updated form so teams stop using the old version?",
+      "skillId": "onet-administrative",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 0,
+      "difficulty": 3,
+      "explanation": "Pending pre-hire checks affect whether Monday new hires can start on time and must be resolved before the audit backlog. Allowing unverified starts or delaying for older files creates immediate risk.",
+      "form": "A",
+      "id": "onet-13-1071-00-14",
+      "options": [
+        "Clear the Monday onboarding checks first, then collect signatures",
+        "Collect all 40 missing signatures before reviewing Monday hires",
+        "Send a single mass email asking everyone to solve both items",
+        "Let Monday hires begin working and check their files next month"
+      ],
+      "points": 1,
+      "prompt": "An HR audit finds 40 employee files missing signed handbook acknowledgments, and two new hires start Monday without completed background checks. How should you prioritize your administrative work?",
+      "skillId": "onet-administrative",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 1,
+      "difficulty": 1,
+      "explanation": "Plain language and checking for questions ensure the candidate understands key job conditions early. Keeping details vague or using internal jargon can lead to declined offers or early turnover.",
+      "form": "A",
+      "id": "onet-13-1071-00-15",
+      "options": [
+        "Use internal HR codes so the call sounds professional",
+        "State the exact hours plainly and ask if they have questions",
+        "Keep the schedule vague so you can change hours after hiring",
+        "Tell them to wait until their first week to learn the schedule"
+      ],
+      "points": 1,
+      "prompt": "During a phone screen, a candidate asks about the shift schedule and overtime expectations. You want to make sure they understand clearly before the interview moves forward. What should you do?",
+      "skillId": "onet-speaking",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 3,
+      "difficulty": 2,
+      "explanation": "Active listening paired with constructive, job-related feedback helps preserve trust and supports future development. Comparing candidates or making false promises creates conflict and unrealistic expectations.",
+      "form": "A",
+      "id": "onet-13-1071-00-16",
+      "options": [
+        "Compare their flaws directly against the person who was selected",
+        "Promise they will automatically receive the next open promotion",
+        "End the call quickly because hiring decisions cannot be discussed",
+        "Listen calmly, explain job-related gaps, and share growth steps"
+      ],
+      "points": 1,
+      "prompt": "An internal employee did not get a promotion they applied for and calls you feeling frustrated. How should you handle the conversation?",
+      "skillId": "onet-speaking",
+      "type": "mcq"
+    },
+    {
+      "checklist": [
+        "Summarizes how each finalist meets the stated job requirements",
+        "Shares consistent notes or resumes for fair comparison across candidates",
+        "Proposes structured interview questions, format, or scheduling times with the manager"
+      ],
+      "difficulty": 2,
+      "form": "A",
+      "id": "onet-13-1071-00-17",
+      "points": 3,
+      "prompt": "You screened 30 applicants for an HR assistant role and picked four strong candidates. In 2 to 5 sentences, explain how you present these finalists to the hiring manager and set up the next step.",
+      "skillId": "work-4-a-4-c-2-a-8",
+      "type": "short"
+    },
+    {
+      "checklist": [
+        "Verifies the official regulation requirements and effective date",
+        "Updates the employee handbook, leave policies, and HR system rules",
+        "Trains or briefs managers and staff on the updated eligibility before the start date"
+      ],
+      "difficulty": 2,
+      "form": "A",
+      "id": "onet-13-1071-00-18",
+      "points": 3,
+      "prompt": "A new regulation expands paid family leave eligibility for part-time staff starting next quarter. In 2 to 5 sentences, describe how you update your HR knowledge and prepare the organization for this change.",
+      "skillId": "work-4-a-2-b-3-a-6",
+      "type": "short"
+    },
+    {
+      "checklist": [
+        "Checks or cleans data for consistent department names and status spelling",
+        "Creates a PivotTable or uses COUNTIFS to count Overdue rows per department",
+        "Formats or sorts the summary table so leaders can spot departments with the most overdue training"
+      ],
+      "difficulty": 2,
+      "form": "A",
+      "id": "onet-13-1071-00-19",
+      "points": 3,
+      "prompt": "You have a Microsoft Excel sheet listing 200 employees, their departments, and their annual safety training status (Completed or Overdue). In 2 to 5 sentences, explain how you summarize overdue counts by department for leadership.",
+      "skillId": "excel",
+      "type": "short"
+    },
+    {
+      "checklist": [
+        "Pauses the manager's rejection and reviews company accommodation policy and legal rules",
+        "Explains to the manager that medical requests require an interactive review rather than automatic denial",
+        "Meets privately with the employee to understand work limits and needed schedule adjustments",
+        "Works with the manager to check essential job duties and feasible schedule options",
+        "Documents the agreed decision or alternative in writing while keeping medical details confidential"
+      ],
+      "difficulty": 3,
+      "form": "A",
+      "id": "onet-13-1071-00-20",
+      "points": 5,
+      "prompt": "Practical task: An employee requests modified hours for a medical condition, but their manager rejects it right away, saying policy requires full-time on-site hours. List the steps you take, in order, to handle this and explain the proper procedure.",
+      "skillId": "work-4-a-4-a-1-b-4",
+      "type": "practical"
+    }
+  ],
+  "reviewed": false,
+  "roleId": "onet-13-1071-00"
+}

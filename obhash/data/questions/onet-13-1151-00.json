@@ -1,0 +1,336 @@
+{
+  "questions": [
+    {
+      "answerIndex": 0,
+      "difficulty": 2,
+      "explanation": "Simulated practice lets workers build habits under realistic pressure instead of just hearing rules again. Adding more slides only repeats passive information that did not change behavior.",
+      "form": "A",
+      "id": "onet-13-1151-00-01",
+      "options": [
+        "Guided practice exercises that simulate busy shift conditions",
+        "A longer slide deck listing every step in full detail",
+        "A written test asking staff to memorize the rule numbers",
+        "An email reminding supervisors to watch staff more closely"
+      ],
+      "points": 1,
+      "prompt": "Warehouse staff attended a lecture on a new order-checking process, but they still skip steps during busy shifts. What should you add to the training session next?",
+      "skillId": "work-4-a-4-b-3-d-1",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 2,
+      "difficulty": 3,
+      "explanation": "Observing Team B shows whether the problem is a skill gap, missing tools, or workplace habits before you redesign training. Repeating the same course or replacing it for everyone wastes effort without finding the cause.",
+      "form": "A",
+      "id": "onet-13-1151-00-02",
+      "options": [
+        "Require everyone in Team B to retake the full online course",
+        "Replace the online course with an in-person group workshop",
+        "Check Team B's daily work to see what blocks the new habit",
+        "Email Team B a quick reference sheet of the main rules"
+      ],
+      "points": 1,
+      "prompt": "Two teams completed the same online training to reduce data errors. Team A improved, but Team B still makes frequent mistakes. What should you do first?",
+      "skillId": "work-4-a-4-b-3-d-1",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 1,
+      "difficulty": 1,
+      "explanation": "Quick-reference guides work best when workers can scan clear, numbered steps while doing common tasks. Long policy histories or slide transcripts bury the actions new hires need quickly.",
+      "form": "A",
+      "id": "onet-13-1151-00-03",
+      "options": [
+        "Long paragraphs explaining the history of each company policy",
+        "Short, numbered steps for the tasks they perform most often",
+        "Full transcripts of every slide used in orientation sessions",
+        "Technical terms without explanations to save space on the page"
+      ],
+      "points": 1,
+      "prompt": "You are creating a quick-reference handout for new hires to keep at their desks during their first week. What makes the handout most useful?",
+      "skillId": "work-4-a-3-b-6-l-10",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 3,
+      "difficulty": 2,
+      "explanation": "A workshop manual needs clear instructions for exercises and realistic time blocks so any trainer can pace the hands-on work. Budget reports belong in planning records, not the teaching manual.",
+      "form": "A",
+      "id": "onet-13-1151-00-04",
+      "options": [
+        "A list showing each participant's prior job titles",
+        "A complete budget report covering room and printing costs",
+        "Blank attendance certificates ready for completion",
+        "Activity guides and time blocks for each section"
+      ],
+      "points": 1,
+      "prompt": "An instructor submits a draft course manual for a hands-on workshop. The manual lists learning goals and slides, but no activities or timing. What is missing?",
+      "skillId": "work-4-a-3-b-6-l-10",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 3,
+      "difficulty": 2,
+      "explanation": "Anonymous responses grouped by team protect privacy so staff can report skill gaps honestly. Requiring names or letting supervisors collect forms makes workers hide weaknesses.",
+      "form": "A",
+      "id": "onet-13-1151-00-05",
+      "options": [
+        "Require employees to include their full name and employee ID",
+        "Ask direct supervisors to collect completed forms in person",
+        "Use only long open-ended essay questions throughout the form",
+        "Keep responses anonymous and report results by team or role"
+      ],
+      "points": 1,
+      "prompt": "You are sending a training needs survey to staff who may feel awkward admitting skill gaps to their managers. How should you set up the survey?",
+      "skillId": "work-4-a-1-a-1-i-1",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 1,
+      "difficulty": 3,
+      "explanation": "Even 120 replies cannot show warehouse training needs if zero warehouse workers answered. Reaching them via paper forms or shift talks avoids missing a whole group, whereas building the plan now ignores that gap.",
+      "form": "A",
+      "id": "onet-13-1151-00-06",
+      "options": [
+        "Build the training plan now because 120 replies is a large sample",
+        "Reach warehouse staff through paper forms or brief shift talks",
+        "Resend the same email survey link to department managers",
+        "Assign the office training topics to warehouse teams as well"
+      ],
+      "points": 1,
+      "prompt": "You email a training-needs survey to 400 staff. You get 120 replies, all from office workers and none from warehouse workers. What should you do next?",
+      "skillId": "work-4-a-1-a-1-i-1",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 2,
+      "difficulty": 1,
+      "explanation": "Filters let you show only rows matching both a specific department and the Pending status without changing any data. A `SUM` formula only adds numbers and cannot hide rows.",
+      "form": "A",
+      "id": "onet-13-1151-00-07",
+      "options": [
+        "Merge the matching cells across Column B and Column C",
+        "Enter a `SUM` formula in Column C to count the pending rows",
+        "Apply filters to Column B and Column C for those values",
+        "Protect the sheet so hidden rows cannot be changed"
+      ],
+      "points": 1,
+      "prompt": "You track workshop attendance in Microsoft Excel. Column B lists each learner's department, and Column C shows `Completed` or `Pending`. How do you quickly view only the `Pending` rows in one department?",
+      "skillId": "excel",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 0,
+      "difficulty": 2,
+      "explanation": "`SUMIF` adds every cost in column D where column A matches `Safety`. `VLOOKUP` is a common mistake here because it returns only the first matching row instead of the total.",
+      "form": "A",
+      "id": "onet-13-1151-00-08",
+      "options": [
+        "`=SUMIF(A2:A50, \"Safety\", D2:D50)`",
+        "`=COUNTIF(A2:A50, \"Safety\", D2:D50)`",
+        "`=SUM(A2:A50, \"Safety\", D2:D50)`",
+        "`=VLOOKUP(\"Safety\", A2:D50, 4, FALSE)`"
+      ],
+      "points": 1,
+      "prompt": "In a Microsoft Excel training budget sheet, rows 2 to 50 list the program name in column A and the cost in column D. Which formula calculates the total cost for `Safety`?",
+      "skillId": "excel",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 2,
+      "difficulty": 2,
+      "explanation": "Slide Master controls shared elements like logos and fonts across all slides and any new ones you add. Format Painter only copies styling between individual objects you click.",
+      "form": "A",
+      "id": "onet-13-1151-00-09",
+      "options": [
+        "Copy and paste the new logo onto each slide one by one",
+        "Save the presentation as a PDF and edit the footer text",
+        "Update the layout in Slide Master view for the deck",
+        "Use Format Painter on the title box of the first slide"
+      ],
+      "points": 1,
+      "prompt": "You need to update the company logo and footer font across all 50 slides of a training deck so future slides match too. What is the best way in Microsoft PowerPoint?",
+      "skillId": "sw-microsoft-powerpoint",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 0,
+      "difficulty": 3,
+      "explanation": "A Custom Slide Show lets you keep one master file when policies change often while presenting only the selected slides to managers. Saving a second copy forces duplicate updates, and manually hiding 27 slides each time risks errors.",
+      "form": "A",
+      "id": "onet-13-1151-00-10",
+      "options": [
+        "Build a Custom Slide Show for managers within the same file",
+        "Save a second copy of the file and delete the unneeded slides",
+        "Manually hide and unhide the 27 slides before each session",
+        "Export the 18 slides as images into a separate folder"
+      ],
+      "points": 1,
+      "prompt": "You maintain one 45-slide onboarding deck in Microsoft PowerPoint. You present all slides to new hires, but only 18 specific slides to managers, and policies change often. What is the best setup?",
+      "skillId": "sw-microsoft-powerpoint",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 3,
+      "difficulty": 1,
+      "explanation": "A strong learning objective states an observable action you can test after training. Words like appreciate or understand describe internal feelings and are hard to measure.",
+      "form": "A",
+      "id": "onet-13-1151-00-11",
+      "options": [
+        "Appreciate why managing time is important for workers",
+        "Understand the main ideas of good daily planning",
+        "Learn everything about calendars and task lists",
+        "Sort daily tasks by priority using a weekly schedule"
+      ],
+      "points": 1,
+      "prompt": "You are designing a new workshop on workplace time management. Which learning objective is written best to guide the training?",
+      "skillId": "onet-education-and-training",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 1,
+      "difficulty": 2,
+      "explanation": "Live virtual sessions let learners practice on their own screens while avoiding travel costs and emissions across four offices. Printed screenshots give no live guidance when learners get stuck.",
+      "form": "A",
+      "id": "onet-13-1151-00-12",
+      "options": [
+        "Fly all 120 staff to headquarters for a one-day lecture",
+        "Run live virtual sessions with guided screen practice",
+        "Mail printed screenshots of the software to each office",
+        "Send an email asking managers to explain the tool verbally"
+      ],
+      "points": 1,
+      "prompt": "You must train 120 staff across four offices on a new expense-reporting tool. Travel budgets are tight, and learners only need to practice on screen. Which delivery mode fits best?",
+      "skillId": "onet-education-and-training",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 1,
+      "difficulty": 2,
+      "explanation": "Clarifying the exact performance gap ensures you design training that solves the real problem rather than guessing. Booking a room right away risks delivering the wrong course.",
+      "form": "A",
+      "id": "onet-13-1151-00-13",
+      "options": [
+        "Book a training room immediately for the next available week",
+        "Meet with the manager to clarify the exact performance gaps",
+        "Send the standard communication slide deck for them to read",
+        "Explain that communication courses rarely raise sales numbers"
+      ],
+      "points": 1,
+      "prompt": "A sales manager asks you to run a communication course because their team is missing targets. What should you do first to serve this request well?",
+      "skillId": "onet-customer-and-personal-service",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 3,
+      "difficulty": 3,
+      "explanation": "Because the whole group is confused, adapting examples to their workflow makes the rest of the session useful. Staying strictly on script or emailing a guide later leaves learners lost during the live training.",
+      "form": "A",
+      "id": "onet-13-1151-00-14",
+      "options": [
+        "Finish the scripted examples first to stay strictly on schedule",
+        "Promise to email them a custom guide after the session ends",
+        "Ask their manager after class why the team was unprepared",
+        "Pause briefly to learn their workflow and adjust the examples"
+      ],
+      "points": 1,
+      "prompt": "During a live onboarding session for a client company, two learners interrupt to say the examples do not match their industry's workflow. All other learners look confused too. What should you do?",
+      "skillId": "onet-customer-and-personal-service",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 0,
+      "difficulty": 1,
+      "explanation": "Having learners perform the steps shows right away who can do the task and where anyone gets stuck. Asking the group if they feel clear often brings silence even when learners are confused.",
+      "form": "A",
+      "id": "onet-13-1151-00-15",
+      "options": [
+        "Have each trainee walk through the three steps themselves",
+        "Ask the group out loud if everyone feels clear on the steps",
+        "Show the exact same demonstration one more time slowly",
+        "Wait until next month to check if errors show up in reports"
+      ],
+      "points": 1,
+      "prompt": "You just demonstrated a three-step software task to a small group of trainees. What is the best way to check that they understood?",
+      "skillId": "onet-instructing",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 2,
+      "difficulty": 2,
+      "explanation": "Acknowledging the speaker briefly and inviting quieter members keeps the discussion balanced without embarrassing anyone. Ignoring the problem lets one voice dominate, while shutting down discussion stops peer learning.",
+      "form": "A",
+      "id": "onet-13-1151-00-16",
+      "options": [
+        "Ignore the interruptions so the session feels informal and open",
+        "Publicly warn the dominant speaker to stop interrupting others",
+        "Thank them for sharing, then invite input from quieter members",
+        "Switch the entire workshop to a silent reading assignment"
+      ],
+      "points": 1,
+      "prompt": "During a group discussion in a leadership workshop, one participant talks over everyone else while quieter learners stop speaking. What should you do?",
+      "skillId": "onet-instructing",
+      "type": "mcq"
+    },
+    {
+      "checklist": [
+        "Identifies the essential tasks or concepts new hires actually need in their role",
+        "Simplifies technical jargon into plain language or clear examples",
+        "Breaks content into short sections with practice activities or quick-reference aids"
+      ],
+      "difficulty": 2,
+      "form": "A",
+      "id": "onet-13-1151-00-17",
+      "points": 3,
+      "prompt": "An engineering team gives you a 40-page technical manual to build a one-hour onboarding module for non-technical new hires. In 2 to 5 sentences, explain how you would turn this manual into effective training materials.",
+      "skillId": "work-4-a-3-b-6-l-10",
+      "type": "short"
+    },
+    {
+      "checklist": [
+        "Surveys both the trained supervisors and people who observe them, such as direct reports or managers",
+        "Asks how often specific coaching behaviors from the training are used in daily work",
+        "Avoids satisfaction-only questions and checks for concrete examples or barriers to applying skills"
+      ],
+      "difficulty": 2,
+      "form": "A",
+      "id": "onet-13-1151-00-18",
+      "points": 3,
+      "prompt": "Three months after launching a new supervisor coaching program, senior leaders want survey data showing whether it changed daily behavior. In 2 to 5 sentences, describe who you would survey and what you would ask.",
+      "skillId": "work-4-a-1-a-1-i-1",
+      "type": "short"
+    },
+    {
+      "checklist": [
+        "Adds a helper column calculating the score change (post-test minus pre-test) for each employee",
+        "Uses a PivotTable or AVERAGEIF formula to calculate average improvement per department",
+        "Presents the department averages in a clean summary table or chart for managers"
+      ],
+      "difficulty": 2,
+      "form": "A",
+      "id": "onet-13-1151-00-19",
+      "points": 3,
+      "prompt": "You have an Excel sheet with 300 rows showing each employee's name, department, pre-test score, and post-test score. In 2 to 5 sentences, explain how you would summarize score improvements by department for a manager report.",
+      "skillId": "excel",
+      "type": "short"
+    },
+    {
+      "checklist": [
+        "Identifies the exact job tasks and skill gaps agents need for the new billing system",
+        "Sets clear, measurable learning goals and chooses the best delivery format and schedule for 50 agents",
+        "Builds or gathers hands-on training materials, such as practice exercises and a quick-reference guide",
+        "Delivers interactive practice sessions where agents use the system and receive feedback",
+        "Evaluates post-training accuracy on the job and plans follow-up coaching if errors remain"
+      ],
+      "difficulty": 3,
+      "form": "A",
+      "id": "onet-13-1151-00-20",
+      "points": 5,
+      "prompt": "Practical task: Your company is replacing its customer-billing software next month, and 50 support agents must use the new system accurately from day one. List the steps, in order, to plan, deliver, and evaluate this training program.",
+      "skillId": "work-4-a-4-b-3-d-1",
+      "type": "practical"
+    }
+  ],
+  "reviewed": false,
+  "roleId": "onet-13-1151-00"
+}

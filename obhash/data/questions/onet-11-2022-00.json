@@ -1,0 +1,336 @@
+{
+  "questions": [
+    {
+      "answerIndex": 1,
+      "difficulty": 2,
+      "explanation": "Meeting privately lets you uncover obstacles, such as a tool issue or workload problem, and clarify how logs affect territory forecasts. Issuing a warning before speaking to the representative skips basic coaching and hurts trust.",
+      "form": "A",
+      "id": "onet-11-2022-00-01",
+      "options": [
+        "Reassign the representative's largest client accounts to another colleague",
+        "Meet privately to hear the reason and explain why logs matter",
+        "Issue a formal written warning without discussing the issue first",
+        "Ask other team members to enter the representative's visit notes"
+      ],
+      "points": 1,
+      "prompt": "A sales manager notices an experienced representative has stopped logging client visits in the sales tracking system, making territory forecasts inaccurate. What should the manager do first?",
+      "skillId": "work-4-a-4-b-4-a-13",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 3,
+      "difficulty": 3,
+      "explanation": "Sales managers must protect profitability and enforce pricing policy, not reward unauthorized discounting. Banning all discounts across every region would block valid deals instead of addressing the policy breach.",
+      "form": "A",
+      "id": "onet-11-2022-00-02",
+      "options": [
+        "Reward the higher revenue total and overlook the discount rule",
+        "Eliminate all discounts across every region for the next quarter",
+        "Put only the manager who missed revenue on a warning plan",
+        "Coach both on profit goals and enforce discount approval rules"
+      ],
+      "points": 1,
+      "prompt": "One regional sales manager consistently beats revenue targets by giving steep unauthorized discounts, which shrinks profit margins. Another misses targets by 5% while protecting margins. How should you handle the next review?",
+      "skillId": "work-4-a-4-b-4-a-13",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 2,
+      "difficulty": 1,
+      "explanation": "Owning the issue and checking immediate fulfillment options directly addresses the buyer's urgent launch need. Blaming the warehouse team makes the company look irresponsible and delays fixing the problem.",
+      "form": "A",
+      "id": "onet-11-2022-00-03",
+      "options": [
+        "Explain that the warehouse team caused the packing mistake",
+        "Offer a future discount before checking available stock",
+        "Apologize for the error and check express stock options",
+        "Ask the buyer to submit a written claim to billing first"
+      ],
+      "points": 1,
+      "prompt": "A long-term business buyer calls angrily because their bulk order arrived missing 20% of the items needed for a launch tomorrow. What should you do first?",
+      "skillId": "work-4-a-4-a-8-c-5",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 0,
+      "difficulty": 2,
+      "explanation": "Resolving the issue for affected clients protects relationships, while retraining the rep stops inaccurate promises from continuing. Relying strictly on contract wording leaves misled clients frustrated and likely to cancel.",
+      "form": "A",
+      "id": "onet-11-2022-00-04",
+      "options": [
+        "Contact the clients with remedies and retrain the sales rep",
+        "Tell the clients that only the signed contract terms apply",
+        "Wait to see if more clients report the same demo problem",
+        "Remove the feature name from brochures without calling clients"
+      ],
+      "points": 1,
+      "prompt": "Three new clients complain that equipment they bought lacks a feature your sales rep promised during demos. What is your best next step?",
+      "skillId": "work-4-a-4-a-8-c-5",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 0,
+      "difficulty": 2,
+      "explanation": "A short, focused survey to lost prospects captures direct feedback on the real reasons deals were lost. Asking sales reps to guess introduces bias because reps rarely hear or admit every reason.",
+      "form": "A",
+      "id": "onet-11-2022-00-05",
+      "options": [
+        "Send a short survey asking about price, features, and service",
+        "Ask your sales reps to guess why their own prospects walked away",
+        "Survey only loyal repeat buyers about what they enjoy most",
+        "Send a 40-question form covering every department in detail"
+      ],
+      "points": 1,
+      "prompt": "You want to learn why lost prospects chose a competitor over your company last quarter. Which survey approach gives the most useful data?",
+      "skillId": "work-4-a-1-a-1-n-4",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 2,
+      "difficulty": 3,
+      "explanation": "With only 12% replying, the sample may reflect your most engaged buyers rather than the whole market. Acting on skewed results immediately risks setting unrealistic quotas for the wider customer base.",
+      "form": "A",
+      "id": "onet-11-2022-00-06",
+      "options": [
+        "Focus next quarter's sales campaign on the premium service tier",
+        "Increase the premium quota because 80% of respondents favored it",
+        "Check who did not reply before changing quotas or pricing",
+        "Remove the standard tier from regional sales brochures next month"
+      ],
+      "points": 1,
+      "prompt": "Your team surveyed customers on a new service plan, and 80% chose the premium tier. Only 12% of customers replied. What should you do before updating sales targets?",
+      "skillId": "work-4-a-1-a-1-n-4",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 3,
+      "difficulty": 1,
+      "explanation": "SUMIF adds values in the revenue column only for rows where the region matches North. VLOOKUP returns only the first matching deal instead of totaling all North deals.",
+      "form": "A",
+      "id": "onet-11-2022-00-07",
+      "options": [
+        "=COUNTIF(A2:A100, \"North\")",
+        "=VLOOKUP(\"North\", A2:D100, 4, FALSE)",
+        "=AVERAGEIF(A2:A100, \"North\", D2:D100)",
+        "=SUMIF(A2:A100, \"North\", D2:D100)"
+      ],
+      "points": 1,
+      "prompt": "In Microsoft Excel, rows 2 to 100 list Region in column A and Revenue in column D. Which formula calculates total revenue for the North region?",
+      "skillId": "excel",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 1,
+      "difficulty": 2,
+      "explanation": "Without dollar signs like $E$1, Excel uses a relative reference that shifts to E2 and E3 as you drag down, multiplying sales by zero. Adding $E$1 locks the rate cell for every row.",
+      "form": "A",
+      "id": "onet-11-2022-00-08",
+      "options": [
+        "Excel cannot multiply a column by a single cell outside the table",
+        "E1 shifted down to empty cells because it was not locked as $E$1",
+        "Column B needs to be sorted alphabetically before dragging formulas",
+        "Dragging a formula copies only the displayed value rather than math"
+      ],
+      "points": 1,
+      "prompt": "In Microsoft Excel, you calculate each rep's bonus by multiplying sales in column B by one rate in cell E1, with empty cells below E1. Dragging =B2*E1 down gives zero after row 2. Why?",
+      "skillId": "excel",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 3,
+      "difficulty": 2,
+      "explanation": "A visual chart paired with a clear takeaway headline lets executives spot regional trends in seconds. Dense lists or paragraphs force the audience to read raw numbers while you speak.",
+      "form": "A",
+      "id": "onet-11-2022-00-09",
+      "options": [
+        "A dense bullet list showing all twenty quarterly totals",
+        "Twenty separate text boxes placed around the slide edges",
+        "Two full paragraphs summarizing every regional price change",
+        "A clear chart paired with an action title on the trend"
+      ],
+      "points": 1,
+      "prompt": "You are building a Microsoft PowerPoint deck for a quarterly sales review with executives. One slide compares revenue across five regions over four quarters. Which layout makes trends clearest?",
+      "skillId": "sw-microsoft-powerpoint",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 1,
+      "difficulty": 3,
+      "explanation": "Setting fonts, colors, and logo placement in Slide Master and sharing a template keeps layouts uniform while allowing new local slides. Image backgrounds bloat file size and break editable placeholders, while read-only locks stop local updates.",
+      "form": "A",
+      "id": "onet-11-2022-00-10",
+      "options": [
+        "Send a brand style guide PDF and review every slide manually",
+        "Lock layout rules in Slide Master and share a PowerPoint template",
+        "Export the master slides as images and paste them as backgrounds",
+        "Password-protect the whole file so managers cannot edit any slide"
+      ],
+      "points": 1,
+      "prompt": "Eight regional managers keep changing fonts, colors, and logo placement in a shared Microsoft PowerPoint proposal deck. How can you enforce consistent branding while still letting them add local sales slides?",
+      "skillId": "sw-microsoft-powerpoint",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 0,
+      "difficulty": 1,
+      "explanation": "Defining shared lead qualification criteria helps marketing target real buyers and lets sales focus on ready prospects. Ignoring all marketing leads or running uncoordinated ads wastes budget and misses valid deals.",
+      "form": "A",
+      "id": "onet-11-2022-00-11",
+      "options": [
+        "Agree on clear lead qualification criteria and review results together",
+        "Tell your sales reps to stop calling every marketing lead immediately",
+        "Ask marketing to double ad spending so more buyers eventually appear",
+        "Have sales reps create their own separate ads without telling marketing"
+      ],
+      "points": 1,
+      "prompt": "Marketing launches a campaign that brings in many unqualified leads who never buy, wasting your sales reps' time. What should you do with the marketing lead?",
+      "skillId": "onet-sales-and-marketing",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 2,
+      "difficulty": 2,
+      "explanation": "Balanced territories depend on potential buyer count, deal size, and travel time, not just past revenue. Moving reps blindly risks crowding a saturated North market while leaving viable South accounts uncovered.",
+      "form": "A",
+      "id": "onet-11-2022-00-12",
+      "options": [
+        "Move three South reps to North immediately to follow last quarter",
+        "Slash South product prices by half without checking profit margins",
+        "Compare potential buyers, deal sizes, and travel time by region",
+        "Freeze all territory boundaries for another year so reps feel safe"
+      ],
+      "points": 1,
+      "prompt": "Last quarter, your North territory produced 60% of total sales with two reps, while the South territory produced 10% with four reps. What should you analyze before reassigning territories?",
+      "skillId": "onet-sales-and-marketing",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 2,
+      "difficulty": 2,
+      "explanation": "Early onboarding training and 30-day check-ins catch setup or usage problems before buyers give up. Waiting until year-end for feedback happens long after customers have stopped using the equipment.",
+      "form": "A",
+      "id": "onet-11-2022-00-13",
+      "options": [
+        "Offer a larger upfront discount when closing the first sale",
+        "Send a satisfaction survey only at the end of year one",
+        "Set up onboarding training and 30-day check-ins after delivery",
+        "Tell sales reps to stop answering calls after delivery completes"
+      ],
+      "points": 1,
+      "prompt": "New buyers often stop using your equipment within three months, even though your sales reps close deals smoothly. Which service change best reduces this drop-off?",
+      "skillId": "onet-customer-and-personal-service",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 0,
+      "difficulty": 3,
+      "explanation": "Offering a paid support upgrade or priority weekday handling respects the client's urgency without overloading your team for free. Granting free exceptions sets an unsustainable precedent that drains support capacity.",
+      "form": "A",
+      "id": "onet-11-2022-00-14",
+      "options": [
+        "Propose a paid weekend tier or fast weekday escalation",
+        "Grant free weekend support immediately to protect the account",
+        "Send the signed contract and refuse any extra help outright",
+        "Assign the account sales rep to cover weekend tickets alone"
+      ],
+      "points": 1,
+      "prompt": "A major client demands dedicated weekend support that your standard service agreement does not include. Your support team is already at full capacity. What is your best response?",
+      "skillId": "onet-customer-and-personal-service",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 1,
+      "difficulty": 1,
+      "explanation": "Asking about the buyer's priorities and tying any discount to higher volume or longer terms protects margins. Giving an immediate discount for nothing trains buyers to keep demanding price cuts.",
+      "form": "A",
+      "id": "onet-11-2022-00-15",
+      "options": [
+        "Accept the 15% discount immediately so the deal closes today",
+        "Ask what matters most and trade discounts for higher volume",
+        "End the negotiation and walk away from the buyer right away",
+        "Raise your listed price by 15% to offset the buyer's request"
+      ],
+      "points": 1,
+      "prompt": "During final contract talks, a buyer asks for a 15% price cut with no change in order size. What is a sound first negotiation move?",
+      "skillId": "onet-negotiation",
+      "type": "mcq"
+    },
+    {
+      "answerIndex": 3,
+      "difficulty": 2,
+      "explanation": "When price cannot drop further, highlighting total ownership value and offering flexible payment or delivery terms can bridge the gap. Attacking a competitor without proof hurts credibility and rarely wins the buyer.",
+      "form": "A",
+      "id": "onet-11-2022-00-16",
+      "options": [
+        "Cut the price by 10% anyway and hide the loss from finance",
+        "Insist the competitor's equipment is low quality without proof",
+        "Tell the buyer to choose the competitor if price is all they want",
+        "Compare total value and offer flexible payment or delivery terms"
+      ],
+      "points": 1,
+      "prompt": "A buyer says your competitor quoted a 10% lower price for similar equipment, and asks you to match it. You cannot cut the price further. What should you do?",
+      "skillId": "onet-negotiation",
+      "type": "mcq"
+    },
+    {
+      "checklist": [
+        "Acknowledges the client's frustration and apologizes without blaming other teams",
+        "Proposes a concrete fix for the late deliveries or billing errors with a clear timeline",
+        "Follows up internally with operations or billing to fix the root cause and prevent future delays"
+      ],
+      "difficulty": 2,
+      "form": "A",
+      "id": "onet-11-2022-00-17",
+      "points": 3,
+      "prompt": "A repeat client threatens to cancel their annual contract after two late deliveries and slow billing corrections. Write 2 to 5 sentences explaining how you would handle the call and prevent repeat issues.",
+      "skillId": "work-4-a-4-a-8-c-5",
+      "type": "short"
+    },
+    {
+      "checklist": [
+        "Asks about current pain points, transaction volume, or store constraints",
+        "Checks future plans, budget range, or system compatibility requirements",
+        "Confirms key needs with the buyer before recommending specific equipment"
+      ],
+      "difficulty": 2,
+      "form": "A",
+      "id": "onet-11-2022-00-18",
+      "points": 3,
+      "prompt": "You are meeting a retail chain manager who wants to upgrade store checkout equipment across 12 locations. In 2 to 5 sentences, describe what questions and steps you use to assess their needs before recommending a model.",
+      "skillId": "work-4-a-1-a-1-n-4",
+      "type": "short"
+    },
+    {
+      "checklist": [
+        "Adds a calculated column for profit or profit margin using Revenue minus Cost",
+        "Uses a PivotTable or summary formulas to group results by region and product",
+        "Sorts or filters the summary to spot high-revenue items with low profit"
+      ],
+      "difficulty": 2,
+      "form": "A",
+      "id": "onet-11-2022-00-19",
+      "points": 3,
+      "prompt": "You receive an Excel sheet with 2,000 sales rows showing Region, Product, Revenue, and Cost. In 2 to 5 sentences, explain how you would use Microsoft Excel to find which region and product have high sales but low profit.",
+      "skillId": "excel",
+      "type": "short"
+    },
+    {
+      "checklist": [
+        "Reviews past sales records, pipeline data, and pricing logs to identify main gaps",
+        "Holds one-on-one meetings with each rep to hear obstacles and observe sales calls",
+        "Sets clear activity standards, follow-up expectations, and approved pricing rules",
+        "Runs targeted training and weekly coaching sessions on weak sales stages",
+        "Tracks weekly progress metrics against targets and adjusts coaching where needed"
+      ],
+      "difficulty": 3,
+      "form": "A",
+      "id": "onet-11-2022-00-20",
+      "points": 5,
+      "prompt": "Practical task: You take over a regional team of eight sales reps that missed targets for two quarters. Reps use inconsistent pricing, skip follow-up calls, and receive no regular coaching. List the steps, in order, you would take over the first month to turn performance around.",
+      "skillId": "work-4-a-4-b-4-a-13",
+      "type": "practical"
+    }
+  ],
+  "reviewed": false,
+  "roleId": "onet-11-2022-00"
+}

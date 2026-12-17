@@ -1,0 +1,336 @@
+{
+  "roleId": "onet-29-1051-00",
+  "reviewed": false,
+  "questions": [
+    {
+      "id": "onet-29-1051-00-01",
+      "skillId": "work-4-a-2-a-2-e-4",
+      "form": "A",
+      "type": "mcq",
+      "difficulty": 2,
+      "prompt": "A patient drops off a prescription, and their file shows two different birth dates and no allergy record. What should you do first before filling it?",
+      "options": [
+        "Confirm the birth date and allergies with the patient",
+        "Use the newest birth date already saved in the system",
+        "Fill the medicine now and update the record next visit",
+        "Delete the older birth date without asking the patient"
+      ],
+      "answerIndex": 0,
+      "explanation": "Asking the patient directly ensures you have the right profile and know about any allergies before dispensing. Guessing the newest date or waiting until the next visit risks giving the wrong drug or harming an allergic patient.",
+      "points": 1
+    },
+    {
+      "id": "onet-29-1051-00-02",
+      "skillId": "work-4-a-2-a-2-e-4",
+      "form": "A",
+      "type": "mcq",
+      "difficulty": 3,
+      "prompt": "An electronic prescription arrives for a child, but the patient weight is missing and the dose appears high. What is the best action before filling it?",
+      "options": [
+        "Check the child's past prescriptions to estimate their weight",
+        "Dispense a smaller dose based on the child's age alone",
+        "Ask the parent at pickup if the child tolerated it before",
+        "Contact the parent or prescriber to confirm current weight"
+      ],
+      "answerIndex": 3,
+      "explanation": "Children's doses depend on current weight, so verifying it with the parent or prescriber prevents overdose or underdose. Estimating from past visits is unsafe because a child's weight changes quickly.",
+      "points": 1
+    },
+    {
+      "id": "onet-29-1051-00-03",
+      "skillId": "work-4-a-4-a-2-d-5",
+      "form": "A",
+      "type": "mcq",
+      "difficulty": 1,
+      "prompt": "During hospital rounds, a doctor asks you to help choose an antibiotic for a patient with weak kidneys. What should you review with the team?",
+      "options": [
+        "Which antibiotic costs the hospital pharmacy the least",
+        "Kidney test results and how the drugs leave the body",
+        "Only the antibiotics the patient took ten years ago",
+        "Which pill color is easiest for the patient to swallow"
+      ],
+      "answerIndex": 1,
+      "explanation": "Weak kidneys clear some antibiotics slowly, so reviewing kidney function and drug clearance helps the team avoid toxic buildup. Cost or old medication history does not show whether a drug is safe for the kidneys today.",
+      "points": 1
+    },
+    {
+      "id": "onet-29-1051-00-04",
+      "skillId": "work-4-a-4-a-2-d-5",
+      "form": "A",
+      "type": "mcq",
+      "difficulty": 2,
+      "prompt": "A hospital nurse tells you a discharged asthma patient cannot inhale strongly enough for a dry-powder inhaler. How should you work with the care team?",
+      "options": [
+        "Suggest switching to a metered-dose inhaler with a spacer",
+        "Tell the nurse to ask the patient to practice harder",
+        "Send the dry-powder inhaler home with written instructions",
+        "Cancel all breathing medicines until the next clinic visit"
+      ],
+      "answerIndex": 0,
+      "explanation": "A metered-dose inhaler with a spacer delivers medicine effectively without requiring a strong, fast breath. Simply telling the patient to try harder or giving written instructions will not fix poor lung intake.",
+      "points": 1
+    },
+    {
+      "id": "onet-29-1051-00-05",
+      "skillId": "work-4-a-4-b-6-f-1",
+      "form": "A",
+      "type": "mcq",
+      "difficulty": 2,
+      "prompt": "A nurse calls asking whether an extended-release blood pressure tablet can be crushed for a feeding tube. What should you advise?",
+      "options": [
+        "Crush it finely and flush the tube with warm water",
+        "Do not crush it, and offer an alternative form instead",
+        "Dissolve the whole tablet in juice overnight before use",
+        "Split the tablet in half and push each piece through"
+      ],
+      "answerIndex": 1,
+      "explanation": "Crushing an extended-release tablet releases the entire dose at once, which can cause a dangerous drop in blood pressure. Recommending an immediate-release or liquid form keeps the patient safe and prevents tube blockage.",
+      "points": 1
+    },
+    {
+      "id": "onet-29-1051-00-06",
+      "skillId": "work-4-a-4-b-6-f-1",
+      "form": "A",
+      "type": "mcq",
+      "difficulty": 3,
+      "prompt": "A doctor wants to start a patient taking warfarin on an antibiotic known to raise bleeding risk. What should you recommend?",
+      "options": [
+        "Start the antibiotic and check bleeding signs once a month",
+        "Stop the warfarin completely while taking the antibiotic",
+        "Pick a safer antibiotic or monitor blood clotting closely",
+        "Switch the warfarin to aspirin for the next two weeks"
+      ],
+      "answerIndex": 2,
+      "explanation": "Choosing an antibiotic that does not interact or checking clotting tests more often prevents serious bleeding while maintaining clot protection. Stopping warfarin completely leaves the patient unprotected against dangerous blood clots.",
+      "points": 1
+    },
+    {
+      "id": "onet-29-1051-00-07",
+      "skillId": "onet-medicine-and-dentistry",
+      "form": "A",
+      "type": "mcq",
+      "difficulty": 1,
+      "prompt": "A patient brings a dentist's prescription for amoxicillin after a tooth removal, but their profile lists a severe penicillin allergy. What is the key risk?",
+      "options": [
+        "Amoxicillin will stain the patient's remaining teeth",
+        "The antibiotic will block the pain medicine from working",
+        "The patient could suffer a dangerous allergic reaction",
+        "The treated gum area will take much longer to recover"
+      ],
+      "answerIndex": 2,
+      "explanation": "Amoxicillin belongs to the penicillin family, so giving it to a patient with a severe penicillin allergy can trigger anaphylaxis. It does not stain teeth or block pain medicine.",
+      "points": 1
+    },
+    {
+      "id": "onet-29-1051-00-08",
+      "skillId": "onet-medicine-and-dentistry",
+      "form": "A",
+      "type": "mcq",
+      "difficulty": 2,
+      "prompt": "A patient taking daily low-dose aspirin for heart health receives a dentist's prescription for ibuprofen after jaw surgery. What is the main clinical concern?",
+      "options": [
+        "Increased stomach bleeding and weaker heart protection",
+        "Rapid tooth decay and permanent staining of dental work",
+        "Sudden low blood sugar and loss of feeling in the jaw",
+        "Severe dry mouth and slower healing of the dental site"
+      ],
+      "answerIndex": 0,
+      "explanation": "Taking ibuprofen together with daily aspirin increases the risk of stomach bleeding and can interfere with aspirin's protective effect on platelets. It does not cause tooth decay or low blood sugar.",
+      "points": 1
+    },
+    {
+      "id": "onet-29-1051-00-09",
+      "skillId": "onet-biology",
+      "form": "A",
+      "type": "mcq",
+      "difficulty": 2,
+      "prompt": "A patient has severe liver disease and is prescribed a drug mostly broken down by liver enzymes. How will this condition affect the drug in the body?",
+      "options": [
+        "The kidneys will quickly convert the drug into harmless water",
+        "The stomach will prevent the drug from entering the bloodstream",
+        "The lungs will remove the drug from the body much faster",
+        "Drug levels may build up and increase toxicity risks"
+      ],
+      "answerIndex": 3,
+      "explanation": "When liver enzymes cannot break down a drug at the normal rate, active drug accumulates in the blood and raises toxicity risk. The kidneys and lungs do not speed up clearance to compensate.",
+      "points": 1
+    },
+    {
+      "id": "onet-29-1051-00-10",
+      "skillId": "onet-biology",
+      "form": "A",
+      "type": "mcq",
+      "difficulty": 3,
+      "prompt": "A patient starts a medicine that blocks a key liver enzyme while already taking a statin broken down by that enzyme. What is the expected biological effect?",
+      "options": [
+        "The statin stops absorbing across the intestinal wall",
+        "The liver creates more enzymes and clears the statin fast",
+        "The kidneys excrete the statin unchanged within one hour",
+        "Statin breakdown slows down, raising muscle side effects"
+      ],
+      "answerIndex": 3,
+      "explanation": "Blocking the enzyme slows statin metabolism, causing higher drug concentrations in the blood and a greater risk of muscle damage. Blocking an enzyme reduces breakdown rather than speeding up clearance.",
+      "points": 1
+    },
+    {
+      "id": "onet-29-1051-00-11",
+      "skillId": "onet-reading-comprehension",
+      "form": "A",
+      "type": "mcq",
+      "difficulty": 1,
+      "prompt": "A label states: 'Take one capsule by mouth twice daily with food. Do not lie down for 30 minutes after swallowing. Store away from moisture.' Which advice must the patient follow?",
+      "options": [
+        "Stay upright for half an hour after taking each dose",
+        "Keep the medicine bottle inside a damp bathroom cabinet",
+        "Take both daily capsules together before going to sleep",
+        "Swallow the capsule on an empty stomach early each morning"
+      ],
+      "answerIndex": 0,
+      "explanation": "Not lying down for 30 minutes means staying upright for half an hour after swallowing. Storing the bottle in a damp bathroom violates the instruction to keep it away from moisture.",
+      "points": 1
+    },
+    {
+      "id": "onet-29-1051-00-12",
+      "skillId": "onet-reading-comprehension",
+      "form": "A",
+      "type": "mcq",
+      "difficulty": 2,
+      "prompt": "A compounding protocol says: 'Mix solution gently; shaking creates foam and loses potency. Refrigerate immediately after mixing and discard any unused portion after 14 days.' Which action violates this protocol?",
+      "options": [
+        "Swirling the bottle slowly until the powder dissolves",
+        "Shaking the bottle vigorously to speed up mixing",
+        "Discarding any leftover liquid after two weeks",
+        "Storing the finished bottle inside a refrigerator"
+      ],
+      "answerIndex": 1,
+      "explanation": "The protocol warns that shaking creates foam and reduces potency, so vigorous shaking breaks the instructions. Swirling gently, refrigerating, and discarding after 14 days (two weeks) all follow the protocol.",
+      "points": 1
+    },
+    {
+      "id": "onet-29-1051-00-13",
+      "skillId": "work-4-a-4-c-3-f-1",
+      "form": "A",
+      "type": "mcq",
+      "difficulty": 2,
+      "prompt": "A patient with newly diagnosed type 2 diabetes asks for help managing blood sugar alongside their new medicine. Which therapy plan should you recommend?",
+      "options": [
+        "Skip daytime meals and eat one heavy dinner at night",
+        "Stop testing blood sugar once the pills start working",
+        "Pair regular exercise with balanced daily meals",
+        "Avoid drinking water between meals to steady glucose"
+      ],
+      "answerIndex": 2,
+      "explanation": "Regular physical activity and balanced meals work with medication to improve insulin sensitivity and keep blood sugar steady. Skipping meals until night can cause wide swings in blood glucose.",
+      "points": 1
+    },
+    {
+      "id": "onet-29-1051-00-14",
+      "skillId": "work-4-a-4-c-3-f-1",
+      "form": "A",
+      "type": "mcq",
+      "difficulty": 3,
+      "prompt": "A patient with high blood pressure smokes 15 cigarettes a day and wants to quit using nicotine gum, but has jaw pain from dentures. What therapy fits best?",
+      "options": [
+        "Use nicotine gum anyway and chew it very slowly",
+        "Switch to herbal tea whenever a craving begins",
+        "Double their blood pressure pill when stressed",
+        "Recommend a nicotine patch instead of the gum"
+      ],
+      "answerIndex": 3,
+      "explanation": "A nicotine patch provides steady nicotine relief without chewing or sticking to dentures, making it well suited for this patient. Using gum despite jaw pain often leads patients to stop therapy early.",
+      "points": 1
+    },
+    {
+      "id": "onet-29-1051-00-15",
+      "skillId": "work-4-a-4-c-3-f-3",
+      "form": "A",
+      "type": "mcq",
+      "difficulty": 1,
+      "prompt": "A patient with seasonal allergies needs daytime relief for sneezing and itchy eyes without feeling drowsy at work. Which medication option is best?",
+      "options": [
+        "A sedating antihistamine taken right before driving",
+        "An oral decongestant tablet before going to sleep",
+        "A second-generation non-drowsy antihistamine tablet",
+        "A strong cough suppressant syrup taken every four hours"
+      ],
+      "answerIndex": 2,
+      "explanation": "Second-generation antihistamines relieve allergy symptoms with very little sedation, making them safe for daytime work. Sedating antihistamines cause sleepiness and impair alertness.",
+      "points": 1
+    },
+    {
+      "id": "onet-29-1051-00-16",
+      "skillId": "work-4-a-4-c-3-f-3",
+      "form": "A",
+      "type": "mcq",
+      "difficulty": 2,
+      "prompt": "Under a clinic protocol, you are selecting a pain reliever for a patient with mild knee pain who also has stomach ulcers and kidney disease. Which option is safest?",
+      "options": [
+        "Oral ibuprofen taken with food three times a day",
+        "Standard acetaminophen within safe daily limits",
+        "High-dose aspirin tablets taken every six hours",
+        "Oral naproxen taken twice daily before breakfast"
+      ],
+      "answerIndex": 1,
+      "explanation": "Acetaminophen relieves mild pain without irritating stomach ulcers or harming kidney blood flow when kept within safe limits. Nonsteroidal anti-inflammatory drugs like ibuprofen and naproxen worsen both ulcers and kidney disease.",
+      "points": 1
+    },
+    {
+      "id": "onet-29-1051-00-17",
+      "skillId": "work-4-a-4-a-2-d-5",
+      "form": "A",
+      "type": "short",
+      "difficulty": 2,
+      "prompt": "A hospital patient's blood culture shows bacteria resistant to the current antibiotic. In 2 to 5 sentences, explain how you would work with the doctor and nurse to update treatment.",
+      "checklist": [
+        "Reviews culture results and patient factors such as kidney function or allergies",
+        "Contacts the doctor to recommend switching to an effective antibiotic",
+        "Updates the nurse on timing, administration, and monitoring needs for the new drug"
+      ],
+      "points": 3
+    },
+    {
+      "id": "onet-29-1051-00-18",
+      "skillId": "work-4-a-4-b-6-f-1",
+      "form": "A",
+      "type": "short",
+      "difficulty": 2,
+      "prompt": "A nurse prepares to give two intravenous medicines through the same line, but you see they will form solid particles if mixed. In 2 to 5 sentences, state what advice you would give.",
+      "checklist": [
+        "Warns the nurse immediately not to mix or infuse both drugs together",
+        "Explains the physical incompatibility risk of solid particles entering the bloodstream",
+        "Suggests a safe alternative such as using a separate line or flushing between doses"
+      ],
+      "points": 3
+    },
+    {
+      "id": "onet-29-1051-00-19",
+      "skillId": "onet-medicine-and-dentistry",
+      "form": "A",
+      "type": "short",
+      "difficulty": 2,
+      "prompt": "A patient starting a new oral diabetes medicine that can cause low blood sugar asks how to stay safe. In 2 to 5 sentences, explain what symptoms and actions you would cover.",
+      "checklist": [
+        "Describes common warning signs of low blood sugar such as shakiness, sweating, or dizziness",
+        "Explains how to treat mild low blood sugar quickly using fast-acting sugar",
+        "Advises taking the medicine consistently with meals and checking blood sugar as directed"
+      ],
+      "points": 3
+    },
+    {
+      "id": "onet-29-1051-00-20",
+      "skillId": "work-4-a-2-a-2-e-4",
+      "form": "A",
+      "type": "practical",
+      "difficulty": 3,
+      "prompt": "Practical task: A patient arrives to pick up a refill for a blood thinner, but the bottle label shows a different address and a higher strength than last month. List the steps you would take, in order, before handing over the medicine.",
+      "checklist": [
+        "Holds the prescription and does not release the bottle to the patient yet",
+        "Verifies the patient's identity using two identifiers such as full name and birth date",
+        "Checks the original prescription and dispensing history to confirm the intended strength and address",
+        "Contacts the prescriber if the strength change is unexplained or appears to be an error",
+        "Updates the patient record, corrects the label if needed, and counsels the patient on any confirmed change"
+      ],
+      "points": 5
+    }
+  ]
+}
