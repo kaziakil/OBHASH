@@ -6,11 +6,12 @@ Status: proposed on 17 Dec 2026, only the ticked items are done. Dynamic skills 
 
 ## 1. Dynamic target role
 
-Today there are only 3 fixed roles in `store/data/roles.json`.
+Today there are only 3 fixed roles in `store/data/roles.json`. Full plan: [dynamic-target-role-plan.md](dynamic-target-role-plan.md).
 
 - [ ] Load the 922 roles from `data/onet-roles.json` into the database, with their skills and daily tasks
 - [ ] Make `/roles` a searchable dropdown, the same as skills, and search by job title too
 - [ ] Use the same roles in onboarding, the role page, profile, pivots, readiness and the assistant
+- [ ] Let learners change the order of a role's skills, without changing their score
 - [ ] Remove the made-up job-post figures
 - [ ] Until a role has its own questions (step 2), show "Your test is being prepared" instead of the Data Analyst test
 - [ ] Hide the webcam option (see step 3)
@@ -26,14 +27,22 @@ The AI gets the skill, the role and that role's real O*NET tasks, so the same sk
 | Software Engineer | Python | This API function fails when two users call it at once. What is the fix? |
 | Data Scientist | Python | This table has missing values. Which pandas step handles them without skewing the average? |
 
-Claude Code writes the questions into JSON files, and we load them into the database. This is faster than the free AI models, and questions are checked before any learner sees them. Rules and steps: [question-writing.md](question-writing.md).
+Another AI, such as Gemini, writes the questions into JSON files from a ready-made prompt. We check them, then load them into the database, so no learner waits or sees an unchecked question. For now each role gets 20 questions (first test only).
+
+- Rules and steps: [question-writing.md](question-writing.md)
+- The prompt: [question-prompt.md](question-prompt.md). `scripts/question-prompts.mjs` fills it in for each role and saves it in `data/question-prompts/`
+- Finished sets: `data/questions/<role id>.json`
 
 - [x] Make the list of 922 roles with their skills and tasks: `data/onet-roles.json`
 - [x] Make the question checker: `scripts/check-questions.mjs`
 - [x] Write the first role: `data/questions/software-engineer.json`, 40 questions
-- [ ] Write the other 4 main roles: Data Scientist, Junior Data Analyst, Digital Marketing, Customer Support
+- [x] Make the prompt, and the script that fills it in for each role
+- [x] Test it with Gemini on 3 roles: Data Scientist, Junior Data Analyst and Registered Nurses, 20 questions each
+- [ ] Vary the answer positions more between roles in `scripts/question-prompts.mjs`
+- [ ] Write the last 2 main roles: Digital Marketing, Customer Support
 - [ ] Write the most common roles from other industries
 - [ ] Write the remaining roles in batches
+- [ ] Write the re-test (test B, 20 more questions) for roles that only have the first test
 - [ ] Have a new agent answer each set without seeing the answers, and fix every disagreement
 - [ ] Add a question table and a seed script, then load the files into the database
 - [ ] Have someone who does the job check health, safety, legal and electrical sets

@@ -1,22 +1,22 @@
 # Writing test questions
 
-Questions are written in Claude Code, checked, then loaded into the database. The app never writes questions while a learner waits.
+Questions are written by an AI outside the app, such as Gemini or Claude Code, checked, then loaded into the database. The app never writes questions while a learner waits.
 
 ```
-data/onet-roles.json  ->  data/questions/<role id>.json  ->  checks  ->  database
+data/onet-roles.json  ->  data/question-prompts/<role id>.md  ->  data/questions/<role id>.json  ->  checks  ->  database
 ```
 
 ## Steps for each role
 
-1. Take the role from `data/onet-roles.json`. It has the skills to test and the role's real tasks.
-2. Write `data/questions/<role id>.json`. Use `software-engineer.json` as the example.
+1. Run `node scripts/question-prompts.mjs <role id>`. It fills [question-prompt.md](question-prompt.md) with the role's skills, real tasks and question plan. With no role id, it makes a prompt for every role that has no questions yet.
+2. Give the whole prompt to the AI in a new chat, and save its JSON reply as `data/questions/<role id>.json`.
 3. Run `node scripts/check-questions.mjs <role id>` and fix every error.
 4. Second check: run `--blind <role id>` and give the output to a new agent that has not seen the answers. Save its answers as `{"question id": answer index}` outside the project, then run `--compare <role id> <file>`.
 5. For each disagreement, find out who is right. Fix or replace the question, then repeat step 4 for it.
 
 ## What each role needs
 
-40 questions: test A (first test) and test B (re-test), 20 each. In each test:
+For now, 20 questions: test A (the first test). Test B (the re-test) adds 20 more later, and a role needs it before learners can take a re-test. `software-engineer.json` already has both. In each test:
 
 | Type | Number | Points each |
 |---|---|---|
@@ -24,7 +24,7 @@ data/onet-roles.json  ->  data/questions/<role id>.json  ->  checks  ->  databas
 | Short answer | 3 | 3 |
 | Practical task | 1 | 5 |
 
-Roles with fewer than 8 skills have fewer multiple-choice questions. Every A question has a B partner with the same skill and difficulty but a different situation.
+Roles with fewer than 8 skills have fewer multiple-choice questions. When a role has test B, every A question has a B partner with the same skill and difficulty but a different situation.
 
 ## Rules
 

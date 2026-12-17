@@ -59,10 +59,11 @@ function check(d, role, id) {
       if (q.checklist?.length !== points || q.points !== points) no(`needs ${points} points and ${points} checklist items`);
     } else no(`unknown type ${q.type}`);
   }
-  // Both tests must match in skills, types and difficulty, or before and after cannot be compared.
+  // A role may have only test A for now. When it has both, they must match in skills and difficulty, or before and after cannot be compared.
   const plan = (form) => qs.filter((q) => q.form === form && q.type === "mcq").map((q) => `${q.skillId} ${q.difficulty}`).sort().join("|");
-  if (plan("A") !== plan("B")) e.push("tests A and B differ in skills or difficulty");
-  for (const form of ["A", "B"]) {
+  const forms = qs.some((q) => q.form === "B") ? ["A", "B"] : ["A"];
+  if (forms.length === 2 && plan("A") !== plan("B")) e.push("tests A and B differ in skills or difficulty");
+  for (const form of forms) {
     const f = qs.filter((q) => q.form === form);
     for (const s of skills) if (f.filter((q) => q.skillId === s && q.type === "mcq").length !== 2) e.push(`test ${form}: ${s} needs 2 multiple-choice questions`);
     if (f.filter((q) => q.type === "short").length !== 3 || f.filter((q) => q.type === "practical").length !== 1) e.push(`test ${form}: needs 3 short answers and 1 practical task`);

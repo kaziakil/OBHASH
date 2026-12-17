@@ -43,3 +43,6 @@ next-env.d.ts
 
 # prisma client (made by `prisma generate`)
 /lib/generated/
+
+# made by scripts/question-prompts.mjs
+/data/question-prompts/
