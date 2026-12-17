@@ -1,0 +1,336 @@
+{
+ "roleId": "onet-19-3093-00",
+ "reviewed": false,
+ "questions": [
+  {
+   "id": "onet-19-3093-00-01",
+   "skillId": "work-4-a-1-a-1-d-8",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 2,
+   "prompt": "You find a box of unindexed local town council letters from 1890 in an archive basement. What should you do first while collecting this archival data?",
+   "options": [
+    "Sort all letters by topic and discard torn pages right away",
+    "Bind the loose sheets into a single book to keep them together",
+    "Transcribe every letter into a public document before checking dates",
+    "Record box location, item counts, and condition before moving items"
+   ],
+   "answerIndex": 3,
+   "explanation": "Documenting location, counts, and condition first preserves provenance and tracks fragile items. Discarding or altering pages early destroys archival evidence.",
+   "points": 1
+  },
+  {
+   "id": "onet-19-3093-00-02",
+   "skillId": "work-4-a-1-a-1-d-8",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 3,
+   "prompt": "You are gathering 1920s factory pay ledgers and worker letters for a labor study. Which extra source best strengthens your archival collection?",
+   "options": [
+    "A modern textbook summary of twentieth-century factory wages",
+    "A popular magazine article written decades after the factory closed",
+    "Local union meeting minutes and shop-floor safety logs from 1920",
+    "A fictional novel set in a similar industrial town during that era"
+   ],
+   "answerIndex": 2,
+   "explanation": "Contemporary union minutes and safety logs provide direct primary records from the same period and setting. Later summaries or fiction are secondary or imaginative works.",
+   "points": 1
+  },
+  {
+   "id": "onet-19-3093-00-03",
+   "skillId": "work-4-a-1-a-1-r-2",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 1,
+   "prompt": "You are researching how a town's water supply changed over fifty years. Which step helps you plan your historical research effectively?",
+   "options": [
+    "Write the final conclusion before checking any primary records",
+    "Collect only newspaper ads from one single holiday week",
+    "Ignore conflicting dates so the timeline looks smooth",
+    "List research questions and identify record types"
+   ],
+   "answerIndex": 3,
+   "explanation": "Clear questions and a map of relevant sources focus historical research from the start. Ignoring conflicts or writing conclusions early weakens accuracy.",
+   "points": 1
+  },
+  {
+   "id": "onet-19-3093-00-04",
+   "skillId": "work-4-a-1-a-1-r-2",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 2,
+   "prompt": "A private diary from 1875 claims a harbor closed for six months due to a storm, but port logs show ships docking weekly. How should you proceed?",
+   "options": [
+    "Treat the diary as the only true account because it is personal",
+    "Delete the port logs from your notes because they seem routine",
+    "Cross-check both sources against weather and other records",
+    "Pick whichever source matches your main argument more easily"
+   ],
+   "answerIndex": 2,
+   "explanation": "Comparing conflicting sources against additional records tests reliability and explains discrepancies. Favoring one account without checking creates bias.",
+   "points": 1
+  },
+  {
+   "id": "onet-19-3093-00-05",
+   "skillId": "work-4-a-3-b-6-c-4",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 2,
+   "prompt": "You are writing a technical report on an historic bridge for engineers and planners. How should you handle uncertain dates in early repair notes?",
+   "options": [
+    "State every date as proven fact so the report sounds firm",
+    "Note which dates are tentative and why",
+    "Leave out all repair notes older than fifty years",
+    "Replace uncertain dates with guesses from nearby towns"
+   ],
+   "answerIndex": 1,
+   "explanation": "Technical reports require transparent limits so readers know what is verified versus tentative. Guessing or stating unverified dates as certain misleads decision-makers.",
+   "points": 1
+  },
+  {
+   "id": "onet-19-3093-00-06",
+   "skillId": "work-4-a-3-b-6-c-4",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 3,
+   "prompt": "You are preparing a technical report on a historic district's land-use shifts for city planners. What makes your findings clearest for their decisions?",
+   "options": [
+    "Link each claim to dated records and clear caveats",
+    "Group all events into one broad era without specific dates",
+    "Focus only on colorful stories from local residents",
+    "Include every raw document transcript in the main body text"
+   ],
+   "answerIndex": 0,
+   "explanation": "Connecting claims to dated sources, boundaries, and limits lets planners judge evidence reliably. Broad eras without dates or raw dumps obscure key findings.",
+   "points": 1
+  },
+  {
+   "id": "onet-19-3093-00-07",
+   "skillId": "excel",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 1,
+   "prompt": "In Microsoft Excel, you log census counts across ten districts for 1900, 1910, and 1920. Which practice keeps the sheet clean?",
+   "options": [
+    "Put one value per cell with clear column headers and dates",
+    "Merge cells across columns so headers span multiple years",
+    "Type currency symbols and notes inside every population cell",
+    "Leave blank rows randomly between every second record"
+   ],
+   "answerIndex": 0,
+   "explanation": "One value per cell with clear headers keeps Excel tables easy to sort and calculate. Merging cells or mixing text notes into numbers breaks formulas.",
+   "points": 1
+  },
+  {
+   "id": "onet-19-3093-00-08",
+   "skillId": "excel",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 2,
+   "prompt": "In Microsoft Excel, your sheet lists archival photograph records with columns for Year, Archive, and Box. You want to count photos per year without errors. What works best?",
+   "options": [
+    "Count items by eye and type the totals at the bottom",
+    "Sort the Year column alone without moving the other columns",
+    "Use a filter to hide rows and read the row numbers",
+    "Use COUNTIF or a PivotTable on the structured table"
+   ],
+   "answerIndex": 3,
+   "explanation": "COUNTIF or a PivotTable calculates accurate counts dynamically from structured rows. Sorting one column alone scrambles records, and hidden row numbers are misleading.",
+   "points": 1
+  },
+  {
+   "id": "onet-19-3093-00-09",
+   "skillId": "sw-microsoft-powerpoint",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 2,
+   "prompt": "You are building a Microsoft PowerPoint deck for a museum board briefing on an upcoming exhibit. How should you design each slide?",
+   "options": [
+    "Paste full paragraphs from your report onto every slide",
+    "Use short headings, takeaways, and source labels",
+    "Add loud animations to every bullet point and image",
+    "Shrink the font size to fit entire tables on one slide"
+   ],
+   "answerIndex": 1,
+   "explanation": "Brief headings, core points, and source labels keep presentations readable during a briefing. Dense text walls or tiny tables lose audience attention.",
+   "points": 1
+  },
+  {
+   "id": "onet-19-3093-00-10",
+   "skillId": "sw-microsoft-powerpoint",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 3,
+   "prompt": "In Microsoft PowerPoint, you present evidence that a 1910 school building was expanded twice. Which slide structure best supports a clear argument?",
+   "options": [
+    "One slide per phase with dated evidence and clear labels",
+    "A single crowded timeline slide with forty small callouts",
+    "Ten slides of zoomed-in handwriting with no captions",
+    "A slide listing only your personal opinion of the architect"
+   ],
+   "answerIndex": 0,
+   "explanation": "Separate slides per phase with dated evidence and labels help viewers follow changes step by step. Cramped callouts or unlabelled images make evidence hard to verify.",
+   "points": 1
+  },
+  {
+   "id": "onet-19-3093-00-11",
+   "skillId": "onet-history-and-archeology",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 1,
+   "prompt": "While reviewing site notes for an old mill, you compare written deeds with excavated foundation stones. Why combine both types of evidence?",
+   "options": [
+    "Written records and physical remains check and complete each other",
+    "Excavated stones always replace the need to read deeds",
+    "Deeds never contain errors about property lines or buildings",
+    "Physical remains alone tell you who wrote every document"
+   ],
+   "answerIndex": 0,
+   "explanation": "Combining documentary records with physical remains cross-checks findings and fills gaps on both sides. Neither source alone answers every question.",
+   "points": 1
+  },
+  {
+   "id": "onet-19-3093-00-12",
+   "skillId": "onet-history-and-archeology",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 2,
+   "prompt": "A survey team finds brick kiln debris beneath a nineteenth-century courtyard. How do you interpret this finding alongside local tax rolls?",
+   "options": [
+    "Assume the courtyard was always a public park before 1900",
+    "Treat the bricks as proof that the courtyard never had walls",
+    "Check if earlier tax rolls or maps show workshops on the plot",
+    "Ignore the brick debris because it is not written text"
+   ],
+   "answerIndex": 2,
+   "explanation": "Checking earlier tax rolls and maps tests whether workshop activity preceded the courtyard. Ignoring physical finds or assuming a single use misses real shifts.",
+   "points": 1
+  },
+  {
+   "id": "onet-19-3093-00-13",
+   "skillId": "onet-sociology-and-anthropology",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 2,
+   "prompt": "You are studying how seasonal migrants shaped a port neighborhood in the 1930s. What helps you understand daily community life best?",
+   "options": [
+    "Count only the total ships that passed the lighthouse",
+    "Examine household records, mutual-aid groups, and oral histories",
+    "Judge all residents by a single police blotter entry",
+    "Focus only on the mayor's speeches from that decade"
+   ],
+   "answerIndex": 1,
+   "explanation": "Household records, community groups, and life stories show social ties and daily routines. Official speeches or single incidents miss everyday community dynamics.",
+   "points": 1
+  },
+  {
+   "id": "onet-19-3093-00-14",
+   "skillId": "onet-sociology-and-anthropology",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 3,
+   "prompt": "Two neighborhoods had similar factory wages in 1915, yet one kept strong local civic clubs while the other saw high turnover. What should you examine?",
+   "options": [
+    "Only the average wage number in each neighborhood",
+    "Which neighborhood had more paved roads in 1950",
+    "Whether one neighborhood had better weather in summer",
+    "Housing stability, family networks, and shared institutions"
+   ],
+   "answerIndex": 3,
+   "explanation": "Social stability, kinship ties, and local institutions shape how communities organize and stay connected. Wage averages alone do not explain social differences.",
+   "points": 1
+  },
+  {
+   "id": "onet-19-3093-00-15",
+   "skillId": "onet-reading-comprehension",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 1,
+   "prompt": "A 1904 rail memo states: 'Freight rates fell after the canal opened, though winter ice still halted barges.' What does this sentence state?",
+   "options": [
+    "Winter ice stopped rail trains from running all year",
+    "The canal closed permanently soon after it opened",
+    "Freight rates dropped after opening, but ice stopped barges",
+    "Barge shipping was faster than rail in every season"
+   ],
+   "answerIndex": 2,
+   "explanation": "The sentence states that freight rates dropped after the canal opened while winter ice still stopped barges. The other options misread or invent details.",
+   "points": 1
+  },
+  {
+   "id": "onet-19-3093-00-16",
+   "skillId": "onet-reading-comprehension",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 2,
+   "prompt": "A 1888 health board note says: 'Cholera cases dropped in Ward 2 after the new well opened, yet cases rose in Ward 3.' What follows?",
+   "options": [
+    "The new well caused cholera to spread in Ward 3",
+    "Ward 2 saw lower cases after opening, unlike Ward 3",
+    "Cholera ended across the whole city by 1888",
+    "Ward 3 had no wells before the health board met"
+   ],
+   "answerIndex": 1,
+   "explanation": "The note contrasts a drop in Ward 2 after the new well opened with a rise in Ward 3. Claiming causation or citywide disappearance goes beyond the text.",
+   "points": 1
+  },
+  {
+   "id": "onet-19-3093-00-17",
+   "skillId": "work-4-a-1-a-1-r-2",
+   "form": "A",
+   "type": "short",
+   "difficulty": 2,
+   "prompt": "You are asked to research how a rural market town changed between 1900 and 1950. Explain in 2 to 5 sentences how you would choose sources and check their reliability.",
+   "checklist": [
+    "Names relevant primary and secondary sources for the town and period",
+    "Explains comparing sources against each other to check accuracy",
+    "Notes limits, bias, or missing records in the evidence"
+   ],
+   "points": 3
+  },
+  {
+   "id": "onet-19-3093-00-18",
+   "skillId": "work-4-a-3-b-6-c-4",
+   "form": "A",
+   "type": "short",
+   "difficulty": 2,
+   "prompt": "You must write a short report on the history of an old public library for a renovation committee. Explain in 2 to 5 sentences how you structure the report and cite evidence.",
+   "checklist": [
+    "Organizes findings clearly, such as by period or building phase",
+    "Cites specific records or sources to support claims",
+    "Distinguishes confirmed facts from uncertain or missing details"
+   ],
+   "points": 3
+  },
+  {
+   "id": "onet-19-3093-00-19",
+   "skillId": "excel",
+   "form": "A",
+   "type": "short",
+   "difficulty": 2,
+   "prompt": "You track historical newspaper articles in Microsoft Excel with columns for Date, Paper, Topic, and Page. Explain in 2 to 5 sentences how you set up and summarize the data.",
+   "checklist": [
+    "Uses separate columns for each field with consistent formatting",
+    "Applies sorting, filtering, formulas, or a PivotTable to summarize",
+    "Checks entries for typos, missing fields, or duplicate rows"
+   ],
+   "points": 3
+  },
+  {
+   "id": "onet-19-3093-00-20",
+   "skillId": "work-4-a-1-a-1-d-8",
+   "form": "A",
+   "type": "practical",
+   "difficulty": 3,
+   "prompt": "Practical task: You receive three dusty boxes of unsorted municipal tax books and council minutes from 1910 to 1935 for a local history project. List the steps you would take, in order, to collect and organize this archival data safely.",
+   "checklist": [
+    "Inspects room and boxes for pests, mold, or dampness before handling",
+    "Sets up a clean workspace and handles fragile pages carefully without forcing them",
+    "Records box labels, date ranges, and item counts in an inventory",
+    "Groups items by record type and chronological order without damaging originals",
+    "Logs condition notes and source citations so items can be traced later"
+   ],
+   "points": 5
+  }
+ ]
+}

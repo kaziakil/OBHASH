@@ -1,0 +1,336 @@
+{
+ "roleId": "onet-21-1091-00",
+ "reviewed": false,
+ "questions": [
+  {
+   "id": "onet-21-1091-00-01",
+   "skillId": "work-4-a-4-c-3-c-6",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 2,
+   "prompt": "You are creating a leaflet on childhood vaccines for parents with limited reading skills. Which design choice makes the leaflet most effective?",
+   "options": [
+    "Use short sentences, plain words, and clear visual illustrations",
+    "Include detailed medical terms so the leaflet sounds fully scientific",
+    "Fill every page with dense text paragraphs to share all research data",
+    "Print the leaflet in small font so everything fits on one single card"
+   ],
+   "answerIndex": 0,
+   "explanation": "Plain language, short sentences, and clear visuals improve comprehension for readers of all literacy levels. Dense jargon discourages reading.",
+   "points": 1
+  },
+  {
+   "id": "onet-21-1091-00-02",
+   "skillId": "work-4-a-4-c-3-c-6",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 3,
+   "prompt": "Before printing 5,000 flyers on diabetes prevention for a diverse neighborhood, what is the best final quality check?",
+   "options": [
+    "Ask two coworkers in the main office to proofread the spelling only",
+    "Pilot-test the draft with a small group from the target community",
+    "Send the file straight to print because the medical facts are correct",
+    "Translate the flyer using an automated tool without any human review"
+   ],
+   "answerIndex": 1,
+   "explanation": "Pilot-testing with the intended audience catches confusing wording, cultural mismatches, and layout issues before spending the printing budget. Coworkers may not share the audience's perspective.",
+   "points": 1
+  },
+  {
+   "id": "onet-21-1091-00-03",
+   "skillId": "work-4-a-4-a-4-a-3",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 1,
+   "prompt": "You want to partner with a local community center to host free blood pressure screenings. What is the best way to start the relationship?",
+   "options": [
+    "Deliver your posters to the lobby and announce the event date yourself",
+    "Ask the center manager to recruit all volunteers before you explain the goal",
+    "Meet the center leader, share mutual benefits, and ask about their needs",
+    "Send a formal contract immediately demanding free access to their main hall"
+   ],
+   "answerIndex": 2,
+   "explanation": "Building partnerships starts with listening to the host organization's needs and clarifying how both sides benefit. Dropping off posters without agreement harms trust.",
+   "points": 1
+  },
+  {
+   "id": "onet-21-1091-00-04",
+   "skillId": "work-4-a-4-a-4-a-3",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 2,
+   "prompt": "Two partner agencies disagree on who should lead a joint smoking-cessation workshop. How should you help resolve the issue?",
+   "options": [
+    "Pick the agency with the larger budget and remove the other partner",
+    "Cancel the entire community workshop until next year's budget cycle",
+    "Facilitate a meeting to clarify roles based on each partner's strengths",
+    "Ignore the disagreement and let both agencies teach the same session"
+   ],
+   "answerIndex": 2,
+   "explanation": "Facilitating a role-clarity discussion uses each partner's strengths and preserves the collaboration. Removing a partner damages long-term community ties.",
+   "points": 1
+  },
+  {
+   "id": "onet-21-1091-00-05",
+   "skillId": "work-4-a-2-b-2-n-2",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 2,
+   "prompt": "You are asked to design a nutrition program for a rural town. What should you do before choosing the workshop topics and budget?",
+   "options": [
+    "Reuse the exact workshop slides designed for a large city last year",
+    "Order cooking equipment immediately while prices are still on sale",
+    "Print invitations for a weekly class scheduled on Monday mornings",
+    "Conduct a community needs assessment to identify local health priorities"
+   ],
+   "answerIndex": 3,
+   "explanation": "A needs assessment ensures the program addresses real local problems, food access, and preferences. Reusing an unrelated city program wastes resources.",
+   "points": 1
+  },
+  {
+   "id": "onet-21-1091-00-06",
+   "skillId": "work-4-a-2-b-2-n-2",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 3,
+   "prompt": "Survey data shows residents want exercise classes, yet attendance at a free evening program is very low. What is the most useful next step?",
+   "options": [
+    "Stop offering exercise programs in the neighborhood permanently",
+    "Print brighter posters saying the classes are free for all residents",
+    "Ask residents about barriers like schedule, transport, or safety",
+    "Reduce the class quality by hiring fewer qualified fitness trainers"
+   ],
+   "answerIndex": 2,
+   "explanation": "Low attendance despite interest usually points to practical barriers such as timing, childcare, or transport. Asking directly identifies what to adjust.",
+   "points": 1
+  },
+  {
+   "id": "onet-21-1091-00-07",
+   "skillId": "excel",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 1,
+   "prompt": "You keep a mailing list of community partners in Excel and want to view only organizations located in the North District. Which tool should you use?",
+   "options": [
+    "Merge Cells to combine every district name into one single header",
+    "Filter on the District column to display only North District rows",
+    "Delete all rows belonging to South, East, and West districts now",
+    "Change the font color of North District rows to bright dark green"
+   ],
+   "answerIndex": 1,
+   "explanation": "Filtering hides other rows temporarily so you can view only the North District without losing any data. Deleting rows destroys the master list.",
+   "points": 1
+  },
+  {
+   "id": "onet-21-1091-00-08",
+   "skillId": "excel",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 2,
+   "prompt": "You record the number of participants who completed pre- and post-workshop quizzes in Excel. Which chart type best compares average scores across five workshops?",
+   "options": [
+    "A pie chart showing all ten scores as one single broken circle",
+    "A scatter plot filled with blank rows and no vertical axis labels",
+    "A clustered column chart comparing pre and post scores side by side",
+    "A single text box listing the raw numbers separated by commas"
+   ],
+   "answerIndex": 2,
+   "explanation": "A clustered column chart makes side-by-side comparisons between pre- and post-workshop scores easy to read across categories. A pie chart is meant for parts of a whole.",
+   "points": 1
+  },
+  {
+   "id": "onet-21-1091-00-09",
+   "skillId": "sw-microsoft-powerpoint",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 2,
+   "prompt": "You are preparing a PowerPoint presentation on heart health for older adults in a bright community hall. Which slide design is best?",
+   "options": [
+    "Pale yellow text on a white background with tiny decorative fonts",
+    "High-contrast colors, large readable font, and minimal text per slide",
+    "Full paragraphs of medical research copied onto every single slide",
+    "Fast flashing transitions and spinning text animations on every bullet"
+   ],
+   "answerIndex": 1,
+   "explanation": "High contrast, large fonts, and brief bullet points keep slides readable in bright rooms for older audiences. Flashing animations distract from the message.",
+   "points": 1
+  },
+  {
+   "id": "onet-21-1091-00-10",
+   "skillId": "sw-microsoft-powerpoint",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 3,
+   "prompt": "You want your health education team to reuse the same logo, colors, and footer layout automatically on every new PowerPoint deck. What feature should you configure?",
+   "options": [
+    "Copy and paste the logo manually onto every single slide before printing",
+    "Edit the Slide Master to set consistent fonts, colors, and layouts",
+    "Save every slide as a separate image file on a shared office computer",
+    "Type the footer message inside the speaker notes box on slide one"
+   ],
+   "answerIndex": 1,
+   "explanation": "The Slide Master applies consistent branding, fonts, and layout across all slides automatically. Manual copying wastes time and causes inconsistencies.",
+   "points": 1
+  },
+  {
+   "id": "onet-21-1091-00-11",
+   "skillId": "onet-customer-and-personal-service",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 1,
+   "prompt": "A resident approaches your health fair booth looking frustrated because they waited in the wrong line for a flu shot. How should you respond?",
+   "options": [
+    "Point vaguely across the room and continue organizing your brochures",
+    "Tell them they should have read the entrance signs more carefully",
+    "Ask them to come back next year when the lines are less crowded",
+    "Apologize for the confusion and guide them directly to the right line"
+   ],
+   "answerIndex": 3,
+   "explanation": "A polite apology and clear directions resolve frustration and keep the resident engaged with health services. Blaming them damages community trust.",
+   "points": 1
+  },
+  {
+   "id": "onet-21-1091-00-12",
+   "skillId": "onet-customer-and-personal-service",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 2,
+   "prompt": "A parent asks a question about a rare medication side effect that you are not sure how to answer. What should you do?",
+   "options": [
+    "Be honest about not knowing and refer them to a qualified pharmacist",
+    "Guess the most likely answer so the parent stays confident in you",
+    "Tell them side effects are rare enough that they should ignore them",
+    "Change the subject quickly to a different nutrition topic instead"
+   ],
+   "answerIndex": 0,
+   "explanation": "Health educators stay within their scope of practice by acknowledging limits and referring clinical questions to licensed professionals. Guessing risks patient safety.",
+   "points": 1
+  },
+  {
+   "id": "onet-21-1091-00-13",
+   "skillId": "onet-education-and-training",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 2,
+   "prompt": "You are teaching adults how to read nutrition labels on packaged foods. Which activity builds the strongest practical skill?",
+   "options": [
+    "Have learners compare real food labels and pick the lower-sodium item",
+    "Lecture for forty minutes without showing any sample food packages",
+    "Hand out a written exam filled with definitions of vitamin names",
+    "Read the entire government nutrition regulation document out loud"
+   ],
+   "answerIndex": 0,
+   "explanation": "Hands-on practice with real labels transfers directly to grocery shopping. Passive lectures do not build decision-making skills.",
+   "points": 1
+  },
+  {
+   "id": "onet-21-1091-00-14",
+   "skillId": "onet-education-and-training",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 3,
+   "prompt": "After a handwashing workshop at a primary school, you want to measure whether students actually learned the proper technique. What is the best evaluation method?",
+   "options": [
+    "Ask students to demonstrate the steps and observe each key action",
+    "Ask the class loudly if everyone enjoyed the colorful poster today",
+    "Count how many printed handouts were taken home by the students",
+    "Record how many minutes the teacher spent introducing the workshop"
+   ],
+   "answerIndex": 0,
+   "explanation": "Observing a live demonstration verifies real skill mastery. Counting handouts only measures distribution, not learning.",
+   "points": 1
+  },
+  {
+   "id": "onet-21-1091-00-15",
+   "skillId": "empathy",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 1,
+   "prompt": "During a community talk, a participant says they feel ashamed because they tried to quit smoking three times and failed. What is the best response?",
+   "options": [
+    "Remind the group that smoking is unhealthy and costly for families",
+    "Tell them they simply lacked enough willpower on the first three tries",
+    "Move immediately to the next slide without answering the comment",
+    "Acknowledge how hard quitting is and note that practice builds success"
+   ],
+   "answerIndex": 3,
+   "explanation": "Empathy reduces shame and encourages people to keep trying. Mentioning willpower blames the participant and discourages future attempts.",
+   "points": 1
+  },
+  {
+   "id": "onet-21-1091-00-16",
+   "skillId": "empathy",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 2,
+   "prompt": "A resident says they distrust vaccines because of stories they heard from relatives. How should you respond using active listening?",
+   "options": [
+    "Interrupt immediately and tell them their relatives are completely wrong",
+    "Laugh lightly and say those rumors were disproven many years ago",
+    "Hand them a pamphlet silently and ask the next person in line to step up",
+    "Listen respectfully, reflect their concern, and offer clear factual info"
+   ],
+   "answerIndex": 3,
+   "explanation": "Respectful listening builds trust so the resident is more open to factual information. Dismissing or interrupting hardens skepticism.",
+   "points": 1
+  },
+  {
+   "id": "onet-21-1091-00-17",
+   "skillId": "work-4-a-4-a-4-a-3",
+   "form": "A",
+   "type": "short",
+   "difficulty": 2,
+   "prompt": "You want to collaborate with local schools to run an annual hygiene campaign. Write 2 to 5 sentences on how you would build and maintain a strong working relationship with school principals.",
+   "checklist": [
+    "Explains how the campaign supports student health and school goals",
+    "Listens to school schedules, constraints, and feedback before finalizing plans",
+    "Shares clear follow-up updates and results after the campaign ends"
+   ],
+   "points": 3
+  },
+  {
+   "id": "onet-21-1091-00-18",
+   "skillId": "work-4-a-2-b-2-n-2",
+   "form": "A",
+   "type": "short",
+   "difficulty": 2,
+   "prompt": "A neighborhood has rising rates of uncontrolled high blood pressure among adults over 40. Write 2 to 5 sentences outlining how you would plan a community health education program to address it.",
+   "checklist": [
+    "Starts with data or community feedback to understand local barriers and needs",
+    "Sets clear, measurable program goals and selects an accessible format",
+    "Includes a plan to evaluate attendance, learning, or health outcomes"
+   ],
+   "points": 3
+  },
+  {
+   "id": "onet-21-1091-00-19",
+   "skillId": "excel",
+   "form": "A",
+   "type": "short",
+   "difficulty": 2,
+   "prompt": "You need to track twelve community workshops held this quarter in Excel for a donor report. Write 2 to 5 sentences describing what columns and formulas you would include.",
+   "checklist": [
+    "Includes key tracking columns such as date, topic, location, and attendance",
+    "Uses summary formulas like SUM or AVERAGE to calculate totals or averages",
+    "Keeps data clean and consistent without personal participant identifiers"
+   ],
+   "points": 3
+  },
+  {
+   "id": "onet-21-1091-00-20",
+   "skillId": "work-4-a-4-c-3-c-6",
+   "form": "A",
+   "type": "practical",
+   "difficulty": 3,
+   "prompt": "Practical task: Your health department wants to distribute a clear, accurate brochure on preventing heat-related illness for outdoor workers with mixed literacy levels. List the steps you would take, in order, to create and share this material.",
+   "checklist": [
+    "Identifies the target audience's language, literacy level, and daily work context",
+    "Gathers accurate, widely accepted public health guidance on heat prevention",
+    "Drafts short, plain-language text with clear visual icons or illustrations",
+    "Pilot-tests the draft with outdoor workers and revises confusing parts",
+    "Distributes the final brochure through trusted sites and collects feedback"
+   ],
+   "points": 5
+  }
+ ]
+}

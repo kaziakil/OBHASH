@@ -1,0 +1,336 @@
+{
+ "roleId": "onet-17-3029-08",
+ "reviewed": false,
+ "questions": [
+  {
+   "id": "onet-17-3029-08-01",
+   "skillId": "work-4-a-2-a-4-l-4",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 2,
+   "prompt": "A laser power meter shows output dropping steadily over a 2-hour stability run while ambient temperature rises. What does this suggest?",
+   "options": [
+    "Thermal drift in setup",
+    "The spreadsheet formula automatically divided the latest readings by two",
+    "The clean-room ceiling lights stopped working during the second hour",
+    "The optical fiber turned into a solid copper wire under normal room light"
+   ],
+   "answerIndex": 0,
+   "explanation": "Rising temperature often causes alignment or laser cavity drift that lowers output.",
+   "points": 1
+  },
+  {
+   "id": "onet-17-3029-08-02",
+   "skillId": "work-4-a-2-a-4-l-4",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 3,
+   "prompt": "When plotting optical loss versus wavelength, one data point spikes far above the smooth curve. What should you do first?",
+   "options": [
+    "Delete the point silently so the final graph looks smooth for the client",
+    "Multiply every other data point by ten so the spike looks much smaller",
+    "Close the data file without saving and guess the missing value later",
+    "Recheck that reading and setup"
+   ],
+   "answerIndex": 3,
+   "explanation": "Outliers should be investigated and verified before deciding to keep or exclude them.",
+   "points": 1
+  },
+  {
+   "id": "onet-17-3029-08-03",
+   "skillId": "work-4-a-3-b-6-i-7",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 1,
+   "prompt": "You finish aligning a microscope and capturing baseline images for a wafer batch. What must go in the log?",
+   "options": [
+    "Only a short sticky note saying the image looked pretty sharp today",
+    "Settings, IDs, and date",
+    "The name of the lunch spot where the lab team ate after the shift",
+    "Just the serial number of the office chair standing near the bench"
+   ],
+   "answerIndex": 1,
+   "explanation": "Complete parameters and IDs allow others to reproduce and trace the results.",
+   "points": 1
+  },
+  {
+   "id": "onet-17-3029-08-04",
+   "skillId": "work-4-a-3-b-6-i-7",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 2,
+   "prompt": "During a photonic test run, you notice a minor fiber connector swap was needed to continue. How should you document it?",
+   "options": [
+    "Leave it out of the report so nobody asks why the connector changed",
+    "Record the swap in test log",
+    "Cross out the whole page and copy only the final number onto scrap paper",
+    "Blame the swap on a different department without noting the connector ID"
+   ],
+   "answerIndex": 1,
+   "explanation": "Documenting equipment changes preserves test integrity and traceability.",
+   "points": 1
+  },
+  {
+   "id": "onet-17-3029-08-05",
+   "skillId": "work-4-a-3-a-1-c-10",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 2,
+   "prompt": "Why must optical fiber end-faces be kept free of dust and skin oil in clean-room work?",
+   "options": [
+    "Contamination scatters or damages light",
+    "Dust makes the outer plastic jacket change color from yellow to blue",
+    "Skin oil turns the glass fiber soft enough to tie into a tight knot",
+    "Clean fibers are mainly required so the bench looks neat for tours"
+   ],
+   "answerIndex": 0,
+   "explanation": "Even tiny particles block light and can burn under high optical power.",
+   "points": 1
+  },
+  {
+   "id": "onet-17-3029-08-06",
+   "skillId": "work-4-a-3-a-1-c-10",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 3,
+   "prompt": "You drop a delicate lens wipe onto the clean-room floor while cleaning an optic. What should you do?",
+   "options": [
+    "Blow dust off the wipe with your mouth and keep cleaning the mirror",
+    "Shake it out in the air near the laser table and reuse the dry corner",
+    "Rub it quickly on your sleeve before touching the coated lens surface",
+    "Discard it and use a fresh wipe"
+   ],
+   "answerIndex": 3,
+   "explanation": "Floor debris can scratch delicate optical coatings and contaminate the setup.",
+   "points": 1
+  },
+  {
+   "id": "onet-17-3029-08-07",
+   "skillId": "excel",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 1,
+   "prompt": "In Excel, optical power readings in mW are in cells B2 to B10. Which formula gives the maximum reading?",
+   "options": [
+    "=MIN(B2:B10) because minimum highlights the strongest power level",
+    "=SUM(B2:B10) because summing all cells returns the single highest value",
+    "=MAX(B2:B10)",
+    "=COUNT(B2:B10) because counting rows identifies the peak laser output"
+   ],
+   "answerIndex": 2,
+   "explanation": "MAX returns the largest numeric value in the specified range.",
+   "points": 1
+  },
+  {
+   "id": "onet-17-3029-08-08",
+   "skillId": "excel",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 2,
+   "prompt": "In Excel, input power is in A2 and output power is in B2. Which formula calculates simple transmission ratio?",
+   "options": [
+    "=A2+B2 because adding input and output power yields transmission ratio",
+    "=A2 TIMES B2 because multiplying both powers scales the optical loss",
+    "=B2/A2",
+    "=SUM(A2:B2) because summing two columns shows efficiency percentage"
+   ],
+   "answerIndex": 2,
+   "explanation": "Dividing output power by input power gives the transmission ratio.",
+   "points": 1
+  },
+  {
+   "id": "onet-17-3029-08-09",
+   "skillId": "onet-engineering-and-technology",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 2,
+   "prompt": "Why are optical breadboards mounted on vibration-isolated legs in photonics labs?",
+   "options": [
+    "To keep beams steadily aligned",
+    "To raise the table higher so operators do not need to bend over slightly",
+    "To conduct static electricity from the floor directly into the laser head",
+    "To help the aluminum table top cool down faster after morning use"
+   ],
+   "answerIndex": 0,
+   "explanation": "Tiny floor vibrations shift mirrors and lenses enough to ruin precise beam alignment.",
+   "points": 1
+  },
+  {
+   "id": "onet-17-3029-08-10",
+   "skillId": "onet-engineering-and-technology",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 3,
+   "prompt": "Before inspecting a laser beam path near a mirror, what widely accepted safety step comes first?",
+   "options": [
+    "Look directly into the mirror edge with bare eyes to check brightness",
+    "Remove all beam blocks around the table so the room looks wider",
+    "Turn the laser power to maximum so the dot shows clearly on the wall",
+    "Use proper laser eye protection"
+   ],
+   "answerIndex": 3,
+   "explanation": "Appropriate rated eye protection guards against accidental reflections or stray beams.",
+   "points": 1
+  },
+  {
+   "id": "onet-17-3029-08-11",
+   "skillId": "onet-computers-and-electronics",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 1,
+   "prompt": "An optical spectrum analyzer stops sending data to the lab PC over Ethernet. What is a quick first check?",
+   "options": [
+    "Cable and IP connection settings",
+    "The brightness knob on the side of the computer monitor screen",
+    "Whether the break room refrigerator door is closed all the way",
+    "The color of the sticky notes lined up along the desk edge"
+   ],
+   "answerIndex": 0,
+   "explanation": "Checking the cable and network link quickly rules out basic communication faults.",
+   "points": 1
+  },
+  {
+   "id": "onet-17-3029-08-12",
+   "skillId": "onet-computers-and-electronics",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 2,
+   "prompt": "A photodetector outputs a tiny current that needs to be read by a digital oscilloscope. What commonly helps?",
+   "options": [
+    "A thick wool blanket wrapped tightly around the coax cable jacket",
+    "A transimpedance amplifier",
+    "A wooden spacer placed underneath the oscilloscope rubber feet",
+    "A second computer mouse plugged into the spare USB port on the back"
+   ],
+   "answerIndex": 1,
+   "explanation": "A transimpedance amplifier converts weak photodiode current into a readable voltage.",
+   "points": 1
+  },
+  {
+   "id": "onet-17-3029-08-13",
+   "skillId": "onet-reading-comprehension",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 2,
+   "prompt": "A test procedure states: 'Clean optical connector before every mating cycle.' Why?",
+   "options": [
+    "Because connectors cannot lock physically unless wet with alcohol",
+    "So the outer boot color stays bright under clean-room lighting",
+    "Prevents dirt transfer and damage",
+    "To make the fiber cable stretch slightly longer between two racks"
+   ],
+   "answerIndex": 2,
+   "explanation": "Mating a dirty connector presses debris into both end-faces and scratches them.",
+   "points": 1
+  },
+  {
+   "id": "onet-17-3029-08-14",
+   "skillId": "onet-reading-comprehension",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 3,
+   "prompt": "A setup note reads: 'Place a beam dump behind the final optic.' What is the purpose?",
+   "options": [
+    "Reflect the laser beam straight back toward the operator standing nearby",
+    "Safely absorb stray laser light",
+    "Hold spare screws and Allen keys neatly at the end of the table",
+    "Cool the surrounding room air during long overnight test runs"
+   ],
+   "answerIndex": 1,
+   "explanation": "A beam dump stops unwanted light from bouncing unpredictably around the lab.",
+   "points": 1
+  },
+  {
+   "id": "onet-17-3029-08-15",
+   "skillId": "work-4-a-3-a-2-i-4",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 1,
+   "prompt": "Before measuring low-level light with a spectrometer, why do you take a dark spectrum with the light blocked?",
+   "options": [
+    "To warm up the computer monitor pixels before plotting any graphs",
+    "To confirm the optical table legs are bolted firmly to the tile floor",
+    "To subtract background noise",
+    "To verify that the sample holder matches the color of the lab wall"
+   ],
+   "answerIndex": 2,
+   "explanation": "A dark baseline removes electronic offset and stray ambient light from measurements.",
+   "points": 1
+  },
+  {
+   "id": "onet-17-3029-08-16",
+   "skillId": "work-4-a-3-a-2-i-4",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 2,
+   "prompt": "A power meter sensor gives noticeably different readings when the beam shifts slightly across its surface. What check helps?",
+   "options": [
+    "Tilt the sensor sharply sideways until the display blinks off and on",
+    "Tape over half of the sensor glass window with dark electrical tape",
+    "Change the spreadsheet font size to make the variation look smaller",
+    "Verify sensor uniformity and centering"
+   ],
+   "answerIndex": 3,
+   "explanation": "Centering the beam and checking calibration ensures consistent power measurements.",
+   "points": 1
+  },
+  {
+   "id": "onet-17-3029-08-17",
+   "skillId": "work-4-a-3-b-6-i-7",
+   "form": "A",
+   "type": "short",
+   "difficulty": 2,
+   "prompt": "List three essential details to include when documenting a photonic test or microscope inspection run.",
+   "checklist": [
+    "Test date, operator initials, and device or sample ID",
+    "Instrument settings such as wavelength, power, or magnification",
+    "Measured results, file names, and any alignment notes or anomalies"
+   ],
+   "points": 3
+  },
+  {
+   "id": "onet-17-3029-08-18",
+   "skillId": "work-4-a-3-a-1-c-10",
+   "form": "A",
+   "type": "short",
+   "difficulty": 2,
+   "prompt": "Describe three clean-room practices for protecting lasers, lenses, and optical fibers from contamination.",
+   "checklist": [
+    "Wear clean-room gloves and proper attire when handling optics",
+    "Inspect and clean fiber end-faces before mating using approved wipes",
+    "Keep unused optics, ports, and connectors capped when not in use"
+   ],
+   "points": 3
+  },
+  {
+   "id": "onet-17-3029-08-19",
+   "skillId": "excel",
+   "form": "A",
+   "type": "short",
+   "difficulty": 2,
+   "prompt": "You have an Excel sheet of wavelength versus output power for a photonic device. List three useful things Excel can do with it.",
+   "checklist": [
+    "Calculate peak, minimum, and average output using MAX, MIN, and AVERAGE",
+    "Plot a line or scatter chart to inspect spectral shape and spikes",
+    "Compute transmission or loss ratios relative to an input reference column"
+   ],
+   "points": 3
+  },
+  {
+   "id": "onet-17-3029-08-20",
+   "skillId": "work-4-a-2-a-4-l-4",
+   "form": "A",
+   "type": "practical",
+   "difficulty": 3,
+   "prompt": "Practical task: Analyze a dataset of laser power stability measurements collected over one hour.",
+   "checklist": [
+    "Import the raw timestamped power readings and inspect for missing values",
+    "Verify units, test conditions, and any logged alignment or temperature notes",
+    "Calculate average, minimum, maximum, and total drift across the hour",
+    "Plot power versus time to spot spikes, drops, or steady trends",
+    "Summarize pass or fail against target stability and save the annotated report"
+   ],
+   "points": 5
+  }
+ ]
+}

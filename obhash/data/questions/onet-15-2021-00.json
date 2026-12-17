@@ -1,0 +1,336 @@
+{
+ "roleId": "onet-15-2021-00",
+ "reviewed": false,
+ "questions": [
+  {
+   "id": "onet-15-2021-00-01",
+   "skillId": "work-4-a-4-a-2-b-1",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 2,
+   "prompt": "You work with a biologist who has data on cell growth and wants a model. What should you do first?",
+   "options": [
+    "Ask what question the model must answer",
+    "Choose the equation that is most complex",
+    "Fit a straight line to the data without checking",
+    "Wait for more data before talking to the biologist"
+   ],
+   "answerIndex": 0,
+   "explanation": "A model should answer a specific question. Knowing it first guides the choice of method and data.",
+   "points": 1
+  },
+  {
+   "id": "onet-15-2021-00-02",
+   "skillId": "work-4-a-4-a-2-b-1",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 3,
+   "prompt": "A scientist's experiment gives results that your model did not predict. What is the best response?",
+   "options": [
+    "Tell the scientist that the experiment was wrong",
+    "Change the model until it fits, without recording changes",
+    "Ignore the result as a single exception to the model",
+    "Check the model's assumptions and the data together"
+   ],
+   "answerIndex": 3,
+   "explanation": "A mismatch may come from the data or the model. Examining both openly, with the scientist, is how research moves on.",
+   "points": 1
+  },
+  {
+   "id": "onet-15-2021-00-03",
+   "skillId": "work-4-a-4-b-6-d-1",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 1,
+   "prompt": "A junior colleague is stuck on a proof. How do you help best?",
+   "options": [
+    "Ask guiding questions toward the next step",
+    "Write out the full proof so that they can copy it",
+    "Tell them to try again until it works",
+    "Move the task to a person with more experience"
+   ],
+   "answerIndex": 0,
+   "explanation": "Guiding questions build their skill and understanding. A copied proof teaches little.",
+   "points": 1
+  },
+  {
+   "id": "onet-15-2021-00-04",
+   "skillId": "work-4-a-4-b-6-d-1",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 2,
+   "prompt": "A student asks why a method works, and you know the answer only for a special case. What do you do?",
+   "options": [
+    "State the case it is proven for and say what is unknown",
+    "Say it works for all cases, to avoid confusing the student",
+    "Say you do not know and end the conversation",
+    "Give an example only and call it a proof"
+   ],
+   "answerIndex": 0,
+   "explanation": "Being clear about what is and is not proven is honest and teaches good practice. Claiming more than is known misleads.",
+   "points": 1
+  },
+  {
+   "id": "onet-15-2021-00-05",
+   "skillId": "work-4-a-2-b-3-a-7",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 2,
+   "prompt": "A new paper claims to solve a problem in your field. What should you do first?",
+   "options": [
+    "Cite it right away in your own work",
+    "Read it carefully and check its key steps",
+    "Ignore it until others have cited it many times",
+    "Tell colleagues it is correct before reading it"
+   ],
+   "answerIndex": 1,
+   "explanation": "Checking the central steps is how a researcher judges new results. Trusting or ignoring it without reading is not.",
+   "points": 1
+  },
+  {
+   "id": "onet-15-2021-00-06",
+   "skillId": "work-4-a-2-b-3-a-7",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 3,
+   "prompt": "How can you keep your knowledge up to date in a fast-moving field?",
+   "options": [
+    "Rely on what you learned while studying",
+    "Read only papers that you wrote yourself",
+    "Read recent papers and talk with others regularly",
+    "Wait for textbooks to cover new results"
+   ],
+   "answerIndex": 2,
+   "explanation": "Papers and discussion carry new ideas quickly. Textbooks lag, and old knowledge ages.",
+   "points": 1
+  },
+  {
+   "id": "onet-15-2021-00-07",
+   "skillId": "python-pandas",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 1,
+   "prompt": "In Python, you want the sum of the squares of the numbers 1 to 10. Which line does this?",
+   "options": [
+    "sum(range(1, 11)) ** 2",
+    "sum(i*2 for i in range(10))",
+    "sum(i**2 for i in range(1, 11))",
+    "range(1, 11) ** 2"
+   ],
+   "answerIndex": 2,
+   "explanation": "The generator squares each of 1 to 10 and sums them. Squaring the sum (second) gives a different number.",
+   "points": 1
+  },
+  {
+   "id": "onet-15-2021-00-08",
+   "skillId": "python-pandas",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 2,
+   "prompt": "A Python loop that checks whether numbers up to 1,000,000 are prime is very slow. Which change helps most?",
+   "options": [
+    "Print each number so that you can see progress",
+    "Run the loop twice and take the faster result",
+    "Use a sieve to mark non-primes in one pass",
+    "Check every divisor up to the number itself"
+   ],
+   "answerIndex": 2,
+   "explanation": "A sieve avoids repeated division and is far faster. Checking all divisors is the slow method.",
+   "points": 1
+  },
+  {
+   "id": "onet-15-2021-00-09",
+   "skillId": "sw-cpp",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 2,
+   "prompt": "In C++, what does the line `int x = 7 / 2;` store in x?",
+   "options": [
+    "3.5",
+    "3",
+    "4",
+    "2"
+   ],
+   "answerIndex": 1,
+   "explanation": "Dividing two integers in C++ drops the fraction, so 7 / 2 gives 3. 3.5 would need a double.",
+   "points": 1
+  },
+  {
+   "id": "onet-15-2021-00-10",
+   "skillId": "sw-cpp",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 3,
+   "prompt": "A C++ program adds many small decimal numbers and the total is slightly off. What is the likely reason?",
+   "options": [
+    "C++ cannot add numbers that are smaller than one",
+    "The program needs more memory to store the sum",
+    "The compiler removes some of the numbers at random",
+    "Floating-point numbers have limited precision"
+   ],
+   "answerIndex": 3,
+   "explanation": "Floating-point numbers cannot represent most decimals exactly, so small errors build up.",
+   "points": 1
+  },
+  {
+   "id": "onet-15-2021-00-11",
+   "skillId": "onet-mathematics",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 1,
+   "prompt": "What is the value of the sum 1 + 2 + 3 + ... + 100?",
+   "options": [
+    "5,000",
+    "5,050",
+    "10,100",
+    "5,100"
+   ],
+   "answerIndex": 1,
+   "explanation": "Pairing the numbers gives 50 pairs of 101, so 5,050. The formula is n(n+1)/2.",
+   "points": 1
+  },
+  {
+   "id": "onet-15-2021-00-12",
+   "skillId": "onet-mathematics",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 2,
+   "prompt": "If a statement is true for n = 1, and whenever it is true for n it is true for n + 1, what do you conclude?",
+   "options": [
+    "It is true only for n = 1 and n = 2",
+    "It is true for every number, including fractions",
+    "It is true for every positive whole number n",
+    "Nothing, because two checks are not enough"
+   ],
+   "answerIndex": 2,
+   "explanation": "This is mathematical induction: a base case and a step together prove all positive whole numbers.",
+   "points": 1
+  },
+  {
+   "id": "onet-15-2021-00-13",
+   "skillId": "onet-education-and-training",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 2,
+   "prompt": "You teach an introductory class and many students lose track during a long proof. What helps most?",
+   "options": [
+    "Go through it faster to finish on time",
+    "Break the proof into steps and give an example of each",
+    "Give the students the written proof to read later",
+    "Skip the proof and tell them the result is true"
+   ],
+   "answerIndex": 1,
+   "explanation": "Short steps with examples let students follow and remember. Speed or skipping does not.",
+   "points": 1
+  },
+  {
+   "id": "onet-15-2021-00-14",
+   "skillId": "onet-education-and-training",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 3,
+   "prompt": "A student gets a wrong answer and says, 'I followed the method.' What is the most useful response?",
+   "options": [
+    "Say the method is wrong without checking it",
+    "Give the right answer and move to the next question",
+    "Tell the student to follow the method more carefully",
+    "Ask them to explain each step, to find where it went wrong"
+   ],
+   "answerIndex": 3,
+   "explanation": "Walking through the steps finds the error and what the student misunderstood. A bare correction does not.",
+   "points": 1
+  },
+  {
+   "id": "onet-15-2021-00-15",
+   "skillId": "work-4-a-2-b-2-u-3",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 1,
+   "prompt": "You build a model of how a disease spreads. It fits last year's data well but predicts badly for this year. What is the most likely issue?",
+   "options": [
+    "The data is always wrong when it comes from this year",
+    "The model is always right and this year is unusual",
+    "The equation must be simpler to fit any data",
+    "The assumptions may no longer hold"
+   ],
+   "answerIndex": 3,
+   "explanation": "A good fit on old data does not prove it predicts new data. Check whether assumptions have changed or the model overfits.",
+   "points": 1
+  },
+  {
+   "id": "onet-15-2021-00-16",
+   "skillId": "work-4-a-2-b-2-u-3",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 2,
+   "prompt": "A model has 20 parameters and the data has 25 points. It fits the data almost perfectly. What is the concern?",
+   "options": [
+    "It may be overfitted and fail on new data",
+    "It must be very accurate, because the fit is perfect",
+    "It should have more parameters to be even better",
+    "It needs fewer data points to be tested properly"
+   ],
+   "answerIndex": 0,
+   "explanation": "With so many parameters for so few points, a model can fit noise. Test it on data it has not seen.",
+   "points": 1
+  },
+  {
+   "id": "onet-15-2021-00-17",
+   "skillId": "work-4-a-4-b-6-d-1",
+   "form": "A",
+   "type": "short",
+   "difficulty": 2,
+   "prompt": "A younger colleague asks how to get better at writing proofs. Explain what advice you give.",
+   "checklist": [
+    "Suggests practising on many problems and starting with simple cases",
+    "Suggests reading well-written proofs and noting the structure and key ideas",
+    "Suggests asking others to review their work and responding to feedback"
+   ],
+   "points": 3
+  },
+  {
+   "id": "onet-15-2021-00-18",
+   "skillId": "work-4-a-2-b-3-a-7",
+   "form": "A",
+   "type": "short",
+   "difficulty": 2,
+   "prompt": "You want to stay informed about advances in your field while you are busy. Explain your approach.",
+   "checklist": [
+    "Sets aside regular time to read key journals or preprints",
+    "Follows or talks with others in the field, for example at seminars or conferences",
+    "Notes what is relevant to current work and shares it with colleagues"
+   ],
+   "points": 3
+  },
+  {
+   "id": "onet-15-2021-00-19",
+   "skillId": "python-pandas",
+   "form": "A",
+   "type": "short",
+   "difficulty": 2,
+   "prompt": "A Python script should estimate the number pi by random sampling. Describe how you would write it.",
+   "checklist": [
+    "Generates many random points in a square",
+    "Counts the share that fall inside the quarter circle and multiplies by 4",
+    "Increases the number of points and checks that the estimate improves"
+   ],
+   "points": 3
+  },
+  {
+   "id": "onet-15-2021-00-20",
+   "skillId": "work-4-a-4-a-2-b-1",
+   "form": "A",
+   "type": "practical",
+   "difficulty": 3,
+   "prompt": "Practical task: A hospital asks you to model how many beds it needs during a flu season. Describe, in order, how you would build and share the model with the hospital team.",
+   "checklist": [
+    "Defines the question and agrees the data and goals with the hospital team",
+    "Chooses a model and states its assumptions",
+    "Fits the model to past data and checks it on data not used for fitting",
+    "Tests how the results change when the assumptions change",
+    "Explains the results, limits and uncertainty in plain language to the team"
+   ],
+   "points": 5
+  }
+ ]
+}

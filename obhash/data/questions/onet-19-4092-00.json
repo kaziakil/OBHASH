@@ -1,0 +1,336 @@
+{
+ "roleId": "onet-19-4092-00",
+ "reviewed": false,
+ "questions": [
+  {
+   "id": "onet-19-4092-00-01",
+   "skillId": "work-4-a-3-b-6-c-4",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 2,
+   "prompt": "You are writing a lab report on a toolmark comparison for a case file. Which detail belongs in your technical report?",
+   "options": [
+    "A guess about who owned the tool before the incident",
+    "Your personal hunch about why the suspect acted that way",
+    "Methods used, observations made, and clear test results",
+    "Summary of rumors heard from bystanders outside the scene"
+   ],
+   "answerIndex": 2,
+   "explanation": "Technical reports must state methods, observations, and results objectively. Guesses, hunches, or rumors do not belong in scientific reporting.",
+   "points": 1
+  },
+  {
+   "id": "onet-19-4092-00-02",
+   "skillId": "work-4-a-3-b-6-c-4",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 3,
+   "prompt": "A lab test on a small trace fiber sample is inconclusive because the sample was too degraded to classify. How should you state this in your report?",
+   "options": [
+    "Pick the closest fiber type so the report looks complete",
+    "State that the sample was inconclusive and explain why",
+    "Omit the test completely so no one asks questions",
+    "Write that the test proved it came from a specific jacket"
+   ],
+   "answerIndex": 1,
+   "explanation": "Inconclusive results must be reported honestly with the reason so investigators do not over-interpret them. Guessing or omitting weakens the case.",
+   "points": 1
+  },
+  {
+   "id": "onet-19-4092-00-03",
+   "skillId": "work-4-a-3-b-6-h-18",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 1,
+   "prompt": "You collect an envelope of hair evidence at a scene and place it in an evidence bag. What should you record right away?",
+   "options": [
+    "Case ID, item details, date, time, and collector",
+    "Only a nickname for the item until you get back",
+    "Nothing now since you will remember it later",
+    "The suspect's name even if unconfirmed"
+   ],
+   "answerIndex": 0,
+   "explanation": "Recording case ID, item details, date, time, and collector right away preserves chain of custody. Waiting or guessing invites errors.",
+   "points": 1
+  },
+  {
+   "id": "onet-19-4092-00-04",
+   "skillId": "work-4-a-3-b-6-h-18",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 2,
+   "prompt": "While logging dried bloodstain swabs in the lab record, you notice a typo in the collection time written on the form. How should you fix it?",
+   "options": [
+    "Erase the old time completely and rub a hole in the paper",
+    "Use white-out so the old entry cannot be seen at all",
+    "Leave the wrong time so the original page stays untouched",
+    "Line through, write the correction, and initial with date"
+   ],
+   "answerIndex": 3,
+   "explanation": "Lining through, writing the correction, and initialing preserves a clear audit trail. Erasing or hiding entries makes records look altered.",
+   "points": 1
+  },
+  {
+   "id": "onet-19-4092-00-05",
+   "skillId": "work-4-a-3-b-6-e-3",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 2,
+   "prompt": "You are photographing a shoe print on a dusty floor before lifting it. What helps show its true size and detail?",
+   "options": [
+    "Take one quick shot from standing height with flash off",
+    "Use a low-angle lens and block all side light",
+    "Place a scale level with the print and take overall and close shots",
+    "Zoom in to maximum digital zoom without a scale"
+   ],
+   "answerIndex": 2,
+   "explanation": "A level scale plus overall and close-up shots show context and true size. Standing shots or digital zoom without scale lose detail and accuracy.",
+   "points": 1
+  },
+  {
+   "id": "onet-19-4092-00-06",
+   "skillId": "work-4-a-3-b-6-e-3",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 3,
+   "prompt": "A glass fragment on a windowsill is shiny and causes bright glare in your camera photo. How should you adjust your photography?",
+   "options": [
+    "Change camera angle or lighting and take bracketed shots",
+    "Press the flash right against the glass to overpower glare",
+    "Rub oil on the glass to dull the shine before shooting",
+    "Skip photographing it and only write a short note"
+   ],
+   "answerIndex": 0,
+   "explanation": "Adjusting angle or lighting and taking bracketed shots reduces glare while keeping the evidence intact. Oiling or skipping evidence harms the record.",
+   "points": 1
+  },
+  {
+   "id": "onet-19-4092-00-07",
+   "skillId": "excel",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 1,
+   "prompt": "You track 40 evidence items in a Microsoft Excel table and want to count how many rows have a weight entered in column E. Which formula works?",
+   "options": [
+    "=SUM(E2:E41)",
+    "=AVERAGE(E2:E41)",
+    "=MAX(E2:E41)",
+    "=COUNT(E2:E41)"
+   ],
+   "answerIndex": 3,
+   "explanation": "COUNT counts cells containing numbers in a range. SUM adds values, AVERAGE finds the mean, and MAX returns the largest value.",
+   "points": 1
+  },
+  {
+   "id": "onet-19-4092-00-08",
+   "skillId": "excel",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 2,
+   "prompt": "In Microsoft Excel, you list evidence item IDs in column A and lab status in column B. You want to sort by item ID without mixing up status values. What should you do?",
+   "options": [
+    "Sort only column A and leave column B as it is",
+    "Select the full data table across columns before sorting",
+    "Delete blank rows manually by dragging each cell",
+    "Type the IDs again in reverse order by hand"
+   ],
+   "answerIndex": 1,
+   "explanation": "Selecting the full table keeps each item's ID matched to its status when sorting. Sorting one column alone scrambles rows and corrupts data.",
+   "points": 1
+  },
+  {
+   "id": "onet-19-4092-00-09",
+   "skillId": "sw-microsoft-powerpoint",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 2,
+   "prompt": "You are building a Microsoft PowerPoint briefing on lab workflow steps for non-technical investigators. How should you design each slide?",
+   "options": [
+    "Keep slides uncluttered with clear headings and brief points",
+    "Paste full multi-page lab manuals onto one tiny slide",
+    "Use tiny text and six bright colors on every slide",
+    "Add spinning transitions to every bullet point"
+   ],
+   "answerIndex": 0,
+   "explanation": "Clean slides with clear headings and concise points help listeners follow the workflow. Dense text or flashy effects distract from key facts.",
+   "points": 1
+  },
+  {
+   "id": "onet-19-4092-00-10",
+   "skillId": "sw-microsoft-powerpoint",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 3,
+   "prompt": "You are preparing a Microsoft PowerPoint deck for a case review meeting with detectives and lab leads. Which slide habit prevents confusion?",
+   "options": [
+    "Put two conflicting test dates on the same slide",
+    "Label charts and images with case item IDs and units",
+    "Hide all sample labels so viewers guess which is which",
+    "Use decorative clip art to fill empty space on slides"
+   ],
+   "answerIndex": 1,
+   "explanation": "Clear labels with item IDs and units prevent mix-ups between samples during review. Conflicting dates or unlabeled items create confusion.",
+   "points": 1
+  },
+  {
+   "id": "onet-19-4092-00-11",
+   "skillId": "onet-law-and-government",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 1,
+   "prompt": "A person at a scene asks to take a seized evidence box home to look at it. How should you handle this request?",
+   "options": [
+    "Let them take it if they promise to bring it back",
+    "Refuse and keep the item under proper custody rules",
+    "Hand it over if they show a photo of their ID",
+    "Leave the box outside by the door for them to pick up"
+   ],
+   "answerIndex": 1,
+   "explanation": "Evidence must stay under controlled custody to remain valid in legal proceedings. Letting unauthorized people take items breaks chain of custody.",
+   "points": 1
+  },
+  {
+   "id": "onet-19-4092-00-12",
+   "skillId": "onet-law-and-government",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 2,
+   "prompt": "During courtroom testimony about a lab test, a lawyer asks a question about a step you did not perform yourself. What should you do?",
+   "options": [
+    "State clearly what you did and did not do yourself",
+    "Guess what your teammate probably did on that step",
+    "Give a long speech blaming lab rules for the gap",
+    "Agree quickly so the questioning ends faster"
+   ],
+   "answerIndex": 0,
+   "explanation": "Truthful testimony means stating only what you know or performed directly and not guessing. Guessing under oath damages credibility and the case.",
+   "points": 1
+  },
+  {
+   "id": "onet-19-4092-00-13",
+   "skillId": "onet-public-safety-and-security",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 2,
+   "prompt": "You arrive at an indoor scene and notice a strong chemical smell and an unlabelled open bottle near the doorway. What is your first step?",
+   "options": [
+    "Lean in closer to identify the smell before stepping inside",
+    "Move the bottle with bare hands to clear the doorway",
+    "Turn on a wall fan to blow the odor out the window",
+    "Step back, avoid contact, and assess safety before entry"
+   ],
+   "answerIndex": 3,
+   "explanation": "Stepping back and assessing safety protects you from toxic fumes or spills. Smelling unknown chemicals or touching open bottles is unsafe.",
+   "points": 1
+  },
+  {
+   "id": "onet-19-4092-00-14",
+   "skillId": "onet-public-safety-and-security",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 3,
+   "prompt": "While processing a scene, you spot a sharp broken blade hidden under torn fabric on the floor. How should you protect yourself and others?",
+   "options": [
+    "Sweep it quickly into a trash bag with your foot",
+    "Pick it up by the sharp edge to see if there is blood",
+    "Leave it unmarked so no one looks at that spot",
+    "Mark or isolate the hazard and use safe handling tools"
+   ],
+   "answerIndex": 3,
+   "explanation": "Isolating the sharp hazard and using proper tools prevents cuts and exposure. Sweeping or grabbing sharp edges risks serious injury.",
+   "points": 1
+  },
+  {
+   "id": "onet-19-4092-00-15",
+   "skillId": "onet-reading-comprehension",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 1,
+   "prompt": "A lab procedure states: Do not seal wet biological swabs in plastic bags; air-dry first in a clean cabinet, then package. What must you do?",
+   "options": [
+    "Seal wet swabs in plastic right away to save time",
+    "Dry them in a sunny window before logging them",
+    "Air-dry in a clean cabinet first, then package them",
+    "Freeze them inside a sealed plastic bag immediately"
+   ],
+   "answerIndex": 2,
+   "explanation": "The procedure directs air-drying in a clean cabinet before packaging. Sealing wet biological items in plastic promotes growth that damages evidence.",
+   "points": 1
+  },
+  {
+   "id": "onet-19-4092-00-16",
+   "skillId": "onet-reading-comprehension",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 2,
+   "prompt": "A protocol says: Photograph each item before moving it; if an item is moved for safety, note the reason and time. An item is moved for safety. What applies?",
+   "options": [
+    "Skip the photo since safety required moving the item",
+    "Take a photo only if the item looks undamaged",
+    "Photograph it, record why and when it was moved",
+    "Move it back first so the photo matches the start"
+   ],
+   "answerIndex": 2,
+   "explanation": "Following the protocol means noting the reason and time of the move along with photography. Moving items back or skipping notes alters scene facts.",
+   "points": 1
+  },
+  {
+   "id": "onet-19-4092-00-17",
+   "skillId": "work-4-a-3-b-6-h-18",
+   "form": "A",
+   "type": "short",
+   "difficulty": 2,
+   "prompt": "You collect three physical items from a room and log them into your case notes before leaving. Write 2 to 5 sentences explaining what you record and why.",
+   "checklist": [
+    "States recording details such as item description, location, and time",
+    "Explains how accurate records support tracking and later review",
+    "Mentions keeping notes clear and consistent across items"
+   ],
+   "points": 3
+  },
+  {
+   "id": "onet-19-4092-00-18",
+   "skillId": "work-4-a-3-b-6-e-3",
+   "form": "A",
+   "type": "short",
+   "difficulty": 2,
+   "prompt": "You are asked to document a piece of evidence on a table using a camera before collection. Write 2 to 5 sentences explaining how you set up your shots.",
+   "checklist": [
+    "Mentions capturing both wider context and closer detail views",
+    "States keeping a scale or reference clear when needed for size",
+    "Notes checking focus, lighting, and clarity of the images"
+   ],
+   "points": 3
+  },
+  {
+   "id": "onet-19-4092-00-19",
+   "skillId": "excel",
+   "form": "A",
+   "type": "short",
+   "difficulty": 2,
+   "prompt": "You maintain a Microsoft Excel sheet tracking incoming lab samples and their test status. Write 2 to 5 sentences explaining how you set up the sheet and avoid mistakes.",
+   "checklist": [
+    "Describes clear column headers for sample ID, type, and status",
+    "Explains a check or formula used to spot missing or wrong entries",
+    "Mentions keeping rows aligned when updating or sorting data"
+   ],
+   "points": 3
+  },
+  {
+   "id": "onet-19-4092-00-20",
+   "skillId": "work-4-a-3-b-6-c-4",
+   "form": "A",
+   "type": "practical",
+   "difficulty": 3,
+   "prompt": "Practical task: You finish testing two trace evidence samples from a scene—one matches a reference sample and one has too little material to tell. Write the steps you take, in order, to prepare your technical report.",
+   "checklist": [
+    "Reviews raw notes, test logs, and chain-of-custody details first",
+    "States the testing methods and equipment used in plain terms",
+    "Reports the matching sample findings clearly with supporting observations",
+    "States that the second sample was inconclusive due to limited material",
+    "Checks accuracy, clarity, and completeness before finalizing the report"
+   ],
+   "points": 5
+  }
+ ]
+}

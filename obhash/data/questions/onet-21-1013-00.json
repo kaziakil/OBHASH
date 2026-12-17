@@ -1,0 +1,336 @@
+{
+ "roleId": "onet-21-1013-00",
+ "reviewed": false,
+ "questions": [
+  {
+   "id": "onet-21-1013-00-01",
+   "skillId": "work-4-a-4-b-6-j-7",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 2,
+   "prompt": "A couple argues constantly about household chores and feels distant. In marriage and family counseling, how do you start helping them?",
+   "options": [
+    "Help each partner share needs and spot patterns",
+    "Pick a winner over who does more chores each week",
+    "Tell them to stop talking about chores for six months",
+    "Decide the marriage cannot work after the first session"
+   ],
+   "answerIndex": 0,
+   "explanation": "Helping partners share needs and see how they interact builds constructive communication. Taking sides or telling them to avoid the issue leaves the pattern stuck.",
+   "points": 1
+  },
+  {
+   "id": "onet-21-1013-00-02",
+   "skillId": "work-4-a-4-b-6-j-7",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 3,
+   "prompt": "A parent asks for help because a teenager is pulling away after a family move. All choices look reasonable. Which approach fits family counseling best?",
+   "options": [
+    "Lecture the teenager alone while the parents sit silently",
+    "Explore family adjustment stress and ways to reconnect",
+    "Focus only on the move date and ignore current feelings",
+    "Tell the family that moving always causes permanent conflict"
+   ],
+   "answerIndex": 1,
+   "explanation": "Looking at how the whole family is adjusting and finding healthy ways to reconnect addresses the system. One-sided lectures or fatalism do not help them adapt.",
+   "points": 1
+  },
+  {
+   "id": "onet-21-1013-00-03",
+   "skillId": "work-4-a-4-b-3-a-2",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 1,
+   "prompt": "Parents say bedtime arguments leave everyone exhausted. What practical skill can you teach them in session?",
+   "options": [
+    "Set calm, clear bedtime steps and practice them",
+    "Yell louder until the child gives up arguing",
+    "Let the child stay up until dawn every night",
+    "Give up on routines because children never follow rules"
+   ],
+   "answerIndex": 0,
+   "explanation": "Calm, clear steps practiced together help families build predictable routines. Yelling or giving up on structure often escalates conflict.",
+   "points": 1
+  },
+  {
+   "id": "onet-21-1013-00-04",
+   "skillId": "work-4-a-4-b-3-a-2",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 2,
+   "prompt": "Partners keep interrupting each other during money talks. Which communication skill is most helpful to teach?",
+   "options": [
+    "Use turn-taking and state feelings without blaming",
+    "Keep every money worry secret until a crisis happens",
+    "Interrupt faster so your point is heard first",
+    "Bring up every past argument from the last five years"
+   ],
+   "answerIndex": 0,
+   "explanation": "Turn-taking and calm \"I\" statements help partners talk through money without escalating. Secrecy or dredging up old fights blocks problem-solving.",
+   "points": 1
+  },
+  {
+   "id": "onet-21-1013-00-05",
+   "skillId": "work-4-a-2-b-2-a-1",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 2,
+   "prompt": "When creating a treatment plan for a family facing frequent conflict, what should you include?",
+   "options": [
+    "Only goals written by one family member against others' wishes",
+    "A fixed script with no room to adjust as needs change",
+    "Blame labels showing which person caused every problem",
+    "Clear goals, practical steps, and regular progress checks"
+   ],
+   "answerIndex": 3,
+   "explanation": "Clear goals, practical steps, and regular checks give a family a workable roadmap and room to adapt. Blame or rigid scripts rarely support lasting change.",
+   "points": 1
+  },
+  {
+   "id": "onet-21-1013-00-06",
+   "skillId": "work-4-a-2-b-2-a-1",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 3,
+   "prompt": "A couple in therapy reports ongoing stress from caring for an aging relative and disagrees on next steps. What treatment-plan step fits best?",
+   "options": [
+    "Ignore caregiving stress and focus only on unrelated hobbies",
+    "Force one partner to carry all care tasks alone",
+    "Tell them to stop caring for the relative right away",
+    "Set shared care goals, divide tasks fairly, and plan breaks"
+   ],
+   "answerIndex": 3,
+   "explanation": "Shared goals, fair task sharing, and planned breaks address the real strain on both partners. Ignoring the stress or forcing one person to carry it all raises burnout.",
+   "points": 1
+  },
+  {
+   "id": "onet-21-1013-00-07",
+   "skillId": "sw-google-meet",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 1,
+   "prompt": "Before starting a remote family session on Google Meet, what should you check first?",
+   "options": [
+    "Whether your kitchen appliances are turned off",
+    "If someone else is editing your personal grocery list",
+    "Your camera, microphone, and meeting link access",
+    "How many browser tabs you can keep open at once"
+   ],
+   "answerIndex": 2,
+   "explanation": "Checking camera, microphone, and link access ensures a smooth start for everyone on the call. Unrelated device or list checks do not help the video session.",
+   "points": 1
+  },
+  {
+   "id": "onet-21-1013-00-08",
+   "skillId": "sw-google-meet",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 2,
+   "prompt": "During a Google Meet session with a couple, one partner's audio cuts out repeatedly. What is the best step?",
+   "options": [
+    "Keep talking as if they can hear every word clearly",
+    "End the relationship counseling program on the spot",
+    "Mute, test your connection, or use chat briefly",
+    "Ask the other partner to leave the call permanently"
+   ],
+   "answerIndex": 2,
+   "explanation": "Checking connection or using chat briefly helps solve the audio drop while keeping communication open. Ignoring the drop or ending care over a glitch is unhelpful.",
+   "points": 1
+  },
+  {
+   "id": "onet-21-1013-00-09",
+   "skillId": "sw-microsoft-teams",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 2,
+   "prompt": "You are hosting a case coordination call with a school counselor and a doctor in Microsoft Teams. How do you keep the meeting organized?",
+   "options": [
+    "Share screen with unrelated personal messages open",
+    "Send a clear invite with agenda topics and check audio",
+    "Leave the call unscheduled with no meeting link",
+    "Record and share without telling anyone in the call"
+   ],
+   "answerIndex": 1,
+   "explanation": "A clear invite, agenda, and audio check help professionals coordinate efficiently. Unclear invites or unannounced recording create confusion and trust issues.",
+   "points": 1
+  },
+  {
+   "id": "onet-21-1013-00-10",
+   "skillId": "sw-microsoft-teams",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 3,
+   "prompt": "During a Microsoft Teams family session, a client asks to share their screen to show a message thread. What should you do first?",
+   "options": [
+    "Check screen-sharing and privacy before they share",
+    "Turn off your own video and walk away from desk",
+    "Tell them screen sharing is banned in all calls",
+    "Ask them to read every word out loud at once"
+   ],
+   "answerIndex": 0,
+   "explanation": "Checking screen-sharing controls and privacy first keeps sensitive material protected during the session. Blanket bans or refusing to prepare misses a useful tool.",
+   "points": 1
+  },
+  {
+   "id": "onet-21-1013-00-11",
+   "skillId": "onet-therapy-and-counseling",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 1,
+   "prompt": "A client feels overwhelmed after a divorce and struggles to name what hurts most. How do you help in therapy?",
+   "options": [
+    "Tell them to cheer up and think of something else",
+    "Give a test on legal divorce rules right away",
+    "Argue that their feelings do not make sense",
+    "Ask gentle questions to help name feelings and needs"
+   ],
+   "answerIndex": 3,
+   "explanation": "Gentle questions help clients put words to complex emotions and needs at their own pace. Dismissing feelings or lecturing does not support healing.",
+   "points": 1
+  },
+  {
+   "id": "onet-21-1013-00-12",
+   "skillId": "onet-therapy-and-counseling",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 2,
+   "prompt": "In a session with parents and a child, blame keeps bouncing back and forth. How do you guide the session?",
+   "options": [
+    "Let them argue until they run out of energy",
+    "Shift focus from blame to patterns and healthier responses",
+    "Take the child's side against both parents loudly",
+    "End the session without setting any next step"
+   ],
+   "answerIndex": 1,
+   "explanation": "Shifting from blame to interaction patterns helps family members respond more constructively. Refereeing blame or leaving things hanging keeps tension high.",
+   "points": 1
+  },
+  {
+   "id": "onet-21-1013-00-13",
+   "skillId": "onet-psychology",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 2,
+   "prompt": "A client becomes defensive whenever a partner brings up small requests. From a psychological view, what may be happening?",
+   "options": [
+    "The client never notices tone or past hurts",
+    "Past criticism or fear of control may trigger defense",
+    "Defense always means the client hates their partner",
+    "Emotional reactions have no connection to past learning"
+   ],
+   "answerIndex": 1,
+   "explanation": "Past criticism or fear of feeling controlled can trigger defensiveness even over small requests. Past experiences often shape how people react in close relationships.",
+   "points": 1
+  },
+  {
+   "id": "onet-21-1013-00-14",
+   "skillId": "onet-psychology",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 3,
+   "prompt": "Two siblings react very differently to parents' high expectations: one overworks and one withdraws. What does family psychology suggest?",
+   "options": [
+    "One sibling has no personality while the other has two",
+    "Birth order and family roles never affect coping styles",
+    "Expectations only affect children under age three",
+    "Different roles and coping styles can form in one family"
+   ],
+   "answerIndex": 3,
+   "explanation": "Family members often develop distinct roles and coping styles in response to family dynamics. Overworking and withdrawing are common contrasting responses.",
+   "points": 1
+  },
+  {
+   "id": "onet-21-1013-00-15",
+   "skillId": "empathy",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 1,
+   "prompt": "A client says they feel guilty for needing rest while caring for a new baby. Which response shows empathy?",
+   "options": [
+    "Tell them new parents should never feel tired",
+    "Compare their tiredness to a harder situation",
+    "Acknowledge how tiring that is and validate care",
+    "Change the subject to weekend travel plans"
+   ],
+   "answerIndex": 2,
+   "explanation": "Validating how exhausting early caregiving is shows empathy and builds trust. Minimizing fatigue or changing the subject leaves the client feeling alone.",
+   "points": 1
+  },
+  {
+   "id": "onet-21-1013-00-16",
+   "skillId": "empathy",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 2,
+   "prompt": "During a difficult session, a client pauses with tears in their eyes. How do you practice active listening?",
+   "options": [
+    "Interrupt quickly to fix the problem right away",
+    "Check your phone while waiting for them to finish",
+    "Give room to speak and reflect back what you hear",
+    "Repeat their exact words like a robot without care"
+   ],
+   "answerIndex": 2,
+   "explanation": "Allowing space and reflecting back meaning shows attentive, empathetic listening. Interrupting or looking away signals rush or detachment.",
+   "points": 1
+  },
+  {
+   "id": "onet-21-1013-00-17",
+   "skillId": "work-4-a-4-b-3-a-2",
+   "form": "A",
+   "type": "short",
+   "difficulty": 2,
+   "prompt": "A couple says they argue whenever they feel stressed after work. In two to five sentences, describe how you teach them a calmer way to handle stress before talking.",
+   "checklist": [
+    "Identifies a brief cool-down or reset step before a hard talk",
+    "Explains how to share needs calmly once calmer",
+    "Includes practicing the skill together or at home"
+   ],
+   "points": 3
+  },
+  {
+   "id": "onet-21-1013-00-18",
+   "skillId": "work-4-a-2-b-2-a-1",
+   "form": "A",
+   "type": "short",
+   "difficulty": 2,
+   "prompt": "A family comes to counseling because parents and teens clash over screen time and chores. In two to five sentences, explain how you build a treatment plan with them.",
+   "checklist": [
+    "Includes input from family members on key friction points",
+    "Sets clear, realistic goals or agreements for the family",
+    "Plans follow-up checks to review progress and adjust"
+   ],
+   "points": 3
+  },
+  {
+   "id": "onet-21-1013-00-19",
+   "skillId": "sw-google-meet",
+   "form": "A",
+   "type": "short",
+   "difficulty": 2,
+   "prompt": "You are running a family counseling session on Google Meet from a shared home or office space. In two to five sentences, describe how you set up the call for privacy and smooth flow.",
+   "checklist": [
+    "Sets up a private space and checks audio, video, and link beforehand",
+    "Confirms who is on the call and sets clear session ground rules",
+    "Handles technical or connection hiccups calmly without losing focus"
+   ],
+   "points": 3
+  },
+  {
+   "id": "onet-21-1013-00-20",
+   "skillId": "work-4-a-4-b-6-j-7",
+   "form": "A",
+   "type": "practical",
+   "difficulty": 3,
+   "prompt": "Practical task: A married couple comes in for counseling because one partner found secret credit card debt and both feel hurt and angry. List the steps you would take, in order, to counsel them.",
+   "checklist": [
+    "Creates a calm, structured space and checks immediate safety and emotional state",
+    "Allows each partner to share their perspective without constant interruption",
+    "Helps identify underlying feelings, trust impact, and interaction patterns",
+    "Guides practical steps for openness, budgeting, and rebuilding trust",
+    "Sets clear next steps and follow-up goals for upcoming sessions"
+   ],
+   "points": 5
+  }
+ ]
+}

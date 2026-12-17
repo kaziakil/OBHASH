@@ -1,0 +1,336 @@
+{
+ "roleId": "onet-19-2099-01",
+ "reviewed": false,
+ "questions": [
+  {
+   "id": "onet-19-2099-01-01",
+   "skillId": "work-4-a-2-a-4-a-5",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 2,
+   "prompt": "You combine satellite imagery from two dates to map coastal erosion. The coastlines are shifted by 20 meters in one image even though the beach did not move. What should you do first?",
+   "options": [
+    "Resample the older image to a coarser pixel size overall",
+    "Run a cloud mask on both satellite scenes first",
+    "Co-register images using ground control points",
+    "Apply a brightness stretch to match the water color evenly"
+   ],
+   "answerIndex": 2,
+   "explanation": "Geometric misalignment causes false change detection, so co-registering to shared control points aligns the images. Resampling only changes pixel size without fixing the shift.",
+   "points": 1
+  },
+  {
+   "id": "onet-19-2099-01-02",
+   "skillId": "work-4-a-2-a-4-a-5",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 3,
+   "prompt": "You are classifying land cover across a wetland after heavy rain. Synthetic aperture radar (SAR) imagery shows smooth flooded ground as dark, while dry pavement also looks dark. How do you separate them accurately?",
+   "options": [
+    "Pair radar with optical or dry-season data",
+    "Increase the radar contrast stretch until dry pavement looks lighter",
+    "Convert the radar image to grayscale and run a sharp edge filter",
+    "Replace all dark pixels with the average value of neighboring pixels"
+   ],
+   "answerIndex": 0,
+   "explanation": "Optical bands or dry-season references show vegetation and built materials, separating water from pavement. Contrast stretching cannot fix surfaces with identical radar backscatter.",
+   "points": 1
+  },
+  {
+   "id": "onet-19-2099-01-03",
+   "skillId": "work-4-a-3-b-6-h-18",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 1,
+   "prompt": "After processing a drone imagery flight into an orthomosaic, you store it in the team geospatial archive. Which metadata item is most important to record with the file?",
+   "options": [
+    "The brand name of the laptop used to copy the files",
+    "The names of people who attended the planning meeting",
+    "Date, sensor type, and coordinate system",
+    "The total hard drive capacity of the main office server"
+   ],
+   "answerIndex": 2,
+   "explanation": "Acquisition date, sensor type, and coordinate system let others place and interpret the imagery accurately. Hardware brands do not affect spatial analysis.",
+   "points": 1
+  },
+  {
+   "id": "onet-19-2099-01-04",
+   "skillId": "work-4-a-3-b-6-h-18",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 2,
+   "prompt": "You update a land-cover raster by removing cloud-covered pixels and filling gaps from an older scene. How should you record this in the project database?",
+   "options": [
+    "Overwrite the original raw file and rename it as final",
+    "Keep raw data and log processing steps",
+    "Delete the older scene so nobody uses outdated data",
+    "Save only the final map screenshot without version notes"
+   ],
+   "answerIndex": 1,
+   "explanation": "Preserving raw imagery and logging every processing step maintains an auditable workflow. Overwriting raw data makes it impossible to check or redo errors.",
+   "points": 1
+  },
+  {
+   "id": "onet-19-2099-01-05",
+   "skillId": "work-4-a-2-b-2-o-20",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 2,
+   "prompt": "City planners ask for a satellite visual that makes healthy urban trees stand out clearly from roads and roofs. Which band combination should you display?",
+   "options": [
+    "Near-infrared, red, and green composite",
+    "Three copies of the blue band layered directly together",
+    "Thermal infrared displayed inside a single flat gray tone",
+    "Panchromatic black-and-white with heavy digital sharpening"
+   ],
+   "answerIndex": 0,
+   "explanation": "Healthy vegetation reflects near-infrared light strongly, appearing bright red in a standard false-color composite. A panchromatic image shows brightness only and blends dark trees with roofs.",
+   "points": 1
+  },
+  {
+   "id": "onet-19-2099-01-06",
+   "skillId": "work-4-a-2-b-2-o-20",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 3,
+   "prompt": "You create a flood-depth map for emergency responders using raster elevation and water-extent data. What display choice prevents misreading the severity?",
+   "options": [
+    "Sequential color ramp with clear depth units",
+    "Rainbow color scale with evenly spaced random legend labels",
+    "Hiding the legend so responders focus on street names",
+    "Stretching colors separately for each small neighborhood area"
+   ],
+   "answerIndex": 0,
+   "explanation": "A sequential ramp clearly shows low-to-high depth progression when paired with exact units. Rainbow scales distort perceived jumps between depth values.",
+   "points": 1
+  },
+  {
+   "id": "onet-19-2099-01-07",
+   "skillId": "python-pandas",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 1,
+   "prompt": "You load a CSV of 10,000 satellite sensor readings into a pandas DataFrame named df. Which line quickly removes rows where the ndvi column is missing?",
+   "options": [
+    "df.sort_values('ndvi', ascending=True)",
+    "df.rename(columns={'ndvi': 'clean'})",
+    "df.groupby('ndvi').count()",
+    "df.dropna(subset=['ndvi'])"
+   ],
+   "answerIndex": 3,
+   "explanation": "dropna(subset=['ndvi']) drops only rows missing a value in the ndvi column. groupby aggregates data instead of removing missing entries.",
+   "points": 1
+  },
+  {
+   "id": "onet-19-2099-01-08",
+   "skillId": "python-pandas",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 2,
+   "prompt": "In pandas, df holds drone imagery metadata with columns sensor, date, and cloud_pct. You need the average cloud cover for each sensor. Which command works?",
+   "options": [
+    "df['cloud_pct'].mean(axis=0)",
+    "df.drop_duplicates(subset=['sensor'])",
+    "df.merge('sensor', on='cloud_pct')",
+    "df.groupby('sensor')['cloud_pct'].mean()"
+   ],
+   "answerIndex": 3,
+   "explanation": "groupby('sensor')['cloud_pct'].mean() computes a separate average for each sensor. Calling .mean() on the column alone returns one overall number.",
+   "points": 1
+  },
+  {
+   "id": "onet-19-2099-01-09",
+   "skillId": "onet-geography",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 2,
+   "prompt": "You need to calculate the exact area in square kilometers of several forest patches spanning a wide region. What property must your map projection preserve?",
+   "options": [
+    "True compass direction along every straight line",
+    "Exact shape of small individual urban buildings",
+    "Equal area across the region",
+    "Straight constant lines for every airplane route"
+   ],
+   "answerIndex": 2,
+   "explanation": "Equal-area projections ensure polygon area calculations match real ground size. Conformal projections preserve shape but distort area over wide regions.",
+   "points": 1
+  },
+  {
+   "id": "onet-19-2099-01-10",
+   "skillId": "onet-geography",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 3,
+   "prompt": "A mountain ridge runs north-south, and your morning satellite image shows very dark terrain on the west slope. What geographic factor explains this?",
+   "options": [
+    "Dense evergreen forests always grow strictly on western slopes",
+    "Shadow from low morning sun in the east",
+    "Higher atmospheric ozone trapped directly over the west side",
+    "Satellite orbits passing too slowly over high mountain ridges"
+   ],
+   "answerIndex": 1,
+   "explanation": "In the morning, the sun is low in the east, casting shadows on west-facing slopes. Treating shadow as land cover causes classification errors.",
+   "points": 1
+  },
+  {
+   "id": "onet-19-2099-01-11",
+   "skillId": "onet-computers-and-electronics",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 1,
+   "prompt": "A remote sensing team needs to store hundreds of gigabytes of multi-band imagery for fast spatial queries. Which practice helps most?",
+   "options": [
+    "Saving every image inside a single presentation slide deck",
+    "Tiled compressed rasters with overviews",
+    "Emailing copies to each analyst as compressed plain text files",
+    "Converting all multi-band data into 8-bit web image thumbnails"
+   ],
+   "answerIndex": 1,
+   "explanation": "Tiling and overviews let GIS software load only the visible area and zoom level. Converting to 8-bit thumbnails destroys radiometric data needed for analysis.",
+   "points": 1
+  },
+  {
+   "id": "onet-19-2099-01-12",
+   "skillId": "onet-computers-and-electronics",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 2,
+   "prompt": "A multispectral camera records 16-bit integer values per pixel instead of 8-bit values. What practical difference does that make?",
+   "options": [
+    "Finer radiometric brightness detail",
+    "Smaller file sizes when saved without compression",
+    "Faster airplane speed required during the survey flight",
+    "Complete automatic removal of clouds from the raw image"
+   ],
+   "answerIndex": 0,
+   "explanation": "Higher bit depth stores far more brightness levels, helping distinguish subtle features like crop stress. It increases, rather than reduces, uncompressed file size.",
+   "points": 1
+  },
+  {
+   "id": "onet-19-2099-01-13",
+   "skillId": "onet-reading-comprehension",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 2,
+   "prompt": "A sensor manual states: 'Deliver surface reflectance products only after atmospheric correction; top-of-atmosphere values are not suitable for multi-date comparison.' What must you do before comparing two years of imagery?",
+   "options": [
+    "Download only the top-of-atmosphere scenes from the main archive",
+    "Apply atmospheric correction first",
+    "Skip radiometric steps whenever both images appear cloud-free",
+    "Compare raw digital numbers directly without any unit conversion"
+   ],
+   "answerIndex": 1,
+   "explanation": "The manual explicitly requires atmospheric correction before multi-date comparison. Even cloud-free images contain haze and solar angle differences.",
+   "points": 1
+  },
+  {
+   "id": "onet-19-2099-01-14",
+   "skillId": "onet-reading-comprehension",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 3,
+   "prompt": "A project specification says: 'Ground sample distance must be 0.5 meters or finer, and positional error must not exceed 1.5 meters.' Which dataset meets the requirement?",
+   "options": [
+    "Pixel size 1.0 m, positional error 0.8 m",
+    "Pixel size 0.3 m, positional error 2.0 m",
+    "Pixel size 0.4 m, positional error 1.2 m",
+    "Pixel size 0.5 m, positional error 1.8 m"
+   ],
+   "answerIndex": 2,
+   "explanation": "0.4 meters is finer than 0.5 meters, and 1.2 meters is under the 1.5-meter error limit. The other options each fail one of the two limits.",
+   "points": 1
+  },
+  {
+   "id": "onet-19-2099-01-15",
+   "skillId": "work-4-a-3-b-6-c-4",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 1,
+   "prompt": "You submit a short technical report summarizing a wildfire burn-scar map for forestry managers. What should appear in the executive summary?",
+   "options": [
+    "Full Python scripts used to clip the raster layers",
+    "Raw sensor calibration tables covering six full pages",
+    "A complete list of every rejected satellite scene ID",
+    "Key findings, limits, and actions"
+   ],
+   "answerIndex": 3,
+   "explanation": "Managers need concise findings, key limits, and next steps up front. Raw code and rejected scene IDs belong in an appendix if needed.",
+   "points": 1
+  },
+  {
+   "id": "onet-19-2099-01-16",
+   "skillId": "work-4-a-3-b-6-c-4",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 2,
+   "prompt": "When presenting a land-cover accuracy assessment to non-technical stakeholders, how should you report the error matrix results?",
+   "options": [
+    "Show only the single highest class accuracy percentage",
+    "Leave out accuracy figures to keep the slides simple",
+    "Read every single cell of the confusion matrix aloud",
+    "Overall accuracy and confused classes"
+   ],
+   "answerIndex": 3,
+   "explanation": "Stakeholders need to know both overall reliability and specific weak spots such as confused classes. Highlighting only the best class hides real risk.",
+   "points": 1
+  },
+  {
+   "id": "onet-19-2099-01-17",
+   "skillId": "work-4-a-3-b-6-h-18",
+   "form": "A",
+   "type": "short",
+   "difficulty": 2,
+   "prompt": "Your team receives weekly satellite scenes covering a large river basin. Describe how you would organize the files and metadata so any analyst can find and verify past data.",
+   "checklist": [
+    "Uses a consistent folder structure and file naming scheme with date, site, or sensor",
+    "Stores key metadata such as acquisition date, coordinate system, cloud cover, and sensor details",
+    "Keeps raw data separate from processed outputs and logs processing steps or versions"
+   ],
+   "points": 3
+  },
+  {
+   "id": "onet-19-2099-01-18",
+   "skillId": "work-4-a-2-b-2-o-20",
+   "form": "A",
+   "type": "short",
+   "difficulty": 2,
+   "prompt": "You need to create a map displaying urban heat islands derived from thermal satellite imagery for city leaders. Describe the design choices that make the map accurate and easy to read.",
+   "checklist": [
+    "Uses an intuitive sequential or diverging color ramp suited to temperature values",
+    "Includes clear map elements such as legend with units, scale bar, and north arrow or location context",
+    "Adds concise labels or reference boundaries (roads, parks, or districts) without cluttering the imagery"
+   ],
+   "points": 3
+  },
+  {
+   "id": "onet-19-2099-01-19",
+   "skillId": "python-pandas",
+   "form": "A",
+   "type": "short",
+   "difficulty": 2,
+   "prompt": "A CSV file contains satellite vegetation index (NDVI) values by field plot and date, with duplicate rows and missing values. Explain how you would clean and summarize it using Python pandas.",
+   "checklist": [
+    "Loads the CSV and inspects missing values, data types, or duplicate rows",
+    "Removes duplicates and handles missing or out-of-range NDVI values appropriately",
+    "Groups data by plot or date to calculate summary statistics such as mean or max"
+   ],
+   "points": 3
+  },
+  {
+   "id": "onet-19-2099-01-20",
+   "skillId": "work-4-a-2-a-4-a-5",
+   "form": "A",
+   "type": "practical",
+   "difficulty": 3,
+   "prompt": "Practical task: A regional agency wants a map showing how much forest was lost to urban growth over the past five years using satellite imagery. List the steps you would take, in order, to produce and validate the result.",
+   "checklist": [
+    "Selects comparable cloud-free imagery from matching seasons at the start and end dates",
+    "Applies preprocessing including atmospheric correction and geometric co-registration",
+    "Classifies land cover (such as forest and urban) or calculates spectral change indices",
+    "Compares both dates to quantify forest-to-urban transition areas",
+    "Validates accuracy using independent reference points or high-resolution imagery and documents limits"
+   ],
+   "points": 5
+  }
+ ]
+}

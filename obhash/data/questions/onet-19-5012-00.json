@@ -1,0 +1,336 @@
+{
+ "roleId": "onet-19-5012-00",
+ "reviewed": false,
+ "questions": [
+  {
+   "id": "onet-19-5012-00-01",
+   "skillId": "work-4-a-1-b-2-e-5",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 2,
+   "prompt": "During a monthly fire extinguisher inspection, you see a unit whose pressure gauge needle sits in the red recharge zone. What should you do?",
+   "options": [
+    "Remove the unit from service and arrange immediate recharging or replacement",
+    "Sign the inspection tag as passed and check it again next month",
+    "Paint over the gauge so workers do not become unnecessarily worried",
+    "Move the extinguisher to a locked storage closet without telling anyone"
+   ],
+   "answerIndex": 0,
+   "explanation": "A pressure needle in the red zone means the extinguisher may fail during a real fire. Tagging it out and replacing or servicing it keeps the area protected.",
+   "points": 1
+  },
+  {
+   "id": "onet-19-5012-00-02",
+   "skillId": "work-4-a-1-b-2-e-5",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 3,
+   "prompt": "A worker refuses to enter a trench because the soil walls look cracked and have no shoring support. How should you handle this refusal?",
+   "options": [
+    "Keep work halted while inspecting the trench for collapse hazards",
+    "Order the worker into the trench to avoid delaying the schedule",
+    "Tell the worker to wear a hard hat and continue digging carefully",
+    "Mark the refusal as insubordination in the worker's personnel file"
+   ],
+   "answerIndex": 0,
+   "explanation": "Unshored, cracked trench walls pose a severe cave-in hazard. Respecting the work refusal and evaluating the danger protects life and follows accepted safety practice.",
+   "points": 1
+  },
+  {
+   "id": "onet-19-5012-00-03",
+   "skillId": "work-4-a-2-a-3-d-1",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 1,
+   "prompt": "You notice a worker wearing safety glasses with a deep crack across the right lens. What is the correct action?",
+   "options": [
+    "Tape the crack cleanly on the outside of the lens",
+    "Tell the worker to close the right eye near sparks",
+    "Wait until the annual safety audit to order spares",
+    "Replace the damaged safety glasses immediately before work continues"
+   ],
+   "answerIndex": 3,
+   "explanation": "Cracked lenses lose impact resistance and distort vision, increasing injury risk. Damaged personal protective equipment must be replaced immediately.",
+   "points": 1
+  },
+  {
+   "id": "onet-19-5012-00-04",
+   "skillId": "work-4-a-2-a-3-d-1",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 2,
+   "prompt": "A technician must wear a tight-fitting respirator to handle fine silica dust. Before issuing the respirator, what must you verify?",
+   "options": [
+    "That the respirator color matches the company uniform",
+    "That the strap is loose enough to feel comfortable",
+    "That a proper fit test confirms a tight facial seal",
+    "That the worker can smell the dust through the filter"
+   ],
+   "answerIndex": 2,
+   "explanation": "Tight-fitting respirators only protect properly when sealed tightly against the face. A fit test confirms there are no leaks around the edges.",
+   "points": 1
+  },
+  {
+   "id": "onet-19-5012-00-05",
+   "skillId": "work-4-a-4-b-3-f-6",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 2,
+   "prompt": "You are training technicians on fall protection harnesses for rooftop work. What should you include in the session?",
+   "options": [
+    "How to inspect webbing, buckles, and secure anchor points",
+    "Only the history of when fall harnesses were first invented",
+    "A slide showing retail prices of different harness brands",
+    "Instructions to tie regular rope knots instead of approved lanyards"
+   ],
+   "answerIndex": 0,
+   "explanation": "Practical inspection and proper anchoring are essential skills that prevent fatal falls. Brand pricing and history do not help workers stay safe at height.",
+   "points": 1
+  },
+  {
+   "id": "onet-19-5012-00-06",
+   "skillId": "work-4-a-4-b-3-f-6",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 3,
+   "prompt": "After a safety training session on hearing protection, you notice several workers wearing foam earplugs sticking halfway out of their ears. What should you do next?",
+   "options": [
+    "Collect signed attendance sheets and consider the training complete",
+    "Switch them to cotton balls so they feel less pressure",
+    "Demonstrate proper roll-and-insert technique individually on the floor",
+    "Send a short email telling them to push the plugs harder"
+   ],
+   "answerIndex": 2,
+   "explanation": "Improperly inserted earplugs offer very little noise reduction. Direct on-the-floor demonstration corrects the technique immediately and verifies understanding.",
+   "points": 1
+  },
+  {
+   "id": "onet-19-5012-00-07",
+   "skillId": "excel",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 1,
+   "prompt": "You keep a log of PPE stock quantities in Microsoft Excel. Which function highlights the lowest stock number in cells C2 through C25?",
+   "options": [
+    "=MIN(C2:C25)",
+    "=SUM(C2:C25)",
+    "=MAX(C2:C25)",
+    "=AVERAGE(C2:C25)"
+   ],
+   "answerIndex": 0,
+   "explanation": "MIN returns the smallest numerical value in a selected range, quickly showing which item is running low. MAX shows the highest stock count.",
+   "points": 1
+  },
+  {
+   "id": "onet-19-5012-00-08",
+   "skillId": "excel",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 2,
+   "prompt": "In Microsoft Excel, you want to sort an inspection checklist so that the earliest due dates appear at the top of the sheet. Which action works best?",
+   "options": [
+    "Delete rows that have future inspection dates",
+    "Sort the due date column from oldest to newest",
+    "Change the date column font color to bright red",
+    "Merge all date cells together into one large block"
+   ],
+   "answerIndex": 1,
+   "explanation": "Sorting oldest to newest places overdue and upcoming deadlines at the top for immediate attention. Merging cells breaks sorting and filtering features.",
+   "points": 1
+  },
+  {
+   "id": "onet-19-5012-00-09",
+   "skillId": "sw-microsoft-powerpoint",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 2,
+   "prompt": "You are preparing a Microsoft PowerPoint deck for new hires about emergency evacuation routes. What makes the slides easiest to follow?",
+   "options": [
+    "Small 8-point text listing every room number in one paragraph",
+    "Random clip art icons covering the exit doors on the map",
+    "Clear floor-plan maps with highlighted arrows toward exits",
+    "Rapid slide transitions set to advance automatically every two seconds"
+   ],
+   "answerIndex": 2,
+   "explanation": "Visual maps with clear arrows help new hires quickly memorize real exit paths. Fast automatic transitions prevent trainees from reading the map.",
+   "points": 1
+  },
+  {
+   "id": "onet-19-5012-00-10",
+   "skillId": "sw-microsoft-powerpoint",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 3,
+   "prompt": "You present a Microsoft PowerPoint safety review to a large group in a bright workshop room. Which formatting choice keeps text readable from the back row?",
+   "options": [
+    "Light gray text placed over a pale yellow background",
+    "High-contrast dark text on a clean white background",
+    "Decorative cursive fonts set at twelve-point size",
+    "Thin white text layered directly over a busy machine photo"
+   ],
+   "answerIndex": 1,
+   "explanation": "High contrast between dark text and a plain light background ensures legibility even under bright room lighting. Cursive fonts and busy photo backgrounds reduce readability.",
+   "points": 1
+  },
+  {
+   "id": "onet-19-5012-00-11",
+   "skillId": "onet-education-and-training",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 1,
+   "prompt": "When teaching a new worker how to safely inspect a portable ladder, what is the best way to structure the quick instruction?",
+   "options": [
+    "List every ladder manufacturing standard number from memory",
+    "Ask the worker to guess which rungs look safe to climb",
+    "Hand over a binder and walk away until next week",
+    "Show the check points, explain why, and watch them try"
+   ],
+   "answerIndex": 3,
+   "explanation": "Demonstrating the steps, explaining the reason, and observing practice confirms the worker can inspect ladders safely before climbing.",
+   "points": 1
+  },
+  {
+   "id": "onet-19-5012-00-12",
+   "skillId": "onet-education-and-training",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 2,
+   "prompt": "A group of experienced technicians tells you they already know how to handle hazardous waste labels. How should you run their refresher training?",
+   "options": [
+    "Cancel the refresher entirely so you do not annoy them",
+    "Repeat basic vocabulary definitions for the entire hour",
+    "Grade them harshly without explaining any recent rule updates",
+    "Focus on realistic scenarios and recent labeling changes"
+   ],
+   "answerIndex": 3,
+   "explanation": "Experienced workers stay engaged when refreshers tackle real edge cases and updated requirements rather than repeating introductory definitions.",
+   "points": 1
+  },
+  {
+   "id": "onet-19-5012-00-13",
+   "skillId": "onet-public-safety-and-security",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 2,
+   "prompt": "While checking an outdoor generator yard, you smell natural gas near a supply pipe valve. What should you do first?",
+   "options": [
+    "Use a lighter near the valve to see where the leak is",
+    "Evacuate the area immediately and notify emergency responders",
+    "Lock the gate from inside and call maintenance next morning",
+    "Turn on electric power tools to tighten the pipe fitting"
+   ],
+   "answerIndex": 1,
+   "explanation": "Natural gas leaks carry an immediate risk of explosion or fire. Evacuating everyone and calling emergency responders avoids ignition sources and protects life.",
+   "points": 1
+  },
+  {
+   "id": "onet-19-5012-00-14",
+   "skillId": "onet-public-safety-and-security",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 3,
+   "prompt": "During a routine walkthrough, you discover an unmarked drum leaking an unknown liquid near a storm drain. Which action prevents environmental harm?",
+   "options": [
+    "Hose the liquid straight into the drain to clear the floor",
+    "Block the drain with spill berms and isolate the area",
+    "Taste or smell the liquid closely to identify the chemical",
+    "Roll the leaking drum into the warehouse loading dock"
+   ],
+   "answerIndex": 1,
+   "explanation": "Protecting the storm drain stops unknown hazardous liquids from entering waterways while keeping workers clear until trained responders assess it.",
+   "points": 1
+  },
+  {
+   "id": "onet-19-5012-00-15",
+   "skillId": "empathy",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 1,
+   "prompt": "A worker seems nervous about reporting a near-miss because they fear being blamed by their supervisor. How should you respond?",
+   "options": [
+    "Warn the worker that hiding incidents leads to termination",
+    "Tell the worker to stop worrying and go back to work",
+    "Write down their name prominently to share with management",
+    "Thank them for speaking up and explain the safety focus"
+   ],
+   "answerIndex": 3,
+   "explanation": "Acknowledging their concern and emphasizing prevention over blame builds trust so workers continue reporting hazards before injuries occur.",
+   "points": 1
+  },
+  {
+   "id": "onet-19-5012-00-16",
+   "skillId": "empathy",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 2,
+   "prompt": "A forklift operator is visibly shaken after narrowly missing a pedestrian in a blind aisle. What is the best first response when you arrive?",
+   "options": [
+    "Lecture the operator loudly in front of the warehouse team",
+    "Immediately hand them a written policy violation notice",
+    "Speak calmly, check they are okay, then listen to what happened",
+    "Ignore their feelings and focus only on repairing the forklift"
+   ],
+   "answerIndex": 2,
+   "explanation": "Calm support lowers stress so the operator can recall clear details about the blind spot and lighting that contributed to the near-miss.",
+   "points": 1
+  },
+  {
+   "id": "onet-19-5012-00-17",
+   "skillId": "work-4-a-2-a-3-d-1",
+   "form": "A",
+   "type": "short",
+   "difficulty": 2,
+   "prompt": "A purchasing manager asks you to review an order for new chemical-resistant gloves for maintenance staff. Explain what details you check before approving the order.",
+   "checklist": [
+    "Confirms the glove material protects against the specific chemicals used on site",
+    "Checks that the gloves meet applicable safety certification standards",
+    "Verifies multiple sizes are ordered so every worker gets a proper fit"
+   ],
+   "points": 3
+  },
+  {
+   "id": "onet-19-5012-00-18",
+   "skillId": "work-4-a-4-b-3-f-6",
+   "form": "A",
+   "type": "short",
+   "difficulty": 2,
+   "prompt": "You need to deliver a 20-minute tailgate safety talk to construction workers about working around moving heavy equipment. Describe how you would run this session effectively.",
+   "checklist": [
+    "Uses plain language and real job-site examples such as blind spots and signaling",
+    "Encourages workers to share current hazards or questions from their daily tasks",
+    "Summarizes key actions clearly and records attendance for compliance records"
+   ],
+   "points": 3
+  },
+  {
+   "id": "onet-19-5012-00-19",
+   "skillId": "excel",
+   "form": "A",
+   "type": "short",
+   "difficulty": 2,
+   "prompt": "You maintain a noise monitoring spreadsheet in Microsoft Excel containing location, date, measured decibel level, and technician name. Describe how you would use Excel features to track which areas need repeat testing.",
+   "checklist": [
+    "Uses a formula or conditional formatting to flag readings above the action threshold",
+    "Applies filters or sorting to group flagged locations by date or area",
+    "Includes a next-test due date column to track upcoming re-testing"
+   ],
+   "points": 3
+  },
+  {
+   "id": "onet-19-5012-00-20",
+   "skillId": "work-4-a-1-b-2-e-5",
+   "form": "A",
+   "type": "practical",
+   "difficulty": 3,
+   "prompt": "Practical task: A factory worker refuses to operate a paint-spraying booth because the exhaust fan sounds loud and paint fumes seem stronger than usual. Write the steps, in order, to evaluate the situation safely.",
+   "checklist": [
+    "Pauses work in the booth and ensures the worker stays in a safe, ventilated area",
+    "Listens to the worker's observations and records when the odor and noise started",
+    "Inspects the exhaust fan, filters, and ductwork visually from a safe position",
+    "Uses calibrated air or airflow monitoring equipment to check ventilation effectiveness",
+    "Documents findings, recommends repairs or clearance, and confirms the booth is safe before work resumes"
+   ],
+   "points": 5
+  }
+ ]
+}

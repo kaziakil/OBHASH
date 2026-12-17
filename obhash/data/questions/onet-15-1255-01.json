@@ -1,0 +1,336 @@
+{
+ "roleId": "onet-15-1255-01",
+ "reviewed": false,
+ "questions": [
+  {
+   "id": "onet-15-1255-01-01",
+   "skillId": "work-4-a-4-a-2-h-7",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 2,
+   "prompt": "Your team disagrees on how fast the player character should move. What is the best way to settle it?",
+   "options": [
+    "Build a quick test and let players try the options",
+    "Choose the speed that the most senior designer prefers",
+    "Pick the fastest speed, because players always like speed",
+    "Leave the speed open until the end of development"
+   ],
+   "answerIndex": 0,
+   "explanation": "Playtesting gives real evidence about how a design feels. An opinion alone or an untested rule of thumb can miss what players actually enjoy.",
+   "points": 1
+  },
+  {
+   "id": "onet-15-1255-01-02",
+   "skillId": "work-4-a-4-a-2-h-7",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 3,
+   "prompt": "The artists, the programmers and the designer need to agree on how big a boss character is. Each has a different reason. What is the best move?",
+   "options": [
+    "Get all teams to list their limits and agree a size together",
+    "Let the designer decide alone, because the design leads the game",
+    "Use the size the artist drew first, because it is already finished",
+    "Ask the programmers to pick the size that is easiest to build"
+   ],
+   "answerIndex": 0,
+   "explanation": "Specs work when needs and limits from each team are written down and balanced. Deciding alone ignores real technical and art limits.",
+   "points": 1
+  },
+  {
+   "id": "onet-15-1255-01-03",
+   "skillId": "work-4-a-1-b-2-h-3",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 1,
+   "prompt": "During a test, a player falls through the floor of a level. What should you do first?",
+   "options": [
+    "Tell the player to avoid that place in the level from now on",
+    "Remove the level from the game without telling anyone",
+    "Wait to see whether it happens again in the next release",
+    "Record the exact steps and place so it can be reproduced"
+   ],
+   "answerIndex": 3,
+   "explanation": "A bug that cannot be reproduced cannot be fixed. Clear steps and location make it fixable.",
+   "points": 1
+  },
+  {
+   "id": "onet-15-1255-01-04",
+   "skillId": "work-4-a-1-b-2-h-3",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 2,
+   "prompt": "A tester says, 'The game feels bad.' What is the most useful follow-up?",
+   "options": [
+    "Ask them to rate the whole game from one to ten and move on",
+    "Tell them the game works as designed and close the report",
+    "Ask them to write the feedback again in a more positive way",
+    "Ask what happened, where and what they expected"
+   ],
+   "answerIndex": 3,
+   "explanation": "Specific events and expectations turn a vague feeling into something you can act on.",
+   "points": 1
+  },
+  {
+   "id": "onet-15-1255-01-05",
+   "skillId": "work-4-a-3-b-6-i-5",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 2,
+   "prompt": "You are writing design documentation for a new puzzle mechanic. Which content does the document need most?",
+   "options": [
+    "The names of everyone who helped to think of the puzzle idea",
+    "A long story about why the game is fun in general",
+    "What the player does, the rules, and how it is won",
+    "A list of other games that have used something similar"
+   ],
+   "answerIndex": 2,
+   "explanation": "Documentation should let others build and test the mechanic: the player's actions, the rules and the outcomes.",
+   "points": 1
+  },
+  {
+   "id": "onet-15-1255-01-06",
+   "skillId": "work-4-a-3-b-6-i-5",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 3,
+   "prompt": "A design document has not been updated since the first month, and the game has changed a lot. What is the best response?",
+   "options": [
+    "Leave it as it is, because the programmers know the game now",
+    "Update it as the design changes, with one named owner",
+    "Delete the document and ask people to remember the rules",
+    "Print the old version so that it is easier to find in the office"
+   ],
+   "answerIndex": 1,
+   "explanation": "An out-of-date document leads people to build the wrong thing. Keeping it current, with an owner, keeps the team aligned.",
+   "points": 1
+  },
+  {
+   "id": "onet-15-1255-01-07",
+   "skillId": "python-pandas",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 1,
+   "prompt": "In Python, you want a list of the numbers 1 to 5. Which line creates it?",
+   "options": [
+    "numbers = (1 to 5)",
+    "numbers = list 1, 5",
+    "numbers = [1, 2, 3, 4, 5]",
+    "numbers = {1 - 5}"
+   ],
+   "answerIndex": 2,
+   "explanation": "Square brackets with comma-separated values create a list in Python. The others are not valid syntax for that.",
+   "points": 1
+  },
+  {
+   "id": "onet-15-1255-01-08",
+   "skillId": "python-pandas",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 2,
+   "prompt": "A Python script that gives each player 10 starting coins runs `coins = 10` inside the function that handles each new player. Later, the total coin count shown for all players is always 10. Why?",
+   "options": [
+    "Python can only keep ten coins at a time in a single variable",
+    "The variable is reset inside the function each time",
+    "The function should be named coins to store more than one value",
+    "Python resets a number to 10 whenever it is printed on the screen"
+   ],
+   "answerIndex": 1,
+   "explanation": "Assigning inside a function that runs each time resets the value. The total needs to be kept outside, or added to.",
+   "points": 1
+  },
+  {
+   "id": "onet-15-1255-01-09",
+   "skillId": "sw-cpp",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 2,
+   "prompt": "In C++, what does the keyword `int` tell the compiler when it appears in `int health = 100;`?",
+   "options": [
+    "That health can store any kind of text",
+    "That health is a function that returns 100",
+    "That health is never allowed to change",
+    "That health holds a whole number"
+   ],
+   "answerIndex": 3,
+   "explanation": "`int` is the type for whole numbers. Text uses another type and a constant would use `const`.",
+   "points": 1
+  },
+  {
+   "id": "onet-15-1255-01-10",
+   "skillId": "sw-cpp",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 3,
+   "prompt": "A C++ game loop moves a character with `x = x + 5;` once per frame. On a faster computer the character moves faster. What is the best fix?",
+   "options": [
+    "Tell players to buy a slower computer for the game",
+    "Lower the number 5 until it looks right on your own machine",
+    "Multiply the movement by the time passed since the last frame",
+    "Draw the character twice per frame to keep it smooth in motion"
+   ],
+   "answerIndex": 2,
+   "explanation": "Movement that depends on frame time stays the same speed on every machine. A fixed step per frame changes with the frame rate.",
+   "points": 1
+  },
+  {
+   "id": "onet-15-1255-01-11",
+   "skillId": "onet-design",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 1,
+   "prompt": "A game designer must pick the look of a menu. Which choice supports a new player best?",
+   "options": [
+    "Hidden options, so players enjoy finding them by chance",
+    "Small text and many colours to make the menu look rich",
+    "Clear labels and an easy-to-find main action",
+    "A different layout on every screen to keep the game fresh"
+   ],
+   "answerIndex": 2,
+   "explanation": "Good design makes the main action obvious so a new player can use it at once.",
+   "points": 1
+  },
+  {
+   "id": "onet-15-1255-01-12",
+   "skillId": "onet-design",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 2,
+   "prompt": "A game's tutorial has a 40% drop-off at step 3. What does that tell you?",
+   "options": [
+    "Many players struggle or leave at step 3, so study that step",
+    "The game is too short and needs more levels added to it",
+    "Players dislike tutorials in general and it should be removed",
+    "Step 3 is working well because players reach it so quickly"
+   ],
+   "answerIndex": 0,
+   "explanation": "A sharp drop at one point signals a problem at that point. Study the step first before changing the rest.",
+   "points": 1
+  },
+  {
+   "id": "onet-15-1255-01-13",
+   "skillId": "onet-computers-and-electronics",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 2,
+   "prompt": "A game runs on a console with fixed hardware and on a PC with many different setups. How does this affect design choices?",
+   "options": [
+    "Both should be built with the exact same settings and nothing else",
+    "The PC needs adaptable settings, the console one known target",
+    "Only the console needs testing because PCs are all alike",
+    "Graphics matter on a PC but never on a console"
+   ],
+   "answerIndex": 1,
+   "explanation": "Fixed hardware gives one target to tune for, and varied hardware needs flexible settings and wider testing.",
+   "points": 1
+  },
+  {
+   "id": "onet-15-1255-01-14",
+   "skillId": "onet-computers-and-electronics",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 3,
+   "prompt": "Many players with a slow connection report that the game freezes during online matches. Which is the best first action?",
+   "options": [
+    "Tell them to move closer to their wireless router and play again",
+    "Test with a simulated slow connection to see where it freezes",
+    "Remove online matches from the game and release as offline only",
+    "Wait for more reports before looking at the problem at all"
+   ],
+   "answerIndex": 1,
+   "explanation": "Reproducing the slow-network case shows what actually breaks, instead of guessing or ignoring it.",
+   "points": 1
+  },
+  {
+   "id": "onet-15-1255-01-15",
+   "skillId": "onet-programming",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 1,
+   "prompt": "Which sequence is the best description of how a programmer would structure the code for a character who jumps?",
+   "options": [
+    "Change the vertical speed, then check whether the button was pressed",
+    "Draw the jump animation, then decide whether the character may jump",
+    "Check the ground only after the character has already left it",
+    "Read the button press, check the character is on the ground, then change the vertical speed"
+   ],
+   "answerIndex": 3,
+   "explanation": "Input, then a rule check, then the result in the right order. Checking after the effect lets the character jump in the air.",
+   "points": 1
+  },
+  {
+   "id": "onet-15-1255-01-16",
+   "skillId": "onet-programming",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 2,
+   "prompt": "A level designer wants a door to open when a player has a key. Which approach is simplest and clear to other designers?",
+   "options": [
+    "Give the door a rule: it opens if the player's key count is greater than zero",
+    "Open the door for any player who is close enough to it",
+    "Hide the key inside the door script and never mention it again",
+    "Ask the player to type the name of the key before the door opens"
+   ],
+   "answerIndex": 0,
+   "explanation": "A clear, visible rule linked to the key tells everyone what the door does. The others skip the key or hide the logic.",
+   "points": 1
+  },
+  {
+   "id": "onet-15-1255-01-17",
+   "skillId": "work-4-a-1-b-2-h-3",
+   "form": "A",
+   "type": "short",
+   "difficulty": 2,
+   "prompt": "You want to test whether a new enemy is too hard. Describe how you would do it.",
+   "checklist": [
+    "Gets several players, ideally ones who have not seen the enemy, to play the encounter",
+    "Records results such as deaths, time taken and where players get stuck",
+    "Uses the results to adjust a specific value, such as health or damage, and tests again"
+   ],
+   "points": 3
+  },
+  {
+   "id": "onet-15-1255-01-18",
+   "skillId": "work-4-a-3-b-6-i-5",
+   "form": "A",
+   "type": "short",
+   "difficulty": 2,
+   "prompt": "A designer on your team changes a mission and your documentation is now out of date. Explain how you would update and share the change.",
+   "checklist": [
+    "Updates the mission section so it matches the new design",
+    "Tells the programmers, artists and testers what changed, or marks the change clearly in the document",
+    "Records the date and the reason for the change, so others can follow what happened"
+   ],
+   "points": 3
+  },
+  {
+   "id": "onet-15-1255-01-19",
+   "skillId": "python-pandas",
+   "form": "A",
+   "type": "short",
+   "difficulty": 2,
+   "prompt": "A Python script should read a file of player scores and print the highest one. Describe how you would write it.",
+   "checklist": [
+    "Opens and reads the file, with each score read as a number",
+    "Finds the highest value, for example with max() or a loop that keeps the best so far",
+    "Handles missing or bad lines and prints the result"
+   ],
+   "points": 3
+  },
+  {
+   "id": "onet-15-1255-01-20",
+   "skillId": "work-4-a-4-a-2-h-7",
+   "form": "A",
+   "type": "practical",
+   "difficulty": 3,
+   "prompt": "Practical task: Design a new boss fight for a game. Describe, in order, how you would plan it from idea to a version ready for testing.",
+   "checklist": [
+    "Defines the goal, such as the skills the player should use and the feeling of the fight",
+    "Writes the boss's moves, health and phases, and how the player can win or fail",
+    "Talks to programmers and artists about what is possible and updates the design",
+    "Builds or asks for a simple playable version with placeholder art",
+    "Playtests it, collects feedback and adjusts difficulty before polishing"
+   ],
+   "points": 5
+  }
+ ]
+}

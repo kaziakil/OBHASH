@@ -1,0 +1,336 @@
+{
+ "roleId": "onet-19-2031-00",
+ "reviewed": false,
+ "questions": [
+  {
+   "id": "onet-19-2031-00-01",
+   "skillId": "work-4-a-3-b-2-f-12",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 2,
+   "prompt": "You are formulating a new coating formula to dry faster without cracking. Which approach tests one change cleanly?",
+   "options": [
+    "Vary one factor",
+    "Change resin, solvent, and catalyst amounts at the exact same time",
+    "Skip baseline drying tests and ship the first batch directly",
+    "Mix leftover waste liquids until the texture looks thick"
+   ],
+   "answerIndex": 0,
+   "explanation": "Changing one variable at a time isolates what actually improves performance.",
+   "points": 1
+  },
+  {
+   "id": "onet-19-2031-00-02",
+   "skillId": "work-4-a-3-b-2-f-12",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 3,
+   "prompt": "A production batch reacts too slowly at room temperature. What addition speeds up the reaction without being consumed?",
+   "options": [
+    "Extra inert packaging foam around the outside tank",
+    "Cold tap water poured directly into the heated jacket",
+    "A darker color dye added strictly for appearance",
+    "Suitable catalyst"
+   ],
+   "answerIndex": 3,
+   "explanation": "Catalysts lower activation energy and speed up reactions without being used up.",
+   "points": 1
+  },
+  {
+   "id": "onet-19-2031-00-03",
+   "skillId": "work-4-a-2-a-4-j-6",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 1,
+   "prompt": "You need to identify unknown organic functional groups inside a liquid sample quickly. Which instrument fits best?",
+   "options": [
+    "Standard kitchen scale measuring total bottle weight",
+    "Simple plastic ruler checking liquid depth in a beaker",
+    "Infrared spectrometer",
+    "Glass mercury thermometer checking room air temperature"
+   ],
+   "answerIndex": 2,
+   "explanation": "Infrared spectroscopy detects characteristic bond vibrations of functional groups.",
+   "points": 1
+  },
+  {
+   "id": "onet-19-2031-00-04",
+   "skillId": "work-4-a-2-a-4-j-6",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 2,
+   "prompt": "When analyzing an unknown white powder by titration, why add an indicator dye before dripping in titrant?",
+   "options": [
+    "To freeze the liquid solid inside the glass flask",
+    "Signals endpoint",
+    "To neutralize the glass wall of the stirring rod",
+    "To increase the boiling point of the sample dramatically"
+   ],
+   "answerIndex": 1,
+   "explanation": "Indicators change color near the equivalence point so you know when to stop.",
+   "points": 1
+  },
+  {
+   "id": "onet-19-2031-00-05",
+   "skillId": "work-4-a-1-b-2-c-7",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 2,
+   "prompt": "During quality testing of a finished detergent batch, one sample shows an off-spec pH. What should you do first?",
+   "options": [
+    "Approve the entire batch quickly to meet shipping targets",
+    "Dilute the label text so buyers miss the number",
+    "Pour the sample back into the clean storage drum",
+    "Hold and retest"
+   ],
+   "answerIndex": 3,
+   "explanation": "Quarantining and retesting confirms whether the issue is real before release.",
+   "points": 1
+  },
+  {
+   "id": "onet-19-2031-00-06",
+   "skillId": "work-4-a-1-b-2-c-7",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 3,
+   "prompt": "You test raw solvent purity before starting synthesis. Why compare the measured boiling point against a reference standard?",
+   "options": [
+    "To make the glass thermometer appear much brighter",
+    "Detects impurities",
+    "To shorten the cleaning schedule for the lab floor",
+    "To replace the need for wearing safety goggles"
+   ],
+   "answerIndex": 1,
+   "explanation": "Impurities typically alter boiling point range compared to pure solvent.",
+   "points": 1
+  },
+  {
+   "id": "onet-19-2031-00-07",
+   "skillId": "excel",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 1,
+   "prompt": "In Excel, you have 20 replicate titration volumes and want their standard deviation to check precision. Which function works?",
+   "options": [
+    "=SUM to add every single reading into one huge total",
+    "=STDEV.S",
+    "=COUNT to display how many rows hold text headers",
+    "=MAX to locate the single highest number in the column"
+   ],
+   "answerIndex": 1,
+   "explanation": "STDEV.S calculates sample standard deviation to measure spread.",
+   "points": 1
+  },
+  {
+   "id": "onet-19-2031-00-08",
+   "skillId": "excel",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 2,
+   "prompt": "You plot a calibration curve of absorbance versus concentration in Excel. What addition checks how linear the fit is?",
+   "options": [
+    "Pie chart slices colored bright orange and green",
+    "Page break preview switched to landscape layout",
+    "Trendline with R-squared",
+    "Conditional formatting highlighting every odd row"
+   ],
+   "answerIndex": 2,
+   "explanation": "Adding a linear trendline and R-squared quantifies calibration linearity.",
+   "points": 1
+  },
+  {
+   "id": "onet-19-2031-00-09",
+   "skillId": "sw-microsoft-powerpoint",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 2,
+   "prompt": "When presenting a new polymer formulation in PowerPoint to factory engineers, what should the key slide highlight?",
+   "options": [
+    "Performance gains",
+    "Ten paragraphs copied verbatim from raw lab notebooks",
+    "Tiny screenshots of unreadable spreadsheet error logs",
+    "Decorative clip art unrelated to chemical processing"
+   ],
+   "answerIndex": 0,
+   "explanation": "Engineers focus on measurable improvements and practical production impact.",
+   "points": 1
+  },
+  {
+   "id": "onet-19-2031-00-10",
+   "skillId": "sw-microsoft-powerpoint",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 3,
+   "prompt": "Your PowerPoint safety slide covers handling a flammable solvent. How should key precautions be displayed?",
+   "options": [
+    "One dense block of small yellow text on white",
+    "Hidden inside a quiet audio clip with no captions",
+    "Replaced with random cartoon jokes about lab fires",
+    "Short clear bullets"
+   ],
+   "answerIndex": 3,
+   "explanation": "Concise, high-contrast bullets make safety steps easy to remember.",
+   "points": 1
+  },
+  {
+   "id": "onet-19-2031-00-11",
+   "skillId": "onet-chemistry",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 1,
+   "prompt": "What happens to the rate of most chemical reactions when you increase the temperature of the reactants?",
+   "options": [
+    "It increases",
+    "It drops immediately to zero until cooled down",
+    "It stays completely fixed regardless of heat energy",
+    "It converts all liquid reactants into solid ice"
+   ],
+   "answerIndex": 0,
+   "explanation": "Higher temperature gives molecules more energy for effective collisions.",
+   "points": 1
+  },
+  {
+   "id": "onet-19-2031-00-12",
+   "skillId": "onet-chemistry",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 2,
+   "prompt": "In an acid-base neutralization reaction, what are the two typical products formed?",
+   "options": [
+    "Pure metallic iron and solid carbon dioxide blocks",
+    "Insoluble mineral oil and heavy plastic beads",
+    "Salt and water",
+    "Oxygen gas and bright yellow sulfur crystals"
+   ],
+   "answerIndex": 2,
+   "explanation": "Acids and bases react to yield a salt and water.",
+   "points": 1
+  },
+  {
+   "id": "onet-19-2031-00-13",
+   "skillId": "onet-mathematics",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 2,
+   "prompt": "You need 500 mL of a 1 molar solution starting from a 5 molar stock solution. How much stock is required?",
+   "options": [
+    "50 mL by dividing the final volume by ten",
+    "100 mL",
+    "250 mL by splitting the total volume in half",
+    "1000 mL by doubling the required final volume"
+   ],
+   "answerIndex": 1,
+   "explanation": "Using C1V1 equals C2V2 gives 5 times V1 equals 500, so V1 is 100 mL.",
+   "points": 1
+  },
+  {
+   "id": "onet-19-2031-00-14",
+   "skillId": "onet-mathematics",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 3,
+   "prompt": "A synthesis yields 18 grams of product when the theoretical maximum yield is 24 grams. What is the percent yield?",
+   "options": [
+    "25 percent by subtracting the actual from maximum",
+    "50 percent by dividing the actual yield in half",
+    "75 percent",
+    "133 percent by reversing the numerator and bottom"
+   ],
+   "answerIndex": 2,
+   "explanation": "18 divided by 24 equals 0.75, or 75 percent.",
+   "points": 1
+  },
+  {
+   "id": "onet-19-2031-00-15",
+   "skillId": "onet-science",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 1,
+   "prompt": "Before scaling up a laboratory synthesis to a larger reactor, why run a small intermediate pilot batch?",
+   "options": [
+    "To eliminate the need for any written safety rules",
+    "To double the amount of raw material wasted",
+    "To avoid checking the purity of the final product",
+    "Finds scale issues"
+   ],
+   "answerIndex": 3,
+   "explanation": "Pilot batches reveal heat transfer, mixing, and safety issues early.",
+   "points": 1
+  },
+  {
+   "id": "onet-19-2031-00-16",
+   "skillId": "onet-science",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 2,
+   "prompt": "Why must every chemical sample container in the lab be clearly labeled immediately after filling?",
+   "options": [
+    "Prevents mix-ups",
+    "To make the glass shelves look more decorative",
+    "To speed up the evaporation rate of the liquid",
+    "To allow scientists to skip keeping lab notebooks"
+   ],
+   "answerIndex": 0,
+   "explanation": "Clear labels prevent dangerous handling errors and sample confusion.",
+   "points": 1
+  },
+  {
+   "id": "onet-19-2031-00-17",
+   "skillId": "work-4-a-2-a-4-j-6",
+   "form": "A",
+   "type": "short",
+   "difficulty": 2,
+   "prompt": "Describe the steps you would take to identify an unknown organic compound using standard analytical chemistry methods.",
+   "checklist": [
+    "Note physical properties such as appearance, solubility, and melting or boiling point",
+    "Apply spectroscopic tools like IR or NMR to identify functional groups and structure",
+    "Confirm purity and match findings against known reference standards or mass data"
+   ],
+   "points": 3
+  },
+  {
+   "id": "onet-19-2031-00-18",
+   "skillId": "work-4-a-1-b-2-c-7",
+   "form": "A",
+   "type": "short",
+   "difficulty": 2,
+   "prompt": "Explain how you would run a quality control inspection on a finished batch of chemical product before shipment.",
+   "checklist": [
+    "Pull a representative sample following an approved sampling procedure",
+    "Test key specifications such as purity, pH, viscosity, or moisture against limits",
+    "Document results, approve passing batches, or quarantine and investigate failures"
+   ],
+   "points": 3
+  },
+  {
+   "id": "onet-19-2031-00-19",
+   "skillId": "excel",
+   "form": "A",
+   "type": "short",
+   "difficulty": 2,
+   "prompt": "Outline how you would build an Excel calibration curve template for routine laboratory absorbance tests.",
+   "checklist": [
+    "Enter standard concentrations and measured absorbance values in labeled columns",
+    "Insert a scatter plot with a linear trendline and displayed equation and R-squared",
+    "Add formula cells using slope and intercept to calculate unknown sample concentrations"
+   ],
+   "points": 3
+  },
+  {
+   "id": "onet-19-2031-00-20",
+   "skillId": "work-4-a-3-b-2-f-12",
+   "form": "A",
+   "type": "practical",
+   "difficulty": 3,
+   "prompt": "Practical task: Outline your workflow to develop and optimize an improved liquid cleaner formula for faster grease removal.",
+   "checklist": [
+    "Define target performance, stability, safety, and cost goals clearly",
+    "Select candidate surfactants, solvents, and builders based on chemical properties",
+    "Prepare small controlled batches varying one ingredient ratio at a time",
+    "Test cleaning speed, residue, pH, and shelf stability against the current formula",
+    "Document the winning formula, mixing steps, and scale-up notes for production"
+   ],
+   "points": 5
+  }
+ ]
+}

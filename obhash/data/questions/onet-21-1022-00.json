@@ -1,0 +1,336 @@
+{
+ "roleId": "onet-21-1022-00",
+ "reviewed": false,
+ "questions": [
+  {
+   "id": "onet-21-1022-00-01",
+   "skillId": "work-4-a-4-b-6-j-1",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 2,
+   "prompt": "A hospital patient receives a terminal diagnosis and begins shouting, throwing items, and saying they cannot go on. What is the first action you should take?",
+   "options": [
+    "Hand the patient a printed brochure about local hospice and palliative care options",
+    "Leave the room immediately and schedule a follow-up visit for the next morning",
+    "Tell the patient that many people live longer than doctors initially predict",
+    "Ensure safety, speak calmly, and assess for immediate risk of self-harm"
+   ],
+   "answerIndex": 3,
+   "explanation": "Immediate safety and calm risk assessment are the top priorities during an acute emotional crisis. Giving brochures or false reassurance ignores the urgent safety risk.",
+   "points": 1
+  },
+  {
+   "id": "onet-21-1022-00-02",
+   "skillId": "work-4-a-4-b-6-j-1",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 3,
+   "prompt": "During a home visit, a frail older patient refuses to go to the emergency room despite severe shortness of breath and confusion. Their adult child begs you to force them. What should you do?",
+   "options": [
+    "Physically guide the patient to the car while the child drives them to the hospital",
+    "Respect the refusal immediately and close the home care case without further action",
+    "Give the child permission to sign the patient into the hospital without their consent",
+    "Assess decision-making capacity and contact emergency medical services if unable to decide"
+   ],
+   "answerIndex": 3,
+   "explanation": "Confusion during a medical crisis may impair capacity, so you must assess whether the patient understands the risk and involve emergency services if they cannot make a safe decision. Closing the case ignores life-threatening danger.",
+   "points": 1
+  },
+  {
+   "id": "onet-21-1022-00-03",
+   "skillId": "work-4-a-4-a-1-e-3",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 1,
+   "prompt": "You are meeting a patient recovering from a stroke to review their discharge and rehabilitation plan. What is the best way to start the discussion?",
+   "options": [
+    "Ask about their goals, concerns, and what they understand so far",
+    "Read the entire medical chart aloud from the first day of admission",
+    "Tell the family what the care team has already decided for the patient",
+    "Hand over a list of clinic phone numbers and end the meeting quickly"
+   ],
+   "answerIndex": 0,
+   "explanation": "Starting with the patient's own goals and understanding keeps the plan person-centered and reveals gaps in information. Reading the chart aloud or dictating decisions excludes the patient.",
+   "points": 1
+  },
+  {
+   "id": "onet-21-1022-00-04",
+   "skillId": "work-4-a-4-a-1-e-3",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 2,
+   "prompt": "A dialysis patient has missed three scheduled treatment sessions this month. During your care plan review, what should you explore first?",
+   "options": [
+    "Barriers such as transport, cost, fatigue, or fear of treatment",
+    "Whether the clinic should discharge the patient from the program",
+    "A signed contract stating the patient will never miss another visit",
+    "Asking the doctor to double the length of the next dialysis session"
+   ],
+   "answerIndex": 0,
+   "explanation": "Identifying practical and emotional barriers allows you to adjust the care plan and connect the patient to support. Discharging the patient or demanding a contract does not solve the cause.",
+   "points": 1
+  },
+  {
+   "id": "onet-21-1022-00-05",
+   "skillId": "work-4-a-4-b-6-j-7",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 2,
+   "prompt": "A newly diagnosed cancer patient says they feel guilty because their spouse now has to manage all household chores and finances. How should you respond?",
+   "options": [
+    "Remind them that their spouse is legally obligated to help during an illness",
+    "Validate their feelings and explore ways to share tasks or get community help",
+    "Tell them to stop worrying because guilt will slow down their medical recovery",
+    "Offer to speak to the spouse alone and ask them not to show any stress"
+   ],
+   "answerIndex": 1,
+   "explanation": "Validating guilt normalizes a common reaction to serious illness, and exploring practical support helps both partners cope. Dismissing the feeling or telling them to stop worrying shuts down communication.",
+   "points": 1
+  },
+  {
+   "id": "onet-21-1022-00-06",
+   "skillId": "work-4-a-4-b-6-j-7",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 3,
+   "prompt": "A caregiver caring for a parent with dementia cries during a session and says they sometimes wish their parent would pass away so the exhaustion would end. What is the best response?",
+   "options": [
+    "Normalize caregiver burnout, listen without judgment, and discuss respite options",
+    "Report the caregiver immediately to adult protective services for emotional abuse",
+    "Advise the caregiver to avoid visiting the parent for at least two full weeks",
+    "Tell the caregiver that feeling that way is wrong and focus on positive memories"
+   ],
+   "answerIndex": 0,
+   "explanation": "Exhausted caregivers often have intrusive thoughts out of grief and fatigue, which does not automatically mean abuse. Listening without judgment and offering respite support addresses the root stress safely.",
+   "points": 1
+  },
+  {
+   "id": "onet-21-1022-00-07",
+   "skillId": "sw-google-meet",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 1,
+   "prompt": "You are hosting a confidential patient support group on Google Meet. Which host setting helps prevent uninvited people from entering the call?",
+   "options": [
+    "Turn on automatic live captions for all attendees before starting the meeting",
+    "Pin your own video tile to the center of the screen for the entire session",
+    "Share the meeting link on the hospital public social media page for easy access",
+    "Set Host controls to Trusted so uninvited guests must ask to join the meeting"
+   ],
+   "answerIndex": 3,
+   "explanation": "Setting access to Trusted forces anyone not explicitly invited to knock and wait for host approval. Public links break confidentiality.",
+   "points": 1
+  },
+  {
+   "id": "onet-21-1022-00-08",
+   "skillId": "sw-google-meet",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 2,
+   "prompt": "A hearing-impaired family member is joining your Google Meet discharge planning meeting from home. What feature should you advise them to turn on?",
+   "options": [
+    "Turn on live captions using the Captions button at the bottom",
+    "Switch their video layout to Spotlight so only one person appears",
+    "Mute their microphone permanently before joining the conference call",
+    "Use the Raise Hand icon whenever they want to read the chat messages"
+   ],
+   "answerIndex": 0,
+   "explanation": "Live captions display spoken words in real time on the screen, making the meeting accessible. Spotlight layout only changes who is shown on video.",
+   "points": 1
+  },
+  {
+   "id": "onet-21-1022-00-09",
+   "skillId": "sw-microsoft-teams",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 2,
+   "prompt": "You are organizing a multidisciplinary case conference on Microsoft Teams with nurses, doctors, and an external rehab coordinator. How do you protect patient privacy during the meeting?",
+   "options": [
+    "Record the entire meeting automatically and upload it to a public video folder",
+    "Use the lobby setting to admit only verified attendees before discussing the case",
+    "Post the patient full name and diagnosis in the general team chat channel",
+    "Allow anyone with the link to bypass the lobby and share their screen freely"
+   ],
+   "answerIndex": 1,
+   "explanation": "Using the lobby lets you verify each participant before sensitive medical details are shared. Posting identifiers in general channels exposes private health information.",
+   "points": 1
+  },
+  {
+   "id": "onet-21-1022-00-10",
+   "skillId": "sw-microsoft-teams",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 3,
+   "prompt": "You need to share an updated discharge summary with three hospital colleagues in Microsoft Teams without accidentally notifying the whole department channel. What is the best method?",
+   "options": [
+    "Post the file in the main General channel and delete it after ten minutes",
+    "Create a private group chat or private channel with only those colleagues",
+    "Email the summary link in a public team announcement asking others to ignore it",
+    "Upload the document to the organization-wide shared library for easy searching"
+   ],
+   "answerIndex": 1,
+   "explanation": "A private chat or private channel limits access strictly to the people who need to know for patient care. Posting in the General channel risks unauthorized viewing even briefly.",
+   "points": 1
+  },
+  {
+   "id": "onet-21-1022-00-11",
+   "skillId": "onet-psychology",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 1,
+   "prompt": "A patient who just learned they need a limb amputation insists the doctors mixed up their test results and refuses to discuss recovery. What psychological reaction are they likely showing?",
+   "options": [
+    "Memory loss caused by a sudden physical injury to the brain",
+    "Deliberate dishonesty intended to delay the hospital discharge date",
+    "Denial acting as a temporary coping mechanism for overwhelming shock",
+    "A permanent inability to understand any medical information given"
+   ],
+   "answerIndex": 2,
+   "explanation": "Denial often shields patients from emotional shock immediately after devastating medical news. Treating it as dishonesty damages trust and rapport.",
+   "points": 1
+  },
+  {
+   "id": "onet-21-1022-00-12",
+   "skillId": "onet-psychology",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 2,
+   "prompt": "A patient with chronic pain often avoids social activities because they believe any movement will cause severe damage. How does this thought pattern affect their recovery?",
+   "options": [
+    "It speeds up physical healing by forcing the muscles to rest completely",
+    "It ensures the doctor will prescribe stronger pain medication right away",
+    "It increases isolation and deconditioning, worsening both mood and pain",
+    "It proves the patient does not need any physical therapy or counseling"
+   ],
+   "answerIndex": 2,
+   "explanation": "Catastrophic thoughts about movement lead to avoidance, which causes muscle weakness, social isolation, and worse mood. Complete rest usually worsens chronic pain over time.",
+   "points": 1
+  },
+  {
+   "id": "onet-21-1022-00-13",
+   "skillId": "onet-therapy-and-counseling",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 2,
+   "prompt": "In a grief support group for bereaved spouses, one member dominates the conversation every week while others stay silent. What should you do as the facilitator?",
+   "options": [
+    "Ask the quiet members after the meeting to stop attending if they will not speak",
+    "Remove the talkative member from the group immediately without warning",
+    "Acknowledge the member's pain, gently summarize, and invite others to share",
+    "Say nothing and hope the group members argue until the balance changes"
+   ],
+   "answerIndex": 2,
+   "explanation": "Respectfully bridging from one speaker to the group maintains safety and ensures everyone gets support. Removing a grieving member abruptly causes unnecessary harm.",
+   "points": 1
+  },
+  {
+   "id": "onet-21-1022-00-14",
+   "skillId": "onet-therapy-and-counseling",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 3,
+   "prompt": "A patient with heart failure admits they still eat high-salt foods even though they know the risks. Which counseling approach best supports lasting change?",
+   "options": [
+    "Warn them bluntly that they will return to the emergency room very soon",
+    "Hand them a strict meal plan and tell them not to return until they follow it",
+    "Explore their reasons for wanting change and brainstorm small realistic steps",
+    "Ask their spouse to lock the kitchen cabinets and control all daily meals"
+   ],
+   "answerIndex": 2,
+   "explanation": "Motivational interviewing explores the patient's own values and ambivalence to build commitment for manageable changes. Scare tactics and strict demands often trigger resistance.",
+   "points": 1
+  },
+  {
+   "id": "onet-21-1022-00-15",
+   "skillId": "onet-social-perceptiveness",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 1,
+   "prompt": "During a family meeting, the patient smiles and says they agree with moving to a nursing home, but they look down and grip the chair tightly. What should you do?",
+   "options": [
+    "Record full agreement in the chart and end the meeting right away",
+    "Notice the tension and gently ask how they truly feel about the move",
+    "Ask the family members to leave the room permanently and cancel the move",
+    "Ignore the body language because only spoken words count in medical records"
+   ],
+   "answerIndex": 1,
+   "explanation": "Nonverbal cues often reveal unspoken fear or disagreement, so checking in gently protects the patient's voice. Recording full agreement without asking risks an unwanted placement.",
+   "points": 1
+  },
+  {
+   "id": "onet-21-1022-00-16",
+   "skillId": "onet-social-perceptiveness",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 2,
+   "prompt": "While discussing a hospice referral, a patient's adult children suddenly stop speaking and avoid eye contact with you. What is the most helpful response?",
+   "options": [
+    "Continue explaining the paperwork quickly so the meeting finishes on time",
+    "Repeat the same information in a louder voice to make sure they hear it",
+    "Conclude that the family does not want hospice and withdraw the referral",
+    "Pause, acknowledge the silence, and ask what thoughts or fears are coming up"
+   ],
+   "answerIndex": 3,
+   "explanation": "Sudden silence around end-of-life care usually signals shock, grief, or cultural discomfort that needs space to process. Rushing through paperwork misses the emotional reality.",
+   "points": 1
+  },
+  {
+   "id": "onet-21-1022-00-17",
+   "skillId": "work-4-a-4-a-1-e-3",
+   "form": "A",
+   "type": "short",
+   "difficulty": 2,
+   "prompt": "A patient with newly diagnosed diabetes feels overwhelmed by their doctor's instructions for diet, testing, and clinic visits. Write 2 to 5 sentences on how you would confer with them to review their treatment plan.",
+   "checklist": [
+    "Asks the patient what feels most confusing or overwhelming first",
+    "Breaks the plan into small, manageable steps or priorities",
+    "Checks understanding using plain language or teach-back"
+   ],
+   "points": 3
+  },
+  {
+   "id": "onet-21-1022-00-18",
+   "skillId": "work-4-a-4-b-6-j-7",
+   "form": "A",
+   "type": "short",
+   "difficulty": 2,
+   "prompt": "An adult patient undergoing chemotherapy feels ashamed about losing their job and being unable to provide for their family. Write 2 to 5 sentences on how you would counsel them during this session.",
+   "checklist": [
+    "Validates their feelings of shame, loss, or stress without judgment",
+    "Separates their personal worth from temporary illness-related work changes",
+    "Explores practical financial or community support resources to reduce stress"
+   ],
+   "points": 3
+  },
+  {
+   "id": "onet-21-1022-00-19",
+   "skillId": "sw-google-meet",
+   "form": "A",
+   "type": "short",
+   "difficulty": 2,
+   "prompt": "You are running a virtual caregiver education session on Google Meet and two participants keep unmuting accidentally, creating background noise. Write 2 to 5 sentences on how you would manage this smoothly.",
+   "checklist": [
+    "Uses host controls to mute the noisy participants politely",
+    "Explains briefly how to mute and unmute or use the Raise Hand feature",
+    "Maintains a respectful, calm tone so participants still feel welcome to join"
+   ],
+   "points": 3
+  },
+  {
+   "id": "onet-21-1022-00-20",
+   "skillId": "work-4-a-4-b-6-j-1",
+   "form": "A",
+   "type": "practical",
+   "difficulty": 3,
+   "prompt": "Practical task: A patient with severe depression living alone calls the clinic crying, says they have stopped taking their medicine, and states they want to disappear tonight. List the steps you should take, in order, to manage this crisis.",
+   "checklist": [
+    "Stays on the phone calmly and keeps the patient engaged while assessing immediate safety",
+    "Asks directly about suicidal thoughts, plans, and access to lethal means",
+    "Checks the patient's current location and whether any trusted person is nearby",
+    "Activates emergency services or a local crisis response team if imminent risk exists",
+    "Documents the risk assessment, actions taken, and follow-up plan in the record"
+   ],
+   "points": 5
+  }
+ ]
+}

@@ -1,0 +1,336 @@
+{
+ "roleId": "onet-19-4013-00",
+ "reviewed": false,
+ "questions": [
+  {
+   "id": "onet-19-4013-00-01",
+   "skillId": "work-4-a-2-a-1-e-3",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 2,
+   "prompt": "During a routine sensory check of a new juice batch, the technician notices a slightly sour smell that does not match the standard sample. What should the technician do first?",
+   "options": [
+    "Hold the batch and notify the supervisor",
+    "Add extra sugar to balance the flavor and retest",
+    "Release the batch if the color looks completely normal",
+    "Discard the entire batch without writing any report"
+   ],
+   "answerIndex": 0,
+   "explanation": "Holding the batch and notifying the supervisor prevents unsafe or off-spec product from shipping while allowing proper investigation. Adding sugar or releasing it ignores a clear quality failure.",
+   "points": 1
+  },
+  {
+   "id": "onet-19-4013-00-02",
+   "skillId": "work-4-a-2-a-1-e-3",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 3,
+   "prompt": "Two consecutive batches of canned soup pass taste and color checks, but seam measurements show the lids are slightly thinner than the lower specification limit. How should the technician classify these batches?",
+   "options": [
+    "Accept both batches because the soup inside tastes completely normal",
+    "Accept the first batch and only retest the second batch",
+    "Approve the batches for shipping with a short note to customers",
+    "Flag both batches as non-conforming and place them on hold"
+   ],
+   "answerIndex": 3,
+   "explanation": "Container dimensions outside specification can compromise seal integrity and food safety even when the food looks and tastes normal. Placing both batches on hold prevents defective packaging from reaching consumers.",
+   "points": 1
+  },
+  {
+   "id": "onet-19-4013-00-03",
+   "skillId": "work-4-a-1-b-2-c-7",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 1,
+   "prompt": "Before measuring the pH of a yogurt sample with a digital meter, what must the technician do to ensure an accurate reading?",
+   "options": [
+    "Freeze the yogurt sample until it becomes completely solid",
+    "Calibrate the meter using standard buffer solutions",
+    "Stir the sample with a bare metal spatula during reading",
+    "Dilute the sample with hot tap water before testing"
+   ],
+   "answerIndex": 1,
+   "explanation": "Calibrating the meter with standard buffer solutions confirms the probe reads accurately across the expected range. Diluting with tap water or freezing the sample changes its pH reading.",
+   "points": 1
+  },
+  {
+   "id": "onet-19-4013-00-04",
+   "skillId": "work-4-a-1-b-2-c-7",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 2,
+   "prompt": "A technician tests glass beverage bottles for drop strength and dimension accuracy. Halfway through, a bottle shatters inside the testing fixture. What is the correct next step?",
+   "options": [
+    "Ignore the shattered bottle and finish testing the remaining ones",
+    "Pick up the largest pieces by hand and continue the test immediately",
+    "Switch to a heavier bottle size without documenting the failure",
+    "Stop, clear glass safely, inspect the fixture, and log the failure"
+   ],
+   "answerIndex": 3,
+   "explanation": "Stopping to safely clear broken glass, inspect the fixture for damage, and log the failure protects worker safety and ensures reliable test data. Continuing immediately risks injury and skewed results.",
+   "points": 1
+  },
+  {
+   "id": "onet-19-4013-00-05",
+   "skillId": "work-4-a-3-b-6-h-18",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 2,
+   "prompt": "A technician writes the wrong moisture value on a paper lab log sheet. How should the error be corrected to keep the record compliant?",
+   "options": [
+    "Cover the wrong number with white correction fluid and rewrite it",
+    "Tear out the entire page and copy the good entries onto a new sheet",
+    "Cross out once, write the right value, initial, and date it",
+    "Erase the wrong number completely and write the right number over it"
+   ],
+   "answerIndex": 2,
+   "explanation": "A single-line cross-out with the new value, initials, and date keeps the audit trail clear and readable. Using correction fluid or erasing hides the original entry and violates good documentation practice.",
+   "points": 1
+  },
+  {
+   "id": "onet-19-4013-00-06",
+   "skillId": "work-4-a-3-b-6-h-18",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 3,
+   "prompt": "While compiling daily temperature logs for a regulatory audit, a technician notices a two-hour gap where no reading was recorded during a cooling cycle. What is the best action?",
+   "options": [
+    "Note the missing data clearly and investigate equipment logs",
+    "Estimate the missing temperatures from the readings before and after",
+    "Copy the previous day's cooling temperatures into the empty rows",
+    "Delete the entire day's log sheet so the gap is not noticed"
+   ],
+   "answerIndex": 0,
+   "explanation": "Leaving the gap transparent and checking automated or backup equipment logs preserves data integrity. Estimating or copying past data falsifies an official record.",
+   "points": 1
+  },
+  {
+   "id": "onet-19-4013-00-07",
+   "skillId": "excel",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 1,
+   "prompt": "A technician records the weights of 30 cereal boxes in cells B2 through B31 in Microsoft Excel. Which formula calculates the mean weight?",
+   "options": [
+    "=SUM(B2:B31)/2",
+    "=COUNT(B2:B31)",
+    "=MEDIAN(B2:B31)",
+    "=AVERAGE(B2:B31)"
+   ],
+   "answerIndex": 3,
+   "explanation": "The AVERAGE function adds all values in the range and divides by the count of entries to give the mean. MEDIAN returns the middle value rather than the mean.",
+   "points": 1
+  },
+  {
+   "id": "onet-19-4013-00-08",
+   "skillId": "excel",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 2,
+   "prompt": "In Microsoft Excel, a technician wants every bottle weight above the maximum limit in column C to turn red automatically. Which feature should be used?",
+   "options": [
+    "Conditional Formatting",
+    "Freeze Panes",
+    "Text to Columns",
+    "Format Painter"
+   ],
+   "answerIndex": 0,
+   "explanation": "Conditional Formatting automatically changes cell colors based on numeric rules you set. Format Painter only copies static formatting once and will not update when values change.",
+   "points": 1
+  },
+  {
+   "id": "onet-19-4013-00-09",
+   "skillId": "sw-microsoft-powerpoint",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 2,
+   "prompt": "A technician is preparing a Microsoft PowerPoint slide showing monthly defect rates for a plant meeting. Which layout makes the trend easiest for managers to understand?",
+   "options": [
+    "A full slide of raw daily numbers copied from a spreadsheet",
+    "One simple chart with a clear title and brief takeaway",
+    "Four tiny pie charts squeezed next to long paragraphs of text",
+    "A decorative slide with animations on every single bullet point"
+   ],
+   "answerIndex": 1,
+   "explanation": "A single clear chart with a direct title lets managers spot the trend immediately. Raw tables or crowded slides hide the key message.",
+   "points": 1
+  },
+  {
+   "id": "onet-19-4013-00-10",
+   "skillId": "sw-microsoft-powerpoint",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 3,
+   "prompt": "When presenting lab test results in Microsoft PowerPoint, a technician wants to update a chart automatically whenever the source spreadsheet changes. Which paste option should be used?",
+   "options": [
+    "Paste as Picture so the chart cannot be edited later",
+    "Take a screenshot of the chart and crop the borders",
+    "Embed or link the chart using Keep Source Formatting",
+    "Retype the chart numbers manually into a new text box"
+   ],
+   "answerIndex": 2,
+   "explanation": "Linking the chart to the Excel source lets PowerPoint refresh the visual automatically when lab data updates. Pasting as a picture freezes old numbers and risks showing outdated results.",
+   "points": 1
+  },
+  {
+   "id": "onet-19-4013-00-11",
+   "skillId": "onet-food-production",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 1,
+   "prompt": "Why does a technician monitor the core temperature of cooked meat during cooling before packaging?",
+   "options": [
+    "To make the meat slice much faster on automated blades",
+    "To limit bacterial growth through the temperature danger zone",
+    "To reduce the amount of salt needed in the final recipe",
+    "To improve the brightness of the printed packaging label"
+   ],
+   "answerIndex": 1,
+   "explanation": "Rapidly cooling cooked food through the danger zone stops harmful bacteria from multiplying. Slicing speed and label brightness are unrelated to food safety cooling.",
+   "points": 1
+  },
+  {
+   "id": "onet-19-4013-00-12",
+   "skillId": "onet-food-production",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 2,
+   "prompt": "A technician collects a raw flour sample and a ready-to-eat pastry sample for testing. How should they be stored and handled in the lab?",
+   "options": [
+    "Placed in the same tray to save limited refrigerator space",
+    "Kept strictly separated to prevent cross-contamination",
+    "Tested using the exact same scoop without rinsing in between",
+    "Stored together in one sealed bag until the afternoon shift"
+   ],
+   "answerIndex": 1,
+   "explanation": "Raw ingredients can carry pathogens that contaminate ready-to-eat foods during handling or testing. Keeping them strictly separated prevents false positives and safety risks.",
+   "points": 1
+  },
+  {
+   "id": "onet-19-4013-00-13",
+   "skillId": "onet-production-and-processing",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 2,
+   "prompt": "During a milk pasteurization run, the holding temperature drops briefly below the required level. What is the standard processing response?",
+   "options": [
+    "Continue bottling the milk normally and log the drop at shift end",
+    "Add extra preservative to the tank after bottling finishes",
+    "Divert the milk back for re-pasteurization and inspect the heater",
+    "Lower the cooling temperature to make up for the low heat"
+   ],
+   "answerIndex": 2,
+   "explanation": "Milk that does not reach the required holding temperature must be diverted and re-processed to ensure pathogens are destroyed. Extra cooling does not replace proper pasteurization heat.",
+   "points": 1
+  },
+  {
+   "id": "onet-19-4013-00-14",
+   "skillId": "onet-production-and-processing",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 3,
+   "prompt": "A filling line starts producing under-filled sauce jars right after a nozzle cleaning cycle. Which check should the technician prioritize first?",
+   "options": [
+    "Repackage the under-filled jars by hand without stopping the line",
+    "Order a completely new filling machine from the equipment vendor",
+    "Inspect nozzle assembly, seals, and calibration before resuming",
+    "Change the product label weight to match the under-filled jars"
+   ],
+   "answerIndex": 2,
+   "explanation": "Problems right after cleaning are commonly caused by improperly seated seals, loose parts, or shifted calibration. Checking assembly and calibration fixes the root cause quickly.",
+   "points": 1
+  },
+  {
+   "id": "onet-19-4013-00-15",
+   "skillId": "onet-reading-comprehension",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 1,
+   "prompt": "A standard procedure states: 'Rinse the glass beaker three times with distilled water, then invert on a clean rack to air-dry before use.' What must happen immediately after rinsing?",
+   "options": [
+    "Place it upside down on a clean rack to dry",
+    "Wipe the inside thoroughly with a paper towel",
+    "Fill it immediately with the next beverage sample",
+    "Put it inside a hot oven for one full hour"
+   ],
+   "answerIndex": 0,
+   "explanation": "Inverting on a clean rack means turning the beaker upside down so water drains while it air-dries. Wiping with a paper towel can leave fibers or contaminants behind.",
+   "points": 1
+  },
+  {
+   "id": "onet-19-4013-00-16",
+   "skillId": "onet-reading-comprehension",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 2,
+   "prompt": "A product sheet reads: 'Reject any lot showing discoloration, off-odor, or seal leakage; minor scuffing on outer shipping cartons is acceptable.' A lot has scuffed outer cartons and clean, sealed cans. What should happen?",
+   "options": [
+    "Reject the entire lot because the outer cartons are damaged",
+    "Open every can inside the scuffed cartons to check for leaks",
+    "Return the lot to the supplier for complete repackaging",
+    "Accept the lot since carton scuffing alone is allowed"
+   ],
+   "answerIndex": 3,
+   "explanation": "The specification explicitly permits minor scuffing on outer cartons when the cans themselves are intact and sealed. Rejecting it wastes good product and ignores the written rule.",
+   "points": 1
+  },
+  {
+   "id": "onet-19-4013-00-17",
+   "skillId": "work-4-a-1-b-2-c-7",
+   "form": "A",
+   "type": "short",
+   "difficulty": 2,
+   "prompt": "You are asked to test a sample of bottled iced tea for color, clarity, and pH before releasing the batch. Describe how you would prepare and run these checks accurately.",
+   "checklist": [
+    "Checks that the sample container is clean, labeled, and representative of the batch",
+    "Calibrates the pH meter with buffer solutions before measuring the tea",
+    "Compares color and clarity against a standard sample or specification under consistent lighting"
+   ],
+   "points": 3
+  },
+  {
+   "id": "onet-19-4013-00-18",
+   "skillId": "work-4-a-3-b-6-h-18",
+   "form": "A",
+   "type": "short",
+   "difficulty": 2,
+   "prompt": "At the end of your shift, you have completed five moisture tests and one microscope check for extraneous material. What key details must you record so another technician or auditor can review your work?",
+   "checklist": [
+    "Includes batch or sample ID, date, time, and technician initials",
+    "Records exact numerical test results and clear microscope observations",
+    "Documents the equipment used and any out-of-spec findings or notes"
+   ],
+   "points": 3
+  },
+  {
+   "id": "onet-19-4013-00-19",
+   "skillId": "excel",
+   "form": "A",
+   "type": "short",
+   "difficulty": 2,
+   "prompt": "You have a Microsoft Excel sheet listing daily batch temperatures for the past month. Explain how you would organize and summarize the data so your supervisor can quickly spot days outside the allowed range.",
+   "checklist": [
+    "Uses summary formulas such as AVERAGE, MIN, or MAX on the temperature column",
+    "Applies Conditional Formatting or a filter to highlight values outside the allowed range",
+    "Creates a simple line chart or summary table showing temperature trends over time"
+   ],
+   "points": 3
+  },
+  {
+   "id": "onet-19-4013-00-20",
+   "skillId": "work-4-a-2-a-1-e-3",
+   "form": "A",
+   "type": "practical",
+   "difficulty": 3,
+   "prompt": "Practical task: A production line reports that freshly bottled sparkling water looks slightly cloudy and has a faint metallic smell. List the steps, in order, you would take to evaluate the product quality and protect customers.",
+   "checklist": [
+    "Places the affected batch on hold immediately so it cannot ship",
+    "Collects representative samples from the line and labels them with batch and time details",
+    "Performs standardized sensory, visual, and chemical checks against the reference standard",
+    "Compares results with specification limits and records all findings clearly",
+    "Reports the outcome to the supervisor or quality manager to decide next actions"
+   ],
+   "points": 5
+  }
+ ]
+}

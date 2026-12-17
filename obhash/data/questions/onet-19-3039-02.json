@@ -1,0 +1,336 @@
+{
+ "roleId": "onet-19-3039-02",
+ "reviewed": false,
+ "questions": [
+  {
+   "id": "onet-19-3039-02-01",
+   "skillId": "work-4-a-4-c-2-b-3",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 2,
+   "prompt": "During a memory test, a patient asks you to repeat a word list a second time even though the manual allows only one reading. What should you do?",
+   "options": [
+    "Repeat the list once to keep the patient relaxed",
+    "Skip the subtest and enter an average score instead",
+    "Follow the manual and do not repeat the list",
+    "Add extra hints until the patient recalls three words"
+   ],
+   "answerIndex": 2,
+   "explanation": "Standardized administration preserves comparison to norm groups. Repeating items when forbidden invalidates the subtest score.",
+   "points": 1
+  },
+  {
+   "id": "onet-19-3039-02-02",
+   "skillId": "work-4-a-4-c-2-b-3",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 3,
+   "prompt": "Halfway through a two-hour battery, a patient shows severe fatigue and misses easy items. How should you respond?",
+   "options": [
+    "Force the patient to finish without any rest break",
+    "End the session and mark every remaining item wrong",
+    "Ignore the fatigue and compare scores normally",
+    "Offer a short break and note the fatigue"
+   ],
+   "answerIndex": 3,
+   "explanation": "Fatigue distorts cognitive scores, so offering a rest break and noting the behavior keeps interpretation accurate. Scoring skipped items as wrong misleads clinicians.",
+   "points": 1
+  },
+  {
+   "id": "onet-19-3039-02-03",
+   "skillId": "work-4-a-3-b-6-c-4",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 1,
+   "prompt": "When writing a neuropsychological evaluation report, why must you describe the patient's effort and alertness?",
+   "options": [
+    "They show whether the scores are valid",
+    "They replace the need to list any actual test numbers",
+    "They prove which medication the patient should start",
+    "They are required only for children under ten years old"
+   ],
+   "answerIndex": 0,
+   "explanation": "Validity indicators, effort, and alertness tell readers if scores truly reflect brain function. Without them, low scores can be misread as impairment.",
+   "points": 1
+  },
+  {
+   "id": "onet-19-3039-02-04",
+   "skillId": "work-4-a-3-b-6-c-4",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 2,
+   "prompt": "A neurologist requests your report for an older adult with memory complaints. What makes the conclusion section most useful?",
+   "options": [
+    "Link score patterns to referral questions",
+    "Paste raw answer sheets with no summary or interpretation",
+    "List every single subtest score in random alphabetical order",
+    "Avoid mentioning functional impact on daily living tasks"
+   ],
+   "answerIndex": 0,
+   "explanation": "Integrating patterns to answer the referral question guides medical care and daily planning. Raw scores alone do not answer clinical questions.",
+   "points": 1
+  },
+  {
+   "id": "onet-19-3039-02-05",
+   "skillId": "work-4-a-1-a-1-l-3",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 2,
+   "prompt": "You are interviewing a patient with suspected dementia who denies any memory issues. Who should you interview next with permission?",
+   "options": [
+    "A stranger waiting in the clinic lobby outside",
+    "Only the patient again using louder speech",
+    "A close family member who knows daily habits",
+    "No one else, because self-report is always complete"
+   ],
+   "answerIndex": 2,
+   "explanation": "Memory disorders often reduce self-awareness, so collateral history from a close informant reveals real-world changes. Relying solely on self-report can miss major decline.",
+   "points": 1
+  },
+  {
+   "id": "onet-19-3039-02-06",
+   "skillId": "work-4-a-1-a-1-l-3",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 3,
+   "prompt": "A patient mentions a past car crash but cannot recall details. What medical history detail matters most to ask?",
+   "options": [
+    "The color and model of the other driver's vehicle",
+    "Loss of consciousness and confusion length",
+    "How much money the car repair cost that month",
+    "Whether traffic was busy on the highway that day"
+   ],
+   "answerIndex": 1,
+   "explanation": "Loss of consciousness and post-traumatic confusion indicate brain injury severity. Vehicle details do not inform neurological risk.",
+   "points": 1
+  },
+  {
+   "id": "onet-19-3039-02-07",
+   "skillId": "onet-psychology",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 1,
+   "prompt": "A patient remembers events from 20 years ago clearly but cannot recall what they ate for breakfast today. Which memory system is most affected?",
+   "options": [
+    "Procedural motor memory",
+    "New episodic learning and recall",
+    "Long-term remote memory of past life events",
+    "Basic visual recognition"
+   ],
+   "answerIndex": 1,
+   "explanation": "Difficulty forming or recalling recent events reflects impaired episodic learning. Remote memories and motor habits often remain intact longer.",
+   "points": 1
+  },
+  {
+   "id": "onet-19-3039-02-08",
+   "skillId": "onet-psychology",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 2,
+   "prompt": "A patient struggles to plan a meal, switch between steps, and ignore distractions after a frontal lobe injury. Which domain is impaired?",
+   "options": [
+    "Basic hearing acuity",
+    "Executive functioning",
+    "Color perception skill",
+    "Reflex muscle tone"
+   ],
+   "answerIndex": 1,
+   "explanation": "Planning, task switching, and inhibition are core executive functions tied to frontal networks. Sensory vision or hearing are separate domains.",
+   "points": 1
+  },
+  {
+   "id": "onet-19-3039-02-09",
+   "skillId": "onet-therapy-and-counseling",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 2,
+   "prompt": "A family feels overwhelmed after learning their relative has mild cognitive decline. What feedback approach helps them most?",
+   "options": [
+    "Read technical labels quickly and end the visit on time",
+    "Tell them nothing can ever help daily life going forward",
+    "Explain findings simply and focus on daily supports",
+    "Blame the family for not noticing symptoms years earlier"
+   ],
+   "answerIndex": 2,
+   "explanation": "Plain explanations paired with concrete coping strategies reduce distress and empower families. Technical jargon or blame increases fear.",
+   "points": 1
+  },
+  {
+   "id": "onet-19-3039-02-10",
+   "skillId": "onet-therapy-and-counseling",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 3,
+   "prompt": "A patient with memory loss insists on driving alone despite getting lost twice this month. How should you address this in feedback?",
+   "options": [
+    "Discuss safety risks clearly and suggest a driving evaluation",
+    "Agree to keep driving secret from the patient's physician",
+    "Ignore the topic because it might upset the patient today",
+    "Tell the patient they can drive only on sunny weekends"
+   ],
+   "answerIndex": 0,
+   "explanation": "Safety requires direct discussion and formal driving evaluation when navigation fails. Avoiding the topic puts the patient and public at risk.",
+   "points": 1
+  },
+  {
+   "id": "onet-19-3039-02-11",
+   "skillId": "onet-reading-comprehension",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 1,
+   "prompt": "A chart note states: \"Repeat baseline testing in 12 months to monitor change.\" When should the next evaluation occur?",
+   "options": [
+    "Tomorrow morning before breakfast",
+    "Only if the patient changes clinics",
+    "Five years after the initial visit",
+    "About one year from the baseline date"
+   ],
+   "answerIndex": 3,
+   "explanation": "Twelve months equals one year from the baseline assessment. Testing the next day would suffer strong practice effects.",
+   "points": 1
+  },
+  {
+   "id": "onet-19-3039-02-12",
+   "skillId": "onet-reading-comprehension",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 2,
+   "prompt": "A summary reads: \"Scores improved in attention after sleep apnea treatment, while verbal memory remained low.\" What changed?",
+   "options": [
+    "Both attention and verbal memory declined",
+    "Verbal memory recovered to normal levels",
+    "Sleep apnea treatment worsened attention",
+    "Attention improved while verbal memory stayed low"
+   ],
+   "answerIndex": 3,
+   "explanation": "The note specifically contrasts improved attention with unchanged low verbal memory. Claiming both recovered misreads the text.",
+   "points": 1
+  },
+  {
+   "id": "onet-19-3039-02-13",
+   "skillId": "work-4-a-2-b-1-f-3",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 2,
+   "prompt": "An older patient performs poorly on memory recall but improves greatly when given cues. What does strong cue benefit suggest?",
+   "options": [
+    "Complete inability to store any new information",
+    "Normal hearing with total loss of vision",
+    "Permanent brain injury from childhood trauma",
+    "Retrieval trouble rather than total storage loss"
+   ],
+   "answerIndex": 3,
+   "explanation": "Improving with cues shows the memory trace was stored but is hard to retrieve freely. Total storage failure would not benefit from cues.",
+   "points": 1
+  },
+  {
+   "id": "onet-19-3039-02-14",
+   "skillId": "work-4-a-2-b-1-f-3",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 3,
+   "prompt": "A patient's scores dropped sharply over two months alongside severe sadness and poor sleep. What must you rule out before diagnosing dementia?",
+   "options": [
+    "Reversible depression affecting attention and memory",
+    "Normal preference for quiet hobbies at home",
+    "A change in eyeglasses prescription last year",
+    "Typical aging changes seen after five years"
+   ],
+   "answerIndex": 0,
+   "explanation": "Severe depression can mimic dementia with rapid cognitive slowing and poor recall. Treating mood often restores cognitive functioning.",
+   "points": 1
+  },
+  {
+   "id": "onet-19-3039-02-15",
+   "skillId": "work-4-a-3-b-2-f-7",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 1,
+   "prompt": "Why should a neuropsychology clinic update its test norms and editions when new versions are validated?",
+   "options": [
+    "Older test forms look less colorful on the desk",
+    "Clinics must change tests every single month",
+    "Outdated norms can misclassify current patient ability",
+    "New versions always take half the testing time"
+   ],
+   "answerIndex": 2,
+   "explanation": "Population scores shift over time, so current norms keep comparisons accurate. Using outdated versions risks misdiagnosis.",
+   "points": 1
+  },
+  {
+   "id": "onet-19-3039-02-16",
+   "skillId": "work-4-a-3-b-2-f-7",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 2,
+   "prompt": "When establishing baseline testing rules before a medical treatment, what helps ensure follow-up comparisons are fair?",
+   "options": [
+    "Use completely random tests at each clinic visit",
+    "Record exact test versions, timing, and conditions",
+    "Skip documenting sensory aids like glasses or hearing aids",
+    "Let different staff ignore manual scoring guidelines"
+   ],
+   "answerIndex": 1,
+   "explanation": "Standardized versions and documented conditions allow true tracking of change over time. Changing tests randomly prevents fair comparison.",
+   "points": 1
+  },
+  {
+   "id": "onet-19-3039-02-17",
+   "skillId": "work-4-a-3-b-6-c-4",
+   "form": "A",
+   "type": "short",
+   "difficulty": 2,
+   "prompt": "You finished testing an adult after a mild concussion. In 2 to 5 sentences, list the main sections you would include in the clinical neuropsychological report.",
+   "checklist": [
+    "Includes reason for referral and relevant medical/injury history",
+    "Documents behavioral observations and test validity/effort",
+    "Summarizes cognitive findings, interpretation, and practical recommendations"
+   ],
+   "points": 3
+  },
+  {
+   "id": "onet-19-3039-02-18",
+   "skillId": "work-4-a-1-a-1-l-3",
+   "form": "A",
+   "type": "short",
+   "difficulty": 2,
+   "prompt": "You are interviewing a patient about memory complaints at work. In 2 to 5 sentences, explain what daily-life details you would ask to understand the problem.",
+   "checklist": [
+    "Asks when symptoms started and whether they are sudden or gradual",
+    "Requests concrete examples of missed tasks, appointments, or word-finding issues",
+    "Checks mood, sleep, stress, and current medications"
+   ],
+   "points": 3
+  },
+  {
+   "id": "onet-19-3039-02-19",
+   "skillId": "onet-psychology",
+   "form": "A",
+   "type": "short",
+   "difficulty": 2,
+   "prompt": "Explain in 2 to 5 sentences how poor sleep or high anxiety can affect a patient's performance on attention and memory tests.",
+   "checklist": [
+    "States that fatigue or anxiety lowers focus and processing speed",
+    "Notes that poor attention can block new information from being encoded",
+    "Concludes that low scores may not reflect permanent brain damage"
+   ],
+   "points": 3
+  },
+  {
+   "id": "onet-19-3039-02-20",
+   "skillId": "work-4-a-4-c-2-b-3",
+   "form": "A",
+   "type": "practical",
+   "difficulty": 3,
+   "prompt": "Practical task: You are about to administer a standardized cognitive battery to an older adult who wears glasses and a hearing aid. List the steps, in order, to prepare the setting and give the test properly.",
+   "checklist": [
+    "Sets up a quiet, well-lit, distraction-free room with required test materials",
+    "Confirms the patient is wearing glasses and hearing aids and checks comfort",
+    "Explains the testing purpose, estimated length, and break options clearly",
+    "Follows manual instructions, timing, and wording strictly across subtests",
+    "Notes fatigue, confusion, effort, or any deviations from standard procedure"
+   ],
+   "points": 5
+  }
+ ]
+}

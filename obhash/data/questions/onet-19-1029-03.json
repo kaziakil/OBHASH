@@ -1,0 +1,336 @@
+{
+ "roleId": "onet-19-1029-03",
+ "reviewed": false,
+ "questions": [
+  {
+   "id": "onet-19-1029-03-01",
+   "skillId": "work-4-a-4-b-4-a-10",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 2,
+   "prompt": "A technician on your team repeatedly skips logging reagent lot numbers in shared records. What is your best first step?",
+   "options": [
+    "Publicly criticize them during the next department meeting",
+    "Private coaching",
+    "Rewrite all their past notebooks yourself without telling them",
+    "Immediately terminate their lab access without discussion"
+   ],
+   "answerIndex": 1,
+   "explanation": "Direct, respectful feedback clarifies expectations and solves root issues.",
+   "points": 1
+  },
+  {
+   "id": "onet-19-1029-03-02",
+   "skillId": "work-4-a-4-b-4-a-10",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 3,
+   "prompt": "You supervise two junior researchers who disagree on the order of shared equipment use. How should you resolve it?",
+   "options": [
+    "Set shared schedule",
+    "Tell them to stop speaking to each other permanently",
+    "Remove the equipment from the lab floor completely",
+    "Let whoever arrives first lock the door all week"
+   ],
+   "answerIndex": 0,
+   "explanation": "A transparent booking schedule ensures fair access and prevents conflict.",
+   "points": 1
+  },
+  {
+   "id": "onet-19-1029-03-03",
+   "skillId": "work-4-a-1-a-1-p-1",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 1,
+   "prompt": "You are studying a rare inherited trait in a plant population over three generations. What cross helps determine if an allele is dominant?",
+   "options": [
+    "Growing all seeds together inside one dark cabinet",
+    "Mixing pollen randomly from five unrelated species",
+    "Controlled test cross",
+    "Measuring only the final height of mature leaves"
+   ],
+   "answerIndex": 2,
+   "explanation": "Controlled crosses reveal inheritance patterns and dominance clearly.",
+   "points": 1
+  },
+  {
+   "id": "onet-19-1029-03-04",
+   "skillId": "work-4-a-1-a-1-p-1",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 2,
+   "prompt": "You analyze RNA expression across liver and brain cells from the same organism. Why do the cells differ despite identical DNA?",
+   "options": [
+    "One tissue contains completely different chemical elements",
+    "Differential gene expression",
+    "Brain cells permanently lose all their nuclear chromosomes",
+    "Liver cells cannot perform basic protein translation"
+   ],
+   "answerIndex": 1,
+   "explanation": "Cells regulate which genes are turned on or off to specialize.",
+   "points": 1
+  },
+  {
+   "id": "onet-19-1029-03-05",
+   "skillId": "work-4-a-2-b-2-s-5",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 2,
+   "prompt": "Before starting a large whole-genome sequencing project, what helps ensure the sample size is adequate?",
+   "options": [
+    "Guessing a round number based on available shelf space",
+    "Using as few samples as possible without checking variance",
+    "Copying the exact sample count from an unrelated fish study",
+    "Power analysis"
+   ],
+   "answerIndex": 3,
+   "explanation": "Power analysis estimates the sample size needed to detect real effects.",
+   "points": 1
+  },
+  {
+   "id": "onet-19-1029-03-06",
+   "skillId": "work-4-a-2-b-2-s-5",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 3,
+   "prompt": "When planning a collaborative genetics study across two labs, what should be agreed upon before collecting samples?",
+   "options": [
+    "Which color paint to use on the hallway walls",
+    "Standardized protocols",
+    "Personal vacation schedules for the following decade",
+    "A promise to ignore any unexpected negative results"
+   ],
+   "answerIndex": 1,
+   "explanation": "Consistent protocols minimize batch effects between collaborating sites.",
+   "points": 1
+  },
+  {
+   "id": "onet-19-1029-03-07",
+   "skillId": "onet-biology",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 1,
+   "prompt": "In DNA replication, which enzyme synthesizes the new complementary strand using the template?",
+   "options": [
+    "Amylase breaking down stored dietary starch molecules",
+    "Catalase converting hydrogen peroxide into pure water",
+    "Pepsin digesting folded proteins inside acidic fluid",
+    "DNA polymerase"
+   ],
+   "answerIndex": 3,
+   "explanation": "DNA polymerase builds new DNA strands by adding matching nucleotides.",
+   "points": 1
+  },
+  {
+   "id": "onet-19-1029-03-08",
+   "skillId": "onet-biology",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 2,
+   "prompt": "What is a frame-shift mutation in a coding gene sequence?",
+   "options": [
+    "A silent single base swap keeping the same amino acid",
+    "A temporary drop in cell temperature during storage",
+    "Insertion or deletion",
+    "An extra copy of the entire chromosome inside gametes"
+   ],
+   "answerIndex": 2,
+   "explanation": "Inserting or deleting bases not divisible by three shifts the reading frame.",
+   "points": 1
+  },
+  {
+   "id": "onet-19-1029-03-09",
+   "skillId": "onet-education-and-training",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 2,
+   "prompt": "You are training a new graduate student to use a thermal cycler safely and accurately. What teaching method works best?",
+   "options": [
+    "Hand them the thick manual and leave the room immediately",
+    "Tell them to press random buttons until it starts",
+    "Demonstrate then observe",
+    "Record a fast video with no audio or labels"
+   ],
+   "answerIndex": 2,
+   "explanation": "Guided demonstration followed by supervised practice builds competence.",
+   "points": 1
+  },
+  {
+   "id": "onet-19-1029-03-10",
+   "skillId": "onet-education-and-training",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 3,
+   "prompt": "During a workshop for non-specialists, how should you explain complex genetic inheritance charts?",
+   "options": [
+    "Reading raw nucleotide text strings aloud for twenty minutes",
+    "Using dense unexplained jargon on every single bullet line",
+    "Simple labeled diagrams",
+    "Showing unedited spreadsheets filled with p-value matrices"
+   ],
+   "answerIndex": 2,
+   "explanation": "Clear visual symbols help learners grasp inheritance patterns quickly.",
+   "points": 1
+  },
+  {
+   "id": "onet-19-1029-03-11",
+   "skillId": "work-4-a-3-b-6-c-4",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 1,
+   "prompt": "When preparing a slide deck on genomic findings for a professional meeting, what belongs on the results slides?",
+   "options": [
+    "Complete raw sequence text spanning fifty slides",
+    "Every failed pilot test without any explanatory context",
+    "Tiny footnotes containing the entire experimental hypothesis",
+    "Key annotated charts"
+   ],
+   "answerIndex": 3,
+   "explanation": "Annotated visuals let peers evaluate your evidence rapidly.",
+   "points": 1
+  },
+  {
+   "id": "onet-19-1029-03-12",
+   "skillId": "work-4-a-3-b-6-c-4",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 2,
+   "prompt": "In a scientific manuscript, where do you discuss alternative explanations and study limitations?",
+   "options": [
+    "Title page right underneath the author names",
+    "Materials list beside each chemical supplier code",
+    "Abstract header next to the journal submission date",
+    "Discussion section"
+   ],
+   "answerIndex": 3,
+   "explanation": "The discussion interprets results objectively and notes limitations.",
+   "points": 1
+  },
+  {
+   "id": "onet-19-1029-03-13",
+   "skillId": "work-4-a-3-b-6-g-5",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 2,
+   "prompt": "A funding application for a rare disease study requires a data management plan. What should it address?",
+   "options": [
+    "Personal passwords written in plain text on paper",
+    "Storage and sharing",
+    "Marketing slogans for future commercial advertisements",
+    "Exact furniture layout of the main office space"
+   ],
+   "answerIndex": 1,
+   "explanation": "Reviewers expect clear plans for data security, backup, and access.",
+   "points": 1
+  },
+  {
+   "id": "onet-19-1029-03-14",
+   "skillId": "work-4-a-3-b-6-g-5",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 3,
+   "prompt": "Why is it important to state the broader impact of your genetic research in a grant proposal?",
+   "options": [
+    "Shows wider value",
+    "Allows you to skip describing the technical methods",
+    "Guarantees approval regardless of experimental design",
+    "Replaces the need for keeping any project budget"
+   ],
+   "answerIndex": 0,
+   "explanation": "Broad impact explains how the work benefits science or society.",
+   "points": 1
+  },
+  {
+   "id": "onet-19-1029-03-15",
+   "skillId": "work-4-a-2-a-4-g-5",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 1,
+   "prompt": "Your sequencing analysis shows an unexpected variant present in both affected and healthy control groups. What is the best interpretation?",
+   "options": [
+    "Likely benign variant",
+    "Proof that the disease is caused by that single base",
+    "Evidence that the control group labels are meaningless",
+    "Reason to immediately publish a major breakthrough claim"
+   ],
+   "answerIndex": 0,
+   "explanation": "Variants shared widely with healthy controls are usually not disease-causing.",
+   "points": 1
+  },
+  {
+   "id": "onet-19-1029-03-16",
+   "skillId": "work-4-a-2-a-4-g-5",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 2,
+   "prompt": "When interpreting statistical results from a genome-wide association study, why apply multiple testing correction?",
+   "options": [
+    "Reduces false positives",
+    "Makes small sample sizes appear ten times larger",
+    "Deletes all real biological signals from the dataset",
+    "Converts categorical traits into continuous percentages"
+   ],
+   "answerIndex": 0,
+   "explanation": "Testing millions of markers inflates false discoveries without correction.",
+   "points": 1
+  },
+  {
+   "id": "onet-19-1029-03-17",
+   "skillId": "work-4-a-1-a-1-p-1",
+   "form": "A",
+   "type": "short",
+   "difficulty": 2,
+   "prompt": "Describe how you would investigate the genetic cause of an uncharacterized inherited trait in a model organism.",
+   "checklist": [
+    "Map candidate regions using controlled crosses or sequencing",
+    "Compare genetic variants between affected individuals and controls",
+    "Validate top candidate genes with functional or expression assays"
+   ],
+   "points": 3
+  },
+  {
+   "id": "onet-19-1029-03-18",
+   "skillId": "work-4-a-2-b-2-s-5",
+   "form": "A",
+   "type": "short",
+   "difficulty": 2,
+   "prompt": "Outline the key steps to plan a multi-month genomic research study from hypothesis to data collection.",
+   "checklist": [
+    "Define clear research questions, hypotheses, and required sample sizes",
+    "Establish ethical approvals, standardized protocols, and quality controls",
+    "Set up data pipelines, storage plans, and a realistic milestone schedule"
+   ],
+   "points": 3
+  },
+  {
+   "id": "onet-19-1029-03-19",
+   "skillId": "onet-biology",
+   "form": "A",
+   "type": "short",
+   "difficulty": 2,
+   "prompt": "Explain the structural difference between DNA and RNA and how each functions in gene expression.",
+   "checklist": [
+    "Contrast sugar type, nitrogenous bases, and single versus double strands",
+    "Explain DNA as stable hereditary storage in the cell",
+    "Describe RNA roles in carrying instructions and assembling proteins"
+   ],
+   "points": 3
+  },
+  {
+   "id": "onet-19-1029-03-20",
+   "skillId": "work-4-a-4-b-4-a-10",
+   "form": "A",
+   "type": "practical",
+   "difficulty": 3,
+   "prompt": "Practical task: Outline a plan to onboard and supervise a new research technician joining your genetics laboratory.",
+   "checklist": [
+    "Review safety requirements, ethics rules, and lab documentation standards",
+    "Set clear role expectations, daily workflows, and communication check-ins",
+    "Demonstrate core genetic assays step by step and observe initial runs",
+    "Assign structured starter tasks with scheduled quality reviews",
+    "Provide constructive feedback and gradually increase independent responsibilities"
+   ],
+   "points": 5
+  }
+ ]
+}

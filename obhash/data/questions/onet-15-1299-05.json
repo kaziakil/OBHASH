@@ -1,0 +1,336 @@
+{
+ "roleId": "onet-15-1299-05",
+ "reviewed": false,
+ "questions": [
+  {
+   "id": "onet-15-1299-05-01",
+   "skillId": "work-4-a-2-a-4-l-2",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 2,
+   "prompt": "A scan finds a critical flaw on a server that runs a key business system. Fixing it needs a restart. What is the best way to proceed?",
+   "options": [
+    "Restart the server at once in the middle of the working day",
+    "Leave it unpatched, since a restart might upset the business users",
+    "Ask the staff to avoid using the system until the flaw is fixed",
+    "Plan a patch window and apply a short-term safeguard"
+   ],
+   "answerIndex": 3,
+   "explanation": "A planned window protects the business, and a safeguard reduces the risk until then. Doing nothing leaves the flaw open.",
+   "points": 1
+  },
+  {
+   "id": "onet-15-1299-05-02",
+   "skillId": "work-4-a-2-a-4-l-2",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 3,
+   "prompt": "A penetration test report lists 40 findings. You have time to fix 10. How do you decide which?",
+   "options": [
+    "Fix the first ten on the list, in the order that they appear",
+    "Fix the ten that are quickest to do and ignore the rest",
+    "Fix the ones that the testers used the most scary words about",
+    "Rank by risk: exposure, impact and ease of attack"
+   ],
+   "answerIndex": 3,
+   "explanation": "Risk-based ranking spends effort where the damage would be greatest. List order and speed do not show risk.",
+   "points": 1
+  },
+  {
+   "id": "onet-15-1299-05-03",
+   "skillId": "work-4-a-4-b-4-e-7",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 1,
+   "prompt": "You lead a security project that is two weeks late because a vendor is slow. What do you do?",
+   "options": [
+    "Say nothing and hope that the vendor catches up later",
+    "Cut the testing step to save the lost time of the project",
+    "Replace the vendor in the middle of the work without a review",
+    "Tell stakeholders, show the impact and agree a new plan"
+   ],
+   "answerIndex": 3,
+   "explanation": "Early honest reporting lets people decide. Hiding a delay or cutting testing creates bigger problems.",
+   "points": 1
+  },
+  {
+   "id": "onet-15-1299-05-04",
+   "skillId": "work-4-a-4-b-4-e-7",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 2,
+   "prompt": "Several teams must follow a new password rule. Which approach gives the best result?",
+   "options": [
+    "Send one email and assume that everyone has read it",
+    "Block everyone until they pass an exam of 50 questions",
+    "Explain the reason, give short training, and check use",
+    "Post the rule on a notice board and wait to see what happens"
+   ],
+   "answerIndex": 2,
+   "explanation": "People follow rules they understand, so explain, train and check. One email or a harsh block rarely changes behaviour.",
+   "points": 1
+  },
+  {
+   "id": "onet-15-1299-05-05",
+   "skillId": "work-4-a-2-a-1-g-8",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 2,
+   "prompt": "Two firewalls meet your needs. One is cheaper but does not log traffic in detail. Your team must investigate incidents. Which should you choose?",
+   "options": [
+    "The cheaper one, since logs are rarely used for anything",
+    "Neither, since firewalls cannot be compared in this way",
+    "The one with detailed logs, if its cost is acceptable",
+    "The one with the most colourful dashboard in the demo"
+   ],
+   "answerIndex": 2,
+   "explanation": "Detailed logs are needed for investigations. Price alone does not meet the requirement.",
+   "points": 1
+  },
+  {
+   "id": "onet-15-1299-05-06",
+   "skillId": "work-4-a-2-a-1-g-8",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 3,
+   "prompt": "A vendor says its product 'stops all attacks'. How do you evaluate that claim?",
+   "options": [
+    "Accept the claim, since vendors know their products best",
+    "Ask for test evidence and try it in your own environment",
+    "Reject the product, because every vendor exaggerates",
+    "Buy it, since it costs more than the alternatives"
+   ],
+   "answerIndex": 1,
+   "explanation": "Claims need evidence, and your own trial shows if it fits. Neither blind trust nor automatic rejection is evidence-based.",
+   "points": 1
+  },
+  {
+   "id": "onet-15-1299-05-07",
+   "skillId": "python-pandas",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 1,
+   "prompt": "A Python script reads a list of server names and checks each one for an open port 3389. It stops with an error at the first blank line in the file. What is the best fix?",
+   "options": [
+    "Skip empty lines when reading the file",
+    "Add a blank server name to the list of checks to run",
+    "Run the script again after saving the file in a new folder",
+    "Change the port number so that the blank line is accepted"
+   ],
+   "answerIndex": 0,
+   "explanation": "Blank lines are a data problem, so the script should skip them. The other changes do not deal with the cause.",
+   "points": 1
+  },
+  {
+   "id": "onet-15-1299-05-08",
+   "skillId": "python-pandas",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 2,
+   "prompt": "In Python, a function that checks a password must reject any password shorter than 12 characters. Which test does this?",
+   "options": [
+    "if password < 12: reject",
+    "if len(password) < 12: reject",
+    "if len(password) == 12: reject",
+    "if password.length > 12: reject"
+   ],
+   "answerIndex": 1,
+   "explanation": "len() gives the number of characters, and the test rejects shorter ones. The others compare the wrong things or use invalid syntax.",
+   "points": 1
+  },
+  {
+   "id": "onet-15-1299-05-09",
+   "skillId": "sw-microsoft-azure-software",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 2,
+   "prompt": "A company moves its data to a laptop that is used with Azure services. Which setting adds the most protection to its accounts?",
+   "options": [
+    "Multi-factor sign-in for every user",
+    "A longer user name for every account on the system",
+    "A screen saver after ten minutes of idle time",
+    "A bigger hard drive on every user laptop"
+   ],
+   "answerIndex": 0,
+   "explanation": "Multi-factor sign-in blocks most account takeovers even when a password is stolen. The other items do not.",
+   "points": 1
+  },
+  {
+   "id": "onet-15-1299-05-10",
+   "skillId": "sw-microsoft-azure-software",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 3,
+   "prompt": "An Azure storage container holds customer files and is set to public access. What should you do?",
+   "options": [
+    "Leave it public, since nobody knows its address",
+    "Delete the files so they cannot be taken",
+    "Set it to private and review who needs access",
+    "Move it to a bigger plan so it gets more security"
+   ],
+   "answerIndex": 2,
+   "explanation": "Public access exposes data to anyone who finds it. Making it private and reviewing access fixes the cause.",
+   "points": 1
+  },
+  {
+   "id": "onet-15-1299-05-11",
+   "skillId": "onet-computers-and-electronics",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 1,
+   "prompt": "Why do attackers often try small, forgotten systems on a network?",
+   "options": [
+    "They always hold the most important company data",
+    "They are the only systems that can be reached",
+    "They are often unpatched and not monitored",
+    "They are faster to attack, because they use less power"
+   ],
+   "answerIndex": 2,
+   "explanation": "Forgotten systems are often missed by patching and monitoring, so they are easier ways in.",
+   "points": 1
+  },
+  {
+   "id": "onet-15-1299-05-12",
+   "skillId": "onet-computers-and-electronics",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 2,
+   "prompt": "A user wants to install a free tool from the internet on a company laptop. What is the best response?",
+   "options": [
+    "Allow it, since a free tool is unlikely to cause harm",
+    "Check it against the approved software list and review it first",
+    "Allow it, but ask the user to delete it after one week",
+    "Refuse everything and never review any request again"
+   ],
+   "answerIndex": 1,
+   "explanation": "An approval process checks the risk of each tool. Blind approval or blanket refusal is not a good control.",
+   "points": 1
+  },
+  {
+   "id": "onet-15-1299-05-13",
+   "skillId": "onet-engineering-and-technology",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 2,
+   "prompt": "Which measure best shows that a security control, such as multi-factor sign-in, works?",
+   "options": [
+    "The share of accounts using it, and blocked sign-in attempts",
+    "The number of security meetings held in the last quarter",
+    "The cost of the software that was bought for the control",
+    "The number of pages in the security policy document"
+   ],
+   "answerIndex": 0,
+   "explanation": "Coverage and real blocks show the control is used and works. Meetings, cost and document size do not show effect.",
+   "points": 1
+  },
+  {
+   "id": "onet-15-1299-05-14",
+   "skillId": "onet-engineering-and-technology",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 3,
+   "prompt": "A control reports 100% pass in every check for a year, but a breach happens. What should you suspect?",
+   "options": [
+    "The breach cannot have happened, since all the checks passed",
+    "The checks are not measuring the right things",
+    "The attackers used a tool that is not on the market",
+    "The checks were too hard and should be made easier"
+   ],
+   "answerIndex": 1,
+   "explanation": "A perfect score with a breach shows the checks miss real risk. Review what they measure.",
+   "points": 1
+  },
+  {
+   "id": "onet-15-1299-05-15",
+   "skillId": "onet-reading-comprehension",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 1,
+   "prompt": "A policy document says, 'All remote access requires approval and a second factor, except for the on-call team during an outage.' A developer on the on-call team asks for access during normal hours. What does the policy say?",
+   "options": [
+    "It needs only a second factor, since they are on call",
+    "It needs nothing, since the on-call team is exempt",
+    "It needs approval only, since the second factor is optional",
+    "It needs approval and a second factor"
+   ],
+   "answerIndex": 3,
+   "explanation": "The exception applies only during an outage. In normal hours the on-call developer follows the full rule.",
+   "points": 1
+  },
+  {
+   "id": "onet-15-1299-05-16",
+   "skillId": "onet-reading-comprehension",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 2,
+   "prompt": "A policy reads: 'Privileged accounts must be reviewed every quarter. Accounts unused for 60 days must be disabled, unless they are service accounts.' A service account has not been used for 90 days. What does the policy require?",
+   "options": [
+    "It must be reviewed, but not disabled for being unused",
+    "It must be disabled, since it has not been used for 90 days",
+    "It must be deleted, since it is unused and no longer needed",
+    "It does not need any review, because it is a service account"
+   ],
+   "answerIndex": 0,
+   "explanation": "Service accounts are exempt from the 60-day disable rule, but if privileged they still need the quarterly review.",
+   "points": 1
+  },
+  {
+   "id": "onet-15-1299-05-17",
+   "skillId": "work-4-a-4-b-4-e-7",
+   "form": "A",
+   "type": "short",
+   "difficulty": 2,
+   "prompt": "Your company plans to open a new office with its own network. Explain how you would plan the security part of the project.",
+   "checklist": [
+    "Sets a design with separated parts of the network and firewall rules",
+    "Plans secure sign-in, device management and monitoring",
+    "Tests the setup before opening and sets a way to review it regularly"
+   ],
+   "points": 3
+  },
+  {
+   "id": "onet-15-1299-05-18",
+   "skillId": "work-4-a-2-a-1-g-8",
+   "form": "A",
+   "type": "short",
+   "difficulty": 2,
+   "prompt": "Staff keep reporting phishing emails. Explain how you would reduce the risk with technology and training.",
+   "checklist": [
+    "Adds email filtering and warnings on outside messages",
+    "Trains staff to spot and report phishing, for example with simple examples and a report button",
+    "Measures results, such as report and click rates, and adjusts the plan"
+   ],
+   "points": 3
+  },
+  {
+   "id": "onet-15-1299-05-19",
+   "skillId": "python-pandas",
+   "form": "A",
+   "type": "short",
+   "difficulty": 2,
+   "prompt": "A Python script should read a list of user accounts and flag any that have not signed in for 90 days. Describe how you would write it.",
+   "checklist": [
+    "Reads the account data, including the last sign-in dates, from a file or system export",
+    "Compares each date with today, with care for the date format and time zone",
+    "Writes the flagged accounts to a report and checks the result on a small sample"
+   ],
+   "points": 3
+  },
+  {
+   "id": "onet-15-1299-05-20",
+   "skillId": "work-4-a-2-a-4-l-2",
+   "form": "A",
+   "type": "practical",
+   "difficulty": 3,
+   "prompt": "Practical task: A medium business has had a security alert and asks you to build a plan to improve its security over 6 months. Describe, in order, what you would do.",
+   "checklist": [
+    "Finds out what the business has, what matters most and what risks it faces",
+    "Runs tests or reviews to find the main weaknesses",
+    "Ranks the work by risk and sets a plan with owners and dates",
+    "Puts in key controls such as patching, multi-factor sign-in, backups and monitoring",
+    "Trains staff, measures progress with indicators and reports to management regularly"
+   ],
+   "points": 5
+  }
+ ]
+}

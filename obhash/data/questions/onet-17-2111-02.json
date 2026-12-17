@@ -1,0 +1,336 @@
+{
+ "roleId": "onet-17-2111-02",
+ "reviewed": false,
+ "questions": [
+  {
+   "id": "onet-17-2111-02-01",
+   "skillId": "work-4-a-4-b-6-i-3",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 2,
+   "prompt": "An architect asks how to protect a busy hotel lobby with high ceilings. What should you advise first?",
+   "options": [
+    "Rely only on standard ceiling-mounted heat detectors",
+    "Install only portable fire extinguishers near the reception desk",
+    "Use only manual pull stations at the front doors",
+    "Combine beam smoke detectors with an automatic sprinkler system"
+   ],
+   "answerIndex": 3,
+   "explanation": "High ceilings delay heat rising, so beam detectors and sprinklers give faster detection and control.",
+   "points": 1
+  },
+  {
+   "id": "onet-17-2111-02-02",
+   "skillId": "work-4-a-4-b-6-i-3",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 3,
+   "prompt": "A warehouse stores flammable liquids in sealed drums. What safety advice should you give the manager?",
+   "options": [
+    "Stack the drums next to the main electrical panel to save space",
+    "Keep the storage room completely sealed with no ventilation",
+    "Store the drums right beside the primary employee exit path",
+    "Separate the liquids into a fire-rated, ventilated storage room"
+   ],
+   "answerIndex": 3,
+   "explanation": "Fire-rated separation and ventilation reduce ignition risk and prevent vapor buildup.",
+   "points": 1
+  },
+  {
+   "id": "onet-17-2111-02-03",
+   "skillId": "work-4-a-2-b-2-e-4",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 1,
+   "prompt": "You are creating a fire prevention plan for a new office building. What should be included first?",
+   "options": [
+    "Only a list of the most expensive office furniture",
+    "A schedule for painting the lobby walls every six months",
+    "Clear evacuation routes, exit signs, and assembly points",
+    "Instructions for locking all stairwells after noon"
+   ],
+   "answerIndex": 2,
+   "explanation": "Occupants need safe, clearly marked ways to escape before any other planning detail.",
+   "points": 1
+  },
+  {
+   "id": "onet-17-2111-02-04",
+   "skillId": "work-4-a-2-b-2-e-4",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 2,
+   "prompt": "A factory adds a welding area next to its packaging line. How should you update the fire plan?",
+   "options": [
+    "Remove the nearest fire extinguishers to prevent theft",
+    "Add hot-work permits and a fire watch",
+    "Ask workers to ignore small sparks during busy shifts",
+    "Turn off the smoke detectors near the packaging line"
+   ],
+   "answerIndex": 1,
+   "explanation": "Hot-work controls and barriers stop welding sparks from igniting nearby packaging materials.",
+   "points": 1
+  },
+  {
+   "id": "onet-17-2111-02-05",
+   "skillId": "work-4-a-1-b-2-e-12",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 2,
+   "prompt": "During a site inspection, you find fire doors propped open with wooden wedges. What is your finding?",
+   "options": [
+    "Acceptable practice if the hallway is busy during the day",
+    "A minor issue that can wait until next year's audit",
+    "A safety violation that must be corrected immediately",
+    "Compliant as long as a fire extinguisher is nearby"
+   ],
+   "answerIndex": 2,
+   "explanation": "Propping fire doors open allows smoke and fire to spread rapidly between compartments.",
+   "points": 1
+  },
+  {
+   "id": "onet-17-2111-02-06",
+   "skillId": "work-4-a-1-b-2-e-12",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 3,
+   "prompt": "You inspect a new ceiling installation and see paint covering several sprinkler heads. What should you do?",
+   "options": [
+    "Ignore it because the paint will melt in a fire",
+    "Tell the crew to scrape the paint off with a knife",
+    "Mark them as defective and require replacement",
+    "Approve the installation since the pipes are connected"
+   ],
+   "answerIndex": 2,
+   "explanation": "Paint can delay or block sprinkler activation, so painted heads must be replaced.",
+   "points": 1
+  },
+  {
+   "id": "onet-17-2111-02-07",
+   "skillId": "sw-autodesk-autocad",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 1,
+   "prompt": "In AutoCAD, you want to keep fire alarm symbols separate from plumbing lines. Which feature should you use?",
+   "options": [
+    "Put each system on its own named layer",
+    "Draw both systems on layer 0 in the same color",
+    "Use the Explode command on every symbol",
+    "Lock the entire drawing before adding symbols"
+   ],
+   "answerIndex": 0,
+   "explanation": "Layers let you organize, view, and print each building system independently.",
+   "points": 1
+  },
+  {
+   "id": "onet-17-2111-02-08",
+   "skillId": "sw-autodesk-autocad",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 2,
+   "prompt": "You need to place 40 identical smoke detector symbols across an AutoCAD floor plan. What is the best approach?",
+   "options": [
+    "Draw every circle and label from scratch",
+    "Copy a raster screenshot onto the floor plan",
+    "Type the word detector in a large text box",
+    "Create a block for the symbol and insert it"
+   ],
+   "answerIndex": 3,
+   "explanation": "Using a block keeps symbols consistent and makes global updates fast.",
+   "points": 1
+  },
+  {
+   "id": "onet-17-2111-02-09",
+   "skillId": "sw-autodesk-revit",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 2,
+   "prompt": "In Revit, you want to check if a new sprinkler pipe hits a structural beam. Which tool helps?",
+   "options": [
+    "Change the wall material to glass in the floor plan",
+    "Export the sheet as a flat PDF image",
+    "Run an interference check between the pipe and structure",
+    "Hide the structural beams from the 3D view"
+   ],
+   "answerIndex": 2,
+   "explanation": "Interference checking automatically detects physical clashes between model elements.",
+   "points": 1
+  },
+  {
+   "id": "onet-17-2111-02-10",
+   "skillId": "sw-autodesk-revit",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 3,
+   "prompt": "You need an automatic count of every fire extinguisher placed in a Revit model. What should you create?",
+   "options": [
+    "A Revit schedule filtered by extinguisher family",
+    "A handwritten tally on a printed floor plan",
+    "A separate 3D view for each floor level",
+    "A text note typed manually on the cover sheet"
+   ],
+   "answerIndex": 0,
+   "explanation": "Schedules pull live counts directly from the placed model elements.",
+   "points": 1
+  },
+  {
+   "id": "onet-17-2111-02-11",
+   "skillId": "onet-engineering-and-technology",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 1,
+   "prompt": "A server room needs fire suppression that will not damage delicate electronics. Which system fits best?",
+   "options": [
+    "A standard high-pressure water hose reel",
+    "A clean agent gas suppression system",
+    "A bucket of sand beside each server rack",
+    "A wet-pipe foam system covering the entire room"
+   ],
+   "answerIndex": 1,
+   "explanation": "Clean agents extinguish fires without leaving conductive water or residue on electronics.",
+   "points": 1
+  },
+  {
+   "id": "onet-17-2111-02-12",
+   "skillId": "onet-engineering-and-technology",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 2,
+   "prompt": "An office hallway has a dead-end corridor with no second exit. Why is this a fire engineering concern?",
+   "options": [
+    "Occupants can be trapped by fire",
+    "It reduces the building's natural daylighting",
+    "It makes the air conditioning work harder",
+    "It prevents cleaning carts from turning easily"
+   ],
+   "answerIndex": 0,
+   "explanation": "Dead-end corridors limit escape options and increase the risk of entrapment.",
+   "points": 1
+  },
+  {
+   "id": "onet-17-2111-02-13",
+   "skillId": "onet-building-and-construction",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 2,
+   "prompt": "Why are fire-rated walls used between apartments in a multi-story building?",
+   "options": [
+    "To make the building lighter for easier shipping",
+    "To replace the need for any smoke alarms",
+    "To allow faster Wi-Fi signals between rooms",
+    "To contain fire and smoke within one unit for a set time"
+   ],
+   "answerIndex": 3,
+   "explanation": "Compartmentation slows fire spread so occupants can evacuate and responders can act.",
+   "points": 1
+  },
+  {
+   "id": "onet-17-2111-02-14",
+   "skillId": "onet-building-and-construction",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 3,
+   "prompt": "During construction, a contractor cuts a hole through a fire-rated floor for cables. What is required?",
+   "options": [
+    "Seal it with approved firestop",
+    "Cover the hole loosely with cardboard",
+    "Fill the gap with standard expanding foam",
+    "Leave it open to help cool the cables"
+   ],
+   "answerIndex": 0,
+   "explanation": "Firestopping restores the floor's ability to block smoke and flame passage.",
+   "points": 1
+  },
+  {
+   "id": "onet-17-2111-02-15",
+   "skillId": "critical-thinking",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 1,
+   "prompt": "Two identical alarms trigger on the third floor, but the lobby panel shows no alert. What is the most likely issue?",
+   "options": [
+    "The third floor is simply too quiet",
+    "A wiring or communication fault between floors",
+    "The lobby panel only works on weekends",
+    "The alarms are the wrong color for the ceiling"
+   ],
+   "answerIndex": 1,
+   "explanation": "A break in the signal path stops local triggers from reaching the main panel.",
+   "points": 1
+  },
+  {
+   "id": "onet-17-2111-02-16",
+   "skillId": "critical-thinking",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 2,
+   "prompt": "A building passed inspection last year, but the owner replaced open desks with tall storage racks. What should you evaluate?",
+   "options": [
+    "Whether the new racks match the carpet color",
+    "Whether sprinklers still reach the floor past the racks",
+    "Whether the parking lot needs fresh paint",
+    "Whether the front desk has enough chairs"
+   ],
+   "answerIndex": 1,
+   "explanation": "Tall racks can obstruct sprinkler spray patterns and increase the fuel load.",
+   "points": 1
+  },
+  {
+   "id": "onet-17-2111-02-17",
+   "skillId": "work-4-a-2-b-2-e-4",
+   "form": "A",
+   "type": "short",
+   "difficulty": 2,
+   "prompt": "Outline a basic fire prevention plan for a small bakery with ovens and dry flour storage.",
+   "checklist": [
+    "List clear exit routes and keep them unobstructed",
+    "Identify ignition sources and keep flour dust controlled",
+    "Specify suitable extinguishers and staff response steps"
+   ],
+   "points": 3
+  },
+  {
+   "id": "onet-17-2111-02-18",
+   "skillId": "work-4-a-1-b-2-e-12",
+   "form": "A",
+   "type": "short",
+   "difficulty": 2,
+   "prompt": "List three things to check when inspecting a building's fire alarm and sprinkler system.",
+   "checklist": [
+    "Check control panels show normal status with no faults",
+    "Verify sprinkler heads are unobstructed and undamaged",
+    "Confirm pull stations and alarms are accessible and clear"
+   ],
+   "points": 3
+  },
+  {
+   "id": "onet-17-2111-02-19",
+   "skillId": "sw-autodesk-autocad",
+   "form": "A",
+   "type": "short",
+   "difficulty": 2,
+   "prompt": "List three good AutoCAD practices when drafting a fire protection floor plan.",
+   "checklist": [
+    "Place alarms, sprinklers, and walls on separate layers",
+    "Use reusable blocks for standard fire safety symbols",
+    "Include a clear legend and scale on the layout"
+   ],
+   "points": 3
+  },
+  {
+   "id": "onet-17-2111-02-20",
+   "skillId": "work-4-a-4-b-6-i-3",
+   "form": "A",
+   "type": "practical",
+   "difficulty": 3,
+   "prompt": "Practical task: Draft a short safety advisory memo to an architect reviewing a two-story retail store layout.",
+   "checklist": [
+    "Identify the occupancy type and main fire hazards",
+    "Check that exit routes and door swings support fast evacuation",
+    "Recommend appropriate detection and alarm coverage",
+    "Specify sprinkler protection suitable for retail display heights",
+    "Note any fire-rated barriers needed between storage and sales areas"
+   ],
+   "points": 5
+  }
+ ]
+}

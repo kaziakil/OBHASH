@@ -1,0 +1,336 @@
+{
+ "roleId": "onet-17-2131-00",
+ "reviewed": false,
+ "questions": [
+  {
+   "id": "onet-17-2131-00-01",
+   "skillId": "work-4-a-1-b-2-c-4",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 2,
+   "prompt": "A supplier delivers a new batch of aluminum alloy plates. Which test checks their resistance to sudden impact?",
+   "options": [
+    "Salt spray cabinet test for surface rusting",
+    "Electrical conductivity meter test at room temp",
+    "Optical gloss test on the painted outer coating",
+    "Charpy impact test"
+   ],
+   "answerIndex": 3,
+   "explanation": "The Charpy test measures energy absorbed during a sudden fracture.",
+   "points": 1
+  },
+  {
+   "id": "onet-17-2131-00-02",
+   "skillId": "work-4-a-1-b-2-c-4",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 3,
+   "prompt": "You need to verify the hardness of a heat-treated steel gear. Which method is standard?",
+   "options": [
+    "Drop-weight tear test on the entire gearbox",
+    "Melting point test inside a laboratory furnace",
+    "Rockwell hardness test",
+    "Visual color check under fluorescent shop light"
+   ],
+   "answerIndex": 2,
+   "explanation": "Rockwell testing measures indentation resistance directly.",
+   "points": 1
+  },
+  {
+   "id": "onet-17-2131-00-03",
+   "skillId": "work-4-a-2-a-3-b-4",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 1,
+   "prompt": "A product plan replaces thick steel brackets with fiberglass composite. What environmental implication must you evaluate?",
+   "options": [
+    "End-of-life recyclability",
+    "Whether the factory parking lot is paved",
+    "The font size used on the engineering blueprint",
+    "The color of the shipping tape on the cartons"
+   ],
+   "answerIndex": 0,
+   "explanation": "Thermoset composites are much harder to recycle than steel.",
+   "points": 1
+  },
+  {
+   "id": "onet-17-2131-00-04",
+   "skillId": "work-4-a-2-a-3-b-4",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 2,
+   "prompt": "Two adhesives meet bond strength specs, but Adhesive B emits high VOCs during curing. How should you evaluate them?",
+   "options": [
+    "Pick Adhesive B solely because it dries 5 seconds faster",
+    "Ignore VOCs because they disappear after the box is sealed",
+    "Favor lower-VOC Adhesive A",
+    "Test neither adhesive and switch to masking tape"
+   ],
+   "answerIndex": 2,
+   "explanation": "Evaluating health and environmental impact is part of responsible material selection.",
+   "points": 1
+  },
+  {
+   "id": "onet-17-2131-00-05",
+   "skillId": "work-4-a-4-b-6-e-9",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 2,
+   "prompt": "Machined parts are rusting in storage before assembly. Which process change best prevents this?",
+   "options": [
+    "Leave the parts outside so rain washes off cutting oil",
+    "Store the bare steel parts in a warmer, humid room",
+    "Switch to unplated bolts on the finished product",
+    "Add corrosion-inhibitor coating"
+   ],
+   "answerIndex": 3,
+   "explanation": "A thin protective coating blocks moisture and oxygen from bare steel.",
+   "points": 1
+  },
+  {
+   "id": "onet-17-2131-00-06",
+   "skillId": "work-4-a-4-b-6-e-9",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 3,
+   "prompt": "Injection molding cycle time is too long because thick walls cool slowly. What design change improves efficiency?",
+   "options": [
+    "Double the mold clamping pressure indefinitely",
+    "Switch the shipping pallet from wood to plastic",
+    "Turn off the cooling water lines inside the mold",
+    "Reduce wall thickness"
+   ],
+   "answerIndex": 3,
+   "explanation": "Thinner, uniform walls cool faster and reduce cycle time and warpage.",
+   "points": 1
+  },
+  {
+   "id": "onet-17-2131-00-07",
+   "skillId": "excel",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 1,
+   "prompt": "In Excel, column A lists raw material tests and column B lists tensile strength (MPa). Which formula finds the minimum strength?",
+   "options": [
+    "=MAX(B2:B50) to return the single strongest sample",
+    "=MIN(B2:B50)",
+    "=AVERAGE(B2:B50) to find the middle reading",
+    "=SUM(B2:B50) to add all strengths together"
+   ],
+   "answerIndex": 1,
+   "explanation": "MIN returns the lowest observed strength in the sample set.",
+   "points": 1
+  },
+  {
+   "id": "onet-17-2131-00-08",
+   "skillId": "excel",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 2,
+   "prompt": "You want to visualize how elongation % (Y-axis) varies with carbon content % (X-axis) in Excel. Which chart is best?",
+   "options": [
+    "Pie chart showing each sample as a slice",
+    "Scatter plot",
+    "Stacked bar chart of sample serial numbers",
+    "Word cloud of the supplier test report comments"
+   ],
+   "answerIndex": 1,
+   "explanation": "A scatter plot shows the relationship between two continuous numeric variables.",
+   "points": 1
+  },
+  {
+   "id": "onet-17-2131-00-09",
+   "skillId": "sw-microsoft-powerpoint",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 2,
+   "prompt": "You are presenting material trade-offs to executives in PowerPoint. How should you design the comparison slide?",
+   "options": [
+    "Paste a full 20-page raw lab test log onto one slide",
+    "Compact table with highlights",
+    "Use 8-point font so every decimal fits on the screen",
+    "Remove all labels and numbers so the slide looks empty"
+   ],
+   "answerIndex": 1,
+   "explanation": "Concise tables highlight trade-offs so decision-makers can scan quickly.",
+   "points": 1
+  },
+  {
+   "id": "onet-17-2131-00-10",
+   "skillId": "sw-microsoft-powerpoint",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 3,
+   "prompt": "To show how a failure progressed from micro-crack to fracture in PowerPoint, what works best?",
+   "options": [
+    "A long paragraph of unformatted text filling the slide",
+    "Labeled sequential images",
+    "Three spinning 3D animations on unrelated bullet points",
+    "A single blank slide with only the word 'Fracture'"
+   ],
+   "answerIndex": 1,
+   "explanation": "Visual progression lets stakeholders see the failure mechanism immediately.",
+   "points": 1
+  },
+  {
+   "id": "onet-17-2131-00-11",
+   "skillId": "onet-engineering-and-technology",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 1,
+   "prompt": "What does the yield strength of a metal indicate?",
+   "options": [
+    "Start of permanent deformation",
+    "The exact temperature where the metal turns liquid",
+    "The maximum electrical current the wire can carry",
+    "The weight of one cubic meter of the solid alloy"
+   ],
+   "answerIndex": 0,
+   "explanation": "Beyond yield strength, the material will not return to its original shape.",
+   "points": 1
+  },
+  {
+   "id": "onet-17-2131-00-12",
+   "skillId": "onet-engineering-and-technology",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 2,
+   "prompt": "In polymer selection, what is a key advantage of thermoplastics over thermosets?",
+   "options": [
+    "Can be remelted and reshaped",
+    "Withstand much higher temperatures without softening",
+    "Cannot be recycled under any industrial process",
+    "Require permanent chemical curing that never reverses"
+   ],
+   "answerIndex": 0,
+   "explanation": "Thermoplastics soften on heating, allowing molding and recycling.",
+   "points": 1
+  },
+  {
+   "id": "onet-17-2131-00-13",
+   "skillId": "onet-mathematics",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 2,
+   "prompt": "A sample has a cross-sectional area of 50 mm² and breaks under a 25,000 N load. What is its ultimate tensile strength?",
+   "options": [
+    "250 MPa by dividing the load in half",
+    "1,250 MPa by multiplying load and area",
+    "50 MPa by dropping a zero from the force",
+    "500 MPa"
+   ],
+   "answerIndex": 3,
+   "explanation": "Stress equals force divided by area (25,000 N / 50 mm² = 500 MPa).",
+   "points": 1
+  },
+  {
+   "id": "onet-17-2131-00-14",
+   "skillId": "onet-mathematics",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 3,
+   "prompt": "Three supplier quotes give steel at $2.00/kg (10% scrap), $1.90/kg (20% scrap), and $2.10/kg (5% scrap). Which has the lowest effective cost per good kg?",
+   "options": [
+    "$2.10/kg at 5% scrap",
+    "$1.90/kg at 20% scrap because the sticker price is lowest",
+    "$2.00/kg at 10% scrap because it is the middle option",
+    "All three quotes have the exact same effective cost"
+   ],
+   "answerIndex": 0,
+   "explanation": "Effective cost: 2.10/0.95 is about 2.21, below 2.00/0.90 (about 2.22) and 1.90/0.80 (2.38).",
+   "points": 1
+  },
+  {
+   "id": "onet-17-2131-00-15",
+   "skillId": "onet-complex-problem-solving",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 1,
+   "prompt": "A lightweight alloy cuts vehicle weight by 15% but costs 40% more per part. How do you decide whether to adopt it?",
+   "options": [
+    "Reject it immediately because the unit price is higher",
+    "Adopt it automatically just because it is newer technology",
+    "Weigh cost vs. lifetime savings",
+    "Ignore both cost and fuel savings and flip a coin"
+   ],
+   "answerIndex": 2,
+   "explanation": "Balancing upfront material cost against efficiency gains gives the true business case.",
+   "points": 1
+  },
+  {
+   "id": "onet-17-2131-00-16",
+   "skillId": "onet-complex-problem-solving",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 2,
+   "prompt": "Finished ceramic tiles show hairline cracks after firing. What systematic approach finds the root cause?",
+   "options": [
+    "Increase the shipping box padding and ignore firing",
+    "Paint over the hairline cracks before boxing them",
+    "Check thermal profile and mix",
+    "Fire the tiles at twice the speed to save gas"
+   ],
+   "answerIndex": 2,
+   "explanation": "Cracking in ceramics usually stems from raw mix flaws or thermal shock during firing/cooling.",
+   "points": 1
+  },
+  {
+   "id": "onet-17-2131-00-17",
+   "skillId": "work-4-a-2-a-3-b-4",
+   "form": "A",
+   "type": "short",
+   "difficulty": 2,
+   "prompt": "A company plans to switch a product housing from aluminum to recycled polymer. List three technical or environmental checks to evaluate the plan.",
+   "checklist": [
+    "Compare mechanical strength, impact resistance, and thermal stability against specs",
+    "Assess manufacturing feasibility such as molding tooling and cycle time",
+    "Evaluate environmental impact, recyclability, and end-of-life disposal"
+   ],
+   "points": 3
+  },
+  {
+   "id": "onet-17-2131-00-18",
+   "skillId": "work-4-a-4-b-6-e-9",
+   "form": "A",
+   "type": "short",
+   "difficulty": 2,
+   "prompt": "A metal casting line has 8% porosity defects. Recommend three process or design changes to improve quality.",
+   "checklist": [
+    "Adjust pouring temperature, melt degassing, or mold venting",
+    "Modify gate and riser design to improve molten metal feeding",
+    "Tighten incoming alloy moisture and cleanliness controls"
+   ],
+   "points": 3
+  },
+  {
+   "id": "onet-17-2131-00-19",
+   "skillId": "excel",
+   "form": "A",
+   "type": "short",
+   "difficulty": 2,
+   "prompt": "Describe three Excel features you would use to compare cost and strength across 15 candidate materials.",
+   "checklist": [
+    "Formulas to compute strength-to-cost ratio for each material",
+    "Scatter plot to visualize strength vs. cost trade-offs",
+    "Conditional Formatting or sorting to highlight top candidates"
+   ],
+   "points": 3
+  },
+  {
+   "id": "onet-17-2131-00-20",
+   "skillId": "work-4-a-1-b-2-c-4",
+   "form": "A",
+   "type": "practical",
+   "difficulty": 3,
+   "prompt": "Practical task: Test an incoming batch of polymer pellets to verify they meet strength and molding specifications before production.",
+   "checklist": [
+    "Confirm batch certificate of analysis matches purchase specifications",
+    "Run moisture content and melt flow index checks on representative samples",
+    "Mold standard test bars under controlled parameters",
+    "Perform tensile and impact testing and record raw values",
+    "Compare results against spec limits and issue accept/reject disposition"
+   ],
+   "points": 5
+  }
+ ]
+}

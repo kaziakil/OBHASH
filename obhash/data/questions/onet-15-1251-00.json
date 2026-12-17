@@ -1,0 +1,336 @@
+{
+ "roleId": "onet-15-1251-00",
+ "reviewed": false,
+ "questions": [
+  {
+   "id": "onet-15-1251-00-01",
+   "skillId": "work-4-a-2-b-2-b-7",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 2,
+   "prompt": "A program that reads a 2 GB file is slow because it loads the whole file into memory first. It must keep the same output. What change helps most?",
+   "options": [
+    "Add more print statements to find the slow line",
+    "Read and process the file one line or block at a time",
+    "Rename the variables so the code reads better",
+    "Run the program twice and keep the faster result"
+   ],
+   "answerIndex": 1,
+   "explanation": "Streaming the file keeps memory use low and speed steady. The other changes do not reduce the work or memory the program needs.",
+   "points": 1
+  },
+  {
+   "id": "onet-15-1251-00-02",
+   "skillId": "work-4-a-2-b-2-b-7",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 3,
+   "prompt": "A billing program is slow. A profile shows 90% of the time is spent in one function that is called inside a loop and re-calculates the same tax table on every pass. Which change is best?",
+   "options": [
+    "Rewrite the whole program in another language first",
+    "Add a pause so the system does not overheat in use",
+    "Calculate the tax table once before the loop and reuse it",
+    "Split the loop into two loops that each run the full table"
+   ],
+   "answerIndex": 2,
+   "explanation": "The cost comes from repeated identical work. Moving it out of the loop removes it without risk. A full rewrite is costly and may not fix the cause.",
+   "points": 1
+  },
+  {
+   "id": "onet-15-1251-00-03",
+   "skillId": "work-4-a-3-b-1-a-3",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 1,
+   "prompt": "Which of these best describes what a variable is in a program?",
+   "options": [
+    "A fixed instruction that the computer runs only one time at the start",
+    "A comment that explains a line of code for other developers on the team",
+    "A file where the finished program is stored after it has been saved",
+    "A named place that holds a value, which can change while the program runs"
+   ],
+   "answerIndex": 3,
+   "explanation": "A variable stores a value under a name so the code can use and change it later. The other options describe different things.",
+   "points": 1
+  },
+  {
+   "id": "onet-15-1251-00-04",
+   "skillId": "work-4-a-3-b-1-a-3",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 2,
+   "prompt": "A function should return the larger of two numbers, but `def biggest(a, b): if a > b: return b else: return a` always gives the smaller one. What is the fix?",
+   "options": [
+    "Change the name of the function to smallest",
+    "Return a when a > b, and b otherwise",
+    "Swap the two function arguments each time it is called",
+    "Add a second else branch that returns zero for equal numbers"
+   ],
+   "answerIndex": 1,
+   "explanation": "The branches are reversed. Renaming would hide the error, and the other changes leave the wrong comparison in place.",
+   "points": 1
+  },
+  {
+   "id": "onet-15-1251-00-05",
+   "skillId": "work-4-a-1-b-2-h-3",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 2,
+   "prompt": "You are told to test a new report feature before release. Which test finds the most about whether it works for real users?",
+   "options": [
+    "Run it once with the data you used while writing it",
+    "Read the code again and decide that it looks right",
+    "Ask a colleague to say whether the feature is probably fine",
+    "Try typical data and odd data, such as empty or huge input"
+   ],
+   "answerIndex": 3,
+   "explanation": "Testing with many kinds of input finds failures that a single happy case or a code read-through misses.",
+   "points": 1
+  },
+  {
+   "id": "onet-15-1251-00-06",
+   "skillId": "work-4-a-1-b-2-h-3",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 3,
+   "prompt": "After a change, a feature that used to work now fails. Your new tests all pass. What is the most useful next step?",
+   "options": [
+    "Delete the failing feature test so the suite is green",
+    "Release it anyway, because the new tests pass",
+    "Undo all changes made in the project over the past month",
+    "Rerun older tests and add one that reproduces the failure"
+   ],
+   "answerIndex": 3,
+   "explanation": "A failure in older behaviour is a regression. Reproducing it in a test proves the cause and the fix. Removing the test only hides the problem.",
+   "points": 1
+  },
+  {
+   "id": "onet-15-1251-00-07",
+   "skillId": "python-pandas",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 1,
+   "prompt": "In Python, you want to run a block of code once for each item in a list called `orders`. Which line starts that loop?",
+   "options": [
+    "for order in orders:",
+    "while orders in order:",
+    "repeat orders each order",
+    "loop(orders, order):"
+   ],
+   "answerIndex": 0,
+   "explanation": "A `for ... in ...:` statement visits each item in turn. The others are not valid Python loop syntax for this.",
+   "points": 1
+  },
+  {
+   "id": "onet-15-1251-00-08",
+   "skillId": "python-pandas",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 2,
+   "prompt": "A Python script reads a number typed by a user with `age = input()` and then runs `age + 1`. It fails with a type error. Why?",
+   "options": [
+    "Convert the text to a number first, for example with int()",
+    "The plus sign cannot be used in Python scripts that read user input",
+    "The variable name age is reserved by Python and cannot be reused",
+    "The script needs to import the age module before it can add anything to it"
+   ],
+   "answerIndex": 0,
+   "explanation": "input() returns a string. Adding a number to text is a type error until the text is converted, for example with int().",
+   "points": 1
+  },
+  {
+   "id": "onet-15-1251-00-09",
+   "skillId": "sql",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 2,
+   "prompt": "A table has a column `status` with the values 'open' and 'closed'. Which SQL query returns only the open rows?",
+   "options": [
+    "SELECT * FROM tickets HAVING open;",
+    "SELECT open FROM tickets WHERE status;",
+    "SELECT * FROM tickets ORDER BY status = 'closed';",
+    "SELECT * FROM tickets WHERE status = 'open';"
+   ],
+   "answerIndex": 3,
+   "explanation": "WHERE filters rows by a condition. ORDER BY only sorts, and the other forms are not valid ways to filter.",
+   "points": 1
+  },
+  {
+   "id": "onet-15-1251-00-10",
+   "skillId": "sql",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 3,
+   "prompt": "You must list each customer and the number of orders they placed, including customers with no orders. Which approach fits?",
+   "options": [
+    "INNER JOIN customers to orders and group by customer with a count",
+    "Select only from the orders table and count the rows overall",
+    "LEFT JOIN customers to orders, then group and count the order ids",
+    "Select the customers and add the order dates together by customer"
+   ],
+   "answerIndex": 2,
+   "explanation": "A LEFT JOIN keeps customers that have no orders, and counting the order id gives 0 for them. An INNER JOIN would drop them.",
+   "points": 1
+  },
+  {
+   "id": "onet-15-1251-00-11",
+   "skillId": "onet-computers-and-electronics",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 1,
+   "prompt": "A computer has 8 GB of memory and 500 GB of disk space. Which is the better description of what memory is used for?",
+   "options": [
+    "Holding the data and programs that are in use right now",
+    "Storing files permanently after the computer is turned off",
+    "Connecting the computer to the local network or the internet",
+    "Showing the picture on the screen for the person using it"
+   ],
+   "answerIndex": 0,
+   "explanation": "Memory (RAM) keeps what is in use at the moment and is lost on power-off. Disk space stores files long-term.",
+   "points": 1
+  },
+  {
+   "id": "onet-15-1251-00-12",
+   "skillId": "onet-computers-and-electronics",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 2,
+   "prompt": "A program works on your laptop but crashes on a server that has less memory. What should you check first?",
+   "options": [
+    "Whether the laptop screen is larger than the server screen",
+    "Whether the code editor on the server is the same version",
+    "How much memory the program uses when it runs with real data",
+    "The colour theme in the program’s settings file on the server"
+   ],
+   "answerIndex": 2,
+   "explanation": "A smaller memory limit can make a program that fits on a laptop fail. Memory use with real data is the first thing to measure.",
+   "points": 1
+  },
+  {
+   "id": "onet-15-1251-00-13",
+   "skillId": "onet-mathematics",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 2,
+   "prompt": "A shop gives a 20% discount on a price of 80. What is the price after the discount?",
+   "options": [
+    "64",
+    "60",
+    "16",
+    "100"
+   ],
+   "answerIndex": 0,
+   "explanation": "20% of 80 is 16, and 80 - 16 = 64. 16 is the discount, not the new price.",
+   "points": 1
+  },
+  {
+   "id": "onet-15-1251-00-14",
+   "skillId": "onet-mathematics",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 3,
+   "prompt": "A function must handle numbers from 1 to 100 and group them into pages of 10 items. For item number n (starting at 1), which expression gives the page number, starting at page 1?",
+   "options": [
+    "n // 10",
+    "n % 10 + 1",
+    "(n - 1) // 10 + 1",
+    "(n + 1) // 10"
+   ],
+   "answerIndex": 2,
+   "explanation": "Subtracting 1 first makes items 1 to 10 fall on page 1. n // 10 puts item 10 on page 2, and n % 10 gives the place within a page, not the page.",
+   "points": 1
+  },
+  {
+   "id": "onet-15-1251-00-15",
+   "skillId": "onet-programming",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 1,
+   "prompt": "Which description fits a loop best?",
+   "options": [
+    "Code that runs only when an error happens in the program",
+    "Code that repeats until a condition is met or all items are processed",
+    "A message that the program shows to the user at the end",
+    "A name that stands for one value that never changes"
+   ],
+   "answerIndex": 1,
+   "explanation": "A loop repeats a block of code. The other options describe error handling, output and a constant.",
+   "points": 1
+  },
+  {
+   "id": "onet-15-1251-00-16",
+   "skillId": "onet-programming",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 2,
+   "prompt": "A program has the same 15 lines copied in four places. A rule in them must change. What is the best way to organise the code?",
+   "options": [
+    "Change all four copies and hope that they stay the same later",
+    "Put the lines in one function and call it from the four places",
+    "Comment out three of the copies and keep one copy active",
+    "Move the four copies to one file without changing them"
+   ],
+   "answerIndex": 1,
+   "explanation": "One function means one place to change, so the copies cannot drift apart. Changing four copies by hand invites mistakes.",
+   "points": 1
+  },
+  {
+   "id": "onet-15-1251-00-17",
+   "skillId": "work-4-a-3-b-1-a-3",
+   "form": "A",
+   "type": "short",
+   "difficulty": 2,
+   "prompt": "A teammate reports a bug in code you wrote last month. Describe how you would find and fix the cause.",
+   "checklist": [
+    "Reproduces the bug with the same input and steps the teammate used",
+    "Finds the cause, for example by reading the code path, using a debugger or adding logs, instead of guessing",
+    "Makes the fix, then reruns the failing case and the existing tests to be sure nothing else broke"
+   ],
+   "points": 3
+  },
+  {
+   "id": "onet-15-1251-00-18",
+   "skillId": "work-4-a-1-b-2-h-3",
+   "form": "A",
+   "type": "short",
+   "difficulty": 2,
+   "prompt": "You finished a new function. Explain how you would test it before handing it to others.",
+   "checklist": [
+    "Tests normal cases with expected results",
+    "Tests edge cases, such as empty, zero, very large or wrong-type input",
+    "Writes the tests so they can be run again later, for example as automated tests"
+   ],
+   "points": 3
+  },
+  {
+   "id": "onet-15-1251-00-19",
+   "skillId": "python-pandas",
+   "form": "A",
+   "type": "short",
+   "difficulty": 2,
+   "prompt": "A Python script must read a CSV of sales and print the total per region. Describe how you would write it.",
+   "checklist": [
+    "Reads the file, for example with the csv module or pandas",
+    "Groups or adds the amounts by region, for example with a dictionary or groupby",
+    "Handles problems such as missing values or a bad number, then prints the result"
+   ],
+   "points": 3
+  },
+  {
+   "id": "onet-15-1251-00-20",
+   "skillId": "work-4-a-2-b-2-b-7",
+   "form": "A",
+   "type": "practical",
+   "difficulty": 3,
+   "prompt": "Practical task: An existing program takes 5 minutes to run and users complain. Describe, in order, how you would make it faster without changing its results.",
+   "checklist": [
+    "Measures how long it takes now and keeps the current output as a reference",
+    "Uses a profiler or timing to find where the time is spent",
+    "Changes the slowest part first, for example removing repeated work or using a better method",
+    "Runs it again and checks that the output is identical to the reference",
+    "Measures the new time and stops when it is fast enough, keeping the change small and easy to review"
+   ],
+   "points": 5
+  }
+ ]
+}

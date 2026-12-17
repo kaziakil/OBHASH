@@ -1,0 +1,336 @@
+{
+ "roleId": "onet-19-2043-00",
+ "reviewed": false,
+ "questions": [
+  {
+   "id": "onet-19-2043-00-01",
+   "skillId": "work-4-a-1-a-1-h-1",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 2,
+   "prompt": "When studying how a watershed responds to an intense storm, what does a steep rising limb on a stream hydrograph indicate?",
+   "options": [
+    "Rapid runoff",
+    "Slow deep groundwater seeping over six months",
+    "Complete evaporation before rain hits the ground",
+    "A permanent blockage turning the stream dry"
+   ],
+   "answerIndex": 0,
+   "explanation": "Fast runoff from saturated or paved ground makes discharge spike quickly.",
+   "points": 1
+  },
+  {
+   "id": "onet-19-2043-00-02",
+   "skillId": "work-4-a-1-a-1-h-1",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 3,
+   "prompt": "You are investigating whether pumping a new supply well lowers water levels in a nearby wetland. What should you monitor?",
+   "options": [
+    "The brand logo painted on the pump motor housing",
+    "Pumping and water levels",
+    "Only the outdoor air temperature once every July",
+    "The color of gravel used along the driveway"
+   ],
+   "answerIndex": 1,
+   "explanation": "Tracking both pumping rates and piezometer levels reveals hydraulic connection.",
+   "points": 1
+  },
+  {
+   "id": "onet-19-2043-00-03",
+   "skillId": "work-4-a-2-b-2-s-6",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 1,
+   "prompt": "When planning a year-long groundwater quality study, why include both wet-season and dry-season sampling rounds?",
+   "options": [
+    "To double the amount of driving required each year",
+    "To skip calibrating meters during dry summer months",
+    "Captures seasonal swings",
+    "To ensure every sample returns identical numbers"
+   ],
+   "answerIndex": 2,
+   "explanation": "Recharge and dilution shift groundwater levels and chemistry seasonally.",
+   "points": 1
+  },
+  {
+   "id": "onet-19-2043-00-04",
+   "skillId": "work-4-a-2-b-2-s-6",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 2,
+   "prompt": "Before installing observation wells across a valley floor, what helps pick representative locations?",
+   "options": [
+    "Choosing spots closest to the coffee shop parking lot",
+    "Placing all five wells within two meters of each other",
+    "Hydrogeologic map",
+    "Picking random points without looking at terrain"
+   ],
+   "answerIndex": 2,
+   "explanation": "Geology and flow directions ensure wells monitor the intended aquifer.",
+   "points": 1
+  },
+  {
+   "id": "onet-19-2043-00-05",
+   "skillId": "work-4-a-3-b-6-h-18",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 2,
+   "prompt": "While recording manual stream discharge measurements in a field log, you discover a typo in an earlier entry. How should you fix it?",
+   "options": [
+    "Apply correction fluid over the original written number",
+    "Tear the entire page out of the bound logbook",
+    "Erase the entry so no trace remains visible",
+    "Strikeout and initial"
+   ],
+   "answerIndex": 3,
+   "explanation": "A single-line strikeout with date and initials maintains an audit trail.",
+   "points": 1
+  },
+  {
+   "id": "onet-19-2043-00-06",
+   "skillId": "work-4-a-3-b-6-h-18",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 3,
+   "prompt": "When logging automated pressure transducer data downloaded from a river gauge, what metadata must accompany the file?",
+   "options": [
+    "Only the first name of the person driving the truck",
+    "Site ID and datum",
+    "The exact weight of the laptop computer used",
+    "A guess at the weather from three weeks prior"
+   ],
+   "answerIndex": 1,
+   "explanation": "Clear site IDs, timestamps, and elevation datums keep records usable.",
+   "points": 1
+  },
+  {
+   "id": "onet-19-2043-00-07",
+   "skillId": "excel",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 1,
+   "prompt": "In Excel, you have 365 daily river flow readings and want the total count of days exceeding a flood threshold. Which function works?",
+   "options": [
+    "=COUNTIF",
+    "=SUM to add together the dates inside column A",
+    "=AVERAGE to locate the single highest flood day",
+    "=MIN to display the driest afternoon of summer"
+   ],
+   "answerIndex": 0,
+   "explanation": "COUNTIF counts cells matching a specified numerical condition.",
+   "points": 1
+  },
+  {
+   "id": "onet-19-2043-00-08",
+   "skillId": "excel",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 2,
+   "prompt": "You want to visualize monthly rainfall bars alongside a river discharge line in Excel. Which chart type works best?",
+   "options": [
+    "Pie chart dividing total rain into colored slices",
+    "Radar chart linking random station ID codes",
+    "3D exploded bar chart with rotated text labels",
+    "Combo chart"
+   ],
+   "answerIndex": 3,
+   "explanation": "Combo charts show two different scales or related time series clearly.",
+   "points": 1
+  },
+  {
+   "id": "onet-19-2043-00-09",
+   "skillId": "python-pandas",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 2,
+   "prompt": "In Python, which library is most widely used to load time-indexed hydrologic CSV logs and resample hourly data to daily means?",
+   "options": [
+    "turtle for drawing simple geometric lines onscreen",
+    "random for generating coin flip trial outcomes",
+    "pandas",
+    "winsound for playing audio tones on laptops"
+   ],
+   "answerIndex": 2,
+   "explanation": "pandas handles datetime indexing, missing values, and resampling smoothly.",
+   "points": 1
+  },
+  {
+   "id": "onet-19-2043-00-10",
+   "skillId": "python-pandas",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 3,
+   "prompt": "You write a Python script that reads stream gauge files from ten stations and crashes when one file is missing. What helps?",
+   "options": [
+    "Hardcoding your own laptop desktop path forever",
+    "Deleting all warning messages from the script",
+    "Putting an infinite loop around the read line",
+    "try and except"
+   ],
+   "answerIndex": 3,
+   "explanation": "try and except handles missing files gracefully without stopping the batch.",
+   "points": 1
+  },
+  {
+   "id": "onet-19-2043-00-11",
+   "skillId": "onet-mathematics",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 1,
+   "prompt": "A rectangular stream cross-section is 4 meters wide with an average depth of 1.5 meters and water velocity of 2 meters per second. What is the discharge?",
+   "options": [
+    "12 cubic meters per second",
+    "7.5 cubic meters per second by adding numbers",
+    "6 cubic meters per second by ignoring velocity",
+    "3 cubic meters per second by dividing width in half"
+   ],
+   "answerIndex": 0,
+   "explanation": "Discharge equals width times depth times velocity, so 4 times 1.5 times 2 equals 12.",
+   "points": 1
+  },
+  {
+   "id": "onet-19-2043-00-12",
+   "skillId": "onet-mathematics",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 2,
+   "prompt": "If a watershed of 10 square kilometers receives 20 millimeters of rain and 25 percent becomes runoff, how much runoff depth occurs?",
+   "options": [
+    "2.5 mm by cutting the rainfall rate in half",
+    "15 mm by subtracting five from the total",
+    "5 mm",
+    "20 mm by assuming no water infiltrates soil"
+   ],
+   "answerIndex": 2,
+   "explanation": "25 percent of 20 mm equals 5 mm of direct runoff.",
+   "points": 1
+  },
+  {
+   "id": "onet-19-2043-00-13",
+   "skillId": "onet-physics",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 2,
+   "prompt": "According to Darcy's law for groundwater flow, what happens to flow rate if the hydraulic gradient doubles while other factors stay fixed?",
+   "options": [
+    "It drops to half of the starting value",
+    "It stays fixed regardless of pressure slope",
+    "It falls immediately to zero across the aquifer",
+    "It doubles"
+   ],
+   "answerIndex": 3,
+   "explanation": "Darcy's law states flow rate is directly proportional to hydraulic gradient.",
+   "points": 1
+  },
+  {
+   "id": "onet-19-2043-00-14",
+   "skillId": "onet-physics",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 3,
+   "prompt": "Why does increasing urban pavement generally increase peak flood discharge in a nearby creek?",
+   "options": [
+    "Reduces infiltration",
+    "Increases evaporation from cold underground rock",
+    "Stops raindrops from falling onto city streets",
+    "Widens the natural channel automatically each year"
+   ],
+   "answerIndex": 0,
+   "explanation": "Impervious surfaces prevent soil absorption and speed stormwater into streams.",
+   "points": 1
+  },
+  {
+   "id": "onet-19-2043-00-15",
+   "skillId": "critical-thinking",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 1,
+   "prompt": "A river gauge suddenly displays a perfectly flat constant water level for 48 hours during a major rainstorm. What is the best first check?",
+   "options": [
+    "Assume the rain avoided only that exact sensor",
+    "Check sensor or blockage",
+    "Publish the flat line as proof of drought",
+    "Delete all historical records from the previous month"
+   ],
+   "answerIndex": 1,
+   "explanation": "Frozen floats, debris, or power faults commonly produce flatlined gauge data.",
+   "points": 1
+  },
+  {
+   "id": "onet-19-2043-00-16",
+   "skillId": "critical-thinking",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 2,
+   "prompt": "Two hydrologists compute different groundwater flow directions from the same wells. What datum error commonly causes this?",
+   "options": [
+    "Different brands of rubber boots worn in field",
+    "Unaligned well elevations",
+    "Using blue ink instead of black inside notebooks",
+    "Measuring air temperature at slightly different hours"
+   ],
+   "answerIndex": 1,
+   "explanation": "Hydraulic head must share a common vertical reference datum.",
+   "points": 1
+  },
+  {
+   "id": "onet-19-2043-00-17",
+   "skillId": "work-4-a-2-b-2-s-6",
+   "form": "A",
+   "type": "short",
+   "difficulty": 2,
+   "prompt": "Describe the key steps to plan a year-long surface water and groundwater monitoring study for an agricultural watershed.",
+   "checklist": [
+    "Define clear research questions, target contaminants, and seasonal goals",
+    "Select representative stream and well sites using maps and flow paths",
+    "Establish standardized sampling protocols, QA/QC blanks, and a backup plan"
+   ],
+   "points": 3
+  },
+  {
+   "id": "onet-19-2043-00-18",
+   "skillId": "work-4-a-3-b-6-h-18",
+   "form": "A",
+   "type": "short",
+   "difficulty": 2,
+   "prompt": "Explain the essential practices for recording, verifying, and archiving field data from automated stream gauges.",
+   "checklist": [
+    "Document site IDs, timestamps, time zones, units, and vertical datum clearly",
+    "Use manual staff-gauge checks to verify and correct sensor drift over time",
+    "Preserve untouched raw files and log every edit or correction transparently"
+   ],
+   "points": 3
+  },
+  {
+   "id": "onet-19-2043-00-19",
+   "skillId": "excel",
+   "form": "A",
+   "type": "short",
+   "difficulty": 2,
+   "prompt": "Outline how you would organize an Excel workbook to store and analyze daily rainfall and streamflow data across one year.",
+   "checklist": [
+    "Keep raw daily readings in one structured table with consistent date formatting",
+    "Use formulas to compute monthly totals, averages, and threshold exceedances",
+    "Build a combo chart pairing rainfall bars with the streamflow hydrograph line"
+   ],
+   "points": 3
+  },
+  {
+   "id": "onet-19-2043-00-20",
+   "skillId": "work-4-a-1-a-1-h-1",
+   "form": "A",
+   "type": "practical",
+   "difficulty": 3,
+   "prompt": "Practical task: Outline your research workflow to investigate how land-use change affects peak runoff in a small urbanizing watershed.",
+   "checklist": [
+    "Gather historical land-cover maps, rainfall records, and stream discharge data",
+    "Compare peak flows and timing across storms before and after urban growth",
+    "Normalize comparisons for storm intensity, duration, and antecedent moisture",
+    "Run a hydrologic model or statistical check to isolate land-use impacts",
+    "Summarize findings, uncertainties, and green-infrastructure recommendations"
+   ],
+   "points": 5
+  }
+ ]
+}

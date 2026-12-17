@@ -1,0 +1,336 @@
+{
+ "roleId": "onet-15-2041-01",
+ "reviewed": false,
+ "questions": [
+  {
+   "id": "onet-15-2041-01-01",
+   "skillId": "work-4-a-2-a-4-d-2",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 2,
+   "prompt": "A trial shows blood pressure fell by 8 points on average in the treated group and by 6 in the control group. What should you check before saying the drug works?",
+   "options": [
+    "Whether the 2-point difference is beyond chance",
+    "Whether the treated group looks happier in photos",
+    "Whether the control group had the same age as you",
+    "Whether the drug cost is lower than other drugs"
+   ],
+   "answerIndex": 0,
+   "explanation": "The result is the difference between groups, and it must be judged against random variation. Cost and photos do not show an effect.",
+   "points": 1
+  },
+  {
+   "id": "onet-15-2041-01-02",
+   "skillId": "work-4-a-2-a-4-d-2",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 3,
+   "prompt": "A study finds that people who drink coffee have a higher rate of heart disease. Smokers drink more coffee. What is the issue?",
+   "options": [
+    "Smoking may explain the link, so adjust for it",
+    "Coffee clearly causes heart disease in all people",
+    "Heart disease causes people to drink coffee",
+    "The finding cannot be used in any further study"
+   ],
+   "answerIndex": 0,
+   "explanation": "Smoking is a confounder related to both coffee and disease. Adjusting for it gives a fairer comparison.",
+   "points": 1
+  },
+  {
+   "id": "onet-15-2041-01-03",
+   "skillId": "work-4-a-2-a-4-f-1",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 1,
+   "prompt": "Patients in a trial are measured every month for a year, and some miss visits. Which approach handles the repeated data best?",
+   "options": [
+    "Use only the patients who attended every visit",
+    "Average all the measurements into one number per group",
+    "A mixed-effects model using all measurements",
+    "Delete the last visit of all patients to match the others"
+   ],
+   "answerIndex": 2,
+   "explanation": "Mixed-effects models use all the data from each patient and allow for repeated measurements. Using only complete cases can bias results.",
+   "points": 1
+  },
+  {
+   "id": "onet-15-2041-01-04",
+   "skillId": "work-4-a-2-a-4-f-1",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 2,
+   "prompt": "In a survival study, some patients are still alive at the end. How should these be treated?",
+   "options": [
+    "As if they died at the end of the study",
+    "As if they had been cured by the treatment",
+    "As missing, so that they are removed",
+    "As censored, with the time observed"
+   ],
+   "answerIndex": 3,
+   "explanation": "Censored data carries information that the patient survived at least that long. Survival methods use it correctly.",
+   "points": 1
+  },
+  {
+   "id": "onet-15-2041-01-05",
+   "skillId": "work-4-a-3-b-6-c-1",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 2,
+   "prompt": "You present trial results to doctors who are not statisticians. What helps them most?",
+   "options": [
+    "The full formulas of the model that was used",
+    "The effect size and what it means",
+    "A list of the software versions in your analysis",
+    "Only the p-value, since it states the answer"
+   ],
+   "answerIndex": 1,
+   "explanation": "Doctors need the effect size and its meaning. A p-value alone does not say how big or important a result is.",
+   "points": 1
+  },
+  {
+   "id": "onet-15-2041-01-06",
+   "skillId": "work-4-a-3-b-6-c-1",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 3,
+   "prompt": "A confidence interval for a drug effect is from -1 to 9 points. How should you describe the result?",
+   "options": [
+    "The effect is exactly 4 points",
+    "The effect is uncertain, and may be zero or large",
+    "The drug definitely works",
+    "The drug definitely does not work"
+   ],
+   "answerIndex": 1,
+   "explanation": "An interval that includes zero means no effect is possible, and the range shows the effect could also be large.",
+   "points": 1
+  },
+  {
+   "id": "onet-15-2041-01-07",
+   "skillId": "python-pandas",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 1,
+   "prompt": "In Python with pandas, you want the median `age` of rows where `group` equals 'treated'. Which line does this?",
+   "options": [
+    "df[df.group == 'treated'].age.median()",
+    "df.age.median(group = 'treated')",
+    "df.median(age == 'treated')",
+    "median(df.age).where('treated')"
+   ],
+   "answerIndex": 0,
+   "explanation": "Filter the rows first, then take the median of age. The others are not valid pandas syntax.",
+   "points": 1
+  },
+  {
+   "id": "onet-15-2041-01-08",
+   "skillId": "python-pandas",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 2,
+   "prompt": "A Python script that calculates a p-value gives a different answer each time it runs, with a randomised test. How do you make it repeatable?",
+   "options": [
+    "Run it once and keep only the first answer",
+    "Remove the random step from the test",
+    "Round all results to one decimal place",
+    "Set a random seed at the start"
+   ],
+   "answerIndex": 3,
+   "explanation": "A fixed seed makes random steps give the same results on each run, so others can reproduce them.",
+   "points": 1
+  },
+  {
+   "id": "onet-15-2041-01-09",
+   "skillId": "sql",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 2,
+   "prompt": "A table `visits` has patient_id, visit_date and weight. Which SQL gives each patient's first visit date?",
+   "options": [
+    "SELECT patient_id, visit_date FROM visits WHERE MIN(date);",
+    "SELECT MIN(patient_id) FROM visits GROUP BY visit_date;",
+    "SELECT patient_id FROM visits ORDER BY MIN;",
+    "SELECT patient_id, MIN(visit_date) FROM visits GROUP BY patient_id;"
+   ],
+   "answerIndex": 3,
+   "explanation": "Group by patient and take the earliest date. The others use aggregate functions in the wrong place.",
+   "points": 1
+  },
+  {
+   "id": "onet-15-2041-01-10",
+   "skillId": "sql",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 3,
+   "prompt": "You want patients who have at least 3 visits. Which SQL does this?",
+   "options": [
+    "SELECT patient_id FROM visits WHERE COUNT(*) >= 3;",
+    "SELECT COUNT(*) FROM visits ORDER BY patient_id >= 3;",
+    "SELECT patient_id FROM visits GROUP BY patient_id HAVING COUNT(*) >= 3;",
+    "SELECT patient_id FROM visits GROUP BY COUNT(*) >= 3;"
+   ],
+   "answerIndex": 2,
+   "explanation": "HAVING filters groups after counting. WHERE cannot use COUNT.",
+   "points": 1
+  },
+  {
+   "id": "onet-15-2041-01-11",
+   "skillId": "onet-mathematics",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 1,
+   "prompt": "A treatment succeeds in 12 of 40 patients. What is the success rate?",
+   "options": [
+    "12%",
+    "33%",
+    "30%",
+    "40%"
+   ],
+   "answerIndex": 2,
+   "explanation": "12 / 40 = 0.30, or 30%. 33% would be 12 / 36.",
+   "points": 1
+  },
+  {
+   "id": "onet-15-2041-01-12",
+   "skillId": "onet-mathematics",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 2,
+   "prompt": "A disease affects 1 in 1,000 people. A test is 99% accurate for both positive and negative results. If a person tests positive, what is true?",
+   "options": [
+    "They almost certainly have the disease",
+    "They have exactly a 99% chance of disease",
+    "They may still be unlikely to have the disease",
+    "The result cannot be used for anything"
+   ],
+   "answerIndex": 2,
+   "explanation": "When a disease is rare, most positive results are false positives, even with a good test. The chance is far below 99%.",
+   "points": 1
+  },
+  {
+   "id": "onet-15-2041-01-13",
+   "skillId": "onet-computers-and-electronics",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 2,
+   "prompt": "A data file with patient records must be shared with a colleague outside the hospital. What is the safe approach?",
+   "options": [
+    "Send it by email so that it arrives quickly",
+    "De-identify it and follow the data agreement",
+    "Share it on a public website with a long address",
+    "Rename the file so that nobody can find it"
+   ],
+   "answerIndex": 1,
+   "explanation": "Patient data needs de-identification and a proper agreement. Insecure sharing exposes patient privacy.",
+   "points": 1
+  },
+  {
+   "id": "onet-15-2041-01-14",
+   "skillId": "onet-computers-and-electronics",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 3,
+   "prompt": "Your statistical software gives the same result as hand calculation for a small example but not for the full data set. What is the best next check?",
+   "options": [
+    "Trust the software, since it is tested by others",
+    "Check data handling, such as missing values",
+    "Trust the hand calculation, since it is simple",
+    "Delete the examples so no conflict is shown"
+   ],
+   "answerIndex": 1,
+   "explanation": "Differences between small and full data usually come from data issues. Checking them finds the cause.",
+   "points": 1
+  },
+  {
+   "id": "onet-15-2041-01-15",
+   "skillId": "work-4-a-3-b-6-c-5",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 1,
+   "prompt": "Your analysis plan for a trial must be written before the data is seen. Why?",
+   "options": [
+    "Because the data cannot be read without a plan",
+    "Because a plan makes the trial shorter",
+    "Because journals do not read results otherwise",
+    "To avoid choosing methods that favour a result"
+   ],
+   "answerIndex": 3,
+   "explanation": "A plan fixed in advance prevents choosing the analysis after seeing the results, which can produce false findings.",
+   "points": 1
+  },
+  {
+   "id": "onet-15-2041-01-16",
+   "skillId": "work-4-a-3-b-6-c-5",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 2,
+   "prompt": "A report from a trial should be useful to regulators. Which element is most important in the written analysis plan?",
+   "options": [
+    "The primary outcome and how it will be tested",
+    "The colour scheme of the graphs in the report",
+    "The names of all the staff in the team",
+    "A list of other studies of the same drug"
+   ],
+   "answerIndex": 0,
+   "explanation": "The primary outcome and test define what counts as success. The other items do not affect the validity.",
+   "points": 1
+  },
+  {
+   "id": "onet-15-2041-01-17",
+   "skillId": "work-4-a-2-a-4-f-1",
+   "form": "A",
+   "type": "short",
+   "difficulty": 2,
+   "prompt": "A study measures blood sugar in 200 patients at 4 times over a year. Explain how you would analyse changes over time.",
+   "checklist": [
+    "Uses a method for repeated measures, such as a mixed-effects or longitudinal model",
+    "Checks assumptions and handles missing visits in a stated way",
+    "Reports the change over time and between groups with uncertainty"
+   ],
+   "points": 3
+  },
+  {
+   "id": "onet-15-2041-01-18",
+   "skillId": "work-4-a-3-b-6-c-1",
+   "form": "A",
+   "type": "short",
+   "difficulty": 2,
+   "prompt": "A clinic wants to know if a new programme reduced readmissions. Explain how you would present the results to the clinic staff.",
+   "checklist": [
+    "States the main result in plain language, with the size of the change",
+    "Uses a clear chart and avoids technical terms or explains them",
+    "Explains uncertainty and limits, and what the staff may do next"
+   ],
+   "points": 3
+  },
+  {
+   "id": "onet-15-2041-01-19",
+   "skillId": "python-pandas",
+   "form": "A",
+   "type": "short",
+   "difficulty": 2,
+   "prompt": "A Python script should read a CSV of trial results with the columns `group` and `change`, and print the mean change for each group. Describe how you would write it.",
+   "checklist": [
+    "Reads the file with pandas and checks for missing or invalid values",
+    "Groups by the group column and takes the mean of change",
+    "Prints a clear table, for example with the group sizes as well"
+   ],
+   "points": 3
+  },
+  {
+   "id": "onet-15-2041-01-20",
+   "skillId": "work-4-a-2-a-4-d-2",
+   "form": "A",
+   "type": "practical",
+   "difficulty": 3,
+   "prompt": "Practical task: You are given the data of a trial and asked to find whether a drug lowers cholesterol. Describe, in order, how you would analyse it with Python.",
+   "checklist": [
+    "Reads the data and checks its quality, such as missing values and unusual values",
+    "Summarises each group with counts, means and spread, and plots the data",
+    "Chooses and runs a suitable test or model, checking its assumptions",
+    "Estimates the size of the effect with a confidence interval",
+    "Writes up the method and results and saves the code so the work can be repeated"
+   ],
+   "points": 5
+  }
+ ]
+}

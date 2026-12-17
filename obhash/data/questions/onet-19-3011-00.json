@@ -1,0 +1,336 @@
+{
+ "roleId": "onet-19-3011-00",
+ "reviewed": false,
+ "questions": [
+  {
+   "id": "onet-19-3011-00-01",
+   "skillId": "work-4-a-2-b-3-a-1",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 2,
+   "prompt": "You review a published study claiming a local wage hike raised unemployment sharply. Before citing it in a policy brief, what should you check first?",
+   "options": [
+    "Whether the lead author works at a large university",
+    "Whether the report uses colorful charts in its summary",
+    "Control group and confounding trends",
+    "Whether the article appeared in a popular news magazine"
+   ],
+   "answerIndex": 2,
+   "explanation": "Credible causal claims require a sound comparison group and controls for confounding trends. Author prestige or chart design does not prove strong methods.",
+   "points": 1
+  },
+  {
+   "id": "onet-19-3011-00-02",
+   "skillId": "work-4-a-2-b-3-a-1",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 3,
+   "prompt": "Two peer-reviewed papers reach opposite conclusions about how interest rates affect small-business investment. How should you synthesize them for leadership?",
+   "options": [
+    "Pick the paper published most recently and drop the other",
+    "Average the two numerical estimates into one single number",
+    "Choose whichever paper matches your director's earlier opinion",
+    "Compare data, periods, and model assumptions"
+   ],
+   "answerIndex": 3,
+   "explanation": "Differences in sample periods, data sources, or assumptions usually explain conflicting estimates. Blindly averaging hides why the findings disagree.",
+   "points": 1
+  },
+  {
+   "id": "onet-19-3011-00-03",
+   "skillId": "work-4-a-2-a-4-b-3",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 1,
+   "prompt": "You are forecasting quarterly retail sales for next year. Your historical data always spikes in the fourth quarter. What should your forecast account for?",
+   "options": [
+    "Seasonal variation",
+    "Removing every fourth-quarter data point as an outlier",
+    "Using only the single highest month from last year",
+    "Assuming sales stay flat across all four calendar quarters"
+   ],
+   "answerIndex": 0,
+   "explanation": "Recurring year-end spikes reflect seasonality and must be modeled rather than deleted. Dropping peak quarters biases the forecast downward.",
+   "points": 1
+  },
+  {
+   "id": "onet-19-3011-00-04",
+   "skillId": "work-4-a-2-a-4-b-3",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 2,
+   "prompt": "You build a three-year housing demand forecast under high uncertainty about future migration. How should you present the results to planners?",
+   "options": [
+    "Present one single exact number with no caveats",
+    "Refuse to share any forecast until uncertainty disappears",
+    "Double the baseline number to stay on the safe side",
+    "Baseline with low and high scenarios"
+   ],
+   "answerIndex": 3,
+   "explanation": "Scenario ranges show planners how sensitive demand is to uncertain inputs like migration. A single point estimate creates false precision.",
+   "points": 1
+  },
+  {
+   "id": "onet-19-3011-00-05",
+   "skillId": "work-4-a-1-a-1-r-3",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 2,
+   "prompt": "A city launches a free transit pass for low-income workers and wants to know if employment rises. Which research design gives the strongest evidence?",
+   "options": [
+    "Track participants versus a similar control group",
+    "Survey pass users once and ask if they feel optimistic",
+    "Count total bus rides before and after the launch date",
+    "Track citywide jobs without checking who received passes"
+   ],
+   "answerIndex": 0,
+   "explanation": "Tracking a comparable control group over time separates program impact from broader economic swings. Simple ridership counts cannot prove job gains.",
+   "points": 1
+  },
+  {
+   "id": "onet-19-3011-00-06",
+   "skillId": "work-4-a-1-a-1-r-3",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 3,
+   "prompt": "You study a voluntary job-training program and find trainees earn 15% more afterward than non-trainees. What bias should you warn readers about?",
+   "options": [
+    "Sampling error caused by using too many survey questions",
+    "Seasonal bias from measuring wages only during summer",
+    "Selection bias from voluntary enrollment",
+    "Inflation bias from using nominal rather than rounded wages"
+   ],
+   "answerIndex": 2,
+   "explanation": "In voluntary programs, participants often differ in motivation or skills before enrolling, causing selection bias. Seasonal effects do not explain cross-group gaps at the same date.",
+   "points": 1
+  },
+  {
+   "id": "onet-19-3011-00-07",
+   "skillId": "excel",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 1,
+   "prompt": "An Excel table lists 500 regional employers with columns for sector and annual_revenue. You need total revenue per sector quickly. Which tool fits best?",
+   "options": [
+    "PivotTable",
+    "Conditional Formatting",
+    "Freeze Panes",
+    "Text to Columns"
+   ],
+   "answerIndex": 0,
+   "explanation": "A PivotTable groups rows by sector and sums revenue automatically in seconds. Conditional Formatting only styles cells visually.",
+   "points": 1
+  },
+  {
+   "id": "onet-19-3011-00-08",
+   "skillId": "excel",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 2,
+   "prompt": "In Excel, cell B1 holds an inflation rate of 3%. You want to multiply column A values (A2:A20) by B1 by dragging a formula down. Which reference should you use?",
+   "options": [
+    "B1",
+    "B 1 : 𝐵 1:B20",
+    "AVERAGE(B1)",
+    " 𝐵 B1"
+   ],
+   "answerIndex": 3,
+   "explanation": "An absolute reference ($B$1) locks both the column and row when dragged down. A plain B1 reference shifts to empty cells below B1.",
+   "points": 1
+  },
+  {
+   "id": "onet-19-3011-00-09",
+   "skillId": "sw-microsoft-powerpoint",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 2,
+   "prompt": "You present a complex labor-market forecast in PowerPoint to busy executives. Which slide layout communicates your core finding fastest?",
+   "options": [
+    "A dense spreadsheet screenshot covering the entire slide",
+    "Five paragraphs copied directly from the written report",
+    "Action title with one clean chart",
+    "Four small overlapping charts with tiny axis labels"
+   ],
+   "answerIndex": 2,
+   "explanation": "An action title paired with a focused chart lets decision-makers grasp the point immediately. Raw spreadsheet dumps hide the main message.",
+   "points": 1
+  },
+  {
+   "id": "onet-19-3011-00-10",
+   "skillId": "sw-microsoft-powerpoint",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 3,
+   "prompt": "During a PowerPoint briefing on consumer spending trends, you must show both historical data and projected values on the same slide. How should you distinguish them?",
+   "options": [
+    "Place projected values on a separate hidden backup slide",
+    "Solid line for actuals, dashed for forecasts",
+    "Keep both series identical so the trend looks smooth",
+    "Use bright flashing animations to draw attention to projections"
+   ],
+   "answerIndex": 1,
+   "explanation": "Distinct styling such as solid versus dashed lines prevents viewers from mistaking forecasts for real history. Identical styling misleads the audience.",
+   "points": 1
+  },
+  {
+   "id": "onet-19-3011-00-11",
+   "skillId": "onet-mathematics",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 1,
+   "prompt": "A city's real GDP grows from 200 billion to 210 billion in one year. What is the annual percentage growth rate?",
+   "options": [
+    "5%",
+    "10%",
+    "4.76%",
+    "20%"
+   ],
+   "answerIndex": 0,
+   "explanation": "Growth rate equals (210 - 200) / 200 = 10 / 200 = 0.05, or 5%. Dividing by the ending value instead of the starting value gives 4.76%.",
+   "points": 1
+  },
+  {
+   "id": "onet-19-3011-00-12",
+   "skillId": "onet-mathematics",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 2,
+   "prompt": "A price index rises by 10% in Year 1 and then drops by 10% in Year 2. Where does the index stand compared to its starting value?",
+   "options": [
+    "Exactly unchanged at 100%",
+    "1% higher than the starting value",
+    "1% lower than start",
+    "10% lower than the starting value"
+   ],
+   "answerIndex": 2,
+   "explanation": "Starting at 100, a 10% rise gives 110, and a 10% drop takes off 11, leaving 99 (1% lower). Percent changes do not cancel when applied to different bases.",
+   "points": 1
+  },
+  {
+   "id": "onet-19-3011-00-13",
+   "skillId": "onet-economics-and-accounting",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 2,
+   "prompt": "A city evaluates spending 10 million to widen a road. The direct cost is 10 million, while the alternative was spending it on bus lanes. What is the opportunity cost of widening the road?",
+   "options": [
+    "The total wages paid to construction workers",
+    "Forgone benefits of the bus lanes",
+    "The annual maintenance fee on the widened road",
+    "The 10 million loan amount plus interest payments"
+   ],
+   "answerIndex": 1,
+   "explanation": "Opportunity cost is the value of the next best alternative given up—the bus lanes. Direct spending and maintenance are accounting costs.",
+   "points": 1
+  },
+  {
+   "id": "onet-19-3011-00-14",
+   "skillId": "onet-economics-and-accounting",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 3,
+   "prompt": "Nominal household income increased by 4% last year, while inflation was 6%. What happened to real household purchasing power?",
+   "options": [
+    "It rose by roughly 2% overall",
+    "Fell by roughly 2%",
+    "It rose by roughly 10% overall",
+    "It stayed unchanged because wages grew"
+   ],
+   "answerIndex": 1,
+   "explanation": "Real change roughly equals nominal change minus inflation (4% - 6% = -2%). Prices rose faster than incomes, reducing purchasing power.",
+   "points": 1
+  },
+  {
+   "id": "onet-19-3011-00-15",
+   "skillId": "onet-reading-comprehension",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 1,
+   "prompt": "A report states: 'Although nominal exports rose, real export volume declined due to sharply higher unit prices.' What happened to actual goods shipped?",
+   "options": [
+    "More goods were shipped than the previous year",
+    "Exports stayed completely flat in both volume and value",
+    "Prices fell faster than total export revenue",
+    "Fewer goods were shipped"
+   ],
+   "answerIndex": 3,
+   "explanation": "Real volume measures physical quantities after removing price changes, so a decline means fewer goods shipped. Higher prices masked that drop in nominal terms.",
+   "points": 1
+  },
+  {
+   "id": "onet-19-3011-00-16",
+   "skillId": "onet-reading-comprehension",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 2,
+   "prompt": "A policy memo notes: 'The estimated effect is statistically significant at the 5% level, though the magnitude is modest.' How should you advise a policymaker?",
+   "options": [
+    "Treat the policy as a massive game-changing success",
+    "Unlikely due to chance, but small",
+    "Ignore the finding because modest means zero effect",
+    "Assume the sample size was too small to trust"
+   ],
+   "answerIndex": 1,
+   "explanation": "Statistical significance means the result is unlikely to be random noise, while modest magnitude means the real-world impact is small. Significance alone does not imply large impact.",
+   "points": 1
+  },
+  {
+   "id": "onet-19-3011-00-17",
+   "skillId": "work-4-a-2-a-4-b-3",
+   "form": "A",
+   "type": "short",
+   "difficulty": 2,
+   "prompt": "Leadership asks for a 12-month forecast of local consumer spending during a period of changing inflation. Describe the key inputs and steps you would use to produce a reliable forecast.",
+   "checklist": [
+    "Adjusts historical spending for inflation (real terms) and seasonality",
+    "Identifies relevant economic drivers such as employment, wages, or interest rates",
+    "Provides scenario ranges or states key assumptions and uncertainty"
+   ],
+   "points": 3
+  },
+  {
+   "id": "onet-19-3011-00-18",
+   "skillId": "work-4-a-1-a-1-r-3",
+   "form": "A",
+   "type": "short",
+   "difficulty": 2,
+   "prompt": "You are asked to evaluate whether a new childcare subsidy helps more parents return to work. Describe how you would design the study and avoid biased conclusions.",
+   "checklist": [
+    "Defines measurable outcomes such as employment rate or hours worked",
+    "Uses a comparison or control group alongside pre- and post-policy data",
+    "Notes potential confounders or selection bias and how to control for them"
+   ],
+   "points": 3
+  },
+  {
+   "id": "onet-19-3011-00-19",
+   "skillId": "excel",
+   "form": "A",
+   "type": "short",
+   "difficulty": 2,
+   "prompt": "You receive a messy Excel sheet with monthly regional inflation values across 10 years, including blank cells and text footnotes. Describe how you would structure and analyze it cleanly.",
+   "checklist": [
+    "Keeps raw data separate from a cleaned working sheet or table",
+    "Standardizes date formats, strips text notes from numeric cells, and handles blanks",
+    "Uses formulas, PivotTables, or charts to calculate summary trends and year-over-year changes"
+   ],
+   "points": 3
+  },
+  {
+   "id": "onet-19-3011-00-20",
+   "skillId": "work-4-a-2-b-3-a-1",
+   "form": "A",
+   "type": "practical",
+   "difficulty": 3,
+   "prompt": "Practical task: You must write a short literature synthesis on how remote work affects commercial real estate demand in mid-sized cities. List the steps you would take, in order.",
+   "checklist": [
+    "Defines the research question, scope, and inclusion criteria (time period, geography, sources)",
+    "Searches credible academic journals, central bank reports, and institutional datasets",
+    "Screens studies for data quality, identification methods, and potential bias",
+    "Compares key findings, magnitudes, and areas of agreement or disagreement",
+    "Summarizes conclusions with caveats, data gaps, and clear citations for policy readers"
+   ],
+   "points": 5
+  }
+ ]
+}

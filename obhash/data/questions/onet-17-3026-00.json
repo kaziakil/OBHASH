@@ -1,0 +1,336 @@
+{
+ "roleId": "onet-17-3026-00",
+ "reviewed": false,
+ "questions": [
+  {
+   "id": "onet-17-3026-00-01",
+   "skillId": "work-4-a-1-a-2-i-4",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 2,
+   "prompt": "A coolant hose on a CNC machine starts dripping near a floor drain. What should you do first?",
+   "options": [
+    "Contain the leak and report it",
+    "Sweep the coolant directly into the floor drain using a stiff push broom",
+    "Wait until the end of the week when maintenance does routine inspections",
+    "Cover the puddle with cardboard boxes so nobody sees the dripping coolant"
+   ],
+   "answerIndex": 0,
+   "explanation": "Containing the leak prevents coolant from entering the drain and causing environmental harm.",
+   "points": 1
+  },
+  {
+   "id": "onet-17-3026-00-02",
+   "skillId": "work-4-a-1-a-2-i-4",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 3,
+   "prompt": "You see dust overflowing from a shop baghouse collector during grinding. What is the best action?",
+   "options": [
+    "Turn up the fan speed to blow the extra dust out through the open bay door",
+    "Remove the collector filter bag so the air can move faster through the duct",
+    "Stop the machine and notify maintenance",
+    "Keep grinding parts while ignoring the dust cloud near the work area"
+   ],
+   "answerIndex": 2,
+   "explanation": "Stopping the equipment prevents dust release and protects indoor air quality.",
+   "points": 1
+  },
+  {
+   "id": "onet-17-3026-00-03",
+   "skillId": "work-4-a-4-b-4-j-24",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 1,
+   "prompt": "A machine line is producing parts with burrs outside spec. What should you do?",
+   "options": [
+    "Keep running parts at full speed so the daily output number stays high",
+    "Pause production and investigate cause",
+    "Hide the burred parts inside the scrap bin without telling the line lead",
+    "Adjust the operator shift schedule so different people work on the machine"
+   ],
+   "answerIndex": 1,
+   "explanation": "Pausing production prevents making more defective parts while you find the root cause.",
+   "points": 1
+  },
+  {
+   "id": "onet-17-3026-00-04",
+   "skillId": "work-4-a-4-b-4-j-24",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 2,
+   "prompt": "During a shift change, how do you keep production running smoothly for the incoming team?",
+   "options": [
+    "Share status, issues, and targets",
+    "Turn off the lights and leave all unfinished notes inside your locked locker",
+    "Tell the new team that everything is fine even though a feeder keeps jamming",
+    "Move half-finished parts to a random aisle without labeling their batch number"
+   ],
+   "answerIndex": 0,
+   "explanation": "Clear handoff notes keep the next shift aligned on machine status and quality issues.",
+   "points": 1
+  },
+  {
+   "id": "onet-17-3026-00-05",
+   "skillId": "work-4-a-3-b-2-c-3",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 2,
+   "prompt": "You are designing a steel worktable for heavy tool dies. Which factor matters most first?",
+   "options": [
+    "The favorite paint color of the operators who will stand near the workbench",
+    "Maximum expected load weight",
+    "Whether the table legs match the shape of the chairs in the break room",
+    "The brand name of the poster frame hanging on the opposite factory wall"
+   ],
+   "answerIndex": 1,
+   "explanation": "Knowing the maximum load ensures the frame and legs are strong enough to stay safe.",
+   "points": 1
+  },
+  {
+   "id": "onet-17-3026-00-06",
+   "skillId": "work-4-a-3-b-2-c-3",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 3,
+   "prompt": "An operator must reach a lever 500 times per shift. Where should you place the lever in the workstation design?",
+   "options": [
+    "Above shoulder height so the operator has to stretch upward on every cycle",
+    "Near the floor behind the machine door so it stays completely out of sight",
+    "Two steps away from the worktable so the worker gets extra walking exercise",
+    "Within easy natural arm reach"
+   ],
+   "answerIndex": 3,
+   "explanation": "Placing frequent controls in easy reach reduces fatigue and speeds up work.",
+   "points": 1
+  },
+  {
+   "id": "onet-17-3026-00-07",
+   "skillId": "excel",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 1,
+   "prompt": "In Excel, column B lists daily parts made in B2 to B6. Which formula gives the total?",
+   "options": [
+    "=COUNT(B2:B6) because it adds up every number typed into the range",
+    "=AVERAGE(B2:B6) because it multiplies the daily totals across five days",
+    "=MAX(B2:B6) because it combines the highest and lowest numbers together",
+    "=SUM(B2:B6)"
+   ],
+   "answerIndex": 3,
+   "explanation": "SUM adds all numeric values in the selected cell range.",
+   "points": 1
+  },
+  {
+   "id": "onet-17-3026-00-08",
+   "skillId": "excel",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 2,
+   "prompt": "In Excel, unit cost is in A2 and quantity is in B2. Which formula calculates total cost?",
+   "options": [
+    "=A2+B2 because adding cost and quantity produces the total purchase value",
+    "=A2/B2 because dividing cost by quantity scales the total price correctly",
+    "=A2 TIMES B2",
+    "=SUM(A2:B2) because summing two different units calculates total cost"
+   ],
+   "answerIndex": 2,
+   "explanation": "Multiplying unit cost by quantity gives the total cost.",
+   "points": 1
+  },
+  {
+   "id": "onet-17-3026-00-09",
+   "skillId": "onet-engineering-and-technology",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 2,
+   "prompt": "To stop two metal parts from seizing together under high heat and friction, what is a good engineering choice?",
+   "options": [
+    "Tighten the two parts together with extra force using a longer breaker bar",
+    "Paint both sliding surfaces with thick house paint before assembling them",
+    "Use lubrication or proper clearance",
+    "Heat both parts even hotter so they expand tighter against one another"
+   ],
+   "answerIndex": 2,
+   "explanation": "Lubrication or proper clearance reduces friction and prevents galling or seizing.",
+   "points": 1
+  },
+  {
+   "id": "onet-17-3026-00-10",
+   "skillId": "onet-engineering-and-technology",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 3,
+   "prompt": "A pneumatic cylinder moves too fast and slams at the end of its stroke. What helps control it?",
+   "options": [
+    "Increase the main air compressor pressure setting to the highest level",
+    "Add a flow control valve",
+    "Remove the rubber bumper pads from the end of the metal mounting bracket",
+    "Disconnect the exhaust muffler so air shoots freely across the shop floor"
+   ],
+   "answerIndex": 1,
+   "explanation": "A flow control valve meters air flow to smooth out cylinder speed.",
+   "points": 1
+  },
+  {
+   "id": "onet-17-3026-00-11",
+   "skillId": "onet-production-and-processing",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 1,
+   "prompt": "Parts are waiting in long piles between machines A and B. What does this usually indicate?",
+   "options": [
+    "A bottleneck at machine B",
+    "Machine A is running much too slowly and needs a second operator right away",
+    "The raw material supplier delivered twice as many empty shipping pallets",
+    "The factory lighting above machine B is too bright for normal inspection"
+   ],
+   "answerIndex": 0,
+   "explanation": "Inventory piling up before a step signals that the downstream step is slower.",
+   "points": 1
+  },
+  {
+   "id": "onet-17-3026-00-12",
+   "skillId": "onet-production-and-processing",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 2,
+   "prompt": "Before changing a machine feed rate on a production line, what should you check?",
+   "options": [
+    "Whether the break room coffee machine has enough water for the afternoon",
+    "The color of the shipping labels stacked near the loading dock doors",
+    "Tooling limits and part quality spec",
+    "The age of the painted yellow lines running along the main hallway floor"
+   ],
+   "answerIndex": 2,
+   "explanation": "Checking tooling limits and specs ensures faster speeds do not break tools or ruin parts.",
+   "points": 1
+  },
+  {
+   "id": "onet-17-3026-00-13",
+   "skillId": "onet-reading-comprehension",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 2,
+   "prompt": "A work instruction says: \"Inspect first 5 pieces after every tool change.\" When must you inspect?",
+   "options": [
+    "Right after changing a tool",
+    "Only once at the very end of the month when inventory counts are taken",
+    "Before the old tool is removed while the machine is completely powered off",
+    "Only if the customer calls the office to complain about a broken shipment"
+   ],
+   "answerIndex": 0,
+   "explanation": "Inspecting the first pieces after a change confirms the new tool is set properly.",
+   "points": 1
+  },
+  {
+   "id": "onet-17-3026-00-14",
+   "skillId": "onet-reading-comprehension",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 3,
+   "prompt": "A drawing note states: \"Deburr all sharp edges before coating.\" Why is this required?",
+   "options": [
+    "To make the finished metal part weigh significantly more before shipping",
+    "For safety and even coating",
+    "To hide deep cracks inside the metal so inspectors cannot notice them",
+    "To stop the coating room lights from reflecting off the painted surface"
+   ],
+   "answerIndex": 1,
+   "explanation": "Removing burrs prevents cuts and helps coatings adhere evenly.",
+   "points": 1
+  },
+  {
+   "id": "onet-17-3026-00-15",
+   "skillId": "work-4-a-2-b-1-i-6",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 1,
+   "prompt": "Operators spend 10 minutes each hour walking across the shop to get bolts. What is the best improvement?",
+   "options": [
+    "Tell the operators to run faster between the bolt rack and the assembly bench",
+    "Make the operators carry fewer bolts at a time so they walk more often",
+    "Add a larger sign above the distant bolt rack to make it easier to read",
+    "Store bolts at the workstation"
+   ],
+   "answerIndex": 3,
+   "explanation": "Point-of-use storage eliminates wasted walking time and speeds up assembly.",
+   "points": 1
+  },
+  {
+   "id": "onet-17-3026-00-16",
+   "skillId": "work-4-a-2-b-1-i-6",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 2,
+   "prompt": "After you change an assembly layout to save time, what should you do next?",
+   "options": [
+    "Assume the new layout is perfect and stop collecting any production data",
+    "Remove all safety guards so operators can move hands between stations faster",
+    "Throw away the old work instructions before verifying the new steps work",
+    "Measure time and check quality"
+   ],
+   "answerIndex": 3,
+   "explanation": "Measuring results confirms whether the change actually improved speed without hurting quality.",
+   "points": 1
+  },
+  {
+   "id": "onet-17-3026-00-17",
+   "skillId": "work-4-a-4-b-4-j-24",
+   "form": "A",
+   "type": "short",
+   "difficulty": 2,
+   "prompt": "A packaging line suddenly slows down and jams every 10 minutes. List three steps you should take as a production lead.",
+   "checklist": [
+    "Check where the jam occurs and pause the line safely if needed",
+    "Inspect the sensor, guide rail, or carton feed for misalignment or debris",
+    "Document the downtime and verify smooth running after the fix"
+   ],
+   "points": 3
+  },
+  {
+   "id": "onet-17-3026-00-18",
+   "skillId": "work-4-a-3-b-2-c-3",
+   "form": "A",
+   "type": "short",
+   "difficulty": 2,
+   "prompt": "You are designing a simple fixture to hold metal brackets during drilling. List three important design requirements.",
+   "checklist": [
+    "Secure clamping so the bracket cannot shift or spin during drilling",
+    "Accurate locating pins or stops so every part is drilled in the same spot",
+    "Safe hand clearance and easy loading/unloading for the operator"
+   ],
+   "points": 3
+  },
+  {
+   "id": "onet-17-3026-00-19",
+   "skillId": "excel",
+   "form": "A",
+   "type": "short",
+   "difficulty": 2,
+   "prompt": "You have a spreadsheet listing machine name, parts made, and defective parts for five lines. List three things Excel can calculate to track performance.",
+   "checklist": [
+    "Total parts made and total defective parts using SUM",
+    "Defect rate percentage by dividing defective parts by total parts",
+    "Average or highest output across the five lines using AVERAGE or MAX"
+   ],
+   "points": 3
+  },
+  {
+   "id": "onet-17-3026-00-20",
+   "skillId": "work-4-a-1-a-2-i-4",
+   "form": "A",
+   "type": "practical",
+   "difficulty": 3,
+   "prompt": "Practical task: Conduct a daily environmental quality walk-through of a small manufacturing floor.",
+   "checklist": [
+    "Review the walk-through checklist and put on required safety gear",
+    "Inspect oil, coolant, and chemical drums for leaks and intact secondary containment",
+    "Check that hazardous waste containers are closed, labeled, and stored properly",
+    "Verify floor drains, dust collectors, and exhaust hoods are clear and working",
+    "Record all findings, report any issues immediately, and log follow-up actions"
+   ],
+   "points": 5
+  }
+ ]
+}

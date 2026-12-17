@@ -1,0 +1,336 @@
+{
+ "roleId": "onet-17-2171-00",
+ "reviewed": false,
+ "questions": [
+  {
+   "id": "onet-17-2171-00-01",
+   "skillId": "work-4-a-2-b-1-d-3",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 2,
+   "prompt": "A mature oil well shows declining flow due to near-wellbore scale buildup. Which operational method should you specify first to restore flow?",
+   "options": [
+    "Drilling a brand new sidetrack well into an adjacent block",
+    "Acidizing treatment",
+    "Replacing the entire surface production manifold and separator train",
+    "Converting the active producer into a permanent water injection well"
+   ],
+   "answerIndex": 1,
+   "explanation": "Acidizing dissolves scale near the wellbore at much lower cost than drilling or major equipment changes.",
+   "points": 1
+  },
+  {
+   "id": "onet-17-2171-00-02",
+   "skillId": "work-4-a-2-b-1-d-3",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 3,
+   "prompt": "During drilling, mud weight is slightly too low and formation gas starts entering the wellbore. What method should you direct?",
+   "options": [
+    "Pull the drill string completely out of the open hole",
+    "Switch immediately from water-based mud to dry air drilling",
+    "Increase mud weight",
+    "Shut down the mud pumps and wait for pressure to drop"
+   ],
+   "answerIndex": 2,
+   "explanation": "Raising mud weight restores hydrostatic overbalance and keeps formation gas from entering the well.",
+   "points": 1
+  },
+  {
+   "id": "onet-17-2171-00-03",
+   "skillId": "work-4-a-4-b-4-j-26",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 1,
+   "prompt": "Two neighboring wells share a single separator that is running above its liquid capacity. How should you direct daily production?",
+   "options": [
+    "Run both wells wide open and bypass the separator to a pit",
+    "Choke back the weaker well",
+    "Shut down the entire field until a new plant is built",
+    "Increase gas lift injection rates on both wells simultaneously"
+   ],
+   "answerIndex": 1,
+   "explanation": "Choking back the lower-value or weaker well brings flow inside separator limits without shutting in the whole field.",
+   "points": 1
+  },
+  {
+   "id": "onet-17-2171-00-04",
+   "skillId": "work-4-a-4-b-4-j-26",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 2,
+   "prompt": "A waterflood block shows early water breakthrough in one producing well. Which management action addresses the sweep imbalance?",
+   "options": [
+    "Double the injection pressure at the same offending injector",
+    "Reduce nearby injection rate",
+    "Drill an extra producer directly beside the flooded well",
+    "Stop all water injection across the entire oil field"
+   ],
+   "answerIndex": 1,
+   "explanation": "Reducing injection at the offending injector slows channeling and improves overall sweep efficiency.",
+   "points": 1
+  },
+  {
+   "id": "onet-17-2171-00-05",
+   "skillId": "work-4-a-1-a-2-b-15",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 2,
+   "prompt": "Over 30 days, a well produces less oil while its water cut jumps from 20 percent to 60 percent. What does this trend signal?",
+   "options": [
+    "Water breakthrough",
+    "A sudden drop in reservoir rock porosity across the whole field",
+    "An increase in surface pipeline diameter reducing friction loss",
+    "A calibration gain showing the well is producing cleaner crude"
+   ],
+   "answerIndex": 0,
+   "explanation": "A sharp rise in water cut with falling oil output indicates water breakthrough.",
+   "points": 1
+  },
+  {
+   "id": "onet-17-2171-00-06",
+   "skillId": "work-4-a-1-a-2-b-15",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 3,
+   "prompt": "A gas lift well delivers stable oil flow, but gas injection per barrel has doubled this month. What is your best check?",
+   "options": [
+    "Replace the main export pipeline to reduce backpressure",
+    "Order a new 3D seismic survey over the entire license area",
+    "Double the surface separator operating temperature immediately",
+    "Test the gas lift valves"
+   ],
+   "answerIndex": 3,
+   "explanation": "Rising gas injection per barrel commonly points to leaking or poorly set gas lift valves.",
+   "points": 1
+  },
+  {
+   "id": "onet-17-2171-00-07",
+   "skillId": "excel",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 1,
+   "prompt": "You track daily oil output in Excel across 100 wells and want the total for only the North sector. Which formula works best?",
+   "options": [
+    "AVERAGE",
+    "SUMIF",
+    "CONCAT",
+    "VLOOKUP"
+   ],
+   "answerIndex": 1,
+   "explanation": "SUMIF adds numeric values that meet a single sector condition.",
+   "points": 1
+  },
+  {
+   "id": "onet-17-2171-00-08",
+   "skillId": "excel",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 2,
+   "prompt": "Your Excel sheet holds daily pressure and rate columns for a month. Which chart best reveals whether rate drops as pressure falls?",
+   "options": [
+    "Stacked pie chart showing each day as a slice",
+    "Radar chart with days evenly spaced around a circle",
+    "Treemap grouping days by the first digit of rate",
+    "Scatter plot"
+   ],
+   "answerIndex": 3,
+   "explanation": "A scatter plot shows the direct relationship between two numeric variables.",
+   "points": 1
+  },
+  {
+   "id": "onet-17-2171-00-09",
+   "skillId": "sw-autodesk-autocad",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 2,
+   "prompt": "In AutoCAD, you draw a surface piping layout with existing pipes, new pipes, and valve tags. How should you keep them easy to toggle?",
+   "options": [
+    "Draw every pipe, tag, and border on layer 0 in one color",
+    "Explode all blocks so every line can be edited individually",
+    "Save a separate drawing file for every single pipe segment",
+    "Put each on its own layer"
+   ],
+   "answerIndex": 3,
+   "explanation": "Separate layers let you turn categories on or off and control styles cleanly.",
+   "points": 1
+  },
+  {
+   "id": "onet-17-2171-00-10",
+   "skillId": "sw-autodesk-autocad",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 3,
+   "prompt": "You need to place 20 identical wellhead valve symbols across an AutoCAD facility plan. Which feature saves time and keeps updates linked?",
+   "options": [
+    "Blocks",
+    "Manual line-by-line redrawing at each valve location",
+    "Copying exploded geometry onto the paper space layout",
+    "Drawing each valve as a separate hatched boundary polyline"
+   ],
+   "answerIndex": 0,
+   "explanation": "Blocks let you reuse one symbol definition and update every instance at once.",
+   "points": 1
+  },
+  {
+   "id": "onet-17-2171-00-11",
+   "skillId": "onet-engineering-and-technology",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 1,
+   "prompt": "Why is hydraulic fracturing performed in a low-permeability shale reservoir?",
+   "options": [
+    "To create flow paths",
+    "To permanently seal off the producing zone from the wellbore",
+    "To increase the density of the crude oil in place",
+    "To lower the vertical depth of the target rock formation"
+   ],
+   "answerIndex": 0,
+   "explanation": "Fracturing opens conductive pathways so hydrocarbons can flow into the well.",
+   "points": 1
+  },
+  {
+   "id": "onet-17-2171-00-12",
+   "skillId": "onet-engineering-and-technology",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 2,
+   "prompt": "In a rod-pumped oil well, what is the main role of the downhole sucker rod string?",
+   "options": [
+    "Carry produced oil inside the solid steel rod body",
+    "Inject high-pressure acid directly into the casing shoe",
+    "Transmit surface motion down",
+    "Measure reservoir temperature using fiber-optic strands"
+   ],
+   "answerIndex": 2,
+   "explanation": "Sucker rods carry the up-and-down stroke from the pumping unit to the downhole pump.",
+   "points": 1
+  },
+  {
+   "id": "onet-17-2171-00-13",
+   "skillId": "onet-mathematics",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 2,
+   "prompt": "A well has 400 barrels of total liquid per day and a 25 percent water cut. How many barrels of oil does it produce daily?",
+   "options": [
+    "100 barrels because 25 percent of 400 is the oil volume",
+    "375 barrels because water cut subtracts a fixed 25 barrels",
+    "500 barrels because water cut adds volume to the oil rate",
+    "300 barrels"
+   ],
+   "answerIndex": 3,
+   "explanation": "Oil is 75 percent of 400 barrels, which equals 300 barrels per day.",
+   "points": 1
+  },
+  {
+   "id": "onet-17-2171-00-14",
+   "skillId": "onet-mathematics",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 3,
+   "prompt": "A rectangular drainage area measures 500 m by 400 m. What is the area in square meters?",
+   "options": [
+    "200000 m2",
+    "1800 m2 by adding the perimeter of the four sides",
+    "900 m2 by adding the length and the width together",
+    "20000 m2 by dropping one zero during the multiplication"
+   ],
+   "answerIndex": 0,
+   "explanation": "Area is length times width: 500 x 400 = 200000 m2.",
+   "points": 1
+  },
+  {
+   "id": "onet-17-2171-00-15",
+   "skillId": "onet-reading-comprehension",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 1,
+   "prompt": "A well program note states: \"Do not exceed 2500 psi during squeeze cementing; stop and bleed off if pressure spikes.\" What must the crew do at 2600 psi?",
+   "options": [
+    "Continue pumping faster until the full cement volume is placed",
+    "Increase the limit to 3000 psi without contacting the engineer",
+    "Stop and bleed off",
+    "Close the bleed valve and leave the well shut in overnight"
+   ],
+   "answerIndex": 2,
+   "explanation": "The instruction explicitly requires stopping and bleeding off if pressure exceeds the limit.",
+   "points": 1
+  },
+  {
+   "id": "onet-17-2171-00-16",
+   "skillId": "onet-reading-comprehension",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 2,
+   "prompt": "A report says: \"Production fell 8 percent after the compressor trip, but recovered within 12 hours of restart.\" How did output behave after restart?",
+   "options": [
+    "It remained permanently 8 percent lower for the entire year",
+    "It doubled to 16 percent above baseline immediately after restart",
+    "It recovered in 12 hours",
+    "It dropped to zero and required a full well workover"
+   ],
+   "answerIndex": 2,
+   "explanation": "The text directly states that production recovered within 12 hours of restart.",
+   "points": 1
+  },
+  {
+   "id": "onet-17-2171-00-17",
+   "skillId": "work-4-a-4-b-4-j-26",
+   "form": "A",
+   "type": "short",
+   "difficulty": 2,
+   "prompt": "Explain three steps you would take to manage a sudden 30 percent drop in daily oil output from a cluster of three flowing wells.",
+   "checklist": [
+    "Verify metering and surface choke settings before assuming a reservoir problem",
+    "Compare wellhead pressures, water cut, and gas-oil ratio against baseline logs",
+    "Prioritize corrective action or rework on the well causing the largest loss"
+   ],
+   "points": 3
+  },
+  {
+   "id": "onet-17-2171-00-18",
+   "skillId": "work-4-a-1-a-2-b-15",
+   "form": "A",
+   "type": "short",
+   "difficulty": 2,
+   "prompt": "List three operational indicators you should monitor weekly to track the efficiency of an active oil production field.",
+   "checklist": [
+    "Daily oil, gas, and water production rates relative to target",
+    "Uptime or downtime hours and primary causes of unplanned stops",
+    "Energy or lift-gas consumption per barrel of oil produced"
+   ],
+   "points": 3
+  },
+  {
+   "id": "onet-17-2171-00-19",
+   "skillId": "excel",
+   "form": "A",
+   "type": "short",
+   "difficulty": 2,
+   "prompt": "Describe three Excel steps to turn a raw CSV log of daily well pressures into a clear weekly summary for your supervisor.",
+   "checklist": [
+    "Clean missing or erroneous entries and format dates and numbers consistently",
+    "Add a helper column or PivotTable to group daily records by week",
+    "Calculate weekly average, minimum, and maximum pressure and add a trend chart"
+   ],
+   "points": 3
+  },
+  {
+   "id": "onet-17-2171-00-20",
+   "skillId": "work-4-a-2-b-1-d-3",
+   "form": "A",
+   "type": "practical",
+   "difficulty": 3,
+   "prompt": "Practical task: Plan a well stimulation and rework method for a mature vertical oil well whose flow dropped from 300 to 120 barrels per day with rising skin factor.",
+   "checklist": [
+    "Review current production data, well logs, and completion records to confirm near-wellbore damage",
+    "Select an appropriate stimulation method such as matrix acidizing or small fracture treatment",
+    "Define safe operating limits, fluid volumes, and pumping pressure caps in the program",
+    "Outline step-by-step execution sequence, surface checks, and contingency actions",
+    "Specify post-job flowback monitoring and success criteria to compare against the 120 barrel baseline"
+   ],
+   "points": 5
+  }
+ ]
+}

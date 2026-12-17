@@ -1,0 +1,336 @@
+{
+ "roleId": "onet-15-2031-00",
+ "reviewed": false,
+ "questions": [
+  {
+   "id": "onet-15-2031-00-01",
+   "skillId": "work-4-a-3-b-6-c-1",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 2,
+   "prompt": "You must present the result of a delivery-route model to the operations director. What should the presentation start with?",
+   "options": [
+    "The recommendation and what it saves",
+    "The mathematics of the model in full",
+    "A history of routing methods",
+    "A list of all data sources used"
+   ],
+   "answerIndex": 0,
+   "explanation": "A director needs the decision and benefit first. Detail can follow for those who want it.",
+   "points": 1
+  },
+  {
+   "id": "onet-15-2031-00-02",
+   "skillId": "work-4-a-3-b-6-c-1",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 3,
+   "prompt": "A manager asks whether your model's result can be trusted. How do you respond?",
+   "options": [
+    "Say it is correct, because the maths is complex",
+    "Show how it was tested and what its limits are",
+    "Say that all models are wrong and move on",
+    "Offer to run it again with the same data"
+   ],
+   "answerIndex": 1,
+   "explanation": "Trust comes from evidence of testing and honest limits. Repeating the same run adds nothing.",
+   "points": 1
+  },
+  {
+   "id": "onet-15-2031-00-03",
+   "skillId": "work-4-a-2-a-2-a-6",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 1,
+   "prompt": "A data file has 10% of rows with a blank in the `cost` column. What should you do first?",
+   "options": [
+    "Delete all those rows without checking them",
+    "Find out why it is blank first",
+    "Replace each blank with zero in the file",
+    "Fill them with the highest cost in the file"
+   ],
+   "answerIndex": 1,
+   "explanation": "The reason for the blanks decides the right treatment. Deleting or filling blindly can bias results.",
+   "points": 1
+  },
+  {
+   "id": "onet-15-2031-00-04",
+   "skillId": "work-4-a-2-a-2-a-6",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 2,
+   "prompt": "Two data sources give different monthly order counts. How do you decide which to use?",
+   "options": [
+    "Use the higher count, since it is more positive",
+    "Use the lower count, since it is safer",
+    "Check how each was collected, then reconcile",
+    "Use the average of the two counts"
+   ],
+   "answerIndex": 2,
+   "explanation": "Understanding the difference shows which is correct, or why both differ. Picking or averaging hides the problem.",
+   "points": 1
+  },
+  {
+   "id": "onet-15-2031-00-05",
+   "skillId": "work-4-a-2-a-4-d-1",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 2,
+   "prompt": "A warehouse has 2 workers and each can pick 30 orders an hour. Orders arrive at 70 per hour. What is the likely result over time?",
+   "options": [
+    "No queue, since there are two workers",
+    "A short queue that stays constant",
+    "No queue, since 70 is close to 60",
+    "A growing queue, since capacity is 60 and demand is 70"
+   ],
+   "answerIndex": 3,
+   "explanation": "Capacity of 60 per hour is below the 70 arrivals, so unfinished orders build up.",
+   "points": 1
+  },
+  {
+   "id": "onet-15-2031-00-06",
+   "skillId": "work-4-a-2-a-4-d-1",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 3,
+   "prompt": "You must find the best mix of two products to make, with limits on time and material, to maximise profit. Which method fits?",
+   "options": [
+    "A pie chart of past sales by product",
+    "Linear programming",
+    "A survey of customer opinion",
+    "A random choice of a mix"
+   ],
+   "answerIndex": 1,
+   "explanation": "Linear programming finds the best result under constraints. The others do not optimise.",
+   "points": 1
+  },
+  {
+   "id": "onet-15-2031-00-07",
+   "skillId": "python-pandas",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 1,
+   "prompt": "In Python, you have a list `times` of delivery times. Which expression gives the middle value, ignoring extreme ones?",
+   "options": [
+    "sum(times)",
+    "max(times)",
+    "statistics.median(times)",
+    "len(times)"
+   ],
+   "answerIndex": 2,
+   "explanation": "The median is the middle value and is not affected by extreme values. The others give a total, the largest value or a count.",
+   "points": 1
+  },
+  {
+   "id": "onet-15-2031-00-08",
+   "skillId": "python-pandas",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 2,
+   "prompt": "A Python script that simulates a queue runs 1,000 times and gives a different answer each time. What is the best way to report it?",
+   "options": [
+    "Report the lowest result of the runs",
+    "Report the average and a 95% interval",
+    "Report one run and ignore the others",
+    "Report the result of the last run only"
+   ],
+   "answerIndex": 1,
+   "explanation": "A random simulation has natural variation, so the average and a range show what to expect.",
+   "points": 1
+  },
+  {
+   "id": "onet-15-2031-00-09",
+   "skillId": "sql",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 2,
+   "prompt": "A table `orders` has the columns order_id, customer_id and amount. Which SQL gives the total amount per customer, largest first?",
+   "options": [
+    "SELECT SUM(customer_id) FROM orders ORDER BY amount;",
+    "SELECT customer_id FROM orders HAVING SUM(order_id);",
+    "SELECT customer_id, SUM(amount) FROM orders GROUP BY customer_id ORDER BY SUM(amount) DESC;",
+    "SELECT amount, COUNT(customer_id) FROM orders GROUP BY amount;"
+   ],
+   "answerIndex": 2,
+   "explanation": "Group by customer, sum the amounts and sort in descending order. The others sum or group the wrong columns.",
+   "points": 1
+  },
+  {
+   "id": "onet-15-2031-00-10",
+   "skillId": "sql",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 3,
+   "prompt": "You need customers who placed more than 3 orders. Which SQL clause filters on the count?",
+   "options": [
+    "WHERE COUNT(*) > 3",
+    "ORDER BY COUNT(*) > 3",
+    "GROUP BY COUNT(*) > 3",
+    "HAVING COUNT(*) > 3"
+   ],
+   "answerIndex": 3,
+   "explanation": "HAVING filters groups after counting. WHERE cannot use an aggregate.",
+   "points": 1
+  },
+  {
+   "id": "onet-15-2031-00-11",
+   "skillId": "onet-mathematics",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 1,
+   "prompt": "A dataset gives sales growth of 10%, 10% and 10% over three years from a start of 100. What is the value after three years?",
+   "options": [
+    "130",
+    "110",
+    "133.0",
+    "133.1"
+   ],
+   "answerIndex": 3,
+   "explanation": "100 x 1.1 x 1.1 x 1.1 = 133.1. Adding 10% three times (130) ignores growth on growth.",
+   "points": 1
+  },
+  {
+   "id": "onet-15-2031-00-12",
+   "skillId": "onet-mathematics",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 2,
+   "prompt": "The mean of a data set is 50 and the median is 35. What does this suggest?",
+   "options": [
+    "A few large values pull the mean up",
+    "The data has no large values at all",
+    "The data is normally distributed",
+    "The median is wrong, since it must equal the mean"
+   ],
+   "answerIndex": 0,
+   "explanation": "A mean well above the median points to a skew to the right caused by a few large values.",
+   "points": 1
+  },
+  {
+   "id": "onet-15-2031-00-13",
+   "skillId": "onet-computers-and-electronics",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 2,
+   "prompt": "Your model must run for 5 million records every night. Which choice matters most for the computer?",
+   "options": [
+    "A faster screen for the analyst to watch results",
+    "A larger keyboard for the analyst to type with",
+    "Efficient code and enough memory",
+    "A coloured chart of every record while it runs"
+   ],
+   "answerIndex": 2,
+   "explanation": "A large job depends on efficient code and enough memory. Display equipment does not affect it.",
+   "points": 1
+  },
+  {
+   "id": "onet-15-2031-00-14",
+   "skillId": "onet-computers-and-electronics",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 3,
+   "prompt": "An analysis takes 8 hours on a laptop. How can it often be made much faster?",
+   "options": [
+    "Close the laptop lid and leave it overnight",
+    "Run it on a smaller screen",
+    "Reduce the font size in the code editor",
+    "Parallel work or a stronger machine"
+   ],
+   "answerIndex": 3,
+   "explanation": "Parallel work or stronger hardware reduces the run time. The others have no effect.",
+   "points": 1
+  },
+  {
+   "id": "onet-15-2031-00-15",
+   "skillId": "work-4-a-2-b-1-d-10",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 1,
+   "prompt": "A manager wants a forecast of demand for a new product with no history. Which method fits best?",
+   "options": [
+    "Use data from similar products and expert judgement, and state the uncertainty",
+    "Use last year's sales of the oldest product",
+    "Use a straight line through zero",
+    "Refuse to forecast until there is a year of data"
+   ],
+   "answerIndex": 0,
+   "explanation": "With no history, comparable products and expert input give a reasonable estimate. Uncertainty should be shown.",
+   "points": 1
+  },
+  {
+   "id": "onet-15-2031-00-16",
+   "skillId": "work-4-a-2-b-1-d-10",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 2,
+   "prompt": "You can choose a simple model or a complex one with similar accuracy. Which should you generally use?",
+   "options": [
+    "The simple one, since it is easier to check",
+    "The complex one, since it impresses the audience",
+    "Neither, since accuracy is not enough",
+    "The one that took longer to build"
+   ],
+   "answerIndex": 0,
+   "explanation": "With similar accuracy, a simpler model is easier to understand, test and maintain.",
+   "points": 1
+  },
+  {
+   "id": "onet-15-2031-00-17",
+   "skillId": "work-4-a-2-a-2-a-6",
+   "form": "A",
+   "type": "short",
+   "difficulty": 2,
+   "prompt": "A data set has many outliers. Explain how you would decide how to handle them.",
+   "checklist": [
+    "Checks whether each outlier is an error or a real value",
+    "Corrects or removes clear errors and keeps real values, recording what was done",
+    "Tests how the results change with and without them"
+   ],
+   "points": 3
+  },
+  {
+   "id": "onet-15-2031-00-18",
+   "skillId": "work-4-a-2-a-4-d-1",
+   "form": "A",
+   "type": "short",
+   "difficulty": 2,
+   "prompt": "You must compare average delivery time between two depots. Explain how you would choose and apply a statistical test.",
+   "checklist": [
+    "Checks the data, such as sample sizes and the shape of its distribution",
+    "Chooses a suitable test, such as a t-test or a non-parametric test, with a reason",
+    "Reports the result with the size of the difference and its uncertainty, not only the p-value"
+   ],
+   "points": 3
+  },
+  {
+   "id": "onet-15-2031-00-19",
+   "skillId": "python-pandas",
+   "form": "A",
+   "type": "short",
+   "difficulty": 2,
+   "prompt": "A Python script should simulate 10,000 days of orders arriving at random and count the days with more than 100. Describe how you would write it.",
+   "checklist": [
+    "Generates random daily order counts from a suitable distribution",
+    "Loops over the days and counts those above 100",
+    "Runs with a fixed random seed and reports the share of days"
+   ],
+   "points": 3
+  },
+  {
+   "id": "onet-15-2031-00-20",
+   "skillId": "work-4-a-3-b-6-c-1",
+   "form": "A",
+   "type": "practical",
+   "difficulty": 3,
+   "prompt": "Practical task: A call centre wants to decide how many staff to schedule each hour. Describe, in order, how you would build a model and present it.",
+   "checklist": [
+    "Defines the goal, such as a target waiting time, and the constraints",
+    "Gathers and cleans call data and checks its quality",
+    "Builds a model, for example a queue model or simulation, and tests it on past data",
+    "Tests how results change with different assumptions",
+    "Presents the recommendation, the saving and the risks to management in plain language"
+   ],
+   "points": 5
+  }
+ ]
+}

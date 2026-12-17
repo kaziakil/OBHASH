@@ -1,0 +1,336 @@
+{
+ "roleId": "onet-19-4043-00",
+ "reviewed": false,
+ "questions": [
+  {
+   "id": "onet-19-4043-00-01",
+   "skillId": "work-4-a-2-a-4-a-3",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 2,
+   "prompt": "When inspecting a rock core box brought up from a drill rig, what is the first check a technician should make before logging layers?",
+   "options": [
+    "Break all the rock pieces into small gravel for easy storage",
+    "Verify depth markers, box labels, and top-to-bottom order",
+    "Wash the entire core box thoroughly with strong acid",
+    "Throw away any soft clay sections so the box is lighter"
+   ],
+   "answerIndex": 1,
+   "explanation": "Verifying depth markers and orientation ensures every rock layer is logged at its true underground depth. Washing with acid or discarding clay destroys valuable geological data.",
+   "points": 1
+  },
+  {
+   "id": "onet-19-4043-00-02",
+   "skillId": "work-4-a-2-a-4-a-3",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 3,
+   "prompt": "A technician analyzes drill cuttings and notices unexpected dark oily staining at a depth where earlier maps predicted only dry sandstone. What should the technician do?",
+   "options": [
+    "Ignore the staining because the old map is always right",
+    "Throw away the stained cuttings to keep the tray clean",
+    "Bag and label the depth, log notes, alert the geologist",
+    "Mix the stained cuttings with clean rock from another depth"
+   ],
+   "answerIndex": 2,
+   "explanation": "Unexpected staining can indicate hydrocarbons or contamination and must be preserved and reported immediately. Discarding or mixing the cuttings destroys key evidence.",
+   "points": 1
+  },
+  {
+   "id": "onet-19-4043-00-03",
+   "skillId": "work-4-a-3-a-2-b-1",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 1,
+   "prompt": "Why does a geological technician clean the sample scoop between collecting drill cuttings from two different depths?",
+   "options": [
+    "To keep the scoop shiny for site inspection photos",
+    "To prevent rock fragments from mixing between depths",
+    "To make the sample bags lighter for shipping",
+    "To speed up the drilling machine rotation rate"
+   ],
+   "answerIndex": 1,
+   "explanation": "Cleaning the scoop prevents cross-contamination so minerals from one depth do not falsely appear in another depth's sample.",
+   "points": 1
+  },
+  {
+   "id": "onet-19-4043-00-04",
+   "skillId": "work-4-a-3-a-2-b-1",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 2,
+   "prompt": "While collecting soil samples along a survey line, the technician runs out of pre-labeled bags before the last three points. What is the safest practice?",
+   "options": [
+    "Pour the last three soil samples together into one empty pocket",
+    "Skip the last three points without telling the survey lead",
+    "Use clean blank bags, mark exact IDs now, and log them",
+    "Reuse old dirty bags that still have soil from yesterday"
+   ],
+   "answerIndex": 2,
+   "explanation": "Clean blank bags labeled clearly in the field preserve sample integrity and complete the survey line. Reusing dirty bags contaminates the new samples.",
+   "points": 1
+  },
+  {
+   "id": "onet-19-4043-00-05",
+   "skillId": "work-4-a-3-b-6-h-18",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 2,
+   "prompt": "When logging well borehole temperature and pressure in the field notebook, what extra information makes the data reliable later?",
+   "options": [
+    "Depth, date, time, unit labels, and instrument ID",
+    "Only the raw numbers with no units or dates",
+    "The weather forecast for a different city",
+    "A rough estimate written from memory the next week"
+   ],
+   "answerIndex": 0,
+   "explanation": "Units, depths, timestamps, and instrument IDs make every measurement verifiable and comparable across shifts. Raw numbers without units cause costly interpretation errors.",
+   "points": 1
+  },
+  {
+   "id": "onet-19-4043-00-06",
+   "skillId": "work-4-a-3-b-6-h-18",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 3,
+   "prompt": "At the end of a field shift, a technician discovers a handwritten depth log disagrees with the digital GPS file by 50 meters on two sample sites. What should be done?",
+   "options": [
+    "Delete the digital GPS file without reviewing either record",
+    "Overwrite the handwritten log silently to match the GPS",
+    "Average the two locations together without checking the map",
+    "Flag the mismatch and review notes, photos, and site landmarks"
+   ],
+   "answerIndex": 3,
+   "explanation": "Flagging the mismatch and cross-checking field clues identifies the true location instead of guessing or deleting data. Silently overwriting hides a potentially real coordinate error.",
+   "points": 1
+  },
+  {
+   "id": "onet-19-4043-00-07",
+   "skillId": "excel",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 1,
+   "prompt": "A technician stores borehole depths in column A and rock density readings in column B in Microsoft Excel. Which formula finds the lowest density recorded?",
+   "options": [
+    "=MIN(B2:B100)",
+    "=MAX(B2:B100)",
+    "=SUM(B2:B100)",
+    "=COUNT(B2:B100)"
+   ],
+   "answerIndex": 0,
+   "explanation": "The MIN function returns the smallest number in the specified range. MAX returns the largest value instead.",
+   "points": 1
+  },
+  {
+   "id": "onet-19-4043-00-08",
+   "skillId": "excel",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 2,
+   "prompt": "In Microsoft Excel, a technician wants to keep column headers visible while scrolling down through 500 rows of drill log data. Which feature should be used?",
+   "options": [
+    "Print Area",
+    "Text Wrap",
+    "Freeze Panes",
+    "Hide Sheet"
+   ],
+   "answerIndex": 2,
+   "explanation": "Freeze Panes locks the top header row in place while you scroll down through long logs. Print Area only affects printed pages.",
+   "points": 1
+  },
+  {
+   "id": "onet-19-4043-00-09",
+   "skillId": "onet-computers-and-electronics",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 2,
+   "prompt": "A portable downhole logging probe stops sending signal to the surface tablet. What is the first practical troubleshooting check?",
+   "options": [
+    "Hit the tablet screen firmly to reset the software",
+    "Drop the probe faster down the borehole",
+    "Delete all saved project files from the tablet",
+    "Check cable connectors, battery power, and connections"
+   ],
+   "answerIndex": 3,
+   "explanation": "Loose connectors and drained batteries are the most frequent causes of lost field telemetry. Deleting saved files destroys completed survey data.",
+   "points": 1
+  },
+  {
+   "id": "onet-19-4043-00-10",
+   "skillId": "onet-computers-and-electronics",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 3,
+   "prompt": "Before using a sonic measuring instrument in a wet quarry, the technician notices a frayed power cable near the plug. What is the correct action?",
+   "options": [
+    "Wrap it with ordinary paper tape and plug it in anyway",
+    "Tag it out of service and report it for safe repair",
+    "Hold the frayed area with bare hands to test the power",
+    "Submerge the cable in a puddle to cool it down"
+   ],
+   "answerIndex": 1,
+   "explanation": "A frayed cable in a wet environment poses a severe electric shock hazard and must be tagged out immediately. Paper tape does not provide safe electrical insulation.",
+   "points": 1
+  },
+  {
+   "id": "onet-19-4043-00-11",
+   "skillId": "onet-reading-comprehension",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 1,
+   "prompt": "A survey brief reads: 'Collect rock chips every 5 meters along the ridge starting at Marker A.' Where should the second sample after Marker A be collected?",
+   "options": [
+    "At 2 meters from Marker A",
+    "At 5 meters from Marker A",
+    "At 15 meters from Marker A",
+    "At 10 meters from Marker A"
+   ],
+   "answerIndex": 3,
+   "explanation": "Starting at Marker A (0 m), the first interval is 5 m and the second sample point is 10 m along the ridge.",
+   "points": 1
+  },
+  {
+   "id": "onet-19-4043-00-12",
+   "skillId": "onet-reading-comprehension",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 2,
+   "prompt": "A drill report states: 'Shale dominates from 10 to 30 m; sandstone appears only below 30 m.' A sample bag is labeled '22 m, sandstone.' What does this suggest?",
+   "options": [
+    "Possible labeling error that needs verification",
+    "The drill rig was operating upside down",
+    "The report is completely wrong about every layer",
+    "Sandstone is always found above shale everywhere"
+   ],
+   "answerIndex": 0,
+   "explanation": "Because the bag label conflicts with the recorded depth interval, it should be checked against core boxes and notes for a labeling or logging mistake.",
+   "points": 1
+  },
+  {
+   "id": "onet-19-4043-00-13",
+   "skillId": "work-4-a-2-b-2-o-11",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 2,
+   "prompt": "When drawing a field sketch map of a rock outcrop, which items must be included so another geologist can read it accurately?",
+   "options": [
+    "Only bright decorative colors with no labels",
+    "North arrow, scale bar, legend, and key notes",
+    "Just the technician's signature in the corner",
+    "A list of lunch breaks taken during the survey"
+   ],
+   "answerIndex": 1,
+   "explanation": "A north arrow, scale bar, legend, and notes orient the map and explain what each symbol represents. Without them, field sketches cannot be used reliably.",
+   "points": 1
+  },
+  {
+   "id": "onet-19-4043-00-14",
+   "skillId": "work-4-a-2-b-2-o-11",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 3,
+   "prompt": "While plotting aerial photo features onto a geological map, a technician notices a stream path has moved slightly compared with an older map. What is the best practice?",
+   "options": [
+    "Plot the current stream path and note the date of source",
+    "Copy the old stream path and ignore the new aerial photo",
+    "Erase all contour lines from the map to save space",
+    "Guess a middle line halfway between the two streams"
+   ],
+   "answerIndex": 0,
+   "explanation": "Using the current imagery while citing the source date keeps the map accurate and transparent about landscape changes over time.",
+   "points": 1
+  },
+  {
+   "id": "onet-19-4043-00-15",
+   "skillId": "work-4-a-1-a-1-h-2",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 1,
+   "prompt": "Before heading to a new exploration site, why do technicians review existing public borehole logs and geological reports?",
+   "options": [
+    "To avoid needing any field safety gear at all",
+    "To skip collecting any new rock samples on site",
+    "To replace GPS coordinates with rough guesses",
+    "To understand expected rock layers and plan sampling"
+   ],
+   "answerIndex": 3,
+   "explanation": "Reviewing prior logs helps the team anticipate underground layers, hazards, and the best sampling depths before drilling begins.",
+   "points": 1
+  },
+  {
+   "id": "onet-19-4043-00-16",
+   "skillId": "work-4-a-1-a-1-h-2",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 2,
+   "prompt": "When comparing two historical maps of the same mineral deposit, why should a technician check the coordinate system listed on each map?",
+   "options": [
+    "To see which map used more expensive ink",
+    "To determine which map is heavier to carry",
+    "To prevent plotting sample points in the wrong place",
+    "To match the font style used in the title block"
+   ],
+   "answerIndex": 2,
+   "explanation": "Different coordinate systems shift where identical latitude/longitude or grid numbers land on the ground. Checking them prevents major location errors.",
+   "points": 1
+  },
+  {
+   "id": "onet-19-4043-00-17",
+   "skillId": "work-4-a-3-a-2-b-1",
+   "form": "A",
+   "type": "short",
+   "difficulty": 2,
+   "prompt": "You are collecting rock drill cuttings from a borehole every 2 meters. Describe the steps you take to keep each sample clean and traceable.",
+   "checklist": [
+    "Cleans the sample scoop or sieve between each depth interval",
+    "Labels each sample bag immediately with borehole ID, depth interval, and date",
+    "Records lithology notes and bag numbers in the field log"
+   ],
+   "points": 3
+  },
+  {
+   "id": "onet-19-4043-00-18",
+   "skillId": "work-4-a-3-b-6-h-18",
+   "form": "A",
+   "type": "short",
+   "difficulty": 2,
+   "prompt": "At the end of a field survey, you have both handwritten sketches and digital sensor logs. Explain how you organize and back up this data before leaving the camp.",
+   "checklist": [
+    "Checks that every file and notebook page has date, site ID, and units",
+    "Saves a backup copy of digital sensor logs and scans or photographs handwritten pages",
+    "Flags any missing readings, equipment issues, or unusual findings clearly"
+   ],
+   "points": 3
+  },
+  {
+   "id": "onet-19-4043-00-19",
+   "skillId": "excel",
+   "form": "A",
+   "type": "short",
+   "difficulty": 2,
+   "prompt": "You have a Microsoft Excel sheet listing borehole depth, rock type, and ore grade for 100 samples. Explain how you would organize and summarize the sheet so a geologist can spot high-grade zones quickly.",
+   "checklist": [
+    "Uses clear labeled columns with units and freezes the header row",
+    "Applies sorting, filtering, or Conditional Formatting to highlight high ore grades",
+    "Uses formulas such as MAX or AVERAGE to summarize grades by depth or rock type"
+   ],
+   "points": 3
+  },
+  {
+   "id": "onet-19-4043-00-20",
+   "skillId": "work-4-a-2-a-4-a-3",
+   "form": "A",
+   "type": "practical",
+   "difficulty": 3,
+   "prompt": "Practical task: A core box from an exploration drill hole arrives at the lab with some fractured rock sections. List the steps, in order, you would take to inspect, log, and prepare samples for testing.",
+   "checklist": [
+    "Checks box label, borehole ID, depth markers, and top-to-bottom orientation",
+    "Takes clear photographs of the intact core box before disturbing any pieces",
+    "Logs visible rock types, grain size, color, fractures, and mineral staining by depth",
+    "Marks and collects representative sample intervals cleanly without cross-contamination",
+    "Labels every sample bag clearly and updates the core log before lab testing"
+   ],
+   "points": 5
+  }
+ ]
+}

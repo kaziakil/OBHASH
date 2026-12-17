@@ -1,0 +1,336 @@
+{
+ "roleId": "onet-17-2041-00",
+ "reviewed": false,
+ "questions": [
+  {
+   "id": "onet-17-2041-00-01",
+   "skillId": "work-4-a-2-b-2-e-2",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 2,
+   "prompt": "You must write a safety procedure for workers who change filters on a line that carries a hot chemical. What comes first?",
+   "options": [
+    "List the names of the workers on the shift",
+    "Describe how the filter was manufactured",
+    "Identify hazards and controls",
+    "Write the company's profit goals"
+   ],
+   "answerIndex": 2,
+   "explanation": "A safe procedure starts with the hazards and the controls. The other items do not protect workers.",
+   "points": 1
+  },
+  {
+   "id": "onet-17-2041-00-02",
+   "skillId": "work-4-a-2-b-2-e-2",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 3,
+   "prompt": "A new procedure needs a worker to enter a tank. Which element must be included?",
+   "options": [
+    "A reminder that the tank is large and cold",
+    "A list of the tools in the toolbox",
+    "A note asking workers to work faster",
+    "Isolation, air checks and a rescue plan"
+   ],
+   "answerIndex": 3,
+   "explanation": "Confined space entry needs isolation, air checks and a rescue plan. Time pressure increases the risk.",
+   "points": 1
+  },
+  {
+   "id": "onet-17-2041-00-03",
+   "skillId": "work-4-a-2-b-1-b-1",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 1,
+   "prompt": "A reactor's temperature rises above normal with no change in feed. What do you check first?",
+   "options": [
+    "Cooling and the temperature readings",
+    "The colour of the pipes in the plant",
+    "The names of the operators on shift",
+    "The price of the feed material"
+   ],
+   "answerIndex": 0,
+   "explanation": "A temperature rise at a constant feed suggests lost cooling or a wrong reading. Checking both is the quickest step.",
+   "points": 1
+  },
+  {
+   "id": "onet-17-2041-00-04",
+   "skillId": "work-4-a-2-b-1-b-1",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 2,
+   "prompt": "A product has low purity, and the only change last week was a new supplier. What is the best step?",
+   "options": [
+    "Test the new material against the old",
+    "Blame the operators on the night shift",
+    "Increase the temperature of the reactor",
+    "Delay the investigation until next month"
+   ],
+   "answerIndex": 0,
+   "explanation": "The change is a strong clue, and testing the material checks it. Changing process settings blindly can add problems.",
+   "points": 1
+  },
+  {
+   "id": "onet-17-2041-00-05",
+   "skillId": "work-4-a-1-a-1-t-1",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 2,
+   "prompt": "You want to know how a new catalyst changes the reaction rate. What is the best way to run the experiment?",
+   "options": [
+    "Change only the catalyst, hold the rest equal",
+    "Change the catalyst and the temperature together",
+    "Change the catalyst after each run, with no plan",
+    "Use a different reactant each time"
+   ],
+   "answerIndex": 0,
+   "explanation": "Changing one factor at a time shows its effect. Changing several makes the result unclear.",
+   "points": 1
+  },
+  {
+   "id": "onet-17-2041-00-06",
+   "skillId": "work-4-a-1-a-1-t-1",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 3,
+   "prompt": "A new process gives a yield of 82%, while the lab test gave 90%. What is the best first step?",
+   "options": [
+    "Report the lab result as the plant result",
+    "Stop research on the process",
+    "Compare plant and lab conditions",
+    "Average the two yields"
+   ],
+   "answerIndex": 2,
+   "explanation": "Differences in scale and conditions often explain yield gaps. Comparing them is the first step.",
+   "points": 1
+  },
+  {
+   "id": "onet-17-2041-00-07",
+   "skillId": "excel",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 1,
+   "prompt": "In Excel, you have inlet flow in column B and outlet flow in column C. Which formula gives the loss in D2?",
+   "options": [
+    "=B2+C2",
+    "=B2*C2",
+    "=C2/B2+1",
+    "=B2-C2"
+   ],
+   "answerIndex": 3,
+   "explanation": "Loss is the inlet minus the outlet. The others add, multiply or give another measure.",
+   "points": 1
+  },
+  {
+   "id": "onet-17-2041-00-08",
+   "skillId": "excel",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 2,
+   "prompt": "You have hourly temperature data for a week in column B. Which tool best shows if there is a trend?",
+   "options": [
+    "A pie chart of the temperatures",
+    "A line chart of temperature against time",
+    "A merged cell with the weekly average",
+    "A column of the temperatures in words"
+   ],
+   "answerIndex": 1,
+   "explanation": "A line chart shows change over time. A pie chart shows shares of a whole.",
+   "points": 1
+  },
+  {
+   "id": "onet-17-2041-00-09",
+   "skillId": "sw-autodesk-autocad",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 2,
+   "prompt": "In AutoCAD, a piping drawing has all the lines on one layer. What problem does this cause?",
+   "options": [
+    "The drawing prints in colour only",
+    "The drawing has too many pages",
+    "You cannot show or hide pipes by service",
+    "The drawing cannot be saved"
+   ],
+   "answerIndex": 2,
+   "explanation": "Layers let you control groups of objects. One layer makes it hard to show or hide pipe types.",
+   "points": 1
+  },
+  {
+   "id": "onet-17-2041-00-10",
+   "skillId": "sw-autodesk-autocad",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 3,
+   "prompt": "A flow diagram does not show valves. Why is this a problem for operators?",
+   "options": [
+    "The diagram would be too colourful",
+    "The pipes would look too long",
+    "The tanks would seem larger",
+    "You cannot hide pipes by service"
+   ],
+   "answerIndex": 3,
+   "explanation": "Valves isolate and control flow, so they must be on the diagram. Missing valves can lead to unsafe work.",
+   "points": 1
+  },
+  {
+   "id": "onet-17-2041-00-11",
+   "skillId": "onet-engineering-and-technology",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 1,
+   "prompt": "A heat exchanger must cool a hot fluid. Which change increases the heat transferred, if everything else stays the same?",
+   "options": [
+    "A thicker layer of dirt on the tubes",
+    "A larger surface area or a higher coolant flow",
+    "A lower hot fluid temperature",
+    "A smaller exchanger"
+   ],
+   "answerIndex": 1,
+   "explanation": "More area or better flow increases heat transfer. Fouling and smaller sizes reduce it.",
+   "points": 1
+  },
+  {
+   "id": "onet-17-2041-00-12",
+   "skillId": "onet-engineering-and-technology",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 2,
+   "prompt": "A tank is filled by a pump at 20 litres per minute and drained at 5 litres per minute. How much does the level change in 10 minutes in litres?",
+   "options": [
+    "Up by 250 litres",
+    "Up by 50 litres",
+    "Up by 150 litres",
+    "Up by 200 litres"
+   ],
+   "answerIndex": 2,
+   "explanation": "Net inflow is 20 - 5 = 15 litres per minute, so 150 litres in 10 minutes.",
+   "points": 1
+  },
+  {
+   "id": "onet-17-2041-00-13",
+   "skillId": "onet-chemistry",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 2,
+   "prompt": "Which statement about a chemical reaction is correct?",
+   "options": [
+    "Atoms disappear, so the mass decreases",
+    "New atoms form, so the mass increases",
+    "The mass changes by the same amount as the temperature",
+    "Atoms are rearranged, and mass stays the same"
+   ],
+   "answerIndex": 3,
+   "explanation": "Mass is conserved in a chemical reaction because atoms are only rearranged.",
+   "points": 1
+  },
+  {
+   "id": "onet-17-2041-00-14",
+   "skillId": "onet-chemistry",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 3,
+   "prompt": "Mixing two chemicals produces heat and gas, and the container is bulging. What should you do?",
+   "options": [
+    "Close the lid more tightly and carry on",
+    "Move away and follow the plan",
+    "Add water to the container quickly",
+    "Take a photo for the report first"
+   ],
+   "answerIndex": 1,
+   "explanation": "Heat and gas can cause a rupture, so safety comes first. Sealing it tighter raises the risk.",
+   "points": 1
+  },
+  {
+   "id": "onet-17-2041-00-15",
+   "skillId": "onet-science",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 1,
+   "prompt": "Why is the pH of a process stream controlled in many plants?",
+   "options": [
+    "It affects reactions and equipment",
+    "It changes the colour of the control room",
+    "It changes the number of operators needed",
+    "It affects the size of the labels on pipes"
+   ],
+   "answerIndex": 0,
+   "explanation": "pH influences reactions, product quality and corrosion of the equipment.",
+   "points": 1
+  },
+  {
+   "id": "onet-17-2041-00-16",
+   "skillId": "onet-science",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 2,
+   "prompt": "A pipe has repeated leaks at the same bend. What is a likely cause?",
+   "options": [
+    "The pipe was painted too thickly",
+    "Corrosion or erosion at the bend",
+    "The leak happens only on weekends",
+    "The pipe is too clean inside"
+   ],
+   "answerIndex": 1,
+   "explanation": "Bends see higher flow speed and wear, so corrosion or erosion is a common cause.",
+   "points": 1
+  },
+  {
+   "id": "onet-17-2041-00-17",
+   "skillId": "work-4-a-2-b-1-b-1",
+   "form": "A",
+   "type": "short",
+   "difficulty": 2,
+   "prompt": "Your plant has frequent small leaks from pump seals. Explain how you would find the cause.",
+   "checklist": [
+    "Collects data on where, when and how often the leaks happen",
+    "Checks the likely causes, such as alignment, wear, pressure, temperature and seal materials",
+    "Tests a change and checks that the leaks decrease"
+   ],
+   "points": 3
+  },
+  {
+   "id": "onet-17-2041-00-18",
+   "skillId": "work-4-a-1-a-1-t-1",
+   "form": "A",
+   "type": "short",
+   "difficulty": 2,
+   "prompt": "A distillation column makes product that does not meet purity. Explain how you would research the process to find out why.",
+   "checklist": [
+    "Collects the data on feed, temperature, pressure and flows",
+    "Compares the data with the design and with the periods when the product was good",
+    "Uses a model or tests to check the likely cause before changing the plant"
+   ],
+   "points": 3
+  },
+  {
+   "id": "onet-17-2041-00-19",
+   "skillId": "excel",
+   "form": "A",
+   "type": "short",
+   "difficulty": 2,
+   "prompt": "You must analyse a day of data from a plant in Excel and find when the pressure went outside its limits. Describe how.",
+   "checklist": [
+    "Puts the data in a table and sorts or filters it by time",
+    "Uses a formula or conditional formatting to flag values outside the limits",
+    "Makes a chart of the pressure with the limits and reports the times"
+   ],
+   "points": 3
+  },
+  {
+   "id": "onet-17-2041-00-20",
+   "skillId": "work-4-a-2-b-2-e-2",
+   "form": "A",
+   "type": "practical",
+   "difficulty": 3,
+   "prompt": "Practical task: A plant is adding a new tank for a flammable liquid. Describe, in order, how you would develop the safety procedures for operating it.",
+   "checklist": [
+    "Identifies the hazards, such as fire, spills and vapour, with the people involved",
+    "Sets the controls, such as design features, limits, alarms and protective equipment",
+    "Writes clear step-by-step procedures for normal work, maintenance and emergencies",
+    "Trains the workers and tests the procedures, for example with a drill",
+    "Reviews the procedures regularly and after any incident or change"
+   ],
+   "points": 5
+  }
+ ]
+}

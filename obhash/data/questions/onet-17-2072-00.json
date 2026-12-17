@@ -1,0 +1,336 @@
+{
+ "roleId": "onet-17-2072-00",
+ "reviewed": false,
+ "questions": [
+  {
+   "id": "onet-17-2072-00-01",
+   "skillId": "work-4-a-3-b-2-e-3",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 2,
+   "prompt": "A sensor circuit must run for a year on one battery. Which design choice matters most?",
+   "options": [
+    "A bright indicator light that stays on all day",
+    "The fastest processor that can be bought",
+    "Low power use and sleep modes",
+    "A large display showing live readings"
+   ],
+   "answerIndex": 2,
+   "explanation": "Battery life depends mainly on average current, which sleep modes cut.",
+   "points": 1
+  },
+  {
+   "id": "onet-17-2072-00-02",
+   "skillId": "work-4-a-3-b-2-e-3",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 3,
+   "prompt": "Your board's 3.3 V line drops to 2.8 V when a motor starts. What do you do?",
+   "options": [
+    "Ignore it because the board still turns on",
+    "Change the colour of the circuit board",
+    "Check the supply capacity and add decoupling",
+    "Use a longer cable to the supply"
+   ],
+   "answerIndex": 2,
+   "explanation": "A dip under load signals weak supply or missing capacitors.",
+   "points": 1
+  },
+  {
+   "id": "onet-17-2072-00-03",
+   "skillId": "work-4-a-3-b-1-e-2",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 1,
+   "prompt": "In circuit simulation software, your amplifier shows a gain of 100, but the bench test shows 60. What is the first thing to check?",
+   "options": [
+    "Whether the model matches the real parts and loads",
+    "Whether the software window is full-screen",
+    "Whether the bench has a larger table",
+    "Whether the board has a logo printed on it"
+   ],
+   "answerIndex": 0,
+   "explanation": "Models often leave out real part limits and loads.",
+   "points": 1
+  },
+  {
+   "id": "onet-17-2072-00-04",
+   "skillId": "work-4-a-3-b-1-e-2",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 2,
+   "prompt": "You run a design rule check on a PCB layout and it lists 5 errors. What do you do?",
+   "options": [
+    "Fix or justify each error before release",
+    "Release the board and fix them later",
+    "Switch off the checker for the final run",
+    "Delete the traces that show errors"
+   ],
+   "answerIndex": 0,
+   "explanation": "Rule errors can cause failures in manufacturing.",
+   "points": 1
+  },
+  {
+   "id": "onet-17-2072-00-05",
+   "skillId": "work-4-a-2-a-1-g-7",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 2,
+   "prompt": "A new amplifier is tested. Which result best shows it meets a noise requirement?",
+   "options": [
+    "A statement from the supplier brochure",
+    "Measured noise below the limit across the range",
+    "One reading taken at room temperature",
+    "The average of the best three samples"
+   ],
+   "answerIndex": 1,
+   "explanation": "Measured data across conditions is real evidence.",
+   "points": 1
+  },
+  {
+   "id": "onet-17-2072-00-06",
+   "skillId": "work-4-a-2-a-1-g-7",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 3,
+   "prompt": "A power supply passes tests on one unit, but you must be sure it suits production. What next?",
+   "options": [
+    "Approve it because the first unit worked",
+    "Test the same unit again twice",
+    "Test several units across temperature",
+    "Ask the supplier to promise it works"
+   ],
+   "answerIndex": 2,
+   "explanation": "Units vary, so a sample across conditions shows the spread.",
+   "points": 1
+  },
+  {
+   "id": "onet-17-2072-00-07",
+   "skillId": "excel",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 1,
+   "prompt": "In Excel, you have resistance in B2 and current in C2. Which formula gives voltage?",
+   "options": [
+    "=B2/C2",
+    "=B2+C2",
+    "=C2/B2",
+    "=B2*C2"
+   ],
+   "answerIndex": 3,
+   "explanation": "Ohm's law: V equals I times R.",
+   "points": 1
+  },
+  {
+   "id": "onet-17-2072-00-08",
+   "skillId": "excel",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 2,
+   "prompt": "You want the lowest voltage in D2:D200. Which formula?",
+   "options": [
+    "=MAX(D2:D200)",
+    "=SUM(D2:D200)",
+    "=COUNT(D2:D200)",
+    "=MIN(D2:D200)"
+   ],
+   "answerIndex": 3,
+   "explanation": "MIN returns the smallest value.",
+   "points": 1
+  },
+  {
+   "id": "onet-17-2072-00-09",
+   "skillId": "python-pandas",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 2,
+   "prompt": "A Python script reads 1,000 voltage samples in a list called v. Which line gives the average?",
+   "options": [
+    "sum(v)/len(v)",
+    "sum(v)*len(v)",
+    "max(v)/len(v)",
+    "len(v)/sum(v)"
+   ],
+   "answerIndex": 0,
+   "explanation": "Average is total divided by count.",
+   "points": 1
+  },
+  {
+   "id": "onet-17-2072-00-10",
+   "skillId": "python-pandas",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 3,
+   "prompt": "A Python loop reading a serial port stops when one line is empty. What helps?",
+   "options": [
+    "Stop reading the port altogether",
+    "Convert all lines to uppercase text",
+    "Skip or handle empty lines",
+    "Add a longer pause before each loop"
+   ],
+   "answerIndex": 2,
+   "explanation": "Empty input should be handled, not crash the script.",
+   "points": 1
+  },
+  {
+   "id": "onet-17-2072-00-11",
+   "skillId": "onet-engineering-and-technology",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 1,
+   "prompt": "A resistor of 220 ohms has 5 V across it. What power does it use?",
+   "options": [
+    "About 1,100 W",
+    "About 0.11 W",
+    "About 44 W",
+    "About 0.5 W"
+   ],
+   "answerIndex": 1,
+   "explanation": "P equals V squared over R: 25/220 is about 0.11 W.",
+   "points": 1
+  },
+  {
+   "id": "onet-17-2072-00-12",
+   "skillId": "onet-engineering-and-technology",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 2,
+   "prompt": "A signal has a period of 2 ms. What is its frequency?",
+   "options": [
+    "2 Hz",
+    "50 Hz",
+    "5,000 Hz",
+    "500 Hz"
+   ],
+   "answerIndex": 3,
+   "explanation": "Frequency is 1 divided by period.",
+   "points": 1
+  },
+  {
+   "id": "onet-17-2072-00-13",
+   "skillId": "onet-computers-and-electronics",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 2,
+   "prompt": "A microcontroller resets at random. Which check comes first?",
+   "options": [
+    "The name of the file in the project",
+    "Power supply stability and the reset line",
+    "The font used in the source code",
+    "The colour of the connectors"
+   ],
+   "answerIndex": 1,
+   "explanation": "Resets usually come from supply dips or noise.",
+   "points": 1
+  },
+  {
+   "id": "onet-17-2072-00-14",
+   "skillId": "onet-computers-and-electronics",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 3,
+   "prompt": "Why is a pull-up resistor used on a button input?",
+   "options": [
+    "To make the button heavier to press",
+    "To slow the program that reads it",
+    "To protect the button from dust",
+    "To keep the input at a known level when open"
+   ],
+   "answerIndex": 3,
+   "explanation": "Without it the input floats and reads randomly.",
+   "points": 1
+  },
+  {
+   "id": "onet-17-2072-00-15",
+   "skillId": "onet-complex-problem-solving",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 1,
+   "prompt": "A circuit works on the bench but fails in a vehicle. Which cause fits best?",
+   "options": [
+    "Vibration, heat or electrical noise",
+    "The bench is cleaner than the vehicle",
+    "The vehicle has a different colour",
+    "The circuit is too well tested"
+   ],
+   "answerIndex": 0,
+   "explanation": "Real conditions add stress not seen on the bench.",
+   "points": 1
+  },
+  {
+   "id": "onet-17-2072-00-16",
+   "skillId": "onet-complex-problem-solving",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 2,
+   "prompt": "Your prototype fails only when two features run together. What is the best approach?",
+   "options": [
+    "Redesign the whole board at once",
+    "Isolate by testing each feature and then pairs",
+    "Run it more times and hope it stops",
+    "Remove both features and ship it"
+   ],
+   "answerIndex": 1,
+   "explanation": "Narrowing down finds the interacting cause.",
+   "points": 1
+  },
+  {
+   "id": "onet-17-2072-00-17",
+   "skillId": "work-4-a-3-b-1-e-2",
+   "form": "A",
+   "type": "short",
+   "difficulty": 2,
+   "prompt": "Explain how you would use computer-aided design software to take a circuit from schematic to a manufacturable board.",
+   "checklist": [
+    "Draws the schematic and simulates the key parts",
+    "Lays out the board following design rules and checks them",
+    "Generates and checks the output files for the manufacturer"
+   ],
+   "points": 3
+  },
+  {
+   "id": "onet-17-2072-00-18",
+   "skillId": "work-4-a-2-a-1-g-7",
+   "form": "A",
+   "type": "short",
+   "difficulty": 2,
+   "prompt": "A filter's measured response differs from the design. Explain how you would evaluate it.",
+   "checklist": [
+    "Compares measured values with the specification",
+    "Checks the part values, tolerances and the test setup",
+    "Updates the model or design and tests again"
+   ],
+   "points": 3
+  },
+  {
+   "id": "onet-17-2072-00-19",
+   "skillId": "excel",
+   "form": "A",
+   "type": "short",
+   "difficulty": 2,
+   "prompt": "You have a CSV of measurements from 100 boards. Describe how you would find the ones outside limits using Excel.",
+   "checklist": [
+    "Filters or sorts the column by the limit",
+    "Uses a formula or conditional formatting to flag values",
+    "Counts the failures and reports the rate"
+   ],
+   "points": 3
+  },
+  {
+   "id": "onet-17-2072-00-20",
+   "skillId": "work-4-a-3-b-2-e-3",
+   "form": "A",
+   "type": "practical",
+   "difficulty": 3,
+   "prompt": "Practical task: A customer needs a temperature logger. Describe, in order, how you would design it from requirements to prototype.",
+   "checklist": [
+    "Writes requirements for range, accuracy, power and size",
+    "Chooses the sensor, processor and power source",
+    "Draws the schematic and simulates the key parts",
+    "Builds a prototype and tests it against the requirements",
+    "Fixes problems and documents the design"
+   ],
+   "points": 5
+  }
+ ]
+}

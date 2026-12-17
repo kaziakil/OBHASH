@@ -1,0 +1,336 @@
+{
+ "roleId": "onet-17-3028-00",
+ "reviewed": false,
+ "questions": [
+  {
+   "id": "onet-17-3028-00-01",
+   "skillId": "work-4-a-3-b-4-b-3",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 2,
+   "prompt": "A digital caliper's jaws no longer close flat to zero because of a tiny burr on the edge. What should you do?",
+   "options": [
+    "Force the jaws together tightly with pliers until the gap disappears completely",
+    "Drop the caliper into a bucket of soapy water and let it air dry overnight",
+    "Set the offset to zero in your head and keep measuring parts without fixing it",
+    "Stone off burr carefully"
+   ],
+   "answerIndex": 3,
+   "explanation": "Carefully removing the burr restores flat contact and accurate zeroing.",
+   "points": 1
+  },
+  {
+   "id": "onet-17-3028-00-02",
+   "skillId": "work-4-a-3-b-4-b-3",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 3,
+   "prompt": "You are repairing a dial indicator whose plunger sticks slightly halfway through its travel. What is a safe first step?",
+   "options": [
+    "Pour heavy wheel bearing grease over the glass dial face and outer bezel",
+    "Bend the plunger rod slightly sideways until it slides past the tight spot",
+    "Inspect and clean the spindle",
+    "Tap the back of the indicator firmly against the steel workbench edge"
+   ],
+   "answerIndex": 2,
+   "explanation": "Dirt or light residue on the spindle is a common cause of sticking plungers.",
+   "points": 1
+  },
+  {
+   "id": "onet-17-3028-00-03",
+   "skillId": "work-4-a-3-b-5-c-7",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 1,
+   "prompt": "Why should precision test blocks and micrometers be stored in a clean, dry, temperature-stable case?",
+   "options": [
+    "So they look impressive when visitors walk past the open storage cabinet",
+    "To prevent rust and drift",
+    "Because dry cardboard boxes weigh less than wooden cases during shipping",
+    "To stop overhead LED lights from fading the stamped serial numbers"
+   ],
+   "answerIndex": 1,
+   "explanation": "Moisture causes corrosion and temperature swings cause thermal expansion errors.",
+   "points": 1
+  },
+  {
+   "id": "onet-17-3028-00-04",
+   "skillId": "work-4-a-3-b-5-c-7",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 2,
+   "prompt": "Before connecting a precision multimeter to verify a high-resistance circuit, what should you inspect?",
+   "options": [
+    "The serial number printed on the bottom of the plastic carrying toolbox",
+    "Whether the shop floor sweeping broom is stored behind the workbench door",
+    "Test leads and calibration sticker",
+    "The expiration date printed on the break room water cooler jug"
+   ],
+   "answerIndex": 2,
+   "explanation": "Damaged leads or overdue calibration can make measurements unsafe or unreliable.",
+   "points": 1
+  },
+  {
+   "id": "onet-17-3028-00-05",
+   "skillId": "work-4-a-1-b-2-f-8",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 2,
+   "prompt": "When checking a machined shaft for out-of-roundness with a micrometer, how should you measure it?",
+   "options": [
+    "Once at the very end tip while holding the shaft loosely in one hand",
+    "With the shaft still spinning slowly inside the lathe chuck during cutting",
+    "Using a flexible plastic sewing tape wrapped tightly around the center",
+    "Across multiple angles and spots"
+   ],
+   "answerIndex": 3,
+   "explanation": "Taking multiple radial readings reveals ovality or taper flaws.",
+   "points": 1
+  },
+  {
+   "id": "onet-17-3028-00-06",
+   "skillId": "work-4-a-1-b-2-f-8",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 3,
+   "prompt": "During incoming inspection of precision gauge pins, you find light pitting and corrosion on one pin. What should you do?",
+   "options": [
+    "Buff it heavily on a coarse bench grinder until the pits disappear completely",
+    "Dip it in bright yellow paint so operators remember to avoid the rough spot",
+    "Tag it out of service",
+    "Mix it back into the pass drawer because the other pins still look shiny"
+   ],
+   "answerIndex": 2,
+   "explanation": "Pitted pins lose dimensional accuracy and must be quarantined from use.",
+   "points": 1
+  },
+  {
+   "id": "onet-17-3028-00-07",
+   "skillId": "excel",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 1,
+   "prompt": "In Excel, calibration readings are in cells B2 to B6. Which formula calculates the average?",
+   "options": [
+    "=SUM(B2:B6) because adding five readings automatically divides by five",
+    "=COUNT(B2:B6) because counting the rows gives the typical center value",
+    "=MAX(B2:B6) because the highest reading always represents the average",
+    "=AVERAGE(B2:B6)"
+   ],
+   "answerIndex": 3,
+   "explanation": "AVERAGE computes the arithmetic mean of the selected range.",
+   "points": 1
+  },
+  {
+   "id": "onet-17-3028-00-08",
+   "skillId": "excel",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 2,
+   "prompt": "In Excel, you want to find the difference between measured value in B2 and reference value in A2. Which formula works?",
+   "options": [
+    "=B2+A2 because adding both numbers shows how far apart they sit",
+    "=B2-A2",
+    "=B2 TIMES A2 because multiplying highlights any small measurement offset",
+    "=SUM(A2:B2) because summing two columns isolates the calibration error"
+   ],
+   "answerIndex": 1,
+   "explanation": "Subtracting the reference from the measured value gives the signed error.",
+   "points": 1
+  },
+  {
+   "id": "onet-17-3028-00-09",
+   "skillId": "sw-the-mathworks-matlab",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 2,
+   "prompt": "In MATLAB, which command creates a simple 2D line plot of vector x against vector y?",
+   "options": [
+    "table(x, y) because tables automatically draw colored lines on a figure",
+    "plot(x, y)",
+    "sum(x, y) because summing two vectors renders a curved trend graph",
+    "disp(x, y) because display prints a live graph into the workspace folder"
+   ],
+   "answerIndex": 1,
+   "explanation": "The plot function draws a 2D line graph of y versus x.",
+   "points": 1
+  },
+  {
+   "id": "onet-17-3028-00-10",
+   "skillId": "sw-the-mathworks-matlab",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 3,
+   "prompt": "In MATLAB, you want to calculate the standard deviation of a vector named data. Which function do you use?",
+   "options": [
+    "std(data)",
+    "avg(data) because averages measure the spread between repeated readings",
+    "len(data) because length shows how widely the numbers are scattered",
+    "max(data) because the maximum value defines total measurement variation"
+   ],
+   "answerIndex": 0,
+   "explanation": "The std function computes the sample standard deviation of a dataset.",
+   "points": 1
+  },
+  {
+   "id": "onet-17-3028-00-11",
+   "skillId": "work-4-a-1-b-2-l-2",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 1,
+   "prompt": "When calibrating a pressure gauge with a deadweight tester, you compare readings going up and going down. What does a gap indicate?",
+   "options": [
+    "Normal battery drain inside the mechanical analog pointer needle spring",
+    "Hysteresis error",
+    "A loose cardboard shipping label stuck inside the wooden tester box",
+    "An error in the color of the hydraulic oil sitting inside the reservoir"
+   ],
+   "answerIndex": 1,
+   "explanation": "Different readings on rising versus falling pressure reveal hysteresis.",
+   "points": 1
+  },
+  {
+   "id": "onet-17-3028-00-12",
+   "skillId": "work-4-a-1-b-2-l-2",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 2,
+   "prompt": "Before running an automated electrical calibration check, what helps reduce measurement noise?",
+   "options": [
+    "Proper grounding and stable warm-up",
+    "Turning on every nearby arc welder to keep the power line heavily loaded",
+    "Leaving the test leads coiled tightly around a running electric motor",
+    "Opening the window directly next to the bench during a windy rainstorm"
+   ],
+   "answerIndex": 0,
+   "explanation": "Grounding and warm-up stabilize electronics and reduce interference.",
+   "points": 1
+  },
+  {
+   "id": "onet-17-3028-00-13",
+   "skillId": "work-4-a-1-a-1-b-9",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 2,
+   "prompt": "A calibration specification calls for checking an instrument at 0%, 25%, 50%, 75%, and 100% of range. Why?",
+   "options": [
+    "To verify full-range linearity",
+    "Because checking only the middle point takes far too long for most staff",
+    "So the printed certificate fills up an entire page with extra numbers",
+    "To wear down the internal battery faster before returning it to the user"
+   ],
+   "answerIndex": 0,
+   "explanation": "Multi-point checks confirm accuracy across the entire operating span.",
+   "points": 1
+  },
+  {
+   "id": "onet-17-3028-00-14",
+   "skillId": "work-4-a-1-a-1-b-9",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 3,
+   "prompt": "A drawing states: 'Verify concentricity of inner bore to outer diameter.' What instrument setup fits best?",
+   "options": [
+    "V-block and dial indicator",
+    "A standard wooden ruler held across the open mouth of the bore",
+    "A spring-loaded kitchen scale resting flat on top of the workbench",
+    "A handheld infrared thermometer aimed at the center of the steel part"
+   ],
+   "answerIndex": 0,
+   "explanation": "Rotating the part in a V-block against an indicator measures runout and concentricity.",
+   "points": 1
+  },
+  {
+   "id": "onet-17-3028-00-15",
+   "skillId": "work-4-a-1-b-2-e-15",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 1,
+   "prompt": "During a lab walkthrough, you see a reference temperature bath with water below the minimum fill line. What should you do?",
+   "options": [
+    "Ignore the low level until the heater element burns out completely",
+    "Turn the bath temperature setting up higher so the water boils faster",
+    "Top up per procedure and log",
+    "Unplug the unit quietly and move it behind the storage cabinet door"
+   ],
+   "answerIndex": 2,
+   "explanation": "Low bath levels cause uneven temperature control and can damage the heater.",
+   "points": 1
+  },
+  {
+   "id": "onet-17-3028-00-16",
+   "skillId": "work-4-a-1-b-2-e-15",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 2,
+   "prompt": "If an environmental sensor shows your calibration room drifted far warmer than standard, what should you pause?",
+   "options": [
+    "Writing down the names of tools waiting on the incoming receiving cart",
+    "Checking whether the lab printer has enough blank copy paper in the tray",
+    "Sweeping loose packing peanuts from underneath the delivery dock table",
+    "Sensitive dimensional calibrations"
+   ],
+   "answerIndex": 3,
+   "explanation": "Temperature shifts cause precision metal parts and gauges to expand, skewing results.",
+   "points": 1
+  },
+  {
+   "id": "onet-17-3028-00-17",
+   "skillId": "work-4-a-3-b-5-c-7",
+   "form": "A",
+   "type": "short",
+   "difficulty": 2,
+   "prompt": "List three routine maintenance tasks that keep precision measurement tools accurate and reliable.",
+   "checklist": [
+    "Clean contact faces and wipe away oil, dust, and debris after use",
+    "Apply a light protective film where specified and store in dry cases",
+    "Check calibration stickers and verify zero or reference before use"
+   ],
+   "points": 3
+  },
+  {
+   "id": "onet-17-3028-00-18",
+   "skillId": "work-4-a-1-b-2-f-8",
+   "form": "A",
+   "type": "short",
+   "difficulty": 2,
+   "prompt": "You are inspecting a batch of machined steel blocks for flaws before calibration. List three things to check.",
+   "checklist": [
+    "Look for burrs, scratches, dents, or corrosion on measuring faces",
+    "Verify part markings or serial numbers match the work order",
+    "Measure key dimensions at multiple points against drawing tolerances"
+   ],
+   "points": 3
+  },
+  {
+   "id": "onet-17-3028-00-19",
+   "skillId": "excel",
+   "form": "A",
+   "type": "short",
+   "difficulty": 2,
+   "prompt": "You have an Excel calibration log with reference values, measured values, and tolerances. List three useful calculations to include.",
+   "checklist": [
+    "Error calculated as measured value minus reference value",
+    "Absolute error or percent error compared against allowed tolerance",
+    "Pass or fail flag using an IF formula or conditional formatting"
+   ],
+   "points": 3
+  },
+  {
+   "id": "onet-17-3028-00-20",
+   "skillId": "work-4-a-3-b-4-b-3",
+   "form": "A",
+   "type": "practical",
+   "difficulty": 3,
+   "prompt": "Practical task: Repair and verify a sticking digital caliper brought in from the shop floor.",
+   "checklist": [
+    "Inspect the caliper jaws, beam, and display for dirt, burrs, or damage",
+    "Clean the sliding surfaces and remove any light burrs carefully per procedure",
+    "Close the jaws gently and verify smooth travel and consistent zero reading",
+    "Measure certified gauge blocks across low, mid, and high points of the range",
+    "Record the results, attach an updated status tag, and log the repair"
+   ],
+   "points": 5
+  }
+ ]
+}

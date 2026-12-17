@@ -1,0 +1,336 @@
+{
+ "roleId": "onet-15-2099-01",
+ "reviewed": false,
+ "questions": [
+  {
+   "id": "onet-15-2099-01-01",
+   "skillId": "work-4-a-2-a-4-g-2",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 2,
+   "prompt": "A set of sequence files arrives with 30% of reads of very low quality. What should you do before analysing them?",
+   "options": [
+    "Analyse them as they are and note the quality later",
+    "Delete the whole file without telling the researcher",
+    "Filter or trim low-quality reads and record how",
+    "Increase the number of reads by copying good ones"
+   ],
+   "answerIndex": 2,
+   "explanation": "Low-quality reads add errors, so trimming is standard practice. Copying reads or hiding the step corrupts the results.",
+   "points": 1
+  },
+  {
+   "id": "onet-15-2099-01-02",
+   "skillId": "work-4-a-2-a-4-g-2",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 3,
+   "prompt": "A prediction tool gives a result for a gene, but the score is just above the cut-off. How should you report it?",
+   "options": [
+    "As certain, since it passed the cut-off",
+    "As wrong, since it is near the border",
+    "Without the score, so it looks cleaner",
+    "As uncertain, with the score and the method used"
+   ],
+   "answerIndex": 3,
+   "explanation": "A borderline score is weak evidence, so say so and give the details. Over-claiming or hiding the score misleads the researcher.",
+   "points": 1
+  },
+  {
+   "id": "onet-15-2099-01-03",
+   "skillId": "work-4-a-4-a-2-c-15",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 1,
+   "prompt": "A researcher asks for 'all the data' from an experiment. What do you do first?",
+   "options": [
+    "Ask what question they want to answer",
+    "Send every file in the project folder at once",
+    "Send only the summary tables to avoid confusion",
+    "Tell them the data is not ready until the study ends"
+   ],
+   "answerIndex": 0,
+   "explanation": "Knowing the question tells you which data and format are needed. Sending everything or a summary may not help.",
+   "points": 1
+  },
+  {
+   "id": "onet-15-2099-01-04",
+   "skillId": "work-4-a-4-a-2-c-15",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 2,
+   "prompt": "A clinician and a programmer give you different priorities for a pipeline. What should you do?",
+   "options": [
+    "Do the programmer's request, since it is technical",
+    "Meet them, compare needs and agree an order",
+    "Do the clinician's request, since it is more urgent",
+    "Do both at the same time without telling anyone"
+   ],
+   "answerIndex": 1,
+   "explanation": "Coordinating needs avoids wasted work. Choosing a side or working in secret leads to conflict.",
+   "points": 1
+  },
+  {
+   "id": "onet-15-2099-01-05",
+   "skillId": "work-4-a-3-b-6-h-5",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 2,
+   "prompt": "Why should you keep a record of the software version and settings used in each analysis?",
+   "options": [
+    "So that the files take less space on the disk",
+    "So that the software runs faster next time",
+    "So that you can bill more hours to the project",
+    "So that anyone can repeat it and get the same result"
+   ],
+   "answerIndex": 3,
+   "explanation": "Versions and settings make the work reproducible. They do not change speed or size.",
+   "points": 1
+  },
+  {
+   "id": "onet-15-2099-01-06",
+   "skillId": "work-4-a-3-b-6-h-5",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 3,
+   "prompt": "You change a script in the middle of a project. What is the best way to record this?",
+   "options": [
+    "Overwrite the old script and tell no one",
+    "Keep ten copies named final, final2 and final_new",
+    "Use version control, noting what and why",
+    "Email the new script to yourself as a backup"
+   ],
+   "answerIndex": 2,
+   "explanation": "Version control records every change with a reason. Copies with random names cannot show what changed.",
+   "points": 1
+  },
+  {
+   "id": "onet-15-2099-01-07",
+   "skillId": "onet-computers-and-electronics",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 1,
+   "prompt": "A server in the lab has 16 GB of memory, and a genome analysis needs 40 GB. What is the best option?",
+   "options": [
+    "Run it as it is and wait for it to finish",
+    "Close the other windows on the server",
+    "Reduce the monitor resolution to free some memory",
+    "Use a larger machine or a computing cluster"
+   ],
+   "answerIndex": 3,
+   "explanation": "The job needs more memory than the machine has, so it needs more hardware. Closing windows does not give 24 GB.",
+   "points": 1
+  },
+  {
+   "id": "onet-15-2099-01-08",
+   "skillId": "onet-computers-and-electronics",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 2,
+   "prompt": "Files in the lab are stored on one disk. What is the main risk for important data?",
+   "options": [
+    "The disk will be too quiet to notice",
+    "The files will be too easy to find",
+    "Data loss if the disk fails and there is no backup",
+    "The disk will use too little power"
+   ],
+   "answerIndex": 2,
+   "explanation": "One disk is a single point of failure, so important data needs a backup on another system.",
+   "points": 1
+  },
+  {
+   "id": "onet-15-2099-01-09",
+   "skillId": "onet-mathematics",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 2,
+   "prompt": "A gene occurs 150 times in 10,000 reads. What proportion of reads is it?",
+   "options": [
+    "1.5%",
+    "15%",
+    "0.15%",
+    "150%"
+   ],
+   "answerIndex": 0,
+   "explanation": "150 / 10,000 = 0.015, or 1.5%. 15% would be 1,500 reads.",
+   "points": 1
+  },
+  {
+   "id": "onet-15-2099-01-10",
+   "skillId": "onet-mathematics",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 3,
+   "prompt": "A test finds 5 changes in 100 genes with p < 0.05 for each gene. If you test 1,000 genes this way, what should you consider?",
+   "options": [
+    "No correction is needed, since each test is correct",
+    "Expect false positives; correct for multiple testing",
+    "All genes that pass must be real changes",
+    "The number of genes does not affect results"
+   ],
+   "answerIndex": 1,
+   "explanation": "With 1,000 tests at 0.05, about 50 will pass by chance. Multiple testing correction controls this.",
+   "points": 1
+  },
+  {
+   "id": "onet-15-2099-01-11",
+   "skillId": "onet-reading-comprehension",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 1,
+   "prompt": "A method paper says, 'Samples with a score below 20 were removed unless they were from the control group.' A control sample has score 15. What happens to it?",
+   "options": [
+    "It is removed",
+    "It is removed only if it is repeated",
+    "It is kept",
+    "It is moved to the treated group"
+   ],
+   "answerIndex": 2,
+   "explanation": "The control group is the exception to the removal rule, so the sample stays.",
+   "points": 1
+  },
+  {
+   "id": "onet-15-2099-01-12",
+   "skillId": "onet-reading-comprehension",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 2,
+   "prompt": "A protocol reads: 'Run the analysis twice, using different seeds, and compare. Report any difference above 1%.' Your two runs differ by 3%. What do you do?",
+   "options": [
+    "Ignore it, since it is a small number",
+    "Report the difference",
+    "Run it a third time and report the closest two",
+    "Delete the second run"
+   ],
+   "answerIndex": 1,
+   "explanation": "A difference above 1% must be reported according to the protocol. Choosing the closest two hides the variation.",
+   "points": 1
+  },
+  {
+   "id": "onet-15-2099-01-13",
+   "skillId": "work-4-a-2-a-1-g-6",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 2,
+   "prompt": "A database that stores gene results takes minutes to answer a search on gene name. What is a good first fix?",
+   "options": [
+    "Add an index on the gene name column",
+    "Add more columns to every table in the database",
+    "Move the database to a laptop for the search",
+    "Delete the oldest results from the tables"
+   ],
+   "answerIndex": 0,
+   "explanation": "An index lets the database find the gene without reading every row. The others do not help the search.",
+   "points": 1
+  },
+  {
+   "id": "onet-15-2099-01-14",
+   "skillId": "work-4-a-2-a-1-g-6",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 3,
+   "prompt": "After a database update, queries from a program are much slower. What should you check first?",
+   "options": [
+    "The colour of the program's display",
+    "The query plan and the indexes after the change",
+    "The names of the tables, in alphabetical order",
+    "The age of the people who use the program"
+   ],
+   "answerIndex": 1,
+   "explanation": "A change can drop an index or alter the plan. The query plan shows what the database does.",
+   "points": 1
+  },
+  {
+   "id": "onet-15-2099-01-15",
+   "skillId": "work-4-a-3-b-5-c-6",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 1,
+   "prompt": "Your lab's analysis software has a new version released. What should you do before using it for ongoing projects?",
+   "options": [
+    "Install it on every machine at once",
+    "Never update, so that nothing can change",
+    "Update only when the old version stops working",
+    "Test it on known data and compare with the old results"
+   ],
+   "answerIndex": 3,
+   "explanation": "Testing on known data shows whether results stay the same. Updating blindly or never both carry risks.",
+   "points": 1
+  },
+  {
+   "id": "onet-15-2099-01-16",
+   "skillId": "work-4-a-3-b-5-c-6",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 2,
+   "prompt": "A lab computer cannot run a tool after the operating system was updated. What is the best approach?",
+   "options": [
+    "Use a tested version or container",
+    "Reinstall the operating system every time",
+    "Disable updates on all the machines in the lab",
+    "Tell researchers to stop using that tool"
+   ],
+   "answerIndex": 0,
+   "explanation": "Compatibility notes and a tested environment fix the cause. Reinstalling or stopping work does not.",
+   "points": 1
+  },
+  {
+   "id": "onet-15-2099-01-17",
+   "skillId": "work-4-a-4-a-2-c-15",
+   "form": "A",
+   "type": "short",
+   "difficulty": 2,
+   "prompt": "Researchers and IT staff both want a new analysis tool installed. Explain how you would coordinate the work.",
+   "checklist": [
+    "Talks to both groups to learn what the tool needs and what limits exist",
+    "Agrees a plan with roles, steps and dates",
+    "Keeps everyone updated and checks that the tool works for the researchers"
+   ],
+   "points": 3
+  },
+  {
+   "id": "onet-15-2099-01-18",
+   "skillId": "work-4-a-3-b-6-h-5",
+   "form": "A",
+   "type": "short",
+   "difficulty": 2,
+   "prompt": "Your lab needs a record of every analysis run on a project. Explain what you would keep and how.",
+   "checklist": [
+    "Records the data used, software version, settings and date for each run",
+    "Stores the records in a shared, backed-up place, such as version control or a log",
+    "Makes them easy to find and checks that they are complete"
+   ],
+   "points": 3
+  },
+  {
+   "id": "onet-15-2099-01-19",
+   "skillId": "onet-computers-and-electronics",
+   "form": "A",
+   "type": "short",
+   "difficulty": 2,
+   "prompt": "A computer in the lab has 8 CPU cores, and your script uses only one. Explain how you would make better use of it.",
+   "checklist": [
+    "Checks which steps can run in parallel",
+    "Uses parallel tools or splits the data into parts",
+    "Tests that the results are the same as before and measures the speed gain"
+   ],
+   "points": 3
+  },
+  {
+   "id": "onet-15-2099-01-20",
+   "skillId": "work-4-a-2-a-4-g-2",
+   "form": "A",
+   "type": "practical",
+   "difficulty": 3,
+   "prompt": "Practical task: You receive raw data from a sequencing experiment and must report whether two groups differ. Describe, in order, how you would analyse it.",
+   "checklist": [
+    "Checks the quality of the raw data and filters poor-quality reads",
+    "Processes the data with a documented pipeline and versions of tools",
+    "Compares the groups with a suitable statistical method, correcting for multiple testing",
+    "Checks the results for problems, such as outliers or batch effects",
+    "Writes a report with methods, results and limits, and stores the code and data record"
+   ],
+   "points": 5
+  }
+ ]
+}

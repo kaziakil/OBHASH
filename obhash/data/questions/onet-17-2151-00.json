@@ -1,0 +1,336 @@
+{
+ "roleId": "onet-17-2151-00",
+ "reviewed": false,
+ "questions": [
+  {
+   "id": "onet-17-2151-00-01",
+   "skillId": "work-4-a-3-b-6-c-9",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 2,
+   "prompt": "Management asks for an internal technical report on a new drill-core campaign. What belongs in the executive summary?",
+   "options": [
+    "Full raw spreadsheets of every assay row",
+    "Key findings, risks, and recommendations",
+    "Detailed biographies of every field worker",
+    "Complete equipment purchase invoices from vendors"
+   ],
+   "answerIndex": 1,
+   "explanation": "An executive summary highlights main conclusions, risks, and next steps for decision-makers.",
+   "points": 1
+  },
+  {
+   "id": "onet-17-2151-00-02",
+   "skillId": "work-4-a-3-b-6-c-9",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 3,
+   "prompt": "You are preparing an internal report on slope movement at an open-pit bench. What makes the trend section easiest to verify?",
+   "options": [
+    "Include dated charts and survey notes",
+    "Use vague words like moved a little bit",
+    "Omit measurement units to keep text short",
+    "Only report the single lowest reading"
+   ],
+   "answerIndex": 0,
+   "explanation": "Dated charts and referenced survey notes make technical findings traceable and verifiable.",
+   "points": 1
+  },
+  {
+   "id": "onet-17-2151-00-03",
+   "skillId": "work-4-a-1-b-2-e-12",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 1,
+   "prompt": "During an underground inspection, you notice fresh cracks and loose rock along a haulage drift roof. What should you do first?",
+   "options": [
+    "Wait until next month's routine audit",
+    "Restrict access and report immediately",
+    "Paint over the cracks so it looks neat",
+    "Ignore it if no rock has fallen yet"
+   ],
+   "answerIndex": 1,
+   "explanation": "Loose ground and fresh cracks are immediate hazards requiring access control and reporting.",
+   "points": 1
+  },
+  {
+   "id": "onet-17-2151-00-04",
+   "skillId": "work-4-a-1-b-2-e-12",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 2,
+   "prompt": "You inspect a tailings dam and see unexpected muddy seepage at the downstream toe. What does this indicate?",
+   "options": [
+    "Normal evaporation from the surface pond",
+    "A sign the dam is gaining extra strength",
+    "A harmless color change in the sky",
+    "Possible internal erosion needing urgent review"
+   ],
+   "answerIndex": 3,
+   "explanation": "Cloudy seepage can signal piping or internal erosion and requires urgent engineering review.",
+   "points": 1
+  },
+  {
+   "id": "onet-17-2151-00-05",
+   "skillId": "work-4-a-2-b-1-d-3",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 2,
+   "prompt": "When choosing between open-pit and underground mining for a deep, narrow, high-grade orebody, what favors underground mining?",
+   "options": [
+    "Zero need for ventilation or ground support",
+    "No need for any survey or mapping work",
+    "Lower waste-rock stripping ratio",
+    "Using only standard passenger pickup trucks"
+   ],
+   "answerIndex": 2,
+   "explanation": "Deep, narrow deposits require excessive waste removal in an open pit, making underground mining more practical.",
+   "points": 1
+  },
+  {
+   "id": "onet-17-2151-00-06",
+   "skillId": "work-4-a-2-b-1-d-3",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 3,
+   "prompt": "A site has fragile rock near the surface and strict surface subsidence limits. What operational method helps protect the surface?",
+   "options": [
+    "Removing all support pillars at once",
+    "Leaving wide open voids with no support",
+    "Backfilling mined-out stopes",
+    "Increasing blast sizes near the surface"
+   ],
+   "answerIndex": 2,
+   "explanation": "Backfilling restores ground stability and reduces the risk of surface subsidence.",
+   "points": 1
+  },
+  {
+   "id": "onet-17-2151-00-07",
+   "skillId": "excel",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 1,
+   "prompt": "In Excel, you want to sum ore tonnage in column E only for blocks inside Pit North listed in column B. Which function works?",
+   "options": [
+    "SUMIF",
+    "AVERAGE",
+    "MODE",
+    "LOWER"
+   ],
+   "answerIndex": 0,
+   "explanation": "SUMIF adds numeric values in a range that meet a single condition.",
+   "points": 1
+  },
+  {
+   "id": "onet-17-2151-00-08",
+   "skillId": "excel",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 2,
+   "prompt": "Your Excel table holds ore grades in grams per ton across 300 blocks. Which function finds the middle value less affected by extreme high-grade outliers?",
+   "options": [
+    "MEDIAN",
+    "SUM",
+    "MAX",
+    "COUNT"
+   ],
+   "answerIndex": 0,
+   "explanation": "MEDIAN identifies the middle value and resists distortion from extreme outliers.",
+   "points": 1
+  },
+  {
+   "id": "onet-17-2151-00-09",
+   "skillId": "sw-autodesk-autocad",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 2,
+   "prompt": "In AutoCAD, you want to draw contour lines of pit benches at different elevations on a single plan map. What helps keep each elevation clear?",
+   "options": [
+    "Putting everything on one unlabelled layer",
+    "Deleting all elevation text labels",
+    "Scaling each bench to a random size",
+    "Labeled layers and line colors"
+   ],
+   "answerIndex": 3,
+   "explanation": "Distinct layers and labels prevent confusion when reading multi-elevation mine plans.",
+   "points": 1
+  },
+  {
+   "id": "onet-17-2151-00-10",
+   "skillId": "sw-autodesk-autocad",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 3,
+   "prompt": "A field surveyor gives you AutoCAD coordinates from an older local datum while your site plan uses a newer grid. What must you do before merging them?",
+   "options": [
+    "Paste them directly with no adjustment",
+    "Rotate the drawing randomly until it looks close",
+    "Transform to one common coordinate system",
+    "Delete the older survey points completely"
+   ],
+   "answerIndex": 2,
+   "explanation": "Mixing coordinate systems causes major positional errors in mine layouts.",
+   "points": 1
+  },
+  {
+   "id": "onet-17-2151-00-11",
+   "skillId": "onet-engineering-and-technology",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 1,
+   "prompt": "A blast design team wants to reduce ground vibration near a nearby village. Which engineering change helps most?",
+   "options": [
+    "Fire every hole at the exact same instant",
+    "Use delayed blast timing",
+    "Double the explosive charge per hole",
+    "Drill holes much closer to the village"
+   ],
+   "answerIndex": 1,
+   "explanation": "Delaying hole detonation reduces the maximum charge fired per instant, lowering vibration.",
+   "points": 1
+  },
+  {
+   "id": "onet-17-2151-00-12",
+   "skillId": "onet-engineering-and-technology",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 2,
+   "prompt": "Why do underground mines require continuous mechanical ventilation?",
+   "options": [
+    "Dilute gases, dust, and heat",
+    "Increase the moisture inside the ore",
+    "Make the rock harder to drill and blast",
+    "Keep the survey instruments completely dark"
+   ],
+   "answerIndex": 0,
+   "explanation": "Active ventilation maintains breathable air by removing noxious gases, dust, and heat.",
+   "points": 1
+  },
+  {
+   "id": "onet-17-2151-00-13",
+   "skillId": "onet-mathematics",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 2,
+   "prompt": "A rectangular ore block is 10 m long, 5 m wide, and 4 m high. What is its volume?",
+   "options": [
+    "19 cubic meters",
+    "200 cubic meters",
+    "40 cubic meters",
+    "100 cubic meters"
+   ],
+   "answerIndex": 1,
+   "explanation": "Volume equals length times width times height: 10 x 5 x 4 = 200 cubic meters.",
+   "points": 1
+  },
+  {
+   "id": "onet-17-2151-00-14",
+   "skillId": "onet-mathematics",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 3,
+   "prompt": "A haul truck carries 40 tons of ore per trip and makes 5 trips per shift. What is the total ore hauled in one shift?",
+   "options": [
+    "45 tons",
+    "8 tons",
+    "120 tons",
+    "200 tons"
+   ],
+   "answerIndex": 3,
+   "explanation": "Total hauled equals load per trip times number of trips: 40 x 5 = 200 tons.",
+   "points": 1
+  },
+  {
+   "id": "onet-17-2151-00-15",
+   "skillId": "onet-complex-problem-solving",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 1,
+   "prompt": "Ore recovery drops sharply after the mine switches to a new processing area. What is the best first step to solve the problem?",
+   "options": [
+    "Double the blasting powder immediately",
+    "Shut down all safety inspections for a week",
+    "Ignore the drop and hope it recovers",
+    "Compare new ore samples with plant data"
+   ],
+   "answerIndex": 3,
+   "explanation": "Checking ore mineralogy against mill performance pinpoints whether rock type or settings changed.",
+   "points": 1
+  },
+  {
+   "id": "onet-17-2151-00-16",
+   "skillId": "onet-complex-problem-solving",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 2,
+   "prompt": "A steep pit wall shows minor rockfalls after heavy rain. Which combination best addresses both cause and risk?",
+   "options": [
+    "Remove all drainage ditches and wait",
+    "Park haul trucks directly under the loose wall",
+    "Improve drainage and monitor wall movement",
+    "Stop surveying the wall until next year"
+   ],
+   "answerIndex": 2,
+   "explanation": "Water pressure destabilizes slopes, so drainage and monitoring manage both cause and risk.",
+   "points": 1
+  },
+  {
+   "id": "onet-17-2151-00-17",
+   "skillId": "work-4-a-1-b-2-e-12",
+   "form": "A",
+   "type": "short",
+   "difficulty": 2,
+   "prompt": "You are inspecting a surface mine haul road after heavy rain. List three items to check against safety standards.",
+   "checklist": [
+    "Road surface drainage, rutting, and slipperiness",
+    "Safety berms along drop-offs for proper height and integrity",
+    "Visibility, signage, and slope stability above the road"
+   ],
+   "points": 3
+  },
+  {
+   "id": "onet-17-2151-00-18",
+   "skillId": "work-4-a-2-b-1-d-3",
+   "form": "A",
+   "type": "short",
+   "difficulty": 2,
+   "prompt": "Your team is choosing an extraction method for a newly discovered mineral deposit. List three factors to evaluate.",
+   "checklist": [
+    "Depth, shape, and grade of the orebody",
+    "Rock strength, groundwater, and geotechnical stability",
+    "Surface land limits, environmental impact, and operating cost"
+   ],
+   "points": 3
+  },
+  {
+   "id": "onet-17-2151-00-19",
+   "skillId": "excel",
+   "form": "A",
+   "type": "short",
+   "difficulty": 2,
+   "prompt": "You have an Excel workbook of drill-hole assays with hole ID, depth, and grade. List three checks before calculating average grade.",
+   "checklist": [
+    "Check for duplicate entries or missing assay values",
+    "Verify units are consistent across every row",
+    "Flag extreme outliers and check whether sample lengths need weighting"
+   ],
+   "points": 3
+  },
+  {
+   "id": "onet-17-2151-00-20",
+   "skillId": "work-4-a-3-b-6-c-9",
+   "form": "A",
+   "type": "practical",
+   "difficulty": 3,
+   "prompt": "Practical task: Prepare the structure and key content for an internal technical report summarizing a recent underground roof-stability inspection.",
+   "checklist": [
+    "State the report objective, inspected area, and inspection date",
+    "Summarize observed conditions such as cracks, water, and support status",
+    "Rank hazards by severity and note immediate access controls applied",
+    "Recommend corrective actions such as bolting or scaling with owners",
+    "Include supporting maps, dated photos, and follow-up inspection dates"
+   ],
+   "points": 5
+  }
+ ]
+}

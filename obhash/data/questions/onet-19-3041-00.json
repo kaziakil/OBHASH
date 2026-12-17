@@ -1,0 +1,336 @@
+{
+ "roleId": "onet-19-3041-00",
+ "reviewed": false,
+ "questions": [
+  {
+   "id": "onet-19-3041-00-01",
+   "skillId": "work-4-a-1-a-1-r-3",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 2,
+   "prompt": "A city wants to understand why young adults are moving out of older neighborhoods. What is the strongest first step for your research project?",
+   "options": [
+    "Review census trends and define clear research questions",
+    "Write final policy advice before talking to any residents",
+    "Interview only one landlord about rent prices last year",
+    "Assume everyone moved because of weather changes"
+   ],
+   "answerIndex": 0,
+   "explanation": "Checking existing demographic data and defining clear questions ensures the study targets real patterns. Jumping to conclusions ignores evidence.",
+   "points": 1
+  },
+  {
+   "id": "onet-19-3041-00-02",
+   "skillId": "work-4-a-1-a-1-r-3",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 3,
+   "prompt": "You are studying attitudes toward a new public transit fee in a diverse city. How do you ensure low-income commuters are represented fairly?",
+   "options": [
+    "Use stratified sampling across income groups",
+    "Survey only commuters who own smartphones and email accounts",
+    "Ask people standing outside one luxury shopping mall",
+    "Skip income questions so all answers look identical"
+   ],
+   "answerIndex": 0,
+   "explanation": "Stratified sampling makes sure smaller or harder-to-reach groups are included proportionally. Online-only surveys often undercount low-income riders.",
+   "points": 1
+  },
+  {
+   "id": "onet-19-3041-00-03",
+   "skillId": "work-4-a-2-a-4-g-5",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 1,
+   "prompt": "A community survey shows average income rose, but half the families still report trouble paying rent. Which statistic explains this best?",
+   "options": [
+    "The survey had too many pages to read",
+    "All renters lied about their monthly income",
+    "Nobody wants to live in apartments anymore",
+    "A few very high incomes raised the average"
+   ],
+   "answerIndex": 3,
+   "explanation": "Extreme high values distort the mean, while the median better reflects what a typical family earns.",
+   "points": 1
+  },
+  {
+   "id": "onet-19-3041-00-04",
+   "skillId": "work-4-a-2-a-4-g-5",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 2,
+   "prompt": "Crime reports dropped 15% after a neighborhood added street lights, while citywide crime also dropped 15% that year. What should you conclude?",
+   "options": [
+    "Street lights definitely caused the entire drop alone",
+    "Citywide numbers are irrelevant to local studies",
+    "The street lights must have increased crime instead",
+    "The drop may reflect broader trends, not just lights"
+   ],
+   "answerIndex": 3,
+   "explanation": "Matching the citywide trend means outside factors could explain the local drop. Claiming street lights caused it alone ignores comparison data.",
+   "points": 1
+  },
+  {
+   "id": "onet-19-3041-00-05",
+   "skillId": "work-4-a-3-b-6-c-4",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 2,
+   "prompt": "You are presenting a study on housing crowding to city council members. What makes the findings easiest to act on?",
+   "options": [
+    "Show clear visuals, plain takeaways, and limits of the data",
+    "Read regression tables aloud line by line for forty minutes",
+    "Use dense academic theory with zero local examples",
+    "Hide any uncertainty so the council feels confident"
+   ],
+   "answerIndex": 0,
+   "explanation": "Plain visuals, key takeaways, and honest limits help decision-makers apply research properly. Dense tables without context lose the audience.",
+   "points": 1
+  },
+  {
+   "id": "onet-19-3041-00-06",
+   "skillId": "work-4-a-3-b-6-c-4",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 3,
+   "prompt": "A journalist asks you to summarize your complex study on youth unemployment in one sentence. What is the best approach?",
+   "options": [
+    "Invent a catchy claim that goes beyond your data",
+    "Give the core finding accurately and note key limits",
+    "Refuse to explain anything to the general public",
+    "Send a 50-page spreadsheet with no explanation"
+   ],
+   "answerIndex": 1,
+   "explanation": "Public sociology requires translating evidence accurately without exaggerating certainty. Overstating claims spreads misinformation.",
+   "points": 1
+  },
+  {
+   "id": "onet-19-3041-00-07",
+   "skillId": "onet-sociology-and-anthropology",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 1,
+   "prompt": "While studying a community group, you notice members share unspoken rules about who speaks first in meetings. What are these rules called?",
+   "options": [
+    "Formal tax codes",
+    "Biological reflexes",
+    "Social norms",
+    "Economic tariffs"
+   ],
+   "answerIndex": 2,
+   "explanation": "Social norms are shared, often unspoken expectations that guide behavior within a group.",
+   "points": 1
+  },
+  {
+   "id": "onet-19-3041-00-08",
+   "skillId": "onet-sociology-and-anthropology",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 2,
+   "prompt": "A researcher observes a neighborhood festival without assuming their own hometown customs are superior. What practice is this?",
+   "options": [
+    "Confirmation bias",
+    "Statistical sampling",
+    "Cultural relativism",
+    "Leading questioning"
+   ],
+   "answerIndex": 2,
+   "explanation": "Cultural relativism means understanding customs within their own social context rather than judging them by outside standards.",
+   "points": 1
+  },
+  {
+   "id": "onet-19-3041-00-09",
+   "skillId": "onet-education-and-training",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 2,
+   "prompt": "When teaching an introductory sociology class about inequality, students disagree strongly during discussion. What should you do?",
+   "options": [
+    "Shut down all class discussion for the rest of the term",
+    "Mock students who share unpopular personal views",
+    "Grade students strictly on whether they agree with you",
+    "Set respectful ground rules and guide back to evidence"
+   ],
+   "answerIndex": 3,
+   "explanation": "Respectful norms and evidence-based inquiry help students examine sensitive social topics constructively.",
+   "points": 1
+  },
+  {
+   "id": "onet-19-3041-00-10",
+   "skillId": "onet-education-and-training",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 3,
+   "prompt": "Students struggle to grasp how survey bias works from lecture slides alone. Which teaching activity helps them learn it best?",
+   "options": [
+    "Have them rewrite biased questions and test on peers",
+    "Read the same slide aloud three times in a row",
+    "Assign a longer chapter with no practice exercises",
+    "Cancel the topic from the final exam completely"
+   ],
+   "answerIndex": 0,
+   "explanation": "Hands-on practice rewriting and testing survey items turns abstract concepts into practical skill.",
+   "points": 1
+  },
+  {
+   "id": "onet-19-3041-00-11",
+   "skillId": "empathy",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 1,
+   "prompt": "An older resident shares a painful story about losing a neighborhood shop during an interview. What should you do first?",
+   "options": [
+    "Interrupt to ask the next survey number right away",
+    "Listen warmly and acknowledge the loss before moving on",
+    "Tell them the new mall looks much cleaner anyway",
+    "Write down only yes or no without making eye contact"
+   ],
+   "answerIndex": 1,
+   "explanation": "Empathy respects the participant's lived experience and builds trust for ethical qualitative research.",
+   "points": 1
+  },
+  {
+   "id": "onet-19-3041-00-12",
+   "skillId": "empathy",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 2,
+   "prompt": "A participant seems hesitant to answer a sensitive question about family income. How should you respond?",
+   "options": [
+    "Pressure them until they share an exact number",
+    "Warn them they will be removed from the town list",
+    "Remind them participation is voluntary and they can skip",
+    "Guess the income from the clothes they are wearing"
+   ],
+   "answerIndex": 2,
+   "explanation": "Ethical interviewing protects autonomy by allowing participants to skip sensitive items without penalty.",
+   "points": 1
+  },
+  {
+   "id": "onet-19-3041-00-13",
+   "skillId": "work-4-a-2-b-2-s-3",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 2,
+   "prompt": "Which survey question is worded neutrally without pushing respondents toward one answer?",
+   "options": [
+    "Do you agree that parks are obviously underfunded here?",
+    "How satisfied are you with the quality of local parks?",
+    "Why do you think city leaders neglect our local parks?",
+    "Should we stop wasting money on empty local parks?"
+   ],
+   "answerIndex": 1,
+   "explanation": "Neutral wording lets respondents express either satisfaction or dissatisfaction freely. Leading words bias results.",
+   "points": 1
+  },
+  {
+   "id": "onet-19-3041-00-14",
+   "skillId": "work-4-a-2-b-2-s-3",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 3,
+   "prompt": "A questionnaire asks: \"Do you support safer streets and higher local taxes?\" What makes this item flawed?",
+   "options": [
+    "It uses too many technical legal abbreviations",
+    "It can only be answered by government workers",
+    "It is far too long for a paper survey page",
+    "It combines two separate issues into one question"
+   ],
+   "answerIndex": 3,
+   "explanation": "Double-barreled questions mix two topics, so a yes or no answer cannot show which part the person supports.",
+   "points": 1
+  },
+  {
+   "id": "onet-19-3041-00-15",
+   "skillId": "work-4-a-1-a-1-l-3",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 1,
+   "prompt": "During participant observation at a community center, what should you write in your field notes right after each visit?",
+   "options": [
+    "Only judgments about which people seemed nicest",
+    "A short poem summarizing your personal mood",
+    "Detailed descriptions of interactions, setting, and quotes",
+    "Copies of everyone's private home addresses"
+   ],
+   "answerIndex": 2,
+   "explanation": "Concrete, detailed observations preserve evidence while separating facts from personal judgments.",
+   "points": 1
+  },
+  {
+   "id": "onet-19-3041-00-16",
+   "skillId": "work-4-a-1-a-1-l-3",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 2,
+   "prompt": "You want to study how families actually use a new public library space on weekends. Which method captures real behavior best?",
+   "options": [
+    "Send a short email asking only library staff opinions",
+    "Observe weekend visits systematically at set times",
+    "Count how many books the library bought last year",
+    "Ask city officials what they hope families will do"
+   ],
+   "answerIndex": 1,
+   "explanation": "Direct, scheduled observation captures actual usage patterns rather than assumptions or intentions.",
+   "points": 1
+  },
+  {
+   "id": "onet-19-3041-00-17",
+   "skillId": "work-4-a-2-a-4-g-5",
+   "form": "A",
+   "type": "short",
+   "difficulty": 2,
+   "prompt": "A survey of 100 residents finds 70% support a new bike lane, but 80% of respondents live within two blocks of the lane. In 2 to 5 sentences, explain how this affects your interpretation.",
+   "checklist": [
+    "Identifies location or selection bias in the sample",
+    "Explains that nearby residents may have stronger views than the wider city",
+    "States that results should not be generalized without broader sampling"
+   ],
+   "points": 3
+  },
+  {
+   "id": "onet-19-3041-00-18",
+   "skillId": "work-4-a-3-b-6-c-4",
+   "form": "A",
+   "type": "short",
+   "difficulty": 2,
+   "prompt": "You finished a 12-month study on food insecurity among older adults. In 2 to 5 sentences, explain how you would tailor a short policy brief for local lawmakers.",
+   "checklist": [
+    "Leads with key findings and clear policy recommendations",
+    "Uses plain language and simple charts instead of heavy jargon",
+    "Briefly notes data sources, scope, and study limitations"
+   ],
+   "points": 3
+  },
+  {
+   "id": "onet-19-3041-00-19",
+   "skillId": "onet-sociology-and-anthropology",
+   "form": "A",
+   "type": "short",
+   "difficulty": 2,
+   "prompt": "In 2 to 5 sentences, explain why a researcher studying a neighborhood dispute should interview multiple groups rather than relying on one spokesperson.",
+   "checklist": [
+    "Recognizes that different groups hold different experiences and interests",
+    "Notes that one spokesperson can introduce bias or miss minority views",
+    "States that multiple viewpoints produce a more accurate social picture"
+   ],
+   "points": 3
+  },
+  {
+   "id": "onet-19-3041-00-20",
+   "skillId": "work-4-a-1-a-1-r-3",
+   "form": "A",
+   "type": "practical",
+   "difficulty": 3,
+   "prompt": "Practical task: A city asks you to study why evening bus ridership dropped among shift workers. List the steps, in order, to plan and carry out the sociological study.",
+   "checklist": [
+    "Reviews existing ridership records and defines clear research questions",
+    "Chooses mixed methods such as a brief survey and shift-worker interviews",
+    "Builds a sampling plan that reaches evening shift workers fairly",
+    "Protects participant privacy and tests questions for neutrality before launch",
+    "Analyzes patterns, shares plain findings, and notes limits for transit planners"
+   ],
+   "points": 5
+  }
+ ]
+}

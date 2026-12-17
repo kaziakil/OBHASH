@@ -1,0 +1,336 @@
+{
+ "roleId": "onet-17-2021-00",
+ "reviewed": false,
+ "questions": [
+  {
+   "id": "onet-17-2021-00-01",
+   "skillId": "work-4-a-2-b-2-o-18",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 2,
+   "prompt": "You draw a grain dryer for a farmer, who will give the drawing to a local workshop. What should the drawing include?",
+   "options": [
+    "Clear dimensions, materials and parts labels",
+    "A realistic painting of the dryer in a field",
+    "Only the outline, with no sizes or materials",
+    "The names of the engineers who designed it"
+   ],
+   "answerIndex": 0,
+   "explanation": "A workshop needs sizes, materials and labels to build the part. Pictures or names do not help them make it.",
+   "points": 1
+  },
+  {
+   "id": "onet-17-2021-00-02",
+   "skillId": "work-4-a-2-b-2-o-18",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 3,
+   "prompt": "An engineer draws a sketch of an irrigation pump station and a colleague cannot tell which pipe is for inlet. How can this be fixed?",
+   "options": [
+    "Make every pipe the same colour on the sketch",
+    "Remove the pipes from the drawing entirely",
+    "Add labels and flow arrows to the drawing",
+    "Draw the pump station at a smaller scale"
+   ],
+   "answerIndex": 2,
+   "explanation": "Labels and flow arrows make functions clear. Identical colours or removing pipes hides the information.",
+   "points": 1
+  },
+  {
+   "id": "onet-17-2021-00-03",
+   "skillId": "work-4-a-3-b-6-g-3",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 1,
+   "prompt": "You write a proposal for a small farm biogas system. Which section tells the reader what they will get?",
+   "options": [
+    "A long history of biogas around the world",
+    "A list of the engineers' university degrees",
+    "A page of general thanks to the farmers",
+    "A clear description of the scope and results"
+   ],
+   "answerIndex": 3,
+   "explanation": "The reader needs to know what will be delivered and what it achieves. History and thanks do not.",
+   "points": 1
+  },
+  {
+   "id": "onet-17-2021-00-04",
+   "skillId": "work-4-a-3-b-6-g-3",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 2,
+   "prompt": "A farm cooperative asks for a proposal with costs. What is the best way to show the budget?",
+   "options": [
+    "Give a single total with no explanation",
+    "Break it into items, with quantities and unit costs",
+    "List only the equipment brand names",
+    "Show the cost in the final paragraph only"
+   ],
+   "answerIndex": 1,
+   "explanation": "An itemised budget lets the client check and compare each part. A single total gives them nothing to check.",
+   "points": 1
+  },
+  {
+   "id": "onet-17-2021-00-05",
+   "skillId": "work-4-a-3-b-6-i-2",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 2,
+   "prompt": "A design document for a livestock shed gives only the size of the shed. What is missing for a builder?",
+   "options": [
+    "The age of the livestock in the shed",
+    "The paint colour of the roof of the shed",
+    "The price of milk in the local market",
+    "Materials, loads and ventilation details"
+   ],
+   "answerIndex": 3,
+   "explanation": "Builders need details such as materials, structure and ventilation. The other items do not affect construction.",
+   "points": 1
+  },
+  {
+   "id": "onet-17-2021-00-06",
+   "skillId": "work-4-a-3-b-6-i-2",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 3,
+   "prompt": "Why should you record the reasons for a design choice, such as the pipe diameter in an irrigation line?",
+   "options": [
+    "So others can check and change it later with care",
+    "So that the report is longer and looks thorough",
+    "So that nobody questions the design again",
+    "So that the pipe is cheaper to buy"
+   ],
+   "answerIndex": 0,
+   "explanation": "Recording reasons lets future engineers understand what can be changed safely. Length or avoiding questions is not a purpose.",
+   "points": 1
+  },
+  {
+   "id": "onet-17-2021-00-07",
+   "skillId": "onet-engineering-and-technology",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 1,
+   "prompt": "A tractor's engine power is 80 kW and it pulls a plough with a force that needs 60 kW. What does that tell you?",
+   "options": [
+    "The tractor cannot pull the plough at all",
+    "The plough must be using fuel more slowly",
+    "The tractor is using all of its power",
+    "Spare power, but check drive losses"
+   ],
+   "answerIndex": 3,
+   "explanation": "80 kW is above the 60 kW need, but power losses in the drive mean you should check the margin. The tractor is not at its limit.",
+   "points": 1
+  },
+  {
+   "id": "onet-17-2021-00-08",
+   "skillId": "onet-engineering-and-technology",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 2,
+   "prompt": "An engineer must choose pipe for an irrigation line that carries water under pressure. Which factor matters most?",
+   "options": [
+    "The colour of the pipe",
+    "The pressure rating of the pipe",
+    "The country where the pipe was made",
+    "The width of the farmer's gate"
+   ],
+   "answerIndex": 1,
+   "explanation": "The pipe must withstand the working pressure. The other items do not affect safety.",
+   "points": 1
+  },
+  {
+   "id": "onet-17-2021-00-09",
+   "skillId": "onet-computers-and-electronics",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 2,
+   "prompt": "Which sensor would best tell an automatic irrigation controller when to water?",
+   "options": [
+    "A light sensor in the farmhouse",
+    "A soil moisture sensor",
+    "A noise sensor near the road",
+    "A tyre pressure sensor on the tractor"
+   ],
+   "answerIndex": 1,
+   "explanation": "A soil moisture sensor measures what the controller needs to know. The others do not.",
+   "points": 1
+  },
+  {
+   "id": "onet-17-2021-00-10",
+   "skillId": "onet-computers-and-electronics",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 3,
+   "prompt": "A farm's solar-powered pump has a controller that stops working in very hot weather. What should you check first?",
+   "options": [
+    "Whether the pump has the wrong colour",
+    "Whether the farm has enough cattle",
+    "Whether the controller is overheating",
+    "Whether the panels are too clean"
+   ],
+   "answerIndex": 2,
+   "explanation": "Electronics can shut down when too hot. Checking temperature and cooling is the first step.",
+   "points": 1
+  },
+  {
+   "id": "onet-17-2021-00-11",
+   "skillId": "onet-reading-comprehension",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 1,
+   "prompt": "A specification says: 'Pumps shall be rated for at least 20 m of head, unless the tank is filled by gravity.' A system fills its tank by gravity. What is the rule?",
+   "options": [
+    "No 20 m rating is required",
+    "The 20 m rating is required",
+    "A 40 m rating is required",
+    "A 10 m rating is required"
+   ],
+   "answerIndex": 0,
+   "explanation": "The gravity exception removes the 20 m requirement for this tank.",
+   "points": 1
+  },
+  {
+   "id": "onet-17-2021-00-12",
+   "skillId": "onet-reading-comprehension",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 2,
+   "prompt": "A guide says: 'Apply this chemical only if the wind is below the stated limit and no rain is expected within 24 hours.' The wind is below the limit but rain is expected in 12 hours. What should you do?",
+   "options": [
+    "Apply it, since the wind is below the limit",
+    "Apply it at half the amount",
+    "Do not apply it now",
+    "Apply it, and cover the field with plastic"
+   ],
+   "answerIndex": 2,
+   "explanation": "Both conditions must be met. Rain within 24 hours means the conditions are not met.",
+   "points": 1
+  },
+  {
+   "id": "onet-17-2021-00-13",
+   "skillId": "work-4-a-1-a-1-j-3",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 2,
+   "prompt": "A farm plans a new pond to store water. Which study should you do first to protect the environment?",
+   "options": [
+    "A survey of the farmer's neighbours' cars",
+    "A plan for a cafe by the pond",
+    "A report on the price of the pond liner",
+    "An assessment of effects on nearby streams and wildlife"
+   ],
+   "answerIndex": 3,
+   "explanation": "An environmental assessment shows possible harm to water and wildlife. Cost and neighbours' cars do not.",
+   "points": 1
+  },
+  {
+   "id": "onet-17-2021-00-14",
+   "skillId": "work-4-a-1-a-1-j-3",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 3,
+   "prompt": "Fertiliser runoff from a field is reaching a stream. What is the best long-term action?",
+   "options": [
+    "Adjust the amount and timing, and add buffer strips",
+    "Apply more fertiliser so that it lasts longer",
+    "Cover the stream with a pipe or a cover",
+    "Move the stream to another side of the farm"
+   ],
+   "answerIndex": 0,
+   "explanation": "Reducing and timing the fertiliser, and trapping runoff with buffers, tackle the cause. More fertiliser makes it worse.",
+   "points": 1
+  },
+  {
+   "id": "onet-17-2021-00-15",
+   "skillId": "work-4-a-4-b-1-a-2",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 1,
+   "prompt": "A farmer and a contractor disagree about where a drain should go. What should you do?",
+   "options": [
+    "Choose the farmer's plan, since the farmer pays",
+    "Choose the contractor's plan, since it is cheaper",
+    "Visit the site, hear both and test the options",
+    "Cancel the drain and leave it as it is"
+   ],
+   "answerIndex": 2,
+   "explanation": "Seeing the site and testing options gives evidence for a decision both can accept.",
+   "points": 1
+  },
+  {
+   "id": "onet-17-2021-00-16",
+   "skillId": "work-4-a-4-b-1-a-2",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 2,
+   "prompt": "A farm manager says the new machine is not working as designed, and your team says it is. How do you resolve it?",
+   "options": [
+    "Insist that the team is right",
+    "Test it together against the design values",
+    "Agree with the manager without checking",
+    "Replace the machine immediately"
+   ],
+   "answerIndex": 1,
+   "explanation": "A joint test against the design settles it by facts. Siding with either party does not.",
+   "points": 1
+  },
+  {
+   "id": "onet-17-2021-00-17",
+   "skillId": "work-4-a-3-b-6-g-3",
+   "form": "A",
+   "type": "short",
+   "difficulty": 2,
+   "prompt": "A client wants a proposal for a drip irrigation system for 5 hectares of orchard. Explain how you would structure it.",
+   "checklist": [
+    "States the need and the goals of the client",
+    "Describes the proposed solution, with the scope, schedule and costs",
+    "Lists benefits, risks and the next steps"
+   ],
+   "points": 3
+  },
+  {
+   "id": "onet-17-2021-00-18",
+   "skillId": "work-4-a-3-b-6-i-2",
+   "form": "A",
+   "type": "short",
+   "difficulty": 2,
+   "prompt": "You finish the design of a manure storage tank. Explain how you would record the technical details.",
+   "checklist": [
+    "Records the dimensions, materials, loads and drawings",
+    "Records the standards used and the assumptions and calculations",
+    "Keeps the records in a clear, controlled place so others can use them"
+   ],
+   "points": 3
+  },
+  {
+   "id": "onet-17-2021-00-19",
+   "skillId": "onet-engineering-and-technology",
+   "form": "A",
+   "type": "short",
+   "difficulty": 2,
+   "prompt": "A pump you selected delivers only 70% of the expected flow. Explain how you would work out why.",
+   "checklist": [
+    "Compares the pump curve with the system's head and losses",
+    "Checks for problems, such as blocked pipe, air in the line, wrong speed or power",
+    "Tests after a change to see that the flow improves"
+   ],
+   "points": 3
+  },
+  {
+   "id": "onet-17-2021-00-20",
+   "skillId": "work-4-a-2-b-2-o-18",
+   "form": "A",
+   "type": "practical",
+   "difficulty": 3,
+   "prompt": "Practical task: A farmer wants a new design for a tractor-mounted sprayer. Describe, in order, how you would prepare the drawings for the workshop.",
+   "checklist": [
+    "Collects the requirements and checks the farmer's needs",
+    "Makes concept sketches and chooses a design",
+    "Prepares detailed drawings with dimensions, materials and tolerances",
+    "Checks the drawings with the farmer and the workshop, and corrects them",
+    "Issues the final drawings with a parts list and revision number"
+   ],
+   "points": 5
+  }
+ ]
+}

@@ -1,0 +1,336 @@
+{
+ "roleId": "onet-21-1011-00",
+ "reviewed": false,
+ "questions": [
+  {
+   "id": "onet-21-1011-00-01",
+   "skillId": "work-4-a-4-b-6-j-2",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 2,
+   "prompt": "In an individual session, a client says they drank heavily after an argument with a partner and feel ashamed. How do you respond?",
+   "options": [
+    "Tell the client they broke their promise and must try harder",
+    "Explore the trigger and feelings, then build coping steps",
+    "Switch topics to unrelated paperwork for the rest of the hour",
+    "Warn the client that shame means treatment will fail"
+   ],
+   "answerIndex": 1,
+   "explanation": "Exploring triggers and feelings while building coping skills helps the client learn from the setback. Shame or scolding often pushes clients away from care.",
+   "points": 1
+  },
+  {
+   "id": "onet-21-1011-00-02",
+   "skillId": "work-4-a-4-b-6-j-2",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 3,
+   "prompt": "A client in outpatient substance counseling misses two sessions and arrives looking shaky and anxious. All choices sound plausible. What is your best step?",
+   "options": [
+    "Discharge the client immediately for missing two appointments",
+    "Focus only on past mistakes and ignore current physical signs",
+    "Give a lecture on willpower without asking about recent use",
+    "Check safety and recent substance use, and adjust support"
+   ],
+   "answerIndex": 3,
+   "explanation": "Checking safety and recent use addresses possible withdrawal or relapse risk and lets you adjust care. Immediate discharge or lecturing misses urgent needs.",
+   "points": 1
+  },
+  {
+   "id": "onet-21-1011-00-03",
+   "skillId": "work-4-a-2-b-3-a-2",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 1,
+   "prompt": "A new stimulant pattern appears in local clients, and you want to stay current in your counseling work. What should you do?",
+   "options": [
+    "Study current clinical guidance and attend training",
+    "Rely only on advice you heard ten years ago in school",
+    "Guess treatment steps based on rumor from social media",
+    "Stop reading updates once you finish your first job"
+   ],
+   "answerIndex": 0,
+   "explanation": "Current clinical guidance and training keep your counseling grounded in up-to-date practice. Old habits or rumors can lead to outdated or unsafe care.",
+   "points": 1
+  },
+  {
+   "id": "onet-21-1011-00-04",
+   "skillId": "work-4-a-2-b-3-a-2",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 2,
+   "prompt": "You notice co-occurring sleep problems come up often among clients in recovery. How do you build professional knowledge for this issue?",
+   "options": [
+    "Treat every sleep complaint with one fixed routine for all clients",
+    "Review evidence-based sleep strategies with peers",
+    "Ignore sleep issues because they are unrelated to recovery",
+    "Tell clients to stay awake all day no matter how tired they feel"
+   ],
+   "answerIndex": 1,
+   "explanation": "Reviewing evidence-based strategies and consulting peers helps you tailor support safely. Ignoring sleep or forcing wakefulness overlooks how fatigue affects recovery.",
+   "points": 1
+  },
+  {
+   "id": "onet-21-1011-00-05",
+   "skillId": "work-4-a-2-b-2-a-1",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 2,
+   "prompt": "When writing a treatment plan with a client who wants to cut back on alcohol, what makes a goal strong?",
+   "options": [
+    "A vague wish to do better whenever life feels stressful",
+    "A goal written by the counselor without the client's input",
+    "A clear, measurable step with realistic check-in timing",
+    "A long list of ten major life changes for week one"
+   ],
+   "answerIndex": 2,
+   "explanation": "Clear, measurable goals set with the client and reviewed regularly guide real progress. Vague wishes or too many week-one demands are hard to follow.",
+   "points": 1
+  },
+  {
+   "id": "onet-21-1011-00-06",
+   "skillId": "work-4-a-2-b-2-a-1",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 3,
+   "prompt": "A client's intake notes show past relapse during weekends alone and strong family support nearby. How should you shape the treatment plan?",
+   "options": [
+    "Write a generic plan used for every client in the clinic",
+    "Focus only on solo hobbies and leave out family support",
+    "Build weekend coping plans with agreed family support",
+    "Delay any plan until the client completes six months of care"
+   ],
+   "answerIndex": 2,
+   "explanation": "Targeting high-risk weekends and using approved family support fits the client's real history. Generic or delayed plans miss key strengths and triggers.",
+   "points": 1
+  },
+  {
+   "id": "onet-21-1011-00-07",
+   "skillId": "onet-therapy-and-counseling",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 1,
+   "prompt": "In a counseling session, a client is unsure about changing their gambling habit. Which approach best supports change?",
+   "options": [
+    "Explore mixed feelings and strengths without pressuring them",
+    "Argue with the client until they admit they are wrong",
+    "Tell them what to do and end the session in ten minutes",
+    "Change the subject whenever they mention hesitation"
+   ],
+   "answerIndex": 0,
+   "explanation": "Exploring mixed feelings and strengths helps clients build their own motivation for change. Arguing or pushing usually increases defensiveness.",
+   "points": 1
+  },
+  {
+   "id": "onet-21-1011-00-08",
+   "skillId": "onet-therapy-and-counseling",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 2,
+   "prompt": "During group counseling, one member dominates talking and interrupts others. How do you guide the group?",
+   "options": [
+    "Let the talker run the whole hour so no one feels rejected",
+    "Ask quiet members to leave the room until they speak up",
+    "End the group early and blame the members for not cooperating",
+    "Set calm turn-taking boundaries and invite quieter voices in"
+   ],
+   "answerIndex": 3,
+   "explanation": "Calm turn-taking boundaries and inviting quieter members keep the group balanced and safe. Letting one person dominate crowds out everyone else.",
+   "points": 1
+  },
+  {
+   "id": "onet-21-1011-00-09",
+   "skillId": "onet-psychology",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 2,
+   "prompt": "A client uses substances to numb strong anxiety after stressful shifts. Applying basic psychology, what does this show?",
+   "options": [
+    "Anxiety never returns once a substance is used once",
+    "Stress has no link to urges or substance habits",
+    "The substance acts as a short-term avoidance coping strategy",
+    "Clients choose habits without any emotional triggers"
+   ],
+   "answerIndex": 2,
+   "explanation": "Using a substance to escape distress is a common avoidance pattern that gives brief relief but keeps anxiety unaddressed. Triggers and emotions strongly shape habits.",
+   "points": 1
+  },
+  {
+   "id": "onet-21-1011-00-10",
+   "skillId": "onet-psychology",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 3,
+   "prompt": "A client keeps returning to a cue-filled hangout despite saying they want to stop. What psychological principle helps explain this?",
+   "options": [
+    "Learned cues can trigger strong urges even with stated goals",
+    "Insight alone erases conditioned cravings on the first day",
+    "Memory of past rewards plays no role in habit loops",
+    "Willpower works the same way regardless of stress or cues"
+   ],
+   "answerIndex": 0,
+   "explanation": "Learned cues can spark strong urges automatically even when a person wants to change. Knowing this helps clients plan around triggers rather than relying on willpower alone.",
+   "points": 1
+  },
+  {
+   "id": "onet-21-1011-00-11",
+   "skillId": "onet-social-perceptiveness",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 1,
+   "prompt": "A client says \"I am totally fine\" in a flat voice while looking down and tapping a foot. What do you notice?",
+   "options": [
+    "The client is relaxed and ready to end early",
+    "The client feels angry at the counselor's clothes",
+    "The client wants to skip all future appointments",
+    "Mixed signals suggest distress behind the words"
+   ],
+   "answerIndex": 3,
+   "explanation": "A flat tone, downcast gaze, and restlessness often signal stress or discomfort despite saying \"fine.\" Jumping to a fixed guess about blame or attendance misses the cue.",
+   "points": 1
+  },
+  {
+   "id": "onet-21-1011-00-12",
+   "skillId": "onet-social-perceptiveness",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 2,
+   "prompt": "In a family session, a parent goes quiet right after a sibling speaks. How do you respond using social perceptiveness?",
+   "options": [
+    "Ignore the silence and push ahead with a new topic",
+    "Tell the parent to stop being quiet in front of family",
+    "Assume the parent has nothing helpful left to add",
+    "Notice the shift and gently check what came up for them"
+   ],
+   "answerIndex": 3,
+   "explanation": "Noticing a sudden quiet shift and checking in gently helps surface unspoken feelings or tension. Pushing past it or assuming disinterest can miss key family dynamics.",
+   "points": 1
+  },
+  {
+   "id": "onet-21-1011-00-13",
+   "skillId": "work-4-a-3-b-6-c-6",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 2,
+   "prompt": "When writing a progress evaluation for a care team, what makes your notes most useful?",
+   "options": [
+    "Vague praise like \"did great today\" with no details",
+    "Clear facts, observed progress on goals, and next steps",
+    "Long guesses about a client's private motives",
+    "Copy-pasted notes from three weeks ago without edits"
+   ],
+   "answerIndex": 1,
+   "explanation": "Specific observations tied to treatment goals and next steps help the team coordinate care. Vague labels or old copy-pasted notes do not show real progress.",
+   "points": 1
+  },
+  {
+   "id": "onet-21-1011-00-14",
+   "skillId": "work-4-a-3-b-6-c-6",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 3,
+   "prompt": "You are writing an evaluation after a client had a brief setback but stayed in treatment. Which wording is most accurate and balanced?",
+   "options": [
+    "Write that the client failed the program and gave up completely",
+    "Report the setback, coping skills used, and current plan",
+    "Leave out the setback so the record looks spotless",
+    "List personal insults the client mentioned in frustration"
+   ],
+   "answerIndex": 1,
+   "explanation": "Accurate evaluations record setbacks alongside coping actions and plan updates so care stays honest and helpful. Hiding setbacks or labeling the whole stay a failure distorts progress.",
+   "points": 1
+  },
+  {
+   "id": "onet-21-1011-00-15",
+   "skillId": "work-4-a-3-b-6-k-1",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 1,
+   "prompt": "After a counseling session, what is the best way to maintain client records?",
+   "options": [
+    "Write accurate notes promptly and store them securely",
+    "Leave paper notes on a shared desk overnight",
+    "Wait a month and try to recall session details",
+    "Mix unrelated clients' details onto one page"
+   ],
+   "answerIndex": 0,
+   "explanation": "Prompt, accurate notes stored securely protect confidentiality and keep records reliable. Delayed memory or mixed, unsecured notes create errors and privacy risks.",
+   "points": 1
+  },
+  {
+   "id": "onet-21-1011-00-16",
+   "skillId": "work-4-a-3-b-6-k-1",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 2,
+   "prompt": "You spot a wrong date in an earlier client record that you wrote. How should you update it?",
+   "options": [
+    "Erase the old line so no trace of the error remains",
+    "Use white-out or scratch it out without any note",
+    "Add a dated correction showing the fix and reason",
+    "Leave the wrong date because past records cannot change"
+   ],
+   "answerIndex": 2,
+   "explanation": "A dated correction note preserves record integrity and shows what changed and why. Erasing or hiding changes undermines accurate record-keeping.",
+   "points": 1
+  },
+  {
+   "id": "onet-21-1011-00-17",
+   "skillId": "work-4-a-2-b-3-a-2",
+   "form": "A",
+   "type": "short",
+   "difficulty": 2,
+   "prompt": "You plan to attend a workshop on supporting clients who struggle with both substance use and gambling. In two to five sentences, explain how you prepare and apply what you learn.",
+   "checklist": [
+    "States a clear learning goal or preparation step before the workshop",
+    "Explains how to check that new methods fit client needs and program practice",
+    "Describes sharing or applying key takeaways in counseling work"
+   ],
+   "points": 3
+  },
+  {
+   "id": "onet-21-1011-00-18",
+   "skillId": "work-4-a-2-b-2-a-1",
+   "form": "A",
+   "type": "short",
+   "difficulty": 2,
+   "prompt": "A client starting recovery worries about returning to a stressful workplace on Monday. In two to five sentences, describe how you develop a treatment plan step for this.",
+   "checklist": [
+    "Identifies specific workplace triggers or stress moments with the client",
+    "Defines practical coping steps or support actions to use at work",
+    "Includes a way to review how well the plan works after trying it"
+   ],
+   "points": 3
+  },
+  {
+   "id": "onet-21-1011-00-19",
+   "skillId": "onet-therapy-and-counseling",
+   "form": "A",
+   "type": "short",
+   "difficulty": 2,
+   "prompt": "A client feels discouraged after a craving during their third week of recovery. In two to five sentences, explain how you guide the counseling conversation.",
+   "checklist": [
+    "Validates the client's feelings without judgment or blame",
+    "Helps identify what triggered the craving or made it stronger",
+    "Collaborates on realistic coping options for future cravings"
+   ],
+   "points": 3
+  },
+  {
+   "id": "onet-21-1011-00-20",
+   "skillId": "work-4-a-4-b-6-j-2",
+   "form": "A",
+   "type": "practical",
+   "difficulty": 3,
+   "prompt": "Practical task: A client in substance counseling tells you they feel overwhelmed, used a substance earlier today, and are thinking about dropping out of care. List the steps you would take, in order, during and right after the session.",
+   "checklist": [
+    "Assesses immediate safety, well-being, and any urgent medical or crisis needs first",
+    "Listens calmly and explores what happened today and what led to the urge",
+    "Addresses ambivalence about staying in care without shaming or pressuring",
+    "Collaborates on an immediate safety and coping plan for the next few days",
+    "Documents the session accurately and coordinates follow-up or team support as needed"
+   ],
+   "points": 5
+  }
+ ]
+}

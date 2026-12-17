@@ -1,0 +1,336 @@
+{
+ "roleId": "onet-17-3012-00",
+ "reviewed": false,
+ "questions": [
+  {
+   "id": "onet-17-3012-00-01",
+   "skillId": "work-4-a-2-b-2-o-8",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 2,
+   "prompt": "On an electronics schematic, what does the standard symbol of two parallel plates separated by a gap represent?",
+   "options": [
+    "A fixed value carbon film resistor used to limit circuit current",
+    "A light-emitting diode that produces visible light when powered",
+    "Capacitor",
+    "A single-pole toggle switch mounted on the front control panel"
+   ],
+   "answerIndex": 2,
+   "explanation": "Two parallel plates represent a capacitor that stores electrical charge.",
+   "points": 1
+  },
+  {
+   "id": "onet-17-3012-00-02",
+   "skillId": "work-4-a-2-b-2-o-8",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 3,
+   "prompt": "When drafting a printed circuit board schematic, why must every component have a unique reference designator like R1 or C4?",
+   "options": [
+    "Match schematic to PCB and BOM",
+    "Make the drawing look more complex for the final client presentation",
+    "Ensure all resistors share the exact same physical resistance value",
+    "Prevent the CAD software from running out of drawing sheet space"
+   ],
+   "answerIndex": 0,
+   "explanation": "Reference designators link each schematic symbol to its footprint and parts list.",
+   "points": 1
+  },
+  {
+   "id": "onet-17-3012-00-03",
+   "skillId": "work-4-a-2-b-2-o-5",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 1,
+   "prompt": "On an electrical schematic, a normally open relay contact is drawn in which state?",
+   "options": [
+    "Under full rated load current with the coil actively energized",
+    "De-energized open state",
+    "Disconnected physically from the metal enclosure and mounting rail",
+    "Short-circuited directly to the building earth ground busbar"
+   ],
+   "answerIndex": 1,
+   "explanation": "Standard schematics show relay contacts in their unpowered, de-energized state.",
+   "points": 1
+  },
+  {
+   "id": "onet-17-3012-00-04",
+   "skillId": "work-4-a-2-b-2-o-5",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 2,
+   "prompt": "You are drafting a motor control schematic and need to show three-phase power feeding the starter. How are the lines labeled?",
+   "options": [
+    "Positive, negative, and spare terminal blocks with no numbers",
+    "Red, blue, and white regardless of the actual cable insulation",
+    "Ground, neutral, and antenna shield across the entire control sheet",
+    "L1, L2, and L3"
+   ],
+   "answerIndex": 3,
+   "explanation": "Three-phase supply conductors are conventionally labeled L1, L2, and L3.",
+   "points": 1
+  },
+  {
+   "id": "onet-17-3012-00-05",
+   "skillId": "work-4-a-3-b-6-i-2",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 2,
+   "prompt": "When assembling a drawing package for checking, what is the purpose of a revision block?",
+   "options": [
+    "List the phone numbers of every vendor who sells electrical tape",
+    "Calculate the total copper weight of all wires on the project",
+    "Track changes and dates",
+    "Display the software version used to install the desktop computer"
+   ],
+   "answerIndex": 2,
+   "explanation": "Revision blocks record what changed, when, and who approved each update.",
+   "points": 1
+  },
+  {
+   "id": "onet-17-3012-00-06",
+   "skillId": "work-4-a-3-b-6-i-2",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 3,
+   "prompt": "A wiring diagram calls for shielded twisted-pair cable on a sensor line. What technical detail should you document?",
+   "options": [
+    "Shield ground point",
+    "Leave both ends of the shield unmarked so installers guess locally",
+    "Write only the word cable without noting gauge or shielding type",
+    "Specify that the shield must carry the full 24V power load return"
+   ],
+   "answerIndex": 0,
+   "explanation": "Documenting the shield termination prevents ground loops and signal noise.",
+   "points": 1
+  },
+  {
+   "id": "onet-17-3012-00-07",
+   "skillId": "excel",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 1,
+   "prompt": "In Microsoft Excel, you maintain a Bill of Materials with unit count in B2:B30 and unit cost in C2:C30. How do you find total cost per line?",
+   "options": [
+    "=B2+C2 copied down across all rows of the parts list",
+    "=SUM(B2,C2) which adds quantity to price instead of multiplying",
+    "=COUNT(B2:C30) which only counts how many price cells have numbers",
+    "=B2*C2 copied down"
+   ],
+   "answerIndex": 3,
+   "explanation": "Multiplying quantity by unit cost gives the extended cost for each item.",
+   "points": 1
+  },
+  {
+   "id": "onet-17-3012-00-08",
+   "skillId": "excel",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 2,
+   "prompt": "You want to verify that no wire tag ID is duplicated in column A of an Excel wire schedule. Which feature helps fastest?",
+   "options": [
+    "Merge all cells in column A into one long combined text box",
+    "Duplicate value highlight",
+    "Sort the sheet by wire color and manually read every row",
+    "Change the font color of the header row to bright red"
+   ],
+   "answerIndex": 1,
+   "explanation": "Conditional formatting can instantly highlight duplicate wire tags.",
+   "points": 1
+  },
+  {
+   "id": "onet-17-3012-00-09",
+   "skillId": "sw-autodesk-autocad",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 2,
+   "prompt": "In Autodesk AutoCAD, you want a reusable symbol for a standard duplex outlet across 25 sheets. What should you create?",
+   "options": [
+    "Draw the outlet circle and lines from scratch on every new sheet",
+    "Paste a raster image screenshot of the outlet from a web browser",
+    "Use the ERASE tool to copy the outline into a separate text file",
+    "Block"
+   ],
+   "answerIndex": 3,
+   "explanation": "Blocks keep symbols consistent and fast to insert or update.",
+   "points": 1
+  },
+  {
+   "id": "onet-17-3012-00-10",
+   "skillId": "sw-autodesk-autocad",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 3,
+   "prompt": "In AutoCAD, what is the advantage of placing wire numbers and device tags on attributes inside a block?",
+   "options": [
+    "They turn into 3D solid objects automatically when plotted to PDF",
+    "Fast edits and data extraction",
+    "They stop the drawing from ever being printed at a different scale",
+    "They lock the entire layer so no other drafter can view the sheet"
+   ],
+   "answerIndex": 1,
+   "explanation": "Attributes store structured text that can be edited cleanly and exported to schedules.",
+   "points": 1
+  },
+  {
+   "id": "onet-17-3012-00-11",
+   "skillId": "onet-design",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 1,
+   "prompt": "On a panel layout drawing, why should high-voltage power wires be separated from low-voltage signal cables?",
+   "options": [
+    "High-voltage wires look better when routed along the left side only",
+    "Prevent electrical interference",
+    "Low-voltage cables melt immediately if they touch a plastic duct",
+    "Separating them eliminates the need for any protective circuit breaker"
+   ],
+   "answerIndex": 1,
+   "explanation": "Physical separation reduces electromagnetic noise and improves safety.",
+   "points": 1
+  },
+  {
+   "id": "onet-17-3012-00-12",
+   "skillId": "onet-design",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 2,
+   "prompt": "A schematic shows a fuse rated slightly below the maximum load current of the attached motor. What will happen?",
+   "options": [
+    "Fuse will blow",
+    "The motor will automatically draw less current to protect the fuse",
+    "The fuse will cool down and increase the overall line voltage",
+    "Nothing happens because fuses only react to lightning strikes outdoors"
+   ],
+   "answerIndex": 0,
+   "explanation": "A fuse rated below normal load current opens the circuit during normal operation.",
+   "points": 1
+  },
+  {
+   "id": "onet-17-3012-00-13",
+   "skillId": "onet-engineering-and-technology",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 2,
+   "prompt": "What does the term continuity mean when checking an assembled wiring harness?",
+   "options": [
+    "Unbroken electrical path",
+    "The insulation jacket has no scratches or color fading outside",
+    "Every wire in the bundle is cut to the exact same physical length",
+    "The harness weighs less than the maximum allowed by the shipping box"
+   ],
+   "answerIndex": 0,
+   "explanation": "Continuity confirms current can flow smoothly from one end of a conductor to the other.",
+   "points": 1
+  },
+  {
+   "id": "onet-17-3012-00-14",
+   "skillId": "onet-engineering-and-technology",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 3,
+   "prompt": "In digital electronics drafting, why is a ground symbol used repeatedly instead of drawing one long line to every pin?",
+   "options": [
+    "Each ground symbol represents a completely separate isolated battery",
+    "Ground symbols reduce the physical copper needed inside the final PCB",
+    "Keep schematics readable",
+    "Drawing long lines is banned by all international drafting software tools"
+   ],
+   "answerIndex": 2,
+   "explanation": "Shared ground symbols prevent clutter while indicating a common reference node.",
+   "points": 1
+  },
+  {
+   "id": "onet-17-3012-00-15",
+   "skillId": "empathy",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 1,
+   "prompt": "During a drawing review, a senior engineer sounds frustrated about last-minute wire tag changes. What is the best active listening response?",
+   "options": [
+    "Interrupt immediately to explain why the original tags looked fine",
+    "Stay silent during the meeting and submit the old drawing unchanged",
+    "Tell the engineer that wire tags are not important for field wiring",
+    "Paraphrase and confirm changes"
+   ],
+   "answerIndex": 3,
+   "explanation": "Paraphrasing confirms you understood the exact concern and reduces rework.",
+   "points": 1
+  },
+  {
+   "id": "onet-17-3012-00-16",
+   "skillId": "empathy",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 2,
+   "prompt": "A technician calls saying a panel diagram is hard to follow in a tight cabinet. How do you respond with empathy?",
+   "options": [
+    "Explain that the diagram met drafting rules so they should manage",
+    "Hang up and send an email repeating the exact same PDF file",
+    "Acknowledge and ask what helps",
+    "Blame the previous drafter for using crowded text on the sheet"
+   ],
+   "answerIndex": 2,
+   "explanation": "Validating the technician's difficulty encourages practical feedback that improves usability.",
+   "points": 1
+  },
+  {
+   "id": "onet-17-3012-00-17",
+   "skillId": "work-4-a-2-b-2-o-5",
+   "form": "A",
+   "type": "short",
+   "difficulty": 2,
+   "prompt": "Describe the key information needed on an electrical control schematic so an electrician can wire a panel correctly.",
+   "checklist": [
+    "Clear power and control supply voltages with device labels",
+    "Wire numbers, terminal block designations, and conductor sizes",
+    "Protection devices, coil/contact cross-references, and ground points"
+   ],
+   "points": 3
+  },
+  {
+   "id": "onet-17-3012-00-18",
+   "skillId": "work-4-a-3-b-6-i-2",
+   "form": "A",
+   "type": "short",
+   "difficulty": 2,
+   "prompt": "Explain what should be documented when assembling a drawing set for formal engineering checking.",
+   "checklist": [
+    "Complete sheet index, revision block, and matching title block metadata",
+    "Reference notes, abbreviations legend, and component specification callouts",
+    "Cross-checked wire tags, BOM quantities, and legible print scale"
+   ],
+   "points": 3
+  },
+  {
+   "id": "onet-17-3012-00-19",
+   "skillId": "excel",
+   "form": "A",
+   "type": "short",
+   "difficulty": 2,
+   "prompt": "List three checks you would run in Microsoft Excel on a wire schedule or Bill of Materials before release.",
+   "checklist": [
+    "Check for duplicate wire tags or missing terminal designations",
+    "Verify part quantities match schematic counts using formulas",
+    "Confirm consistent units, ratings, and formatting across all rows"
+   ],
+   "points": 3
+  },
+  {
+   "id": "onet-17-3012-00-20",
+   "skillId": "work-4-a-2-b-2-o-8",
+   "form": "A",
+   "type": "practical",
+   "difficulty": 3,
+   "prompt": "Practical task: Draft a clean electronics schematic for a small regulated DC power supply circuit.",
+   "checklist": [
+    "Place input, rectification, filtering, regulator, and output symbols left to right",
+    "Assign unique reference designators and exact component values",
+    "Connect power, signal, and ground symbols cleanly with no ambiguous crossings",
+    "Add net labels, pin numbers, title block, and revision metadata",
+    "Verify schematic against the parts list and export a clean check print"
+   ],
+   "points": 5
+  }
+ ]
+}

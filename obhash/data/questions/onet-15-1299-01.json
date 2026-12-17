@@ -1,0 +1,336 @@
+{
+ "roleId": "onet-15-1299-01",
+ "reviewed": false,
+ "questions": [
+  {
+   "id": "onet-15-1299-01-01",
+   "skillId": "work-4-a-1-a-2-j-1",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 2,
+   "prompt": "Your web server logs show thousands of requests per second from one address, and the site is slowing. What is the best first response?",
+   "options": [
+    "Restart the server every hour until the requests stop on their own",
+    "Block that address and watch the logs",
+    "Remove the log files so the server has more free disk space left",
+    "Wait for a customer to report it before telling the security team"
+   ],
+   "answerIndex": 1,
+   "explanation": "Blocking the source stops the flood quickly, and the logs show whether it works. Restarting or deleting logs does not stop the requests.",
+   "points": 1
+  },
+  {
+   "id": "onet-15-1299-01-02",
+   "skillId": "work-4-a-1-a-2-j-1",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 3,
+   "prompt": "You see a series of failed logins to an admin page, followed by one success from the same new location. What should you do?",
+   "options": [
+    "Ignore it, because the final login worked and the user is probably back at work",
+    "Reset the passwords of all customers on the site without telling anyone why",
+    "Delete the failed login records so the report looks clean to managers",
+    "Treat it as a possible breach and escalate it"
+   ],
+   "answerIndex": 3,
+   "explanation": "Failed attempts followed by a success from a new place is a common sign of a stolen password. Deleting the records would hide the evidence.",
+   "points": 1
+  },
+  {
+   "id": "onet-15-1299-01-03",
+   "skillId": "work-4-a-4-b-1-a-3",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 1,
+   "prompt": "Your team and the developers disagree about why a web page loads slowly. Who should you work with to find the answer?",
+   "options": [
+    "Decide alone, then tell developers what to change in their code",
+    "Share logs and timings with the developers and test together",
+    "Wait until a manager picks the side that sounds more likely to be right",
+    "Ask the customers to guess which part of the page is the slow one"
+   ],
+   "answerIndex": 1,
+   "explanation": "Shared logs and timings give both sides the same facts. Deciding alone or guessing ignores the evidence.",
+   "points": 1
+  },
+  {
+   "id": "onet-15-1299-01-04",
+   "skillId": "work-4-a-4-b-1-a-3",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 2,
+   "prompt": "A developer says a new release is ready, but your test shows a form that does not save. What is the best action?",
+   "options": [
+    "Release it, because the developer says it is ready for the public",
+    "Fix the form yourself in production without telling the developer",
+    "Report the exact steps and hold the release",
+    "Release it and mention the form only if a customer complains later"
+   ],
+   "answerIndex": 2,
+   "explanation": "A reproducible report lets the developer fix the form before users are harmed. Releasing a known fault puts customers at risk.",
+   "points": 1
+  },
+  {
+   "id": "onet-15-1299-01-05",
+   "skillId": "work-4-a-2-b-2-p-2",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 2,
+   "prompt": "Which statement best describes a good disaster recovery plan for a website?",
+   "options": [
+    "It lists who does what, backup locations and restore steps, and is tested",
+    "It says the team will decide what to do after a disaster has happened",
+    "It is stored only on the web server that it is meant to protect",
+    "It is written once at launch and never read again after that day"
+   ],
+   "answerIndex": 0,
+   "explanation": "A tested plan with roles, backups and restore steps works when needed. An untested plan or one stored only on the failed server may be useless.",
+   "points": 1
+  },
+  {
+   "id": "onet-15-1299-01-06",
+   "skillId": "work-4-a-2-b-2-p-2",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 3,
+   "prompt": "A site is backed up nightly. The business says it cannot lose more than one hour of orders. What should you do?",
+   "options": [
+    "Keep the nightly backup, because it is simple and already working well",
+    "Back up weekly instead, because it uses less storage space on the disk",
+    "Tell the business that the one-hour limit is not a technical matter",
+    "Back up more often, or use continuous copying of orders"
+   ],
+   "answerIndex": 3,
+   "explanation": "A nightly backup could lose up to a day of orders, so it breaks the one-hour limit. Backing up more often or copying continuously fits the limit.",
+   "points": 1
+  },
+  {
+   "id": "onet-15-1299-01-07",
+   "skillId": "sql",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 1,
+   "prompt": "You need the names of customers whose orders were placed in the last 7 days. Which SQL fits best?",
+   "options": [
+    "SELECT order_date FROM orders ORDER BY name LIMIT 7;",
+    "DELETE FROM orders WHERE order_date >= CURRENT_DATE - 7;",
+    "SELECT name FROM orders WHERE order_date >= CURRENT_DATE - 7;",
+    "SELECT COUNT(name) FROM orders GROUP BY CURRENT_DATE - 7;"
+   ],
+   "answerIndex": 2,
+   "explanation": "It selects names where the order date is within the last 7 days. The others sort, delete or count instead of selecting the names.",
+   "points": 1
+  },
+  {
+   "id": "onet-15-1299-01-08",
+   "skillId": "sql",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 2,
+   "prompt": "A query that joins two large tables is slow. Which change most often helps?",
+   "options": [
+    "Select every column in both tables so no column is missed",
+    "Restart the database before each query to clear its memory",
+    "Add an index on the columns used in the join",
+    "Copy both tables into a text file and search that file instead"
+   ],
+   "answerIndex": 2,
+   "explanation": "An index lets the database find matching rows without scanning the whole table. Selecting more columns makes the query slower.",
+   "points": 1
+  },
+  {
+   "id": "onet-15-1299-01-09",
+   "skillId": "sw-microsoft-azure-software",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 2,
+   "prompt": "Your company hosts a site on Microsoft Azure. Traffic doubles on sale days only. Which setup fits best?",
+   "options": [
+    "Buy the biggest server and keep it running all year, even when idle",
+    "Set automatic scaling for busy times",
+    "Turn the site off on sale days so the servers are not overloaded",
+    "Ask customers to visit the site at quieter times of the day"
+   ],
+   "answerIndex": 1,
+   "explanation": "Automatic scaling adds capacity only when it is needed, so cost and speed are both handled. A permanent large server wastes money.",
+   "points": 1
+  },
+  {
+   "id": "onet-15-1299-01-10",
+   "skillId": "sw-microsoft-azure-software",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 3,
+   "prompt": "An Azure web app is down after a change. What should you check first?",
+   "options": [
+    "Recent changes and the app logs",
+    "Whether the colours of the dashboard match the company design",
+    "The number of staff who are online at the same time as you",
+    "The price of the plan, because a cheaper plan always fixes it"
+   ],
+   "answerIndex": 0,
+   "explanation": "Recent changes are the most likely cause, and logs show the error. Dashboard colours and plan price are not related to the fault.",
+   "points": 1
+  },
+  {
+   "id": "onet-15-1299-01-11",
+   "skillId": "onet-computers-and-electronics",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 1,
+   "prompt": "What does an SSL/TLS certificate do for a website?",
+   "options": [
+    "Makes the site load faster for every user who visits the pages",
+    "Stores the passwords of all users in a safe place on the server",
+    "Blocks every attack, so no other security steps are needed",
+    "Encrypts traffic and shows the site is who it claims to be"
+   ],
+   "answerIndex": 3,
+   "explanation": "The certificate encrypts the connection and proves the site identity. It does not speed up pages or replace other security steps.",
+   "points": 1
+  },
+  {
+   "id": "onet-15-1299-01-12",
+   "skillId": "onet-computers-and-electronics",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 2,
+   "prompt": "Which is the best reason to keep a web server's software updated?",
+   "options": [
+    "Updates fix known security holes that attackers try to use",
+    "Updates always add new colours and fonts to the pages shown",
+    "Updates make the server use more memory so that it is busy",
+    "Updates are needed only when the site stops working completely"
+   ],
+   "answerIndex": 0,
+   "explanation": "Updates close holes that attackers already know about. Waiting for a failure leaves the site open in the meantime.",
+   "points": 1
+  },
+  {
+   "id": "onet-15-1299-01-13",
+   "skillId": "onet-communications-and-media",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 2,
+   "prompt": "A news site wants to reach people with slow connections. Which change helps most?",
+   "options": [
+    "Use larger images so the pages look sharper on every device",
+    "Compress images and limit page weight",
+    "Add auto-playing video to the top of every article page",
+    "Load every script from different servers around the world"
+   ],
+   "answerIndex": 1,
+   "explanation": "Smaller images and lighter pages load faster on slow connections. Larger images and video make them slower.",
+   "points": 1
+  },
+  {
+   "id": "onet-15-1299-01-14",
+   "skillId": "onet-communications-and-media",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 3,
+   "prompt": "An email to site owners about a planned outage must be clear. What should it include?",
+   "options": [
+    "A long technical story about each server that will be restarted",
+    "Only the word 'maintenance', because owners know what that means",
+    "An apology for the outage, sent after the work has finished",
+    "When it starts and ends, what is affected and who to contact"
+   ],
+   "answerIndex": 3,
+   "explanation": "People need the time, the effect and a contact. A technical story or a late apology does not help them plan.",
+   "points": 1
+  },
+  {
+   "id": "onet-15-1299-01-15",
+   "skillId": "critical-thinking",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 1,
+   "prompt": "Users report errors every Monday at 9 am. Your logs show nothing unusual. What is the best next step?",
+   "options": [
+    "Decide it is user error, since the logs do not show a problem",
+    "Restart the server on Monday mornings, whatever the cause may be",
+    "Check traffic, scheduled jobs and server resources at that time",
+    "Turn off logging so that errors no longer appear in the report"
+   ],
+   "answerIndex": 2,
+   "explanation": "Recurring errors often come from scheduled jobs or peak traffic, so check those. Hiding logs or blaming users does not find the cause.",
+   "points": 1
+  },
+  {
+   "id": "onet-15-1299-01-16",
+   "skillId": "critical-thinking",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 2,
+   "prompt": "A patch fixes a security hole but may break a payment page. What is the best way to apply it?",
+   "options": [
+    "Test on a copy of the site, then apply it with a rollback plan",
+    "Apply it live at once, because security is more important than checks",
+    "Skip it, because the payment page might break and cost sales",
+    "Apply it only after a customer has been hacked and complained"
+   ],
+   "answerIndex": 0,
+   "explanation": "Testing on a copy with a rollback plan protects both security and payments. Skipping the patch or applying it blind both carry high risk.",
+   "points": 1
+  },
+  {
+   "id": "onet-15-1299-01-17",
+   "skillId": "work-4-a-4-b-1-a-3",
+   "form": "A",
+   "type": "short",
+   "difficulty": 2,
+   "prompt": "Your site is under a denial-of-service attack. Explain what you do.",
+   "checklist": [
+    "Confirms the attack from logs or monitoring, for example the source and the type of traffic",
+    "Takes action to limit it, such as blocking sources, using rate limits or a protection service",
+    "Reports it to the right people and records what happened for later review"
+   ],
+   "points": 3
+  },
+  {
+   "id": "onet-15-1299-01-18",
+   "skillId": "work-4-a-2-b-2-p-2",
+   "form": "A",
+   "type": "short",
+   "difficulty": 2,
+   "prompt": "A backup of your website exists, but nobody has tried to restore it. Explain what you would do and why.",
+   "checklist": [
+    "Tests a restore on a separate system to check that the backup works",
+    "Checks that the data restored is complete and that the site runs from it",
+    "Records the steps and how long it took, and repeats the test regularly"
+   ],
+   "points": 3
+  },
+  {
+   "id": "onet-15-1299-01-19",
+   "skillId": "sql",
+   "form": "A",
+   "type": "short",
+   "difficulty": 2,
+   "prompt": "A website's database is slow and the product team asks why. Describe how you would find the cause.",
+   "checklist": [
+    "Finds the slow queries, for example by using logs or a query tool",
+    "Checks indexes, table size and server resources such as memory and CPU",
+    "Makes one change at a time and measures the result"
+   ],
+   "points": 3
+  },
+  {
+   "id": "onet-15-1299-01-20",
+   "skillId": "work-4-a-1-a-2-j-1",
+   "form": "A",
+   "type": "practical",
+   "difficulty": 3,
+   "prompt": "Practical task: You take over a small business website with no documentation. Describe, in order, how you would make it safe and recoverable.",
+   "checklist": [
+    "Lists what runs the site, such as the server, database, domain and accounts",
+    "Sets up regular backups and tests one restore",
+    "Updates software and removes accounts and access that are not needed",
+    "Turns on monitoring and alerts for downtime and security events",
+    "Writes a short recovery plan with contacts and steps, and shares it with the team"
+   ],
+   "points": 5
+  }
+ ]
+}

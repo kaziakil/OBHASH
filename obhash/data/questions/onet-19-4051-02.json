@@ -1,0 +1,336 @@
+{
+ "roleId": "onet-19-4051-02",
+ "reviewed": false,
+ "questions": [
+  {
+   "id": "onet-19-4051-02-01",
+   "skillId": "work-4-a-4-a-2-c-21",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 2,
+   "prompt": "A worker asks why a room has a yellow and magenta radiation sign before entering to fix a valve. What should you tell them first?",
+   "options": [
+    "Wait until the shift ends and check the logbook later",
+    "State the hazard and explain required precautions",
+    "Tell them the valve is safe to touch with bare hands",
+    "Hand them a meter and let them guess the reading"
+   ],
+   "answerIndex": 1,
+   "explanation": "Clear hazard details and required precautions keep workers safe before entry. Waiting or guessing puts the worker at unnecessary risk.",
+   "points": 1
+  },
+  {
+   "id": "onet-19-4051-02-02",
+   "skillId": "work-4-a-4-a-2-c-21",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 3,
+   "prompt": "Survey readings in a storage bay rose after a container shift, though stay times are still within limits. How should you brief incoming staff?",
+   "options": [
+    "Skip the briefing because limits are not exceeded yet",
+    "Report only the highest single reading without context",
+    "Mention only that the bay feels slightly warmer today",
+    "Share current readings and affected spots"
+   ],
+   "answerIndex": 3,
+   "explanation": "Sharing current readings, locations, and updated limits helps staff adjust work safely. Omitting context or skipping updates can cause surprises.",
+   "points": 1
+  },
+  {
+   "id": "onet-19-4051-02-03",
+   "skillId": "work-4-a-1-b-3-a-5",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 1,
+   "prompt": "You need to check radiation levels on a metal bench before releasing it for reuse. What is your first step with the survey meter?",
+   "options": [
+    "Check battery and response first",
+    "Sweep the probe rapidly across the entire bench",
+    "Turn off the audio signal to avoid distraction",
+    "Record zero before touching the power switch"
+   ],
+   "answerIndex": 0,
+   "explanation": "Verifying battery and response ensures accurate measurements from the start. Rapid sweeping or ignoring meter checks can miss real readings.",
+   "points": 1
+  },
+  {
+   "id": "onet-19-4051-02-04",
+   "skillId": "work-4-a-1-b-3-a-5",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 2,
+   "prompt": "A survey meter shows fluctuating readings near a pump housing during a routine check. What should you do to get a reliable reading?",
+   "options": [
+    "Tap the probe casing to steady the needle quickly",
+    "Hold the probe steady at a set distance and pause",
+    "Walk away and use yesterday's reading from the log",
+    "Switch to a higher scale and read from across the room"
+   ],
+   "answerIndex": 1,
+   "explanation": "Holding the probe steady allows the detector to respond properly. Tapping or reading from afar leads to inaccurate measurements.",
+   "points": 1
+  },
+  {
+   "id": "onet-19-4051-02-05",
+   "skillId": "work-4-a-1-a-2-g-8",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 2,
+   "prompt": "An area radiation monitor sounds an alarm in a hallway while you are at the control desk. What is your first action?",
+   "options": [
+    "Verify the alarm status and check the zone reading",
+    "Mute the alarm immediately and continue other tasks",
+    "Assume a false signal and reset the panel once",
+    "Evacuate the whole building before checking details"
+   ],
+   "answerIndex": 0,
+   "explanation": "Verifying the alarm and checking the affected zone gives accurate information for response. Muting or resetting without checking hides real hazards.",
+   "points": 1
+  },
+  {
+   "id": "onet-19-4051-02-06",
+   "skillId": "work-4-a-1-a-2-g-8",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 3,
+   "prompt": "A continuous air monitor alarms briefly, then drops back to normal while staff are working nearby. How should you handle the event?",
+   "options": [
+    "Investigate the alarm, check trend data, and notify lead",
+    "Ignore the brief spike since the display returned to normal",
+    "Disable the alarm channel until the end of the shift",
+    "Tell staff to keep working without any check or note"
+   ],
+   "answerIndex": 0,
+   "explanation": "Brief spikes can signal a real release or a fault, so checking trends and notifying lead is essential. Ignoring or disabling alarms creates risk.",
+   "points": 1
+  },
+  {
+   "id": "onet-19-4051-02-07",
+   "skillId": "excel",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 1,
+   "prompt": "You enter daily wipe-test counts into a Microsoft Excel sheet and want the total for row 5 across columns B to E. Which formula works?",
+   "options": [
+    "=TOTAL(B5-E5)",
+    "=ADD(B5:E5)",
+    "=SUM(B5:E5)",
+    "=COUNT(B5,E5)"
+   ],
+   "answerIndex": 2,
+   "explanation": "SUM adds a range of cells cleanly in Microsoft Excel. COUNT counts numbers rather than adding their values, and TOTAL is not a function.",
+   "points": 1
+  },
+  {
+   "id": "onet-19-4051-02-08",
+   "skillId": "excel",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 2,
+   "prompt": "In Microsoft Excel, column C has sample readings and column D has a threshold in cell D2. You copy a formula down column E to flag high values. What happens if D2 is not locked?",
+   "options": [
+    "The formula shows an error on every row below row 2",
+    "D2 shifts down to D3, D4, and so on as you copy down",
+    "Excel locks cell references automatically when dragging",
+    "The threshold value in D2 gets deleted automatically"
+   ],
+   "answerIndex": 1,
+   "explanation": "Relative references shift down when copied, so D2 becomes D3 and compares against the wrong row. Using  𝐷 D2 keeps the threshold fixed.",
+   "points": 1
+  },
+  {
+   "id": "onet-19-4051-02-09",
+   "skillId": "empathy",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 2,
+   "prompt": "A new worker looks tense and hesitates during a safety briefing before entering a controlled area. How should you respond?",
+   "options": [
+    "Tell them to stop worrying and follow the group inside",
+    "Point out that hesitation slows the whole team down",
+    "Move quickly to the next slide so the briefing ends",
+    "Listen to their concern and address it calmly and clearly"
+   ],
+   "answerIndex": 3,
+   "explanation": "Listening calmly and answering concerns builds trust and helps the worker focus safely. Dismissing feelings can make a worker hide mistakes.",
+   "points": 1
+  },
+  {
+   "id": "onet-19-4051-02-10",
+   "skillId": "empathy",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 3,
+   "prompt": "A technician admits they forgot to log a sample time earlier and sounds worried about getting into trouble. What is the best response?",
+   "options": [
+    "Argue about why the rule exists before hearing them out",
+    "Reprimand them loudly in front of everyone nearby",
+    "Acknowledge the honesty, focus on fixing the record, and listen",
+    "Tell them to leave the entry blank so no one notices"
+   ],
+   "answerIndex": 2,
+   "explanation": "Acknowledging honesty and focusing on accurate records encourages safe reporting. Reprimanding in public or hiding errors harms data integrity.",
+   "points": 1
+  },
+  {
+   "id": "onet-19-4051-02-11",
+   "skillId": "work-4-a-4-a-5-e-2",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 1,
+   "prompt": "A small liquid spill occurs inside a monitored work room and poses a contamination hazard. What should you do first?",
+   "options": [
+    "Wipe it up with paper towels before calling anyone",
+    "Walk through the spill to see how far it spread",
+    "Alert nearby staff to step back and follow emergency steps",
+    "Open the room door to air out the workspace quickly"
+   ],
+   "answerIndex": 2,
+   "explanation": "Alerting nearby staff and following emergency steps prevents spread and exposure. Walking through or wiping without procedure spreads contamination.",
+   "points": 1
+  },
+  {
+   "id": "onet-19-4051-02-12",
+   "skillId": "work-4-a-4-a-5-e-2",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 2,
+   "prompt": "During an abnormal event in a lab area, a coworker feels unwell near the exit. How do you assist safely?",
+   "options": [
+    "Leave them at the bench until the area monitor stops",
+    "Carry them through clean offices without checking safety",
+    "Give them food or drink to settle their stomach right away",
+    "Move them away from the hazard and get medical help"
+   ],
+   "answerIndex": 3,
+   "explanation": "Moving the person away from the hazard and getting medical help protects life and limits exposure. Leaving them or giving food can worsen harm.",
+   "points": 1
+  },
+  {
+   "id": "onet-19-4051-02-13",
+   "skillId": "work-4-a-4-b-3-d-15",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 2,
+   "prompt": "You are training new staff to put on protective clothing before entering a work area. What helps them learn the steps best?",
+   "options": [
+    "Read the manual aloud while they watch from afar",
+    "Let them guess the order and correct them after they finish",
+    "Skip the practice run since the steps look simple",
+    "Demonstrate each step, then have them practice with feedback"
+   ],
+   "answerIndex": 3,
+   "explanation": "Demonstrating and having trainees practice with feedback builds accurate habits. Just reading or letting them guess leads to worn-out or wrong gear.",
+   "points": 1
+  },
+  {
+   "id": "onet-19-4051-02-14",
+   "skillId": "work-4-a-4-b-3-d-15",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 3,
+   "prompt": "During a training session on taking surface wipe samples, a trainee presses too hard and tears the filter paper. What should you do?",
+   "options": [
+    "Show gentle technique, explain why it matters, and have them retry",
+    "Stop the session and tell them they are not cut out for lab work",
+    "Say tearing paper is normal and move to the next skill",
+    "Take over and finish all remaining samples for the trainee"
+   ],
+   "answerIndex": 0,
+   "explanation": "Showing gentle technique and letting the trainee retry builds skill and protects sample quality. Giving up or ignoring tears misses a key habit.",
+   "points": 1
+  },
+  {
+   "id": "onet-19-4051-02-15",
+   "skillId": "work-4-a-3-a-2-al-5",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 1,
+   "prompt": "You are collecting a water sample from an outdoor monitoring point for lab testing. What should you do with the sample container?",
+   "options": [
+    "Reuse an unwashed bottle found near the sampling point",
+    "Use a clean container and label it with time and site",
+    "Fill it only halfway and leave the cap loose in transport",
+    "Write the sample details on your hand instead of the label"
+   ],
+   "answerIndex": 1,
+   "explanation": "A clean container and clear label with time and site keep the sample valid and traceable. Unwashed bottles or memory notes cause mix-ups.",
+   "points": 1
+  },
+  {
+   "id": "onet-19-4051-02-16",
+   "skillId": "work-4-a-3-a-2-al-5",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 2,
+   "prompt": "You are collecting soil and air filter samples around a facility perimeter on a breezy day. What helps avoid cross-contamination?",
+   "options": [
+    "Collect all samples with the same uncleaned tools",
+    "Store dirty tools inside the clean sample bag",
+    "Change gloves and use clean tools between sample spots",
+    "Place open sample containers on the bare ground"
+   ],
+   "answerIndex": 2,
+   "explanation": "Changing gloves and using clean tools between spots prevents transferring material from one point to another. Reusing tools or open containers contaminates samples.",
+   "points": 1
+  },
+  {
+   "id": "onet-19-4051-02-17",
+   "skillId": "work-4-a-1-b-3-a-5",
+   "form": "A",
+   "type": "short",
+   "difficulty": 2,
+   "prompt": "You are asked to measure radiation levels around a piece of equipment before maintenance starts. Write 2 to 5 sentences explaining how you take and check the readings.",
+   "checklist": [
+    "States checking the instrument and selecting the right mode or range",
+    "Describes taking readings at key points or distances around the equipment",
+    "Notes recording the results clearly for the work or safety record"
+   ],
+   "points": 3
+  },
+  {
+   "id": "onet-19-4051-02-18",
+   "skillId": "work-4-a-1-a-2-g-8",
+   "form": "A",
+   "type": "short",
+   "difficulty": 2,
+   "prompt": "A fixed radiation alarm triggers in a work zone while you are monitoring station displays. Write 2 to 5 sentences describing your immediate response.",
+   "checklist": [
+    "States checking the alarm display and confirming which zone triggered",
+    "Describes alerting the supervisor or relevant team members promptly",
+    "Includes following standard response steps or safety checks for the zone"
+   ],
+   "points": 3
+  },
+  {
+   "id": "onet-19-4051-02-19",
+   "skillId": "excel",
+   "form": "A",
+   "type": "short",
+   "difficulty": 2,
+   "prompt": "You track weekly air and water sample results in a Microsoft Excel workbook for your team. Write 2 to 5 sentences explaining how you organize the sheet and catch entry errors.",
+   "checklist": [
+    "Describes clear columns or structure such as date, location, and reading",
+    "Explains a way to check entries such as data validation, sorting, or formulas",
+    "Mentions keeping data consistent for review or analysis"
+   ],
+   "points": 3
+  },
+  {
+   "id": "onet-19-4051-02-20",
+   "skillId": "work-4-a-4-a-2-c-21",
+   "form": "A",
+   "type": "practical",
+   "difficulty": 3,
+   "prompt": "Practical task: Elevated readings are found on a workbench in a shared area where two workers are about to start a task. Write the steps you take, in order, to communicate the hazard and keep people safe.",
+   "checklist": [
+    "Stops or delays entry to the affected workbench area first",
+    "Explains the hazard and specific affected spot in plain terms",
+    "Tells workers what actions or precautions to take right away",
+    "Notifies the supervisor or team lead with the current findings",
+    "Updates or posts clear warning information so others do not miss it"
+   ],
+   "points": 5
+  }
+ ]
+}

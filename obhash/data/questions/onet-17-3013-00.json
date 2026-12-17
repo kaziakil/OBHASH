@@ -1,0 +1,336 @@
+{
+ "roleId": "onet-17-3013-00",
+ "reviewed": false,
+ "questions": [
+  {
+   "id": "onet-17-3013-00-01",
+   "skillId": "work-4-a-2-b-2-o-20",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 2,
+   "prompt": "In technical visualization, what is the main advantage of an exploded assembly view?",
+   "options": [
+    "Show how parts fit together",
+    "Replace all dimensioned detail drawings used by the machine shop",
+    "Hide internal fasteners so the drawing looks simpler for marketing",
+    "Display the exact chemical composition of each cast aluminum bracket"
+   ],
+   "answerIndex": 0,
+   "explanation": "Exploded views separate parts along their assembly axes to clarify order and fit.",
+   "points": 1
+  },
+  {
+   "id": "onet-17-3013-00-02",
+   "skillId": "work-4-a-2-b-2-o-20",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 3,
+   "prompt": "When presenting a 3D CAD concept to a non-technical client, which view type is easiest to understand quickly?",
+   "options": [
+    "A flat wireframe orthographic sheet packed with hidden dashed lines",
+    "A raw spreadsheet listing only X, Y, and Z coordinate vertices",
+    "Isometric or shaded 3D view",
+    "A detailed section cut showing only thread pitch tolerances"
+   ],
+   "answerIndex": 2,
+   "explanation": "Shaded isometric views look natural and communicate shape immediately.",
+   "points": 1
+  },
+  {
+   "id": "onet-17-3013-00-03",
+   "skillId": "work-4-a-2-b-2-o-18",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 1,
+   "prompt": "On a standard orthographic mechanical drawing, how are front, top, and right-side views arranged in third-angle projection?",
+   "options": [
+    "Top below the front view and right-side view placed on the left",
+    "All three views stacked directly on top of each other inside one box",
+    "Randomly placed wherever blank space remains near the title block",
+    "Top above, right on right"
+   ],
+   "answerIndex": 3,
+   "explanation": "Third-angle projection aligns views next to the face they look at.",
+   "points": 1
+  },
+  {
+   "id": "onet-17-3013-00-04",
+   "skillId": "work-4-a-2-b-2-o-18",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 2,
+   "prompt": "What does a cutting-plane line with arrows indicate on a mechanical part drawing?",
+   "options": [
+    "The final saw path the factory must cut to scrap the part",
+    "Section view cut and direction",
+    "Where the part should be painted with a contrasting safety color",
+    "The axis around which the drawing sheet should be folded for mailing"
+   ],
+   "answerIndex": 1,
+   "explanation": "Cutting-plane arrows show where the part is sliced and which way you look.",
+   "points": 1
+  },
+  {
+   "id": "onet-17-3013-00-05",
+   "skillId": "work-4-a-2-a-2-a-10",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 2,
+   "prompt": "A rectangular plate has a nominal width of 100.0 mm with a tolerance of plus or minus 0.2 mm. What is the maximum allowed width?",
+   "options": [
+    "99.8 mm which subtracts the tolerance instead of adding it",
+    "100.4 mm which doubles the allowed positive deviation limit",
+    "102.0 mm which shifts the decimal point one full place right",
+    "100.2 mm"
+   ],
+   "answerIndex": 3,
+   "explanation": "Maximum width equals nominal size plus the positive tolerance.",
+   "points": 1
+  },
+  {
+   "id": "onet-17-3013-00-06",
+   "skillId": "work-4-a-2-a-2-a-10",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 3,
+   "prompt": "You need to confirm total length for a bracket made of three end-to-end segments: 45 mm, 62 mm, and 38 mm. What is the total?",
+   "options": [
+    "135 mm which drops ten millimeters during manual addition",
+    "155 mm which adds an extra ten millimeters to the sum",
+    "140 mm which rounds the last segment down incorrectly",
+    "145 mm"
+   ],
+   "answerIndex": 3,
+   "explanation": "45 plus 62 plus 38 equals 145 mm.",
+   "points": 1
+  },
+  {
+   "id": "onet-17-3013-00-07",
+   "skillId": "excel",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 1,
+   "prompt": "In Microsoft Excel, you list steel rod masses in D2:D15. Which formula finds the heaviest single rod?",
+   "options": [
+    "=SUM(D2:D15) which adds all fifteen rod masses together",
+    "=MIN(D2:D15) which returns only the lightest rod on the list",
+    "=MAX(D2:D15)",
+    "=COUNT(D2:D15) which only counts how many cells contain numbers"
+   ],
+   "answerIndex": 2,
+   "explanation": "MAX returns the largest numeric value in the selected range.",
+   "points": 1
+  },
+  {
+   "id": "onet-17-3013-00-08",
+   "skillId": "excel",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 2,
+   "prompt": "You want to look up a part description in column B using its part number entered in cell F2. Which Excel function fits best?",
+   "options": [
+    "SUMIF which only adds numeric values that meet a criterion",
+    "CONCAT which joins two text strings into a single label",
+    "XLOOKUP or VLOOKUP",
+    "ROUND which trims decimal places from numeric dimensions"
+   ],
+   "answerIndex": 2,
+   "explanation": "Lookup functions match a key value and return its corresponding field.",
+   "points": 1
+  },
+  {
+   "id": "onet-17-3013-00-09",
+   "skillId": "sw-autodesk-autocad",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 2,
+   "prompt": "In Autodesk AutoCAD, which command smoothly rounds off a sharp 90-degree corner between two intersecting lines?",
+   "options": [
+    "CHAMFER which creates a flat angled bevel instead of a rounded arc",
+    "OFFSET which duplicates a parallel line at a set distance away",
+    "EXPLODE which breaks a polyline back into separate loose segments",
+    "FILLET"
+   ],
+   "answerIndex": 3,
+   "explanation": "FILLET creates a tangent arc of a chosen radius at a corner.",
+   "points": 1
+  },
+  {
+   "id": "onet-17-3013-00-10",
+   "skillId": "sw-autodesk-autocad",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 3,
+   "prompt": "You need to create a solid cylinder in AutoCAD 3D from a drawn 2D circle. Which command turns that circle into a 3D shape?",
+   "options": [
+    "EXTRUDE",
+    "TRIM which cuts away parts of 2D lines that overlap others",
+    "MIRROR which flips a 2D drawing across a chosen axis line",
+    "SCALE which enlarges or shrinks the flat 2D circle diameter"
+   ],
+   "answerIndex": 0,
+   "explanation": "EXTRUDE gives a 2D profile height or depth to form a 3D solid.",
+   "points": 1
+  },
+  {
+   "id": "onet-17-3013-00-11",
+   "skillId": "onet-design",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 1,
+   "prompt": "When designing a bolted joint, why should hole diameter be slightly larger than the bolt shank diameter?",
+   "options": [
+    "So the bolt can wobble freely during high-speed machine vibration",
+    "To reduce the weight of the steel plate by more than half",
+    "Allow clearance for assembly",
+    "Because threaded bolts always expand wider when tightened down"
+   ],
+   "answerIndex": 2,
+   "explanation": "Clearance holes accommodate bolt fit and minor manufacturing variation.",
+   "points": 1
+  },
+  {
+   "id": "onet-17-3013-00-12",
+   "skillId": "onet-design",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 2,
+   "prompt": "On a mechanical part drawing, why are redundant dimensions generally avoided?",
+   "options": [
+    "Prevent tolerance conflicts",
+    "They increase the file size of the PDF past printing limits",
+    "Machinists are only allowed to read three numbers per drawing",
+    "Deleting extra dimensions makes the part stronger in service"
+   ],
+   "answerIndex": 0,
+   "explanation": "Over-dimensioning can create conflicting tolerances that confuse manufacturing.",
+   "points": 1
+  },
+  {
+   "id": "onet-17-3013-00-13",
+   "skillId": "onet-engineering-and-technology",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 2,
+   "prompt": "What does the mechanical term concentricity describe between two cylindrical features?",
+   "options": [
+    "Both cylinders are made from the exact same grade of stainless steel",
+    "Shared center axis",
+    "One cylinder is painted bright blue while the other remains bare",
+    "The two cylinders have identical outside surface roughness ratings"
+   ],
+   "answerIndex": 1,
+   "explanation": "Concentricity controls how closely two circular features share a single axis.",
+   "points": 1
+  },
+  {
+   "id": "onet-17-3013-00-14",
+   "skillId": "onet-engineering-and-technology",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 3,
+   "prompt": "Which material property measures how well a metal resists being scratched or permanently indented?",
+   "options": [
+    "Thermal conductivity which measures heat transfer speed through metal",
+    "Hardness",
+    "Density which compares mass to volume for a given solid part",
+    "Electrical resistance which opposes current flow in a conductor"
+   ],
+   "answerIndex": 1,
+   "explanation": "Hardness indicates resistance to localized plastic deformation or scratching.",
+   "points": 1
+  },
+  {
+   "id": "onet-17-3013-00-15",
+   "skillId": "work-4-a-2-a-2-c-2",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 1,
+   "prompt": "When compiling a manufacturing drawing package, what should each unique part receive?",
+   "options": [
+    "Unique part number",
+    "A temporary nickname chosen by whoever finished the drawing last",
+    "The same generic label as every other bracket in the assembly",
+    "A blank cell in the Bill of Materials until shipping day"
+   ],
+   "answerIndex": 0,
+   "explanation": "Unique part numbers prevent mix-ups during procurement, machining, and assembly.",
+   "points": 1
+  },
+  {
+   "id": "onet-17-3013-00-16",
+   "skillId": "work-4-a-2-a-2-c-2",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 2,
+   "prompt": "A revision changes a hole diameter from 8 mm to 10 mm on a bracket drawing. What must also be updated in the documentation?",
+   "options": [
+    "Delete the previous revision history so no one sees the change",
+    "Revision block and BOM notes",
+    "Leave the assembly drawing unchanged with the old 8 mm callout",
+    "Remove the title block date to keep the PDF permanently current"
+   ],
+   "answerIndex": 1,
+   "explanation": "Keeping the revision history and related notes synced prevents manufacturing errors.",
+   "points": 1
+  },
+  {
+   "id": "onet-17-3013-00-17",
+   "skillId": "work-4-a-2-b-2-o-18",
+   "form": "A",
+   "type": "short",
+   "difficulty": 2,
+   "prompt": "Explain the standard views and annotations required on a detailed mechanical drawing of a machined bracket.",
+   "checklist": [
+    "Orthographic views showing front, top, and side or section profiles",
+    "Complete dimensions with tolerances, hole callouts, and surface finish",
+    "Title block with material, scale, units, part number, and revision"
+   ],
+   "points": 3
+  },
+  {
+   "id": "onet-17-3013-00-18",
+   "skillId": "work-4-a-2-a-2-a-10",
+   "form": "A",
+   "type": "short",
+   "difficulty": 2,
+   "prompt": "Describe how you verify a stack-up of linear dimensions and tolerances before releasing a mechanical part drawing.",
+   "checklist": [
+    "Sum nominal segment lengths to confirm they match the overall length",
+    "Check worst-case upper and lower limits using positive and negative tolerances",
+    "Verify no missing or redundant dimensions cause conflicting interpretations"
+   ],
+   "points": 3
+  },
+  {
+   "id": "onet-17-3013-00-19",
+   "skillId": "excel",
+   "form": "A",
+   "type": "short",
+   "difficulty": 2,
+   "prompt": "List three practical ways to organize a mechanical parts list (BOM) in Microsoft Excel.",
+   "checklist": [
+    "Assign unique part numbers, descriptions, and material specs in columns",
+    "Use formulas to multiply assembly quantity by unit mass or cost",
+    "Include revision status, vendor info, and sort or filter consistently"
+   ],
+   "points": 3
+  },
+  {
+   "id": "onet-17-3013-00-20",
+   "skillId": "work-4-a-2-b-2-o-20",
+   "form": "A",
+   "type": "practical",
+   "difficulty": 3,
+   "prompt": "Practical task: Produce a clear 3D visual display and exploded assembly drawing of a simple mechanical device.",
+   "checklist": [
+    "Build or verify accurate 3D CAD solid parts with correct dimensions",
+    "Assemble components with proper mates and check for physical interference",
+    "Create an exploded view clearly separating fasteners and mating parts",
+    "Add balloons, leaders, and a matching numbered parts list",
+    "Export clean shaded and line-art views with title block and revision notes"
+   ],
+   "points": 5
+  }
+ ]
+}

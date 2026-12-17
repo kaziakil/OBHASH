@@ -1,0 +1,336 @@
+{
+ "roleId": "onet-19-4044-00",
+ "reviewed": false,
+ "questions": [
+  {
+   "id": "onet-19-4044-00-01",
+   "skillId": "work-4-a-2-a-4-a-4",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 2,
+   "prompt": "After a heavy rainstorm, a river gauge shows a sharp rise in turbidity and a slight drop in dissolved oxygen. What is the most likely environmental explanation?",
+   "options": [
+    "Surface runoff washed sediment and waste into the river",
+    "Pure groundwater suddenly lowered the sediment level",
+    "Air temperature dropped so water stopped flowing downhill",
+    "Fish populations stopped swimming near the measuring station"
+   ],
+   "answerIndex": 0,
+   "explanation": "Rainwater runoff carries soil and organic debris into streams, clouding the water (turbidity) and consuming oxygen as microbes break down waste. Groundwater is typically clearer.",
+   "points": 1
+  },
+  {
+   "id": "onet-19-4044-00-02",
+   "skillId": "work-4-a-2-a-4-a-4",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 3,
+   "prompt": "Two years of stream data show steady summer flow drops downstream of a new farm irrigation intake, while upstream flow stayed normal. How should the technician interpret this?",
+   "options": [
+    "The upstream gauge must be broken beyond repair",
+    "Climate change only affects the downstream half of the river",
+    "Ignore the trend because rivers always run dry in summer",
+    "Flag the water withdrawal as a likely cause for review"
+   ],
+   "answerIndex": 3,
+   "explanation": "Normal upstream flow combined with lower downstream flow points directly to withdrawal at the intake between the two gauges. Further review confirms the volume impact.",
+   "points": 1
+  },
+  {
+   "id": "onet-19-4044-00-03",
+   "skillId": "work-4-a-4-b-6-c-1",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 1,
+   "prompt": "A town planner asks how to reduce soil erosion washing into a local reservoir during storms. Which advice is most helpful?",
+   "options": [
+    "Pave the entire shoreline with smooth concrete slopes",
+    "Maintain vegetated buffer strips along the water banks",
+    "Remove all grass and trees near the edge of the water",
+    "Dump loose gravel directly into the middle of the lake"
+   ],
+   "answerIndex": 1,
+   "explanation": "Vegetated buffer strips slow runoff and trap soil particles with their roots before they enter the reservoir. Concrete increases runoff speed instead of filtering it.",
+   "points": 1
+  },
+  {
+   "id": "onet-19-4044-00-04",
+   "skillId": "work-4-a-4-b-6-c-1",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 2,
+   "prompt": "A customer asks why an old abandoned water well should be properly sealed instead of left covered with a wooden board. What is the key reason?",
+   "options": [
+    "Open wells allow surface pollutants to enter groundwater",
+    "Wooden boards look messy on public maps and photos",
+    "Sealing the well makes nearby rivers flow much faster",
+    "Unsealed wells stop rain from falling in the neighborhood"
+   ],
+   "answerIndex": 0,
+   "explanation": "An unsealed abandoned well acts as a direct path for surface spills, fertilizer, and bacteria to contaminate drinking-water aquifers underground.",
+   "points": 1
+  },
+  {
+   "id": "onet-19-4044-00-05",
+   "skillId": "work-4-a-2-b-2-m-2",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 2,
+   "prompt": "A stream monitoring study shows rising nitrate levels downstream of livestock pens. Which practical action best applies this finding?",
+   "options": [
+    "Stop testing downstream stations so numbers look lower",
+    "Add fencing and buffer zones along the stream",
+    "Pour bleach into the river once a week to kill nitrates",
+    "Build a taller bridge directly over the livestock pens"
+   ],
+   "answerIndex": 1,
+   "explanation": "Fencing and vegetated buffers keep livestock waste away from the streambank and filter runoff before it reaches the water. Bleach adds harmful chemicals without removing nitrates.",
+   "points": 1
+  },
+  {
+   "id": "onet-19-4044-00-06",
+   "skillId": "work-4-a-2-b-2-m-2",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 3,
+   "prompt": "Sedimentation data show a small dam is losing storage capacity rapidly after nearby logging. What should the technician recommend for review?",
+   "options": [
+    "Erosion controls upstream and periodic sediment surveys",
+    "Raising the dam height without fixing the soil runoff",
+    "Removing all water level gauges from the reservoir",
+    "Ignoring the buildup until the reservoir is completely full"
+   ],
+   "answerIndex": 0,
+   "explanation": "Upstream erosion controls slow the source of sediment, while periodic surveys track reservoir capacity over time. Raising the dam ignores the ongoing root cause.",
+   "points": 1
+  },
+  {
+   "id": "onet-19-4044-00-07",
+   "skillId": "sw-geographic-information-system-gis-systems",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 1,
+   "prompt": "In a Geographic Information System (GIS), which layer type best represents individual groundwater monitoring well locations?",
+   "options": [
+    "Polygon layer",
+    "Point layer",
+    "Line layer",
+    "Raster image"
+   ],
+   "answerIndex": 1,
+   "explanation": "Point layers represent discrete single-coordinate locations like wells, gauges, or sampling stations. Line layers are used for rivers or roads.",
+   "points": 1
+  },
+  {
+   "id": "onet-19-4044-00-08",
+   "skillId": "sw-geographic-information-system-gis-systems",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 2,
+   "prompt": "When adding new field GPS well coordinates into an existing GIS watershed map, what must match so the points land in the right spot?",
+   "options": [
+    "The screen brightness of the field tablet",
+    "The color scheme of the legend symbols",
+    "The font size used for town names",
+    "The coordinate system and projection"
+   ],
+   "answerIndex": 3,
+   "explanation": "Matching the coordinate system and projection aligns new GPS points accurately onto existing rivers and boundaries. Mismatched systems shift locations significantly.",
+   "points": 1
+  },
+  {
+   "id": "onet-19-4044-00-09",
+   "skillId": "work-4-a-3-a-1-g-7",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 2,
+   "prompt": "While assisting a crew sealing an abandoned well, what is the technician's most important support duty?",
+   "options": [
+    "Operate the heavy drilling crane without any training",
+    "Leave the open well unattended during the lunch break",
+    "Throw scrap lumber down the well to fill it faster",
+    "Verify well depth, record materials, and watch safety"
+   ],
+   "answerIndex": 3,
+   "explanation": "Measuring depth accurately, logging sealing materials used, and monitoring site safety ensure the well is completely sealed to regulatory standards.",
+   "points": 1
+  },
+  {
+   "id": "onet-19-4044-00-10",
+   "skillId": "work-4-a-3-a-1-g-7",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 3,
+   "prompt": "During installation of a stream gauge platform, the technician notices the bank soil below the mounting post is soft and eroding rapidly. What should happen?",
+   "options": [
+    "Bolt the gauge on anyway and paint over the cracks",
+    "Ignore the erosion because the water is low today",
+    "Alert the crew lead to relocate or stabilize the base",
+    "Remove the depth sensor and leave the empty post"
+   ],
+   "answerIndex": 2,
+   "explanation": "Installing a gauge on eroding soil risks losing expensive equipment and collecting shifted depth data during the next flood. Stabilizing or relocating protects the site.",
+   "points": 1
+  },
+  {
+   "id": "onet-19-4044-00-11",
+   "skillId": "work-4-a-3-a-2-al-5",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 1,
+   "prompt": "When measuring stream pH and water temperature with a handheld field meter, why should readings be taken directly in the water or immediately after sampling?",
+   "options": [
+    "To make the meter battery charge faster in sunlight",
+    "To save space inside the transport cooler later",
+    "Because temperature and pH can change quickly in storage",
+    "To avoid writing numbers down in the field notebook"
+   ],
+   "answerIndex": 2,
+   "explanation": "Water temperature and pH drift rapidly once removed from the stream, so measuring immediately ensures accurate baseline readings.",
+   "points": 1
+  },
+  {
+   "id": "onet-19-4044-00-12",
+   "skillId": "work-4-a-3-a-2-al-5",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 2,
+   "prompt": "When wading into a river to measure flow velocity with a current meter, which safety practice is essential?",
+   "options": [
+    "Work alone during high flood conditions at night",
+    "Tie the meter cable tightly around your waist",
+    "Skip checking water depth before stepping in",
+    "Check depth, wear safety gear, and follow buddy rules"
+   ],
+   "answerIndex": 3,
+   "explanation": "Checking depth, wearing flotation gear, and working with a partner protect against sudden currents or hidden drop-offs while wading.",
+   "points": 1
+  },
+  {
+   "id": "onet-19-4044-00-13",
+   "skillId": "work-4-a-2-b-2-u-2",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 2,
+   "prompt": "Before trusting a computer runoff model to predict future floods in a watershed, what must the technician do with historical stream data?",
+   "options": [
+    "Delete all past flood years so the graph stays flat",
+    "Calibrate and validate the model against real data",
+    "Skip checking units on rainfall and flow inputs",
+    "Use rainfall data from a completely different continent"
+   ],
+   "answerIndex": 1,
+   "explanation": "Calibrating and validating against real measured events proves the model actually reflects local watershed behavior before making predictions.",
+   "points": 1
+  },
+  {
+   "id": "onet-19-4044-00-14",
+   "skillId": "work-4-a-2-b-2-u-2",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 3,
+   "prompt": "A flood model predicts water levels far lower than what occurred during a real storm last month. What is the most likely next step?",
+   "options": [
+    "Lower the real storm measurements to match the model",
+    "Tell the town council that the storm never happened",
+    "Check input data, land-cover assumptions, and rainfall",
+    "Keep running the unchanged model for next year's plan"
+   ],
+   "answerIndex": 2,
+   "explanation": "Errors between predicted and observed floods usually stem from outdated land-cover data (like new pavement), missing rainfall gauges, or incorrect parameters.",
+   "points": 1
+  },
+  {
+   "id": "onet-19-4044-00-15",
+   "skillId": "work-4-a-2-a-4-e-8",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 1,
+   "prompt": "When comparing two municipal irrigation designs, what should a cost-benefit check include besides upfront construction cost?",
+   "options": [
+    "Long-term maintenance, energy use, and water savings",
+    "Only the color of the pipes shown in the brochure",
+    "The personal hobbies of the project contractor",
+    "Just the cost of printing the final paper report"
+   ],
+   "answerIndex": 0,
+   "explanation": "Evaluating ongoing maintenance, energy costs, and water savings shows the true lifetime value of each irrigation system.",
+   "points": 1
+  },
+  {
+   "id": "onet-19-4044-00-16",
+   "skillId": "work-4-a-2-a-4-e-8",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 2,
+   "prompt": "A cheaper wastewater upgrade meets current demand but cannot handle expected town growth in five years. How should this appear in the comparison?",
+   "options": [
+    "Hide the future capacity limit so the cheap plan wins",
+    "Recommend ignoring future town growth completely",
+    "Note future expansion costs and risks clearly for leaders",
+    "Remove the higher-cost reliable option from the table"
+   ],
+   "answerIndex": 2,
+   "explanation": "Documenting future capacity limits and upgrade costs helps decision-makers avoid spending twice on an undersized system.",
+   "points": 1
+  },
+  {
+   "id": "onet-19-4044-00-17",
+   "skillId": "work-4-a-4-b-6-c-1",
+   "form": "A",
+   "type": "short",
+   "difficulty": 2,
+   "prompt": "A local landowner asks how to keep fertilizer runoff from entering a pond on their property. Give three practical conservation steps they can take.",
+   "checklist": [
+    "Suggests planting or keeping a vegetated buffer strip around the pond edge",
+    "Recommends timing or reducing fertilizer use away from heavy rain forecasts",
+    "Mentions keeping livestock or bare disturbed soil away from water banks"
+   ],
+   "points": 3
+  },
+  {
+   "id": "onet-19-4044-00-18",
+   "skillId": "work-4-a-2-b-2-m-2",
+   "form": "A",
+   "type": "short",
+   "difficulty": 2,
+   "prompt": "Your team finds high sediment levels below a new road construction site along a creek. Explain how you would apply this finding to reduce environmental impact.",
+   "checklist": [
+    "Shares the measured sediment data clearly with the site supervisor or engineer",
+    "Recommends practical controls such as silt fences, mulch, or runoff traps",
+    "Plans follow-up water sampling downstream to check if the controls work"
+   ],
+   "points": 3
+  },
+  {
+   "id": "onet-19-4044-00-19",
+   "skillId": "sw-geographic-information-system-gis-systems",
+   "form": "A",
+   "type": "short",
+   "difficulty": 2,
+   "prompt": "You collected GPS locations and nitrate readings for 20 wells and need to map them in a GIS program. Describe how you would prepare and display the layer clearly.",
+   "checklist": [
+    "Checks that GPS coordinates match the map's coordinate system and projection",
+    "Imports the wells as a point layer with nitrate values as an attribute field",
+    "Uses graduated colors or symbols with a clear legend to show high vs. low nitrate"
+   ],
+   "points": 3
+  },
+  {
+   "id": "onet-19-4044-00-20",
+   "skillId": "work-4-a-2-a-4-a-4",
+   "form": "A",
+   "type": "practical",
+   "difficulty": 3,
+   "prompt": "Practical task: A coastal town reports sudden salty taste in several shallow drinking-water wells. List the steps, in order, you would take to collect and analyze hydrologic data for this issue.",
+   "checklist": [
+    "Plots the affected wells and nearby coastline or rivers on a site map",
+    "Measures water levels, conductivity or salinity, and temperature at affected and nearby wells",
+    "Collects properly labeled water samples for lab analysis and records chain-of-custody",
+    "Compares current readings with historical well logs and pumping rates",
+    "Summarizes findings clearly for hydrologists to evaluate saltwater intrusion or sources"
+   ],
+   "points": 5
+  }
+ ]
+}

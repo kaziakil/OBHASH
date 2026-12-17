@@ -1,0 +1,336 @@
+{
+ "roleId": "onet-19-4012-00",
+ "reviewed": false,
+ "questions": [
+  {
+   "id": "onet-19-4012-00-01",
+   "skillId": "work-4-a-3-a-1-q-7",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 2,
+   "prompt": "You are preparing a field for planting root crops after heavy spring rain. The topsoil is still wet and clumpy. What should you do before cultivating?",
+   "options": [
+    "Disk the wet soil deeply to break clumps into fine dust",
+    "Pull a heavy harrow across the muddy field at high speed",
+    "Plant seeds immediately while standing water remains in low spots",
+    "Wait until soil moisture drops enough to crumble without smearing"
+   ],
+   "answerIndex": 3,
+   "explanation": "Cultivating wet soil causes compaction and clods that hurt root growth and drainage. Waiting until soil crumbles without smearing protects soil structure.",
+   "points": 1
+  },
+  {
+   "id": "onet-19-4012-00-02",
+   "skillId": "work-4-a-3-a-1-q-7",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 3,
+   "prompt": "You are cultivating a gently sloped field where crop residue was left on the surface. Which practice best prepares the seedbed while reducing soil loss?",
+   "options": [
+    "Follow field contours and leave protective residue on top",
+    "Plow straight up and down the slope to drain water fast",
+    "Burn all crop residue first so the plow cuts cleanly",
+    "Till the soil as deeply and finely as possible across the slope"
+   ],
+   "answerIndex": 0,
+   "explanation": "Working along contours and keeping surface residue slows runoff and holds soil in place. Straight up-and-down tillage or bare soil increases erosion risk.",
+   "points": 1
+  },
+  {
+   "id": "onet-19-4012-00-03",
+   "skillId": "work-4-a-3-a-3-k-4",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 1,
+   "prompt": "Before starting a tractor to pull a field sprayer, what should you do first as part of operating farming equipment?",
+   "options": [
+    "Walk around the tractor to check tires and hitches",
+    "Engage the power take-off lever before the engine is running",
+    "Adjust nozzle pressure while standing directly under the boom",
+    "Skip fluid checks if the tractor ran fine yesterday"
+   ],
+   "answerIndex": 0,
+   "explanation": "A walk-around check spots loose hitches, low tires, or missing guards before work starts. Engaging drives early or working under a boom creates serious hazards.",
+   "points": 1
+  },
+  {
+   "id": "onet-19-4012-00-04",
+   "skillId": "work-4-a-3-a-3-k-4",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 2,
+   "prompt": "You are operating a mower on uneven field edges and hear a sharp vibration from the cutter bar. What is the right action?",
+   "options": [
+    "Disengage power, shut off the engine, and inspect",
+    "Speed up the tractor engine to push through whatever is vibrating",
+    "Keep mowing to finish the row before stopping the machine",
+    "Reach under the guard with a stick while the blades slow down"
+   ],
+   "answerIndex": 0,
+   "explanation": "Shutting down and waiting for motion to stop prevents injury when checking a vibration. Running faster or reaching near moving blades risks severe harm.",
+   "points": 1
+  },
+  {
+   "id": "onet-19-4012-00-05",
+   "skillId": "work-4-a-3-b-6-h-18",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 2,
+   "prompt": "You are recording daily feed intake and weight checks for a trial group of calves. Which habit keeps research data reliable?",
+   "options": [
+    "Write notes on scrap paper and copy them from memory next week",
+    "Record measurements right away with date and units",
+    "Round every weight up to the nearest whole number in your head",
+    "Erase strange numbers so the sheet looks neat and consistent"
+   ],
+   "answerIndex": 1,
+   "explanation": "Logging readings promptly with IDs, dates, and units prevents memory errors and keeps data traceable. Delaying notes or erasing unusual values distorts trial results.",
+   "points": 1
+  },
+  {
+   "id": "onet-19-4012-00-06",
+   "skillId": "work-4-a-3-b-6-h-18",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 3,
+   "prompt": "During a fertilizer trial, one plot has an unusually low yield because a gate was left open. How should you record this in the data log?",
+   "options": [
+    "Delete the plot row so it does not lower the average",
+    "Change the yield number to match neighboring trial plots",
+    "Leave the cell blank without noting why the data is missing",
+    "Keep the measured yield and note the open gate"
+   ],
+   "answerIndex": 3,
+   "explanation": "Keeping the actual reading and documenting the gate issue preserves full transparency for researchers. Altering or hiding data without notes undermines experiment integrity.",
+   "points": 1
+  },
+  {
+   "id": "onet-19-4012-00-07",
+   "skillId": "excel",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 1,
+   "prompt": "In Microsoft Excel, you enter plot numbers, planting dates, and harvest weights for a bean trial. Which layout makes analysis easiest?",
+   "options": [
+    "Put different trial years on separate sheets with no column labels",
+    "Type harvest weights with 'kg' inside the cell so you remember units",
+    "Merge header cells across three columns for every single plot",
+    "Use one row per plot record with clear headers and plain numbers"
+   ],
+   "answerIndex": 3,
+   "explanation": "One row per record with clean headers and plain numeric values lets Excel formulas and filters work properly. Text inside number cells or merged headers causes errors.",
+   "points": 1
+  },
+  {
+   "id": "onet-19-4012-00-08",
+   "skillId": "excel",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 2,
+   "prompt": "In Microsoft Excel, column B holds plot harvest weights in kilograms and column C holds plot area in hectares. Which formula calculates yield per hectare in column D?",
+   "options": [
+    "=SUM(B2,C2) to add weight and field area together",
+    "=B2/C2 to divide harvest weight by plot area",
+    "=AVERAGE(B2:C2) to average weight and hectares together",
+    "=COUNT(B2:C2) to count how many columns have entries"
+   ],
+   "answerIndex": 1,
+   "explanation": "Dividing harvest weight by area (=B2/C2) gives yield per hectare. Adding, averaging, or counting weight and area together mixes different units.",
+   "points": 1
+  },
+  {
+   "id": "onet-19-4012-00-09",
+   "skillId": "onet-food-production",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 2,
+   "prompt": "You are harvesting ripe tomatoes for a food production trial. How do you handle crates and bins to protect crop quality?",
+   "options": [
+    "Use clean containers and avoid overfilling",
+    "Stack heavy full crates directly on top of soft ripe fruit",
+    "Toss picked fruit into bins from waist height to save time",
+    "Store harvested fruit in unwashed fertilizer sacks"
+   ],
+   "answerIndex": 0,
+   "explanation": "Clean containers, gentle handling, avoiding overfill, and shade protect produce quality and food safety. Crushing fruit, bruising, or dirty sacks speed spoilage.",
+   "points": 1
+  },
+  {
+   "id": "onet-19-4012-00-10",
+   "skillId": "onet-food-production",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 3,
+   "prompt": "You are testing grain harvest timing across plots to balance yield and storage quality. What sign best shows the crop is ready to harvest?",
+   "options": [
+    "Stalks are still bright green and kernels are soft and milky",
+    "Plants have lodged flat on the ground after heavy weed growth",
+    "Grain moisture and maturity match target harvest readiness for safe storage",
+    "Leaves are covered in active fungal spots before seeds fill"
+   ],
+   "answerIndex": 2,
+   "explanation": "Matching target maturity and moisture supports high usable yield and safe storage. Immature grain or diseased foliage lowers quality and storability.",
+   "points": 1
+  },
+  {
+   "id": "onet-19-4012-00-11",
+   "skillId": "onet-biology",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 1,
+   "prompt": "You are inspecting greenhouse bean seedlings and see tiny insects clustered on new shoots along with curling leaves. What are you likely observing?",
+   "options": [
+    "Root nodules fixing nitrogen inside healthy woody bark",
+    "Pollen grains germinating on mature dry seed pods",
+    "A sap-feeding pest outbreak affecting young plant tissue",
+    "Normal leaf drop caused by extra daylight hours"
+   ],
+   "answerIndex": 2,
+   "explanation": "Clusters of small pests on tender shoots with curled leaves point to sap-feeding insect damage. Nitrogen-fixing nodules form on roots, not shoots or bark.",
+   "points": 1
+  },
+  {
+   "id": "onet-19-4012-00-12",
+   "skillId": "onet-biology",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 2,
+   "prompt": "You are comparing two groups of maize plants in a growth study: one receives full light and the other is shaded. Why does light matter?",
+   "options": [
+    "Roots absorb all sugars directly from soil water without leaves",
+    "Light drives photosynthesis so plants can make sugars for growth",
+    "Shade increases chlorophyll production and speeds seed ripening",
+    "Plants do not use oxygen or respire during daylight hours"
+   ],
+   "answerIndex": 1,
+   "explanation": "Light powers photosynthesis, producing the sugars plants need to grow and form yield. Roots do not take in sugars from soil water, and plants respire continuously.",
+   "points": 1
+  },
+  {
+   "id": "onet-19-4012-00-13",
+   "skillId": "work-4-a-3-b-5-c-5",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 2,
+   "prompt": "You are preparing a laboratory balance to weigh small seed samples for a germination test. What should you do before weighing?",
+   "options": [
+    "Place a hot drying tin straight from the oven onto the pan",
+    "Lean on the lab bench while reading the display to steady it",
+    "Level the balance, clean the pan, and zero or tare the container",
+    "Skip calibration even if the balance was moved across the room"
+   ],
+   "answerIndex": 2,
+   "explanation": "Leveling, cleaning the pan, and taring the container ensure accurate small-sample weights. Hot pans can damage sensors, and moving a balance can shift calibration.",
+   "points": 1
+  },
+  {
+   "id": "onet-19-4012-00-14",
+   "skillId": "work-4-a-3-b-5-c-5",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 3,
+   "prompt": "A pH meter in the soil lab gives drifting readings between sample checks. What is the best way to maintain the equipment?",
+   "options": [
+    "Leave the electrode dry in open air between every sample",
+    "Clean and rinse the probe properly, check storage solution, and recalibrate",
+    "Stir thick mud directly with the glass bulb to speed readings",
+    "Ignore the drift if the first reading of the morning looked normal"
+   ],
+   "answerIndex": 1,
+   "explanation": "Proper cleaning, keeping the sensor hydrated as specified, and recalibrating resolve drift. Leaving probes dry or rubbing glass bulbs against grit damages them.",
+   "points": 1
+  },
+  {
+   "id": "onet-19-4012-00-15",
+   "skillId": "work-4-a-3-a-2-al-2",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 1,
+   "prompt": "You are collecting leaf samples from several wheat plots for a plant disease check. What helps keep biological specimens useful?",
+   "options": [
+    "Mix leaves from all plots into one bag without labels",
+    "Seal wet leaves tightly in a plastic bag left in a warm truck",
+    "Label each sample with plot ID, date, and condition and keep cool",
+    "Collect only dead, decayed leaves lying on the wet ground"
+   ],
+   "answerIndex": 2,
+   "explanation": "Clear labels and cool handling keep plant specimens intact and traceable to their plots. Mixing samples or trapping heat and moisture causes rapid decay.",
+   "points": 1
+  },
+  {
+   "id": "onet-19-4012-00-16",
+   "skillId": "work-4-a-3-a-2-al-2",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 2,
+   "prompt": "You are collecting soil and root samples from several field plots to check for nematodes. How should you clean tools between plots?",
+   "options": [
+    "Wipe tools with a dirty rag used in the previous plot",
+    "Use the same unwashed trowel across every plot to save time",
+    "Leave soil clumps on the spade so the next plot gets extra microbes",
+    "Brush off or wash soil and plant debris from tools between plots"
+   ],
+   "answerIndex": 3,
+   "explanation": "Cleaning soil and root debris off tools between plots prevents cross-contamination of pests or pathogens. Reusing dirty tools transfers organisms between plots.",
+   "points": 1
+  },
+  {
+   "id": "onet-19-4012-00-17",
+   "skillId": "work-4-a-3-a-3-k-4",
+   "form": "A",
+   "type": "short",
+   "difficulty": 2,
+   "prompt": "You are asked to operate a tractor-mounted spreader across a level field for a trial application. Describe in 2 to 5 sentences how you prepare and run the equipment safely and evenly.",
+   "checklist": [
+    "Checks equipment hitch, guards, controls, and safety before starting",
+    "Sets or verifies application settings and test-runs if needed",
+    "Drives steadily at a consistent speed and monitors operation"
+   ],
+   "points": 3
+  },
+  {
+   "id": "onet-19-4012-00-18",
+   "skillId": "work-4-a-3-b-6-h-18",
+   "form": "A",
+   "type": "short",
+   "difficulty": 2,
+   "prompt": "You are recording weekly pest counts and plant height across twelve research plots. Explain in 2 to 5 sentences how you keep accurate records during field work.",
+   "checklist": [
+    "Records data promptly using consistent plot IDs, dates, and units",
+    "Follows a clear sampling or measurement method across all plots",
+    "Notes unusual field conditions and backs up or checks entries"
+   ],
+   "points": 3
+  },
+  {
+   "id": "onet-19-4012-00-19",
+   "skillId": "excel",
+   "form": "A",
+   "type": "short",
+   "difficulty": 2,
+   "prompt": "You have a Microsoft Excel sheet of soil test results across field plots with sample ID, pH, and nutrient readings. Explain in 2 to 5 sentences how you organize and check the sheet.",
+   "checklist": [
+    "Structures data in clean columns and rows with clear headers",
+    "Checks for missing values, outliers, or unit mistakes",
+    "Uses formulas, sorting, or filters to summarize plot results"
+   ],
+   "points": 3
+  },
+  {
+   "id": "onet-19-4012-00-20",
+   "skillId": "work-4-a-3-a-1-q-7",
+   "form": "A",
+   "type": "practical",
+   "difficulty": 3,
+   "prompt": "Practical task: You must prepare a small research field plot with uneven clods and light weeds before planting a row crop. List the steps you would take, in order, to cultivate the land properly.",
+   "checklist": [
+    "Inspects soil moisture and field conditions before starting tillage",
+    "Clears debris or handles surface residue according to trial plan",
+    "Selects and adjusts tillage equipment for depth and soil condition",
+    "Cultivates evenly at proper speed without over-working the soil",
+    "Checks seedbed finish and records tillage completion and conditions"
+   ],
+   "points": 5
+  }
+ ]
+}

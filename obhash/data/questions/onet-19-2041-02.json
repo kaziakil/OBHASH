@@ -1,0 +1,336 @@
+{
+ "roleId": "onet-19-2041-02",
+ "reviewed": false,
+ "questions": [
+  {
+   "id": "onet-19-2041-02-01",
+   "skillId": "work-4-a-2-b-2-g-1",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 2,
+   "prompt": "You are drafting a project schedule for a native tree planting restoration. Why sequence invasive weed removal before planting seedlings?",
+   "options": [
+    "So crews can drive heavy bulldozers across wet soil",
+    "To double the total cost of the planting budget",
+    "So birds leave the valley before spring arrives",
+    "Reduces competition"
+   ],
+   "answerIndex": 3,
+   "explanation": "Removing invasives first gives young native seedlings light, water, and nutrients.",
+   "points": 1
+  },
+  {
+   "id": "onet-19-2041-02-02",
+   "skillId": "work-4-a-2-b-2-g-1",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 3,
+   "prompt": "When preparing a multi-year budget for a wetland restoration project, why include a contingency line item?",
+   "options": [
+    "To hide exact seedling quantities from the project donor",
+    "Covers unforeseen costs",
+    "To pay for unrelated office furniture upgrades later",
+    "To skip monitoring the site after the first year"
+   ],
+   "answerIndex": 1,
+   "explanation": "Weather, soil surprises, and plant losses commonly require buffer funds.",
+   "points": 1
+  },
+  {
+   "id": "onet-19-2041-02-03",
+   "skillId": "work-4-a-4-b-6-c-1",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 1,
+   "prompt": "A landowner asks how to stop streambank erosion without building concrete walls. What practical advice fits best?",
+   "options": [
+    "Clear every shrub along the water edge immediately",
+    "Grade the bank into a smooth vertical dirt cliff",
+    "Direct roof gutters straight down the bare slope",
+    "Plant deep-rooted natives"
+   ],
+   "answerIndex": 3,
+   "explanation": "Native root systems bind soil and slow eroding runoff naturally.",
+   "points": 1
+  },
+  {
+   "id": "onet-19-2041-02-04",
+   "skillId": "work-4-a-4-b-6-c-1",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 2,
+   "prompt": "A developer wants to preserve habitat value on a small urban parcel during construction. What should you recommend?",
+   "options": [
+    "Remove all mature trees before starting foundation work",
+    "Replace topsoil with crushed gravel across the yard",
+    "Protect core zones",
+    "Connect storm drains directly into the nearest pond"
+   ],
+   "answerIndex": 2,
+   "explanation": "Fencing intact habitat patches prevents soil compaction and root loss.",
+   "points": 1
+  },
+  {
+   "id": "onet-19-2041-02-05",
+   "skillId": "work-4-a-1-a-2-i-6",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 2,
+   "prompt": "During a post-planting inspection of a restored meadow, you find only half the seeded plots sprouting. What should you do?",
+   "options": [
+    "Report full success so the project closes early",
+    "Stop visiting the site for the next five years",
+    "Document and investigate",
+    "Plow the entire meadow down to bare dirt"
+   ],
+   "answerIndex": 2,
+   "explanation": "Recording exact gaps helps pinpoint drainage, seed, or weather causes.",
+   "points": 1
+  },
+  {
+   "id": "onet-19-2041-02-06",
+   "skillId": "work-4-a-1-a-2-i-6",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 3,
+   "prompt": "While inspecting a stream restoration site after heavy rain, what indicates rock structures are failing?",
+   "options": [
+    "Clear water flowing smoothly over submerged stones",
+    "Undermining and scouring",
+    "Native grasses anchoring the upper bank slope",
+    "Small fish sheltering calmly behind downstream boulders"
+   ],
+   "answerIndex": 1,
+   "explanation": "Scour around anchors signals water is cutting beneath the structure.",
+   "points": 1
+  },
+  {
+   "id": "onet-19-2041-02-07",
+   "skillId": "excel",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 1,
+   "prompt": "In Excel, you track seedling survival across 12 restoration plots and want the overall average survival rate. Which formula works?",
+   "options": [
+    "=AVERAGE(C2:C13)",
+    "=SUM(C2:C13) without dividing by any plot count",
+    "=COUNT(C2:C13) to list how many plots exist",
+    "=MIN(C2:C13) to pick the single lowest plot"
+   ],
+   "answerIndex": 0,
+   "explanation": "AVERAGE calculates the arithmetic mean across the selected plot range.",
+   "points": 1
+  },
+  {
+   "id": "onet-19-2041-02-08",
+   "skillId": "excel",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 2,
+   "prompt": "You manage a restoration budget in Excel and want any expense line exceeding its cap highlighted automatically. Which feature helps?",
+   "options": [
+    "Spell check run across the vendor contact names",
+    "Conditional formatting",
+    "Merging every category row into one giant cell",
+    "Switching page setup from landscape to portrait"
+   ],
+   "answerIndex": 1,
+   "explanation": "Conditional formatting visually flags over-budget items the moment numbers change.",
+   "points": 1
+  },
+  {
+   "id": "onet-19-2041-02-09",
+   "skillId": "sw-microsoft-powerpoint",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 2,
+   "prompt": "When presenting a proposed river restoration plan in PowerPoint to local residents, which visual clarifies changes fastest?",
+   "options": [
+    "Ten dense paragraphs copied from the engineering report",
+    "Tiny raw budget spreadsheets covering four full slides",
+    "Before-and-after maps",
+    "Random animated clip art spinning along the edges"
+   ],
+   "answerIndex": 2,
+   "explanation": "Visual comparisons help non-technical audiences grasp site improvements quickly.",
+   "points": 1
+  },
+  {
+   "id": "onet-19-2041-02-10",
+   "skillId": "sw-microsoft-powerpoint",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 3,
+   "prompt": "Your PowerPoint briefing summarizes three habitat restoration phases for project funders. How should you structure that slide?",
+   "options": [
+    "One giant bullet spanning fifteen lines of tiny text",
+    "Unlabeled photographs stacked randomly in the corners",
+    "A pie chart dividing total budget by font color",
+    "Simple phased timeline"
+   ],
+   "answerIndex": 3,
+   "explanation": "Timelines clearly show sequence, milestones, and expected progress.",
+   "points": 1
+  },
+  {
+   "id": "onet-19-2041-02-11",
+   "skillId": "onet-biology",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 1,
+   "prompt": "In restoration ecology, why are locally sourced native seeds generally preferred over exotic ornamental varieties?",
+   "options": [
+    "Adapted to local climate",
+    "They never require any sunlight or soil moisture",
+    "They grow twice as fast inside paved parking lots",
+    "They prevent all native wildlife from nesting nearby"
+   ],
+   "answerIndex": 0,
+   "explanation": "Local ecotypes tolerate regional conditions and support native food webs.",
+   "points": 1
+  },
+  {
+   "id": "onet-19-2041-02-12",
+   "skillId": "onet-biology",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 2,
+   "prompt": "What is the primary ecological role of pioneer plants colonizing bare soil after a disturbance?",
+   "options": [
+    "Block rainwater permanently from entering the ground",
+    "Eliminate all soil microbes within one single week",
+    "Stabilize soil",
+    "Consume all oxygen stored inside the lower roots"
+   ],
+   "answerIndex": 2,
+   "explanation": "Pioneer roots reduce erosion and build organic matter for later species.",
+   "points": 1
+  },
+  {
+   "id": "onet-19-2041-02-13",
+   "skillId": "onet-geography",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 2,
+   "prompt": "When selecting a site for a new riparian buffer map, which geographic feature most strongly dictates runoff flow paths?",
+   "options": [
+    "Slope and elevation",
+    "The alphabetical order of nearby street names",
+    "Distance to the closest downtown coffee shop",
+    "The color of roof shingles on neighboring houses"
+   ],
+   "answerIndex": 0,
+   "explanation": "Topography determines how surface water collects and moves downslope.",
+   "points": 1
+  },
+  {
+   "id": "onet-19-2041-02-14",
+   "skillId": "onet-geography",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 3,
+   "prompt": "Why do restoration planners check historical aerial photographs of a degraded wetland before finalizing a design?",
+   "options": [
+    "To count how many cars parked there last Tuesday",
+    "Shows past hydrology",
+    "To avoid visiting the physical site on foot",
+    "To determine the exact brand of camera used"
+   ],
+   "answerIndex": 1,
+   "explanation": "Historical imagery reveals original stream channels and natural plant patterns.",
+   "points": 1
+  },
+  {
+   "id": "onet-19-2041-02-15",
+   "skillId": "critical-thinking",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 1,
+   "prompt": "A completed prairie restoration shows high weed growth in the wet corner only. What is the best next step?",
+   "options": [
+    "Apply the exact same seed mix across dry hills",
+    "Abandon the whole restoration project right away",
+    "Stop mowing and stop inspecting the entire site",
+    "Check drainage changes"
+   ],
+   "answerIndex": 3,
+   "explanation": "Localized issues usually stem from site-specific moisture or soil conditions.",
+   "points": 1
+  },
+  {
+   "id": "onet-19-2041-02-16",
+   "skillId": "critical-thinking",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 2,
+   "prompt": "Before approving a contractor's substitute plant list, what critical question should you ask?",
+   "options": [
+    "Do they match site?",
+    "Are the Latin names longer than the old list",
+    "Were the pots painted a matching bright green",
+    "Do the tags fit inside a standard folder"
+   ],
+   "answerIndex": 0,
+   "explanation": "Substitutions must meet the same soil, moisture, and ecological roles.",
+   "points": 1
+  },
+  {
+   "id": "onet-19-2041-02-17",
+   "skillId": "work-4-a-4-b-6-c-1",
+   "form": "A",
+   "type": "short",
+   "difficulty": 2,
+   "prompt": "Explain how you would advise a municipal park department planning to convert mowed turf lawns into native pollinator habitat.",
+   "checklist": [
+    "Assess sun, soil, drainage, and current foot-traffic needs first",
+    "Recommend phased conversion with native flowering species and site prep",
+    "Outline simple maintenance steps including watering, weeding, and seasonal mowing"
+   ],
+   "points": 3
+  },
+  {
+   "id": "onet-19-2041-02-18",
+   "skillId": "work-4-a-1-a-2-i-6",
+   "form": "A",
+   "type": "short",
+   "difficulty": 2,
+   "prompt": "Describe the steps you would take to inspect a restored wetland one year after construction to evaluate its condition.",
+   "checklist": [
+    "Compare hydrology, water levels, and structure stability against design plans",
+    "Sample native plant survival, cover percentage, and any invasive weed growth",
+    "Document observations with dated photos and recommend targeted adaptive fixes"
+   ],
+   "points": 3
+  },
+  {
+   "id": "onet-19-2041-02-19",
+   "skillId": "excel",
+   "form": "A",
+   "type": "short",
+   "difficulty": 2,
+   "prompt": "Outline how you would organize an Excel workbook to track restoration budgets, planted quantities, and survival rates by zone.",
+   "checklist": [
+    "Keep budget line items, planting logs, and inspection data on separate labeled tabs",
+    "Use consistent zone IDs and formulas to compare planned versus actual spend",
+    "Build a summary dashboard tab with survival percentages and alert flags"
+   ],
+   "points": 3
+  },
+  {
+   "id": "onet-19-2041-02-20",
+   "skillId": "work-4-a-2-b-2-g-1",
+   "form": "A",
+   "type": "practical",
+   "difficulty": 3,
+   "prompt": "Practical task: Outline your plan to develop a schedule and budget for a native tree planting project on degraded public land.",
+   "checklist": [
+    "Assess site conditions, access, soil, and target tree species with stakeholders",
+    "Break work into phases: prep, weed control, planting, watering, and monitoring",
+    "Estimate unit quantities and costs for labor, trees, guards, tools, and contingency",
+    "Sequence tasks around optimal seasonal planting windows and supplier lead times",
+    "Build a milestone calendar with assigned owners and periodic budget checks"
+   ],
+   "points": 5
+  }
+ ]
+}

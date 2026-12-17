@@ -1,0 +1,336 @@
+{
+ "roleId": "onet-17-3022-00",
+ "reviewed": false,
+ "questions": [
+  {
+   "id": "onet-17-3022-00-01",
+   "skillId": "work-4-a-2-b-1-h-1",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 2,
+   "prompt": "A concrete walkway is 20 m long, 2 m wide, and 0.1 m thick. What volume of concrete is needed?",
+   "options": [
+    "4 cubic meters",
+    "40 cubic meters based on doubling the length",
+    "22 cubic meters adding length and width together",
+    "0.4 cubic meters dividing the area by thickness"
+   ],
+   "answerIndex": 0,
+   "explanation": "Volume equals length x width x thickness (20 x 2 x 0.1).",
+   "points": 1
+  },
+  {
+   "id": "onet-17-3022-00-02",
+   "skillId": "work-4-a-2-b-1-h-1",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 3,
+   "prompt": "A crew places 12 cubic meters of gravel per hour. How many hours are needed to place 60 cubic meters?",
+   "options": [
+    "6 hours including an extra buffer hour",
+    "4 hours assuming a slightly faster crew",
+    "12 hours matching the hourly placement rate",
+    "5 hours"
+   ],
+   "answerIndex": 3,
+   "explanation": "Divide total volume by the hourly rate (60 / 12 = 5).",
+   "points": 1
+  },
+  {
+   "id": "onet-17-3022-00-03",
+   "skillId": "work-4-a-1-a-1-b-8",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 1,
+   "prompt": "A site drawing lists a rebar spacing of 150 mm on center (o.c.). What does this specify?",
+   "options": [
+    "150 mm clear space between adjacent bar edges",
+    "150 mm total length for each rebar piece",
+    "150 mm center-to-center",
+    "150 mm concrete cover depth from the surface"
+   ],
+   "answerIndex": 2,
+   "explanation": "On center (o.c.) measures from the center of one bar to the center of the next.",
+   "points": 1
+  },
+  {
+   "id": "onet-17-3022-00-04",
+   "skillId": "work-4-a-1-a-1-b-8",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 2,
+   "prompt": "Before excavating a trench, you check the utility plan and find a dashed line labeled G. What does this indicate?",
+   "options": [
+    "Ground surface elevation line for grading",
+    "Gravel bedding layer under the pipe",
+    "Buried gas line",
+    "Guardrail location along the trench edge"
+   ],
+   "answerIndex": 2,
+   "explanation": "The label G on utility plans marks an underground gas line.",
+   "points": 1
+  },
+  {
+   "id": "onet-17-3022-00-05",
+   "skillId": "work-4-a-2-b-2-o-3",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 2,
+   "prompt": "When drafting a cross-section of a retaining wall, which feature shows the hidden footing below ground?",
+   "options": [
+    "Thick solid line across the entire ground plane",
+    "Dashed line",
+    "Diagonal hatch marks extending upward into the air",
+    "Dotted centerline running vertically down the wall"
+   ],
+   "answerIndex": 1,
+   "explanation": "Dashed lines represent hidden edges or elements below grade.",
+   "points": 1
+  },
+  {
+   "id": "onet-17-3022-00-06",
+   "skillId": "work-4-a-2-b-2-o-3",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 3,
+   "prompt": "Which view on a civil drawing set shows the vertical elevation changes along the centerline of a proposed road?",
+   "options": [
+    "Plan view looking straight down from above",
+    "Detail view enlarged at a specific corner",
+    "Legend view listing all drawing line symbols",
+    "Profile view"
+   ],
+   "answerIndex": 3,
+   "explanation": "A profile view plots ground and road elevations along the centerline.",
+   "points": 1
+  },
+  {
+   "id": "onet-17-3022-00-07",
+   "skillId": "excel",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 1,
+   "prompt": "Cells B2 to B10 hold concrete pour volumes in cubic meters. Which Excel formula gives the total volume?",
+   "options": [
+    "=AVERAGE(B2:B10) to find the typical pour size",
+    "=COUNT(B2:B10) to tally the number of pours",
+    "=SUM(B2:B10)",
+    "=MAX(B2:B10) to locate the largest single pour"
+   ],
+   "answerIndex": 2,
+   "explanation": "SUM adds all numeric values in the selected range.",
+   "points": 1
+  },
+  {
+   "id": "onet-17-3022-00-08",
+   "skillId": "excel",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 2,
+   "prompt": "Cell C4 holds slab length and D4 holds slab width. Which formula calculates the area?",
+   "options": [
+    "=C4+D4 to combine the two side dimensions",
+    "=C4/D4 to find the ratio of length to width",
+    "=C4*D4",
+    "=SUM(C4,D4) to add both linear measurements"
+   ],
+   "answerIndex": 2,
+   "explanation": "Multiplying length by width gives the rectangular area.",
+   "points": 1
+  },
+  {
+   "id": "onet-17-3022-00-09",
+   "skillId": "sw-autodesk-autocad",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 2,
+   "prompt": "In AutoCAD, which command creates a copy of a line parallel to the original at a set distance?",
+   "options": [
+    "OFFSET",
+    "MIRROR to flip the line across an axis",
+    "ROTATE to turn the line around a base point",
+    "EXTEND to lengthen the line to another edge"
+   ],
+   "answerIndex": 0,
+   "explanation": "OFFSET draws parallel copies at a specified distance.",
+   "points": 1
+  },
+  {
+   "id": "onet-17-3022-00-10",
+   "skillId": "sw-autodesk-autocad",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 3,
+   "prompt": "Which AutoCAD tool ensures your cursor snaps exactly to the endpoint of an existing line?",
+   "options": [
+    "ORTHO to lock cursor movement to right angles",
+    "GRID to display background reference dots on screen",
+    "ZOOM to magnify the drawing area on the screen",
+    "OSNAP"
+   ],
+   "answerIndex": 3,
+   "explanation": "Object Snap (OSNAP) locks onto exact geometric points like endpoints.",
+   "points": 1
+  },
+  {
+   "id": "onet-17-3022-00-11",
+   "skillId": "onet-engineering-and-technology",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 1,
+   "prompt": "Why are expansion joints cut into large concrete sidewalks?",
+   "options": [
+    "Increase the compressive strength of the concrete",
+    "Prevent water from pooling on the flat surface",
+    "Reduce the total volume of concrete required",
+    "Control cracking"
+   ],
+   "answerIndex": 3,
+   "explanation": "Expansion joints give concrete space to expand and contract without random cracking.",
+   "points": 1
+  },
+  {
+   "id": "onet-17-3022-00-12",
+   "skillId": "onet-engineering-and-technology",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 2,
+   "prompt": "Which soil property matters most when checking if soil will support a heavy foundation?",
+   "options": [
+    "Bearing capacity",
+    "Soil color and visual appearance on site",
+    "Organic leaf content at the ground surface",
+    "Exact moisture weight after a light rain"
+   ],
+   "answerIndex": 0,
+   "explanation": "Bearing capacity is the maximum load soil can safely carry.",
+   "points": 1
+  },
+  {
+   "id": "onet-17-3022-00-13",
+   "skillId": "onet-mathematics",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 2,
+   "prompt": "A circular culvert pipe has a radius of 1 m. Using 3.14 for pi, what is its cross-sectional area?",
+   "options": [
+    "6.28 square meters multiplying radius by two",
+    "3.14 square meters",
+    "1.57 square meters dividing pi by two meters",
+    "9.42 square meters multiplying pi by three meters"
+   ],
+   "answerIndex": 1,
+   "explanation": "Area of a circle is pi x radius x radius (3.14 x 1 x 1).",
+   "points": 1
+  },
+  {
+   "id": "onet-17-3022-00-14",
+   "skillId": "onet-mathematics",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 3,
+   "prompt": "A road rises 3 m over a horizontal run of 100 m. What is the slope percentage?",
+   "options": [
+    "0.03% dividing rise by run without multiplying",
+    "3%",
+    "30% shifting the decimal point one place right",
+    "33% dividing run by rise instead of rise by run"
+   ],
+   "answerIndex": 1,
+   "explanation": "Slope percent equals (rise / run) x 100.",
+   "points": 1
+  },
+  {
+   "id": "onet-17-3022-00-15",
+   "skillId": "critical-thinking",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 1,
+   "prompt": "Two subcontractors disagree on the pipe invert elevation shown on a plan. What should you do first?",
+   "options": [
+    "Check the latest drawing revision",
+    "Tell the crew to pick the deeper elevation",
+    "Average the two elevations and install the pipe",
+    "Wait until the inspector arrives next week"
+   ],
+   "answerIndex": 0,
+   "explanation": "Verifying the latest issued revision prevents costly rework.",
+   "points": 1
+  },
+  {
+   "id": "onet-17-3022-00-16",
+   "skillId": "critical-thinking",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 2,
+   "prompt": "Field measurements show a lot is 1 m narrower than the blueprint. What is the best action?",
+   "options": [
+    "Shift the building footprint toward the neighbor",
+    "Report to the engineer",
+    "Shrink every room width slightly without approval",
+    "Continue staking using the old blueprint numbers"
+   ],
+   "answerIndex": 1,
+   "explanation": "Always flag dimensional discrepancies to the engineer before proceeding.",
+   "points": 1
+  },
+  {
+   "id": "onet-17-3022-00-17",
+   "skillId": "work-4-a-1-a-1-b-8",
+   "form": "A",
+   "type": "short",
+   "difficulty": 2,
+   "prompt": "List 3 things to verify when reviewing a blueprint before starting site work.",
+   "checklist": [
+    "Check the drawing title block and latest revision date",
+    "Confirm the drawing scale and units of measurement",
+    "Verify general notes, specifications, and callout symbols"
+   ],
+   "points": 3
+  },
+  {
+   "id": "onet-17-3022-00-18",
+   "skillId": "work-4-a-2-b-2-o-3",
+   "form": "A",
+   "type": "short",
+   "difficulty": 2,
+   "prompt": "List 3 essential elements to include on a structural cross-section drawing.",
+   "checklist": [
+    "Clear dimension lines with accurate units",
+    "Material hatch patterns or labels for each layer",
+    "Elevation markers showing grade or footing depth"
+   ],
+   "points": 3
+  },
+  {
+   "id": "onet-17-3022-00-19",
+   "skillId": "excel",
+   "form": "A",
+   "type": "short",
+   "difficulty": 2,
+   "prompt": "List 3 ways to reduce errors when building a material quantity take-off spreadsheet in Excel.",
+   "checklist": [
+    "Use formulas like SUM instead of manual addition",
+    "Label every column clearly with item names and units",
+    "Double-check cell references and input dimensions against plans"
+   ],
+   "points": 3
+  },
+  {
+   "id": "onet-17-3022-00-20",
+   "skillId": "work-4-a-2-b-1-h-1",
+   "form": "A",
+   "type": "practical",
+   "difficulty": 3,
+   "prompt": "Practical task: Calculate concrete needed for a rectangular patio 8 m long, 4 m wide, and 0.15 m thick, adding 10% for waste.",
+   "checklist": [
+    "Compute the patio area: 8 x 4 = 32 square meters",
+    "Multiply area by thickness: 32 x 0.15 = 4.8 cubic meters",
+    "Calculate 10% waste allowance: 4.8 x 0.10 = 0.48 cubic meters",
+    "Add waste to base volume: 4.8 + 0.48 = 5.28 cubic meters",
+    "Round up to a practical order quantity and record units"
+   ],
+   "points": 5
+  }
+ ]
+}

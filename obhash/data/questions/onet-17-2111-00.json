@@ -1,0 +1,336 @@
+{
+ "roleId": "onet-17-2111-00",
+ "reviewed": false,
+ "questions": [
+  {
+   "id": "onet-17-2111-00-01",
+   "skillId": "work-4-a-1-a-1-v-3",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 2,
+   "prompt": "After a near-miss where a pallet nearly fell from a rack, what should be your first priority during the workplace safety investigation?",
+   "options": [
+    "Immediately blame the nearest forklift driver on the shift",
+    "Remove the rack quietly without filing an incident report",
+    "Continue normal stacking under the loose pallet during inspection",
+    "Secure the area so no one is hurt while you inspect"
+   ],
+   "answerIndex": 3,
+   "explanation": "Making the scene safe first prevents a secondary incident while preserving facts.",
+   "points": 1
+  },
+  {
+   "id": "onet-17-2111-00-02",
+   "skillId": "work-4-a-1-a-1-v-3",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 3,
+   "prompt": "When investigating repeated hand lacerations on a packaging line, which approach best finds the root cause?",
+   "options": [
+    "Post a larger warning sign and change nothing on the line",
+    "Tell workers to simply move their hands faster past blades",
+    "Examine work steps, guards, tools, and talk with operators",
+    "Track only the total number of bandages used each month"
+   ],
+   "answerIndex": 2,
+   "explanation": "Looking at processes, guards, and worker input uncovers underlying hazards rather than surface symptoms.",
+   "points": 1
+  },
+  {
+   "id": "onet-17-2111-00-03",
+   "skillId": "work-4-a-4-b-3-c-2",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 1,
+   "prompt": "You are training new factory hires on lockout/tagout energy control. Which teaching method best confirms they can follow the standard safely?",
+   "options": [
+    "Email a fifty-page PDF manual with no follow-up check",
+    "Read the rule title aloud once during morning announcements",
+    "Tell new hires to ask a coworker only if a machine jams",
+    "Demonstrate the steps and observe each worker practice them"
+   ],
+   "answerIndex": 3,
+   "explanation": "Hands-on demonstration and observation verify that workers can perform safety steps accurately.",
+   "points": 1
+  },
+  {
+   "id": "onet-17-2111-00-04",
+   "skillId": "work-4-a-4-b-3-c-2",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 2,
+   "prompt": "During a safety briefing on chemical storage, workers look confused about hazard labels. How should you adapt your training?",
+   "options": [
+    "Skip the label section and jump straight to fire drills",
+    "Speed through the remaining slides to finish early",
+    "Hand out a blank quiz with no explanation of the symbols",
+    "Show real container examples and explain each symbol simply"
+   ],
+   "answerIndex": 3,
+   "explanation": "Concrete examples help workers recognize and apply hazard information on the job.",
+   "points": 1
+  },
+  {
+   "id": "onet-17-2111-00-05",
+   "skillId": "work-4-a-2-b-3-a-20",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 2,
+   "prompt": "A new robotic assembly cell is added to your plant. How should you update your technical safety knowledge for it?",
+   "options": [
+    "Study manufacturer safety manuals and relevant guarding standards",
+    "Rely solely on rules written for manual hand tools only",
+    "Wait until the first injury happens before reading any specs",
+    "Assume the robot supplier disabled all moving hazards automatically"
+   ],
+   "answerIndex": 0,
+   "explanation": "Reviewing equipment manuals and current standards keeps risk controls accurate for new tech.",
+   "points": 1
+  },
+  {
+   "id": "onet-17-2111-00-06",
+   "skillId": "work-4-a-2-b-3-a-20",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 3,
+   "prompt": "How do you stay informed when widely accepted safety standards for machine guarding or PPE are revised?",
+   "options": [
+    "Wait for another company to receive a fine before checking",
+    "Follow standards bodies, industry bulletins, and peer reviews",
+    "Keep using printed guidelines from twenty years ago forever",
+    "Ignore updates as long as current machines still turn on"
+   ],
+   "answerIndex": 1,
+   "explanation": "Monitoring official updates ensures workplace controls match current best practice.",
+   "points": 1
+  },
+  {
+   "id": "onet-17-2111-00-07",
+   "skillId": "excel",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 1,
+   "prompt": "In Microsoft Excel, you log monthly near-miss reports in column D by department. Which function counts how many reports came from Welding?",
+   "options": [
+    "=SUMIF(D2:D200,\"Welding\")",
+    "=COUNTIF(D2:D200,\"Welding\")",
+    "=AVERAGE(D2:D200)",
+    "=MAX(D2:D200)"
+   ],
+   "answerIndex": 1,
+   "explanation": "COUNTIF counts cells that match a specific text label such as a department name.",
+   "points": 1
+  },
+  {
+   "id": "onet-17-2111-00-08",
+   "skillId": "excel",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 2,
+   "prompt": "You want to calculate the percentage of completed safety inspections out of total scheduled inspections (completed in B2, scheduled in C2). Which formula is right?",
+   "options": [
+    "=B2*C2",
+    "=B2/C2",
+    "=C2-B2",
+    "=B2+C2"
+   ],
+   "answerIndex": 1,
+   "explanation": "Dividing completed inspections by scheduled inspections gives the completion ratio to format as a percent.",
+   "points": 1
+  },
+  {
+   "id": "onet-17-2111-00-09",
+   "skillId": "sw-autodesk-autocad",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 2,
+   "prompt": "In Autodesk AutoCAD, you are drafting an emergency evacuation floor plan for a warehouse. Why should exit routes be placed on their own layer?",
+   "options": [
+    "To make the building walls automatically become fire-resistant",
+    "To update and highlight exit paths without altering walls",
+    "To prevent anyone from ever printing the floor plan drawing",
+    "To calculate the exact weight of stored warehouse pallets"
+   ],
+   "answerIndex": 1,
+   "explanation": "Separate layers keep safety overlays easy to edit and clearly visible for printing.",
+   "points": 1
+  },
+  {
+   "id": "onet-17-2111-00-10",
+   "skillId": "sw-autodesk-autocad",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 3,
+   "prompt": "When reviewing an AutoCAD layout of a new workshop, which visual check helps catch pinch-point or clearance hazards?",
+   "options": [
+    "Change the screen background color from black to white",
+    "Hide all dimension lines so the drawing looks less crowded",
+    "Measure aisle widths and spacing around moving machines",
+    "Zoom out until the entire building fits inside one icon"
+   ],
+   "answerIndex": 2,
+   "explanation": "Checking dimensions and clearances ensures safe walkways and operator access around equipment.",
+   "points": 1
+  },
+  {
+   "id": "onet-17-2111-00-11",
+   "skillId": "onet-engineering-and-technology",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 1,
+   "prompt": "You evaluate a new industrial cutter design for safety. Which control belongs at the top of the hierarchy of controls?",
+   "options": [
+    "Eliminating the hazard or replacing it with a safer design",
+    "Printing a bright yellow sticker reminding staff to be careful",
+    "Asking workers to wear slightly thicker cotton gloves only",
+    "Shortening the shift length by ten minutes per day"
+   ],
+   "answerIndex": 0,
+   "explanation": "Removing or substituting a hazard is far more effective than relying on warnings or PPE alone.",
+   "points": 1
+  },
+  {
+   "id": "onet-17-2111-00-12",
+   "skillId": "onet-engineering-and-technology",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 2,
+   "prompt": "Why should machine guards be interlocked with the equipment's power or control circuit when frequent access is needed?",
+   "options": [
+    "To make the machine run faster while the guard is removed",
+    "To let operators bypass safety switches during busy shifts",
+    "To stop dangerous motion automatically when the guard opens",
+    "To reduce the brightness of overhead factory lighting"
+   ],
+   "answerIndex": 2,
+   "explanation": "Interlocks stop hazardous movement automatically whenever a worker opens the guard.",
+   "points": 1
+  },
+  {
+   "id": "onet-17-2111-00-13",
+   "skillId": "onet-administration-and-management",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 2,
+   "prompt": "A plant manager wants to cut training time during a busy quarter by canceling annual refresher drills. How should you respond?",
+   "options": [
+    "Cancel all safety training permanently without telling staff",
+    "Sign attendance sheets for workers who never attended",
+    "Explain the risk and propose shorter focused drill sessions",
+    "Stop tracking safety compliance metrics until next year"
+   ],
+   "answerIndex": 2,
+   "explanation": "Offering practical, focused options keeps teams safe while respecting operational schedules.",
+   "points": 1
+  },
+  {
+   "id": "onet-17-2111-00-14",
+   "skillId": "onet-administration-and-management",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 3,
+   "prompt": "When prioritizing ten safety fixes with a limited quarterly budget, which criterion should guide your ranking first?",
+   "options": [
+    "Severity and likelihood of potential worker injury",
+    "Which fix requires the fewest emails to the vendor",
+    "Which department manager complains the loudest in meetings",
+    "Whether the new safety equipment matches the wall paint"
+   ],
+   "answerIndex": 0,
+   "explanation": "Risk-based prioritization directs limited funds toward the most dangerous hazards first.",
+   "points": 1
+  },
+  {
+   "id": "onet-17-2111-00-15",
+   "skillId": "onet-reading-comprehension",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 1,
+   "prompt": "A safety manual states that a guarding inspection must be completed before startup after any maintenance work. When does this apply?",
+   "options": [
+    "Before restarting the machine after every maintenance task",
+    "Only once a year during the annual external safety audit",
+    "Only if a manager specifically remembers to ask for it",
+    "Never, as long as the maintenance crew worked quickly"
+   ],
+   "answerIndex": 0,
+   "explanation": "Pre-startup checks confirm guards are properly reinstalled before anyone resumes work.",
+   "points": 1
+  },
+  {
+   "id": "onet-17-2111-00-16",
+   "skillId": "onet-reading-comprehension",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 2,
+   "prompt": "An incident summary notes that an operator removed a jammed part without isolating power first. Which key failure is described?",
+   "options": [
+    "Using an incorrect font on the daily production spreadsheet",
+    "Arriving five minutes early to the morning safety briefing",
+    "Ordering the wrong color of high-visibility safety vests",
+    "Bypassing energy isolation before reaching into a hazard zone"
+   ],
+   "answerIndex": 3,
+   "explanation": "Reaching into live equipment without isolating energy exposes workers to sudden startup injuries.",
+   "points": 1
+  },
+  {
+   "id": "onet-17-2111-00-17",
+   "skillId": "work-4-a-4-b-3-c-2",
+   "form": "A",
+   "type": "short",
+   "difficulty": 2,
+   "prompt": "You are preparing to teach a hands-on safety session for workers who handle noisy machinery. List 3 practical elements you would include in your training.",
+   "checklist": [
+    "Clear explanation of noise hazards and how hearing protection works",
+    "Live demonstration of proper fit, wear, and care for hearing protection",
+    "A quick practice check or Q&A to confirm every worker understands"
+   ],
+   "points": 3
+  },
+  {
+   "id": "onet-17-2111-00-18",
+   "skillId": "work-4-a-2-b-3-a-20",
+   "form": "A",
+   "type": "short",
+   "difficulty": 2,
+   "prompt": "Describe 3 ways you would keep your technical safety knowledge up to date when new equipment or chemicals arrive at a facility.",
+   "checklist": [
+    "Read manufacturer safety manuals, technical specs, and safety data sheets",
+    "Review current industry standards and widely accepted safety guidelines",
+    "Consult engineering peers, safety bulletins, or relevant training courses"
+   ],
+   "points": 3
+  },
+  {
+   "id": "onet-17-2111-00-19",
+   "skillId": "excel",
+   "form": "A",
+   "type": "short",
+   "difficulty": 2,
+   "prompt": "List 3 steps you would follow in Microsoft Excel to build a simple incident-tracking log for a manufacturing site.",
+   "checklist": [
+    "Set up clear columns for date, area, hazard type, severity, and status",
+    "Use data validation or consistent labels so entries stay uniform",
+    "Apply COUNTIF, PivotTables, or charts to spot repeat hazards and trends"
+   ],
+   "points": 3
+  },
+  {
+   "id": "onet-17-2111-00-20",
+   "skillId": "work-4-a-1-a-1-v-3",
+   "form": "A",
+   "type": "practical",
+   "difficulty": 3,
+   "prompt": "Practical task: A packaging warehouse reports two near-misses involving forklifts and pedestrians at a blind aisle corner. Outline the steps you would take to investigate the work environment and recommend fixes.",
+   "checklist": [
+    "Secure the area and observe normal traffic flow, lighting, and sightlines at the corner",
+    "Interview forklift operators, pedestrians, and supervisors to gather facts without blame",
+    "Review past near-miss logs and site layout drawings to find repeat contributing factors",
+    "Identify prioritized fixes such as mirrors, barriers, floor markings, or traffic rerouting",
+    "Document findings, assign corrective actions with owners, and schedule a follow-up check"
+   ],
+   "points": 5
+  }
+ ]
+}

@@ -1,0 +1,336 @@
+{
+ "roleId": "onet-17-2112-02",
+ "reviewed": false,
+ "questions": [
+  {
+   "id": "onet-17-2112-02-01",
+   "skillId": "work-4-a-1-a-1-b-8",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 2,
+   "prompt": "A new medical packaging line has 12 product requirements. Before writing test scripts, which document review step comes first?",
+   "options": [
+    "Start running random stress tests on the machine immediately",
+    "Rewrite the entire product specification from scratch",
+    "Order spare parts for every station on the line",
+    "Map requirements to validation tests"
+   ],
+   "answerIndex": 3,
+   "explanation": "Mapping requirements first ensures every critical specification is covered by a planned test.",
+   "points": 1
+  },
+  {
+   "id": "onet-17-2112-02-02",
+   "skillId": "work-4-a-1-a-1-b-8",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 3,
+   "prompt": "During a document review, you find a process parameter with no specified tolerance range. What should you do?",
+   "options": [
+    "Request the missing limit from design",
+    "Invent a tight tolerance limit based on your guess",
+    "Skip testing that parameter in the final report",
+    "Copy the tolerance from an unrelated legacy product"
+   ],
+   "answerIndex": 0,
+   "explanation": "Only the design owner can officially define acceptable product tolerances.",
+   "points": 1
+  },
+  {
+   "id": "onet-17-2112-02-03",
+   "skillId": "work-4-a-2-a-4-l-4",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 1,
+   "prompt": "A sealing temperature test ran 30 cycles. 28 passed, and 2 failed slightly below the lower spec limit. What is the correct conclusion?",
+   "options": [
+    "The process passes because over 90 percent succeeded",
+    "The process does not meet requirements",
+    "Delete the two failed cycles as outliers and pass",
+    "Lower the spec limit so all 30 cycles pass"
+   ],
+   "answerIndex": 1,
+   "explanation": "Any unexplained failure outside specification limits means the process fails validation.",
+   "points": 1
+  },
+  {
+   "id": "onet-17-2112-02-04",
+   "skillId": "work-4-a-2-a-4-l-4",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 2,
+   "prompt": "Validation data shows cycle times average 10.2 seconds with a standard deviation of 0.05 seconds, well inside the 9.5–11.0 second window. What does this indicate?",
+   "options": [
+    "A process drifting rapidly toward the upper limit",
+    "Insufficient data because the mean is not exactly 10.25",
+    "A stable, capable process",
+    "High variation requiring immediate equipment replacement"
+   ],
+   "answerIndex": 2,
+   "explanation": "Tight deviation centered within specification limits shows strong process capability.",
+   "points": 1
+  },
+  {
+   "id": "onet-17-2112-02-05",
+   "skillId": "work-4-a-2-b-6-b-7",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 2,
+   "prompt": "You are writing a validation plan for a new assembly line. What must every test case include to be executable?",
+   "options": [
+    "Clear pass or fail criteria",
+    "Only a general statement that the part looks good",
+    "The name of the vendor who sold the software",
+    "A blank results field with no instructions for the tester"
+   ],
+   "answerIndex": 0,
+   "explanation": "Objective pass or fail criteria remove guesswork during test execution.",
+   "points": 1
+  },
+  {
+   "id": "onet-17-2112-02-06",
+   "skillId": "work-4-a-2-b-6-b-7",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 3,
+   "prompt": "Before executing a formal validation plan, how should you verify the planned process flow diagram?",
+   "options": [
+    "Walk the line against the diagram",
+    "Assume the initial engineering sketch is completely accurate",
+    "Wait until validation testing fails before checking the flow",
+    "Remove minor inspection steps to make the chart cleaner"
+   ],
+   "answerIndex": 0,
+   "explanation": "A physical walkthrough catches undocumented steps or mismatches before testing starts.",
+   "points": 1
+  },
+  {
+   "id": "onet-17-2112-02-07",
+   "skillId": "excel",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 1,
+   "prompt": "You need to flag any cell in column B that falls outside 4.8 to 5.2 in Excel. Which feature is best?",
+   "options": [
+    "Merge and Center to group the out-of-spec cells",
+    "Spell Check to highlight the unusual numbers",
+    "Freeze Panes to lock the failed rows at the top",
+    "Conditional Formatting"
+   ],
+   "answerIndex": 3,
+   "explanation": "Conditional Formatting automatically highlights values that meet or violate rules.",
+   "points": 1
+  },
+  {
+   "id": "onet-17-2112-02-08",
+   "skillId": "excel",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 2,
+   "prompt": "A sheet lists 500 test pressures in C2:C501. Which formula counts how many exceeded 100 psi?",
+   "options": [
+    "=SUMIF(C2:C501,\">100\") to add up the pressure readings",
+    "=COUNTIF(C2:C501,\">100\")",
+    "=AVERAGEIF(C2:C501,\">100\") to find the typical spike",
+    "=COUNT(C2:C501) to count all numeric entries"
+   ],
+   "answerIndex": 1,
+   "explanation": "COUNTIF counts cells meeting a specific condition.",
+   "points": 1
+  },
+  {
+   "id": "onet-17-2112-02-09",
+   "skillId": "python-pandas",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 2,
+   "prompt": "You have a CSV of 10,000 validation readings in Python using pandas. Which line drops rows with missing values?",
+   "options": [
+    "df.fillna(0) to replace blanks with zero readings",
+    "df.dropna()",
+    "df.drop_duplicates() to remove repeated numbers",
+    "df.sort_values() to move blanks to the bottom"
+   ],
+   "answerIndex": 1,
+   "explanation": "dropna removes incomplete rows without inserting fake zero values.",
+   "points": 1
+  },
+  {
+   "id": "onet-17-2112-02-10",
+   "skillId": "python-pandas",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 3,
+   "prompt": "A Python script checks if measured voltage v is between 4.9 and 5.1 inclusive. Which condition is right?",
+   "options": [
+    "4.9 < v < 5.1 to exclude the boundary values",
+    "v == 4.9 or v == 5.1 for exact endpoints only",
+    "4.9 <= v <= 5.1",
+    "v >= 4.9 or v <= 5.1 to match almost every number"
+   ],
+   "answerIndex": 2,
+   "explanation": "Inclusive range checking uses <= on both ends with an implicit and.",
+   "points": 1
+  },
+  {
+   "id": "onet-17-2112-02-11",
+   "skillId": "onet-engineering-and-technology",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 1,
+   "prompt": "In equipment qualification, what does Operational Qualification (OQ) prove?",
+   "options": [
+    "Equipment is unpacked and wired to the right outlets",
+    "Full-scale commercial production runs consistently over days",
+    "Operators have completed their annual safety refresher training",
+    "Equipment runs within limits"
+   ],
+   "answerIndex": 3,
+   "explanation": "OQ tests that equipment functions as intended across its operating range.",
+   "points": 1
+  },
+  {
+   "id": "onet-17-2112-02-12",
+   "skillId": "onet-engineering-and-technology",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 2,
+   "prompt": "When designing a sensor test fixture, why do engineers use repeatability checks?",
+   "options": [
+    "To confirm consistent readings",
+    "To make the fixture look cleaner on the factory floor",
+    "To prove the sensor works without any power supply",
+    "To eliminate the need for any calibration certificate"
+   ],
+   "answerIndex": 0,
+   "explanation": "Repeatability verifies the same measurement gives the same result under identical conditions.",
+   "points": 1
+  },
+  {
+   "id": "onet-17-2112-02-13",
+   "skillId": "onet-production-and-processing",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 2,
+   "prompt": "A bottling line must produce sealed caps at 200 bottles per minute. Which validation test best checks line integration?",
+   "options": [
+    "Testing a single cap by hand on a workbench",
+    "Running the conveyor at half speed for five minutes",
+    "A sustained full-speed run",
+    "Weighing empty bottles before they enter the filler"
+   ],
+   "answerIndex": 2,
+   "explanation": "Full-speed runs reveal bottlenecks, jams, and timing errors missed in isolation.",
+   "points": 1
+  },
+  {
+   "id": "onet-17-2112-02-14",
+   "skillId": "onet-production-and-processing",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 3,
+   "prompt": "You increase fill speed and notice occasional foaming that ruins seal integrity. What production concept explains this?",
+   "options": [
+    "Normal random noise that can be ignored in validation",
+    "A defect caused solely by the shipping cardboard box",
+    "An issue that only matters after the product expires",
+    "Process parameter interaction"
+   ],
+   "answerIndex": 3,
+   "explanation": "Changing one parameter like speed can negatively affect another like seal quality.",
+   "points": 1
+  },
+  {
+   "id": "onet-17-2112-02-15",
+   "skillId": "onet-reading-comprehension",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 1,
+   "prompt": "A standard states: 'Retest all affected lots if calibration drift exceeds 2%.' Drift is 2.3% on Lot 4 only. What must you do?",
+   "options": [
+    "Retest every lot ever produced on that machine",
+    "Retest Lot 4",
+    "Ignore it because 2.3% is close to 2%",
+    "Adjust the calibration log down to 1.9%"
+   ],
+   "answerIndex": 1,
+   "explanation": "Only the affected lot needs retesting when drift exceeds the stated threshold.",
+   "points": 1
+  },
+  {
+   "id": "onet-17-2112-02-16",
+   "skillId": "onet-reading-comprehension",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 2,
+   "prompt": "A spec note says: 'Humidity must stay below 45% RH unless nitrogen purge is active.' Purge is active and humidity is 50%. Is it compliant?",
+   "options": [
+    "No, humidity is always capped at 45% RH",
+    "No, nitrogen purge requires humidity under 20% RH",
+    "Yes, purge is active",
+    "Cannot tell because the note mentions no temperature"
+   ],
+   "answerIndex": 2,
+   "explanation": "The explicit exception allows higher humidity while nitrogen purge is running.",
+   "points": 1
+  },
+  {
+   "id": "onet-17-2112-02-17",
+   "skillId": "work-4-a-2-a-4-l-4",
+   "form": "A",
+   "type": "short",
+   "difficulty": 2,
+   "prompt": "You receive 40 torque readings for a validated fastener. Describe three steps to decide if the process meets requirements.",
+   "checklist": [
+    "Check readings against the specified minimum and maximum torque limits",
+    "Calculate summary stats like mean, range, or standard deviation to assess spread",
+    "Document pass/fail outcome and flag any out-of-spec values for investigation"
+   ],
+   "points": 3
+  },
+  {
+   "id": "onet-17-2112-02-18",
+   "skillId": "work-4-a-2-b-6-b-7",
+   "form": "A",
+   "type": "short",
+   "difficulty": 2,
+   "prompt": "List three essential sections to include in a formal validation plan for a new packaging line.",
+   "checklist": [
+    "Scope and product requirements being validated",
+    "Test cases with step-by-step procedures and acceptance criteria",
+    "Roles, schedule, and required equipment or calibration status"
+   ],
+   "points": 3
+  },
+  {
+   "id": "onet-17-2112-02-19",
+   "skillId": "excel",
+   "form": "A",
+   "type": "short",
+   "difficulty": 2,
+   "prompt": "Explain three Excel features or formulas you would use to summarize 200 validation test results quickly.",
+   "checklist": [
+    "COUNTIF or IF formulas to tally pass and fail counts",
+    "AVERAGE, MIN, MAX, or STDEV to summarize measured performance",
+    "Conditional Formatting or PivotTable to highlight failures and trends"
+   ],
+   "points": 3
+  },
+  {
+   "id": "onet-17-2112-02-20",
+   "skillId": "work-4-a-1-a-1-b-8",
+   "form": "A",
+   "type": "practical",
+   "difficulty": 3,
+   "prompt": "Practical task: Review a product requirement document stating a heater must reach 80°C ± 2°C within 60 seconds and hold for 10 minutes. Draft a validation test plan outline.",
+   "checklist": [
+    "Identify the three core requirements: target temp, ramp time, and hold duration",
+    "Specify calibrated temperature logging equipment and sampling interval",
+    "Define step-by-step test execution from cold start through the 10-minute hold",
+    "State exact pass/fail criteria (78–82°C reached in <=60s, held 10 min)",
+    "Include documentation step for recording raw data, deviations, and sign-off"
+   ],
+   "points": 5
+  }
+ ]
+}

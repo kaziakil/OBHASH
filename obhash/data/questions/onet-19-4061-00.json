@@ -1,0 +1,336 @@
+{
+ "roleId": "onet-19-4061-00",
+ "reviewed": false,
+ "questions": [
+  {
+   "id": "onet-19-4061-00-01",
+   "skillId": "work-4-a-2-b-2-b-6",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 2,
+   "prompt": "You write a short script to clean survey CSV files before statistical analysis. What should the script do first?",
+   "options": [
+    "Check file paths, column names, and missing values",
+    "Overwrite the raw CSV file immediately so there is only one copy",
+    "Drop every row that has any missing answer without checking why",
+    "Rename every column to 'col_1', 'col_2', and 'col_3'"
+   ],
+   "answerIndex": 0,
+   "explanation": "Checking columns, paths, and missingness first prevents silent errors and preserves raw data. Overwriting source files or blindly dropping rows can lose valid data.",
+   "points": 1
+  },
+  {
+   "id": "onet-19-4061-00-02",
+   "skillId": "work-4-a-2-b-2-b-6",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 3,
+   "prompt": "A data-entry tool you built allows age values like '-5' or '999' to be saved into a research database. How should you fix this?",
+   "options": [
+    "Leave the tool as is and let analysts spot strange numbers by eye",
+    "Add input validation rules and range checks before saving records",
+    "Convert all age entries into free text so users can type anything",
+    "Delete the age field from the survey form completely"
+   ],
+   "answerIndex": 1,
+   "explanation": "Range and type validation catches impossible entries at entry time before they corrupt analysis. Relying on manual checks or removing needed fields creates bigger problems.",
+   "points": 1
+  },
+  {
+   "id": "onet-19-4061-00-03",
+   "skillId": "work-4-a-3-b-6-c-4",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 1,
+   "prompt": "You are preparing a summary report of a neighborhood survey for the research lead. Which element helps readers interpret a chart accurately?",
+   "options": [
+    "Bright neon colors that make bars look taller than they are",
+    "Removing axis labels so the chart looks less cluttered",
+    "Decorating the slide with unrelated cartoons",
+    "Clear titles, axis labels, units, and sample size notes"
+   ],
+   "answerIndex": 3,
+   "explanation": "Clear labels, units, and sample counts let readers see exact values and context. Hiding labels or adding visual clutter distorts interpretation.",
+   "points": 1
+  },
+  {
+   "id": "onet-19-4061-00-04",
+   "skillId": "work-4-a-3-b-6-c-4",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 2,
+   "prompt": "You draft a technical report on a pilot study with 35 participants. How should you describe the findings in the summary?",
+   "options": [
+    "State exact numbers and note the small sample limits clearly",
+    "Claim the results prove how every city in the world behaves",
+    "Leave out the participant count so readers assume a large sample",
+    "Report percentages to four decimal places as proof of certainty"
+   ],
+   "answerIndex": 0,
+   "explanation": "Reporting clear numbers alongside small-sample limits keeps claims accurate and honest. Hiding sample size or overstating generalizability misleads readers.",
+   "points": 1
+  },
+  {
+   "id": "onet-19-4061-00-05",
+   "skillId": "work-4-a-1-a-1-r-3",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 2,
+   "prompt": "You are helping research how commute times affect worker retention in an industrial zone. What is a helpful first research step?",
+   "options": [
+    "Assume long commutes always cause workers to quit within a month",
+    "Review existing labor studies and interview workers and supervisors",
+    "Survey only top executives who drive private cars to work",
+    "Publish a policy brief before collecting any local data"
+   ],
+   "answerIndex": 1,
+   "explanation": "Combining prior research with input from affected workers and supervisors grounds the study in real conditions. Skipping data or surveying only one group creates bias.",
+   "points": 1
+  },
+  {
+   "id": "onet-19-4061-00-06",
+   "skillId": "work-4-a-1-a-1-r-3",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 3,
+   "prompt": "You are researching access to free community meals and notice low turnout in one area. How do you design follow-up questions?",
+   "options": [
+    "Ask only 'Do you like free food?' with no follow-up options",
+    "Ask about hours, location, transit, and comfort without blaming residents",
+    "Ask residents to guess why other neighborhoods have higher turnout",
+    "Copy a health clinic survey that asks nothing about meals or travel"
+   ],
+   "answerIndex": 1,
+   "explanation": "Asking practical questions about timing, access, and comfort in neutral language surfaces real barriers. Leading or off-topic questions miss what affects meal access.",
+   "points": 1
+  },
+  {
+   "id": "onet-19-4061-00-07",
+   "skillId": "excel",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 1,
+   "prompt": "In Microsoft Excel, survey ratings from 1 to 5 are in cells D2:D100. Which formula counts how many responses are entered?",
+   "options": [
+    "=MAX(D2:D100)",
+    "=MIN(D2:D100)",
+    "=AVERAGE(D2:D100)",
+    "=COUNT(D2:D100)"
+   ],
+   "answerIndex": 3,
+   "explanation": "COUNT returns the number of numeric entries in D2:D100. MIN, MAX, and AVERAGE return the lowest, highest, or mean value instead.",
+   "points": 1
+  },
+  {
+   "id": "onet-19-4061-00-08",
+   "skillId": "excel",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 2,
+   "prompt": "You want to flag rows in Microsoft Excel where a respondent's end time is earlier than their start time. What helps most?",
+   "options": [
+    "Color every tenth row blue by hand to spot timing mistakes",
+    "Sort only the end-time column without moving the rest of the row",
+    "Use a formula or conditional formatting to flag end time before start time",
+    "Delete any row where the start time is in the morning"
+   ],
+   "answerIndex": 2,
+   "explanation": "A logical check or conditional rule flags impossible time order across full rows reliably. Sorting one column alone scrambles rows and corrupts records.",
+   "points": 1
+  },
+  {
+   "id": "onet-19-4061-00-09",
+   "skillId": "sw-microsoft-powerpoint",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 2,
+   "prompt": "You are building a Microsoft PowerPoint presentation to share survey results with a project team. How do you make key points easy to follow?",
+   "options": [
+    "Put a full paragraph of raw statistics on every slide",
+    "Use clear section headings, concise bullets, and readable charts",
+    "Use five different fonts on each slide to show variety",
+    "Shrink text to tiny size so all tables fit on one slide"
+   ],
+   "answerIndex": 1,
+   "explanation": "Clear headings, concise bullets, and readable visuals make findings easy to follow in a meeting. Tiny text or dense paragraphs make slides hard to read.",
+   "points": 1
+  },
+  {
+   "id": "onet-19-4061-00-10",
+   "skillId": "sw-microsoft-powerpoint",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 3,
+   "prompt": "Your Microsoft PowerPoint deck covers a study with a subgroup that had very few responses. How should you present that subgroup?",
+   "options": [
+    "Enlarge the small-group bar so it stands out from larger groups",
+    "Omit the note and present the subgroup as a strong trend",
+    "Show the small-group bar with a clear note on low count and caution",
+    "Place three unrelated charts on the same slide to distract from it"
+   ],
+   "answerIndex": 2,
+   "explanation": "Flagging small counts transparently prevents overinterpreting noisy subgroup numbers. Hiding limits or exaggerating small bars misleads viewers.",
+   "points": 1
+  },
+  {
+   "id": "onet-19-4061-00-11",
+   "skillId": "onet-reading-comprehension",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 1,
+   "prompt": "A study protocol states: 'Include households with children under 12 unless they moved in during the past 30 days.' Who is excluded?",
+   "options": [
+    "All households that have children over twelve years old",
+    "Households with no children that lived there for five years",
+    "Every household in the neighborhood regardless of move-in date",
+    "Households with children under 12 who moved in within 30 days"
+   ],
+   "answerIndex": 3,
+   "explanation": "The exception excludes eligible households with children under 12 if they moved within the past 30 days. Misreading 'unless' reverses who is screened out.",
+   "points": 1
+  },
+  {
+   "id": "onet-19-4061-00-12",
+   "skillId": "onet-reading-comprehension",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 2,
+   "prompt": "A report states that program satisfaction rose from 60% to 75%, while response rate dropped from 80% to 35%. What should you note?",
+   "options": [
+    "Satisfaction rose by 40 percentage points across all survey takers",
+    "Response rate increased because fewer people answered the survey",
+    "Higher satisfaction occurred alongside a much lower response rate",
+    "The report proves every non-respondent was dissatisfied"
+   ],
+   "answerIndex": 2,
+   "explanation": "Satisfaction rose by 15 percentage points among respondents, but the much lower response rate means non-response could affect results. Assuming non-respondents' views goes beyond the text.",
+   "points": 1
+  },
+  {
+   "id": "onet-19-4061-00-13",
+   "skillId": "work-4-a-2-a-2-a-7",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 2,
+   "prompt": "You are verifying a spreadsheet of interview logs against paper tally sheets. What is the best way to check accuracy?",
+   "options": [
+    "Compare key fields like IDs, dates, and totals across both sources",
+    "Assume digital files match paper tallies if there are no error popups",
+    "Spot-check one single row and mark the whole file verified",
+    "Change paper tallies to match the spreadsheet without checking why"
+   ],
+   "answerIndex": 0,
+   "explanation": "Checking key identifiers, dates, and totals against source tallies catches transcription and entry errors. Assuming accuracy without checking risks quiet mistakes.",
+   "points": 1
+  },
+  {
+   "id": "onet-19-4061-00-14",
+   "skillId": "work-4-a-2-a-2-a-7",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 3,
+   "prompt": "While verifying a merged participant dataset, you spot two records with the same ID but different birth years. How should you handle it?",
+   "options": [
+    "Check original intake records and flag the conflict before analysis",
+    "Pick one birth year at random so the duplicate ID disappears",
+    "Delete both rows immediately without telling the research lead",
+    "Average the two birth years together to create a middle value"
+   ],
+   "answerIndex": 0,
+   "explanation": "Investigating source records and flagging the conflict preserves data integrity and helps resolve duplicate or miskeyed IDs. Guessing or averaging invents false values.",
+   "points": 1
+  },
+  {
+   "id": "onet-19-4061-00-15",
+   "skillId": "work-4-a-2-a-2-a-8",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 1,
+   "prompt": "A survey asks 'Do you rent or own your home?' and allows only one choice, but a row has 'Rent, Own'. What is this?",
+   "options": [
+    "A valid multi-generation housing code that needs no check",
+    "A formula error caused by dividing by zero",
+    "A sign that the survey question was written in the wrong language",
+    "A recording error in a single-choice field that needs review"
+   ],
+   "answerIndex": 3,
+   "explanation": "Entering two mutually exclusive options in a single-choice field is a recording or coding error to review. It is not a division-by-zero or formula issue.",
+   "points": 1
+  },
+  {
+   "id": "onet-19-4061-00-16",
+   "skillId": "work-4-a-2-a-2-a-8",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 2,
+   "prompt": "You scan a database of youth program sign-ups for recording errors before tabulation. Which check helps catch entry mistakes?",
+   "options": [
+    "Skip all checks because database forms never accept bad entries",
+    "Round every birth year to the nearest decade to hide typos",
+    "Check for out-of-range dates, duplicate IDs, and inconsistent categories",
+    "Overwrite blank cells with zero without checking if the item was skipped"
+   ],
+   "answerIndex": 2,
+   "explanation": "Checking dates, duplicate IDs, and category consistency catches common data-entry errors before analysis. Filling blanks with zero or rounding distorts real values.",
+   "points": 1
+  },
+  {
+   "id": "onet-19-4061-00-17",
+   "skillId": "work-4-a-3-b-6-c-4",
+   "form": "A",
+   "type": "short",
+   "difficulty": 2,
+   "prompt": "Write 2 to 5 sentences explaining how you prepare a short research summary table and notes from survey results for a project report.",
+   "checklist": [
+    "Includes clear labels, counts or percentages, and relevant units",
+    "Explains how missing answers or filtered cases were handled",
+    "Highlights main patterns accurately without overstating findings"
+   ],
+   "points": 3
+  },
+  {
+   "id": "onet-19-4061-00-18",
+   "skillId": "work-4-a-1-a-1-r-3",
+   "form": "A",
+   "type": "short",
+   "difficulty": 2,
+   "prompt": "Write 2 to 5 sentences explaining how you gather background facts for a study on local public library use among students.",
+   "checklist": [
+    "Consults credible sources such as reports, library records, or prior studies",
+    "Notes relevant local context such as study hours, access, or student needs",
+    "Records source details and limitations clearly for the research team"
+   ],
+   "points": 3
+  },
+  {
+   "id": "onet-19-4061-00-19",
+   "skillId": "excel",
+   "form": "A",
+   "type": "short",
+   "difficulty": 2,
+   "prompt": "Write 2 to 5 sentences explaining how you use Microsoft Excel to check and summarize categorical survey responses across two groups.",
+   "checklist": [
+    "Uses consistent category labels and checks for blank or unexpected entries",
+    "Uses formulas or a PivotTable to compute counts or shares by group",
+    "Keeps raw data intact while placing summary tables in a clear view"
+   ],
+   "points": 3
+  },
+  {
+   "id": "onet-19-4061-00-20",
+   "skillId": "work-4-a-2-b-2-b-6",
+   "form": "A",
+   "type": "practical",
+   "difficulty": 3,
+   "prompt": "Practical task: You need to build a small script or automated check to clean and validate weekly survey exports before analysis. List the steps you would take, in order.",
+   "checklist": [
+    "Clarifies expected columns, data types, and valid value ranges with the team",
+    "Tests the script on a sample or copy of the export without altering raw files",
+    "Checks for missing values, invalid codes, and formatting or date issues",
+    "Logs flagged rows and error counts to a review report instead of silently dropping them",
+    "Documents how the script works so teammates can run and maintain it"
+   ],
+   "points": 5
+  }
+ ]
+}

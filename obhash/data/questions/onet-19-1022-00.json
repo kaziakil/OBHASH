@@ -1,0 +1,336 @@
+{
+ "roleId": "onet-19-1022-00",
+ "reviewed": false,
+ "questions": [
+  {
+   "id": "onet-19-1022-00-01",
+   "skillId": "work-4-a-3-a-2-au-1",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 2,
+   "prompt": "You need to grow a strict anaerobe bacterial strain in the lab. Which environment must you provide?",
+   "options": [
+    "Open bench exposed directly to circulating room air",
+    "Bright direct sunlight on an uncovered dry glass plate",
+    "High-oxygen incubator running at freezing temperatures",
+    "Oxygen-free chamber"
+   ],
+   "answerIndex": 3,
+   "explanation": "Strict anaerobes cannot tolerate oxygen and require anoxic conditions.",
+   "points": 1
+  },
+  {
+   "id": "onet-19-1022-00-02",
+   "skillId": "work-4-a-3-a-2-au-1",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 3,
+   "prompt": "Before inoculating a fresh nutrient broth tube, what is the purpose of flaming the metal inoculation loop?",
+   "options": [
+    "Warm the broth so it boils immediately upon contact",
+    "Change the color of the agar media inside the dish",
+    "Sterilize the loop",
+    "Add extra iron nutrients directly into the bacterial colony"
+   ],
+   "answerIndex": 2,
+   "explanation": "Flaming kills contaminating microbes to maintain a pure culture.",
+   "points": 1
+  },
+  {
+   "id": "onet-19-1022-00-03",
+   "skillId": "work-4-a-3-a-2-au-3",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 1,
+   "prompt": "You receive a cloudy river water sample to test for coliform bacteria. What should you do before pipetting if particles have settled?",
+   "options": [
+    "Pour the entire sample through a solid rubber stopper",
+    "Mix gently",
+    "Leave it untouched in a warm oven for three days",
+    "Freeze it solid and chip off a small dry corner"
+   ],
+   "answerIndex": 1,
+   "explanation": "Gentle mixing ensures microorganisms are evenly distributed for a representative sample.",
+   "points": 1
+  },
+  {
+   "id": "onet-19-1022-00-04",
+   "skillId": "work-4-a-3-a-2-au-3",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 2,
+   "prompt": "A community health department sends a food sample for microbial testing. Why is proper labeling on the container essential?",
+   "options": [
+    "Makes the bacteria grow twice as fast inside the bag",
+    "Prevents mix-ups",
+    "Eliminates the need for keeping any temperature logs",
+    "Automatically neutralizes any dangerous pathogens present"
+   ],
+   "answerIndex": 1,
+   "explanation": "Accurate labels ensure traceability and prevent cross-sample confusion.",
+   "points": 1
+  },
+  {
+   "id": "onet-19-1022-00-05",
+   "skillId": "work-4-a-2-a-4-j-5",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 2,
+   "prompt": "You inspect an agar plate and see two distinctly different colony shapes growing where only one strain was streaked. What does this suggest?",
+   "options": [
+    "Possible contamination",
+    "The incubator clock ran slightly faster than normal",
+    "The glass lid absorbed all oxygen inside the dish",
+    "The microscope lens needs to be replaced with plastic"
+   ],
+   "answerIndex": 0,
+   "explanation": "Unexpected colony morphology usually indicates a mixed or contaminated culture.",
+   "points": 1
+  },
+  {
+   "id": "onet-19-1022-00-06",
+   "skillId": "work-4-a-2-a-4-j-5",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 3,
+   "prompt": "When examining a stained bacterial smear under a microscope, which basic shape identifies a bacillus?",
+   "options": [
+    "Perfect flat square with four sharp right angles",
+    "Rod shape",
+    "Tightly coiled spring with long branching root tips",
+    "Thin hair-like strand stretching across the whole slide"
+   ],
+   "answerIndex": 1,
+   "explanation": "Bacilli are rod-shaped bacteria, distinct from spherical cocci.",
+   "points": 1
+  },
+  {
+   "id": "onet-19-1022-00-07",
+   "skillId": "excel",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 1,
+   "prompt": "In Excel, you have 500 water test rows and want to count only those labeled 'Positive'. Which function works best?",
+   "options": [
+    "=SUM to add together the text strings in the column",
+    "=AVERAGE to find the middle alphabet letter of the list",
+    "=COUNTIF",
+    "=MIN to locate the shortest sample identification code"
+   ],
+   "answerIndex": 2,
+   "explanation": "COUNTIF counts cells that meet a single specified condition.",
+   "points": 1
+  },
+  {
+   "id": "onet-19-1022-00-08",
+   "skillId": "excel",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 2,
+   "prompt": "You track weekly microbial counts in Excel and want to highlight any value above a target alert line automatically. Which feature helps?",
+   "options": [
+    "Conditional formatting",
+    "Spell check run across the sample identification codes",
+    "Page orientation switched from portrait to landscape",
+    "Merging every row into one giant single spreadsheet cell"
+   ],
+   "answerIndex": 0,
+   "explanation": "Conditional formatting visually flags cells based on rules you define.",
+   "points": 1
+  },
+  {
+   "id": "onet-19-1022-00-09",
+   "skillId": "sw-microsoft-powerpoint",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 2,
+   "prompt": "You are presenting monthly water quality findings to non-scientist city officials in PowerPoint. How should you design the trend slide?",
+   "options": [
+    "Wall of raw plate-count tables copied from ten spreadsheets",
+    "Detailed chemical equations explaining agar polymerization",
+    "Simple clear chart",
+    "Complex 3D pie chart containing forty tiny unlabeled slices"
+   ],
+   "answerIndex": 2,
+   "explanation": "Non-technical audiences grasp trends fastest from clean, uncluttered charts.",
+   "points": 1
+  },
+  {
+   "id": "onet-19-1022-00-10",
+   "skillId": "sw-microsoft-powerpoint",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 3,
+   "prompt": "During a PowerPoint talk on lab safety, you want the audience to see each step of a spill cleanup one by one. What feature works best?",
+   "options": [
+    "Random flashing transitions between every single slide",
+    "Hiding the main instructions behind decorative clip art",
+    "Sequential animation",
+    "Setting all slides to advance automatically every two seconds"
+   ],
+   "answerIndex": 2,
+   "explanation": "Sequential reveals keep the audience focused on one step at a time.",
+   "points": 1
+  },
+  {
+   "id": "onet-19-1022-00-11",
+   "skillId": "onet-biology",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 1,
+   "prompt": "A bacterium moves toward a higher concentration of sugar nutrients in its environment. What is this behavior called?",
+   "options": [
+    "Photosynthesis using sunlight to make solid starch",
+    "Chemotaxis",
+    "Mitosis dividing a nucleus into two exact halves",
+    "Passive osmosis pushing pure water through a filter"
+   ],
+   "answerIndex": 1,
+   "explanation": "Chemotaxis is directed movement toward or away from chemical stimuli.",
+   "points": 1
+  },
+  {
+   "id": "onet-19-1022-00-12",
+   "skillId": "onet-biology",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 2,
+   "prompt": "Why do Gram-positive bacteria retain a purple color during a standard Gram stain?",
+   "options": [
+    "Thick peptidoglycan wall",
+    "Absence of any outer boundary surrounding the cytoplasm",
+    "Presence of a heavy metallic shell around the nucleus",
+    "High concentration of green chlorophyll inside vacuoles"
+   ],
+   "answerIndex": 0,
+   "explanation": "Their thick peptidoglycan layer traps the crystal violet-iodine complex.",
+   "points": 1
+  },
+  {
+   "id": "onet-19-1022-00-13",
+   "skillId": "onet-chemistry",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 2,
+   "prompt": "You are preparing a serial dilution of a bacterial culture in sterile saline. What is the main goal of diluting?",
+   "options": [
+    "Countable colonies",
+    "To kill every single organism inside the original tube",
+    "To increase the total number of cells in the flask",
+    "To convert bacteria into completely harmless salt crystals"
+   ],
+   "answerIndex": 0,
+   "explanation": "Diluting lowers cell density so individual colonies can be counted accurately.",
+   "points": 1
+  },
+  {
+   "id": "onet-19-1022-00-14",
+   "skillId": "onet-chemistry",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 3,
+   "prompt": "What does the term pH neutral indicate about a liquid growth medium?",
+   "options": [
+    "Extremely acidic solution that dissolves metal tools",
+    "Highly alkaline solution that turns litmus dark blue",
+    "Completely dry powder containing zero liquid water",
+    "pH 7"
+   ],
+   "answerIndex": 3,
+   "explanation": "A pH of 7 represents neutral acidity and alkalinity.",
+   "points": 1
+  },
+  {
+   "id": "onet-19-1022-00-15",
+   "skillId": "onet-science",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 1,
+   "prompt": "Why should a microbiologist always include a negative control plate during contamination testing?",
+   "options": [
+    "To force the target bacteria to grow twice as large",
+    "To save money by skipping the incubator entirely",
+    "To replace the need for writing down sample dates",
+    "Check sterility"
+   ],
+   "answerIndex": 3,
+   "explanation": "A negative control confirms that media and handling did not introduce contamination.",
+   "points": 1
+  },
+  {
+   "id": "onet-19-1022-00-16",
+   "skillId": "onet-science",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 2,
+   "prompt": "When documenting laboratory observations in a logbook, when should entries be recorded?",
+   "options": [
+    "At the end of the month strictly from personal memory",
+    "Only after the final report has been sent to the public",
+    "Never, because digital photos always replace written notes",
+    "Immediately"
+   ],
+   "answerIndex": 3,
+   "explanation": "Immediate recording preserves accuracy and prevents memory errors.",
+   "points": 1
+  },
+  {
+   "id": "onet-19-1022-00-17",
+   "skillId": "work-4-a-3-a-2-au-3",
+   "form": "A",
+   "type": "short",
+   "difficulty": 2,
+   "prompt": "Describe how you would prepare a solid food sample for quantitative microbial testing.",
+   "checklist": [
+    "Record sample details and inspect container integrity upon receipt",
+    "Aseptically weigh a representative portion into sterile diluent",
+    "Homogenize thoroughly and perform serial dilutions as needed"
+   ],
+   "points": 3
+  },
+  {
+   "id": "onet-19-1022-00-18",
+   "skillId": "work-4-a-2-a-4-j-5",
+   "form": "A",
+   "type": "short",
+   "difficulty": 2,
+   "prompt": "Explain how you would verify that an unknown bacterial isolate is actually a pure culture.",
+   "checklist": [
+    "Streak the isolate onto an agar plate for isolated colonies",
+    "Inspect colony morphology for uniform size, shape, and color",
+    "Confirm cell uniformity via microscopy such as Gram staining"
+   ],
+   "points": 3
+  },
+  {
+   "id": "onet-19-1022-00-19",
+   "skillId": "excel",
+   "form": "A",
+   "type": "short",
+   "difficulty": 2,
+   "prompt": "Describe how you would structure an Excel log to track monthly environmental water testing samples.",
+   "checklist": [
+    "Include columns for sample ID, date, location, test type, and result",
+    "Use data validation or consistent formatting for status labels",
+    "Add summary formulas or a pivot table to monitor pass and fail trends"
+   ],
+   "points": 3
+  },
+  {
+   "id": "onet-19-1022-00-20",
+   "skillId": "work-4-a-3-a-2-au-1",
+   "form": "A",
+   "type": "practical",
+   "difficulty": 3,
+   "prompt": "Practical task: Outline the step-by-step procedure for isolating a pure bacterial colony from a mixed water sample using the streak plate method.",
+   "checklist": [
+    "Prepare labeled sterile agar plate and work near flame or biosafety cabinet",
+    "Flame inoculation loop, let cool, and pick a small amount of mixed sample",
+    "Streak the first quadrant gently across one section of the agar",
+    "Re-flame and cool loop, then drag from quadrant one into quadrant two",
+    "Repeat flaming and streaking into quadrants three and four before incubating inverted"
+   ],
+   "points": 5
+  }
+ ]
+}

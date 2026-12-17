@@ -1,0 +1,336 @@
+{
+ "roleId": "onet-17-2072-01",
+ "reviewed": false,
+ "questions": [
+  {
+   "id": "onet-17-2072-01-01",
+   "skillId": "work-4-a-2-b-1-h-1",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 2,
+   "prompt": "A warehouse has 12 dock doors needing simultaneous UHF RFID tracking at 200 tags per minute. Which factor should you estimate first before choosing reader models?",
+   "options": [
+    "Antenna coverage zones and reader count",
+    "The exact paint color of the warehouse interior walls",
+    "The preferred spreadsheet font for the monthly inventory report",
+    "The total number of office chairs near the shipping desk"
+   ],
+   "answerIndex": 0,
+   "explanation": "Layout and read zones determine how many readers and antennas are required to prevent blind spots.",
+   "points": 1
+  },
+  {
+   "id": "onet-17-2072-01-02",
+   "skillId": "work-4-a-2-b-1-h-1",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 3,
+   "prompt": "You are scoping an RFID rollout for a hospital storing metal surgical trays. Why must you budget extra time for hardware testing?",
+   "options": [
+    "Paper labels always fall off during standard room-temperature storage",
+    "Hospital Wi-Fi networks cannot connect to any inventory software",
+    "Barcode scanners automatically erase data stored on UHF tags",
+    "Metal reflects radio waves and requires on-metal tag trials"
+   ],
+   "answerIndex": 3,
+   "explanation": "Metal surfaces detune standard tags, so testing specialized on-metal tags avoids failed reads.",
+   "points": 1
+  },
+  {
+   "id": "onet-17-2072-01-03",
+   "skillId": "work-4-a-3-b-2-e-3",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 1,
+   "prompt": "You are designing a passive UHF RFID reader antenna layout for a narrow conveyor belt. Which change best reduces stray reads from an adjacent belt?",
+   "options": [
+    "Increase transmitter output power to the maximum legal limit",
+    "Replace all shielded coaxial cables with unshielded speaker wire",
+    "Use a lower-gain directional antenna aimed at the belt",
+    "Switch to an omnidirectional antenna mounted on the ceiling"
+   ],
+   "answerIndex": 2,
+   "explanation": "Lower power and focused beamwidth confine the read zone strictly to the target conveyor.",
+   "points": 1
+  },
+  {
+   "id": "onet-17-2072-01-04",
+   "skillId": "work-4-a-3-b-2-e-3",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 2,
+   "prompt": "When designing a custom PCB that connects an RFID reader module to a power supply, why do you add decoupling capacitors near the IC power pins?",
+   "options": [
+    "To permanently store the unique ID numbers of scanned tags",
+    "To stabilize voltage and filter high-frequency electrical noise",
+    "To increase the physical length of the external RF antenna",
+    "To convert digital tag data directly into audible alarm sounds"
+   ],
+   "answerIndex": 1,
+   "explanation": "Decoupling capacitors suppress voltage spikes and RF noise so the reader module operates reliably.",
+   "points": 1
+  },
+  {
+   "id": "onet-17-2072-01-05",
+   "skillId": "work-4-a-2-b-2-b-1",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 2,
+   "prompt": "Your RFID middleware receives the same tag ID 15 times per second while a pallet sits at a dock door. How should the software handle this?",
+   "options": [
+    "Delete the tag record permanently from the main database",
+    "Restart the entire reader hardware after every single read",
+    "Filter duplicate reads within a configurable time window",
+    "Send 15 separate billing alerts to the warehouse manager"
+   ],
+   "answerIndex": 2,
+   "explanation": "Time-based deduplication turns raw continuous reads into one clean arrival event.",
+   "points": 1
+  },
+  {
+   "id": "onet-17-2072-01-06",
+   "skillId": "work-4-a-2-b-2-b-1",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 3,
+   "prompt": "You are building an API that logs RFID gate scans to an ERP system. What happens if the network drops briefly during a busy shift?",
+   "options": [
+    "Discard all unread tag events until the next morning",
+    "Queue scan events locally and sync them when online",
+    "Slow down the conveyor belt by disabling the reader antenna",
+    "Overwrite the previous day's inventory logs with blank entries"
+   ],
+   "answerIndex": 1,
+   "explanation": "Local buffering ensures zero data loss during temporary network outages.",
+   "points": 1
+  },
+  {
+   "id": "onet-17-2072-01-07",
+   "skillId": "python-pandas",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 1,
+   "prompt": "In Python, you receive raw RFID reader frames formatted as bytes. Which method converts a UTF-8 byte string into a standard text string for parsing?",
+   "options": [
+    "raw_frame.encode('utf-8')",
+    "raw_frame.split_bytes(8)",
+    "raw_frame.decode('utf-8')",
+    "raw_frame.to_hex_string()"
+   ],
+   "answerIndex": 2,
+   "explanation": "The decode method translates incoming bytes into readable text strings.",
+   "points": 1
+  },
+  {
+   "id": "onet-17-2072-01-08",
+   "skillId": "python-pandas",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 2,
+   "prompt": "Your Python script tracks seen RFID tag IDs from a busy portal and needs fast duplicate checks. Which built-in data structure is best for storing seen IDs?",
+   "options": [
+    "A nested tuple recreated on every single read",
+    "A set for fast membership lookups",
+    "A plain text file rewritten on each scan",
+    "A list sorted alphabetically after every tag read"
+   ],
+   "answerIndex": 1,
+   "explanation": "Sets use hashing, making duplicate checks much faster than scanning a list.",
+   "points": 1
+  },
+  {
+   "id": "onet-17-2072-01-09",
+   "skillId": "sw-the-mathworks-matlab",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 2,
+   "prompt": "In MATLAB, you logged received signal strength (RSSI) values over time from an RFID test run. Which function helps you quickly visualize signal drop-offs?",
+   "options": [
+    "plot(time_vec, rssi_vec)",
+    "disp('RSSI test finished')",
+    "clear all; close all",
+    "mkdir('rssi_results_folder')"
+   ],
+   "answerIndex": 0,
+   "explanation": "The plot function graphs RSSI against time so fades and dropouts stand out.",
+   "points": 1
+  },
+  {
+   "id": "onet-17-2072-01-10",
+   "skillId": "sw-the-mathworks-matlab",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 3,
+   "prompt": "You are analyzing RFID antenna read-rate matrices in MATLAB and need the average read rate across each row. Which function call computes row means?",
+   "options": [
+    "sum(read_matrix, 1)",
+    "length(read_matrix)",
+    "det(read_matrix)",
+    "mean(read_matrix, 2)"
+   ],
+   "answerIndex": 3,
+   "explanation": "Passing dimension 2 to mean averages values across each row.",
+   "points": 1
+  },
+  {
+   "id": "onet-17-2072-01-11",
+   "skillId": "onet-computers-and-electronics",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 1,
+   "prompt": "A passive UHF RFID tag stops responding when placed directly on a bottle of water. What is the main physical cause?",
+   "options": [
+    "The water permanently magnetizes the tag's silicon chip",
+    "Plastic bottles generate static electricity that wipes memory",
+    "Passive tags require internal batteries that drown in moisture",
+    "Water absorbs RF energy and detunes the tag antenna"
+   ],
+   "answerIndex": 3,
+   "explanation": "Liquid absorbs UHF energy and shifts the tag's resonant frequency.",
+   "points": 1
+  },
+  {
+   "id": "onet-17-2072-01-12",
+   "skillId": "onet-computers-and-electronics",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 2,
+   "prompt": "During installation, a technician uses a long, thin coaxial cable between the reader and antenna, causing short read range. What is the likely issue?",
+   "options": [
+    "Excessive signal attenuation along the long cable run",
+    "The reader software automatically lowered the conveyor speed",
+    "The Ethernet cable is blocking the radio frequency waves",
+    "The tag EPC numbers are too long to fit through the cable"
+   ],
+   "answerIndex": 0,
+   "explanation": "Long, thin coax cables introduce high RF loss, reducing power delivered to the antenna.",
+   "points": 1
+  },
+  {
+   "id": "onet-17-2072-01-13",
+   "skillId": "onet-engineering-and-technology",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 2,
+   "prompt": "You are engineering a portal for fast-moving pallets passing through at 3 meters per second. Which design choice improves read reliability?",
+   "options": [
+    "Poll each antenna once every ten seconds to save power",
+    "Trigger multiple rapid inventory cycles with dual antennas",
+    "Point all antennas straight down at the concrete floor",
+    "Use only one single-polarization antenna angled away from pallets"
+   ],
+   "answerIndex": 1,
+   "explanation": "Faster polling and diverse antenna angles maximize the chance of capturing moving tags.",
+   "points": 1
+  },
+  {
+   "id": "onet-17-2072-01-14",
+   "skillId": "onet-engineering-and-technology",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 3,
+   "prompt": "Before scaling an RFID system from one pilot lane to twenty lanes, why do you run a site RF survey?",
+   "options": [
+    "To detect interference sources and nearby metal reflections",
+    "To verify the exact expiration dates of all warehouse pallets",
+    "To train warehouse staff on forklift steering techniques",
+    "To calculate the total annual cost of office stationery"
+   ],
+   "answerIndex": 0,
+   "explanation": "RF surveys reveal existing spectrum noise and multipath issues that affect multi-lane deployments.",
+   "points": 1
+  },
+  {
+   "id": "onet-17-2072-01-15",
+   "skillId": "critical-thinking",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 1,
+   "prompt": "A dock door suddenly starts missing 40% of tags after a new metal shelving rack is installed nearby. What should you test first?",
+   "options": [
+    "Immediately rewrite the entire cloud ERP database schema",
+    "Replace every single RFID tag across the entire supply chain",
+    "Check how the rack alters multipath reflections and signal nulls",
+    "Disable all error logging inside the reader firmware"
+   ],
+   "answerIndex": 2,
+   "explanation": "New metal fixtures change RF reflections, creating dead zones at the door.",
+   "points": 1
+  },
+  {
+   "id": "onet-17-2072-01-16",
+   "skillId": "critical-thinking",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 2,
+   "prompt": "Two neighboring RFID portals frequently read each other's pallets during peak hours. Which troubleshooting step is most effective first?",
+   "options": [
+    "Increase power on both portals to drown out the neighbor",
+    "Turn off duplicate filtering in the middleware application",
+    "Switch both portals to use the exact same narrow channel",
+    "Lower read power and isolate zones with shielding or timing"
+   ],
+   "answerIndex": 3,
+   "explanation": "Reducing power, adjusting timing, or adding shielding prevents cross-portal read bleed.",
+   "points": 1
+  },
+  {
+   "id": "onet-17-2072-01-17",
+   "skillId": "work-4-a-3-b-2-e-3",
+   "form": "A",
+   "type": "short",
+   "difficulty": 2,
+   "prompt": "You need to adjust a passive UHF RFID reader setup to stop missing tags packed densely inside cardboard boxes. List 3 hardware or layout checks you would perform.",
+   "checklist": [
+    "Check antenna orientation and polarization against tag orientation",
+    "Verify reader transmit power and coaxial cable loss",
+    "Check for nearby metal, liquids, or RF interference causing dead zones"
+   ],
+   "points": 3
+  },
+  {
+   "id": "onet-17-2072-01-18",
+   "skillId": "work-4-a-2-b-2-b-1",
+   "form": "A",
+   "type": "short",
+   "difficulty": 2,
+   "prompt": "Describe 3 software safeguards you would build into an RFID middleware service that forwards tag events to a warehouse management system.",
+   "checklist": [
+    "Deduplicate repeated reads of the same tag within a time window",
+    "Buffer events locally if the network or backend API goes offline",
+    "Log timestamped errors and reader health statuses for troubleshooting"
+   ],
+   "points": 3
+  },
+  {
+   "id": "onet-17-2072-01-19",
+   "skillId": "python-pandas",
+   "form": "A",
+   "type": "short",
+   "difficulty": 2,
+   "prompt": "Explain 3 steps you would use in Python to read incoming RFID tag lines from a serial port, clean them, and save unique reads to a CSV file.",
+   "checklist": [
+    "Open the serial connection and read/decode incoming byte lines",
+    "Strip whitespace or invalid characters and track seen tag IDs in a set",
+    "Write only new unique tag records with timestamps to the CSV file"
+   ],
+   "points": 3
+  },
+  {
+   "id": "onet-17-2072-01-20",
+   "skillId": "work-4-a-2-b-1-h-1",
+   "form": "A",
+   "type": "practical",
+   "difficulty": 3,
+   "prompt": "Practical task: A retail distribution center wants to track 500 rolling cages of clothing across 4 shipping doors using passive UHF RFID. Outline the estimation steps you would take to produce a technical and resource plan.",
+   "checklist": [
+    "Define operational requirements including cage speed, door layout, and target read accuracy",
+    "Inspect materials and environment for metal cages, dense fabrics, liquids, and RF interference",
+    "Estimate required hardware counts including readers, antennas, cables, and suitable tags",
+    "Plan a pilot test to verify read range, dead zones, and stray reads before full rollout",
+    "Estimate integration effort, middleware/software needs, installation labor, and contingency budget"
+   ],
+   "points": 5
+  }
+ ]
+}

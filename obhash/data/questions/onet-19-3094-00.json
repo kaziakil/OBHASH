@@ -1,0 +1,336 @@
+{
+ "roleId": "onet-19-3094-00",
+ "reviewed": false,
+ "questions": [
+  {
+   "id": "onet-19-3094-00-01",
+   "skillId": "work-4-a-4-b-3-b-8",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 2,
+   "prompt": "You teach a college course on how laws are made. Students argue over which branch of government holds more power. How do you guide the class?",
+   "options": [
+    "Pick the winning side yourself so students know the right answer",
+    "Stop the discussion and hand out a quiz on bill numbers",
+    "Ask each side for evidence, then compare limits",
+    "Let the loudest student speak for the rest of the session"
+   ],
+   "answerIndex": 2,
+   "explanation": "Comparing institutional rules and real cases helps students test arguments with evidence. Taking a side or stopping debate cuts off critical analysis.",
+   "points": 1
+  },
+  {
+   "id": "onet-19-3094-00-02",
+   "skillId": "work-4-a-4-b-3-b-8",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 3,
+   "prompt": "In an upper-level political science seminar, students repeat talking points from news clips without checking how institutions work. What is your best move?",
+   "options": [
+    "Tell students that news clips are always wrong and ban all media references",
+    "Ask how rules, incentives, or election systems shape outcomes",
+    "Grade the class solely on attendance so debates end quickly",
+    "Read the textbook aloud line by line for the remaining weeks"
+   ],
+   "answerIndex": 1,
+   "explanation": "Prompting students to trace institutional rules and incentives moves analysis past slogans. Banning news or reading a textbook aloud avoids deeper reasoning.",
+   "points": 1
+  },
+  {
+   "id": "onet-19-3094-00-03",
+   "skillId": "work-4-a-2-b-3-a-1",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 1,
+   "prompt": "You want to stay up to date on recent research about local voting turnout. Where is a reliable place to start reviewing professional literature?",
+   "options": [
+    "Peer-reviewed journals and election research institutes",
+    "Anonymous comment sections on social media posts",
+    "Outdated lecture notes from ten years ago with no citations",
+    "A single opinion post written without data or sources"
+   ],
+   "answerIndex": 0,
+   "explanation": "Peer-reviewed journals and established research centers provide vetted studies and methods. Unverified comments or dated notes do not keep knowledge current.",
+   "points": 1
+  },
+  {
+   "id": "onet-19-3094-00-04",
+   "skillId": "work-4-a-2-b-3-a-1",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 2,
+   "prompt": "While reviewing recent policy papers on housing rules, you notice two studies reach opposite conclusions. How should you evaluate them?",
+   "options": [
+    "Keep only the paper that matches your first guess about housing",
+    "Ignore both papers because experts sometimes disagree on policy",
+    "Count how many pages each paper has and pick the longer one",
+    "Compare data sources, time periods, and methods"
+   ],
+   "answerIndex": 3,
+   "explanation": "Checking data, methods, and assumptions explains why findings differ. Picking a favorite or relying on page length ignores research quality.",
+   "points": 1
+  },
+  {
+   "id": "onet-19-3094-00-05",
+   "skillId": "work-4-a-2-b-2-u-1",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 2,
+   "prompt": "You are building a simple model of how local air pollution spreads across city districts to inform zoning talks. What is essential in the model?",
+   "options": [
+    "Clear assumptions about wind, emissions, and dispersion",
+    "A list of favorite speeches given by local city council members",
+    "Random numbers generated with no link to weather or geography",
+    "Only the name of the largest factory in the entire region"
+   ],
+   "answerIndex": 0,
+   "explanation": "Modeling physical spread requires realistic factors like wind, sources, and spatial movement. Unrelated speeches or random numbers do not explain physical behavior.",
+   "points": 1
+  },
+  {
+   "id": "onet-19-3094-00-06",
+   "skillId": "work-4-a-2-b-2-u-1",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 3,
+   "prompt": "A colleague builds a model of how heat waves affect power grid demand during elections. What check improves confidence in the physical model?",
+   "options": [
+    "Tune the weather inputs until the output matches one past week only",
+    "Test model predictions against independent historical weather and load data",
+    "Remove temperature variables so the model stays purely political",
+    "Assume grid demand never changes when temperatures rise"
+   ],
+   "answerIndex": 1,
+   "explanation": "Testing against independent past data checks whether the model generalizes well. Fitting one week or dropping key drivers weakens accuracy.",
+   "points": 1
+  },
+  {
+   "id": "onet-19-3094-00-07",
+   "skillId": "excel",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 1,
+   "prompt": "In Microsoft Excel, you have precinct vote totals in B2:B25 and total ballots cast in C2:C25. Which formula gives precinct turnout share?",
+   "options": [
+    "=COUNT(B2:B25)",
+    "=AVERAGE(B2:C25)",
+    "=SUM(B2:C25)",
+    "=B2/C2"
+   ],
+   "answerIndex": 3,
+   "explanation": "Dividing B2 by C2 calculates the share of ballots in that precinct. COUNT, AVERAGE, and SUM do not compute a share for row two.",
+   "points": 1
+  },
+  {
+   "id": "onet-19-3094-00-08",
+   "skillId": "excel",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 2,
+   "prompt": "Your Microsoft Excel table has a column for Region and a column for Survey Score. How do you find the count of responses per Region?",
+   "options": [
+    "Type the counts by hand after scrolling through the whole sheet",
+    "Delete rows where Survey Score is above average",
+    "Use COUNTIF with the Region column and each region name",
+    "Sort by Survey Score and erase the bottom half of the table"
+   ],
+   "answerIndex": 2,
+   "explanation": "COUNTIF counts matching rows by region quickly and without altering your dataset. Manual counting or deleting rows risks errors and lost data.",
+   "points": 1
+  },
+  {
+   "id": "onet-19-3094-00-09",
+   "skillId": "sw-microsoft-powerpoint",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 2,
+   "prompt": "You are preparing a Microsoft PowerPoint deck to brief policy staff on a new bill summary. How should you design each slide?",
+   "options": [
+    "Put one clear takeaway and a few short bullets on each slide",
+    "Paste full legal text onto every slide in tiny font",
+    "Add spinning animations to every title and bullet point",
+    "Fill every slide with unrelated stock photos to keep it lively"
+   ],
+   "answerIndex": 0,
+   "explanation": "Short bullets and one clear point per slide help busy staff scan key ideas. Dense text or distracting animations slow down comprehension.",
+   "points": 1
+  },
+  {
+   "id": "onet-19-3094-00-10",
+   "skillId": "sw-microsoft-powerpoint",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 3,
+   "prompt": "During a live Microsoft PowerPoint briefing on budget trade-offs, stakeholders ask detailed questions on three options. How should you organize the deck?",
+   "options": [
+    "Put all calculations on one crowded slide so nothing is hidden",
+    "Hide dense tables in appendix slides and show clear comparison visuals first",
+    "Skip all numbers and speak only in broad slogans",
+    "Use ten different chart styles on the same comparison slide"
+   ],
+   "answerIndex": 2,
+   "explanation": "Leading with clear comparisons and placing heavy tables in the appendix keeps the talk focused while supporting follow-up questions. Overcrowded slides or mixed chart styles confuse viewers.",
+   "points": 1
+  },
+  {
+   "id": "onet-19-3094-00-11",
+   "skillId": "onet-law-and-government",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 1,
+   "prompt": "A proposed rule must pass a committee review before a full vote. What is a practical reason to track committee amendments?",
+   "options": [
+    "Committees never change a draft bill once it is introduced",
+    "Amendments can alter who is covered, costs, and implementation rules",
+    "Committee reviews only fix spelling mistakes in final laws",
+    "Passed bills automatically cancel all earlier regulations"
+   ],
+   "answerIndex": 1,
+   "explanation": "Committee amendments often reshape scope, funding, and enforcement details. Assuming drafts never change or only fix typos misses key policy shifts.",
+   "points": 1
+  },
+  {
+   "id": "onet-19-3094-00-12",
+   "skillId": "onet-law-and-government",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 2,
+   "prompt": "An agency publishes a draft regulation and invites public comments before final adoption. How does this step matter in policy analysis?",
+   "options": [
+    "Public comments are never read once a draft is posted",
+    "Comments can reveal practical compliance issues and affected groups",
+    "Draft regulations are already final and cannot be revised",
+    "Only lawyers are allowed to submit comments on rules"
+   ],
+   "answerIndex": 1,
+   "explanation": "Public comments often highlight real-world costs, edge cases, and affected groups before rules take effect. Drafts can be revised in response to feedback.",
+   "points": 1
+  },
+  {
+   "id": "onet-19-3094-00-13",
+   "skillId": "onet-education-and-training",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 2,
+   "prompt": "You are training new junior policy analysts to read public budgets. What is an effective first training activity?",
+   "options": [
+    "Give them a blank sheet and ask them to write a full budget law",
+    "Skip practice and lecture for three hours on accounting history",
+    "Tell them to memorize every budget number without checking definitions",
+    "Have them find one program's funding line and explain what changed"
+   ],
+   "answerIndex": 3,
+   "explanation": "Tracing a concrete line item and checking changes builds practical reading skills. Starting with a full law or rote memorization overwhelms beginners.",
+   "points": 1
+  },
+  {
+   "id": "onet-19-3094-00-14",
+   "skillId": "onet-education-and-training",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 3,
+   "prompt": "A workshop for local civic leaders on public meetings runs out of time during group exercises. How should you adjust the next session?",
+   "options": [
+    "Cut all group practice and lecture through the entire agenda",
+    "Keep the same timing and rush participants through the final task",
+    "Tighten lecture segments and build in clear time checks for practice",
+    "Ask participants to teach the workshop on their own next time"
+   ],
+   "answerIndex": 2,
+   "explanation": "Trimming talk time and pacing practice keeps learners active without rushing key steps. Dropping practice or rushing reduces skill retention.",
+   "points": 1
+  },
+  {
+   "id": "onet-19-3094-00-15",
+   "skillId": "onet-reading-comprehension",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 1,
+   "prompt": "A policy brief says a program 'may apply' to small clinics with under twenty staff. What does 'may apply' tell you when reading carefully?",
+   "options": [
+    "Eligibility is possible under conditions, not automatic for all",
+    "Every clinic with under twenty staff is forced to join",
+    "Large clinics are the only group allowed to apply",
+    "The rule has already been canceled by the agency"
+   ],
+   "answerIndex": 0,
+   "explanation": "In policy text, 'may' signals permission or conditional eligibility rather than a mandate or automatic rule. Reading carefully prevents misstating who qualifies.",
+   "points": 1
+  },
+  {
+   "id": "onet-19-3094-00-16",
+   "skillId": "onet-reading-comprehension",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 2,
+   "prompt": "A committee report notes that survey turnout rose in District A, while overall voter registration fell slightly. What is the accurate reading?",
+   "options": [
+    "Voter registration grew faster than turnout in District A",
+    "Turnout fell in every district across the entire region",
+    "Registration numbers prove the survey sample had zero errors",
+    "Turnout rose among registered voters even as total registration dipped"
+   ],
+   "answerIndex": 3,
+   "explanation": "Both statements can be true at once if share of participants rose while the registration base edged down. Overreading one figure misses the full picture.",
+   "points": 1
+  },
+  {
+   "id": "onet-19-3094-00-17",
+   "skillId": "work-4-a-2-b-3-a-1",
+   "form": "A",
+   "type": "short",
+   "difficulty": 2,
+   "prompt": "Write 2 to 5 sentences explaining how you review recent policy studies before writing a briefing on municipal transit fares.",
+   "checklist": [
+    "Searches credible policy journals, reports, or official evaluations on transit fares",
+    "Compares findings, methods, and context across multiple recent sources",
+    "Summarizes key takeaways and gaps clearly for the upcoming briefing"
+   ],
+   "points": 3
+  },
+  {
+   "id": "onet-19-3094-00-18",
+   "skillId": "work-4-a-2-b-2-u-1",
+   "form": "A",
+   "type": "short",
+   "difficulty": 2,
+   "prompt": "Write 2 to 5 sentences explaining how you build a basic physical model of how river flooding affects roads in a policy study.",
+   "checklist": [
+    "Identifies key physical factors such as water levels, terrain, or flow paths",
+    "States clear assumptions and limits of the simplified model",
+    "Checks model results against past flood records or maps"
+   ],
+   "points": 3
+  },
+  {
+   "id": "onet-19-3094-00-19",
+   "skillId": "excel",
+   "form": "A",
+   "type": "short",
+   "difficulty": 2,
+   "prompt": "Write 2 to 5 sentences explaining how you prepare and check a Microsoft Excel table of poll results before summarizing it.",
+   "checklist": [
+    "Checks column labels, missing values, and consistent coding of responses",
+    "Uses formulas or summary tools rather than manual retyping to compute totals",
+    "Keeps original raw data intact so checks and edits remain traceable"
+   ],
+   "points": 3
+  },
+  {
+   "id": "onet-19-3094-00-20",
+   "skillId": "work-4-a-4-b-3-b-8",
+   "form": "A",
+   "type": "practical",
+   "difficulty": 3,
+   "prompt": "Practical task: You are teaching a college course on public policy analysis and notice students struggle to compare two competing policy proposals. List the steps you would take, in order, to run a focused class lesson.",
+   "checklist": [
+    "Defines a clear comparison question and shared criteria such as cost or reach",
+    "Presents concise summaries of both proposals so students have common facts",
+    "Guides students in small groups to map pros, cons, and trade-offs per criterion",
+    "Leads a whole-class discussion weighing evidence and unresolved questions",
+    "Wraps up by connecting the comparison method to an upcoming assignment"
+   ],
+   "points": 5
+  }
+ ]
+}

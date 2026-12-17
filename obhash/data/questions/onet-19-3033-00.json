@@ -1,0 +1,336 @@
+{
+ "roleId": "onet-19-3033-00",
+ "reviewed": false,
+ "questions": [
+  {
+   "id": "onet-19-3033-00-01",
+   "skillId": "work-4-a-2-a-1-f-2",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 2,
+   "prompt": "A client says they feel hopeless and have stopped sleeping. During the session, what should you check first to assess immediate functioning and safety?",
+   "options": [
+    "Their favorite hobbies from ten years ago",
+    "Whether they prefer morning or evening appointments",
+    "Their long-term career goals for next year",
+    "Current risk of self-harm or harm to others"
+   ],
+   "answerIndex": 3,
+   "explanation": "Hopelessness and sleep loss warrant an immediate safety check for self-harm risk. Career goals and hobbies can wait until safety is established.",
+   "points": 1
+  },
+  {
+   "id": "onet-19-3033-00-02",
+   "skillId": "work-4-a-2-a-1-f-2",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 3,
+   "prompt": "A client reports sudden memory loss and slurred speech that began this morning. What is your best immediate action?",
+   "options": [
+    "Refer urgently for a medical evaluation",
+    "Schedule a routine counseling check-in for next month",
+    "Assign a daily mood journal to track memory slips",
+    "Begin relaxation breathing exercises for the full hour"
+   ],
+   "answerIndex": 0,
+   "explanation": "Sudden neurological signs such as slurred speech require urgent medical assessment first. Treating them as purely emotional delays critical care.",
+   "points": 1
+  },
+  {
+   "id": "onet-19-3033-00-03",
+   "skillId": "work-4-a-3-b-6-h-18",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 1,
+   "prompt": "You are writing a progress note after an individual therapy session. What style makes the clinical record accurate and professional?",
+   "options": [
+    "Copy the exact note from the previous week unchanged",
+    "Include personal guesses about the client's family members",
+    "Use vague phrases like patient seemed kind of weird",
+    "Record objective observations and client response"
+   ],
+   "answerIndex": 3,
+   "explanation": "Objective notes capture facts, actions taken, and how the client responded. Vague opinions or copied notes harm continuity of care.",
+   "points": 1
+  },
+  {
+   "id": "onet-19-3033-00-04",
+   "skillId": "work-4-a-3-b-6-h-18",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 2,
+   "prompt": "You notice a factual error in a signed progress note from last Tuesday. How should you correct the record?",
+   "options": [
+    "Delete the entire Tuesday note and write a new one",
+    "Add a dated addendum noting the correction clearly",
+    "Leave the error alone so the file stays untouched",
+    "Ask a colleague to erase the wrong sentence quietly"
+   ],
+   "answerIndex": 1,
+   "explanation": "Adding a dated addendum preserves the audit trail while fixing inaccurate facts. Deleting signed notes breaks clinical record integrity.",
+   "points": 1
+  },
+  {
+   "id": "onet-19-3033-00-05",
+   "skillId": "work-4-a-2-b-1-f-3",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 2,
+   "prompt": "A client shows sadness after a recent job loss two weeks ago. How should you approach forming a diagnosis?",
+   "options": [
+    "Assess symptom duration, severity, and functioning",
+    "Assign a severe lifelong disorder during the first five minutes",
+    "Ignore how well the client sleeps or completes daily tasks",
+    "Base the diagnosis solely on one short online checklist"
+   ],
+   "answerIndex": 0,
+   "explanation": "Accurate diagnosis requires checking symptom duration, impact on daily life, and context such as recent loss. One quick checklist cannot capture the full picture.",
+   "points": 1
+  },
+  {
+   "id": "onet-19-3033-00-06",
+   "skillId": "work-4-a-2-b-1-f-3",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 3,
+   "prompt": "A client's self-report score shows severe anxiety, but in session they appear calm and report no daily impairment. What is the best next step?",
+   "options": [
+    "Discard the self-report score and close the file today",
+    "Explore the mismatch through further interview and history",
+    "Diagnose severe anxiety disorder without asking more questions",
+    "Assume the client is lying and document noncompliance"
+   ],
+   "answerIndex": 1,
+   "explanation": "Conflicting data requires follow-up questioning to check for misunderstanding, situational stress, or masked symptoms. Jumping to a diagnosis or dismissal risks error.",
+   "points": 1
+  },
+  {
+   "id": "onet-19-3033-00-07",
+   "skillId": "sw-google-meet",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 1,
+   "prompt": "You are running a telehealth session on Google Meet. Which setting helps prevent uninvited people from entering the session room?",
+   "options": [
+    "Post the meeting link publicly on a clinic web page",
+    "Turn off your own camera before the client arrives",
+    "Use waiting approval so only invited clients can join",
+    "Allow anyone with the link to enter automatically"
+   ],
+   "answerIndex": 2,
+   "explanation": "Requiring host approval keeps the session private and protects confidentiality. Allowing open access risks unauthorized interruptions.",
+   "points": 1
+  },
+  {
+   "id": "onet-19-3033-00-08",
+   "skillId": "sw-google-meet",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 2,
+   "prompt": "During a Google Meet therapy session, you want to show a blank coping-plan worksheet without revealing other open patient files. What should you share?",
+   "options": [
+    "Share only the specific browser tab or single window",
+    "Share your entire desktop screen with all tabs visible",
+    "Take a photo of the file and hold it to the webcam",
+    "Turn off the microphone while displaying all clinic folders"
+   ],
+   "answerIndex": 0,
+   "explanation": "Sharing a single tab or window prevents accidental exposure of confidential client information. Sharing the entire screen risks showing sensitive notifications or files.",
+   "points": 1
+  },
+  {
+   "id": "onet-19-3033-00-09",
+   "skillId": "sw-microsoft-teams",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 2,
+   "prompt": "You host a weekly clinic team meeting in Microsoft Teams to discuss client cases. Which habit best protects client privacy?",
+   "options": [
+    "Record every meeting and save it to a public folder",
+    "Type full client names and diagnoses in open chat channels",
+    "Use initials or case IDs and limit channel access to staff",
+    "Invite outside guests so they can observe the discussion"
+   ],
+   "answerIndex": 2,
+   "explanation": "Using case IDs and restricting access keeps sensitive health details confined to authorized staff. Open channels and full names expose private records.",
+   "points": 1
+  },
+  {
+   "id": "onet-19-3033-00-10",
+   "skillId": "sw-microsoft-teams",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 3,
+   "prompt": "Before starting a remote support group on Microsoft Teams, you notice participants can mute each other and see external emails. What should you adjust?",
+   "options": [
+    "Cancel the group permanently and stop offering remote care",
+    "Tell members not to touch any buttons during the hour",
+    "Set member roles to attendees so hosts control meeting tools",
+    "Enable open recording so you can review who caused issues"
+   ],
+   "answerIndex": 2,
+   "explanation": "Assigning attendee roles limits disruptive controls to facilitators and helps maintain a safe group space. Relying only on verbal reminders does not stop accidental clicks.",
+   "points": 1
+  },
+  {
+   "id": "onet-19-3033-00-11",
+   "skillId": "onet-psychology",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 1,
+   "prompt": "A client avoids elevators after one frightening stuck-elevator event. Which learning concept explains why the fear stays strong?",
+   "options": [
+    "Positive punishment from friends",
+    "Selective attention to noise",
+    "Negative reinforcement through avoidance",
+    "Natural memory decay over time"
+   ],
+   "answerIndex": 2,
+   "explanation": "Avoiding elevators brings instant relief from anxiety, which reinforces the avoidance habit. Over time, avoidance keeps the person from learning elevators are safe.",
+   "points": 1
+  },
+  {
+   "id": "onet-19-3033-00-12",
+   "skillId": "onet-psychology",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 2,
+   "prompt": "A client believes one awkward comment at work means everyone hates them. In cognitive behavioral work, what type of thinking pattern is this?",
+   "options": [
+    "All-or-nothing or overgeneralized thinking",
+    "Healthy self-reflection on performance",
+    "Balanced problem solving under stress",
+    "Short-term auditory memory failure"
+   ],
+   "answerIndex": 0,
+   "explanation": "Turning one small mistake into a total judgment is a classic cognitive distortion. Recognizing it helps the client test more balanced views.",
+   "points": 1
+  },
+  {
+   "id": "onet-19-3033-00-13",
+   "skillId": "onet-therapy-and-counseling",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 2,
+   "prompt": "During the first session, a client asks whether everything they say stays private. How should you answer?",
+   "options": [
+    "Promise total secrecy with zero exceptions under any case",
+    "Avoid the question and change the subject to symptoms",
+    "Tell them notes are shared freely with family on request",
+    "Explain confidentiality and its safety limits in plain words"
+   ],
+   "answerIndex": 3,
+   "explanation": "Clear informed consent covers both privacy and the limits required for safety, such as imminent harm. Promising absolute secrecy is misleading and unsafe.",
+   "points": 1
+  },
+  {
+   "id": "onet-19-3033-00-14",
+   "skillId": "onet-therapy-and-counseling",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 3,
+   "prompt": "After six weeks of therapy, a client's anxiety scores have not improved and they feel stuck. What is the most helpful response?",
+   "options": [
+    "Repeat the exact same plan for another six months",
+    "Review goals together and adjust the treatment approach",
+    "Tell the client they are not trying hard enough at home",
+    "End care immediately without offering any referrals"
+   ],
+   "answerIndex": 1,
+   "explanation": "Stalled progress is a cue to collaborate on reviewing barriers, goals, and interventions. Blaming the client or repeating ineffective steps stalls recovery.",
+   "points": 1
+  },
+  {
+   "id": "onet-19-3033-00-15",
+   "skillId": "onet-reading-comprehension",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 1,
+   "prompt": "A referral note reads: \"Client attended two of six sessions and requested evening slots due to shift work.\" What is the main barrier to attendance?",
+   "options": [
+    "The client dislikes the therapist style",
+    "The client refuses to discuss symptoms",
+    "The clinic is too far from the client home",
+    "Appointment times conflict with work shifts"
+   ],
+   "answerIndex": 3,
+   "explanation": "The note states clearly that evening slots were requested because of shift work. There is no mention of dislike, refusal, or distance.",
+   "points": 1
+  },
+  {
+   "id": "onet-19-3033-00-16",
+   "skillId": "onet-reading-comprehension",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 2,
+   "prompt": "A discharge summary states: \"Mood stabilized following medication review; continue weekly skills group for relapse prevention.\" What should happen next?",
+   "options": [
+    "Stop all support services immediately",
+    "Keep the client in the weekly skills group",
+    "Admit the client to inpatient care today",
+    "Cancel the medication follow-up permanently"
+   ],
+   "answerIndex": 1,
+   "explanation": "The summary explicitly recommends continuing the weekly skills group to prevent relapse. Stopping all support goes against the written plan.",
+   "points": 1
+  },
+  {
+   "id": "onet-19-3033-00-17",
+   "skillId": "work-4-a-3-b-6-h-18",
+   "form": "A",
+   "type": "short",
+   "difficulty": 2,
+   "prompt": "A client missed two sessions and then attended today, reporting increased stress at home. In 2 to 5 sentences, describe what key elements belong in today's progress note.",
+   "checklist": [
+    "Documents attendance and recent missed sessions factually",
+    "Summarizes reported stress objectively without judgmental labels",
+    "Lists interventions used and the plan for the next session"
+   ],
+   "points": 3
+  },
+  {
+   "id": "onet-19-3033-00-18",
+   "skillId": "work-4-a-2-b-1-f-3",
+   "form": "A",
+   "type": "short",
+   "difficulty": 2,
+   "prompt": "A client reports poor sleep, low energy, and trouble focusing for the past month. In 2 to 5 sentences, explain what information you would gather before deciding on a diagnosis.",
+   "checklist": [
+    "Checks medical conditions, medications, or substance use that may explain symptoms",
+    "Assesses duration, onset, and impact on daily work or home functioning",
+    "Screens for related mood, anxiety, or trauma symptoms"
+   ],
+   "points": 3
+  },
+  {
+   "id": "onet-19-3033-00-19",
+   "skillId": "sw-google-meet",
+   "form": "A",
+   "type": "short",
+   "difficulty": 2,
+   "prompt": "Your clinic uses Google Meet for one-to-one therapy. In 2 to 5 sentences, describe the steps you take before and during a call to protect client privacy.",
+   "checklist": [
+    "Uses a private room or headphones and enables host approval or waiting controls",
+    "Confirms the client is in a private location and knows what to do if disconnected",
+    "Avoids recording sessions without consent and shares only single tabs if needed"
+   ],
+   "points": 3
+  },
+  {
+   "id": "onet-19-3033-00-20",
+   "skillId": "work-4-a-2-a-1-f-2",
+   "form": "A",
+   "type": "practical",
+   "difficulty": 3,
+   "prompt": "Practical task: Mid-session, a client states they have thought about ending their life and mentions having a plan. List the steps, in order, to assess safety and respond appropriately.",
+   "checklist": [
+    "Stays calm, listens without judgment, and keeps the client engaged",
+    "Asks direct questions about current intent, plan, timeline, and access to means",
+    "Determines level of immediate risk and whether emergency services are needed",
+    "Builds a concrete safety plan with crisis contacts and reduced access to means",
+    "Documents the risk assessment, actions taken, and follow-up plan clearly"
+   ],
+   "points": 5
+  }
+ ]
+}

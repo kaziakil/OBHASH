@@ -1,0 +1,336 @@
+{
+ "roleId": "onet-19-4051-00",
+ "reviewed": false,
+ "questions": [
+  {
+   "id": "onet-19-4051-00-01",
+   "skillId": "work-4-a-1-a-2-k-3",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 2,
+   "prompt": "A maintenance crew prepares to enter a posted radiation area without wearing their required dosimeters. What must the nuclear technician do immediately?",
+   "options": [
+    "Stop entry and verify everyone wears required dosimeters",
+    "Let them enter quickly since the job takes only two minutes",
+    "Tell them to borrow one dosimeter for the entire crew",
+    "Record their names later after they exit the area"
+   ],
+   "answerIndex": 0,
+   "explanation": "Stopping entry protects workers from unmonitored radiation exposure and enforces safety policy. Sharing one dosimeter does not track each worker's individual exposure.",
+   "points": 1
+  },
+  {
+   "id": "onet-19-4051-00-02",
+   "skillId": "work-4-a-1-a-2-k-3",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 3,
+   "prompt": "During a plant walkdown, a technician notices a safety tag missing from a valve that was isolated for repair. What is the correct action?",
+   "options": [
+    "Operate the valve briefly to see if it is still closed",
+    "Ignore the missing tag since the crew already knows",
+    "Write a temporary note on scrap paper and leave it there",
+    "Do not operate the valve; report to control now"
+   ],
+   "answerIndex": 3,
+   "explanation": "An isolated valve without its tag is a serious safety hazard; reporting it immediately to the control room restores proper lockout/tagout protection.",
+   "points": 1
+  },
+  {
+   "id": "onet-19-4051-00-03",
+   "skillId": "work-4-a-1-b-2-e-2",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 1,
+   "prompt": "While inspecting a pump room, a technician notices a small oil puddle forming under a cooling pump bearing. What should the technician do first?",
+   "options": [
+    "Kick a cardboard box over the puddle to hide it",
+    "Turn off the entire nuclear plant immediately",
+    "Mark the hazard and notify the control room",
+    "Walk past quickly and check it next month"
+   ],
+   "answerIndex": 2,
+   "explanation": "Marking the slip hazard, logging the oil leak, and notifying the control room allows safe cleanup and timely bearing maintenance before failure.",
+   "points": 1
+  },
+  {
+   "id": "onet-19-4051-00-04",
+   "skillId": "work-4-a-1-b-2-e-2",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 2,
+   "prompt": "A portable radiation survey meter shows an unexpectedly high reading near a shielded pipe section during routine inspection. What is the safest response?",
+   "options": [
+    "Clear nearby workers, restrict access, notify safety",
+    "Open the pipe insulation immediately to look closely inside",
+    "Turn off the survey meter so the alarm stops beeping",
+    "Continue the walkdown normally without telling anyone"
+   ],
+   "answerIndex": 0,
+   "explanation": "Clearing workers, restricting access, and alerting radiation protection follows standard radiation safety practice to keep exposure as low as reasonably achievable.",
+   "points": 1
+  },
+  {
+   "id": "onet-19-4051-00-05",
+   "skillId": "work-4-a-1-a-2-b-16",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 2,
+   "prompt": "Why must a nuclear technician verify each step on a written surveillance procedure checklist as it is completed?",
+   "options": [
+    "To prevent skipped steps and keep a safety record",
+    "To make the shift feel longer than usual",
+    "To avoid needing to talk with the control room operator",
+    "To replace the need for calibrating test gauges"
+   ],
+   "answerIndex": 0,
+   "explanation": "Step-by-step verification prevents human error, ensures compliance with technical specifications, and provides an accurate audit trail.",
+   "points": 1
+  },
+  {
+   "id": "onet-19-4051-00-06",
+   "skillId": "work-4-a-1-a-2-b-16",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 3,
+   "prompt": "A written test procedure appears to conflict with an instruction heard verbally on the radio. What must the technician do?",
+   "options": [
+    "Follow the verbal radio instruction right away to save time",
+    "Guess which step looks safest and complete the test alone",
+    "Skip that section of the procedure completely",
+    "Stop work and clarify the conflict with the supervisor"
+   ],
+   "answerIndex": 3,
+   "explanation": "Stopping work to resolve any conflict between written procedures and verbal instructions prevents serious operational or safety mistakes.",
+   "points": 1
+  },
+  {
+   "id": "onet-19-4051-00-07",
+   "skillId": "onet-public-safety-and-security",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 1,
+   "prompt": "A technician sees an unescorted visitor without a visible security badge inside a restricted plant corridor. What is the required action?",
+   "options": [
+    "Give the visitor your own spare badge for the day",
+    "Walk past quietly since someone else probably let them in",
+    "Challenge politely or alert security immediately",
+    "Show the visitor the shortcut to the main control room"
+   ],
+   "answerIndex": 2,
+   "explanation": "Nuclear facilities require strict access control; politely stopping the person or immediately notifying security protects the plant and personnel.",
+   "points": 1
+  },
+  {
+   "id": "onet-19-4051-00-08",
+   "skillId": "onet-public-safety-and-security",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 2,
+   "prompt": "When leaving a controlled radiation area, why must every technician pass through a contamination monitor?",
+   "options": [
+    "To measure how fast each worker walked during the shift",
+    "To charge the battery inside their personal radio",
+    "To ensure no radioactive material leaves the zone",
+    "To count how many tools are inside their pocket"
+   ],
+   "answerIndex": 2,
+   "explanation": "Exit monitoring catches trace contamination on skin, clothing, or shoes so radioactive material is never spread outside controlled areas.",
+   "points": 1
+  },
+  {
+   "id": "onet-19-4051-00-09",
+   "skillId": "onet-mechanical",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 2,
+   "prompt": "During a routine check, a pump bearing housing feels much hotter than normal and makes a grinding sound. What does this likely indicate?",
+   "options": [
+    "Normal smooth operation during peak output",
+    "Low outside air humidity inside the building",
+    "A freshly painted outer pump guard cover",
+    "Possible lubrication loss or mechanical wear"
+   ],
+   "answerIndex": 3,
+   "explanation": "Excess heat paired with grinding noise is a classic warning sign of bearing wear or lack of lubrication requiring prompt maintenance notification.",
+   "points": 1
+  },
+  {
+   "id": "onet-19-4051-00-10",
+   "skillId": "onet-mechanical",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 3,
+   "prompt": "A pressure relief valve lifts slightly below its set point during a bench test. What should the technician do before returning it to service?",
+   "options": [
+    "Keep it out of service and tag it for adjustment or repair",
+    "Reinstall it immediately so the line starts on time",
+    "Tighten the spring cap blindly without retesting it",
+    "Weld the relief valve shut so it stops leaking"
+   ],
+   "answerIndex": 0,
+   "explanation": "Safety relief valves must lift accurately at their set pressure; tagging it out for calibrated repair prevents both nuisance leaks and over-pressure hazards.",
+   "points": 1
+  },
+  {
+   "id": "onet-19-4051-00-11",
+   "skillId": "onet-operations-monitoring",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 1,
+   "prompt": "While logging local gauges during rounds, a technician sees a cooling water flow gauge slowly trending downward over three shifts. What should be done?",
+   "options": [
+    "Ignore the trend until the gauge hits zero flow",
+    "Report the downward trend promptly to the control room",
+    "Tap the gauge glass hard until the needle jumps up",
+    "Write yesterday's higher number in the log instead"
+   ],
+   "answerIndex": 1,
+   "explanation": "Reporting slow negative trends early lets operators investigate blockages or pump degradation before a critical alarm or shutdown occurs.",
+   "points": 1
+  },
+  {
+   "id": "onet-19-4051-00-12",
+   "skillId": "onet-operations-monitoring",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 2,
+   "prompt": "A technician compares a local tank level sight glass with the remote sensor reading in the control room and finds a large mismatch. What is the best action?",
+   "options": [
+    "Assume the remote sensor is always right without checking",
+    "Report the mismatch so instrument technicians can verify both",
+    "Change the local log sheet to match the control room screen",
+    "Drain the tank completely to reset both instruments"
+   ],
+   "answerIndex": 1,
+   "explanation": "Reporting the discrepancy triggers proper calibration checks on both the sight glass and remote transmitter so operators do not act on false level data.",
+   "points": 1
+  },
+  {
+   "id": "onet-19-4051-00-13",
+   "skillId": "work-4-a-1-b-2-l-7",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 2,
+   "prompt": "Before starting a surveillance test on a backup diesel generator, what must the technician verify first?",
+   "options": [
+    "That the room lights are dimmed for the test",
+    "Correct valve lineup, fuel level, and safety clearance",
+    "That all nearby doors are locked from the outside",
+    "That the test checklist is left in the breakroom"
+   ],
+   "answerIndex": 1,
+   "explanation": "Confirming valve lineups, fluid levels, and clear work areas prevents equipment damage and ensures the generator runs safely during surveillance testing.",
+   "points": 1
+  },
+  {
+   "id": "onet-19-4051-00-14",
+   "skillId": "work-4-a-1-b-2-l-7",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 3,
+   "prompt": "During a mechanical pump test, abnormal vibration starts immediately after startup. What is the technician's safest response?",
+   "options": [
+    "Wait two hours to see if the vibration smooths out",
+    "Tighten bolts with a wrench while the pump is spinning",
+    "Record normal operation on the sheet and walk away",
+    "Stop the test per procedure and inform the control room"
+   ],
+   "answerIndex": 3,
+   "explanation": "Stopping the test safely prevents catastrophic bearing or shaft failure and protects nearby personnel from flying parts.",
+   "points": 1
+  },
+  {
+   "id": "onet-19-4051-00-15",
+   "skillId": "work-4-a-3-b-5-a-16",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 1,
+   "prompt": "Before performing hands-on maintenance on an electrically driven valve, what safety step must be completed first?",
+   "options": [
+    "Spray water on the motor to cool it down",
+    "Isolate power and apply lockout/tagout tags",
+    "Remove the warning stickers from the control box",
+    "Ask a coworker to watch the switch loosely"
+   ],
+   "answerIndex": 1,
+   "explanation": "Locking out and tagging out the energy source prevents accidental startup while hands or tools are near moving valve parts.",
+   "points": 1
+  },
+  {
+   "id": "onet-19-4051-00-16",
+   "skillId": "work-4-a-3-b-5-a-16",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 2,
+   "prompt": "After completing maintenance on a cooling pump, what must the technician do before removing safety tags and returning it to operation?",
+   "options": [
+    "Leave spare wrenches sitting on top of the coupling",
+    "Skip any post-maintenance test to save shift time",
+    "Clear tools, check guards, and get supervisor sign-off",
+    "Paint over the leak area instead of checking it"
+   ],
+   "answerIndex": 2,
+   "explanation": "Clearing tools, reinstalling guards, and obtaining authorization ensures the pump is safe and ready for normal service.",
+   "points": 1
+  },
+  {
+   "id": "onet-19-4051-00-17",
+   "skillId": "work-4-a-1-b-2-e-2",
+   "form": "A",
+   "type": "short",
+   "difficulty": 2,
+   "prompt": "During a plant walkdown, you discover a minor steam leak and a wet floor near a walkway. Describe the steps you take to protect workers and get the issue fixed.",
+   "checklist": [
+    "Stays clear of the steam jet and avoids walking through potential high-temperature hazards",
+    "Warns nearby workers and marks or barricades the wet walkway safely",
+    "Logs the exact location and reports the leak immediately to the control room or supervisor"
+   ],
+   "points": 3
+  },
+  {
+   "id": "onet-19-4051-00-18",
+   "skillId": "work-4-a-1-a-2-b-16",
+   "form": "A",
+   "type": "short",
+   "difficulty": 2,
+   "prompt": "You are assigned to perform a routine surveillance test on an auxiliary cooling valve. Explain how you follow procedures to ensure the test meets plant standards.",
+   "checklist": [
+    "Reviews the current approved procedure and confirms prerequisites before starting",
+    "Uses a calibrated instrument and checks off each step in order as performed",
+    "Records actual readings clearly and notifies the control room of completion or any issue"
+   ],
+   "points": 3
+  },
+  {
+   "id": "onet-19-4051-00-19",
+   "skillId": "onet-public-safety-and-security",
+   "form": "A",
+   "type": "short",
+   "difficulty": 2,
+   "prompt": "You notice a maintenance worker inside a posted radiation zone whose protective suit sleeve is slightly torn. Explain how you handle this safety situation.",
+   "checklist": [
+    "Stops the worker immediately and calmly instructs them to pause work",
+    "Guides the worker to exit safely while avoiding spreading potential contamination",
+    "Notifies radiation safety and ensures proper monitoring and documentation"
+   ],
+   "points": 3
+  },
+  {
+   "id": "onet-19-4051-00-20",
+   "skillId": "work-4-a-1-a-2-k-3",
+   "form": "A",
+   "type": "practical",
+   "difficulty": 3,
+   "prompt": "Practical task: While performing routine rounds, your handheld survey meter alarms with an unexpected elevated radiation reading in a hallway where maintenance workers are setting up tools. List the steps, in order, you would take.",
+   "checklist": [
+    "Calmly warns the maintenance workers immediately and directs them to vacate the area",
+    "Moves yourself and the crew to a safe, lower-background area",
+    "Prevents others from entering by posting a warning barrier or controlling access",
+    "Reports the location, meter reading, and situation immediately to radiation safety and the control room",
+    "Follows monitoring checks for yourself and the crew and documents the event clearly"
+   ],
+   "points": 5
+  }
+ ]
+}

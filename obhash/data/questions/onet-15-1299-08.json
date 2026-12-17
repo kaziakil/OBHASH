@@ -1,0 +1,336 @@
+{
+ "roleId": "onet-15-1299-08",
+ "reviewed": false,
+ "questions": [
+  {
+   "id": "onet-15-1299-08-01",
+   "skillId": "work-4-a-4-a-2-h-7",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 2,
+   "prompt": "A client says, 'The system must be fast.' What should you do first?",
+   "options": [
+    "Ask what fast means in numbers, and for which tasks",
+    "Build the fastest system that the budget allows",
+    "Write 'fast' in the document and move on to design",
+    "Choose a speed that the team finds easy to reach"
+   ],
+   "answerIndex": 0,
+   "explanation": "A requirement must be measurable. Asking for numbers and tasks turns a wish into something you can design and test.",
+   "points": 1
+  },
+  {
+   "id": "onet-15-1299-08-02",
+   "skillId": "work-4-a-4-a-2-h-7",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 3,
+   "prompt": "The business team and the network team disagree about where to place a new server. Each has a good reason. What do you do?",
+   "options": [
+    "Pick the business choice, since it pays for the project",
+    "Pick the network choice, since it is more technical",
+    "Meet both, list the needs and agree a design",
+    "Delay the decision until after the system is bought"
+   ],
+   "answerIndex": 2,
+   "explanation": "Both needs are valid, so listing and balancing them gives a design that works. Choosing a side ignores half the facts.",
+   "points": 1
+  },
+  {
+   "id": "onet-15-1299-08-03",
+   "skillId": "work-4-a-2-a-1-g-8",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 1,
+   "prompt": "You must choose a database for a system with many writes per second and simple lookups. What is the best method?",
+   "options": [
+    "Choose the database that is the most popular this year",
+    "Choose the database used in your last job",
+    "Choose the cheapest option and replace it later",
+    "Compare against needs and test the top ones"
+   ],
+   "answerIndex": 3,
+   "explanation": "Matching options to measured needs, with a test, gives a justified choice. Popularity and habit are not reasons.",
+   "points": 1
+  },
+  {
+   "id": "onet-15-1299-08-04",
+   "skillId": "work-4-a-2-a-1-g-8",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 2,
+   "prompt": "A supplier's brochure says its router handles 10 Gbps. How do you check this claim?",
+   "options": [
+    "Test it under your own load or find independent results",
+    "Trust the brochure, since the supplier made the router",
+    "Ask the supplier to repeat the number in an email",
+    "Choose the router with the largest number in its brochure"
+   ],
+   "answerIndex": 0,
+   "explanation": "Claims in marketing material need independent evidence or your own test. Repeating the claim does not prove it.",
+   "points": 1
+  },
+  {
+   "id": "onet-15-1299-08-05",
+   "skillId": "work-4-a-4-b-6-d-6",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 2,
+   "prompt": "Users complain that the system is slow at month end. You have logs and the system monitoring graphs. What change would you recommend first?",
+   "options": [
+    "Buy a bigger server for every system in the company",
+    "Ask users to run reports at night only from now on",
+    "Replace the system with a new one this quarter",
+    "Find and fix the bottleneck, such as a slow query"
+   ],
+   "answerIndex": 3,
+   "explanation": "Fixing the identified cause is cheaper and more certain. Broad purchases or replacements do not address why it is slow.",
+   "points": 1
+  },
+  {
+   "id": "onet-15-1299-08-06",
+   "skillId": "work-4-a-4-b-6-d-6",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 3,
+   "prompt": "A system has been running with one point of failure for years without trouble. Management asks whether to change it. What is the best advice?",
+   "options": [
+    "Recommend no change, since there have been no failures",
+    "Recommend a full rebuild of the system next month",
+    "Recommend redundancy, as risk grows with system value",
+    "Recommend removing monitoring so the staff are not alarmed"
+   ],
+   "answerIndex": 2,
+   "explanation": "A past lack of failure does not remove the risk, and redundancy reduces the impact of a future one. A full rebuild is out of proportion.",
+   "points": 1
+  },
+  {
+   "id": "onet-15-1299-08-07",
+   "skillId": "python-pandas",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 1,
+   "prompt": "In Python, you want to read a JSON file of server settings into a dictionary. Which is the right way?",
+   "options": [
+    "import json, then json.load(open('settings.json'))",
+    "import settings, then settings.dict()",
+    "open('settings.json').toDictionary()",
+    "dict('settings.json').read()"
+   ],
+   "answerIndex": 0,
+   "explanation": "The json module reads a JSON file into Python objects. The others are not real functions.",
+   "points": 1
+  },
+  {
+   "id": "onet-15-1299-08-08",
+   "skillId": "python-pandas",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 2,
+   "prompt": "A Python script that sends a request to 200 servers is slow because it waits for each reply before sending the next. What helps most?",
+   "options": [
+    "Add a longer wait after each request in the script",
+    "Send the requests in a random order each time",
+    "Reduce the number of servers to the first ten",
+    "Run the requests at the same time"
+   ],
+   "answerIndex": 3,
+   "explanation": "Most of the time is spent waiting, so running requests concurrently cuts the total time. A longer wait or random order does not.",
+   "points": 1
+  },
+  {
+   "id": "onet-15-1299-08-09",
+   "skillId": "sql",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 2,
+   "prompt": "A table 'servers' has the columns name, region and cpu_cores. Which SQL gives the average cpu_cores by region?",
+   "options": [
+    "SELECT AVG(region) FROM servers GROUP BY cpu_cores;",
+    "SELECT region, AVG(cpu_cores) FROM servers GROUP BY region;",
+    "SELECT name, cpu_cores FROM servers ORDER BY AVG;",
+    "SELECT region FROM servers WHERE AVG(cpu_cores);"
+   ],
+   "answerIndex": 1,
+   "explanation": "GROUP BY region with AVG(cpu_cores) gives one average for each region. The others average or filter the wrong things.",
+   "points": 1
+  },
+  {
+   "id": "onet-15-1299-08-10",
+   "skillId": "sql",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 3,
+   "prompt": "You must show all servers that have no entry in the 'backups' table. Which approach works?",
+   "options": [
+    "INNER JOIN backups and keep the first row of each",
+    "LEFT JOIN backups and keep rows where the backup id is NULL",
+    "Join the tables and sort them by name only",
+    "Count the rows in the backups table"
+   ],
+   "answerIndex": 1,
+   "explanation": "A LEFT JOIN keeps all servers, and NULL on the backup side marks those without a backup. An INNER JOIN would drop them.",
+   "points": 1
+  },
+  {
+   "id": "onet-15-1299-08-11",
+   "skillId": "onet-computers-and-electronics",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 1,
+   "prompt": "A server's CPU is at 95% all the time, but its memory use is low. What does that suggest?",
+   "options": [
+    "The server needs more memory to run well",
+    "The CPU is the limit, not memory",
+    "The server has too much free disk space",
+    "The network cable is the cause of the high use"
+   ],
+   "answerIndex": 1,
+   "explanation": "High CPU with low memory points to a processing limit. More memory would not help.",
+   "points": 1
+  },
+  {
+   "id": "onet-15-1299-08-12",
+   "skillId": "onet-computers-and-electronics",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 2,
+   "prompt": "Which storage choice is best for a database that needs very fast random reads?",
+   "options": [
+    "Tape drives stored in a vault",
+    "A shared folder on a slow server",
+    "Solid-state drives",
+    "Optical discs held in a rack"
+   ],
+   "answerIndex": 2,
+   "explanation": "Solid-state drives have low latency for random access. The others are slow or meant for archives.",
+   "points": 1
+  },
+  {
+   "id": "onet-15-1299-08-13",
+   "skillId": "onet-telecommunications",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 2,
+   "prompt": "Two offices connected by a link have slow file transfers. Which measure shows if the link is the cause?",
+   "options": [
+    "The number of files on each office server",
+    "The colour of the cable between the offices",
+    "Link load and delay during the transfers",
+    "The age of the staff in each office"
+   ],
+   "answerIndex": 2,
+   "explanation": "Bandwidth use and latency show whether the link is saturated or slow. The others do not relate to the link.",
+   "points": 1
+  },
+  {
+   "id": "onet-15-1299-08-14",
+   "skillId": "onet-telecommunications",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 3,
+   "prompt": "A team wants to replace a leased line with an internet VPN. What is the main thing to check for?",
+   "options": [
+    "Whether the staff like the word VPN better",
+    "Whether the router has a logo on the box",
+    "Whether the old line will be missed by the supplier",
+    "Whether the link is reliable and fast enough"
+   ],
+   "answerIndex": 3,
+   "explanation": "A VPN depends on the internet connection, so its speed and reliability must meet the need. The other points do not matter.",
+   "points": 1
+  },
+  {
+   "id": "onet-15-1299-08-15",
+   "skillId": "onet-reading-comprehension",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 1,
+   "prompt": "A design document says: 'Each service must have two instances in different zones, unless it is a development service.' A payment service is in production with one instance. What is your reading?",
+   "options": [
+    "It follows the rule, since the service is a single one",
+    "It breaks the rule and needs a second instance",
+    "It is exempt, since all payment services are special",
+    "It is fine until a failure happens in production"
+   ],
+   "answerIndex": 1,
+   "explanation": "The exception covers development services only. A production service needs two instances in different zones.",
+   "points": 1
+  },
+  {
+   "id": "onet-15-1299-08-16",
+   "skillId": "onet-reading-comprehension",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 2,
+   "prompt": "A vendor guide says: 'Do not apply this update on clusters with more than 50 nodes unless the control plane is upgraded first.' Your cluster has 80 nodes and an old control plane. What should you do?",
+   "options": [
+    "Upgrade the control plane first, then apply the update",
+    "Apply the update first, then upgrade the control plane",
+    "Apply the update, because the cluster is large enough",
+    "Skip both steps because the warning does not apply"
+   ],
+   "answerIndex": 0,
+   "explanation": "The cluster is over 50 nodes and the control plane is old, so the condition applies. The control plane must be upgraded first.",
+   "points": 1
+  },
+  {
+   "id": "onet-15-1299-08-17",
+   "skillId": "work-4-a-2-a-1-g-8",
+   "form": "A",
+   "type": "short",
+   "difficulty": 2,
+   "prompt": "A customer wants a new application to share data with an older system. Explain how you would evaluate possible components.",
+   "checklist": [
+    "Lists the requirements, such as compatibility, performance, security and cost",
+    "Compares options against each requirement, with evidence or a trial",
+    "Recommends one option with reasons and notes its risks"
+   ],
+   "points": 3
+  },
+  {
+   "id": "onet-15-1299-08-18",
+   "skillId": "work-4-a-4-b-6-d-6",
+   "form": "A",
+   "type": "short",
+   "difficulty": 2,
+   "prompt": "A system has frequent outages. Explain how you would recommend changes to improve it.",
+   "checklist": [
+    "Analyses the outage records to find the common causes",
+    "Suggests specific changes, such as redundancy, monitoring or capacity",
+    "Estimates the cost and benefit and states how success will be measured"
+   ],
+   "points": 3
+  },
+  {
+   "id": "onet-15-1299-08-19",
+   "skillId": "python-pandas",
+   "form": "A",
+   "type": "short",
+   "difficulty": 2,
+   "prompt": "A Python script should read a CSV of servers with their CPU use and list the servers above 80%. Describe how you would write it.",
+   "checklist": [
+    "Reads the file, for example with csv or pandas",
+    "Converts the CPU values to numbers and filters those above 80",
+    "Prints or saves the list and handles missing or bad values"
+   ],
+   "points": 3
+  },
+  {
+   "id": "onet-15-1299-08-20",
+   "skillId": "work-4-a-4-a-2-h-7",
+   "form": "A",
+   "type": "practical",
+   "difficulty": 3,
+   "prompt": "Practical task: A company wants a new system to run its online orders. Describe, in order, how you would work from the requirements to a design the client can approve.",
+   "checklist": [
+    "Meets the users and the client to gather and write the requirements",
+    "Identifies the load, security and availability needs in numbers",
+    "Proposes an architecture and compares it with at least one other option",
+    "Reviews the design with the network, security and operations teams and adjusts it",
+    "Presents the design with risks and costs, and gets approval before building"
+   ],
+   "points": 5
+  }
+ ]
+}

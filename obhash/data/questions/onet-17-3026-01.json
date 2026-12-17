@@ -1,0 +1,336 @@
+{
+ "roleId": "onet-17-3026-01",
+ "reviewed": false,
+ "questions": [
+  {
+   "id": "onet-17-3026-01-01",
+   "skillId": "work-4-a-1-b-3-a-3",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 2,
+   "prompt": "You need to measure the surface roughness of a thin film without damaging it. Which tool is best?",
+   "options": [
+    "Standard metal tape measure pulled tightly across the surface of the wafer",
+    "Heavy steel hammer used to tap the film until a flake breaks loose",
+    "Portable handheld magnifying glass held above the desk under room light",
+    "Atomic force microscope"
+   ],
+   "answerIndex": 3,
+   "explanation": "An atomic force microscope images and measures nanoscale surface features.",
+   "points": 1
+  },
+  {
+   "id": "onet-17-3026-01-02",
+   "skillId": "work-4-a-1-b-3-a-3",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 3,
+   "prompt": "You want to measure the thickness of a clear nanoscale coating quickly with light. What method is common?",
+   "options": [
+    "Using a wooden yardstick resting flat against the outside edge of the wafer",
+    "Weighing the cardboard shipping box on a bathroom scale before opening it",
+    "Estimating the thickness by holding the wafer up against a bright window",
+    "Ellipsometry or optical film measurement"
+   ],
+   "answerIndex": 3,
+   "explanation": "Optical methods like ellipsometry measure thin-film thickness accurately and non-destructively.",
+   "points": 1
+  },
+  {
+   "id": "onet-17-3026-01-03",
+   "skillId": "work-4-a-3-b-6-h-21",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 1,
+   "prompt": "You finish a coating run and spot a minor temperature drift in the log. What should you do?",
+   "options": [
+    "Record the drift clearly in batch log",
+    "Erase the drifted number and write in the target temperature so the log looks clean",
+    "Leave the temperature box completely blank until someone asks about it later",
+    "Rip the page out of the lab notebook and start over on a fresh sheet"
+   ],
+   "answerIndex": 0,
+   "explanation": "Accurate batch records must document actual conditions, including any drift or anomalies.",
+   "points": 1
+  },
+  {
+   "id": "onet-17-3026-01-04",
+   "skillId": "work-4-a-3-b-6-h-21",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 2,
+   "prompt": "When signing off on a completed nanoproduction batch record, what must you include?",
+   "options": [
+    "Only a smiley face sticker placed next to the machine serial number",
+    "Your home street address and the name of the restaurant you visited for lunch",
+    "Date, time, and your initials",
+    "The initials of a coworker who was absent during the entire production run"
+   ],
+   "answerIndex": 2,
+   "explanation": "Complete traceability requires knowing who performed the check and when.",
+   "points": 1
+  },
+  {
+   "id": "onet-17-3026-01-05",
+   "skillId": "work-4-a-3-a-2-i-4",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 2,
+   "prompt": "A precision lab balance shows 0.002 g with nothing on the pan. What should you do before weighing?",
+   "options": [
+    "Re-zero or tare the balance",
+    "Subtract the error in your head later without ever writing down the offset",
+    "Push down hard on the metal weighing pan with your thumb until it reads zero",
+    "Spray glass cleaner directly underneath the electronic display panel"
+   ],
+   "answerIndex": 0,
+   "explanation": "Taring or re-zeroing ensures the balance starts accurately at zero.",
+   "points": 1
+  },
+  {
+   "id": "onet-17-3026-01-06",
+   "skillId": "work-4-a-3-a-2-i-4",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 3,
+   "prompt": "A sensor gives readings that drift steadily from a certified reference standard. What is needed?",
+   "options": [
+    "Keep using the sensor and just add random guesses to make the graph look flat",
+    "Calibrate or service the sensor",
+    "Turn the sensor upside down on the bench so gravity pulls the reading back",
+    "Ignore the reference standard because the machine screen still lights up green"
+   ],
+   "answerIndex": 1,
+   "explanation": "Drift from a known standard indicates the instrument needs calibration or maintenance.",
+   "points": 1
+  },
+  {
+   "id": "onet-17-3026-01-07",
+   "skillId": "onet-engineering-and-technology",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 1,
+   "prompt": "Why do cleanrooms control airborne particles so tightly in nanofabrication?",
+   "options": [
+    "Particles make the overhead LED lights burn out faster than normal bulbs",
+    "Dust makes the stainless steel benches look dull during visitor tours",
+    "Tiny particles ruin nanoscale devices",
+    "Clean air is mainly used to make the room feel colder for the operators"
+   ],
+   "answerIndex": 2,
+   "explanation": "Even sub-micron dust particles can short or block nanoscale structures.",
+   "points": 1
+  },
+  {
+   "id": "onet-17-3026-01-08",
+   "skillId": "onet-engineering-and-technology",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 2,
+   "prompt": "A wafer carrier must be protected from electrostatic discharge during handling. What helps?",
+   "options": [
+    "Rubbing the carrier briskly against a dry wool sweater to wipe off dust",
+    "Placing the wafer directly on top of a regular ungrounded plastic folder",
+    "ESD-safe gloves and grounding",
+    "Holding the wafer by the bare fingertips after walking across dry carpet"
+   ],
+   "answerIndex": 2,
+   "explanation": "ESD controls prevent static electricity from damaging sensitive nanoscale electronics.",
+   "points": 1
+  },
+  {
+   "id": "onet-17-3026-01-09",
+   "skillId": "onet-computers-and-electronics",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 2,
+   "prompt": "A data logging script on a lab computer stops saving CSV files. What should you check first?",
+   "options": [
+    "The brightness setting of the monitor standing next to the keyboard",
+    "Disk space and folder permissions",
+    "Whether the break room microwave is plugged into the wall outlet",
+    "The color of the mouse pad resting on the laboratory desk"
+   ],
+   "answerIndex": 1,
+   "explanation": "Full disk space or blocked permissions commonly prevent software from writing files.",
+   "points": 1
+  },
+  {
+   "id": "onet-17-3026-01-10",
+   "skillId": "onet-computers-and-electronics",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 3,
+   "prompt": "An instrument connects to a PC via USB but does not appear in the software. What is a quick first check?",
+   "options": [
+    "Delete the entire operating system and install a completely different browser",
+    "Check cable and port connection",
+    "Unplug the room lights to reduce electrical interference on the desk",
+    "Tap the monitor screen repeatedly until the device icon appears on the corner"
+   ],
+   "answerIndex": 1,
+   "explanation": "Verifying the physical cable and USB port rules out simple connection faults.",
+   "points": 1
+  },
+  {
+   "id": "onet-17-3026-01-11",
+   "skillId": "onet-reading-comprehension",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 1,
+   "prompt": "A standard operating procedure says: \"Equilibrate samples at room temperature for 30 minutes before imaging.\" What must you do?",
+   "options": [
+    "Place the samples directly on the microscope stage while still ice cold",
+    "Heat the samples on a hot plate for 30 minutes to dry them faster",
+    "Image the samples immediately and subtract thirty minutes from the timestamp",
+    "Wait 30 minutes before imaging"
+   ],
+   "answerIndex": 3,
+   "explanation": "Thermal equilibration prevents sample drift during high-precision imaging.",
+   "points": 1
+  },
+  {
+   "id": "onet-17-3026-01-12",
+   "skillId": "onet-reading-comprehension",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 2,
+   "prompt": "A chemical label reads: \"Store away from oxidizers and heat.\" Where should you put the bottle?",
+   "options": [
+    "On the same shelf directly beside strong oxidizer bottles near a heater",
+    "Inside a sunny windowsill box above the laboratory drying oven",
+    "In a cool, compatible cabinet",
+    "On top of the warm vacuum pump exhaust manifold behind the bench"
+   ],
+   "answerIndex": 2,
+   "explanation": "Compatible cool storage prevents dangerous reactions and degradation.",
+   "points": 1
+  },
+  {
+   "id": "onet-17-3026-01-13",
+   "skillId": "work-4-a-3-a-1-c-10",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 2,
+   "prompt": "Before leaving a cleanroom workstation after a shift, what should you do?",
+   "options": [
+    "Wipe down and clear the bench",
+    "Leave uncapped solvent bottles sitting open near the microscope keyboard",
+    "Sweep dust from the floor up onto the clean work surface with a dry brush",
+    "Stack used wipes loosely on top of the ventilation exhaust grille"
+   ],
+   "answerIndex": 0,
+   "explanation": "Cleaning and clearing the bench keeps the cleanroom free of contamination.",
+   "points": 1
+  },
+  {
+   "id": "onet-17-3026-01-14",
+   "skillId": "work-4-a-3-a-1-c-10",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 3,
+   "prompt": "You drop a pair of cleanroom tweezers onto the floor. What must you do before using them again?",
+   "options": [
+    "Clean them or get a fresh pair",
+    "Blow on the tips with your mouth and continue picking up delicate wafers",
+    "Wipe the tips briefly on your sleeve and keep working on the batch",
+    "Hide the tweezers inside the cabinet so nobody sees that they fell"
+   ],
+   "answerIndex": 0,
+   "explanation": "Contaminated tools can transfer particles and must be cleaned or replaced.",
+   "points": 1
+  },
+  {
+   "id": "onet-17-3026-01-15",
+   "skillId": "work-4-a-3-b-5-c-7",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 1,
+   "prompt": "A test probe tip looks bent under the microscope during routine maintenance. What should you do?",
+   "options": [
+    "Keep pressing it harder into the wafer until the tip bends back straight",
+    "Glue a small piece of tape around the tip so it stays rigid during testing",
+    "Use it anyway because bent tips only affect measurements on sunny days",
+    "Replace the damaged probe tip"
+   ],
+   "answerIndex": 3,
+   "explanation": "A bent probe damages samples and produces unreliable test readings.",
+   "points": 1
+  },
+  {
+   "id": "onet-17-3026-01-16",
+   "skillId": "work-4-a-3-b-5-c-7",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 2,
+   "prompt": "Why should you inspect vacuum pump oil level and clarity regularly on test equipment?",
+   "options": [
+    "Because dark dirty oil makes the lab floor look messy under bright lights",
+    "To prevent pump wear and failure",
+    "To make the computer software export graphs in a larger font size",
+    "Because new clear oil changes the color of the microscope screen display"
+   ],
+   "answerIndex": 1,
+   "explanation": "Proper oil level and cleanliness keep vacuum pumps running reliably and avoid contamination.",
+   "points": 1
+  },
+  {
+   "id": "onet-17-3026-01-17",
+   "skillId": "work-4-a-3-b-6-h-21",
+   "form": "A",
+   "type": "short",
+   "difficulty": 2,
+   "prompt": "A nanoproduction batch fails a final thickness check. List three things to record in the operational batch record.",
+   "checklist": [
+    "Actual measured thickness values and the tool used",
+    "Any process deviations, alarms, or drift observed during the run",
+    "Disposition of the batch and operator initials with date and time"
+   ],
+   "points": 3
+  },
+  {
+   "id": "onet-17-3026-01-18",
+   "skillId": "work-4-a-3-a-2-i-4",
+   "form": "A",
+   "type": "short",
+   "difficulty": 2,
+   "prompt": "You are calibrating a precision analytical balance. List three key checks to perform.",
+   "checklist": [
+    "Confirm the balance is level, clean, and inside a draft-free area",
+    "Zero or tare the balance before placing any calibration weight",
+    "Test with certified reference weights and record the readings accurately"
+   ],
+   "points": 3
+  },
+  {
+   "id": "onet-17-3026-01-19",
+   "skillId": "onet-engineering-and-technology",
+   "form": "A",
+   "type": "short",
+   "difficulty": 2,
+   "prompt": "Explain three ways contamination or static electricity can affect nanoscale fabrication.",
+   "checklist": [
+    "Dust particles can cause defects, scratches, or short circuits on tiny features",
+    "Chemical residue can alter surface chemistry or film adhesion",
+    "Static discharge can instantly damage delicate electronic layers"
+   ],
+   "points": 3
+  },
+  {
+   "id": "onet-17-3026-01-20",
+   "skillId": "work-4-a-1-b-3-a-3",
+   "form": "A",
+   "type": "practical",
+   "difficulty": 3,
+   "prompt": "Practical task: Measure the surface height profile of a coated silicon wafer using an atomic force microscope.",
+   "checklist": [
+    "Inspect the workspace, put on cleanroom gear, and check that the tool is ready",
+    "Load the wafer safely onto the stage without touching the coated surface",
+    "Select and verify the appropriate probe tip and imaging mode for the film",
+    "Focus, engage the tip gently, and scan the target area to capture the image",
+    "Save the raw data and image files, log parameters, and leave the stage clean"
+   ],
+   "points": 5
+  }
+ ]
+}

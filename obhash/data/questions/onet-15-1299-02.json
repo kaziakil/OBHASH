@@ -1,0 +1,336 @@
+{
+ "roleId": "onet-15-1299-02",
+ "reviewed": false,
+ "questions": [
+  {
+   "id": "onet-15-1299-02-01",
+   "skillId": "work-4-a-2-a-2-a-6",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 2,
+   "prompt": "A new road dataset arrives with some features missing a name and others with strange coordinates. What should you do first?",
+   "options": [
+    "Load it into the live map so users can find the problems",
+    "Delete every road that has a missing name in the data",
+    "Check the data against its documentation",
+    "Fix the coordinates by moving them to the nearest road"
+   ],
+   "answerIndex": 2,
+   "explanation": "Documentation tells you what the fields should contain, so you can find the real problems. Loading or deleting before checking can damage the map.",
+   "points": 1
+  },
+  {
+   "id": "onet-15-1299-02-02",
+   "skillId": "work-4-a-2-a-2-a-6",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 3,
+   "prompt": "Two data sources give different locations for the same hospital. How do you decide which to use?",
+   "options": [
+    "Use whichever file is bigger, since it probably has more data",
+    "Average the two locations to place a point between them",
+    "Use the one that was saved on your computer most recently",
+    "Compare their dates, sources and accuracy"
+   ],
+   "answerIndex": 3,
+   "explanation": "Date, source and accuracy tell you which location is more reliable. Averaging creates a point that is wrong for both.",
+   "points": 1
+  },
+  {
+   "id": "onet-15-1299-02-03",
+   "skillId": "work-4-a-2-b-2-o-14",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 1,
+   "prompt": "A client wants a map showing how many people live in each district. Which design is best?",
+   "options": [
+    "A shaded map with a clear legend",
+    "A map with a different bright colour for each single district",
+    "A map showing only the district names with no numbers on it",
+    "A map of roads with the population in the title only"
+   ],
+   "answerIndex": 0,
+   "explanation": "A shaded map with a legend shows a number for each district at a glance. Random bright colours do not show size.",
+   "points": 1
+  },
+  {
+   "id": "onet-15-1299-02-04",
+   "skillId": "work-4-a-2-b-2-o-14",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 2,
+   "prompt": "A map user cannot tell what a pale colour means. What is the most useful fix?",
+   "options": [
+    "Make the whole map darker so that the colours stand out",
+    "Remove the colours and show the data as a list of numbers",
+    "Tell the user to look at the data table in the file",
+    "Add a legend with a clear title and units"
+   ],
+   "answerIndex": 3,
+   "explanation": "A legend explains what each colour means and its units. A darker map does not explain anything.",
+   "points": 1
+  },
+  {
+   "id": "onet-15-1299-02-05",
+   "skillId": "work-4-a-3-b-6-c-5",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 2,
+   "prompt": "Your report to a planner explains the result of an analysis of flood risk. What matters most in it?",
+   "options": [
+    "The names of the tools you used and every step in the click order",
+    "A clear finding, the method used, and its limits",
+    "Only the maps, with no text because maps speak for themselves",
+    "A long background on why floods happen around the world"
+   ],
+   "answerIndex": 1,
+   "explanation": "Planners need the finding, how you got it and what it cannot tell them. Tool names and background do not help a decision.",
+   "points": 1
+  },
+  {
+   "id": "onet-15-1299-02-06",
+   "skillId": "work-4-a-3-b-6-c-5",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 3,
+   "prompt": "A report says 'Area A is at higher risk than B'. A planner asks how sure you are. What do you add?",
+   "options": [
+    "Nothing, because a map is evidence enough for any risk claim",
+    "A promise that the result is always right for every place",
+    "The data quality, assumptions and any gaps",
+    "A new map in brighter colours so the result looks more certain"
+   ],
+   "answerIndex": 2,
+   "explanation": "Naming data quality and assumptions tells the planner how far to trust the result. Promising certainty is not honest.",
+   "points": 1
+  },
+  {
+   "id": "onet-15-1299-02-07",
+   "skillId": "python-pandas",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 1,
+   "prompt": "A Python script must loop over 200 files in a folder and print each file name. Which is the best way?",
+   "options": [
+    "Copy the folder 200 times and run the script on each copy",
+    "Write 200 separate print lines by hand, one for each file",
+    "Use a loop with os.listdir or pathlib",
+    "Open the folder in a map and read the file names off the screen"
+   ],
+   "answerIndex": 2,
+   "explanation": "A loop over the folder's file list handles any number of files. Copying folders or typing 200 lines is slow and error-prone.",
+   "points": 1
+  },
+  {
+   "id": "onet-15-1299-02-08",
+   "skillId": "python-pandas",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 2,
+   "prompt": "A script reads coordinates as text, such as '12.5', and a calculation fails. What is the fix?",
+   "options": [
+    "Convert the text to numbers, for example with float()",
+    "Add quotation marks around each number in the data file",
+    "Use a different file name for the data in the script",
+    "Rename the columns so that they sound more like numbers"
+   ],
+   "answerIndex": 0,
+   "explanation": "Text cannot be used in calculations until it is converted to a number. Quotation marks make it more text, not less.",
+   "points": 1
+  },
+  {
+   "id": "onet-15-1299-02-09",
+   "skillId": "sql",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 2,
+   "prompt": "You want all parcels where the zone is 'residential' from a table. Which SQL returns them?",
+   "options": [
+    "SELECT zone FROM parcels ORDER BY residential;",
+    "SELECT * FROM parcels WHERE zone = 'residential';",
+    "UPDATE parcels SET zone = 'residential';",
+    "SELECT * FROM zone WHERE parcels = 'residential';"
+   ],
+   "answerIndex": 1,
+   "explanation": "WHERE filters rows by a condition. UPDATE would change every row, and the others are invalid.",
+   "points": 1
+  },
+  {
+   "id": "onet-15-1299-02-10",
+   "skillId": "sql",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 3,
+   "prompt": "Two tables, schools and districts, both have a district_id. You want each school with its district name. What do you use?",
+   "options": [
+    "A union of the two tables stacked one on top of the other",
+    "A join on district_id",
+    "A sort of both tables by name, then reading them side by side",
+    "A delete of the district table once schools are loaded"
+   ],
+   "answerIndex": 1,
+   "explanation": "A join links each school to its district through the shared id. A union only stacks rows and does not match them.",
+   "points": 1
+  },
+  {
+   "id": "onet-15-1299-02-11",
+   "skillId": "onet-geography",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 1,
+   "prompt": "Why can the same area look different on two maps made with different map projections?",
+   "options": [
+    "Each map uses a different language for place names",
+    "Paper maps are always more accurate than digital ones",
+    "The areas change size when the map is printed in colour",
+    "Flattening a globe changes shape, area, distance or direction"
+   ],
+   "answerIndex": 3,
+   "explanation": "A projection flattens a curved surface, so every map bends shape, area, distance or direction in some way. Language and printing are not the cause.",
+   "points": 1
+  },
+  {
+   "id": "onet-15-1299-02-12",
+   "skillId": "onet-geography",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 2,
+   "prompt": "You are asked for the distance between two cities, and the data is in degrees of latitude and longitude. What should you do?",
+   "options": [
+    "Use a method for the Earth’s curved surface, or a suitable projection",
+    "Subtract the degrees and call the answer kilometres",
+    "Draw a line on the screen and measure it with a ruler",
+    "Use the area of the map window as the distance value"
+   ],
+   "answerIndex": 0,
+   "explanation": "Degrees are angles, not kilometres, so you need a method that allows for the curved Earth. Subtracting degrees gives a wrong distance.",
+   "points": 1
+  },
+  {
+   "id": "onet-15-1299-02-13",
+   "skillId": "onet-computers-and-electronics",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 2,
+   "prompt": "Which pair is a fair description of how a GIS stores spatial data?",
+   "options": [
+    "Only photographs of places saved as pictures with captions",
+    "Only a table of names with no information about locations",
+    "Shapes with locations, plus a table of facts about each shape",
+    "A sound file for each place that is described aloud"
+   ],
+   "answerIndex": 2,
+   "explanation": "A GIS stores each shape with its location plus a table of facts about it. The other options are not how spatial data is stored.",
+   "points": 1
+  },
+  {
+   "id": "onet-15-1299-02-14",
+   "skillId": "onet-computers-and-electronics",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 3,
+   "prompt": "A GIS database is slow after you added many new layers. What is a good first check?",
+   "options": [
+    "Whether the layers have attractive names in the layer list",
+    "Layer size, indexes and whether all layers are needed",
+    "Whether the colours of the layers match the company logo",
+    "Whether the layers were added in alphabetical order"
+   ],
+   "answerIndex": 1,
+   "explanation": "Too many or unindexed layers slow the database, so check size, indexes and need. Names and colours do not affect speed.",
+   "points": 1
+  },
+  {
+   "id": "onet-15-1299-02-15",
+   "skillId": "onet-reading-comprehension",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 1,
+   "prompt": "A long document from the city explains rules for what data must be kept. You must find what applies to you. What is the best method?",
+   "options": [
+    "Skim only the first page and assume the rest is the same",
+    "Skip the document and ask a coworker what they remember",
+    "Read only the last page, where the conclusion is written",
+    "Read the section headings, then the parts that match your task"
+   ],
+   "answerIndex": 3,
+   "explanation": "Headings help you jump to the parts that apply to your task. Reading only the first or last page can miss the rule you need.",
+   "points": 1
+  },
+  {
+   "id": "onet-15-1299-02-16",
+   "skillId": "onet-reading-comprehension",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 2,
+   "prompt": "An instruction says, 'Remove any record that is not current, unless it is protected.' How should you act?",
+   "options": [
+    "Find what 'current' and 'protected' mean in the policy, then apply both parts",
+    "Remove every old record, because the first half is the clear rule",
+    "Keep every record, because the second half may apply to some",
+    "Remove only records that you do not recognise from past work"
+   ],
+   "answerIndex": 0,
+   "explanation": "Both parts of the rule must be applied, so you first need to know what the terms mean. Following only half of it could remove protected records.",
+   "points": 1
+  },
+  {
+   "id": "onet-15-1299-02-17",
+   "skillId": "work-4-a-2-b-2-o-14",
+   "form": "A",
+   "type": "short",
+   "difficulty": 2,
+   "prompt": "You receive a dataset of fire stations for a county. Explain how you would check its quality before using it.",
+   "checklist": [
+    "Checks completeness, such as missing stations or empty fields",
+    "Checks accuracy, such as locations on the map matching known places",
+    "Checks the date and source, and records any problems found"
+   ],
+   "points": 3
+  },
+  {
+   "id": "onet-15-1299-02-18",
+   "skillId": "work-4-a-3-b-6-c-5",
+   "form": "A",
+   "type": "short",
+   "difficulty": 2,
+   "prompt": "A manager asks for a map to show where new bus stops are needed. Describe how you would build it.",
+   "checklist": [
+    "Gathers suitable data, such as population, existing stops and roads",
+    "Analyses the data, for example finding areas far from any stop",
+    "Designs a clear map with a legend, a title and a note on the method and limits"
+   ],
+   "points": 3
+  },
+  {
+   "id": "onet-15-1299-02-19",
+   "skillId": "python-pandas",
+   "form": "A",
+   "type": "short",
+   "difficulty": 2,
+   "prompt": "A Python script that adds a field to 50 layers fails on layer 12. Describe how you would find and fix the problem.",
+   "checklist": [
+    "Reads the error message and checks what is different about layer 12",
+    "Reproduces the problem with that layer on its own",
+    "Fixes the cause, such as a name or type clash, and runs the script on all layers again"
+   ],
+   "points": 3
+  },
+  {
+   "id": "onet-15-1299-02-20",
+   "skillId": "work-4-a-2-a-2-a-6",
+   "form": "A",
+   "type": "practical",
+   "difficulty": 3,
+   "prompt": "Practical task: A planner gives you a table of addresses and asks for a map of where customers live. Describe, in order, how you would do it.",
+   "checklist": [
+    "Cleans the address table, fixing spelling and missing parts",
+    "Geocodes the addresses to find coordinates",
+    "Checks the results, and fixes or removes any points that failed or fall in the wrong place",
+    "Adds the points to a map with a suitable base layer and styling",
+    "Exports the map with a title and legend, and notes which addresses could not be placed"
+   ],
+   "points": 5
+  }
+ ]
+}

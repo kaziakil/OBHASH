@@ -1,0 +1,336 @@
+{
+ "roleId": "onet-17-1012-00",
+ "reviewed": false,
+ "questions": [
+  {
+   "id": "onet-17-1012-00-01",
+   "skillId": "work-4-a-4-a-2-j-6",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 2,
+   "prompt": "A client wants a large lawn in front of a building in a very dry area. What should you do first?",
+   "options": [
+    "Draw the lawn as asked without comment",
+    "Tell the client that lawns are not allowed",
+    "Discuss water needs and alternatives with them",
+    "Choose plants for the cheapest price"
+   ],
+   "answerIndex": 2,
+   "explanation": "A good designer explains trade-offs, such as water use, and offers options. Drawing as asked or refusing does not serve the client.",
+   "points": 1
+  },
+  {
+   "id": "onet-17-1012-00-02",
+   "skillId": "work-4-a-4-a-2-j-6",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 3,
+   "prompt": "The client's budget is half of what your plan costs. What is the best response?",
+   "options": [
+    "Cut every cost line by half without telling them",
+    "Use cheaper materials and say nothing to the client",
+    "Tell the client that the work cannot be done",
+    "Show options that reduce cost and explain what is lost"
+   ],
+   "answerIndex": 3,
+   "explanation": "Showing options lets the client choose with full knowledge. Hidden cuts damage trust and quality.",
+   "points": 1
+  },
+  {
+   "id": "onet-17-1012-00-03",
+   "skillId": "work-4-a-2-a-4-a-7",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 1,
+   "prompt": "Before you design a slope, you read a site survey showing a 12% slope and a stream on one side. What is the best use of that data?",
+   "options": [
+    "Ignore it and level the whole site",
+    "Plant trees along the stream for appearance only",
+    "Plan drainage and planting to suit the slope",
+    "Wait for rain to see where the water goes"
+   ],
+   "answerIndex": 2,
+   "explanation": "Survey data guides drainage, access and erosion control. Ignoring it can cause damage later.",
+   "points": 1
+  },
+  {
+   "id": "onet-17-1012-00-04",
+   "skillId": "work-4-a-2-a-4-a-7",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 2,
+   "prompt": "A site map shows a spot where water pools after rain. What is the right action?",
+   "options": [
+    "Plant a lawn there, since it is flat",
+    "Design drainage or a rain garden for that area",
+    "Cover it with paving to avoid mud",
+    "Move the site boundary to avoid the spot"
+   ],
+   "answerIndex": 1,
+   "explanation": "Pooling shows poor drainage, which a design should handle. Paving it may send water to other places.",
+   "points": 1
+  },
+  {
+   "id": "onet-17-1012-00-05",
+   "skillId": "work-4-a-1-b-2-e-12",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 2,
+   "prompt": "You inspect a finished planting and find that trees were planted deeper than the plan states. What do you do?",
+   "options": [
+    "Accept it, since the trees are alive",
+    "Record it and ask the contractor to correct it",
+    "Remove the trees and plant new ones yourself",
+    "Report it to the client, but not to the contractor"
+   ],
+   "answerIndex": 1,
+   "explanation": "Planting depth affects survival, so the contractor must correct work that does not match the specification.",
+   "points": 1
+  },
+  {
+   "id": "onet-17-1012-00-06",
+   "skillId": "work-4-a-1-b-2-e-12",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 3,
+   "prompt": "A contractor says the specified paving stone is not available and offers another one. What should you do?",
+   "options": [
+    "Approve it at once to avoid delays",
+    "Refuse any change without discussion",
+    "Check it, then approve in writing",
+    "Let the contractor choose any stone he likes"
+   ],
+   "answerIndex": 2,
+   "explanation": "A substitute must meet the specification. Checking and recording the approval protects the client and the project.",
+   "points": 1
+  },
+  {
+   "id": "onet-17-1012-00-07",
+   "skillId": "excel",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 1,
+   "prompt": "In Excel, plant costs are in column C and quantities in column B. Which formula gives the total cost in D2 for row 2?",
+   "options": [
+    "=B2+C2",
+    "=B2/C2",
+    "=SUM(B2)",
+    "=B2*C2"
+   ],
+   "answerIndex": 3,
+   "explanation": "Quantity times unit cost gives the total. Adding or dividing does not.",
+   "points": 1
+  },
+  {
+   "id": "onet-17-1012-00-08",
+   "skillId": "excel",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 2,
+   "prompt": "You want the total of all values in column D from row 2 to row 40. Which formula is correct?",
+   "options": [
+    "=COUNT(D2:D40)",
+    "=SUM(D2:D40)",
+    "=D2+D40",
+    "=TOTAL(D2:D40)"
+   ],
+   "answerIndex": 1,
+   "explanation": "SUM adds all values in the range. COUNT only counts cells, and D2+D40 adds two cells.",
+   "points": 1
+  },
+  {
+   "id": "onet-17-1012-00-09",
+   "skillId": "sw-autodesk-autocad",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 2,
+   "prompt": "In AutoCAD, you want a drawing to be printed at 1:100. What should you set?",
+   "options": [
+    "The plot scale for the layout",
+    "The colour of the drawing background",
+    "The length of the command line",
+    "The font of the title"
+   ],
+   "answerIndex": 0,
+   "explanation": "The plot scale decides how drawing units map to paper units. The other settings do not.",
+   "points": 1
+  },
+  {
+   "id": "onet-17-1012-00-10",
+   "skillId": "sw-autodesk-autocad",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 3,
+   "prompt": "A drawing's lines for trees and paths are all on one layer, so you cannot hide the trees. How should it be set up?",
+   "options": [
+    "Put each type of item on its own layer",
+    "Use different colours for each object on one layer",
+    "Draw the trees on a separate sheet of paper",
+    "Delete the paths when you want to see the trees"
+   ],
+   "answerIndex": 0,
+   "explanation": "Layers let you show, hide and print groups of items. Colours on one layer do not.",
+   "points": 1
+  },
+  {
+   "id": "onet-17-1012-00-11",
+   "skillId": "onet-design",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 1,
+   "prompt": "A small public square must work for events and quiet sitting. Which design idea helps most?",
+   "options": [
+    "Flexible open space with seating along the edges",
+    "A large fountain filling the middle of the square",
+    "Dense planting that blocks all views across the square",
+    "Fixed rows of benches facing one direction"
+   ],
+   "answerIndex": 0,
+   "explanation": "Open space supports events, and edge seating suits quiet use. A fountain or dense planting limits both.",
+   "points": 1
+  },
+  {
+   "id": "onet-17-1012-00-12",
+   "skillId": "onet-design",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 2,
+   "prompt": "Why are plants of different heights usually placed in layers, with taller ones at the back of a border?",
+   "options": [
+    "So that the border takes up less ground",
+    "So all the plants can be seen and get light",
+    "So that watering is not needed",
+    "So that the colours do not match"
+   ],
+   "answerIndex": 1,
+   "explanation": "Layering lets each plant be seen and get light. It does not reduce space or watering.",
+   "points": 1
+  },
+  {
+   "id": "onet-17-1012-00-13",
+   "skillId": "onet-building-and-construction",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 2,
+   "prompt": "Where on a construction site should topsoil be stored?",
+   "options": [
+    "Mixed into the subsoil in a trench",
+    "Under the cement mixers",
+    "In a heap away from traffic, covered or planted",
+    "Spread thinly on the roads"
+   ],
+   "answerIndex": 2,
+   "explanation": "Topsoil is valuable and must be kept in good condition. Mixing, compacting or burying it ruins it.",
+   "points": 1
+  },
+  {
+   "id": "onet-17-1012-00-14",
+   "skillId": "onet-building-and-construction",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 3,
+   "prompt": "A retaining wall is planned for a steep bank. What must be involved in the design?",
+   "options": [
+    "The landscape architect alone, based on appearance",
+    "The contractor alone, based on past habits",
+    "The client alone, who knows the site",
+    "An engineer, since structure and drainage matter"
+   ],
+   "answerIndex": 3,
+   "explanation": "Retaining walls carry loads and can fail, so a qualified engineer should check structure and drainage.",
+   "points": 1
+  },
+  {
+   "id": "onet-17-1012-00-15",
+   "skillId": "onet-reading-comprehension",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 1,
+   "prompt": "A specification says, 'Trees shall be planted between October and March, unless the soil is frozen or waterlogged.' The contractor wants to plant in January, and the soil is frozen. What is correct?",
+   "options": [
+    "Delay planting until the soil is no longer frozen",
+    "Plant in January, because it is in the permitted months",
+    "Plant in April instead, since January is wrong",
+    "Plant in the frozen soil with extra water"
+   ],
+   "answerIndex": 0,
+   "explanation": "The window allows planting, but frozen or waterlogged soil is an exception. Planting must wait.",
+   "points": 1
+  },
+  {
+   "id": "onet-17-1012-00-16",
+   "skillId": "onet-reading-comprehension",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 2,
+   "prompt": "The client's brief says, 'The garden must have at least 30% planting by area, and any lawn must be under 20%.' Your plan has 35% planting and 25% lawn. What is the result?",
+   "options": [
+    "It meets both rules",
+    "It meets neither rule",
+    "It meets the lawn rule but not the planting rule",
+    "It meets the planting rule but not the lawn rule"
+   ],
+   "answerIndex": 3,
+   "explanation": "35% planting is above the 30% minimum, but 25% lawn is above the 20% limit. Only the planting rule is met.",
+   "points": 1
+  },
+  {
+   "id": "onet-17-1012-00-17",
+   "skillId": "work-4-a-2-a-4-a-7",
+   "form": "A",
+   "type": "short",
+   "difficulty": 2,
+   "prompt": "A client has a steep, shaded back garden and wants a play area. Explain how you would discuss the design with them.",
+   "checklist": [
+    "Asks about their needs, such as the children's ages, budget and use of the space",
+    "Explains the site limits, such as slope and shade, and shows options with sketches",
+    "Agrees the choice, records decisions and the next steps"
+   ],
+   "points": 3
+  },
+  {
+   "id": "onet-17-1012-00-18",
+   "skillId": "work-4-a-1-b-2-e-12",
+   "form": "A",
+   "type": "short",
+   "difficulty": 2,
+   "prompt": "You have survey data for a hillside project. Explain how you would analyse it for the design.",
+   "checklist": [
+    "Studies slope, drainage, soil and sun or shade on the site",
+    "Identifies the problems and opportunities, such as erosion risk or good views",
+    "Uses the findings to guide the layout and records the data used"
+   ],
+   "points": 3
+  },
+  {
+   "id": "onet-17-1012-00-19",
+   "skillId": "excel",
+   "form": "A",
+   "type": "short",
+   "difficulty": 2,
+   "prompt": "You visit a site to inspect landscape work against the drawings. Explain how you would do it.",
+   "checklist": [
+    "Takes the drawings and specification and checks each item against them",
+    "Records problems with photos and notes, such as wrong plants or poor workmanship",
+    "Reports to the contractor and client with actions and dates for correction"
+   ],
+   "points": 3
+  },
+  {
+   "id": "onet-17-1012-00-20",
+   "skillId": "work-4-a-4-a-2-j-6",
+   "form": "A",
+   "type": "practical",
+   "difficulty": 3,
+   "prompt": "Practical task: A school wants to turn an unused corner of its grounds into a garden for learning. Describe, in order, how you would take the project from the first meeting to the finished design.",
+   "checklist": [
+    "Meets the school to learn the goals, users, budget and rules, and visits the site",
+    "Surveys the site and analyses slope, soil, sun, drainage and access",
+    "Prepares concept options and discusses them with the school",
+    "Develops the chosen design in drawings with plants, materials, costs and a maintenance plan",
+    "Produces the final plans and specification, and checks the work during construction"
+   ],
+   "points": 5
+  }
+ ]
+}

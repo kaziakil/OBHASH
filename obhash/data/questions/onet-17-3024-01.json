@@ -1,0 +1,336 @@
+{
+ "roleId": "onet-17-3024-01",
+ "reviewed": false,
+ "questions": [
+  {
+   "id": "onet-17-3024-01-01",
+   "skillId": "work-4-a-3-a-2-d-2",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 2,
+   "prompt": "When mounting a robotic arm to its steel baseplate, why should you tighten bolts in a criss-cross pattern?",
+   "options": [
+    "Even clamping force",
+    "Faster assembly time with fewer tool turns",
+    "Allows using shorter bolts than specified",
+    "Eliminates the need for locking washers completely"
+   ],
+   "answerIndex": 0,
+   "explanation": "A criss-cross pattern seats the base evenly and prevents warping.",
+   "points": 1
+  },
+  {
+   "id": "onet-17-3024-01-02",
+   "skillId": "work-4-a-3-a-2-d-2",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 3,
+   "prompt": "Before powering a newly installed robot wrist, what should you check on the internal harness?",
+   "options": [
+    "Matches the exact wall color of the cell",
+    "Coiled tightly with zero slack for neatness",
+    "Free of pinch points",
+    "Taped directly onto the hottest motor surface"
+   ],
+   "answerIndex": 2,
+   "explanation": "Pinched cables can short or break during wrist rotation.",
+   "points": 1
+  },
+  {
+   "id": "onet-17-3024-01-03",
+   "skillId": "work-4-a-3-b-5-b-3",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 1,
+   "prompt": "A servo amplifier board shows a burnt resistor and blown fuse. What should you do before replacing the fuse?",
+   "options": [
+    "Find the short circuit",
+    "Install a higher-amp fuse to stop blowing",
+    "Bypass the fuse holder with a copper wire",
+    "Power on repeatedly until the smoke stops"
+   ],
+   "answerIndex": 0,
+   "explanation": "Replacing a fuse without fixing the fault repeats the damage.",
+   "points": 1
+  },
+  {
+   "id": "onet-17-3024-01-04",
+   "skillId": "work-4-a-3-b-5-b-3",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 2,
+   "prompt": "Which tool is best for removing a multi-pin through-hole component from a robot controller PCB?",
+   "options": [
+    "Diagonal wire cutters applied to the board",
+    "Desoldering pump",
+    "Standard flathead screwdriver used as a pry",
+    "Heavy ball-peen hammer to tap the pins out"
+   ],
+   "answerIndex": 1,
+   "explanation": "A desoldering pump clears molten solder safely without lifting pads.",
+   "points": 1
+  },
+  {
+   "id": "onet-17-3024-01-05",
+   "skillId": "work-4-a-2-b-1-b-1",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 2,
+   "prompt": "A robot arm repeatedly drops parts at the exact same pick point. What is the most likely cause?",
+   "options": [
+    "Factory floor concrete color beneath the cell",
+    "Operator laptop wallpaper image or theme",
+    "Distance from the robot to the breakroom door",
+    "Gripper pressure or alignment"
+   ],
+   "answerIndex": 3,
+   "explanation": "Consistent drops point to gripper clamping force, wear, or position drift.",
+   "points": 1
+  },
+  {
+   "id": "onet-17-3024-01-06",
+   "skillId": "work-4-a-2-b-1-b-1",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 3,
+   "prompt": "A robot stops mid-cycle with a \"following error\" fault. What does this mean?",
+   "options": [
+    "Battery voltage is too high in the pendant",
+    "Lagging behind target position",
+    "Teach pendant screen brightness is set too low",
+    "Network cable is plugged into the wrong room"
+   ],
+   "answerIndex": 1,
+   "explanation": "A following error means actual axis position lagged beyond the allowed limit.",
+   "points": 1
+  },
+  {
+   "id": "onet-17-3024-01-07",
+   "skillId": "excel",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 1,
+   "prompt": "Cells C2:C15 list robot cycle times in seconds. Which Excel formula calculates the average cycle time?",
+   "options": [
+    "=SUM(C2:C15) to add every cycle time together",
+    "=MEDIAN(C2:C15) to find only the middle value",
+    "=AVERAGE(C2:C15)",
+    "=MODE(C2:C15) to find the most frequent time"
+   ],
+   "answerIndex": 2,
+   "explanation": "AVERAGE calculates the arithmetic mean of the range.",
+   "points": 1
+  },
+  {
+   "id": "onet-17-3024-01-08",
+   "skillId": "excel",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 2,
+   "prompt": "You want to highlight every downtime event in column E greater than 30 minutes automatically. Which Excel feature should you use?",
+   "options": [
+    "Data Validation to block typing numbers",
+    "Freeze Panes to lock the top header row",
+    "Print Area to crop the spreadsheet page",
+    "Conditional Formatting"
+   ],
+   "answerIndex": 3,
+   "explanation": "Conditional Formatting changes cell styling based on rules.",
+   "points": 1
+  },
+  {
+   "id": "onet-17-3024-01-09",
+   "skillId": "sw-microsoft-powerpoint",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 2,
+   "prompt": "When creating a PowerPoint slide to show a robot cell failure trend to managers, what works best?",
+   "options": [
+    "Full paragraph copied from the maintenance log",
+    "Ten small photos overlapping with no captions",
+    "Bright flashing animations on every bullet line",
+    "Simple chart and takeaway"
+   ],
+   "answerIndex": 3,
+   "explanation": "Managers need a clear visual chart and one concise takeaway.",
+   "points": 1
+  },
+  {
+   "id": "onet-17-3024-01-10",
+   "skillId": "sw-microsoft-powerpoint",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 3,
+   "prompt": "Which PowerPoint layout best compares before-and-after cycle times side by side?",
+   "options": [
+    "Blank slide with randomly placed text boxes",
+    "Title Slide containing only the presentation date",
+    "Two Content",
+    "Section Header with no space for data"
+   ],
+   "answerIndex": 2,
+   "explanation": "Two Content aligns comparisons cleanly side by side.",
+   "points": 1
+  },
+  {
+   "id": "onet-17-3024-01-11",
+   "skillId": "onet-computers-and-electronics",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 1,
+   "prompt": "What is the main purpose of a robot's emergency stop (E-stop) circuit?",
+   "options": [
+    "Stop hazardous motion fast",
+    "Save electricity during scheduled lunch breaks",
+    "Slow the robot down for easier video recording",
+    "Reset all software fault logs automatically"
+   ],
+   "answerIndex": 0,
+   "explanation": "E-stop circuits immediately cut hazardous motion power.",
+   "points": 1
+  },
+  {
+   "id": "onet-17-3024-01-12",
+   "skillId": "onet-computers-and-electronics",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 2,
+   "prompt": "A robot uses a 24 V DC digital input module. What happens if you connect a 120 V AC sensor output to it?",
+   "options": [
+    "Faster response speed from the connected sensor",
+    "Input module damage",
+    "Automatic conversion to a safe DC signal",
+    "No effect on either the sensor or module"
+   ],
+   "answerIndex": 1,
+   "explanation": "Applying 120 V AC to a 24 V DC input destroys the module.",
+   "points": 1
+  },
+  {
+   "id": "onet-17-3024-01-13",
+   "skillId": "onet-engineering-and-technology",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 2,
+   "prompt": "What does the term \"payload\" refer to on a robot datasheet?",
+   "options": [
+    "Total weight of the robot arm itself",
+    "Maximum speed of the base rotation axis",
+    "Maximum liftable weight",
+    "Length of the main teach pendant cable"
+   ],
+   "answerIndex": 2,
+   "explanation": "Payload is the maximum mass the robot wrist can safely carry.",
+   "points": 1
+  },
+  {
+   "id": "onet-17-3024-01-14",
+   "skillId": "onet-engineering-and-technology",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 3,
+   "prompt": "Which coordinate frame moves relative to the robot's gripper or end-of-arm tool?",
+   "options": [
+    "Tool frame",
+    "World frame fixed to the factory floor",
+    "Base frame fixed at the robot mounting plate",
+    "User frame fixed to a nearby conveyor"
+   ],
+   "answerIndex": 0,
+   "explanation": "Tool frame tracks orientation and motion relative to the gripper.",
+   "points": 1
+  },
+  {
+   "id": "onet-17-3024-01-15",
+   "skillId": "onet-troubleshooting",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 1,
+   "prompt": "A robot loses its axis zero positions every time main power is turned off. What is the first item to check?",
+   "options": [
+    "Main factory circuit breaker panel rating",
+    "Encoder backup battery",
+    "Hydraulic oil viscosity inside the gearbox",
+    "Air pressure regulator on the tool gripper"
+   ],
+   "answerIndex": 1,
+   "explanation": "Dead backup batteries cause robots to lose mastering data at power-down.",
+   "points": 1
+  },
+  {
+   "id": "onet-17-3024-01-16",
+   "skillId": "onet-troubleshooting",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 2,
+   "prompt": "During troubleshooting, you change three parameters at once and the fault disappears. What is the downside?",
+   "options": [
+    "The robot will automatically run twice as fast",
+    "Warranty coverage permanently doubles in length",
+    "Power consumption drops to zero immediately",
+    "Unknown root cause"
+   ],
+   "answerIndex": 3,
+   "explanation": "Changing one variable at a time isolates the true cause.",
+   "points": 1
+  },
+  {
+   "id": "onet-17-3024-01-17",
+   "skillId": "work-4-a-3-b-5-b-3",
+   "form": "A",
+   "type": "short",
+   "difficulty": 2,
+   "prompt": "List 3 steps to take when replacing a faulty PCB inside a robot controller.",
+   "checklist": [
+    "Power down, lock out, and wait for capacitors to discharge",
+    "Wear an ESD wrist strap and photograph wire connections first",
+    "Install the replacement PCB, reconnect labeled cables, and verify power-up"
+   ],
+   "points": 3
+  },
+  {
+   "id": "onet-17-3024-01-18",
+   "skillId": "work-4-a-2-b-1-b-1",
+   "form": "A",
+   "type": "short",
+   "difficulty": 2,
+   "prompt": "List 3 systematic steps to diagnose why a robot arm fails to complete a cycle.",
+   "checklist": [
+    "Read the exact fault code and check which step stopped",
+    "Inspect affected sensors, grippers, and cables for physical faults",
+    "Check power, air pressure, and manual jog response to isolate the cause"
+   ],
+   "points": 3
+  },
+  {
+   "id": "onet-17-3024-01-19",
+   "skillId": "excel",
+   "form": "A",
+   "type": "short",
+   "difficulty": 2,
+   "prompt": "List 3 ways to present robot downtime data effectively in Excel.",
+   "checklist": [
+    "Track date, fault code, duration, and root cause in separate columns",
+    "Use PivotTables or SUMIF to total downtime by fault category",
+    "Plot a bar or Pareto chart showing the top causes of downtime"
+   ],
+   "points": 3
+  },
+  {
+   "id": "onet-17-3024-01-20",
+   "skillId": "work-4-a-3-a-2-d-2",
+   "form": "A",
+   "type": "practical",
+   "difficulty": 3,
+   "prompt": "Practical task: Assemble and mechanically mount an end-of-arm gripper onto a robotic arm wrist.",
+   "checklist": [
+    "Confirm power is off and the robot is locked out safely",
+    "Verify the mounting bolt pattern, dowel pins, and gasket match",
+    "Tighten mounting bolts evenly in a criss-cross pattern to spec",
+    "Connect and secure air/power cables with slack for full wrist rotation",
+    "Perform a slow test check for clearance and proper gripper actuation"
+   ],
+   "points": 5
+  }
+ ]
+}

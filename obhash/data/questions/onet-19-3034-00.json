@@ -1,0 +1,336 @@
+{
+ "roleId": "onet-19-3034-00",
+ "reviewed": false,
+ "questions": [
+  {
+   "id": "onet-19-3034-00-01",
+   "skillId": "work-4-a-4-b-1-c-4",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 2,
+   "prompt": "An outside therapist calls asking for a student's school testing results. What must you confirm before sharing any records?",
+   "options": [
+    "That the caller sounds polite and professional on the phone",
+    "That the teacher agrees the therapist seems trustworthy",
+    "Written parent or guardian consent to release those records",
+    "Whether the student received good grades in math last term"
+   ],
+   "answerIndex": 2,
+   "explanation": "Confidential student records can only be shared with external providers after written consent from a parent or guardian. Verbal assurances or politeness are not enough.",
+   "points": 1
+  },
+  {
+   "id": "onet-19-3034-00-02",
+   "skillId": "work-4-a-4-b-1-c-4",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 3,
+   "prompt": "A parent brings a private clinic evaluation that disagrees with the school's test results. How should the school team handle it?",
+   "options": [
+    "Review the outside report carefully alongside school data",
+    "Reject the private report automatically without reading it",
+    "Replace all school records immediately with no team review",
+    "Ask the parent to pay for a third private clinic evaluation"
+   ],
+   "answerIndex": 0,
+   "explanation": "Teams must consider outside evaluations together with classroom observations and school assessments. Rejecting or blindly replacing data prevents accurate planning.",
+   "points": 1
+  },
+  {
+   "id": "onet-19-3034-00-03",
+   "skillId": "work-4-a-4-b-1-c-5",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 1,
+   "prompt": "A student shows repeated unexplained bruises and tells you someone hurts them at home. What is your immediate duty?",
+   "options": [
+    "Report the suspected abuse to proper authorities promptly",
+    "Wait until the end of the school year to monitor progress",
+    "Promise the student you will keep it a secret forever",
+    "Call the suspected caregiver first to investigate yourself"
+   ],
+   "answerIndex": 0,
+   "explanation": "Suspected child abuse requires prompt reporting to authorized child protection agencies. Promising secrecy or investigating personally can put the child at greater risk.",
+   "points": 1
+  },
+  {
+   "id": "onet-19-3034-00-04",
+   "skillId": "work-4-a-4-b-1-c-5",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 2,
+   "prompt": "When sharing information with child protection or safety officers about a student at risk, what should you provide?",
+   "options": [
+    "Personal opinions about the family neighborhood background",
+    "Unrelated grades from three years ago that show no risk",
+    "Gossip overheard from other students in the hallway",
+    "Only factual observations needed for child safety"
+   ],
+   "answerIndex": 3,
+   "explanation": "Reports should stick to objective facts, dates, and direct observations relevant to safety. Rumors and unrelated history undermine the report and privacy.",
+   "points": 1
+  },
+  {
+   "id": "onet-19-3034-00-05",
+   "skillId": "work-4-a-2-a-4-g-5",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 2,
+   "prompt": "A student scores low on a timed reading test but answers accurately when given extra time in class. What does this pattern suggest?",
+   "options": [
+    "Processing speed or test anxiety may affect timed scores",
+    "The student cannot understand written words under any case",
+    "Classroom work is unreliable and should be ignored completely",
+    "The student needs no reading support at all this year"
+   ],
+   "answerIndex": 0,
+   "explanation": "Strong accuracy without time pressure points to speed, fluency, or anxiety rather than inability to comprehend. Classroom data is essential context for test scores.",
+   "points": 1
+  },
+  {
+   "id": "onet-19-3034-00-06",
+   "skillId": "work-4-a-2-a-4-g-5",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 3,
+   "prompt": "After six weeks of a behavior chart, a student's classroom interruptions dropped from ten per day to two. How should you evaluate the plan?",
+   "options": [
+    "Stop the plan tomorrow because interruptions are now lower",
+    "Discard the chart data because two interruptions still occur",
+    "Continue monitoring and plan a gradual fade when stable",
+    "Double the punishment level until interruptions hit zero"
+   ],
+   "answerIndex": 2,
+   "explanation": "A sharp drop shows the intervention works, so continuing to monitor and gradually fading supports long-term success. Stopping abruptly often causes behavior to rebound.",
+   "points": 1
+  },
+  {
+   "id": "onet-19-3034-00-07",
+   "skillId": "onet-psychology",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 1,
+   "prompt": "A second grader acts out mostly right before silent math worksheets. In a behavior review, what is the worksheet called?",
+   "options": [
+    "A consequence",
+    "An antecedent",
+    "A reinforcer",
+    "A baseline"
+   ],
+   "answerIndex": 1,
+   "explanation": "An antecedent is what happens right before a behavior and may trigger it. Knowing the trigger helps teachers adjust support before problems start.",
+   "points": 1
+  },
+  {
+   "id": "onet-19-3034-00-08",
+   "skillId": "onet-psychology",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 2,
+   "prompt": "A student keeps interrupting during group work to get teacher attention. Which classroom strategy usually works best?",
+   "options": [
+    "Give a long lecture in front of the class each time",
+    "Send the student to the hallway for the entire lesson",
+    "Remove all group work for the rest of the term",
+    "Praise raised hands and keep redirects brief and neutral"
+   ],
+   "answerIndex": 3,
+   "explanation": "Reinforcing the desired behavior while minimizing attention for interruptions addresses the function of the behavior. Long lectures can accidentally reward attention-seeking.",
+   "points": 1
+  },
+  {
+   "id": "onet-19-3034-00-09",
+   "skillId": "onet-therapy-and-counseling",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 2,
+   "prompt": "A shy middle schooler refuses to speak during group counseling. What is the most supportive first step?",
+   "options": [
+    "Force the student to answer the first question aloud",
+    "Offer low-pressure ways to join and check in privately",
+    "Remove the student from school counseling immediately",
+    "Tell the class the student is being uncooperative"
+   ],
+   "answerIndex": 1,
+   "explanation": "Low-pressure participation and private check-ins build trust and lower anxiety. Forcing speech often increases withdrawal.",
+   "points": 1
+  },
+  {
+   "id": "onet-19-3034-00-10",
+   "skillId": "onet-therapy-and-counseling",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 3,
+   "prompt": "A student in counseling mentions intense bullying that happens daily during lunch. What should you do next?",
+   "options": [
+    "Advise the student to fight back after school today",
+    "Keep the bullying secret so the student does not worry",
+    "Ignore it unless the student gets hurt in your office",
+    "Support the student and coordinate a school safety plan"
+   ],
+   "answerIndex": 3,
+   "explanation": "Safety requires involving appropriate school staff to stop bullying while supporting the student emotionally. Advising retaliation or keeping it secret raises risk.",
+   "points": 1
+  },
+  {
+   "id": "onet-19-3034-00-11",
+   "skillId": "onet-reading-comprehension",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 1,
+   "prompt": "A plan states: \"Provide preferential seating near the teacher and break multi-step directions into single written steps.\" What should the teacher do?",
+   "options": [
+    "Seat the student at the back and give verbal lists only",
+    "Grade the student on a different curriculum every week",
+    "Seat the student closer and give one written step at a time",
+    "Remove all written instructions from classroom assignments"
+   ],
+   "answerIndex": 2,
+   "explanation": "The plan directly specifies closer seating and single written steps. Giving verbal lists only contradicts the accommodation.",
+   "points": 1
+  },
+  {
+   "id": "onet-19-3034-00-12",
+   "skillId": "onet-reading-comprehension",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 2,
+   "prompt": "A note reads: \"Absent 18 days this term; reading growth stalled despite small-group tutoring three times weekly.\" What is the best interpretation?",
+   "options": [
+    "Small-group tutoring clearly caused the absences",
+    "The student cannot benefit from reading support",
+    "Frequent absences may limit the impact of tutoring",
+    "Attendance has no link to classroom reading gains"
+   ],
+   "answerIndex": 2,
+   "explanation": "Missing 18 days cuts down instructional time, which likely weakens tutoring impact. The note does not prove tutoring caused the absences.",
+   "points": 1
+  },
+  {
+   "id": "onet-19-3034-00-13",
+   "skillId": "work-4-a-3-b-6-c-4",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 2,
+   "prompt": "You are writing a psychological report for both teachers and parents. How should you present test scores?",
+   "options": [
+    "Use plain language, explain ranges, and tie to classroom steps",
+    "List raw standard scores with no explanation or recommendations",
+    "Use heavy technical jargon so the report sounds more expert",
+    "Hide low scores so parents do not feel upset during meetings"
+   ],
+   "answerIndex": 0,
+   "explanation": "Plain explanations paired with practical strategies make reports useful for families and educators. Jargon or raw numbers alone fail to guide support.",
+   "points": 1
+  },
+  {
+   "id": "onet-19-3034-00-14",
+   "skillId": "work-4-a-3-b-6-c-4",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 3,
+   "prompt": "Before finalizing a special education report, you realize one classroom observation date is missing. What should you do?",
+   "options": [
+    "Guess a date from memory so the report finishes today",
+    "Verify the exact date in your notes before finalizing",
+    "Remove the entire observation section from the report",
+    "Ask the parent to pick a date that sounds right"
+   ],
+   "answerIndex": 1,
+   "explanation": "Accurate dates keep official records reliable and defensible. Guessing a date introduces factual errors into a formal school document.",
+   "points": 1
+  },
+  {
+   "id": "onet-19-3034-00-15",
+   "skillId": "work-4-a-3-b-6-h-9",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 1,
+   "prompt": "Where should confidential student psychological test protocols be stored?",
+   "options": [
+    "On an unlocked desk in the main hallway office",
+    "In a locked cabinet or encrypted system with limited access",
+    "Inside the student's everyday homework folder",
+    "On a shared classroom shelf beside story books"
+   ],
+   "answerIndex": 1,
+   "explanation": "Locked or encrypted storage protects both student privacy and test security. Leaving protocols in open areas risks unauthorized viewing.",
+   "points": 1
+  },
+  {
+   "id": "onet-19-3034-00-16",
+   "skillId": "work-4-a-3-b-6-h-9",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 2,
+   "prompt": "A teacher asks to keep a copy of a student's raw IQ test booklet in the classroom desk. What should you do?",
+   "options": [
+    "Give the full booklet so the teacher can practice items",
+    "Email photos of every test page to the teacher",
+    "Place the booklet inside the student's locker overnight",
+    "Decline and share a summary of relevant classroom needs"
+   ],
+   "answerIndex": 3,
+   "explanation": "Test security and privacy restrict raw test materials from general classroom storage. Summaries give teachers what they need without exposing protected items.",
+   "points": 1
+  },
+  {
+   "id": "onet-19-3034-00-17",
+   "skillId": "work-4-a-4-b-1-c-5",
+   "form": "A",
+   "type": "short",
+   "difficulty": 2,
+   "prompt": "You must submit a mandatory report after a student discloses neglect at home. In 2 to 5 sentences, state what information you should include and how you should protect confidentiality.",
+   "checklist": [
+    "Includes objective facts, exact student words, dates, and observable signs",
+    "Submits the report promptly to the designated child protection authority",
+    "Limits discussion to essential staff on a need-to-know basis"
+   ],
+   "points": 3
+  },
+  {
+   "id": "onet-19-3034-00-18",
+   "skillId": "work-4-a-2-a-4-g-5",
+   "form": "A",
+   "type": "short",
+   "difficulty": 2,
+   "prompt": "A fourth grader has strong oral answers but fails written tests in all subjects. In 2 to 5 sentences, explain how you would interpret this gap and what you would check next.",
+   "checklist": [
+    "Notes that the gap suggests a writing, spelling, or reading barrier rather than low knowledge",
+    "Reviews classroom work samples, vision/hearing checks, and writing assessments",
+    "Recommends checking how language or attention affects written output"
+   ],
+   "points": 3
+  },
+  {
+   "id": "onet-19-3034-00-19",
+   "skillId": "onet-psychology",
+   "form": "A",
+   "type": "short",
+   "difficulty": 2,
+   "prompt": "A first grader refuses to enter class every morning and cries at the door. In 2 to 5 sentences, describe how you would start investigating the cause of the behavior.",
+   "checklist": [
+    "Observes what happens before, during, and after the morning drop-off",
+    "Gathers input from both the teacher and parents about routines and changes",
+    "Identifies the likely function such as escape, anxiety, or seeking comfort"
+   ],
+   "points": 3
+  },
+  {
+   "id": "onet-19-3034-00-20",
+   "skillId": "work-4-a-4-b-1-c-4",
+   "form": "A",
+   "type": "practical",
+   "difficulty": 3,
+   "prompt": "Practical task: A parent asks you to coordinate with their child's pediatrician and private speech therapist to update a school support plan. List the steps, in order, to share information legally and build a aligned plan.",
+   "checklist": [
+    "Obtains signed, specific written consent from the parent to speak with each provider",
+    "Confirms exactly what records and topics the parent authorizes to share",
+    "Contacts each provider securely to gather relevant findings and recommendations",
+    "Integrates outside input with school observations and testing data",
+    "Convenes the school team and parent to update the plan and document agreements"
+   ],
+   "points": 5
+  }
+ ]
+}

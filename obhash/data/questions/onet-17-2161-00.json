@@ -1,0 +1,336 @@
+{
+ "roleId": "onet-17-2161-00",
+ "reviewed": false,
+ "questions": [
+  {
+   "id": "onet-17-2161-00-01",
+   "skillId": "work-4-a-3-b-2-c-4",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 2,
+   "prompt": "When designing radiation shielding for a reactor compartment, which factor matters most for attenuating high-energy gamma rays?",
+   "options": [
+    "The outer paint color of the shield",
+    "High-density material thickness",
+    "Adding thin wooden decorative panels",
+    "Increasing room air temperature slightly"
+   ],
+   "answerIndex": 1,
+   "explanation": "Dense materials such as lead or concrete absorb gamma radiation effectively.",
+   "points": 1
+  },
+  {
+   "id": "onet-17-2161-00-02",
+   "skillId": "work-4-a-3-b-2-c-4",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 3,
+   "prompt": "Why does a reactor core design include negative reactivity feedback as temperature rises?",
+   "options": [
+    "Self-limiting power stability",
+    "To make startup faster with no controls",
+    "To increase fuel temperature indefinitely",
+    "To stop all cooling water circulation"
+   ],
+   "answerIndex": 0,
+   "explanation": "Negative feedback naturally slows the chain reaction if core temperature rises unexpectedly.",
+   "points": 1
+  },
+  {
+   "id": "onet-17-2161-00-03",
+   "skillId": "work-4-a-1-a-2-k-6",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 1,
+   "prompt": "During routine compliance monitoring, a pressure gauge diverges from a redundant sensor measuring the same loop. What should you do first?",
+   "options": [
+    "Ignore the higher reading and assume it is fine",
+    "Follow procedures to verify both instruments",
+    "Disconnect the backup sensor permanently",
+    "Override the alarm without logging the event"
+   ],
+   "answerIndex": 1,
+   "explanation": "Diverging redundant sensors must be verified and logged per operating procedures.",
+   "points": 1
+  },
+  {
+   "id": "onet-17-2161-00-04",
+   "skillId": "work-4-a-1-a-2-k-6",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 2,
+   "prompt": "An audit finds an overdue maintenance record on a safety-related cooling valve. What is the correct compliance response?",
+   "options": [
+    "Backdate the form to match the schedule",
+    "Delete the overdue ticket from the system",
+    "Hide the record during the inspector visit",
+    "Log the gap and complete required review"
+   ],
+   "answerIndex": 3,
+   "explanation": "Safety compliance requires transparent logging, corrective action, and formal review.",
+   "points": 1
+  },
+  {
+   "id": "onet-17-2161-00-05",
+   "skillId": "work-4-a-4-a-7-c-2",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 2,
+   "prompt": "A secondary cooling pump shows rising vibration and bearing temperature during steady power operation. What is your first operational priority?",
+   "options": [
+    "Assess limits and follow response procedure",
+    "Shut off the vibration alarm and keep running",
+    "Increase reactor power to compensate",
+    "Wait for the bearing to seize before acting"
+   ],
+   "answerIndex": 0,
+   "explanation": "Monitoring technical limits and following abnormal operating procedures protects plant safety.",
+   "points": 1
+  },
+  {
+   "id": "onet-17-2161-00-06",
+   "skillId": "work-4-a-4-a-7-c-2",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 3,
+   "prompt": "If an abnormal transient exceeds established safety limits, what action must take priority?",
+   "options": [
+    "Call a design meeting for next week",
+    "Initiate plant shutdown per procedure",
+    "Disable automatic protection systems first",
+    "Continue full power output to meet demand"
+   ],
+   "answerIndex": 1,
+   "explanation": "Protecting safety margins by initiating a controlled shutdown takes priority over power output.",
+   "points": 1
+  },
+  {
+   "id": "onet-17-2161-00-07",
+   "skillId": "excel",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 1,
+   "prompt": "In Excel, you track daily thermal efficiency values in column C. Which function checks if a value in C2 is below 0.30 and displays Flag?",
+   "options": [
+    "SUM(C2:C10)",
+    "COUNT(C2:C10)",
+    "IF(C2<0.30,\"Flag\",\"OK\")",
+    "PROPER(C2)"
+   ],
+   "answerIndex": 2,
+   "explanation": "IF evaluates a condition and returns one label when true and another when false.",
+   "points": 1
+  },
+  {
+   "id": "onet-17-2161-00-08",
+   "skillId": "excel",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 2,
+   "prompt": "You have reactor coolant temperature readings every minute in Excel. Which chart type best shows trends over time?",
+   "options": [
+    "Line chart",
+    "Pie chart",
+    "Radar chart",
+    "Doughnut chart"
+   ],
+   "answerIndex": 0,
+   "explanation": "Line charts clearly display continuous time-series data and drift trends.",
+   "points": 1
+  },
+  {
+   "id": "onet-17-2161-00-09",
+   "skillId": "python-pandas",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 2,
+   "prompt": "In Python, you want to read a CSV file of sensor logs into a pandas DataFrame. Which function is used?",
+   "options": [
+    "pd.to_excel(\"logs.csv\")",
+    "pd.DataFrame.plot(\"logs.csv\")",
+    "pd.concat(\"logs.csv\")",
+    "pd.read_csv(\"logs.csv\")"
+   ],
+   "answerIndex": 3,
+   "explanation": "pd.read_csv parses comma-separated text files directly into a DataFrame.",
+   "points": 1
+  },
+  {
+   "id": "onet-17-2161-00-10",
+   "skillId": "python-pandas",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 3,
+   "prompt": "A Python script calculates decay heat using numpy. Which function computes the natural exponential e to the power of x?",
+   "options": [
+    "np.log10(x)",
+    "np.sqrt(x)",
+    "np.abs(x)",
+    "np.exp(x)"
+   ],
+   "answerIndex": 3,
+   "explanation": "np.exp(x) calculates the exponential function used in radioactive decay equations.",
+   "points": 1
+  },
+  {
+   "id": "onet-17-2161-00-11",
+   "skillId": "onet-engineering-and-technology",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 1,
+   "prompt": "Why do nuclear plants rely on defense-in-depth with multiple independent barriers?",
+   "options": [
+    "Reduce the number of instruments needed",
+    "Prevent single-point failure release",
+    "Avoid doing any routine safety testing",
+    "Allow operators to bypass all alarms"
+   ],
+   "answerIndex": 1,
+   "explanation": "Independent barriers ensure a single failure does not lead to uncontrolled release.",
+   "points": 1
+  },
+  {
+   "id": "onet-17-2161-00-12",
+   "skillId": "onet-engineering-and-technology",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 2,
+   "prompt": "Why is decay heat removal still required right after a reactor shuts down?",
+   "options": [
+    "Control rods generate massive electrical power",
+    "Cooling water turns directly into fuel",
+    "Fission products keep releasing heat",
+    "Turbines spin faster after shutdown"
+   ],
+   "answerIndex": 2,
+   "explanation": "Radioactive fission products continue to decay and emit heat after the chain reaction stops.",
+   "points": 1
+  },
+  {
+   "id": "onet-17-2161-00-13",
+   "skillId": "onet-physics",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 2,
+   "prompt": "In nuclear physics, what particle triggers fission in a standard thermal uranium-235 reactor?",
+   "options": [
+    "High-energy gamma photon",
+    "Stable helium atom nucleus",
+    "Negatively charged outer electron",
+    "Slow (thermal) neutron"
+   ],
+   "answerIndex": 3,
+   "explanation": "Thermal neutrons have a high probability of inducing fission in uranium-235.",
+   "points": 1
+  },
+  {
+   "id": "onet-17-2161-00-14",
+   "skillId": "onet-physics",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 3,
+   "prompt": "What does a moderator such as water or graphite do inside a thermal reactor core?",
+   "options": [
+    "Slows down fast neutrons",
+    "Absorbs all neutrons to stop fission",
+    "Replaces the need for containment walls",
+    "Converts spent fuel into cold water"
+   ],
+   "answerIndex": 0,
+   "explanation": "Moderators slow fast neutrons so they can sustain the fission chain reaction efficiently.",
+   "points": 1
+  },
+  {
+   "id": "onet-17-2161-00-15",
+   "skillId": "onet-science",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 1,
+   "prompt": "During a test, measured heat balance diverges from neutron flux readings. What scientific practice helps resolve the discrepancy?",
+   "options": [
+    "Modify the data until both numbers match",
+    "Ignore whichever instrument is newer",
+    "Check instrument calibration and heat loss",
+    "Remove the temperature sensors completely"
+   ],
+   "answerIndex": 2,
+   "explanation": "Systematically checking calibrations and assumptions finds the physical cause of disagreement.",
+   "points": 1
+  },
+  {
+   "id": "onet-17-2161-00-16",
+   "skillId": "onet-science",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 2,
+   "prompt": "A model predicts lower cladding temperature than thermocouple data shows during a transient. What should you do before trusting the model?",
+   "options": [
+    "Force the plant sensors to match the model",
+    "Publish the model as fully verified anyway",
+    "Validate model inputs and assumptions",
+    "Skip peer review to save project time"
+   ],
+   "answerIndex": 2,
+   "explanation": "Discrepancies between models and measurements require checking inputs, boundary conditions, and physics assumptions.",
+   "points": 1
+  },
+  {
+   "id": "onet-17-2161-00-17",
+   "skillId": "work-4-a-1-a-2-k-6",
+   "form": "A",
+   "type": "short",
+   "difficulty": 2,
+   "prompt": "During routine compliance monitoring, a safety parameter approaches an administrative limit. List three actions to take.",
+   "checklist": [
+    "Verify the reading using redundant instrumentation and logs",
+    "Notify operations leadership and follow the abnormal procedure",
+    "Document the event and track corrective actions until resolved"
+   ],
+   "points": 3
+  },
+  {
+   "id": "onet-17-2161-00-18",
+   "skillId": "work-4-a-4-a-7-c-2",
+   "form": "A",
+   "type": "short",
+   "difficulty": 2,
+   "prompt": "A plant faces unexpected loss of one secondary cooling loop during power operation. List three steps to resolve the problem.",
+   "checklist": [
+    "Stabilize reactor power and verify backup cooling availability",
+    "Isolate the faulted loop using approved operating procedures",
+    "Investigate root cause before authorizing return to normal operation"
+   ],
+   "points": 3
+  },
+  {
+   "id": "onet-17-2161-00-19",
+   "skillId": "excel",
+   "form": "A",
+   "type": "short",
+   "difficulty": 2,
+   "prompt": "You have an Excel sheet of weekly radiation area survey readings across 20 zones. List three ways to review compliance quickly.",
+   "checklist": [
+    "Apply conditional formatting to highlight readings near or above thresholds",
+    "Use MAX and AVERAGE formulas to compare against past weeks",
+    "Verify missing entries and confirm date/zone labels are complete"
+   ],
+   "points": 3
+  },
+  {
+   "id": "onet-17-2161-00-20",
+   "skillId": "work-4-a-3-b-2-c-4",
+   "form": "A",
+   "type": "practical",
+   "difficulty": 3,
+   "prompt": "Practical task: Draft a conceptual design review checklist for adding a radiation shield around a new maintenance access port.",
+   "checklist": [
+    "Identify radiation source types and expected energy levels",
+    "Select suitable shielding materials, density, and thickness",
+    "Verify structural support, access clearances, and maintenance ergonomics",
+    "Include radiation monitoring points and safety interlocks if needed",
+    "Document assumptions, calculations, and independent peer review sign-off"
+   ],
+   "points": 5
+  }
+ ]
+}

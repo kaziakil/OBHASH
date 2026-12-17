@@ -1,0 +1,336 @@
+{
+ "roleId": "onet-21-1014-00",
+ "reviewed": false,
+ "questions": [
+  {
+   "id": "onet-21-1014-00-01",
+   "skillId": "work-4-a-3-b-6-h-6",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 2,
+   "prompt": "After a counseling session, you update a client's service record. What should you write in the progress note?",
+   "options": [
+    "Write a detailed story of every event the client mentioned during the hour",
+    "Record your personal guess about why the client reacted with strong anger",
+    "Note observed behavior, agreed goals, and next steps in clear, objective terms",
+    "Leave out session notes until the client finishes all planned counseling visits"
+   ],
+   "answerIndex": 2,
+   "explanation": "Objective notes on behavior, goals, and next steps keep records accurate and useful for care. Personal guesses or delayed notes reduce record quality.",
+   "points": 1
+  },
+  {
+   "id": "onet-21-1014-00-02",
+   "skillId": "work-4-a-3-b-6-h-6",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 3,
+   "prompt": "A client asks to view their service record during a routine check-in. What is the best first step?",
+   "options": [
+    "Share the record right away and explain each note during the meeting",
+    "Refuse the request completely because service records belong only to staff",
+    "Ask the client to write a new request explaining why they want the notes",
+    "Hand over the original paper file so the client can take it home to read"
+   ],
+   "answerIndex": 0,
+   "explanation": "Reviewing records together in session supports transparency while keeping the record safe. Refusing outright or letting original files leave can harm care or security.",
+   "points": 1
+  },
+  {
+   "id": "onet-21-1014-00-03",
+   "skillId": "work-4-a-3-b-6-k-1",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 1,
+   "prompt": "You finish writing a client's treatment note on a shared clinic computer. What should you do before leaving your desk?",
+   "options": [
+    "Leave the screen open so a teammate can find the file faster later",
+    "Save a copy of the client note to the public desktop folder for backup",
+    "Print the note and leave it on the desk until you return from break",
+    "Log out of your account and lock the screen so others cannot see it"
+   ],
+   "answerIndex": 3,
+   "explanation": "Logging out and locking the screen protects client privacy on shared devices. Leaving notes visible or on public folders exposes sensitive information.",
+   "points": 1
+  },
+  {
+   "id": "onet-21-1014-00-04",
+   "skillId": "work-4-a-3-b-6-k-1",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 2,
+   "prompt": "You notice a missing page in a client's paper chart before an appointment. How should you handle this?",
+   "options": [
+    "Create a new page from memory and pretend nothing was missing earlier",
+    "Cancel the session immediately and tell the client the chart is lost",
+    "Document the missing page, check recent files, and follow clinic reporting steps",
+    "Ask the client to bring their own copies of past clinic forms to the visit"
+   ],
+   "answerIndex": 2,
+   "explanation": "Documenting the gap and following clinic steps protects record integrity without blaming the client. Guessing from memory creates inaccurate clinical records.",
+   "points": 1
+  },
+  {
+   "id": "onet-21-1014-00-05",
+   "skillId": "work-4-a-4-b-6-j-7",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 2,
+   "prompt": "A client feels overwhelmed by family conflict and job stress and asks what to do. How do you respond?",
+   "options": [
+    "Tell the client to quit their job right away so family stress will drop",
+    "Change the topic to lighter hobbies so the client stops feeling upset",
+    "Explore options with the client and help them weigh choices and coping steps",
+    "Give a strict list of rules that the client must follow every single day"
+   ],
+   "answerIndex": 2,
+   "explanation": "Helping the client explore options and coping steps builds lasting problem-solving skills. Making big life decisions for the client or avoiding distress does not.",
+   "points": 1
+  },
+  {
+   "id": "onet-21-1014-00-06",
+   "skillId": "work-4-a-4-b-6-j-7",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 3,
+   "prompt": "A client blames a partner for every argument and refuses to look at their own role. How should you proceed?",
+   "options": [
+    "Argue with the client until they admit their part in the conflicts",
+    "Validate feelings first, then gently ask how patterns affect both people",
+    "Agree completely that the partner is the only cause of the trouble",
+    "End counseling for the day because the client is not ready to change"
+   ],
+   "answerIndex": 1,
+   "explanation": "Validating feelings builds trust while gentle reflection opens insight into relationship patterns. Arguing creates resistance, and simply agreeing blocks growth.",
+   "points": 1
+  },
+  {
+   "id": "onet-21-1014-00-07",
+   "skillId": "onet-therapy-and-counseling",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 1,
+   "prompt": "In a first counseling session, a client seems nervous and quiet. What helps build a working relationship?",
+   "options": [
+    "Read through a long list of clinic rules before asking how they feel",
+    "Interrupt quiet moments quickly with advice so the silence ends fast",
+    "Ask rapid-fire questions like an intake exam with no warmth",
+    "Greet the client warmly, explain session privacy, and listen without rush"
+   ],
+   "answerIndex": 3,
+   "explanation": "A warm greeting, clear privacy limits, and unhurried listening help anxious clients feel safe. Rushing or firing questions can increase tension.",
+   "points": 1
+  },
+  {
+   "id": "onet-21-1014-00-08",
+   "skillId": "onet-therapy-and-counseling",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 2,
+   "prompt": "A client has practiced a calming breathing skill in sessions for three weeks. What is the next step?",
+   "options": [
+    "Review how it worked in daily life and adjust it as needed",
+    "Stop talking about coping skills and focus only on past childhood events",
+    "Add three brand-new coping methods in the same session before testing one",
+    "Assume the skill is mastered forever and never check on it again"
+   ],
+   "answerIndex": 0,
+   "explanation": "Reviewing real-world use helps the client refine skills for everyday triggers. Piling on new methods or ignoring follow-up weakens skill transfer.",
+   "points": 1
+  },
+  {
+   "id": "onet-21-1014-00-09",
+   "skillId": "onet-psychology",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 2,
+   "prompt": "A client avoids social events because they fear people will laugh at them. Which cycle should you explore?",
+   "options": [
+    "How fear leads to avoidance, keeping unhelpful thoughts strong",
+    "How physical exercise cures every social fear in one single week",
+    "How memory loss prevents the client from recalling social invitations",
+    "How sleeping late each morning causes people to mock the client"
+   ],
+   "answerIndex": 0,
+   "explanation": "Avoidance reduces fear briefly in the short term but prevents testing anxious thoughts. Unrelated or overly simplistic explanations miss the core cycle.",
+   "points": 1
+  },
+  {
+   "id": "onet-21-1014-00-10",
+   "skillId": "onet-psychology",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 3,
+   "prompt": "A client feels hopeless after losing a job and says they are a total failure. What does this show?",
+   "options": [
+    "A permanent personality trait that counseling cannot help change",
+    "All-or-nothing thinking turning one setback into global self-blame",
+    "A normal sign that the client no longer cares about finding work",
+    "A lack of effort during earlier sessions that needs strict scolding"
+   ],
+   "answerIndex": 1,
+   "explanation": "Treating one job loss as total failure reflects all-or-nothing thinking common in distress. Labeling it permanent or blaming effort misses the cognitive pattern.",
+   "points": 1
+  },
+  {
+   "id": "onet-21-1014-00-11",
+   "skillId": "onet-social-perceptiveness",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 1,
+   "prompt": "A client says they feel fine, but their voice shakes and their eyes tear up. What do you notice?",
+   "options": [
+    "Mixed signals showing distress that may not match their words",
+    "Proof that the client is lying on purpose to waste session time",
+    "A sign that the room temperature is too cold for anyone to sit",
+    "A reason to ignore body language and take the words at face value"
+   ],
+   "answerIndex": 0,
+   "explanation": "Social perceptiveness means noticing emotional cues like tone and tears alongside words. Ignoring body language or assuming dishonesty misses what the client needs.",
+   "points": 1
+  },
+  {
+   "id": "onet-21-1014-00-12",
+   "skillId": "onet-social-perceptiveness",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 2,
+   "prompt": "In a group session, a quiet member looks down whenever others share. How should you respond?",
+   "options": [
+    "Call on them first in front of everyone and demand a long answer",
+    "Invite low-pressure input gently without forcing them to speak",
+    "Ignore them for the whole group so they do not feel pressured",
+    "Ask the group why this member is being rude and quiet today"
+   ],
+   "answerIndex": 1,
+   "explanation": "A gentle, low-pressure invitation respects comfort while keeping the person included. Forcing speech or calling them out publicly can increase anxiety.",
+   "points": 1
+  },
+  {
+   "id": "onet-21-1014-00-13",
+   "skillId": "work-4-a-4-b-6-j-2",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 2,
+   "prompt": "A client in substance recovery drinks alcohol after a hard day and feels ashamed. What do you do?",
+   "options": [
+    "Cancel future appointments because the client broke their promise",
+    "Tell the client that one slip means all progress is ruined forever",
+    "Lecture the client about willpower until they promise not to drink",
+    "Treat the slip non-judgmentally, review triggers, and plan next steps"
+   ],
+   "answerIndex": 3,
+   "explanation": "Responding without shame and reviewing triggers helps the client learn and recover momentum. Lecturing or ending care increases secrecy and relapse risk.",
+   "points": 1
+  },
+  {
+   "id": "onet-21-1014-00-14",
+   "skillId": "work-4-a-4-b-6-j-2",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 3,
+   "prompt": "A client wants to cut back on substance use but feels unsure about quitting completely. How do you start?",
+   "options": [
+    "Refuse to work with them unless they commit to total abstinence today",
+    "Explore their mixed feelings, reasons for change, and small goals",
+    "Give them a lecture on worst-case health harms so they feel scared",
+    "Tell their family to watch them closely and report every move"
+   ],
+   "answerIndex": 1,
+   "explanation": "Exploring mixed feelings and personal reasons builds motivation from within the client. Forcing a pledge or using fear often triggers pushback.",
+   "points": 1
+  },
+  {
+   "id": "onet-21-1014-00-15",
+   "skillId": "work-4-a-4-a-5-e-2",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 1,
+   "prompt": "During a session, a client says they plan to hurt themselves tonight. What is your priority?",
+   "options": [
+    "Finish the planned worksheet first and discuss safety next week",
+    "Tell the client to go home alone and try to sleep it off tonight",
+    "Keep it secret even if the client is in immediate danger of harm",
+    "Assess immediate safety and take urgent steps to protect the client"
+   ],
+   "answerIndex": 3,
+   "explanation": "Immediate safety comes first when a client expresses intent to self-harm. Delaying care or leaving a high-risk client alone without support is unsafe.",
+   "points": 1
+  },
+  {
+   "id": "onet-21-1014-00-16",
+   "skillId": "work-4-a-4-a-5-e-2",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 2,
+   "prompt": "A client becomes panicky and hyperventilating in the waiting area. How do you begin helping?",
+   "options": [
+    "Yell across the room for them to calm down and stop overreacting",
+    "Walk away so other waiting clients do not get distracted by noise",
+    "Move to a quieter spot, speak calmly, and guide slow breathing",
+    "Hand them a complex form to fill out while they cannot catch breath"
+   ],
+   "answerIndex": 2,
+   "explanation": "A calm voice, quieter space, and guided breathing help lower acute panic. Raising your voice or adding complex tasks makes distress worse.",
+   "points": 1
+  },
+  {
+   "id": "onet-21-1014-00-17",
+   "skillId": "work-4-a-3-b-6-k-1",
+   "form": "A",
+   "type": "short",
+   "difficulty": 2,
+   "prompt": "A client asks you to email their counseling summary to a relative without signing a release. Write 2 to 5 sentences explaining how you handle this and protect client records.",
+   "checklist": [
+    "Declines sending the record without proper consent or authorization",
+    "Explains how a release or privacy rule applies before sharing",
+    "Offers a clear next step, such as discussing consent options with the client"
+   ],
+   "points": 3
+  },
+  {
+   "id": "onet-21-1014-00-18",
+   "skillId": "work-4-a-4-b-6-j-7",
+   "form": "A",
+   "type": "short",
+   "difficulty": 2,
+   "prompt": "A young adult client feels stuck between family expectations and their own career plans. Write 2 to 5 sentences describing how you counsel them in session.",
+   "checklist": [
+    "Acknowledges both family ties and the client's personal goals",
+    "Uses open questions or reflection to help clarify values and choices",
+    "Avoids making the career choice for the client"
+   ],
+   "points": 3
+  },
+  {
+   "id": "onet-21-1014-00-19",
+   "skillId": "onet-therapy-and-counseling",
+   "form": "A",
+   "type": "short",
+   "difficulty": 2,
+   "prompt": "A client who missed two sessions returns looking discouraged and says counseling is pointless. Write 2 to 5 sentences on how you respond in the session.",
+   "checklist": [
+    "Welcomes the client without blame or criticism for missed visits",
+    "Explores what got in the way and what feels discouraging",
+    "Reviews or adjusts goals so sessions feel relevant and manageable"
+   ],
+   "points": 3
+  },
+  {
+   "id": "onet-21-1014-00-20",
+   "skillId": "work-4-a-3-b-6-h-6",
+   "form": "A",
+   "type": "practical",
+   "difficulty": 3,
+   "prompt": "Practical task: You take over a caseload of 25 active clients and find outdated contact details, unfinished intake summaries, and mixed-up filing labels in several client records. List the steps you will take, in order, to bring the records into reliable order.",
+   "checklist": [
+    "Checks urgent safety, active care needs, or high-priority records first",
+    "Verifies and updates current client contact and service details",
+    "Completes missing or draft service summaries using accurate session records",
+    "Fixes misfiled items and standardizes record labels or folders",
+    "Logs updates and follows clinic record-keeping and privacy rules"
+   ],
+   "points": 5
+  }
+ ]
+}

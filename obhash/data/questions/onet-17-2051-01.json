@@ -1,0 +1,336 @@
+{
+ "roleId": "onet-17-2051-01",
+ "reviewed": false,
+ "questions": [
+  {
+   "id": "onet-17-2051-01-01",
+   "skillId": "work-4-a-3-b-2-b-3",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 2,
+   "prompt": "A town wants a new junction at a busy road crossing. Which information do you need first?",
+   "options": [
+    "The colour that the town prefers for road signs",
+    "The names of the drivers who use the crossing",
+    "The age of the nearest building to the road",
+    "Traffic counts, accidents and site layout"
+   ],
+   "answerIndex": 3,
+   "explanation": "Counts, accident records and the layout show the need and the limits. The other items do not influence the design.",
+   "points": 1
+  },
+  {
+   "id": "onet-17-2051-01-02",
+   "skillId": "work-4-a-3-b-2-b-3",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 3,
+   "prompt": "A design for a road curve is checked, and the driver's view of an oncoming car is blocked by a hill. What is the main design concern?",
+   "options": [
+    "The colour of the pavement on the curve",
+    "The number of trees along the road edge",
+    "The price of the road markings on the curve",
+    "Sight distance may be too short"
+   ],
+   "answerIndex": 3,
+   "explanation": "Drivers must see far enough to stop safely. A blocked view means the sight distance is too short.",
+   "points": 1
+  },
+  {
+   "id": "onet-17-2051-01-03",
+   "skillId": "work-4-a-2-a-4-e-3",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 1,
+   "prompt": "You review a colleague's plan for a bus lane, and the cost estimate misses the cost of moving utility pipes. What should you do?",
+   "options": [
+    "Leave it for the contractor to find later",
+    "Remove the pipes from the plan to match the estimate",
+    "Approve it, since the rest looks fine",
+    "Point it out and ask for a correction"
+   ],
+   "answerIndex": 3,
+   "explanation": "Missing costs make a project overrun. Checking and correcting the estimate is the role of the reviewer.",
+   "points": 1
+  },
+  {
+   "id": "onet-17-2051-01-04",
+   "skillId": "work-4-a-2-a-4-e-3",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 2,
+   "prompt": "A design calculation for a drainage pipe gives a diameter of 150 mm, while a similar project used 300 mm. How do you check this?",
+   "options": [
+    "Recheck the flow, slope and units",
+    "Use 300 mm since it was used before",
+    "Use the average of 225 mm",
+    "Use 150 mm, since your result is more recent"
+   ],
+   "answerIndex": 0,
+   "explanation": "Differences between similar projects should be explained by the inputs. Recheck the flow, slope and units to find the cause.",
+   "points": 1
+  },
+  {
+   "id": "onet-17-2051-01-05",
+   "skillId": "work-4-a-3-b-6-c-8",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 2,
+   "prompt": "You must write a report on accidents at a junction for the city council. What is the best structure?",
+   "options": [
+    "Finding, evidence and recommended action",
+    "A long story of the junction since it was built",
+    "Only a table of numbers with no explanation",
+    "A personal opinion on the drivers' behaviour"
+   ],
+   "answerIndex": 0,
+   "explanation": "A council needs the result, the data that supports it and what to do. Stories, bare numbers or opinions do not help.",
+   "points": 1
+  },
+  {
+   "id": "onet-17-2051-01-06",
+   "skillId": "work-4-a-3-b-6-c-8",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 3,
+   "prompt": "The data show 12 accidents in the year before a new sign was added and 8 in the year after. How should you describe this?",
+   "options": [
+    "Proof that the sign caused the fall",
+    "A fall of 4, but one year is not enough to be sure",
+    "Proof that the sign made no difference",
+    "A rise in accidents after the sign"
+   ],
+   "answerIndex": 1,
+   "explanation": "A small change in one year may be chance. State the difference and its limits, not a firm cause.",
+   "points": 1
+  },
+  {
+   "id": "onet-17-2051-01-07",
+   "skillId": "excel",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 1,
+   "prompt": "In Excel, you have a column of daily vehicle counts in column B for 30 days. Which formula gives the average?",
+   "options": [
+    "=SUM(B2:B31)",
+    "=MAX(B2:B31)",
+    "=AVERAGE(B2:B31)",
+    "=COUNT(B2:B31)"
+   ],
+   "answerIndex": 2,
+   "explanation": "AVERAGE gives the mean. SUM, MAX and COUNT give the total, the highest value and the number of cells.",
+   "points": 1
+  },
+  {
+   "id": "onet-17-2051-01-08",
+   "skillId": "excel",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 2,
+   "prompt": "You want a column to show 'Over' when the count in B2 is above 1,000 and 'OK' otherwise. Which formula works?",
+   "options": [
+    "=IF(B2<1000,\"Over\",\"OK\")",
+    "=IF(B2>1000,\"Over\",\"OK\")",
+    "=B2>1000+\"Over\"",
+    "=OVER(B2,1000)"
+   ],
+   "answerIndex": 1,
+   "explanation": "IF tests the condition and returns the first value if it is true. The second reverses the test, and the others are not valid.",
+   "points": 1
+  },
+  {
+   "id": "onet-17-2051-01-09",
+   "skillId": "sw-autodesk-autocad",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 2,
+   "prompt": "In AutoCAD, you must draw a road's centre line with exact lengths and angles. What helps most?",
+   "options": [
+    "Typing coordinates or using polar tracking",
+    "Dragging the line with the mouse by eye",
+    "Copying a road from an old drawing and scaling it",
+    "Drawing the road in a freehand sketch tool"
+   ],
+   "answerIndex": 0,
+   "explanation": "Typed values or polar tracking give exact lengths and angles. Dragging by eye gives only approximate values.",
+   "points": 1
+  },
+  {
+   "id": "onet-17-2051-01-10",
+   "skillId": "sw-autodesk-autocad",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 3,
+   "prompt": "A road plan is plotted at 1:500, and a drawing shows a 20 mm length. What is the real length?",
+   "options": [
+    "10 m",
+    "20 m",
+    "1 m",
+    "100 m"
+   ],
+   "answerIndex": 0,
+   "explanation": "20 mm x 500 = 10,000 mm, which is 10 m. The scale multiplies the paper size.",
+   "points": 1
+  },
+  {
+   "id": "onet-17-2051-01-11",
+   "skillId": "onet-engineering-and-technology",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 1,
+   "prompt": "A road carries 1,200 vehicles in 30 minutes. What is the hourly flow if the rate stays the same?",
+   "options": [
+    "1,200 vehicles per hour",
+    "600 vehicles per hour",
+    "2,400 vehicles per hour",
+    "3,600 vehicles per hour"
+   ],
+   "answerIndex": 2,
+   "explanation": "Doubling the 30-minute count gives the hourly rate: 2,400. 600 would be half of the count.",
+   "points": 1
+  },
+  {
+   "id": "onet-17-2051-01-12",
+   "skillId": "onet-engineering-and-technology",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 2,
+   "prompt": "A car travels 150 km in 2.5 hours. What is its average speed?",
+   "options": [
+    "375 km/h",
+    "52 km/h",
+    "75 km/h",
+    "60 km/h"
+   ],
+   "answerIndex": 3,
+   "explanation": "Speed is distance divided by time: 150 / 2.5 = 60. 375 would be the product.",
+   "points": 1
+  },
+  {
+   "id": "onet-17-2051-01-13",
+   "skillId": "onet-reading-comprehension",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 2,
+   "prompt": "A road design guide says: 'Lane width shall be at least 3.5 m on roads above 70 km/h, unless the road is in a tunnel, where 3.25 m is allowed.' A tunnel road at 90 km/h has lanes 3.3 m wide. What is the result?",
+   "options": [
+    "It does not meet the guide",
+    "It meets the guide",
+    "It meets the guide only on a bridge",
+    "The guide does not apply to tunnels"
+   ],
+   "answerIndex": 1,
+   "explanation": "In a tunnel, 3.25 m is allowed, and 3.3 m exceeds it. The tunnel exception applies.",
+   "points": 1
+  },
+  {
+   "id": "onet-17-2051-01-14",
+   "skillId": "onet-reading-comprehension",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 3,
+   "prompt": "A note says: 'Signs must be replaced when more than 20% of the reflective surface is damaged, unless a replacement is already booked.' A sign has 30% damage, and a replacement is booked. What do you do?",
+   "options": [
+    "Replace it again at once",
+    "Cancel the booking and repair the sign",
+    "No new action; replacement is booked",
+    "Ignore the damage and the booking"
+   ],
+   "answerIndex": 2,
+   "explanation": "The damage is over the limit, but the booked replacement is the exception, so no new action is needed.",
+   "points": 1
+  },
+  {
+   "id": "onet-17-2051-01-15",
+   "skillId": "work-4-a-2-b-6-b-7",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 1,
+   "prompt": "You must plan the work for building a new road over 8 months. Which first step is best?",
+   "options": [
+    "Order the asphalt for the final month",
+    "Start the work and plan it as you go",
+    "List the tasks, their order and the time each needs",
+    "Hire all workers for the full eight months"
+   ],
+   "answerIndex": 2,
+   "explanation": "A task list with order and durations gives the base for a schedule. Ordering or hiring first risks waste.",
+   "points": 1
+  },
+  {
+   "id": "onet-17-2051-01-16",
+   "skillId": "work-4-a-2-b-6-b-7",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 2,
+   "prompt": "A work plan needs rain-free days for paving, and the forecast shows a wet week. What is the best response?",
+   "options": [
+    "Pave in the rain to keep to the plan",
+    "Reschedule indoor or other tasks and pave when dry",
+    "Delay the whole project by a month",
+    "Pave at night, in the same wet conditions"
+   ],
+   "answerIndex": 1,
+   "explanation": "A good plan allows for the weather by moving tasks around. Paving wet surfaces gives poor results.",
+   "points": 1
+  },
+  {
+   "id": "onet-17-2051-01-17",
+   "skillId": "work-4-a-2-a-4-e-3",
+   "form": "A",
+   "type": "short",
+   "difficulty": 2,
+   "prompt": "A city plans a new cycle path and asks you to evaluate the design for quality. Explain how you would do it.",
+   "checklist": [
+    "Checks the design against standards for width, gradient, visibility and safety",
+    "Checks the calculations and the cost estimate for errors",
+    "Records the findings and asks for changes before approval"
+   ],
+   "points": 3
+  },
+  {
+   "id": "onet-17-2051-01-18",
+   "skillId": "work-4-a-3-b-6-c-8",
+   "form": "A",
+   "type": "short",
+   "difficulty": 2,
+   "prompt": "A council asks you to produce a traffic report for a new school. Explain what the report should include.",
+   "checklist": [
+    "Traffic counts and accident data for the area",
+    "An analysis of expected change from the school, using clear tables or charts",
+    "Recommendations, such as crossings or limits, with reasons and costs"
+   ],
+   "points": 3
+  },
+  {
+   "id": "onet-17-2051-01-19",
+   "skillId": "excel",
+   "form": "A",
+   "type": "short",
+   "difficulty": 2,
+   "prompt": "You have 12 months of traffic data in Excel and want to find the busiest month. Explain how you would do it.",
+   "checklist": [
+    "Checks that the data is complete and the months are labelled correctly",
+    "Uses a formula, such as MAX with INDEX/MATCH, or sorts the data",
+    "Makes a chart and notes any unusual months"
+   ],
+   "points": 3
+  },
+  {
+   "id": "onet-17-2051-01-20",
+   "skillId": "work-4-a-3-b-2-b-3",
+   "form": "A",
+   "type": "practical",
+   "difficulty": 3,
+   "prompt": "Practical task: A town needs a new roundabout where two roads meet. Describe, in order, how you would design it.",
+   "checklist": [
+    "Collects traffic counts, accident data and the site survey",
+    "Sets the design standards, speeds and the types of vehicle to be used",
+    "Draws the layout, checking the sight distances and entry angles",
+    "Checks the design for safety, drainage and cost, and revises it",
+    "Prepares drawings, specifications and an estimate for approval"
+   ],
+   "points": 5
+  }
+ ]
+}

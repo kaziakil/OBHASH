@@ -1,0 +1,336 @@
+{
+ "roleId": "onet-19-1023-00",
+ "reviewed": false,
+ "questions": [
+  {
+   "id": "onet-19-1023-00-01",
+   "skillId": "work-4-a-1-a-2-i-3",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 2,
+   "prompt": "You are estimating the deer population across a large forest using transects. What must you record consistently along each line?",
+   "options": [
+    "The brand name of the hiking boots worn by each observer",
+    "Sighting distance",
+    "The personal favorite bird species of the team leader",
+    "A complete list of every fallen leaf found on the trail"
+   ],
+   "answerIndex": 1,
+   "explanation": "Recording sighting distances consistently allows accurate density estimation.",
+   "points": 1
+  },
+  {
+   "id": "onet-19-1023-00-02",
+   "skillId": "work-4-a-1-a-2-i-3",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 3,
+   "prompt": "To monitor seasonal wetland health, you measure water dissolved oxygen and turbidity. Why repeat measurements at the same GPS points?",
+   "options": [
+    "To ensure the batteries in the meter drain completely",
+    "Consistent comparisons",
+    "To avoid walking through unfamiliar sections of the park",
+    "To guarantee the numbers never change from year to year"
+   ],
+   "answerIndex": 1,
+   "explanation": "Fixed sampling sites allow reliable tracking of environmental change over time.",
+   "points": 1
+  },
+  {
+   "id": "onet-19-1023-00-03",
+   "skillId": "work-4-a-3-b-6-c-4",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 1,
+   "prompt": "You finish a five-year bird migration study and need to submit a technical report to park managers. What should appear right at the front?",
+   "options": [
+    "A raw dump of every single GPS coordinate collected",
+    "Ten pages of personal travel stories from field camp",
+    "An alphabetical glossary of every common English word",
+    "Executive summary"
+   ],
+   "answerIndex": 3,
+   "explanation": "Managers rely on an executive summary for quick, actionable takeaways.",
+   "points": 1
+  },
+  {
+   "id": "onet-19-1023-00-04",
+   "skillId": "work-4-a-3-b-6-c-4",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 2,
+   "prompt": "You are presenting habitat loss findings to a local community group. Which visual helps them understand spatial change best?",
+   "options": [
+    "Side-by-side maps",
+    "A spreadsheet containing ten thousand latitude numbers",
+    "Dense legal paragraphs printed in tiny nine-point font",
+    "A single bar chart showing only the current year total"
+   ],
+   "answerIndex": 0,
+   "explanation": "Side-by-side maps clearly illustrate changes in land cover over time.",
+   "points": 1
+  },
+  {
+   "id": "onet-19-1023-00-05",
+   "skillId": "work-4-a-4-b-6-c-1",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 2,
+   "prompt": "A landowner asks how to support declining native pollinators on a working farm. What is your best practical advice?",
+   "options": [
+    "Plant native strips",
+    "Remove every flowering plant around the edge of the field",
+    "Mow all grassy borders down to bare dirt every single week",
+    "Replace all local wildflowers with artificial plastic grass"
+   ],
+   "answerIndex": 0,
+   "explanation": "Native flowering strips provide essential forage and nesting habitat.",
+   "points": 1
+  },
+  {
+   "id": "onet-19-1023-00-06",
+   "skillId": "work-4-a-4-b-6-c-1",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 3,
+   "prompt": "Managers notice a sudden drop in fish populations downstream of a new culvert. What management fix should you recommend?",
+   "options": [
+    "Stock twice as many fish directly below the blockage",
+    "Close the upstream forest to all scientific researchers",
+    "Improve fish passage",
+    "Paint the outside of the culvert a brighter shade of blue"
+   ],
+   "answerIndex": 2,
+   "explanation": "Restoring fish passage reconnects breeding and feeding habitats.",
+   "points": 1
+  },
+  {
+   "id": "onet-19-1023-00-07",
+   "skillId": "excel",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 1,
+   "prompt": "In Excel, you have animal sighting logs across five regions and want total counts per region quickly. Which tool is best?",
+   "options": [
+    "Manually typing sums for each row using a desk calculator",
+    "Changing the font color of each region name individually",
+    "Deleting rows until only one region remains on the screen",
+    "PivotTable"
+   ],
+   "answerIndex": 3,
+   "explanation": "PivotTables summarize and group large datasets rapidly without manual errors.",
+   "points": 1
+  },
+  {
+   "id": "onet-19-1023-00-08",
+   "skillId": "excel",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 2,
+   "prompt": "You want to share an Excel wildlife inventory sheet with field techs who only need to enter species names without breaking formulas. What should you do?",
+   "options": [
+    "Save the file as a static black-and-white printed picture",
+    "Delete every formula before emailing the workbook out",
+    "Protect formula cells",
+    "Ask them to memorize the cell references in their heads"
+   ],
+   "answerIndex": 2,
+   "explanation": "Sheet protection preserves calculations while allowing safe data entry.",
+   "points": 1
+  },
+  {
+   "id": "onet-19-1023-00-09",
+   "skillId": "sw-microsoft-powerpoint",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 2,
+   "prompt": "Your PowerPoint deck on a rare amphibian survey includes a photo of a tiny frog. How should you display it?",
+   "options": [
+    "Shrunk into the bottom corner behind three overlapping boxes",
+    "Stretched disproportionately until the animal looks flat",
+    "Large clear image",
+    "Covered with five lines of bold red warning text"
+   ],
+   "answerIndex": 2,
+   "explanation": "Clear, uncluttered visuals let viewers accurately observe species features.",
+   "points": 1
+  },
+  {
+   "id": "onet-19-1023-00-10",
+   "skillId": "sw-microsoft-powerpoint",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 3,
+   "prompt": "When delivering a conservation proposal via PowerPoint to donors, what makes the final slide most effective?",
+   "options": [
+    "A blank black screen with no contact details at all",
+    "Clear next steps",
+    "A dense bibliography of forty unrelated older articles",
+    "Copying the entire first slide word for word without edits"
+   ],
+   "answerIndex": 1,
+   "explanation": "Ending with a clear call to action helps stakeholders support the plan.",
+   "points": 1
+  },
+  {
+   "id": "onet-19-1023-00-11",
+   "skillId": "onet-biology",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 1,
+   "prompt": "A species occupies a specific role in its ecosystem, including what it eats and where it nests. What is this called?",
+   "options": [
+    "Physical territory measured strictly in square meters",
+    "Ecological niche",
+    "Annual migration distance flown during autumn months",
+    "Average body weight of an adult male in the spring"
+   ],
+   "answerIndex": 1,
+   "explanation": "An ecological niche encompasses a species' functional role and resource use.",
+   "points": 1
+  },
+  {
+   "id": "onet-19-1023-00-12",
+   "skillId": "onet-biology",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 2,
+   "prompt": "Why does genetic diversity help a wild population survive sudden environmental changes?",
+   "options": [
+    "Guarantees every individual is an exact identical clone",
+    "Prevents predators from seeing the animals in daylight",
+    "Eliminates the need for any food or clean water sources",
+    "Increases adaptability"
+   ],
+   "answerIndex": 3,
+   "explanation": "Genetic variation provides traits that allow some individuals to survive new stresses.",
+   "points": 1
+  },
+  {
+   "id": "onet-19-1023-00-13",
+   "skillId": "onet-geography",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 2,
+   "prompt": "Which geographic factor most directly drives different vegetation zones as you climb a tall mountain?",
+   "options": [
+    "Elevation change",
+    "Longitude lines passing through the nearest ocean basin",
+    "Distance to the closest major commercial highway ramp",
+    "The color of the compass needle used by the field team"
+   ],
+   "answerIndex": 0,
+   "explanation": "Increasing elevation lowers temperature and alters precipitation, shaping plant zones.",
+   "points": 1
+  },
+  {
+   "id": "onet-19-1023-00-14",
+   "skillId": "onet-geography",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 3,
+   "prompt": "When creating a GIS habitat map, why must all data layers share the same coordinate reference system?",
+   "options": [
+    "To make the computer screen appear brighter outdoors",
+    "To reduce the number of species living inside the forest",
+    "Proper alignment",
+    "To automatically write the final scientific journal article"
+   ],
+   "answerIndex": 2,
+   "explanation": "Matching coordinate systems ensures spatial features overlay accurately.",
+   "points": 1
+  },
+  {
+   "id": "onet-19-1023-00-15",
+   "skillId": "onet-complex-problem-solving",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 1,
+   "prompt": "A restored wetland still fails to attract target waterfowl after two years. What is the best problem-solving first step?",
+   "options": [
+    "Abandon the project immediately and sell the land",
+    "Assume the birds forgot how to fly to that continent",
+    "Double the number of wooden signs placed by the trail",
+    "Check key stressors"
+   ],
+   "answerIndex": 3,
+   "explanation": "Identifying limiting factors like water depth or food guides targeted fixes.",
+   "points": 1
+  },
+  {
+   "id": "onet-19-1023-00-16",
+   "skillId": "onet-complex-problem-solving",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 2,
+   "prompt": "You must allocate a limited conservation budget between two threatened habitats. Which criterion helps prioritize objectively?",
+   "options": [
+    "Ecological value",
+    "Choosing whichever site is closest to the main office",
+    "Picking the location with the nicest paved parking lot",
+    "Flipping a coin to avoid reviewing any field data"
+   ],
+   "answerIndex": 0,
+   "explanation": "Objective criteria like biodiversity and urgency maximize conservation impact.",
+   "points": 1
+  },
+  {
+   "id": "onet-19-1023-00-17",
+   "skillId": "work-4-a-3-b-6-c-4",
+   "form": "A",
+   "type": "short",
+   "difficulty": 2,
+   "prompt": "Describe how you would structure a technical report presenting the results of a wildlife population survey.",
+   "checklist": [
+    "Include an executive summary, objectives, and study area description",
+    "Detail field methods, sampling effort, and data analysis clearly",
+    "Present findings with visuals, management recommendations, and limitations"
+   ],
+   "points": 3
+  },
+  {
+   "id": "onet-19-1023-00-18",
+   "skillId": "work-4-a-4-b-6-c-1",
+   "form": "A",
+   "type": "short",
+   "difficulty": 2,
+   "prompt": "Explain how you would advise a city planner seeking to reduce wildlife collisions along a busy road corridor.",
+   "checklist": [
+    "Identify collision hotspots using historical sighting and accident data",
+    "Recommend physical mitigation such as crossings, fencing, or lighting adjustments",
+    "Outline monitoring steps to evaluate effectiveness after installation"
+   ],
+   "points": 3
+  },
+  {
+   "id": "onet-19-1023-00-19",
+   "skillId": "excel",
+   "form": "A",
+   "type": "short",
+   "difficulty": 2,
+   "prompt": "Describe how you would use Excel to clean and summarize a messy field log of animal sightings.",
+   "checklist": [
+    "Standardize species names, dates, and location codes for consistency",
+    "Check for and remove duplicates, blanks, or obvious entry errors",
+    "Summarize totals by species or site using formulas or a PivotTable"
+   ],
+   "points": 3
+  },
+  {
+   "id": "onet-19-1023-00-20",
+   "skillId": "work-4-a-1-a-2-i-3",
+   "form": "A",
+   "type": "practical",
+   "difficulty": 3,
+   "prompt": "Practical task: Outline a field plan to measure and estimate a grassland bird population over one breeding season.",
+   "checklist": [
+    "Define survey boundaries, habitats, and random or stratified sampling points",
+    "Select a consistent counting method such as point counts or transects",
+    "Schedule repeated morning visits during peak singing activity",
+    "Record species, counts, distances, and weather conditions consistently",
+    "Analyze raw counts to estimate density and document survey limitations"
+   ],
+   "points": 5
+  }
+ ]
+}

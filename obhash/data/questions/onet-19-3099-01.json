@@ -1,0 +1,336 @@
+{
+ "roleId": "onet-19-3099-01",
+ "reviewed": false,
+ "questions": [
+  {
+   "id": "onet-19-3099-01-01",
+   "skillId": "work-4-a-2-a-4-g-14",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 2,
+   "prompt": "A bus route has frequent late arrivals during morning peak hours. What data should a planner examine first to find the main delay points?",
+   "options": [
+    "Total monthly ticket revenue collected across the entire city bus network",
+    "Results from an annual rider satisfaction survey completed six months ago",
+    "Segment travel times and stop dwell times from GPS vehicle logs",
+    "Average fuel consumption rates for each bus model in the fleet"
+   ],
+   "answerIndex": 2,
+   "explanation": "GPS segment and dwell times pinpoint the exact corridors and stops causing delays. Monthly revenue and annual surveys are too broad to locate operational bottlenecks.",
+   "points": 1
+  },
+  {
+   "id": "onet-19-3099-01-02",
+   "skillId": "work-4-a-2-a-4-g-14",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 3,
+   "prompt": "After adding a new traffic signal, queue lengths shrink on the main road but double on the side street. How should you evaluate the overall operational result?",
+   "options": [
+    "Report the change as a full success because main road queues improved",
+    "Remove the new traffic signal immediately to restore side street conditions",
+    "Compare total person-hours of delay across all intersection approaches",
+    "Extend the side street green phase until main road queues return"
+   ],
+   "answerIndex": 2,
+   "explanation": "Evaluating total person-hours of delay captures network-wide trade-offs across both roads and transit riders. Focusing only on the main road ignores shifted congestion.",
+   "points": 1
+  },
+  {
+   "id": "onet-19-3099-01-03",
+   "skillId": "work-4-a-2-b-1-b-1",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 1,
+   "prompt": "A pedestrian crosswalk records a sharp rise in near-miss incidents right after a new retail store opens. What is the most likely immediate cause?",
+   "options": [
+    "Increased foot traffic and turning vehicles exceeding existing crossing design",
+    "Changes in regional population projections for the next ten years",
+    "Outdated asphalt paving records stored in the maintenance database",
+    "Lower public transit ridership along the neighboring highway corridor"
+   ],
+   "answerIndex": 0,
+   "explanation": "A new retail store draws more pedestrians and turning cars, straining the existing crosswalk. Long-term regional projections do not cause sudden local conflicts.",
+   "points": 1
+  },
+  {
+   "id": "onet-19-3099-01-04",
+   "skillId": "work-4-a-2-b-1-b-1",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 2,
+   "prompt": "Automated traffic counters show a sudden 40 percent drop in vehicles on one highway ramp for three days, while parallel roads remain unchanged. What should you check first?",
+   "options": [
+    "Whether the counter hardware or sensor cable malfunctioned",
+    "Whether regional fuel prices increased enough to reduce driving",
+    "Whether a new long-range transportation plan was recently adopted",
+    "Whether local zoning rules banned commercial delivery trucks"
+   ],
+   "answerIndex": 0,
+   "explanation": "A sharp drop isolated to one ramp with no spillover on parallel roads strongly points to a faulty sensor. Fuel price shifts would affect the entire corridor.",
+   "points": 1
+  },
+  {
+   "id": "onet-19-3099-01-05",
+   "skillId": "work-4-a-4-a-2-a-1",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 2,
+   "prompt": "At a public meeting about a proposed bike lane, residents worry about noise and dust during construction. How should you respond?",
+   "options": [
+    "Tell residents to read the full technical environmental report online",
+    "Dismiss the concerns because bike lanes lower long-term carbon emissions",
+    "Explain planned mitigation steps like work-hour limits and dust control",
+    "Promise that construction will cause no noise or dust at any time"
+   ],
+   "answerIndex": 2,
+   "explanation": "Acknowledging short-term impacts and sharing realistic mitigation steps builds trust with residents. Promising zero disruption is unrealistic and harms credibility.",
+   "points": 1
+  },
+  {
+   "id": "onet-19-3099-01-06",
+   "skillId": "work-4-a-4-a-2-a-1",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 3,
+   "prompt": "A proposed road widening near a wetland faces strong public opposition over runoff pollution. What is the best way to present project trade-offs at the hearing?",
+   "options": [
+    "Show only travel-time savings and leave wetland impacts for engineers",
+    "Compare the no-build, widened, and transit options with clear environmental metrics",
+    "Read legal environmental statutes aloud so residents understand agency rules",
+    "Cancel the open comment period and accept only mailed letters"
+   ],
+   "answerIndex": 1,
+   "explanation": "Side-by-side comparison of alternatives using clear environmental metrics helps the public weigh real trade-offs. Showing only travel benefits damages transparency and consensus.",
+   "points": 1
+  },
+  {
+   "id": "onet-19-3099-01-07",
+   "skillId": "excel",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 1,
+   "prompt": "You have hourly traffic counts for one intersection in cells B2 through B25 of a Microsoft Excel sheet. Which formula calculates the total daily volume?",
+   "options": [
+    "=COUNT(B2:B25)",
+    "=AVERAGE(B2:B25)",
+    "=MAX(B2:B25)",
+    "=SUM(B2:B25)"
+   ],
+   "answerIndex": 3,
+   "explanation": "SUM adds all hourly counts together to produce the daily total. COUNT only tells you how many cells contain numbers.",
+   "points": 1
+  },
+  {
+   "id": "onet-19-3099-01-08",
+   "skillId": "excel",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 2,
+   "prompt": "A Microsoft Excel sheet lists transit stop IDs, district names, and daily boardings. What tool quickly summarizes total boardings by district without writing manual formulas?",
+   "options": [
+    "PivotTable",
+    "Freeze Panes",
+    "Text to Columns",
+    "Spell Check"
+   ],
+   "answerIndex": 0,
+   "explanation": "A PivotTable groups rows by district and sums boardings automatically in a few clicks. Freeze Panes only locks header rows while scrolling.",
+   "points": 1
+  },
+  {
+   "id": "onet-19-3099-01-09",
+   "skillId": "sw-microsoft-powerpoint",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 2,
+   "prompt": "You are preparing a Microsoft PowerPoint slide for city leaders showing a five-year crash trend on a major avenue. What makes the slide easiest to grasp quickly?",
+   "options": [
+    "A full-page table listing every individual crash date and time",
+    "Six paragraphs of dense prose explaining the crash methodology",
+    "Decorative clip art of cars placed around three small numbers",
+    "A clean line chart with an action title stating the trend"
+   ],
+   "answerIndex": 3,
+   "explanation": "A simple line chart paired with a clear headline communicates the trend in seconds. Dense tables and long paragraphs overwhelm decision-makers during a briefing.",
+   "points": 1
+  },
+  {
+   "id": "onet-19-3099-01-10",
+   "skillId": "sw-microsoft-powerpoint",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 3,
+   "prompt": "A stakeholder meeting allows only ten minutes for your corridor proposal, but your Microsoft PowerPoint deck has forty slides. How should you adapt it?",
+   "options": [
+    "Shrink all slide fonts so two slides fit on one page",
+    "Keep every slide and speak twice as fast during the briefing",
+    "Remove every map and chart so the deck contains only text",
+    "Present six key decision slides and move detail slides to an appendix"
+   ],
+   "answerIndex": 3,
+   "explanation": "Focusing on key decision slides respects the time limit while keeping technical backup ready in an appendix. Speaking faster prevents audience understanding and discussion.",
+   "points": 1
+  },
+  {
+   "id": "onet-19-3099-01-11",
+   "skillId": "onet-transportation",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 1,
+   "prompt": "A planner compares how many people travel by bus, car, bicycle, or walking in a downtown district. What is this breakdown called?",
+   "options": [
+    "Pavement condition index",
+    "Signal cycle length",
+    "Mode share",
+    "Sight distance"
+   ],
+   "answerIndex": 2,
+   "explanation": "Mode share measures the percentage of travelers using each type of transportation. Pavement condition index rates road surface quality instead.",
+   "points": 1
+  },
+  {
+   "id": "onet-19-3099-01-12",
+   "skillId": "onet-transportation",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 2,
+   "prompt": "A city widens a congested suburban highway without adding transit or pricing changes. Over several years, traffic volumes climb back to previous congestion levels. What is this effect?",
+   "options": [
+    "Modal integration",
+    "Induced demand",
+    "Traffic calming",
+    "Grade separation"
+   ],
+   "answerIndex": 1,
+   "explanation": "Induced demand occurs when extra road capacity encourages more driving and longer trips, eventually refilling the road. Traffic calming slows vehicles to improve safety.",
+   "points": 1
+  },
+  {
+   "id": "onet-19-3099-01-13",
+   "skillId": "onet-mathematics",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 2,
+   "prompt": "A bus line carries 1,200 passengers on Monday, 1,350 on Tuesday, 1,250 on Wednesday, and 1,400 on Thursday. What is the average daily ridership?",
+   "options": [
+    "1,250",
+    "1,300",
+    "1,325",
+    "1,350"
+   ],
+   "answerIndex": 1,
+   "explanation": "Adding the four days gives 5,200 passengers, and dividing by 4 equals 1,300. Picking 1,250 only selects a single mid-range day rather than the mean.",
+   "points": 1
+  },
+  {
+   "id": "onet-19-3099-01-14",
+   "skillId": "onet-mathematics",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 3,
+   "prompt": "A corridor currently carries 2,000 vehicles per hour. Demand grows by 10 percent each year for two years, compounded annually. What is the projected hourly volume?",
+   "options": [
+    "2,420",
+    "2,400",
+    "2,220",
+    "2,200"
+   ],
+   "answerIndex": 0,
+   "explanation": "Compounding increases volume to 2,200 after year one and 2,420 after year two. Using simple addition gives 2,400 and underestimates compounded growth.",
+   "points": 1
+  },
+  {
+   "id": "onet-19-3099-01-15",
+   "skillId": "onet-complex-problem-solving",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 1,
+   "prompt": "Before choosing a project to reduce morning backups near a school zone, what is the first step in solving the planning problem?",
+   "options": [
+    "Order new street signs and painted crosswalk materials immediately",
+    "Schedule a ribbon-cutting ceremony with the local school board",
+    "Ask one parent driver which road repair they prefer",
+    "Define the problem clearly using drop-off counts and observation"
+   ],
+   "answerIndex": 3,
+   "explanation": "Defining the problem with real data prevents spending money on the wrong fix. Ordering signs before diagnosing causes risks worsening congestion.",
+   "points": 1
+  },
+  {
+   "id": "onet-19-3099-01-16",
+   "skillId": "onet-complex-problem-solving",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 2,
+   "prompt": "A proposed transit lane removes twelve street parking spaces and faces shopkeeper objections. What approach best moves the project toward agreement?",
+   "options": [
+    "Cancel the entire transit lane so no parking changes occur",
+    "Review parking occupancy data and explore nearby loading or timed zones",
+    "Approve the design secretly without notifying local business owners",
+    "Move the transit lane to a quiet street with few riders"
+   ],
+   "answerIndex": 1,
+   "explanation": "Checking actual parking use and offering practical alternatives like nearby loading zones solves both needs. Moving the lane to a low-demand street defeats the project goal.",
+   "points": 1
+  },
+  {
+   "id": "onet-19-3099-01-17",
+   "skillId": "work-4-a-2-b-1-b-1",
+   "form": "A",
+   "type": "short",
+   "difficulty": 2,
+   "prompt": "Travel times on a commuter rail line suddenly got 15 minutes slower over the past month, even though passenger numbers stayed flat. Describe how you would investigate the root cause.",
+   "checklist": [
+    "Checks operational records such as signal faults, track work, or speed restrictions",
+    "Compares travel times by segment and time of day to locate where delays start",
+    "Talks with operators or maintenance staff to confirm field conditions"
+   ],
+   "points": 3
+  },
+  {
+   "id": "onet-19-3099-01-18",
+   "skillId": "work-4-a-4-a-2-a-1",
+   "form": "A",
+   "type": "short",
+   "difficulty": 2,
+   "prompt": "Your agency plans to replace a two-lane bridge next to a neighborhood park. Write how you would explain the project's environmental impacts and protections to residents at a public meeting.",
+   "checklist": [
+    "Uses plain, non-technical language to describe likely temporary and long-term impacts",
+    "Lists concrete mitigation measures such as noise limits, runoff barriers, or tree replacement",
+    "Provides a clear way for residents to submit feedback and get follow-up answers"
+   ],
+   "points": 3
+  },
+  {
+   "id": "onet-19-3099-01-19",
+   "skillId": "excel",
+   "form": "A",
+   "type": "short",
+   "difficulty": 2,
+   "prompt": "You receive a messy Microsoft Excel file with 5,000 trip survey rows containing blank ages, duplicate IDs, and mixed date formats. Explain how you would clean and prepare the data before analysis.",
+   "checklist": [
+    "Removes or flags duplicate survey IDs after keeping a raw backup copy",
+    "Standardizes date formats and checks for invalid or blank values",
+    "Documents cleaning steps or rules so the final summary is repeatable"
+   ],
+   "points": 3
+  },
+  {
+   "id": "onet-19-3099-01-20",
+   "skillId": "work-4-a-2-a-4-g-14",
+   "form": "A",
+   "type": "practical",
+   "difficulty": 3,
+   "prompt": "Practical task: A city's main bus corridor carries 18,000 riders daily, but afternoon speeds have dropped by 25 percent in the last year. List the steps, in order, to analyze the data and recommend a solution.",
+   "checklist": [
+    "Gathers baseline data including GPS bus speeds, stop dwell times, traffic volumes, and crash logs",
+    "Validates and cleans the data to remove sensor errors or unusual event days",
+    "Analyzes patterns by segment and time window to pinpoint the main causes of delay",
+    "Develops and compares realistic improvement options such as signal priority, bus lanes, or stop consolidation",
+    "Presents a prioritized recommendation with expected impacts, trade-offs, and a monitoring plan"
+   ],
+   "points": 5
+  }
+ ]
+}

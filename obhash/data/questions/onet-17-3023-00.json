@@ -1,0 +1,336 @@
+{
+ "roleId": "onet-17-3023-00",
+ "reviewed": false,
+ "questions": [
+  {
+   "id": "onet-17-3023-00-01",
+   "skillId": "work-4-a-2-a-4-e-3",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 2,
+   "prompt": "A control panel design specifies 120 V AC wiring, but the component list shows a 24 V DC relay. What is this?",
+   "options": [
+    "Normal safety margin for industrial control panels",
+    "Acceptable substitution if the wire gauge matches",
+    "Voltage mismatch",
+    "Standard backup configuration for power outages"
+   ],
+   "answerIndex": 2,
+   "explanation": "Coil voltage must match the circuit supply voltage.",
+   "points": 1
+  },
+  {
+   "id": "onet-17-3023-00-02",
+   "skillId": "work-4-a-2-a-4-e-3",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 3,
+   "prompt": "When reviewing a wiring layout, you notice high-voltage power cables share a tight conduit with low-voltage signal wires. What risk does this create?",
+   "options": [
+    "Improved power efficiency for the connected sensors",
+    "Faster data transmission along the signal cable",
+    "Reduced heat buildup inside the metal conduit",
+    "Signal interference"
+   ],
+   "answerIndex": 3,
+   "explanation": "Power cables can induce electromagnetic noise in signal wires.",
+   "points": 1
+  },
+  {
+   "id": "onet-17-3023-00-03",
+   "skillId": "work-4-a-1-a-1-b-8",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 1,
+   "prompt": "On an electrical schematic, what does a zigzag line symbol represent?",
+   "options": [
+    "Capacitor used to store electrical charge",
+    "Inductor coil used to create magnetic fields",
+    "Diode that allows current one way only",
+    "Resistor"
+   ],
+   "answerIndex": 3,
+   "explanation": "A zigzag line is the standard schematic symbol for a resistor.",
+   "points": 1
+  },
+  {
+   "id": "onet-17-3023-00-04",
+   "skillId": "work-4-a-1-a-1-b-8",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 2,
+   "prompt": "Before installing a new motor, which document shows the exact terminal numbers for power and ground connections?",
+   "options": [
+    "Bill of materials listing total screw counts",
+    "Site map showing the outer property boundary",
+    "Project schedule showing crew start dates",
+    "Wiring diagram"
+   ],
+   "answerIndex": 3,
+   "explanation": "A wiring diagram details physical terminal connections.",
+   "points": 1
+  },
+  {
+   "id": "onet-17-3023-00-05",
+   "skillId": "work-4-a-1-b-2-l-2",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 2,
+   "prompt": "Which multimeter setting should you select first when measuring voltage on an unknown AC wall outlet?",
+   "options": [
+    "Lowest DC voltage range for better precision",
+    "Highest AC voltage range",
+    "Continuity mode to check for a closed path",
+    "Resistance mode to measure internal impedance"
+   ],
+   "answerIndex": 1,
+   "explanation": "Starting on the highest AC voltage range protects the meter and user.",
+   "points": 1
+  },
+  {
+   "id": "onet-17-3023-00-06",
+   "skillId": "work-4-a-1-b-2-l-2",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 3,
+   "prompt": "A technician measures 0 ohms across a removed fuse. What does this reading indicate?",
+   "options": [
+    "Good fuse",
+    "Blown fuse with an open internal element",
+    "Overloaded circuit drawing too much current",
+    "Short circuit inside the connected power supply"
+   ],
+   "answerIndex": 0,
+   "explanation": "Near-zero resistance means the fuse element is intact.",
+   "points": 1
+  },
+  {
+   "id": "onet-17-3023-00-07",
+   "skillId": "excel",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 1,
+   "prompt": "Cells B2:B6 list circuit currents in amps and cells C2:C6 hold the resistance values. Which formula finds voltage in row 2 using V = I x R?",
+   "options": [
+    "=B2*C2",
+    "=B2/C2 to divide current by resistance value",
+    "=B2+C2 to combine current and resistance values",
+    "=SUM(B2:C2) to total both columns together"
+   ],
+   "answerIndex": 0,
+   "explanation": "Ohm's law states voltage equals current times resistance.",
+   "points": 1
+  },
+  {
+   "id": "onet-17-3023-00-08",
+   "skillId": "excel",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 2,
+   "prompt": "You need to find the highest temperature recorded in column D (rows 2 to 20). Which Excel formula works?",
+   "options": [
+    "=MIN(D2:D20) to locate the lowest recorded reading",
+    "=AVERAGE(D2:D20) to calculate the mean temperature",
+    "=MAX(D2:D20)",
+    "=COUNT(D2:D20) to count the total data entries"
+   ],
+   "answerIndex": 2,
+   "explanation": "MAX returns the largest numeric value in a range.",
+   "points": 1
+  },
+  {
+   "id": "onet-17-3023-00-09",
+   "skillId": "onet-engineering-and-technology",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 2,
+   "prompt": "A 12 V DC battery powers a 4 ohm resistor. What current flows through the resistor?",
+   "options": [
+    "48 A multiplying voltage by resistance value",
+    "3 A",
+    "0.33 A dividing resistance by voltage value",
+    "8 A subtracting resistance from voltage value"
+   ],
+   "answerIndex": 1,
+   "explanation": "By Ohm's law, I = V / R = 12 / 4 = 3 A.",
+   "points": 1
+  },
+  {
+   "id": "onet-17-3023-00-10",
+   "skillId": "onet-engineering-and-technology",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 3,
+   "prompt": "What happens to total resistance when two identical resistors are connected in parallel?",
+   "options": [
+    "Doubles compared to a single resistor alone",
+    "Halves",
+    "Stays exactly the same as one resistor",
+    "Drops immediately to zero ohms across terminals"
+   ],
+   "answerIndex": 1,
+   "explanation": "Parallel paths reduce total resistance by half for two equal resistors.",
+   "points": 1
+  },
+  {
+   "id": "onet-17-3023-00-11",
+   "skillId": "onet-computers-and-electronics",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 1,
+   "prompt": "Which electronic component allows current to flow easily in only one direction?",
+   "options": [
+    "Diode",
+    "Resistor used to limit electrical current flow",
+    "Capacitor used to smooth out voltage ripples",
+    "Transformer used to step AC voltage levels"
+   ],
+   "answerIndex": 0,
+   "explanation": "A diode conducts current forward and blocks reverse flow.",
+   "points": 1
+  },
+  {
+   "id": "onet-17-3023-00-12",
+   "skillId": "onet-computers-and-electronics",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 2,
+   "prompt": "Which logic gate outputs HIGH (1) only when both of its inputs are HIGH (1)?",
+   "options": [
+    "OR gate that outputs HIGH on either input",
+    "AND gate",
+    "NOT gate that simply inverts a single input",
+    "XOR gate that outputs HIGH when inputs differ"
+   ],
+   "answerIndex": 1,
+   "explanation": "An AND gate requires all inputs to be HIGH.",
+   "points": 1
+  },
+  {
+   "id": "onet-17-3023-00-13",
+   "skillId": "onet-reading-comprehension",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 2,
+   "prompt": "A specification note states: \"Test insulation resistance after all field terminations are complete.\" When do you perform the test?",
+   "options": [
+    "Before pulling any cables into the conduit",
+    "Before mounting the electrical enclosure on site",
+    "After wiring terminations",
+    "After energizing the panel with full power"
+   ],
+   "answerIndex": 2,
+   "explanation": "Follow the stated sequence: test after terminations are done.",
+   "points": 1
+  },
+  {
+   "id": "onet-17-3023-00-14",
+   "skillId": "onet-reading-comprehension",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 3,
+   "prompt": "A drawing note says: \"Label both ends of every control wire to match the terminal block ID.\" What is required?",
+   "options": [
+    "Matching labels on both ends",
+    "Label only the power supply end of wires",
+    "Color-code wires without any printed labels",
+    "Place one shared label around the whole bundle"
+   ],
+   "answerIndex": 0,
+   "explanation": "Both ends must carry labels matching the terminal block ID.",
+   "points": 1
+  },
+  {
+   "id": "onet-17-3023-00-15",
+   "skillId": "work-4-a-3-a-2-d-2",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 1,
+   "prompt": "When stripping insulation from a stranded copper wire, what should you avoid?",
+   "options": [
+    "Using a calibrated wire stripper tool sized properly",
+    "Twisting the stripped strands gently before insertion",
+    "Nicking the copper strands",
+    "Checking that the bare length fits the terminal"
+   ],
+   "answerIndex": 2,
+   "explanation": "Nicked strands weaken the wire and reduce current capacity.",
+   "points": 1
+  },
+  {
+   "id": "onet-17-3023-00-16",
+   "skillId": "work-4-a-3-a-2-d-2",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 2,
+   "prompt": "Which practice ensures a solid, reliable solder joint on a circuit board?",
+   "options": [
+    "Melt solder directly onto the soldering iron tip",
+    "Blow hard on the joint to cool it quickly",
+    "Apply extra solder until it forms a large ball",
+    "Heat the joint, then apply solder"
+   ],
+   "answerIndex": 3,
+   "explanation": "Proper heating lets solder flow smoothly into the joint.",
+   "points": 1
+  },
+  {
+   "id": "onet-17-3023-00-17",
+   "skillId": "work-4-a-1-a-1-b-8",
+   "form": "A",
+   "type": "short",
+   "difficulty": 2,
+   "prompt": "List 3 things to check on a schematic before assembling a control panel.",
+   "checklist": [
+    "Confirm power supply voltage and component ratings match",
+    "Check terminal block numbering and wire labels",
+    "Verify fuse or breaker sizes and safety interlocks"
+   ],
+   "points": 3
+  },
+  {
+   "id": "onet-17-3023-00-18",
+   "skillId": "work-4-a-1-b-2-l-2",
+   "form": "A",
+   "type": "short",
+   "difficulty": 2,
+   "prompt": "List 3 steps to safely test continuity on a de-energized circuit.",
+   "checklist": [
+    "Lock out/tag out and verify zero energy with a voltage tester",
+    "Set the multimeter to continuity or resistance mode",
+    "Touch probes across the path and check for a beep or low ohms"
+   ],
+   "points": 3
+  },
+  {
+   "id": "onet-17-3023-00-19",
+   "skillId": "excel",
+   "form": "A",
+   "type": "short",
+   "difficulty": 2,
+   "prompt": "List 3 ways to use Excel to organize electrical test results.",
+   "checklist": [
+    "Create clear columns for circuit ID, expected value, and measured value",
+    "Use formulas to calculate pass/fail or percent deviation",
+    "Use conditional formatting to highlight out-of-spec readings"
+   ],
+   "points": 3
+  },
+  {
+   "id": "onet-17-3023-00-20",
+   "skillId": "work-4-a-2-a-4-e-3",
+   "form": "A",
+   "type": "practical",
+   "difficulty": 3,
+   "prompt": "Practical task: Review an electrical panel drawing against its component specification sheet before release.",
+   "checklist": [
+    "Check that input voltage and phase match the specification sheet",
+    "Verify every listed breaker, relay, and fuse rating matches the drawing",
+    "Confirm wire gauges and insulation types meet load requirements",
+    "Check for proper grounding, bonding, and terminal labeling notes",
+    "Document any mismatches and notify the lead engineer before build"
+   ],
+   "points": 5
+  }
+ ]
+}

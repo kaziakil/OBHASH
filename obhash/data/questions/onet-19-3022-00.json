@@ -1,0 +1,336 @@
+{
+ "roleId": "onet-19-3022-00",
+ "reviewed": false,
+ "questions": [
+  {
+   "id": "onet-19-3022-00-01",
+   "skillId": "work-4-a-1-a-1-l-3",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 2,
+   "prompt": "You draft a customer survey question: 'Don't you agree our fast delivery service is reliable?' What is the main flaw with this wording?",
+   "options": [
+    "It uses too many technical legal abbreviations",
+    "Leading and double-barreled",
+    "It does not include a respondent email address field",
+    "It uses a numeric scale instead of a text box"
+   ],
+   "answerIndex": 1,
+   "explanation": "It nudges respondents to agree (leading) and asks about both speed and reliability at once (double-barreled). Neutral, single-topic wording yields accurate data.",
+   "points": 1
+  },
+  {
+   "id": "onet-19-3022-00-02",
+   "skillId": "work-4-a-1-a-1-l-3",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 3,
+   "prompt": "You launch an online survey of city residents and notice older adults rarely respond. Which change reduces nonresponse bias most effectively?",
+   "options": [
+    "Shorten the title of the email invitation slightly",
+    "Send the exact same web link twice as often",
+    "Close the survey early once 100 responses arrive",
+    "Add phone or paper options"
+   ],
+   "answerIndex": 3,
+   "explanation": "Mixed-mode outreach reaches groups less likely to answer online surveys. Sending more web reminders to the same group rarely fixes coverage gaps.",
+   "points": 1
+  },
+  {
+   "id": "onet-19-3022-00-03",
+   "skillId": "work-4-a-3-b-6-c-4",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 1,
+   "prompt": "You prepare a fact sheet summarizing a public opinion poll. Beside the main percentages, which detail must be included so readers can judge reliability?",
+   "options": [
+    "The full list of interviewers' home addresses",
+    "Every raw comment written in open-text fields",
+    "Sample size, dates, margin of error",
+    "The software brand used to print the fact sheet"
+   ],
+   "answerIndex": 2,
+   "explanation": "Sample size, field dates, and margin of error tell readers how current and precise the poll is. Hardware or printing details do not affect credibility.",
+   "points": 1
+  },
+  {
+   "id": "onet-19-3022-00-04",
+   "skillId": "work-4-a-3-b-6-c-4",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 2,
+   "prompt": "Your survey report shows that 52% support a park levy and 48% oppose it, with a margin of error of plus or minus 4%. How should you summarize this?",
+   "options": [
+    "Support has clearly defeated opposition in the city",
+    "Exactly half of non-respondents also support the levy",
+    "Too close to call a majority",
+    "The poll guarantees the levy will pass next month"
+   ],
+   "answerIndex": 2,
+   "explanation": "Because 52% and 48% fall well inside the error range, the race is statistically tied. Declaring a clear winner overstates precision.",
+   "points": 1
+  },
+  {
+   "id": "onet-19-3022-00-05",
+   "skillId": "work-4-a-4-a-2-j-2",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 2,
+   "prompt": "A client asks for a 45-question phone survey covering six unrelated topics. What should you discuss with them first?",
+   "options": [
+    "Agree immediately and start calling households tomorrow",
+    "Prioritize goals; note length hurts rates",
+    "Remove the client's main topic without asking them",
+    "Skip pretesting so the timeline stays short"
+   ],
+   "answerIndex": 1,
+   "explanation": "Long questionnaires cause respondent fatigue, drop-offs, and lower data quality. Aligning on top priorities keeps the instrument focused and effective.",
+   "points": 1
+  },
+  {
+   "id": "onet-19-3022-00-06",
+   "skillId": "work-4-a-4-a-2-j-2",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 3,
+   "prompt": "A client wants to add a subgroup analysis of rural young adults, yet only 18 people in that group completed the survey. How should you advise them?",
+   "options": [
+    "Subgroup is too small to trust",
+    "Publish the subgroup percentages with no sample note",
+    "Copy results from urban young adults to fill the gap",
+    "Multiply each rural response by ten to look larger"
+   ],
+   "answerIndex": 0,
+   "explanation": "With only 18 respondents, sampling error is far too wide for dependable conclusions. Multiplying weights cannot invent real missing observations.",
+   "points": 1
+  },
+  {
+   "id": "onet-19-3022-00-07",
+   "skillId": "excel",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 1,
+   "prompt": "An Excel survey export has 1,000 rows with a region column and a satisfaction column. You need a quick cross-tabulation counting responses by region and rating. Which tool fits best?",
+   "options": [
+    "Sort and Filter",
+    "Spell Check",
+    "PivotTable",
+    "Goal Seek"
+   ],
+   "answerIndex": 2,
+   "explanation": "A PivotTable builds cross-tabulations rapidly with regions in rows, ratings in columns, and counts inside. Sorting alone cannot summarize counts across two fields.",
+   "points": 1
+  },
+  {
+   "id": "onet-19-3022-00-08",
+   "skillId": "excel",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 2,
+   "prompt": "In Excel, column C holds survey status labels (Complete, Refused, No Answer) for rows 2 to 501. Which formula counts only completed surveys?",
+   "options": [
+    "=COUNTIF(C2:C501,\"Complete\")",
+    "=COUNTA(C2:C501)",
+    "=SUM(C2:C501)",
+    "=COUNT(C2:C501)"
+   ],
+   "answerIndex": 0,
+   "explanation": "COUNTIF counts cells matching the exact text criterion Complete. COUNTA counts every non-blank cell regardless of status.",
+   "points": 1
+  },
+  {
+   "id": "onet-19-3022-00-09",
+   "skillId": "sw-microsoft-powerpoint",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 2,
+   "prompt": "You show a Likert scale survey item ('Strongly Agree' to 'Strongly Disagree') on a PowerPoint slide. Which chart communicates the distribution best?",
+   "options": [
+    "A 3D exploded pie chart with tiny labels",
+    "100% stacked bar chart",
+    "A scatter plot connecting each option randomly",
+    "A radar chart showing percentages around a circle"
+   ],
+   "answerIndex": 1,
+   "explanation": "Stacked horizontal bars preserve the natural ordered scale and let readers compare shares easily. 3D pie charts distort slice proportions.",
+   "points": 1
+  },
+  {
+   "id": "onet-19-3022-00-10",
+   "skillId": "sw-microsoft-powerpoint",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 3,
+   "prompt": "Your PowerPoint deck reports open-ended survey comments from 400 customers. How should you display them cleanly?",
+   "options": [
+    "Paste all 400 raw comments onto two crowded slides",
+    "Pick only the three angriest comments for shock value",
+    "Use a giant paragraph listing every single typo made",
+    "Coded themes, counts, short quotes"
+   ],
+   "answerIndex": 3,
+   "explanation": "Thematic coding with frequency counts gives a balanced, accurate picture supported by short illustrative quotes. Cherry-picking extreme comments misleads stakeholders.",
+   "points": 1
+  },
+  {
+   "id": "onet-19-3022-00-11",
+   "skillId": "onet-sociology-and-anthropology",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 1,
+   "prompt": "You translate a health survey into two local languages for a diverse community. Why should you have a second person translate it back into the original language?",
+   "options": [
+    "Verify meaning stayed consistent",
+    "To double the total word count of the questionnaire",
+    "To replace the need for pretesting with real respondents",
+    "To ensure every sentence rhymes in both languages"
+   ],
+   "answerIndex": 0,
+   "explanation": "Back-translation catches idioms or phrasing shifts that change what a question measures. It complements, rather than replaces, live pretesting.",
+   "points": 1
+  },
+  {
+   "id": "onet-19-3022-00-12",
+   "skillId": "onet-sociology-and-anthropology",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 2,
+   "prompt": "When asking about sensitive habits in a face-to-face interview, respondents often underreport behaviors they think look bad. What is this called?",
+   "options": [
+    "Sampling frame error",
+    "Coverage bias",
+    "Order effect",
+    "Social desirability bias"
+   ],
+   "answerIndex": 3,
+   "explanation": "Social desirability bias leads people to answer in ways that seem acceptable to the interviewer. Self-administered surveys help reduce this effect.",
+   "points": 1
+  },
+  {
+   "id": "onet-19-3022-00-13",
+   "skillId": "onet-mathematics",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 2,
+   "prompt": "You invite 800 eligible people to take a survey, and 200 return completed questionnaires. What is the response rate?",
+   "options": [
+    "40%",
+    "20%",
+    "4%",
+    "25%"
+   ],
+   "answerIndex": 3,
+   "explanation": "Response rate equals completed surveys divided by eligible invitations: 200 / 800 = 0.25, or 25%. Dividing by 1,000 would incorrectly give 20%.",
+   "points": 1
+  },
+  {
+   "id": "onet-19-3022-00-14",
+   "skillId": "onet-mathematics",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 3,
+   "prompt": "In a survey, 60% of respondents are younger adults, though they make up only 30% of the target population. What should you do before reporting overall totals?",
+   "options": [
+    "Delete half of the older adult responses",
+    "Report the unweighted sample percentages unchanged",
+    "Apply post-stratification weights",
+    "Average the two group percentages without checking counts"
+   ],
+   "answerIndex": 2,
+   "explanation": "Weighting adjusts over- and under-represented groups back to known population proportions. Reporting raw unweighted totals skews results toward younger adults.",
+   "points": 1
+  },
+  {
+   "id": "onet-19-3022-00-15",
+   "skillId": "onet-reading-comprehension",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 1,
+   "prompt": "Interviewer instructions read: 'Skip Questions 5 through 8 if the respondent answers No to Question 4.' A respondent says No to Question 4. What should you do?",
+   "options": [
+    "Go straight to Question 9",
+    "Ask Question 5 through Question 8 anyway",
+    "End the entire interview immediately",
+    "Leave Question 4 blank and start over"
+   ],
+   "answerIndex": 0,
+   "explanation": "The skip pattern explicitly bypasses Questions 5 through 8 on a No answer, so the next valid item is Question 9. Ending the interview wastes valid data.",
+   "points": 1
+  },
+  {
+   "id": "onet-19-3022-00-16",
+   "skillId": "onet-reading-comprehension",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 2,
+   "prompt": "A survey codebook states: 'Code 99 indicates Refused and must be excluded from mean calculations.' What happens if an analyst averages the column including 99?",
+   "options": [
+    "The software automatically skips 99",
+    "Average is skewed upward",
+    "The missing-value code cancels out random errors",
+    "The average stays accurate as long as n exceeds 100"
+   ],
+   "answerIndex": 1,
+   "explanation": "Numeric missing codes like 99 act as extreme values inside an average and pull the mean far upward. They must be recoded as missing before calculation.",
+   "points": 1
+  },
+  {
+   "id": "onet-19-3022-00-17",
+   "skillId": "work-4-a-3-b-6-c-4",
+   "form": "A",
+   "type": "short",
+   "difficulty": 2,
+   "prompt": "You finish a community satisfaction survey and must write a concise summary for city leaders. List the key methodological details and findings you would include.",
+   "checklist": [
+    "States survey objectives, target population, sample size, field dates, and mode",
+    "Reports response rate, weighting (if used), and margin of error or limitations",
+    "Presents top findings clearly using plain language and simple tables or charts"
+   ],
+   "points": 3
+  },
+  {
+   "id": "onet-19-3022-00-18",
+   "skillId": "work-4-a-4-a-2-j-2",
+   "form": "A",
+   "type": "short",
+   "difficulty": 2,
+   "prompt": "During a kickoff meeting with a new client who wants to measure employee engagement, what key questions and expectations would you clarify before drafting the survey?",
+   "checklist": [
+    "Clarifies core goals and decisions the survey results will inform",
+    "Confirms target population, key subgroups, timeline, and budget limits",
+    "Addresses confidentiality, expected length, and deliverable format"
+   ],
+   "points": 3
+  },
+  {
+   "id": "onet-19-3022-00-19",
+   "skillId": "excel",
+   "form": "A",
+   "type": "short",
+   "difficulty": 2,
+   "prompt": "You receive a raw Excel export of 2,000 survey responses containing duplicate IDs and numeric codes like 99 for 'Refused'. Explain how you would clean and prepare it for analysis.",
+   "checklist": [
+    "Keeps an untouched backup copy of the raw data before making edits",
+    "Identifies and removes duplicate respondent IDs and verifies valid ranges",
+    "Recodes special codes such as 99 to blank or missing so formulas and PivotTables stay accurate"
+   ],
+   "points": 3
+  },
+  {
+   "id": "onet-19-3022-00-20",
+   "skillId": "work-4-a-1-a-1-l-3",
+   "form": "A",
+   "type": "practical",
+   "difficulty": 3,
+   "prompt": "Practical task: A library wants a survey to find out why fewer teens visit after school. List the steps you would take, in order, to design and run the survey.",
+   "checklist": [
+    "Defines clear research objectives and the target teen population",
+    "Chooses an appropriate sampling plan and data-collection mode suited to teens",
+    "Drafts short, neutral, unbiased questions with clear response options and privacy notice",
+    "Pretests the draft questionnaire with a small group of teens and revises confusing items",
+    "Launches fieldwork, monitors response rates and data quality, and closes cleanly for analysis"
+   ],
+   "points": 5
+  }
+ ]
+}

@@ -1,0 +1,336 @@
+{
+ "roleId": "onet-13-2041-00",
+ "reviewed": false,
+ "questions": [
+  {
+   "id": "onet-13-2041-00-01",
+   "skillId": "work-4-a-2-a-4-c-1",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 2,
+   "prompt": "A company asking for a loan has steady sales, but 80% of its sales come from one customer. How should this affect your credit risk view?",
+   "options": [
+    "It raises the risk, because losing that customer would hurt the ability to repay",
+    "It lowers the risk, because one large customer pays more reliably than many small ones",
+    "It does not matter at all, because the company sales have been steady for the whole year",
+    "It matters only if the main customer is itself a large and well known company"
+   ],
+   "answerIndex": 0,
+   "explanation": "A single dominant customer is a concentration risk: if they leave, repayment is in danger. Steady sales today do not remove that exposure.",
+   "points": 1
+  },
+  {
+   "id": "onet-13-2041-00-02",
+   "skillId": "work-4-a-2-a-4-c-1",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 3,
+   "prompt": "Two applicants have the same income. One has a long record of late payments but low debt. The other has no late payments but very high debt. You must pick the higher risk. What is the best approach?",
+   "options": [
+    "Choose the one with late payments, because payment history is the only thing that predicts risk",
+    "Weigh payment behaviour and debt load against the loan size and terms before deciding",
+    "Choose the one with high debt, because debt alone decides risk",
+    "Treat both as equal because their income is the same"
+   ],
+   "answerIndex": 1,
+   "explanation": "Both signals matter, and their weight depends on the loan. Using only one signal, even a common one, hides the other risk.",
+   "points": 1
+  },
+  {
+   "id": "onet-13-2041-00-03",
+   "skillId": "work-4-a-2-a-4-k-4",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 1,
+   "prompt": "You are reading a company's financial statements. Which figure shows how much cash the business generated from its normal operations?",
+   "options": [
+    "Retained earnings",
+    "Total assets",
+    "Gross profit",
+    "Cash flow from operating activities"
+   ],
+   "answerIndex": 3,
+   "explanation": "Operating cash flow shows real cash from the main business. Gross profit is a profit measure, not a cash measure.",
+   "points": 1
+  },
+  {
+   "id": "onet-13-2041-00-04",
+   "skillId": "work-4-a-2-a-4-k-4",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 2,
+   "prompt": "A borrower's current ratio is 0.8. What does this tell you?",
+   "options": [
+    "The company has twice as many short-term assets as short-term debts, so it is safe",
+    "Short-term debts are larger than short-term assets, so paying bills on time may be hard",
+    "The company earns a high profit and has no long-term debt at all",
+    "The company has borrowed too little and should take on more short-term debt"
+   ],
+   "answerIndex": 1,
+   "explanation": "Current assets divided by current liabilities below 1 means short-term obligations exceed liquid resources. It says nothing about profit.",
+   "points": 1
+  },
+  {
+   "id": "onet-13-2041-00-05",
+   "skillId": "work-4-a-3-b-6-m-2",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 2,
+   "prompt": "A loan summary for the committee is being prepared. Which item must the summary include so the committee can decide?",
+   "options": [
+    "The borrower’s own opinion on why the loan should be approved and what it will bring",
+    "The amount requested, its purpose, the repayment source and the main risks",
+    "A complete list of every document the borrower sent, in the order they arrived",
+    "The analyst’s personal view of the owner and how the meeting went on the day"
+   ],
+   "answerIndex": 1,
+   "explanation": "A committee needs the request, how it will be repaid and what could go wrong. A list of papers or a personal view does not support a decision.",
+   "points": 1
+  },
+  {
+   "id": "onet-13-2041-00-06",
+   "skillId": "work-4-a-3-b-6-m-2",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 3,
+   "prompt": "A borrower's documents show a different company address from the one on the application. What should you do before submitting the file?",
+   "options": [
+    "Submit the file and mention it only if the committee asks",
+    "Use the address on the application and ignore the documents",
+    "Reject the application without asking",
+    "Ask the borrower to explain it and record the answer, or correct the file if it was a mistake"
+   ],
+   "answerIndex": 3,
+   "explanation": "A mismatch could be a simple error or a warning sign. Clarify it and document it, instead of hiding it or rejecting without evidence.",
+   "points": 1
+  },
+  {
+   "id": "onet-13-2041-00-07",
+   "skillId": "excel",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 1,
+   "prompt": "In Excel, you want the total of all values in cells B2 to B50. Which formula does this?",
+   "options": [
+    "=COUNT(B2:B50)",
+    "=B2+B50",
+    "=SUM(B2:B50)",
+    "=TOTAL(B2,B50)"
+   ],
+   "answerIndex": 2,
+   "explanation": "SUM adds every value in the range. COUNT only counts how many cells hold numbers, and B2+B50 adds just two cells.",
+   "points": 1
+  },
+  {
+   "id": "onet-13-2041-00-08",
+   "skillId": "excel",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 2,
+   "prompt": "A sheet has loan balances in column C and the interest rate in cell F1. You copy the formula =C2*F1 down the column, and rows below the first give wrong results. What is the fix?",
+   "options": [
+    "Type the rate again in every row by hand, so each formula has its own copy of it",
+    "Move the rate into column C, next to the first balance, and edit it from there",
+    "Copy the formula down as a value only, so that nothing can change later on",
+    "Use $F$1 so the rate cell stays fixed when copied"
+   ],
+   "answerIndex": 3,
+   "explanation": "Without dollar signs the reference to F1 moves down with each row. An absolute reference keeps it pointing at the rate.",
+   "points": 1
+  },
+  {
+   "id": "onet-13-2041-00-09",
+   "skillId": "sw-microsoft-powerpoint",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 2,
+   "prompt": "You are making a slide for a loan committee about a borrower's debt. What makes the slide most useful?",
+   "options": [
+    "The full financial statements pasted onto the slide in small text, so nothing is left out",
+    "One clear message in the title, backed by a simple chart or a few key figures",
+    "Many colours, pictures and effects to keep the committee interested all the way through",
+    "A long paragraph that reads like the full report, so the slide can stand alone"
+   ],
+   "answerIndex": 1,
+   "explanation": "A slide supports a decision when it makes one point clearly. Dense text or decoration hides the message.",
+   "points": 1
+  },
+  {
+   "id": "onet-13-2041-00-10",
+   "skillId": "sw-microsoft-powerpoint",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 3,
+   "prompt": "You must show a committee how a borrower's revenue changed over five years. Which is the best choice?",
+   "options": [
+    "A line chart with years on the horizontal axis, with a short note on the main change",
+    "A pie chart with one slice for each year, so the sizes can be compared with each other",
+    "A table with every month and every cost line shown, so that nothing is missing",
+    "A 3D chart with the years in a random order, so that it looks more interesting"
+   ],
+   "answerIndex": 0,
+   "explanation": "A line chart shows change over time at a glance. A pie chart shows shares of a whole, not a trend.",
+   "points": 1
+  },
+  {
+   "id": "onet-13-2041-00-11",
+   "skillId": "onet-economics-and-accounting",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 1,
+   "prompt": "A company sells a product for 50 and it costs 30 to make. What is its gross profit on one unit?",
+   "options": [
+    "20",
+    "30",
+    "80",
+    "40"
+   ],
+   "answerIndex": 0,
+   "explanation": "Gross profit is the selling price minus the cost of making it: 50 - 30 = 20. 30 is the cost, not the profit.",
+   "points": 1
+  },
+  {
+   "id": "onet-13-2041-00-12",
+   "skillId": "onet-economics-and-accounting",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 2,
+   "prompt": "A business has high profit this year, but its customers have not paid yet and it cannot pay suppliers. Which idea explains this?",
+   "options": [
+    "Profit and cash always move together",
+    "Customers who delay paying increase profit",
+    "Profit counted when sold is different from cash actually received",
+    "Cash problems only happen to losing businesses"
+   ],
+   "answerIndex": 2,
+   "explanation": "Accounting profit records a sale when it happens, while cash comes later. A profitable firm can still run short of cash.",
+   "points": 1
+  },
+  {
+   "id": "onet-13-2041-00-13",
+   "skillId": "onet-mathematics",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 2,
+   "prompt": "A borrower's debt is 300,000 and its equity is 100,000. What is the debt-to-equity ratio?",
+   "options": [
+    "0.33",
+    "4",
+    "3",
+    "0.25"
+   ],
+   "answerIndex": 2,
+   "explanation": "Debt divided by equity is 300,000 / 100,000 = 3. 0.33 is the equity divided by debt.",
+   "points": 1
+  },
+  {
+   "id": "onet-13-2041-00-14",
+   "skillId": "onet-mathematics",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 3,
+   "prompt": "A loan of 10,000 charges 6% simple interest per year. How much interest is due after 2 years?",
+   "options": [
+    "600",
+    "1,236",
+    "2,000",
+    "1,200"
+   ],
+   "answerIndex": 3,
+   "explanation": "Simple interest is 10,000 x 0.06 x 2 = 1,200. 1,236 would be compound interest, which is not asked for.",
+   "points": 1
+  },
+  {
+   "id": "onet-13-2041-00-15",
+   "skillId": "critical-thinking",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 1,
+   "prompt": "You are asked to approve a loan because the applicant's business 'has always been safe'. What is the best first step in thinking about this?",
+   "options": [
+    "Ask what evidence supports the claim and check it against the financial data",
+    "Reject it at once, because claims made by applicants cannot be trusted at all",
+    "Ask the applicant to repeat the claim in writing and decide only from that paper",
+    "Accept it, because the person knows their own business better than the analyst does"
+   ],
+   "answerIndex": 0,
+   "explanation": "A claim is not evidence. Checking it against data is fair and avoids both blind trust and automatic rejection.",
+   "points": 1
+  },
+  {
+   "id": "onet-13-2041-00-16",
+   "skillId": "critical-thinking",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 2,
+   "prompt": "Two sources give different annual sales for the same borrower: 2.0 million in the tax filing and 2.6 million in the application. What is the best response?",
+   "options": [
+    "Use the higher number because it helps the borrower and is closer to the application",
+    "Use the average of the two numbers because it is fair to both sources of data",
+    "Find the reason for the gap before using either number in your analysis",
+    "Ignore sales and use another measure so that the gap does not affect the file"
+   ],
+   "answerIndex": 2,
+   "explanation": "Unexplained gaps weaken the whole analysis. Averaging or picking one number hides a possible error or misstatement.",
+   "points": 1
+  },
+  {
+   "id": "onet-13-2041-00-17",
+   "skillId": "work-4-a-2-a-4-k-4",
+   "form": "A",
+   "type": "short",
+   "difficulty": 2,
+   "prompt": "A borrower says they want a loan to expand. Their cash flow is stable but their debt is already high. Explain how you would analyse whether they can afford more debt.",
+   "checklist": [
+    "Compares cash flow or operating profit with the borrower's existing and new debt payments (for example a coverage ratio)",
+    "Looks at the trend over several years, not one year only",
+    "Reaches a clear view (yes, no or yes with conditions) and states the reason for it"
+   ],
+   "points": 3
+  },
+  {
+   "id": "onet-13-2041-00-18",
+   "skillId": "work-4-a-3-b-6-m-2",
+   "form": "A",
+   "type": "short",
+   "difficulty": 2,
+   "prompt": "A borrower sends a signed contract for a loan, but one page is missing and one clause is unclear. Describe what you do before the file goes to the committee.",
+   "checklist": [
+    "Asks the borrower or the legal contact for the missing page and gets it in writing",
+    "Gets the unclear clause explained or corrected and notes the answer in the file",
+    "Does not submit the file as complete until the document is whole"
+   ],
+   "points": 3
+  },
+  {
+   "id": "onet-13-2041-00-19",
+   "skillId": "excel",
+   "form": "A",
+   "type": "short",
+   "difficulty": 2,
+   "prompt": "You have a spreadsheet of 500 loans with the columns Borrower, Amount, Status and Days Late. Describe how you would find the borrowers who are more than 30 days late and the total they owe.",
+   "checklist": [
+    "Applies a filter or sort on Days Late greater than 30",
+    "Uses a formula such as SUMIF or the filtered total to add up the Amount for those rows",
+    "Checks the result, for example by comparing the count or total with a second method"
+   ],
+   "points": 3
+  },
+  {
+   "id": "onet-13-2041-00-20",
+   "skillId": "work-4-a-2-a-4-c-1",
+   "form": "A",
+   "type": "practical",
+   "difficulty": 3,
+   "prompt": "Practical task: A small company asks for a loan to buy equipment. Describe, in order, the steps you would take to assess whether lending to them is a safe decision.",
+   "checklist": [
+    "Collects the company's financial statements and credit history for several years",
+    "Calculates key ratios, such as liquidity, debt and ability to cover repayments",
+    "Compares the ratios with similar companies in the same industry",
+    "Lists the main risks, such as one big customer, falling sales or old equipment",
+    "Writes a clear recommendation with conditions, such as security or limits, for the committee"
+   ],
+   "points": 5
+  }
+ ]
+}

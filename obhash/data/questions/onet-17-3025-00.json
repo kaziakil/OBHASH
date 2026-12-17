@@ -1,0 +1,336 @@
+{
+ "roleId": "onet-17-3025-00",
+ "reviewed": false,
+ "questions": [
+  {
+   "id": "onet-17-3025-00-01",
+   "skillId": "work-4-a-3-a-2-ap-4",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 2,
+   "prompt": "You are shipping glass bottles of groundwater samples to a lab. How should you pack them to prevent breakage during transport?",
+   "options": [
+    "Stack the bare bottles tightly inside a cardboard box so they cannot roll around",
+    "Fill the box with loose office paper only after placing the bottles side by side",
+    "Wrap each bottle in cushioning material",
+    "Seal the bottles directly inside a thin plastic mailer without any padding"
+   ],
+   "answerIndex": 2,
+   "explanation": "Individual cushioning prevents glass bottles from hitting each other and breaking during transit.",
+   "points": 1
+  },
+  {
+   "id": "onet-17-3025-00-02",
+   "skillId": "work-4-a-3-a-2-ap-4",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 3,
+   "prompt": "A cooled water sample must stay cold during overnight shipping. Where should you place the chain-of-custody form?",
+   "options": [
+    "In a sealed bag taped inside the lid",
+    "Submerged directly next to the melting ice packs inside the bottom of the cooler",
+    "Folded loosely between the wet sample bottles where it can get soaked by condensation",
+    "Kept in your truck until the laboratory calls to confirm they received the box"
+   ],
+   "answerIndex": 0,
+   "explanation": "A sealed plastic bag inside the lid keeps the document dry and immediately visible to lab staff.",
+   "points": 1
+  },
+  {
+   "id": "onet-17-3025-00-03",
+   "skillId": "work-4-a-3-a-1-e-2",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 1,
+   "prompt": "During a small chemical spill on a concrete floor, what should you do first after alerting nearby staff?",
+   "options": [
+    "Wash the entire chemical puddle straight down the nearest floor drain with hot water",
+    "Sweep up the wet chemical using a dry wooden push broom and regular dustpan",
+    "Wear proper PPE and contain the spill",
+    "Leave the spill uncovered while you go eat lunch and return later to clean it"
+   ],
+   "answerIndex": 2,
+   "explanation": "Personal protective equipment and containment stop the hazard from spreading or harming you.",
+   "points": 1
+  },
+  {
+   "id": "onet-17-3025-00-04",
+   "skillId": "work-4-a-3-a-1-e-2",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 2,
+   "prompt": "You finish cleaning up oily rags used to wipe up a solvent spill. Where should these rags be placed?",
+   "options": [
+    "Inside the regular office trash bin lined with a thin disposable plastic bag",
+    "Stacked loosely on top of the outdoor dumpster to dry out in the afternoon sun",
+    "Thrown in the cardboard recycling bin after letting them sit overnight in the sink",
+    "In a labeled hazardous waste container"
+   ],
+   "answerIndex": 3,
+   "explanation": "Solvent-soaked rags are flammable and must go in a proper labeled hazardous waste container.",
+   "points": 1
+  },
+  {
+   "id": "onet-17-3025-00-05",
+   "skillId": "work-4-a-1-a-1-j-7",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 2,
+   "prompt": "A factory plans to add a new wash bay that discharges water outdoors. What should you check first?",
+   "options": [
+    "Only the paint color of the new wash bay walls and the height of the overhead door",
+    "Whether the workers prefer morning shifts or afternoon shifts in the new building",
+    "Local surface water runoff paths",
+    "The brand name of the soap dispenser mounted inside the employee restroom nearby"
+   ],
+   "answerIndex": 2,
+   "explanation": "Checking runoff paths helps you see whether contaminated water could reach nearby drains or streams.",
+   "points": 1
+  },
+  {
+   "id": "onet-17-3025-00-06",
+   "skillId": "work-4-a-1-a-1-j-7",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 3,
+   "prompt": "A construction site near a wetland will clear vegetation for a staging area. What is the main risk to evaluate?",
+   "options": [
+    "Sediment runoff into the wetland",
+    "Slightly longer walking distances for the delivery drivers from the parking lot",
+    "Whether the site office air conditioner will need a larger replacement filter",
+    "The color of the safety vests worn by the crew during morning briefings"
+   ],
+   "answerIndex": 0,
+   "explanation": "Clearing vegetation exposes soil that can wash into the wetland during rainstorms.",
+   "points": 1
+  },
+  {
+   "id": "onet-17-3025-00-07",
+   "skillId": "onet-engineering-and-technology",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 1,
+   "prompt": "You need to stop a leaking drum of liquid waste quickly in the field. Which tool is best?",
+   "options": [
+    "A piece of standard masking tape wrapped tightly around the outside of the drum",
+    "Compatible spill plug or patch kit",
+    "A dry cotton shop towel stuffed loosely inside the opening where liquid leaks",
+    "A wooden pencil pushed firmly into the hole until it snaps off inside the drum"
+   ],
+   "answerIndex": 1,
+   "explanation": "A chemical-compatible plug or patch kit is engineered to seal leaks safely.",
+   "points": 1
+  },
+  {
+   "id": "onet-17-3025-00-08",
+   "skillId": "onet-engineering-and-technology",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 2,
+   "prompt": "A portable pump used for soil vapor sampling keeps losing suction. What should you check first?",
+   "options": [
+    "The serial number sticker printed on the bottom corner of the carrying case",
+    "The weather forecast for next month to see if humidity will drop significantly",
+    "Whether the office printer down the hall has enough black toner for reports",
+    "Tubing for cracks or loose fittings"
+   ],
+   "answerIndex": 3,
+   "explanation": "Air leaks from cracked tubing or loose fittings are the most common cause of suction loss.",
+   "points": 1
+  },
+  {
+   "id": "onet-17-3025-00-09",
+   "skillId": "onet-mathematics",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 2,
+   "prompt": "A sample log shows 4 water bottles of 250 mL each were collected at one site. What is the total volume?",
+   "options": [
+    "1000 mL total",
+    "1250 mL total because each bottle holds an extra quarter volume at the top",
+    "500 mL total since only half of each bottle is usually counted in field reports",
+    "250 mL total because all four bottles represent the same single location"
+   ],
+   "answerIndex": 0,
+   "explanation": "Multiplying 4 bottles times 250 mL equals 1000 mL.",
+   "points": 1
+  },
+  {
+   "id": "onet-17-3025-00-10",
+   "skillId": "onet-mathematics",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 3,
+   "prompt": "A tank holds 800 liters of wastewater and you pump out 250 liters for testing. How much remains?",
+   "options": [
+    "650 liters because the pump always leaves one hundred liters inside the hose",
+    "550 liters",
+    "1050 liters since pumping adds air pressure that increases liquid volume",
+    "450 liters because you must subtract an extra hundred liters for evaporation"
+   ],
+   "answerIndex": 1,
+   "explanation": "Subtracting 250 liters from 800 liters leaves 550 liters.",
+   "points": 1
+  },
+  {
+   "id": "onet-17-3025-00-11",
+   "skillId": "onet-reading-comprehension",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 1,
+   "prompt": "A lab note says: \"Keep samples dark and cold until extraction.\" What must you do?",
+   "options": [
+    "Leave the sample bottles on a sunny windowsill so they stay easy to see",
+    "Store the samples inside a warm storage closet near the building boiler room",
+    "Shake the sample bottles every hour while keeping them under bright shop lights",
+    "Store samples in a cold, dark cooler"
+   ],
+   "answerIndex": 3,
+   "explanation": "A cold, dark cooler meets both storage conditions stated in the note.",
+   "points": 1
+  },
+  {
+   "id": "onet-17-3025-00-12",
+   "skillId": "onet-reading-comprehension",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 2,
+   "prompt": "A work order says: \"Do not enter the trench until gas monitor reads normal.\" What must happen first?",
+   "options": [
+    "Enter the trench quickly to check if you can smell any unusual chemical odors",
+    "Test air with a gas monitor",
+    "Turn off the gas monitor to save battery power before climbing down the ladder",
+    "Wait five minutes by the truck and then climb down without taking any reading"
+   ],
+   "answerIndex": 1,
+   "explanation": "You must verify safe air with a working gas monitor before entering a trench.",
+   "points": 1
+  },
+  {
+   "id": "onet-17-3025-00-13",
+   "skillId": "work-4-a-1-a-2-i-2",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 2,
+   "prompt": "While checking a riverbank, you notice dead fish and an oily sheen on the water. What should you do?",
+   "options": [
+    "Report the finding and collect data",
+    "Ignore the sheen because it might wash downstream before the next morning shift",
+    "Jump into the river without protective gear to scoop up the dead fish by hand",
+    "Pour dish soap into the water to break up the oily sheen so it disappears faster"
+   ],
+   "answerIndex": 0,
+   "explanation": "Documenting and reporting the hazard lets trained staff investigate and contain the issue.",
+   "points": 1
+  },
+  {
+   "id": "onet-17-3025-00-14",
+   "skillId": "work-4-a-1-a-2-i-2",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 3,
+   "prompt": "A handheld gas detector starts beeping an alarm inside a storage room. What is your immediate action?",
+   "options": [
+    "Silence the alarm button and stay inside the room to finish organizing the shelves",
+    "Remove the battery from the detector so the loud beeping does not distract staff",
+    "Leave the area and alert others",
+    "Open the chemical drums inside the room to see which one smells the strongest"
+   ],
+   "answerIndex": 2,
+   "explanation": "Leaving immediately and warning others protects everyone from a potentially hazardous atmosphere.",
+   "points": 1
+  },
+  {
+   "id": "onet-17-3025-00-15",
+   "skillId": "work-4-a-1-b-2-l-2",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 1,
+   "prompt": "Before using a turbidity meter in the field, how do you verify it is working properly?",
+   "options": [
+    "Tap the side of the plastic screen gently until the numbers stop moving around",
+    "Submerge the entire electronic display unit underwater to rinse off any dust",
+    "Guess whether the water looks clear enough and type an estimated number in the log",
+    "Check it with a calibration standard"
+   ],
+   "answerIndex": 3,
+   "explanation": "Testing with a known calibration standard confirms the meter gives accurate readings.",
+   "points": 1
+  },
+  {
+   "id": "onet-17-3025-00-16",
+   "skillId": "work-4-a-1-b-2-l-2",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 2,
+   "prompt": "A motorized groundwater sampling pump fails to start after you connect the battery. What should you test first?",
+   "options": [
+    "The pH level of the nearby pond water using a handheld paper test strip",
+    "Battery voltage and cable connections",
+    "Whether the sample labels have enough blank space for the date and time",
+    "The weight of the empty cooler sitting in the back of the field truck"
+   ],
+   "answerIndex": 1,
+   "explanation": "Checking battery voltage and connections quickly rules out simple power failures.",
+   "points": 1
+  },
+  {
+   "id": "onet-17-3025-00-17",
+   "skillId": "work-4-a-3-a-1-e-2",
+   "form": "A",
+   "type": "short",
+   "difficulty": 2,
+   "prompt": "You cleaned up a small liquid chemical spill. List three steps to dispose of the contaminated absorbent pads safely.",
+   "checklist": [
+    "Place used pads in a sealed, compatible hazardous waste container",
+    "Label the container clearly with the contents and hazard warning",
+    "Store the container in the designated hazardous waste area for proper pickup"
+   ],
+   "points": 3
+  },
+  {
+   "id": "onet-17-3025-00-18",
+   "skillId": "work-4-a-1-a-1-j-7",
+   "form": "A",
+   "type": "short",
+   "difficulty": 2,
+   "prompt": "A plant wants to build an outdoor storage pad for oil drums. List three things to check when evaluating environmental impact.",
+   "checklist": [
+    "Check proximity to storm drains, streams, or groundwater wells",
+    "Check whether secondary containment is planned for leaks or spills",
+    "Check how rainwater runoff will be controlled or kept clean"
+   ],
+   "points": 3
+  },
+  {
+   "id": "onet-17-3025-00-19",
+   "skillId": "onet-engineering-and-technology",
+   "form": "A",
+   "type": "short",
+   "difficulty": 2,
+   "prompt": "Describe three engineering controls or tools used to reduce worker exposure during environmental sampling.",
+   "checklist": [
+    "Use local exhaust ventilation or fume hoods when handling volatile samples",
+    "Use sealed sampling pumps or closed tubing to limit vapor release",
+    "Use leak-proof secondary containment trays to catch accidental drips"
+   ],
+   "points": 3
+  },
+  {
+   "id": "onet-17-3025-00-20",
+   "skillId": "work-4-a-3-a-2-ap-4",
+   "form": "A",
+   "type": "practical",
+   "difficulty": 3,
+   "prompt": "Practical task: Prepare three water sample bottles for overnight shipment to a testing lab.",
+   "checklist": [
+    "Label each bottle clearly with sample ID, date, time, and collector name",
+    "Verify all caps are tight and seal each bottle inside a protective bag",
+    "Wrap each glass bottle in cushioning material and place upright in a cooler",
+    "Add ice packs around the bottles to keep samples cold during transit",
+    "Place the signed chain-of-custody form in a sealed bag inside the lid"
+   ],
+   "points": 5
+  }
+ ]
+}

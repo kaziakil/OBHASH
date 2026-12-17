@@ -1,0 +1,336 @@
+{
+ "roleId": "onet-15-1299-04",
+ "reviewed": false,
+ "questions": [
+  {
+   "id": "onet-15-1299-04-01",
+   "skillId": "work-4-a-3-b-6-c-8",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 2,
+   "prompt": "You found a serious weakness during a test. How should the finding be written so the client can act on it?",
+   "options": [
+    "Describe it as a general risk without naming the system affected by it",
+    "List only the tool you used, since the client can repeat the scan",
+    "Keep the details secret until the client asks for them in person",
+    "State what it is, where, and how to reproduce it"
+   ],
+   "answerIndex": 3,
+   "explanation": "The client needs the weakness, its place and the steps to reproduce it so they can fix and verify it. Vague or hidden findings cannot be acted on.",
+   "points": 1
+  },
+  {
+   "id": "onet-15-1299-04-02",
+   "skillId": "work-4-a-3-b-6-c-8",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 3,
+   "prompt": "Your report goes to both the technical team and the board. What is the best structure?",
+   "options": [
+    "Only the technical detail, because the board can ask for a summary",
+    "Only a summary, because the technical team can guess the details",
+    "A short summary of risk first, then the technical detail",
+    "The same text for everyone, in the order the tests were run"
+   ],
+   "answerIndex": 2,
+   "explanation": "Each audience needs a version it can use: the board needs the risk and what to do, the engineers need the detail to fix it.",
+   "points": 1
+  },
+  {
+   "id": "onet-15-1299-04-03",
+   "skillId": "work-4-a-2-a-4-l-2",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 1,
+   "prompt": "During a test, you reach a server that is outside the agreed scope. What do you do?",
+   "options": [
+    "Continue, because you already have access to the server",
+    "Test it fast so the client is not slowed by the delay",
+    "Test it and delete the logs to avoid trouble about it later",
+    "Stop, and ask the client before continuing"
+   ],
+   "answerIndex": 3,
+   "explanation": "Testing is only allowed within the agreed scope. Going outside it can be illegal, even when access is easy.",
+   "points": 1
+  },
+  {
+   "id": "onet-15-1299-04-04",
+   "skillId": "work-4-a-2-a-4-l-2",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 2,
+   "prompt": "A scan lists a high-severity issue on a web server. What should you do before reporting it?",
+   "options": [
+    "Report it as it is, since the scanner is usually right every time",
+    "Remove it from the list, since scanners often report too much",
+    "Confirm it by hand to rule out a false alarm",
+    "Wait for the client to find it and then confirm it later"
+   ],
+   "answerIndex": 2,
+   "explanation": "Scanners can report issues that do not exist. A manual check makes the finding reliable and saves the client time.",
+   "points": 1
+  },
+  {
+   "id": "onet-15-1299-04-05",
+   "skillId": "work-4-a-3-b-6-c-5",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 2,
+   "prompt": "Which finding should usually be rated as the most urgent?",
+   "options": [
+    "A server with an outdated banner that shows its version number",
+    "An internet-facing system with a known flaw that allows remote control",
+    "A test account with a weak password on an isolated lab machine",
+    "A web page that has a missing copyright footer at the bottom"
+   ],
+   "answerIndex": 1,
+   "explanation": "Urgency comes from impact and ease of exploit. A remote-control flaw on an exposed system is the worst of these.",
+   "points": 1
+  },
+  {
+   "id": "onet-15-1299-04-06",
+   "skillId": "work-4-a-3-b-6-c-5",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 3,
+   "prompt": "Your report says 'The company is not secure.' The client asks what that means. What is the problem with that sentence?",
+   "options": [
+    "It is too short, and a longer sentence would be exactly as clear",
+    "It gives no evidence, scope or action the client can take",
+    "It uses a word that clients do not understand in any context",
+    "It is fine, because clients usually want a simple answer only"
+   ],
+   "answerIndex": 1,
+   "explanation": "Good findings are specific and give evidence and a fix. A general judgement cannot be checked or acted on.",
+   "points": 1
+  },
+  {
+   "id": "onet-15-1299-04-07",
+   "skillId": "python-pandas",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 1,
+   "prompt": "In Python, which line reads a text file named hosts.txt into a list of lines?",
+   "options": [
+    "lines = open('hosts.txt').read().splitlines()",
+    "lines = hosts.txt.list()",
+    "lines = read('hosts.txt', lines)",
+    "lines = import hosts.txt"
+   ],
+   "answerIndex": 0,
+   "explanation": "open(...).read().splitlines() reads the file and splits it into lines. The other forms are not valid Python.",
+   "points": 1
+  },
+  {
+   "id": "onet-15-1299-04-08",
+   "skillId": "python-pandas",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 2,
+   "prompt": "A Python script that checks 500 hosts stops at the first host that does not answer. What is the fix?",
+   "options": [
+    "Remove the hosts that do not answer before the script runs",
+    "Wrap the check in try/except and record the failure",
+    "Run the script again until every host answers it",
+    "Add a longer pause between hosts, which fixes failed connections"
+   ],
+   "answerIndex": 1,
+   "explanation": "An exception stops the script. Catching it lets the script log the failure and continue with the rest.",
+   "points": 1
+  },
+  {
+   "id": "onet-15-1299-04-09",
+   "skillId": "sql",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 2,
+   "prompt": "You have a table of scan results with the columns host, port and severity. Which SQL lists the hosts with a 'high' severity?",
+   "options": [
+    "SELECT severity FROM results WHERE host = 'high';",
+    "SELECT DISTINCT host FROM results WHERE severity = 'high';",
+    "SELECT host FROM results ORDER BY high;",
+    "DELETE host FROM results WHERE severity = 'high';"
+   ],
+   "answerIndex": 1,
+   "explanation": "WHERE filters the rows to high severity and DISTINCT lists each host once. The other statements sort, mix up the columns or delete.",
+   "points": 1
+  },
+  {
+   "id": "onet-15-1299-04-10",
+   "skillId": "sql",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 3,
+   "prompt": "Scan results are stored in a database. You want to count the high findings for each host and show the worst hosts first. Which approach is right?",
+   "options": [
+    "Sort by host name and count all the rows in the table",
+    "Group by severity and show the first row of each group",
+    "Group by host, count the high rows, and sort by the count descending",
+    "Count the hosts and sort them in alphabetical order"
+   ],
+   "answerIndex": 2,
+   "explanation": "Grouping by host with a count and a descending sort gives the worst hosts first. The others do not answer the question.",
+   "points": 1
+  },
+  {
+   "id": "onet-15-1299-04-11",
+   "skillId": "onet-computers-and-electronics",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 1,
+   "prompt": "A computer's operating system is out of date and no longer gets security fixes. How does this affect a test?",
+   "options": [
+    "It is a finding, because known flaws will stay unfixed",
+    "It is not a finding, because the machine still works well",
+    "It matters only if the user complains about it to you",
+    "It is a finding only if the machine has already been attacked"
+   ],
+   "answerIndex": 0,
+   "explanation": "Unsupported software gains new known flaws that never get fixed, which is a real risk even before any attack.",
+   "points": 1
+  },
+  {
+   "id": "onet-15-1299-04-12",
+   "skillId": "onet-computers-and-electronics",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 2,
+   "prompt": "Which tool best shows which services a server offers to the network?",
+   "options": [
+    "A spreadsheet that holds the list of the server users",
+    "A text editor to open the log of the web service",
+    "A port scanner",
+    "A screen recorder that captures the server console"
+   ],
+   "answerIndex": 2,
+   "explanation": "A port scanner shows which ports respond and so which services are exposed. The others do not probe the network.",
+   "points": 1
+  },
+  {
+   "id": "onet-15-1299-04-13",
+   "skillId": "onet-telecommunications",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 2,
+   "prompt": "What is the main purpose of a firewall between a company network and the internet?",
+   "options": [
+    "To make all traffic from the internet travel faster",
+    "To store a copy of every file that goes through it",
+    "To remove all the viruses on the computers inside the network",
+    "To allow or block traffic based on rules"
+   ],
+   "answerIndex": 3,
+   "explanation": "A firewall filters traffic by rules. It does not speed it up, store it or clean computers.",
+   "points": 1
+  },
+  {
+   "id": "onet-15-1299-04-14",
+   "skillId": "onet-telecommunications",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 3,
+   "prompt": "Two devices on the same network can reach each other, but only one of them can reach the internet. What do you check first?",
+   "options": [
+    "The colour of the network cables in the server room",
+    "The size of the hard disk on each device",
+    "The brand name of the keyboard used with the device",
+    "The gateway or default route on the device without access"
+   ],
+   "answerIndex": 3,
+   "explanation": "Local traffic works, so the problem is probably the route to the outside. The gateway setting decides that.",
+   "points": 1
+  },
+  {
+   "id": "onet-15-1299-04-15",
+   "skillId": "critical-thinking",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 1,
+   "prompt": "A colleague says a web login page cannot be attacked because it uses HTTPS. What is the best reply?",
+   "options": [
+    "HTTPS protects traffic on the way, but the page can still have flaws",
+    "That is right, because HTTPS stops every kind of attack",
+    "HTTPS makes the page less safe than a page without it",
+    "HTTPS matters only for pages that hold images or video"
+   ],
+   "answerIndex": 0,
+   "explanation": "HTTPS encrypts data in transit. It does not stop weak passwords, injection or logic flaws in the application.",
+   "points": 1
+  },
+  {
+   "id": "onet-15-1299-04-16",
+   "skillId": "critical-thinking",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 2,
+   "prompt": "A test shows that one customer account can open another customer's order by changing a number in the address. What does your analysis conclude?",
+   "options": [
+    "Access control is broken and customer data is exposed",
+    "The page is working normally, since both are customers",
+    "Only the numbering of orders needs to be made longer",
+    "It is a design choice and has no security impact"
+   ],
+   "answerIndex": 0,
+   "explanation": "The system does not check that the order belongs to the user. Longer numbers would only hide the problem.",
+   "points": 1
+  },
+  {
+   "id": "onet-15-1299-04-17",
+   "skillId": "work-4-a-2-a-4-l-2",
+   "form": "A",
+   "type": "short",
+   "difficulty": 2,
+   "prompt": "A system's logs show no attack last month. Explain what you would conclude and how you would check your answer.",
+   "checklist": [
+    "Does not assume the system is safe, since logs may be incomplete or attacks may not have been noticed",
+    "Checks that logging is on and covers the right systems",
+    "Tests the detection, for example with an agreed test event, to see that it is logged and noticed"
+   ],
+   "points": 3
+  },
+  {
+   "id": "onet-15-1299-04-18",
+   "skillId": "work-4-a-3-b-6-c-5",
+   "form": "A",
+   "type": "short",
+   "difficulty": 2,
+   "prompt": "After a test, the client asks you to write the audit report. Explain what it should include.",
+   "checklist": [
+    "A summary of the scope and the method used",
+    "The findings in order of risk, with evidence",
+    "Clear recommendations for fixing each finding, and a suggestion for retesting"
+   ],
+   "points": 3
+  },
+  {
+   "id": "onet-15-1299-04-19",
+   "skillId": "python-pandas",
+   "form": "A",
+   "type": "short",
+   "difficulty": 2,
+   "prompt": "A Python script should check whether ports 22, 80 and 443 are open on a host you are allowed to test. Describe how you would write it.",
+   "checklist": [
+    "Uses the socket library or a similar tool to try each port with a timeout",
+    "Loops over the three ports and records open or closed",
+    "Handles errors and only runs on the systems named in the agreed scope"
+   ],
+   "points": 3
+  },
+  {
+   "id": "onet-15-1299-04-20",
+   "skillId": "work-4-a-3-b-6-c-8",
+   "form": "A",
+   "type": "practical",
+   "difficulty": 3,
+   "prompt": "Practical task: A client has asked you to run a test on their web application. Describe, in order, how you would carry out the work and report it.",
+   "checklist": [
+    "Agrees the scope, rules and times in writing before starting",
+    "Gathers information about the application and its technology",
+    "Tests for weaknesses safely, within scope, and records evidence for each finding",
+    "Rates each finding by impact and likelihood and confirms the real ones by hand",
+    "Writes the report with a summary, details and fixes, and offers to retest after the fixes"
+   ],
+   "points": 5
+  }
+ ]
+}

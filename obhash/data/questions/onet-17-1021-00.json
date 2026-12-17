@@ -1,0 +1,336 @@
+{
+ "roleId": "onet-17-1021-00",
+ "reviewed": false,
+ "questions": [
+  {
+   "id": "onet-17-1021-00-01",
+   "skillId": "work-4-a-1-a-1-f-3",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 2,
+   "prompt": "You collect survey points with GPS for a map. Which step best improves the accuracy of the positions?",
+   "options": [
+    "Record points quickly and move on to the next",
+    "Record points at the same place twice and compare",
+    "Record them only in the morning, every day",
+    "Round all the coordinates to the nearest metre"
+   ],
+   "answerIndex": 1,
+   "explanation": "Repeat measurements show the error and let you catch a bad reading. Rounding reduces accuracy.",
+   "points": 1
+  },
+  {
+   "id": "onet-17-1021-00-02",
+   "skillId": "work-4-a-1-a-1-f-3",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 3,
+   "prompt": "Field notes and an aerial image disagree on where a road ends. What should you do?",
+   "options": [
+    "Check dates and sources first",
+    "Use the aerial image because it is a picture",
+    "Use the field notes because they are handwritten",
+    "Show both lines on the final map"
+   ],
+   "answerIndex": 0,
+   "explanation": "Dates and sources show which is more current and reliable. Choosing one without checking risks an error.",
+   "points": 1
+  },
+  {
+   "id": "onet-17-1021-00-03",
+   "skillId": "work-4-a-2-b-2-o-19",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 1,
+   "prompt": "You are told to use a map at 1:50,000 scale to show a small town in detail. What is the problem?",
+   "options": [
+    "The scale is too large to print on paper",
+    "The scale makes all roads look the same colour",
+    "There is no problem, since the town is small",
+    "The scale is too small to show the detail needed"
+   ],
+   "answerIndex": 3,
+   "explanation": "A 1:50,000 map shows a large area with little detail. A town needs a larger scale such as 1:5,000.",
+   "points": 1
+  },
+  {
+   "id": "onet-17-1021-00-04",
+   "skillId": "work-4-a-2-b-2-o-19",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 2,
+   "prompt": "A map shows a river, a road and a forest. Which design helps readers tell them apart?",
+   "options": [
+    "Different colours and line styles with a legend",
+    "The same colour for all three features",
+    "Thin black lines with no legend",
+    "Labels only, with no symbols"
+   ],
+   "answerIndex": 0,
+   "explanation": "Distinct colours and symbols, explained by a legend, make features easy to identify. Identical lines confuse readers.",
+   "points": 1
+  },
+  {
+   "id": "onet-17-1021-00-05",
+   "skillId": "work-4-a-1-b-2-f-8",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 2,
+   "prompt": "You check a finished map and find that a lake outline crosses a road. What is the right step?",
+   "options": [
+    "Leave it, since most readers will not notice",
+    "Delete the road from the map",
+    "Add a note that says the map is approximate",
+    "Check the source data and correct the error"
+   ],
+   "answerIndex": 3,
+   "explanation": "A feature that crosses another suggests a data error. Check against the source and correct it.",
+   "points": 1
+  },
+  {
+   "id": "onet-17-1021-00-06",
+   "skillId": "work-4-a-1-b-2-f-8",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 3,
+   "prompt": "During quality control, you notice that the map legend lists a symbol that does not appear on the map. What do you do?",
+   "options": [
+    "Leave it, since a legend can have extra items",
+    "Remove it, or add the missing feature if needed",
+    "Change the symbol on the map to match the legend",
+    "Delete the legend from the final map"
+   ],
+   "answerIndex": 1,
+   "explanation": "A legend should match what is on the map. Removing the unused item, or finding a missing feature, keeps it accurate.",
+   "points": 1
+  },
+  {
+   "id": "onet-17-1021-00-07",
+   "skillId": "sw-esri-arcgis-software",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 1,
+   "prompt": "In ArcGIS, you want to show only the parcels with an area above 1,000 square metres. Which tool helps?",
+   "options": [
+    "The page setup of the layout",
+    "The north arrow tool",
+    "A definition query",
+    "The scale bar properties"
+   ],
+   "answerIndex": 2,
+   "explanation": "A query on the area field filters the features shown. The other options affect only layout elements.",
+   "points": 1
+  },
+  {
+   "id": "onet-17-1021-00-08",
+   "skillId": "sw-esri-arcgis-software",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 2,
+   "prompt": "Two layers in ArcGIS do not line up, although both look correct on their own. What should you check first?",
+   "options": [
+    "The colour of the two layers",
+    "The names of the layer files",
+    "Their coordinate systems",
+    "The size of the map window"
+   ],
+   "answerIndex": 2,
+   "explanation": "Layers in different coordinate systems can be misplaced if one is wrongly defined. Check them first.",
+   "points": 1
+  },
+  {
+   "id": "onet-17-1021-00-09",
+   "skillId": "sw-geographic-information-system-gis-systems",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 2,
+   "prompt": "A GIS layer has parcels and a table with an owner name for each. Which is the best description of this layer?",
+   "options": [
+    "A picture of the area saved as a photograph",
+    "A text file with only the owner names",
+    "Shapes with locations, linked to attributes",
+    "A map with no link to any table"
+   ],
+   "answerIndex": 2,
+   "explanation": "A GIS layer combines geometry with attribute data. A picture or a text file does not.",
+   "points": 1
+  },
+  {
+   "id": "onet-17-1021-00-10",
+   "skillId": "sw-geographic-information-system-gis-systems",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 3,
+   "prompt": "You want to find all hospitals within 2 km of a river. Which operation fits?",
+   "options": [
+    "Buffer the river, then select hospitals",
+    "A sort of the hospitals by name",
+    "A merge of the two layers into one",
+    "A label of all hospitals with their distance"
+   ],
+   "answerIndex": 0,
+   "explanation": "A buffer creates the 2 km zone, and a selection finds the features within it.",
+   "points": 1
+  },
+  {
+   "id": "onet-17-1021-00-11",
+   "skillId": "onet-geography",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 1,
+   "prompt": "Which of these best describes why the Earth's curved surface is a problem when making flat maps?",
+   "options": [
+    "A flat map can be made without any distortion",
+    "Flattening distorts shape, area or direction",
+    "Only the poles are affected, and nothing else",
+    "The distortion is the same for all projections"
+   ],
+   "answerIndex": 1,
+   "explanation": "Every projection distorts something. The choice depends on what must be kept accurate.",
+   "points": 1
+  },
+  {
+   "id": "onet-17-1021-00-12",
+   "skillId": "onet-geography",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 2,
+   "prompt": "A map is for navigation at sea and must keep directions true. Which type of projection is suited?",
+   "options": [
+    "An angle-preserving one, such as Mercator",
+    "One that keeps areas equal for all countries",
+    "One that shows the globe as a flat disc",
+    "Any projection, since they all work for sailing"
+   ],
+   "answerIndex": 0,
+   "explanation": "Angle-preserving projections keep compass directions as straight lines, which suits navigation.",
+   "points": 1
+  },
+  {
+   "id": "onet-17-1021-00-13",
+   "skillId": "onet-computers-and-electronics",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 2,
+   "prompt": "You must export a map to be printed on a large plotter. Which file setting matters most for a sharp result?",
+   "options": [
+    "A very small file size",
+    "A file name with no spaces",
+    "The black and white colour setting",
+    "A high resolution and the right page size"
+   ],
+   "answerIndex": 3,
+   "explanation": "Resolution and page size decide the sharpness on a large print. A small file loses detail.",
+   "points": 1
+  },
+  {
+   "id": "onet-17-1021-00-14",
+   "skillId": "onet-computers-and-electronics",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 3,
+   "prompt": "Your computer is slow when processing a large aerial image. Which change helps most?",
+   "options": [
+    "A larger monitor",
+    "A different desktop wallpaper",
+    "More memory and a faster disk",
+    "A smaller mouse pad"
+   ],
+   "answerIndex": 2,
+   "explanation": "Large images need memory and disk speed. The other items do not affect processing.",
+   "points": 1
+  },
+  {
+   "id": "onet-17-1021-00-15",
+   "skillId": "onet-reading-comprehension",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 1,
+   "prompt": "The mapping instructions say: 'Show roads wider than 6 m in red, and all others in grey, unless they are under construction, when they must be shown dashed.' A 8 m road is under construction. How is it shown?",
+   "options": [
+    "Solid red",
+    "Solid grey",
+    "Dashed and grey only",
+    "Dashed"
+   ],
+   "answerIndex": 3,
+   "explanation": "The under-construction rule overrides the colour rule, so the road is dashed. The instructions give no colour for that case.",
+   "points": 1
+  },
+  {
+   "id": "onet-17-1021-00-16",
+   "skillId": "onet-reading-comprehension",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 2,
+   "prompt": "The note on a data set says: 'Heights are in feet for areas A and B, and in metres elsewhere.' You map area C. What do you assume?",
+   "options": [
+    "The heights are in feet",
+    "The heights are in metres",
+    "The heights are not recorded",
+    "The heights are in kilometres"
+   ],
+   "answerIndex": 1,
+   "explanation": "Only A and B use feet, so other areas such as C are in metres.",
+   "points": 1
+  },
+  {
+   "id": "onet-17-1021-00-17",
+   "skillId": "work-4-a-2-b-2-o-19",
+   "form": "A",
+   "type": "short",
+   "difficulty": 2,
+   "prompt": "A mapping team must combine a river map from 2010 with newer aerial photographs. Explain how you would update the river.",
+   "checklist": [
+    "Compares the old river line with the new photographs to find changes",
+    "Redraws or edits the river using the newer imagery and any survey data",
+    "Records the source and date of the update and checks the result against another source"
+   ],
+   "points": 3
+  },
+  {
+   "id": "onet-17-1021-00-18",
+   "skillId": "work-4-a-1-b-2-f-8",
+   "form": "A",
+   "type": "short",
+   "difficulty": 2,
+   "prompt": "You are asked to make a map for tourists in a city centre. Explain how you would design it.",
+   "checklist": [
+    "Decides what tourists need, such as sights, transport and facilities",
+    "Chooses a clear scale, colours, symbols and labels, and adds a legend",
+    "Tests the map on a few users and adjusts it"
+   ],
+   "points": 3
+  },
+  {
+   "id": "onet-17-1021-00-19",
+   "skillId": "sw-esri-arcgis-software",
+   "form": "A",
+   "type": "short",
+   "difficulty": 2,
+   "prompt": "You have a map ready for printing. Explain how you would check it for flaws.",
+   "checklist": [
+    "Checks the data against sources, such as positions, names and boundaries",
+    "Checks the design, such as labels, legend, scale and colours",
+    "Records and fixes each problem, then reviews the corrected map again"
+   ],
+   "points": 3
+  },
+  {
+   "id": "onet-17-1021-00-20",
+   "skillId": "work-4-a-1-a-1-f-3",
+   "form": "A",
+   "type": "practical",
+   "difficulty": 3,
+   "prompt": "Practical task: A town needs a map showing all flood-risk areas from survey data and elevation data. Describe, in order, how you would produce it.",
+   "checklist": [
+    "Gathers the elevation, river and survey data, and checks their quality and dates",
+    "Puts all data in one coordinate system",
+    "Analyses the areas at risk, for example by using elevation and distance to rivers",
+    "Designs the map with a clear legend, scale and colours, and labels key places",
+    "Checks the map against known flood events and sources, and documents the method"
+   ],
+   "points": 5
+  }
+ ]
+}

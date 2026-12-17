@@ -1,0 +1,336 @@
+{
+ "roleId": "onet-17-3027-00",
+ "reviewed": false,
+ "questions": [
+  {
+   "id": "onet-17-3027-00-01",
+   "skillId": "work-4-a-3-a-2-d-2",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 2,
+   "prompt": "When bolting a flanged pipe together, what tightening pattern prevents uneven gasket pressure?",
+   "options": [
+    "Tighten one bolt all the way down first, then move clockwise around the circle",
+    "Leave half the bolts finger-tight until the pipe starts leaking during testing",
+    "Use an impact wrench on the top two bolts only to save assembly time",
+    "Crisscross or star pattern"
+   ],
+   "answerIndex": 3,
+   "explanation": "A star pattern distributes clamping force evenly around the flange gasket.",
+   "points": 1
+  },
+  {
+   "id": "onet-17-3027-00-02",
+   "skillId": "work-4-a-3-a-2-d-2",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 3,
+   "prompt": "Before pressing a metal bearing into a housing, what should you check?",
+   "options": [
+    "The paint color on the outside wall of the assembly building",
+    "Whether the shipping box has a barcode printed on the bottom flap",
+    "Cleanliness and fit dimensions",
+    "The weight of the wooden pallet sitting near the loading dock door"
+   ],
+   "answerIndex": 2,
+   "explanation": "Clean surfaces and proper tolerances prevent scoring and binding during pressing.",
+   "points": 1
+  },
+  {
+   "id": "onet-17-3027-00-03",
+   "skillId": "work-4-a-4-a-1-a-4",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 1,
+   "prompt": "On a mechanical drawing, what does a hidden line (short dashes) represent?",
+   "options": [
+    "Features blocked from view",
+    "The outer edge of the sheet where the paper should be trimmed with scissors",
+    "A bolt hole that must be filled with welding rod before final painting",
+    "The suggested walking path around the machine during maintenance checks"
+   ],
+   "answerIndex": 0,
+   "explanation": "Dashed hidden lines show internal edges or features not directly visible.",
+   "points": 1
+  },
+  {
+   "id": "onet-17-3027-00-04",
+   "skillId": "work-4-a-4-a-1-a-4",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 2,
+   "prompt": "A specification calls for a hole diameter of 10.0 mm plus or minus 0.1 mm. Which size passes?",
+   "options": [
+    "10.25 mm diameter because extra clearance always makes bolts slide easier",
+    "9.75 mm diameter since smaller holes hold metal shafts more tightly",
+    "10.05 mm diameter",
+    "10.50 mm diameter because the tolerance allows half a millimeter extra"
+   ],
+   "answerIndex": 2,
+   "explanation": "The acceptable range is 9.9 mm to 10.1 mm, so 10.05 mm passes.",
+   "points": 1
+  },
+  {
+   "id": "onet-17-3027-00-05",
+   "skillId": "work-4-a-2-b-1-h-1",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 2,
+   "prompt": "You are estimating materials for 20 metal brackets. Each bracket needs 0.5 meters of steel bar. What is the minimum base length needed?",
+   "options": [
+    "5 meters because two brackets always share the exact same single cut",
+    "20 meters since every bracket requires one full meter of extra steel",
+    "2 meters because the steel bar can be stretched thinner on the press",
+    "10 meters before waste"
+   ],
+   "answerIndex": 3,
+   "explanation": "Multiplying 20 brackets times 0.5 meters equals 10 meters before accounting for kerf and scrap.",
+   "points": 1
+  },
+  {
+   "id": "onet-17-3027-00-06",
+   "skillId": "work-4-a-2-b-1-h-1",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 3,
+   "prompt": "When estimating machining time for a new batch of parts, what should you remember to include?",
+   "options": [
+    "Only the number of minutes the shop radio stays on during the shift",
+    "The time it takes to drive from your house to the factory parking lot",
+    "The estimated cost of repainting the break room walls next summer",
+    "Setup and tool change time"
+   ],
+   "answerIndex": 3,
+   "explanation": "Setup, tool changes, and inspection are real parts of total job time.",
+   "points": 1
+  },
+  {
+   "id": "onet-17-3027-00-07",
+   "skillId": "excel",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 1,
+   "prompt": "In Excel, row 2 has part length in A2 and width in B2. Which formula finds rectangular area?",
+   "options": [
+    "=A2+B2 because adding length and width measures the total surface area",
+    "=A2 TIMES B2",
+    "=A2/B2 because dividing length by width scales down the drawing size",
+    "=SUM(A2:B2) because summing two sides gives the area inside a box"
+   ],
+   "answerIndex": 1,
+   "explanation": "Area equals length multiplied by width.",
+   "points": 1
+  },
+  {
+   "id": "onet-17-3027-00-08",
+   "skillId": "excel",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 2,
+   "prompt": "In Excel, you want to highlight all test readings above 100 in red automatically. Which feature helps?",
+   "options": [
+    "Spell check because it flags numbers that look too large for the column",
+    "Conditional formatting",
+    "Print area because it hides all numbers that are less than one hundred",
+    "Freeze panes because it locks the red background color onto the first row"
+   ],
+   "answerIndex": 1,
+   "explanation": "Conditional formatting changes cell appearance automatically based on value rules.",
+   "points": 1
+  },
+  {
+   "id": "onet-17-3027-00-09",
+   "skillId": "sw-dassault-systemes-solidworks",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 2,
+   "prompt": "In SolidWorks, what is the first step to create a simple 3D block?",
+   "options": [
+    "Create a 2D sketch on a plane",
+    "Export the blank empty workspace directly as a finished PDF drawing file",
+    "Delete the origin point so the software does not constrain the geometry",
+    "Click print preview to verify the paper size before drawing any lines"
+   ],
+   "answerIndex": 0,
+   "explanation": "Every solid base feature starts from a 2D sketch on a plane or face.",
+   "points": 1
+  },
+  {
+   "id": "onet-17-3027-00-10",
+   "skillId": "sw-dassault-systemes-solidworks",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 3,
+   "prompt": "In SolidWorks, why should you fully define a 2D sketch with dimensions and relations?",
+   "options": [
+    "To make the computer graphics card render brighter colors on the screen",
+    "Because blue lines cannot be saved onto a USB flash drive or network folder",
+    "So geometry stays predictable",
+    "To reduce the total weight of the physical steel part after machining"
+   ],
+   "answerIndex": 2,
+   "explanation": "Fully defined sketches prevent unintended shifts when you update dimensions.",
+   "points": 1
+  },
+  {
+   "id": "onet-17-3027-00-11",
+   "skillId": "onet-engineering-and-technology",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 1,
+   "prompt": "A steel shaft bends slightly under load in a prototype test. What simple change increases stiffness most?",
+   "options": [
+    "Increase shaft diameter",
+    "Paint the shaft with a thicker layer of gloss enamel before retesting",
+    "Wrap the center of the shaft tightly with standard black electrical tape",
+    "Polish the outside surface until it looks like a bright mirror finish"
+   ],
+   "answerIndex": 0,
+   "explanation": "Increasing diameter greatly raises a shaft's moment of inertia and stiffness.",
+   "points": 1
+  },
+  {
+   "id": "onet-17-3027-00-12",
+   "skillId": "onet-engineering-and-technology",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 2,
+   "prompt": "Why should you chamfer or fillet a sharp inside corner on a loaded machined bracket?",
+   "options": [
+    "To make the bracket heavier so it does not vibrate on the workbench",
+    "Reduce stress concentration",
+    "To hide the tool marks left behind by a worn-out cutting insert",
+    "To make the part harder to measure with a standard pair of calipers"
+   ],
+   "answerIndex": 1,
+   "explanation": "Rounded fillets spread mechanical stress and help prevent fatigue cracks.",
+   "points": 1
+  },
+  {
+   "id": "onet-17-3027-00-13",
+   "skillId": "onet-mechanical",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 2,
+   "prompt": "A drawing note reads: \"Break all sharp edges.\" What does this mean for the machinist?",
+   "options": [
+    "Bend the metal part in half until it snaps cleanly along the center line",
+    "Lightly remove sharp burrs",
+    "Drill a new hole through every corner so cables can pass through easily",
+    "Strike each edge with a hammer to flatten the entire sheet metal flange"
+   ],
+   "answerIndex": 1,
+   "explanation": "Breaking edges means removing sharp burrs for safe handling and proper fit.",
+   "points": 1
+  },
+  {
+   "id": "onet-17-3027-00-14",
+   "skillId": "onet-mechanical",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 3,
+   "prompt": "An assembly instruction states: \"Apply medium threadlocker before torquing screws.\" Why?",
+   "options": [
+    "To make the steel screws weld permanently so they can never be removed",
+    "To insulate the metal frame from static electricity on dry winter days",
+    "Stop screws loosening from vibration",
+    "To double the length of the screw threads inside the aluminum housing"
+   ],
+   "answerIndex": 2,
+   "explanation": "Threadlocker keeps fasteners secure under vibration.",
+   "points": 1
+  },
+  {
+   "id": "onet-17-3027-00-15",
+   "skillId": "onet-reading-comprehension",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 1,
+   "prompt": "When testing a rebuilt gearbox, you hear a loud rhythmic knocking noise. What should you do?",
+   "options": [
+    "Stop test and inspect gears",
+    "Run the gearbox at double speed to see if the knocking sound goes away",
+    "Turn up the music in the shop so the knocking noise is less distracting",
+    "Pour extra water inside the oil fill plug to cool down the knocking gears"
+   ],
+   "answerIndex": 0,
+   "explanation": "Stopping the test prevents severe gear damage while you diagnose the fault.",
+   "points": 1
+  },
+  {
+   "id": "onet-17-3027-00-16",
+   "skillId": "onet-reading-comprehension",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 2,
+   "prompt": "After assembling a hydraulic test rig, what should you check before running full pressure?",
+   "options": [
+    "Whether the floor paint matches the color of the hydraulic hose covers",
+    "The serial number of the office printer used to print the test sheet",
+    "If the shipping crate outside is already stacked neatly on the trailer",
+    "Leaks and fittings at low pressure"
+   ],
+   "answerIndex": 3,
+   "explanation": "Low-pressure checks catch leaks and loose fittings safely before full pressurization.",
+   "points": 1
+  },
+  {
+   "id": "onet-17-3027-00-17",
+   "skillId": "work-4-a-4-a-1-a-4",
+   "form": "A",
+   "type": "short",
+   "difficulty": 2,
+   "prompt": "A coworker cannot read a mechanical part drawing. List three key items you should point out first to explain it.",
+   "checklist": [
+    "Title block showing part name, units, scale, and revision",
+    "Main views and critical dimensions with tolerances",
+    "General notes covering material, finish, or edge requirements"
+   ],
+   "points": 3
+  },
+  {
+   "id": "onet-17-3027-00-18",
+   "skillId": "work-4-a-2-b-1-h-1",
+   "form": "A",
+   "type": "short",
+   "difficulty": 2,
+   "prompt": "You are estimating resources for a small prototype build. List three categories you must include.",
+   "checklist": [
+    "Raw materials and purchased off-the-shelf hardware",
+    "Labor hours for machining, assembly, and inspection",
+    "Required tools, fixtures, or machine time"
+   ],
+   "points": 3
+  },
+  {
+   "id": "onet-17-3027-00-19",
+   "skillId": "excel",
+   "form": "A",
+   "type": "short",
+   "difficulty": 2,
+   "prompt": "You have an Excel sheet of prototype test loads and deflections. List three useful things you can do in Excel to analyze it.",
+   "checklist": [
+    "Calculate averages, minimums, and maximums with built-in functions",
+    "Plot a scatter or line chart showing load versus deflection",
+    "Use conditional formatting to flag readings outside target limits"
+   ],
+   "points": 3
+  },
+  {
+   "id": "onet-17-3027-00-20",
+   "skillId": "work-4-a-3-a-2-d-2",
+   "form": "A",
+   "type": "practical",
+   "difficulty": 3,
+   "prompt": "Practical task: Assemble a small bolted motor-to-baseplate unit using a technical drawing.",
+   "checklist": [
+    "Review the drawing, parts list, torque specs, and put on safety gear",
+    "Inspect and clean mating surfaces and confirm all fasteners are correct",
+    "Align the motor shaft and mounting holes with the baseplate",
+    "Insert fasteners and tighten them evenly in a crisscross pattern",
+    "Verify alignment, record final torque checks, and complete the build log"
+   ],
+   "points": 5
+  }
+ ]
+}

@@ -1,0 +1,336 @@
+{
+ "roleId": "onet-19-1013-00",
+ "reviewed": false,
+ "questions": [
+  {
+   "id": "onet-19-1013-00-01",
+   "skillId": "work-4-a-3-b-6-c-4",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 2,
+   "prompt": "When preparing a soil test report for farmers, how should you present fertilizer recommendations?",
+   "options": [
+    "A dense stack of unedited instrument output files with no units listed",
+    "Only chemical formulas without saying which field or crop they fit",
+    "Clear rates tied to crop needs",
+    "A brief note telling the farmer to apply as much as feels right"
+   ],
+   "answerIndex": 2,
+   "explanation": "Actionable recommendations link test results directly to practical field needs.",
+   "points": 1
+  },
+  {
+   "id": "onet-19-1013-00-02",
+   "skillId": "work-4-a-3-b-6-c-4",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 3,
+   "prompt": "During a research presentation on drought-tolerant crops, why include a control plot comparison?",
+   "options": [
+    "To fill extra empty space on the slide before the coffee break",
+    "Because control plots never need soil moisture or rainfall tracking",
+    "To make the presenter sound more formal in front of local growers",
+    "To prove the treatment's effect"
+   ],
+   "answerIndex": 3,
+   "explanation": "Comparing against a standard baseline shows whether the new method helped.",
+   "points": 1
+  },
+  {
+   "id": "onet-19-1013-00-03",
+   "skillId": "work-4-a-2-b-2-q-4",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 1,
+   "prompt": "A sloped farm field loses topsoil during heavy rain. What sustainable method reduces erosion best?",
+   "options": [
+    "Contour farming or cover crops",
+    "Plowing straight up and down the steepest hill right before rainstorms",
+    "Leaving the soil completely bare and finely tilled all winter long",
+    "Removing every grass buffer strip along the edge of the nearby stream"
+   ],
+   "answerIndex": 0,
+   "explanation": "Contouring and cover crops slow runoff and hold soil in place.",
+   "points": 1
+  },
+  {
+   "id": "onet-19-1013-00-04",
+   "skillId": "work-4-a-2-b-2-q-4",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 2,
+   "prompt": "To cut synthetic nitrogen use in a corn field while protecting soil health, what practice helps?",
+   "options": [
+    "Burning all crop residue off the surface immediately after harvest",
+    "Driving heavy tractors across wet soil ten times each spring",
+    "Rotating with legume crops",
+    "Planting the exact same crop continuously without testing soil nutrients"
+   ],
+   "answerIndex": 2,
+   "explanation": "Legumes host bacteria that fix atmospheric nitrogen naturally.",
+   "points": 1
+  },
+  {
+   "id": "onet-19-1013-00-05",
+   "skillId": "work-4-a-4-b-6-c-4",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 2,
+   "prompt": "A farmer asks why their clay soil drains slowly after storms. What land management advice fits best?",
+   "options": [
+    "Add organic matter and avoid compaction",
+    "Drive heavier loaded trucks across the field while the mud is wet",
+    "Remove all plant roots so the soil packs down into a smooth hard crust",
+    "Flood the field with extra irrigation water every sunny afternoon"
+   ],
+   "answerIndex": 0,
+   "explanation": "Organic matter improves soil structure and pore space for drainage.",
+   "points": 1
+  },
+  {
+   "id": "onet-19-1013-00-06",
+   "skillId": "work-4-a-4-b-6-c-4",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 3,
+   "prompt": "When advising a grower on acidic soil where crops struggle to take up nutrients, what should you recommend?",
+   "options": [
+    "Test pH and apply lime as needed",
+    "Double the amount of water pumped onto the field during warm weeks",
+    "Apply random bags of salt along the fence line before planting seed",
+    "Stop testing soil pH because acidity never changes plant growth"
+   ],
+   "answerIndex": 0,
+   "explanation": "Correcting soil pH helps crops absorb existing nutrients efficiently.",
+   "points": 1
+  },
+  {
+   "id": "onet-19-1013-00-07",
+   "skillId": "excel",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 1,
+   "prompt": "In Excel, soil pH readings from 12 field plots are in cells B2 to B13. Which formula gives the average pH?",
+   "options": [
+    "=SUM(B2:B13) because adding twelve pH values automatically averages them",
+    "=AVERAGE(B2:B13)",
+    "=MAX(B2:B13) because the highest pH represents the whole field",
+    "=COUNT(B2:B13) because counting rows returns the typical soil acidity"
+   ],
+   "answerIndex": 1,
+   "explanation": "AVERAGE calculates the arithmetic mean across the range.",
+   "points": 1
+  },
+  {
+   "id": "onet-19-1013-00-08",
+   "skillId": "excel",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 2,
+   "prompt": "In Excel, yield in kg is in A2 and plot area in hectares is in B2. Which formula finds yield per hectare?",
+   "options": [
+    "=A2/B2",
+    "=A2+B2 because adding weight and area shows yield per hectare",
+    "=A2 TIMES B2 because multiplying converts kilograms into hectares",
+    "=SUM(A2:B2) because summing two units calculates crop productivity"
+   ],
+   "answerIndex": 0,
+   "explanation": "Dividing total yield by area gives yield per hectare.",
+   "points": 1
+  },
+  {
+   "id": "onet-19-1013-00-09",
+   "skillId": "onet-biology",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 2,
+   "prompt": "Why are soil microbes essential for healthy plant growth in natural ecosystems?",
+   "options": [
+    "They turn rocky subsoil into solid plastic sheets beneath the grass",
+    "They replace sunlight so green leaves stop needing photosynthesis",
+    "They seal off every soil pore so rainwater cannot soak underground",
+    "They cycle nutrients for roots"
+   ],
+   "answerIndex": 3,
+   "explanation": "Microbes decompose organic matter and release plant-available nutrients.",
+   "points": 1
+  },
+  {
+   "id": "onet-19-1013-00-10",
+   "skillId": "onet-biology",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 3,
+   "prompt": "What do plant stomata on the underside of leaves mainly control?",
+   "options": [
+    "The color of the tree bark along the outside of the main trunk",
+    "Gas exchange and water loss",
+    "How deep the taproot can push downward through dense solid rock",
+    "The exact weight of mineral grains sitting inside the topsoil layer"
+   ],
+   "answerIndex": 1,
+   "explanation": "Stomata open and close to balance carbon dioxide uptake with transpiration.",
+   "points": 1
+  },
+  {
+   "id": "onet-19-1013-00-11",
+   "skillId": "onet-computers-and-electronics",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 1,
+   "prompt": "A soil moisture logger in the field stops uploading wireless data to your laptop. What is a quick first check?",
+   "options": [
+    "The font color used inside the spreadsheet report on your desk",
+    "Whether the tractor tires have enough air pressure for road travel",
+    "The expiration date printed on the sample paper bags in the shed",
+    "Battery and signal connection"
+   ],
+   "answerIndex": 3,
+   "explanation": "Dead batteries or weak links commonly interrupt remote field sensors.",
+   "points": 1
+  },
+  {
+   "id": "onet-19-1013-00-12",
+   "skillId": "onet-computers-and-electronics",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 2,
+   "prompt": "When using a GPS app to mark soil sampling points, why save backup copies of the coordinate file?",
+   "options": [
+    "Because duplicate files make the soil nutrients change faster overnight",
+    "Prevents losing field locations",
+    "So the phone screen stays brighter during cloudy afternoon storms",
+    "To increase the physical depth of each hand-augered soil core sample"
+   ],
+   "answerIndex": 1,
+   "explanation": "Backups ensure you can always return to the exact same sampling spots.",
+   "points": 1
+  },
+  {
+   "id": "onet-19-1013-00-13",
+   "skillId": "onet-reading-comprehension",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 2,
+   "prompt": "A lab soil report notes: 'Sample collected wet; dry gently before sieving.' What must staff do?",
+   "options": [
+    "Bake the soil at extreme heat until the organic matter burns away",
+    "Add extra water to turn the soil into thin soup before testing",
+    "Air-dry gently before sieving",
+    "Sieve the sticky wet mud directly through the finest mesh screen"
+   ],
+   "answerIndex": 2,
+   "explanation": "Gentle drying preserves soil chemistry and prevents clogging sieves.",
+   "points": 1
+  },
+  {
+   "id": "onet-19-1013-00-14",
+   "skillId": "onet-reading-comprehension",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 3,
+   "prompt": "A field guide reads: 'Maintain vegetative buffer strips along drainage ditches.' Why?",
+   "options": [
+    "Provides extra bare dirt roads for heavy trailers to turn around",
+    "Filters runoff and traps sediment",
+    "Stops all sunlight from reaching the plants growing in the ditch",
+    "Encourages soil erosion so ditches fill up with mud every spring"
+   ],
+   "answerIndex": 1,
+   "explanation": "Buffers slow water flow and trap sediment and nutrients before reaching waterways.",
+   "points": 1
+  },
+  {
+   "id": "onet-19-1013-00-15",
+   "skillId": "work-4-a-1-a-1-m-3",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 1,
+   "prompt": "When researching drip irrigation versus overhead sprinklers in a dry climate, what key benefit stands out?",
+   "options": [
+    "Drip lines spray water high into the wind so leaves stay soaking wet",
+    "Overhead sprinklers never use pumps, filters, or pressure regulators",
+    "Less evaporation and higher efficiency",
+    "Drip systems require twice as much water to grow the same crop"
+   ],
+   "answerIndex": 2,
+   "explanation": "Drip irrigation delivers water directly to the root zone with minimal loss.",
+   "points": 1
+  },
+  {
+   "id": "onet-19-1013-00-16",
+   "skillId": "work-4-a-1-a-1-m-3",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 2,
+   "prompt": "Why should researchers test reduced-tillage practices across more than one growing season?",
+   "options": [
+    "Because soil never changes texture or moisture between winter and summer",
+    "So the tractor engine can sit parked unused for an entire decade",
+    "To make the spreadsheet columns look wider on the printed poster",
+    "Weather varies year to year"
+   ],
+   "answerIndex": 3,
+   "explanation": "Multi-year data accounts for weather swings and shows true long-term benefits.",
+   "points": 1
+  },
+  {
+   "id": "onet-19-1013-00-17",
+   "skillId": "work-4-a-2-b-2-q-4",
+   "form": "A",
+   "type": "short",
+   "difficulty": 2,
+   "prompt": "List three sustainable methods to conserve soil and reduce erosion on sloped farmland.",
+   "checklist": [
+    "Plant cover crops or maintain crop residue on the soil surface",
+    "Use contour farming, terracing, or strip cropping across slopes",
+    "Reduce tillage and maintain grass buffer strips near waterways"
+   ],
+   "points": 3
+  },
+  {
+   "id": "onet-19-1013-00-18",
+   "skillId": "work-4-a-4-b-6-c-4",
+   "form": "A",
+   "type": "short",
+   "difficulty": 2,
+   "prompt": "A farmer asks how to improve poor, compacted soil with low yields. List three practical pieces of advice.",
+   "checklist": [
+    "Collect soil samples to test pH, nutrients, and organic matter",
+    "Add organic matter such as compost or manure and rotate with legumes",
+    "Avoid driving heavy equipment on wet soil to limit further compaction"
+   ],
+   "points": 3
+  },
+  {
+   "id": "onet-19-1013-00-19",
+   "skillId": "excel",
+   "form": "A",
+   "type": "short",
+   "difficulty": 2,
+   "prompt": "You have an Excel sheet of soil test results and crop yields for 15 fields. List three useful things Excel can do.",
+   "checklist": [
+    "Calculate average, minimum, and maximum nutrient levels and yields",
+    "Compute yield per hectare by dividing yield by field area",
+    "Create scatter charts comparing soil metrics against crop yield"
+   ],
+   "points": 3
+  },
+  {
+   "id": "onet-19-1013-00-20",
+   "skillId": "work-4-a-3-b-6-c-4",
+   "form": "A",
+   "type": "practical",
+   "difficulty": 3,
+   "prompt": "Practical task: Prepare a clear technical report summarizing a field soil-conservation trial for farm managers.",
+   "checklist": [
+    "State the trial objective, field conditions, and conservation methods tested",
+    "Organize raw soil, erosion, and yield data into clean summary tables",
+    "Compare the new method against the control plot using charts or percentages",
+    "Translate results into practical recommendations for land management",
+    "Proofread for plain language, cite data sources, and share the final report"
+   ],
+   "points": 5
+  }
+ ]
+}

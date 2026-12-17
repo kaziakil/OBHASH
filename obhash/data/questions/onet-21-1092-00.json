@@ -1,0 +1,336 @@
+{
+ "roleId": "onet-21-1092-00",
+ "reviewed": false,
+ "questions": [
+  {
+   "id": "onet-21-1092-00-01",
+   "skillId": "work-4-a-3-b-6-h-6",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 2,
+   "prompt": "After a home visit with a person on probation, you update the case record. What should you include?",
+   "options": [
+    "Write a brief note saying everything looked fine without listing facts",
+    "Add guesses about the person's character based on neighbors' rumors",
+    "Delete an earlier note because the person promised to do better today",
+    "Record the visit date, who was present, observed facts, and follow-up"
+   ],
+   "answerIndex": 3,
+   "explanation": "Accurate case records capture dates, attendees, objective observations, and follow-up actions. Vague summaries, rumors, or deleting past notes weaken case records.",
+   "points": 1
+  },
+  {
+   "id": "onet-21-1092-00-02",
+   "skillId": "work-4-a-3-b-6-h-6",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 3,
+   "prompt": "A treatment program sends a brief progress update about a parolee's attendance. How should you enter it?",
+   "options": [
+    "Copy the whole message into the client's head without filing any note",
+    "Rewrite the provider's report to match what you hoped would happen",
+    "File the verified update accurately and note any change in compliance",
+    "Wait until the end of the year to enter program attendance updates"
+   ],
+   "answerIndex": 2,
+   "explanation": "Filing verified service updates promptly and noting compliance status keeps the case file current. Altering reports or delaying entry creates inaccurate records.",
+   "points": 1
+  },
+  {
+   "id": "onet-21-1092-00-03",
+   "skillId": "work-4-a-1-a-1-l-4",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 1,
+   "prompt": "You need current address and work details for a newly assigned client. What is the best first step?",
+   "options": [
+    "Check official case intake files and confirm details with the client",
+    "Ask a random person on the street near the client's last known block",
+    "Guess the address from an old closed file without checking dates",
+    "Skip address details until the client misses a scheduled check-in"
+   ],
+   "answerIndex": 0,
+   "explanation": "Starting with intake records and confirming directly with the client provides reliable baseline information. Guessing or waiting for a missed visit delays supervision.",
+   "points": 1
+  },
+  {
+   "id": "onet-21-1092-00-04",
+   "skillId": "work-4-a-1-a-1-l-4",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 2,
+   "prompt": "A client says they started a new job, but pay stubs are not yet available. How do you verify this?",
+   "options": [
+    "Mark employment completed forever based on the verbal statement alone",
+    "Threaten court action right away because pay stubs were not brought",
+    "Note the start date, set a check-in, and contact the employer",
+    "Close the employment goal on the plan so no further checks are needed"
+   ],
+   "answerIndex": 2,
+   "explanation": "Recording the reported start date, setting a verification check, and using approved employer contact confirms facts fairly. Treating unverified claims as final or overreacting is premature.",
+   "points": 1
+  },
+  {
+   "id": "onet-21-1092-00-05",
+   "skillId": "work-4-a-1-a-1-w-8",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 2,
+   "prompt": "During a regular check-in, a probationer says program sessions are hard to reach by bus. What do you ask?",
+   "options": [
+    "Why do you always make excuses instead of showing up on time?",
+    "Will you sign a paper saying you are quitting the program today?",
+    "Did the bus driver tell you that rules do not apply to you?",
+    "Which bus routes and times cause delays?"
+   ],
+   "answerIndex": 3,
+   "explanation": "Asking specific questions about routes, timing, and schedule options gathers practical facts to solve barriers. Accusing the person shuts down honest communication.",
+   "points": 1
+  },
+  {
+   "id": "onet-21-1092-00-06",
+   "skillId": "work-4-a-1-a-1-w-8",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 3,
+   "prompt": "A parolee gives short one-word answers during an interview about housing stability. How do you proceed?",
+   "options": [
+    "End the interview early and mark the client as uncooperative",
+    "Ask open, specific questions about housing and support",
+    "Read the entire rulebook aloud until the parolee gives longer answers",
+    "Tell the parolee to bring a friend to speak for them next time"
+   ],
+   "answerIndex": 1,
+   "explanation": "Open, focused questions about housing and support help gather real details when brief answers appear. Ending early or reading rules rarely uncovers useful facts.",
+   "points": 1
+  },
+  {
+   "id": "onet-21-1092-00-07",
+   "skillId": "onet-law-and-government",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 1,
+   "prompt": "A person on probation asks what happens if they cannot pay a court fee by the due date. How do you respond?",
+   "options": [
+    "Tell them court fees are optional and they can ignore the due date",
+    "Change the court's order yourself so they owe nothing at all",
+    "Give legal advice on how to beat the court order without reporting",
+    "Explain the court condition and outline review steps"
+   ],
+   "answerIndex": 3,
+   "explanation": "Explaining the court condition accurately and pointing to proper review steps respects legal authority. Officers cannot alter court orders or offer legal representation.",
+   "points": 1
+  },
+  {
+   "id": "onet-21-1092-00-08",
+   "skillId": "onet-law-and-government",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 2,
+   "prompt": "A parolee misses two required counseling sessions without notice. What is the proper agency response?",
+   "options": [
+    "Ignore the missed sessions because counseling is only a suggestion",
+    "Follow policy to verify the absence, document it, and report or act",
+    "Issue a personal fine in cash during the next office meeting",
+    "Tell the parolee to pick a new set of supervision rules themselves"
+   ],
+   "answerIndex": 1,
+   "explanation": "Verifying absences, documenting facts, and following policy for noncompliance matches lawful supervision duties. Ignoring terms or inventing personal penalties violates procedure.",
+   "points": 1
+  },
+  {
+   "id": "onet-21-1092-00-09",
+   "skillId": "onet-public-safety-and-security",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 2,
+   "prompt": "You arrive at a home visit and notice a tense argument with loud shouting inside. What do you do first?",
+   "options": [
+    "Assess immediate safety, keep a safe position, and call backup if needed",
+    "Walk straight into the middle of the argument without checking exits",
+    "Turn your back to the room to write notes while shouting continues",
+    "Leave the area and never record or report the safety concern"
+   ],
+   "answerIndex": 0,
+   "explanation": "Checking safety, maintaining safe positioning, and requesting backup protect public safety and staff. Stepping into active conflict or ignoring hazards creates danger.",
+   "points": 1
+  },
+  {
+   "id": "onet-21-1092-00-10",
+   "skillId": "onet-public-safety-and-security",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 3,
+   "prompt": "During a routine check, a client mentions holding a restricted item in the home. What is your best action?",
+   "options": [
+    "Follow safety protocol, avoid escalating alone, and request proper support",
+    "Grab the item out of the client's hand immediately without backup",
+    "Tell the client to hide the item before another officer comes by",
+    "Treat it as harmless and skip notifying your supervisor or unit"
+   ],
+   "answerIndex": 0,
+   "explanation": "Following safety protocols and calling for appropriate support manages risk safely. Solo grabs can trigger conflict, and hiding or ignoring hazards endangers others.",
+   "points": 1
+  },
+  {
+   "id": "onet-21-1092-00-11",
+   "skillId": "onet-social-perceptiveness",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 1,
+   "prompt": "A client arrives early for an appointment, paces the hall, and clenches their jaw. What do you notice?",
+   "options": [
+    "The client is relaxing calmly and ready for a quiet chat",
+    "The client has already finished all supervision goals for life",
+    "The client appears tense or agitated and may need a calm approach",
+    "The client wants you to raise your voice to match their pace"
+   ],
+   "answerIndex": 2,
+   "explanation": "Pacing and a clenched jaw often signal tension or agitation, guiding a calm, steady approach. Assuming calm or matching agitation can escalate stress.",
+   "points": 1
+  },
+  {
+   "id": "onet-21-1092-00-12",
+   "skillId": "onet-social-perceptiveness",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 2,
+   "prompt": "A client nods along to every rule you state but looks confused when asked to repeat one. What do you do?",
+   "options": [
+    "Check understanding in plain words and ask them to explain it back",
+    "Assume they understood everything because they nodded their head",
+    "End the meeting quickly so they do not feel embarrassed by confusion",
+    "Tell them they will be penalized if they ever ask a question"
+   ],
+   "answerIndex": 0,
+   "explanation": "Checking comprehension in plain language and having them restate terms prevents misunderstandings. Nodding often reflects politeness or compliance rather than clarity.",
+   "points": 1
+  },
+  {
+   "id": "onet-21-1092-00-13",
+   "skillId": "work-4-a-4-b-6-j-2",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 2,
+   "prompt": "A client with a history of alcohol misuse says Friday nights with old friends trigger urges. How do you respond?",
+   "options": [
+    "Tell them that urges mean they have zero chance of staying on track",
+    "Help identify specific Friday triggers and practice safer alternatives",
+    "Order them to stay locked inside a room every weekend for a year",
+    "Drop substance support from their plan because Fridays are tricky"
+   ],
+   "answerIndex": 1,
+   "explanation": "Mapping high-risk triggers and building practical alternatives supports steady recovery. Predicting failure or dropping support leaves the client unprepared.",
+   "points": 1
+  },
+  {
+   "id": "onet-21-1092-00-14",
+   "skillId": "work-4-a-4-b-6-j-2",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 3,
+   "prompt": "A client tests positive on a screen and denies any recent substance use. How do you handle the discussion?",
+   "options": [
+    "Argue loudly and call the client a liar throughout the meeting",
+    "Tear up the test result so the client does not get upset today",
+    "Stay calm, review the result per policy, and discuss next steps",
+    "Promise never to run another test if they smile and apologize"
+   ],
+   "answerIndex": 2,
+   "explanation": "Staying calm, following testing policy, and addressing next steps keeps supervision fair and structured. Arguing or discarding results undermines accountability.",
+   "points": 1
+  },
+  {
+   "id": "onet-21-1092-00-15",
+   "skillId": "work-4-a-1-a-2-e-5",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 1,
+   "prompt": "A client on home monitoring is due home by curfew every evening. How do you monitor this?",
+   "options": [
+    "Never check monitoring logs or curfew times during the month",
+    "Assume curfew is met every night unless a neighbor sends a letter",
+    "Change the curfew hour on your own without checking authority",
+    "Review monitoring alerts and conduct scheduled or spot checks"
+   ],
+   "answerIndex": 3,
+   "explanation": "Checking monitoring data and conducting curfew or spot checks tracks compliance reliably. Ignoring logs or changing terms without authority is improper.",
+   "points": 1
+  },
+  {
+   "id": "onet-21-1092-00-16",
+   "skillId": "work-4-a-1-a-2-e-5",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 2,
+   "prompt": "Over three check-ins, a client looks unusually tired, misses meals, and skips group sessions. What do you do?",
+   "options": [
+    "Ignore the pattern because fatigue has nothing to do with behavior",
+    "Note the behavior and health changes, check in, and arrange support",
+    "Tell the client to stop sleeping at night so they seem more energetic",
+    "Close the case early because the client looks sleepy in meetings"
+   ],
+   "answerIndex": 1,
+   "explanation": "Tracking behavioral and health changes over time helps spot setbacks early and connect support. Ignoring patterns or closing the case misses key warning signs.",
+   "points": 1
+  },
+  {
+   "id": "onet-21-1092-00-17",
+   "skillId": "work-4-a-1-a-1-l-4",
+   "form": "A",
+   "type": "short",
+   "difficulty": 2,
+   "prompt": "You are preparing a rehabilitation plan for a client who needs job training and housing help. Write 2 to 5 sentences explaining what information you gather and from whom.",
+   "checklist": [
+    "Gathers information on the client's work skills, training needs, and housing status",
+    "Speaks with the client and relevant support or service contacts as appropriate",
+    "Separates verified facts from unconfirmed claims"
+   ],
+   "points": 3
+  },
+  {
+   "id": "onet-21-1092-00-18",
+   "skillId": "work-4-a-1-a-1-w-8",
+   "form": "A",
+   "type": "short",
+   "difficulty": 2,
+   "prompt": "A probationer has completed half of their supervision period with mixed progress. Write 2 to 5 sentences describing how you structure a progress interview.",
+   "checklist": [
+    "Reviews specific goals and terms from the supervision or rehabilitation plan",
+    "Asks about both successes and obstacles in meeting requirements",
+    "Summarizes agreed next steps or plan adjustments before ending"
+   ],
+   "points": 3
+  },
+  {
+   "id": "onet-21-1092-00-19",
+   "skillId": "onet-law-and-government",
+   "form": "A",
+   "type": "short",
+   "difficulty": 2,
+   "prompt": "A person on supervision asks to travel outside the area for a family event. Write 2 to 5 sentences on how you handle the request under supervision rules.",
+   "checklist": [
+    "Checks supervision conditions and agency rules for travel requests",
+    "Verifies relevant details such as dates, destination, and purpose",
+    "Follows proper approval or reporting steps rather than granting informal permission"
+   ],
+   "points": 3
+  },
+  {
+   "id": "onet-21-1092-00-20",
+   "skillId": "work-4-a-3-b-6-h-6",
+   "form": "A",
+   "type": "practical",
+   "difficulty": 3,
+   "prompt": "Practical task: You inherit 30 supervision case folders that have missing contact logs, unfiled treatment referrals, and outdated supervision notes. List the steps you will take, in order, to organize and update the records.",
+   "checklist": [
+    "Prioritizes high-risk cases, active violations, or urgent court or safety dates first",
+    "Reviews each folder to identify missing logs, referrals, and outdated entries",
+    "Adds accurate supervision notes, contact records, and referral updates from verified sources",
+    "Organizes documents consistently so required records are easy to locate",
+    "Completes required reviews or sign-offs while keeping records secure"
+   ],
+   "points": 5
+  }
+ ]
+}

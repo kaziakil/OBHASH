@@ -1,0 +1,336 @@
+{
+ "roleId": "onet-19-1031-00",
+ "reviewed": false,
+ "questions": [
+  {
+   "id": "onet-19-1031-00-01",
+   "skillId": "work-4-a-2-b-2-m-2",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 2,
+   "prompt": "A farm faces severe topsoil erosion after heavy rains on sloped fields. Which conservation practice addresses this directly?",
+   "options": [
+    "Removing all ground cover plants right before rainy season",
+    "Plowing straight down the steepest slope each autumn",
+    "Paving the entire upper hillside with smooth asphalt",
+    "Contour plowing"
+   ],
+   "answerIndex": 3,
+   "explanation": "Contour plowing slows runoff and keeps soil on the slope.",
+   "points": 1
+  },
+  {
+   "id": "onet-19-1031-00-02",
+   "skillId": "work-4-a-2-b-2-m-2",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 3,
+   "prompt": "Local groundwater shows rising nitrate levels near intensive crop fields. What science-based adjustment helps reduce leaching?",
+   "options": [
+    "Applying double the annual fertilizer in a single winter day",
+    "Split fertilizer timing",
+    "Draining every nearby wetland buffer strip immediately",
+    "Replacing deep-rooted cover crops with bare compacted dirt"
+   ],
+   "answerIndex": 1,
+   "explanation": "Matching nutrient application to crop demand reduces excess runoff.",
+   "points": 1
+  },
+  {
+   "id": "onet-19-1031-00-03",
+   "skillId": "work-4-a-2-b-2-g-1",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 1,
+   "prompt": "You are designing a five-year habitat restoration plan for a degraded forest. What should you define first?",
+   "options": [
+    "Clear baseline goals",
+    "The exact graphic design of the final brochure cover",
+    "A permanent ban on monitoring tree survival rates",
+    "The lunch menu for the opening ceremony event"
+   ],
+   "answerIndex": 0,
+   "explanation": "Measurable goals anchored to baseline conditions guide restoration success.",
+   "points": 1
+  },
+  {
+   "id": "onet-19-1031-00-04",
+   "skillId": "work-4-a-2-b-2-g-1",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 2,
+   "prompt": "When planning crop rotation to improve soil health on degraded farmland, what is a key benefit of including legumes?",
+   "options": [
+    "Fixes soil nitrogen",
+    "Permanently turns clay soil into pure quartz sand",
+    "Eliminates all rainfall needs for the entire decade",
+    "Stops soil microbes from breaking down organic matter"
+   ],
+   "answerIndex": 0,
+   "explanation": "Leguminous plants partner with bacteria to replenish soil nitrogen.",
+   "points": 1
+  },
+  {
+   "id": "onet-19-1031-00-05",
+   "skillId": "work-4-a-1-a-2-b-16",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 2,
+   "prompt": "You inspect an active streambank stabilization project after heavy construction. What indicates erosion controls are working?",
+   "options": [
+    "Muddy runoff pouring freely into the open channel",
+    "Deep gullies forming along the newly graded bank",
+    "Uprooted saplings lying dry beside the parking area",
+    "Intact silt fences"
+   ],
+   "answerIndex": 3,
+   "explanation": "Intact barriers and clear runoff show sediment controls perform properly.",
+   "points": 1
+  },
+  {
+   "id": "onet-19-1031-00-06",
+   "skillId": "work-4-a-1-a-2-b-16",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 3,
+   "prompt": "During post-construction monitoring of a restored wetland, you find non-native reeds taking over. What should you do?",
+   "options": [
+    "Document and treat",
+    "Ignore them because they look green from the road",
+    "Add extra fertilizer to help the reeds grow faster",
+    "Stop all future monitoring visits to that wetland"
+   ],
+   "answerIndex": 0,
+   "explanation": "Early documentation and targeted control protect native restoration.",
+   "points": 1
+  },
+  {
+   "id": "onet-19-1031-00-07",
+   "skillId": "excel",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 1,
+   "prompt": "In Excel, you have forest plot measurements and need to compute total basal area per acre across 200 rows. What should you use?",
+   "options": [
+    "Typing every multiplication on paper with a pencil",
+    "Copying one random answer down the entire spreadsheet",
+    "Formula column",
+    "Deleting rows until only ten plots remain visible"
+   ],
+   "answerIndex": 2,
+   "explanation": "Spreadsheet formulas automate consistent calculations across large datasets.",
+   "points": 1
+  },
+  {
+   "id": "onet-19-1031-00-08",
+   "skillId": "excel",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 2,
+   "prompt": "You want to share a soil sampling Excel tracker with field teams so they can pick soil types from a fixed list. Which feature helps?",
+   "options": [
+    "Merging every row into one giant single text cell",
+    "Changing sheet zoom to fifty percent before saving",
+    "Data validation",
+    "Removing all column headers from the top row"
+   ],
+   "answerIndex": 2,
+   "explanation": "Drop-down validation prevents spelling variations and entry errors.",
+   "points": 1
+  },
+  {
+   "id": "onet-19-1031-00-09",
+   "skillId": "sw-esri-arcgis-software",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 2,
+   "prompt": "In ArcGIS, you want to see which sensitive habitats fall within 100 meters of a proposed road. Which tool works best?",
+   "options": [
+    "Spell check run inside the map title text box",
+    "Buffer analysis",
+    "Changing the background basemap color to bright pink",
+    "Deleting the road layer completely before printing"
+   ],
+   "answerIndex": 1,
+   "explanation": "Buffering creates zones around features to evaluate spatial overlap.",
+   "points": 1
+  },
+  {
+   "id": "onet-19-1031-00-10",
+   "skillId": "sw-esri-arcgis-software",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 3,
+   "prompt": "When exporting a conservation map from ArcGIS for a public meeting, what essential element helps readers judge distance?",
+   "options": [
+    "A paragraph explaining how the printer ink works",
+    "A hidden password protecting the legend box",
+    "Scale bar",
+    "Random decorative clip art placed in each corner"
+   ],
+   "answerIndex": 2,
+   "explanation": "A scale bar lets viewers accurately interpret real-world distances.",
+   "points": 1
+  },
+  {
+   "id": "onet-19-1031-00-11",
+   "skillId": "onet-biology",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 1,
+   "prompt": "Why do healthy wetlands act like natural sponges during intense storms?",
+   "options": [
+    "Convert liquid rain directly into solid bedrock",
+    "Force floodwaters downstream ten times faster",
+    "Block every native plant root from reaching moisture",
+    "Absorb and slow water"
+   ],
+   "answerIndex": 3,
+   "explanation": "Wetland soils and vegetation store runoff and reduce peak flooding.",
+   "points": 1
+  },
+  {
+   "id": "onet-19-1031-00-12",
+   "skillId": "onet-biology",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 2,
+   "prompt": "What is the main ecological function of a wildlife corridor linking two forest fragments?",
+   "options": [
+    "Blocks migrating birds from crossing the landscape",
+    "Enables animal movement",
+    "Stops rain from soaking into the surrounding soil",
+    "Increases edge disturbance along the entire boundary"
+   ],
+   "answerIndex": 1,
+   "explanation": "Corridors reconnect isolated habitats to support movement and genetics.",
+   "points": 1
+  },
+  {
+   "id": "onet-19-1031-00-13",
+   "skillId": "onet-mathematics",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 2,
+   "prompt": "A rectangular restoration plot measures 40 meters by 25 meters. What is its total area in square meters?",
+   "options": [
+    "65 obtained by adding the two side lengths together",
+    "15 obtained by subtracting the shorter side length",
+    "1000",
+    "130 obtained by calculating the outside perimeter"
+   ],
+   "answerIndex": 2,
+   "explanation": "Area equals length times width, so 40 times 25 equals 1000.",
+   "points": 1
+  },
+  {
+   "id": "onet-19-1031-00-14",
+   "skillId": "onet-mathematics",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 3,
+   "prompt": "You need to seed a 2-hectare field at a rate of 15 kilograms of native grass seed per hectare. How much total seed do you need?",
+   "options": [
+    "7.5 kg by dividing the field size by the rate",
+    "17 kg by adding the two numbers together directly",
+    "300 kg by multiplying the rate by twenty hectares",
+    "30 kg"
+   ],
+   "answerIndex": 3,
+   "explanation": "Multiplying 2 hectares by 15 kg per hectare gives 30 kg.",
+   "points": 1
+  },
+  {
+   "id": "onet-19-1031-00-15",
+   "skillId": "onet-reading-comprehension",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 1,
+   "prompt": "You review a technical land management standard that requires leaving a vegetated strip along streams before logging. What is the intent?",
+   "options": [
+    "Increase the speed of timber trucks driving across streams",
+    "Protect water quality",
+    "Remove every shade tree leaning over the water",
+    "Ensure sediment slides smoothly into the river channel"
+   ],
+   "answerIndex": 1,
+   "explanation": "Vegetated buffers filter runoff and shade aquatic habitats.",
+   "points": 1
+  },
+  {
+   "id": "onet-19-1031-00-16",
+   "skillId": "onet-reading-comprehension",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 2,
+   "prompt": "A project manual states that soil compaction should be avoided when the ground is saturated. What should you verify before authorizing heavy machinery?",
+   "options": [
+    "Soil moisture status",
+    "The paint color of the excavator doors and boom",
+    "Whether the driver brought an extra paper map",
+    "The alphabetical order of nearby county names"
+   ],
+   "answerIndex": 0,
+   "explanation": "Checking soil moisture prevents permanent structural damage to soil.",
+   "points": 1
+  },
+  {
+   "id": "onet-19-1031-00-17",
+   "skillId": "work-4-a-2-b-2-g-1",
+   "form": "A",
+   "type": "short",
+   "difficulty": 2,
+   "prompt": "Outline the key steps to plan a soil conservation program for a sloped agricultural parcel experiencing erosion.",
+   "checklist": [
+    "Assess slope, soil type, rainfall patterns, and current erosion severity",
+    "Select fitting practices such as contour farming, cover crops, or terraces",
+    "Set an implementation timeline, maintenance plan, and monitoring metrics"
+   ],
+   "points": 3
+  },
+  {
+   "id": "onet-19-1031-00-18",
+   "skillId": "work-4-a-1-a-2-b-16",
+   "form": "A",
+   "type": "short",
+   "difficulty": 2,
+   "prompt": "Explain how you would monitor a newly built erosion-control project over its first year to ensure conformance to standards.",
+   "checklist": [
+    "Schedule regular inspections and post-storm checks against design plans",
+    "Document barrier integrity, vegetation survival, and any sediment escape",
+    "Recommend timely repairs or adaptive adjustments when issues appear"
+   ],
+   "points": 3
+  },
+  {
+   "id": "onet-19-1031-00-19",
+   "skillId": "excel",
+   "form": "A",
+   "type": "short",
+   "difficulty": 2,
+   "prompt": "Describe how you would organize an Excel workbook to track annual soil test results across thirty farm fields.",
+   "checklist": [
+    "Use one structured raw data table with consistent field IDs and dates",
+    "Include columns for key metrics like pH, organic matter, and nutrients",
+    "Add summary formulas or charts to compare fields and track year-to-year changes"
+   ],
+   "points": 3
+  },
+  {
+   "id": "onet-19-1031-00-20",
+   "skillId": "work-4-a-2-b-2-m-2",
+   "form": "A",
+   "type": "practical",
+   "difficulty": 3,
+   "prompt": "Practical task: Outline how you would apply soil science and ecological findings to address declining water quality in a small agricultural watershed.",
+   "checklist": [
+    "Gather baseline water quality, land use, and soil erosion data across the watershed",
+    "Identify priority runoff sources such as bare slopes or streamside grazing",
+    "Recommend targeted conservation practices like riparian buffers and cover crops",
+    "Work with local landowners to align practices with practical farming needs",
+    "Establish ongoing water sampling to evaluate recovery and adapt the plan"
+   ],
+   "points": 5
+  }
+ ]
+}

@@ -1,0 +1,336 @@
+{
+ "roleId": "onet-19-3091-00",
+ "reviewed": false,
+ "questions": [
+  {
+   "id": "onet-19-3091-00-01",
+   "skillId": "work-4-a-1-a-1-l-3",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 2,
+   "prompt": "During a study on local market habits, you plan semi-structured interviews with shopkeepers. What helps participants share honest answers?",
+   "options": [
+    "Record every session on video without asking first so details are not missed",
+    "Read a strict list of closed yes-or-no questions at a rapid pace",
+    "Ask open questions in a private space and explain how notes are used",
+    "Share other shopkeepers' opinions right away to prompt faster replies"
+   ],
+   "answerIndex": 2,
+   "explanation": "Open questions in a private setting with clear privacy terms build trust and fuller answers. Recording without consent or pushing closed or leading prompts reduces honesty.",
+   "points": 1
+  },
+  {
+   "id": "onet-19-3091-00-02",
+   "skillId": "work-4-a-1-a-1-l-3",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 3,
+   "prompt": "You observe a community water-sharing routine and notice residents avoid a central tap at dusk. How should you follow up?",
+   "options": [
+    "Conclude immediately that residents dislike the tap and stop observing",
+    "Ask every household in a door-to-door survey why they skip dusk",
+    "Schedule a brief group meeting to vote on new rules for the tap",
+    "Hold quiet individual chats later to ask about evening routines and concerns"
+   ],
+   "answerIndex": 3,
+   "explanation": "Quiet individual chats let residents explain sensitive habits without peer pressure. Jumping to a conclusion or forcing a group vote misses hidden social reasons.",
+   "points": 1
+  },
+  {
+   "id": "onet-19-3091-00-03",
+   "skillId": "work-4-a-4-b-3-b-8",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 1,
+   "prompt": "You teach an introductory college class on cultural customs. How can you help students compare two unfamiliar traditions fairly?",
+   "options": [
+    "Rank the traditions from most advanced to least advanced on the board",
+    "Tell students to judge both customs against their own daily habits",
+    "Ask students to guess which custom came first with no context",
+    "Give clear context for each custom and ask how it fits local life"
+   ],
+   "answerIndex": 3,
+   "explanation": "Explaining local context helps students understand practices without bias. Ranking cultures or judging them by one standard encourages ethnocentrism.",
+   "points": 1
+  },
+  {
+   "id": "onet-19-3091-00-04",
+   "skillId": "work-4-a-4-b-3-b-8",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 2,
+   "prompt": "College students struggle to connect field notes from a short class exercise to broader readings. What should you do next?",
+   "options": [
+    "Model how one field note links to a reading concept, then guide pairs",
+    "Assign a longer reading list and test them on vocabulary next week",
+    "Rewrite the students' field notes yourself so they see a finished draft",
+    "Skip field notes for the rest of the term and focus on lectures"
+   ],
+   "answerIndex": 0,
+   "explanation": "Modeling the link and guiding pairs shows students how to analyze observations. Rewriting their work or dropping field exercises removes practice in interpretation.",
+   "points": 1
+  },
+  {
+   "id": "onet-19-3091-00-05",
+   "skillId": "work-4-a-3-b-6-c-4",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 2,
+   "prompt": "You are writing a technical report on a pottery dig for museum colleagues. What should appear in the methods section?",
+   "options": [
+    "A lively story about the weather and team jokes during the dig",
+    "A summary of gift-shop sales ideas for future visitors",
+    "A list of every modern tool brand mentioned in team chats",
+    "How excavation units were placed, dug, screened, and recorded"
+   ],
+   "answerIndex": 3,
+   "explanation": "Colleagues need clear details on excavation, screening, and recording to judge reliability. Casual stories or unrelated business ideas do not belong in methods.",
+   "points": 1
+  },
+  {
+   "id": "onet-19-3091-00-06",
+   "skillId": "work-4-a-3-b-6-c-4",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 3,
+   "prompt": "You present early survey and interview findings to a town council and local residents. How should you handle uncertain results?",
+   "options": [
+    "Present uncertain trends as proven facts so the audience trusts you",
+    "State clearly where evidence is limited and explain what data is still needed",
+    "Hide small sample sizes in an appendix so nobody asks tough questions",
+    "Use heavy academic jargon so small gaps in the data sound complex"
+   ],
+   "answerIndex": 1,
+   "explanation": "Being clear about limits and next steps builds credibility with stakeholders. Presenting tentative patterns as certain or hiding sample limits misleads decision-makers.",
+   "points": 1
+  },
+  {
+   "id": "onet-19-3091-00-07",
+   "skillId": "excel",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 1,
+   "prompt": "In Microsoft Excel, you enter household survey ages in column C from row 2 to row 51. Which formula finds the average age?",
+   "options": [
+    "=MEAN(C2:C51)",
+    "=AVERAGE(C2:C51)",
+    "=SUM(C2:C51)/COUNT(C2)",
+    "=MEDIAN(C2:C51)"
+   ],
+   "answerIndex": 1,
+   "explanation": "AVERAGE calculates the mean of values in C2 through C51 in Excel. MEAN is not a standard Excel function, and dividing by C2 alone uses one cell.",
+   "points": 1
+  },
+  {
+   "id": "onet-19-3091-00-08",
+   "skillId": "excel",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 2,
+   "prompt": "Your Microsoft Excel sheet lists recorded artifacts with columns for Site, Material, and Count. How do you total counts by Material?",
+   "options": [
+    "Sort the rows by Material and manually add each group with a calculator",
+    "Use a PivotTable or SUMIF to sum Count for each Material",
+    "Delete rows where Count is zero before checking totals",
+    "Merge all cells in the Material column into one large box"
+   ],
+   "answerIndex": 1,
+   "explanation": "A PivotTable or SUMIF summarizes counts accurately by category without manual math. Merging cells or deleting rows can break formulas or lose records.",
+   "points": 1
+  },
+  {
+   "id": "onet-19-3091-00-09",
+   "skillId": "sw-esri-arcgis-software",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 2,
+   "prompt": "In ESRI ArcGIS, you map stone tool finds across a valley and notice points sit slightly off a river layer. What should you check first?",
+   "options": [
+    "Change the fill color of every polygon on the map to bright red",
+    "Delete the river layer and draw a straight line by hand",
+    "Check and align the coordinate reference systems of both layers",
+    "Export the map to an image file and crop the river out"
+   ],
+   "answerIndex": 2,
+   "explanation": "Mismatched coordinate reference systems cause layers to shift relative to one another. Editing or hiding layers by hand does not fix spatial alignment.",
+   "points": 1
+  },
+  {
+   "id": "onet-19-3091-00-10",
+   "skillId": "sw-esri-arcgis-software",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 3,
+   "prompt": "You use ESRI ArcGIS to plan a survey route along low ridges while avoiding flood zones. What is the strongest first step?",
+   "options": [
+    "Measure straight-line distance from the base camp to the farthest ridge",
+    "Place survey points evenly on a grid across the entire map",
+    "Turn off labels on all layers so the map looks cleaner",
+    "Buffer the flood zone layer and overlay it with ridge and access layers"
+   ],
+   "answerIndex": 3,
+   "explanation": "Buffering flood zones and overlaying terrain and access helps avoid hazards while reaching ridges. A plain grid or straight-line distance ignores flood risk and terrain.",
+   "points": 1
+  },
+  {
+   "id": "onet-19-3091-00-11",
+   "skillId": "onet-sociology-and-anthropology",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 1,
+   "prompt": "A clinic asks why new parents miss follow-up visits despite reminders. How does an anthropological view help you start?",
+   "options": [
+    "Look at family care duties, travel barriers, and trust in staff",
+    "Assume new parents simply forget appointments without asking why",
+    "Send automated text messages twice as often to all families",
+    "Blame local news stories for every missed clinic visit"
+   ],
+   "answerIndex": 0,
+   "explanation": "Examining caregiving roles, access barriers, and trust uncovers real-world constraints on behavior. Assuming forgetfulness or blaming one source overlooks everyday factors.",
+   "points": 1
+  },
+  {
+   "id": "onet-19-3091-00-12",
+   "skillId": "onet-sociology-and-anthropology",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 2,
+   "prompt": "During fieldwork in a fishing village, you notice boat owners and crew members use different terms for the same net repair. Why matters this?",
+   "options": [
+    "It proves that one group is using incorrect technical language",
+    "It shows how crew members are trying to confuse outside visitors",
+    "Terms can reflect distinct roles, knowledge, and working relationships",
+    "Different words mean the two groups never work on the same boat"
+   ],
+   "answerIndex": 2,
+   "explanation": "Variations in terms often point to different tasks, skills, and social roles within a shared activity. They do not mean people are lying or cannot cooperate.",
+   "points": 1
+  },
+  {
+   "id": "onet-19-3091-00-13",
+   "skillId": "onet-history-and-archeology",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 2,
+   "prompt": "While cleaning pottery sherds from a trench, you find several pieces with soot on the outside. What does this suggest?",
+   "options": [
+    "The vessels were likely used over a fire or hearth before breaking",
+    "The sherds were painted with black ink inside a modern museum",
+    "The pottery was made underwater in a deep ocean trench",
+    "The soot proves all sherds came from the exact same year"
+   ],
+   "answerIndex": 0,
+   "explanation": "Exterior soot often indicates exposure to cooking or heating fires during use. It does not give an exact year or prove modern museum handling.",
+   "points": 1
+  },
+  {
+   "id": "onet-19-3091-00-14",
+   "skillId": "onet-history-and-archeology",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 3,
+   "prompt": "A trench reveals a layer of river gravel above a hearth layer, and a pit dug from the top cuts into both. How do you read the order?",
+   "options": [
+    "The pit is older than both the gravel and the hearth beneath it",
+    "The hearth is newer than the river gravel covering it",
+    "The gravel layer is newer than the hearth, and the pit came later",
+    "All three features formed at the exact same time during one flood"
+   ],
+   "answerIndex": 2,
+   "explanation": "Under basic stratigraphic order, a covering gravel layer came after the hearth, and a pit cutting through both is younger than the layers it cuts.",
+   "points": 1
+  },
+  {
+   "id": "onet-19-3091-00-15",
+   "skillId": "written-communication",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 1,
+   "prompt": "You are writing an email to community leaders to confirm next week's interview schedule. Which approach is clearest?",
+   "options": [
+    "State the date, time, meeting spot, and purpose in plain sentences",
+    "Write a long essay on research history before naming the meeting time",
+    "Use dense academic terms so the email sounds more official",
+    "Leave the meeting location open until someone asks later"
+   ],
+   "answerIndex": 0,
+   "explanation": "Clear logistics and purpose help busy participants plan and reply easily. Burying basic details in long prose or jargon creates confusion.",
+   "points": 1
+  },
+  {
+   "id": "onet-19-3091-00-16",
+   "skillId": "written-communication",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 2,
+   "prompt": "You need to summarize ten pages of interview notes for a project team that only has five minutes to read. What works best?",
+   "options": [
+    "Paste raw, unedited interview transcripts into the message",
+    "Highlight key patterns, quotes that illustrate them, and open questions",
+    "List every speaker's name with no summary of what they said",
+    "Remove all findings and write only a list of interview dates"
+   ],
+   "answerIndex": 1,
+   "explanation": "Grouping main patterns with brief illustrative quotes gives a busy team clear takeaways fast. Raw transcripts or date lists alone do not summarize findings.",
+   "points": 1
+  },
+  {
+   "id": "onet-19-3091-00-17",
+   "skillId": "work-4-a-4-b-3-b-8",
+   "form": "A",
+   "type": "short",
+   "difficulty": 2,
+   "prompt": "Write 2 to 5 sentences explaining how you would guide a college seminar discussion after students read two short articles on urban food markets.",
+   "checklist": [
+    "Asks students to compare how each reading explains market access or food choices",
+    "Connects claims in the readings to examples from students' own observations",
+    "Encourages respectful responses to differing viewpoints in the group"
+   ],
+   "points": 3
+  },
+  {
+   "id": "onet-19-3091-00-18",
+   "skillId": "work-4-a-3-b-6-c-4",
+   "form": "A",
+   "type": "short",
+   "difficulty": 2,
+   "prompt": "Write 2 to 5 sentences explaining how you would structure a short written brief for a local health team on cultural beliefs around home care.",
+   "checklist": [
+    "States the main findings and practical context clearly near the start",
+    "Separates observed practices and reported beliefs from recommendations",
+    "Notes limits in the data such as sample scope or context"
+   ],
+   "points": 3
+  },
+  {
+   "id": "onet-19-3091-00-19",
+   "skillId": "excel",
+   "form": "A",
+   "type": "short",
+   "difficulty": 2,
+   "prompt": "Write 2 to 5 sentences explaining how you would organize and check a Microsoft Excel table of household survey responses before running basic counts.",
+   "checklist": [
+    "Uses one row per respondent and clear column headers for each question",
+    "Checks for missing values, blank cells, or inconsistent text labels",
+    "Keeps a backup copy of the raw data before editing or cleaning"
+   ],
+   "points": 3
+  },
+  {
+   "id": "onet-19-3091-00-20",
+   "skillId": "work-4-a-1-a-1-l-3",
+   "form": "A",
+   "type": "practical",
+   "difficulty": 3,
+   "prompt": "Practical task: A small town plans to move its weekly open market to a new lot and asks you to learn how vendors and shoppers use the current site. List the steps you would take, in order, to collect information from people.",
+   "checklist": [
+    "Clarifies the study goal and identifies key groups such as vendors and shoppers",
+    "Prepares clear observation notes and short interview or survey questions",
+    "Secures needed permissions and explains privacy and voluntary participation",
+    "Conducts observations and interviews or surveys across varied times of day",
+    "Organizes and reviews collected notes and responses to spot key patterns"
+   ],
+   "points": 5
+  }
+ ]
+}

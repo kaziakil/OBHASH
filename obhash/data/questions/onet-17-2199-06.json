@@ -1,0 +1,336 @@
+{
+ "roleId": "onet-17-2199-06",
+ "reviewed": false,
+ "questions": [
+  {
+   "id": "onet-17-2199-06-01",
+   "skillId": "work-4-a-2-b-2-o-18",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 2,
+   "prompt": "You draw the mask layout of a MEMS accelerometer beam. What must the graphical layout clearly distinguish?",
+   "options": [
+    "Each process layer",
+    "Only the outer cardboard shipping box dimensions",
+    "The room lighting color used inside the assembly lab",
+    "The final customer retail price printed on the label"
+   ],
+   "answerIndex": 0,
+   "explanation": "Separate layout layers map directly to distinct etching and deposition masks.",
+   "points": 1
+  },
+  {
+   "id": "onet-17-2199-06-02",
+   "skillId": "work-4-a-2-b-2-o-18",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 3,
+   "prompt": "When preparing a microsystem schematic for fabrication, why include clear scale bars and critical widths?",
+   "options": [
+    "Make the printed page look taller on the office wall",
+    "Prevent feature loss",
+    "Reduce the number of electrical pins on the package",
+    "Hide the actual beam thickness from the foundry team"
+   ],
+   "answerIndex": 1,
+   "explanation": "Critical dimensions prevent tiny features from being under- or over-etched.",
+   "points": 1
+  },
+  {
+   "id": "onet-17-2199-06-03",
+   "skillId": "work-4-a-3-b-2-d-1",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 1,
+   "prompt": "You build a finite-element model of a micro-cantilever beam before fabrication. What is its main benefit?",
+   "options": [
+    "Guarantee the wafer will never crack during shipping",
+    "Predict stress and resonance",
+    "Replace all electrical testing after chips are packaged",
+    "Eliminate the need for a cleanroom during lithography"
+   ],
+   "answerIndex": 1,
+   "explanation": "Modeling predicts mechanical stress, deflection, and resonant frequency before costly runs.",
+   "points": 1
+  },
+  {
+   "id": "onet-17-2199-06-04",
+   "skillId": "work-4-a-3-b-2-d-1",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 2,
+   "prompt": "When simulating thermal drift in a MEMS pressure sensor, which input is most critical for accurate results?",
+   "options": [
+    "The brand of office monitor displaying the simulation",
+    "The postal code of the foundry building the wafer",
+    "Material thermal properties",
+    "The font size used in the final PDF summary report"
+   ],
+   "answerIndex": 2,
+   "explanation": "Accurate thermal expansion and conductivity data drive realistic drift predictions.",
+   "points": 1
+  },
+  {
+   "id": "onet-17-2199-06-05",
+   "skillId": "work-4-a-3-b-6-i-2",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 2,
+   "prompt": "You finish updating a micro-valve design revision before foundry tape-out. What must your technical documentation record?",
+   "options": [
+    "Revision, specs, and changes",
+    "Only the first name of the engineer who made the PDF",
+    "Informal chat jokes exchanged during the design review",
+    "Rough guesses with no link to the mask layout files"
+   ],
+   "answerIndex": 0,
+   "explanation": "Clear revision history and specs keep foundry and test teams aligned.",
+   "points": 1
+  },
+  {
+   "id": "onet-17-2199-06-06",
+   "skillId": "work-4-a-3-b-6-i-2",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 3,
+   "prompt": "When documenting a MEMS fabrication process flow, why record exact layer order and thickness?",
+   "options": [
+    "Make the document longer for management review meetings",
+    "Ensure repeatable builds",
+    "Avoid labeling materials such as silicon or gold",
+    "Let operators randomly swap etching steps each shift"
+   ],
+   "answerIndex": 1,
+   "explanation": "Process order and thickness directly govern device geometry and yield.",
+   "points": 1
+  },
+  {
+   "id": "onet-17-2199-06-07",
+   "skillId": "onet-computers-and-electronics",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 1,
+   "prompt": "In a microsystem readout circuit, why use a differential amplifier for a tiny capacitive sensor signal?",
+   "options": [
+    "Double the DC power consumption of the battery pack",
+    "Remove all silicon substrates from the sensor package",
+    "Reject common-mode noise",
+    "Convert mechanical pressure directly into optical light"
+   ],
+   "answerIndex": 2,
+   "explanation": "Differential amplification cancels noise shared across both sensor lines.",
+   "points": 1
+  },
+  {
+   "id": "onet-17-2199-06-08",
+   "skillId": "onet-computers-and-electronics",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 2,
+   "prompt": "What role does an analog-to-digital converter play inside an integrated MEMS sensor module?",
+   "options": [
+    "Convert signal to digital",
+    "Supply high voltage to etch silicon inside the package",
+    "Provide mechanical stiffness to the suspended proof mass",
+    "Act as a physical seal against moisture and dust"
+   ],
+   "answerIndex": 0,
+   "explanation": "An ADC turns tiny analog sensor voltages into digital values for processors.",
+   "points": 1
+  },
+  {
+   "id": "onet-17-2199-06-09",
+   "skillId": "onet-engineering-and-technology",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 2,
+   "prompt": "In MEMS manufacturing, why is cleanroom particle control essential?",
+   "options": [
+    "Make the workspace look brighter for visitor tours",
+    "Eliminate all electrical resistance in metal traces",
+    "Speed up the manual packing of finished boxes",
+    "Prevent device defects"
+   ],
+   "answerIndex": 3,
+   "explanation": "Microscopic dust particles can bridge lines or jam tiny moving structures.",
+   "points": 1
+  },
+  {
+   "id": "onet-17-2199-06-10",
+   "skillId": "onet-engineering-and-technology",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 3,
+   "prompt": "Why do engineers use sacrificial layer etching when building free-standing MEMS beams?",
+   "options": [
+    "Permanently glue the entire beam flat to the substrate",
+    "Increase the electrical resistance of the gold bond pads",
+    "Release moving parts",
+    "Turn the silicon wafer into a flexible plastic film"
+   ],
+   "answerIndex": 2,
+   "explanation": "Etching away the sacrificial layer frees the suspended microstructure to move.",
+   "points": 1
+  },
+  {
+   "id": "onet-17-2199-06-11",
+   "skillId": "onet-reading-comprehension",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 1,
+   "prompt": "A datasheet states: \"Operating temperature is minus 40 to plus 85 C; drift is under 0.5 percent across range.\" What happens at 80 C?",
+   "options": [
+    "The sensor immediately fails and stops outputting data",
+    "Drift jumps above 50 percent because it nears 85 C",
+    "The datasheet forbids operating the device above 25 C",
+    "Stays within spec"
+   ],
+   "answerIndex": 3,
+   "explanation": "80 C is inside the stated operating range where drift stays under 0.5 percent.",
+   "points": 1
+  },
+  {
+   "id": "onet-17-2199-06-12",
+   "skillId": "onet-reading-comprehension",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 2,
+   "prompt": "A test note reads: \"Failure occurred only after thermal cycling; no cracked beams were seen under SEM.\" What should you suspect?",
+   "options": [
+    "A broken optical camera lens on the lab microscope",
+    "Bond or package issue",
+    "Instant melting of the silicon wafer at room temperature",
+    "A spelling error in the original CAD drawing title"
+   ],
+   "answerIndex": 1,
+   "explanation": "No beam cracks after thermal cycling points to package, solder, or wire-bond stress.",
+   "points": 1
+  },
+  {
+   "id": "onet-17-2199-06-13",
+   "skillId": "work-4-a-2-a-4-l-1",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 2,
+   "prompt": "Out of 200 tested MEMS chips, 16 fail a leak test. What is the failure rate?",
+   "options": [
+    "16 percent by counting failed units directly as percent",
+    "92 percent by using the passing chip count instead",
+    "2 percent by dividing 16 by 800 instead of 200",
+    "8 percent"
+   ],
+   "answerIndex": 3,
+   "explanation": "Failure rate is 16 divided by 200, which equals 8 percent.",
+   "points": 1
+  },
+  {
+   "id": "onet-17-2199-06-14",
+   "skillId": "work-4-a-2-a-4-l-1",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 3,
+   "prompt": "Eight out of 40 failed chips show stiction in humid air, and the rest show open circuits. What share of failures is stiction?",
+   "options": [
+    "20 percent",
+    "80 percent by taking the open-circuit share instead",
+    "8 percent by using the raw count of stiction chips",
+    "40 percent by copying the total failed sample size"
+   ],
+   "answerIndex": 0,
+   "explanation": "Stiction is 8 divided by 40, which equals 20 percent of failures.",
+   "points": 1
+  },
+  {
+   "id": "onet-17-2199-06-15",
+   "skillId": "work-4-a-2-b-2-s-1",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 1,
+   "prompt": "When devising a reliability test protocol for a new MEMS gyroscope, what defines a clear pass/fail criterion?",
+   "options": [
+    "A note saying the chip looks clean to the naked eye",
+    "Running one chip for five seconds on a warm desk",
+    "Asking an operator whether the readout seems fine",
+    "Numeric limit and condition"
+   ],
+   "answerIndex": 3,
+   "explanation": "Quantified limits under stated test conditions make results objective and repeatable.",
+   "points": 1
+  },
+  {
+   "id": "onet-17-2199-06-16",
+   "skillId": "work-4-a-2-b-2-s-1",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 2,
+   "prompt": "Before running an accelerated lifetime test on a batch of micro-actuators, what should your protocol establish first?",
+   "options": [
+    "Destroy half the batch first to make room on the tray",
+    "Skip calibration so all readings remain unreferenced",
+    "Baseline performance data",
+    "Change test temperature randomly every ten minutes"
+   ],
+   "answerIndex": 2,
+   "explanation": "Baseline measurements let you quantify degradation accurately after stress testing.",
+   "points": 1
+  },
+  {
+   "id": "onet-17-2199-06-17",
+   "skillId": "work-4-a-3-b-2-d-1",
+   "form": "A",
+   "type": "short",
+   "difficulty": 2,
+   "prompt": "Describe three key engineering steps to build a reliable simulation model of a new MEMS cantilever sensor.",
+   "checklist": [
+    "Define accurate geometry, boundary conditions, and silicon material properties",
+    "Select a fine enough mesh around high-stress anchor regions",
+    "Run modal or static analysis and validate predictions against reference data or test chips"
+   ],
+   "points": 3
+  },
+  {
+   "id": "onet-17-2199-06-18",
+   "skillId": "work-4-a-3-b-6-i-2",
+   "form": "A",
+   "type": "short",
+   "difficulty": 2,
+   "prompt": "List three items that must be included when documenting technical design details for a MEMS foundry release.",
+   "checklist": [
+    "Final layer stack, mask layout file versions, and critical dimensions",
+    "Material specifications, tolerances, and acceptable defect limits",
+    "Packaging, bond-pad pinout, and basic handling requirements"
+   ],
+   "points": 3
+  },
+  {
+   "id": "onet-17-2199-06-19",
+   "skillId": "onet-computers-and-electronics",
+   "form": "A",
+   "type": "short",
+   "difficulty": 2,
+   "prompt": "Explain three electronics checks to perform when verifying the readout board of a MEMS sensor.",
+   "checklist": [
+    "Verify regulated supply voltages and power rails are clean and within spec",
+    "Check sensor output continuity and absence of shorts on bond pads or traces",
+    "Inspect signal-to-noise ratio and ADC readings across known reference inputs"
+   ],
+   "points": 3
+  },
+  {
+   "id": "onet-17-2199-06-20",
+   "skillId": "work-4-a-2-b-2-o-18",
+   "form": "A",
+   "type": "practical",
+   "difficulty": 3,
+   "prompt": "Practical task: Create a graphical representation package for a MEMS pressure sensor diaphragm and its electrode layout.",
+   "checklist": [
+    "Draw a labeled top-view layout separating membrane, cavity, and metal electrode layers",
+    "Include a cross-sectional view showing substrate, cavity depth, diaphragm thickness, and pads",
+    "Add critical dimensions, alignment marks, and minimum spacing rules for fabrication",
+    "Provide a clean layer legend with color or hatch codes matching foundry conventions",
+    "Verify scale bars, units, and revision block before releasing the layout files"
+   ],
+   "points": 5
+  }
+ ]
+}

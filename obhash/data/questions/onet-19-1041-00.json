@@ -1,0 +1,336 @@
+{
+ "roleId": "onet-19-1041-00",
+ "reviewed": false,
+ "questions": [
+  {
+   "id": "onet-19-1041-00-01",
+   "skillId": "work-4-a-3-b-6-c-4",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 2,
+   "prompt": "You finish investigating a foodborne illness outbreak and must write a technical report for health officials. What belongs in the opening?",
+   "options": [
+    "Complete raw line-list spreadsheet of every interview call",
+    "Personal travel notes from driving to the restaurant",
+    "Executive summary",
+    "Alphabetical glossary of basic medical dictionary words"
+   ],
+   "answerIndex": 2,
+   "explanation": "Decision-makers need concise key findings and actions up front.",
+   "points": 1
+  },
+  {
+   "id": "onet-19-1041-00-02",
+   "skillId": "work-4-a-3-b-6-c-4",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 3,
+   "prompt": "When presenting disease trend data to the general public, why avoid unexplained technical jargon?",
+   "options": [
+    "Makes the slide deck look twice as complicated",
+    "Allows you to skip showing any actual case numbers",
+    "Ensures clear understanding",
+    "Replaces the need for verifying data accuracy beforehand"
+   ],
+   "answerIndex": 2,
+   "explanation": "Plain language helps communities take informed protective actions.",
+   "points": 1
+  },
+  {
+   "id": "onet-19-1041-00-03",
+   "skillId": "work-4-a-4-b-1-c-1",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 1,
+   "prompt": "During a regional flu surge, you must brief a government health agency daily. What makes updates most actionable?",
+   "options": [
+    "Sending random unformatted text notes at midnight",
+    "Hiding case trends until the entire season finishes",
+    "Consistent key metrics",
+    "Changing definitions of a case every single afternoon"
+   ],
+   "answerIndex": 2,
+   "explanation": "Standardized metrics let agencies track changes and allocate resources.",
+   "points": 1
+  },
+  {
+   "id": "onet-19-1041-00-04",
+   "skillId": "work-4-a-4-b-1-c-1",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 2,
+   "prompt": "When communicating an uncertain emerging outbreak risk to officials, how should you frame the message?",
+   "options": [
+    "Promise zero risk to keep everyone calm permanently",
+    "State what is known",
+    "Wait until every mystery is solved before speaking",
+    "Present unverified rumors as confirmed scientific facts"
+   ],
+   "answerIndex": 1,
+   "explanation": "Transparently separating facts from uncertainty maintains public trust.",
+   "points": 1
+  },
+  {
+   "id": "onet-19-1041-00-05",
+   "skillId": "work-4-a-4-b-4-e-9",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 2,
+   "prompt": "You direct a county disease surveillance program and notice reporting delays from clinics. What is your best first step?",
+   "options": [
+    "Shut down all reporting from those clinics immediately",
+    "Delete overdue clinic records from the main database",
+    "Stop monitoring disease trends for the rest of the year",
+    "Assess workflow bottlenecks"
+   ],
+   "answerIndex": 3,
+   "explanation": "Identifying reporting barriers enables practical fixes without losing data.",
+   "points": 1
+  },
+  {
+   "id": "onet-19-1041-00-06",
+   "skillId": "work-4-a-4-b-4-e-9",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 3,
+   "prompt": "When overseeing a multi-team public health program, why set clear evaluation indicators at the start?",
+   "options": [
+    "Tracks program impact",
+    "Eliminates the need for collecting any health data",
+    "Guarantees full funding forever without any reviews",
+    "Prevents staff from adjusting plans when trends shift"
+   ],
+   "answerIndex": 0,
+   "explanation": "Measurable indicators show whether interventions actually reduce disease.",
+   "points": 1
+  },
+  {
+   "id": "onet-19-1041-00-07",
+   "skillId": "excel",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 1,
+   "prompt": "In Excel, you have a line list of 800 patients with illness onset dates and want daily case counts. Which tool works fastest?",
+   "options": [
+    "Manually tallying marks on a paper napkin at your desk",
+    "PivotTable",
+    "Changing the font color of each patient row individually",
+    "Deleting duplicate dates until only one row stays"
+   ],
+   "answerIndex": 1,
+   "explanation": "PivotTables rapidly aggregate onset dates into epidemic curve tables.",
+   "points": 1
+  },
+  {
+   "id": "onet-19-1041-00-08",
+   "skillId": "excel",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 2,
+   "prompt": "You track weekly vaccination coverage across clinics in Excel and want any clinic below target highlighted automatically. What helps?",
+   "options": [
+    "Spell check run across the clinic street addresses",
+    "Switching page setup from portrait to landscape mode",
+    "Freezing the bottom summary row in place forever",
+    "Conditional formatting"
+   ],
+   "answerIndex": 3,
+   "explanation": "Conditional formatting visually flags underperforming sites instantly.",
+   "points": 1
+  },
+  {
+   "id": "onet-19-1041-00-09",
+   "skillId": "sw-microsoft-powerpoint",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 2,
+   "prompt": "When displaying an epidemic curve on a PowerPoint slide, what must both axes clearly show?",
+   "options": [
+    "Counts and time",
+    "Only decorative icons representing hospital buildings",
+    "Unlabeled gridlines stretched across the whole slide",
+    "The exact name of the computer software used to plot"
+   ],
+   "answerIndex": 0,
+   "explanation": "Clear axis labels let viewers read outbreak timing and scale immediately.",
+   "points": 1
+  },
+  {
+   "id": "onet-19-1041-00-10",
+   "skillId": "sw-microsoft-powerpoint",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 3,
+   "prompt": "Your PowerPoint briefing for busy hospital executives has three main recommendations. How should you format that slide?",
+   "options": [
+    "One giant paragraph spanning fifteen lines of tiny text",
+    "Screenshots of raw email threads stacked together",
+    "A rotating 3D pie chart with no title or legend",
+    "Three concise bullets"
+   ],
+   "answerIndex": 3,
+   "explanation": "Short, scannable bullets focus leadership on required decisions.",
+   "points": 1
+  },
+  {
+   "id": "onet-19-1041-00-11",
+   "skillId": "onet-mathematics",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 1,
+   "prompt": "In a town of 10,000 people, 200 test positive for a seasonal virus during one month. What is the percentage?",
+   "options": [
+    "2 percent",
+    "20 percent by moving the decimal one spot right",
+    "0.2 percent by dividing twice by one hundred",
+    "200 percent by counting raw cases as the percentage"
+   ],
+   "answerIndex": 0,
+   "explanation": "200 divided by 10,000 equals 0.02, or 2 percent.",
+   "points": 1
+  },
+  {
+   "id": "onet-19-1041-00-12",
+   "skillId": "onet-mathematics",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 2,
+   "prompt": "An outbreak has 30 sick people among 150 who ate a dish, and 5 sick among 150 who did not. What is the attack rate for those who ate it?",
+   "options": [
+    "5 percent by using the non-exposed group total",
+    "20 percent",
+    "35 percent by adding both sick groups together",
+    "10 percent by dividing by three hundred total people"
+   ],
+   "answerIndex": 1,
+   "explanation": "30 divided by 150 equals 0.20, or 20 percent.",
+   "points": 1
+  },
+  {
+   "id": "onet-19-1041-00-13",
+   "skillId": "onet-biology",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 2,
+   "prompt": "In epidemiology, what is the difference between a disease vector and a reservoir?",
+   "options": [
+    "Vectors only exist inside sterile laboratory incubators",
+    "Reservoirs never allow any pathogen to survive inside",
+    "Vectors are always non-living metal surgical tools",
+    "Vectors transmit agents"
+   ],
+   "answerIndex": 3,
+   "explanation": "Reservoirs harbor the pathogen, while vectors carry it to new hosts.",
+   "points": 1
+  },
+  {
+   "id": "onet-19-1041-00-14",
+   "skillId": "onet-biology",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 3,
+   "prompt": "What does the incubation period of an infectious disease refer to?",
+   "options": [
+    "Total duration of recovery after leaving the hospital",
+    "Number of people who catch the disease from one case",
+    "Time before symptoms",
+    "Distance a respiratory droplet travels across a room"
+   ],
+   "answerIndex": 2,
+   "explanation": "The incubation period spans exposure to the onset of clinical signs.",
+   "points": 1
+  },
+  {
+   "id": "onet-19-1041-00-15",
+   "skillId": "onet-complex-problem-solving",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 1,
+   "prompt": "Cases of a stomach illness cluster around one community event, yet lab results are pending. What is the best problem-solving step?",
+   "options": [
+    "Wait passively for weeks without asking any questions",
+    "Interview for exposures",
+    "Blame the local water supply immediately with zero data",
+    "Delete the event guest list to protect convenience"
+   ],
+   "answerIndex": 1,
+   "explanation": "Gathering exposure histories narrows down likely sources quickly.",
+   "points": 1
+  },
+  {
+   "id": "onet-19-1041-00-16",
+   "skillId": "onet-complex-problem-solving",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 2,
+   "prompt": "When comparing two counties' death rates, why adjust for age differences when one county is much older?",
+   "options": [
+    "Avoids confounding bias",
+    "To double the reported numbers for smaller towns",
+    "To hide the true population count from the public",
+    "To avoid using any basic arithmetic during analysis"
+   ],
+   "answerIndex": 0,
+   "explanation": "Age standardization ensures fair comparisons across different populations.",
+   "points": 1
+  },
+  {
+   "id": "onet-19-1041-00-17",
+   "skillId": "work-4-a-4-b-1-c-1",
+   "form": "A",
+   "type": "short",
+   "difficulty": 2,
+   "prompt": "Describe the essential practices for communicating clearly with government health agencies during an evolving outbreak.",
+   "checklist": [
+    "Provide regular, concise updates using consistent case definitions and metrics",
+    "Clearly distinguish confirmed facts from uncertainties and active investigations",
+    "Include specific, actionable recommendations and needed resource support"
+   ],
+   "points": 3
+  },
+  {
+   "id": "onet-19-1041-00-18",
+   "skillId": "work-4-a-4-b-4-e-9",
+   "form": "A",
+   "type": "short",
+   "difficulty": 2,
+   "prompt": "Explain how you would evaluate whether a community health screening program is achieving its intended goals.",
+   "checklist": [
+    "Define clear process and outcome metrics aligned with program objectives",
+    "Track participation, turnaround times, follow-up rates, and disease outcomes",
+    "Review disparities and operational bottlenecks to guide program improvements"
+   ],
+   "points": 3
+  },
+  {
+   "id": "onet-19-1041-00-19",
+   "skillId": "excel",
+   "form": "A",
+   "type": "short",
+   "difficulty": 2,
+   "prompt": "Outline how you would organize an Excel workbook to clean and analyze an outbreak line list.",
+   "checklist": [
+    "Preserve raw imported data separately from a working cleaned analysis tab",
+    "Standardize dates, symptom flags, and categorical labels with validation",
+    "Use PivotTables and formulas to build epidemic curves and summary tables"
+   ],
+   "points": 3
+  },
+  {
+   "id": "onet-19-1041-00-20",
+   "skillId": "work-4-a-3-b-6-c-4",
+   "form": "A",
+   "type": "practical",
+   "difficulty": 3,
+   "prompt": "Practical task: Outline your workflow to prepare a concise scientific report and presentation summarizing findings from a local disease outbreak investigation.",
+   "checklist": [
+    "Summarize the problem, timeline, and key case counts in an executive summary",
+    "Describe investigation methods, case definitions, and exposure surveys used",
+    "Present core visuals including an epidemic curve and key risk-factor findings",
+    "Interpret probable causes, limitations, and strength of evidence clearly",
+    "Conclude with practical control measures and recommendations for prevention"
+   ],
+   "points": 5
+  }
+ ]
+}

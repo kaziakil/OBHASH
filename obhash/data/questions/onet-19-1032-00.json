@@ -1,0 +1,336 @@
+{
+ "roleId": "onet-19-1032-00",
+ "reviewed": false,
+ "questions": [
+  {
+   "id": "onet-19-1032-00-01",
+   "skillId": "work-4-a-2-b-2-g-4",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 2,
+   "prompt": "When building a 20-year forest management plan for a mixed hardwood stand, what step comes first?",
+   "options": [
+    "Immediately clear-cutting every tree before visiting the site",
+    "Selling timber rights before mapping the property boundary",
+    "Removing all young saplings to make walking much easier",
+    "Forest inventory"
+   ],
+   "answerIndex": 3,
+   "explanation": "Knowing current species, ages, and volumes anchors realistic planning.",
+   "points": 1
+  },
+  {
+   "id": "onet-19-1032-00-02",
+   "skillId": "work-4-a-2-b-2-g-4",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 3,
+   "prompt": "A landowner wants both sustainable timber income and steady wildlife habitat over time. What approach balances both?",
+   "options": [
+    "Uneven-aged management",
+    "Removing every single standing tree in one single week",
+    "Banning all light from ever reaching the forest floor",
+    "Planting one sterile grass crop across the entire ridge"
+   ],
+   "answerIndex": 0,
+   "explanation": "Maintaining multiple age classes provides continuous cover and periodic harvest.",
+   "points": 1
+  },
+  {
+   "id": "onet-19-1032-00-03",
+   "skillId": "work-4-a-2-b-1-d-5",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 1,
+   "prompt": "During timber harvesting near a steep hillside stream, what method minimizes soil erosion and sediment runoff?",
+   "options": [
+    "Dragging heavy logs straight down the active stream bed",
+    "Forested buffer strips",
+    "Clearing all vegetation right up to the water edge",
+    "Grading new dirt roads straight through wet springs"
+   ],
+   "answerIndex": 1,
+   "explanation": "Buffers filter runoff and keep stream banks stable.",
+   "points": 1
+  },
+  {
+   "id": "onet-19-1032-00-04",
+   "skillId": "work-4-a-2-b-1-d-5",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 2,
+   "prompt": "To reduce waste when felling large commercial trees, what practice helps maximize usable lumber?",
+   "options": [
+    "Dropping heavy trunks across steep boulders so they shatter",
+    "Directional felling",
+    "Cutting stumps at chest height to leave wood behind",
+    "Ignoring rotten forks until logs arrive at the distant mill"
+   ],
+   "answerIndex": 1,
+   "explanation": "Aiming the fall avoids breakage and protects nearby young trees.",
+   "points": 1
+  },
+  {
+   "id": "onet-19-1032-00-05",
+   "skillId": "work-4-a-4-a-7-b-1",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 2,
+   "prompt": "Before negotiating a timber sale agreement with a logging buyer, what gives the landowner the strongest position?",
+   "options": [
+    "Guessing the value by looking at one roadside tree",
+    "Signing the very first verbal offer without reading terms",
+    "Volume appraisal",
+    "Giving away the timber free to avoid counting logs"
+   ],
+   "answerIndex": 2,
+   "explanation": "Independent volume and quality estimates support fair pricing.",
+   "points": 1
+  },
+  {
+   "id": "onet-19-1032-00-06",
+   "skillId": "work-4-a-4-a-7-b-1",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 3,
+   "prompt": "When drafting a forest lease or timber sale contract, why specify exact boundary lines and cleanup duties?",
+   "options": [
+    "To make the legal document much heavier to carry around",
+    "Prevents disputes",
+    "To guarantee buyers never visit the woods beforehand",
+    "To replace the need for any written payment schedule"
+   ],
+   "answerIndex": 1,
+   "explanation": "Clear terms protect landowner assets and set enforceable expectations.",
+   "points": 1
+  },
+  {
+   "id": "onet-19-1032-00-07",
+   "skillId": "excel",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 1,
+   "prompt": "In Excel, you have a timber cruise tally sheet with tree diameters and want total count by species. Which feature is fastest?",
+   "options": [
+    "Manually adding rows on a pocket calculator by hand",
+    "Changing the font color of each tree species name",
+    "PivotTable",
+    "Sorting the file alphabetically and deleting half the rows"
+   ],
+   "answerIndex": 2,
+   "explanation": "PivotTables group and summarize large inventory sheets quickly.",
+   "points": 1
+  },
+  {
+   "id": "onet-19-1032-00-08",
+   "skillId": "excel",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 2,
+   "prompt": "You need to estimate log volume in Excel across 300 entries using a standard formula referencing diameter and height. What should you do?",
+   "options": [
+    "Type every single answer manually into each blank cell",
+    "Merge the diameter and height columns into one text box",
+    "Use spell check to verify all numeric volume numbers",
+    "Copy relative formula"
+   ],
+   "answerIndex": 3,
+   "explanation": "Copying formulas automates calculations accurately and updates if inputs change.",
+   "points": 1
+  },
+  {
+   "id": "onet-19-1032-00-09",
+   "skillId": "sw-microsoft-powerpoint",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 2,
+   "prompt": "When presenting a long-term harvest plan in PowerPoint to community stakeholders, what visual makes the timeline clearest?",
+   "options": [
+    "Simple phased map",
+    "Ten dense paragraphs copied from the forestry contract",
+    "Tiny unlabeled raw spreadsheets spanning four full slides",
+    "Random flashing transitions between every bullet point"
+   ],
+   "answerIndex": 0,
+   "explanation": "Phased maps show where and when activities occur over time.",
+   "points": 1
+  },
+  {
+   "id": "onet-19-1032-00-10",
+   "skillId": "sw-microsoft-powerpoint",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 3,
+   "prompt": "You are building a PowerPoint slide to explain selective thinning versus clear-cutting. What layout works best?",
+   "options": [
+    "A single dark slide containing zero images or labels",
+    "A fifty-line paragraph printed in bright yellow font",
+    "Unedited audio files playing loudly without captions",
+    "Side-by-side comparison"
+   ],
+   "answerIndex": 3,
+   "explanation": "Side-by-side visuals let audiences compare impacts quickly.",
+   "points": 1
+  },
+  {
+   "id": "onet-19-1032-00-11",
+   "skillId": "onet-biology",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 1,
+   "prompt": "What biological process allows forest trees to convert sunlight, water, and carbon dioxide into wood and growth?",
+   "options": [
+    "Photosynthesis",
+    "Respiration breaking down dead logs inside dark caves",
+    "Erosion washing loose mineral soil down a mountain",
+    "Evaporation turning pure rain into dry atmospheric vapor"
+   ],
+   "answerIndex": 0,
+   "explanation": "Photosynthesis drives biomass production in green plants.",
+   "points": 1
+  },
+  {
+   "id": "onet-19-1032-00-12",
+   "skillId": "onet-biology",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 2,
+   "prompt": "Why do mature forest stands sometimes benefit from carefully planned thinning?",
+   "options": [
+    "Removes all oxygen production from the local valley",
+    "Stops young seedlings from receiving any sunlight",
+    "Prevents every single bird species from nesting nearby",
+    "Reduces competition"
+   ],
+   "answerIndex": 3,
+   "explanation": "Thinning frees water, nutrients, and light for remaining crop trees.",
+   "points": 1
+  },
+  {
+   "id": "onet-19-1032-00-13",
+   "skillId": "onet-mathematics",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 2,
+   "prompt": "A rectangular forest tract measures 500 meters by 200 meters. What is its area in hectares (1 hectare equals 10,000 square meters)?",
+   "options": [
+    "100 hectares by multiplying both sides and adding zeros",
+    "1 hectare by dividing only the shorter side by two hundred",
+    "10 hectares",
+    "700 hectares by adding the length and width directly"
+   ],
+   "answerIndex": 2,
+   "explanation": "500 times 200 equals 100,000 square meters, or 10 hectares.",
+   "points": 1
+  },
+  {
+   "id": "onet-19-1032-00-14",
+   "skillId": "onet-mathematics",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 3,
+   "prompt": "A timber sale cruises 400 usable logs averaging 2 cubic meters each. What is the total estimated timber volume?",
+   "options": [
+    "200 cubic meters by dividing total logs by two",
+    "800 cubic meters",
+    "402 cubic meters by adding both numbers together",
+    "1,600 cubic meters by multiplying everything by four"
+   ],
+   "answerIndex": 1,
+   "explanation": "400 logs times 2 cubic meters equals 800 cubic meters.",
+   "points": 1
+  },
+  {
+   "id": "onet-19-1032-00-15",
+   "skillId": "onet-reading-comprehension",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 1,
+   "prompt": "You read a harvesting permit stating that operations must stop during heavy wet weather to prevent rutting. What is the intent?",
+   "options": [
+    "Keep logging trucks freshly washed throughout winter",
+    "Guarantee buyers can cut twice as many trees next week",
+    "Protect forest soils",
+    "Reduce the total height of surrounding pine trees"
+   ],
+   "answerIndex": 2,
+   "explanation": "Operating on saturated soils causes compaction and long-term erosion.",
+   "points": 1
+  },
+  {
+   "id": "onet-19-1032-00-16",
+   "skillId": "onet-reading-comprehension",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 2,
+   "prompt": "A forestry manual recommends leaving 'snags' (standing dead trees) during harvest. Why do guidelines require this?",
+   "options": [
+    "Wildlife habitat",
+    "They produce fresh green apples every single autumn",
+    "They block tractors from driving on paved highways",
+    "They automatically extinguish lightning fires in summer"
+   ],
+   "answerIndex": 0,
+   "explanation": "Standing dead trees provide nesting cavities and food for wildlife.",
+   "points": 1
+  },
+  {
+   "id": "onet-19-1032-00-17",
+   "skillId": "work-4-a-2-b-1-d-5",
+   "form": "A",
+   "type": "short",
+   "difficulty": 2,
+   "prompt": "Explain the main methods foresters use to minimize environmental impact and waste during timber harvesting.",
+   "checklist": [
+    "Plan roads, skid trails, and landings carefully to limit soil disturbance",
+    "Use forested buffer strips and wet-weather limits to protect water quality",
+    "Apply directional felling and proper bucking to maximize usable wood"
+   ],
+   "points": 3
+  },
+  {
+   "id": "onet-19-1032-00-18",
+   "skillId": "work-4-a-4-a-7-b-1",
+   "form": "A",
+   "type": "short",
+   "difficulty": 2,
+   "prompt": "Outline the key steps to prepare for and negotiate a fair timber sale agreement for a private forest owner.",
+   "checklist": [
+    "Complete an inventory and valuation of species, volume, and log quality",
+    "Define clear contract terms covering boundaries, harvest rules, and payment",
+    "Solicit competitive bids or negotiate fairly with qualified buyers"
+   ],
+   "points": 3
+  },
+  {
+   "id": "onet-19-1032-00-19",
+   "skillId": "excel",
+   "form": "A",
+   "type": "short",
+   "difficulty": 2,
+   "prompt": "Describe how you would set up an Excel workbook to store and analyze a multi-plot forest inventory cruise.",
+   "checklist": [
+    "Keep raw tree measurements in one structured table with plot and species IDs",
+    "Use formulas to compute basal area, volume, and trees per acre",
+    "Summarize totals by species or stand using PivotTables and clear charts"
+   ],
+   "points": 3
+  },
+  {
+   "id": "onet-19-1032-00-20",
+   "skillId": "work-4-a-2-b-2-g-4",
+   "form": "A",
+   "type": "practical",
+   "difficulty": 3,
+   "prompt": "Practical task: Outline the process to develop a long-term management plan for a mixed-age forest property.",
+   "checklist": [
+    "Clarify landowner goals covering timber, habitat, recreation, and budget",
+    "Conduct a field inventory mapping stands, soils, streams, and species",
+    "Evaluate growth rates, risks such as fire or pests, and market demand",
+    "Schedule phased treatments including thinning, harvests, and regeneration",
+    "Set monitoring milestones to verify health and adjust the plan over time"
+   ],
+   "points": 5
+  }
+ ]
+}

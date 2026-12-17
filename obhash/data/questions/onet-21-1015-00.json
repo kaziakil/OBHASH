@@ -1,0 +1,336 @@
+{
+ "roleId": "onet-21-1015-00",
+ "reviewed": false,
+ "questions": [
+  {
+   "id": "onet-21-1015-00-01",
+   "skillId": "work-4-a-2-b-2-a-1",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 2,
+   "prompt": "A client recovering from a leg injury wants to return to warehouse lifting, but doctors advise no heavy lifting for now. What should the plan do?",
+   "options": [
+    "Apply for heavy lifting jobs right away anyway",
+    "Match safer job roles to current physical limits",
+    "Wait with no goals until the client fully heals",
+    "Tell the client to give up on working permanently"
+   ],
+   "answerIndex": 1,
+   "explanation": "Rehabilitation plans align work goals with medical limits, current strengths, and transferable skills. Pushing heavy lifting risks reinjury.",
+   "points": 1
+  },
+  {
+   "id": "onet-21-1015-00-02",
+   "skillId": "work-4-a-2-b-2-a-1",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 3,
+   "prompt": "A client has strong computer skills, prefers quiet spaces, and uses a wheelchair. Which factor should guide your job training plan most?",
+   "options": [
+    "Whichever job opening pays the highest bonus today",
+    "Jobs the counselor personally finds most exciting",
+    "Only remote jobs with zero team contact ever",
+    "Interests, skills, and accessible work environments"
+   ],
+   "answerIndex": 3,
+   "explanation": "Effective plans combine client interests, aptitudes, and realistic workplace accessibility. Ignoring preferences or access barriers lowers long-term job success.",
+   "points": 1
+  },
+  {
+   "id": "onet-21-1015-00-03",
+   "skillId": "work-4-a-4-a-1-e-3",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 1,
+   "prompt": "When reviewing a new rehabilitation plan with a client, what is the best way to check they agree with the goals?",
+   "options": [
+    "Ask them to explain goals in their own words",
+    "Hand them the form and ask for a quick signature",
+    "Read the whole document rapidly without pausing",
+    "Email a copy after the meeting ends instead"
+   ],
+   "answerIndex": 0,
+   "explanation": "Having the client summarize goals confirms shared understanding and active buy-in. Rushing for a signature hides confusion or disagreement.",
+   "points": 1
+  },
+  {
+   "id": "onet-21-1015-00-04",
+   "skillId": "work-4-a-4-a-1-e-3",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 2,
+   "prompt": "Two weeks after starting a new job placement, a client says they feel exhausted by the long bus commute. What should you do?",
+   "options": [
+    "Tell the client to stop complaining and keep going",
+    "Meet to review barriers and adjust transit or hours",
+    "Cancel the job placement immediately without asking",
+    "Ignore the comment until the six-month review"
+   ],
+   "answerIndex": 1,
+   "explanation": "Checking in early to solve barriers like commute fatigue prevents job loss. Canceling the placement removes a job that could work with minor adjustments.",
+   "points": 1
+  },
+  {
+   "id": "onet-21-1015-00-05",
+   "skillId": "work-4-a-3-b-6-k-1",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 2,
+   "prompt": "You complete a brief phone check-in confirming a client attended job training on Monday. What belongs in the case note?",
+   "options": [
+    "Date, contact method, attendance fact, next check-in",
+    "Your guess about whether the trainer likes the client",
+    "Personal gossip the client shared about a neighbor",
+    "Nothing because short phone calls need no record"
+   ],
+   "answerIndex": 0,
+   "explanation": "Brief, factual case notes track services provided, client progress, and follow-up dates. Unrecorded contacts leave gaps in the service history.",
+   "points": 1
+  },
+  {
+   "id": "onet-21-1015-00-06",
+   "skillId": "work-4-a-3-b-6-k-1",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 3,
+   "prompt": "An outside employer asks for copies of a client's full medical evaluation before an interview. What should you do?",
+   "options": [
+    "Email the full medical file so the employer trusts them",
+    "Share the diagnosis verbally during the interview call",
+    "Mail paper copies of all records without asking",
+    "Decline sharing full medical records without consent"
+   ],
+   "answerIndex": 3,
+   "explanation": "Medical evaluations are confidential and must not be shared without client consent and clear job relevance. Employers only need accommodation-related facts.",
+   "points": 1
+  },
+  {
+   "id": "onet-21-1015-00-07",
+   "skillId": "onet-therapy-and-counseling",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 1,
+   "prompt": "A client feels discouraged after three rejected job applications following a workplace accident. How should you respond first?",
+   "options": [
+    "Remind them that rejections happen to everyone",
+    "Tell them to apply to twice as many jobs tomorrow",
+    "Validate the setback and review strengths together",
+    "Suggest lowering their career goals immediately"
+   ],
+   "answerIndex": 2,
+   "explanation": "Validating disappointment while reinforcing strengths preserves motivation and confidence. Pushing harder right away can feel dismissive.",
+   "points": 1
+  },
+  {
+   "id": "onet-21-1015-00-08",
+   "skillId": "onet-therapy-and-counseling",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 2,
+   "prompt": "A client with a new physical disability says they feel useless because they cannot return to their old trade. What helps them adjust?",
+   "options": [
+    "Promise their old body will return completely soon",
+    "Explore grief while identifying transferable skills",
+    "Change the subject to resume formatting immediately",
+    "Agree that leaving their old trade is a huge loss"
+   ],
+   "answerIndex": 1,
+   "explanation": "Acknowledging grief alongside transferable skills helps clients rebuild identity and hope realistically. Promising full physical recovery risks false hope.",
+   "points": 1
+  },
+  {
+   "id": "onet-21-1015-00-09",
+   "skillId": "onet-psychology",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 2,
+   "prompt": "A client repeatedly misses job coaching appointments even though they say they want a job. What should you explore first?",
+   "options": [
+    "Conclude the client is lazy and close the file",
+    "Ask about hidden barriers, anxiety, or fatigue",
+    "Give a strict warning with no discussion allowed",
+    "Keep rescheduling endlessly without asking why"
+   ],
+   "answerIndex": 1,
+   "explanation": "Missed visits often reflect fear of failure, health fatigue, or transport hurdles rather than laziness. Exploring barriers reveals real solutions.",
+   "points": 1
+  },
+  {
+   "id": "onet-21-1015-00-10",
+   "skillId": "onet-psychology",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 3,
+   "prompt": "A client excels during practice interviews with you but freezes during real employer interviews. What psychological factor is most likely at play?",
+   "options": [
+    "Intentional refusal to follow your advice",
+    "Complete inability to hold any paid job",
+    "Sudden loss of job knowledge overnight",
+    "Performance anxiety under real evaluation stress"
+   ],
+   "answerIndex": 3,
+   "explanation": "High-stakes evaluation triggers anxiety that interferes with recall and speaking fluency. Gradual practice in realistic settings helps lower that stress.",
+   "points": 1
+  },
+  {
+   "id": "onet-21-1015-00-11",
+   "skillId": "onet-social-perceptiveness",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 1,
+   "prompt": "During a workplace tour, a client with noise sensitivity flinches and covers their ears near a busy printer area. What should you note?",
+   "options": [
+    "The client is acting unprofessionally during tours",
+    "The job is completely impossible for this client",
+    "Noise is normal so the client will get used to it",
+    "Noise sensitivity may need a quieter workspace"
+   ],
+   "answerIndex": 3,
+   "explanation": "Observing physical cues identifies environmental barriers early so simple accommodations can be explored. Dismissing discomfort leads to poor placement fit.",
+   "points": 1
+  },
+  {
+   "id": "onet-21-1015-00-12",
+   "skillId": "onet-social-perceptiveness",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 2,
+   "prompt": "A client says they understand written training steps, yet they look confused and hesitate to start the task. What should you do?",
+   "options": [
+    "Offer to walk through the first step together",
+    "Walk away so the client learns independently",
+    "Test them loudly in front of their new coworker",
+    "Tell the supervisor the client is not trying"
+   ],
+   "answerIndex": 0,
+   "explanation": "Noticing hesitation and offering quiet hands-on modeling supports confidence without embarrassment. Leaving them alone increases frustration and errors.",
+   "points": 1
+  },
+  {
+   "id": "onet-21-1015-00-13",
+   "skillId": "work-4-a-2-a-1-a-1",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 2,
+   "prompt": "When visiting a potential office job site for a client who uses a walker, which check is most practical?",
+   "options": [
+    "Entrance ramps, doorways, restrooms, and desk space",
+    "Whether the breakroom serves free coffee daily",
+    "The color of the carpet in the lobby area",
+    "How many awards the company won last year"
+   ],
+   "answerIndex": 0,
+   "explanation": "Checking ramps, door widths, restrooms, and desk clearance ensures safe daily movement on the job. Breakroom perks do not solve physical barriers.",
+   "points": 1
+  },
+  {
+   "id": "onet-21-1015-00-14",
+   "skillId": "work-4-a-2-a-1-a-1",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 3,
+   "prompt": "A client struggles to arrive on time for an early shift because morning buses are unreliable. What workplace adjustment helps best?",
+   "options": [
+    "Warn the client they will lose the job this week",
+    "Stop all job search efforts until they buy a car",
+    "Discuss a slightly later shift or transit options",
+    "Ask coworkers to drive the client every morning"
+   ],
+   "answerIndex": 2,
+   "explanation": "Adjusting shift start times or finding reliable transit directly removes the barrier while keeping the job. Relying on coworkers is unstable.",
+   "points": 1
+  },
+  {
+   "id": "onet-21-1015-00-15",
+   "skillId": "work-4-a-4-a-5-i-3",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 1,
+   "prompt": "A client gets overwhelmed trying to manage job applications, medical appointments, and bus passes at once. How can you help?",
+   "options": [
+    "Complete all applications for them every single week",
+    "Wait until they figure out organizing by themselves",
+    "Break tasks into one simple weekly checklist",
+    "Send twenty reminder emails every single morning"
+   ],
+   "answerIndex": 2,
+   "explanation": "A simple checklist builds daily independence and lowers overwhelm step by step. Doing everything for the client prevents skill growth.",
+   "points": 1
+  },
+  {
+   "id": "onet-21-1015-00-16",
+   "skillId": "work-4-a-4-a-5-i-3",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 2,
+   "prompt": "A client living in supported housing forgets to bring lunch to training and feels dizzy by noon. What daily skill should you support?",
+   "options": [
+    "Buy lunch for the client out of your own pocket",
+    "Tell the trainer to skip the midday meal break",
+    "Practice packing a simple lunch the night before",
+    "Shorten training hours so lunch is not needed"
+   ],
+   "answerIndex": 2,
+   "explanation": "Practicing a simple night-before routine builds lasting independence and prevents midday fatigue. Buying lunch yourself creates unsustainable dependence.",
+   "points": 1
+  },
+  {
+   "id": "onet-21-1015-00-17",
+   "skillId": "work-4-a-4-a-1-e-3",
+   "form": "A",
+   "type": "short",
+   "difficulty": 2,
+   "prompt": "A client is halfway through a vocational training course but tells you they are thinking about quitting because the computer lessons feel too fast. In 2 to 5 sentences, explain how you confer with them.",
+   "checklist": [
+    "Listens to which specific lessons or tasks feel overwhelming",
+    "Explores practical supports such as tutoring, extra practice, or pacing adjustments",
+    "Agrees on one short-term trial step before deciding to leave the course"
+   ],
+   "points": 3
+  },
+  {
+   "id": "onet-21-1015-00-18",
+   "skillId": "work-4-a-3-b-6-k-1",
+   "form": "A",
+   "type": "short",
+   "difficulty": 2,
+   "prompt": "You finished a job site check-in where the client met their speed target but needed extra breaks for back pain. In 2 to 5 sentences, explain what you record in the case file.",
+   "checklist": [
+    "Records objective work progress, including meeting the speed target",
+    "Notes the back pain concern and extra breaks factually without diagnosing",
+    "Documents follow-up actions such as reviewing ergonomic adjustments or checking medical limits"
+   ],
+   "points": 3
+  },
+  {
+   "id": "onet-21-1015-00-19",
+   "skillId": "onet-therapy-and-counseling",
+   "form": "A",
+   "type": "short",
+   "difficulty": 2,
+   "prompt": "A client who recently started using a cane feels nervous about coworkers staring on their first day at work. In 2 to 5 sentences, describe how you support them emotionally.",
+   "checklist": [
+    "Validates their nervousness as a normal part of returning to work",
+    "Helps them prepare a brief, comfortable response if someone asks a question",
+    "Highlights their strengths and readiness for the job role"
+   ],
+   "points": 3
+  },
+  {
+   "id": "onet-21-1015-00-20",
+   "skillId": "work-4-a-2-b-2-a-1",
+   "form": "A",
+   "type": "practical",
+   "difficulty": 3,
+   "prompt": "Practical task: A client recovering from a shoulder injury wants to leave warehouse packing and move into office customer support, but they have limited typing speed and no reliable bus route after 6 pm. List the steps you would take, in order, to build their rehabilitation plan.",
+   "checklist": [
+    "Reviews medical limits, education, and current strengths with the client",
+    "Confirms the customer support goal matches the client's interests and realistic job market",
+    "Identifies key barriers including typing speed and evening transit limits",
+    "Sets specific steps for typing training, job applications, and daytime shift or transit planning",
+    "Documents the agreed plan in the case file and schedules regular progress check-ins"
+   ],
+   "points": 5
+  }
+ ]
+}

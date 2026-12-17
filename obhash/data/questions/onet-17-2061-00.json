@@ -1,0 +1,336 @@
+{
+ "roleId": "onet-17-2061-00",
+ "reviewed": false,
+ "questions": [
+  {
+   "id": "onet-17-2061-00-01",
+   "skillId": "work-4-a-2-b-3-a-20",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 2,
+   "prompt": "A new memory standard has been released. How do you decide if it matters for your work?",
+   "options": [
+    "Ignore it until a customer asks for it",
+    "Read its summary and test how it affects your design",
+    "Switch your whole product to it immediately",
+    "Ask a friend whether it sounds important"
+   ],
+   "answerIndex": 1,
+   "explanation": "Checking its effect on your own design gives a real answer. Ignoring or switching blindly can both cost you.",
+   "points": 1
+  },
+  {
+   "id": "onet-17-2061-00-02",
+   "skillId": "work-4-a-2-b-3-a-20",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 3,
+   "prompt": "You want to keep up with changes in processor design. Which habit helps the most?",
+   "options": [
+    "Reading only the advertisements from chip makers",
+    "Learning only from what you studied at university",
+    "Read papers and talk to engineers",
+    "Waiting for your manager to tell you about changes"
+   ],
+   "answerIndex": 2,
+   "explanation": "Regular reading and discussion bring in new ideas. Ads and old knowledge are weak sources.",
+   "points": 1
+  },
+  {
+   "id": "onet-17-2061-00-03",
+   "skillId": "work-4-a-3-b-2-e-3",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 1,
+   "prompt": "You are designing a circuit that must run from a 3.3 V supply, but one chip needs 5 V signals. What should you use?",
+   "options": [
+    "A level shifter",
+    "A longer wire between the chips",
+    "A bigger capacitor on the supply",
+    "A different label on the schematic"
+   ],
+   "answerIndex": 0,
+   "explanation": "A level shifter converts signal voltages between parts. The other changes do not.",
+   "points": 1
+  },
+  {
+   "id": "onet-17-2061-00-04",
+   "skillId": "work-4-a-3-b-2-e-3",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 2,
+   "prompt": "A circuit board has a clock signal at 500 MHz and is prone to noise. Which design practice helps?",
+   "options": [
+    "Long traces to give the signal room",
+    "Placing the clock trace next to a power line",
+    "Routing the signal under a connector",
+    "Short traces with a solid ground plane"
+   ],
+   "answerIndex": 3,
+   "explanation": "Short traces and a ground plane reduce noise and stray coupling at high frequency.",
+   "points": 1
+  },
+  {
+   "id": "onet-17-2061-00-05",
+   "skillId": "work-4-a-4-a-2-h-3",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 2,
+   "prompt": "Software developers say your new board does not respond at the address they expect. What should you do?",
+   "options": [
+    "Check the address map together",
+    "Tell them to change the code",
+    "Change the board without telling them",
+    "Tell them it is not a hardware problem"
+   ],
+   "answerIndex": 0,
+   "explanation": "Comparing the address map with both the board and the code finds the mismatch. Assuming a cause delays the fix.",
+   "points": 1
+  },
+  {
+   "id": "onet-17-2061-00-06",
+   "skillId": "work-4-a-4-a-2-h-3",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 3,
+   "prompt": "Your team lead wants a feature that requires more pins than the chip has. What do you do?",
+   "options": [
+    "Explain the limit and offer options",
+    "Say yes and try to fit it later",
+    "Remove other features without telling anyone",
+    "Say no and end the conversation"
+   ],
+   "answerIndex": 0,
+   "explanation": "Explaining the limit and offering options gives the lead a choice. Hidden changes or refusals do not.",
+   "points": 1
+  },
+  {
+   "id": "onet-17-2061-00-07",
+   "skillId": "python-pandas",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 1,
+   "prompt": "In Python, you have the value of a register as a number `reg`. Which line prints it in binary?",
+   "options": [
+    "print(binary(reg))",
+    "print(reg.bin)",
+    "print(base2(reg))",
+    "print(bin(reg))"
+   ],
+   "answerIndex": 3,
+   "explanation": "bin() converts an integer to a binary string. The others are not Python functions.",
+   "points": 1
+  },
+  {
+   "id": "onet-17-2061-00-08",
+   "skillId": "python-pandas",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 2,
+   "prompt": "A Python script reads a log of voltage values, one per line, as text. You need the average. What do you do before averaging?",
+   "options": [
+    "Sort the lines by first letter",
+    "Convert each line to a number",
+    "Add the lines together as text",
+    "Remove all the digits from the lines"
+   ],
+   "answerIndex": 1,
+   "explanation": "Text must be converted to numbers before calculation. Adding strings joins them instead.",
+   "points": 1
+  },
+  {
+   "id": "onet-17-2061-00-09",
+   "skillId": "sw-the-mathworks-matlab",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 2,
+   "prompt": "In MATLAB, which command creates a vector of the numbers 0, 2, 4, 6, 8 and 10?",
+   "options": [
+    "x = 0 to 10 by 2",
+    "x = range(0,10,2)",
+    "x = 0:2:10",
+    "x = [0..10..2]"
+   ],
+   "answerIndex": 2,
+   "explanation": "In MATLAB, start:step:stop creates the vector. The others are from other languages or invalid.",
+   "points": 1
+  },
+  {
+   "id": "onet-17-2061-00-10",
+   "skillId": "sw-the-mathworks-matlab",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 3,
+   "prompt": "In MATLAB, you have two vectors a and b of the same size, and want to multiply them element by element. Which expression do you use?",
+   "options": [
+    "a .* b",
+    "a * b",
+    "a ** b",
+    "a x b"
+   ],
+   "answerIndex": 0,
+   "explanation": "The dot before the star makes it element-wise. A plain star is matrix multiplication, which fails for two row vectors.",
+   "points": 1
+  },
+  {
+   "id": "onet-17-2061-00-11",
+   "skillId": "onet-computers-and-electronics",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 1,
+   "prompt": "A computer starts normally for a few minutes and then freezes. The CPU temperature reads 100°C. What is the most likely cause?",
+   "options": [
+    "A wrong colour setting on the screen",
+    "A shortage of keys on the keyboard",
+    "Too little text in the file",
+    "Overheating, from poor cooling"
+   ],
+   "answerIndex": 3,
+   "explanation": "Extreme temperatures make processors freeze or shut down for protection. The cooler or its airflow should be checked.",
+   "points": 1
+  },
+  {
+   "id": "onet-17-2061-00-12",
+   "skillId": "onet-computers-and-electronics",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 2,
+   "prompt": "A board has a power supply that gives 5 V and the load draws 2 A. How much power does it supply?",
+   "options": [
+    "2.5 W",
+    "7 W",
+    "10 W",
+    "25 W"
+   ],
+   "answerIndex": 2,
+   "explanation": "Power equals voltage times current: 5 x 2 = 10 W. Adding them gives 7, which is wrong.",
+   "points": 1
+  },
+  {
+   "id": "onet-17-2061-00-13",
+   "skillId": "onet-engineering-and-technology",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 2,
+   "prompt": "A 5 V line is connected through a 100-ohm resistor to ground. What current flows?",
+   "options": [
+    "20 mA",
+    "500 mA",
+    "5 A",
+    "50 mA"
+   ],
+   "answerIndex": 3,
+   "explanation": "By Ohm's law, I = V / R = 5 / 100 = 0.05 A, which is 50 mA.",
+   "points": 1
+  },
+  {
+   "id": "onet-17-2061-00-14",
+   "skillId": "onet-engineering-and-technology",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 3,
+   "prompt": "A chip works at room temperature but fails in a hot test chamber. What is the best next step?",
+   "options": [
+    "Run the test only at room temperature",
+    "Change the chip colour on the data sheet",
+    "Check its limits and the design margin",
+    "Leave out the hot test in the report"
+   ],
+   "answerIndex": 2,
+   "explanation": "Chips have a rated temperature range, and failing outside it shows a margin problem. Skipping the test hides the issue.",
+   "points": 1
+  },
+  {
+   "id": "onet-17-2061-00-15",
+   "skillId": "onet-reading-comprehension",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 1,
+   "prompt": "A data sheet says: 'The input must not exceed 3.6 V unless the series resistor is at least 1 kΩ, when up to 5 V is allowed.' You have a 5 V signal and a 470 Ω resistor. What should you do?",
+   "options": [
+    "Connect it, since 5 V is allowed",
+    "Do not connect it; use a level shifter",
+    "Connect it, since the resistor is above 100 Ω",
+    "Connect it with an extra 470 Ω resistor in parallel"
+   ],
+   "answerIndex": 1,
+   "explanation": "The 5 V allowance needs at least 1 kΩ. With 470 Ω the limit is 3.6 V, so the design must change.",
+   "points": 1
+  },
+  {
+   "id": "onet-17-2061-00-16",
+   "skillId": "onet-reading-comprehension",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 2,
+   "prompt": "A specification says: 'Each board must be tested at 25°C and at 70°C, unless it is only for indoor use, when only 25°C is required.' The board is for outdoor use. What is required?",
+   "options": [
+    "A test at 25°C only",
+    "Tests at both 25°C and 70°C",
+    "A test at 70°C only",
+    "No test at all"
+   ],
+   "answerIndex": 1,
+   "explanation": "The indoor exception does not apply to an outdoor board, so both temperatures are tested.",
+   "points": 1
+  },
+  {
+   "id": "onet-17-2061-00-17",
+   "skillId": "work-4-a-3-b-2-e-3",
+   "form": "A",
+   "type": "short",
+   "difficulty": 2,
+   "prompt": "A new processor needs updated knowledge of a different architecture. Explain how you would update your skills while still working.",
+   "checklist": [
+    "Identifies what is new, using the documentation and technical papers",
+    "Builds practice, for example with a small test project or evaluation board",
+    "Discusses with colleagues or experts and applies the learning to the project"
+   ],
+   "points": 3
+  },
+  {
+   "id": "onet-17-2061-00-18",
+   "skillId": "work-4-a-4-a-2-h-3",
+   "form": "A",
+   "type": "short",
+   "difficulty": 2,
+   "prompt": "You are asked to design a sensor board that runs for 5 years on a battery. Explain how you would approach the design.",
+   "checklist": [
+    "Sets requirements, such as current budget, battery size and sensor accuracy",
+    "Chooses low-power parts and a design that sleeps when idle, and calculates the battery life",
+    "Builds a prototype, measures the real current and adjusts the design"
+   ],
+   "points": 3
+  },
+  {
+   "id": "onet-17-2061-00-19",
+   "skillId": "python-pandas",
+   "form": "A",
+   "type": "short",
+   "difficulty": 2,
+   "prompt": "Software and hardware teams must agree how data moves between them. Explain how you would confer with them to prepare the design.",
+   "checklist": [
+    "Meets both teams to list the data, speeds and interfaces needed",
+    "Writes and agrees an interface specification, such as a register map",
+    "Reviews and tests the interface together and updates the specification as needed"
+   ],
+   "points": 3
+  },
+  {
+   "id": "onet-17-2061-00-20",
+   "skillId": "work-4-a-2-b-3-a-20",
+   "form": "A",
+   "type": "practical",
+   "difficulty": 3,
+   "prompt": "Practical task: You must evaluate whether to adopt a new embedded processor for a product line. Describe, in order, how you would update your knowledge and decide.",
+   "checklist": [
+    "Reads the data sheets, reference manual and independent reviews",
+    "Compares performance, power, cost and tools with the current processor",
+    "Builds or buys an evaluation board and runs tests with real code",
+    "Consults the software and manufacturing teams about effects",
+    "Writes a recommendation with risks and the next steps for management"
+   ],
+   "points": 5
+  }
+ ]
+}

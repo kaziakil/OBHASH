@@ -1,0 +1,336 @@
+{
+ "roleId": "onet-19-3011-01",
+ "reviewed": false,
+ "questions": [
+  {
+   "id": "onet-19-3011-01-01",
+   "skillId": "work-4-a-2-a-4-b-3",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 2,
+   "prompt": "You forecast industrial electricity demand over 15 years to plan renewable capacity. Which combination of factors should your model include?",
+   "options": [
+    "Growth, efficiency, and energy prices",
+    "Last year's winter peak repeated unchanged every year",
+    "Only the current number of power plants under construction",
+    "Historical electricity demand from one single summer month"
+   ],
+   "answerIndex": 0,
+   "explanation": "Long-term demand responds to output growth, efficiency gains, and price shifts. Repeating one past peak ignores structural economic and efficiency changes.",
+   "points": 1
+  },
+  {
+   "id": "onet-19-3011-01-02",
+   "skillId": "work-4-a-2-a-4-b-3",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 3,
+   "prompt": "When projecting future costs of solar-plus-storage versus natural gas plants, why should you test multiple fuel-price and discount-rate scenarios?",
+   "options": [
+    "To guarantee regulators approve the cheapest possible option",
+    "To eliminate the need to collect historical generation data",
+    "To test how rankings shift under uncertainty",
+    "To average every scenario into one hidden single estimate"
+   ],
+   "answerIndex": 2,
+   "explanation": "Sensitivity scenarios reveal whether a policy recommendation holds across different fuel prices and discount rates. Averaging masks critical financial risks.",
+   "points": 1
+  },
+  {
+   "id": "onet-19-3011-01-03",
+   "skillId": "work-4-a-1-a-1-j-1",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 1,
+   "prompt": "A city pays homeowners to replace lawns with native drought-tolerant plants. Which measure directly tracks the program's environmental impact?",
+   "options": [
+    "Actual water use versus baseline",
+    "Total number of flyers mailed to local neighborhoods",
+    "Number of likes on the city's announcement post",
+    "Total budget spent printing rebate application forms"
+   ],
+   "answerIndex": 0,
+   "explanation": "Measured water savings against a baseline shows real conservation outcomes. Outreach counts only measure effort, not environmental results.",
+   "points": 1
+  },
+  {
+   "id": "onet-19-3011-01-04",
+   "skillId": "work-4-a-1-a-1-j-1",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 2,
+   "prompt": "A subsidy pays farmers to preserve forest strips along rivers. Some farmers already planned to keep those trees without any payment. What problem is this?",
+   "options": [
+    "Lack of additionality",
+    "Excessive transaction cost in local timber markets",
+    "Overestimation of future river flood peaks",
+    "Incorrect conversion of hectares into square meters"
+   ],
+   "answerIndex": 0,
+   "explanation": "Additionality requires that payments create conservation that would not have happened otherwise. Paying for already-planned preservation reduces impact per dollar.",
+   "points": 1
+  },
+  {
+   "id": "onet-19-3011-01-05",
+   "skillId": "work-4-a-2-a-4-i-1",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 2,
+   "prompt": "You appraise a proposed rule requiring cleaner factory filters. Beyond compliance costs for firms, what should you quantify to complete a cost-benefit analysis?",
+   "options": [
+    "Only the fines collected from factories that break the rule",
+    "Health, air, and ecosystem benefits",
+    "The political popularity of the agency director",
+    "Total advertising spending by filter manufacturers"
+   ],
+   "answerIndex": 1,
+   "explanation": "A full cost-benefit analysis weighs compliance costs against social benefits like avoided illness and cleaner air. Fines are transfers rather than real net benefits.",
+   "points": 1
+  },
+  {
+   "id": "onet-19-3011-01-06",
+   "skillId": "work-4-a-2-a-4-i-1",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 3,
+   "prompt": "A proposed water-pollution regulation cuts emissions cheaply at large plants but imposes steep costs on small rural towns. What appraisal step is essential?",
+   "options": [
+    "Ignore rural costs because total net benefits are positive",
+    "Drop all health benefits from the model to stay balanced",
+    "Assume every small town receives identical federal revenue",
+    "Analyze distributional impacts too"
+   ],
+   "answerIndex": 3,
+   "explanation": "Positive total net benefits can hide heavy burdens on smaller or vulnerable communities. Distributional analysis informs fairer policy design or targeted support.",
+   "points": 1
+  },
+  {
+   "id": "onet-19-3011-01-07",
+   "skillId": "onet-mathematics",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 1,
+   "prompt": "A wastewater upgrade costs 4 million today and delivers 1.5 million in annual benefits for 4 years (undiscounted). What are the net undiscounted benefits?",
+   "options": [
+    "1.5 million",
+    "6 million",
+    "2 million",
+    "10 million"
+   ],
+   "answerIndex": 2,
+   "explanation": "Total undiscounted benefits are 1.5 million x 4 = 6 million. Subtracting the 4 million cost leaves 2 million in net benefits.",
+   "points": 1
+  },
+  {
+   "id": "onet-19-3011-01-08",
+   "skillId": "onet-mathematics",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 2,
+   "prompt": "A project avoids 10,000 tons of carbon emissions per year at a total annual cost of 250,000. What is the abatement cost per ton?",
+   "options": [
+    "40 per ton",
+    "10 per ton",
+    "25 per ton",
+    "250 per ton"
+   ],
+   "answerIndex": 2,
+   "explanation": "Abatement cost per ton equals 250,000 divided by 10,000, which is 25 per ton. Dividing emissions by cost reverses the ratio.",
+   "points": 1
+  },
+  {
+   "id": "onet-19-3011-01-09",
+   "skillId": "onet-economics-and-accounting",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 2,
+   "prompt": "A coal plant releases smoke that harms nearby residents' health, yet those costs do not appear in the plant's electricity price. What economic concept is this?",
+   "options": [
+    "Consumer surplus",
+    "Comparative advantage",
+    "Negative externality",
+    "Marginal utility"
+   ],
+   "answerIndex": 2,
+   "explanation": "A negative externality occurs when production imposes unpriced costs on third parties. Without policy intervention, the market overproduces the polluting good.",
+   "points": 1
+  },
+  {
+   "id": "onet-19-3011-01-10",
+   "skillId": "onet-economics-and-accounting",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 3,
+   "prompt": "Why do environmental economists discount future benefits and costs when evaluating a 30-year climate mitigation project?",
+   "options": [
+    "Because environmental damage always disappears after 30 years",
+    "Compare future values in present terms",
+    "To make long-term projects appear artificially cheaper today",
+    "Because inflation never affects capital equipment prices"
+   ],
+   "answerIndex": 1,
+   "explanation": "Discounting converts future streams into present value using time preference and opportunity cost of capital. It does not assume future harm vanishes.",
+   "points": 1
+  },
+  {
+   "id": "onet-19-3011-01-11",
+   "skillId": "written-communication",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 1,
+   "prompt": "You write a short policy memo recommending a water-pricing reform to city councilors. Which opening sentence works best?",
+   "options": [
+    "In accordance with economic theory dating back centuries, water matters.",
+    "Tiered pricing cuts peak demand fairly.",
+    "Attached please find seventeen appendices for your afternoon reading.",
+    "Water elasticity coefficients were estimated via two-stage least squares."
+   ],
+   "answerIndex": 1,
+   "explanation": "A plain, bottom-line opening tells decision-makers the recommendation and key benefit immediately. Heavy jargon or historical filler delays the core point.",
+   "points": 1
+  },
+  {
+   "id": "onet-19-3011-01-12",
+   "skillId": "written-communication",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 2,
+   "prompt": "In a written report on wetland valuation, your willingness-to-pay estimate rests on a small survey sample. How should you address this?",
+   "options": [
+    "Leave out the sample size so readers focus on the total dollar figure",
+    "Move the entire valuation estimate into a hidden spreadsheet tab",
+    "Claim the estimate is exact across the entire country",
+    "State sample limit and uncertainty"
+   ],
+   "answerIndex": 3,
+   "explanation": "Transparently noting sample limits builds credibility and helps readers interpret uncertainty fairly. Hiding limitations invites criticism and poor decisions.",
+   "points": 1
+  },
+  {
+   "id": "onet-19-3011-01-13",
+   "skillId": "work-4-a-3-a-2-al-5",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 2,
+   "prompt": "You collect household water-use data across a city to evaluate a conservation tariff. How should you select the sample?",
+   "options": [
+    "Stratified random sample",
+    "Survey only residents who attend a town hall meeting",
+    "Pick households located near the utility headquarters",
+    "Include only homes with swimming pools and large lawns"
+   ],
+   "answerIndex": 0,
+   "explanation": "Stratified random sampling ensures key subgroups are represented fairly. Convenience samples such as town hall attendees bias results.",
+   "points": 1
+  },
+  {
+   "id": "onet-19-3011-01-14",
+   "skillId": "work-4-a-3-a-2-al-5",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 3,
+   "prompt": "While compiling river pollution records from three monitoring stations, you notice one station switches measurement units halfway through the year. What should you do?",
+   "options": [
+    "Delete the entire station from the dataset right away",
+    "Standardize units and log the change",
+    "Average the raw numbers together as they appear",
+    "Keep the mixed units and mention it only in a footnote"
+   ],
+   "answerIndex": 1,
+   "explanation": "Converting everything to a single verified unit preserves valuable data while preventing gross calculation errors. Averaging mixed units produces meaningless totals.",
+   "points": 1
+  },
+  {
+   "id": "onet-19-3011-01-15",
+   "skillId": "work-4-a-3-b-6-c-4",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 1,
+   "prompt": "You prepare a slide presentation comparing three carbon-reduction policies for business leaders. What visual makes trade-offs clearest?",
+   "options": [
+    "Full paragraphs describing each economic model equation",
+    "A list of every academic paper cited in the bibliography",
+    "A screenshot of raw regression terminal output",
+    "Table of cost per ton and cuts"
+   ],
+   "answerIndex": 3,
+   "explanation": "A concise table lets decision-makers compare cost-effectiveness and scale side by side. Raw regression output distracts from the strategic choice.",
+   "points": 1
+  },
+  {
+   "id": "onet-19-3011-01-16",
+   "skillId": "work-4-a-3-b-6-c-4",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 2,
+   "prompt": "In a technical report on soil conservation subsidies, why should you include a sensitivity table showing different discount rates?",
+   "options": [
+    "To fill extra pages so the report looks thorough",
+    "To avoid choosing a primary discount rate in the main text",
+    "To replace the need for describing the baseline data",
+    "Test robustness across assumptions"
+   ],
+   "answerIndex": 3,
+   "explanation": "A sensitivity table tests how robust the recommendation is when discount assumptions change. It complements, rather than replaces, a clearly stated primary assumption.",
+   "points": 1
+  },
+  {
+   "id": "onet-19-3011-01-17",
+   "skillId": "work-4-a-1-a-1-j-1",
+   "form": "A",
+   "type": "short",
+   "difficulty": 2,
+   "prompt": "A region offers rebates to farmers who adopt drip irrigation. Explain how you would evaluate whether the program truly reduced water extraction.",
+   "checklist": [
+    "Compares participating farms against a similar non-participating control group",
+    "Tracks water use before and after adoption while controlling for weather or crop shifts",
+    "Checks for additionality or rebound effects such as expanding irrigated acreage"
+   ],
+   "points": 3
+  },
+  {
+   "id": "onet-19-3011-01-18",
+   "skillId": "work-4-a-2-a-4-i-1",
+   "form": "A",
+   "type": "short",
+   "difficulty": 2,
+   "prompt": "You must appraise a proposed plastic-bag fee aimed at reducing litter. Describe the key costs, benefits, and distributional effects you would include.",
+   "checklist": [
+    "Identifies compliance and adjustment costs for consumers, retailers, or substitute production",
+    "Identifies environmental benefits such as reduced litter, cleanup savings, or wildlife protection",
+    "Notes who bears the burden (such as low-income households) and potential unintended effects"
+   ],
+   "points": 3
+  },
+  {
+   "id": "onet-19-3011-01-19",
+   "skillId": "onet-mathematics",
+   "form": "A",
+   "type": "short",
+   "difficulty": 2,
+   "prompt": "Explain how you would calculate the net present value (NPV) of a 10-year solar energy program and interpret whether it passes a basic economic test.",
+   "checklist": [
+    "Lists upfront capital costs and annual operating costs alongside annual benefits over 10 years",
+    "Discounts future annual net benefits back to present value using a chosen discount rate",
+    "States that a positive NPV indicates benefits exceed costs on a present-value basis"
+   ],
+   "points": 3
+  },
+  {
+   "id": "onet-19-3011-01-20",
+   "skillId": "work-4-a-2-a-4-b-3",
+   "form": "A",
+   "type": "practical",
+   "difficulty": 3,
+   "prompt": "Practical task: A coastal utility asks you to build a 10-year forecast comparing residential water demand under a flat rate versus a tiered conservation rate. List the steps you would take, in order.",
+   "checklist": [
+    "Gathers historical water use, prices, weather, population, and income data",
+    "Estimates price elasticity and baseline demand trends while controlling for weather",
+    "Models expected demand under both the flat-rate and tiered-rate structures",
+    "Tests alternative scenarios for drought, population growth, and tariff levels",
+    "Summarizes projected water savings, revenue impacts, and key uncertainties for decision-makers"
+   ],
+   "points": 5
+  }
+ ]
+}

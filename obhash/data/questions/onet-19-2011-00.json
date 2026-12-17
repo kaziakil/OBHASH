@@ -1,0 +1,336 @@
+{
+ "roleId": "onet-19-2011-00",
+ "reviewed": false,
+ "questions": [
+  {
+   "id": "onet-19-2011-00-01",
+   "skillId": "work-4-a-2-a-4-g-2",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 2,
+   "prompt": "When inspecting raw CCD telescope images, why do astronomers subtract dark frames and apply flat-field corrections?",
+   "options": [
+    "To artificially increase the brightness of distant galaxies",
+    "To change the color of the night sky from black to blue",
+    "To delete every faint star located near the frame edge",
+    "Remove instrument artifacts"
+   ],
+   "answerIndex": 3,
+   "explanation": "Dark and flat frames correct for sensor noise and uneven illumination.",
+   "points": 1
+  },
+  {
+   "id": "onet-19-2011-00-02",
+   "skillId": "work-4-a-2-a-4-g-2",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 3,
+   "prompt": "You analyze light curve data of a nearby star and detect regular, brief dips in brightness. What phenomenon could this indicate?",
+   "options": [
+    "A sudden permanent failure of the telescope mirror",
+    "A small dust cloud drifting inside the office hallway",
+    "Transiting exoplanet",
+    "Normal rounding errors created by spreadsheet software"
+   ],
+   "answerIndex": 2,
+   "explanation": "Periodic dips in starlight often signal an orbiting planet crossing in front.",
+   "points": 1
+  },
+  {
+   "id": "onet-19-2011-00-03",
+   "skillId": "work-4-a-3-b-6-c-4",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 1,
+   "prompt": "When preparing a conference talk on a new galaxy survey, what should appear on the very first content slide?",
+   "options": [
+    "Fifty lines of raw telescope coordinate logs in tiny text",
+    "Every individual python package version installed locally",
+    "A complete list of every hotel near the observatory",
+    "Research question"
+   ],
+   "answerIndex": 3,
+   "explanation": "Framing the core question early gives the audience context for results.",
+   "points": 1
+  },
+  {
+   "id": "onet-19-2011-00-04",
+   "skillId": "work-4-a-3-b-6-c-4",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 2,
+   "prompt": "In an astronomy journal paper, where should you report uncertainty bars and measurement errors alongside calculated stellar distances?",
+   "options": [
+    "Results and figures",
+    "Hidden strictly inside an unrelated email to the editor",
+    "Only in the personal acknowledgments at the very end",
+    "Omitted whenever the numbers look slightly messy"
+   ],
+   "answerIndex": 0,
+   "explanation": "Reporting uncertainties lets readers judge the strength of your findings.",
+   "points": 1
+  },
+  {
+   "id": "onet-19-2011-00-05",
+   "skillId": "work-4-a-4-b-4-e-5",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 2,
+   "prompt": "As principal investigator leading a multi-institution observing run, what is your key responsibility before the night begins?",
+   "options": [
+    "Leave the entire team with zero written observing plan",
+    "Cancel all target priority lists without warning anyone",
+    "Ignore weather forecasts until the telescope dome opens",
+    "Assign clear roles"
+   ],
+   "answerIndex": 3,
+   "explanation": "Clear role assignments and backup target lists maximize limited observing time.",
+   "points": 1
+  },
+  {
+   "id": "onet-19-2011-00-06",
+   "skillId": "work-4-a-4-b-4-e-5",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 3,
+   "prompt": "While directing a scientific data team, two researchers disagree on which calibration pipeline to adopt. How should you resolve it?",
+   "options": [
+    "Choose whichever researcher spoke loudest in the meeting",
+    "Benchmark both",
+    "Delete both pipelines and start writing from scratch",
+    "Flip a coin without reviewing any real output images"
+   ],
+   "answerIndex": 1,
+   "explanation": "Objective testing on known reference data resolves technical disagreements fairly.",
+   "points": 1
+  },
+  {
+   "id": "onet-19-2011-00-07",
+   "skillId": "python-pandas",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 1,
+   "prompt": "In Python, which library is most widely used by astronomers to handle FITS files, coordinates, and physical units?",
+   "options": [
+    "pygame for rendering simple arcade video games",
+    "tkinter for drawing basic desktop button windows",
+    "sqlite3 for managing local contact address books",
+    "astropy"
+   ],
+   "answerIndex": 3,
+   "explanation": "astropy provides core astronomy tools including FITS I/O and coordinate conversions.",
+   "points": 1
+  },
+  {
+   "id": "onet-19-2011-00-08",
+   "skillId": "python-pandas",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 2,
+   "prompt": "You need to perform fast element-wise math on a two-dimensional array representing a telescope image in Python. Which library fits best?",
+   "options": [
+    "turtle for drawing geometric shapes step by step",
+    "csv for reading simple comma-separated address lists",
+    "NumPy",
+    "random for picking single numbers from a short hat"
+   ],
+   "answerIndex": 2,
+   "explanation": "NumPy enables vectorized numerical operations on large multi-dimensional arrays.",
+   "points": 1
+  },
+  {
+   "id": "onet-19-2011-00-09",
+   "skillId": "sw-the-mathworks-matlab",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 2,
+   "prompt": "In MATLAB, which command computes the Fast Fourier Transform to search for periodic signals in a time series?",
+   "options": [
+    "plot3 for drawing static three-dimensional curves",
+    "fft",
+    "disp for printing plain text labels on the console",
+    "clear for deleting all saved workspace variables"
+   ],
+   "answerIndex": 1,
+   "explanation": "fft transforms time-domain data into frequency components.",
+   "points": 1
+  },
+  {
+   "id": "onet-19-2011-00-10",
+   "skillId": "sw-the-mathworks-matlab",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 3,
+   "prompt": "You want to quickly inspect the distribution of measured star magnitudes inside MATLAB. Which plotting function works well?",
+   "options": [
+    "xlabel to add a text caption below the horizontal axis",
+    "histogram",
+    "legend to list curve names inside a corner box",
+    "save to write workspace arrays into a binary file"
+   ],
+   "answerIndex": 1,
+   "explanation": "histogram visualizes frequency distributions of numerical arrays.",
+   "points": 1
+  },
+  {
+   "id": "onet-19-2011-00-11",
+   "skillId": "onet-physics",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 1,
+   "prompt": "What physical process powers the core of a main-sequence star like the Sun?",
+   "options": [
+    "Chemical combustion of solid carbon coal deposits",
+    "Gravitational friction between orbiting rocky moons",
+    "Nuclear fusion",
+    "Electrical discharge flashing between nearby clouds"
+   ],
+   "answerIndex": 2,
+   "explanation": "Nuclear fusion converts hydrogen into helium, releasing vast energy.",
+   "points": 1
+  },
+  {
+   "id": "onet-19-2011-00-12",
+   "skillId": "onet-physics",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 2,
+   "prompt": "As a distant galaxy moves rapidly away from Earth, how does its emitted light spectrum shift?",
+   "options": [
+    "Toward longer wavelengths",
+    "Toward much shorter high-energy gamma wavelengths",
+    "Toward pure white with zero dark absorption lines",
+    "It stops traveling forward through empty space completely"
+   ],
+   "answerIndex": 0,
+   "explanation": "Cosmic expansion stretches light toward the red end of the spectrum.",
+   "points": 1
+  },
+  {
+   "id": "onet-19-2011-00-13",
+   "skillId": "onet-mathematics",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 2,
+   "prompt": "If a star's parallax angle is cut in half, what happens to its calculated distance from Earth?",
+   "options": [
+    "It doubles",
+    "It drops to exactly half of the original distance",
+    "It stays completely unchanged regardless of the angle",
+    "It increases by a factor of one hundred immediately"
+   ],
+   "answerIndex": 0,
+   "explanation": "Distance is inversely proportional to parallax angle.",
+   "points": 1
+  },
+  {
+   "id": "onet-19-2011-00-14",
+   "skillId": "onet-mathematics",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 3,
+   "prompt": "You need to convert a right ascension coordinate measured in hours into degrees. How many degrees correspond to 1 hour?",
+   "options": [
+    "30 degrees by doubling a full hour on a clock face",
+    "15 degrees",
+    "60 degrees by matching minutes inside one hour",
+    "1 degree because sky maps never rotate with Earth"
+   ],
+   "answerIndex": 1,
+   "explanation": "A full 360-degree circle divided by 24 hours equals 15 degrees per hour.",
+   "points": 1
+  },
+  {
+   "id": "onet-19-2011-00-15",
+   "skillId": "onet-reading-comprehension",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 1,
+   "prompt": "You read a telescope proposal review stating the target has 'insufficient signal-to-noise ratio.' What does this imply?",
+   "options": [
+    "The telescope mirror is too large to fit the dome",
+    "The target star is moving straight toward the office",
+    "Too faint or noisy",
+    "The proposal text used the wrong margin width setting"
+   ],
+   "answerIndex": 2,
+   "explanation": "Low signal-to-noise means the faint signal cannot be reliably separated from noise.",
+   "points": 1
+  },
+  {
+   "id": "onet-19-2011-00-16",
+   "skillId": "onet-reading-comprehension",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 2,
+   "prompt": "A paper abstract mentions using 'spectroscopy' to study an exoplanet atmosphere. What information does spectroscopy reveal?",
+   "options": [
+    "Chemical composition",
+    "Exact price of the rocket used to launch the craft",
+    "Total number of scientists working inside the building",
+    "Color of the painted exterior panels on the satellite"
+   ],
+   "answerIndex": 0,
+   "explanation": "Spectral absorption lines identify elements and molecules present.",
+   "points": 1
+  },
+  {
+   "id": "onet-19-2011-00-17",
+   "skillId": "work-4-a-3-b-6-c-4",
+   "form": "A",
+   "type": "short",
+   "difficulty": 2,
+   "prompt": "Outline the key sections and visuals needed in a scientific paper announcing the discovery of a new variable star.",
+   "checklist": [
+    "State the discovery, target coordinates, and significance clearly in the abstract",
+    "Describe instruments, calibration steps, and light-curve extraction methods",
+    "Present phased light curves with error bars, period estimates, and interpretation"
+   ],
+   "points": 3
+  },
+  {
+   "id": "onet-19-2011-00-18",
+   "skillId": "work-4-a-4-b-4-e-5",
+   "form": "A",
+   "type": "short",
+   "difficulty": 2,
+   "prompt": "Describe how you would direct a small research team during a tight multi-night telescope observing campaign.",
+   "checklist": [
+    "Prepare prioritized target lists, backup plans, and clear shift assignments",
+    "Establish communication protocols and real-time data quality checks",
+    "Log weather, instrument status, and completed observations for handoff"
+   ],
+   "points": 3
+  },
+  {
+   "id": "onet-19-2011-00-19",
+   "skillId": "python-pandas",
+   "form": "A",
+   "type": "short",
+   "difficulty": 2,
+   "prompt": "Explain how you would use Python to load a telescope image, inspect pixel statistics, and plot it cleanly.",
+   "checklist": [
+    "Use astropy to open the FITS file and read header metadata",
+    "Compute summary statistics with NumPy and mask bad or saturated pixels",
+    "Plot the image with an appropriate stretch, color bar, and axis labels"
+   ],
+   "points": 3
+  },
+  {
+   "id": "onet-19-2011-00-20",
+   "skillId": "work-4-a-2-a-4-g-2",
+   "form": "A",
+   "type": "practical",
+   "difficulty": 3,
+   "prompt": "Practical task: Outline your data analysis workflow for inspecting raw time-series telescope observations to verify a suspected periodic signal.",
+   "checklist": [
+    "Load raw files and apply calibration corrections including darks and flats",
+    "Extract target brightness relative to stable comparison stars over time",
+    "Clean outliers caused by clouds, cosmic rays, or tracking glitches",
+    "Run a period-search algorithm such as a periodogram or FFT",
+    "Fold the light curve on the best period and evaluate signal significance"
+   ],
+   "points": 5
+  }
+ ]
+}

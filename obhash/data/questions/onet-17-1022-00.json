@@ -1,0 +1,336 @@
+{
+ "roleId": "onet-17-1022-00",
+ "reviewed": false,
+ "questions": [
+  {
+   "id": "onet-17-1022-00-01",
+   "skillId": "work-4-a-4-b-4-e-1",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 2,
+   "prompt": "You are hired to mark the boundary of a plot. Two neighbours disagree about where it is. What should you rely on first?",
+   "options": [
+    "The place where the fence stands today",
+    "The legal deeds and recorded survey evidence",
+    "The memory of the oldest neighbour on the street",
+    "The line the client says that he prefers"
+   ],
+   "answerIndex": 1,
+   "explanation": "Boundaries are set by deeds and recorded evidence. A fence or memory shows use but not the legal line.",
+   "points": 1
+  },
+  {
+   "id": "onet-17-1022-00-02",
+   "skillId": "work-4-a-4-b-4-e-1",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 3,
+   "prompt": "A crew member reads the instrument angle wrongly and the error is found at the end of the day. What is the best action?",
+   "options": [
+    "Adjust the other angles until the total fits",
+    "Ignore it because the error is small in the data",
+    "Re-measure and record the correction",
+    "Delete the day's notes and start the survey again"
+   ],
+   "answerIndex": 2,
+   "explanation": "Bad readings must be re-measured, not forced to fit. Adjusting other values hides the error.",
+   "points": 1
+  },
+  {
+   "id": "onet-17-1022-00-03",
+   "skillId": "work-4-a-2-b-2-o-19",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 1,
+   "prompt": "You must draw a site plan for a client who does not know survey terms. What should it show?",
+   "options": [
+    "Raw coordinates for every point, in a long table",
+    "A photograph of the site with no labels at all",
+    "Boundaries, key points and dimensions at scale",
+    "Only the owner's name and the date of the survey"
+   ],
+   "answerIndex": 2,
+   "explanation": "A plan should show what the client needs, such as boundaries and dimensions, at a stated scale. Raw numbers or photos are not a map.",
+   "points": 1
+  },
+  {
+   "id": "onet-17-1022-00-04",
+   "skillId": "work-4-a-2-b-2-o-19",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 2,
+   "prompt": "A map is to show a plot's boundary corners. Which feature makes it legally useful?",
+   "options": [
+    "Bright colours for each neighbouring plot",
+    "A drawing of the trees along the boundary",
+    "Marked corners with bearings and distances",
+    "The surveyor's signature only, with no data"
+   ],
+   "answerIndex": 2,
+   "explanation": "Bearings and distances for the marked corners let others find the boundary. Colour and trees do not define it.",
+   "points": 1
+  },
+  {
+   "id": "onet-17-1022-00-05",
+   "skillId": "work-4-a-3-b-6-i-2",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 2,
+   "prompt": "You write the technical description of a survey for a deed. What matters most?",
+   "options": [
+    "A style that is as short as possible",
+    "General terms that suit many parcels",
+    "A description of the surveyor's tools",
+    "Precise wording others can follow"
+   ],
+   "answerIndex": 3,
+   "explanation": "A deed description must identify the land clearly and exactly. Vague or short wording causes disputes.",
+   "points": 1
+  },
+  {
+   "id": "onet-17-1022-00-06",
+   "skillId": "work-4-a-3-b-6-i-2",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 3,
+   "prompt": "After a survey, you realise one of your notes about a boundary mark is unclear. What do you do?",
+   "options": [
+    "Leave it, since you will remember it later",
+    "Delete the note to avoid confusion in the file",
+    "Ask the client to interpret it in future",
+    "Fix the note while the details are fresh"
+   ],
+   "answerIndex": 3,
+   "explanation": "Records should be clear for others and for the future. Fix unclear notes at once, while you remember the facts.",
+   "points": 1
+  },
+  {
+   "id": "onet-17-1022-00-07",
+   "skillId": "excel",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 1,
+   "prompt": "In Excel, you have north coordinates in column B and the same points measured a second time in column C. Which formula gives the difference for row 2?",
+   "options": [
+    "=C2+B2",
+    "=C2-B2",
+    "=B2*C2",
+    "=SUM(B:C)"
+   ],
+   "answerIndex": 1,
+   "explanation": "The difference between two measurements is a subtraction. Adding or multiplying gives something else.",
+   "points": 1
+  },
+  {
+   "id": "onet-17-1022-00-08",
+   "skillId": "excel",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 2,
+   "prompt": "You want the largest error in column E from rows 2 to 100. Which formula works?",
+   "options": [
+    "=SUM(E2:E100)",
+    "=MAX(E2:E100)",
+    "=COUNT(E2:E100)",
+    "=LARGE(E2)"
+   ],
+   "answerIndex": 1,
+   "explanation": "MAX returns the largest value in a range. SUM and COUNT give the total and the number of cells.",
+   "points": 1
+  },
+  {
+   "id": "onet-17-1022-00-09",
+   "skillId": "sw-autodesk-autocad",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 2,
+   "prompt": "In AutoCAD, you want two lines to meet exactly at a corner point. Which tool helps most?",
+   "options": [
+    "Object snap, such as endpoint snap",
+    "The zoom wheel on the mouse",
+    "The colour of the layer in the drawing",
+    "A larger font in the text style"
+   ],
+   "answerIndex": 0,
+   "explanation": "Object snaps lock to exact points such as endpoints. Zoom, colour and font do not give exact placement.",
+   "points": 1
+  },
+  {
+   "id": "onet-17-1022-00-10",
+   "skillId": "sw-autodesk-autocad",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 3,
+   "prompt": "A boundary drawing in AutoCAD is imported with the wrong units, and the plot appears 1,000 times too small. What is the likely cause?",
+   "options": [
+    "The layer was set to hidden",
+    "The line type was dashed",
+    "The drawing was saved on a different day",
+    "Units mismatch, such as metres versus millimetres"
+   ],
+   "answerIndex": 3,
+   "explanation": "A factor of 1,000 points to a mismatch between metres and millimetres. The other options do not change size.",
+   "points": 1
+  },
+  {
+   "id": "onet-17-1022-00-11",
+   "skillId": "onet-mathematics",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 1,
+   "prompt": "A rectangular plot is 40 m by 30 m. How long is its diagonal?",
+   "options": [
+    "70 m",
+    "35 m",
+    "50 m",
+    "1,200 m"
+   ],
+   "answerIndex": 2,
+   "explanation": "By the Pythagorean theorem the diagonal is the square root of 40² + 30², which is 50. 70 is the sum of the sides.",
+   "points": 1
+  },
+  {
+   "id": "onet-17-1022-00-12",
+   "skillId": "onet-mathematics",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 2,
+   "prompt": "A plot is 25 m wide and 60 m long. What is its area?",
+   "options": [
+    "1,500 square metres",
+    "85 square metres",
+    "170 square metres",
+    "150 square metres"
+   ],
+   "answerIndex": 0,
+   "explanation": "Area is width times length: 25 x 60 = 1,500. 85 is the sum of the two sides.",
+   "points": 1
+  },
+  {
+   "id": "onet-17-1022-00-13",
+   "skillId": "onet-engineering-and-technology",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 2,
+   "prompt": "A total station measures angles and distances. Which action best improves the reliability of your result?",
+   "options": [
+    "Check the instrument is level and calibrated",
+    "Use the instrument only in the afternoon",
+    "Measure each point only one time",
+    "Skip the notes to save time on site"
+   ],
+   "answerIndex": 0,
+   "explanation": "A level, calibrated instrument gives dependable measurements. One measurement per point and no notes make errors harder to catch.",
+   "points": 1
+  },
+  {
+   "id": "onet-17-1022-00-14",
+   "skillId": "onet-engineering-and-technology",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 3,
+   "prompt": "Which tool is best for measuring the position of a point very precisely over a large open area?",
+   "options": [
+    "A tape measure stretched across the area",
+    "A GNSS receiver with correction data",
+    "A phone camera taking a photograph",
+    "A compass held in the hand"
+   ],
+   "answerIndex": 1,
+   "explanation": "GNSS with correction data gives precise positions over large areas. Tapes and compasses are not accurate enough.",
+   "points": 1
+  },
+  {
+   "id": "onet-17-1022-00-15",
+   "skillId": "work-4-a-2-a-2-a-10",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 1,
+   "prompt": "You calculate a closing error of 0.05 m for a traverse of 2,000 m. How would you judge the result?",
+   "options": [
+    "Compare the ratio of 1 in 40,000 with the required accuracy",
+    "Accept it, because the number is small",
+    "Reject it, because the number is not zero",
+    "Divide it by two and use the answer"
+   ],
+   "answerIndex": 0,
+   "explanation": "The error ratio is 0.05 / 2,000 = 1 in 40,000. The result is judged against the required standard.",
+   "points": 1
+  },
+  {
+   "id": "onet-17-1022-00-16",
+   "skillId": "work-4-a-2-a-2-a-10",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 2,
+   "prompt": "You compute the area of a plot twice and get different answers, 1,248 and 1,284. What should you do?",
+   "options": [
+    "Use the average of the two answers",
+    "Use the larger number to be safe",
+    "Use whichever you computed last",
+    "Recheck each step to find the transposed digits"
+   ],
+   "answerIndex": 3,
+   "explanation": "Two digits swapped is a common slip. Rechecking finds the right figure, while averaging gives a number that is wrong either way.",
+   "points": 1
+  },
+  {
+   "id": "onet-17-1022-00-17",
+   "skillId": "work-4-a-2-b-2-o-19",
+   "form": "A",
+   "type": "short",
+   "difficulty": 2,
+   "prompt": "A road project needs a boundary survey over 3 days with a crew of 4. Explain how you would direct the survey work.",
+   "checklist": [
+    "Plans the work, such as the order of areas, equipment and the roles of each crew member",
+    "Briefs the crew on safety, accuracy requirements and how to record data",
+    "Checks the work regularly, resolves problems and reviews the data before leaving each site"
+   ],
+   "points": 3
+  },
+  {
+   "id": "onet-17-1022-00-18",
+   "skillId": "work-4-a-3-b-6-i-2",
+   "form": "A",
+   "type": "short",
+   "difficulty": 2,
+   "prompt": "A neighbour asks you to explain a boundary map you produced. Explain what a good map of a boundary survey contains.",
+   "checklist": [
+    "Shows the boundary lines, corners and dimensions at a stated scale",
+    "Shows the north direction, a legend, date and the surveyor's details",
+    "Notes the source of the data and any limits"
+   ],
+   "points": 3
+  },
+  {
+   "id": "onet-17-1022-00-19",
+   "skillId": "excel",
+   "form": "A",
+   "type": "short",
+   "difficulty": 2,
+   "prompt": "You need to check a list of 300 coordinates for errors in Excel. Explain how you would do it.",
+   "checklist": [
+    "Sorts or filters the data to find gaps or unusual values",
+    "Uses formulas, such as differences or checks on ranges, to flag likely errors",
+    "Checks the flagged points against the field notes and records any changes"
+   ],
+   "points": 3
+  },
+  {
+   "id": "onet-17-1022-00-20",
+   "skillId": "work-4-a-4-b-4-e-1",
+   "form": "A",
+   "type": "practical",
+   "difficulty": 3,
+   "prompt": "Practical task: A client wants a survey of a plot for a sale. Describe, in order, how you would carry out the work and deliver it.",
+   "checklist": [
+    "Collects the deeds, previous surveys and records, and agrees the scope and accuracy with the client",
+    "Visits the site, finds existing marks and measures the boundary and features",
+    "Calculates and checks the results, and compares them with the deeds",
+    "Prepares the plan and the written description of the boundaries",
+    "Reviews the work, certifies it, and delivers copies with the field records"
+   ],
+   "points": 5
+  }
+ ]
+}

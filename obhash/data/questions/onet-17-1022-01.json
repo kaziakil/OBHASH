@@ -1,0 +1,336 @@
+{
+ "roleId": "onet-17-1022-01",
+ "reviewed": false,
+ "questions": [
+  {
+   "id": "onet-17-1022-01-01",
+   "skillId": "work-4-a-2-a-4-g-3",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 2,
+   "prompt": "A GNSS survey shows that a control point has moved 3 cm since last year, but the project allows only 1 cm. What is the best action?",
+   "options": [
+    "Use the point as it is, since 3 cm is small",
+    "Investigate and re-measure it",
+    "Use last year's value and ignore the new one",
+    "Delete the point from the project data"
+   ],
+   "answerIndex": 1,
+   "explanation": "A shift over the allowed limit must be checked and measured again. Ignoring it breaks the specification.",
+   "points": 1
+  },
+  {
+   "id": "onet-17-1022-01-02",
+   "skillId": "work-4-a-2-a-4-g-3",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 3,
+   "prompt": "You compare results from two satellite sessions at the same point, and they differ by 8 mm. The standard is 10 mm. What do you conclude?",
+   "options": [
+    "The survey has failed the standard",
+    "One result is wrong, and one is right",
+    "The session must be repeated three times",
+    "The results agree within the standard"
+   ],
+   "answerIndex": 3,
+   "explanation": "8 mm is within the allowed 10 mm, so the two sessions agree to the standard.",
+   "points": 1
+  },
+  {
+   "id": "onet-17-1022-01-03",
+   "skillId": "work-4-a-1-b-3-d-4",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 1,
+   "prompt": "You must find the position of a point that is hidden under thick forest. Which approach works best?",
+   "options": [
+    "Wait until the leaves fall from the trees",
+    "Use GNSS under the canopy and accept any result",
+    "Measure from open points nearby",
+    "Estimate it from a satellite photograph"
+   ],
+   "answerIndex": 2,
+   "explanation": "GNSS is weak under canopy, but a total station can measure from open points. Estimating gives low accuracy.",
+   "points": 1
+  },
+  {
+   "id": "onet-17-1022-01-04",
+   "skillId": "work-4-a-1-b-3-d-4",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 2,
+   "prompt": "A LIDAR survey of a coast is to be flown. Which condition most affects the quality of the data?",
+   "options": [
+    "The colour of the aircraft that flies it",
+    "Tide level at the time of the flight",
+    "The number of passengers on the aircraft",
+    "The brand name of the laser unit"
+   ],
+   "answerIndex": 1,
+   "explanation": "Water level changes the shoreline that LIDAR sees, so tide matters. Aircraft colour and brand do not.",
+   "points": 1
+  },
+  {
+   "id": "onet-17-1022-01-05",
+   "skillId": "work-4-a-1-b-3-d-3",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 2,
+   "prompt": "Two points have known coordinates, and you want the distance between them on a flat plane. Which method works?",
+   "options": [
+    "Use the difference in the coordinates with Pythagoras",
+    "Add all the coordinates together",
+    "Use the larger coordinate only",
+    "Multiply the two coordinates"
+   ],
+   "answerIndex": 0,
+   "explanation": "The distance is the square root of the sum of squares of the coordinate differences.",
+   "points": 1
+  },
+  {
+   "id": "onet-17-1022-01-06",
+   "skillId": "work-4-a-1-b-3-d-3",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 3,
+   "prompt": "You convert a position from latitude and longitude to a map grid. Which fact must you know?",
+   "options": [
+    "The datum and the projection of the grid",
+    "The colour that the grid is printed in",
+    "The paper size of the printout",
+    "The brand of the receiver you used"
+   ],
+   "answerIndex": 0,
+   "explanation": "Converting needs the datum and the projection, or the result will be shifted.",
+   "points": 1
+  },
+  {
+   "id": "onet-17-1022-01-07",
+   "skillId": "onet-mathematics",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 1,
+   "prompt": "A height from GNSS is 52.30 m above the ellipsoid. The geoid height at the point is 2.30 m. What is the height above sea level (orthometric)?",
+   "options": [
+    "54.60 m",
+    "52.30 m",
+    "2.30 m",
+    "50.00 m"
+   ],
+   "answerIndex": 3,
+   "explanation": "Orthometric height is the ellipsoid height minus the geoid height: 52.30 - 2.30 = 50.00. Adding them is wrong.",
+   "points": 1
+  },
+  {
+   "id": "onet-17-1022-01-08",
+   "skillId": "onet-mathematics",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 2,
+   "prompt": "A radius of the Earth is about 6,371 km. About how long is one degree of latitude on the surface?",
+   "options": [
+    "About 111 km",
+    "About 10 km",
+    "About 1,000 km",
+    "About 6,371 km"
+   ],
+   "answerIndex": 0,
+   "explanation": "Circumference is about 40,000 km, and divided by 360 gives about 111 km per degree.",
+   "points": 1
+  },
+  {
+   "id": "onet-17-1022-01-09",
+   "skillId": "onet-engineering-and-technology",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 2,
+   "prompt": "What is the main reason to use a reference station when surveying with GNSS?",
+   "options": [
+    "It makes the satellites move faster",
+    "It stores the survey on a disk",
+    "It removes the need for a receiver",
+    "It lets you correct signal errors"
+   ],
+   "answerIndex": 3,
+   "explanation": "A reference station at a known point gives corrections that remove common errors. It does not replace the receiver.",
+   "points": 1
+  },
+  {
+   "id": "onet-17-1022-01-10",
+   "skillId": "onet-engineering-and-technology",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 3,
+   "prompt": "Which measurement tool is best for long-term monitoring of a dam wall movement to millimetre level?",
+   "options": [
+    "Repeated precise measurements",
+    "A tape measure checked once a year",
+    "A satellite photo taken every ten years",
+    "A hand-held compass at the top of the dam"
+   ],
+   "answerIndex": 0,
+   "explanation": "Monitoring small movements needs repeated, precise measurements. Tapes and photos lack the precision.",
+   "points": 1
+  },
+  {
+   "id": "onet-17-1022-01-11",
+   "skillId": "work-4-a-3-b-6-h-21",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 1,
+   "prompt": "You must keep field data for 10 years. Which practice is best?",
+   "options": [
+    "Keep it on one laptop in the office",
+    "Keep it only in paper notebooks",
+    "A backed-up archive with clear file names",
+    "Delete the raw data once the report is signed"
+   ],
+   "answerIndex": 2,
+   "explanation": "Backups and clear names protect data and let others use it. A single copy can be lost.",
+   "points": 1
+  },
+  {
+   "id": "onet-17-1022-01-12",
+   "skillId": "work-4-a-3-b-6-h-21",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 2,
+   "prompt": "Each survey record needs to be traceable. Which information must be recorded with every measurement?",
+   "options": [
+    "The weather forecast for the next week",
+    "The date, the instrument, the operator and the point name",
+    "The colour of the equipment case",
+    "The cost of the day's work"
+   ],
+   "answerIndex": 1,
+   "explanation": "A traceable record shows when, how and by whom a measurement was made.",
+   "points": 1
+  },
+  {
+   "id": "onet-17-1022-01-13",
+   "skillId": "work-4-a-2-a-2-a-10",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 2,
+   "prompt": "You add four numbers and get 43.67. A colleague gets 43.76 from the same numbers. How do you decide who is right?",
+   "options": [
+    "Use the average of the two answers",
+    "Use the answer that is larger",
+    "Use the answer given by the more senior person",
+    "Recompute each step, or use a second method"
+   ],
+   "answerIndex": 3,
+   "explanation": "Re-working or a second method finds the error. Averaging two answers does not.",
+   "points": 1
+  },
+  {
+   "id": "onet-17-1022-01-14",
+   "skillId": "work-4-a-2-a-2-a-10",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 3,
+   "prompt": "A spreadsheet shows a total that is off by exactly 0.9 from your hand check. What is the most likely type of error?",
+   "options": [
+    "A problem with the satellite signal",
+    "A change in the Earth's rotation",
+    "A transposed digit, such as 4.5 typed as 5.4",
+    "A fault in the spreadsheet software"
+   ],
+   "answerIndex": 2,
+   "explanation": "A difference that is a multiple of 9 is the sign of two digits swapped, a common data entry error.",
+   "points": 1
+  },
+  {
+   "id": "onet-17-1022-01-15",
+   "skillId": "work-4-a-4-b-4-e-1",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 1,
+   "prompt": "You are a crew leader and your team is slow in the field. What is the best response?",
+   "options": [
+    "Tell them to work faster without any change",
+    "Take over the work yourself",
+    "Review roles and ask what slows the team",
+    "Cancel the survey and reschedule it"
+   ],
+   "answerIndex": 2,
+   "explanation": "Finding the cause and adjusting roles or plans improves speed without risking accuracy.",
+   "points": 1
+  },
+  {
+   "id": "onet-17-1022-01-16",
+   "skillId": "work-4-a-4-b-4-e-1",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 2,
+   "prompt": "A crew member wants to skip a safety briefing, since the site is empty. How do you respond?",
+   "options": [
+    "Skip it, since nobody is around to be hurt",
+    "Hold the briefing, as hazards can remain",
+    "Hold it, but only on days with bad weather",
+    "Leave the choice to the most senior person"
+   ],
+   "answerIndex": 1,
+   "explanation": "Safety briefings are needed for every site because hazards do not depend on who is present.",
+   "points": 1
+  },
+  {
+   "id": "onet-17-1022-01-17",
+   "skillId": "work-4-a-1-b-3-d-4",
+   "form": "A",
+   "type": "short",
+   "difficulty": 2,
+   "prompt": "A survey crew must check control data against the project specification. Explain how you would analyse the survey control data.",
+   "checklist": [
+    "Compares each control point with the required accuracy in the specification",
+    "Looks for outliers or points that moved, and checks misclosures",
+    "Records the result and decides whether to accept, re-measure or reject points"
+   ],
+   "points": 3
+  },
+  {
+   "id": "onet-17-1022-01-18",
+   "skillId": "work-4-a-1-b-3-d-3",
+   "form": "A",
+   "type": "short",
+   "difficulty": 2,
+   "prompt": "You have to survey a lake shoreline for a new boat ramp. Explain how you would plan and carry out the survey.",
+   "checklist": [
+    "Plans the area, accuracy, method and equipment, such as GNSS and a total station or sonar",
+    "Measures the shoreline and water levels, and records the tide or water level",
+    "Checks the data and produces a map or a model for the design"
+   ],
+   "points": 3
+  },
+  {
+   "id": "onet-17-1022-01-19",
+   "skillId": "onet-mathematics",
+   "form": "A",
+   "type": "short",
+   "difficulty": 2,
+   "prompt": "You must give the coordinates of a new point from two known points and measurements. Explain how you would calculate its position.",
+   "checklist": [
+    "Uses the known coordinates and the measured angles or distances",
+    "Applies a formula, such as a resection or an intersection, and checks the datum",
+    "Checks the result with an independent method or measurement"
+   ],
+   "points": 3
+  },
+  {
+   "id": "onet-17-1022-01-20",
+   "skillId": "work-4-a-2-a-4-g-3",
+   "form": "A",
+   "type": "practical",
+   "difficulty": 3,
+   "prompt": "Practical task: A construction company needs exact control points for a large tunnel project over 20 km. Describe, in order, how you would plan and run the geodetic work.",
+   "checklist": [
+    "Studies the project, the accuracy needed and the existing control network",
+    "Plans the network of control points, the equipment and the measurement times",
+    "Measures the points with GNSS or precise instruments, using repeated observations",
+    "Adjusts the network and checks the results against the accuracy requirements",
+    "Documents the coordinates, datum and method, and hands over the data with an archive of records"
+   ],
+   "points": 5
+  }
+ ]
+}

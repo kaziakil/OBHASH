@@ -1,0 +1,336 @@
+{
+ "roleId": "onet-17-2199-08",
+ "reviewed": false,
+ "questions": [
+  {
+   "id": "onet-17-2199-08-01",
+   "skillId": "work-4-a-2-a-4-e-3",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 2,
+   "prompt": "During a design review, you notice a robotic arm bracket specifies standard aluminum instead of the required hardened alloy. What is the best action?",
+   "options": [
+    "Approve the drawing anyway to avoid delaying the production schedule",
+    "Flag the material mismatch",
+    "Assume the machine shop will guess the stronger alloy automatically",
+    "Double the bolt size without recalculating the total arm weight"
+   ],
+   "answerIndex": 1,
+   "explanation": "Catching material specification errors early prevents structural failure during operation.",
+   "points": 1
+  },
+  {
+   "id": "onet-17-2199-08-02",
+   "skillId": "work-4-a-2-a-4-e-3",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 3,
+   "prompt": "A cost estimate for a custom gripper omits machining tolerances on the mating fingers. Why does this create a quality risk?",
+   "options": [
+    "The drawing file will become incompatible with standard email servers",
+    "The robot controller will erase its stored movement programs",
+    "The purchasing team will receive extra raw material for free",
+    "Parts may not fit"
+   ],
+   "answerIndex": 3,
+   "explanation": "Missing tolerances allow dimensional variation that prevents reliable assembly and gripping.",
+   "points": 1
+  },
+  {
+   "id": "onet-17-2199-08-03",
+   "skillId": "work-4-a-2-a-4-l-3",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 1,
+   "prompt": "Force sensor logs from a pick-and-place robot show sharp spikes only when stopping at the drop bin. What does this indicate?",
+   "options": [
+    "Excessive deceleration",
+    "The robot camera lens is covered by a thin layer of dust",
+    "The factory network switch has run out of Ethernet ports",
+    "The power cord to the teaching pendant is slightly too long"
+   ],
+   "answerIndex": 0,
+   "explanation": "Sudden deceleration creates high inertial forces that appear as spikes in sensor data.",
+   "points": 1
+  },
+  {
+   "id": "onet-17-2199-08-04",
+   "skillId": "work-4-a-2-a-4-l-3",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 2,
+   "prompt": "In an endurance test, positioning repeatability drifts from 0.05 mm to 0.4 mm after 10,000 cycles. What is the most likely interpretation?",
+   "options": [
+    "Mechanical wear or backlash",
+    "The mathematical definition of repeatability changed mid-test",
+    "The shop floor lights became noticeably dimmer over the weekend",
+    "The simulation software automatically lowered its display resolution"
+   ],
+   "answerIndex": 0,
+   "explanation": "Gradual loss of repeatability over many cycles typically signals wear or loosening joints.",
+   "points": 1
+  },
+  {
+   "id": "onet-17-2199-08-05",
+   "skillId": "work-4-a-3-b-1-a-4",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 2,
+   "prompt": "A mobile robot must stop immediately if a bumper switch closes while moving forward. Which programming structure handles this safest?",
+   "options": [
+    "A long delay statement placed after every motor speed command",
+    "A comment line reminding operators to watch the robot closely",
+    "A variable that records the bumper press only when the job ends",
+    "Event-driven interrupt"
+   ],
+   "answerIndex": 3,
+   "explanation": "Interrupts or real-time safety loops respond immediately instead of waiting for a cycle.",
+   "points": 1
+  },
+  {
+   "id": "onet-17-2199-08-06",
+   "skillId": "work-4-a-3-b-1-a-4",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 3,
+   "prompt": "When debugging a robot arm program that stops at a singularity, what joint condition causes the controller to fault?",
+   "options": [
+    "Aligned joint axes",
+    "The battery inside the handheld teaching pendant reaches full charge",
+    "The conveyor belt speed matches the programmed part spacing",
+    "The gripper fingers are made from anodized blue aluminum stock"
+   ],
+   "answerIndex": 0,
+   "explanation": "At a singularity, aligned axes lose a degree of freedom and demand infinite joint velocity.",
+   "points": 1
+  },
+  {
+   "id": "onet-17-2199-08-07",
+   "skillId": "sw-autodesk-autocad",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 1,
+   "prompt": "In Autodesk AutoCAD, you need to ensure multiple mounting holes on a robot base plate stay evenly spaced in a circle. Which command works best?",
+   "options": [
+    "Copy and paste each hole manually by eyeballing the screen grid",
+    "Polar array",
+    "Explode the entire base plate into individual unconnected line segments",
+    "Mirror the plate vertically without placing any center reference lines"
+   ],
+   "answerIndex": 1,
+   "explanation": "Polar array places identical features at exact angular intervals around a center point.",
+   "points": 1
+  },
+  {
+   "id": "onet-17-2199-08-08",
+   "skillId": "sw-autodesk-autocad",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 2,
+   "prompt": "When sharing an AutoCAD assembly drawing with a fabricator, which step ensures they build parts to the correct scale?",
+   "options": [
+    "Change the background screen color from dark gray to pure white",
+    "Turn off all dimension layers so the drawing looks less cluttered",
+    "Ask the fabricator to measure pixels directly from a screenshot",
+    "Add explicit dimensions"
+   ],
+   "answerIndex": 3,
+   "explanation": "Explicit dimensions prevent scaling errors from printing or file conversion.",
+   "points": 1
+  },
+  {
+   "id": "onet-17-2199-08-09",
+   "skillId": "python-pandas",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 2,
+   "prompt": "You are processing LiDAR scan data in Python and need to remove distance points that are farther than 5 meters. What approach is cleanest?",
+   "options": [
+    "Opening the text file in a word processor and deleting lines by hand",
+    "Boolean array masking",
+    "Multiplying every distance measurement in the list by five",
+    "Converting all distance floats into unformatted alphabetic strings"
+   ],
+   "answerIndex": 1,
+   "explanation": "Boolean masking filters numeric arrays concisely and runs fast on large scan datasets.",
+   "points": 1
+  },
+  {
+   "id": "onet-17-2199-08-10",
+   "skillId": "python-pandas",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 3,
+   "prompt": "A Python script communicates with a robot sensor over serial port, but occasionally times out. What parameter should you configure on the serial connection?",
+   "options": [
+    "A read timeout",
+    "Setting the loop to run faster without checking for incoming bytes",
+    "Disabling all error messages so the terminal stays completely blank",
+    "Increasing the font size of the Python editor window during debugging"
+   ],
+   "answerIndex": 0,
+   "explanation": "A read timeout prevents the script from hanging indefinitely when a sensor drops a packet.",
+   "points": 1
+  },
+  {
+   "id": "onet-17-2199-08-11",
+   "skillId": "onet-engineering-and-technology",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 1,
+   "prompt": "Which type of actuator provides high holding torque and precise angular positioning without needing a complex pneumatic supply line?",
+   "options": [
+    "An unvalved air cylinder connected directly to a shop fan",
+    "Electric servo motor",
+    "A passive coil spring that pushes in only one direction",
+    "A manual hand winch bolted to the side of the robot frame"
+   ],
+   "answerIndex": 1,
+   "explanation": "Servo motors combine closed-loop feedback with high torque and accurate positioning.",
+   "points": 1
+  },
+  {
+   "id": "onet-17-2199-08-12",
+   "skillId": "onet-engineering-and-technology",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 2,
+   "prompt": "A collaborative robot operates near human workers on an assembly line. Which safety feature is standard practice?",
+   "options": [
+    "Removing all emergency stop buttons to save panel wiring space",
+    "Increasing maximum joint speed to finish tasks before people notice",
+    "Force limiting",
+    "Painting the entire robot frame matte black to reduce visibility"
+   ],
+   "answerIndex": 2,
+   "explanation": "Force-limiting controls and sensors reduce injury risk during unintended contact.",
+   "points": 1
+  },
+  {
+   "id": "onet-17-2199-08-13",
+   "skillId": "onet-design",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 2,
+   "prompt": "When designing a robotic end-effector for fragile glass panels, which gripping principle minimizes concentrated stress?",
+   "options": [
+    "Sharp serrated steel jaws clamping tightly along a single edge",
+    "A heavy electromagnetic clamp designed for scrap steel plates",
+    "High-impact pneumatic hammers pressing from both sides at once",
+    "Vacuum suction cups"
+   ],
+   "answerIndex": 3,
+   "explanation": "Distributing force across wider compliant suction cups lowers local stress on glass.",
+   "points": 1
+  },
+  {
+   "id": "onet-17-2199-08-14",
+   "skillId": "onet-design",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 3,
+   "prompt": "In robot chassis design, keeping the center of gravity low and centered between the wheels primarily improves what property?",
+   "options": [
+    "The maximum wireless transmission range of the onboard radio",
+    "The brightness of the front optical navigation headlights",
+    "Tipping stability",
+    "The total number of lines of code stored on the microcontroller"
+   ],
+   "answerIndex": 2,
+   "explanation": "A low, centered center of gravity keeps the robot from tipping during acceleration or turns.",
+   "points": 1
+  },
+  {
+   "id": "onet-17-2199-08-15",
+   "skillId": "critical-thinking",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 1,
+   "prompt": "Your robot's vision system misidentifies shiny metal parts only during the afternoon. What is the best first investigation step?",
+   "options": [
+    "Replace the main robotic arm gearbox and servo amplifiers today",
+    "Reinstall the operating system on the office engineering laptop",
+    "Check ambient lighting",
+    "Double the payload rating of the pneumatic gripper immediately"
+   ],
+   "answerIndex": 2,
+   "explanation": "Glare from afternoon sunlight commonly alters reflections on shiny metal surfaces.",
+   "points": 1
+  },
+  {
+   "id": "onet-17-2199-08-16",
+   "skillId": "critical-thinking",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 2,
+   "prompt": "A test run fails on a real robot even though the 3D simulation passed completely. What is the most critical gap to inspect first?",
+   "options": [
+    "Whether the simulation window used dark mode or light mode themes",
+    "The total file size of the project slide deck prepared last month",
+    "Unmodeled real-world physics",
+    "The brand of office chairs used by the software testing team"
+   ],
+   "answerIndex": 2,
+   "explanation": "Simulations often simplify friction, backlash, cable drag, and sensor noise.",
+   "points": 1
+  },
+  {
+   "id": "onet-17-2199-08-17",
+   "skillId": "work-4-a-2-a-4-l-3",
+   "form": "A",
+   "type": "short",
+   "difficulty": 2,
+   "prompt": "A prototype robot arm vibrates noticeably during high-speed moves in testing. Outline three steps to interpret the accelerometer and encoder data.",
+   "checklist": [
+    "Compare vibration frequency spikes against motor speed and structural resonance modes",
+    "Check encoder following error to separate control tuning issues from mechanical looseness",
+    "Inspect whether vibrations occur during acceleration, constant velocity, or deceleration phases"
+   ],
+   "points": 3
+  },
+  {
+   "id": "onet-17-2199-08-18",
+   "skillId": "work-4-a-3-b-1-a-4",
+   "form": "A",
+   "type": "short",
+   "difficulty": 2,
+   "prompt": "Describe three key practices when writing and debugging a pick-and-place routine for an industrial robot arm.",
+   "checklist": [
+    "Verify tool center point and work-object coordinate frames before running full sequences",
+    "Test the program step by step at reduced speed with a clear path and emergency stop ready",
+    "Include gripper confirmation checks and safe recovery waypoints for dropped or missing parts"
+   ],
+   "points": 3
+  },
+  {
+   "id": "onet-17-2199-08-19",
+   "skillId": "sw-autodesk-autocad",
+   "form": "A",
+   "type": "short",
+   "difficulty": 2,
+   "prompt": "Explain how you would organize an Autodesk AutoCAD drawing of a robot chassis plate so a machine shop can fabricate it cleanly.",
+   "checklist": [
+    "Separate geometry, centerlines, dimensions, and notes onto clearly named layers",
+    "Include critical hole sizes, tolerances, material callouts, and surface finish requirements",
+    "Provide consistent orthographic views and an updated title block with scale and revision"
+   ],
+   "points": 3
+  },
+  {
+   "id": "onet-17-2199-08-20",
+   "skillId": "work-4-a-2-a-4-e-3",
+   "form": "A",
+   "type": "practical",
+   "difficulty": 3,
+   "prompt": "Practical task: Review a complete robotic workcell design package, including CAD drawings, motor sizing calculations, and the bill of materials.",
+   "checklist": [
+    "Verify that every component meets payload, reach, speed, and safety requirements",
+    "Cross-check motor torque and power calculations against worst-case acceleration loads",
+    "Inspect CAD drawings for interferences, missing tolerances, and maintenance clearances",
+    "Audit the bill of materials and cost estimate for missing parts or quantity mismatches",
+    "Compile a prioritized review report listing required fixes before fabrication approval"
+   ],
+   "points": 5
+  }
+ ]
+}

@@ -1,0 +1,336 @@
+{
+ "roleId": "onet-19-2041-01",
+ "reviewed": false,
+ "questions": [
+  {
+   "id": "onet-19-2041-01-01",
+   "skillId": "work-4-a-2-a-1-b-7",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 2,
+   "prompt": "When evaluating two proposed public policies to cut city transport emissions, what should you compare objectively?",
+   "options": [
+    "Which policy title sounds catchier on a billboard",
+    "Cost and impact",
+    "Which proposal fits on a single colorful flyer",
+    "Which department head typed their memo the fastest"
+   ],
+   "answerIndex": 1,
+   "explanation": "Consistent criteria like cost-effectiveness and emissions impact enable fair choice.",
+   "points": 1
+  },
+  {
+   "id": "onet-19-2041-01-02",
+   "skillId": "work-4-a-2-a-1-b-7",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 3,
+   "prompt": "After a municipal rebate program for solar panels runs for two years, why evaluate actual uptake data?",
+   "options": [
+    "To prove the program should never be reviewed again",
+    "To hide which neighborhoods missed out on rebates",
+    "To replace future energy bills with paper receipts",
+    "Verify real results"
+   ],
+   "answerIndex": 3,
+   "explanation": "Post-implementation evaluation shows whether a policy meets its intended goals.",
+   "points": 1
+  },
+  {
+   "id": "onet-19-2041-01-03",
+   "skillId": "work-4-a-2-b-2-g-3",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 1,
+   "prompt": "You are developing a sustainability plan for a city aiming to cut building energy use over ten years. What step comes first?",
+   "options": [
+    "Buying decorative green banners for every lamp post",
+    "Banning all computer use inside public office buildings",
+    "Promising immediate zero emissions with no action plan",
+    "Baseline energy audit"
+   ],
+   "answerIndex": 3,
+   "explanation": "You cannot set realistic reduction targets without knowing starting usage.",
+   "points": 1
+  },
+  {
+   "id": "onet-19-2041-01-04",
+   "skillId": "work-4-a-2-b-2-g-3",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 2,
+   "prompt": "When designing a renewable energy transition plan, why include input from local utilities and low-income residents?",
+   "options": [
+    "Improves equity",
+    "Makes the final planning meeting last five extra hours",
+    "Replaces the need for reading technical grid data",
+    "Guarantees zero disagreement on every single detail"
+   ],
+   "answerIndex": 0,
+   "explanation": "Stakeholder engagement prevents unintended burdens and builds durable support.",
+   "points": 1
+  },
+  {
+   "id": "onet-19-2041-01-05",
+   "skillId": "work-4-a-3-b-6-c-7",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 2,
+   "prompt": "A policymaker asks for a one-page brief summarizing a complex 100-page climate study. What belongs at the top?",
+   "options": [
+    "The entire appendix table copied in microscopic font",
+    "Key recommendations",
+    "Three paragraphs detailing your personal morning routine",
+    "Every raw equation used to run the climate model"
+   ],
+   "answerIndex": 1,
+   "explanation": "Busy decision-makers need actionable takeaways up front.",
+   "points": 1
+  },
+  {
+   "id": "onet-19-2041-01-06",
+   "skillId": "work-4-a-3-b-6-c-7",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 3,
+   "prompt": "When preparing a technical report on clean energy policy options, why explicitly note assumptions and data limits?",
+   "options": [
+    "To make the report twice as hard to read quickly",
+    "Builds credibility",
+    "To hide weak evidence from senior review teams",
+    "To avoid updating the brief when new data arrives"
+   ],
+   "answerIndex": 1,
+   "explanation": "Transparency helps policymakers weigh risks and uncertainty fairly.",
+   "points": 1
+  },
+  {
+   "id": "onet-19-2041-01-07",
+   "skillId": "excel",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 1,
+   "prompt": "In Excel, you have historical electricity emissions across five regions and want to see each region's share of the total. Which formula helps?",
+   "options": [
+    "=COUNT to list how many letters each name holds",
+    "=MIN to pick the smallest year inside the header",
+    "Region divided by total",
+    "=SUM without dividing by any total cell at all"
+   ],
+   "answerIndex": 2,
+   "explanation": "Dividing each part by the whole yields percentage share cleanly.",
+   "points": 1
+  },
+  {
+   "id": "onet-19-2041-01-08",
+   "skillId": "excel",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 2,
+   "prompt": "You model three carbon-reduction scenarios in Excel and want changing one growth rate cell to update every projection. What helps?",
+   "options": [
+    "Hardcoding every single projected number manually",
+    "Saving three static image screenshots of the screen",
+    "Cell references",
+    "Deleting all formula headers to keep sheets simple"
+   ],
+   "answerIndex": 2,
+   "explanation": "Dynamic references make policy models transparent and easy to test.",
+   "points": 1
+  },
+  {
+   "id": "onet-19-2041-01-09",
+   "skillId": "sw-microsoft-powerpoint",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 2,
+   "prompt": "When presenting renewable energy policy trade-offs in PowerPoint to legislators, what visual works best?",
+   "options": [
+    "Clear comparison chart",
+    "Fifty bullets packed tightly onto one single slide",
+    "Unedited terminal outputs from statistical software",
+    "Spinning decorative clip art covering the legend box"
+   ],
+   "answerIndex": 0,
+   "explanation": "Clean visuals help non-technical officials compare options rapidly.",
+   "points": 1
+  },
+  {
+   "id": "onet-19-2041-01-10",
+   "skillId": "sw-microsoft-powerpoint",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 3,
+   "prompt": "Your PowerPoint slide outlines a phased five-year policy rollout. Which layout communicates sequence most clearly?",
+   "options": [
+    "Dense legal prose pasted across the entire width",
+    "A pie chart dividing total months randomly by color",
+    "Tiny unaligned boxes scattered across four corners",
+    "Simple timeline"
+   ],
+   "answerIndex": 3,
+   "explanation": "Timelines show milestones, dependencies, and pacing at a glance.",
+   "points": 1
+  },
+  {
+   "id": "onet-19-2041-01-11",
+   "skillId": "onet-law-and-government",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 1,
+   "prompt": "What is the main difference between climate mitigation policies and climate adaptation policies?",
+   "options": [
+    "Mitigation only applies to small rural farming towns",
+    "Adaptation means stopping all weather events forever",
+    "Mitigation and adaptation describe identical tax forms",
+    "Cut vs adjust"
+   ],
+   "answerIndex": 3,
+   "explanation": "Mitigation reduces emissions, while adaptation prepares for unavoidable impacts.",
+   "points": 1
+  },
+  {
+   "id": "onet-19-2041-01-12",
+   "skillId": "onet-law-and-government",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 2,
+   "prompt": "Why do policymakers often weigh regulatory standards against market-based incentives like rebates?",
+   "options": [
+    "Regulations never affect private businesses at all",
+    "Incentives automatically eliminate every government cost",
+    "Different trade-offs",
+    "Both options always produce identical emissions paths"
+   ],
+   "answerIndex": 2,
+   "explanation": "Understanding strengths and limits helps match the policy tool to the goal.",
+   "points": 1
+  },
+  {
+   "id": "onet-19-2041-01-13",
+   "skillId": "onet-reading-comprehension",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 2,
+   "prompt": "A policy brief states that a proposed grid upgrade is 'cost-neutral over ten years.' What does this phrase mean?",
+   "options": [
+    "Savings offset costs",
+    "The upgrade requires zero upfront planning or labor",
+    "It will never produce any measurable electricity gains",
+    "It only operates during sunny summer afternoons"
+   ],
+   "answerIndex": 0,
+   "explanation": "Cost-neutral means long-term savings balance out implementation costs.",
+   "points": 1
+  },
+  {
+   "id": "onet-19-2041-01-14",
+   "skillId": "onet-reading-comprehension",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 3,
+   "prompt": "You read a draft regulation noting that energy targets apply 'phased across sectors.' What does this mean?",
+   "options": [
+    "Every industry stops using power on day one",
+    "Only a single company ever follows the rules",
+    "Gradual rollout",
+    "Targets are cancelled after the very first year"
+   ],
+   "answerIndex": 2,
+   "explanation": "Phased schedules spread compliance steps over time to ease transition.",
+   "points": 1
+  },
+  {
+   "id": "onet-19-2041-01-15",
+   "skillId": "work-4-a-1-a-1-h-3",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 1,
+   "prompt": "When researching historical climate trends for a policy memo, why cite peer-reviewed or official long-term datasets?",
+   "options": [
+    "Because social media posts are always more accurate",
+    "Ensures reliability",
+    "To avoid checking the actual dates of the records",
+    "To make the memo feel more like a casual blog post"
+   ],
+   "answerIndex": 1,
+   "explanation": "Authoritative data strengthens policy arguments against scrutiny.",
+   "points": 1
+  },
+  {
+   "id": "onet-19-2041-01-16",
+   "skillId": "work-4-a-1-a-1-h-3",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 2,
+   "prompt": "A regional climate report projects higher summer peak electricity demand by 2040. What policy implication matters most?",
+   "options": [
+    "Grid resilience",
+    "Closing all local power stations before next summer",
+    "Removing air conditioning from public safety centers",
+    "Ignoring future growth when planning transmission lines"
+   ],
+   "answerIndex": 0,
+   "explanation": "Rising peaks require proactive planning for storage, efficiency, and capacity.",
+   "points": 1
+  },
+  {
+   "id": "onet-19-2041-01-17",
+   "skillId": "work-4-a-2-b-2-g-3",
+   "form": "A",
+   "type": "short",
+   "difficulty": 2,
+   "prompt": "Outline the core elements of a practical city sustainability plan focused on shifting municipal buildings toward clean energy.",
+   "checklist": [
+    "Establish a baseline energy inventory and clear multi-year reduction targets",
+    "Prioritize efficiency upgrades, renewable generation, and realistic budgets",
+    "Assign accountability, stakeholder outreach, and annual progress tracking"
+   ],
+   "points": 3
+  },
+  {
+   "id": "onet-19-2041-01-18",
+   "skillId": "work-4-a-3-b-6-c-7",
+   "form": "A",
+   "type": "short",
+   "difficulty": 2,
+   "prompt": "Describe how you would structure a concise policy brief recommending an alternative energy program to senior decision-makers.",
+   "checklist": [
+    "Open with an executive summary stating the issue and clear recommendation",
+    "Compare key policy options on cost, emissions impact, equity, and feasibility",
+    "Conclude with implementation steps, risks, and measurable success indicators"
+   ],
+   "points": 3
+  },
+  {
+   "id": "onet-19-2041-01-19",
+   "skillId": "excel",
+   "form": "A",
+   "type": "short",
+   "difficulty": 2,
+   "prompt": "Explain how you would use Excel to compare projected emissions savings under three different policy scenarios.",
+   "checklist": [
+    "Put key assumptions and growth parameters in one labeled input block",
+    "Link scenario calculation rows dynamically using formulas and cell references",
+    "Summarize outcomes side by side with a clean comparison table and line chart"
+   ],
+   "points": 3
+  },
+  {
+   "id": "onet-19-2041-01-20",
+   "skillId": "work-4-a-2-a-1-b-7",
+   "form": "A",
+   "type": "practical",
+   "difficulty": 3,
+   "prompt": "Practical task: Outline your framework to evaluate a proposed public subsidy policy aimed at accelerating electric bus adoption.",
+   "checklist": [
+    "Define the policy objective, target timeline, and evaluation criteria clearly",
+    "Analyze upfront public cost against expected emissions and health benefits",
+    "Assess equity, charging infrastructure readiness, and transit agency capacity",
+    "Identify implementation risks, unintended effects, and alternative policy tools",
+    "Recommend whether to adopt, modify, or pilot the policy with monitoring metrics"
+   ],
+   "points": 5
+  }
+ ]
+}

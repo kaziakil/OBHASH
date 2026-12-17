@@ -1,0 +1,336 @@
+{
+ "roleId": "onet-17-2141-02",
+ "reviewed": false,
+ "questions": [
+  {
+   "id": "onet-17-2141-02-01",
+   "skillId": "work-4-a-1-b-2-l-2",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 2,
+   "prompt": "During brake-system dynamometer testing, one rotor overheats faster than the other three. What should you check first?",
+   "options": [
+    "The color of the vehicle dashboard trim",
+    "Caliper drag and hydraulic line pressure",
+    "The stereo volume setting during the test",
+    "The driver seat fabric type"
+   ],
+   "answerIndex": 1,
+   "explanation": "Dragging calipers or trapped pressure create constant friction that overheats a rotor.",
+   "points": 1
+  },
+  {
+   "id": "onet-17-2141-02-02",
+   "skillId": "work-4-a-1-b-2-l-2",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 3,
+   "prompt": "A prototype EV fails a cold-soak range test below freezing. Which data set helps isolate the main cause fastest?",
+   "options": [
+    "Tire tread depth recorded on a dry day",
+    "The paint thickness measured on the hood",
+    "Number of cup holders in the rear console",
+    "Battery cell voltage and cabin heater draw"
+   ],
+   "answerIndex": 3,
+   "explanation": "Cold reduces battery performance while cabin heating pulls significant extra power.",
+   "points": 1
+  },
+  {
+   "id": "onet-17-2141-02-03",
+   "skillId": "work-4-a-4-b-4-e-10",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 1,
+   "prompt": "Your design team proposes a heavier bracket to stop a vibration issue, which adds cost and weight. As lead, what should you ask them to evaluate first?",
+   "options": [
+    "Approve the heavy bracket with no review",
+    "Remove the vibration sensor from the test car",
+    "Stiffness redesign or rib geometry",
+    "Ignore the noise until customer complaints arrive"
+   ],
+   "answerIndex": 2,
+   "explanation": "Improving stiffness through geometry often solves vibration with less weight and cost.",
+   "points": 1
+  },
+  {
+   "id": "onet-17-2141-02-04",
+   "skillId": "work-4-a-4-b-4-e-10",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 2,
+   "prompt": "Two subsystems conflict over the same under-hood routing space in CAD. What is the best way to direct the teams?",
+   "options": [
+    "Tell both teams to keep building independently",
+    "Run a joint packaging review",
+    "Ask the marketing team to pick the winner",
+    "Wait until assembly starts on the factory floor"
+   ],
+   "answerIndex": 1,
+   "explanation": "A joint packaging review resolves clearance conflicts before expensive tooling is made.",
+   "points": 1
+  },
+  {
+   "id": "onet-17-2141-02-05",
+   "skillId": "work-4-a-4-b-6-d-1",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 2,
+   "prompt": "A junior test engineer is unsure how to document an intermittent CAN bus error. What guidance should you give?",
+   "options": [
+    "Clear the fault code and never mention it",
+    "Log timestamps, codes, and conditions",
+    "Replace the entire wiring harness immediately",
+    "Only note the error if the engine stalls"
+   ],
+   "answerIndex": 1,
+   "explanation": "Reproducible logs of timestamps, fault codes, and operating conditions enable root cause analysis.",
+   "points": 1
+  },
+  {
+   "id": "onet-17-2141-02-06",
+   "skillId": "work-4-a-4-b-6-d-1",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 3,
+   "prompt": "A technician skips a torque check step during suspension assembly to save time. How should you respond?",
+   "options": [
+    "Stop and require the torque check",
+    "Praise them for finishing the job quickly",
+    "Ignore it unless a wheel falls off later",
+    "Tell them to guess the tightness by hand"
+   ],
+   "answerIndex": 0,
+   "explanation": "Proper torque is safety-critical for suspension fasteners and cannot be skipped.",
+   "points": 1
+  },
+  {
+   "id": "onet-17-2141-02-07",
+   "skillId": "excel",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 1,
+   "prompt": "In Excel, you want to find the highest vibration amplitude recorded in column D for a test run. Which function do you use?",
+   "options": [
+    "MIN",
+    "LEN",
+    "TRIM",
+    "MAX"
+   ],
+   "answerIndex": 3,
+   "explanation": "MAX returns the largest numeric value in a range.",
+   "points": 1
+  },
+  {
+   "id": "onet-17-2141-02-08",
+   "skillId": "excel",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 2,
+   "prompt": "Your Excel file tracks 200 defect tickets with severity labels in column C. Which formula counts how many are labeled Critical?",
+   "options": [
+    "COUNTIF(C2:C201,\"Critical\")",
+    "SUM(C2:C201)",
+    "AVERAGE(C2:C201)",
+    "LEFT(C2:C201,4)"
+   ],
+   "answerIndex": 0,
+   "explanation": "COUNTIF counts cells matching a specific text criterion.",
+   "points": 1
+  },
+  {
+   "id": "onet-17-2141-02-09",
+   "skillId": "sw-autodesk-autocad",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 2,
+   "prompt": "In AutoCAD, you need to ensure brake-line mounting brackets are placed on a separate, easily toggled category in the drawing. What feature should you use?",
+   "options": [
+    "Hatching",
+    "Layers",
+    "Spell check",
+    "Page setup"
+   ],
+   "answerIndex": 1,
+   "explanation": "Layers organize geometry so parts can be viewed, locked, or printed independently.",
+   "points": 1
+  },
+  {
+   "id": "onet-17-2141-02-10",
+   "skillId": "sw-autodesk-autocad",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 3,
+   "prompt": "You received an AutoCAD drawing that looks 25.4 times larger than expected. What is the most likely unit mismatch?",
+   "options": [
+    "Meters imported as kilometers",
+    "Degrees imported as radians",
+    "Pounds imported as kilograms",
+    "Inches imported as millimeters"
+   ],
+   "answerIndex": 3,
+   "explanation": "One inch equals 25.4 millimeters, causing a classic scaling error when units mismatch.",
+   "points": 1
+  },
+  {
+   "id": "onet-17-2141-02-11",
+   "skillId": "onet-engineering-and-technology",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 1,
+   "prompt": "A gearbox test shows sudden noise spikes at a specific shaft speed. What is the most likely root cause to investigate?",
+   "options": [
+    "Low windshield washer fluid level",
+    "Worn floor mats inside the cabin",
+    "Resonance or gear tooth defect",
+    "A cracked side mirror housing"
+   ],
+   "answerIndex": 2,
+   "explanation": "Speed-specific noise spikes usually indicate gear mesh defects or natural frequency resonance.",
+   "points": 1
+  },
+  {
+   "id": "onet-17-2141-02-12",
+   "skillId": "onet-engineering-and-technology",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 2,
+   "prompt": "During prototype assembly, a plastic clip snaps repeatedly under normal insertion force. What should the engineer check first?",
+   "options": [
+    "The shipping truck driver's license",
+    "The paint color of the factory walls",
+    "Material spec and mold draft angle",
+    "The brand of coffee in the break room"
+   ],
+   "answerIndex": 2,
+   "explanation": "Brittle material, sharp corners, or poor mold geometry commonly cause clip failures.",
+   "points": 1
+  },
+  {
+   "id": "onet-17-2141-02-13",
+   "skillId": "onet-physics",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 2,
+   "prompt": "A vehicle enters a turn too fast and tires lose grip. According to physics, doubling the speed increases required centripetal force by what factor?",
+   "options": [
+    "Four",
+    "Two",
+    "One half",
+    "It stays exactly the same"
+   ],
+   "answerIndex": 0,
+   "explanation": "Centripetal force scales with the square of velocity, so doubling speed quadruples it.",
+   "points": 1
+  },
+  {
+   "id": "onet-17-2141-02-14",
+   "skillId": "onet-physics",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 3,
+   "prompt": "In a crash test, crumple zones lengthen the stopping time of the passenger cabin. Why does this reduce injury?",
+   "options": [
+    "It increases the vehicle top speed",
+    "It removes the need for seat belts",
+    "It makes the windshield completely shatterproof",
+    "It lowers peak impact force"
+   ],
+   "answerIndex": 3,
+   "explanation": "By impulse-momentum, spreading the same momentum change over more time lowers peak force.",
+   "points": 1
+  },
+  {
+   "id": "onet-17-2141-02-15",
+   "skillId": "onet-complex-problem-solving",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 1,
+   "prompt": "A prototype hybrid stalls only when switching from electric to engine drive at high altitude. Which action best starts root cause analysis?",
+   "options": [
+    "Reproduce with air-fuel and timing logs",
+    "Replace the entire hybrid battery pack",
+    "Lower the tire pressure by half",
+    "Disconnect the oxygen sensor permanently"
+   ],
+   "answerIndex": 0,
+   "explanation": "Lower air density at altitude affects combustion, so capturing fuel and timing logs isolates the cause.",
+   "points": 1
+  },
+  {
+   "id": "onet-17-2141-02-16",
+   "skillId": "onet-complex-problem-solving",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 2,
+   "prompt": "Warranty data shows a door seal leaks only after heavy car washes. How should you verify the failure mode?",
+   "options": [
+    "Drive the car on a dry desert track",
+    "Measure the engine oil viscosity",
+    "Pressurized water spray test",
+    "Check the radio antenna reception"
+   ],
+   "answerIndex": 2,
+   "explanation": "Reproducing the leak with controlled water spray pinpoints the exact sealing gap.",
+   "points": 1
+  },
+  {
+   "id": "onet-17-2141-02-17",
+   "skillId": "work-4-a-4-b-4-e-10",
+   "form": "A",
+   "type": "short",
+   "difficulty": 2,
+   "prompt": "You are directing a redesign of an electric SUV cooling loop after thermal throttling tests. List three activities you must coordinate.",
+   "checklist": [
+    "Confirm thermal targets and worst-case ambient conditions",
+    "Align CAD packaging and component supplier changes",
+    "Approve updated validation testing before release"
+   ],
+   "points": 3
+  },
+  {
+   "id": "onet-17-2141-02-18",
+   "skillId": "work-4-a-4-b-6-d-1",
+   "form": "A",
+   "type": "short",
+   "difficulty": 2,
+   "prompt": "A new engineer asks how to perform a root cause analysis on repeated alternator bearing failures. List three steps to guide them.",
+   "checklist": [
+    "Inspect failed bearings for wear, heat, or misalignment",
+    "Review belt tension, load profile, and operating environment",
+    "Verify the fix with a controlled durability test"
+   ],
+   "points": 3
+  },
+  {
+   "id": "onet-17-2141-02-19",
+   "skillId": "excel",
+   "form": "A",
+   "type": "short",
+   "difficulty": 2,
+   "prompt": "You have an Excel sheet of 500 road-test brake stopping distances across wet and dry surfaces. List three ways to analyze variation.",
+   "checklist": [
+    "Split data by surface condition and vehicle speed",
+    "Calculate mean, standard deviation, and max distance",
+    "Plot a histogram or box plot to spot outliers"
+   ],
+   "points": 3
+  },
+  {
+   "id": "onet-17-2141-02-20",
+   "skillId": "work-4-a-1-b-2-l-2",
+   "form": "A",
+   "type": "practical",
+   "difficulty": 3,
+   "prompt": "Practical task: Plan a system-level test for a prototype electric vehicle drivetrain experiencing intermittent power cuts under heavy acceleration.",
+   "checklist": [
+    "Define test objectives and replicate heavy acceleration safely",
+    "Instrument battery voltage, current, inverter temps, and CAN logs",
+    "Set clear abort limits for thermal and electrical faults",
+    "Execute repeated runs and capture fault timestamps",
+    "Analyze logs to isolate the failing subsystem and report findings"
+   ],
+   "points": 5
+  }
+ ]
+}

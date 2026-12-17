@@ -1,0 +1,336 @@
+{
+ "roleId": "onet-17-2031-00",
+ "reviewed": false,
+ "questions": [
+  {
+   "id": "onet-17-2031-00-01",
+   "skillId": "work-4-a-2-a-1-g-7",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 2,
+   "prompt": "You must evaluate a new infusion pump before it is used in a hospital. What is the first thing you do?",
+   "options": [
+    "Ask nurses which colour they like best",
+    "Compare it with the safety requirements",
+    "Check the price against other pumps",
+    "Read the sales brochure from the company"
+   ],
+   "answerIndex": 1,
+   "explanation": "Safety requirements define what the pump must do. A brochure or opinions do not.",
+   "points": 1
+  },
+  {
+   "id": "onet-17-2031-00-02",
+   "skillId": "work-4-a-2-a-1-g-7",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 3,
+   "prompt": "A test of a blood pressure monitor shows its readings are always 5 points lower than a reference device. What is the right conclusion?",
+   "options": [
+    "It is accurate, since the error is constant",
+    "A systematic error, so calibrate it",
+    "It is faulty only on the days that it is used",
+    "The reference device must be wrong"
+   ],
+   "answerIndex": 1,
+   "explanation": "A constant offset is a systematic error that can be corrected by calibration. It is not accuracy.",
+   "points": 1
+  },
+  {
+   "id": "onet-17-2031-00-03",
+   "skillId": "work-4-a-3-b-6-c-9",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 1,
+   "prompt": "You write a technical report for your own company about a test of a new implant. What should a reader find first?",
+   "options": [
+    "Compare it with the safety requirements",
+    "A detailed history of implants since 1900",
+    "The names of all the people who helped",
+    "A list of the tools used in the laboratory"
+   ],
+   "answerIndex": 0,
+   "explanation": "A reader needs to know what was done and what it showed. The details can follow.",
+   "points": 1
+  },
+  {
+   "id": "onet-17-2031-00-04",
+   "skillId": "work-4-a-3-b-6-c-9",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 2,
+   "prompt": "Your report says 'The device performed well.' A manager asks what that means. How should the statement be improved?",
+   "options": [
+    "Replace 'well' with 'very well' in the report",
+    "Give measured results against the target",
+    "Say it was the best you have seen",
+    "Remove the sentence, so that nobody asks"
+   ],
+   "answerIndex": 1,
+   "explanation": "Numbers against a target make a claim checkable. Stronger adjectives do not.",
+   "points": 1
+  },
+  {
+   "id": "onet-17-2031-00-05",
+   "skillId": "work-4-a-3-b-6-m-6",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 2,
+   "prompt": "You must submit a regulatory application for a new device. What do you need to include?",
+   "options": [
+    "Evidence it is safe and works as intended",
+    "A list of the best features of the device",
+    "A statement that it is better than competitors",
+    "The names of the design team's families"
+   ],
+   "answerIndex": 0,
+   "explanation": "Regulators decide based on evidence of safety and performance for the stated use. Marketing claims are not evidence.",
+   "points": 1
+  },
+  {
+   "id": "onet-17-2031-00-06",
+   "skillId": "work-4-a-3-b-6-m-6",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 3,
+   "prompt": "A researcher wants to publish test results, but a part of the design is not yet protected as a patent. What should you do first?",
+   "options": [
+    "Publish the results at once to gain attention",
+    "Delete the design part from the report",
+    "Send the full design to a competitor",
+    "Ask the legal team about protection first"
+   ],
+   "answerIndex": 3,
+   "explanation": "Publishing can destroy patent rights, so legal advice must come first.",
+   "points": 1
+  },
+  {
+   "id": "onet-17-2031-00-07",
+   "skillId": "excel",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 1,
+   "prompt": "In Excel, you have a list of test results in column B and want to know the average. Which formula do you use?",
+   "options": [
+    "=SUM(B2:B50)",
+    "=MAX(B2:B50)",
+    "=AVERAGE(B2:B50)",
+    "=COUNT(B2:B50)"
+   ],
+   "answerIndex": 2,
+   "explanation": "AVERAGE gives the mean. SUM gives the total, MAX the largest and COUNT the number of cells.",
+   "points": 1
+  },
+  {
+   "id": "onet-17-2031-00-08",
+   "skillId": "excel",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 2,
+   "prompt": "You want to find how many test results in column C are above a limit of 5. Which formula works?",
+   "options": [
+    "=SUM(C2:C100,\">5\")",
+    "=IF(C2:C100,5)",
+    "=MAX(C2:C100)>5",
+    "=COUNTIF(C2:C100,\">5\")"
+   ],
+   "answerIndex": 3,
+   "explanation": "COUNTIF counts the cells that meet a condition. SUM and IF do not count matching cells.",
+   "points": 1
+  },
+  {
+   "id": "onet-17-2031-00-09",
+   "skillId": "sw-microsoft-powerpoint",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 2,
+   "prompt": "You are presenting the test results of a new heart monitor to a team of doctors. What makes the slides most useful?",
+   "options": [
+    "A page of formulas on each slide",
+    "As many animations as possible",
+    "One message per slide and a chart",
+    "Only the company logo on the first slide"
+   ],
+   "answerIndex": 2,
+   "explanation": "A clear message and chart helps the audience decide. Formulas and animations distract.",
+   "points": 1
+  },
+  {
+   "id": "onet-17-2031-00-10",
+   "skillId": "sw-microsoft-powerpoint",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 3,
+   "prompt": "A graph in your presentation has no axis labels. What is the risk?",
+   "options": [
+    "The slide takes longer to load",
+    "The audience will like it more",
+    "The audience cannot tell what the graph shows",
+    "The graph becomes more accurate"
+   ],
+   "answerIndex": 2,
+   "explanation": "Without labels and units, the data cannot be understood. A graph needs both to be useful.",
+   "points": 1
+  },
+  {
+   "id": "onet-17-2031-00-11",
+   "skillId": "onet-engineering-and-technology",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 1,
+   "prompt": "A prosthetic knee must be able to bear body weight with a margin of safety. Which approach best shows it can?",
+   "options": [
+    "A visual check by a technician",
+    "A comparison of the price with other knees",
+    "Load tests above normal use",
+    "A survey of patient opinions about the colour"
+   ],
+   "answerIndex": 2,
+   "explanation": "Testing under loads above normal use shows the margin. Appearance, price and colour do not.",
+   "points": 1
+  },
+  {
+   "id": "onet-17-2031-00-12",
+   "skillId": "onet-engineering-and-technology",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 2,
+   "prompt": "Why is stainless steel often used for surgical instruments?",
+   "options": [
+    "It is the lightest metal in existence",
+    "It can be bent easily by the surgeon",
+    "It is the cheapest material available",
+    "It resists corrosion and can be sterilised"
+   ],
+   "answerIndex": 3,
+   "explanation": "Corrosion resistance and tolerance of sterilisation make it suitable. It is not the lightest or the cheapest.",
+   "points": 1
+  },
+  {
+   "id": "onet-17-2031-00-13",
+   "skillId": "onet-computers-and-electronics",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 2,
+   "prompt": "A wearable heart monitor drains its battery in 6 hours instead of 24. Which cause should you check first?",
+   "options": [
+    "How often it sends data by radio",
+    "The colour of the case",
+    "The shape of the strap",
+    "The name of the app"
+   ],
+   "answerIndex": 0,
+   "explanation": "Radio transmission is a major drain on a small battery. Appearance and names do not use power.",
+   "points": 1
+  },
+  {
+   "id": "onet-17-2031-00-14",
+   "skillId": "onet-computers-and-electronics",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 3,
+   "prompt": "A device with a microcontroller sometimes resets while the motor starts. What is a likely cause?",
+   "options": [
+    "Supply voltage dips at motor start",
+    "The label on the case is too large",
+    "The software has too many comments",
+    "The motor is painted a dark colour"
+   ],
+   "answerIndex": 0,
+   "explanation": "Motors draw a large current at start, which can drop the supply voltage and reset the controller.",
+   "points": 1
+  },
+  {
+   "id": "onet-17-2031-00-15",
+   "skillId": "onet-reading-comprehension",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 1,
+   "prompt": "A standard says: 'Devices must be tested after sterilisation, unless the material is certified as unaffected.' Your device is made of a material with no certificate. What do you do?",
+   "options": [
+    "Skip the test, since the material is standard",
+    "Test the device after sterilisation",
+    "Test only before sterilisation",
+    "Test only half of the devices"
+   ],
+   "answerIndex": 1,
+   "explanation": "Without a certificate the exception does not apply, so testing after sterilisation is required.",
+   "points": 1
+  },
+  {
+   "id": "onet-17-2031-00-16",
+   "skillId": "onet-reading-comprehension",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 2,
+   "prompt": "A protocol says: 'Record results to two decimal places. If a reading is outside 10 to 20, repeat the test once.' A reading is 21.37. What do you do?",
+   "options": [
+    "Record 21.4 and stop the test",
+    "Record 21 and repeat it twice",
+    "Ignore the reading and keep going",
+    "Record 21.37 and repeat the test once"
+   ],
+   "answerIndex": 3,
+   "explanation": "Two decimals are required, and a reading outside 10 to 20 needs one repeat.",
+   "points": 1
+  },
+  {
+   "id": "onet-17-2031-00-17",
+   "skillId": "work-4-a-3-b-6-c-9",
+   "form": "A",
+   "type": "short",
+   "difficulty": 2,
+   "prompt": "A new insulin pump is to be evaluated for safety and effectiveness. Explain how you would evaluate it.",
+   "checklist": [
+    "Defines the requirements and safety standards for the pump",
+    "Tests accuracy, reliability and alarms, including faults, using a plan",
+    "Records the results and decides if the pump meets the requirements"
+   ],
+   "points": 3
+  },
+  {
+   "id": "onet-17-2031-00-18",
+   "skillId": "work-4-a-3-b-6-m-6",
+   "form": "A",
+   "type": "short",
+   "difficulty": 2,
+   "prompt": "You must write a summary report on a clinical device for a regulator. Explain what you would include.",
+   "checklist": [
+    "The intended use and a description of the device",
+    "The test and clinical evidence of safety and performance, with data",
+    "A discussion of risks and how they are controlled"
+   ],
+   "points": 3
+  },
+  {
+   "id": "onet-17-2031-00-19",
+   "skillId": "excel",
+   "form": "A",
+   "type": "short",
+   "difficulty": 2,
+   "prompt": "You have test data of 200 readings in Excel and need a summary for a report. Explain how you would do it.",
+   "checklist": [
+    "Checks the data for errors and gaps",
+    "Uses formulas or a pivot table for averages, spread and counts",
+    "Makes a clear chart or table and states the limits of the data"
+   ],
+   "points": 3
+  },
+  {
+   "id": "onet-17-2031-00-20",
+   "skillId": "work-4-a-2-a-1-g-7",
+   "form": "A",
+   "type": "practical",
+   "difficulty": 3,
+   "prompt": "Practical task: A company wants to bring a new blood glucose meter to the market. Describe, in order, how you would evaluate it for safety and effectiveness.",
+   "checklist": [
+    "Sets the requirements, such as accuracy and the intended users",
+    "Identifies the risks, such as wrong readings or misuse, and the controls for them",
+    "Tests accuracy against a reference method and tests reliability and use",
+    "Analyses the results against the requirements and fixes problems",
+    "Records everything in a report for management and the regulator"
+   ],
+   "points": 5
+  }
+ ]
+}

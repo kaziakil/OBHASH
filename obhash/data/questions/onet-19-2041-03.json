@@ -1,0 +1,336 @@
+{
+ "roleId": "onet-19-2041-03",
+ "reviewed": false,
+ "questions": [
+  {
+   "id": "onet-19-2041-03-01",
+   "skillId": "work-4-a-1-a-1-j-5",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 2,
+   "prompt": "When researching the environmental footprint of a manufactured product, what does a 'cradle-to-grave' life cycle assessment cover?",
+   "options": [
+    "Only the single hour spent inside the factory",
+    "Strictly the retail marketing campaign on social media",
+    "Just the cardboard box sitting outside the store",
+    "Raw extraction to disposal"
+   ],
+   "answerIndex": 3,
+   "explanation": "A full LCA captures impacts from raw materials through end-of-life.",
+   "points": 1
+  },
+  {
+   "id": "onet-19-2041-03-02",
+   "skillId": "work-4-a-1-a-1-j-5",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 3,
+   "prompt": "You compare emissions across two factory processes producing the same plastic part. Why normalize results per unit produced?",
+   "options": [
+    "To hide which machine uses the most electricity",
+    "To double the reported factory output on paper",
+    "Fair comparison",
+    "To avoid measuring actual energy bills each month"
+   ],
+   "answerIndex": 2,
+   "explanation": "Functional units ensure valid comparisons across different production scales.",
+   "points": 1
+  },
+  {
+   "id": "onet-19-2041-03-03",
+   "skillId": "work-4-a-1-b-1-b-7",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 1,
+   "prompt": "A logistics company asks for a practical sustainable practice to cut fleet fuel use without replacing trucks yet. What fits?",
+   "options": [
+    "Idling every delivery engine overnight in the yard",
+    "Route optimization",
+    "Driving at maximum highway speed on local roads",
+    "Removing air filters to reduce maintenance schedules"
+   ],
+   "answerIndex": 1,
+   "explanation": "Better routing reduces empty miles, fuel consumption, and emissions.",
+   "points": 1
+  },
+  {
+   "id": "onet-19-2041-03-04",
+   "skillId": "work-4-a-1-b-1-b-7",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 2,
+   "prompt": "An office building wants to lower its operational waste sustainably. Which strategy ranks highest on the waste hierarchy?",
+   "options": [
+    "Shipping trash to a distant landfill every morning",
+    "Burning mixed paper waste inside an open drum",
+    "Buying extra single-use plastic cups in bulk packs",
+    "Source reduction"
+   ],
+   "answerIndex": 3,
+   "explanation": "Preventing waste at the source saves more resources than recycling or disposal.",
+   "points": 1
+  },
+  {
+   "id": "onet-19-2041-03-05",
+   "skillId": "work-4-a-2-b-2-q-4",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 2,
+   "prompt": "In industrial ecology, what does the concept of 'industrial symbiosis' describe?",
+   "options": [
+    "Two factories building identical brick parking lots",
+    "Closing every manufacturing site inside a city",
+    "Sharing waste as input",
+    "Dumping untreated rinse water into a shared river"
+   ],
+   "answerIndex": 2,
+   "explanation": "One facility's byproduct becomes another facility's raw material.",
+   "points": 1
+  },
+  {
+   "id": "onet-19-2041-03-06",
+   "skillId": "work-4-a-2-b-2-q-4",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 3,
+   "prompt": "A beverage manufacturer wants to redesign bottles to support a circular economy. Which change helps most?",
+   "options": [
+    "Bonding five incompatible plastics tightly together",
+    "Adding permanent metallic paint that blocks sorting",
+    "Mono-material recyclable design",
+    "Increasing bottle wall thickness using virgin resin"
+   ],
+   "answerIndex": 2,
+   "explanation": "Single-material designs simplify sorting and enable closed-loop recycling.",
+   "points": 1
+  },
+  {
+   "id": "onet-19-2041-03-07",
+   "skillId": "onet-mathematics",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 1,
+   "prompt": "A plant reduces annual electricity use from 500,000 kWh to 425,000 kWh. What is the percentage reduction?",
+   "options": [
+    "15 percent",
+    "75 percent by subtracting both values directly",
+    "85 percent by dividing new use by old use",
+    "7.5 percent by cutting the difference in half"
+   ],
+   "answerIndex": 0,
+   "explanation": "A drop of 75,000 divided by 500,000 equals 0.15, or 15 percent.",
+   "points": 1
+  },
+  {
+   "id": "onet-19-2041-03-08",
+   "skillId": "onet-mathematics",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 2,
+   "prompt": "If one solar array offsets 1.2 metric tons of CO2 per month, how many tons does it offset in a full year?",
+   "options": [
+    "14.4 tons",
+    "12.0 tons by dropping the decimal fraction",
+    "13.2 tons by adding eleven months together",
+    "24.0 tons by doubling the monthly total"
+   ],
+   "answerIndex": 0,
+   "explanation": "Multiplying 1.2 tons by 12 months yields 14.4 metric tons.",
+   "points": 1
+  },
+  {
+   "id": "onet-19-2041-03-09",
+   "skillId": "onet-engineering-and-technology",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 2,
+   "prompt": "Why do engineers perform a material flow analysis inside a manufacturing plant?",
+   "options": [
+    "To change the paint color of overhead cranes",
+    "Spot material losses",
+    "To skip ordering raw steel for next quarter",
+    "To count how many desks sit in accounting"
+   ],
+   "answerIndex": 1,
+   "explanation": "Tracking inputs, stocks, and wastes reveals efficiency opportunities.",
+   "points": 1
+  },
+  {
+   "id": "onet-19-2041-03-10",
+   "skillId": "onet-engineering-and-technology",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 3,
+   "prompt": "When substituting a hazardous solvent with a greener alternative in cleaning parts, what engineering check matters most?",
+   "options": [
+    "Whether the new bottle has a shinier label",
+    "Performance and safety",
+    "If the supplier office sits closer to downtown",
+    "Whether the liquid smells faintly like citrus fruit"
+   ],
+   "answerIndex": 1,
+   "explanation": "Green substitutes must clean effectively without introducing new hazards.",
+   "points": 1
+  },
+  {
+   "id": "onet-19-2041-03-11",
+   "skillId": "onet-reading-comprehension",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 1,
+   "prompt": "You read an industrial sustainability report noting 'Scope 2 emissions dropped 20 percent.' What do Scope 2 emissions cover?",
+   "options": [
+    "Direct tailpipe exhaust from company delivery vans",
+    "Purchased electricity",
+    "Raw iron ore mined overseas by a vendor",
+    "Employee personal lunches bought off campus"
+   ],
+   "answerIndex": 1,
+   "explanation": "Scope 2 reflects indirect emissions from bought electricity, steam, or heat.",
+   "points": 1
+  },
+  {
+   "id": "onet-19-2041-03-12",
+   "skillId": "onet-reading-comprehension",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 2,
+   "prompt": "A technical paper states a closed-loop water system achieved '80 percent recovery.' What does that mean?",
+   "options": [
+    "Discharges 80 percent straight into the local sewer",
+    "Loses 80 percent to evaporation before morning",
+    "Uses 80 percent more fresh water than before",
+    "Reuses 80 percent"
+   ],
+   "answerIndex": 3,
+   "explanation": "Recovery measures the share of process water captured and recycled.",
+   "points": 1
+  },
+  {
+   "id": "onet-19-2041-03-13",
+   "skillId": "work-4-a-1-a-1-j-1",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 2,
+   "prompt": "After a factory installs variable-speed drives on cooling fans, how do you verify conservation impact accurately?",
+   "options": [
+    "Ask one operator if the room feels quieter",
+    "Assume savings match the vendor brochure exactly",
+    "Check electricity bills from only one sunny day",
+    "Compare adjusted baseline"
+   ],
+   "answerIndex": 3,
+   "explanation": "Normalizing for production volume and weather isolates real savings.",
+   "points": 1
+  },
+  {
+   "id": "onet-19-2041-03-14",
+   "skillId": "work-4-a-1-a-1-j-1",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 3,
+   "prompt": "When evaluating a corporate tree-planting initiative, why distinguish between trees planted and trees surviving long term?",
+   "options": [
+    "Measures real impact",
+    "Survival never matters for carbon storage claims",
+    "Dead seedlings absorb twice as much carbon gas",
+    "Only planting day photos count in sustainability reports"
+   ],
+   "answerIndex": 0,
+   "explanation": "Long-term survival determines actual ecological and carbon benefits.",
+   "points": 1
+  },
+  {
+   "id": "onet-19-2041-03-15",
+   "skillId": "work-4-a-2-b-3-a-1",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 1,
+   "prompt": "Why do industrial ecologists regularly review peer-reviewed journals for updated emission factors?",
+   "options": [
+    "To copy outdated numbers from ten years ago",
+    "To avoid reading internal factory utility bills",
+    "Ensures accurate models",
+    "To make reports longer with extra footnotes"
+   ],
+   "answerIndex": 2,
+   "explanation": "Updated factors reflect cleaner grids and better measurement science.",
+   "points": 1
+  },
+  {
+   "id": "onet-19-2041-03-16",
+   "skillId": "work-4-a-2-b-3-a-1",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 2,
+   "prompt": "When reading a new journal study claiming a bioplastic composts rapidly, what detail should you check first?",
+   "options": [
+    "Testing conditions",
+    "The font style used for the author names",
+    "How many color photographs appear on page one",
+    "Whether the title contains four short words"
+   ],
+   "answerIndex": 0,
+   "explanation": "Industrial composting conditions differ sharply from home or ocean environments.",
+   "points": 1
+  },
+  {
+   "id": "onet-19-2041-03-17",
+   "skillId": "work-4-a-1-b-1-b-7",
+   "form": "A",
+   "type": "short",
+   "difficulty": 2,
+   "prompt": "Describe three practical sustainable business practices a mid-sized manufacturing facility can adopt to lower its environmental footprint.",
+   "checklist": [
+    "Conduct energy and water audits to eliminate leaks and idle equipment",
+    "Optimize packaging and switch toward recycled or mono-material inputs",
+    "Engage suppliers and employees to track waste reduction and reuse goals"
+   ],
+   "points": 3
+  },
+  {
+   "id": "onet-19-2041-03-18",
+   "skillId": "work-4-a-2-b-2-q-4",
+   "form": "A",
+   "type": "short",
+   "difficulty": 2,
+   "prompt": "Explain how you would redesign an industrial process to minimize raw material waste and support circularity.",
+   "checklist": [
+    "Map every material and energy input, byproduct, and waste stream first",
+    "Redesign processes to substitute safer inputs and reduce scrap rates",
+    "Recover, reuse, or partner externally to turn remaining byproducts into inputs"
+   ],
+   "points": 3
+  },
+  {
+   "id": "onet-19-2041-03-19",
+   "skillId": "onet-mathematics",
+   "form": "A",
+   "type": "short",
+   "difficulty": 2,
+   "prompt": "Explain how to calculate percent reduction in factory water intensity when both output and water use changed.",
+   "checklist": [
+    "Compute baseline water intensity as total water divided by units produced",
+    "Compute new water intensity using updated water and production totals",
+    "Subtract new from baseline, divide by baseline, and multiply by 100"
+   ],
+   "points": 3
+  },
+  {
+   "id": "onet-19-2041-03-20",
+   "skillId": "work-4-a-1-a-1-j-5",
+   "form": "A",
+   "type": "practical",
+   "difficulty": 3,
+   "prompt": "Practical task: Outline your steps to conduct an environmental impact assessment of a company's product packaging line.",
+   "checklist": [
+    "Define scope and functional unit from raw material sourcing to disposal",
+    "Collect data on packaging weight, material types, energy, waste, and transport",
+    "Quantify key impacts such as carbon footprint, water use, and landfill waste",
+    "Identify top hotspots contributing the largest share of environmental impact",
+    "Recommend prioritized design or sourcing changes and quantify expected savings"
+   ],
+   "points": 5
+  }
+ ]
+}

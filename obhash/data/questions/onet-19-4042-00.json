@@ -1,0 +1,336 @@
+{
+ "roleId": "onet-19-4042-00",
+ "reviewed": false,
+ "questions": [
+  {
+   "id": "onet-19-4042-00-01",
+   "skillId": "work-4-a-3-a-2-al-5",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 2,
+   "prompt": "When collecting a wastewater sample from a factory outflow pipe for pollutant testing, what is the best way to ensure it represents the actual discharge?",
+   "options": [
+    "Scoop only floating scum from the very top edge",
+    "Take water from a stagnant puddle beside the pipe",
+    "Collect only after diluting the pipe with tap water",
+    "Sample from the active flowing stream of discharge"
+   ],
+   "answerIndex": 3,
+   "explanation": "Sampling from the active flowing stream captures the true mix of pollutants leaving the pipe. Floating scum or stagnant puddles skew the concentration.",
+   "points": 1
+  },
+  {
+   "id": "onet-19-4042-00-02",
+   "skillId": "work-4-a-3-a-2-al-5",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 3,
+   "prompt": "An environmental technician collects dust samples near a busy demolition site where wind direction shifts unexpectedly. What must the technician do?",
+   "options": [
+    "Stop recording wind direction for the rest of the day",
+    "Move the sampler indoors without telling the supervisor",
+    "Delete the earlier morning readings from the field log",
+    "Note the wind shift and adjust sample locations if needed"
+   ],
+   "answerIndex": 3,
+   "explanation": "Wind shifts change where airborne dust travels, so documenting the change and adjusting placement preserves accurate exposure data. Ignoring wind changes misleads the analysis.",
+   "points": 1
+  },
+  {
+   "id": "onet-19-4042-00-03",
+   "skillId": "work-4-a-1-a-1-v-1",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 1,
+   "prompt": "Residents near a river report a sudden chemical odor and dead fish. What should the investigating technician do first upon arriving safely?",
+   "options": [
+    "Document observations and check for upstream sources",
+    "Wade into the river without protective equipment",
+    "Tell residents immediately that the water is completely safe",
+    "Wait a week before taking any water samples"
+   ],
+   "answerIndex": 0,
+   "explanation": "Documenting site conditions and scanning upstream helps locate the spill source safely before entering hazardous areas. Wading in unprotected exposes the technician to unknown chemicals.",
+   "points": 1
+  },
+  {
+   "id": "onet-19-4042-00-04",
+   "skillId": "work-4-a-1-a-1-v-1",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 2,
+   "prompt": "A portable noise meter used during a workplace inspection suddenly shows unrealistically low readings in a loud machine room. What should the technician check first?",
+   "options": [
+    "Ask workers to turn off all machines for the rest of the week",
+    "Battery level, microphone cable, and field calibration",
+    "Change the written report to match last year's noise numbers",
+    "Leave the room and mark the noise level as zero decibels"
+   ],
+   "answerIndex": 1,
+   "explanation": "Low battery, a loose cable, or lost calibration are common causes of sudden meter failure. Using last year's numbers falsifies the current inspection.",
+   "points": 1
+  },
+  {
+   "id": "onet-19-4042-00-05",
+   "skillId": "work-4-a-3-a-2-b-1",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 2,
+   "prompt": "Why does a technician fill out a chain-of-custody form when shipping soil samples to an outside testing lab?",
+   "options": [
+    "To advertise the laboratory's services to local residents",
+    "To calculate the exact weight of the shipping box",
+    "To track who handled each sample from field to lab",
+    "To replace the need for putting labels on the jars"
+   ],
+   "answerIndex": 2,
+   "explanation": "A chain-of-custody form creates a legal record proving samples were not tampered with or swapped during transport. It never replaces proper jar labels.",
+   "points": 1
+  },
+  {
+   "id": "onet-19-4042-00-06",
+   "skillId": "work-4-a-3-a-2-b-1",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 3,
+   "prompt": "During a food poisoning investigation at a restaurant, a technician must collect food samples for bacterial testing. Which step prevents false results?",
+   "options": [
+    "Use sterile tools and seal each food item separately",
+    "Put all leftover dishes together inside one large plastic bag",
+    "Leave the samples on the dashboard of a warm car all day",
+    "Rinse the food samples under hot sink water before bagging"
+   ],
+   "answerIndex": 0,
+   "explanation": "Sterile tools and separate sealed containers prevent cross-contamination between foods so the lab can pinpoint the true source. Mixing foods ruins the investigation.",
+   "points": 1
+  },
+  {
+   "id": "onet-19-4042-00-07",
+   "skillId": "excel",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 1,
+   "prompt": "A technician tracks lead concentration readings for 40 soil samples in Microsoft Excel. Which formula quickly counts how many samples were entered?",
+   "options": [
+    "=SUM(B2:B41)",
+    "=AVERAGE(B2:B41)",
+    "=MAX(B2:B41)",
+    "=COUNT(B2:B41)"
+   ],
+   "answerIndex": 3,
+   "explanation": "The COUNT function totals the number of cells containing numeric values in the range. SUM adds the concentration values together instead.",
+   "points": 1
+  },
+  {
+   "id": "onet-19-4042-00-08",
+   "skillId": "excel",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 2,
+   "prompt": "In Microsoft Excel, a technician wants to list the highest pollutant reading first and the lowest reading last. Which tool should be used?",
+   "options": [
+    "Wrap Text",
+    "Sort Descending",
+    "Merge and Center",
+    "Find and Replace"
+   ],
+   "answerIndex": 1,
+   "explanation": "Sort Descending arranges numeric values from largest to smallest so the worst readings appear at the top. Wrap Text only changes how text fits inside a cell.",
+   "points": 1
+  },
+  {
+   "id": "onet-19-4042-00-09",
+   "skillId": "onet-customer-and-personal-service",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 2,
+   "prompt": "A homeowner looks worried while asking whether their well water test results are safe to drink. How should the technician respond?",
+   "options": [
+    "Use complex chemistry terms so the resident stops asking",
+    "Ignore the question and mail a bill without comments",
+    "Explain the results clearly in plain, honest language",
+    "Promise the water is healthy before reading the lab sheet"
+   ],
+   "answerIndex": 2,
+   "explanation": "Clear, honest explanations help residents understand real risks and next steps without unnecessary panic. Promising safety before checking results is irresponsible.",
+   "points": 1
+  },
+  {
+   "id": "onet-19-4042-00-10",
+   "skillId": "onet-customer-and-personal-service",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 3,
+   "prompt": "A factory manager becomes angry when told a wastewater sample exceeded pollutant limits and demands the technician change the report. What should the technician do?",
+   "options": [
+    "Lower the reported number slightly to keep the client happy",
+    "Argue loudly with the manager on the factory floor",
+    "Stay calm, refuse to alter data, and offer retest info",
+    "Promise to lose the paperwork on the drive back to the lab"
+   ],
+   "answerIndex": 2,
+   "explanation": "Staying calm while protecting data integrity maintains professional trust and follows environmental law. Altering results is illegal and puts public health at risk.",
+   "points": 1
+  },
+  {
+   "id": "onet-19-4042-00-11",
+   "skillId": "onet-reading-comprehension",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 1,
+   "prompt": "A field guide says: 'Always approach a suspected chemical spill from upwind and uphill.' Why must the technician follow this direction?",
+   "options": [
+    "To avoid breathing vapors or stepping in flowing runoff",
+    "To take clearer photographs with the sun behind them",
+    "To make the walk back to the truck much shorter",
+    "To keep dust off the windshield of the work vehicle"
+   ],
+   "answerIndex": 0,
+   "explanation": "Standing upwind keeps toxic vapors blowing away from you, and uphill keeps liquid runoff from flowing toward your boots. Safety comes first at spill sites.",
+   "points": 1
+  },
+  {
+   "id": "onet-19-4042-00-12",
+   "skillId": "onet-reading-comprehension",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 2,
+   "prompt": "An inspection note says: 'Resample within 48 hours if turbidity exceeds the threshold; otherwise continue monthly checks.' A sample exceeds the threshold on Monday morning. What must happen?",
+   "options": [
+    "Collect a follow-up sample by Wednesday morning",
+    "Wait until next month to take another sample",
+    "Stop all future monitoring at that location",
+    "Ignore the reading because it is only slightly high"
+   ],
+   "answerIndex": 0,
+   "explanation": "Forty-eight hours after Monday morning is Wednesday morning. Waiting until next month breaks the written monitoring requirement.",
+   "points": 1
+  },
+  {
+   "id": "onet-19-4042-00-13",
+   "skillId": "work-4-a-3-b-6-c-4",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 2,
+   "prompt": "When writing a technical summary of air quality readings for a town council, what should the technician include so non-scientists can act on it?",
+   "options": [
+    "Only raw instrument voltage codes with no units",
+    "Key findings, simple charts, and clear limit comparisons",
+    "Personal opinions about local politicians and funding",
+    "Long copied pages of equipment warranty text"
+   ],
+   "answerIndex": 1,
+   "explanation": "Clear summaries, charts, and comparisons against safety limits help decision-makers understand risks immediately. Raw voltage codes without units are unusable.",
+   "points": 1
+  },
+  {
+   "id": "onet-19-4042-00-14",
+   "skillId": "work-4-a-3-b-6-c-4",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 3,
+   "prompt": "A technician finishes a soil contamination report, and the data show one unusually high metal reading from a single yard. How should this be presented?",
+   "options": [
+    "Leave the high reading out so the average looks cleaner",
+    "State as fact that the entire town is severely poisoned",
+    "Round the reading down to match the neighboring yards",
+    "Highlight the outlier clearly and recommend follow-up testing"
+   ],
+   "answerIndex": 3,
+   "explanation": "Flagging the single high reading honestly and recommending confirmation testing avoids both hiding a real hazard and causing unnecessary panic.",
+   "points": 1
+  },
+  {
+   "id": "onet-19-4042-00-15",
+   "skillId": "work-4-a-3-b-6-h-18",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 1,
+   "prompt": "Which detail is most critical to record on the label of a newly collected soil sample jar in the field?",
+   "options": [
+    "The technician's favorite coffee shop name",
+    "Unique sample ID, date, time, and exact location",
+    "A rough guess of what the lab result will be",
+    "Only the day of the week without the month or year"
+   ],
+   "answerIndex": 1,
+   "explanation": "A unique ID, date, time, and exact location link the physical sample directly to the field notes and map. Incomplete labels make samples useless.",
+   "points": 1
+  },
+  {
+   "id": "onet-19-4042-00-16",
+   "skillId": "work-4-a-3-b-6-h-18",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 2,
+   "prompt": "While updating a hazardous waste database, a technician notices two different drums were assigned the same ID number. What is the best action?",
+   "options": [
+    "Delete one drum record from the database at random",
+    "Ignore the duplicate ID since both drums are sealed",
+    "Verify both drums physically and fix the ID clearly",
+    "Rename both drums to 'Unknown Waste' in the spreadsheet"
+   ],
+   "answerIndex": 2,
+   "explanation": "Checking the physical drums and assigning unique IDs keeps the hazardous waste inventory accurate and traceable. Deleting a record loses track of regulated waste.",
+   "points": 1
+  },
+  {
+   "id": "onet-19-4042-00-17",
+   "skillId": "work-4-a-1-a-1-v-1",
+   "form": "A",
+   "type": "short",
+   "difficulty": 2,
+   "prompt": "A small business calls about a strong solvent smell coming from a basement storage room. Describe the steps you take to inspect the hazard safely.",
+   "checklist": [
+    "Checks safety first by wearing appropriate protective gear and ventilating if safe",
+    "Uses a calibrated detector or visual inspection to locate leaks or open containers",
+    "Documents findings, warns occupants, and reports any immediate hazard to the supervisor"
+   ],
+   "points": 3
+  },
+  {
+   "id": "onet-19-4042-00-18",
+   "skillId": "work-4-a-3-a-2-b-1",
+   "form": "A",
+   "type": "short",
+   "difficulty": 2,
+   "prompt": "You collected five groundwater samples from monitoring wells around an old industrial site. What must you do before leaving the site to keep the samples legally defensible?",
+   "checklist": [
+    "Labels every sample container clearly with ID, date, time, and location",
+    "Seals containers properly and stores them cold in a transport cooler",
+    "Records all transfers on a signed chain-of-custody form"
+   ],
+   "points": 3
+  },
+  {
+   "id": "onet-19-4042-00-19",
+   "skillId": "excel",
+   "form": "A",
+   "type": "short",
+   "difficulty": 2,
+   "prompt": "You have a Microsoft Excel table of weekly air dust readings from three neighborhoods. Explain how you would organize the sheet and present a clear comparison for a community meeting.",
+   "checklist": [
+    "Uses clear columns for Date, Neighborhood, and Dust Reading with units",
+    "Calculates summary averages or maximums using Excel formulas",
+    "Creates a labeled chart comparing the three neighborhoods against the reference limit"
+   ],
+   "points": 3
+  },
+  {
+   "id": "onet-19-4042-00-20",
+   "skillId": "work-4-a-3-a-2-al-5",
+   "form": "A",
+   "type": "practical",
+   "difficulty": 3,
+   "prompt": "Practical task: A factory accidentally spilled chemical wash water into a nearby storm drain. List the steps, in order, you would take to assess the spill and collect environmental samples safely.",
+   "checklist": [
+    "Approaches from upwind and uphill while wearing proper protective gear",
+    "Secures the area, alerts emergency or site supervisors, and observes the spill path",
+    "Prepares clean labeled containers and records date, time, weather, and source details",
+    "Collects representative water samples downstream and upstream for comparison",
+    "Seals samples, completes chain-of-custody paperwork, and sends them to the lab"
+   ],
+   "points": 5
+  }
+ ]
+}

@@ -1,0 +1,336 @@
+{
+ "roleId": "onet-21-1012-00",
+ "reviewed": false,
+ "questions": [
+  {
+   "id": "onet-21-1012-00-01",
+   "skillId": "work-4-a-3-b-6-n-7",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 2,
+   "prompt": "After a meeting with a student about missing graduation credits, what should you enter into the official advising record?",
+   "options": [
+    "Facts discussed, credits needed, and agreed next steps",
+    "Your personal guess about why the student skipped class",
+    "A copy of the student's private diary entries",
+    "Complaints shared by the student's friends earlier"
+   ],
+   "answerIndex": 0,
+   "explanation": "Official student records must contain objective facts, academic requirements, and agreed plans. Personal guesses or unverified complaints do not belong in permanent documentation.",
+   "points": 1
+  },
+  {
+   "id": "onet-21-1012-00-02",
+   "skillId": "work-4-a-3-b-6-n-7",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 3,
+   "prompt": "You notice a past advising note wrongly lists a student as failing a required course they actually passed. What is the best action?",
+   "options": [
+    "Add a dated correction note linked to the verified transcript",
+    "Delete the entire original record so no one sees the mistake",
+    "Leave the note unchanged because it is already archived",
+    "Ask the student to verbally explain the error to future advisors"
+   ],
+   "answerIndex": 0,
+   "explanation": "Adding a dated correction keeps an accurate audit trail while fixing the error. Deleting original records violates standard documentation and policy rules.",
+   "points": 1
+  },
+  {
+   "id": "onet-21-1012-00-03",
+   "skillId": "work-4-a-4-b-6-g-4",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 1,
+   "prompt": "A student wants to become an electrician but is unsure whether to attend a four-year university or a trade school. How should you help first?",
+   "options": [
+    "Tell the student that universities always lead to higher pay",
+    "Sign the student up for university entrance exams immediately",
+    "Compare apprenticeship, trade school, and degree paths together",
+    "Suggest choosing a business major because it is more general"
+   ],
+   "answerIndex": 2,
+   "explanation": "Effective counseling helps students compare realistic pathways that match their career goals. Pushing a four-year degree ignores practical trade and apprenticeship options.",
+   "points": 1
+  },
+  {
+   "id": "onet-21-1012-00-04",
+   "skillId": "work-4-a-4-b-6-g-4",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 2,
+   "prompt": "A strong student picks only easy elective classes because they fear lowering their grade average. What should you discuss with them?",
+   "options": [
+    "Agree immediately so their grade average stays as high as possible",
+    "Report the student to the principal for avoiding hard coursework",
+    "Balance challenge, future admission needs, and workload together",
+    "Require them to drop all electives and take advanced math instead"
+   ],
+   "answerIndex": 2,
+   "explanation": "Good advising weighs course rigor against future goals and manageable workload. Only protecting a grade average can leave the student underprepared for later programs.",
+   "points": 1
+  },
+  {
+   "id": "onet-21-1012-00-05",
+   "skillId": "work-4-a-4-b-6-j-1",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 2,
+   "prompt": "A student comes to your office crying and says they feel hopeless and unsafe going home today. What is your first priority?",
+   "options": [
+    "Ensure immediate safety and follow crisis escalation steps",
+    "Give the student a study schedule to distract their mind",
+    "Tell them to return tomorrow when you have a free slot",
+    "Email the parents right away before asking the student more"
+   ],
+   "answerIndex": 0,
+   "explanation": "Immediate safety and established crisis protocols always come first when a student feels unsafe. Contacting parents immediately could increase risk if home is unsafe.",
+   "points": 1
+  },
+  {
+   "id": "onet-21-1012-00-06",
+   "skillId": "work-4-a-4-b-6-j-1",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 3,
+   "prompt": "During a sudden school lockdown, a student starts panicking and breathing rapidly inside your office. What should you do?",
+   "options": [
+    "Open the hallway door to look for a school nurse immediately",
+    "Stay calm, keep the room secure, and guide slow breathing",
+    "Ask the student to call their parents on speakerphone now",
+    "Tell the student to stop crying so others are not scared"
+   ],
+   "answerIndex": 1,
+   "explanation": "Keeping the room secure protects everyone, and calm grounding helps lower panic. Opening the door during a lockdown creates a serious safety risk.",
+   "points": 1
+  },
+  {
+   "id": "onet-21-1012-00-07",
+   "skillId": "excel",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 1,
+   "prompt": "You track 150 students in Excel and want to view only those who have not yet submitted a college application. Which tool is fastest?",
+   "options": [
+    "Merge and Center on the name column",
+    "Filter on the application status column",
+    "Freeze Panes on the bottom row",
+    "Spell Check across the whole sheet"
+   ],
+   "answerIndex": 1,
+   "explanation": "Filtering hides rows that do not match your condition so you can focus on incomplete applications. Merging cells would break sorting and data structure.",
+   "points": 1
+  },
+  {
+   "id": "onet-21-1012-00-08",
+   "skillId": "excel",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 2,
+   "prompt": "In Excel, you want to count how many students in cells D2 to D200 have the exact word Pending in the transcript review column. Which formula works?",
+   "options": [
+    "=SUM(D2:D200,\"Pending\")",
+    "=COUNTA(D2:D200,\"Pending\")",
+    "=IF(D2:D200,\"Pending\")",
+    "=COUNTIF(D2:D200,\"Pending\")"
+   ],
+   "answerIndex": 3,
+   "explanation": "COUNTIF counts cells in a range that match a specific text condition. COUNTA counts all non-empty cells regardless of what text they contain.",
+   "points": 1
+  },
+  {
+   "id": "onet-21-1012-00-09",
+   "skillId": "sw-microsoft-powerpoint",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 2,
+   "prompt": "You are presenting financial aid deadlines to families in PowerPoint. How should you design the key deadline slide?",
+   "options": [
+    "Paste the full ten-page policy text onto one slide",
+    "Use light yellow text on a bright white background",
+    "Add loud sound effects to every bullet point entrance",
+    "Show a few short points with clear dates and high contrast"
+   ],
+   "answerIndex": 3,
+   "explanation": "Short, high-contrast points help families read and remember urgent deadlines quickly. Pasting full policy text overwhelms the audience and hides key dates.",
+   "points": 1
+  },
+  {
+   "id": "onet-21-1012-00-10",
+   "skillId": "sw-microsoft-powerpoint",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 3,
+   "prompt": "You must explain course pathways in PowerPoint while also keeping extra scholarship details handy only if parents ask. Where should those details go?",
+   "options": [
+    "Inside tiny footnotes on the title slide",
+    "In Speaker Notes or hidden backup slides",
+    "Scattered randomly across transition animations",
+    "Inside the footer of every single slide"
+   ],
+   "answerIndex": 1,
+   "explanation": "Speaker Notes or hidden backup slides keep the main deck clean while giving instant access to extra details for questions. Tiny footnotes are unreadable in a room.",
+   "points": 1
+  },
+  {
+   "id": "onet-21-1012-00-11",
+   "skillId": "onet-customer-and-personal-service",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 1,
+   "prompt": "A frustrated parent arrives without an appointment saying their child's class schedule is wrong. How should you respond first?",
+   "options": [
+    "Tell the parent to wait outside until they book online",
+    "Explain calmly that mistakes are usually the student's fault",
+    "Send them to another office without checking the issue",
+    "Listen calmly, thank them for coming, and check the schedule"
+   ],
+   "answerIndex": 3,
+   "explanation": "Calm listening and checking the issue quickly builds trust and lowers frustration. Blaming the student or turning them away makes the conflict worse.",
+   "points": 1
+  },
+  {
+   "id": "onet-21-1012-00-12",
+   "skillId": "onet-customer-and-personal-service",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 2,
+   "prompt": "Three students drop in at once right before the registration deadline. How should you manage the line?",
+   "options": [
+    "Greet all three, check urgency, and set clear wait times",
+    "Lock the office door and finish emails before helping anyone",
+    "Help whichever student speaks the loudest about their issue",
+    "Tell all three to email you next week instead of waiting"
+   ],
+   "answerIndex": 0,
+   "explanation": "Acknowledging everyone, checking urgent deadlines, and setting realistic wait times keeps service fair and calm. Helping the loudest student rewards disruption.",
+   "points": 1
+  },
+  {
+   "id": "onet-21-1012-00-13",
+   "skillId": "onet-therapy-and-counseling",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 2,
+   "prompt": "A student shows ongoing signs of severe depression that affect daily life beyond normal school stress. What is the right step?",
+   "options": [
+    "Try to provide long-term clinical therapy yourself at school",
+    "Refer the student to qualified outside mental health services",
+    "Ignore the signs unless the student's grades drop further",
+    "Tell the student to exercise more and stop worrying about it"
+   ],
+   "answerIndex": 1,
+   "explanation": "Referring to specialized outside services keeps care within your professional scope and gives the student proper clinical support. Offering long-term clinical therapy yourself exceeds typical school advising limits.",
+   "points": 1
+  },
+  {
+   "id": "onet-21-1012-00-14",
+   "skillId": "onet-therapy-and-counseling",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 3,
+   "prompt": "A student asks you to keep a secret before telling you something personal. What should you explain before they share?",
+   "options": [
+    "Promise total secrecy no matter what the student tells you",
+    "Refuse to listen unless a teacher sits inside the room too",
+    "Explain confidentiality and its safety limits clearly",
+    "Warn them that every single word goes to the principal"
+   ],
+   "answerIndex": 2,
+   "explanation": "Being honest about confidentiality and safety exceptions builds trust without making an unsafe promise. Promising total secrecy fails if the student reports harm or danger.",
+   "points": 1
+  },
+  {
+   "id": "onet-21-1012-00-15",
+   "skillId": "empathy",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 1,
+   "prompt": "A student says they feel stupid because they failed one math exam. Which response shows active listening?",
+   "options": [
+    "At least you passed your other classes so do not cry",
+    "You just need to study harder before the next exam",
+    "When I was your age I failed math exams all the time",
+    "That score feels discouraging when you worked so hard"
+   ],
+   "answerIndex": 3,
+   "explanation": "Naming the student's feeling validates their experience before problem-solving. Saying they just need to study harder dismisses their emotion.",
+   "points": 1
+  },
+  {
+   "id": "onet-21-1012-00-16",
+   "skillId": "empathy",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 2,
+   "prompt": "A shy transfer student looks at the floor and gives one-word answers during an advising meeting. What helps them open up?",
+   "options": [
+    "Ask rapid questions until they give a full paragraph",
+    "Fill out their course sheet yourself to save meeting time",
+    "Use open questions, give quiet pauses, and stay warm",
+    "Speak louder so the student understands you are friendly"
+   ],
+   "answerIndex": 2,
+   "explanation": "Open questions and patient pauses give shy students space to think and share comfortably. Rapid questioning feels like an interrogation and shuts them down.",
+   "points": 1
+  },
+  {
+   "id": "onet-21-1012-00-17",
+   "skillId": "work-4-a-4-b-6-g-4",
+   "form": "A",
+   "type": "short",
+   "difficulty": 2,
+   "prompt": "A student says they want to drop out before finishing their final year to start working full time. In 2 to 5 sentences, explain how you would counsel this student.",
+   "checklist": [
+    "Asks about the student's reasons for wanting to leave school",
+    "Reviews options that balance work and finishing the credential, such as flexible schedules or part-time study",
+    "Discusses long-term career impact and agrees on a concrete next step"
+   ],
+   "points": 3
+  },
+  {
+   "id": "onet-21-1012-00-18",
+   "skillId": "work-4-a-4-b-6-j-1",
+   "form": "A",
+   "type": "short",
+   "difficulty": 2,
+   "prompt": "Two students start shouting and pushing near your office hallway between classes. In 2 to 5 sentences, describe how you intervene safely.",
+   "checklist": [
+    "Calls for backup or nearby staff to keep the area safe",
+    "Uses a calm, clear voice to separate the students without placing yourself in physical danger",
+    "Moves each student to a separate space and documents the incident per school policy"
+   ],
+   "points": 3
+  },
+  {
+   "id": "onet-21-1012-00-19",
+   "skillId": "excel",
+   "form": "A",
+   "type": "short",
+   "difficulty": 2,
+   "prompt": "You have an Excel sheet tracking 120 graduating seniors, including credits earned, community hours, and advising check-in status. In 2 to 5 sentences, explain how you organize this sheet to spot at-risk students quickly.",
+   "checklist": [
+    "Uses clear column headers with consistent values or data validation",
+    "Applies filtering or sorting to isolate missing credits, hours, or check-ins",
+    "Uses conditional formatting or a formula to highlight students below required targets"
+   ],
+   "points": 3
+  },
+  {
+   "id": "onet-21-1012-00-20",
+   "skillId": "work-4-a-3-b-6-n-7",
+   "form": "A",
+   "type": "practical",
+   "difficulty": 3,
+   "prompt": "Practical task: A graduating student's file is missing one required transcript verification, a parent email requests an urgent letter of recommendation, and two advising notes from last term were never entered. List the steps you would take, in order, to complete the required documentation accurately and on time.",
+   "checklist": [
+    "Checks and verifies the official transcript against graduation requirements first",
+    "Enters the missing advising notes accurately using factual dates and records",
+    "Marks clearly which items are confirmed and which remain pending in the file",
+    "Prepares the recommendation letter using only verified student achievements and saves a copy",
+    "Logs completion dates and confirms all required records are stored securely according to policy"
+   ],
+   "points": 5
+  }
+ ]
+}

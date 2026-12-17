@@ -1,0 +1,336 @@
+{
+ "roleId": "onet-17-3027-01",
+ "reviewed": false,
+ "questions": [
+  {
+   "id": "onet-17-3027-01-01",
+   "skillId": "work-4-a-3-b-6-i-7",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 2,
+   "prompt": "During a dynamometer run, an engine briefly hits a higher coolant temperature than normal. What should you record?",
+   "options": [
+    "Only the target temperature printed on the test sheet so the log looks clean",
+    "Leave the temperature row blank until the next engineering review meeting starts",
+    "Actual reading and time",
+    "Average the high spike with a cooler reading from earlier in the morning"
+   ],
+   "answerIndex": 2,
+   "explanation": "Test records need actual observed values and timestamps so engineers can diagnose spikes.",
+   "points": 1
+  },
+  {
+   "id": "onet-17-3027-01-02",
+   "skillId": "work-4-a-3-b-6-i-7",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 3,
+   "prompt": "You finish a brake fade test and hand off the data to design engineers. What makes the report useful?",
+   "options": [
+    "A single word summary saying the brakes felt mostly fine on the track",
+    "Only the name of the driver who parked the vehicle in the garage afterward",
+    "A photo of the empty test track taken after the car returned to the shop",
+    "Raw data, conditions, and notes"
+   ],
+   "answerIndex": 3,
+   "explanation": "Design engineers need complete measurements and test conditions to evaluate performance.",
+   "points": 1
+  },
+  {
+   "id": "onet-17-3027-01-03",
+   "skillId": "work-4-a-3-a-3-f-13",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 1,
+   "prompt": "Before running a chassis dynamometer with a rear-wheel-drive car, what must you confirm first?",
+   "options": [
+    "The shop radio is tuned to a low volume so operators can hear the exhaust",
+    "The waiting room coffee pot is switched off before the afternoon shift begins",
+    "All cardboard shipping boxes near the loading dock are stacked neatly against the wall",
+    "Vehicle is strapped securely"
+   ],
+   "answerIndex": 3,
+   "explanation": "Proper tie-downs keep the vehicle stable and safe during high-speed roller tests.",
+   "points": 1
+  },
+  {
+   "id": "onet-17-3027-01-04",
+   "skillId": "work-4-a-3-a-3-f-13",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 2,
+   "prompt": "While operating a hydraulic lift to inspect an underbody prototype, when should you engage the mechanical safety locks?",
+   "options": [
+    "Before walking under the vehicle",
+    "Only after you finish removing all four wheels and the exhaust assembly",
+    "Never if you expect the inspection to take less than five minutes total",
+    "Only when the shop supervisor happens to walk past the bay door"
+   ],
+   "answerIndex": 0,
+   "explanation": "Mechanical safety locks support the load so the lift cannot drop unexpectedly.",
+   "points": 1
+  },
+  {
+   "id": "onet-17-3027-01-05",
+   "skillId": "work-4-a-1-a-1-b-8",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 2,
+   "prompt": "You are setting up a wiring harness test bench from a schematic. What should you check first?",
+   "options": [
+    "The brand name of the plastic storage bins sitting underneath the workbench",
+    "Connector pinouts and wire gauges",
+    "Whether the break room calendar has been flipped to the current month",
+    "The paint color applied to the concrete floor around the test bay"
+   ],
+   "answerIndex": 1,
+   "explanation": "Matching pinouts and wire gauges prevents miswiring and electrical damage during setup.",
+   "points": 1
+  },
+  {
+   "id": "onet-17-3027-01-06",
+   "skillId": "work-4-a-1-a-1-b-8",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 3,
+   "prompt": "A blueprint calls for a suspension bushing press-fit clearance not found on your standard list. What do you do?",
+   "options": [
+    "Guess a close clearance based on a different vehicle model from last year",
+    "Verify the current revision spec",
+    "Use a hammer to force the bushing in until it stops moving completely",
+    "Skip checking the blueprint and install whichever bushing is closest on the shelf"
+   ],
+   "answerIndex": 1,
+   "explanation": "Checking the latest controlled specification ensures the assembly matches the design intent.",
+   "points": 1
+  },
+  {
+   "id": "onet-17-3027-01-07",
+   "skillId": "onet-engineering-and-technology",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 1,
+   "prompt": "A prototype electric vehicle battery pack uses an orange high-voltage cable. What does that color tell you?",
+   "options": [
+    "The cable carries low-voltage power directly to the interior dome light bulbs",
+    "The cable is an empty conduit reserved for future audio speaker wiring",
+    "The cable connects the windshield washer fluid pump to the dashboard switch",
+    "High voltage hazard"
+   ],
+   "answerIndex": 3,
+   "explanation": "Orange cabling is a standard automotive indicator for high-voltage systems.",
+   "points": 1
+  },
+  {
+   "id": "onet-17-3027-01-08",
+   "skillId": "onet-engineering-and-technology",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 2,
+   "prompt": "To avoid damaging aluminum cylinder head threads when installing steel bolts, what engineering practice helps?",
+   "options": [
+    "Use a calibrated torque wrench",
+    "Tighten every bolt with a heavy air impact wrench until it stops spinning",
+    "Apply extra thick gasket glue directly into the dry threaded bolt holes",
+    "Use the longest steel breaker bar available to pull each bolt as tight as possible"
+   ],
+   "answerIndex": 0,
+   "explanation": "Properly torqued fasteners achieve correct clamping force without stripping softer aluminum threads.",
+   "points": 1
+  },
+  {
+   "id": "onet-17-3027-01-09",
+   "skillId": "onet-mechanical",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 2,
+   "prompt": "A test engine makes a sharp metallic tapping noise from the top end on cold start. What is a likely area to inspect?",
+   "options": [
+    "The tread depth remaining on the rear passenger tire after the road test",
+    "The alignment of the windshield wiper blades along the bottom of the glass",
+    "Valvetrain and oil level",
+    "The battery charge level inside the handheld keyless entry remote fob"
+   ],
+   "answerIndex": 2,
+   "explanation": "Low oil or valvetrain clearance issues commonly cause top-end ticking noises.",
+   "points": 1
+  },
+  {
+   "id": "onet-17-3027-01-10",
+   "skillId": "onet-mechanical",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 3,
+   "prompt": "Why do automotive disc brakes use vented rotors on heavier vehicles?",
+   "options": [
+    "To dissipate heat faster",
+    "To make the wheel hubs heavier so the car sticks harder to wet pavement",
+    "To collect rainwater inside the rotor vanes for quieter morning braking",
+    "To give the brake pads a rough surface that wears down twice as quickly"
+   ],
+   "answerIndex": 0,
+   "explanation": "Venting allows airflow that cools the rotor and helps prevent brake fade.",
+   "points": 1
+  },
+  {
+   "id": "onet-17-3027-01-11",
+   "skillId": "onet-reading-comprehension",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 1,
+   "prompt": "A test specification reads: 'Hold steady speed for 10 minutes before logging exhaust readings.' Why?",
+   "options": [
+    "So the driver has ten full minutes to drink water before opening the laptop",
+    "To reach stable operating temperature",
+    "Because the exhaust analyzer refuses to turn on while the wheels are moving",
+    "To drain the fuel tank completely before recording the first data point"
+   ],
+   "answerIndex": 1,
+   "explanation": "Stabilizing temperature ensures exhaust readings reflect steady-state operation.",
+   "points": 1
+  },
+  {
+   "id": "onet-17-3027-01-12",
+   "skillId": "onet-reading-comprehension",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 2,
+   "prompt": "A work order says: 'Do not energize the actuator until cover guard is latched.' What must happen first?",
+   "options": [
+    "Turn on the actuator briefly to verify the motor spins in the right direction",
+    "Leave the guard open so you can watch the gears closely during power-up",
+    "Tape over the latch switch so the power stays on while the guard is off",
+    "Latch the cover guard"
+   ],
+   "answerIndex": 3,
+   "explanation": "Interlock instructions exist to protect operators from moving parts.",
+   "points": 1
+  },
+  {
+   "id": "onet-17-3027-01-13",
+   "skillId": "work-4-a-1-b-2-f-8",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 2,
+   "prompt": "After a road test, you inspect a prototype bumper fascia and spot fine spider-web cracks in the paint. What is this flaw?",
+   "options": [
+    "Normal factory orange peel expected on every unpainted plastic bracket",
+    "A temporary shadow cast by the overhead fluorescent shop lighting fixture",
+    "Finish cracking or stress crazing",
+    "Excess dust that can be blown away with a quick burst of shop air"
+   ],
+   "answerIndex": 2,
+   "explanation": "Spider-web cracks usually signal flex stress or brittle paint adhesion.",
+   "points": 1
+  },
+  {
+   "id": "onet-17-3027-01-14",
+   "skillId": "work-4-a-1-b-2-f-8",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 3,
+   "prompt": "During a final visual check of a test harness, you notice a frayed wire insulation jacket near a sharp bracket edge. What should you do?",
+   "options": [
+    "Flag and repair before testing",
+    "Wrap one piece of office masking tape loosely over the frayed spot",
+    "Push the frayed wire deeper behind the bracket so it cannot be seen",
+    "Continue the test run and check if the fuse blows before taking action"
+   ],
+   "answerIndex": 0,
+   "explanation": "Damaged insulation near metal edges creates a short-circuit hazard.",
+   "points": 1
+  },
+  {
+   "id": "onet-17-3027-01-15",
+   "skillId": "work-4-a-1-b-2-l-2",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 1,
+   "prompt": "A prototype alternator is tested under load, and output voltage drops well below nominal. What should you test next?",
+   "options": [
+    "The air pressure inside the spare tire stored under the trunk mat",
+    "The coolant level inside the windshield washer reservoir tank",
+    "Belt tension and connections",
+    "Whether the cabin air filter needs vacuuming after the dyno run"
+   ],
+   "answerIndex": 2,
+   "explanation": "Slipping belts or poor electrical connections commonly cause low alternator output.",
+   "points": 1
+  },
+  {
+   "id": "onet-17-3027-01-16",
+   "skillId": "work-4-a-1-b-2-l-2",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 2,
+   "prompt": "When testing a new automotive sensor on a bench rig, how do you confirm it responds across its full range?",
+   "options": [
+    "Tap the sensor housing gently with a wrench until the screen flickers",
+    "Sweep input from low to high",
+    "Disconnect the ground wire completely while reading the voltage display",
+    "Record only one reading at room temperature with no input applied"
+   ],
+   "answerIndex": 1,
+   "explanation": "Sweeping the input verifies accuracy and linearity across the operating range.",
+   "points": 1
+  },
+  {
+   "id": "onet-17-3027-01-17",
+   "skillId": "work-4-a-3-a-3-f-13",
+   "form": "A",
+   "type": "short",
+   "difficulty": 2,
+   "prompt": "List three things you must check on an industrial chassis dynamometer before starting a vehicle test run.",
+   "checklist": [
+    "Verify the vehicle is properly centered and secured with tie-down straps",
+    "Check that rollers, guards, and cooling fans are clear of loose objects",
+    "Confirm emergency stop buttons and exhaust extraction are working"
+   ],
+   "points": 3
+  },
+  {
+   "id": "onet-17-3027-01-18",
+   "skillId": "work-4-a-1-a-1-b-8",
+   "form": "A",
+   "type": "short",
+   "difficulty": 2,
+   "prompt": "You receive a blueprint and work order to wire a prototype test stand. List three steps to plan the work.",
+   "checklist": [
+    "Verify you have the latest drawing revision and matching parts list",
+    "Check wire gauges, connector pinouts, and power or safety notes",
+    "Lay out the required tools, test meters, and PPE before starting assembly"
+   ],
+   "points": 3
+  },
+  {
+   "id": "onet-17-3027-01-19",
+   "skillId": "onet-engineering-and-technology",
+   "form": "A",
+   "type": "short",
+   "difficulty": 2,
+   "prompt": "Describe three engineering or safety practices used when working around automotive high-voltage or moving-part test rigs.",
+   "checklist": [
+    "De-energize and lock out power sources before touching wiring or actuators",
+    "Use insulated tools and rated PPE around orange high-voltage lines",
+    "Keep safety shields and guarding closed whenever equipment is energized"
+   ],
+   "points": 3
+  },
+  {
+   "id": "onet-17-3027-01-20",
+   "skillId": "work-4-a-3-b-6-i-7",
+   "form": "A",
+   "type": "practical",
+   "difficulty": 3,
+   "prompt": "Practical task: Document the results of a prototype brake cooling test run in the team log.",
+   "checklist": [
+    "Record the vehicle ID, brake pad spec, test date, and technician name",
+    "Log ambient temperature, track or rig conditions, and initial baseline values",
+    "Enter actual measured temperatures and stopping distances for each cycle",
+    "Note any unusual noises, vibrations, or deviations seen during the run",
+    "Review entries for completeness, save the file, and notify the test engineer"
+   ],
+   "points": 5
+  }
+ ]
+}

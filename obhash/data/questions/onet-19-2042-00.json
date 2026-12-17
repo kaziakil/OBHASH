@@ -1,0 +1,336 @@
+{
+ "roleId": "onet-19-2042-00",
+ "reviewed": false,
+ "questions": [
+  {
+   "id": "onet-19-2042-00-01",
+   "skillId": "work-4-a-2-b-3-a-1",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 2,
+   "prompt": "When starting research on an unfamiliar sedimentary basin, why review peer-reviewed geological literature first?",
+   "options": [
+    "To avoid collecting any real field samples ever",
+    "Builds on prior work",
+    "To copy another author's map word for word",
+    "To skip checking rock types on the ground"
+   ],
+   "answerIndex": 1,
+   "explanation": "Prior studies reveal known stratigraphy, methods, and unresolved questions.",
+   "points": 1
+  },
+  {
+   "id": "onet-19-2042-00-02",
+   "skillId": "work-4-a-2-b-3-a-1",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 3,
+   "prompt": "You find two recent journal articles with conflicting age dates for the same volcanic ash layer. What should you do?",
+   "options": [
+    "Pick whichever paper has more colorful cover art",
+    "Compare their methods",
+    "Ignore both dates and guess a round number",
+    "Only trust the shorter article without checking data"
+   ],
+   "answerIndex": 1,
+   "explanation": "Methodological differences like sample prep or calibration often explain discrepancies.",
+   "points": 1
+  },
+  {
+   "id": "onet-19-2042-00-03",
+   "skillId": "work-4-a-3-b-6-c-4",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 1,
+   "prompt": "You finish a field mapping study of a fault zone and write a technical report. What belongs in the executive summary?",
+   "options": [
+    "Complete raw GPS coordinate tables spanning fifty pages",
+    "Personal notes about camping food and weather",
+    "Key findings and risks",
+    "An alphabetical list of every hammer brand used"
+   ],
+   "answerIndex": 2,
+   "explanation": "Decision-makers need core conclusions and implications immediately up front.",
+   "points": 1
+  },
+  {
+   "id": "onet-19-2042-00-04",
+   "skillId": "work-4-a-3-b-6-c-4",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 2,
+   "prompt": "When presenting seismic survey findings at a scientific conference, why include a clear scale bar and north arrow on maps?",
+   "options": [
+    "To fill empty white space around the corners",
+    "To hide the exact location of the study",
+    "To make slide fonts appear slightly larger",
+    "Shows spatial context"
+   ],
+   "answerIndex": 3,
+   "explanation": "Orientation and scale let peers interpret geological features accurately.",
+   "points": 1
+  },
+  {
+   "id": "onet-19-2042-00-05",
+   "skillId": "work-4-a-4-a-2-a-3",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 2,
+   "prompt": "When sharing landslide hazard research with local homeowners, what communication approach works best?",
+   "options": [
+    "Dense stratigraphic jargon with zero definitions",
+    "Unedited raw computer code from the slope model",
+    "Fifty-page technical appendices printed in small text",
+    "Plain language maps"
+   ],
+   "answerIndex": 3,
+   "explanation": "Accessible language and clear visuals help communities act safely.",
+   "points": 1
+  },
+  {
+   "id": "onet-19-2042-00-06",
+   "skillId": "work-4-a-4-a-2-a-3",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 3,
+   "prompt": "A city planner asks whether a published rock-fall study means their road is completely safe. How should you reply?",
+   "options": [
+    "Promise zero rock-falls will ever occur again",
+    "Tell them geology maps never contain uncertainty",
+    "Explain limits and risk",
+    "Refuse to discuss anything outside academic journals"
+   ],
+   "answerIndex": 2,
+   "explanation": "Communicating probabilities and limitations supports sound planning.",
+   "points": 1
+  },
+  {
+   "id": "onet-19-2042-00-07",
+   "skillId": "excel",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 1,
+   "prompt": "In Excel, you have 250 rock core assay measurements and want to quickly find the average gold grade per drill hole. Which tool helps?",
+   "options": [
+    "Manually averaging rows with a desk calculator",
+    "Changing font colors for each drill hole name",
+    "PivotTable",
+    "Deleting rows until only one hole remains"
+   ],
+   "answerIndex": 2,
+   "explanation": "PivotTables group and summarize large geochemical datasets rapidly.",
+   "points": 1
+  },
+  {
+   "id": "onet-19-2042-00-08",
+   "skillId": "excel",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 2,
+   "prompt": "You want to plot rock porosity versus permeability on an Excel chart to inspect their relationship. Which chart type fits best?",
+   "options": [
+    "Pie chart dividing total porosity into colored slices",
+    "Radar chart linking random sample ID numbers",
+    "Stacked bar chart of unrelated sample dates",
+    "Scatter plot"
+   ],
+   "answerIndex": 3,
+   "explanation": "Scatter plots reveal correlations and outliers between two numeric variables.",
+   "points": 1
+  },
+  {
+   "id": "onet-19-2042-00-09",
+   "skillId": "sw-microsoft-powerpoint",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 2,
+   "prompt": "When building a PowerPoint slide showing cross-sectional rock layers, what makes it easiest to read from the back row?",
+   "options": [
+    "Tiny eight-point gray text on dark brown rock",
+    "Distinct colors and labels",
+    "Overlapping paragraphs covering the entire diagram",
+    "Flashing transitions cycling across every rock bed"
+   ],
+   "answerIndex": 1,
+   "explanation": "High contrast and concise labels clarify subsurface geometry rapidly.",
+   "points": 1
+  },
+  {
+   "id": "onet-19-2042-00-10",
+   "skillId": "sw-microsoft-powerpoint",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 3,
+   "prompt": "Your PowerPoint presentation contains complex geochemical plots for an exploration team. What should the slide title state?",
+   "options": [
+    "Main takeaway",
+    "Just the generic single word 'Data' alone",
+    "The exact file name saved on your laptop",
+    "The date you installed the charting software"
+   ],
+   "answerIndex": 0,
+   "explanation": "Action titles focus the audience immediately on what the plot proves.",
+   "points": 1
+  },
+  {
+   "id": "onet-19-2042-00-11",
+   "skillId": "onet-geography",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 1,
+   "prompt": "On a topographic map, closely spaced contour lines across a hillside indicate what physical feature?",
+   "options": [
+    "A completely flat valley floor with calm water",
+    "A deep underground cave filled with gas",
+    "An official boundary line between two counties",
+    "Steep slope"
+   ],
+   "answerIndex": 3,
+   "explanation": "Rapidly changing elevation packs contour lines tightly together.",
+   "points": 1
+  },
+  {
+   "id": "onet-19-2042-00-12",
+   "skillId": "onet-geography",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 2,
+   "prompt": "Why do coastal regions near tectonic plate boundaries generally experience more frequent earthquakes than plate interiors?",
+   "options": [
+    "Stress builds at edges",
+    "Ocean tides push solid mountains up every hour",
+    "Beach sand contains higher levels of iron ore",
+    "Coastal weather storms shake deep bedrock daily"
+   ],
+   "answerIndex": 0,
+   "explanation": "Tectonic plate movement concentrates strain along active boundaries.",
+   "points": 1
+  },
+  {
+   "id": "onet-19-2042-00-13",
+   "skillId": "onet-mathematics",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 2,
+   "prompt": "A tilted sedimentary rock bed dips 30 degrees downward from horizontal. If you measure 100 meters along the bed, what is the vertical drop?",
+   "options": [
+    "50 meters",
+    "100 meters by ignoring the tilt angle completely",
+    "86.6 meters by using cosine instead of sine",
+    "30 meters by copying the degree number directly"
+   ],
+   "answerIndex": 0,
+   "explanation": "Vertical drop equals distance times sin(30 degrees), which is 50 meters.",
+   "points": 1
+  },
+  {
+   "id": "onet-19-2042-00-14",
+   "skillId": "onet-mathematics",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 3,
+   "prompt": "A geological map has a scale of 1 to 50,000. How many actual meters on the ground does 2 centimeters on the map represent?",
+   "options": [
+    "100 meters by dropping one zero too many",
+    "500 meters by using only one centimeter distance",
+    "1,000 meters",
+    "10,000 meters by multiplying by five hundred"
+   ],
+   "answerIndex": 2,
+   "explanation": "Two cm times 50,000 equals 100,000 cm, or 1,000 meters.",
+   "points": 1
+  },
+  {
+   "id": "onet-19-2042-00-15",
+   "skillId": "onet-reading-comprehension",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 1,
+   "prompt": "You read a geotechnical report noting soils are 'moderately weathered and fractured.' What does this imply for slope stability?",
+   "options": [
+    "The rock is completely unbreakable solid granite",
+    "Reduced rock strength",
+    "Water cannot penetrate anywhere into the ground",
+    "The slope needs zero inspection after heavy rain"
+   ],
+   "answerIndex": 1,
+   "explanation": "Weathering and fractures weaken rock and allow water infiltration.",
+   "points": 1
+  },
+  {
+   "id": "onet-19-2042-00-16",
+   "skillId": "onet-reading-comprehension",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 2,
+   "prompt": "A mineral exploration summary states that a core sample 'shows strong alteration.' What does that phrase tell a geoscientist?",
+   "options": [
+    "Chemical change occurred",
+    "The cardboard sample box was damaged in transit",
+    "The drill rig ran out of fuel mid-shift",
+    "The rocks were never exposed to fluids"
+   ],
+   "answerIndex": 0,
+   "explanation": "Alteration indicates past fluid-rock reactions that can guide ore studies.",
+   "points": 1
+  },
+  {
+   "id": "onet-19-2042-00-17",
+   "skillId": "work-4-a-3-b-6-c-4",
+   "form": "A",
+   "type": "short",
+   "difficulty": 2,
+   "prompt": "Outline the key sections and visuals needed in a technical report summarizing a regional geological field survey.",
+   "checklist": [
+    "Include an executive summary, objectives, and regional geologic setting",
+    "Document field methods, sampling locations, rock units, and structural data",
+    "Present geologic maps, cross-sections, interpretations, and key recommendations"
+   ],
+   "points": 3
+  },
+  {
+   "id": "onet-19-2042-00-18",
+   "skillId": "work-4-a-4-a-2-a-3",
+   "form": "A",
+   "type": "short",
+   "difficulty": 2,
+   "prompt": "Describe how you would communicate complex earthquake hazard findings to non-specialist emergency planners.",
+   "checklist": [
+    "Translate seismic probabilities and terms into plain, actionable risk levels",
+    "Use clear color-coded hazard maps highlighting critical infrastructure zones",
+    "State uncertainties, assumptions, and practical preparedness takeaways clearly"
+   ],
+   "points": 3
+  },
+  {
+   "id": "onet-19-2042-00-19",
+   "skillId": "excel",
+   "form": "A",
+   "type": "short",
+   "difficulty": 2,
+   "prompt": "Explain how you would set up an Excel workbook to store and analyze geochemical assay samples from a field campaign.",
+   "checklist": [
+    "Store raw lab assays in one structured table with sample IDs, coordinates, and units",
+    "Use validation rules and conditional formatting to flag missing or anomalous values",
+    "Build summary tabs with PivotTables, averages, and scatter or distribution charts"
+   ],
+   "points": 3
+  },
+  {
+   "id": "onet-19-2042-00-20",
+   "skillId": "work-4-a-2-b-3-a-1",
+   "form": "A",
+   "type": "practical",
+   "difficulty": 3,
+   "prompt": "Practical task: Outline your workflow to conduct a thorough literature review before starting a field study of a poorly mapped fault zone.",
+   "checklist": [
+    "Define clear search terms, geographic bounds, and key geological questions",
+    "Search peer-reviewed journals, geological surveys, theses, and historical maps",
+    "Screen sources for relevance, recency, data quality, and peer-review rigor",
+    "Synthesize known rock units, fault history, conflicting ideas, and data gaps",
+    "Record citations systematically and use gaps to design targeted field checks"
+   ],
+   "points": 5
+  }
+ ]
+}

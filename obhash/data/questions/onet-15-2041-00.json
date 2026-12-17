@@ -1,0 +1,336 @@
+{
+ "roleId": "onet-15-2041-00",
+ "reviewed": false,
+ "questions": [
+  {
+   "id": "onet-15-2041-00-01",
+   "skillId": "work-4-a-2-a-4-d-2",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 2,
+   "prompt": "A scatter plot shows that ice cream sales and sunburn cases rise together. What is the best conclusion?",
+   "options": [
+    "Ice cream sales cause sunburn in customers",
+    "Sunburn makes people buy more ice cream",
+    "Both may be driven by hot weather",
+    "The data must have been recorded incorrectly"
+   ],
+   "answerIndex": 2,
+   "explanation": "A third factor, such as hot weather, can drive both. A link between two things does not show that one causes the other.",
+   "points": 1
+  },
+  {
+   "id": "onet-15-2041-00-02",
+   "skillId": "work-4-a-2-a-4-d-2",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 3,
+   "prompt": "Average income in two regions is the same, but one region's incomes vary much more. What should you report?",
+   "options": [
+    "Only the averages, since they are equal in both regions",
+    "The averages and a measure of spread for each region",
+    "Only the highest income in each region of the study",
+    "Only the region with the larger spread in incomes"
+   ],
+   "answerIndex": 1,
+   "explanation": "Equal averages can hide very different distributions. A spread measure shows the difference.",
+   "points": 1
+  },
+  {
+   "id": "onet-15-2041-00-03",
+   "skillId": "work-4-a-2-a-1-j-1",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 1,
+   "prompt": "A survey of customer satisfaction was sent by email, and 90% of replies came from people who like the product. What is the main concern?",
+   "options": [
+    "The sample is too large to analyse correctly",
+    "Non-response may bias the result",
+    "Satisfied people always give accurate answers",
+    "Email surveys cannot be used for satisfaction"
+   ],
+   "answerIndex": 1,
+   "explanation": "If mostly happy customers respond, the result will look better than the whole customer group. That is non-response bias.",
+   "points": 1
+  },
+  {
+   "id": "onet-15-2041-00-04",
+   "skillId": "work-4-a-2-a-1-j-1",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 2,
+   "prompt": "A study compares two teaching methods, but the pupils chose the method themselves. How does this affect the study?",
+   "options": [
+    "It makes the study stronger, since pupils feel in control",
+    "It does not matter, since both groups are large",
+    "It is better than a random choice, because it is fair",
+    "Differences may come from who chose which method"
+   ],
+   "answerIndex": 3,
+   "explanation": "Self-selection means the groups may differ in other ways. Random assignment avoids that bias.",
+   "points": 1
+  },
+  {
+   "id": "onet-15-2041-00-05",
+   "skillId": "work-4-a-2-b-1-d-10",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 2,
+   "prompt": "You are asked which test to use to compare the average of two independent groups with roughly normal data. Which fits?",
+   "options": [
+    "A two-sample t-test",
+    "A chi-square test of independence for counts",
+    "A correlation between the two group labels",
+    "A pie chart comparing the two group totals"
+   ],
+   "answerIndex": 0,
+   "explanation": "The two-sample t-test compares means of two independent groups. Chi-square is for counts in categories.",
+   "points": 1
+  },
+  {
+   "id": "onet-15-2041-00-06",
+   "skillId": "work-4-a-2-b-1-d-10",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 3,
+   "prompt": "You want to test whether two categories, such as region and product choice, are related. Which method fits?",
+   "options": [
+    "A t-test on the product names",
+    "A chi-square test on the table of counts",
+    "The mean of the region names",
+    "A line chart of the product names"
+   ],
+   "answerIndex": 1,
+   "explanation": "The chi-square test checks whether counts in two categorical variables are related.",
+   "points": 1
+  },
+  {
+   "id": "onet-15-2041-00-07",
+   "skillId": "python-pandas",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 1,
+   "prompt": "In Python with pandas, which line gives the mean of the column `score` for each `group`?",
+   "options": [
+    "df.groupby('group')['score'].mean()",
+    "df['group'].mean('score')",
+    "df.mean(group='score')",
+    "df.score.group().average"
+   ],
+   "answerIndex": 0,
+   "explanation": "groupby splits by group, and then mean takes the average of score within each group. The others are not valid pandas calls.",
+   "points": 1
+  },
+  {
+   "id": "onet-15-2041-00-08",
+   "skillId": "python-pandas",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 2,
+   "prompt": "A Python script reads a column that has some blank cells, and its mean comes out as NaN. What is the best response?",
+   "options": [
+    "Replace all blanks with 0, to complete the column",
+    "Delete the whole column from the table",
+    "Check how the blanks arose, then decide how to handle them",
+    "Round the result so that it is no longer NaN"
+   ],
+   "answerIndex": 2,
+   "explanation": "The reason for the blanks decides the right method, such as removal or filling. Filling with 0 can distort the mean.",
+   "points": 1
+  },
+  {
+   "id": "onet-15-2041-00-09",
+   "skillId": "sql",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 2,
+   "prompt": "A table `visits` has user_id, page and visit_date. Which SQL gives the number of visits per page, most first?",
+   "options": [
+    "SELECT COUNT(page) FROM visits ORDER BY user_id;",
+    "SELECT page, user_id FROM visits GROUP BY COUNT(*);",
+    "SELECT page FROM visits WHERE COUNT(*) DESC;",
+    "SELECT page, COUNT(*) FROM visits GROUP BY page ORDER BY COUNT(*) DESC;"
+   ],
+   "answerIndex": 3,
+   "explanation": "Group by page, count the rows and sort the counts in descending order. The others misuse the clauses.",
+   "points": 1
+  },
+  {
+   "id": "onet-15-2041-00-10",
+   "skillId": "sql",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 3,
+   "prompt": "You need to remove duplicate rows from a result of user ids. Which SQL keyword helps?",
+   "options": [
+    "REPEAT",
+    "UNIQUEORDER",
+    "SINGLE",
+    "DISTINCT"
+   ],
+   "answerIndex": 3,
+   "explanation": "SELECT DISTINCT returns each different value once. The others are not SQL keywords for this.",
+   "points": 1
+  },
+  {
+   "id": "onet-15-2041-00-11",
+   "skillId": "onet-mathematics",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 1,
+   "prompt": "A data set has a mean of 20 and a standard deviation of 5. About what share of values in a normal distribution lies between 15 and 25?",
+   "options": [
+    "About 50%",
+    "About 95%",
+    "About 68%",
+    "About 99.7%"
+   ],
+   "answerIndex": 2,
+   "explanation": "In a normal distribution, about 68% of values lie within 1 standard deviation of the mean.",
+   "points": 1
+  },
+  {
+   "id": "onet-15-2041-00-12",
+   "skillId": "onet-mathematics",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 2,
+   "prompt": "A coin is fair. What is the chance of getting heads on two tosses in a row?",
+   "options": [
+    "0.25",
+    "0.5",
+    "0.75",
+    "1"
+   ],
+   "answerIndex": 0,
+   "explanation": "Independent events multiply: 0.5 x 0.5 = 0.25. A chance of 0.5 is for one toss.",
+   "points": 1
+  },
+  {
+   "id": "onet-15-2041-00-13",
+   "skillId": "onet-computers-and-electronics",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 2,
+   "prompt": "A data set has 2 million rows and your analysis runs out of memory. What is a good approach?",
+   "options": [
+    "Delete half of the columns at random",
+    "Print the data to check it is correct",
+    "Run the program again until it works",
+    "Process in chunks or use a tool made for large data"
+   ],
+   "answerIndex": 3,
+   "explanation": "Working in chunks, or using a database or big data tool, reduces memory use. Random deletion damages the analysis.",
+   "points": 1
+  },
+  {
+   "id": "onet-15-2041-00-14",
+   "skillId": "onet-computers-and-electronics",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 3,
+   "prompt": "Which file format keeps the exact values and can be read by almost any statistical software?",
+   "options": [
+    "A screenshot of the table",
+    "CSV",
+    "A photo of a printout",
+    "A word-processing document"
+   ],
+   "answerIndex": 1,
+   "explanation": "CSV is plain text with separated values that most tools read. The others are not machine-readable data.",
+   "points": 1
+  },
+  {
+   "id": "onet-15-2041-00-15",
+   "skillId": "work-4-a-2-b-2-o-14",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 1,
+   "prompt": "You want to show the share of customers in 5 age groups to a non-technical audience. Which is the clearest chart?",
+   "options": [
+    "A 3D pie chart with five thin slices",
+    "A line chart that joins the five groups",
+    "A simple bar chart with labelled bars",
+    "A table of the raw data for every customer"
+   ],
+   "answerIndex": 2,
+   "explanation": "Bars are easy to compare. A line implies a trend between groups, and raw data is too detailed.",
+   "points": 1
+  },
+  {
+   "id": "onet-15-2041-00-16",
+   "skillId": "work-4-a-2-b-2-o-14",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 2,
+   "prompt": "A chart's vertical axis starts at 90 instead of 0, which makes a 2-point difference look large. What is the problem?",
+   "options": [
+    "It exaggerates the difference between the bars",
+    "It hides the labels of the bars",
+    "It makes the chart too wide to read",
+    "There is no problem, since the data is correct"
+   ],
+   "answerIndex": 0,
+   "explanation": "A truncated axis makes small changes look big. For bar charts the axis should usually start at zero.",
+   "points": 1
+  },
+  {
+   "id": "onet-15-2041-00-17",
+   "skillId": "work-4-a-2-a-1-j-1",
+   "form": "A",
+   "type": "short",
+   "difficulty": 2,
+   "prompt": "A study claims 'Method A is better' after a 3% difference in a sample of 20 per group. Explain how you would evaluate the claim.",
+   "checklist": [
+    "Checks whether the difference is statistically significant and how large the uncertainty is",
+    "Considers whether the sample size is adequate and whether the groups were comparable",
+    "Looks at how the data was collected and notes limits before accepting or rejecting the claim"
+   ],
+   "points": 3
+  },
+  {
+   "id": "onet-15-2041-00-18",
+   "skillId": "work-4-a-2-b-1-d-10",
+   "form": "A",
+   "type": "short",
+   "difficulty": 2,
+   "prompt": "A team wants to know whether a new drug works. Explain how you would choose the method of analysis.",
+   "checklist": [
+    "Defines the question and the outcome measure, such as a change in blood pressure",
+    "Considers the data type and design, such as groups, pairs or repeated measures",
+    "Chooses a method with its assumptions, and plans how to check them"
+   ],
+   "points": 3
+  },
+  {
+   "id": "onet-15-2041-00-19",
+   "skillId": "python-pandas",
+   "form": "A",
+   "type": "short",
+   "difficulty": 2,
+   "prompt": "A Python script should read a CSV of survey scores and print the mean, median and standard deviation by group. Describe how you would write it.",
+   "checklist": [
+    "Reads the file with pandas and checks for missing or invalid values",
+    "Groups by the group column",
+    "Computes mean, median and standard deviation, and prints a clear table"
+   ],
+   "points": 3
+  },
+  {
+   "id": "onet-15-2041-00-20",
+   "skillId": "work-4-a-2-a-4-d-2",
+   "form": "A",
+   "type": "practical",
+   "difficulty": 3,
+   "prompt": "Practical task: A hospital wants to know whether a new scheduling system reduced waiting times. Describe, in order, how you would plan and run the analysis.",
+   "checklist": [
+    "Defines the question and measures, such as average waiting time before and after",
+    "Collects the data and checks its quality and any other changes over the period",
+    "Chooses the method, such as a before-and-after comparison, and states its assumptions",
+    "Runs the analysis and tests how sensitive the result is",
+    "Reports the result with graphs, size of the effect and limits, in plain language"
+   ],
+   "points": 5
+  }
+ ]
+}

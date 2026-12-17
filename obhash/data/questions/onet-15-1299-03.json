@@ -1,0 +1,336 @@
+{
+ "roleId": "onet-15-1299-03",
+ "reviewed": false,
+ "questions": [
+  {
+   "id": "onet-15-1299-03-01",
+   "skillId": "work-4-a-3-b-2-f-1",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 2,
+   "prompt": "A department keeps customer files in three different systems with different naming. What should you do first?",
+   "options": [
+    "Agree on one naming rule for them",
+    "Move all files into one folder and sort them by date of upload",
+    "Ask each person to keep using the name they like best",
+    "Delete the older files so that fewer names are needed"
+   ],
+   "answerIndex": 0,
+   "explanation": "One naming rule makes files easy to find across all systems. Moving or deleting files does not fix inconsistent names.",
+   "points": 1
+  },
+  {
+   "id": "onet-15-1299-03-02",
+   "skillId": "work-4-a-3-b-2-f-1",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 3,
+   "prompt": "Staff say it takes too long to find signed contracts. You can change one thing about how documents are kept. What helps most?",
+   "options": [
+    "Ask staff to scan more contracts into the system each week",
+    "Tag each contract with its type and party",
+    "Move the contracts to a larger file server with more space",
+    "Rename the folder where contracts are stored every few months"
+   ],
+   "answerIndex": 1,
+   "explanation": "Tags for type and party let people search and filter contracts. More scanning or more disk space does not make them easier to find.",
+   "points": 1
+  },
+  {
+   "id": "onet-15-1299-03-03",
+   "skillId": "work-4-a-3-b-1-f-7",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 1,
+   "prompt": "A team asks for a list of data that must be cleaned before it is analysed. Which is a normal cleaning step?",
+   "options": [
+    "Removing every record that has an unusual value in it",
+    "Changing the values until the totals look as expected",
+    "Deleting the original data after the cleaning is finished",
+    "Removing exact duplicate records"
+   ],
+   "answerIndex": 3,
+   "explanation": "Exact duplicates are a normal cleaning target because they count the same thing twice. Removing unusual values or changing numbers to fit expectations distorts the data.",
+   "points": 1
+  },
+  {
+   "id": "onet-15-1299-03-04",
+   "skillId": "work-4-a-3-b-1-f-7",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 2,
+   "prompt": "Dates in a spreadsheet are typed as 3/4/24, 2024-04-03 and 'April 3rd'. What is the best fix before analysing them?",
+   "options": [
+    "Leave them as they are and let each reader work them out",
+    "Delete the rows that have the longer date written out",
+    "Change all dates to the first of the month for simplicity",
+    "Convert them all to one date format"
+   ],
+   "answerIndex": 3,
+   "explanation": "One date format lets sorting and calculations work. Mixed formats lead to errors and wrong order.",
+   "points": 1
+  },
+  {
+   "id": "onet-15-1299-03-05",
+   "skillId": "work-4-a-3-b-2-a-7",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 2,
+   "prompt": "You must show whether documents are being filed on time. Which measure fits best?",
+   "options": [
+    "The total number of documents in the system at the month end",
+    "The number of people who have logged in to the system this week",
+    "The size of the storage space that the system takes up",
+    "The share of documents filed within the agreed number of days"
+   ],
+   "answerIndex": 3,
+   "explanation": "The share filed on time shows whether people meet the deadline. Counts of documents, logins or storage say nothing about timeliness.",
+   "points": 1
+  },
+  {
+   "id": "onet-15-1299-03-06",
+   "skillId": "work-4-a-3-b-2-a-7",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 3,
+   "prompt": "A manager wants a measure for the search quality of a document system. Which is the most useful?",
+   "options": [
+    "How often users find the right document on the first search",
+    "How many search words the system can store in its index",
+    "How many staff attended the training about the new system",
+    "How many documents have been added in the past year"
+   ],
+   "answerIndex": 0,
+   "explanation": "If users usually find the right document first time, search works well. Index size, training and growth do not show quality.",
+   "points": 1
+  },
+  {
+   "id": "onet-15-1299-03-07",
+   "skillId": "excel",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 1,
+   "prompt": "In Excel, you want to know how many documents are marked 'Confidential' in column C. Which formula works?",
+   "options": [
+    "=SUM(C:C,\"Confidential\")",
+    "=IF(C:C,\"Confidential\")",
+    "=COUNTIF(C:C,\"Confidential\")",
+    "=LOOKUP(\"Confidential\",C)"
+   ],
+   "answerIndex": 2,
+   "explanation": "COUNTIF counts the cells that equal the text. SUM adds numbers, and the other formulas do not count matches.",
+   "points": 1
+  },
+  {
+   "id": "onet-15-1299-03-08",
+   "skillId": "excel",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 2,
+   "prompt": "Your document list in Excel has a column of types and you want a table with the number of documents per type. Which feature does this quickly?",
+   "options": [
+    "A merge of all the cells in the column",
+    "A password on the sheet to prevent errors",
+    "A pivot table",
+    "A hidden column with the types written again"
+   ],
+   "answerIndex": 2,
+   "explanation": "A pivot table summarises how many rows fall in each type in a few clicks. Merging cells or hiding columns does not count anything.",
+   "points": 1
+  },
+  {
+   "id": "onet-15-1299-03-09",
+   "skillId": "sw-microsoft-powerpoint",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 2,
+   "prompt": "You present a new filing rule to staff on three slides. Which slide design helps staff remember it?",
+   "options": [
+    "A page of text that explains the rule in full legal wording",
+    "One short rule per slide, with an example",
+    "Many animations so that staff stay awake during the talk",
+    "A slide with only the company logo and the rule name"
+   ],
+   "answerIndex": 1,
+   "explanation": "One short rule and an example per slide is easy to recall. Dense legal text or animation does not help memory.",
+   "points": 1
+  },
+  {
+   "id": "onet-15-1299-03-10",
+   "skillId": "sw-microsoft-powerpoint",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 3,
+   "prompt": "Your audience is senior managers who have only five minutes. What should the opening slide of your presentation say?",
+   "options": [
+    "The full history of the document system over the past ten years",
+    "The decision needed and the main reason for it",
+    "A list of every person who worked on the project so far",
+    "An apology for the time it will take to explain the details"
+   ],
+   "answerIndex": 1,
+   "explanation": "Senior managers with little time need the decision and the reason first. History and lists of names take their time without helping.",
+   "points": 1
+  },
+  {
+   "id": "onet-15-1299-03-11",
+   "skillId": "onet-administration-and-management",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 1,
+   "prompt": "A company must keep invoices for seven years, then destroy them. What is the best way to handle this?",
+   "options": [
+    "Keep everything forever, so nothing is ever lost by mistake",
+    "Let each employee decide when to delete their own invoices",
+    "Set a retention rule and review it on a schedule",
+    "Delete all invoices at the end of each year to save space"
+   ],
+   "answerIndex": 2,
+   "explanation": "A retention rule with regular review meets the seven-year rule and the destruction step. Keeping forever or deleting early both break the rule.",
+   "points": 1
+  },
+  {
+   "id": "onet-15-1299-03-12",
+   "skillId": "onet-administration-and-management",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 2,
+   "prompt": "Who should decide how long a type of record is kept?",
+   "options": [
+    "The person who happens to have the most free storage space",
+    "The most recent employee to join the team",
+    "The records owner with legal and compliance advice",
+    "The software supplier, because it built the system"
+   ],
+   "answerIndex": 2,
+   "explanation": "The owner knows the business need, and legal advice covers the rules. Storage space, seniority or a supplier do not decide that.",
+   "points": 1
+  },
+  {
+   "id": "onet-15-1299-03-13",
+   "skillId": "onet-computers-and-electronics",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 2,
+   "prompt": "Several staff members need to see files about payroll, but only a few should edit them. What is the best setup?",
+   "options": [
+    "Give view access to the group and edit access only to those who need it",
+    "Give everyone edit access so that nobody has to ask for it",
+    "Give one person the password and ask them to share files",
+    "Put the files in a public folder and trust people not to change them"
+   ],
+   "answerIndex": 0,
+   "explanation": "Least privilege gives access only as needed, so few can edit. Shared passwords and public folders are unsafe.",
+   "points": 1
+  },
+  {
+   "id": "onet-15-1299-03-14",
+   "skillId": "onet-computers-and-electronics",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 3,
+   "prompt": "A user emails a confidential file to a personal account to read it at home. What is the best response?",
+   "options": [
+    "Ignore it, because it was only one file and nothing went wrong",
+    "Tell the user to delete the file and take no further action",
+    "Block the user’s email and send a report to everyone in the team",
+    "Explain the risk and show the approved way to work remotely"
+   ],
+   "answerIndex": 3,
+   "explanation": "Explaining the risk and showing a safe way fixes the cause. Ignoring it, or only deleting the file, leaves the habit in place.",
+   "points": 1
+  },
+  {
+   "id": "onet-15-1299-03-15",
+   "skillId": "onet-reading-comprehension",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 1,
+   "prompt": "An email says, 'The policy changed on page 3. The old limit no longer applies, except for contracts.' What should you take from it?",
+   "options": [
+    "The old limit no longer applies to any document",
+    "The old limit applies to contracts only",
+    "The old limit applies to every document except contracts",
+    "The policy has not changed at all since the last version"
+   ],
+   "answerIndex": 1,
+   "explanation": "The note changes the old limit but keeps it for contracts. So the old limit applies to contracts only, and the rest follow the new rule.",
+   "points": 1
+  },
+  {
+   "id": "onet-15-1299-03-16",
+   "skillId": "onet-reading-comprehension",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 2,
+   "prompt": "A procedure says, 'Archive a record once it has been closed for 90 days, unless a hold is active.' A record closed 120 days ago has an active hold. What do you do?",
+   "options": [
+    "Do not archive it",
+    "Archive it, because it has been closed for more than 90 days",
+    "Delete it, because it is older than 90 days",
+    "Archive it and remove the hold afterwards"
+   ],
+   "answerIndex": 0,
+   "explanation": "The hold is the exception, so the record must not be archived even after 90 days. Archiving or deleting would break the policy.",
+   "points": 1
+  },
+  {
+   "id": "onet-15-1299-03-17",
+   "skillId": "work-4-a-3-b-1-f-7",
+   "form": "A",
+   "type": "short",
+   "difficulty": 2,
+   "prompt": "Your team has three systems that hold records. Describe how you would write a procedure for managing documents across all of them.",
+   "checklist": [
+    "Lists the types of records and who owns each type",
+    "Sets clear rules for naming, storing, access and keeping or destroying them",
+    "Includes training and a way to check that people follow the procedure"
+   ],
+   "points": 3
+  },
+  {
+   "id": "onet-15-1299-03-18",
+   "skillId": "work-4-a-3-b-2-a-7",
+   "form": "A",
+   "type": "short",
+   "difficulty": 2,
+   "prompt": "Many reports have the same customer spelled in different ways. Explain how you would prepare the data for analysis.",
+   "checklist": [
+    "Standardises names, for example by fixing case, spaces and spelling",
+    "Finds and merges duplicates in a careful way, keeping a record of the changes",
+    "Checks a sample of the result against the original data"
+   ],
+   "points": 3
+  },
+  {
+   "id": "onet-15-1299-03-19",
+   "skillId": "excel",
+   "form": "A",
+   "type": "short",
+   "difficulty": 2,
+   "prompt": "Your department wants to cut search time in the document system. Explain how you would test a spreadsheet of search results in Excel.",
+   "checklist": [
+    "Records how long searches take before the change",
+    "Uses formulas, such as AVERAGE or a pivot table, to summarise the times",
+    "Compares the results after the change and checks that the sample is large enough"
+   ],
+   "points": 3
+  },
+  {
+   "id": "onet-15-1299-03-20",
+   "skillId": "work-4-a-3-b-2-f-1",
+   "form": "A",
+   "type": "practical",
+   "difficulty": 3,
+   "prompt": "Practical task: Your company is moving 50,000 old documents into a new management system. Describe, in order, how you would plan and carry out the move.",
+   "checklist": [
+    "Takes stock of the documents and decides what to keep, archive or destroy",
+    "Defines the classification, naming and access rules for the new system",
+    "Tests the move with a small sample and fixes any problems",
+    "Moves the rest in stages, checking that counts and access match",
+    "Trains staff, records what was done and keeps the old system until the move is confirmed"
+   ],
+   "points": 5
+  }
+ ]
+}

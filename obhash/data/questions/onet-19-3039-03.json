@@ -1,0 +1,336 @@
+{
+ "roleId": "onet-19-3039-03",
+ "reviewed": false,
+ "questions": [
+  {
+   "id": "onet-19-3039-03-01",
+   "skillId": "work-4-a-1-a-1-l-3",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 2,
+   "prompt": "Before evaluating a patient with epilepsy for brain surgery, what interview topic is essential?",
+   "options": [
+    "Their favorite sports teams from high school",
+    "Which movies they enjoy watching on weekends",
+    "Whether they prefer tea or coffee in the morning",
+    "Seizure frequency, triggers, and memory impact"
+   ],
+   "answerIndex": 3,
+   "explanation": "Seizure history, frequency, and daily impact establish a clinical baseline for surgical planning. Leisure preferences do not inform neurological risk.",
+   "points": 1
+  },
+  {
+   "id": "onet-19-3039-03-02",
+   "skillId": "work-4-a-1-a-1-l-3",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 3,
+   "prompt": "A child struggles in school after a head injury. Who should you interview besides the child to map functional change?",
+   "options": [
+    "Only the child during a ten-minute hallway chat",
+    "Both parents and teachers",
+    "Classmates who sit near the child at lunch",
+    "The school bus driver only once a year"
+   ],
+   "answerIndex": 1,
+   "explanation": "Parents and teachers observe attention, memory, and behavior in structured settings before and after injury. Comparing both gives the clearest picture.",
+   "points": 1
+  },
+  {
+   "id": "onet-19-3039-03-03",
+   "skillId": "work-4-a-3-b-6-c-4",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 1,
+   "prompt": "A neurosurgeon reads your pre-surgical evaluation report. What should be highlighted clearly near the end?",
+   "options": [
+    "Every blank answer sheet attached in random order",
+    "Cognitive risks, strengths, and surgery notes",
+    "Personal stories about unrelated clinic patients",
+    "Only the total time spent walking to the room"
+   ],
+   "answerIndex": 1,
+   "explanation": "Surgeons need clear risk-benefit insights on memory, language, and recovery potential. Unrelated details bury critical clinical information.",
+   "points": 1
+  },
+  {
+   "id": "onet-19-3039-03-04",
+   "skillId": "work-4-a-3-b-6-c-4",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 2,
+   "prompt": "Your report combines test data from two languages for a bilingual patient. What must you clearly note?",
+   "options": [
+    "Language proficiency, test language, and norm limits",
+    "Nothing about language so the report stays shorter",
+    "That bilingual patients always score lower by default",
+    "Only the scores from the weaker language subtests"
+   ],
+   "answerIndex": 0,
+   "explanation": "Language background strongly affects verbal and timed test scores, so noting norm limits prevents misdiagnosis. Omitting it distorts clinical judgment.",
+   "points": 1
+  },
+  {
+   "id": "onet-19-3039-03-05",
+   "skillId": "work-4-a-4-c-2-b-3",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 2,
+   "prompt": "During a visual-motor task, a patient with hand tremor struggles to hold the pencil. How should you handle this?",
+   "options": [
+    "Tell the patient to rush faster through the page",
+    "Leave the tremor unmentioned when reporting low scores",
+    "Record the motor barrier and read speed cautiously",
+    "Score every unfinished line as a cognitive error"
+   ],
+   "answerIndex": 2,
+   "explanation": "Physical motor limits can lower scores independently of brain processing. Documenting the tremor prevents mistaking a movement issue for cognitive decline.",
+   "points": 1
+  },
+  {
+   "id": "onet-19-3039-03-06",
+   "skillId": "work-4-a-4-c-2-b-3",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 3,
+   "prompt": "You test a patient before and three months after deep brain stimulation. How should you minimize practice effects?",
+   "options": [
+    "Use only verbal opinions and skip objective tests",
+    "Use alternate validated forms when they are available",
+    "Give the exact same word list three times daily",
+    "Let the patient keep the test booklet at home"
+   ],
+   "answerIndex": 1,
+   "explanation": "Alternate forms reduce artificial score gains from remembering earlier items. Keeping the booklet at home completely invalidates follow-up testing.",
+   "points": 1
+  },
+  {
+   "id": "onet-19-3039-03-07",
+   "skillId": "onet-psychology",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 1,
+   "prompt": "After a left-hemisphere stroke, a patient understands speech well but speaks in short, effortful phrases. Which area is likely affected?",
+   "options": [
+    "Primary visual cortex",
+    "Expressive language network",
+    "Basic balance reflexes",
+    "Long-term smell memory"
+   ],
+   "answerIndex": 1,
+   "explanation": "Effortful, non-fluent speech with intact comprehension points to expressive language disruption. Vision and smell are separate systems.",
+   "points": 1
+  },
+  {
+   "id": "onet-19-3039-03-08",
+   "skillId": "onet-psychology",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 2,
+   "prompt": "A patient with a traumatic brain injury gets overwhelmed in noisy rooms and cannot finish two tasks at once. Which skill is most reduced?",
+   "options": [
+    "Divided and selective attention",
+    "Remote childhood word knowledge",
+    "Basic facial emotion recognition",
+    "Simple reflex finger tapping"
+   ],
+   "answerIndex": 0,
+   "explanation": "Filtering noise and multitasking rely on selective and divided attention, which are commonly vulnerable after brain injury.",
+   "points": 1
+  },
+  {
+   "id": "onet-19-3039-03-09",
+   "skillId": "onet-therapy-and-counseling",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 2,
+   "prompt": "A patient recovering from a stroke feels discouraged by slower word-finding. Which response supports adjustment?",
+   "options": [
+    "Promise full recovery by the end of this week",
+    "Tell the patient to stop speaking in public groups",
+    "Validate the frustration and teach pacing strategies",
+    "Dismiss the concern as unimportant compared to walking"
+   ],
+   "answerIndex": 2,
+   "explanation": "Validating feelings while teaching practical compensation builds confidence and realistic hope. False promises erode trust.",
+   "points": 1
+  },
+  {
+   "id": "onet-19-3039-03-10",
+   "skillId": "onet-therapy-and-counseling",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 3,
+   "prompt": "A spouse asks how to handle repeated questions from a partner with progressive memory loss. What is the best advice?",
+   "options": [
+    "Correct the partner firmly every time they repeat",
+    "Ignore the partner until they stop asking aloud",
+    "Respond calmly with brief answers and visual reminders",
+    "Quiz the partner daily to force better recall"
+   ],
+   "answerIndex": 2,
+   "explanation": "Calm brief answers and visual cues reduce distress and conflict. Quizzing or correcting firmly increases frustration and anxiety.",
+   "points": 1
+  },
+  {
+   "id": "onet-19-3039-03-11",
+   "skillId": "empathy",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 1,
+   "prompt": "A patient begins crying when talking about losing their driver's license after a seizure. What is the best immediate response?",
+   "options": [
+    "Pause, acknowledge the loss, and offer a quiet moment",
+    "Rush immediately into the next timed memory subtest",
+    "Say it is not a big deal since buses exist",
+    "Look at your watch and ask them to stop crying"
+   ],
+   "answerIndex": 0,
+   "explanation": "Losing independence is deeply emotional, so pausing and acknowledging grief builds rapport. Rushing forward invalidates the patient.",
+   "points": 1
+  },
+  {
+   "id": "onet-19-3039-03-12",
+   "skillId": "empathy",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 2,
+   "prompt": "A patient looks confused while you explain complex test findings. What shows strong active listening?",
+   "options": [
+    "Keep reading the report faster without looking up",
+    "Use longer medical terms to sound more precise",
+    "Assume they understand if they stay completely silent",
+    "Pause, check understanding, and rephrase in plain words"
+   ],
+   "answerIndex": 3,
+   "explanation": "Checking comprehension and rephrasing ensures the patient truly grasps their results. Reading faster leaves confusion unresolved.",
+   "points": 1
+  },
+  {
+   "id": "onet-19-3039-03-13",
+   "skillId": "work-4-a-2-b-1-f-3",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 2,
+   "prompt": "A patient has sudden episodes of unresponsiveness, but brain wave tests are completely normal during an event. What distinction should you consider?",
+   "options": [
+    "Psychogenic versus neurogenic seizure causes",
+    "Whether the patient forgot their glasses today",
+    "Simple childhood reading disability only",
+    "Normal seasonal allergy symptoms in spring"
+   ],
+   "answerIndex": 0,
+   "explanation": "Normal brain activity during an event prompts careful evaluation of psychogenic non-epileptic events alongside neurological causes.",
+   "points": 1
+  },
+  {
+   "id": "onet-19-3039-03-14",
+   "skillId": "work-4-a-2-b-1-f-3",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 3,
+   "prompt": "A child has trouble reading, yet scores average on listening comprehension and reasoning tasks. What does this pattern point toward?",
+   "options": [
+    "Global intellectual impairment across all areas",
+    "Lack of effort during every school assignment",
+    "A specific learning disorder affecting reading",
+    "Normal vision causing total hearing loss"
+   ],
+   "answerIndex": 2,
+   "explanation": "Intact reasoning and listening comprehension paired with weak reading indicates a specific learning profile rather than global delay.",
+   "points": 1
+  },
+  {
+   "id": "onet-19-3039-03-15",
+   "skillId": "work-4-a-4-b-6-j-6",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 1,
+   "prompt": "A college student with a past concussion wants help studying. Which strategy fits best?",
+   "options": [
+    "Study for six hours straight with no breaks",
+    "Listen to loud music while reading dense notes",
+    "Skip written calendars and rely on memory alone",
+    "Use short study blocks, quiet spaces, and written lists"
+   ],
+   "answerIndex": 3,
+   "explanation": "Short blocks, reduced noise, and external memory aids lower cognitive fatigue and boost retention.",
+   "points": 1
+  },
+  {
+   "id": "onet-19-3039-03-16",
+   "skillId": "work-4-a-4-b-6-j-6",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 2,
+   "prompt": "An adult with early cognitive decline feels anxious about forgetting bills. What practical advice helps most?",
+   "options": [
+    "Stop checking bank statements completely",
+    "Try to memorize every payment due date mentally",
+    "Wait until late notices arrive in the mail",
+    "Set up automatic payments with a trusted backup"
+   ],
+   "answerIndex": 3,
+   "explanation": "External systems like automatic payments reduce anxiety and prevent costly mistakes.",
+   "points": 1
+  },
+  {
+   "id": "onet-19-3039-03-17",
+   "skillId": "work-4-a-3-b-6-c-4",
+   "form": "A",
+   "type": "short",
+   "difficulty": 2,
+   "prompt": "A neurologist refers a patient with chronic pain and memory fog. In 2 to 5 sentences, describe how you would frame recommendations in your final report.",
+   "checklist": [
+    "Links cognitive symptoms to possible pain, sleep, or mood factors",
+    "Includes clear, practical strategies the patient can use daily",
+    "Notes medical or therapy follow-up options for the care team"
+   ],
+   "points": 3
+  },
+  {
+   "id": "onet-19-3039-03-18",
+   "skillId": "work-4-a-4-c-2-b-3",
+   "form": "A",
+   "type": "short",
+   "difficulty": 2,
+   "prompt": "You are testing a patient who fails an easy effort check early in the session. In 2 to 5 sentences, explain how you handle the rest of the testing and reporting.",
+   "checklist": [
+    "Avoids accusing the patient and checks for fatigue, confusion, or distress",
+    "Continues or pauses appropriately while documenting the validity concern",
+    "Interprets low cognitive scores cautiously as possibly invalid"
+   ],
+   "points": 3
+  },
+  {
+   "id": "onet-19-3039-03-19",
+   "skillId": "onet-psychology",
+   "form": "A",
+   "type": "short",
+   "difficulty": 2,
+   "prompt": "In 2 to 5 sentences, explain the difference between a progressive neurodegenerative disorder and a static brain injury when planning care.",
+   "checklist": [
+    "Notes a static injury usually stabilizes or improves over time",
+    "Notes a progressive disorder worsens gradually and requires future planning",
+    "Connects the pattern to different counseling and support needs"
+   ],
+   "points": 3
+  },
+  {
+   "id": "onet-19-3039-03-20",
+   "skillId": "work-4-a-1-a-1-l-3",
+   "form": "A",
+   "type": "practical",
+   "difficulty": 3,
+   "prompt": "Practical task: You are interviewing a patient and spouse before a memory evaluation. The patient says everything is fine, but the spouse says the patient got lost twice recently. List the steps, in order, to gather accurate history respectfully.",
+   "checklist": [
+    "Greets both people warmly and explains the purpose and privacy of the interview",
+    "Allows the patient to share their own view first without interruption",
+    "Invites the spouse to share specific, dated examples of daily changes",
+    "Asks follow-up questions on onset, safety risks, mood, sleep, and medications",
+    "Thanks both, notes any insight differences neutrally, and transitions to testing"
+   ],
+   "points": 5
+  }
+ ]
+}

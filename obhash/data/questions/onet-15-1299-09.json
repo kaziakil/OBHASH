@@ -1,0 +1,336 @@
+{
+ "roleId": "onet-15-1299-09",
+ "reviewed": false,
+ "questions": [
+  {
+   "id": "onet-15-1299-09-01",
+   "skillId": "work-4-a-4-b-4-e-7",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 2,
+   "prompt": "A project is on schedule, but the team is spending more on cloud costs than planned. What should you do?",
+   "options": [
+    "Wait until the end of the project to report it",
+    "Ask the team to hide the extra costs in other lines",
+    "Find the cause and tell the sponsor early",
+    "Stop the project until the budget is raised"
+   ],
+   "answerIndex": 2,
+   "explanation": "Early, open reporting lets the sponsor decide. Hiding costs or stopping without a plan makes things worse.",
+   "points": 1
+  },
+  {
+   "id": "onet-15-1299-09-02",
+   "skillId": "work-4-a-4-b-4-e-7",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 3,
+   "prompt": "A stakeholder asks to add a new feature a month before launch. What should you do?",
+   "options": [
+    "Say yes, so that the stakeholder stays happy",
+    "Say no without discussing it, since the plan is fixed",
+    "Add it quietly and tell the team to work longer",
+    "Assess the impact, then decide with the sponsor"
+   ],
+   "answerIndex": 3,
+   "explanation": "A change needs an impact assessment and a joint decision. Accepting or refusing without that harms the project.",
+   "points": 1
+  },
+  {
+   "id": "onet-15-1299-09-03",
+   "skillId": "work-4-a-4-b-1-a-3",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 1,
+   "prompt": "Two developers disagree about how to fix a bug, and the work is blocked. What is your first step?",
+   "options": [
+    "Hear both and agree a way to test which fix works",
+    "Pick the approach of the developer who has more experience",
+    "Wait a few days for them to settle it themselves",
+    "Assign the bug to a third person without telling them"
+   ],
+   "answerIndex": 0,
+   "explanation": "Hearing both and testing the options resolves the dispute with evidence. Waiting or imposing a choice leaves the cause.",
+   "points": 1
+  },
+  {
+   "id": "onet-15-1299-09-04",
+   "skillId": "work-4-a-4-b-1-a-3",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 2,
+   "prompt": "The business team says the system is wrong, and the technical team says it works as designed. How do you resolve this?",
+   "options": [
+    "Side with the business team, because they pay for the project",
+    "Compare the requirement with the behaviour together",
+    "Side with the technical team, because they built the system",
+    "Ask both teams to stop discussing it until the release"
+   ],
+   "answerIndex": 1,
+   "explanation": "A joint look at requirement against behaviour shows whether it is a defect or a misunderstanding. Choosing a side does not.",
+   "points": 1
+  },
+  {
+   "id": "onet-15-1299-09-05",
+   "skillId": "work-4-a-1-a-2-c-1",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 2,
+   "prompt": "The project budget is 100,000. So far 60,000 is spent, and the work is 40% complete. What does this tell you?",
+   "options": [
+    "The project is under budget for the work done",
+    "The project is on budget, because 60% is below 100%",
+    "The project is over budget for the work done",
+    "It cannot be judged until the project has finished"
+   ],
+   "answerIndex": 2,
+   "explanation": "At 40% complete, a proportional spend would be 40,000. Spending 60,000 shows a cost overrun.",
+   "points": 1
+  },
+  {
+   "id": "onet-15-1299-09-06",
+   "skillId": "work-4-a-1-a-2-c-1",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 3,
+   "prompt": "A vendor invoice is 15% higher than the quote. The vendor says some work was extra. What is the best step?",
+   "options": [
+    "Pay it, since the vendor says the work was done",
+    "Check the contract and change requests before approving it",
+    "Refuse to pay anything until the project has ended",
+    "Pay the quoted amount and say nothing about the rest"
+   ],
+   "answerIndex": 1,
+   "explanation": "The contract and approved changes show what is owed. Paying or refusing without checking is not a sound control.",
+   "points": 1
+  },
+  {
+   "id": "onet-15-1299-09-07",
+   "skillId": "sql",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 1,
+   "prompt": "A table 'tasks' has the columns project_id, status and hours. Which SQL gives the total hours of tasks still open per project?",
+   "options": [
+    "SELECT SUM(project_id) FROM tasks GROUP BY hours;",
+    "SELECT status, hours FROM tasks WHERE SUM(hours);",
+    "SELECT project_id FROM tasks ORDER BY open;",
+    "SELECT project_id, SUM(hours) FROM tasks WHERE status = 'open' GROUP BY project_id;"
+   ],
+   "answerIndex": 3,
+   "explanation": "Filter open tasks, group by project and add the hours. The other statements sum or filter the wrong columns.",
+   "points": 1
+  },
+  {
+   "id": "onet-15-1299-09-08",
+   "skillId": "sql",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 2,
+   "prompt": "You need to list projects that have no tasks at all in the 'tasks' table. Which SQL idea works?",
+   "options": [
+    "INNER JOIN tasks and count the rows",
+    "LEFT JOIN tasks and keep rows where the task id is NULL",
+    "SELECT projects ORDER BY tasks DESC",
+    "Delete the projects that have tasks"
+   ],
+   "answerIndex": 1,
+   "explanation": "A LEFT JOIN keeps every project, and NULL on the task side marks the ones without tasks.",
+   "points": 1
+  },
+  {
+   "id": "onet-15-1299-09-09",
+   "skillId": "excel",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 2,
+   "prompt": "In Excel, you want to flag any task whose due date in column D is before today. Which formula in column E does that?",
+   "options": [
+    "=IF(D2>TODAY(),\"Late\",\"OK\")",
+    "=TODAY(D2,\"Late\")",
+    "=IF(D2<TODAY(),\"Late\",\"OK\")",
+    "=LATE(D2)"
+   ],
+   "answerIndex": 2,
+   "explanation": "A date smaller than today is overdue, so the test is D2<TODAY(). The second flips the test, and the others are not valid.",
+   "points": 1
+  },
+  {
+   "id": "onet-15-1299-09-10",
+   "skillId": "excel",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 3,
+   "prompt": "You keep a budget sheet with planned cost in column B and actual cost in column C. Which formula shows the overrun percentage in D2?",
+   "options": [
+    "=(B2-C2)/C2",
+    "=C2/B2+B2",
+    "=C2*B2",
+    "=(C2-B2)/B2"
+   ],
+   "answerIndex": 3,
+   "explanation": "The overrun is the actual minus planned, divided by planned. The others use the wrong base or do not measure a percentage.",
+   "points": 1
+  },
+  {
+   "id": "onet-15-1299-09-11",
+   "skillId": "onet-customer-and-personal-service",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 1,
+   "prompt": "A customer calls to say a promised feature will be late. How should you respond?",
+   "options": [
+    "Say it is still on time and hope that it will be",
+    "Be open about the delay and give a new date",
+    "Blame the technical team on the call",
+    "Avoid the customer until the feature is ready"
+   ],
+   "answerIndex": 1,
+   "explanation": "Honest, clear communication with a new date keeps trust. Hiding or blaming does not.",
+   "points": 1
+  },
+  {
+   "id": "onet-15-1299-09-12",
+   "skillId": "onet-customer-and-personal-service",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 2,
+   "prompt": "A user is upset because a system change was not announced. What is the best response?",
+   "options": [
+    "Listen, apologise and set up regular updates",
+    "Explain that users should not complain about changes",
+    "Tell the user to read all emails in the future",
+    "Ignore the complaint, since the change is done"
+   ],
+   "answerIndex": 0,
+   "explanation": "Listening and fixing the process addresses the cause. Blaming the user does not.",
+   "points": 1
+  },
+  {
+   "id": "onet-15-1299-09-13",
+   "skillId": "onet-computers-and-electronics",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 2,
+   "prompt": "A project uses an ageing server for a key application. Which risk should the project manager raise?",
+   "options": [
+    "The server may fail and cause downtime",
+    "The server may be too quiet for the room",
+    "The server may look old to visitors",
+    "The server may be easier to carry than a new one"
+   ],
+   "answerIndex": 0,
+   "explanation": "An old server has a higher chance of failure that affects delivery and operations. The other points are not risks to the project.",
+   "points": 1
+  },
+  {
+   "id": "onet-15-1299-09-14",
+   "skillId": "onet-computers-and-electronics",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 3,
+   "prompt": "Which action best protects a project database from the loss of data if the server fails?",
+   "options": [
+    "A bigger monitor so that errors are easier to see",
+    "A password written on the server in marker pen",
+    "Regular backups stored on a different system",
+    "A longer project name for each of the stored tables"
+   ],
+   "answerIndex": 2,
+   "explanation": "A backup on a separate system survives the failure of the first one. The other items do nothing for data loss.",
+   "points": 1
+  },
+  {
+   "id": "onet-15-1299-09-15",
+   "skillId": "critical-thinking",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 1,
+   "prompt": "A team says a task will take 'two weeks', but the same kind of task took five weeks twice before. What should you do?",
+   "options": [
+    "Accept the estimate, as the team knows the task",
+    "Cut the estimate to one week to keep the plan",
+    "Remove the task from the schedule",
+    "Ask for the reasons and plan with the past data"
+   ],
+   "answerIndex": 3,
+   "explanation": "Past results are evidence, so use them to challenge the estimate. Accepting or cutting it without a reason adds risk.",
+   "points": 1
+  },
+  {
+   "id": "onet-15-1299-09-16",
+   "skillId": "critical-thinking",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 2,
+   "prompt": "Two project reports show different completion figures: 80% and 60%. How do you decide which is right?",
+   "options": [
+    "Check how each was measured against deliverables",
+    "Use the higher figure to look better to management",
+    "Use the average of the two numbers",
+    "Use the report that was written more recently"
+   ],
+   "answerIndex": 0,
+   "explanation": "A difference in measurement is the usual cause, so compare the method and the deliverables. Averaging hides the problem.",
+   "points": 1
+  },
+  {
+   "id": "onet-15-1299-09-17",
+   "skillId": "work-4-a-4-b-1-a-3",
+   "form": "A",
+   "type": "short",
+   "difficulty": 2,
+   "prompt": "Your project has three teams that do not talk to each other. Explain how you would improve collaboration to resolve issues faster.",
+   "checklist": [
+    "Sets regular joint meetings or a shared channel for issues",
+    "Names an owner for each issue with a date to resolve it",
+    "Tracks open issues visibly and escalates those that are stuck"
+   ],
+   "points": 3
+  },
+  {
+   "id": "onet-15-1299-09-18",
+   "skillId": "work-4-a-1-a-2-c-1",
+   "form": "A",
+   "type": "short",
+   "difficulty": 2,
+   "prompt": "The project is spending 10% above plan after two months. Explain how you would monitor and control the finances.",
+   "checklist": [
+    "Compares actual costs with the plan regularly and finds the causes of the gap",
+    "Forecasts the final cost from current trends",
+    "Takes action, such as reducing scope or asking for more budget, and reports to the sponsor"
+   ],
+   "points": 3
+  },
+  {
+   "id": "onet-15-1299-09-19",
+   "skillId": "sql",
+   "form": "A",
+   "type": "short",
+   "difficulty": 2,
+   "prompt": "You have a database of project tasks. Explain how you would use SQL to prepare a weekly status report.",
+   "checklist": [
+    "Selects tasks by status and by project",
+    "Counts or sums tasks and hours, for example with GROUP BY",
+    "Finds late tasks, for example by comparing due dates with today, and lists them"
+   ],
+   "points": 3
+  },
+  {
+   "id": "onet-15-1299-09-20",
+   "skillId": "work-4-a-4-b-4-e-7",
+   "form": "A",
+   "type": "practical",
+   "difficulty": 3,
+   "prompt": "Practical task: You are asked to run a 6-month IT project to replace a company's customer system. Describe, in order, how you would plan and manage it.",
+   "checklist": [
+    "Defines the goals, scope, deliverables and success measures with the sponsor",
+    "Builds a schedule, budget and team plan, and lists the main risks",
+    "Sets a process for tracking progress, changes and risks, with regular reports",
+    "Manages the execution, resolves problems and keeps stakeholders informed",
+    "Tests, gets acceptance, hands over to operations and records lessons learned"
+   ],
+   "points": 5
+  }
+ ]
+}

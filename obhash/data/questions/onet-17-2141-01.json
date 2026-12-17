@@ -1,0 +1,336 @@
+{
+ "roleId": "onet-17-2141-01",
+ "reviewed": false,
+ "questions": [
+  {
+   "id": "onet-17-2141-01-01",
+   "skillId": "work-4-a-1-a-1-t-6",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 2,
+   "prompt": "A lab plans to test a new proton exchange membrane under cold-start conditions. What should the test plan define first?",
+   "options": [
+    "The final supplier contract price for mass production",
+    "The marketing launch date for the finished vehicle",
+    "Baseline metrics and pass criteria",
+    "The exact office furniture layout for the test team"
+   ],
+   "answerIndex": 2,
+   "explanation": "Defining baseline metrics and pass criteria ensures the experiment yields objective validation data.",
+   "points": 1
+  },
+  {
+   "id": "onet-17-2141-01-02",
+   "skillId": "work-4-a-1-a-1-t-6",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 3,
+   "prompt": "Your team wants to cut startup energy loss in a stationary fuel cell stack. Which research approach gives the clearest causal evidence?",
+   "options": [
+    "Change temperature, flow rate, and load all together",
+    "Skip baseline testing and rely on vendor brochures",
+    "Vary one startup parameter at a time",
+    "Only record data after the stack reaches full power"
+   ],
+   "answerIndex": 2,
+   "explanation": "Isolating one variable at a time reveals which change actually reduces startup energy loss.",
+   "points": 1
+  },
+  {
+   "id": "onet-17-2141-01-03",
+   "skillId": "work-4-a-4-b-6-d-1",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 1,
+   "prompt": "A junior engineer asks how to handle a sudden voltage drop across one cell in a stack. What is the best first guidance?",
+   "options": [
+    "Immediately replace the entire fuel cell stack",
+    "Check gas flow and sensor connections",
+    "Ignore the drop unless the system shuts down",
+    "Double the operating current to clear the cell"
+   ],
+   "answerIndex": 1,
+   "explanation": "Checking gas supply and sensor wiring rules out common, low-cost root causes before teardown.",
+   "points": 1
+  },
+  {
+   "id": "onet-17-2141-01-04",
+   "skillId": "work-4-a-4-b-6-d-1",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 2,
+   "prompt": "A technician reports inconsistent humidity readings from a test bench. How should you advise them to troubleshoot?",
+   "options": [
+    "Average the faulty readings with last week's data",
+    "Turn off the humidity controller for the whole run",
+    "Order a completely different test bench design",
+    "Calibrate the sensor against a reference"
+   ],
+   "answerIndex": 3,
+   "explanation": "Calibrating against a known reference confirms whether the sensor or the process is drifting.",
+   "points": 1
+  },
+  {
+   "id": "onet-17-2141-01-05",
+   "skillId": "work-4-a-2-b-2-m-6",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 2,
+   "prompt": "You are sizing a fuel cell backup system for a remote telecom tower. What primarily sets the required stack power rating?",
+   "options": [
+    "Peak continuous electrical load",
+    "The color and brand of the outdoor enclosure",
+    "The distance from the tower to the nearest highway",
+    "The maximum rainfall recorded in the past decade"
+   ],
+   "answerIndex": 0,
+   "explanation": "Stack power rating must meet the peak continuous load plus any required margin.",
+   "points": 1
+  },
+  {
+   "id": "onet-17-2141-01-06",
+   "skillId": "work-4-a-2-b-2-m-6",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 3,
+   "prompt": "A mobile fuel cell design loses efficiency when ambient air gets very dry. Which subsystem should you modify first?",
+   "options": [
+    "Intake air humidification",
+    "The outer paint coating on the chassis",
+    "The mounting bracket bolts on the frame",
+    "The label font on the control panel"
+   ],
+   "answerIndex": 0,
+   "explanation": "Dry intake air dries out the membrane, reducing proton conductivity and efficiency.",
+   "points": 1
+  },
+  {
+   "id": "onet-17-2141-01-07",
+   "skillId": "excel",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 1,
+   "prompt": "In Excel, you have 500 rows of cell voltage logs in column B and want the average for active runs labeled Yes in column A. Which function works?",
+   "options": [
+    "VLOOKUP",
+    "CONCAT",
+    "COUNTBLANK",
+    "AVERAGEIF"
+   ],
+   "answerIndex": 3,
+   "explanation": "AVERAGEIF computes the mean of values in a range that meet a single condition.",
+   "points": 1
+  },
+  {
+   "id": "onet-17-2141-01-08",
+   "skillId": "excel",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 2,
+   "prompt": "Your Excel sheet shows #DIV/0! when calculating efficiency from power output divided by fuel input during standby. How do you handle it cleanly?",
+   "options": [
+    "Wrap the formula in IFERROR",
+    "Delete every row where fuel input is zero",
+    "Type 0 manually over every formula cell",
+    "Change the font color to white to hide it"
+   ],
+   "answerIndex": 0,
+   "explanation": "IFERROR catches division-by-zero errors and returns a clean placeholder like 0 or blank.",
+   "points": 1
+  },
+  {
+   "id": "onet-17-2141-01-09",
+   "skillId": "python-pandas",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 2,
+   "prompt": "In Python, you load a CSV of stack temperature data into a pandas DataFrame called df. How do you drop rows with missing voltage values?",
+   "options": [
+    "df.sort_values(by=\"voltage\", ascending=False)",
+    "df.groupby(\"voltage\").sum()",
+    "df.reset_index(drop=True)",
+    "df.dropna(subset=[\"voltage\"])"
+   ],
+   "answerIndex": 3,
+   "explanation": "dropna with subset removes only rows where the specified column is missing.",
+   "points": 1
+  },
+  {
+   "id": "onet-17-2141-01-10",
+   "skillId": "python-pandas",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 3,
+   "prompt": "You need to plot power density against current density in Python using matplotlib. Which function draws a basic line chart?",
+   "options": [
+    "plt.plot(current, power)",
+    "plt.hist(current, bins=10)",
+    "plt.pie(power, labels=current)",
+    "plt.imread(\"power.png\")"
+   ],
+   "answerIndex": 0,
+   "explanation": "plt.plot draws x-y line plots, which are standard for polarization and power curves.",
+   "points": 1
+  },
+  {
+   "id": "onet-17-2141-01-11",
+   "skillId": "onet-engineering-and-technology",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 1,
+   "prompt": "During a test, a fuel cell stack temperature rises faster than expected under steady load. Which engineering check comes first?",
+   "options": [
+    "Remove the temperature sensors from the stack",
+    "Verify coolant flow and pump speed",
+    "Increase the electrical load to maximum rating",
+    "Seal all exhaust vents to trap the heat"
+   ],
+   "answerIndex": 1,
+   "explanation": "Inadequate cooling is a primary cause of unexpected temperature spikes under steady load.",
+   "points": 1
+  },
+  {
+   "id": "onet-17-2141-01-12",
+   "skillId": "onet-engineering-and-technology",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 2,
+   "prompt": "A system designer wants to pair a fuel cell with a battery pack for a delivery van. What main role does the battery play?",
+   "options": [
+    "Replace the hydrogen storage tank completely",
+    "Cool the exhaust gases before release",
+    "Handle short peak power demands",
+    "Measure the humidity of incoming air"
+   ],
+   "answerIndex": 2,
+   "explanation": "Batteries absorb regenerative braking and supply short bursts of peak power.",
+   "points": 1
+  },
+  {
+   "id": "onet-17-2141-01-13",
+   "skillId": "onet-chemistry",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 2,
+   "prompt": "In a PEM fuel cell, hydrogen gas is fed to the anode and split into protons and electrons. What travels through the membrane?",
+   "options": [
+    "Electrons through the solid polymer",
+    "Liquid nitrogen cooling molecules",
+    "Carbon monoxide catalyst particles",
+    "Protons"
+   ],
+   "answerIndex": 3,
+   "explanation": "The polymer membrane conducts protons while forcing electrons through the external circuit.",
+   "points": 1
+  },
+  {
+   "id": "onet-17-2141-01-14",
+   "skillId": "onet-chemistry",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 3,
+   "prompt": "Trace sulfur in the hydrogen feed degrades platinum catalyst performance over time. What is this chemical effect called?",
+   "options": [
+    "Thermal expansion of the gasket",
+    "Catalyst poisoning",
+    "Mechanical fatigue of the bolts",
+    "Electrostatic discharge of the frame"
+   ],
+   "answerIndex": 1,
+   "explanation": "Sulfur binds strongly to active platinum sites, blocking the fuel cell reaction.",
+   "points": 1
+  },
+  {
+   "id": "onet-17-2141-01-15",
+   "skillId": "onet-reading-comprehension",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 1,
+   "prompt": "A safety memo says: Flush the anode line with inert nitrogen before opening any manifold fitting. What must happen before loosening a fitting?",
+   "options": [
+    "Refill the anode with pure oxygen",
+    "Anode line nitrogen purge",
+    "Heat the manifold above boiling point",
+    "Run the stack at full electrical load"
+   ],
+   "answerIndex": 1,
+   "explanation": "The memo requires flushing the anode line with inert nitrogen before opening fittings.",
+   "points": 1
+  },
+  {
+   "id": "onet-17-2141-01-16",
+   "skillId": "onet-reading-comprehension",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 2,
+   "prompt": "A vendor spec sheet states the stack delivers 10 kW nominal and requires filtered air with low particulate levels. What should you verify in your intake design?",
+   "options": [
+    "The shipping box weight from the factory",
+    "The warranty length in months only",
+    "Air filtration rating",
+    "The number of pages in the user manual"
+   ],
+   "answerIndex": 2,
+   "explanation": "Matching the intake air filter to the spec sheet protects the stack from particulates.",
+   "points": 1
+  },
+  {
+   "id": "onet-17-2141-01-17",
+   "skillId": "work-4-a-4-b-6-d-1",
+   "form": "A",
+   "type": "short",
+   "difficulty": 2,
+   "prompt": "A new engineer wants to start a durability test on an unvalidated membrane without setting stop conditions. List three guidance points you should give them.",
+   "checklist": [
+    "Define clear voltage or temperature abort limits",
+    "Document the baseline performance before starting",
+    "Schedule periodic data reviews during the run"
+   ],
+   "points": 3
+  },
+  {
+   "id": "onet-17-2141-01-18",
+   "skillId": "work-4-a-2-b-2-m-6",
+   "form": "A",
+   "type": "short",
+   "difficulty": 2,
+   "prompt": "You are designing a stationary fuel cell unit for a small clinic that has fluctuating power demand. List three design checks to include.",
+   "checklist": [
+    "Size the stack and battery buffer for peak demand",
+    "Plan ventilation and gas leak detection for safety",
+    "Include heat recovery or cooling sized for ambient conditions"
+   ],
+   "points": 3
+  },
+  {
+   "id": "onet-17-2141-01-19",
+   "skillId": "excel",
+   "form": "A",
+   "type": "short",
+   "difficulty": 2,
+   "prompt": "You received a raw Excel log with 10,000 rows of fuel cell voltage, current, and timestamp data from a test run. List three steps to clean and summarize it.",
+   "checklist": [
+    "Remove or flag missing, duplicate, or out-of-range rows",
+    "Calculate power as voltage times current for each row",
+    "Summarize averages, peaks, and trends with a pivot table or chart"
+   ],
+   "points": 3
+  },
+  {
+   "id": "onet-17-2141-01-20",
+   "skillId": "work-4-a-1-a-1-t-6",
+   "form": "A",
+   "type": "practical",
+   "difficulty": 3,
+   "prompt": "Practical task: Plan a small experiment to validate whether a new catalyst layer improves cold-start time compared with the current baseline.",
+   "checklist": [
+    "Define the hypothesis and target cold-start metric",
+    "Keep stack hardware, gas flow, and load identical except for the catalyst",
+    "Set safety limits for temperature, pressure, and voltage",
+    "Run repeated baseline and test trials and log time-series data",
+    "Compare startup time and degradation to decide pass or fail"
+   ],
+   "points": 5
+  }
+ ]
+}

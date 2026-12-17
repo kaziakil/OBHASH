@@ -1,0 +1,336 @@
+{
+ "roleId": "onet-19-2041-00",
+ "reviewed": false,
+ "questions": [
+  {
+   "id": "onet-19-2041-00-01",
+   "skillId": "work-4-a-4-a-3-b-5",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 2,
+   "prompt": "A neighborhood group asks whether nearby brownfield soil is safe for a community garden. How should you respond?",
+   "options": [
+    "Send them fifty pages of raw laboratory spreadsheet logs",
+    "Plain language facts",
+    "Promise zero risk without looking at any test results",
+    "Use dense chemical acronyms with no clear explanations"
+   ],
+   "answerIndex": 1,
+   "explanation": "Accessible, honest communication helps residents make informed decisions.",
+   "points": 1
+  },
+  {
+   "id": "onet-19-2041-00-02",
+   "skillId": "work-4-a-4-a-3-b-5",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 3,
+   "prompt": "During a public town hall about local water quality, a resident asks a tough question you cannot answer yet. What is best?",
+   "options": [
+    "Guess a reassuring number so the crowd stays quiet",
+    "Ignore the question and skip straight to the next slide",
+    "Promise follow-up",
+    "Blame another agency loudly in front of the cameras"
+   ],
+   "answerIndex": 2,
+   "explanation": "Admitting limits and following up builds lasting public trust.",
+   "points": 1
+  },
+  {
+   "id": "onet-19-2041-00-03",
+   "skillId": "work-4-a-1-a-1-j-4",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 1,
+   "prompt": "You monitor air quality around a busy industrial plant to check particulate dust. Why place sensors both upwind and downwind?",
+   "options": [
+    "Isolates plant impact",
+    "To drain battery packs twice as fast on windy days",
+    "To ensure every sensor displays the exact same number",
+    "To avoid recording wind direction or weather notes"
+   ],
+   "answerIndex": 0,
+   "explanation": "Comparing upwind baseline against downwind levels shows local emissions.",
+   "points": 1
+  },
+  {
+   "id": "onet-19-2041-00-04",
+   "skillId": "work-4-a-1-a-1-j-4",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 2,
+   "prompt": "While inspecting a construction site near a river, you notice muddy water bypassing a torn silt fence. What should you do?",
+   "options": [
+    "Walk past quietly because rain stopped ten minutes ago",
+    "Kick dirt over the tear so inspectors miss it later",
+    "Document and report",
+    "Remove the remaining fence posts to speed up drainage"
+   ],
+   "answerIndex": 2,
+   "explanation": "Prompt documentation and notification prevent ongoing sediment pollution.",
+   "points": 1
+  },
+  {
+   "id": "onet-19-2041-00-05",
+   "skillId": "work-4-a-4-b-6-c-1",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 2,
+   "prompt": "A small manufacturing plant wants to cut its hazardous waste output affordably. What is your best initial advice?",
+   "options": [
+    "Dump excess solvents behind the rear parking lot",
+    "Stop labeling waste drums to reduce paper costs",
+    "Store all incompatible chemicals inside one single bin",
+    "Audit waste sources"
+   ],
+   "answerIndex": 3,
+   "explanation": "Identifying where waste originates reveals practical reduction and reuse wins.",
+   "points": 1
+  },
+  {
+   "id": "onet-19-2041-00-06",
+   "skillId": "work-4-a-4-b-6-c-1",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 3,
+   "prompt": "A city manager asks how to reduce stormwater flooding in a paved downtown district. What practical solution fits?",
+   "options": [
+    "Pave over every remaining park and grassy median",
+    "Remove all storm drains along the busiest avenues",
+    "Green infrastructure",
+    "Paint existing concrete curbs a much darker shade"
+   ],
+   "answerIndex": 2,
+   "explanation": "Permeable pavements and rain gardens absorb and slow urban runoff.",
+   "points": 1
+  },
+  {
+   "id": "onet-19-2041-00-07",
+   "skillId": "excel",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 1,
+   "prompt": "In Excel, you have daily river turbidity measurements from four sites and want monthly averages per site. Which tool works best?",
+   "options": [
+    "Manually averaging cells on a separate paper notepad",
+    "PivotTable",
+    "Sorting alphabetically and deleting every other row",
+    "Changing cell background colors to bright yellow"
+   ],
+   "answerIndex": 1,
+   "explanation": "PivotTables aggregate multi-site time series data accurately and quickly.",
+   "points": 1
+  },
+  {
+   "id": "onet-19-2041-00-08",
+   "skillId": "excel",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 2,
+   "prompt": "You track compliance samples in Excel and want any reading exceeding a permit alert threshold highlighted automatically. What helps?",
+   "options": [
+    "Spell check run across the sample location names",
+    "Wrapping text inside every blank header cell",
+    "Freezing only the bottom total row on screen",
+    "Conditional formatting"
+   ],
+   "answerIndex": 3,
+   "explanation": "Conditional formatting visually flags out-of-range environmental values immediately.",
+   "points": 1
+  },
+  {
+   "id": "onet-19-2041-00-09",
+   "skillId": "sw-microsoft-powerpoint",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 2,
+   "prompt": "When presenting annual recycling progress in PowerPoint to city council members, what makes the slide most persuasive?",
+   "options": [
+    "Clear trend chart",
+    "Screenshots of ten unedited raw spreadsheet tabs",
+    "Dense paragraphs copied from an old statute book",
+    "Decorative bouncing icons around every border edge"
+   ],
+   "answerIndex": 0,
+   "explanation": "Simple visual trends help busy leaders grasp progress quickly.",
+   "points": 1
+  },
+  {
+   "id": "onet-19-2041-00-10",
+   "skillId": "sw-microsoft-powerpoint",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 3,
+   "prompt": "Your PowerPoint slide explains how wetlands filter agricultural runoff. Which visual communicates this process best?",
+   "options": [
+    "Simple flow diagram",
+    "A blank white screen with zero labels or text",
+    "Forty lines of microscopic chemical reaction formulas",
+    "Unrelated stock photos of empty office buildings"
+   ],
+   "answerIndex": 0,
+   "explanation": "Diagrams clarify natural processes faster than dense text.",
+   "points": 1
+  },
+  {
+   "id": "onet-19-2041-00-11",
+   "skillId": "onet-biology",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 1,
+   "prompt": "In ecology, what happens when excess fertilizer runoff causes a sudden algae bloom in a lake?",
+   "options": [
+    "Fish populations triple in size overnight instantly",
+    "Oxygen depletion",
+    "Water clarity becomes crystal clear all summer long",
+    "All native aquatic plants turn into solid stone"
+   ],
+   "answerIndex": 1,
+   "explanation": "Decomposing algae consumes dissolved oxygen, harming fish and wildlife.",
+   "points": 1
+  },
+  {
+   "id": "onet-19-2041-00-12",
+   "skillId": "onet-biology",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 2,
+   "prompt": "Why is biodiversity inside a stream ecosystem a useful indicator of overall water quality?",
+   "options": [
+    "Biodiversity stays identical in heavily polluted drains",
+    "Sensitive species respond",
+    "Only non-native weeds react to clean fresh water",
+    "Healthy streams contain zero microscopic organisms"
+   ],
+   "answerIndex": 1,
+   "explanation": "Changes in sensitive organisms reveal chronic pollution missed by single tests.",
+   "points": 1
+  },
+  {
+   "id": "onet-19-2041-00-13",
+   "skillId": "onet-customer-and-personal-service",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 2,
+   "prompt": "A homeowner calls worried about an unusual odor coming from a nearby storm drain. How should you handle the call?",
+   "options": [
+    "Tell them it is probably nothing and hang up quickly",
+    "Transfer them randomly until they stop calling back",
+    "Advise them to climb straight down into the drain",
+    "Listen and log"
+   ],
+   "answerIndex": 3,
+   "explanation": "Calm, thorough intake ensures environmental concerns get investigated promptly.",
+   "points": 1
+  },
+  {
+   "id": "onet-19-2041-00-14",
+   "skillId": "onet-customer-and-personal-service",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 3,
+   "prompt": "When delivering bad news about elevated bacteria closing a local beach, what tone works best?",
+   "options": [
+    "Defensive anger blaming local swimmers for the issue",
+    "Sarcastic jokes about staying indoors all summer",
+    "Vague hints without stating whether swimming is safe",
+    "Calm and clear"
+   ],
+   "answerIndex": 3,
+   "explanation": "Clear, empathetic messaging protects public health while keeping trust.",
+   "points": 1
+  },
+  {
+   "id": "onet-19-2041-00-15",
+   "skillId": "onet-complex-problem-solving",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 1,
+   "prompt": "Fish kills appear suddenly in a creek downstream of two different factories. What is your best first investigative step?",
+   "options": [
+    "Shut down the nearest bakery with zero water testing",
+    "Assume hot weather caused it without checking water",
+    "Sample above and below",
+    "Clean up the fish silently and file no written report"
+   ],
+   "answerIndex": 2,
+   "explanation": "Bracket sampling pinpoints which stretch introduced the stressor.",
+   "points": 1
+  },
+  {
+   "id": "onet-19-2041-00-16",
+   "skillId": "onet-complex-problem-solving",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 2,
+   "prompt": "When a proposed cleanup remedy works in the lab but proves too costly for a small town, what should you do?",
+   "options": [
+    "Evaluate alternatives",
+    "Force the town to abandon the project entirely",
+    "Hide the cost figures inside a tiny footnote box",
+    "Skip cleanup and declare the site safe immediately"
+   ],
+   "answerIndex": 0,
+   "explanation": "Balancing effectiveness with feasibility delivers real environmental protection.",
+   "points": 1
+  },
+  {
+   "id": "onet-19-2041-00-17",
+   "skillId": "work-4-a-1-a-1-j-4",
+   "form": "A",
+   "type": "short",
+   "difficulty": 2,
+   "prompt": "Describe how you would monitor environmental impacts of a new construction project near a sensitive wetland.",
+   "checklist": [
+    "Review permit conditions and establish pre-construction baseline metrics",
+    "Inspect erosion controls, runoff quality, and buffer boundaries regularly",
+    "Document findings promptly and recommend corrective fixes when issues appear"
+   ],
+   "points": 3
+  },
+  {
+   "id": "onet-19-2041-00-18",
+   "skillId": "work-4-a-4-b-6-c-1",
+   "form": "A",
+   "type": "short",
+   "difficulty": 2,
+   "prompt": "Explain how you would advise a small business owner seeking to reduce water and energy waste on-site.",
+   "checklist": [
+    "Audit current usage patterns to find the largest practical losses",
+    "Recommend prioritized low-cost fixes such as leak repair or schedule tuning",
+    "Outline simple tracking metrics to confirm savings over time"
+   ],
+   "points": 3
+  },
+  {
+   "id": "onet-19-2041-00-19",
+   "skillId": "excel",
+   "form": "A",
+   "type": "short",
+   "difficulty": 2,
+   "prompt": "Outline how you would organize an Excel workbook to store and report quarterly groundwater monitoring results.",
+   "checklist": [
+    "Keep raw lab results in one structured table with well IDs, dates, and units",
+    "Use validation rules and conditional formatting to flag alert thresholds",
+    "Build summary tables and trend charts on a separate dashboard tab"
+   ],
+   "points": 3
+  },
+  {
+   "id": "onet-19-2041-00-20",
+   "skillId": "work-4-a-4-a-3-b-5",
+   "form": "A",
+   "type": "practical",
+   "difficulty": 3,
+   "prompt": "Practical task: Outline your plan to share technical findings about a local river cleanup with a non-scientist community audience.",
+   "checklist": [
+    "Define the audience's main questions, health concerns, and local context",
+    "Translate technical measurements into plain language and relatable comparisons",
+    "Create simple visuals such as before-and-after maps and clean trend charts",
+    "Acknowledge uncertainties, ongoing monitoring steps, and limits honestly",
+    "Provide clear ways residents can ask questions and stay informed"
+   ],
+   "points": 5
+  }
+ ]
+}

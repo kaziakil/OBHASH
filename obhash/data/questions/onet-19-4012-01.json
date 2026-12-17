@@ -1,0 +1,336 @@
+{
+ "roleId": "onet-19-4012-01",
+ "reviewed": false,
+ "questions": [
+  {
+   "id": "onet-19-4012-01-01",
+   "skillId": "work-4-a-3-b-6-h-18",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 2,
+   "prompt": "After calibrating a yield monitor and mapping a cornfield, you save the raw harvest file. What should you do next to document precision agriculture records?",
+   "options": [
+    "Overwrite the raw file with edited map layers to save disk space",
+    "Log field ID, date, equipment settings, file name, and notes",
+    "Name every weekly file 'final_map' with no date or field tag",
+    "Keep the file on one unbacked-up laptop with no written summary"
+   ],
+   "answerIndex": 1,
+   "explanation": "Recording field ID, date, settings, file names, and notes makes precision data traceable and repeatable. Overwriting raw files or vague naming loses key context.",
+   "points": 1
+  },
+  {
+   "id": "onet-19-4012-01-02",
+   "skillId": "work-4-a-3-b-6-h-18",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 3,
+   "prompt": "You combine soil grid samples, planting logs, and sensor calibration notes from three seasons for one farm. How should you organize these records?",
+   "options": [
+    "Use consistent field and zone IDs, dates, and version notes",
+    "Store each season's files in random folders by personal mood",
+    "Delete old calibration logs once a new season starts",
+    "Mix soil test units and dates into one unlabelled text note"
+   ],
+   "answerIndex": 0,
+   "explanation": "Consistent IDs, dates, and version notes keep multi-season precision records accurate and easy to audit. Deleting past logs or mixing units creates confusion.",
+   "points": 1
+  },
+  {
+   "id": "onet-19-4012-01-03",
+   "skillId": "work-4-a-3-a-2-al-3",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 1,
+   "prompt": "You are collecting soil samples across a field using a grid map on a handheld field recorder. What helps you collect accurate geographical field data?",
+   "options": [
+    "Match each sample point to its mapped grid cell and log depth",
+    "Take all samples from one corner of the field to save walking",
+    "Skip recording sample locations if the soil looks uniform",
+    "Collect samples only along the outer fence line of the field"
+   ],
+   "answerIndex": 0,
+   "explanation": "Matching samples to mapped grid points and recording depth links lab results to exact field spots. Sampling one corner or skipping locations distorts field maps.",
+   "points": 1
+  },
+  {
+   "id": "onet-19-4012-01-04",
+   "skillId": "work-4-a-3-a-2-al-3",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 2,
+   "prompt": "While mapping a field boundary with a GPS (Global Positioning System) field recorder, you walk past dense trees where signal accuracy drops. What should you do?",
+   "options": [
+    "Accept any recorded line even if accuracy jumps by meters",
+    "Walk straight through the trees at a brisk pace to finish faster",
+    "Pause or flag low-accuracy points and re-check when clear",
+    "Delete the entire boundary file and guess the shape on screen"
+   ],
+   "answerIndex": 2,
+   "explanation": "Flagging or re-recording low-accuracy GPS points under tree cover prevents distorted field boundaries. Accepting poor accuracy or guessing skews area and zone maps.",
+   "points": 1
+  },
+  {
+   "id": "onet-19-4012-01-05",
+   "skillId": "work-4-a-2-a-4-a-4",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 2,
+   "prompt": "You overlay a field elevation and drainage map onto a soil nitrogen map. Low wet spots show high nitrogen loss risk. How do you analyze this?",
+   "options": [
+    "Apply extra nitrogen to the wettest spots first",
+    "Ignore drainage because soil nitrogen only depends on seed type",
+    "Flag low-drainage zones for tailored nutrient and water planning",
+    "Treat the whole field as flat and uniform regardless of elevation"
+   ],
+   "answerIndex": 2,
+   "explanation": "Flagging low-drainage zones supports targeted nutrient and water management where leaching or runoff risk is higher. Adding extra fertilizer to wet spots raises loss risk.",
+   "points": 1
+  },
+  {
+   "id": "onet-19-4012-01-06",
+   "skillId": "work-4-a-2-a-4-a-4",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 3,
+   "prompt": "A field shows low crop vigor in a remote sensing map, but soil test levels are adequate in that zone. What should you check next?",
+   "options": [
+    "Change the remote sensing color scale until the zone looks green",
+    "Assume the soil lab tested the wrong crop species",
+    "Compaction, drainage, pest pressure, or recent weather stress",
+    "Raise fertilizer rates automatically without checking field causes"
+   ],
+   "answerIndex": 2,
+   "explanation": "When nutrients look adequate, checking compaction, drainage, pests, or weather helps find the real cause of low vigor. Recoloring maps or guessing inputs misses the problem.",
+   "points": 1
+  },
+  {
+   "id": "onet-19-4012-01-07",
+   "skillId": "excel",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 1,
+   "prompt": "In Microsoft Excel, you have a table of soil sample points with columns for Zone, pH, and Phosphorus. You want to see only Zone 2 rows. What feature should you use?",
+   "options": [
+    "Delete all rows that are not in Zone 2 permanently",
+    "Merge all Zone 2 cells into a single large cell",
+    "Change the font color of Zone 1 rows to white",
+    "Apply a Filter on the Zone column to show Zone 2"
+   ],
+   "answerIndex": 3,
+   "explanation": "Filtering the Zone column hides other rows temporarily without deleting data or damaging table structure. Deleting rows or hiding text with white font is risky.",
+   "points": 1
+  },
+  {
+   "id": "onet-19-4012-01-08",
+   "skillId": "excel",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 2,
+   "prompt": "In Microsoft Excel, you record moisture readings for four management zones across five dates. Which tool summarizes average moisture by zone quickly?",
+   "options": [
+    "Add up all moisture numbers into one single total cell",
+    "Use AVERAGEIF or a PivotTable grouped by zone",
+    "Sort the moisture column alone from smallest to largest",
+    "Type estimated zone averages manually at the top of the sheet"
+   ],
+   "answerIndex": 1,
+   "explanation": "AVERAGEIF or a PivotTable calculates accurate zone averages directly from the data table. Summing all readings together or sorting one column alone gives wrong results.",
+   "points": 1
+  },
+  {
+   "id": "onet-19-4012-01-09",
+   "skillId": "onet-customer-and-personal-service",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 2,
+   "prompt": "A grower asks why a variable-rate prescription map recommends less seed in one field section. How do you respond in customer service?",
+   "options": [
+    "Explain the soil and yield data behind the rate",
+    "Tell the grower to trust the software without asking questions",
+    "Blame the grower's planting habits without checking the map",
+    "Use dense technical jargon so the grower stops asking details"
+   ],
+   "answerIndex": 0,
+   "explanation": "Explaining the data behind recommendations clearly and listening to the grower builds trust and helps catch local context. Dismissive or overly jargoned replies create friction.",
+   "points": 1
+  },
+  {
+   "id": "onet-19-4012-01-10",
+   "skillId": "onet-customer-and-personal-service",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 3,
+   "prompt": "A client is upset because a variable-rate application ran unevenly during a busy planting window. What is the best service response?",
+   "options": [
+    "Argue that the client should have checked the monitor every minute",
+    "Refund the whole project immediately without reviewing the logs",
+    "Blame the equipment maker and end the call quickly",
+    "Acknowledge the issue, review the job log, and propose fixes"
+   ],
+   "answerIndex": 3,
+   "explanation": "Acknowledging the issue, checking job logs and settings, and offering practical next steps addresses the problem constructively. Arguing or shifting blame harms the relationship.",
+   "points": 1
+  },
+  {
+   "id": "onet-19-4012-01-11",
+   "skillId": "onet-computers-and-electronics",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 1,
+   "prompt": "Before connecting a field sensor or GPS (Global Positioning System) receiver to a cab display, what basic check should you perform?",
+   "options": [
+    "Force a mismatched cable plug into the port until it clicks",
+    "Leave loose power wires dangling near moving linkages",
+    "Turn on every device at once with wet hands in the rain",
+    "Check connectors, power supply, and cable routing for damage"
+   ],
+   "answerIndex": 3,
+   "explanation": "Checking plugs, power, and cable routing prevents electrical faults, damaged pins, and snagged wires. Forcing plugs or exposing electronics to moisture causes failures.",
+   "points": 1
+  },
+  {
+   "id": "onet-19-4012-01-12",
+   "skillId": "onet-computers-and-electronics",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 2,
+   "prompt": "A cab display is not receiving speed or location data from a GPS (Global Positioning System) unit. What is a sensible troubleshooting step?",
+   "options": [
+    "Check power, cable connections, port settings, and sky view",
+    "Replace the display screen before checking any cables",
+    "Change unrelated yield map colors in the software menu",
+    "Tap the GPS antenna housing with a heavy wrench"
+   ],
+   "answerIndex": 0,
+   "explanation": "Checking power, connections, port settings, and sky visibility targets the common causes of missing GPS data. Replacing hardware or hitting parts before basic checks wastes time.",
+   "points": 1
+  },
+  {
+   "id": "onet-19-4012-01-13",
+   "skillId": "onet-reading-comprehension",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 2,
+   "prompt": "A sensor manual states: 'Calibrate the soil probe in moist soil before each field block; do not use near metal fences.' What rule applies?",
+   "options": [
+    "Calibrate the probe once per season and test near metal fences",
+    "Use the probe only in dry sand and ignore calibration steps",
+    "Metal fences improve soil probe readings when wet",
+    "Calibrate in moist soil per block and keep clear of metal fences"
+   ],
+   "answerIndex": 3,
+   "explanation": "The manual directs calibrating in moist soil for each field block and avoiding metal fences. The other choices contradict or invent rules not in the text.",
+   "points": 1
+  },
+  {
+   "id": "onet-19-4012-01-14",
+   "skillId": "onet-reading-comprehension",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 3,
+   "prompt": "A field guide notes: 'High yield in dry years often tracks deep topsoil, whereas wet years favor well-drained ridges.' What does this mean?",
+   "options": [
+    "Deep topsoil guarantees top yields in every weather year",
+    "Yield drivers shift with moisture: deep topsoil helps dry years, ridges help wet",
+    "Well-drained ridges lower yields during wet growing seasons",
+    "Rainfall amount has no effect on topsoil or ridge performance"
+   ],
+   "answerIndex": 1,
+   "explanation": "The guide shows that helpful terrain features depend on weather moisture—deep topsoil in dry years and well-drained ridges in wet years. Sweeping claims misread the contrast.",
+   "points": 1
+  },
+  {
+   "id": "onet-19-4012-01-15",
+   "skillId": "work-4-a-2-a-4-a-2",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 1,
+   "prompt": "You are marking a soil sampling point in a field using a GPS (Global Positioning System) unit. What helps confirm you are at the right spot?",
+   "options": [
+    "Guess the spot by looking at nearby trees from the road",
+    "Walk in a random zig-zag until the screen beeps",
+    "Check coordinates or distance to target on the GPS receiver",
+    "Enter any random numbers into the coordinate field"
+   ],
+   "answerIndex": 2,
+   "explanation": "Checking current coordinates or distance to the target point on the GPS unit confirms location accuracy. Guessing or entering random numbers places samples in the wrong spot.",
+   "points": 1
+  },
+  {
+   "id": "onet-19-4012-01-16",
+   "skillId": "work-4-a-2-a-4-a-2",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 2,
+   "prompt": "You need exact coordinates for four corner posts of a research plot to build a GIS (geographic information system) boundary layer. What works best?",
+   "options": [
+    "Estimate all four corners from a single reading in the center",
+    "Record GPS coordinates at each corner and note accuracy status",
+    "Use a rough sketch with no coordinates or reference points",
+    "Average coordinates from two different fields into one corner"
+   ],
+   "answerIndex": 1,
+   "explanation": "Logging GPS coordinates at each corner with accuracy status creates a reliable boundary layer. Single-center estimates or unreferenced sketches lack spatial precision.",
+   "points": 1
+  },
+  {
+   "id": "onet-19-4012-01-17",
+   "skillId": "work-4-a-3-a-2-al-3",
+   "form": "A",
+   "type": "short",
+   "difficulty": 2,
+   "prompt": "You are collecting soil samples and elevation points across a sloped field for zone mapping. Explain in 2 to 5 sentences how you gather geographical field data accurately.",
+   "checklist": [
+    "Plans sampling points or tracks across relevant field features",
+    "Uses GPS or field recorder and checks signal or location accuracy",
+    "Logs sample IDs, coordinates, depth, and field notes consistently"
+   ],
+   "points": 3
+  },
+  {
+   "id": "onet-19-4012-01-18",
+   "skillId": "work-4-a-2-a-4-a-4",
+   "form": "A",
+   "type": "short",
+   "difficulty": 2,
+   "prompt": "You are comparing a field's yield map against soil test and drainage data to spot problem zones. Explain in 2 to 5 sentences how you analyze the environmental data.",
+   "checklist": [
+    "Compares spatial patterns across yield, soil, or terrain layers",
+    "Identifies possible environmental or management causes for differences",
+    "Notes data limits or need for ground-truthing before acting"
+   ],
+   "points": 3
+  },
+  {
+   "id": "onet-19-4012-01-19",
+   "skillId": "excel",
+   "form": "A",
+   "type": "short",
+   "difficulty": 2,
+   "prompt": "You receive a Microsoft Excel spreadsheet of GPS sample points with latitude, longitude, zone, and soil test values. Explain in 2 to 5 sentences how you clean and summarize the data.",
+   "checklist": [
+    "Checks columns, headers, and data types without corrupting coordinates",
+    "Filters, sorts, or uses formulas or PivotTables to review values",
+    "Flags missing, out-of-range, or duplicate records for follow-up"
+   ],
+   "points": 3
+  },
+  {
+   "id": "onet-19-4012-01-20",
+   "skillId": "work-4-a-3-b-6-h-18",
+   "form": "A",
+   "type": "practical",
+   "difficulty": 3,
+   "prompt": "Practical task: You just finished collecting soil grid samples, recording GPS waypoints, and exporting a harvester yield log for a farm trial. List the steps you would take, in order, to document and maintain these precision agriculture records.",
+   "checklist": [
+    "Saves raw files with clear naming without overwriting original data",
+    "Records metadata including field ID, date, equipment, and settings",
+    "Links sample IDs, waypoints, and yield logs using consistent keys",
+    "Checks files and logs for missing entries, errors, or mismatched units",
+    "Stores organized files and backups according to project record rules"
+   ],
+   "points": 5
+  }
+ ]
+}

@@ -1,0 +1,336 @@
+{
+ "roleId": "onet-17-2112-03",
+ "reviewed": false,
+ "questions": [
+  {
+   "id": "onet-17-2112-03-01",
+   "skillId": "work-4-a-2-b-1-b-1",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 2,
+   "prompt": "A CNC mill suddenly starts cutting parts 0.3 mm oversized on the X-axis. What should you check first?",
+   "options": [
+    "Tool wear and offset",
+    "Order a brand-new CNC mill from the supplier",
+    "Slow down the plant HVAC system immediately",
+    "Switch the raw material supplier without testing"
+   ],
+   "answerIndex": 0,
+   "explanation": "Tool wear or incorrect offsets are the most common causes of sudden dimensional drift.",
+   "points": 1
+  },
+  {
+   "id": "onet-17-2112-03-02",
+   "skillId": "work-4-a-2-b-1-b-1",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 3,
+   "prompt": "An assembly line has recurring jams at the same transfer chute only during night shift. What is the best first investigation step?",
+   "options": [
+    "Replace the entire conveyor belt across the whole line",
+    "Ban night-shift workers from running that product line",
+    "Blame the upstream raw material without any evidence",
+    "Observe night-shift operation directly"
+   ],
+   "answerIndex": 3,
+   "explanation": "Direct observation during the failing shift reveals setup or handling differences.",
+   "points": 1
+  },
+  {
+   "id": "onet-17-2112-03-03",
+   "skillId": "work-4-a-2-a-4-g-3",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 1,
+   "prompt": "Scrap data shows 80% of defects come from 2 of 10 injection molding machines. Which tool visualizes this clearly?",
+   "options": [
+    "Scatter plot comparing employee start dates to scrap",
+    "Pareto chart",
+    "Pie chart of office supply expenses for the month",
+    "Gantt chart of next year's preventive maintenance schedule"
+   ],
+   "answerIndex": 1,
+   "explanation": "A Pareto chart ranks the vital few causes driving the majority of defects.",
+   "points": 1
+  },
+  {
+   "id": "onet-17-2112-03-04",
+   "skillId": "work-4-a-2-a-4-g-3",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 2,
+   "prompt": "A bottling line's OEE drops from 85% to 72% while speed and quality stay flat. What caused the drop?",
+   "options": [
+    "Higher scrap rate on finished pallets",
+    "Increased raw material cost per bottle",
+    "Lower availability from downtime",
+    "Slower cycle time on the labeling station"
+   ],
+   "answerIndex": 2,
+   "explanation": "With speed and quality unchanged, OEE drops because availability (uptime) fell.",
+   "points": 1
+  },
+  {
+   "id": "onet-17-2112-03-05",
+   "skillId": "work-4-a-4-a-7-c-2",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 2,
+   "prompt": "A press keeps jamming with thin sheet metal. Which action permanently resolves the root cause?",
+   "options": [
+    "Have an operator push jammed sheets with a stick",
+    "Tape over the jam sensor so the press stops alarming",
+    "Run the press twice as slowly forever without checking guides",
+    "Fix feed guide alignment"
+   ],
+   "answerIndex": 3,
+   "explanation": "Correcting guide alignment eliminates the physical cause of the jam.",
+   "points": 1
+  },
+  {
+   "id": "onet-17-2112-03-06",
+   "skillId": "work-4-a-4-a-7-c-2",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 3,
+   "prompt": "To stop recurring wrong-part assembly errors, what lean tool is most effective?",
+   "options": [
+    "Sending a weekly reminder email telling staff to be careful",
+    "Adding a second supervisor just to watch the same station",
+    "Poka-yoke error-proofing",
+    "Increasing the daily defect allowance on the scorecard"
+   ],
+   "answerIndex": 2,
+   "explanation": "Poka-yoke makes it physically impossible to assemble the wrong part.",
+   "points": 1
+  },
+  {
+   "id": "onet-17-2112-03-07",
+   "skillId": "excel",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 1,
+   "prompt": "In Excel, you want to find total scrap cost per defect code across 2,000 rows. Which tool is fastest?",
+   "options": [
+    "Manually filtering and copying each defect code to a new tab",
+    "Using VLOOKUP on every single row by hand",
+    "PivotTable",
+    "Applying Bold formatting to the highest cost rows"
+   ],
+   "answerIndex": 2,
+   "explanation": "PivotTables instantly group and sum large datasets by category.",
+   "points": 1
+  },
+  {
+   "id": "onet-17-2112-03-08",
+   "skillId": "excel",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 2,
+   "prompt": "Cell B2 has units produced and C2 has units scrapped. Which formula gives scrap percentage?",
+   "options": [
+    "=B2/C2 to divide total output by scrap",
+    "=C2/B2",
+    "=(B2+C2)/B2 to include scrap twice",
+    "=C2*B2 to multiply units together"
+   ],
+   "answerIndex": 1,
+   "explanation": "Scrap rate equals scrapped units divided by total units produced.",
+   "points": 1
+  },
+  {
+   "id": "onet-17-2112-03-09",
+   "skillId": "sw-autodesk-autocad",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 2,
+   "prompt": "In AutoCAD, why should you draw dimensions, centerlines, and part outlines on separate layers?",
+   "options": [
+    "AutoCAD refuses to save files with only one layer",
+    "Easier toggling and control",
+    "Layers automatically make the physical steel part stronger",
+    "Single-layer drawings cannot be printed on paper"
+   ],
+   "answerIndex": 1,
+   "explanation": "Separate layers let you turn visibility on or off and control line styles cleanly.",
+   "points": 1
+  },
+  {
+   "id": "onet-17-2112-03-10",
+   "skillId": "sw-autodesk-autocad",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 3,
+   "prompt": "You change a bolt hole pattern in a fixture drawing and need all copies updated. Which AutoCAD feature helps?",
+   "options": [
+    "Explode to break the pattern into loose lines",
+    "Hatch to fill the entire drawing with solid gray",
+    "Lineweight to make every line thicker on screen",
+    "Blocks"
+   ],
+   "answerIndex": 3,
+   "explanation": "Editing a block definition updates every inserted instance automatically.",
+   "points": 1
+  },
+  {
+   "id": "onet-17-2112-03-11",
+   "skillId": "onet-production-and-processing",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 1,
+   "prompt": "In a sheet-metal stamping process, what is 'springback'?",
+   "options": [
+    "Metal partially returning shape",
+    "The punch breaking in half during the stroke",
+    "A lubrication leak from the hydraulic press reservoir",
+    "The conveyor reversing direction after a sensor fault"
+   ],
+   "answerIndex": 0,
+   "explanation": "Elastic recovery after bending causes metal to slightly return toward its flat shape.",
+   "points": 1
+  },
+  {
+   "id": "onet-17-2112-03-12",
+   "skillId": "onet-production-and-processing",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 2,
+   "prompt": "Why is preventive maintenance scheduled before failure occurs?",
+   "options": [
+    "To avoid unplanned downtime",
+    "To replace every working motor once every week",
+    "To keep spare parts storerooms completely empty",
+    "To slow down production lines during peak demand"
+   ],
+   "answerIndex": 0,
+   "explanation": "Planned servicing reduces costly, unexpected breakdowns.",
+   "points": 1
+  },
+  {
+   "id": "onet-17-2112-03-13",
+   "skillId": "onet-engineering-and-technology",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 2,
+   "prompt": "When designing a jig for drilling holes, what is its primary function?",
+   "options": [
+    "Guide the cutting tool",
+    "Store finished parts overnight next to the machine",
+    "Weigh incoming steel plates before unloading",
+    "Measure room humidity near the CNC machine"
+   ],
+   "answerIndex": 0,
+   "explanation": "A jig locates the workpiece and guides the tool to ensure accurate hole placement.",
+   "points": 1
+  },
+  {
+   "id": "onet-17-2112-03-14",
+   "skillId": "onet-engineering-and-technology",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 3,
+   "prompt": "A plastic part warps after injection molding. What engineering factor is most likely responsible?",
+   "options": [
+    "The color of the shipping label on the box",
+    "The brand of barcode scanner used in shipping",
+    "The lighting brightness above the assembly bench",
+    "Uneven cooling rate"
+   ],
+   "answerIndex": 3,
+   "explanation": "Uneven cooling creates internal stresses that cause part warpage.",
+   "points": 1
+  },
+  {
+   "id": "onet-17-2112-03-15",
+   "skillId": "onet-complex-problem-solving",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 1,
+   "prompt": "Material usage variance jumped 6% above standard this week on one product. How do you solve this systematically?",
+   "options": [
+    "Guess the supplier shipped fewer parts and issue a penalty",
+    "Trace material flow step-by-step",
+    "Raise the standard usage allowance by 6% immediately",
+    "Stop tracking material variance for the next quarter"
+   ],
+   "answerIndex": 1,
+   "explanation": "Tracing the flow pinpoints whether the loss is scrap, theft, rework, or BOM error.",
+   "points": 1
+  },
+  {
+   "id": "onet-17-2112-03-16",
+   "skillId": "onet-complex-problem-solving",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 2,
+   "prompt": "Two machines produce identical parts, but Machine B uses 15% more power. What is your best complex problem-solving step?",
+   "options": [
+    "Turn off Machine B permanently without any backup plan",
+    "Average the power bills so both machines look equal",
+    "Compare load, friction, and settings",
+    "Ignore the gap because both machines make good parts"
+   ],
+   "answerIndex": 2,
+   "explanation": "Comparing mechanical load, maintenance, and parameters isolates the inefficiency.",
+   "points": 1
+  },
+  {
+   "id": "onet-17-2112-03-17",
+   "skillId": "work-4-a-2-a-4-g-3",
+   "form": "A",
+   "type": "short",
+   "difficulty": 2,
+   "prompt": "Describe three ways to analyze a sudden spike in material usage variance on a production line.",
+   "checklist": [
+    "Compare actual material issued against BOM standard across shifts and batches",
+    "Separate scrap, rework, and setup waste to locate where extra material goes",
+    "Inspect recent changes in raw material lots, machine settings, or operators"
+   ],
+   "points": 3
+  },
+  {
+   "id": "onet-17-2112-03-18",
+   "skillId": "work-4-a-4-a-7-c-2",
+   "form": "A",
+   "type": "short",
+   "difficulty": 2,
+   "prompt": "A conveyor transfer point drops 10 parts per hour. List three steps to permanently resolve the problem.",
+   "checklist": [
+    "Observe drops directly to identify misalignment, speed mismatch, or snags",
+    "Implement a physical fix such as adjusted guides, rails, or timing sensors",
+    "Monitor drop rate after the change and update standard work instructions"
+   ],
+   "points": 3
+  },
+  {
+   "id": "onet-17-2112-03-19",
+   "skillId": "excel",
+   "form": "A",
+   "type": "short",
+   "difficulty": 2,
+   "prompt": "You have a spreadsheet of 1,000 production orders with Machine, Units, and Scrap. Name three Excel features you would use to spot the worst machine.",
+   "checklist": [
+    "PivotTable to sum Units and Scrap by Machine",
+    "Calculated column or formula for Scrap % (=Scrap/Units)",
+    "Conditional Formatting or Bar Chart to highlight the highest scrap rates"
+   ],
+   "points": 3
+  },
+  {
+   "id": "onet-17-2112-03-20",
+   "skillId": "work-4-a-2-b-1-b-1",
+   "form": "A",
+   "type": "practical",
+   "difficulty": 3,
+   "prompt": "Practical task: A stamping line develops recurring burrs on steel brackets after die maintenance. Outline your troubleshooting and fix plan.",
+   "checklist": [
+    "Verify recent maintenance logs for die clearance, alignment, and blade sharpness",
+    "Inspect sample burred brackets to see if burrs are uniform or localized",
+    "Stop or quarantine suspect output to prevent defective brackets from shipping",
+    "Adjust die clearance or re-sharpen/align tooling per specification",
+    "Run a test batch, confirm burr-free edges, and record the fix in maintenance logs"
+   ],
+   "points": 5
+  }
+ ]
+}

@@ -1,0 +1,336 @@
+{
+ "roleId": "onet-19-3092-00",
+ "reviewed": false,
+ "questions": [
+  {
+   "id": "onet-19-3092-00-01",
+   "skillId": "work-4-a-2-b-2-o-11",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 2,
+   "prompt": "You are making a printed regional flood map that will be photocopied in black and white by local officials. Which color scheme works best for hazard zones?",
+   "options": [
+    "Bright red and bright green shades of equal darkness",
+    "Light-to-dark grays or distinct hatch patterns",
+    "Random rainbow colors with no lightness progression",
+    "Neon yellow text placed directly on a white background"
+   ],
+   "answerIndex": 1,
+   "explanation": "Sequential lightness or hatch patterns stay legible when converted to grayscale and communicate ordered risk levels clearly. Red and green with equal lightness look identical in black and white.",
+   "points": 1
+  },
+  {
+   "id": "onet-19-3092-00-02",
+   "skillId": "work-4-a-2-b-2-o-11",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 3,
+   "prompt": "A city manager asks for a choropleth map comparing total population counts across districts of very different land areas. What is the cartographic problem?",
+   "options": [
+    "Choropleth maps cannot display more than three districts on one page",
+    "Raw counts mislead because district sizes differ widely",
+    "Population data must never be mapped using polygon boundaries",
+    "District names cannot appear inside shaded polygon features"
+   ],
+   "answerIndex": 1,
+   "explanation": "Choropleth maps should display normalized data such as population density or percentages, not raw totals across unequal areas. Mapping raw totals creates a false visual impression of crowding in large polygons.",
+   "points": 1
+  },
+  {
+   "id": "onet-19-3092-00-03",
+   "skillId": "work-4-a-2-a-2-c-6",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 1,
+   "prompt": "You download census data and parcel boundaries from two different government websites to combine in one project. What must you check first?",
+   "options": [
+    "Whether both files have the exact same desktop icon color",
+    "Whether the websites use the same font style on their homepages",
+    "Metadata for coordinate system and matching ID keys",
+    "Whether both datasets were uploaded on a Monday morning"
+   ],
+   "answerIndex": 2,
+   "explanation": "Metadata confirms data currency, spatial reference compatibility, and join fields needed for accurate integration. File appearance and upload day do not affect data quality.",
+   "points": 1
+  },
+  {
+   "id": "onet-19-3092-00-04",
+   "skillId": "work-4-a-2-a-2-c-6",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 2,
+   "prompt": "While joining a table of neighborhood income data to a polygon layer, 12 neighborhoods show blank values. What is the most common cause?",
+   "options": [
+    "The map scale is zoomed in too closely on the downtown area",
+    "The monitor resolution cannot display more than 50 polygons",
+    "Income numbers must always be stored as negative integers",
+    "Mismatched formatting or typos in the join ID field"
+   ],
+   "answerIndex": 3,
+   "explanation": "Trailing spaces, leading zeros, or spelling differences prevent table joins from matching records accurately. Map zoom level does not affect attribute table join logic.",
+   "points": 1
+  },
+  {
+   "id": "onet-19-3092-00-05",
+   "skillId": "work-4-a-3-a-2-al-3",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 2,
+   "prompt": "Before leaving to record vegetation plots with a handheld GPS unit, why should you collect waypoints under clear sky or verify satellite lock?",
+   "options": [
+    "Dense canopy weakens signals and reduces accuracy",
+    "Clear skies prevent the GPS battery from draining in cold air",
+    "Handheld GPS units cannot save text labels during cloudy weather",
+    "Vegetation maps only allow data collected between noon and sunset"
+   ],
+   "answerIndex": 0,
+   "explanation": "Multipath interference and blocked line-of-sight to satellites degrade positional precision under heavy tree cover. Standard clouds do not stop GPS signals or block text labels.",
+   "points": 1
+  },
+  {
+   "id": "onet-19-3092-00-06",
+   "skillId": "work-4-a-3-a-2-al-3",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 3,
+   "prompt": "During a landslide susceptibility survey, your field team records slope angles and soil types at several sites. Why must you also log sampling locations where no landslide occurred?",
+   "options": [
+    "To fill empty rows so the field spreadsheet looks completely full",
+    "To provide baseline data for testing risk factors",
+    "Because GPS units stop recording if you skip stable hillsides",
+    "To prove that the survey team walked through every valley"
+   ],
+   "answerIndex": 1,
+   "explanation": "Comparing affected and unaffected sites lets analysts separate true risk factors from common background traits. Without stable control locations, models cannot accurately measure susceptibility.",
+   "points": 1
+  },
+  {
+   "id": "onet-19-3092-00-07",
+   "skillId": "excel",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 1,
+   "prompt": "You have a list of 1,200 weather stations in Excel with columns for Region, Elevation, and Annual Rainfall. How can you quickly calculate average rainfall per region?",
+   "options": [
+    "Insert a PivotTable with Region rows and average Rainfall",
+    "Manually highlight each region's cells and write totals on paper",
+    "Sort the sheet by Elevation and read the middle row value",
+    "Use Find and Replace to turn all rainfall numbers into text"
+   ],
+   "answerIndex": 0,
+   "explanation": "A PivotTable groups rows by category and computes summary statistics like average instantly without manual errors. Sorting by elevation does not aggregate rainfall by region.",
+   "points": 1
+  },
+  {
+   "id": "onet-19-3092-00-08",
+   "skillId": "excel",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 2,
+   "prompt": "In Excel, you have latitude and longitude stored in one text column separated by a comma, like \"23.81, 90.41\". Which tool splits them into two numeric columns?",
+   "options": [
+    "Use Conditional Formatting to color the comma red",
+    "Use Text to Columns with Comma set as the delimiter",
+    "Use Freeze Panes on the first row of the sheet",
+    "Use Track Changes to highlight every coordinate pair"
+   ],
+   "answerIndex": 1,
+   "explanation": "Text to Columns splits delimited text into separate columns so GIS software can read latitude and longitude numerically. Conditional Formatting only alters appearance.",
+   "points": 1
+  },
+  {
+   "id": "onet-19-3092-00-09",
+   "skillId": "python-pandas",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 2,
+   "prompt": "In Python pandas, your station dataset df has missing rainfall values marked as NaN. You want to keep only rows that have valid rainfall data. Which code works?",
+   "options": [
+    "df.sort_values(by='rainfall')",
+    "df.rename(columns={'rainfall': 'rain'})",
+    "df.head(10)",
+    "df.dropna(subset=['rainfall'])"
+   ],
+   "answerIndex": 3,
+   "explanation": "dropna with the subset parameter removes only rows where the specified rainfall column is missing. sort_values reorders rows while leaving missing values intact.",
+   "points": 1
+  },
+  {
+   "id": "onet-19-3092-00-10",
+   "skillId": "python-pandas",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 3,
+   "prompt": "You merge a pandas DataFrame of city demographics with a regional climate table using pd.merge(cities, climate, on='region_id', how='left'). What happens to cities without a climate match?",
+   "options": [
+    "They are automatically deleted from the resulting DataFrame",
+    "Python raises a syntax error and stops running the script",
+    "They remain in the result with NaN values in the climate columns",
+    "They are duplicated twice to balance the missing climate rows"
+   ],
+   "answerIndex": 2,
+   "explanation": "A left join preserves every row from the left DataFrame and fills unmatched columns from the right with NaN. An inner join would drop unmatched rows instead.",
+   "points": 1
+  },
+  {
+   "id": "onet-19-3092-00-11",
+   "skillId": "onet-geography",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 1,
+   "prompt": "When measuring the exact straight-line distance between two cities in kilometers across a country, what type of coordinate system should you use?",
+   "options": [
+    "A projected coordinate system suited to the study region",
+    "Unprojected decimal degrees treated directly as flat kilometers",
+    "A hand-drawn sketch map without any scale bar or grid",
+    "Arbitrary pixel positions measured from a computer screen"
+   ],
+   "answerIndex": 0,
+   "explanation": "Projected coordinate systems convert curved Earth coordinates into planar units like meters or kilometers for accurate distance measurement. Decimal degrees vary in ground length with latitude.",
+   "points": 1
+  },
+  {
+   "id": "onet-19-3092-00-12",
+   "skillId": "onet-geography",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 2,
+   "prompt": "An analyst maps urban heat islands and notices industrial zones are consistently hotter than shaded parks. Which geographic factor best explains this difference?",
+   "options": [
+    "Industrial zones always sit closer to the Earth's equator",
+    "Parks receive zero sunlight during summer afternoons",
+    "Dark impervious surfaces absorb heat while vegetation cools through shade",
+    "Map projection distortion always warms industrial polygons"
+   ],
+   "answerIndex": 2,
+   "explanation": "Asphalt, concrete, and rooftops absorb and retain heat, whereas trees provide shade and evapotranspiration cooling. Map projections do not alter physical air temperatures.",
+   "points": 1
+  },
+  {
+   "id": "onet-19-3092-00-13",
+   "skillId": "onet-computers-and-electronics",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 2,
+   "prompt": "You need to share a multi-file shapefile dataset with a colleague via email. What must you include so the layer opens properly?",
+   "options": [
+    "Send only the .shp file to keep the email attachment small",
+    "Rename the .shp file extension to .txt before attaching it",
+    "Zip together all companion files such as .shp, .shx, .dbf, and .prj",
+    "Take a screenshot of the layer list and attach the image"
+   ],
+   "answerIndex": 2,
+   "explanation": "A shapefile requires its geometry, index, attribute table, and projection sidecar files to load with data and coordinates intact. Sending only the .shp file breaks the dataset.",
+   "points": 1
+  },
+  {
+   "id": "onet-19-3092-00-14",
+   "skillId": "onet-computers-and-electronics",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 3,
+   "prompt": "Your GIS workstation becomes very slow when processing a 10-gigabyte satellite raster across a network drive. What is the best practical fix?",
+   "options": [
+    "Copy the raster to a local solid-state drive and build pyramid overviews",
+    "Lower the office air conditioning to cool the network cables",
+    "Convert the satellite raster into a Word document for editing",
+    "Delete the spatial reference file so the raster loads faster"
+   ],
+   "answerIndex": 0,
+   "explanation": "Local SSD storage removes network bottlenecks and pyramid overviews speed up rendering at different zoom levels. Deleting the spatial reference breaks geographic alignment.",
+   "points": 1
+  },
+  {
+   "id": "onet-19-3092-00-15",
+   "skillId": "onet-reading-comprehension",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 1,
+   "prompt": "A metadata note states: \"Land cover derived from 2022 optical imagery; cloud-masked pixels appear as NoData.\" What should you conclude before calculating total forest area?",
+   "options": [
+    "The image shows exact forest boundaries for the current year",
+    "NoData pixels represent verified desert areas with zero trees",
+    "Optical imagery can never detect vegetation or forests",
+    "Cloud-covered areas are missing data and may undercount forest area"
+   ],
+   "answerIndex": 3,
+   "explanation": "NoData indicates missing observations caused by clouds, not zero vegetation, so area totals can be biased low unless accounted for. Treating NoData as desert distorts results.",
+   "points": 1
+  },
+  {
+   "id": "onet-19-3092-00-16",
+   "skillId": "onet-reading-comprehension",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 2,
+   "prompt": "A zoning policy says: \"New warehouses are prohibited within 200 meters of residential zones unless separated by a major highway.\" Which site requires closer review?",
+   "options": [
+    "A warehouse proposed 600 meters away from the nearest house",
+    "A warehouse located inside an industrial zone far from homes",
+    "A small public park planned 50 meters from an apartment block",
+    "A warehouse proposed 150 meters from homes with a local street between"
+   ],
+   "answerIndex": 3,
+   "explanation": "Being 150 meters from homes without a major highway triggers the prohibition rule. A local street does not meet the highway exception.",
+   "points": 1
+  },
+  {
+   "id": "onet-19-3092-00-17",
+   "skillId": "work-4-a-2-a-2-c-6",
+   "form": "A",
+   "type": "short",
+   "difficulty": 2,
+   "prompt": "You must combine demographic census tables with road and river layers from two different agencies. Describe three checks you will run before analysis.",
+   "checklist": [
+    "Checks metadata for collection dates, scale, and data limitations",
+    "Verifies or reprojects all spatial layers to a common coordinate system",
+    "Inspects join keys, missing values, and duplicate records in attribute tables"
+   ],
+   "points": 3
+  },
+  {
+   "id": "onet-19-3092-00-18",
+   "skillId": "work-4-a-3-a-2-al-3",
+   "form": "A",
+   "type": "short",
+   "difficulty": 2,
+   "prompt": "Your team is collecting soil moisture and elevation readings across a hilly watershed. Describe how you will keep the field dataset reliable and easy to use later.",
+   "checklist": [
+    "Uses a consistent data form with units, timestamps, and unique site IDs",
+    "Records GPS coordinates with accuracy checks and clear landmark photos or notes",
+    "Backs up raw field entries daily and logs any weather or sensor issues"
+   ],
+   "points": 3
+  },
+  {
+   "id": "onet-19-3092-00-19",
+   "skillId": "excel",
+   "form": "A",
+   "type": "short",
+   "difficulty": 2,
+   "prompt": "You exported a CSV of 800 park locations from a GIS tool into Excel, and some zip codes lost their leading zeros. Explain how to fix and prevent this problem.",
+   "checklist": [
+    "Formats the postal code column as Text before importing or re-entering data",
+    "Uses Import Data / Get Data from Text/CSV to explicitly set column data types",
+    "Checks a sample of records afterward to confirm leading zeros are preserved"
+   ],
+   "points": 3
+  },
+  {
+   "id": "onet-19-3092-00-20",
+   "skillId": "work-4-a-2-b-2-o-11",
+   "form": "A",
+   "type": "practical",
+   "difficulty": 3,
+   "prompt": "Practical task: A regional transport authority asks for a clear map showing bus stop access for low-income neighborhoods. List the ordered steps to design and deliver an accurate, readable map.",
+   "checklist": [
+    "Defines the audience, map purpose, and key metric such as stops per area or walking distance",
+    "Gathers and checks census, street, and bus stop data in a matching projected coordinate system",
+    "Performs spatial analysis such as buffer or service-area calculation around bus stops",
+    "Applies clear cartographic hierarchy, colorblind-safe colors, and normalized classification",
+    "Includes essential map elements: title, legend, scale bar, north arrow, data sources, and date"
+   ],
+   "points": 5
+  }
+ ]
+}

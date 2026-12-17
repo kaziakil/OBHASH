@@ -1,0 +1,336 @@
+{
+ "roleId": "onet-17-2112-00",
+ "reviewed": false,
+ "questions": [
+  {
+   "id": "onet-17-2112-00-01",
+   "skillId": "work-4-a-1-b-3-b-4",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 2,
+   "prompt": "A plant wants to choose between buying a new machine or keeping an older one. Which cost must you include?",
+   "options": [
+    "Only the sticker price of the new machine",
+    "Only the color and brand reputation",
+    "Price, maintenance, energy and downtime",
+    "Only the cost of shipping the box"
+   ],
+   "answerIndex": 2,
+   "explanation": "A true cost comparison accounts for the full lifecycle operating expenses.",
+   "points": 1
+  },
+  {
+   "id": "onet-17-2112-00-02",
+   "skillId": "work-4-a-1-b-3-b-4",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 3,
+   "prompt": "You are estimating unit cost for a new plastic part. Which information is most useful?",
+   "options": [
+    "The factory manager's favorite weekend hobby",
+    "The age of the parking lot pavement",
+    "The number of windows in the break room",
+    "Cycle time, material weight, and scrap rate"
+   ],
+   "answerIndex": 3,
+   "explanation": "Labor, material, and waste directly determine how much each unit costs.",
+   "points": 1
+  },
+  {
+   "id": "onet-17-2112-00-03",
+   "skillId": "work-4-a-2-b-1-d-3",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 1,
+   "prompt": "An assembly line has one station that is much slower than the rest. What should you do first?",
+   "options": [
+    "Tell every other station to speed up even more",
+    "Study the slow station to balance the workload",
+    "Stop inspecting finished parts to save time",
+    "Add more raw material beside the fast stations"
+   ],
+   "answerIndex": 1,
+   "explanation": "Eliminating or balancing the bottleneck raises the output of the entire line.",
+   "points": 1
+  },
+  {
+   "id": "onet-17-2112-00-04",
+   "skillId": "work-4-a-2-b-1-d-3",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 2,
+   "prompt": "You need to document the best order of steps to assemble a bicycle. Which tool helps most?",
+   "options": [
+    "A flow chart of each step",
+    "A blank calendar sheet for next year",
+    "A list of employee birthdays",
+    "A photo of the finished bicycle only"
+   ],
+   "answerIndex": 0,
+   "explanation": "Mapping the sequence reveals unnecessary moves, waits, and rework.",
+   "points": 1
+  },
+  {
+   "id": "onet-17-2112-00-05",
+   "skillId": "work-4-a-2-a-4-e-5",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 2,
+   "prompt": "You have cycle times for 10 production runs and need to set a realistic standard time. What should you review?",
+   "options": [
+    "Only the single fastest run ever recorded",
+    "Only the last run on a Friday afternoon",
+    "The average, spread, and any unusual delays",
+    "A random guess from a supplier"
+   ],
+   "answerIndex": 2,
+   "explanation": "Looking at the full dataset avoids setting standards based on outliers.",
+   "points": 1
+  },
+  {
+   "id": "onet-17-2112-00-06",
+   "skillId": "work-4-a-2-a-4-e-5",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 3,
+   "prompt": "Before approving a new layout, you compare error rates before and after a trial run. Why?",
+   "options": [
+    "To make the spreadsheet look longer",
+    "To avoid talking to floor operators",
+    "To verify the change actually improved quality",
+    "To delay the final decision as long as possible"
+   ],
+   "answerIndex": 2,
+   "explanation": "Data confirms whether the proposed method meets quality requirements.",
+   "points": 1
+  },
+  {
+   "id": "onet-17-2112-00-07",
+   "skillId": "excel",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 1,
+   "prompt": "In Excel, you want to find the total cost of items in cells B2 to B20. Which formula should you use?",
+   "options": [
+    "=COUNT(B2:B20)",
+    "=AVERAGE(B2:B20)",
+    "=MAX(B2:B20)",
+    "=SUM(B2:B20)"
+   ],
+   "answerIndex": 3,
+   "explanation": "SUM adds all numeric values in the selected range.",
+   "points": 1
+  },
+  {
+   "id": "onet-17-2112-00-08",
+   "skillId": "excel",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 2,
+   "prompt": "You want to highlight every machine downtime entry over 30 minutes in an Excel log. Which feature works best?",
+   "options": [
+    "Sorting the sheet alphabetically by operator",
+    "Deleting all rows under 30 minutes",
+    "Conditional formatting with a greater-than rule",
+    "Changing the font to italics for the whole tab"
+   ],
+   "answerIndex": 2,
+   "explanation": "Conditional formatting flags values meeting a rule without altering the data.",
+   "points": 1
+  },
+  {
+   "id": "onet-17-2112-00-09",
+   "skillId": "sw-autodesk-autocad",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 2,
+   "prompt": "In AutoCAD, you are laying out a factory floor to check aisle widths. What command checks exact distance?",
+   "options": [
+    "Use the Measure or Distance command",
+    "Guess visually by zooming out",
+    "Change the screen brightness",
+    "Print the file without a scale bar"
+   ],
+   "answerIndex": 0,
+   "explanation": "Measurement tools confirm exact clearances for equipment and carts.",
+   "points": 1
+  },
+  {
+   "id": "onet-17-2112-00-10",
+   "skillId": "sw-autodesk-autocad",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 3,
+   "prompt": "You need to move an entire assembly cell 2 meters to the right in an AutoCAD layout. How do you do it?",
+   "options": [
+    "Delete the cell and redraw every line",
+    "Select the cell and use Move",
+    "Stretch only the outer wall of the building",
+    "Change the layer color to red"
+   ],
+   "answerIndex": 1,
+   "explanation": "Moving the grouped objects keeps their internal spacing intact.",
+   "points": 1
+  },
+  {
+   "id": "onet-17-2112-00-11",
+   "skillId": "onet-engineering-and-technology",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 1,
+   "prompt": "A company wants to reduce wasted walking time on a packing line. Which engineering approach fits best?",
+   "options": [
+    "Make the conveyor belt run twice as fast",
+    "Move tools and bins closer",
+    "Move the packing tables to opposite corners",
+    "Ask workers to carry heavier boxes each trip"
+   ],
+   "answerIndex": 1,
+   "explanation": "Improving workstation layout cuts unnecessary motion and fatigue.",
+   "points": 1
+  },
+  {
+   "id": "onet-17-2112-00-12",
+   "skillId": "onet-engineering-and-technology",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 2,
+   "prompt": "Why do engineers perform time studies on repetitive factory jobs?",
+   "options": [
+    "To set fair output standards",
+    "To punish workers who take water breaks",
+    "To replace every machine with manual labor",
+    "To increase the amount of scrap material"
+   ],
+   "answerIndex": 0,
+   "explanation": "Time studies measure the work content needed to plan staffing and schedules.",
+   "points": 1
+  },
+  {
+   "id": "onet-17-2112-00-13",
+   "skillId": "onet-production-and-processing",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 2,
+   "prompt": "In a batch process, changeover time between products takes two hours. What is the main downside?",
+   "options": [
+    "Lost production time and bigger batches",
+    "The machines become too clean",
+    "Workers have less time to label boxes",
+    "Shipping trucks arrive earlier"
+   ],
+   "answerIndex": 0,
+   "explanation": "Long changeovers reduce available production capacity.",
+   "points": 1
+  },
+  {
+   "id": "onet-17-2112-00-14",
+   "skillId": "onet-production-and-processing",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 3,
+   "prompt": "What is the main goal of a quality inspection step during assembly?",
+   "options": [
+    "Slow down the line for no reason",
+    "Catch defects early before more value is added",
+    "Increase the amount of finished scrap",
+    "Hide problems from the customer service team"
+   ],
+   "answerIndex": 1,
+   "explanation": "Early detection prevents costly rework on completed units.",
+   "points": 1
+  },
+  {
+   "id": "onet-17-2112-00-15",
+   "skillId": "onet-reading-comprehension",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 1,
+   "prompt": "A work instruction states: tighten all four bolts evenly before final torque. What happens if you skip this?",
+   "options": [
+    "Nothing changes because torque is always the same",
+    "The bolts will automatically loosen themselves",
+    "The tool will stop drawing power",
+    "The part may warp or leak under load"
+   ],
+   "answerIndex": 3,
+   "explanation": "Even tightening distributes clamping force properly across the joint.",
+   "points": 1
+  },
+  {
+   "id": "onet-17-2112-00-16",
+   "skillId": "onet-reading-comprehension",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 2,
+   "prompt": "A specification sheet requires storing adhesive in a cool, dry place below room temperature. What should you do?",
+   "options": [
+    "Stack the adhesive right next to the oven",
+    "Leave the lids open overnight to dry",
+    "Store it outside in direct sunlight",
+    "A temperature-monitored cabinet"
+   ],
+   "answerIndex": 3,
+   "explanation": "Following specification limits preserves material performance and safety.",
+   "points": 1
+  },
+  {
+   "id": "onet-17-2112-00-17",
+   "skillId": "work-4-a-2-b-1-d-3",
+   "form": "A",
+   "type": "short",
+   "difficulty": 2,
+   "prompt": "Describe how you would determine a better assembly method for a manual packaging station.",
+   "checklist": [
+    "Observe current steps and measure task times",
+    "Identify wasted motion, waiting, or heavy lifting",
+    "Propose a rearranged layout and test it with operators"
+   ],
+   "points": 3
+  },
+  {
+   "id": "onet-17-2112-00-18",
+   "skillId": "work-4-a-2-a-4-e-5",
+   "form": "A",
+   "type": "short",
+   "difficulty": 2,
+   "prompt": "List three things to check when analyzing project data for a production standard.",
+   "checklist": [
+    "Check for missing values or obvious outliers",
+    "Compare cycle times across different shifts or runs",
+    "Verify that the data meets quality and safety limits"
+   ],
+   "points": 3
+  },
+  {
+   "id": "onet-17-2112-00-19",
+   "skillId": "excel",
+   "form": "A",
+   "type": "short",
+   "difficulty": 2,
+   "prompt": "List three Excel features that help analyze a monthly production cost report.",
+   "checklist": [
+    "Use SUM or AVERAGE formulas for totals and unit costs",
+    "Create a PivotTable to group costs by line or category",
+    "Use conditional formatting or charts to flag high costs"
+   ],
+   "points": 3
+  },
+  {
+   "id": "onet-17-2112-00-20",
+   "skillId": "work-4-a-1-b-3-b-4",
+   "form": "A",
+   "type": "practical",
+   "difficulty": 3,
+   "prompt": "Practical task: Estimate the operational cost savings of upgrading one manual packing station to semi-automated.",
+   "checklist": [
+    "List current labor, material, and downtime costs",
+    "Estimate the purchase price and installation cost of the new unit",
+    "Project expected operating costs and maintenance after upgrade",
+    "Calculate the monthly or annual savings from the difference",
+    "Note any assumptions and estimate the payback period"
+   ],
+   "points": 5
+  }
+ ]
+}

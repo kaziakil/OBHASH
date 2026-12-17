@@ -1,0 +1,336 @@
+{
+ "roleId": "onet-19-1031-02",
+ "reviewed": false,
+ "questions": [
+  {
+   "id": "onet-19-1031-02-01",
+   "skillId": "work-4-a-2-b-2-g-1",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 2,
+   "prompt": "A rancher wants to restore degraded grassland while maintaining seasonal cattle income. What should guide the conservation plan first?",
+   "options": [
+    "A standard template copied from an unrelated coastal wetland",
+    "Selling all grazing land to a commercial housing developer",
+    "Removing every native grass species before the spring rain",
+    "Landowner goals"
+   ],
+   "answerIndex": 3,
+   "explanation": "Aligning restoration with landowner goals keeps the plan practical and sustainable.",
+   "points": 1
+  },
+  {
+   "id": "onet-19-1031-02-02",
+   "skillId": "work-4-a-2-b-2-g-1",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 3,
+   "prompt": "After a severe drought, you plan a multi-year rangeland recovery program. Which indicator best shows soil health is improving?",
+   "options": [
+    "Higher vehicle traffic crossing the unpaved pasture roads",
+    "Increasing ground cover",
+    "Fewer deep-rooted native plants surviving each summer season",
+    "More bare compacted dirt patches around every water trough"
+   ],
+   "answerIndex": 1,
+   "explanation": "Growing vegetative cover protects topsoil and improves water infiltration.",
+   "points": 1
+  },
+  {
+   "id": "onet-19-1031-02-03",
+   "skillId": "work-4-a-1-a-1-m-1",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 1,
+   "prompt": "You are studying rotational grazing to see how it affects pasture regrowth. Which measurement gives the most direct feedback?",
+   "options": [
+    "The brand name of the pickup truck used for inspections",
+    "Residual forage height",
+    "The average air temperature inside the main ranch office",
+    "The total number of fence posts painted white last year"
+   ],
+   "answerIndex": 1,
+   "explanation": "Measuring leftover plant height indicates whether grasses can recover quickly.",
+   "points": 1
+  },
+  {
+   "id": "onet-19-1031-02-04",
+   "skillId": "work-4-a-1-a-1-m-1",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 2,
+   "prompt": "When researching livestock numbers for a dry summer pasture, why track grazing patterns around water points?",
+   "options": [
+    "To make sure cattle stand in one small area all season",
+    "Spot uneven use",
+    "To ignore all forage located more than fifty meters away",
+    "To replace the need for monitoring actual rainfall amounts"
+   ],
+   "answerIndex": 1,
+   "explanation": "Animals often overgraze near water, hiding underused forage farther away.",
+   "points": 1
+  },
+  {
+   "id": "onet-19-1031-02-05",
+   "skillId": "work-4-a-2-b-2-g-4",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 2,
+   "prompt": "You must develop a long-term plan to maintain vegetation for wildlife and hiking on non-grazed rangeland. What is the priority?",
+   "options": [
+    "Grade the entire trail network down to flat bare gravel",
+    "Remove all native shrubs to improve long-distance views",
+    "Apply heavy nitrogen fertilizer across every rocky ridge",
+    "Control invasive weeds"
+   ],
+   "answerIndex": 3,
+   "explanation": "Managing invasive species protects native biodiversity and soil stability.",
+   "points": 1
+  },
+  {
+   "id": "onet-19-1031-02-06",
+   "skillId": "work-4-a-2-b-2-g-4",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 3,
+   "prompt": "A renewable resource management plan balances timber, forage, and watershed protection. Why build in periodic reviews?",
+   "options": [
+    "Adapt to conditions",
+    "To ensure the plan never changes even during multi-year droughts",
+    "To avoid speaking with landowners or local community partners",
+    "To double the paperwork required for every field inspection"
+   ],
+   "answerIndex": 0,
+   "explanation": "Regular reviews allow managers to adjust practices as climate and ecosystems shift.",
+   "points": 1
+  },
+  {
+   "id": "onet-19-1031-02-07",
+   "skillId": "onet-biology",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 1,
+   "prompt": "In rangeland ecology, why are deep-rooted perennial grasses valuable during dry spells?",
+   "options": [
+    "They require daily artificial watering from metal pipes",
+    "Access deeper moisture",
+    "They completely block rainwater from entering the topsoil",
+    "They prevent all soil microbes from surviving underground"
+   ],
+   "answerIndex": 1,
+   "explanation": "Deep roots reach subsurface water and stabilize soil against erosion.",
+   "points": 1
+  },
+  {
+   "id": "onet-19-1031-02-08",
+   "skillId": "onet-biology",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 2,
+   "prompt": "What happens to a grassland ecosystem when heavy grazing prevents dominant grasses from setting seed for years?",
+   "options": [
+    "Native grasses decline",
+    "Soil organic matter doubles every single winter season",
+    "Total annual rainfall increases dramatically over the valley",
+    "All invasive weeds die off naturally without any control"
+   ],
+   "answerIndex": 0,
+   "explanation": "Without seed production or rest, preferred native plants lose vigor and fade.",
+   "points": 1
+  },
+  {
+   "id": "onet-19-1031-02-09",
+   "skillId": "onet-law-and-government",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 2,
+   "prompt": "Before issuing a grazing permit on public land, what should a range manager confirm?",
+   "options": [
+    "Whether the applicant owns a bright red barn on the road",
+    "The personal hobbies of the applicant's extended family",
+    "Regulatory compliance",
+    "How many miles the applicant drove to reach the office"
+   ],
+   "answerIndex": 2,
+   "explanation": "Verifying compliance with environmental and permit rules prevents legal disputes.",
+   "points": 1
+  },
+  {
+   "id": "onet-19-1031-02-10",
+   "skillId": "onet-law-and-government",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 3,
+   "prompt": "A proposed range project crosses a protected seasonal stream corridor. Which official requirement applies?",
+   "options": [
+    "Skipping all site visits to save travel fuel this month",
+    "Moving the stream channel with a bulldozer before asking",
+    "Environmental review",
+    "Ignoring local water rules because the stream is narrow"
+   ],
+   "answerIndex": 2,
+   "explanation": "Environmental assessments ensure management actions meet protection standards.",
+   "points": 1
+  },
+  {
+   "id": "onet-19-1031-02-11",
+   "skillId": "onet-reading-comprehension",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 1,
+   "prompt": "You read a land management directive stating that grazing must be deferred until forage reaches the 'boot stage.' What does this mean?",
+   "options": [
+    "Allow animals onto the pasture during the winter freeze",
+    "Remove every fence surrounding the dry southern valley",
+    "Wait for growth",
+    "Replace all native grasses with fast-growing annual crops"
+   ],
+   "answerIndex": 2,
+   "explanation": "Deferring grazing until plants mature preserves root reserves and vigor.",
+   "points": 1
+  },
+  {
+   "id": "onet-19-1031-02-12",
+   "skillId": "onet-reading-comprehension",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 2,
+   "prompt": "A field manual notes that 'animal unit month' estimates forage consumed by a standard cow-calf pair over one month. Why is this metric useful?",
+   "options": [
+    "Measures the exact monetary value of a ranch house",
+    "Predicts the exact date of the first autumn frost",
+    "Tracks the total hours a tractor runs during harvest",
+    "Standardizes stocking"
+   ],
+   "answerIndex": 3,
+   "explanation": "Consistent units let managers balance livestock demand against forage supply.",
+   "points": 1
+  },
+  {
+   "id": "onet-19-1031-02-13",
+   "skillId": "work-4-a-4-a-7-a-3",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 2,
+   "prompt": "Two neighboring landowners disagree over where shared water access should be placed along a dry ridge. What is your best first step?",
+   "options": [
+    "Choose the side of whichever landowner shouted the loudest",
+    "Cancel all water infrastructure projects across the county",
+    "Listen to both",
+    "Decide immediately without visiting the ridge or reviewing maps"
+   ],
+   "answerIndex": 2,
+   "explanation": "Active listening uncovers shared interests and builds trust for compromise.",
+   "points": 1
+  },
+  {
+   "id": "onet-19-1031-02-14",
+   "skillId": "work-4-a-4-a-7-a-3",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 3,
+   "prompt": "During a contentious meeting between ranchers and conservationists, how can you keep mediation constructive?",
+   "options": [
+    "Focus on goals",
+    "Encourage personal insults so everyone vents their anger",
+    "End the meeting after five minutes without taking notes",
+    "Force one group to leave the room before voting starts"
+   ],
+   "answerIndex": 0,
+   "explanation": "Centering on shared outcomes like healthy land reduces personal conflict.",
+   "points": 1
+  },
+  {
+   "id": "onet-19-1031-02-15",
+   "skillId": "work-4-a-4-b-6-c-4",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 1,
+   "prompt": "A landowner asks how to stabilize steep gully banks without spending heavily on concrete. What is practical advice?",
+   "options": [
+    "Clear all remaining roots and grass from the gully edge",
+    "Plow straight down the middle of the channel every spring",
+    "Direct all roof runoff straight into the eroded slope",
+    "Establish vegetation"
+   ],
+   "answerIndex": 3,
+   "explanation": "Native roots and brush slow water and bind soil affordably.",
+   "points": 1
+  },
+  {
+   "id": "onet-19-1031-02-16",
+   "skillId": "work-4-a-4-b-6-c-4",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 2,
+   "prompt": "A grazing lessee asks why resting a pasture every third year matters. What is the clearest explanation?",
+   "options": [
+    "Plants rebuild roots",
+    "It gives the fence posts extra time to dry out in summer",
+    "It forces wildlife to leave the entire valley permanently",
+    "It guarantees twice as much rainfall during the next year"
+   ],
+   "answerIndex": 0,
+   "explanation": "Periodic rest restores plant vigor and long-term forage productivity.",
+   "points": 1
+  },
+  {
+   "id": "onet-19-1031-02-17",
+   "skillId": "work-4-a-1-a-1-m-1",
+   "form": "A",
+   "type": "short",
+   "difficulty": 2,
+   "prompt": "Explain how you would research and evaluate whether a new rotational grazing method suits a dryland cattle operation.",
+   "checklist": [
+    "Review prior studies and local climate, soil, and forage conditions",
+    "Design a pilot trial comparing rested and grazed paddocks over time",
+    "Track forage regrowth, soil cover, livestock condition, and water distribution"
+   ],
+   "points": 3
+  },
+  {
+   "id": "onet-19-1031-02-18",
+   "skillId": "work-4-a-2-b-2-g-4",
+   "form": "A",
+   "type": "short",
+   "difficulty": 2,
+   "prompt": "Outline the key components of a management plan for non-grazed rangeland used for watershed protection and recreation.",
+   "checklist": [
+    "Set baseline conditions and clear goals for soil stability and native plants",
+    "Specify trail routing, erosion controls, and invasive species management",
+    "Include a monitoring schedule and criteria for adapting management"
+   ],
+   "points": 3
+  },
+  {
+   "id": "onet-19-1031-02-19",
+   "skillId": "onet-biology",
+   "form": "A",
+   "type": "short",
+   "difficulty": 2,
+   "prompt": "Explain the biological process of ecological succession in a disturbed grassland and how managers use it.",
+   "checklist": [
+    "Define succession as gradual change in plant communities over time",
+    "Distinguish early colonizing weeds from stable perennial species",
+    "Explain how grazing rest or seeding guides recovery toward target states"
+   ],
+   "points": 3
+  },
+  {
+   "id": "onet-19-1031-02-20",
+   "skillId": "work-4-a-2-b-2-g-1",
+   "form": "A",
+   "type": "practical",
+   "difficulty": 3,
+   "prompt": "Practical task: Outline your steps to create a conservation and restoration plan tailored to a private rancher's land and goals.",
+   "checklist": [
+    "Meet the rancher to clarify production goals, concerns, and budget limits",
+    "Inventory soils, water points, vegetation types, and current erosion sites",
+    "Identify priority areas needing rest, reseeding, or invasive weed control",
+    "Propose practical grazing rotations and non-grazing buffers matched to goals",
+    "Establish a monitoring calendar and review triggers to adapt over time"
+   ],
+   "points": 5
+  }
+ ]
+}

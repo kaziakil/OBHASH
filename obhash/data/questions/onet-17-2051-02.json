@@ -1,0 +1,336 @@
+{
+ "roleId": "onet-17-2051-02",
+ "reviewed": false,
+ "questions": [
+  {
+   "id": "onet-17-2051-02-01",
+   "skillId": "work-4-a-4-b-4-a-2",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 2,
+   "prompt": "A junior engineer has made an error in a pipe size calculation. How do you handle it as a supervisor?",
+   "options": [
+    "Correct it yourself and say nothing about it",
+    "Reassign the work to someone else for good",
+    "Show them the error and how to check it",
+    "Ignore it, since the design will be reviewed"
+   ],
+   "answerIndex": 2,
+   "explanation": "Showing the error and the check builds the skill and fixes the issue. Fixing it silently teaches nothing.",
+   "points": 1
+  },
+  {
+   "id": "onet-17-2051-02-02",
+   "skillId": "work-4-a-4-b-4-a-2",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 3,
+   "prompt": "Your team is behind on the design of a pumping station. What should you do first?",
+   "options": [
+    "Tell the team to work late until it is done",
+    "Remove the testing step to save time",
+    "Move the deadline without telling the client",
+    "Find out what is causing the delay, then adjust"
+   ],
+   "answerIndex": 3,
+   "explanation": "Knowing the cause lets you fix the right thing. Overtime or cutting tests can create other problems.",
+   "points": 1
+  },
+  {
+   "id": "onet-17-2051-02-03",
+   "skillId": "work-4-a-4-b-6-d-1",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 1,
+   "prompt": "A new engineer asks why a sewer pipe is laid at a slope. What is the best explanation?",
+   "options": [
+    "It makes the pipe look better when it is buried",
+    "Gravity flow at a speed that keeps it clean",
+    "It lets the pipe carry more weight on top",
+    "It makes the pipe cheaper to buy"
+   ],
+   "answerIndex": 1,
+   "explanation": "A suitable slope keeps wastewater moving and prevents solids settling. The other reasons are wrong.",
+   "points": 1
+  },
+  {
+   "id": "onet-17-2051-02-04",
+   "skillId": "work-4-a-4-b-6-d-1",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 2,
+   "prompt": "A designer asks whether to use a larger pipe 'to be safe'. How do you guide them?",
+   "options": [
+    "Oversizing can cause settling",
+    "Tell them to always pick the larger size",
+    "Tell them to always pick the smaller size",
+    "Tell them to ask the contractor to decide"
+   ],
+   "answerIndex": 0,
+   "explanation": "Too large a pipe can run partly full at low speed, so solids settle. Sizing should follow the design flow.",
+   "points": 1
+  },
+  {
+   "id": "onet-17-2051-02-05",
+   "skillId": "work-4-a-4-b-6-e-9",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 2,
+   "prompt": "A treatment plant has a high energy bill, and the aeration blowers use most of it. What is the best design change to recommend?",
+   "options": [
+    "Run the blowers at full speed all the time",
+    "Match air supply to oxygen need",
+    "Turn off the blowers at night",
+    "Replace the blowers with larger ones"
+   ],
+   "answerIndex": 1,
+   "explanation": "Matching air supply to demand saves energy without harming treatment. Constant full speed or night shutdowns do not.",
+   "points": 1
+  },
+  {
+   "id": "onet-17-2051-02-06",
+   "skillId": "work-4-a-4-b-6-e-9",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 3,
+   "prompt": "A filter in a water plant clogs quickly. Which suggestion is most likely to help?",
+   "options": [
+    "Improve pre-treatment first",
+    "Use a finer filter with no other change",
+    "Run the filter faster to push the solids through",
+    "Remove the filter from the process"
+   ],
+   "answerIndex": 0,
+   "explanation": "Better pre-treatment lowers the load on the filter. A finer filter or higher speed would clog more.",
+   "points": 1
+  },
+  {
+   "id": "onet-17-2051-02-07",
+   "skillId": "excel",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 1,
+   "prompt": "In Excel, you have flow in column B (litres per second) and want it in cubic metres per hour in C. Which formula does this?",
+   "options": [
+    "=B2/3.6",
+    "=B2*60",
+    "=B2*1000",
+    "=B2*3.6"
+   ],
+   "answerIndex": 3,
+   "explanation": "1 litre per second is 3.6 cubic metres per hour: 0.001 x 3,600. Dividing would convert the other way.",
+   "points": 1
+  },
+  {
+   "id": "onet-17-2051-02-08",
+   "skillId": "excel",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 2,
+   "prompt": "You want the total volume pumped over 24 hourly readings in cells B2 to B25. Which formula do you use?",
+   "options": [
+    "=AVERAGE(B2:B25)",
+    "=MAX(B2:B25)",
+    "=COUNT(B2:B25)",
+    "=SUM(B2:B25)"
+   ],
+   "answerIndex": 3,
+   "explanation": "SUM adds the hourly volumes to give the total. AVERAGE gives the typical hourly value.",
+   "points": 1
+  },
+  {
+   "id": "onet-17-2051-02-09",
+   "skillId": "sw-autodesk-autocad",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 2,
+   "prompt": "In AutoCAD, a pipe network drawing has a line for each pipe, but the line type should show different services. What helps?",
+   "options": [
+    "A different font for each pipe label",
+    "A separate drawing for each pipe",
+    "Layers and line types for each service",
+    "The same colour for all of the pipes"
+   ],
+   "answerIndex": 2,
+   "explanation": "Layers and line types separate services and can be turned on or off. Identical colours make them hard to tell apart.",
+   "points": 1
+  },
+  {
+   "id": "onet-17-2051-02-10",
+   "skillId": "sw-autodesk-autocad",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 3,
+   "prompt": "A drawing has pipe diameters in millimetres, but the lengths in metres. How should you avoid confusion?",
+   "options": [
+    "Leave the units off to make it simpler",
+    "Convert only the diameters in the file",
+    "State the units on the drawing and in a note",
+    "Write the numbers in a smaller font"
+   ],
+   "answerIndex": 2,
+   "explanation": "Stating units clearly prevents misreading. Omitting them is a common cause of costly errors.",
+   "points": 1
+  },
+  {
+   "id": "onet-17-2051-02-11",
+   "skillId": "onet-engineering-and-technology",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 1,
+   "prompt": "Water flows through a pipe of area 0.5 m² at 2 m/s. What is the flow rate?",
+   "options": [
+    "4 m³/s",
+    "0.25 m³/s",
+    "1 m³/s",
+    "2.5 m³/s"
+   ],
+   "answerIndex": 2,
+   "explanation": "Flow equals area times velocity: 0.5 x 2 = 1 m³/s. 4 comes from dividing.",
+   "points": 1
+  },
+  {
+   "id": "onet-17-2051-02-12",
+   "skillId": "onet-engineering-and-technology",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 2,
+   "prompt": "A tank holds 600 m³ and receives 100 m³ per hour. What is the detention time?",
+   "options": [
+    "16 hours",
+    "6 hours",
+    "60 hours",
+    "0.17 hours"
+   ],
+   "answerIndex": 1,
+   "explanation": "Detention time is volume divided by flow: 600 / 100 = 6 hours.",
+   "points": 1
+  },
+  {
+   "id": "onet-17-2051-02-13",
+   "skillId": "onet-design",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 2,
+   "prompt": "You design a small treatment plant for a village. Which approach best suits the needs of a place with few skilled operators?",
+   "options": [
+    "The most advanced process with many controls",
+    "A simple, robust process that is easy to run",
+    "A process that needs daily expert adjustments",
+    "A design without any operator access"
+   ],
+   "answerIndex": 1,
+   "explanation": "A plant must be run by the people who are available. Simple and robust designs last longer in such places.",
+   "points": 1
+  },
+  {
+   "id": "onet-17-2051-02-14",
+   "skillId": "onet-design",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 3,
+   "prompt": "Which design feature reduces the risk of flooding when a pipe network is overloaded in a storm?",
+   "options": [
+    "Storage tanks or ponds to hold excess flow",
+    "A smaller pipe at the end of the network",
+    "Fewer manholes along the pipe route",
+    "A pump that stops when rain starts"
+   ],
+   "answerIndex": 0,
+   "explanation": "Storage holds the peak flow and releases it slowly. Smaller pipes or a stopping pump make flooding worse.",
+   "points": 1
+  },
+  {
+   "id": "onet-17-2051-02-15",
+   "skillId": "onet-judgment-and-decision-making",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 1,
+   "prompt": "A plant manager wants to delay a repair of a failing pump to avoid a short shutdown. The backup pump is also old. What is the best decision?",
+   "options": [
+    "Repair soon, in a planned shutdown",
+    "Delay the repair until the pump fails",
+    "Remove the failing pump and use no pump",
+    "Replace the backup and ignore the pump"
+   ],
+   "answerIndex": 0,
+   "explanation": "Planned repair avoids an unplanned failure when both pumps are weak. Waiting risks a loss of service.",
+   "points": 1
+  },
+  {
+   "id": "onet-17-2051-02-16",
+   "skillId": "onet-judgment-and-decision-making",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 2,
+   "prompt": "Two options for treating a new industrial wastewater give the same results. One costs more but is easier to operate. How do you decide?",
+   "options": [
+    "Choose the lowest purchase price",
+    "Choose the most expensive, since it must be better",
+    "Choose the one that is quicker to describe",
+    "Compare full costs over the life"
+   ],
+   "answerIndex": 3,
+   "explanation": "Whole-life cost includes operation and maintenance. Purchase price alone can be misleading.",
+   "points": 1
+  },
+  {
+   "id": "onet-17-2051-02-17",
+   "skillId": "work-4-a-4-b-6-d-1",
+   "form": "A",
+   "type": "short",
+   "difficulty": 2,
+   "prompt": "A junior engineer asks how to learn about treatment plant design. Explain how you would guide them.",
+   "checklist": [
+    "Suggests learning the main treatment steps and the design standards",
+    "Involves them in real design tasks with feedback, starting with simple ones",
+    "Reviews their work and answers questions regularly"
+   ],
+   "points": 3
+  },
+  {
+   "id": "onet-17-2051-02-18",
+   "skillId": "work-4-a-4-b-6-e-9",
+   "form": "A",
+   "type": "short",
+   "difficulty": 2,
+   "prompt": "You review the process of a water treatment plant that often fails its quality tests. Explain what changes you would recommend.",
+   "checklist": [
+    "Analyses the test data to find which step or condition causes the failure",
+    "Recommends specific changes, such as dosing, mixing, filtration or controls",
+    "Explains the expected benefit and cost, and how it will be checked"
+   ],
+   "points": 3
+  },
+  {
+   "id": "onet-17-2051-02-19",
+   "skillId": "excel",
+   "form": "A",
+   "type": "short",
+   "difficulty": 2,
+   "prompt": "You have monthly water use for a town in Excel and need to show how use is changing. Explain how you would do it.",
+   "checklist": [
+    "Checks and organises the data by month and year",
+    "Uses formulas, such as averages and percentage change, and a chart",
+    "States the main trend and any limits of the data"
+   ],
+   "points": 3
+  },
+  {
+   "id": "onet-17-2051-02-20",
+   "skillId": "work-4-a-4-b-4-a-2",
+   "form": "A",
+   "type": "practical",
+   "difficulty": 3,
+   "prompt": "Practical task: You are asked to lead the design of a small wastewater plant for a town of 5,000 people with a team of three engineers. Describe, in order, how you would run the project.",
+   "checklist": [
+    "Defines the design flows, loads and the effluent quality required",
+    "Assigns the tasks to the team and sets a schedule",
+    "Develops and compares process options and chooses one",
+    "Checks the designs and calculations, and reviews the drawings",
+    "Prepares the final design package and the cost estimate, and presents it to the client"
+   ],
+   "points": 5
+  }
+ ]
+}

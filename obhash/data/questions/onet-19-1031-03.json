@@ -1,0 +1,336 @@
+{
+ "roleId": "onet-19-1031-03",
+ "reviewed": false,
+ "questions": [
+  {
+   "id": "onet-19-1031-03-01",
+   "skillId": "work-4-a-1-a-2-e-4",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 2,
+   "prompt": "During a routine check, you notice a captive turtle in the nature center refusing food for two days and staying submerged. What should you do?",
+   "options": [
+    "Force-feed the turtle immediately with a metal spoon",
+    "Log and evaluate",
+    "Release it into the nearest busy roadside ditch today",
+    "Ignore the behavior because turtles never get sick"
+   ],
+   "answerIndex": 1,
+   "explanation": "Documenting abnormal behavior promptly supports proper veterinary care.",
+   "points": 1
+  },
+  {
+   "id": "onet-19-1031-03-02",
+   "skillId": "work-4-a-1-a-2-e-4",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 3,
+   "prompt": "While monitoring a wild deer herd near a popular trail, you spot a fawn lying alone quietly. What is the standard guidance?",
+   "options": [
+    "Leave it undisturbed",
+    "Pick it up and carry it back to the visitor desk",
+    "Feed it cow milk from a plastic bottle right away",
+    "Chase it into the trees so hikers cannot see it"
+   ],
+   "answerIndex": 0,
+   "explanation": "Does frequently leave fawns hidden safely while foraging nearby.",
+   "points": 1
+  },
+  {
+   "id": "onet-19-1031-03-03",
+   "skillId": "work-4-a-4-a-5-d-2",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 1,
+   "prompt": "When caring for a non-releasable program owl, why must its enclosure be cleaned on a regular schedule?",
+   "options": [
+    "To make the bird forget how to fly inside the cage",
+    "Prevents disease",
+    "To replace the need for offering fresh drinking water",
+    "To change the species of the owl over several months"
+   ],
+   "answerIndex": 1,
+   "explanation": "Clean habitats reduce pathogens, parasites, and animal stress.",
+   "points": 1
+  },
+  {
+   "id": "onet-19-1031-03-04",
+   "skillId": "work-4-a-4-a-5-d-2",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 2,
+   "prompt": "You are preparing daily meals for educational reptiles housed in the park center. What practice keeps food safe and nutritious?",
+   "options": [
+    "Feed whatever leftover snacks visitors drop near the desk",
+    "Skip temperature checks on stored perishable prey items",
+    "Use the same unwashed cutting board for every enclosure",
+    "Follow diet plan"
+   ],
+   "answerIndex": 3,
+   "explanation": "Consistent, species-appropriate diets maintain long-term animal health.",
+   "points": 1
+  },
+  {
+   "id": "onet-19-1031-03-05",
+   "skillId": "work-4-a-4-a-3-b-5",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 2,
+   "prompt": "A visitor asks why they cannot feed bread to ducks at the park pond. What is the best public explanation?",
+   "options": [
+    "Because the ducks prefer expensive restaurant pastries instead",
+    "Because feeding ducks breaks the park parking meter rules",
+    "Harms duck health",
+    "Because ducks only eat dry leaves during the summer"
+   ],
+   "answerIndex": 2,
+   "explanation": "Explaining nutritional harm and water pollution encourages voluntary compliance.",
+   "points": 1
+  },
+  {
+   "id": "onet-19-1031-03-06",
+   "skillId": "work-4-a-4-a-3-b-5",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 3,
+   "prompt": "During a guided hike, a guest asks how to identify poison ivy safely without touching it. What should you share?",
+   "options": [
+    "Clear visual traits",
+    "Tell them to rub a leaf lightly on their wrist to check",
+    "Hand them a loose vine to pass around the entire group",
+    "Say all green plants in the park are completely harmless"
+   ],
+   "answerIndex": 0,
+   "explanation": "Describing leaf patterns helps visitors stay safe while learning.",
+   "points": 1
+  },
+  {
+   "id": "onet-19-1031-03-07",
+   "skillId": "onet-customer-and-personal-service",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 1,
+   "prompt": "A frustrated visitor complains that a favorite trail is closed for nesting season. How should you respond?",
+   "options": [
+    "Argue loudly until the visitor walks back to their car",
+    "Tell them to hike around the closure sign quietly",
+    "Empathize and explain",
+    "Ignore them and lock the nature center door early"
+   ],
+   "answerIndex": 2,
+   "explanation": "Acknowledging frustration while explaining the reason builds goodwill.",
+   "points": 1
+  },
+  {
+   "id": "onet-19-1031-03-08",
+   "skillId": "onet-customer-and-personal-service",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 2,
+   "prompt": "A family asks for recommendations on an easy, shaded trail suitable for young children and strollers. What is good service?",
+   "options": [
+    "Point vaguely toward the steepest rocky ridge in the park",
+    "Hand them a complex topographic map without any words",
+    "Tell them to read the entire bulletin board by themselves",
+    "Suggest fitting route"
+   ],
+   "answerIndex": 3,
+   "explanation": "Tailoring recommendations to visitor needs improves safety and enjoyment.",
+   "points": 1
+  },
+  {
+   "id": "onet-19-1031-03-09",
+   "skillId": "onet-biology",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 2,
+   "prompt": "Why do many deciduous trees drop their leaves each autumn in temperate forests?",
+   "options": [
+    "To make the forest floor brighter for parked cars",
+    "Conserve water",
+    "To attract heavy snow directly onto lower branches",
+    "To turn permanently into evergreen pine trees overnight"
+   ],
+   "answerIndex": 1,
+   "explanation": "Shedding leaves reduces water loss during cold, dry winters.",
+   "points": 1
+  },
+  {
+   "id": "onet-19-1031-03-10",
+   "skillId": "onet-biology",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 3,
+   "prompt": "In a food chain, what term describes organisms like hawks that hunt other animals for energy?",
+   "options": [
+    "Producers making sugar strictly from bright sunlight",
+    "Decomposers breaking down fallen rotting oak logs",
+    "Predators",
+    "Pollinators carrying nectar between spring wildflowers"
+   ],
+   "answerIndex": 2,
+   "explanation": "Predators obtain energy by capturing and consuming other animals.",
+   "points": 1
+  },
+  {
+   "id": "onet-19-1031-03-11",
+   "skillId": "onet-speaking",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 1,
+   "prompt": "When leading a noisy school group on a wildlife field trip, how do you keep everyone engaged and able to hear?",
+   "options": [
+    "Shout continuously while walking backward up a steep hill",
+    "Whisper instructions only to the two students in front",
+    "Read silently from a heavy textbook for twenty minutes",
+    "Pause and gather"
+   ],
+   "answerIndex": 3,
+   "explanation": "Stopping to face the group ensures safety and clear communication.",
+   "points": 1
+  },
+  {
+   "id": "onet-19-1031-03-12",
+   "skillId": "onet-speaking",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 2,
+   "prompt": "During a public talk on park history, you realize you do not know the answer to a guest's specific date question. What should you say?",
+   "options": [
+    "Admit and follow up",
+    "Invent a random year so you appear to know everything",
+    "Scold the guest for asking an off-topic question",
+    "End the program immediately and walk away silently"
+   ],
+   "answerIndex": 0,
+   "explanation": "Honesty preserves your credibility and builds trust with the public.",
+   "points": 1
+  },
+  {
+   "id": "onet-19-1031-03-13",
+   "skillId": "work-4-a-2-b-6-a-1",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 2,
+   "prompt": "You are planning a free family bird-watching event at the park next month. What logistics check is essential first?",
+   "options": [
+    "Buying matching silk jackets for every single attendee",
+    "Closing the park permanently for the entire week prior",
+    "Advertising only after the event has already finished",
+    "Site and capacity"
+   ],
+   "answerIndex": 3,
+   "explanation": "Confirming location, safety, and group size keeps events running smoothly.",
+   "points": 1
+  },
+  {
+   "id": "onet-19-1031-03-14",
+   "skillId": "work-4-a-2-b-6-a-1",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 3,
+   "prompt": "To promote a special autumn nature walk effectively, what details must every flyer include?",
+   "options": [
+    "A complete list of every scientific name in the park",
+    "Personal phone numbers of all volunteer helpers",
+    "Date, time, location",
+    "Five paragraphs summarizing global forest economics"
+   ],
+   "answerIndex": 2,
+   "explanation": "Clear logistical details make it easy for visitors to attend.",
+   "points": 1
+  },
+  {
+   "id": "onet-19-1031-03-15",
+   "skillId": "work-4-a-4-b-3-d-1",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 1,
+   "prompt": "You are training seasonal interns to run the visitor center desk. What helps them answer policy questions accurately?",
+   "options": [
+    "Leaving them alone on day one with zero orientation",
+    "Scenario role-play",
+    "Giving them outdated pamphlets from ten years ago",
+    "Telling them to guess rules whenever a guest looks upset"
+   ],
+   "answerIndex": 1,
+   "explanation": "Practicing common questions prepares staff for real visitor interactions.",
+   "points": 1
+  },
+  {
+   "id": "onet-19-1031-03-16",
+   "skillId": "work-4-a-4-b-3-d-1",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 2,
+   "prompt": "After watching a new naturalist lead their first field trip, how should you deliver coaching feedback?",
+   "options": [
+    "Balanced and specific",
+    "List only mistakes in front of the departing school bus",
+    "Wait until the end of the season to say anything at all",
+    "Say 'good job' without mentioning any actual details"
+   ],
+   "answerIndex": 0,
+   "explanation": "Highlighting strengths alongside concrete tips encourages growth.",
+   "points": 1
+  },
+  {
+   "id": "onet-19-1031-03-17",
+   "skillId": "work-4-a-4-a-5-d-2",
+   "form": "A",
+   "type": "short",
+   "difficulty": 2,
+   "prompt": "Describe the daily care routine you would follow to keep a captive park program animal healthy and low-stress.",
+   "checklist": [
+    "Check health, behavior, appetite, and water levels visually every day",
+    "Clean enclosure safely, refresh bedding, and maintain proper climate",
+    "Follow the approved diet schedule and log all observations and feedings"
+   ],
+   "points": 3
+  },
+  {
+   "id": "onet-19-1031-03-18",
+   "skillId": "work-4-a-4-a-3-b-5",
+   "form": "A",
+   "type": "short",
+   "difficulty": 2,
+   "prompt": "Explain how you would respond to a park visitor who insists on bringing an off-leash dog into a sensitive wildlife zone.",
+   "checklist": [
+    "Greet calmly and acknowledge their visit to the park",
+    "Clearly explain the leash rule and how it protects wildlife and visitors",
+    "Offer a practical alternative trail or area where leashed pets are welcome"
+   ],
+   "points": 3
+  },
+  {
+   "id": "onet-19-1031-03-19",
+   "skillId": "onet-customer-and-personal-service",
+   "form": "A",
+   "type": "short",
+   "difficulty": 2,
+   "prompt": "Outline how you would handle a minor unexpected question or service issue from a large tour group at the visitor desk.",
+   "checklist": [
+    "Listen actively and confirm the group's exact need or concern",
+    "Provide accurate, concise guidance or connect them with a supervisor",
+    "Follow up briefly to ensure their visit continues smoothly"
+   ],
+   "points": 3
+  },
+  {
+   "id": "onet-19-1031-03-20",
+   "skillId": "work-4-a-1-a-2-e-4",
+   "form": "A",
+   "type": "practical",
+   "difficulty": 3,
+   "prompt": "Practical task: Outline a routine to monitor animal behavior and physical condition for a park's education collection over one week.",
+   "checklist": [
+    "Conduct quiet daily visual checks before opening to observe normal behavior",
+    "Inspect eyes, skin or feathers, posture, and mobility for any anomalies",
+    "Track food intake, water use, and waste output on a consistent log",
+    "Compare daily notes against each animal's known baseline habits",
+    "Flag and escalate concerning changes promptly for veterinary assessment"
+   ],
+   "points": 5
+  }
+ ]
+}

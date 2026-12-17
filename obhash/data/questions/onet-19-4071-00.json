@@ -1,0 +1,336 @@
+{
+ "roleId": "onet-19-4071-00",
+ "reviewed": false,
+ "questions": [
+  {
+   "id": "onet-19-4071-00-01",
+   "skillId": "work-4-a-3-a-1-q-7",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 2,
+   "prompt": "A young forest stand has crowded saplings competing for light and water. Which silviculture action best improves the growth of the remaining trees?",
+   "options": [
+    "Irrigate the entire hillside with fire hoses daily",
+    "Plant additional seedlings between every crowded trunk",
+    "Leave all fallen brush stacked around tree bases",
+    "Thin weaker trees to give stronger ones space"
+   ],
+   "answerIndex": 3,
+   "explanation": "Thinning reduces competition for light, water, and nutrients so stronger trees grow healthier. Planting more seedlings would make crowding worse.",
+   "points": 1
+  },
+  {
+   "id": "onet-19-4071-00-02",
+   "skillId": "work-4-a-3-a-1-q-7",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 3,
+   "prompt": "You are planning site preparation for replanting a steep, logged slope before heavy rains arrive. What should be your top priority?",
+   "options": [
+    "Protect soil stability and limit erosion runoff",
+    "Clear every stump and root below the soil",
+    "Smooth the entire hillside flat with heavy dozers",
+    "Burn all ground cover right before the storm"
+   ],
+   "answerIndex": 0,
+   "explanation": "Keeping soil cover and limiting disturbance prevents steep slopes from washing away during heavy rain. Smoothing with heavy dozers increases erosion.",
+   "points": 1
+  },
+  {
+   "id": "onet-19-4071-00-03",
+   "skillId": "work-4-a-4-b-3-d-15",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 1,
+   "prompt": "You are training new seasonal workers to plant tree seedlings. What is the most effective way to make sure they learn the right technique?",
+   "options": [
+    "Email them a long textbook on forest ecology",
+    "Let them plant alone and check a month later",
+    "Describe the tool names without showing the steps",
+    "Demonstrate the steps and watch their first tries"
+   ],
+   "answerIndex": 3,
+   "explanation": "Showing the process and observing early attempts lets you fix planting errors right away. Waiting a month risks losing hundreds of seedlings.",
+   "points": 1
+  },
+  {
+   "id": "onet-19-4071-00-04",
+   "skillId": "work-4-a-4-b-3-d-15",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 2,
+   "prompt": "During a pre-fire season drill, a new crew member forgets the correct radio call procedure. How should you respond during training?",
+   "options": [
+    "Remove them from the crew without any explanation",
+    "Ignore the mistake so they do not feel nervous",
+    "Coach the correct steps and practice it again",
+    "Switch all crew radios off for the afternoon"
+   ],
+   "answerIndex": 2,
+   "explanation": "Immediate coaching and repeat practice build safe habits before a real emergency happens. Ignoring radio mistakes can cause dangerous confusion during a fire.",
+   "points": 1
+  },
+  {
+   "id": "onet-19-4071-00-05",
+   "skillId": "work-4-a-4-b-4-a-10",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 2,
+   "prompt": "Before your crew begins brushing undergrowth along a trail with hand tools, what should you confirm first?",
+   "options": [
+    "Safety gear, tool condition, and spacing rules",
+    "That everyone brought extra snacks for lunch",
+    "That trail signs are painted bright blue first",
+    "That the supervisor can leave for the week"
+   ],
+   "answerIndex": 0,
+   "explanation": "Checking protective gear, tool sharpness, and safe spacing prevents injuries before work starts. Leaving the crew unsupervised ignores active safety duties.",
+   "points": 1
+  },
+  {
+   "id": "onet-19-4071-00-06",
+   "skillId": "work-4-a-4-b-4-a-10",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 3,
+   "prompt": "A logging contractor is cutting trees closer to a protected stream buffer than the work plan allows. What should you do as the monitoring technician?",
+   "options": [
+    "Wait until next season to write a short note",
+    "Help the contractor load the timber onto trucks",
+    "Document the issue, pause work, and notify lead",
+    "Delete the stream boundary from the work map"
+   ],
+   "answerIndex": 2,
+   "explanation": "Documenting the violation, halting encroachment, and alerting the lead forester protects water quality and enforces the contract. Waiting until next season lets damage continue.",
+   "points": 1
+  },
+  {
+   "id": "onet-19-4071-00-07",
+   "skillId": "excel",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 1,
+   "prompt": "You track daily log counts hauled to the mill in cells B2 through B31 of an Excel sheet. Which formula gives the monthly total?",
+   "options": [
+    "=COUNT(B2:B31)",
+    "=MAX(B2:B31)",
+    "=MEDIAN(B2:B31)",
+    "=SUM(B2:B31)"
+   ],
+   "answerIndex": 3,
+   "explanation": "SUM adds all numeric log counts in the range to produce the total. COUNT only tells you how many cells contain numbers.",
+   "points": 1
+  },
+  {
+   "id": "onet-19-4071-00-08",
+   "skillId": "excel",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 2,
+   "prompt": "You have a list of 300 forest plots in Excel with plot ID, tree species, and damage status. How do you quickly show only plots with beetle damage?",
+   "options": [
+    "Delete every row that does not mention beetles",
+    "Increase the font size on the status column",
+    "Apply a Filter to the damage status column",
+    "Merge all cells in the tree species column"
+   ],
+   "answerIndex": 2,
+   "explanation": "Filtering hides non-matching rows temporarily without losing any data. Deleting rows permanently destroys the rest of the inventory.",
+   "points": 1
+  },
+  {
+   "id": "onet-19-4071-00-09",
+   "skillId": "sw-esri-arcgis-software",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 2,
+   "prompt": "In ArcGIS, you want to map a newly marked timber harvest boundary alongside existing stream lines and roads. What is the best way to organize them?",
+   "options": [
+    "Keep each feature type in its own layer",
+    "Draw all three features inside one single text box",
+    "Save the map only as a flat paper sketch",
+    "Store road names inside the stream polygon shapes"
+   ],
+   "answerIndex": 0,
+   "explanation": "Separate layers let you style, toggle, and analyze boundaries, streams, and roads independently. Combining them prevents spatial analysis.",
+   "points": 1
+  },
+  {
+   "id": "onet-19-4071-00-10",
+   "skillId": "sw-esri-arcgis-software",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 3,
+   "prompt": "You import field GPS plot points into ArcGIS, but they appear several kilometers away from the forest tract boundary layer. What is the most likely cause?",
+   "options": [
+    "A mismatched coordinate system or projection",
+    "The map legend is hidden from the screen",
+    "Too few colors were chosen for the symbology",
+    "The plot point labels use an italic font"
+   ],
+   "answerIndex": 0,
+   "explanation": "A coordinate system mismatch shifts spatial data away from its true location relative to other layers. Symbology colors and fonts never move geometry.",
+   "points": 1
+  },
+  {
+   "id": "onet-19-4071-00-11",
+   "skillId": "onet-public-safety-and-security",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 1,
+   "prompt": "While patrolling a dry forest area, you spot an unattended campfire that is still smoking. What should you do first?",
+   "options": [
+    "Drive past quickly so you finish your loop",
+    "Assess safety, report it, and extinguish it",
+    "Add more dry branches to burn it down faster",
+    "Wait until morning to see if it goes out"
+   ],
+   "answerIndex": 1,
+   "explanation": "Checking safety, reporting the location, and safely putting out the fire prevents wildfires from spreading. Waiting until morning risks a major outbreak.",
+   "points": 1
+  },
+  {
+   "id": "onet-19-4071-00-12",
+   "skillId": "onet-public-safety-and-security",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 2,
+   "prompt": "Before entering a remote forest tract alone for a timber survey, which safety step is standard practice?",
+   "options": [
+    "Turn off your radio and phone to save weight",
+    "Log your route, check-in time, and carry comms",
+    "Leave your first aid kit inside the office",
+    "Avoid telling anyone which gate you will use"
+   ],
+   "answerIndex": 1,
+   "explanation": "A check-in plan and working communications ensure help can find you if an injury or breakdown occurs. Turning off your radio removes your only link to support.",
+   "points": 1
+  },
+  {
+   "id": "onet-19-4071-00-13",
+   "skillId": "onet-customer-and-personal-service",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 2,
+   "prompt": "A hiker asks why a popular forest trail is closed this weekend. The closure is for unsafe falling trees after a storm. How should you answer?",
+   "options": [
+    "Point at the closed sign without saying a word",
+    "Tell them the rules are secret and walk away",
+    "Say it is probably fine if they run quickly",
+    "Explain the hazard and suggest an open trail"
+   ],
+   "answerIndex": 3,
+   "explanation": "Giving the safety reason and an alternative helps visitors cooperate and stay safe. Telling them to run through a hazard puts them in danger.",
+   "points": 1
+  },
+  {
+   "id": "onet-19-4071-00-14",
+   "skillId": "onet-customer-and-personal-service",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 3,
+   "prompt": "During a fire ban, a camper becomes frustrated because they cannot light a charcoal grill. How should you handle the conversation?",
+   "options": [
+    "Argue loudly until they pack up and leave",
+    "Stay calm, explain the risk, and share options",
+    "Allow a small fire just for this one night",
+    "Ignore them and wait for someone else to handle it"
+   ],
+   "answerIndex": 1,
+   "explanation": "Calm communication about wildfire risk builds trust while enforcing the ban consistently. Making an exception creates safety hazards and unfairness.",
+   "points": 1
+  },
+  {
+   "id": "onet-19-4071-00-15",
+   "skillId": "empathy",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 1,
+   "prompt": "A local resident comes to the ranger station worried that nearby forest thinning will ruin wildlife habitat. What is the best first response?",
+   "options": [
+    "Interrupt immediately and tell them they are wrong",
+    "Listen carefully and acknowledge their concern",
+    "Hand them a map and leave the counter",
+    "Laugh and say trees always grow back quickly"
+   ],
+   "answerIndex": 1,
+   "explanation": "Listening first shows respect and helps you understand what they care about before explaining the plan. Interrupting makes people defensive.",
+   "points": 1
+  },
+  {
+   "id": "onet-19-4071-00-16",
+   "skillId": "empathy",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 2,
+   "prompt": "A new crew member tells you they are overwhelmed by the steep terrain on their first planting day. How should you respond?",
+   "options": [
+    "Tell everyone else on the crew they are slow",
+    "Ignore the comment and assign them extra bags",
+    "Check in, adjust pacing, and offer guidance",
+    "Send them home permanently after one hour"
+   ],
+   "answerIndex": 2,
+   "explanation": "Checking in and adjusting pacing prevents exhaustion and builds confidence without lowering safety. Ignoring fatigue increases injury risk.",
+   "points": 1
+  },
+  {
+   "id": "onet-19-4071-00-17",
+   "skillId": "work-4-a-4-b-3-d-15",
+   "form": "A",
+   "type": "short",
+   "difficulty": 2,
+   "prompt": "You need to train four seasonal workers to safely use hand tools for clearing undergrowth. Describe the steps you would take during the first field briefing.",
+   "checklist": [
+    "Reviews required personal protective equipment and safe working distance",
+    "Demonstrates proper tool handling and safe carrying position",
+    "Watches each worker practice briefly and gives feedback before full work starts"
+   ],
+   "points": 3
+  },
+  {
+   "id": "onet-19-4071-00-18",
+   "skillId": "work-4-a-4-b-4-a-10",
+   "form": "A",
+   "type": "short",
+   "difficulty": 2,
+   "prompt": "Halfway through a hot afternoon of trail maintenance, you notice crew members skipping water breaks and rushing with tools. Explain how you would manage this as their supervisor.",
+   "checklist": [
+    "Pauses work promptly to address safety and hydration",
+    "Enforces a rest and water break in the shade",
+    "Adjusts pace or tasks for the heat and reminds the crew of safe tool spacing"
+   ],
+   "points": 3
+  },
+  {
+   "id": "onet-19-4071-00-19",
+   "skillId": "excel",
+   "form": "A",
+   "type": "short",
+   "difficulty": 2,
+   "prompt": "You keep an Excel log of timber loads taken to a mill, with columns for Date, Tract ID, Species, and Log Count. Explain how you would check for missing or unusual entries before submitting the monthly report.",
+   "checklist": [
+    "Uses filtering or sorting to spot blank cells, typos, or inconsistent species names",
+    "Checks for unusually high or low log counts against normal daily loads",
+    "Uses a summary total such as SUM or PivotTable to confirm counts match haul tickets"
+   ],
+   "points": 3
+  },
+  {
+   "id": "onet-19-4071-00-20",
+   "skillId": "work-4-a-3-a-1-q-7",
+   "form": "A",
+   "type": "practical",
+   "difficulty": 3,
+   "prompt": "Practical task: A 10-hectare logged tract needs to be replanted next season. Write the steps, in order, to prepare the site, plan the planting, and check seedling survival afterward.",
+   "checklist": [
+    "Inspects the tract for slope, soil condition, drainage, and remaining debris",
+    "Maps sensitive zones such as streams and marks access routes",
+    "Prepares the site to reduce weed competition while limiting soil erosion",
+    "Selects suitable seedlings, sets spacing, and supervises planting technique",
+    "Schedules a follow-up survival and weed check to plan any needed replanting"
+   ],
+   "points": 5
+  }
+ ]
+}

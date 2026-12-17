@@ -1,0 +1,336 @@
+{
+ "roleId": "onet-19-2032-00",
+ "reviewed": false,
+ "questions": [
+  {
+   "id": "onet-19-2032-00-01",
+   "skillId": "work-4-a-1-a-1-t-4",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 2,
+   "prompt": "When researching why a steel bracket failed early under repeated loads, what should you examine first?",
+   "options": [
+    "The brand logo printed on the cardboard shipping box",
+    "The color of the office walls where designers work",
+    "Fracture surface",
+    "The total weight of the paper invoice inside the file"
+   ],
+   "answerIndex": 2,
+   "explanation": "Fracture features reveal whether failure came from fatigue, overload, or defects.",
+   "points": 1
+  },
+  {
+   "id": "onet-19-2032-00-02",
+   "skillId": "work-4-a-1-a-1-t-4",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 3,
+   "prompt": "You compare two heat treatments to increase alloy hardness. What keeps your research comparison scientifically valid?",
+   "options": [
+    "Testing one metal outdoors in rain and one in a lab",
+    "Using different sample thicknesses for every single bar",
+    "Identical test conditions",
+    "Guessing hardness values by tapping each bar gently"
+   ],
+   "answerIndex": 2,
+   "explanation": "Controlled testing ensures observed differences come only from heat treatment.",
+   "points": 1
+  },
+  {
+   "id": "onet-19-2032-00-03",
+   "skillId": "work-4-a-1-b-2-c-7",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 1,
+   "prompt": "A metal beam sample is pulled from both ends until it breaks during mechanical testing. What property are you measuring?",
+   "options": [
+    "Thermal conductivity inside a cold water bath",
+    "Tensile strength",
+    "Electrical resistance across a rubber insulation pad",
+    "Surface glossiness measured under bright white light"
+   ],
+   "answerIndex": 1,
+   "explanation": "Pulling samples apart quantifies strength and elongation under tension.",
+   "points": 1
+  },
+  {
+   "id": "onet-19-2032-00-04",
+   "skillId": "work-4-a-1-b-2-c-7",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 2,
+   "prompt": "During a shear test on a riveted joint, which type of force is applied to the material?",
+   "options": [
+    "Uniform hydrostatic pressure from every direction",
+    "Gentle magnetic attraction pulling only one corner",
+    "Sliding parallel force",
+    "Slow evaporative cooling from ambient room air"
+   ],
+   "answerIndex": 2,
+   "explanation": "Shear forces act parallel to the contact plane to slide layers apart.",
+   "points": 1
+  },
+  {
+   "id": "onet-19-2032-00-05",
+   "skillId": "work-4-a-3-b-2-f-12",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 2,
+   "prompt": "You need to develop a lighter housing material for a portable tool without sacrificing impact toughness. Which candidate fits?",
+   "options": [
+    "Pure unalloyed lead cast into a thick solid block",
+    "Brittle unglazed ceramic poured into thin sheets",
+    "Soft modeling clay shaped by hand at room temperature",
+    "Reinforced polymer"
+   ],
+   "answerIndex": 3,
+   "explanation": "Fiber-reinforced polymers combine low density with high impact resistance.",
+   "points": 1
+  },
+  {
+   "id": "onet-19-2032-00-06",
+   "skillId": "work-4-a-3-b-2-f-12",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 3,
+   "prompt": "When creating a new corrosion-resistant coating for marine hardware, what test simulates harsh field exposure?",
+   "options": [
+    "Storing coated bolts inside a dry climate-controlled drawer",
+    "Shining a desk flashlight across the top for five minutes",
+    "Measuring the exact weight of the empty paint bucket",
+    "Salt spray test"
+   ],
+   "answerIndex": 3,
+   "explanation": "Salt spray exposure accelerates corrosion to screen coating durability.",
+   "points": 1
+  },
+  {
+   "id": "onet-19-2032-00-07",
+   "skillId": "excel",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 1,
+   "prompt": "In Excel, you have 50 stress-strain test rows and want the peak stress reached during the pull. Which formula works?",
+   "options": [
+    "=SUM(C2:C51) to add every stress point together",
+    "=COUNT(C2:C51) to list the total number of cells",
+    "=MAX(C2:C51)",
+    "=AVERAGE(C2:C51) to find the middle resting load"
+   ],
+   "answerIndex": 2,
+   "explanation": "MAX quickly returns the highest value recorded in a range.",
+   "points": 1
+  },
+  {
+   "id": "onet-19-2032-00-08",
+   "skillId": "excel",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 2,
+   "prompt": "You want to compare average yield strength across three metal alloys in Excel using a quick visual. Which chart fits best?",
+   "options": [
+    "Bar chart",
+    "Pie chart dividing total strength into colored slices",
+    "Radar chart linking random sample serial numbers",
+    "Area chart stacked with unrelated batch timestamps"
+   ],
+   "answerIndex": 0,
+   "explanation": "Bar charts allow clean visual comparison across discrete categories.",
+   "points": 1
+  },
+  {
+   "id": "onet-19-2032-00-09",
+   "skillId": "sw-microsoft-powerpoint",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 2,
+   "prompt": "When presenting mechanical failure findings in PowerPoint to product managers, what visual carries the most weight?",
+   "options": [
+    "Labeled defect photo",
+    "Fifty lines of raw tensile machine text coordinates",
+    "Tiny gray footnotes copied from an old textbook",
+    "Random animated transitions flying across every corner"
+   ],
+   "answerIndex": 0,
+   "explanation": "Clear, annotated photos show stakeholders exactly where and why parts failed.",
+   "points": 1
+  },
+  {
+   "id": "onet-19-2032-00-10",
+   "skillId": "sw-microsoft-powerpoint",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 3,
+   "prompt": "Your PowerPoint deck compares three composite materials on cost, weight, and strength. What layout is easiest to scan?",
+   "options": [
+    "Three separate paragraphs of dense prose on one slide",
+    "Comparison table",
+    "Overlapping screenshots of raw spreadsheet formulas",
+    "Unlabeled scatter plots with no legend or units"
+   ],
+   "answerIndex": 1,
+   "explanation": "Structured tables let decision-makers weigh trade-offs side by side.",
+   "points": 1
+  },
+  {
+   "id": "onet-19-2032-00-11",
+   "skillId": "onet-engineering-and-technology",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 1,
+   "prompt": "In engineering, what is the difference between elastic deformation and plastic deformation in a metal?",
+   "options": [
+    "Elastic deformation only happens at freezing temperatures",
+    "Plastic deformation always bounces right back cleanly",
+    "Elastic deformation breaks the sample immediately",
+    "Plastic is permanent"
+   ],
+   "answerIndex": 3,
+   "explanation": "Elastic strain recovers when load stops, while plastic strain remains.",
+   "points": 1
+  },
+  {
+   "id": "onet-19-2032-00-12",
+   "skillId": "onet-engineering-and-technology",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 2,
+   "prompt": "Why do engineers specify a factor of safety when designing load-bearing structural parts?",
+   "options": [
+    "To make blueprints look much heavier on paper",
+    "To eliminate the need for any material testing",
+    "To guarantee parts rust faster in humid weather",
+    "Handles unexpected loads"
+   ],
+   "answerIndex": 3,
+   "explanation": "Safety margins protect against hidden flaws, wear, and overload.",
+   "points": 1
+  },
+  {
+   "id": "onet-19-2032-00-13",
+   "skillId": "onet-chemistry",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 2,
+   "prompt": "In solid-state chemistry, how does alloying iron with small amounts of carbon change its properties?",
+   "options": [
+    "Increases strength",
+    "Turns the metal into a transparent liquid gas",
+    "Makes the iron dissolve quickly inside plain water",
+    "Removes all magnetic behavior permanently at room temp"
+   ],
+   "answerIndex": 0,
+   "explanation": "Carbon atoms disrupt crystal slip planes, hardening steel.",
+   "points": 1
+  },
+  {
+   "id": "onet-19-2032-00-14",
+   "skillId": "onet-chemistry",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 3,
+   "prompt": "Why do crystalline metals generally conduct electricity better than most covalent ceramic materials?",
+   "options": [
+    "Ceramics contain zero atoms of any chemical element",
+    "Free mobile electrons",
+    "Metals are always completely hollow inside each grain",
+    "Ceramics push all electricity directly into the floor"
+   ],
+   "answerIndex": 1,
+   "explanation": "Delocalized electrons in metallic bonds carry electrical current easily.",
+   "points": 1
+  },
+  {
+   "id": "onet-19-2032-00-15",
+   "skillId": "onet-complex-problem-solving",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 1,
+   "prompt": "A newly molded batch of plastic clips suddenly snaps during assembly even though the resin grade did not change. What is a smart first check?",
+   "options": [
+    "Order double the number of cardboard shipping cartons",
+    "Molding temperature",
+    "Paint the outside of the clips a brighter blue color",
+    "Stop testing all future production batches permanently"
+   ],
+   "answerIndex": 1,
+   "explanation": "Processing swings like heat or moisture often cause unexpected brittleness.",
+   "points": 1
+  },
+  {
+   "id": "onet-19-2032-00-16",
+   "skillId": "onet-complex-problem-solving",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 2,
+   "prompt": "Two different testing labs report noticeably different hardness values for the same alloy batch. What should you check first?",
+   "options": [
+    "Test calibration",
+    "Which lab has a nicer lunchroom for employees",
+    "The alphabetical order of the technician last names",
+    "Whether both labs printed reports on white paper"
+   ],
+   "answerIndex": 0,
+   "explanation": "Verifying calibration and test method standards resolves inter-lab gaps.",
+   "points": 1
+  },
+  {
+   "id": "onet-19-2032-00-17",
+   "skillId": "work-4-a-1-b-2-c-7",
+   "form": "A",
+   "type": "short",
+   "difficulty": 2,
+   "prompt": "Describe how you would set up and run a mechanical test to check whether a metal rod meets tension and compression specs.",
+   "checklist": [
+    "Prepare standardized sample dimensions and verify machine calibration",
+    "Mount specimens properly and apply controlled tension or compression loads",
+    "Record stress-strain curves, compare yield and ultimate values to specs, and log results"
+   ],
+   "points": 3
+  },
+  {
+   "id": "onet-19-2032-00-18",
+   "skillId": "work-4-a-3-b-2-f-12",
+   "form": "A",
+   "type": "short",
+   "difficulty": 2,
+   "prompt": "Outline the key steps to develop a new composite material designed to be lighter yet strong enough for a structural product.",
+   "checklist": [
+    "Define target mechanical, weight, thermal, and cost requirements",
+    "Select candidate matrix and reinforcement materials and fabricate test coupons",
+    "Measure performance under key loads, iterate composition, and validate manufacturability"
+   ],
+   "points": 3
+  },
+  {
+   "id": "onet-19-2032-00-19",
+   "skillId": "excel",
+   "form": "A",
+   "type": "short",
+   "difficulty": 2,
+   "prompt": "Explain how you would organize an Excel sheet to compare mechanical test results across five candidate alloys.",
+   "checklist": [
+    "Store raw test values per specimen in one structured table with alloy labels",
+    "Calculate mean, minimum, maximum, and standard deviation per alloy with formulas",
+    "Add a comparison table or bar chart highlighting pass or fail status against specs"
+   ],
+   "points": 3
+  },
+  {
+   "id": "onet-19-2032-00-20",
+   "skillId": "work-4-a-1-a-1-t-4",
+   "form": "A",
+   "type": "practical",
+   "difficulty": 3,
+   "prompt": "Practical task: Outline your research plan to investigate why a steel component corrodes faster than expected in coastal service.",
+   "checklist": [
+    "Gather failed parts, service conditions, exposure duration, and design specs",
+    "Document visual corrosion patterns and photograph affected and intact zones",
+    "Analyze surface chemistry, microstructure, and coating integrity in the lab",
+    "Compare actual alloy composition and finish against specified material standards",
+    "Summarize root cause findings and recommend coating or alloy improvements"
+   ],
+   "points": 5
+  }
+ ]
+}

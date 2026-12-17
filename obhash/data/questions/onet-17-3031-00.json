@@ -1,0 +1,336 @@
+{
+ "roleId": "onet-17-3031-00",
+ "reviewed": false,
+ "questions": [
+  {
+   "id": "onet-17-3031-00-01",
+   "skillId": "work-4-a-1-b-3-d-4",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 2,
+   "prompt": "When setting out wooden stakes along a proposed road line, why should you drive a witness lath beside each hub?",
+   "options": [
+    "To double the load strength of the timber hub under heavy equipment wheels",
+    "To mark the underground depth of any future water pipes laid in the trench",
+    "To make the hub easy to find",
+    "To replace the need for recording station numbers inside the field book"
+   ],
+   "answerIndex": 2,
+   "explanation": "A tall flagged witness lath helps crews quickly spot the low ground hub later.",
+   "points": 1
+  },
+  {
+   "id": "onet-17-3031-00-02",
+   "skillId": "work-4-a-1-b-3-d-4",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 3,
+   "prompt": "Before recording a reading with a total station over a survey nail, what must you confirm first?",
+   "options": [
+    "Centered and leveled over the nail",
+    "The prism rod owner has signed the office coffee log for the morning",
+    "The truck tires are rotated before parking on the gravel shoulder",
+    "The temperature inside the office drafting room matches the outdoor air"
+   ],
+   "answerIndex": 0,
+   "explanation": "Centering and leveling keep angular and distance measurements accurately referenced to the mark.",
+   "points": 1
+  },
+  {
+   "id": "onet-17-3031-00-03",
+   "skillId": "work-4-a-2-a-4-a-2",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 1,
+   "prompt": "When searching for a buried iron property corner with a metal detector, what should you check against first?",
+   "options": [
+    "The personal guess of a passerby walking a dog along the sidewalk",
+    "The paint color on the nearest residential garage door down the street",
+    "The height of the grass growing around the neighbor's backyard fence post",
+    "Existing deeds and corner ties"
+   ],
+   "answerIndex": 3,
+   "explanation": "Recorded ties and deeds guide you to the likely location of the monument.",
+   "points": 1
+  },
+  {
+   "id": "onet-17-3031-00-04",
+   "skillId": "work-4-a-2-a-4-a-2",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 2,
+   "prompt": "While collecting GNSS coordinates under dense tree canopy, what issue commonly lowers accuracy?",
+   "options": [
+    "The magnetic pull of wet soil turning the antenna pole slightly sideways",
+    "Blocked or reflected satellite signals",
+    "Overhead power bills interfering with the battery meter on the handheld unit",
+    "Bright sunlight heating the screen pixels until the numbers drift upward"
+   ],
+   "answerIndex": 1,
+   "explanation": "Tree canopy blocks and bounces satellite signals, causing multipath errors.",
+   "points": 1
+  },
+  {
+   "id": "onet-17-3031-00-05",
+   "skillId": "work-4-a-1-b-3-d-3",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 2,
+   "prompt": "A closed traverse starts and ends at the same known point. What does a large closing error indicate?",
+   "options": [
+    "The earth's gravity changed overnight while the crew slept at the hotel",
+    "The paper field book shrunk because of humidity inside the truck cab",
+    "All property lines in the neighborhood are naturally curved outward",
+    "A measurement or entry mistake"
+   ],
+   "answerIndex": 3,
+   "explanation": "A closed loop should return near zero error, so large misclosure flags an error.",
+   "points": 1
+  },
+  {
+   "id": "onet-17-3031-00-06",
+   "skillId": "work-4-a-1-b-3-d-3",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 3,
+   "prompt": "When computing horizontal distance from a slope measurement, what additional value do you need?",
+   "options": [
+    "The vertical or zenith angle",
+    "The serial number stamped on the tripod leg hinge clamp",
+    "The total weight of the prism pole carried by the rod person",
+    "The time of day when the crew finished packing up the survey truck"
+   ],
+   "answerIndex": 0,
+   "explanation": "Trigonometry requires the vertical angle to project slope distance onto a flat plane.",
+   "points": 1
+  },
+  {
+   "id": "onet-17-3031-00-07",
+   "skillId": "excel",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 1,
+   "prompt": "In Excel, elevation readings are in cells B2 to B10. Which formula finds the highest elevation?",
+   "options": [
+    "=MIN(B2:B10) because minimum shows the tallest peak on the site",
+    "=MAX(B2:B10)",
+    "=SUM(B2:B10) because summing all cells gives the single highest point",
+    "=COUNT(B2:B10) because counting rows returns the maximum elevation"
+   ],
+   "answerIndex": 1,
+   "explanation": "MAX returns the largest numeric value in the selected range.",
+   "points": 1
+  },
+  {
+   "id": "onet-17-3031-00-08",
+   "skillId": "excel",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 2,
+   "prompt": "In Excel, northing start is in A2 and northing end is in B2. Which formula finds the change in northing?",
+   "options": [
+    "=B2+A2 because adding both coordinates shows the distance moved",
+    "=B2 TIMES A2 because multiplying scales the traverse line length",
+    "=AVERAGE(A2:B2) because averaging two values gives the total offset",
+    "=B2-A2"
+   ],
+   "answerIndex": 3,
+   "explanation": "Subtracting the starting coordinate from the ending coordinate gives the change.",
+   "points": 1
+  },
+  {
+   "id": "onet-17-3031-00-09",
+   "skillId": "sw-autodesk-autocad",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 2,
+   "prompt": "In AutoCAD, what is the main benefit of placing contours, roads, and monuments on separate layers?",
+   "options": [
+    "It reduces the outdoor surveying time required to walk the property",
+    "It automatically turns a 2D map into a printed physical wooden model",
+    "It lets the total station measure twice as far without moving the tripod",
+    "Easy visibility and editing control"
+   ],
+   "answerIndex": 3,
+   "explanation": "Layers let you toggle, style, and edit map features independently.",
+   "points": 1
+  },
+  {
+   "id": "onet-17-3031-00-10",
+   "skillId": "sw-autodesk-autocad",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 3,
+   "prompt": "Before plotting a final survey map in AutoCAD, what should you verify about the layout viewport?",
+   "options": [
+    "The office printer has a full box of spare staples near the tray",
+    "The computer mouse pad matches the color of the site boundary line",
+    "The drawing scale is locked",
+    "All contour lines have been deleted so the page prints completely blank"
+   ],
+   "answerIndex": 2,
+   "explanation": "Locking the viewport prevents accidental zooming that would alter the printed scale.",
+   "points": 1
+  },
+  {
+   "id": "onet-17-3031-00-11",
+   "skillId": "onet-geography",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 1,
+   "prompt": "On a topographic map, what do closely spaced contour lines represent?",
+   "options": [
+    "A completely flat parking lot paved with smooth dark asphalt",
+    "A wide calm lake with no change in depth across the middle",
+    "A steep slope",
+    "An underground utility tunnel running straight beneath the road"
+   ],
+   "answerIndex": 2,
+   "explanation": "Close contours mean elevation changes rapidly over a short horizontal distance.",
+   "points": 1
+  },
+  {
+   "id": "onet-17-3031-00-12",
+   "skillId": "onet-geography",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 2,
+   "prompt": "A line bearing reads North 45 degrees East. Which general direction does the line run from the start point?",
+   "options": [
+    "Northwest toward the upper left corner of a standard north-up map",
+    "Northeast",
+    "Southeast toward the lower right corner of a standard north-up map",
+    "Due south straight down the vertical axis of a standard north-up map"
+   ],
+   "answerIndex": 1,
+   "explanation": "North 45 degrees East points halfway between north and east.",
+   "points": 1
+  },
+  {
+   "id": "onet-17-3031-00-13",
+   "skillId": "onet-mathematics",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 2,
+   "prompt": "A rectangular parcel measures 40 meters by 25 meters. What is its area?",
+   "options": [
+    "65 square meters because adding length and width gives parcel area",
+    "130 square meters since adding all four sides gives interior area",
+    "1000 square meters",
+    "500 square meters because half of a rectangle is always excluded"
+   ],
+   "answerIndex": 2,
+   "explanation": "Multiplying 40 meters times 25 meters gives 1000 square meters.",
+   "points": 1
+  },
+  {
+   "id": "onet-17-3031-00-14",
+   "skillId": "onet-mathematics",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 3,
+   "prompt": "A bench mark elevation is 102.5 m. A backsight reading is 1.5 m. What is the height of instrument?",
+   "options": [
+    "104.0 m",
+    "101.0 m because you must subtract the backsight from the bench mark",
+    "102.5 m since the tripod height never changes the reference elevation",
+    "105.5 m because you always add three meters for the survey rod length"
+   ],
+   "answerIndex": 0,
+   "explanation": "Height of instrument equals bench mark elevation plus backsight reading.",
+   "points": 1
+  },
+  {
+   "id": "onet-17-3031-00-15",
+   "skillId": "onet-reading-comprehension",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 1,
+   "prompt": "A field note says: 'Hold rod plumb over mark before reading.' What must the rod person do?",
+   "options": [
+    "Keep the rod strictly vertical",
+    "Tilt the rod slightly forward toward the instrument so the top is closer",
+    "Lay the rod flat on the ground directly beside the buried iron pin",
+    "Wave the rod slowly side to side while the operator presses the button"
+   ],
+   "answerIndex": 0,
+   "explanation": "A vertical rod prevents horizontal offset errors in the measured point.",
+   "points": 1
+  },
+  {
+   "id": "onet-17-3031-00-16",
+   "skillId": "onet-reading-comprehension",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 2,
+   "prompt": "A work order reads: 'Flag all recovered corners and record tie distances to two permanent objects.' Why?",
+   "options": [
+    "So the crew can calculate how much paint to buy for the office walls",
+    "To relocate corners easily later",
+    "Because permanent objects always sit directly on top of legal boundaries",
+    "To shorten the battery charging time of the handheld GNSS receiver"
+   ],
+   "answerIndex": 1,
+   "explanation": "Tie distances help future crews recover the same monument even if flags disappear.",
+   "points": 1
+  },
+  {
+   "id": "onet-17-3031-00-17",
+   "skillId": "work-4-a-2-a-4-a-2",
+   "form": "A",
+   "type": "short",
+   "difficulty": 2,
+   "prompt": "List three steps to take when determining geographic coordinates of an unknown property corner in the field.",
+   "checklist": [
+    "Review deeds, maps, and existing reference ties before heading out",
+    "Search the area carefully using a metal detector or digging tool as needed",
+    "Set up the GNSS or total station properly and record the coordinates and notes"
+   ],
+   "points": 3
+  },
+  {
+   "id": "onet-17-3031-00-18",
+   "skillId": "work-4-a-1-b-3-d-3",
+   "form": "A",
+   "type": "short",
+   "difficulty": 2,
+   "prompt": "You have field notes with slope distances and angles from a small survey. List three things to check when calculating positions.",
+   "checklist": [
+    "Confirm units, starting coordinates, and azimuth or bearing directions",
+    "Convert slope distances to horizontal distances using the measured angles",
+    "Check closing error on any looped traverse to spot entry or reading mistakes"
+   ],
+   "points": 3
+  },
+  {
+   "id": "onet-17-3031-00-19",
+   "skillId": "excel",
+   "form": "A",
+   "type": "short",
+   "difficulty": 2,
+   "prompt": "You have an Excel sheet listing survey point IDs, northings, eastings, and elevations. List three useful tasks Excel can perform.",
+   "checklist": [
+    "Calculate coordinate differences, areas, or slope percentages with formulas",
+    "Find minimum, maximum, and average elevations using MIN, MAX, and AVERAGE",
+    "Sort or filter points by feature code or flag outliers with conditional formatting"
+   ],
+   "points": 3
+  },
+  {
+   "id": "onet-17-3031-00-20",
+   "skillId": "work-4-a-1-b-3-d-4",
+   "form": "A",
+   "type": "practical",
+   "difficulty": 3,
+   "prompt": "Practical task: Survey a small rectangular lot and recover two existing boundary irons.",
+   "checklist": [
+    "Review the plat map, deed descriptions, and required equipment before departure",
+    "Locate and uncover the existing boundary irons using ties and a metal detector",
+    "Set up, center, and level the survey instrument over a known control point",
+    "Measure distances, angles, and key site features, then stake needed points",
+    "Check measurements for closure, record clear field notes, and back up raw data"
+   ],
+   "points": 5
+  }
+ ]
+}

@@ -1,0 +1,336 @@
+{
+ "roleId": "onet-19-4021-00",
+ "reviewed": false,
+ "questions": [
+  {
+   "id": "onet-19-4021-00-01",
+   "skillId": "work-4-a-3-a-2-al-2",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 2,
+   "prompt": "A technician collects stream water samples at three locations for bacterial testing. What is the best practice to prevent sample mix-ups and contamination?",
+   "options": [
+    "Use sterile containers and label each immediately",
+    "Fill all three bottles from the same bucket and label at the lab",
+    "Rinse bottles with pond water and mark lids with tape only",
+    "Keep bottles open in the truck so they stay cool during transport"
+   ],
+   "answerIndex": 0,
+   "explanation": "Sterile containers prevent foreign bacteria from entering the sample, and immediate labeling prevents site mix-ups. Waiting to label back at the lab risks swapping critical location data.",
+   "points": 1
+  },
+  {
+   "id": "onet-19-4021-00-02",
+   "skillId": "work-4-a-3-a-2-al-2",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 3,
+   "prompt": "While sampling fish tissue in the field, the technician notices the cooler ice packs have completely melted and the temperature has risen sharply. What should the technician do?",
+   "options": [
+    "Refreeze the samples immediately and hide the temperature change",
+    "Document the temperature issue and notify the lead scientist",
+    "Ship the samples normally without mentioning the melted ice",
+    "Mix the warm samples with fresh ice so the lab cannot tell"
+   ],
+   "answerIndex": 1,
+   "explanation": "Documenting the temperature excursion and alerting the lead scientist protects data validity so compromised samples are not silently used in research. Hiding the warming could ruin an entire study.",
+   "points": 1
+  },
+  {
+   "id": "onet-19-4021-00-03",
+   "skillId": "work-4-a-1-a-2-b-16",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 1,
+   "prompt": "Before beginning work inside a biological safety cabinet, what should the technician do first?",
+   "options": [
+    "Turn off the airflow fan so powders do not blow around",
+    "Clean the work surface and verify proper airflow",
+    "Fill the back grille with spare tubes and paper towels",
+    "Leave the sash fully open while handling live cultures"
+   ],
+   "answerIndex": 1,
+   "explanation": "Wiping the surface and checking airflow ensures a sterile, protective barrier before handling biological materials. Blocking the grille or shutting off airflow breaks containment.",
+   "points": 1
+  },
+  {
+   "id": "onet-19-4021-00-04",
+   "skillId": "work-4-a-1-a-2-b-16",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 2,
+   "prompt": "A technician sees a coworker pipetting a liquid culture without wearing safety glasses or lab coat in a restricted lab area. What is the appropriate action?",
+   "options": [
+    "Ignore the behavior unless a spill actually happens",
+    "Remind the coworker calmly to wear required protective gear",
+    "Take a photo of the coworker and post it in the breakroom",
+    "Leave the lab without saying anything to anyone"
+   ],
+   "answerIndex": 1,
+   "explanation": "Calmly reminding the coworker addresses the safety hazard immediately and helps maintain compliance with lab standards. Ignoring it leaves both workers exposed to potential splashes.",
+   "points": 1
+  },
+  {
+   "id": "onet-19-4021-00-05",
+   "skillId": "work-4-a-1-a-1-p-6",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 2,
+   "prompt": "During a daily check of lab mice, a technician notices one animal is unusually quiet, hunched, and not eating. What should the technician do first?",
+   "options": [
+    "Wait three days to see if it recovers on its own",
+    "Record the signs and alert the veterinarian or supervisor",
+    "Move the mouse into a cage with healthy animals to encourage eating",
+    "Remove the animal's water bottle until it starts eating food"
+   ],
+   "answerIndex": 1,
+   "explanation": "Hunched posture and loss of appetite are early signs of illness that require prompt recording and veterinary review. Waiting or placing it with healthy animals risks animal welfare and disease spread.",
+   "points": 1
+  },
+  {
+   "id": "onet-19-4021-00-06",
+   "skillId": "work-4-a-1-a-1-p-6",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 3,
+   "prompt": "A technician observes bacterial colonies on a control agar plate that should have no growth at all. What does this indicate?",
+   "options": [
+    "Contamination occurred and the test batch must be reviewed",
+    "The bacteria grew faster than expected from good nutrition",
+    "The control plate worked correctly and confirms clean technique",
+    "The incubator temperature should be lowered for future runs"
+   ],
+   "answerIndex": 0,
+   "explanation": "A negative control plate must show no growth; colonies indicate contamination during media prep, handling, or incubation. Treating the run as valid would produce false experimental results.",
+   "points": 1
+  },
+  {
+   "id": "onet-19-4021-00-07",
+   "skillId": "excel",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 1,
+   "prompt": "A technician enters 50 plant height measurements into column A of Microsoft Excel. Which function finds the single tallest plant?",
+   "options": [
+    "=SUM(A2:A51)",
+    "=COUNT(A2:A51)",
+    "=MIN(A2:A51)",
+    "=MAX(A2:A51)"
+   ],
+   "answerIndex": 3,
+   "explanation": "The MAX function returns the highest numerical value in the selected range. SUM adds all heights together instead of identifying the largest one.",
+   "points": 1
+  },
+  {
+   "id": "onet-19-4021-00-08",
+   "skillId": "excel",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 2,
+   "prompt": "In Microsoft Excel, a technician wants to view only water samples collected from Site B while keeping all other rows hidden temporarily. Which tool is best?",
+   "options": [
+    "Delete Rows",
+    "Merge Cells",
+    "Filter",
+    "Spell Check"
+   ],
+   "answerIndex": 2,
+   "explanation": "Filter hides rows that do not match your chosen criteria without deleting any data. Deleting rows permanently removes records from the dataset.",
+   "points": 1
+  },
+  {
+   "id": "onet-19-4021-00-09",
+   "skillId": "sw-microsoft-powerpoint",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 2,
+   "prompt": "A technician is building a Microsoft PowerPoint slide to compare fish counts from two seasons. What makes the comparison clearest?",
+   "options": [
+    "A long paragraph describing every single fish caught",
+    "Ten bright background colors mixed across one slide",
+    "A labeled bar chart comparing the two seasonal totals",
+    "A tiny screenshot of an entire database table"
+   ],
+   "answerIndex": 2,
+   "explanation": "A labeled bar chart lets the audience compare the two totals visually in seconds. A dense paragraph or tiny screenshot forces viewers to hunt for the numbers.",
+   "points": 1
+  },
+  {
+   "id": "onet-19-4021-00-10",
+   "skillId": "sw-microsoft-powerpoint",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 3,
+   "prompt": "Before delivering a research update in Microsoft PowerPoint, a technician wants to include detailed sample notes for personal reference without crowding the audience slides. Where should they go?",
+   "options": [
+    "In the Speaker Notes pane below each slide",
+    "In tiny white text hidden behind the main chart",
+    "Inside the slide title using all capital letters",
+    "On extra cluttered slides skipped quickly during talk"
+   ],
+   "answerIndex": 0,
+   "explanation": "Speaker Notes keep extra details visible only to the presenter in Presenter View while keeping audience slides clean. Putting notes on the slide itself distracts the audience.",
+   "points": 1
+  },
+  {
+   "id": "onet-19-4021-00-11",
+   "skillId": "onet-biology",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 1,
+   "prompt": "When using a compound light microscope to inspect stained cells, which objective lens should the technician start with?",
+   "options": [
+    "The highest power oil-immersion lens",
+    "No lens attached to the nosepiece",
+    "The lowest power objective lens",
+    "A cracked lens with dried stain on it"
+   ],
+   "answerIndex": 2,
+   "explanation": "Starting with the lowest power lens gives the widest field of view and prevents accidentally crashing the lens into the slide. High-power lenses are used only after locating the specimen.",
+   "points": 1
+  },
+  {
+   "id": "onet-19-4021-00-12",
+   "skillId": "onet-biology",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 2,
+   "prompt": "Why do technicians autoclave used petri dishes containing bacterial cultures before throwing them in the waste?",
+   "options": [
+    "To make the plastic softer so it fits in smaller bags",
+    "To dry the agar so the bacteria stay alive longer",
+    "To change the color of the colonies for easier counting",
+    "To sterilize the cultures and kill living microorganisms"
+   ],
+   "answerIndex": 3,
+   "explanation": "Autoclaving uses pressurized steam to destroy living microorganisms so biohazardous waste is safe to dispose of. Drying the agar would not reliably kill pathogens.",
+   "points": 1
+  },
+  {
+   "id": "onet-19-4021-00-13",
+   "skillId": "onet-computers-and-electronics",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 2,
+   "prompt": "A digital analytical balance suddenly shows unstable readings that drift up and down when no sample is on the pan. What should the technician check first?",
+   "options": [
+    "Draft shields, level bubble, and nearby vibrations",
+    "The background wallpaper color on the lab computer",
+    "Whether the ceiling lights are turned to full bright",
+    "The serial number sticker on the bottom of the desk"
+   ],
+   "answerIndex": 0,
+   "explanation": "Air currents, an unlevel bench, or vibrations directly cause drifting readings on sensitive balances. Checking the draft shield and level usually resolves the instability.",
+   "points": 1
+  },
+  {
+   "id": "onet-19-4021-00-14",
+   "skillId": "onet-computers-and-electronics",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 3,
+   "prompt": "A computer-interfaced incubator stops sending temperature data to the lab database mid-experiment, though its physical display shows normal heat. What is the safest immediate step?",
+   "options": [
+    "Unplug the incubator immediately to restart the computer",
+    "Ignore the missing digital data until next Monday morning",
+    "Turn the incubator temperature knob up to compensate",
+    "Log readings manually and notify IT or maintenance"
+   ],
+   "answerIndex": 3,
+   "explanation": "Recording physical display readings manually preserves experiment continuity without risking the live samples. Unplugging the incubator could harm temperature-sensitive cultures.",
+   "points": 1
+  },
+  {
+   "id": "onet-19-4021-00-15",
+   "skillId": "onet-reading-comprehension",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 1,
+   "prompt": "A lab note states: 'Store reagent A between 2 and 8 degrees Celsius; do not freeze.' Where should the technician place reagent A?",
+   "options": [
+    "Inside the deep freezer below zero",
+    "On a sunny windowsill near the bench",
+    "Inside an active heating incubator",
+    "Inside a standard monitored refrigerator"
+   ],
+   "answerIndex": 3,
+   "explanation": "A standard refrigerator keeps liquids cool without freezing them, matching the 2 to 8 degree Celsius range. Freezing would damage the reagent.",
+   "points": 1
+  },
+  {
+   "id": "onet-19-4021-00-16",
+   "skillId": "onet-reading-comprehension",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 2,
+   "prompt": "A protocol says: 'Centrifuge tubes for 10 minutes; if pellets are loose, repeat for 5 more minutes before pouring off liquid.' After 10 minutes, the pellet breaks apart when tilted. What should you do?",
+   "options": [
+    "Pour off the liquid quickly anyway to save time",
+    "Discard the entire sample and start over from scratch",
+    "Spin the tubes for 5 more minutes before pouring",
+    "Shake the tubes vigorously to dissolve the loose pellet"
+   ],
+   "answerIndex": 2,
+   "explanation": "The protocol directs spinning for 5 additional minutes whenever pellets remain loose. Pouring immediately would lose the solid sample you are trying to collect.",
+   "points": 1
+  },
+  {
+   "id": "onet-19-4021-00-17",
+   "skillId": "work-4-a-1-a-2-b-16",
+   "form": "A",
+   "type": "short",
+   "difficulty": 2,
+   "prompt": "You are closing down a shared microbiology bench at the end of the day. Describe the steps you take to keep the area safe and compliant with lab standards.",
+   "checklist": [
+    "Disposes of biological waste properly in labeled biohazard containers",
+    "Disinfects the bench surface and puts away reagents in proper storage",
+    "Logs completed tasks and shuts down equipment according to procedure"
+   ],
+   "points": 3
+  },
+  {
+   "id": "onet-19-4021-00-18",
+   "skillId": "work-4-a-1-a-1-p-6",
+   "form": "A",
+   "type": "short",
+   "difficulty": 2,
+   "prompt": "While checking plant specimens in a greenhouse study, you notice yellowing leaves on half of the test group but not on the control group. Explain how you would document and report this observation.",
+   "checklist": [
+    "Records exact plant IDs, date, and which group shows yellowing",
+    "Describes visible symptoms clearly and neutrally without guessing the cause",
+    "Reports the finding promptly to the lead scientist or supervisor"
+   ],
+   "points": 3
+  },
+  {
+   "id": "onet-19-4021-00-19",
+   "skillId": "excel",
+   "form": "A",
+   "type": "short",
+   "difficulty": 2,
+   "prompt": "You enter daily dissolved oxygen readings from four pond sites into Microsoft Excel. Explain how you would structure the sheet and check for data entry mistakes.",
+   "checklist": [
+    "Uses clear column headers such as Date, Site, and Dissolved Oxygen with units",
+    "Uses Data Validation, sorting, or Conditional Formatting to spot impossible values",
+    "Double-checks entries against field logs before saving a backup copy"
+   ],
+   "points": 3
+  },
+  {
+   "id": "onet-19-4021-00-20",
+   "skillId": "work-4-a-3-a-2-al-2",
+   "form": "A",
+   "type": "practical",
+   "difficulty": 3,
+   "prompt": "Practical task: You are sent to collect soil and water samples from a wetland area to test for potential contamination. List the steps, in order, from preparation to lab drop-off.",
+   "checklist": [
+    "Prepares clean or sterile containers, protective gear, labels, and cooler",
+    "Records site location, date, time, weather, and field observations",
+    "Collects representative samples carefully while avoiding cross-contamination",
+    "Seals and labels every container immediately and stores them cool for transport",
+    "Completes chain-of-custody or log paperwork and delivers samples to the lab"
+   ],
+   "points": 5
+  }
+ ]
+}

@@ -1,0 +1,336 @@
+{
+ "roleId": "onet-19-1021-00",
+ "reviewed": false,
+ "questions": [
+  {
+   "id": "onet-19-1021-00-01",
+   "skillId": "work-4-a-3-b-6-c-4",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 2,
+   "prompt": "You finish a study on enzyme kinetics and need to write a journal article. Where should you place the raw equipment calibration steps?",
+   "options": [
+    "In the title section for immediate reader visibility",
+    "In the abstract alongside the final hypothesis summary",
+    "In Methods",
+    "In the conclusion to summarize future work plans"
+   ],
+   "answerIndex": 2,
+   "explanation": "Methods documents technical procedures so other scientists can replicate your work.",
+   "points": 1
+  },
+  {
+   "id": "onet-19-1021-00-02",
+   "skillId": "work-4-a-3-b-6-c-4",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 3,
+   "prompt": "You are preparing a poster presentation summarizing a protein folding experiment. Which element helps passersby understand the main finding fastest?",
+   "options": [
+    "A clear visual",
+    "Dense paragraphs of raw spreadsheet values covering half the poster",
+    "A complete list of every chemical vendor used in the lab",
+    "Tiny font sizes so every single trial note fits comfortably"
+   ],
+   "answerIndex": 0,
+   "explanation": "Visuals and concise summaries communicate core findings quickly at conferences.",
+   "points": 1
+  },
+  {
+   "id": "onet-19-1021-00-03",
+   "skillId": "work-4-a-4-b-3-b-9",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 1,
+   "prompt": "An undergraduate student asks why a control group is needed in a membrane transport lab. What is the best teaching response?",
+   "options": [
+    "It guarantees that the experimental group will produce positive results",
+    "It replaces the need for repeating the experiment multiple times",
+    "It isolates variables",
+    "It allows students to skip writing a hypothesis beforehand"
+   ],
+   "answerIndex": 2,
+   "explanation": "A control provides a baseline to show that only the tested factor caused the change.",
+   "points": 1
+  },
+  {
+   "id": "onet-19-1021-00-04",
+   "skillId": "work-4-a-4-b-3-b-9",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 2,
+   "prompt": "During office hours, a graduate student struggles to design a fluorescence assay. How should you guide them?",
+   "options": [
+    "Ask leading questions",
+    "Hand them the finished protocol from another student without explanation",
+    "Tell them to switch their thesis topic to something easier immediately",
+    "Refuse to discuss experimental design outside of scheduled lecture hours"
+   ],
+   "answerIndex": 0,
+   "explanation": "Socratic questioning builds independent research and troubleshooting skills.",
+   "points": 1
+  },
+  {
+   "id": "onet-19-1021-00-05",
+   "skillId": "work-4-a-1-a-1-p-4",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 2,
+   "prompt": "You need to determine the three-dimensional atomic structure of a newly discovered bacterial protein. Which method is most suitable?",
+   "options": [
+    "Standard light microscopy using a basic classroom glass slide",
+    "X-ray crystallography",
+    "Simple paper chromatography with water and a pencil line",
+    "Measuring the liquid pH with a colorimetric indicator strip"
+   ],
+   "answerIndex": 1,
+   "explanation": "X-ray crystallography resolves atomic-level structures of crystallized proteins.",
+   "points": 1
+  },
+  {
+   "id": "onet-19-1021-00-06",
+   "skillId": "work-4-a-1-a-1-p-4",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 3,
+   "prompt": "You are investigating how ion channels change voltage across a cell membrane over milliseconds. What process are you studying?",
+   "options": [
+    "Passive evaporation of water from the outside of the flask",
+    "Mechanical grinding of dry tissue into a fine powder",
+    "Long-term fossilization of organic matter inside sedimentary rock",
+    "Electrochemical signaling"
+   ],
+   "answerIndex": 3,
+   "explanation": "Ion movement across membranes drives rapid electrical and chemical signaling.",
+   "points": 1
+  },
+  {
+   "id": "onet-19-1021-00-07",
+   "skillId": "excel",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 1,
+   "prompt": "You have a column of replicate protein concentration readings in Excel and need the average. Which formula should you enter?",
+   "options": [
+    "=SUM(A1:A10) without dividing by any cell count",
+    "=COUNT(A1:A10) to locate the highest recorded number",
+    "=MAX(A1:A10) to combine all replicate measurements together",
+    "=AVERAGE(A1:A10)"
+   ],
+   "answerIndex": 3,
+   "explanation": "The AVERAGE function calculates the arithmetic mean of a selected cell range.",
+   "points": 1
+  },
+  {
+   "id": "onet-19-1021-00-08",
+   "skillId": "excel",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 2,
+   "prompt": "In Excel, you want to plot absorbance values against time to view a reaction curve. Which chart type fits best?",
+   "options": [
+    "Pie chart showing slices of the total experiment duration",
+    "Scatter plot",
+    "3D exploded bar chart with rotated category axis labels",
+    "Radar chart connecting unrelated sample identification codes"
+   ],
+   "answerIndex": 1,
+   "explanation": "Scatter plots accurately display continuous numerical relationships between two variables.",
+   "points": 1
+  },
+  {
+   "id": "onet-19-1021-00-09",
+   "skillId": "sw-microsoft-powerpoint",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 2,
+   "prompt": "You are building a PowerPoint slide to show a five-step biochemical pathway to students. How should you lay out the slide?",
+   "options": [
+    "Full paragraphs copied directly from a published textbook chapter",
+    "One simple diagram",
+    "Five different flashing animations running on an infinite loop",
+    "Overlapping screenshots of raw data tables in eight-point font"
+   ],
+   "answerIndex": 1,
+   "explanation": "Clean diagrams prevent cognitive overload and clarify sequence.",
+   "points": 1
+  },
+  {
+   "id": "onet-19-1021-00-10",
+   "skillId": "sw-microsoft-powerpoint",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 3,
+   "prompt": "Your PowerPoint presentation contains several complex microscope images of cell nuclei. What should you add for accessibility and clarity?",
+   "options": [
+    "Low-contrast yellow text placed directly over bright white backgrounds",
+    "Unlabeled decorative borders wrapping around every slide corner",
+    "Descriptive alt text",
+    "Background music playing loudly throughout the entire talk"
+   ],
+   "answerIndex": 2,
+   "explanation": "Alt text and clear labels make visual data understandable for all audiences.",
+   "points": 1
+  },
+  {
+   "id": "onet-19-1021-00-11",
+   "skillId": "onet-biology",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 1,
+   "prompt": "A cell is placed in a solution with a much higher solute concentration than its interior. What happens to the cell?",
+   "options": [
+    "It immediately divides into four identical daughter cells",
+    "It absorbs water until the membrane bursts open quickly",
+    "It stops carrying out all basic molecular interactions permanently",
+    "It shrinks"
+   ],
+   "answerIndex": 3,
+   "explanation": "Water moves out by osmosis toward the higher solute concentration, shrinking the cell.",
+   "points": 1
+  },
+  {
+   "id": "onet-19-1021-00-12",
+   "skillId": "onet-biology",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 2,
+   "prompt": "Which macromolecule category includes enzymes that speed up metabolic reactions inside living organisms?",
+   "options": [
+    "Proteins",
+    "Simple inorganic salts dissolved in pure distilled water",
+    "Mineral crystals formed strictly outside of biological systems",
+    "Atmospheric noble gases that do not form chemical bonds"
+   ],
+   "answerIndex": 0,
+   "explanation": "Most biological enzymes are proteins folded into specific catalytic shapes.",
+   "points": 1
+  },
+  {
+   "id": "onet-19-1021-00-13",
+   "skillId": "onet-chemistry",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 2,
+   "prompt": "You adjust a buffer solution from pH 7 to pH 5. How does the hydrogen ion concentration change?",
+   "options": [
+    "It decreases by a factor of two hundred overall",
+    "It stays completely identical because pH only measures volume",
+    "It increases",
+    "It drops to zero until more salt is added to the water"
+   ],
+   "answerIndex": 2,
+   "explanation": "Lower pH values indicate higher acidity and greater hydrogen ion concentration.",
+   "points": 1
+  },
+  {
+   "id": "onet-19-1021-00-14",
+   "skillId": "onet-chemistry",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 3,
+   "prompt": "Two atoms share a pair of electrons equally to hold a molecule together. What type of bond is this?",
+   "options": [
+    "Weak temporary friction between two solid glass plates",
+    "Repulsive magnetic force pushing both nuclei far apart",
+    "Physical mixing of two insoluble liquids inside a tube",
+    "Nonpolar covalent"
+   ],
+   "answerIndex": 3,
+   "explanation": "Equal electron sharing forms a nonpolar covalent bond.",
+   "points": 1
+  },
+  {
+   "id": "onet-19-1021-00-15",
+   "skillId": "onet-science",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 1,
+   "prompt": "Your experimental results contradict your initial hypothesis after three careful repeats. What is the proper scientific action?",
+   "options": [
+    "Report the findings",
+    "Delete the trials that disagree with your original prediction",
+    "Alter the raw numbers slightly so the graph looks cleaner",
+    "Stop writing the paper and discard all lab notebooks immediately"
+   ],
+   "answerIndex": 0,
+   "explanation": "Scientific integrity requires reporting actual data objectively.",
+   "points": 1
+  },
+  {
+   "id": "onet-19-1021-00-16",
+   "skillId": "onet-science",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 2,
+   "prompt": "Before submitting a manuscript on a new biochemical assay, why is peer review valuable?",
+   "options": [
+    "It guarantees immediate funding for the next five years",
+    "It catches flaws",
+    "It replaces the need for keeping any original raw data files",
+    "It automatically patents every chemical mentioned in the abstract"
+   ],
+   "answerIndex": 1,
+   "explanation": "Independent reviewers identify gaps in logic, controls, or methods before publication.",
+   "points": 1
+  },
+  {
+   "id": "onet-19-1021-00-17",
+   "skillId": "work-4-a-4-b-3-b-9",
+   "form": "A",
+   "type": "short",
+   "difficulty": 2,
+   "prompt": "Outline how you would explain the concept of enzyme inhibition to an undergraduate biology class.",
+   "checklist": [
+    "Define enzyme inhibition and distinguish reversible from irreversible types",
+    "Use a clear analogy or diagram showing competitive versus noncompetitive binding",
+    "Connect the concept to a real biological or medical example"
+   ],
+   "points": 3
+  },
+  {
+   "id": "onet-19-1021-00-18",
+   "skillId": "work-4-a-1-a-1-p-4",
+   "form": "A",
+   "type": "short",
+   "difficulty": 2,
+   "prompt": "Describe the steps you would take to investigate an unknown metabolic pathway in cultured cells.",
+   "checklist": [
+    "Formulate a testable hypothesis based on existing literature",
+    "Select appropriate tracking methods such as labeled substrates or inhibitors",
+    "Collect quantitative measurements over time and validate with controls"
+   ],
+   "points": 3
+  },
+  {
+   "id": "onet-19-1021-00-19",
+   "skillId": "excel",
+   "form": "A",
+   "type": "short",
+   "difficulty": 2,
+   "prompt": "Explain how you would organize an Excel workbook to store and analyze data from a multi-trial lab experiment.",
+   "checklist": [
+    "Separate raw data, calculated summaries, and charts into distinct labeled tabs",
+    "Use clear column headers with units and consistent formatting",
+    "Apply built-in formulas rather than hardcoded numbers and document assumptions"
+   ],
+   "points": 3
+  },
+  {
+   "id": "onet-19-1021-00-20",
+   "skillId": "work-4-a-3-b-6-c-4",
+   "form": "A",
+   "type": "practical",
+   "difficulty": 3,
+   "prompt": "Practical task: Draft an outline for a 10-minute scientific presentation reporting the results of a study on how temperature affects enzyme activity.",
+   "checklist": [
+    "State the title, research question, and biological importance",
+    "Summarize experimental design including temperatures tested and controls",
+    "Present key findings using clear visual graph concepts",
+    "Interpret why activity changed across temperatures using biochemical principles",
+    "Conclude with main takeaways, limitations, and suggested next steps"
+   ],
+   "points": 5
+  }
+ ]
+}

@@ -1,0 +1,336 @@
+{
+ "roleId": "onet-17-2011-00",
+ "reviewed": false,
+ "questions": [
+  {
+   "id": "onet-17-2011-00-01",
+   "skillId": "work-4-a-3-b-2-e-1",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 2,
+   "prompt": "A customer wants a drone that flies 6 hours on one charge and carries 5 kg. What should you do first?",
+   "options": [
+    "Check if weight and endurance can both be met",
+    "Promise both and fix the problem later in the design",
+    "Choose a larger battery without checking the weight",
+    "Reduce the payload without telling the customer"
+   ],
+   "answerIndex": 0,
+   "explanation": "The requirements may conflict, since battery weight reduces payload. Checking first lets you propose a realistic design.",
+   "points": 1
+  },
+  {
+   "id": "onet-17-2011-00-02",
+   "skillId": "work-4-a-3-b-2-e-1",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 3,
+   "prompt": "An actuator for a flap must work from -40°C to 60°C. Which design step is most important?",
+   "options": [
+    "Choose the one with the nicest finish",
+    "Test the actuator across the whole range",
+    "Test it only at room temperature",
+    "Check only the brand of the supplier"
+   ],
+   "answerIndex": 1,
+   "explanation": "The whole temperature range must be tested to see that it works. Room temperature tests do not cover the limits.",
+   "points": 1
+  },
+  {
+   "id": "onet-17-2011-00-03",
+   "skillId": "work-4-a-2-a-4-e-3",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 1,
+   "prompt": "A design review finds that a wing bracket meets the strength requirement with a safety margin of only 2%. What is the best response?",
+   "options": [
+    "Accept it, since it passes the requirement",
+    "Reject it, since all margins must be above 50%",
+    "Check the margin against the factor and loads",
+    "Ignore it, since 2% is nearly the same as 0%"
+   ],
+   "answerIndex": 2,
+   "explanation": "A small margin is fine only if the required factor and loads are confirmed. Checking the assumptions decides it.",
+   "points": 1
+  },
+  {
+   "id": "onet-17-2011-00-04",
+   "skillId": "work-4-a-2-a-4-e-3",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 2,
+   "prompt": "A supplier's test report for a material shows results that look the same for every sample. What should you do?",
+   "options": [
+    "Ask for raw data and the test method",
+    "Accept it, because the numbers are consistent",
+    "Reject it, because the numbers are too perfect",
+    "Use the sample with the lowest value only"
+   ],
+   "answerIndex": 0,
+   "explanation": "Results that are too uniform may be incomplete or rounded. Raw data and the method allow you to check it.",
+   "points": 1
+  },
+  {
+   "id": "onet-17-2011-00-05",
+   "skillId": "work-4-a-4-b-4-e-10",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 2,
+   "prompt": "You lead a team of 6 engineers who work on separate parts of an aircraft system. What matters most at the start?",
+   "options": [
+    "That every engineer works at the same desk",
+    "That each engineer chooses their own units",
+    "Clear interfaces and requirements for each part",
+    "That progress reports are written every hour"
+   ],
+   "answerIndex": 2,
+   "explanation": "Clear interfaces let separate parts fit together later. Different units or too much reporting creates problems.",
+   "points": 1
+  },
+  {
+   "id": "onet-17-2011-00-06",
+   "skillId": "work-4-a-4-b-4-e-10",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 3,
+   "prompt": "A deadline is close and your team asks to skip a design review. How do you respond?",
+   "options": [
+    "Skip it to meet the deadline",
+    "Delay the review until after the first flight",
+    "Keep the review, but focus it on the main risks",
+    "Hold the review but ignore its findings"
+   ],
+   "answerIndex": 2,
+   "explanation": "Reviews catch errors that are costly later. Keeping a focused review respects both time and safety.",
+   "points": 1
+  },
+  {
+   "id": "onet-17-2011-00-07",
+   "skillId": "excel",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 1,
+   "prompt": "In Excel, you have thrust values in column B and fuel use in column C. Which formula gives the ratio in D2?",
+   "options": [
+    "=B2+C2",
+    "=B2/C2",
+    "=C2-B2",
+    "=B2*C2"
+   ],
+   "answerIndex": 1,
+   "explanation": "A ratio is a division. The others add, subtract or multiply.",
+   "points": 1
+  },
+  {
+   "id": "onet-17-2011-00-08",
+   "skillId": "excel",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 2,
+   "prompt": "You want to find the highest stress value in column E from rows 2 to 200. Which formula is correct?",
+   "options": [
+    "=MAX(E2:E200)",
+    "=COUNT(E2:E200)",
+    "=SUM(E2:E200)",
+    "=MIN(E2:E200)"
+   ],
+   "answerIndex": 0,
+   "explanation": "MAX returns the largest value. MIN gives the smallest, SUM the total and COUNT the number of cells.",
+   "points": 1
+  },
+  {
+   "id": "onet-17-2011-00-09",
+   "skillId": "sw-autodesk-autocad",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 2,
+   "prompt": "In AutoCAD, you draw a part with the wrong dimension because you typed 15 mm for a 150 mm length. How do you prevent this in future?",
+   "options": [
+    "Draw the part by eye, to save time",
+    "Type the numbers faster to avoid mistakes",
+    "Avoid dimensions and let the drawing speak for itself",
+    "Use linked dimensions and check against the model"
+   ],
+   "answerIndex": 3,
+   "explanation": "Associative dimensions and checks catch typing errors. Drawing by eye or skipping dimensions makes them worse.",
+   "points": 1
+  },
+  {
+   "id": "onet-17-2011-00-10",
+   "skillId": "sw-autodesk-autocad",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 3,
+   "prompt": "A part has the dimensions in a drawing in inches, but the manufacturer works in millimetres. What is the best step?",
+   "options": [
+    "Send the drawing and say nothing about units",
+    "State units clearly and convert with care",
+    "Remove the units from the drawing",
+    "Ask the manufacturer to guess the units"
+   ],
+   "answerIndex": 1,
+   "explanation": "Units must be stated, since mixups have caused serious failures. Clear conversion prevents errors.",
+   "points": 1
+  },
+  {
+   "id": "onet-17-2011-00-11",
+   "skillId": "onet-engineering-and-technology",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 1,
+   "prompt": "Which of these has the strongest effect on the lift of a wing at a given speed?",
+   "options": [
+    "The colour of the paint on the wing",
+    "The name painted on the fuselage",
+    "Wing area and angle to the air",
+    "The number of seats in the cabin"
+   ],
+   "answerIndex": 2,
+   "explanation": "Lift depends on wing area, shape and angle of attack, with air speed and density.",
+   "points": 1
+  },
+  {
+   "id": "onet-17-2011-00-12",
+   "skillId": "onet-engineering-and-technology",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 2,
+   "prompt": "Why do aircraft parts often use aluminium alloys rather than steel?",
+   "options": [
+    "They are always cheaper than any steel",
+    "They are strong for their weight",
+    "They never corrode in any environment",
+    "They are easier to see on radar"
+   ],
+   "answerIndex": 1,
+   "explanation": "Aluminium alloys offer a high strength-to-weight ratio, which matters for aircraft. They can still corrode.",
+   "points": 1
+  },
+  {
+   "id": "onet-17-2011-00-13",
+   "skillId": "onet-reading-comprehension",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 2,
+   "prompt": "A rocket engine test shows a vibration that was not predicted. What is the best response?",
+   "options": [
+    "Continue, because the engine did not fail",
+    "Ignore it, because tests often show vibration",
+    "Increase the thrust to see if it goes away",
+    "Stop and find the cause before the next test"
+   ],
+   "answerIndex": 3,
+   "explanation": "Unexpected vibration can lead to failure, so understanding it first is safest. Increasing thrust could cause damage.",
+   "points": 1
+  },
+  {
+   "id": "onet-17-2011-00-14",
+   "skillId": "onet-reading-comprehension",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 3,
+   "prompt": "How do you best check that a design computer model matches the real aircraft behaviour?",
+   "options": [
+    "Run it again with the same inputs",
+    "Ask the model's author whether it is correct",
+    "Make the model more complex",
+    "Compare its predictions with test results"
+   ],
+   "answerIndex": 3,
+   "explanation": "Comparing with real test data checks that the model represents reality. Repeating the same run only gives the same output.",
+   "points": 1
+  },
+  {
+   "id": "onet-17-2011-00-15",
+   "skillId": "work-4-a-1-b-2-l-2",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 1,
+   "prompt": "A specification reads: 'The structure shall withstand 1.5 times the maximum load without failing, unless otherwise agreed in writing.' The maximum load is 10 kN. What load must it withstand?",
+   "options": [
+    "15 kN",
+    "10 kN",
+    "1.5 kN",
+    "25 kN"
+   ],
+   "answerIndex": 0,
+   "explanation": "1.5 x 10 kN = 15 kN. No written agreement changes this here.",
+   "points": 1
+  },
+  {
+   "id": "onet-17-2011-00-16",
+   "skillId": "work-4-a-1-b-2-l-2",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 2,
+   "prompt": "A manual says: 'Tighten the bolts in the order shown, and repeat the check after the first flight, unless the aircraft is inspected earlier.' The aircraft was inspected before the first flight and the bolts were fine. What does the manual require?",
+   "options": [
+    "A repeat check after the first flight",
+    "A repeat check after two flights",
+    "Re-tightening in the opposite order",
+    "No repeat check after the first flight"
+   ],
+   "answerIndex": 3,
+   "explanation": "The inspection before the flight satisfies the exception, so the repeat check is not needed.",
+   "points": 1
+  },
+  {
+   "id": "onet-17-2011-00-17",
+   "skillId": "work-4-a-2-a-4-e-3",
+   "form": "A",
+   "type": "short",
+   "difficulty": 2,
+   "prompt": "A system test at the end of the integration shows a sensor reading that does not match the model. Explain how you would test the performance of the sensor and system.",
+   "checklist": [
+    "Defines the expected result and the test conditions from the requirements",
+    "Runs the test with measurements and records the data, and repeats it to see if it is consistent",
+    "Compares the results with the model, finds the cause of the difference and decides on a fix"
+   ],
+   "points": 3
+  },
+  {
+   "id": "onet-17-2011-00-18",
+   "skillId": "work-4-a-4-b-4-e-10",
+   "form": "A",
+   "type": "short",
+   "difficulty": 2,
+   "prompt": "You have a design for a fuel tank bracket. Explain how you would evaluate it to ensure quality.",
+   "checklist": [
+    "Checks it against the specification and loads, including a safety margin",
+    "Reviews the materials, the manufacture and the inspection methods",
+    "Records the findings, and asks for changes or approval"
+   ],
+   "points": 3
+  },
+  {
+   "id": "onet-17-2011-00-19",
+   "skillId": "excel",
+   "form": "A",
+   "type": "short",
+   "difficulty": 2,
+   "prompt": "You manage the design of a small drone with a team of 4. Explain how you would direct the design work.",
+   "checklist": [
+    "Sets the requirements, the schedule and who is responsible for each part",
+    "Holds regular reviews and keeps track of risks and changes",
+    "Solves problems with the team and keeps customers informed"
+   ],
+   "points": 3
+  },
+  {
+   "id": "onet-17-2011-00-20",
+   "skillId": "work-4-a-3-b-2-e-1",
+   "form": "A",
+   "type": "practical",
+   "difficulty": 3,
+   "prompt": "Practical task: A customer wants a light aircraft wing design that carries 20% more load. Describe, in order, how you would work from the requirements to a design that is ready to build.",
+   "checklist": [
+    "Defines the requirements, such as loads, speeds, weight and rules, with the customer",
+    "Develops concepts and compares them against the requirements",
+    "Analyses the chosen design for loads, stress and weight, using models",
+    "Tests parts or models, and updates the design from the results",
+    "Documents the design in drawings and reports, and holds a final review before release"
+   ],
+   "points": 5
+  }
+ ]
+}

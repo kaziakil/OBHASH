@@ -1,0 +1,336 @@
+{
+ "roleId": "onet-17-2081-00",
+ "reviewed": false,
+ "questions": [
+  {
+   "id": "onet-17-2081-00-01",
+   "skillId": "work-4-a-2-b-2-m-4",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 2,
+   "prompt": "A factory releases acidic wastewater into a municipal sewer line. Which treatment system step should you design first to protect downstream pipes?",
+   "options": [
+    "A decorative fountain to aerate the parking lot runoff",
+    "Neutralization tank to adjust pH toward neutral",
+    "A standard dry sand filter meant for drinking water only",
+    "An open concrete pit that lets wastewater evaporate slowly"
+   ],
+   "answerIndex": 1,
+   "explanation": "Adjusting pH through neutralization prevents corrosion and protects biological treatment units downstream.",
+   "points": 1
+  },
+  {
+   "id": "onet-17-2081-00-02",
+   "skillId": "work-4-a-2-b-2-m-4",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 3,
+   "prompt": "You are designing a landfill liner system to prevent groundwater contamination. What is the main purpose of adding a leachate collection pipe network?",
+   "options": [
+    "To inject fresh rainwater directly into the buried waste pile",
+    "To increase the methane gas temperature inside the landfill",
+    "To allow local plant roots to grow through the bottom liner",
+    "To capture and pump contaminated liquid out for treatment"
+   ],
+   "answerIndex": 3,
+   "explanation": "Leachate pipes drain polluted liquid away so it does not leak into surrounding soil or groundwater.",
+   "points": 1
+  },
+  {
+   "id": "onet-17-2081-00-03",
+   "skillId": "work-4-a-1-a-1-j-3",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 1,
+   "prompt": "Before a new highway project begins near a wetland, you run an environmental impact assessment. Which baseline data is most critical to collect first?",
+   "options": [
+    "The projected toll-booth revenue for the next thirty years",
+    "The average color of vehicles expected to use the highway",
+    "Existing water quality, soil type, and local wildlife habitats",
+    "The brand names of paving machines owned by the contractor"
+   ],
+   "answerIndex": 2,
+   "explanation": "Baseline ecological and water data let you measure how construction will change the site.",
+   "points": 1
+  },
+  {
+   "id": "onet-17-2081-00-04",
+   "skillId": "work-4-a-1-a-1-j-3",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 2,
+   "prompt": "A proposed industrial park may affect air quality for a nearby town. What should you examine to assess downwind pollution risk?",
+   "options": [
+    "The number of parking spaces reserved for delivery vans",
+    "The exterior paint schedule of the proposed factory offices",
+    "The average age of computers used by the project architects",
+    "Prevailing wind direction, emission rates, and stack height"
+   ],
+   "answerIndex": 3,
+   "explanation": "Wind patterns and emission sources determine how pollutants disperse toward nearby communities.",
+   "points": 1
+  },
+  {
+   "id": "onet-17-2081-00-05",
+   "skillId": "work-4-a-4-b-1-a-2",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 2,
+   "prompt": "During a remediation design review, the structural engineer says your planned slurry wall conflicts with an underground utility pipe. What is your best next step?",
+   "options": [
+    "Meet jointly to reroute the pipe or adjust the wall alignment",
+    "Ignore the conflict and instruct crews to cut through the pipe",
+    "Cancel the entire site cleanup project without further review",
+    "Remove the utility pipe from the drawings without telling anyone"
+   ],
+   "answerIndex": 0,
+   "explanation": "Jointly resolving conflicts keeps both the cleanup barrier and essential site utilities safe.",
+   "points": 1
+  },
+  {
+   "id": "onet-17-2081-00-06",
+   "skillId": "work-4-a-4-b-1-a-2",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 3,
+   "prompt": "Field technicians report that a newly installed dust scrubber is tripping offline during peak shifts. How should you resolve this with the team?",
+   "options": [
+    "Review operating logs and adjust airflow or maintenance settings",
+    "Turn off the safety alarm so the scrubber never shuts down",
+    "Ask technicians to bypass the scrubber and vent dust outside",
+    "Replace the entire factory roof before checking the fan motor"
+   ],
+   "answerIndex": 0,
+   "explanation": "Collaborating with operators and checking data identifies the root cause of equipment trips.",
+   "points": 1
+  },
+  {
+   "id": "onet-17-2081-00-07",
+   "skillId": "excel",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 1,
+   "prompt": "In Microsoft Excel, you track daily wastewater pollutant concentrations in column B. Which formula finds the highest recorded reading for the month?",
+   "options": [
+    "=COUNT(B2:B31)",
+    "=AVERAGE(B2:B31)",
+    "=MAX(B2:B31)",
+    "=SUM(B2:B31)"
+   ],
+   "answerIndex": 2,
+   "explanation": "The MAX function returns the largest numerical value in a selected range.",
+   "points": 1
+  },
+  {
+   "id": "onet-17-2081-00-08",
+   "skillId": "excel",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 2,
+   "prompt": "You need to flag any air-quality sample in cell C2 that exceeds a site action limit stored in cell F1. Which Excel formula works best?",
+   "options": [
+    "=IF(C2<F1,\"Exceeds\",\"OK\")",
+    "=IF(C2>$F$1,\"Exceeds\",\"OK\")",
+    "=VLOOKUP(C2,F1,1,FALSE)",
+    "=CONCATENATE(C2,\"Exceeds\")"
+   ],
+   "answerIndex": 1,
+   "explanation": "Locking F1 with dollar signs lets you copy the IF test cleanly down every row.",
+   "points": 1
+  },
+  {
+   "id": "onet-17-2081-00-09",
+   "skillId": "sw-autodesk-autocad",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 2,
+   "prompt": "In Autodesk AutoCAD, you want to keep stormwater pipes, contour lines, and text labels neatly separated so you can toggle them on or off. Which feature should you use?",
+   "options": [
+    "Drawing every object on Layer 0 using thick white lines",
+    "Dedicated layers with distinct names and colors",
+    "Saving each individual pipe inside a separate computer folder",
+    "Typing pipe names directly into the command line without saving"
+   ],
+   "answerIndex": 1,
+   "explanation": "Layers organize drawing elements and allow quick visibility control during reviews.",
+   "points": 1
+  },
+  {
+   "id": "onet-17-2081-00-10",
+   "skillId": "sw-autodesk-autocad",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 3,
+   "prompt": "When plotting a site drainage plan in AutoCAD, why do you typically switch to Paper Space (Layout tab) before exporting to PDF?",
+   "options": [
+    "To automatically calculate annual rainfall for the region",
+    "To delete all underlying coordinate points from the site map",
+    "To set exact drawing scales, viewports, and title blocks",
+    "To convert 3D terrain models into flat spreadsheet formulas"
+   ],
+   "answerIndex": 2,
+   "explanation": "Paper Space lets you frame scaled viewports and add clean annotations for printing.",
+   "points": 1
+  },
+  {
+   "id": "onet-17-2081-00-11",
+   "skillId": "onet-engineering-and-technology",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 1,
+   "prompt": "A small manufacturing plant generates both clean rainwater runoff and oily wash-bay water. How should the drainage system handle them?",
+   "options": [
+    "Route them through separate pipes and treat only oily water",
+    "Mix both streams together and dump them into a nearby creek",
+    "Send oily wash water straight into the clean storm drain",
+    "Block all site drains so water pools across the work floor"
+   ],
+   "answerIndex": 0,
+   "explanation": "Separating clean runoff from oily wastewater lowers treatment load and prevents surface pollution.",
+   "points": 1
+  },
+  {
+   "id": "onet-17-2081-00-12",
+   "skillId": "onet-engineering-and-technology",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 2,
+   "prompt": "Which physical process is most commonly used in a sedimentation basin to remove heavy suspended solids from wastewater?",
+   "options": [
+    "High-speed boiling until all water evaporates",
+    "Shining bright spotlights onto the water surface",
+    "Shaking the tank continuously to keep solids floating",
+    "Gravity settling at low flow velocity"
+   ],
+   "answerIndex": 3,
+   "explanation": "Slowing the water down allows denser particles to sink to the bottom as sludge.",
+   "points": 1
+  },
+  {
+   "id": "onet-17-2081-00-13",
+   "skillId": "onet-reading-comprehension",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 2,
+   "prompt": "A permit document states that effluent sampling must occur once per week and records must be kept for five years. What must your monitoring plan include?",
+   "options": [
+    "A one-time sample taken only on the first day of operation",
+    "Monthly verbal updates with no written laboratory records",
+    "Annual photos of the discharge pipe taken from the road",
+    "A weekly sampling schedule and five-year record storage"
+   ],
+   "answerIndex": 3,
+   "explanation": "Following exact permit wording ensures sampling frequency and retention duties are met.",
+   "points": 1
+  },
+  {
+   "id": "onet-17-2081-00-14",
+   "skillId": "onet-reading-comprehension",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 3,
+   "prompt": "An environmental report notes that a soil sample is 'non-detect' for a solvent at a given reporting limit. What does this correctly mean?",
+   "options": [
+    "The soil is guaranteed to contain zero molecules of solvent",
+    "The laboratory forgot to test the sample for that chemical",
+    "The solvent was not found above the lab's detection limit",
+    "The solvent has already evaporated into the upper atmosphere"
+   ],
+   "answerIndex": 2,
+   "explanation": "Non-detect means any amount present is too small for the analytical method to measure.",
+   "points": 1
+  },
+  {
+   "id": "onet-17-2081-00-15",
+   "skillId": "work-4-a-4-b-6-c-2",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 1,
+   "prompt": "A commercial office wants to cut its municipal waste disposal volume quickly and sustainably. Which advice should you give first?",
+   "options": [
+    "Separate recyclables and organics before sending rest to landfill",
+    "Burn all mixed office waste in an open drum behind the building",
+    "Compact all wet food waste together with clean office paper",
+    "Buy more single-use plastic bottles to reduce washing water"
+   ],
+   "answerIndex": 0,
+   "explanation": "Source separation diverts recoverable materials and cuts landfill volume effectively.",
+   "points": 1
+  },
+  {
+   "id": "onet-17-2081-00-16",
+   "skillId": "work-4-a-4-b-6-c-2",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 2,
+   "prompt": "A warehouse owner asks how to reduce energy use and stormwater runoff on a large flat roof. Which green option addresses both goals?",
+   "options": [
+    "Paint the entire roof flat black to absorb extra heat",
+    "Install a vegetated green roof with proper drainage layers",
+    "Seal off every roof drain so rainwater stays trapped forever",
+    "Remove all roof insulation to improve summer air movement"
+   ],
+   "answerIndex": 1,
+   "explanation": "Green roofs retain rainwater while insulating the building against heat gain.",
+   "points": 1
+  },
+  {
+   "id": "onet-17-2081-00-17",
+   "skillId": "work-4-a-1-a-1-j-3",
+   "form": "A",
+   "type": "short",
+   "difficulty": 2,
+   "prompt": "You are investigating the potential environmental impact of a proposed chemical storage warehouse near a residential area. List 3 key areas or media you would assess.",
+   "checklist": [
+    "Potential air emissions, leaks, or odors affecting nearby residents",
+    "Surface water runoff, stormwater controls, and groundwater protection",
+    "Soil contamination risks, waste handling, and emergency spill containment"
+   ],
+   "points": 3
+  },
+  {
+   "id": "onet-17-2081-00-18",
+   "skillId": "work-4-a-4-b-1-a-2",
+   "form": "A",
+   "type": "short",
+   "difficulty": 2,
+   "prompt": "Describe 3 steps you would take when conferring with project engineers and planners to fix a design conflict in a wastewater treatment layout.",
+   "checklist": [
+    "Share the specific conflict clearly using drawings, data, or site constraints",
+    "Listen to each team's requirements and brainstorm workable alternatives together",
+    "Document the agreed design change and confirm it still meets permit limits"
+   ],
+   "points": 3
+  },
+  {
+   "id": "onet-17-2081-00-19",
+   "skillId": "excel",
+   "form": "A",
+   "type": "short",
+   "difficulty": 2,
+   "prompt": "List 3 ways you would use Microsoft Excel to analyze a year of weekly site water-quality monitoring data.",
+   "checklist": [
+    "Use summary formulas like AVERAGE, MIN, and MAX to track baseline trends",
+    "Apply conditional formatting or IF formulas to flag limit exceedances",
+    "Build time-series charts or PivotTables to spot seasonal patterns and anomalies"
+   ],
+   "points": 3
+  },
+  {
+   "id": "onet-17-2081-00-20",
+   "skillId": "work-4-a-2-b-2-m-4",
+   "form": "A",
+   "type": "practical",
+   "difficulty": 3,
+   "prompt": "Practical task: A small metal-plating shop needs a new pollution control system for rinse water containing dissolved metals before sewer discharge. Outline the steps you would take to design the system.",
+   "checklist": [
+    "Characterize rinse water flow rates, pH, and contaminant types through sampling",
+    "Identify applicable discharge standards and target effluent quality limits",
+    "Select and size treatment stages such as equalization, pH adjustment, precipitation, and filtration",
+    "Prepare process flow diagrams, equipment layouts, and sludge handling plans",
+    "Plan monitoring points, operator controls, safety features, and maintenance procedures"
+   ],
+   "points": 5
+  }
+ ]
+}

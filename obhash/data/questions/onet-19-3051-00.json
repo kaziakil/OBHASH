@@ -1,0 +1,336 @@
+{
+ "roleId": "onet-19-3051-00",
+ "reviewed": false,
+ "questions": [
+  {
+   "id": "onet-19-3051-00-01",
+   "skillId": "work-4-a-3-b-2-b-3",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 2,
+   "prompt": "A town plans a new apartment block beside a busy bus corridor. What design feature best supports safe walking?",
+   "options": [
+    "Remove all crosswalks to keep buses moving faster",
+    "Place wide parking lots between the building and street",
+    "Build wide sidewalks, lighting, and marked crosswalks",
+    "Add a concrete wall with no pedestrian entrances"
+   ],
+   "answerIndex": 2,
+   "explanation": "Wide sidewalks, lighting, and crosswalks connect homes safely to transit. Large parking lots and walls discourage walking.",
+   "points": 1
+  },
+  {
+   "id": "onet-19-3051-00-02",
+   "skillId": "work-4-a-3-b-2-b-3",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 3,
+   "prompt": "A proposed commercial center sits partly inside a flood-prone zone. What should your site review prioritize?",
+   "options": [
+    "Pave the entire lot so rainwater runs straight off",
+    "Approve the project immediately with no drainage study",
+    "Require drainage plans and avoid high-risk zones",
+    "Paint flood lines on the parking lot after opening"
+   ],
+   "answerIndex": 2,
+   "explanation": "Managing stormwater and avoiding high-risk flood zones protects safety and property. Paving the whole lot worsens runoff and flooding.",
+   "points": 1
+  },
+  {
+   "id": "onet-19-3051-00-03",
+   "skillId": "work-4-a-4-a-1-b-2",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 1,
+   "prompt": "Your city is updating its neighborhood zoning map. How should you notify residents before the public hearing?",
+   "options": [
+    "Share plain notices early by mail and online",
+    "Post legal code numbers only in one small hallway",
+    "Announce the meeting one hour after it already starts",
+    "Tell only developers who applied for building permits"
+   ],
+   "answerIndex": 0,
+   "explanation": "Early, plain notices across several channels help residents understand changes and join the hearing fairly.",
+   "points": 1
+  },
+  {
+   "id": "onet-19-3051-00-04",
+   "skillId": "work-4-a-4-a-1-b-2",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 2,
+   "prompt": "At a public meeting, residents are upset about noise from a proposed loading dock. What is your best response?",
+   "options": [
+    "Record concerns neutrally and note noise buffers",
+    "Argue with residents and tell them to leave the room",
+    "Promise the project will make zero sound at any hour",
+    "Turn off the microphone so comments are not recorded"
+   ],
+   "answerIndex": 0,
+   "explanation": "Neutral listening and documenting mitigation options builds public trust and informs decision-makers. Making impossible promises harms credibility.",
+   "points": 1
+  },
+  {
+   "id": "onet-19-3051-00-05",
+   "skillId": "work-4-a-4-b-6-e-10",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 2,
+   "prompt": "A developer asks if a warehouse fits a parcel zoned for light housing. What should you advise?",
+   "options": [
+    "Start building first and check zoning next year",
+    "Explain the zoning conflict and outline options",
+    "Approve the warehouse verbally without checking code",
+    "Tell the developer to ignore city permit rules"
+   ],
+   "answerIndex": 1,
+   "explanation": "Clear advice explains the zoning conflict and outlines lawful steps such as a different site or rezoning request.",
+   "points": 1
+  },
+  {
+   "id": "onet-19-3051-00-06",
+   "skillId": "work-4-a-4-b-6-e-10",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 3,
+   "prompt": "The planning board must choose between two park sites. Site A serves more residents, while Site B costs less to buy. What should you provide?",
+   "options": [
+    "Hide the cost difference so Site A wins easily",
+    "Pick your personal favorite with no supporting data",
+    "Refuse to share population numbers with the board",
+    "Compare access, costs, and upkeep side by side"
+   ],
+   "answerIndex": 3,
+   "explanation": "Balanced trade-off analysis lets officials weigh equity, cost, and maintenance transparently.",
+   "points": 1
+  },
+  {
+   "id": "onet-19-3051-00-07",
+   "skillId": "excel",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 1,
+   "prompt": "You have land parcel areas in cells B2 to B20 in Microsoft Excel. Which formula totals all parcel areas?",
+   "options": [
+    "=SUM(B2:B20)",
+    "=COUNT(B2:B20)",
+    "=AVERAGE(B2:B20)",
+    "=MAX(B2:B20)"
+   ],
+   "answerIndex": 0,
+   "explanation": "SUM adds every numeric value in the selected range. COUNT only tallies how many cells hold numbers.",
+   "points": 1
+  },
+  {
+   "id": "onet-19-3051-00-08",
+   "skillId": "excel",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 2,
+   "prompt": "In Excel, you want to see only parcels marked \"Commercial\" in your zoning table without deleting other rows. Which tool should you use?",
+   "options": [
+    "Filter",
+    "Find and Replace",
+    "Merge Cells",
+    "Text to Columns"
+   ],
+   "answerIndex": 0,
+   "explanation": "Filter temporarily hides non-matching rows while keeping all underlying data intact.",
+   "points": 1
+  },
+  {
+   "id": "onet-19-3051-00-09",
+   "skillId": "sw-microsoft-powerpoint",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 2,
+   "prompt": "You are building a PowerPoint deck for a community zoning workshop. What makes your map slides easy to read from the back of the room?",
+   "options": [
+    "Put twelve small maps and tiny paragraphs on one slide",
+    "Use pale yellow labels on a bright white background",
+    "One clear map per slide with large labels",
+    "Paste an entire legal zoning chapter in size 8 font"
+   ],
+   "answerIndex": 2,
+   "explanation": "One focused map with strong contrast and clear labels lets the audience read spatial details quickly.",
+   "points": 1
+  },
+  {
+   "id": "onet-19-3051-00-10",
+   "skillId": "sw-microsoft-powerpoint",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 3,
+   "prompt": "In PowerPoint, you need to compare current land use against proposed zoning during a board vote. What layout communicates the change clearest?",
+   "options": [
+    "A spinning animation with loud sound effects on click",
+    "Side-by-side slides or maps with matching colors and scale",
+    "Two maps using opposite color keys and different scales",
+    "A slide with only bullet points and zero visual maps"
+   ],
+   "answerIndex": 1,
+   "explanation": "Matching scale and color legends allow instant, accurate visual comparison between current and proposed uses.",
+   "points": 1
+  },
+  {
+   "id": "onet-19-3051-00-11",
+   "skillId": "onet-law-and-government",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 1,
+   "prompt": "What is the main purpose of local zoning rules in city planning?",
+   "options": [
+    "Set retail prices for groceries inside every shop",
+    "Decide which television shows residents can watch",
+    "Control the exact color of every parked car",
+    "Guide compatible land uses, building size, and safety"
+   ],
+   "answerIndex": 3,
+   "explanation": "Zoning separates incompatible uses and guides density, setbacks, and safety across a community.",
+   "points": 1
+  },
+  {
+   "id": "onet-19-3051-00-12",
+   "skillId": "onet-law-and-government",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 2,
+   "prompt": "A homeowner asks to build a garage slightly closer to the lot line than zoning allows. What formal path reviews a minor exception?",
+   "options": [
+    "An automatic permanent citywide law change",
+    "A zoning variance request reviewed by a board",
+    "Skipping permits because the yard is private",
+    "A verbal note from a neighbor across the street"
+   ],
+   "answerIndex": 1,
+   "explanation": "A variance process lets a review board weigh hardship and local impact before granting a minor exception.",
+   "points": 1
+  },
+  {
+   "id": "onet-19-3051-00-13",
+   "skillId": "onet-geography",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 2,
+   "prompt": "When mapping where to add a new bus stop, which pair of map layers helps most?",
+   "options": [
+    "Restaurant names and favorite local sports teams",
+    "Historical photos from a century ago only",
+    "Street paint brands and mailbox colors",
+    "Population density and existing transit walking distances"
+   ],
+   "answerIndex": 3,
+   "explanation": "Density and walking-distance layers reveal where the most residents lack convenient transit access.",
+   "points": 1
+  },
+  {
+   "id": "onet-19-3051-00-14",
+   "skillId": "onet-geography",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 3,
+   "prompt": "A hilly town plans new bike lanes. Which geographic factor should you map before picking final routes?",
+   "options": [
+    "Average monthly rainfall three states away",
+    "Slope steepness, street width, and crash hotspots",
+    "Soil color inside private backyard gardens",
+    "Number of coffee shops along one highway exit"
+   ],
+   "answerIndex": 1,
+   "explanation": "Steep slopes, narrow lanes, and crash areas directly affect whether people can ride safely and comfortably.",
+   "points": 1
+  },
+  {
+   "id": "onet-19-3051-00-15",
+   "skillId": "onet-judgment-and-decision-making",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 1,
+   "prompt": "Before recommending approval for a new shopping plaza, what must you confirm first?",
+   "options": [
+    "Whether the developer used nice paper for the binder",
+    "If the building name sounds modern and catchy",
+    "Whether the plan meets zoning, traffic, and safety standards",
+    "If one distant friend thinks the shop looks pretty"
+   ],
+   "answerIndex": 2,
+   "explanation": "Recommendations must rest on objective compliance with adopted codes, traffic impact, and public safety.",
+   "points": 1
+  },
+  {
+   "id": "onet-19-3051-00-16",
+   "skillId": "onet-judgment-and-decision-making",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 2,
+   "prompt": "Two neighborhood groups disagree on whether a vacant lot should be a dog park or a community garden. What is the most constructive step?",
+   "options": [
+    "Lock the lot forever so neither group gets anything",
+    "Pick the louder group during the first meeting",
+    "Sell the lot quietly without telling either group",
+    "Explore a shared design that serves both uses fairly"
+   ],
+   "answerIndex": 3,
+   "explanation": "Shared or phased designs help mediate disputes and maximize community benefit on limited public land.",
+   "points": 1
+  },
+  {
+   "id": "onet-19-3051-00-17",
+   "skillId": "work-4-a-4-a-1-b-2",
+   "form": "A",
+   "type": "short",
+   "difficulty": 2,
+   "prompt": "Your town is proposing a bike lane that removes ten street parking spaces. In 2 to 5 sentences, describe how you would inform local shop owners and residents clearly before the vote.",
+   "checklist": [
+    "Shares clear maps showing exact blocks and parking changes",
+    "Uses plain language explaining goals, timeline, and alternatives",
+    "Invites written or public meeting feedback before the final vote"
+   ],
+   "points": 3
+  },
+  {
+   "id": "onet-19-3051-00-18",
+   "skillId": "work-4-a-4-b-6-e-10",
+   "form": "A",
+   "type": "short",
+   "difficulty": 2,
+   "prompt": "A planning official asks whether to approve a new clinic near a busy intersection. In 2 to 5 sentences, list the key factors you would advise them to review.",
+   "checklist": [
+    "Checks zoning conformance and required permits",
+    "Reviews traffic flow, parking, and safe pedestrian or transit access",
+    "Considers noise, lighting, or utility capacity impacts on neighbors"
+   ],
+   "points": 3
+  },
+  {
+   "id": "onet-19-3051-00-19",
+   "skillId": "excel",
+   "form": "A",
+   "type": "short",
+   "difficulty": 2,
+   "prompt": "You maintain an Excel sheet listing 200 city housing permits by district, status, and units. In 2 to 5 sentences, explain how you would summarize total new units per district.",
+   "checklist": [
+    "Uses a PivotTable or SUMIF/SUMIFS formula grouped by district",
+    "Filters or checks status so only approved or active permits are counted if needed",
+    "Checks for duplicate rows or blank cells before sharing totals"
+   ],
+   "points": 3
+  },
+  {
+   "id": "onet-19-3051-00-20",
+   "skillId": "work-4-a-3-b-2-b-3",
+   "form": "A",
+   "type": "practical",
+   "difficulty": 3,
+   "prompt": "Practical task: A growing town wants to turn an old rail lot into a mixed-use neighborhood with housing, shops, and a small park. List the steps, in order, to plan and propose the project.",
+   "checklist": [
+    "Reviews site history, zoning, flood risk, utilities, and environmental constraints",
+    "Gathers input from residents, businesses, and transit agencies on local needs",
+    "Drafts layout options balancing housing density, shops, open space, and safe streets",
+    "Evaluates traffic, infrastructure cost, and sustainability impacts of each option",
+    "Presents the recommended plan with maps, conditions, and public feedback for approval"
+   ],
+   "points": 5
+  }
+ ]
+}

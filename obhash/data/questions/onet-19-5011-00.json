@@ -1,0 +1,336 @@
+{
+ "roleId": "onet-19-5011-00",
+ "reviewed": false,
+ "questions": [
+  {
+   "id": "onet-19-5011-00-01",
+   "skillId": "work-4-a-4-b-6-f-2",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 2,
+   "prompt": "A local school asks how to reduce chemical exposure risks in its science storage room. Which recommendation follows the strongest control priority?",
+   "options": [
+    "Provide rubber gloves to students who enter the storage room",
+    "Replace hazardous chemicals with safer alternatives",
+    "Post a warning sign reminding staff to keep the door closed",
+    "Give staff a ten-minute annual talk on reading container labels"
+   ],
+   "answerIndex": 1,
+   "explanation": "Substitution removes or reduces the hazard at its source, making it more effective than protective equipment or signs. Warning signs rely completely on human compliance.",
+   "points": 1
+  },
+  {
+   "id": "onet-19-5011-00-02",
+   "skillId": "work-4-a-4-b-6-f-2",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 3,
+   "prompt": "Residents near a manufacturing plant report strange odors after a recent process change. How should you advise facility managers to respond first?",
+   "options": [
+    "Tell residents the odors are harmless without taking any air samples",
+    "Turn off all exhaust fans so odors stay trapped inside the building",
+    "Wait six months to see if the complaints stop on their own",
+    "Investigate the changed process and monitor air now"
+   ],
+   "answerIndex": 3,
+   "explanation": "Objective investigation and air monitoring identify whether a hazardous release exists and guide corrective action. Turning off exhaust fans would dangerously trap fumes around workers.",
+   "points": 1
+  },
+  {
+   "id": "onet-19-5011-00-03",
+   "skillId": "work-4-a-2-b-2-n-3",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 1,
+   "prompt": "You are designing a hearing conservation program for a noisy factory floor. What should be the very first step?",
+   "options": [
+    "Order the most expensive earmuffs available for all managers",
+    "Fine any worker who complains about loud machine noises",
+    "Conduct noise surveys to find high-sound areas",
+    "Move the lunchroom to the second floor of the office building"
+   ],
+   "answerIndex": 2,
+   "explanation": "Measuring workplace noise levels identifies where hazards exist and which workers are exposed. Buying protective gear before surveying wastes resources and may miss high-risk zones.",
+   "points": 1
+  },
+  {
+   "id": "onet-19-5011-00-04",
+   "skillId": "work-4-a-2-b-2-n-3",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 2,
+   "prompt": "Office employees report frequent wrist and neck pain after switching to new desks. What is the best way to design an ergonomic improvement program?",
+   "options": [
+    "Replace every chair with a standing stool without asking staff",
+    "Tell workers to take longer coffee breaks during the afternoon",
+    "Distribute a flyer about posture and close all injury reports",
+    "Assess individual workstations and adjust monitor and chair heights"
+   ],
+   "answerIndex": 3,
+   "explanation": "Workstation assessments address the root physical causes of strain for each employee. A flyer alone does not fix poorly positioned chairs or monitors.",
+   "points": 1
+  },
+  {
+   "id": "onet-19-5011-00-05",
+   "skillId": "work-4-a-3-a-1-k-13",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 2,
+   "prompt": "During a routine inspection, you see a worker clearing a jammed conveyor belt while the machine is still powered on. What action must you take?",
+   "options": [
+    "Take a photo and include it in next month's safety newsletter",
+    "Ask the worker to finish quickly before a supervisor walks by",
+    "Schedule a general safety meeting for the end of the quarter",
+    "Stop the activity immediately and enforce lockout-tagout procedures"
+   ],
+   "answerIndex": 3,
+   "explanation": "Clearing a jam on live machinery poses an immediate risk of severe injury. Stopping the task right away and locking out the power source prevents sudden startup.",
+   "points": 1
+  },
+  {
+   "id": "onet-19-5011-00-06",
+   "skillId": "work-4-a-3-a-1-k-13",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 3,
+   "prompt": "A welding crew works inside an enclosed tank where ventilation ducts are damaged. You confirm oxygen levels are low. Which action takes top priority?",
+   "options": [
+    "Hand the crew dust masks and ask them to work faster",
+    "Document the damaged duct in the annual maintenance budget",
+    "Suspend work inside the tank and evacuate all personnel immediately",
+    "Turn on a portable desk fan near the outside tank entrance"
+   ],
+   "answerIndex": 2,
+   "explanation": "Low oxygen in a confined space is an immediate life-threatening hazard. Work must be suspended and everyone evacuated; dust masks provide zero protection against oxygen deficiency.",
+   "points": 1
+  },
+  {
+   "id": "onet-19-5011-00-07",
+   "skillId": "excel",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 1,
+   "prompt": "You log monthly near-miss incidents in Microsoft Excel. Which formula in cell B14 adds the incident counts listed from B2 through B13?",
+   "options": [
+    "=COUNTIF(B2:B13)",
+    "=SUM(B2:B13)",
+    "=MIN(B2:B13)",
+    "=LEN(B2:B13)"
+   ],
+   "answerIndex": 1,
+   "explanation": "SUM adds all numeric values in the specified range to produce the yearly total. MIN only shows the single lowest monthly count.",
+   "points": 1
+  },
+  {
+   "id": "onet-19-5011-00-08",
+   "skillId": "excel",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 2,
+   "prompt": "In Microsoft Excel, you want to count how many air sample rows in column D have the text \"Exceeds Limit\". Which formula gives that count?",
+   "options": [
+    "=SUM(D2:D100)",
+    "=AVERAGE(D2:D100)",
+    "=MAX(D2:D100,\"Exceeds Limit\")",
+    "=COUNTIF(D2:D100,\"Exceeds Limit\")"
+   ],
+   "answerIndex": 3,
+   "explanation": "COUNTIF counts cells within a range that match a specific text condition. SUM only adds numeric values and ignores text labels.",
+   "points": 1
+  },
+  {
+   "id": "onet-19-5011-00-09",
+   "skillId": "sw-microsoft-powerpoint",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 2,
+   "prompt": "You are building a Microsoft PowerPoint presentation for executives summarizing annual injury trends. Which slide design makes the key message clearest?",
+   "options": [
+    "One simple trend chart with a clear action headline",
+    "Dense paragraphs copied directly from the full audit report",
+    "Five unrelated stock photos placed over bright flashing animations",
+    "A tiny spreadsheet screenshot showing every raw daily log entry"
+   ],
+   "answerIndex": 0,
+   "explanation": "Executives need fast visual takeaways supported by a concise headline. Dense text paragraphs or raw screenshots overwhelm the audience during a briefing.",
+   "points": 1
+  },
+  {
+   "id": "onet-19-5011-00-10",
+   "skillId": "sw-microsoft-powerpoint",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 3,
+   "prompt": "During a Microsoft PowerPoint safety briefing, you must reuse the exact same emergency contact footer on 30 slides. What is the most efficient way to do this?",
+   "options": [
+    "Copy and paste the text box manually onto each individual slide",
+    "Save every slide as a separate image file and re-import them",
+    "Edit the Slide Master layout so the footer applies consistently",
+    "Type the emergency phone number inside the speaker notes box only"
+   ],
+   "answerIndex": 2,
+   "explanation": "Editing the Slide Master updates the layout across all linked slides automatically and keeps formatting uniform. Manual copying is slow and prone to typos.",
+   "points": 1
+  },
+  {
+   "id": "onet-19-5011-00-11",
+   "skillId": "onet-chemistry",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 1,
+   "prompt": "A worker accidentally mixes chlorine bleach with an ammonia-based cleaner in a small restroom, releasing irritating gas. What should you advise first?",
+   "options": [
+    "Add more hot water to the bucket to dilute the odor quickly",
+    "Evacuate the area and ventilate the space safely from outside",
+    "Close the door tightly and spray air freshener inside the room",
+    "Ask the worker to scrub the floor faster to finish the job"
+   ],
+   "answerIndex": 1,
+   "explanation": "Mixing bleach and ammonia creates toxic chloramine vapors that irritate lungs and eyes. Evacuating and ventilating prevents severe inhalation injury.",
+   "points": 1
+  },
+  {
+   "id": "onet-19-5011-00-12",
+   "skillId": "onet-chemistry",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 2,
+   "prompt": "When reviewing a chemical safety data sheet for a new solvent, which section tells you how to handle spills safely and select protective gear?",
+   "options": [
+    "Accidental release measures and exposure controls sections",
+    "Marketing brochure and supplier discount price list",
+    "Shipping invoice and warehouse rack number details",
+    "Company history and annual sustainability slogan page"
+   ],
+   "answerIndex": 0,
+   "explanation": "The accidental release and exposure control sections specify spill containment, ventilation, and protective equipment requirements. Commercial invoices do not contain hazard data.",
+   "points": 1
+  },
+  {
+   "id": "onet-19-5011-00-13",
+   "skillId": "onet-education-and-training",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 2,
+   "prompt": "You must train warehouse staff to use a new chemical spill kit. Which training method best confirms they can actually handle a spill?",
+   "options": [
+    "Have workers practice using the kit in a guided drill",
+    "Email a long policy document and assume everyone read it",
+    "Read the spill kit manual aloud for ten minutes in a hallway",
+    "Play a silent video in the breakroom during lunch hour"
+   ],
+   "answerIndex": 0,
+   "explanation": "Hands-on practice lets you verify that workers know where the kit is and how to apply absorbents properly. Reading a document alone rarely builds practical response skills.",
+   "points": 1
+  },
+  {
+   "id": "onet-19-5011-00-14",
+   "skillId": "onet-education-and-training",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 3,
+   "prompt": "Several trainees speak limited English and struggle to follow a written lockout-tagout exam. How should you adapt the training assessment?",
+   "options": [
+    "Give them a failing score immediately so they repeat the class",
+    "Use visual diagrams and hands-on demonstrations to verify skills",
+    "Skip their assessment entirely and mark everyone as passed",
+    "Translate only the cover page while keeping technical test text complex"
+   ],
+   "answerIndex": 1,
+   "explanation": "Demonstrations and visual cues accurately test whether workers understand the safety procedure regardless of reading speed. Skipping the test leaves workers unprotected.",
+   "points": 1
+  },
+  {
+   "id": "onet-19-5011-00-15",
+   "skillId": "onet-reading-comprehension",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 1,
+   "prompt": "A safety memo states: \"All contractors must wear eye protection inside Building B, except when sitting inside the sealed office lounge.\" Who must wear eye protection?",
+   "options": [
+    "Contractors walking through the Building B workshop floor",
+    "Full-time office staff working inside Building A",
+    "Contractors seated inside the sealed office lounge",
+    "Visitors driving past the outside parking lot gate"
+   ],
+   "answerIndex": 0,
+   "explanation": "The memo applies to contractors inside Building B outside the sealed lounge. Contractors inside the lounge are explicitly exempt.",
+   "points": 1
+  },
+  {
+   "id": "onet-19-5011-00-16",
+   "skillId": "onet-reading-comprehension",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 2,
+   "prompt": "A regulation reads: \"Local exhaust ventilation must be inspected quarterly, and any fan failure must be logged and repaired before work resumes.\" What follows a fan failure?",
+   "options": [
+    "Wait until the next quarterly inspection to report the failure",
+    "Continue working with windows open until next Monday",
+    "Log the failure and repair it before resuming that work",
+    "Replace the entire ventilation system without logging the fault"
+   ],
+   "answerIndex": 2,
+   "explanation": "The rule clearly requires both logging and repairing the failure prior to restarting work. Waiting for the quarterly inspection violates the requirement.",
+   "points": 1
+  },
+  {
+   "id": "onet-19-5011-00-17",
+   "skillId": "work-4-a-2-b-2-n-3",
+   "form": "A",
+   "type": "short",
+   "difficulty": 2,
+   "prompt": "You are asked to create a heat-stress prevention program for outdoor maintenance crews working during hot summer months. Outline the core elements you would include in your plan.",
+   "checklist": [
+    "Includes hydration access, shaded rest areas, and scheduled work-rest breaks",
+    "Covers training workers to recognize early symptoms of heat illness",
+    "Establishes an emergency response plan and acclimatization schedule for new workers"
+   ],
+   "points": 3
+  },
+  {
+   "id": "onet-19-5011-00-18",
+   "skillId": "work-4-a-3-a-1-k-13",
+   "form": "A",
+   "type": "short",
+   "difficulty": 2,
+   "prompt": "A worker slips on leaked hydraulic oil near a forklift aisle and sprains an ankle. Describe the immediate steps you take to secure the scene and begin the incident investigation.",
+   "checklist": [
+    "Ensures the injured worker receives first aid or medical evaluation first",
+    "Secures and marks the spill area to prevent further slips until cleaned",
+    "Documents scene conditions, interviews witnesses, and identifies the leak root cause"
+   ],
+   "points": 3
+  },
+  {
+   "id": "onet-19-5011-00-19",
+   "skillId": "excel",
+   "form": "A",
+   "type": "short",
+   "difficulty": 2,
+   "prompt": "You track monthly safety inspection findings in Microsoft Excel with columns for department, hazard category, risk level, and closure status. Explain how you would organize and summarize this sheet to spot overdue high-risk items.",
+   "checklist": [
+    "Applies filters or a pivot table to group findings by department or status",
+    "Highlights high-risk open items using conditional formatting or sorting",
+    "Includes a due-date or overdue calculation to prioritize corrective actions"
+   ],
+   "points": 3
+  },
+  {
+   "id": "onet-19-5011-00-20",
+   "skillId": "work-4-a-4-b-6-f-2",
+   "form": "A",
+   "type": "practical",
+   "difficulty": 3,
+   "prompt": "Practical task: A university laboratory reports repeated headaches among researchers using a new adhesive solvent. Write the steps, in order, to investigate the complaints and advise leadership on corrective measures.",
+   "checklist": [
+    "Reviews the solvent safety data sheet and gathers details on tasks, duration, and symptoms",
+    "Inspects existing fume hoods, local exhaust ventilation, and room airflow performance",
+    "Collects air samples in the breathing zone to measure actual vapor exposure",
+    "Recommends controls following the hierarchy of controls, starting with substitution or ventilation upgrades",
+    "Documents findings, presents clear recommendations to leadership, and schedules follow-up verification"
+   ],
+   "points": 5
+  }
+ ]
+}

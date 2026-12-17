@@ -1,0 +1,336 @@
+{
+ "roleId": "onet-17-2112-01",
+ "reviewed": false,
+ "questions": [
+  {
+   "id": "onet-17-2112-01-01",
+   "skillId": "work-4-a-1-a-1-t-7",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 2,
+   "prompt": "You are studying why assembly workers get sore shoulders by the end of a shift. What should you observe first?",
+   "options": [
+    "Reach, arm height, repetition",
+    "The color of the workers' shoes",
+    "How loud the break room radio plays",
+    "The brand of coffee served at lunch"
+   ],
+   "answerIndex": 0,
+   "explanation": "Awkward reaches and repetitive motions are primary ergonomic stressors.",
+   "points": 1
+  },
+  {
+   "id": "onet-17-2112-01-02",
+   "skillId": "work-4-a-1-a-1-t-7",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 3,
+   "prompt": "When collecting user feedback on a new tool handle, which method gives the best data?",
+   "options": [
+    "Asking only the manager who bought the tool",
+    "Guessing based on your own hand size",
+    "Reading an unrelated product catalog",
+    "A short survey paired with observed trial use"
+   ],
+   "answerIndex": 3,
+   "explanation": "Combining observation with direct user ratings captures both comfort and performance.",
+   "points": 1
+  },
+  {
+   "id": "onet-17-2112-01-03",
+   "skillId": "work-4-a-4-a-2-h-3",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 1,
+   "prompt": "Engineers want to place a touchscreen display far above eye level. How should you respond?",
+   "options": [
+    "Agree immediately to save wall space",
+    "Tell them to make the screen text smaller",
+    "Share data on neck strain risk",
+    "Remove the touchscreen and leave the wall blank"
+   ],
+   "answerIndex": 2,
+   "explanation": "Data-backed advocacy helps engineers design for real human limits.",
+   "points": 1
+  },
+  {
+   "id": "onet-17-2112-01-04",
+   "skillId": "work-4-a-4-a-2-h-3",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 2,
+   "prompt": "Before finalizing a control panel layout, you meet with software and hardware leads. What is your goal?",
+   "options": [
+    "Group controls so they are easy to read",
+    "Pick the cheapest plastic casing available",
+    "Choose the brightest flashing lights possible",
+    "Let each team put buttons wherever they fit"
+   ],
+   "answerIndex": 0,
+   "explanation": "Cross-functional reviews prevent confusing or error-prone interfaces.",
+   "points": 1
+  },
+  {
+   "id": "onet-17-2112-01-05",
+   "skillId": "work-4-a-1-b-2-e-12",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 2,
+   "prompt": "During a site walk-through, you see a monitor with heavy glare from a window behind it. What do you recommend?",
+   "options": [
+    "Move the monitor or add blinds",
+    "Tell the worker to squint harder",
+    "Turn up the screen brightness to maximum",
+    "Replace the chair with a taller stool"
+   ],
+   "answerIndex": 0,
+   "explanation": "Reducing glare prevents eye strain and awkward head postures.",
+   "points": 1
+  },
+  {
+   "id": "onet-17-2112-01-06",
+   "skillId": "work-4-a-1-b-2-e-12",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 3,
+   "prompt": "You inspect a standing workbench and find short workers shrugging their shoulders to reach the top. What is the issue?",
+   "options": [
+    "The floor tiles are too shiny",
+    "The work surface is too high",
+    "The workers need heavier gloves",
+    "The overhead lights are too dim"
+   ],
+   "answerIndex": 1,
+   "explanation": "An overly high surface forces shoulder elevation and causes fatigue.",
+   "points": 1
+  },
+  {
+   "id": "onet-17-2112-01-07",
+   "skillId": "excel",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 1,
+   "prompt": "In Excel, you collected comfort ratings (1 to 5) from 30 workers. Which function gives the average score?",
+   "options": [
+    "=COUNT(A2:A31)",
+    "=SUM(A2:A31)",
+    "=AVERAGE(A2:A31)",
+    "=MIN(A2:A31)"
+   ],
+   "answerIndex": 2,
+   "explanation": "AVERAGE computes the mean rating across all responses.",
+   "points": 1
+  },
+  {
+   "id": "onet-17-2112-01-08",
+   "skillId": "excel",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 2,
+   "prompt": "You want to show how many workers chose each handle size (small, medium, large) in Excel. What works best?",
+   "options": [
+    "A single cell with all words mashed together",
+    "Deleting all small and large responses",
+    "A blank worksheet with a bold title",
+    "A frequency table or simple bar chart"
+   ],
+   "answerIndex": 3,
+   "explanation": "Grouping counts visually makes user preferences easy to spot.",
+   "points": 1
+  },
+  {
+   "id": "onet-17-2112-01-09",
+   "skillId": "sw-microsoft-powerpoint",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 2,
+   "prompt": "When presenting ergonomic findings to busy engineers in PowerPoint, what should each slide do?",
+   "options": [
+    "Pack five paragraphs of tiny text onto one slide",
+    "Use spinning animations on every bullet",
+    "Include unrelated stock photos of mountains",
+    "Highlight one clear issue with a simple visual"
+   ],
+   "answerIndex": 3,
+   "explanation": "Clean, focused slides help technical teams act on recommendations quickly.",
+   "points": 1
+  },
+  {
+   "id": "onet-17-2112-01-10",
+   "skillId": "sw-microsoft-powerpoint",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 3,
+   "prompt": "You are preparing a PowerPoint deck to recommend chair upgrades. What makes the pitch most persuasive?",
+   "options": [
+    "A list of every chair factory in the country",
+    "Ten slides explaining the history of chairs",
+    "Bright neon backgrounds with hard-to-read text",
+    "Photos of postures with survey scores"
+   ],
+   "answerIndex": 3,
+   "explanation": "Visual evidence and user data clearly justify the design change.",
+   "points": 1
+  },
+  {
+   "id": "onet-17-2112-01-11",
+   "skillId": "onet-psychology",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 1,
+   "prompt": "Why should emergency stop buttons look completely different from start buttons?",
+   "options": [
+    "To make the panel look more colorful",
+    "To prevent accidental presses",
+    "To use up leftover factory buttons",
+    "To hide the stop button from new users"
+   ],
+   "answerIndex": 1,
+   "explanation": "Distinct shape, color, and placement reduce critical human error.",
+   "points": 1
+  },
+  {
+   "id": "onet-17-2112-01-12",
+   "skillId": "onet-psychology",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 2,
+   "prompt": "A dashboard displays 20 blinking alerts at once during a minor fault. What psychological effect is likely?",
+   "options": [
+    "Instant improvement in operator focus",
+    "Better short-term memory for all tasks",
+    "Information overload causing slow or missed responses",
+    "Complete elimination of stress"
+   ],
+   "answerIndex": 2,
+   "explanation": "Too many competing signals overwhelm attention and delay action.",
+   "points": 1
+  },
+  {
+   "id": "onet-17-2112-01-13",
+   "skillId": "onet-design",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 2,
+   "prompt": "When designing a handheld scanner for warehouse workers, why should it fit a range of hand sizes?",
+   "options": [
+    "Only the tallest worker will ever use it",
+    "Smaller grips always cost more to mold",
+    "Most users need a comfortable, secure grip",
+    "Heavy scanners are easier to drop"
+   ],
+   "answerIndex": 2,
+   "explanation": "Designing for human size variation improves comfort and reduces injury.",
+   "points": 1
+  },
+  {
+   "id": "onet-17-2112-01-14",
+   "skillId": "onet-design",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 3,
+   "prompt": "Why is feedback (like a click or beep) useful on a touch button?",
+   "options": [
+    "It confirms the system registered the input",
+    "It drains the battery faster on purpose",
+    "It prevents anyone else from reading the screen",
+    "It replaces the need for power cables"
+   ],
+   "answerIndex": 0,
+   "explanation": "Immediate feedback reduces repeated presses and user uncertainty.",
+   "points": 1
+  },
+  {
+   "id": "onet-17-2112-01-15",
+   "skillId": "onet-complex-problem-solving",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 1,
+   "prompt": "Operators keep entering the wrong part code on a busy screen. What is the best first step?",
+   "options": [
+    "Blame the operators for not paying attention",
+    "Watch operators to find the root cause",
+    "Add a louder siren when an error happens",
+    "Make the font even smaller to fit more codes"
+   ],
+   "answerIndex": 1,
+   "explanation": "Observing real use uncovers confusing layouts or labels behind errors.",
+   "points": 1
+  },
+  {
+   "id": "onet-17-2112-01-16",
+   "skillId": "onet-complex-problem-solving",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 2,
+   "prompt": "A new workstation meets safety rules, yet workers still report wrist pain after two weeks. What should you do?",
+   "options": [
+    "Ignore the complaints since rules were met",
+    "Re-evaluate task repetition, tool angle, and rest breaks",
+    "Tell workers to type faster to finish early",
+    "Replace the desk nameplate"
+   ],
+   "answerIndex": 1,
+   "explanation": "Pain signals a mismatch between task demands and human capability.",
+   "points": 1
+  },
+  {
+   "id": "onet-17-2112-01-17",
+   "skillId": "work-4-a-4-a-2-h-3",
+   "form": "A",
+   "type": "short",
+   "difficulty": 2,
+   "prompt": "List three things you should cover when meeting with designers to plan a new operator console.",
+   "checklist": [
+    "Present user survey results and observed pain points",
+    "Review reach zones, viewing angles, and control grouping",
+    "Agree on a prototype test with real end users"
+   ],
+   "points": 3
+  },
+  {
+   "id": "onet-17-2112-01-18",
+   "skillId": "work-4-a-1-b-2-e-12",
+   "form": "A",
+   "type": "short",
+   "difficulty": 2,
+   "prompt": "List three checks to make during an ergonomic inspection of an office workstation.",
+   "checklist": [
+    "Verify chair height, back support, and foot contact",
+    "Check monitor height, distance, and window glare",
+    "Observe keyboard and mouse placement for neutral wrists"
+   ],
+   "points": 3
+  },
+  {
+   "id": "onet-17-2112-01-19",
+   "skillId": "excel",
+   "form": "A",
+   "type": "short",
+   "difficulty": 2,
+   "prompt": "List three ways to organize user survey data in Excel before reporting results.",
+   "checklist": [
+    "Clean missing or duplicate entries from the sheet",
+    "Use formulas or PivotTables to summarize ratings",
+    "Add a clear bar chart showing top user issues"
+   ],
+   "points": 3
+  },
+  {
+   "id": "onet-17-2112-01-20",
+   "skillId": "work-4-a-1-a-1-t-7",
+   "form": "A",
+   "type": "practical",
+   "difficulty": 3,
+   "prompt": "Practical task: Conduct a short observational research plan for workers using a new warehouse barcode scanner.",
+   "checklist": [
+    "Define the tasks to observe and the user group to sample",
+    "List posture, grip, and error metrics to record",
+    "Prepare a brief post-task survey for user comfort feedback",
+    "Analyze observation notes and survey scores for patterns",
+    "Summarize top usability issues and design recommendations"
+   ],
+   "points": 5
+  }
+ ]
+}

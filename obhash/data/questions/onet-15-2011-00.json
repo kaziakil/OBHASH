@@ -1,0 +1,336 @@
+{
+ "roleId": "onet-15-2011-00",
+ "reviewed": false,
+ "questions": [
+  {
+   "id": "onet-15-2011-00-01",
+   "skillId": "work-4-a-2-a-4-g-2",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 2,
+   "prompt": "You must set the price of a new life policy. Your claims data covers only the last two years. What is the right approach?",
+   "options": [
+    "Use it with caution and add margin for uncertainty",
+    "Use it as it is, since it is the most recent data",
+    "Ignore it and copy the price of a competitor firm",
+    "Wait ten years until there is a full history of claims"
+   ],
+   "answerIndex": 0,
+   "explanation": "Short data is uncertain, so pricing must allow for that. Copying others or waiting ten years is not a sound method.",
+   "points": 1
+  },
+  {
+   "id": "onet-15-2011-00-02",
+   "skillId": "work-4-a-2-a-4-g-2",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 3,
+   "prompt": "A pension fund's data shows that members now live longer than the table used for pricing. What does this mean for the fund?",
+   "options": [
+    "Liabilities are lower than planned, so reserves are enough",
+    "Nothing changes, since pensions are paid only after age 65",
+    "Liabilities are higher, so reserves may fall short",
+    "Only the investment return matters, not the lifespan"
+   ],
+   "answerIndex": 2,
+   "explanation": "Longer lives mean pensions are paid for more years, which raises the cost. The pricing table needs updating.",
+   "points": 1
+  },
+  {
+   "id": "onet-15-2011-00-03",
+   "skillId": "work-4-a-2-a-4-g-12",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 1,
+   "prompt": "Last year's claim costs per policy were 300 on average, and this year's are 360. How do you decide whether to change the premium?",
+   "options": [
+    "Raise the premium by 20% at once without further work",
+    "Keep the premium the same, since one year is not much",
+    "Use the average of the two years as the new claim cost",
+    "Check whether the rise is a trend or a one-off cause"
+   ],
+   "answerIndex": 3,
+   "explanation": "A rise can come from a real trend or a one-off event, and the premium response differs. Finding the cause comes first.",
+   "points": 1
+  },
+  {
+   "id": "onet-15-2011-00-04",
+   "skillId": "work-4-a-2-a-4-g-12",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 2,
+   "prompt": "A report must go to senior managers who decide on a new product. What should the actuary's analysis do?",
+   "options": [
+    "Give the final number only, since managers need a simple answer",
+    "Give all the data tables and let managers decide on their own",
+    "Give the most optimistic result, since the product is new",
+    "The result, its uncertainty and the key assumptions"
+   ],
+   "answerIndex": 3,
+   "explanation": "Decision makers need the answer, how sure it is and what it relies on. A bare number or a data dump does not help.",
+   "points": 1
+  },
+  {
+   "id": "onet-15-2011-00-05",
+   "skillId": "work-4-a-2-a-4-f-1",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 2,
+   "prompt": "A health insurer sees claims for a certain illness rising 15% a year. What is the best first step?",
+   "options": [
+    "Find if there are more cases or higher cost each",
+    "Raise all premiums by 15% for every policyholder at once",
+    "Stop covering the illness from next month",
+    "Wait to see whether the trend continues for five years"
+   ],
+   "answerIndex": 0,
+   "explanation": "The cause decides the response: more cases and higher cost per case need different actions. Acting before knowing risks a wrong fix.",
+   "points": 1
+  },
+  {
+   "id": "onet-15-2011-00-06",
+   "skillId": "work-4-a-2-a-4-f-1",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 3,
+   "prompt": "A health data set shows that older members make more claims. Which conclusion is safest?",
+   "options": [
+    "Age causes every claim, so only age matters",
+    "Older members should be refused coverage in all cases",
+    "Age is linked to claims, but check other factors",
+    "The data is wrong, because age cannot affect claims"
+   ],
+   "answerIndex": 2,
+   "explanation": "A link shows a relationship, but other factors may also matter. Claiming that age alone causes claims goes beyond the data.",
+   "points": 1
+  },
+  {
+   "id": "onet-15-2011-00-07",
+   "skillId": "python-pandas",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 1,
+   "prompt": "In Python, you have a list of yearly claim amounts called `claims`. Which line gives their average?",
+   "options": [
+    "sum(claims) * len(claims)",
+    "sum(claims) / len(claims)",
+    "len(claims) / sum(claims)",
+    "max(claims) / min(claims)"
+   ],
+   "answerIndex": 1,
+   "explanation": "The average is the total divided by the count. The other expressions give different measures.",
+   "points": 1
+  },
+  {
+   "id": "onet-15-2011-00-08",
+   "skillId": "python-pandas",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 2,
+   "prompt": "A pandas table has a column `age` and a column `claim`. You want the average claim for each age group. Which is the best approach?",
+   "options": [
+    "Sort by claim and read the first row of the table",
+    "Add up the age column for each of the claim values",
+    "Group by the age band and take the mean of claim",
+    "Drop the age column and average the whole claim column"
+   ],
+   "answerIndex": 2,
+   "explanation": "Grouping by age band and averaging claim gives one average per group. The others do not.",
+   "points": 1
+  },
+  {
+   "id": "onet-15-2011-00-09",
+   "skillId": "sql",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 2,
+   "prompt": "A table `policies` has the columns policy_id, age and premium. Which SQL gives the average premium by age?",
+   "options": [
+    "SELECT AVG(age) FROM policies GROUP BY premium;",
+    "SELECT age, AVG(premium) FROM policies GROUP BY age;",
+    "SELECT policy_id, AVG(age) FROM policies;",
+    "SELECT age FROM policies ORDER BY AVG(premium);"
+   ],
+   "answerIndex": 1,
+   "explanation": "GROUP BY age with AVG(premium) gives an average for each age. The others group or average the wrong columns.",
+   "points": 1
+  },
+  {
+   "id": "onet-15-2011-00-10",
+   "skillId": "sql",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 3,
+   "prompt": "You want all policies that have no claim in a table `claims`. Which approach works?",
+   "options": [
+    "INNER JOIN claims and count the matched rows",
+    "SELECT all rows from claims and sort by policy",
+    "LEFT JOIN claims and keep rows where the claim id is NULL",
+    "Delete policies that appear in the claims table"
+   ],
+   "answerIndex": 2,
+   "explanation": "A LEFT JOIN keeps all policies, and a NULL claim id marks those with no claim.",
+   "points": 1
+  },
+  {
+   "id": "onet-15-2011-00-11",
+   "skillId": "onet-mathematics",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 1,
+   "prompt": "A group of 1,000 people each has a 2% chance of a claim in a year. How many claims do you expect?",
+   "options": [
+    "2",
+    "20",
+    "200",
+    "50"
+   ],
+   "answerIndex": 1,
+   "explanation": "The expected number is 1,000 x 0.02 = 20. The other numbers use a wrong rate or count.",
+   "points": 1
+  },
+  {
+   "id": "onet-15-2011-00-12",
+   "skillId": "onet-mathematics",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 2,
+   "prompt": "You invest 2,000 at 5% interest per year with interest added each year. How much do you have after 2 years?",
+   "options": [
+    "2,200",
+    "2,100",
+    "2,250",
+    "2,205"
+   ],
+   "answerIndex": 3,
+   "explanation": "2,000 x 1.05 x 1.05 = 2,205. 2,200 would be simple interest, which ignores interest on interest.",
+   "points": 1
+  },
+  {
+   "id": "onet-15-2011-00-13",
+   "skillId": "onet-economics-and-accounting",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 2,
+   "prompt": "An insurer expects average claims of 400 per policy and wants 20% of the premium to cover costs and profit. What premium covers this?",
+   "options": [
+    "500",
+    "480",
+    "420",
+    "600"
+   ],
+   "answerIndex": 0,
+   "explanation": "If 20% of the premium is for costs and profit, claims are 80% of it: 400 / 0.8 = 500. Adding 20% to the claims (480) gives too little.",
+   "points": 1
+  },
+  {
+   "id": "onet-15-2011-00-14",
+   "skillId": "onet-economics-and-accounting",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 3,
+   "prompt": "Why must an insurer hold reserves?",
+   "options": [
+    "To show a lower profit to the tax authority",
+    "To be able to pay claims that will arise in the future",
+    "To pay a share of profits to staff every month",
+    "To keep cash that is not used for any purpose"
+   ],
+   "answerIndex": 1,
+   "explanation": "Reserves are the money set aside to meet future claims and benefits. They protect policyholders.",
+   "points": 1
+  },
+  {
+   "id": "onet-15-2011-00-15",
+   "skillId": "work-4-a-4-a-2-e-2",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 1,
+   "prompt": "A marketing team wants to launch a low-priced product and asks for the actuary's view on risk. What do you do?",
+   "options": [
+    "Tell them to set any price, since actuaries do not help marketing",
+    "Refuse to comment until the product is on sale",
+    "Give a price without any explanation of how it was set",
+    "Share how price may change who buys and claim costs"
+   ],
+   "answerIndex": 3,
+   "explanation": "A low price can attract riskier buyers and raise claim costs, so working with marketing on this protects the business.",
+   "points": 1
+  },
+  {
+   "id": "onet-15-2011-00-16",
+   "skillId": "work-4-a-4-a-2-e-2",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 2,
+   "prompt": "Sales staff tell you a competitor has cut prices by 10% and ask you to match it. What should you do?",
+   "options": [
+    "Check profit and risk of the cut first",
+    "Match it at once so that sales are not lost",
+    "Reject it, because competitors are not worth a response",
+    "Cut prices by 20% to win more of the market"
+   ],
+   "answerIndex": 0,
+   "explanation": "Matching without checking can make the product unprofitable. Analyse the effect first, then decide with the team.",
+   "points": 1
+  },
+  {
+   "id": "onet-15-2011-00-17",
+   "skillId": "work-4-a-2-a-4-g-12",
+   "form": "A",
+   "type": "short",
+   "difficulty": 2,
+   "prompt": "You are given data on claims for the last 5 years. Explain how you would analyse it to decide on premium rates for next year.",
+   "checklist": [
+    "Checks the data for errors and unusual years or events",
+    "Measures trends in claim numbers and amounts, and adjusts for changes in the portfolio",
+    "Sets rates with a margin for uncertainty and explains the assumptions"
+   ],
+   "points": 3
+  },
+  {
+   "id": "onet-15-2011-00-18",
+   "skillId": "work-4-a-2-a-4-f-1",
+   "form": "A",
+   "type": "short",
+   "difficulty": 2,
+   "prompt": "A health insurer wants to know why claims have risen. Explain how you would analyse the health data.",
+   "checklist": [
+    "Splits claims by age, condition and type of treatment",
+    "Compares numbers of cases with the cost per case over time",
+    "Reports the main drivers with limits of the data, and suggests next steps"
+   ],
+   "points": 3
+  },
+  {
+   "id": "onet-15-2011-00-19",
+   "skillId": "python-pandas",
+   "form": "A",
+   "type": "short",
+   "difficulty": 2,
+   "prompt": "A Python script should read a file of policies and claims and compute the claim rate per age band. Describe how you would write it.",
+   "checklist": [
+    "Reads the data, for example with pandas, and checks for missing values",
+    "Creates age bands and groups the data",
+    "Divides claims by policies for each band and outputs a table that can be checked"
+   ],
+   "points": 3
+  },
+  {
+   "id": "onet-15-2011-00-20",
+   "skillId": "work-4-a-2-a-4-g-2",
+   "form": "A",
+   "type": "practical",
+   "difficulty": 3,
+   "prompt": "Practical task: A company wants to launch a new travel insurance product. Describe, in order, how you would work out the price.",
+   "checklist": [
+    "Defines the cover and gathers data on similar claims",
+    "Estimates how often claims happen and how large they are",
+    "Calculates the expected cost per policy, then adds expenses, profit and a margin for uncertainty",
+    "Tests the result with different assumptions and checks it against competitors",
+    "Documents the method and assumptions and presents the result to management"
+   ],
+   "points": 5
+  }
+ ]
+}

@@ -1,0 +1,336 @@
+{
+ "roleId": "onet-21-1023-00",
+ "reviewed": false,
+ "questions": [
+  {
+   "id": "onet-21-1023-00-01",
+   "skillId": "work-4-a-4-b-6-j-2",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 2,
+   "prompt": "A client in recovery from alcohol dependence misses two sessions after returning from a holiday party. When they finally call in, they sound ashamed. What is your best response?",
+   "options": [
+    "Warn them that one more missed session will result in automatic discharge",
+    "Tell them they should have avoided attending any holiday party completely",
+    "Ask them to write a formal apology letter before booking the next visit",
+    "Welcome their call, explore what happened calmly, and plan next steps"
+   ],
+   "answerIndex": 3,
+   "explanation": "A nonjudgmental welcome keeps the client engaged in treatment and turns a setback into a learning moment. Shaming or threatening discharge often drives clients away.",
+   "points": 1
+  },
+  {
+   "id": "onet-21-1023-00-02",
+   "skillId": "work-4-a-4-b-6-j-2",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 3,
+   "prompt": "A client admits they used opioids earlier today before arriving at your clinic. They are drowsy, slurring their words, and having slow breathing. What is the priority?",
+   "options": [
+    "Begin a standard counseling session on relapse triggers right away",
+    "Give the client strong coffee and ask them to walk around the hallway",
+    "Send the client home in a taxi with a pamphlet on safe recovery habits",
+    "Treat it as a medical emergency and call emergency services immediately"
+   ],
+   "answerIndex": 3,
+   "explanation": "Drowsiness, slurred speech, and slow breathing are warning signs of a life-threatening overdose requiring immediate medical care. Coffee or sending the client home could be fatal.",
+   "points": 1
+  },
+  {
+   "id": "onet-21-1023-00-03",
+   "skillId": "work-4-a-4-b-6-j-7",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 1,
+   "prompt": "A client experiencing anxiety says they cannot sleep because they keep thinking about losing their apartment. What should you do first?",
+   "options": [
+    "Promise the client that you will personally pay their rent next month",
+    "Change the topic to their childhood memories to distract their mind",
+    "Listen empathically and clarify both their emotional stress and housing need",
+    "Tell the client to stop thinking about money when they are trying to sleep"
+   ],
+   "answerIndex": 2,
+   "explanation": "Listening carefully addresses the emotional distress while identifying the practical housing crisis behind it. Making false personal promises violates professional boundaries.",
+   "points": 1
+  },
+  {
+   "id": "onet-21-1023-00-04",
+   "skillId": "work-4-a-4-b-6-j-7",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 2,
+   "prompt": "A client asks to connect with you on your personal social media account after several successful therapy sessions. What is the most appropriate response?",
+   "options": [
+    "Accept the request as long as you never post about work on that account",
+    "Ignore the request silently and cancel the client's next appointment",
+    "Decline kindly and explain professional boundaries protect their care",
+    "Create a separate fake account just for chatting with current clients"
+   ],
+   "answerIndex": 2,
+   "explanation": "Explaining professional boundaries kindly preserves the therapeutic relationship while keeping roles clear and safe. Accepting personal requests blurs clinical boundaries.",
+   "points": 1
+  },
+  {
+   "id": "onet-21-1023-00-05",
+   "skillId": "work-4-a-4-a-2-d-3",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 2,
+   "prompt": "You want to speak with a client's primary care doctor to coordinate depression and sleep care. What must you obtain first in routine non-emergency situations?",
+   "options": [
+    "A copy of the doctor's university diploma and clinic license number",
+    "Written informed consent from the client authorizing the information exchange",
+    "Verbal permission from the client's employer or human resources manager",
+    "A signed letter from the clinic receptionist approving the phone call"
+   ],
+   "answerIndex": 1,
+   "explanation": "Client confidentiality requires signed consent before sharing treatment information with external providers in non-emergency situations. Employer permission is inappropriate.",
+   "points": 1
+  },
+  {
+   "id": "onet-21-1023-00-06",
+   "skillId": "work-4-a-4-a-2-d-3",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 3,
+   "prompt": "A psychiatrist suggests raising a client's medication dose, but during therapy the client told you they stopped taking the current dose due to side effects. What should you do?",
+   "options": [
+    "Share the adherence barrier and side effects with the psychiatrist promptly",
+    "Keep the information secret because the client only told you in therapy",
+    "Tell the client to ignore the side effects and take the higher dose anyway",
+    "Write in the shared chart that the client is refusing all mental health care"
+   ],
+   "answerIndex": 0,
+   "explanation": "With proper care-team consent, sharing adherence issues prevents dangerous dosing changes and helps the prescriber adjust treatment safely. Keeping it silent risks patient harm.",
+   "points": 1
+  },
+  {
+   "id": "onet-21-1023-00-07",
+   "skillId": "excel",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 1,
+   "prompt": "You track monthly group therapy attendance in Excel, with client IDs in column A and number of sessions attended in column B. Which formula totals all attended sessions?",
+   "options": [
+    "=COUNT(A2:A50) to list every single client name in the workbook",
+    "=MAX(B2:B50) to find the single highest attendance score this month",
+    "=AVERAGE(B2:B50) to show the typical number of sessions per client",
+    "=SUM(B2:B50) to add all attendance values in that column range"
+   ],
+   "answerIndex": 3,
+   "explanation": "The SUM function adds every number in the selected range to give total attendance. AVERAGE gives the mean, not the total.",
+   "points": 1
+  },
+  {
+   "id": "onet-21-1023-00-08",
+   "skillId": "excel",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 2,
+   "prompt": "Your Excel caseload sheet lists each client's status in column D (Active, Discharged, Waitlist). How can you quickly count how many clients are currently on the Waitlist?",
+   "options": [
+    "Delete all rows marked Active and Discharged from the original file",
+    "Use =SUM(D2:D100) to add up the text words in the status column",
+    "Use =COUNTIF(D2:D100, \"Waitlist\") to count only matching cells",
+    "Sort column D alphabetically and highlight every row in bright yellow"
+   ],
+   "answerIndex": 2,
+   "explanation": "COUNTIF counts only cells matching a specific criterion without altering or deleting data. SUM only works on numbers.",
+   "points": 1
+  },
+  {
+   "id": "onet-21-1023-00-09",
+   "skillId": "onet-therapy-and-counseling",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 2,
+   "prompt": "A client in a substance use group blames their partner for every relapse and refuses to take personal responsibility. What is the best way to respond?",
+   "options": [
+    "Argue firmly in front of the group until they admit it is all their fault",
+    "Reflect their frustration and gently ask what choices remained in their control",
+    "Tell the group that blaming others proves the client does not want recovery",
+    "Agree with the client so they feel supported and stay in the group longer"
+   ],
+   "answerIndex": 1,
+   "explanation": "Acknowledging feelings while redirecting toward personal choices builds accountability without triggering defensiveness. Arguing publicly shuts down participation.",
+   "points": 1
+  },
+  {
+   "id": "onet-21-1023-00-10",
+   "skillId": "onet-therapy-and-counseling",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 3,
+   "prompt": "A client with trauma history becomes very tense, breathes fast, and stares blankly while describing a past event. What should you do right away?",
+   "options": [
+    "Pause the story and guide them through a simple grounding exercise",
+    "Ask them to keep describing the memory in greater detail until it fades",
+    "Turn off the room lights and leave them alone for fifteen minutes",
+    "Tell them they are completely safe now and move straight to next week's plan"
+   ],
+   "answerIndex": 0,
+   "explanation": "Fast breathing and staring blankly signal hyperarousal or dissociation, so pausing and grounding restores present-moment safety. Pushing for more detail can retraumatize the client.",
+   "points": 1
+  },
+  {
+   "id": "onet-21-1023-00-11",
+   "skillId": "onet-psychology",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 1,
+   "prompt": "A client who stopped drinking alcohol two days ago reports strong cravings, shaking hands, and heavy sweating. What do these symptoms indicate?",
+   "options": [
+    "A sign that the client no longer needs any follow-up counseling",
+    "A harmless side effect of attending their first group therapy meeting",
+    "Proof that the client has already completed physical recovery fully",
+    "Acute alcohol withdrawal that requires urgent medical evaluation"
+   ],
+   "answerIndex": 3,
+   "explanation": "Shaking, sweating, and cravings soon after stopping heavy alcohol use signal acute withdrawal, which can be medically dangerous. It is never harmless.",
+   "points": 1
+  },
+  {
+   "id": "onet-21-1023-00-12",
+   "skillId": "onet-psychology",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 2,
+   "prompt": "A client with depression says, \"I failed one job interview, so I will never succeed at anything.\" Which thinking pattern is this?",
+   "options": [
+    "Overgeneralization, turning one setback into a permanent rule",
+    "Healthy realism based on careful evaluation of all past jobs",
+    "Selective memory focused only on positive career achievements",
+    "Projection, blaming other people for personal mistakes at work"
+   ],
+   "answerIndex": 0,
+   "explanation": "Overgeneralization takes a single negative event and treats it as a never-ending pattern of defeat. Identifying this helps the client challenge extreme thoughts.",
+   "points": 1
+  },
+  {
+   "id": "onet-21-1023-00-13",
+   "skillId": "onet-social-perceptiveness",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 2,
+   "prompt": "During a family session, a teenager goes silent and stares at the floor every time their parent raises their voice. What should you notice and address?",
+   "options": [
+    "Assume the teenager is bored and end the session twenty minutes early",
+    "Notice the shutdown and create space for the teen to speak safely",
+    "Ask the parent to speak louder so the teenager pays better attention",
+    "Write in the record that the teenager refuses all family involvement"
+   ],
+   "answerIndex": 1,
+   "explanation": "Withdrawing when a voice rises signals discomfort or fear, so slowing down and protecting safety helps the teen engage. Assuming boredom misses the emotional dynamic.",
+   "points": 1
+  },
+  {
+   "id": "onet-21-1023-00-14",
+   "skillId": "onet-social-perceptiveness",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 3,
+   "prompt": "A client says they are fine after a recent relapse, yet they arrive wearing sunglasses indoors, avoid eye contact, and give one-word answers. How should you respond?",
+   "options": [
+    "Accept their statement literally and skip directly to scheduling next month",
+    "Demand they remove their sunglasses immediately before continuing the visit",
+    "Acknowledge gently that things seem heavy and offer a safe pace",
+    "Tell the client that their body language proves they are lying to you"
+   ],
+   "answerIndex": 2,
+   "explanation": "Gentle observation invites honesty without shaming or confronting aggressively. Calling a client a liar breaks rapport immediately.",
+   "points": 1
+  },
+  {
+   "id": "onet-21-1023-00-15",
+   "skillId": "work-4-a-1-a-2-e-2",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 1,
+   "prompt": "When writing a progress note after a counseling session, which type of information belongs in the record?",
+   "options": [
+    "Observable facts, client quotes, interventions used, and next steps",
+    "Personal opinions about the client's character and family background",
+    "Rumors heard from other clients waiting in the clinic lobby area",
+    "Unconfirmed guesses about what the client might do next weekend"
+   ],
+   "answerIndex": 0,
+   "explanation": "Objective, accurate clinical notes focus on observable behavior, interventions, and plans. Personal opinions and rumors violate documentation standards.",
+   "points": 1
+  },
+  {
+   "id": "onet-21-1023-00-16",
+   "skillId": "work-4-a-1-a-2-e-2",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 2,
+   "prompt": "A client meets their initial goal of attending four weeks of outpatient group sessions without using alcohol. What should you do with the treatment plan?",
+   "options": [
+    "Close the client's file immediately without any relapse prevention plan",
+    "Review progress together and update the plan with maintenance goals",
+    "Leave the original plan unchanged forever so the chart stays simple",
+    "Delete the completed goal from the file to keep the page shorter"
+   ],
+   "answerIndex": 1,
+   "explanation": "Treatment plans are living documents that should reflect progress and shift toward maintenance and relapse prevention. Closing abruptly increases relapse risk.",
+   "points": 1
+  },
+  {
+   "id": "onet-21-1023-00-17",
+   "skillId": "work-4-a-4-b-6-j-7",
+   "form": "A",
+   "type": "short",
+   "difficulty": 2,
+   "prompt": "A client who recently lost their job feels hopeless and tells you they have stopped answering calls from friends and family. Write 2 to 5 sentences on how you would respond in session.",
+   "checklist": [
+    "Validates their feelings of hopelessness and grief over the job loss",
+    "Explores how isolation affects their mood and recovery",
+    "Helps identify one small, realistic step to reconnect with support"
+   ],
+   "points": 3
+  },
+  {
+   "id": "onet-21-1023-00-18",
+   "skillId": "work-4-a-4-a-2-d-3",
+   "form": "A",
+   "type": "short",
+   "difficulty": 2,
+   "prompt": "You are collaborating with a nurse and a housing caseworker to support a client with severe anxiety. Write 2 to 5 sentences on how you would coordinate care effectively.",
+   "checklist": [
+    "Confirms client consent before sharing information across providers",
+    "Clarifies each team member's specific role and responsibilities",
+    "Shares only relevant updates needed to keep the treatment plan aligned"
+   ],
+   "points": 3
+  },
+  {
+   "id": "onet-21-1023-00-19",
+   "skillId": "excel",
+   "form": "A",
+   "type": "short",
+   "difficulty": 2,
+   "prompt": "Your supervisor asks you to build a simple Excel sheet tracking client follow-up dates and missed appointments while protecting privacy. Write 2 to 5 sentences describing how you would set it up.",
+   "checklist": [
+    "Uses anonymous client ID codes instead of full names or sensitive diagnoses",
+    "Includes clear column headers for appointment dates and attendance status",
+    "Restricts file access or applies password protection to safeguard records"
+   ],
+   "points": 3
+  },
+  {
+   "id": "onet-21-1023-00-20",
+   "skillId": "work-4-a-4-b-6-j-2",
+   "form": "A",
+   "type": "practical",
+   "difficulty": 3,
+   "prompt": "Practical task: A client in alcohol recovery tells you they drank heavily last night after an argument with their spouse and are afraid to tell anyone else. List the steps you should take, in order, to respond professionally.",
+   "checklist": [
+    "Responds calmly without judgment to maintain trust and honesty",
+    "Checks physical safety and screens for withdrawal or acute risk",
+    "Explores the triggers and events leading up to the relapse",
+    "Helps update the relapse prevention plan with healthier coping strategies",
+    "Connects the client to immediate support and documents the session accurately"
+   ],
+   "points": 5
+  }
+ ]
+}

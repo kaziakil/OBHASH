@@ -1,0 +1,336 @@
+{
+ "roleId": "onet-15-1299-06",
+ "reviewed": false,
+ "questions": [
+  {
+   "id": "onet-15-1299-06-01",
+   "skillId": "work-4-a-3-b-6-e-1",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 2,
+   "prompt": "A laptop is suspected of holding evidence of a crime. Before you examine it, what is the best first step?",
+   "options": [
+    "Browse its files to see what is on the laptop",
+    "Make a verified copy and work from the copy",
+    "Reboot it to check that it runs and starts correctly",
+    "Delete personal files to speed up the search later"
+   ],
+   "answerIndex": 1,
+   "explanation": "A forensic copy protects the original so evidence stays unchanged. Using the original can alter it and weaken the case.",
+   "points": 1
+  },
+  {
+   "id": "onet-15-1299-06-02",
+   "skillId": "work-4-a-3-b-6-e-1",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 3,
+   "prompt": "You copied a disk image. How do you show that the copy is an exact match for the original?",
+   "options": [
+    "Compare the hash values of the two",
+    "Compare the sizes of the files in a folder",
+    "Check that the copy opens on another computer",
+    "Ask a coworker to say it looks the same on screen"
+   ],
+   "answerIndex": 0,
+   "explanation": "A matching hash proves both are identical bit for bit. Size or a quick look cannot prove that.",
+   "points": 1
+  },
+  {
+   "id": "onet-15-1299-06-03",
+   "skillId": "work-4-a-3-b-6-h-9",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 1,
+   "prompt": "Two staff members each hold part of an evidence file at different times. What helps keep the evidence trusted in court?",
+   "options": [
+    "A verbal agreement between the two staff members",
+    "Keeping the file in a shared folder with open access",
+    "A written record of who held it and when",
+    "Renaming the file each time it is moved to a new person"
+   ],
+   "answerIndex": 2,
+   "explanation": "A chain-of-custody record shows the evidence was not changed. Informal agreements or open access cannot show that.",
+   "points": 1
+  },
+  {
+   "id": "onet-15-1299-06-04",
+   "skillId": "work-4-a-3-b-6-h-9",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 2,
+   "prompt": "A hard drive has several partitions. How do you record its content so that others can repeat your work?",
+   "options": [
+    "Record the tools, versions, hashes and steps",
+    "Write a short note that says the disk was checked",
+    "Keep the steps in your memory since you did the work",
+    "Take a photo of the screen when the work is done"
+   ],
+   "answerIndex": 0,
+   "explanation": "Others can only repeat and verify work that is documented in detail. Short notes or memory cannot be checked.",
+   "points": 1
+  },
+  {
+   "id": "onet-15-1299-06-05",
+   "skillId": "work-4-a-1-a-2-j-1",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 2,
+   "prompt": "You want to know who logged in to a server and when. Which source is most useful?",
+   "options": [
+    "The wallpaper on the main screen of the server",
+    "The server's authentication logs",
+    "The size of the free disk space on the server",
+    "The list of programs shown on the start menu"
+   ],
+   "answerIndex": 1,
+   "explanation": "Authentication logs record each sign-in with time and account. The other items say nothing about logins.",
+   "points": 1
+  },
+  {
+   "id": "onet-15-1299-06-06",
+   "skillId": "work-4-a-1-a-2-j-1",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 3,
+   "prompt": "A log file shows the same event time as 10:00 in one system and 15:00 in another. What is the most likely cause?",
+   "options": [
+    "The two systems use different time zones",
+    "One of the systems has been hacked by an attacker",
+    "The log files are encrypted in one of the two systems",
+    "The events happened five hours apart in the real world"
+   ],
+   "answerIndex": 0,
+   "explanation": "Different time zone settings are a common cause. Check and normalise the times before building a timeline.",
+   "points": 1
+  },
+  {
+   "id": "onet-15-1299-06-07",
+   "skillId": "python-pandas",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 1,
+   "prompt": "You have a Python script that parses a log and counts failed logins per user. It prints the right numbers on a small file but is very slow on a 5 GB file. What is the likely cause?",
+   "options": [
+    "Python cannot read files larger than one gigabyte",
+    "The script needs to be saved with a different name",
+    "It reads the whole file into memory instead of line by line",
+    "The log file must be compressed before it is opened"
+   ],
+   "answerIndex": 2,
+   "explanation": "Reading line by line keeps memory low. Loading 5 GB at once is slow or fails.",
+   "points": 1
+  },
+  {
+   "id": "onet-15-1299-06-08",
+   "skillId": "python-pandas",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 2,
+   "prompt": "A Python script must find every line in a 2 GB log that contains the text 'FAILED LOGIN'. Which approach works without running out of memory?",
+   "options": [
+    "Load the whole file into one string first",
+    "Copy the file into a list before searching it",
+    "Sort the file and then read it to the end",
+    "Read the file line by line and test each line"
+   ],
+   "answerIndex": 3,
+   "explanation": "Reading line by line uses little memory whatever the file size. The others hold the whole file in memory.",
+   "points": 1
+  },
+  {
+   "id": "onet-15-1299-06-09",
+   "skillId": "sql",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 2,
+   "prompt": "You must find which table in a SQLite database of a messaging app stores messages. What is the best method?",
+   "options": [
+    "Open the file in a picture viewer to see its contents",
+    "Look at the table and column names, and view a few rows",
+    "Delete one table at a time to see what changes in the app",
+    "Rename the file so the app shows the tables to you"
+   ],
+   "answerIndex": 1,
+   "explanation": "Looking at names and a few rows, in read-only mode, shows what each table holds. Deleting or renaming changes the evidence.",
+   "points": 1
+  },
+  {
+   "id": "onet-15-1299-06-10",
+   "skillId": "sql",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 3,
+   "prompt": "A table 'logins' has columns user_name, login_time and success. Which SQL lists the users with more than 5 failed logins (success = 0)?",
+   "options": [
+    "SELECT user_name FROM logins WHERE COUNT(*) > 5 AND success = 0;",
+    "SELECT user_name FROM logins GROUP BY success HAVING user_name > 5;",
+    "SELECT user_name FROM logins WHERE success = 0 GROUP BY user_name HAVING COUNT(*) > 5;",
+    "SELECT COUNT(user_name) FROM logins ORDER BY success = 5;"
+   ],
+   "answerIndex": 2,
+   "explanation": "Filter the failed rows, group by user and keep groups with a count above 5. WHERE cannot use COUNT, and the others group or sort incorrectly.",
+   "points": 1
+  },
+  {
+   "id": "onet-15-1299-06-11",
+   "skillId": "onet-computers-and-electronics",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 1,
+   "prompt": "Which statement about a file that has been 'deleted' from a computer is most accurate?",
+   "options": [
+    "It is gone completely and cannot be recovered at all",
+    "Its data may still be on the disk until it is overwritten",
+    "It is moved to another computer on the same network",
+    "It is encrypted so only the owner can open it"
+   ],
+   "answerIndex": 1,
+   "explanation": "Deleting usually removes the pointer to the data, not the data itself. Recovery tools may find it.",
+   "points": 1
+  },
+  {
+   "id": "onet-15-1299-06-12",
+   "skillId": "onet-computers-and-electronics",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 2,
+   "prompt": "Why is it important to work on a write-protected copy when you read a disk?",
+   "options": [
+    "It makes the disk run faster while it is read",
+    "It makes the files smaller so that they fit",
+    "It stops the disk from being seen by other users",
+    "Reading must not change the data on it"
+   ],
+   "answerIndex": 3,
+   "explanation": "Write protection prevents even accidental changes, which keeps evidence intact.",
+   "points": 1
+  },
+  {
+   "id": "onet-15-1299-06-13",
+   "skillId": "onet-law-and-government",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 2,
+   "prompt": "You are asked to copy evidence from a company's system. What should you check before you start?",
+   "options": [
+    "That the system has the fastest connection available",
+    "That the data is small enough to fit on a phone",
+    "That you have written authority to collect the data",
+    "That nobody in the office is working on the same system"
+   ],
+   "answerIndex": 2,
+   "explanation": "Evidence collected without authority may be unlawful and may not be accepted. Get written authority first.",
+   "points": 1
+  },
+  {
+   "id": "onet-15-1299-06-14",
+   "skillId": "onet-law-and-government",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 3,
+   "prompt": "During an examination you find data unrelated to the case, such as private personal emails. What do you do?",
+   "options": [
+    "Read everything in case it is useful later on",
+    "Share it with the company so they can decide",
+    "Delete it so nobody has access to it again",
+    "Follow the legal limits and leave out what is not relevant"
+   ],
+   "answerIndex": 3,
+   "explanation": "Handling private data must follow law and policy and stay within the scope of the case. Sharing or deleting it creates new problems.",
+   "points": 1
+  },
+  {
+   "id": "onet-15-1299-06-15",
+   "skillId": "onet-reading-comprehension",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 1,
+   "prompt": "Which of these is the best example of a digital forensics report statement?",
+   "options": [
+    "'The user clearly did it on purpose and knew what they were doing.'",
+    "'The file looks very suspicious and probably dates from May.'",
+    "'It is obvious that the file was planted by someone else.'",
+    "'The file was created on 3 May at 14:02 according to its metadata.'"
+   ],
+   "answerIndex": 3,
+   "explanation": "Reports should state facts and the source of each one. Opinions about intent are not for the examiner to give as fact.",
+   "points": 1
+  },
+  {
+   "id": "onet-15-1299-06-16",
+   "skillId": "onet-reading-comprehension",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 2,
+   "prompt": "A police request cites the right law, but its wording says 'all data'. You think it is too broad. What do you do?",
+   "options": [
+    "Ask legal counsel before giving anything",
+    "Give all data, since the request has legal wording",
+    "Refuse and ignore any further request from the police",
+    "Give part of the data and keep the rest to yourself"
+   ],
+   "answerIndex": 0,
+   "explanation": "Legal counsel can check scope and law. Handing over too much or refusing without advice both carry risk.",
+   "points": 1
+  },
+  {
+   "id": "onet-15-1299-06-17",
+   "skillId": "work-4-a-3-b-6-h-9",
+   "form": "A",
+   "type": "short",
+   "difficulty": 2,
+   "prompt": "A court case will rely on your findings. Explain what records you keep while you work.",
+   "checklist": [
+    "Notes the time, actions and tools used at each step",
+    "Records hashes, versions and where the evidence was kept",
+    "Keeps a chain of custody and records who had access"
+   ],
+   "points": 3
+  },
+  {
+   "id": "onet-15-1299-06-18",
+   "skillId": "work-4-a-1-a-2-j-1",
+   "form": "A",
+   "type": "short",
+   "difficulty": 2,
+   "prompt": "The CEO's laptop is believed to have been breached. Explain how you would preserve the evidence.",
+   "checklist": [
+    "Isolates the laptop, for example from the network, without turning it off if memory is needed",
+    "Makes a forensic image and records a hash of it",
+    "Starts a chain-of-custody record and stores the original securely"
+   ],
+   "points": 3
+  },
+  {
+   "id": "onet-15-1299-06-19",
+   "skillId": "python-pandas",
+   "form": "A",
+   "type": "short",
+   "difficulty": 2,
+   "prompt": "Python is used to find emails sent after 6 pm in a mailbox export. Describe how you would write it.",
+   "checklist": [
+    "Reads the export, for example with the mailbox or email library",
+    "Parses the date and time for each message, taking care of time zones",
+    "Filters the messages after 6 pm and writes the results to a file that can be checked"
+   ],
+   "points": 3
+  },
+  {
+   "id": "onet-15-1299-06-20",
+   "skillId": "work-4-a-3-b-6-e-1",
+   "form": "A",
+   "type": "practical",
+   "difficulty": 3,
+   "prompt": "Practical task: A company thinks an employee copied files to a USB drive before leaving. Describe, in order, how you would investigate.",
+   "checklist": [
+    "Gets written authority and secures the employee's computer and the logs",
+    "Makes a forensic image of the computer and records its hash",
+    "Looks for evidence of USB connections and the files copied, using system records and logs",
+    "Builds a timeline of the events, taking care of time zones",
+    "Writes a factual report with evidence and method, and keeps the chain of custody"
+   ],
+   "points": 5
+  }
+ ]
+}

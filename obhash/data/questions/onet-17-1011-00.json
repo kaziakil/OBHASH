@@ -28,7 +28,7 @@
    "prompt": "Tomorrow a client must choose between two window positions for a living room. The client finds plans hard to read and cares most about how the room will feel. You have half a day to prepare. What should you show?",
    "options": [
     "One highly realistic image of the option that you prefer",
-    "Simple eye-level views of both options from the same point",
+    "Simple eye-level views of both options",
     "Enlarged plans of both options with all dimensions added",
     "Outside elevations of both options with materials shown"
    ],

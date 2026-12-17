@@ -1,0 +1,336 @@
+{
+ "roleId": "onet-17-2199-11",
+ "reviewed": false,
+ "questions": [
+  {
+   "id": "onet-17-2199-11-01",
+   "skillId": "work-4-a-1-a-1-f-4",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 2,
+   "prompt": "During a rooftop solar site audit, a tree casts shade on the south side at 3 PM. What should you record?",
+   "options": [
+    "Shade angle and time",
+    "Take one photo of the roof from the street and move on",
+    "Record only the peak summer noon sun angle across the site",
+    "Note the tree height without checking where its shadow falls"
+   ],
+   "answerIndex": 0,
+   "explanation": "Logging the shade angle and time helps model exact daily energy losses.",
+   "points": 1
+  },
+  {
+   "id": "onet-17-2199-11-02",
+   "skillId": "work-4-a-1-a-1-f-4",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 3,
+   "prompt": "An engineer inspects an older building's electrical panel before a solar installation. What is the key detail to document?",
+   "options": [
+    "Count the number of light fixtures inside the main lobby area",
+    "Measure the distance from the street curb to the front door",
+    "Write down the brand name of the air conditioning unit outside",
+    "Available breaker space and rating"
+   ],
+   "answerIndex": 3,
+   "explanation": "Panel capacity and open breaker slots determine how the inverter can safely connect.",
+   "points": 1
+  },
+  {
+   "id": "onet-17-2199-11-03",
+   "skillId": "work-4-a-2-b-6-b-7",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 1,
+   "prompt": "When preparing a work plan for a commercial solar array, which task belongs in the permitting phase?",
+   "options": [
+    "Order the photovoltaic panels and deliver them straight to the roof",
+    "Submit structural and electrical drawings",
+    "Run the final grid interconnection test with the utility technician",
+    "Begin trenching the underground DC conduit across the parking lot"
+   ],
+   "answerIndex": 1,
+   "explanation": "Permitting requires approved drawings before major installation work begins.",
+   "points": 1
+  },
+  {
+   "id": "onet-17-2199-11-04",
+   "skillId": "work-4-a-2-b-6-b-7",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 2,
+   "prompt": "A solar project schedule shows the roof repair will finish two weeks late. How should you update the work plan?",
+   "options": [
+    "Shift racking and panel dates",
+    "Keep the original panel install date and hope the crew finishes early",
+    "Cancel the electrical inspection to make up the two lost weeks",
+    "Install the inverters on the unsealed roof while repairs continue"
+   ],
+   "answerIndex": 0,
+   "explanation": "Racking and panels depend on a completed roof, so downstream tasks must shift.",
+   "points": 1
+  },
+  {
+   "id": "onet-17-2199-11-05",
+   "skillId": "work-4-a-2-b-2-m-6",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 2,
+   "prompt": "A client wants a small off-grid solar system for a remote cabin. Which component stores power for night use?",
+   "options": [
+    "Battery bank",
+    "A standard grid-tie string inverter connected to no external storage",
+    "An automatic transfer switch linked only to a backup wind gauge",
+    "A rooftop weather station that logs ambient temperature every hour"
+   ],
+   "answerIndex": 0,
+   "explanation": "Off-grid systems need batteries to hold daytime solar energy for nighttime loads.",
+   "points": 1
+  },
+  {
+   "id": "onet-17-2199-11-06",
+   "skillId": "work-4-a-2-b-2-m-6",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 3,
+   "prompt": "You are designing a solar thermal water heating system for a hotel. What is the primary purpose of the collector?",
+   "options": [
+    "Convert sunlight directly into high-voltage alternating current",
+    "Store hot water inside an insulated underground concrete tank",
+    "Pump cold city water straight through the building's sprinkler pipes",
+    "Absorb heat into fluid"
+   ],
+   "answerIndex": 3,
+   "explanation": "Solar thermal collectors capture sunlight as heat and transfer it to a circulating fluid.",
+   "points": 1
+  },
+  {
+   "id": "onet-17-2199-11-07",
+   "skillId": "excel",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 1,
+   "prompt": "In Microsoft Excel, you have hourly solar output values in cells B2 through B25. Which formula gives the daily total?",
+   "options": [
+    "=AVERAGE(B2:B25) which returns only the mean hourly output value",
+    "=SUM(B2:B25)",
+    "=COUNT(B2:B25) which counts how many cells contain numeric data",
+    "=MAX(B2:B25) which displays only the single highest hourly reading"
+   ],
+   "answerIndex": 1,
+   "explanation": "SUM adds all hourly values together to give total daily energy.",
+   "points": 1
+  },
+  {
+   "id": "onet-17-2199-11-08",
+   "skillId": "excel",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 2,
+   "prompt": "You want Excel to flag any solar string producing less than 80% of its target in column D. What tool should you use?",
+   "options": [
+    "Sort the entire worksheet alphabetically by the string name column",
+    "Conditional formatting",
+    "Hide every row that contains a number below the target threshold",
+    "Merge all cells in column D into a single summary header block"
+   ],
+   "answerIndex": 1,
+   "explanation": "Conditional formatting automatically highlights cells that meet a set rule.",
+   "points": 1
+  },
+  {
+   "id": "onet-17-2199-11-09",
+   "skillId": "sw-autodesk-autocad",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 2,
+   "prompt": "In Autodesk AutoCAD, you want to keep solar panels, wiring, and roof outlines easy to toggle on and off. What should you use?",
+   "options": [
+    "Separate layers",
+    "Draw every panel, wire, and wall on Layer 0 in one color",
+    "Explode every panel block into individual lines before saving",
+    "Paste the electrical wiring layout as a flat screenshot image"
+   ],
+   "answerIndex": 0,
+   "explanation": "Using separate layers lets drafters control visibility and editing cleanly.",
+   "points": 1
+  },
+  {
+   "id": "onet-17-2199-11-10",
+   "skillId": "sw-autodesk-autocad",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 3,
+   "prompt": "You need to place 40 identical solar panel symbols in a neat rooftop grid in AutoCAD. Which command saves the most time?",
+   "options": [
+    "Draw each individual panel rectangle one at a time using LINE",
+    "Copy and rotate each panel manually with approximate eye alignment",
+    "ARRAY",
+    "Use STRETCH repeatedly until the outline resembles a solar panel"
+   ],
+   "answerIndex": 2,
+   "explanation": "ARRAY creates evenly spaced rows and columns of identical objects instantly.",
+   "points": 1
+  },
+  {
+   "id": "onet-17-2199-11-11",
+   "skillId": "onet-engineering-and-technology",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 1,
+   "prompt": "A roof array has high wind uplift risk in coastal areas. Which engineering factor is most critical for the mounting design?",
+   "options": [
+    "Choose darker colored panel frames to blend with the shingles",
+    "Increase the DC cable gauge size to reduce voltage drop",
+    "Structural load and anchoring",
+    "Add extra monitoring sensors inside the main utility meter box"
+   ],
+   "answerIndex": 2,
+   "explanation": "Proper anchoring prevents wind forces from lifting the array off the roof.",
+   "points": 1
+  },
+  {
+   "id": "onet-17-2199-11-12",
+   "skillId": "onet-engineering-and-technology",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 2,
+   "prompt": "Why are multiple solar panels often wired in series into a string?",
+   "options": [
+    "Lower the total voltage so it stays near a single panel level",
+    "Raise system voltage",
+    "Bypass the inverter and feed DC power straight to wall outlets",
+    "Ensure one shaded panel never affects current in the other panels"
+   ],
+   "answerIndex": 1,
+   "explanation": "Series wiring adds the voltages of the panels while keeping current the same.",
+   "points": 1
+  },
+  {
+   "id": "onet-17-2199-11-13",
+   "skillId": "onet-reading-comprehension",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 2,
+   "prompt": "A project brief states the inverter must operate in ambient temperatures from minus 10 C to 45 C. The site reaches 50 C in summer. What does this mean?",
+   "options": [
+    "The inverter will double its efficiency during peak summer heat",
+    "The solar panels must be wired in reverse polarity for summer",
+    "Output may derate or shut down",
+    "No ventilation or shade is needed around the inverter cabinet"
+   ],
+   "answerIndex": 2,
+   "explanation": "Operating above the rated temperature limit can trigger derating or protective shutdown.",
+   "points": 1
+  },
+  {
+   "id": "onet-17-2199-11-14",
+   "skillId": "onet-reading-comprehension",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 3,
+   "prompt": "A site audit report notes the main roof beam spacing is wider than allowed by the racking manual. What action follows?",
+   "options": [
+    "Install the racking anyway using shorter self-tapping wood screws",
+    "Reduce the number of electrical conduits attached to the wall",
+    "Ignore the manual because the panels weigh less than heavy snow",
+    "Check with a structural engineer"
+   ],
+   "answerIndex": 3,
+   "explanation": "Exceeding allowed spans requires structural verification or a different layout.",
+   "points": 1
+  },
+  {
+   "id": "onet-17-2199-11-15",
+   "skillId": "work-4-a-4-b-6-d-1",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 1,
+   "prompt": "A junior installer asks why DC disconnects must be clearly labeled near the inverter. What should you explain?",
+   "options": [
+    "Labels help the utility meter spin faster during sunny afternoons",
+    "They are required solely to improve the building's resale appearance",
+    "Clear labels allow technicians to bypass grounding during maintenance",
+    "Safe emergency shutdown"
+   ],
+   "answerIndex": 3,
+   "explanation": "Clear labeling lets workers and responders quickly isolate DC power in an emergency.",
+   "points": 1
+  },
+  {
+   "id": "onet-17-2199-11-16",
+   "skillId": "work-4-a-4-b-6-d-1",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 2,
+   "prompt": "A technician reports that one inverter string shows zero current while voltage looks normal. What is the best guidance?",
+   "options": [
+    "Replace every solar panel on that roof face right away",
+    "Turn off the main building breaker and leave the string uninspected",
+    "Check fuses and connections",
+    "Reprogram the monitoring dashboard to hide the zero current alert"
+   ],
+   "answerIndex": 2,
+   "explanation": "Normal voltage with zero current usually points to an open circuit, blown fuse, or loose connector.",
+   "points": 1
+  },
+  {
+   "id": "onet-17-2199-11-17",
+   "skillId": "work-4-a-2-b-6-b-7",
+   "form": "A",
+   "type": "short",
+   "difficulty": 2,
+   "prompt": "Write a short work-plan sequence for installing a small rooftop photovoltaic system from site audit to commissioning.",
+   "checklist": [
+    "Complete site audit, structural check, and shade measurement",
+    "Submit design drawings for permitting and utility approval",
+    "Schedule mounting, electrical wiring, inspection, and final commissioning"
+   ],
+   "points": 3
+  },
+  {
+   "id": "onet-17-2199-11-18",
+   "skillId": "work-4-a-2-b-2-m-6",
+   "form": "A",
+   "type": "short",
+   "difficulty": 2,
+   "prompt": "Explain how a photovoltaic system differs from a solar thermal system in what it produces and how it is used.",
+   "checklist": [
+    "Photovoltaic converts sunlight directly into electricity using cells",
+    "Solar thermal captures sunlight as heat using a circulating fluid",
+    "PV powers electrical loads while thermal heats water or interior spaces"
+   ],
+   "points": 3
+  },
+  {
+   "id": "onet-17-2199-11-19",
+   "skillId": "excel",
+   "form": "A",
+   "type": "short",
+   "difficulty": 2,
+   "prompt": "List three checks you would run in Microsoft Excel when reviewing a solar production dataset for errors.",
+   "checklist": [
+    "Check for missing, blank, or duplicated hourly timestamp rows",
+    "Flag negative values or impossible spikes above system capacity",
+    "Compare totals against expected monthly averages using formulas or charts"
+   ],
+   "points": 3
+  },
+  {
+   "id": "onet-17-2199-11-20",
+   "skillId": "work-4-a-1-a-1-f-4",
+   "form": "A",
+   "type": "practical",
+   "difficulty": 3,
+   "prompt": "Practical task: Conduct a basic rooftop solar site audit and document findings for design.",
+   "checklist": [
+    "Record roof dimensions, tilt angle, azimuth, and roofing material condition",
+    "Map shading obstructions with times and angles across the sun path",
+    "Inspect roof structure, beam spacing, and available access points",
+    "Document main electrical panel rating, breaker space, and conduit path",
+    "Compile photos, measurements, and site notes into a clear audit summary"
+   ],
+   "points": 5
+  }
+ ]
+}

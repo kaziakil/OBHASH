@@ -1,0 +1,336 @@
+{
+ "roleId": "onet-19-4031-00",
+ "reviewed": false,
+ "questions": [
+  {
+   "id": "onet-19-4031-00-01",
+   "skillId": "work-4-a-2-a-4-j-6",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 2,
+   "prompt": "When preparing a diluted acid solution from a concentrated stock bottle, which safe mixing order must the technician follow?",
+   "options": [
+    "Add acid slowly to water while stirring gently",
+    "Pour water quickly into concentrated acid",
+    "Mix both liquids together inside a closed bottle",
+    "Heat the concentrated acid before adding water"
+   ],
+   "answerIndex": 0,
+   "explanation": "Adding acid slowly to water lets the larger volume of water absorb heat safely. Pouring water into concentrated acid can cause violent boiling and splashing.",
+   "points": 1
+  },
+  {
+   "id": "onet-19-4031-00-02",
+   "skillId": "work-4-a-2-a-4-j-6",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 3,
+   "prompt": "A titration run gives two values that agree closely, while a third run is much higher. What should the technician do before reporting the result?",
+   "options": [
+    "Average all three numbers together without checking anything",
+    "Delete the highest value without recording that it happened",
+    "Report only the highest number to be extra cautious",
+    "Check for error and run a duplicate titration if needed"
+   ],
+   "answerIndex": 3,
+   "explanation": "Investigating the outlier for air bubbles or misread burettes and repeating the run confirms the true concentration. Deleting a reading silently hides potential analytical errors.",
+   "points": 1
+  },
+  {
+   "id": "onet-19-4031-00-03",
+   "skillId": "work-4-a-3-a-1-h-6",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 1,
+   "prompt": "After finishing an experiment using aqueous salt solutions, how should glass beakers be rinsed as a final step before drying?",
+   "options": [
+    "With ordinary tap water followed by acetone",
+    "With deionized or distilled water",
+    "With concentrated bleach solution",
+    "With leftover chemical solution from the test"
+   ],
+   "answerIndex": 1,
+   "explanation": "A final rinse with deionized or distilled water removes minerals left by tap water so they do not contaminate future analyses. Tap water alone leaves mineral residue.",
+   "points": 1
+  },
+  {
+   "id": "onet-19-4031-00-04",
+   "skillId": "work-4-a-3-a-1-h-6",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 2,
+   "prompt": "A technician finds a chipped rim on a volumetric flask while washing glassware. What is the correct action?",
+   "options": [
+    "Smooth the chipped glass edge with sandpaper and reuse it",
+    "Remove the flask from service and discard it in glass waste",
+    "Tape over the chipped rim so nobody cuts their fingers",
+    "Keep using the flask since the calibration line is intact"
+   ],
+   "answerIndex": 1,
+   "explanation": "Chipped glassware is a cut hazard and can crack further during heating or handling. Discarding it in designated broken-glass waste prevents injuries.",
+   "points": 1
+  },
+  {
+   "id": "onet-19-4031-00-05",
+   "skillId": "work-4-a-3-b-5-c-5",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 2,
+   "prompt": "A spectrophotometer gives slightly noisy readings across all samples. Which routine maintenance check is best to perform first?",
+   "options": [
+    "Replace the entire circuit board immediately",
+    "Increase the room air conditioning to maximum cold",
+    "Clean the sample cuvettes and verify blank reading",
+    "Spray compressed oil directly into the optical path"
+   ],
+   "answerIndex": 2,
+   "explanation": "Fingerprints, dust, or bubbles on cuvettes and an improper blank are the most common causes of noisy optical readings. Oiling the optical path would ruin the instrument.",
+   "points": 1
+  },
+  {
+   "id": "onet-19-4031-00-06",
+   "skillId": "work-4-a-3-b-5-c-5",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 3,
+   "prompt": "A chromatography system fails its daily calibration check before a batch of urgent customer samples. What should the technician do?",
+   "options": [
+    "Run the samples anyway and adjust numbers by hand later",
+    "Ignore the failed check since the machine worked yesterday",
+    "Turn off the alarm beep and begin injecting samples",
+    "Pause testing, troubleshoot or tag out, and inform the lead"
+   ],
+   "answerIndex": 3,
+   "explanation": "Running urgent samples on an uncalibrated instrument produces unreliable data that may fail audits or harm customers. Pausing and notifying the lead keeps results trustworthy.",
+   "points": 1
+  },
+  {
+   "id": "onet-19-4031-00-07",
+   "skillId": "excel",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 1,
+   "prompt": "A technician records absorbance values in Microsoft Excel to build a calibration curve. Which chart type best shows the relationship between concentration and absorbance?",
+   "options": [
+    "XY Scatter chart",
+    "3D Pie chart",
+    "Doughnut chart",
+    "Radar chart"
+   ],
+   "answerIndex": 0,
+   "explanation": "An XY Scatter chart accurately plots two numerical variables so you can add a trendline and equation. A pie chart only displays parts of a single whole.",
+   "points": 1
+  },
+  {
+   "id": "onet-19-4031-00-08",
+   "skillId": "excel",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 2,
+   "prompt": "In Microsoft Excel, a technician wants to add a linear equation and R-squared value directly onto a calibration curve chart. Which chart element should be enabled?",
+   "options": [
+    "Chart Title",
+    "Data Labels",
+    "Legend",
+    "Trendline"
+   ],
+   "answerIndex": 3,
+   "explanation": "Enabling a Trendline lets you display both the linear equation and the R-squared fit value on the chart. Data labels only show individual point values.",
+   "points": 1
+  },
+  {
+   "id": "onet-19-4031-00-09",
+   "skillId": "onet-chemistry",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 2,
+   "prompt": "A solution label says 'Flammable solvent'. Where must the technician perform transfers and open handling of this chemical?",
+   "options": [
+    "Next to an open Bunsen burner on the main bench",
+    "Inside a closed wooden cabinet with no airflow",
+    "Inside a certified fume hood away from ignition",
+    "On the floor near the main laboratory doorway"
+   ],
+   "answerIndex": 2,
+   "explanation": "A certified fume hood removes flammable vapors safely away from ignition sources and prevents inhalation. Handling flammable solvents near an open flame risks fire.",
+   "points": 1
+  },
+  {
+   "id": "onet-19-4031-00-10",
+   "skillId": "onet-chemistry",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 3,
+   "prompt": "When weighing a hygroscopic solid powder that absorbs moisture rapidly from the air, what technique gives the most accurate mass?",
+   "options": [
+    "Leave the bottle open on the bench for an hour first",
+    "Keep containers closed and weigh quickly in a dry dish",
+    "Place the bare powder directly onto the metal balance pan",
+    "Pour the powder onto a damp paper towel before weighing"
+   ],
+   "answerIndex": 1,
+   "explanation": "Minimizing air exposure keeps the powder from gaining water weight during weighing. Leaving it open causes the measured mass to drift upward inaccurately.",
+   "points": 1
+  },
+  {
+   "id": "onet-19-4031-00-11",
+   "skillId": "onet-science",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 1,
+   "prompt": "Why does a technician include a blank sample containing only solvent when running a chemical assay?",
+   "options": [
+    "To increase the total number of samples billed to clients",
+    "To measure and subtract background signal from the solvent",
+    "To test whether the printer is loaded with enough paper",
+    "To clean out the waste bottle at the end of the run"
+   ],
+   "answerIndex": 1,
+   "explanation": "A blank measures any signal produced by the solvent or glassware alone so it can be subtracted from real samples. Skipping the blank biases every sample reading.",
+   "points": 1
+  },
+  {
+   "id": "onet-19-4031-00-12",
+   "skillId": "onet-science",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 2,
+   "prompt": "In a quality test, three replicate measurements of the same standard are 10.1, 10.2, and 10.1, but the true value is 15.0. How should the technician describe these results?",
+   "options": [
+    "Both accurate and precise",
+    "Accurate but not precise",
+    "Precise but not accurate",
+    "Neither accurate nor precise"
+   ],
+   "answerIndex": 2,
+   "explanation": "The readings agree closely with each other, showing high precision, but sit far from the true value of 15.0, showing poor accuracy.",
+   "points": 1
+  },
+  {
+   "id": "onet-19-4031-00-13",
+   "skillId": "work-4-a-2-a-1-e-3",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 2,
+   "prompt": "A raw material batch arrives with an expired certificate of analysis and slightly cloudy liquid appearance. What should the technician do?",
+   "options": [
+    "Quarantine the batch and report it to quality assurance",
+    "Use the material right away so production does not slow down",
+    "Filter the liquid and write a brand-new certificate by hand",
+    "Mix the cloudy batch with a clear batch to hide the haze"
+   ],
+   "answerIndex": 0,
+   "explanation": "Quarantining the batch prevents questionable raw materials from entering production while quality assurance investigates. Filtering or mixing hides a potential defect.",
+   "points": 1
+  },
+  {
+   "id": "onet-19-4031-00-14",
+   "skillId": "work-4-a-2-a-1-e-3",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 3,
+   "prompt": "A finished chemical lot passes purity testing, but its moisture level sits just above the maximum allowed limit. What is the correct decision?",
+   "options": [
+    "Release the lot because purity is the only important number",
+    "Round the moisture number down so it meets the specification",
+    "Ship the lot without telling the customer about moisture",
+    "Hold the lot as out-of-specification for supervisor review"
+   ],
+   "answerIndex": 3,
+   "explanation": "Every required specification must be met before release; excess moisture can cause degradation or safety hazards during storage. Rounding down falsifies quality records.",
+   "points": 1
+  },
+  {
+   "id": "onet-19-4031-00-15",
+   "skillId": "work-4-a-3-a-2-at-10",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 1,
+   "prompt": "When setting up a distillation apparatus on a lab bench, why should the glassware be clamped securely to a stable ring stand?",
+   "options": [
+    "To prevent tipping, breakage, and chemical spills",
+    "To make the heating mantle use less electricity",
+    "To keep the liquid inside from boiling too quickly",
+    "To make the glassware look taller from across the room"
+   ],
+   "answerIndex": 0,
+   "explanation": "Clamping glassware securely prevents accidental tipping and spills of hot or hazardous liquids. It does not affect boiling rate or electricity use.",
+   "points": 1
+  },
+  {
+   "id": "onet-19-4031-00-16",
+   "skillId": "work-4-a-3-a-2-at-10",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 2,
+   "prompt": "Before starting a vacuum filtration setup, which glass component check is most important for safety?",
+   "options": [
+    "Confirming the flask matches the color of the benchtop",
+    "Ensuring the filter paper is soaked in pure oil first",
+    "Inspecting the thick-walled flask for cracks or stars",
+    "Leaving the rubber tubing loosely resting over the edge"
+   ],
+   "answerIndex": 2,
+   "explanation": "Under vacuum, a cracked or starred flask can implode violently and scatter sharp glass. Inspecting the glass first prevents serious injury.",
+   "points": 1
+  },
+  {
+   "id": "onet-19-4031-00-17",
+   "skillId": "work-4-a-3-a-1-h-6",
+   "form": "A",
+   "type": "short",
+   "difficulty": 2,
+   "prompt": "You finished preparing an oily organic solution in a glass round-bottom flask. Describe how you would safely clean and rinse the flask before returning it to storage.",
+   "checklist": [
+    "Empties leftover chemical residue into the proper hazardous waste container",
+    "Uses an appropriate solvent or detergent to remove the oily residue inside a fume hood",
+    "Performs a final rinse with deionized water and sets it to air-dry safely"
+   ],
+   "points": 3
+  },
+  {
+   "id": "onet-19-4031-00-18",
+   "skillId": "work-4-a-3-b-5-c-5",
+   "form": "A",
+   "type": "short",
+   "difficulty": 2,
+   "prompt": "During a weekly lab check, you notice an analytical balance pan is dusty and its calibration certificate expires next week. Describe the maintenance steps you should take.",
+   "checklist": [
+    "Turns off or zeroes safely and cleans the pan gently with a soft brush or lint-free wipe",
+    "Checks level bubble and performs a quick verification with a standard check weight",
+    "Logs the cleaning and alerts the supervisor to schedule formal recalibration before expiry"
+   ],
+   "points": 3
+  },
+  {
+   "id": "onet-19-4031-00-19",
+   "skillId": "excel",
+   "form": "A",
+   "type": "short",
+   "difficulty": 2,
+   "prompt": "You ran five chemical standards and measured their absorbance in Microsoft Excel. Explain how you would create a calibration curve and use it to check your data quality.",
+   "checklist": [
+    "Enters concentration and absorbance in two labeled columns and inserts an XY Scatter chart",
+    "Adds a linear trendline showing the equation and R-squared value",
+    "Checks that R-squared is close to 1 to confirm a reliable linear fit"
+   ],
+   "points": 3
+  },
+  {
+   "id": "onet-19-4031-00-20",
+   "skillId": "work-4-a-2-a-4-j-6",
+   "form": "A",
+   "type": "practical",
+   "difficulty": 3,
+   "prompt": "Practical task: A chemist hands you an unlabeled beaker of clear liquid found near a solvent station and asks you to prepare it for safe analysis and identification. List the steps, in order, you would follow.",
+   "checklist": [
+    "Follows safety rules by wearing protective gear and keeping the beaker in a fume hood",
+    "Labels the beaker immediately as unknown with date, location found, and warning note",
+    "Documents visible clues such as color, clarity, and volume without smelling or tasting it",
+    "Checks nearby batch logs or asks coworkers to narrow down possible identities",
+    "Coordinates safe instrumental testing or disposal approval with the chemist or supervisor"
+   ],
+   "points": 5
+  }
+ ]
+}

@@ -1,0 +1,336 @@
+{
+ "roleId": "onet-19-1029-04",
+ "reviewed": false,
+ "questions": [
+  {
+   "id": "onet-19-1029-04-01",
+   "skillId": "work-4-a-2-a-4-d-2",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 2,
+   "prompt": "You collect fish weight and water temperature data across ten lakes and want to see if they move together. Which analysis helps?",
+   "options": [
+    "Correlation analysis",
+    "Alphabetizing the lake names inside a blank document",
+    "Drawing a pie chart of the total number of lakes",
+    "Counting how many letters appear in each fish name"
+   ],
+   "answerIndex": 0,
+   "explanation": "Correlation measures the strength and direction of a relationship between variables.",
+   "points": 1
+  },
+  {
+   "id": "onet-19-1029-04-02",
+   "skillId": "work-4-a-2-a-4-d-2",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 3,
+   "prompt": "You notice a sharp upward trend in algae counts every July for five years. What kind of pattern is this?",
+   "options": [
+    "Random typing error made during a single afternoon",
+    "Permanent equipment failure inside the lab freezer",
+    "Unrelated alphabetical shift in sample identifiers",
+    "Seasonal trend"
+   ],
+   "answerIndex": 3,
+   "explanation": "Recurring patterns tied to time of year indicate seasonality.",
+   "points": 1
+  },
+  {
+   "id": "onet-19-1029-04-03",
+   "skillId": "work-4-a-3-b-1-a-3",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 1,
+   "prompt": "You are writing a Python script to summarize bird count files stored in one folder. Which practice keeps the code clean?",
+   "options": [
+    "Copy and paste the entire script fifty times inline",
+    "Use modular functions",
+    "Name every single variable a single capital letter",
+    "Remove all comments so the file looks much shorter"
+   ],
+   "answerIndex": 1,
+   "explanation": "Modular functions make code easier to test, read, and reuse.",
+   "points": 1
+  },
+  {
+   "id": "onet-19-1029-04-04",
+   "skillId": "work-4-a-3-b-1-a-3",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 2,
+   "prompt": "Your R script analyzing frog measurements suddenly crashes on missing values. How should you handle them cleanly?",
+   "options": [
+    "Delete every row of data from the entire computer",
+    "Replace missing values with the number nine million",
+    "Explicit NA handling",
+    "Ignore the crash and submit an empty report file"
+   ],
+   "answerIndex": 2,
+   "explanation": "Explicitly handling missing data prevents silent bias or crashes.",
+   "points": 1
+  },
+  {
+   "id": "onet-19-1029-04-05",
+   "skillId": "work-4-a-3-b-1-e-1",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 2,
+   "prompt": "You are transferring raw logger data from a field GPS unit to a lab computer. What should you do before clearing the device?",
+   "options": [
+    "Turn the computer off immediately during the file transfer",
+    "Verify backup copy",
+    "Format the GPS memory card to speed up syncing",
+    "Rename every file on the GPS to identical names"
+   ],
+   "answerIndex": 1,
+   "explanation": "Confirming backup integrity protects against permanent field data loss.",
+   "points": 1
+  },
+  {
+   "id": "onet-19-1029-04-06",
+   "skillId": "work-4-a-3-b-1-e-1",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 3,
+   "prompt": "A lab computer running automated microscope software keeps slowing down during long imaging runs. What is a sensible first check?",
+   "options": [
+    "Unplug the power cord while the scan is running",
+    "Check disk space",
+    "Spray window cleaner directly onto the internal board",
+    "Delete system operating folders randomly to free room"
+   ],
+   "answerIndex": 1,
+   "explanation": "Full storage or high memory usage commonly causes imaging slowdowns.",
+   "points": 1
+  },
+  {
+   "id": "onet-19-1029-04-07",
+   "skillId": "excel",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 1,
+   "prompt": "In Excel, you have a table of mammal sightings and want to look up each species' habitat code from a reference sheet. Which function works?",
+   "options": [
+    "=SUM to add the text strings of species names",
+    "=AVERAGE to compute the middle letter of habitats",
+    "=COUNT to display the total number of worksheets",
+    "XLOOKUP"
+   ],
+   "answerIndex": 3,
+   "explanation": "Lookup functions match keys across tables accurately.",
+   "points": 1
+  },
+  {
+   "id": "onet-19-1029-04-08",
+   "skillId": "excel",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 2,
+   "prompt": "You want to freeze the header row in a large Excel biological dataset so column names stay visible while scrolling. Which feature helps?",
+   "options": [
+    "Freeze Panes",
+    "Conditional formatting turned on for blank cells",
+    "Text wrapping disabled across every single row",
+    "Page break preview switched to grayscale printing"
+   ],
+   "answerIndex": 0,
+   "explanation": "Freeze Panes locks headers in view during navigation.",
+   "points": 1
+  },
+  {
+   "id": "onet-19-1029-04-09",
+   "skillId": "sw-microsoft-powerpoint",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 2,
+   "prompt": "When presenting an environmental impact report in PowerPoint, how should you make data charts readable from the back row?",
+   "options": [
+    "Tiny eight-point gray text on a dark blue background",
+    "Cluttered gridlines covering every millimeter of the plot",
+    "Four different charts squeezed onto one single slide",
+    "Large clear labels"
+   ],
+   "answerIndex": 3,
+   "explanation": "High contrast and generous font sizes improve audience readability.",
+   "points": 1
+  },
+  {
+   "id": "onet-19-1029-04-10",
+   "skillId": "sw-microsoft-powerpoint",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 3,
+   "prompt": "You need to explain a complex food web interaction in PowerPoint. What layout communicates it most clearly?",
+   "options": [
+    "Three paragraphs of dense prose copied from a report",
+    "Simple arrow diagram",
+    "A bullet list of fifty Latin species names in order",
+    "Overlapping stock photos with no captions or labels"
+   ],
+   "answerIndex": 1,
+   "explanation": "Diagrams with directional arrows clarify ecological relationships rapidly.",
+   "points": 1
+  },
+  {
+   "id": "onet-19-1029-04-11",
+   "skillId": "onet-biology",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 1,
+   "prompt": "In an ecosystem, what role do decomposers like fungi and bacteria perform?",
+   "options": [
+    "Produce oxygen through light-driven photosynthesis",
+    "Hunt large apex predators across open grasslands",
+    "Recycle nutrients",
+    "Store atmospheric nitrogen inside solid rock layers"
+   ],
+   "answerIndex": 2,
+   "explanation": "Decomposers break down dead matter and return nutrients to soil.",
+   "points": 1
+  },
+  {
+   "id": "onet-19-1029-04-12",
+   "skillId": "onet-biology",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 2,
+   "prompt": "Why does an invasive plant species often spread rapidly in a new wetland habitat?",
+   "options": [
+    "Few natural predators",
+    "It requires zero sunlight or water to grow tall",
+    "It transforms native animals into exact plant clones",
+    "It can only survive inside paved city parking lots"
+   ],
+   "answerIndex": 0,
+   "explanation": "Without local checks and predators, invasives outcompete native flora.",
+   "points": 1
+  },
+  {
+   "id": "onet-19-1029-04-13",
+   "skillId": "onet-education-and-training",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 2,
+   "prompt": "You are training biological technicians to collect standardized river samples. What ensures they collect comparable data?",
+   "options": [
+    "Handing out a long memo with no live demonstration",
+    "Asking each technician to invent their own technique",
+    "Telling them to guess water depth visually from far away",
+    "Hands-on field practice"
+   ],
+   "answerIndex": 3,
+   "explanation": "Practical training aligns field techniques across the whole team.",
+   "points": 1
+  },
+  {
+   "id": "onet-19-1029-04-14",
+   "skillId": "onet-education-and-training",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 3,
+   "prompt": "During a mentorship session, a junior biologist makes a minor chart formatting error. How should you give feedback?",
+   "options": [
+    "Wait six months and mention it during annual review",
+    "Publicly mock the slide in front of senior managers",
+    "Specific and constructive",
+    "Fix the slide secretly without telling them why"
+   ],
+   "answerIndex": 2,
+   "explanation": "Timely, specific feedback helps junior staff grow confidently.",
+   "points": 1
+  },
+  {
+   "id": "onet-19-1029-04-15",
+   "skillId": "onet-science",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 1,
+   "prompt": "When writing an environmental impact report, why should findings be separated from personal opinions?",
+   "options": [
+    "Makes the document twice as long for the reader",
+    "Hides the actual field measurements from stakeholders",
+    "Maintains objectivity",
+    "Replaces the need for citing any field surveys"
+   ],
+   "answerIndex": 2,
+   "explanation": "Objective reporting builds credibility with decision-makers and regulators.",
+   "points": 1
+  },
+  {
+   "id": "onet-19-1029-04-16",
+   "skillId": "onet-science",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 2,
+   "prompt": "Why is it important to state uncertainty or margins of error alongside population estimates?",
+   "options": [
+    "Shows estimate reliability",
+    "Proves the field team did not finish their work",
+    "Allows readers to ignore the entire study safely",
+    "Automatically increases the estimated animal count"
+   ],
+   "answerIndex": 0,
+   "explanation": "Margins of error communicate the precision of scientific estimates.",
+   "points": 1
+  },
+  {
+   "id": "onet-19-1029-04-17",
+   "skillId": "work-4-a-3-b-1-a-3",
+   "form": "A",
+   "type": "short",
+   "difficulty": 2,
+   "prompt": "Describe how you would write and structure a simple program to clean and summarize a CSV file of field measurements.",
+   "checklist": [
+    "Read the CSV safely and inspect columns and data types",
+    "Handle missing values, duplicates, and obvious formatting errors",
+    "Compute summary statistics and export a clean output file with notes"
+   ],
+   "points": 3
+  },
+  {
+   "id": "onet-19-1029-04-18",
+   "skillId": "work-4-a-3-b-1-e-1",
+   "form": "A",
+   "type": "short",
+   "difficulty": 2,
+   "prompt": "Explain how you would manage and back up raw data collected on field computers and sensors.",
+   "checklist": [
+    "Use consistent file naming and folder structures by date and site",
+    "Verify transfers immediately before clearing any field device memory",
+    "Maintain redundant backups in separate physical or cloud locations"
+   ],
+   "points": 3
+  },
+  {
+   "id": "onet-19-1029-04-19",
+   "skillId": "excel",
+   "form": "A",
+   "type": "short",
+   "difficulty": 2,
+   "prompt": "Describe how you would build an Excel dashboard to monitor biological survey results across multiple sites.",
+   "checklist": [
+    "Keep raw survey data on a separate, structured, untouched sheet",
+    "Use PivotTables or summary formulas to aggregate counts by site and date",
+    "Add clear labeled charts and filters for quick stakeholder review"
+   ],
+   "points": 3
+  },
+  {
+   "id": "onet-19-1029-04-20",
+   "skillId": "work-4-a-2-a-4-d-2",
+   "form": "A",
+   "type": "practical",
+   "difficulty": 3,
+   "prompt": "Practical task: Outline your workflow to analyze a multi-year dataset of stream insect counts and water temperature to identify trends.",
+   "checklist": [
+    "Inspect and clean raw records for missing dates, duplicates, and typos",
+    "Visualize counts and temperature over time using line or scatter plots",
+    "Check seasonal patterns and test statistical correlation between variables",
+    "Account for potential confounding factors like rainfall or sampling effort",
+    "Summarize key trends, confidence levels, and ecological implications clearly"
+   ],
+   "points": 5
+  }
+ ]
+}

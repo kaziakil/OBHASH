@@ -1,0 +1,336 @@
+{
+ "roleId": "onet-19-1029-01",
+ "reviewed": false,
+ "questions": [
+  {
+   "id": "onet-19-1029-01-01",
+   "skillId": "work-4-a-2-b-2-b-6",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 2,
+   "prompt": "You are writing a command-line tool that parses massive FASTA sequence files. Which design choice prevents the program from running out of memory?",
+   "options": [
+    "Load the entire multi-gigabyte file into a single text string",
+    "Copy the file five times before starting to read headers",
+    "Convert every sequence into a high-resolution image file",
+    "Stream line by line"
+   ],
+   "answerIndex": 3,
+   "explanation": "Streaming processes data incrementally with a small, constant memory footprint.",
+   "points": 1
+  },
+  {
+   "id": "onet-19-1029-01-02",
+   "skillId": "work-4-a-2-b-2-b-6",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 3,
+   "prompt": "A lab asks you to build a script that cleans raw genomic data files automatically. What makes the tool easiest for other researchers to reuse?",
+   "options": [
+    "Clear documentation",
+    "Hardcoding your own laptop file paths throughout the script",
+    "Naming every variable with a single random letter like x",
+    "Removing all error messages so it fails completely silently"
+   ],
+   "answerIndex": 0,
+   "explanation": "Good documentation and flexible parameters enable reproducible sharing.",
+   "points": 1
+  },
+  {
+   "id": "onet-19-1029-01-03",
+   "skillId": "work-4-a-4-b-6-d-4",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 1,
+   "prompt": "A biology team wants to adopt a new sequence alignment tool that claims to run ten times faster. What should you advise first?",
+   "options": [
+    "Replace their entire working pipeline overnight without testing",
+    "Buy the most expensive cloud servers available immediately",
+    "Benchmark locally",
+    "Ignore accuracy metrics as long as the run finishes quickly"
+   ],
+   "answerIndex": 2,
+   "explanation": "Benchmarking on real lab data verifies both speed and accuracy before adoption.",
+   "points": 1
+  },
+  {
+   "id": "onet-19-1029-01-04",
+   "skillId": "work-4-a-4-b-6-d-4",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 2,
+   "prompt": "Researchers are choosing between storing genomic metadata in spreadsheets versus a relational database. When should you recommend a database?",
+   "options": [
+    "When only one person tracks ten rows of notes once a year",
+    "When they want to print the entire dataset on one page",
+    "When they have no need to search or link related records",
+    "Large multi-user data"
+   ],
+   "answerIndex": 3,
+   "explanation": "Databases handle large volumes, complex queries, and concurrent users reliably.",
+   "points": 1
+  },
+  {
+   "id": "onet-19-1029-01-05",
+   "skillId": "work-4-a-2-a-4-j-5",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 2,
+   "prompt": "You examine raw RNA-seq read counts from an experiment and notice one sample has zero mapped reads. What should you do before differential expression analysis?",
+   "options": [
+    "Replace all the zeros with random positive numbers quickly",
+    "Average that sample into every other replicate silently",
+    "Investigate and exclude",
+    "Proceed with analysis without checking quality control logs"
+   ],
+   "answerIndex": 2,
+   "explanation": "A zero-read sample reflects a technical failure and would distort results.",
+   "points": 1
+  },
+  {
+   "id": "onet-19-1029-01-06",
+   "skillId": "work-4-a-2-a-4-j-5",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 3,
+   "prompt": "When analyzing microarray expression data, why is normalization performed across samples before comparing genes?",
+   "options": [
+    "Forces every gene in the genome to have identical values",
+    "Removes technical bias",
+    "Deletes the biological differences between control and disease",
+    "Compresses the text file so it fits on a flash drive"
+   ],
+   "answerIndex": 1,
+   "explanation": "Normalization adjusts for non-biological variation such as dye or loading differences.",
+   "points": 1
+  },
+  {
+   "id": "onet-19-1029-01-07",
+   "skillId": "python-pandas",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 1,
+   "prompt": "In Python, which data structure provides the fastest average lookup time for checking if a gene ID exists in a large list?",
+   "options": [
+    "Standard list searched from start to finish on every query",
+    "Nested tuple recreated inside a loop for every single ID",
+    "Set",
+    "Plain string concatenated with spaces between each gene name"
+   ],
+   "answerIndex": 2,
+   "explanation": "Sets use hash tables for constant-time membership checks.",
+   "points": 1
+  },
+  {
+   "id": "onet-19-1029-01-08",
+   "skillId": "python-pandas",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 2,
+   "prompt": "You are writing a Python script to process CSV gene expression tables. Which library is most widely used for dataframe manipulation?",
+   "options": [
+    "turtle for drawing simple geometric shapes on a screen",
+    "random for generating coin flip outcomes in simple games",
+    "winsound for playing audio alert beeps through speakers",
+    "pandas"
+   ],
+   "answerIndex": 3,
+   "explanation": "pandas provides fast, flexible tools for tabular scientific data.",
+   "points": 1
+  },
+  {
+   "id": "onet-19-1029-01-09",
+   "skillId": "sw-r",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 2,
+   "prompt": "In R, you want to run a t-test comparing expression levels of one gene between control and treated groups. Which function is standard?",
+   "options": [
+    "t.test",
+    "print to display text strings on the console window",
+    "setwd to change the current working directory folder",
+    "install.packages to download new libraries from the web"
+   ],
+   "answerIndex": 0,
+   "explanation": "t.test performs Student's and Welch's t-tests in base R.",
+   "points": 1
+  },
+  {
+   "id": "onet-19-1029-01-10",
+   "skillId": "sw-r",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 3,
+   "prompt": "You need to create a publication-quality scatter plot of gene expression changes in R. Which package is standard?",
+   "options": [
+    "utils for basic file compression and archive extraction",
+    "ggplot2",
+    "parallel for launching background system processor jobs",
+    "compiler for turning R functions into bytecode objects"
+   ],
+   "answerIndex": 1,
+   "explanation": "ggplot2 supports layered, customizable graphics ideal for publications.",
+   "points": 1
+  },
+  {
+   "id": "onet-19-1029-01-11",
+   "skillId": "onet-biology",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 1,
+   "prompt": "In molecular biology, what does a messenger RNA molecule carry from DNA to the ribosome?",
+   "options": [
+    "Structural bone minerals to strengthen the outer cell wall",
+    "Long-term energy reserves stored as solid fat droplets",
+    "Protein coding instructions",
+    "Defensive antibodies that patrol the bloodstream directly"
+   ],
+   "answerIndex": 2,
+   "explanation": "mRNA transfers genetic information used to synthesize proteins.",
+   "points": 1
+  },
+  {
+   "id": "onet-19-1029-01-12",
+   "skillId": "onet-biology",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 2,
+   "prompt": "What is a single nucleotide polymorphism in genomic sequencing?",
+   "options": [
+    "A complete missing chromosome inside a dividing cell",
+    "One-base variation",
+    "An error caused strictly by unplugging the lab sequencer",
+    "A large protein enzyme attached to the outer cell membrane"
+   ],
+   "answerIndex": 1,
+   "explanation": "A SNP is a difference in a single DNA nucleotide position across individuals.",
+   "points": 1
+  },
+  {
+   "id": "onet-19-1029-01-13",
+   "skillId": "onet-computers-and-electronics",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 2,
+   "prompt": "When running a heavy genomic assembly job on a Linux cluster, why is monitoring RAM usage important?",
+   "options": [
+    "Makes the monitor display brighter colors during processing",
+    "Prevents job crashes",
+    "Reduces the physical size of the hard drive inside the rack",
+    "Automatically improves the quality of the biological sample"
+   ],
+   "answerIndex": 1,
+   "explanation": "Exceeding available memory causes processes to stall or be terminated.",
+   "points": 1
+  },
+  {
+   "id": "onet-19-1029-01-14",
+   "skillId": "onet-computers-and-electronics",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 3,
+   "prompt": "Why should bioinformatics code repositories use version control such as Git?",
+   "options": [
+    "Guarantees the code contains zero logical mistakes forever",
+    "Replaces the need for running any unit tests on scripts",
+    "Prevents anyone else on the team from reading the code",
+    "Tracks changes safely"
+   ],
+   "answerIndex": 3,
+   "explanation": "Git records history, enables collaboration, and allows reverting broken edits.",
+   "points": 1
+  },
+  {
+   "id": "onet-19-1029-01-15",
+   "skillId": "work-4-a-3-b-6-c-4",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 1,
+   "prompt": "You are presenting computational gene-enrichment results to wet-lab biologists. What should you emphasize most?",
+   "options": [
+    "Biological meaning",
+    "Fifty lines of raw compiler flags from the Linux terminal",
+    "The exact memory address of every temporary variable used",
+    "Unlabeled p-value matrices with no pathway names attached"
+   ],
+   "answerIndex": 0,
+   "explanation": "Translating statistical output into biological context drives experimental insight.",
+   "points": 1
+  },
+  {
+   "id": "onet-19-1029-01-16",
+   "skillId": "work-4-a-3-b-6-c-4",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 2,
+   "prompt": "When documenting a bioinformatics workflow for a paper, why include software version numbers?",
+   "options": [
+    "Ensures reproducibility",
+    "Proves you own the newest computer hardware on the market",
+    "Hides which reference genome was actually used in the run",
+    "Shortens the abstract below the journal word limit easily"
+   ],
+   "answerIndex": 0,
+   "explanation": "Exact versions allow others to reproduce the same computational results.",
+   "points": 1
+  },
+  {
+   "id": "onet-19-1029-01-17",
+   "skillId": "work-4-a-4-b-6-d-4",
+   "form": "A",
+   "type": "short",
+   "difficulty": 2,
+   "prompt": "Outline how you would advise a biology lab that wants to transition from manual spreadsheets to an automated bioinformatics pipeline.",
+   "checklist": [
+    "Assess current bottlenecks, data volume, and team skill levels",
+    "Recommend modular, documented tools with version control and testing",
+    "Plan a phased rollout with training and validation against old outputs"
+   ],
+   "points": 3
+  },
+  {
+   "id": "onet-19-1029-01-18",
+   "skillId": "work-4-a-2-a-4-j-5",
+   "form": "A",
+   "type": "short",
+   "difficulty": 2,
+   "prompt": "Describe the steps you would take to perform quality control on a raw high-throughput sequencing dataset.",
+   "checklist": [
+    "Check overall read quality, GC content, and adapter contamination",
+    "Filter or trim low-quality bases and check alignment rates",
+    "Review sample clustering or outliers before downstream analysis"
+   ],
+   "points": 3
+  },
+  {
+   "id": "onet-19-1029-01-19",
+   "skillId": "python-pandas",
+   "form": "A",
+   "type": "short",
+   "difficulty": 2,
+   "prompt": "Explain how you would structure a Python script to parse a genomic file, filter records by a threshold, and export clean results.",
+   "checklist": [
+    "Read input safely using streaming or pandas and validate format",
+    "Apply clear filtering logic with parameterized threshold values",
+    "Write clean output files and include error handling and logging"
+   ],
+   "points": 3
+  },
+  {
+   "id": "onet-19-1029-01-20",
+   "skillId": "work-4-a-2-b-2-b-6",
+   "form": "A",
+   "type": "practical",
+   "difficulty": 3,
+   "prompt": "Practical task: Design the workflow for a small software tool that takes a CSV table of gene expression values, flags significantly changed genes, and outputs a summary report.",
+   "checklist": [
+    "Define input CSV validation rules and expected column headers",
+    "Normalize or check data quality and handle missing values",
+    "Compute fold change and statistical significance thresholds",
+    "Output a clean filtered table and visual plot such as a volcano plot",
+    "Package with documentation, sample data, and reproducible run instructions"
+   ],
+   "points": 5
+  }
+ ]
+}

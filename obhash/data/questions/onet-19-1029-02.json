@@ -1,0 +1,336 @@
+{
+ "roleId": "onet-19-1029-02",
+ "reviewed": false,
+ "questions": [
+  {
+   "id": "onet-19-1029-02-01",
+   "skillId": "work-4-a-3-b-6-h-18",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 2,
+   "prompt": "You notice a mistake in a handwritten lab notebook entry describing a cell culture passage. How should you correct it?",
+   "options": [
+    "Apply white correction fluid over the entire page completely",
+    "Tear the sheet out and rewrite the notes from memory",
+    "Erase the original pencil mark until the paper is blank",
+    "Single line strikeout"
+   ],
+   "answerIndex": 3,
+   "explanation": "A single line strikeout with initials and date preserves an auditable record.",
+   "points": 1
+  },
+  {
+   "id": "onet-19-1029-02-02",
+   "skillId": "work-4-a-3-b-6-h-18",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 3,
+   "prompt": "You complete a Western blot run and save the raw digital scan files. What metadata must accompany the files?",
+   "options": [
+    "Date, sample IDs, antibodies",
+    "Only the brand name of the computer monitor used",
+    "The personal email address of the lab supplier representative",
+    "A short note about the room weather that morning"
+   ],
+   "answerIndex": 0,
+   "explanation": "Complete metadata ensures results remain traceable and reproducible.",
+   "points": 1
+  },
+  {
+   "id": "onet-19-1029-02-03",
+   "skillId": "work-4-a-2-b-2-s-5",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 1,
+   "prompt": "When designing a gene knockdown experiment in cultured cells, what control helps prove the effect is specific?",
+   "options": [
+    "Using twice as much growth media in the empty dish",
+    "Skipping the treatment group entirely to save time",
+    "Running the experiment inside a completely dark room",
+    "Non-targeting control"
+   ],
+   "answerIndex": 3,
+   "explanation": "A non-targeting control shows whether the transfection itself caused changes.",
+   "points": 1
+  },
+  {
+   "id": "onet-19-1029-02-04",
+   "skillId": "work-4-a-2-b-2-s-5",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 2,
+   "prompt": "You want to test how a candidate drug affects cell division across 24, 48, and 72 hours. What should you include?",
+   "options": [
+    "Only a single dish measured at the 72-hour mark",
+    "Time-matched vehicle controls",
+    "Different cell lines for each of the three time points",
+    "Varying temperatures for each dish to speed growth"
+   ],
+   "answerIndex": 1,
+   "explanation": "Time-matched vehicle controls separate drug effects from normal cell growth.",
+   "points": 1
+  },
+  {
+   "id": "onet-19-1029-02-05",
+   "skillId": "work-4-a-3-b-6-g-2",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 2,
+   "prompt": "When drafting the specific aims section of a grant proposal, what makes it strongest?",
+   "options": [
+    "Dense pages of raw unprocessed spreadsheet tables",
+    "Vague promises to cure every disease within one year",
+    "A full list of every reagent vendor catalog number",
+    "Clear testable objectives"
+   ],
+   "answerIndex": 3,
+   "explanation": "Reviewers look for focused, achievable aims with clear logical flow.",
+   "points": 1
+  },
+  {
+   "id": "onet-19-1029-02-06",
+   "skillId": "work-4-a-3-b-6-g-2",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 3,
+   "prompt": "A grant reviewer checks your proposal budget justification. What do they expect to see?",
+   "options": [
+    "The highest possible prices copied from random websites",
+    "Clear link to tasks",
+    "Personal travel plans unrelated to the proposed study",
+    "Estimates rounded without explaining how they were calculated"
+   ],
+   "answerIndex": 1,
+   "explanation": "Each budgeted item should directly support the planned experimental work.",
+   "points": 1
+  },
+  {
+   "id": "onet-19-1029-02-07",
+   "skillId": "onet-biology",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 1,
+   "prompt": "During mitosis, which structure pulls sister chromatids apart toward opposite poles of the cell?",
+   "options": [
+    "Cell wall cellulose rings forming around the exterior",
+    "Ribosomes translating messenger RNA into short chains",
+    "Spindle fibers",
+    "Lysosomes digesting worn-out cytoplasmic organelles"
+   ],
+   "answerIndex": 2,
+   "explanation": "Microtubule spindle fibers attach to kinetochores and separate chromatids.",
+   "points": 1
+  },
+  {
+   "id": "onet-19-1029-02-08",
+   "skillId": "onet-biology",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 2,
+   "prompt": "What is the primary role of mitochondria inside most eukaryotic cells?",
+   "options": [
+    "ATP production",
+    "Storing chromosomal DNA copies for cell division",
+    "Synthesizing lipids for the outer plasma membrane",
+    "Filtering heavy metals directly from the bloodstream"
+   ],
+   "answerIndex": 0,
+   "explanation": "Mitochondria generate most of the cell's usable chemical energy as ATP.",
+   "points": 1
+  },
+  {
+   "id": "onet-19-1029-02-09",
+   "skillId": "onet-chemistry",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 2,
+   "prompt": "You prepare a buffer solution and need to adjust its pH slightly downward toward acidity. Which reagent type do you add?",
+   "options": [
+    "Concentrated strong base poured in all at once",
+    "Pure insoluble mineral oil floating on top",
+    "Solid sodium chloride crystals until saturated",
+    "Dilute acid"
+   ],
+   "answerIndex": 3,
+   "explanation": "Adding small amounts of dilute acid lowers pH gradually and safely.",
+   "points": 1
+  },
+  {
+   "id": "onet-19-1029-02-10",
+   "skillId": "onet-chemistry",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 3,
+   "prompt": "Which chemical bond links amino acids together to form a polypeptide chain?",
+   "options": [
+    "Ionic attraction between two dissolved metal salts",
+    "Peptide bond",
+    "Hydrogen bond between two floating water molecules",
+    "Metallic bond sharing electrons across a solid lattice"
+   ],
+   "answerIndex": 1,
+   "explanation": "Peptide bonds join the carboxyl and amino groups of adjacent amino acids.",
+   "points": 1
+  },
+  {
+   "id": "onet-19-1029-02-11",
+   "skillId": "onet-science",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 1,
+   "prompt": "After analyzing your microscopy data, you find an unexpected outlier cell image. What is the proper scientific practice?",
+   "options": [
+    "Delete the file silently before your advisor sees it",
+    "Copy an adjacent normal cell image into that folder",
+    "Investigate and document",
+    "Stop recording results for the rest of the week"
+   ],
+   "answerIndex": 2,
+   "explanation": "Transparently checking and documenting outliers prevents data bias.",
+   "points": 1
+  },
+  {
+   "id": "onet-19-1029-02-12",
+   "skillId": "onet-science",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 2,
+   "prompt": "Why is repeating a molecular assay on independent biological replicates important?",
+   "options": [
+    "Guarantees every single number will be identical",
+    "Replaces the need for any proper experimental controls",
+    "Confirms reproducibility",
+    "Allows researchers to skip statistical analysis completely"
+   ],
+   "answerIndex": 2,
+   "explanation": "Biological replicates show whether findings hold across independent samples.",
+   "points": 1
+  },
+  {
+   "id": "onet-19-1029-02-13",
+   "skillId": "work-4-a-3-b-6-g-4",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 2,
+   "prompt": "When submitting a multi-lab project funding application, why include a realistic timeline or milestone chart?",
+   "options": [
+    "Proves the team will never face any technical delays",
+    "Replaces the need for describing any lab methods",
+    "Shows project feasibility",
+    "Automatically doubles the total grant award amount"
+   ],
+   "answerIndex": 2,
+   "explanation": "A milestone chart demonstrates careful planning and resource management.",
+   "points": 1
+  },
+  {
+   "id": "onet-19-1029-02-14",
+   "skillId": "work-4-a-3-b-6-g-4",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 3,
+   "prompt": "A grant application asks for preliminary data. What purpose does this section serve?",
+   "options": [
+    "Lists every textbook chapter read during college",
+    "Supports feasibility",
+    "Replaces the main hypothesis with a finished paper",
+    "Details personal hobbies of the lead investigator"
+   ],
+   "answerIndex": 1,
+   "explanation": "Preliminary data shows the team can execute the proposed approach.",
+   "points": 1
+  },
+  {
+   "id": "onet-19-1029-02-15",
+   "skillId": "work-4-a-2-a-4-j-5",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 1,
+   "prompt": "You inspect a stained tissue slide under a fluorescence microscope and notice bright background haze. What is a likely cause?",
+   "options": [
+    "Non-specific binding",
+    "The slide glass was made from pure crystal quartz",
+    "The computer keyboard was unplugged from the tower",
+    "The room ceiling tiles were painted off-white"
+   ],
+   "answerIndex": 0,
+   "explanation": "Incomplete washing or poor blocking often leads to background fluorescence.",
+   "points": 1
+  },
+  {
+   "id": "onet-19-1029-02-16",
+   "skillId": "work-4-a-2-a-4-j-5",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 2,
+   "prompt": "When analyzing PCR amplification curves, what does a signal appearing in the no-template control indicate?",
+   "options": [
+    "Possible contamination",
+    "The target DNA was missing from the experimental tube",
+    "The machine finished running ten minutes too early",
+    "The reagents were stored slightly below room temperature"
+   ],
+   "answerIndex": 0,
+   "explanation": "A signal in a blank control suggests reagent or handling contamination.",
+   "points": 1
+  },
+  {
+   "id": "onet-19-1029-02-17",
+   "skillId": "work-4-a-2-b-2-s-5",
+   "form": "A",
+   "type": "short",
+   "difficulty": 2,
+   "prompt": "Describe how you would design an experiment to test whether a specific protein promotes cell migration.",
+   "checklist": [
+    "State a testable hypothesis and select an appropriate cell model and assay",
+    "Include positive, negative, and vehicle controls to isolate the protein effect",
+    "Plan biological replicates, quantitative measurements, and statistical analysis"
+   ],
+   "points": 3
+  },
+  {
+   "id": "onet-19-1029-02-18",
+   "skillId": "work-4-a-3-b-6-g-2",
+   "form": "A",
+   "type": "short",
+   "difficulty": 2,
+   "prompt": "Explain the key components required in a persuasive research grant proposal for a cell biology project.",
+   "checklist": [
+    "Clear specific aims grounded in a biological problem and preliminary data",
+    "Detailed research strategy, methods, controls, and expected outcomes",
+    "Realistic timeline, budget justification, and contingency plans"
+   ],
+   "points": 3
+  },
+  {
+   "id": "onet-19-1029-02-19",
+   "skillId": "onet-biology",
+   "form": "A",
+   "type": "short",
+   "difficulty": 2,
+   "prompt": "Outline how you would explain the difference between prokaryotic and eukaryotic cells to a new lab intern.",
+   "checklist": [
+    "Compare presence of a membrane-bound nucleus and organelles",
+    "Note differences in DNA organization and typical cell size",
+    "Connect structural differences to common lab methods like culturing or staining"
+   ],
+   "points": 3
+  },
+  {
+   "id": "onet-19-1029-02-20",
+   "skillId": "work-4-a-3-b-6-h-18",
+   "form": "A",
+   "type": "practical",
+   "difficulty": 3,
+   "prompt": "Practical task: Outline your procedure for recording and organizing raw data and metadata from a three-day cell viability assay.",
+   "checklist": [
+    "Create a dated entry with experiment ID, objective, and protocol reference",
+    "Log cell line details, passage number, reagent lot numbers, and treatment conditions",
+    "Record raw instrument readings alongside exact timestamps and plate layouts",
+    "Flag any anomalies, spills, or deviations clearly without erasing original entries",
+    "Back up raw and processed files in a structured folder with clear naming"
+   ],
+   "points": 5
+  }
+ ]
+}

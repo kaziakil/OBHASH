@@ -1,0 +1,336 @@
+{
+ "roleId": "onet-17-2199-05",
+ "reviewed": false,
+ "questions": [
+  {
+   "id": "onet-17-2199-05-01",
+   "skillId": "work-4-a-2-b-2-o-18",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 2,
+   "prompt": "You draw a shaft assembly for a robotic arm in CAD. What must the detail drawing show so a machinist can make it accurately?",
+   "options": [
+    "Only the isometric shaded render with no numeric text",
+    "Dimensions and tolerances",
+    "The marketing brochure description of the finished robot",
+    "The electrical wiring diagram for the main control cabinet"
+   ],
+   "answerIndex": 1,
+   "explanation": "Machinists need explicit dimensions and tolerances to manufacture parts within fit limits.",
+   "points": 1
+  },
+  {
+   "id": "onet-17-2199-05-02",
+   "skillId": "work-4-a-2-b-2-o-18",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 3,
+   "prompt": "When creating an exploded assembly drawing of a gearbox, what is its main purpose?",
+   "options": [
+    "Measure the exact voltage drop across the drive motor",
+    "Replace all tolerance callouts on individual machined shafts",
+    "Show part order",
+    "Display the CNC G-code needed to mill the outer housing"
+   ],
+   "answerIndex": 2,
+   "explanation": "Exploded views make assembly sequence and part relationships clear.",
+   "points": 1
+  },
+  {
+   "id": "onet-17-2199-05-03",
+   "skillId": "work-4-a-3-b-2-e-1",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 1,
+   "prompt": "You design a conveyor gate driven by a pneumatic cylinder and an optical sensor. What controls the cylinder stroke safely?",
+   "options": [
+    "Closed-loop feedback",
+    "Running the air compressor directly into the optical sensor",
+    "Removing all limit switches to simplify the wiring harness",
+    "Guessing gate position using a fixed wall clock timer"
+   ],
+   "answerIndex": 0,
+   "explanation": "Sensor feedback confirms gate position before actuating or stopping the cylinder.",
+   "points": 1
+  },
+  {
+   "id": "onet-17-2199-05-04",
+   "skillId": "work-4-a-3-b-2-e-1",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 2,
+   "prompt": "A precision linear stage vibrates during fast stops. Which electromechanical design change helps damp the motion?",
+   "options": [
+    "Increase motor acceleration gain as high as possible",
+    "Loosen the mounting bolts so the rail can slide freely",
+    "Tune PID damping",
+    "Remove the encoder and run the motor completely open-loop"
+   ],
+   "answerIndex": 2,
+   "explanation": "Proper damping control reduces overshoot and settling vibration.",
+   "points": 1
+  },
+  {
+   "id": "onet-17-2199-05-05",
+   "skillId": "work-4-a-3-b-2-c-1",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 2,
+   "prompt": "You design an automated bottling line where filling must wait until a bottle is seated. Which device handles this sequence best?",
+   "options": [
+    "PLC controller",
+    "A single manual toggle switch wired to the main breaker",
+    "A passive mechanical spring with no electrical sensors",
+    "A standard desktop office spreadsheet running on Wi-Fi"
+   ],
+   "answerIndex": 0,
+   "explanation": "PLCs reliably read sensors and drive timed industrial sequences.",
+   "points": 1
+  },
+  {
+   "id": "onet-17-2199-05-06",
+   "skillId": "work-4-a-3-b-2-c-1",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 3,
+   "prompt": "In an industrial pick-and-place cell, why add a light curtain around the robot workspace?",
+   "options": [
+    "Speed up the robot arm when a worker walks inside",
+    "Measure the exact weight of each cardboard shipping box",
+    "Illuminate the conveyor belt for better video recording",
+    "Stop motion on entry"
+   ],
+   "answerIndex": 3,
+   "explanation": "Light curtains trigger a safety stop when someone enters the hazard zone.",
+   "points": 1
+  },
+  {
+   "id": "onet-17-2199-05-07",
+   "skillId": "excel",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 1,
+   "prompt": "In Excel, you compare sensor error across 50 calibration runs and want the largest absolute error. Which formula fits best?",
+   "options": [
+    "MIN",
+    "MAX",
+    "SUM",
+    "COUNT"
+   ],
+   "answerIndex": 1,
+   "explanation": "MAX returns the highest error value in the measured range.",
+   "points": 1
+  },
+  {
+   "id": "onet-17-2199-05-08",
+   "skillId": "excel",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 2,
+   "prompt": "Your Excel test log lists cycle times for four machine stations. Which chart best compares the median and spread of each station?",
+   "options": [
+    "Box and whisker chart",
+    "Pie chart dividing total time across stations",
+    "Single-line sparkline with no axis labels",
+    "3D funnel chart ordered by station letter"
+   ],
+   "answerIndex": 0,
+   "explanation": "A box and whisker plot displays median, quartiles, and outliers clearly.",
+   "points": 1
+  },
+  {
+   "id": "onet-17-2199-05-09",
+   "skillId": "sw-autodesk-autocad",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 2,
+   "prompt": "In AutoCAD, you prepare a machined bracket drawing for the shop floor. Which feature creates scaled front, top, and side views?",
+   "options": [
+    "Drawing three different copies manually at tiny sizes",
+    "Stretching the model space geometry until it fits paper",
+    "Layout viewports",
+    "Placing all views on top of each other on one layer"
+   ],
+   "answerIndex": 2,
+   "explanation": "Layout viewports display model geometry cleanly at exact drawing scales.",
+   "points": 1
+  },
+  {
+   "id": "onet-17-2199-05-10",
+   "skillId": "sw-autodesk-autocad",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 3,
+   "prompt": "You update a repeating motor-mount drawing in AutoCAD and need every title block date updated together. Which tool helps?",
+   "options": [
+    "Attributed blocks",
+    "Plain single-line text copied onto every single sheet",
+    "Raster image screenshots pasted inside each corner",
+    "Hatch patterns scaled down to look like numbers"
+   ],
+   "answerIndex": 0,
+   "explanation": "Attributed blocks let you update shared title-block data consistently.",
+   "points": 1
+  },
+  {
+   "id": "onet-17-2199-05-11",
+   "skillId": "onet-engineering-and-technology",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 1,
+   "prompt": "In a mechatronic system, what is the primary job of an encoder mounted on a servo motor?",
+   "options": [
+    "Supply high-current AC power to turn the gearbox",
+    "Store hydraulic fluid under pressure for emergency braking",
+    "Cool the motor windings by forcing ambient air through",
+    "Report shaft position"
+   ],
+   "answerIndex": 3,
+   "explanation": "Encoders feed shaft position and speed back to the controller.",
+   "points": 1
+  },
+  {
+   "id": "onet-17-2199-05-12",
+   "skillId": "onet-engineering-and-technology",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 2,
+   "prompt": "Why do designers place a flyback diode across an inductive DC relay coil?",
+   "options": [
+    "Double the steady DC voltage applied to the relay coil",
+    "Make the relay switch ten times slower on purpose",
+    "Convert the DC coil input into three-phase AC power",
+    "Block voltage spikes"
+   ],
+   "answerIndex": 3,
+   "explanation": "A flyback diode suppresses reverse voltage spikes when the coil turns off.",
+   "points": 1
+  },
+  {
+   "id": "onet-17-2199-05-13",
+   "skillId": "onet-complex-problem-solving",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 2,
+   "prompt": "A conveyor motor stalls intermittently only when ambient temperature rises in the afternoon. What is your best troubleshooting step?",
+   "options": [
+    "Immediately rewrite the entire PLC program from scratch",
+    "Check thermal load and cooling",
+    "Replace the optical bottle sensor on the exit rail",
+    "Paint the steel conveyor frame a brighter color"
+   ],
+   "answerIndex": 1,
+   "explanation": "Afternoon stalls point to overheating, thermal overload trips, or degraded cooling.",
+   "points": 1
+  },
+  {
+   "id": "onet-17-2199-05-14",
+   "skillId": "onet-complex-problem-solving",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 3,
+   "prompt": "During integration testing, an actuator moves 5 mm short of its target every cycle. How should you diagnose the error?",
+   "options": [
+    "Increase supply air pressure above the cylinder rating",
+    "Bypass the emergency stop circuit to test faster speeds",
+    "Delete the homing routine from the startup sequence",
+    "Check encoder and calibration"
+   ],
+   "answerIndex": 3,
+   "explanation": "A repeatable 5 mm offset indicates a calibration, homing, or scaling error.",
+   "points": 1
+  },
+  {
+   "id": "onet-17-2199-05-15",
+   "skillId": "work-4-a-1-b-2-l-2",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 1,
+   "prompt": "When testing an integrated servo press, you measure both position accuracy and applied force. What confirms the system meets spec?",
+   "options": [
+    "Listening for whether the press sounds quieter than yesterday",
+    "Passing defined test limits",
+    "Running one unloaded cycle with the safety door open",
+    "Checking that the cabinet paint has no minor scratches"
+   ],
+   "answerIndex": 1,
+   "explanation": "Acceptance requires measured values falling inside specified accuracy and force tolerances.",
+   "points": 1
+  },
+  {
+   "id": "onet-17-2199-05-16",
+   "skillId": "work-4-a-1-b-2-l-2",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 2,
+   "prompt": "After upgrading firmware on a robot controller, what test must you run before releasing it to production?",
+   "options": [
+    "Skip testing if the software compiled with zero warnings",
+    "Test only the indicator LED on the front control panel",
+    "Full integration regression test",
+    "Run the arm at double rated speed without a workpiece"
+   ],
+   "answerIndex": 2,
+   "explanation": "Regression testing verifies all motion, sensor, and safety functions after firmware changes.",
+   "points": 1
+  },
+  {
+   "id": "onet-17-2199-05-17",
+   "skillId": "work-4-a-3-b-2-e-1",
+   "form": "A",
+   "type": "short",
+   "difficulty": 2,
+   "prompt": "List three essential components to specify when designing a closed-loop electromechanical positioning system.",
+   "checklist": [
+    "Actuator and drive sized for required force, speed, and stroke",
+    "Position or velocity feedback sensor matched to target accuracy",
+    "Controller, safety interlocks, and power protection circuits"
+   ],
+   "points": 3
+  },
+  {
+   "id": "onet-17-2199-05-18",
+   "skillId": "work-4-a-3-b-2-c-1",
+   "form": "A",
+   "type": "short",
+   "difficulty": 2,
+   "prompt": "Describe three design priorities for an automated industrial assembly station handling fragile parts.",
+   "checklist": [
+    "Gentle, repeatable gripping and controlled acceleration profiles",
+    "Clear sensor verification at each transfer step to prevent jams",
+    "Ergonomic operator access paired with interlocked safety guarding"
+   ],
+   "points": 3
+  },
+  {
+   "id": "onet-17-2199-05-19",
+   "skillId": "excel",
+   "form": "A",
+   "type": "short",
+   "difficulty": 2,
+   "prompt": "Explain three Excel steps to evaluate 100 test cycles of cycle-time data from a new automated station.",
+   "checklist": [
+    "Enter raw cycle times and filter out invalid startup or faulted runs",
+    "Compute average, standard deviation, and maximum cycle time",
+    "Plot a trend or histogram to check stability against target throughput"
+   ],
+   "points": 3
+  },
+  {
+   "id": "onet-17-2199-05-20",
+   "skillId": "work-4-a-2-b-2-o-18",
+   "form": "A",
+   "type": "practical",
+   "difficulty": 3,
+   "prompt": "Practical task: Create a clear set of graphical representation documents for a custom motorized conveyor roller assembly.",
+   "checklist": [
+    "Select standard orthographic views (front, side, top) plus an isometric view",
+    "Include an exploded assembly view showing bearings, shaft, motor, and fasteners",
+    "Add a complete bill of materials table with part numbers and quantities",
+    "Apply critical dimensions, fits, and geometric tolerances needed for manufacturing",
+    "Verify title block metadata, revision control, scale, and units before issuing"
+   ],
+   "points": 5
+  }
+ ]
+}

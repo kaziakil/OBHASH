@@ -1,0 +1,336 @@
+{
+ "roleId": "onet-17-3024-00",
+ "reviewed": false,
+ "questions": [
+  {
+   "id": "onet-17-3024-00-01",
+   "skillId": "work-4-a-1-b-2-l-2",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 2,
+   "prompt": "Which instrument lets you view how a sensor's voltage signal changes shape over time?",
+   "options": [
+    "Clamp meter used to measure steady AC current",
+    "Feeler gauge used to check mechanical gaps",
+    "Oscilloscope",
+    "Torque wrench used to tighten mounting bolts"
+   ],
+   "answerIndex": 2,
+   "explanation": "An oscilloscope plots voltage amplitude versus time.",
+   "points": 1
+  },
+  {
+   "id": "onet-17-3024-00-02",
+   "skillId": "work-4-a-1-b-2-l-2",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 3,
+   "prompt": "An automated actuator stops short of its target position. Which test checks if the mechanical slide is binding?",
+   "options": [
+    "Move the slide manually",
+    "Increase the power supply voltage immediately",
+    "Replace the main programmable logic controller",
+    "Rewrite the motion control software sequence"
+   ],
+   "answerIndex": 0,
+   "explanation": "Manual movement with power off reveals physical binding.",
+   "points": 1
+  },
+  {
+   "id": "onet-17-3024-00-03",
+   "skillId": "work-4-a-2-b-2-b-1",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 1,
+   "prompt": "In PLC ladder logic, what does a normally open (NO) contact instruction do?",
+   "options": [
+    "Blocks logic whenever the input bit is TRUE",
+    "Converts an analog voltage to a digital word",
+    "Stores a numeric count value inside memory",
+    "Passes logic when TRUE"
+   ],
+   "answerIndex": 3,
+   "explanation": "A normally open contact conducts logic when its tag is TRUE.",
+   "points": 1
+  },
+  {
+   "id": "onet-17-3024-00-04",
+   "skillId": "work-4-a-2-b-2-b-1",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 2,
+   "prompt": "When writing a simple control script, what is the purpose of a loop?",
+   "options": [
+    "Permanently stop the machine from running",
+    "Delete stored calibration data from memory",
+    "Convert hardware wiring into a schematic diagram",
+    "Repeat instructions"
+   ],
+   "answerIndex": 3,
+   "explanation": "Loops repeat a block of code while a condition holds.",
+   "points": 1
+  },
+  {
+   "id": "onet-17-3024-00-05",
+   "skillId": "work-4-a-1-a-1-b-8",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 2,
+   "prompt": "On a pneumatic schematic, what symbol represents a double-acting cylinder?",
+   "options": [
+    "Circle with a diagonal arrow across the middle",
+    "Rectangle with two ports",
+    "Triangle pointing toward an open exhaust line",
+    "Zigzag line representing an electrical resistance"
+   ],
+   "answerIndex": 1,
+   "explanation": "Double-acting cylinders have two air ports to extend and retract.",
+   "points": 1
+  },
+  {
+   "id": "onet-17-3024-00-06",
+   "skillId": "work-4-a-1-a-1-b-8",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 3,
+   "prompt": "Before replacing a servo drive, what should you inspect in the maintenance manual?",
+   "options": [
+    "Paint color code for the outer cabinet door",
+    "Parameter backup steps",
+    "Original purchase invoice number for accounting",
+    "Office phone directory for the facility manager"
+   ],
+   "answerIndex": 1,
+   "explanation": "Backing up parameters ensures the replacement drive works properly.",
+   "points": 1
+  },
+  {
+   "id": "onet-17-3024-00-07",
+   "skillId": "onet-computers-and-electronics",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 1,
+   "prompt": "Which protocol is commonly used to connect industrial sensors and controllers over a network?",
+   "options": [
+    "HTML used to format text on web pages",
+    "MP3 used to compress digital audio recordings",
+    "JPEG used to store photographic image files",
+    "Ethernet/IP"
+   ],
+   "answerIndex": 3,
+   "explanation": "Ethernet/IP is a standard industrial automation protocol.",
+   "points": 1
+  },
+  {
+   "id": "onet-17-3024-00-08",
+   "skillId": "onet-computers-and-electronics",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 2,
+   "prompt": "What does an optical encoder mounted on a motor shaft measure?",
+   "options": [
+    "Internal winding temperature of the motor",
+    "Shaft position and speed",
+    "Air pressure inside the pneumatic supply line",
+    "Total AC voltage entering the factory panel"
+   ],
+   "answerIndex": 1,
+   "explanation": "Encoders convert rotational motion into digital position/speed pulses.",
+   "points": 1
+  },
+  {
+   "id": "onet-17-3024-00-09",
+   "skillId": "onet-mechanical",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 2,
+   "prompt": "Which mechanical component converts rotary motor motion into smooth linear motion?",
+   "options": [
+    "Ball screw",
+    "Flexible shaft coupling used to align shafts",
+    "Spur gear pair used to change rotary speed",
+    "Timing belt used to link two parallel pulleys"
+   ],
+   "answerIndex": 0,
+   "explanation": "A ball screw drives a nut linearly as the screw rotates.",
+   "points": 1
+  },
+  {
+   "id": "onet-17-3024-00-10",
+   "skillId": "onet-mechanical",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 3,
+   "prompt": "Why is a mechanical coupling installed between a motor shaft and a driven load?",
+   "options": [
+    "Compensate for misalignment",
+    "Double the electrical voltage to the motor",
+    "Eliminate the need for mounting bolts entirely",
+    "Filter high-frequency electrical noise on lines"
+   ],
+   "answerIndex": 0,
+   "explanation": "Couplings transmit torque while absorbing slight shaft misalignment.",
+   "points": 1
+  },
+  {
+   "id": "onet-17-3024-00-11",
+   "skillId": "onet-operations-monitoring",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 1,
+   "prompt": "During normal operation, a hydraulic pump starts making a loud whining noise and feels very hot. What should you check first?",
+   "options": [
+    "Control panel screen brightness and contrast settings",
+    "Ethernet cable length running to the PLC",
+    "Fluid level and suction filter",
+    "Keyboard layout connected to the operator station"
+   ],
+   "answerIndex": 2,
+   "explanation": "Low fluid or a clogged suction filter causes cavitation and whining.",
+   "points": 1
+  },
+  {
+   "id": "onet-17-3024-00-12",
+   "skillId": "onet-operations-monitoring",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 2,
+   "prompt": "A conveyor motor's vibration reading suddenly spikes above its baseline trend. What is the best response?",
+   "options": [
+    "Ignore it until the motor stops turning",
+    "Turn off the vibration alarm permanently",
+    "Schedule inspection",
+    "Increase conveyor speed to clear the vibration"
+   ],
+   "answerIndex": 2,
+   "explanation": "Rising vibration indicates bearing wear or misalignment before failure.",
+   "points": 1
+  },
+  {
+   "id": "onet-17-3024-00-13",
+   "skillId": "work-4-a-3-b-2-e-1",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 2,
+   "prompt": "When designing a protective guard around a moving belt drive, what is the primary goal?",
+   "options": [
+    "Make the machine look more modern and sleek",
+    "Trap heat inside the motor housing for warmth",
+    "Prevent operator contact",
+    "Reduce the electrical current drawn by the drive"
+   ],
+   "answerIndex": 2,
+   "explanation": "Machine guarding keeps hands and clothing away from pinch points.",
+   "points": 1
+  },
+  {
+   "id": "onet-17-3024-00-14",
+   "skillId": "work-4-a-3-b-2-e-1",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 3,
+   "prompt": "Which factor is most important when selecting a stepper motor for a positioning stage?",
+   "options": [
+    "Paint finish color on the motor housing",
+    "Weight of the shipping box used by vendors",
+    "Length of the printed instruction manual booklet",
+    "Holding torque"
+   ],
+   "answerIndex": 3,
+   "explanation": "Holding torque ensures the motor can move and hold the load.",
+   "points": 1
+  },
+  {
+   "id": "onet-17-3024-00-15",
+   "skillId": "work-4-a-3-b-5-c-4",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 1,
+   "prompt": "What is the purpose of an ESD wrist strap when handling a circuit board?",
+   "options": [
+    "Prevent static discharge",
+    "Measure the operating voltage of the board",
+    "Keep the board firmly clamped to the desk",
+    "Clean dust particles off the metal contacts"
+   ],
+   "answerIndex": 0,
+   "explanation": "ESD straps safely ground static charge away from sensitive electronics.",
+   "points": 1
+  },
+  {
+   "id": "onet-17-3024-00-16",
+   "skillId": "work-4-a-3-b-5-c-4",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 2,
+   "prompt": "Which step should you do first before cleaning inside a servo control cabinet?",
+   "options": [
+    "Spray liquid glass cleaner onto the fans",
+    "De-energize and lock out",
+    "Remove all wire labels to clean behind them",
+    "Unplug the Ethernet cable while power is on"
+   ],
+   "answerIndex": 1,
+   "explanation": "Always isolate and lock out power before servicing inside a cabinet.",
+   "points": 1
+  },
+  {
+   "id": "onet-17-3024-00-17",
+   "skillId": "work-4-a-2-b-2-b-1",
+   "form": "A",
+   "type": "short",
+   "difficulty": 2,
+   "prompt": "List 3 things to check before writing or modifying a PLC program.",
+   "checklist": [
+    "Confirm exact I/O addresses and tag names from schematics",
+    "Verify safety interlocks and emergency stop circuits remain hardwired",
+    "Back up the existing working program before making changes"
+   ],
+   "points": 3
+  },
+  {
+   "id": "onet-17-3024-00-18",
+   "skillId": "work-4-a-1-a-1-b-8",
+   "form": "A",
+   "type": "short",
+   "difficulty": 2,
+   "prompt": "List 3 items to review on an assembly drawing before building a mechatronic unit.",
+   "checklist": [
+    "Check fastener types, sizes, and torque specifications",
+    "Verify alignment tolerances and datum references",
+    "Confirm part numbers and orientation for sensors and actuators"
+   ],
+   "points": 3
+  },
+  {
+   "id": "onet-17-3024-00-19",
+   "skillId": "onet-computers-and-electronics",
+   "form": "A",
+   "type": "short",
+   "difficulty": 2,
+   "prompt": "List 3 basic checks to make on a sensor that is not sending a signal to the controller.",
+   "checklist": [
+    "Measure supply voltage at the sensor terminals",
+    "Check wiring continuity and connector seating",
+    "Verify the sensor target is in range and the indicator LED lights"
+   ],
+   "points": 3
+  },
+  {
+   "id": "onet-17-3024-00-20",
+   "skillId": "work-4-a-1-b-2-l-2",
+   "form": "A",
+   "type": "practical",
+   "difficulty": 3,
+   "prompt": "Practical task: Test a newly assembled motor-and-sensor electromechanical axis before handing it over.",
+   "checklist": [
+    "Verify wiring, mechanical fasteners, and guards with power off",
+    "Power up and confirm no fault codes or abnormal noises",
+    "Test home/limit sensors to confirm they trigger the controller",
+    "Run slow manual jogs across the full travel range to check smooth motion",
+    "Record baseline speed, current, and sensor readings in the test log"
+   ],
+   "points": 5
+  }
+ ]
+}

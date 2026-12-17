@@ -1,0 +1,336 @@
+{
+ "roleId": "onet-19-3032-00",
+ "reviewed": false,
+ "questions": [
+  {
+   "id": "onet-19-3032-00-01",
+   "skillId": "work-4-a-4-b-6-e-10",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 2,
+   "prompt": "A retail chain sees high turnover among new store clerks after 60 days. Management wants to add a personality test to hiring. What should you advise first?",
+   "options": [
+    "Buy the most popular personality test and start using it today",
+    "Require a minimum college degree for all store clerk applicants",
+    "Raise starting pay across every location without reviewing exit data",
+    "Analyze the job tasks and exit reasons before picking a test"
+   ],
+   "answerIndex": 3,
+   "explanation": "A test only helps if it measures traits linked to the actual job and turnover cause. Buying a popular test first risks wasting money and rejecting good candidates.",
+   "points": 1
+  },
+  {
+   "id": "onet-19-3032-00-02",
+   "skillId": "work-4-a-4-b-6-e-10",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 3,
+   "prompt": "Two departments have different performance rating scales. One manager gives mostly high scores, and the other gives mostly average scores. What should you recommend to leadership?",
+   "options": [
+    "Average both departments together without changing the rating forms",
+    "Tell the strict manager to raise scores by one full level",
+    "Calibrate raters using shared examples of each performance level",
+    "Remove ratings completely and rely only on senior staff opinions"
+   ],
+   "answerIndex": 2,
+   "explanation": "Calibration aligns managers on what each score means using clear work examples. Telling one manager to raise scores simply hides the measurement problem.",
+   "points": 1
+  },
+  {
+   "id": "onet-19-3032-00-03",
+   "skillId": "work-4-a-2-b-2-s-3",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 1,
+   "prompt": "You are designing a survey to measure employee burnout across a company. Which step helps ensure the questions actually measure burnout?",
+   "options": [
+    "Ask only senior managers to fill out the survey form",
+    "Pilot the items with a small group and check feedback",
+    "Keep every question completely open ended for long essays",
+    "Use the shortest wording possible with no rating labels"
+   ],
+   "answerIndex": 1,
+   "explanation": "A pilot test shows whether workers understand the items as intended before a full launch. Asking only managers misses how frontline staff experience the questions.",
+   "points": 1
+  },
+  {
+   "id": "onet-19-3032-00-04",
+   "skillId": "work-4-a-2-b-2-s-3",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 2,
+   "prompt": "A company wants to compare productivity before and after a new training course. What research design gives the strongest evidence that training caused any gain?",
+   "options": [
+    "Measure scores only after the training course ends",
+    "Ask trainees if they enjoyed the instructor style",
+    "Compare top performers to new hires after training",
+    "Pre-post scores with an untrained control group"
+   ],
+   "answerIndex": 3,
+   "explanation": "A control group and pre-post measures help separate training effects from other workplace changes. Asking trainees if they enjoyed the course only measures reaction, not learning.",
+   "points": 1
+  },
+  {
+   "id": "onet-19-3032-00-05",
+   "skillId": "work-4-a-1-a-1-i-3",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 2,
+   "prompt": "You study whether flexible hours reduce sick days. The data shows teams with flexible hours take fewer sick days, even though both groups have high morale. What should you conclude?",
+   "options": [
+    "Flexible hours definitely caused fewer sick days for every worker",
+    "There is a link, but other unmeasured factors could explain it",
+    "Sick days and morale are always unrelated in office teams",
+    "The study failed because morale was not lower in either group"
+   ],
+   "answerIndex": 1,
+   "explanation": "Observational links show association rather than proof of cause, because job type or health differences may affect results. Claiming definite causation overstates what the data supports.",
+   "points": 1
+  },
+  {
+   "id": "onet-19-3032-00-06",
+   "skillId": "work-4-a-1-a-1-i-3",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 3,
+   "prompt": "Your engagement survey has a 25% response rate, mostly from one headquarters team. Field workers barely replied. How should you handle the findings?",
+   "options": [
+    "Report the averages as true for the entire company workforce",
+    "Delete the headquarters answers so the sample looks more balanced",
+    "Note the sampling bias and avoid generalizing to field workers",
+    "Double the weight of every field answer without collecting more"
+   ],
+   "answerIndex": 2,
+   "explanation": "Low response from one group introduces bias, so results cannot represent everyone. Treating headquarters data as company-wide would mislead leadership decisions.",
+   "points": 1
+  },
+  {
+   "id": "onet-19-3032-00-07",
+   "skillId": "onet-personnel-and-human-resources",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 1,
+   "prompt": "You are building a structured interview for a sales role. What practice makes the interview fairest across candidates?",
+   "options": [
+    "Ask every candidate the same job-related questions",
+    "Let each interviewer pick questions based on the applicant resume",
+    "End interviews early when a candidate gives a great first impression",
+    "Skip scoring guides so managers can rely on personal gut feel"
+   ],
+   "answerIndex": 0,
+   "explanation": "Standard questions and scoring guides reduce bias and improve consistency across applicants. Letting each interviewer improvise makes fair comparison impossible.",
+   "points": 1
+  },
+  {
+   "id": "onet-19-3032-00-08",
+   "skillId": "onet-personnel-and-human-resources",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 2,
+   "prompt": "A hiring test screens out one demographic group at a much lower rate than another. What is your first professional step?",
+   "options": [
+    "Ignore the gap because the test was bought from a large vendor",
+    "Stop using all hiring assessments across every role in the firm",
+    "Check if the test is job-related and look for fairer alternatives",
+    "Adjust passing scores privately without documenting the policy"
+   ],
+   "answerIndex": 2,
+   "explanation": "When adverse impact appears, practitioners verify job-related validity and search for less biased options. Ignoring the gap leaves unfairness unchecked.",
+   "points": 1
+  },
+  {
+   "id": "onet-19-3032-00-09",
+   "skillId": "onet-psychology",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 2,
+   "prompt": "A manager likes one employee who is very punctual, so the manager gives that employee top ratings on teamwork and sales too. Which rating error is this?",
+   "options": [
+    "Central tendency error",
+    "Recency bias error",
+    "Halo effect error",
+    "Contrast effect error"
+   ],
+   "answerIndex": 2,
+   "explanation": "The halo effect happens when one positive trait colors ratings of unrelated job areas. Central tendency refers to giving everyone middle scores.",
+   "points": 1
+  },
+  {
+   "id": "onet-19-3032-00-10",
+   "skillId": "onet-psychology",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 3,
+   "prompt": "A team meets every deadline when given clear goals and regular feedback, even without cash bonuses. Which motivation principle best explains this?",
+   "options": [
+    "Goal clarity and feedback support intrinsic motivation and task focus",
+    "People only work well when they fear losing their job security",
+    "Cash bonuses reduce performance on every type of workplace task",
+    "Teams always ignore deadlines unless managers micromanage daily"
+   ],
+   "answerIndex": 0,
+   "explanation": "Clear goals and constructive feedback direct effort and reinforce progress without needing constant cash rewards. Fear-based management harms trust and long-term performance.",
+   "points": 1
+  },
+  {
+   "id": "onet-19-3032-00-11",
+   "skillId": "onet-reading-comprehension",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 1,
+   "prompt": "A policy draft states: \"Staff must finish safety training before operating heavy tools, and managers must log completion within three days.\" What must happen first?",
+   "options": [
+    "Managers log completion in the system before training begins",
+    "Staff finish safety training before using any heavy tools",
+    "Heavy tools are tested by managers for three full days",
+    "Training is delayed until three days after tools are used"
+   ],
+   "answerIndex": 1,
+   "explanation": "The sentence places training completion strictly before operating tools. Logging happens after training, within three days.",
+   "points": 1
+  },
+  {
+   "id": "onet-19-3032-00-12",
+   "skillId": "onet-reading-comprehension",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 2,
+   "prompt": "A report says: \"Although call handle time dropped 12%, customer repeat calls rose 9% after the new script launched.\" What is the main takeaway?",
+   "options": [
+    "The new script solved all customer service issues completely",
+    "Faster calls may be lowering resolution quality for customers",
+    "Customers stopped calling back after the new script started",
+    "Call center staff need no further coaching on the script"
+   ],
+   "answerIndex": 1,
+   "explanation": "Shorter calls paired with more repeat calls suggest problems are not being solved on the first try. Focusing only on handle time misses the negative trend.",
+   "points": 1
+  },
+  {
+   "id": "onet-19-3032-00-13",
+   "skillId": "work-4-a-1-a-1-l-3",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 2,
+   "prompt": "You are interviewing warehouse workers to build a job analysis. How should you gather the most accurate picture of their daily work?",
+   "options": [
+    "Combine direct observation with interviews of experienced workers",
+    "Read only the old job posting written five years ago",
+    "Interview only the vice president who rarely visits the floor",
+    "Send a five-question poll and skip observing any tasks"
+   ],
+   "answerIndex": 0,
+   "explanation": "Observing actual tasks and interviewing incumbents captures both physical duties and unspoken steps. Old postings or distant executives often miss daily realities.",
+   "points": 1
+  },
+  {
+   "id": "onet-19-3032-00-14",
+   "skillId": "work-4-a-1-a-1-l-3",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 3,
+   "prompt": "Employees fear retaliation if they criticize management on an annual survey. Which step best protects honest responses?",
+   "options": [
+    "Use anonymous collection and report only combined group results",
+    "Ask managers to collect paper forms directly from their teams",
+    "Require employee ID numbers so you can check who answered",
+    "Share raw written comments with team leaders right away"
+   ],
+   "answerIndex": 0,
+   "explanation": "Anonymity and aggregated reporting protect individual identities and encourage candid feedback. Collecting forms through managers or sharing raw comments destroys trust.",
+   "points": 1
+  },
+  {
+   "id": "onet-19-3032-00-15",
+   "skillId": "work-4-a-2-b-1-i-1",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 1,
+   "prompt": "A company is moving to a new hybrid work policy. What helps reduce confusion during the first month?",
+   "options": [
+    "Wait for staff to guess the new office schedule rules",
+    "Change the policy silently without sending any email notice",
+    "Let every manager invent separate rules with no guideline",
+    "Share clear written guidelines and hold a Q and A session"
+   ],
+   "answerIndex": 3,
+   "explanation": "Clear documentation and open Q and A sessions align expectations and answer edge cases early. Silent changes create frustration and uneven practices.",
+   "points": 1
+  },
+  {
+   "id": "onet-19-3032-00-16",
+   "skillId": "work-4-a-2-b-1-i-1",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 2,
+   "prompt": "After launching a new peer-feedback tool, adoption drops sharply in week four. What should you do next?",
+   "options": [
+    "Force compliance with automatic penalties for missing logs",
+    "Delete the tool right away and return to old habits",
+    "Send longer reminder emails every single morning",
+    "Gather user feedback to find barriers and adjust the process"
+   ],
+   "answerIndex": 3,
+   "explanation": "Finding practical barriers such as time burden or unclear value lets you fix the workflow. Penalties often create superficial compliance without real benefit.",
+   "points": 1
+  },
+  {
+   "id": "onet-19-3032-00-17",
+   "skillId": "work-4-a-2-b-2-s-3",
+   "form": "A",
+   "type": "short",
+   "difficulty": 2,
+   "prompt": "Management wants to know if a new onboarding program improves 90-day retention. In 2 to 5 sentences, describe how you would measure whether the program works.",
+   "checklist": [
+    "Defines clear outcome measures such as 90-day retention rate",
+    "Compares the new cohort against a baseline or control group",
+    "Notes at least one control factor such as role type or location"
+   ],
+   "points": 3
+  },
+  {
+   "id": "onet-19-3032-00-18",
+   "skillId": "work-4-a-1-a-1-i-3",
+   "form": "A",
+   "type": "short",
+   "difficulty": 2,
+   "prompt": "You ran a focus group with ten customer support agents about stress. In 2 to 5 sentences, explain how you would analyze and report the findings accurately.",
+   "checklist": [
+    "Groups responses into recurring themes across participants",
+    "Protects participant confidentiality by avoiding identifying details",
+    "States that a small group provides insights rather than company-wide proof"
+   ],
+   "points": 3
+  },
+  {
+   "id": "onet-19-3032-00-19",
+   "skillId": "onet-personnel-and-human-resources",
+   "form": "A",
+   "type": "short",
+   "difficulty": 2,
+   "prompt": "You need to design a fair selection process for team leads. In 2 to 5 sentences, name the key steps you would include from job review to final choice.",
+   "checklist": [
+    "Starts with a job analysis to identify required skills and behaviors",
+    "Uses standardized assessment tools such as structured interviews or work samples",
+    "Applies a consistent scoring guide across all candidates"
+   ],
+   "points": 3
+  },
+  {
+   "id": "onet-19-3032-00-20",
+   "skillId": "work-4-a-4-b-6-e-10",
+   "form": "A",
+   "type": "practical",
+   "difficulty": 3,
+   "prompt": "Practical task: A mid-sized tech firm wants to replace annual reviews with quarterly check-ins, but managers worry it will take too much time. List the steps, in order, to advise leadership and roll out the change.",
+   "checklist": [
+    "Reviews current review data and interviews managers and staff on pain points",
+    "Defines clear goals, simple templates, and time expectations for check-ins",
+    "Pilots the new check-in format with one or two volunteer teams first",
+    "Trains managers on giving concise, evidence-based feedback",
+    "Tracks completion, manager time, and staff feedback to adjust before full launch"
+   ],
+   "points": 5
+  }
+ ]
+}

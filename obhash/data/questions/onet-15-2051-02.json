@@ -1,0 +1,336 @@
+{
+ "roleId": "onet-15-2051-02",
+ "reviewed": false,
+ "questions": [
+  {
+   "id": "onet-15-2051-02-01",
+   "skillId": "work-4-a-2-a-2-a-6",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 2,
+   "prompt": "A trial form has a field for age, and one record shows 250. What should you do?",
+   "options": [
+    "Correct it to 25 because that looks likely",
+    "Delete the record from the study data",
+    "Leave it as it is, since the form was signed",
+    "Raise a query to the site to check the value"
+   ],
+   "answerIndex": 3,
+   "explanation": "Data managers do not change values on a guess. A query to the site lets the person with the source record confirm or correct it.",
+   "points": 1
+  },
+  {
+   "id": "onet-15-2051-02-02",
+   "skillId": "work-4-a-2-a-2-a-6",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 3,
+   "prompt": "Weight is recorded as 70 in kilograms at one site and 154 in pounds at another, in the same column. What is the best fix?",
+   "options": [
+    "Leave both as they are and average them",
+    "Agree one unit, and convert and document the data",
+    "Remove the site with the larger numbers",
+    "Round all values to the nearest ten"
+   ],
+   "answerIndex": 1,
+   "explanation": "Mixed units make the column unusable. A single agreed unit with documented conversion keeps the data correct.",
+   "points": 1
+  },
+  {
+   "id": "onet-15-2051-02-03",
+   "skillId": "work-4-a-2-b-2-f-4",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 1,
+   "prompt": "You design a new form for a trial. Which feature best reduces errors at data entry?",
+   "options": [
+    "Free text for every answer so that nothing is blocked",
+    "Drop-down lists and range checks on fields",
+    "A single large comments field at the end",
+    "Fields that allow any date format to be entered"
+   ],
+   "answerIndex": 1,
+   "explanation": "Controlled choices and range checks stop many mistakes as the data is entered. Free text invites inconsistent entries.",
+   "points": 1
+  },
+  {
+   "id": "onet-15-2051-02-04",
+   "skillId": "work-4-a-2-b-2-f-4",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 2,
+   "prompt": "A logic check should flag a patient whose date of death is before the date of birth. Where is the best place for that check?",
+   "options": [
+    "In a note that staff should read before entering data",
+    "In the database, as an automatic edit check",
+    "In the final report after the study ends",
+    "In the training slides for the study sites"
+   ],
+   "answerIndex": 1,
+   "explanation": "Automatic checks catch the error at the point of entry and every time. Notes and slides rely on people remembering.",
+   "points": 1
+  },
+  {
+   "id": "onet-15-2051-02-05",
+   "skillId": "work-4-a-3-b-1-f-7",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 2,
+   "prompt": "Data from two sites use different codes for 'male' and 'female'. What must you do before combining them?",
+   "options": [
+    "Combine them and let the analyst work it out",
+    "Use the codes from the larger site and delete the others",
+    "Remove the sex column from the combined file",
+    "Map both to one agreed coding and record the mapping"
+   ],
+   "answerIndex": 3,
+   "explanation": "A documented mapping makes the data consistent. Leaving it to the analyst risks wrong results.",
+   "points": 1
+  },
+  {
+   "id": "onet-15-2051-02-06",
+   "skillId": "work-4-a-3-b-1-f-7",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 3,
+   "prompt": "Just before analysis, you find 5% of the visit dates are missing. What is the best action?",
+   "options": [
+    "Fill them with the most common date",
+    "Delete the visits with missing dates quietly",
+    "Start the analysis and mention it in a footnote",
+    "Report the gaps and query the sites"
+   ],
+   "answerIndex": 3,
+   "explanation": "Missing data should be reported and queried where it can be found. Filling or deleting quietly distorts the results.",
+   "points": 1
+  },
+  {
+   "id": "onet-15-2051-02-07",
+   "skillId": "sql",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 1,
+   "prompt": "A table `patients` has patient_id, site and age. Which SQL lists the number of patients per site?",
+   "options": [
+    "SELECT COUNT(site) FROM patients ORDER BY age;",
+    "SELECT site, patient_id FROM patients HAVING COUNT(*);",
+    "SELECT site, COUNT(*) FROM patients GROUP BY site;",
+    "SELECT patients FROM site GROUP BY COUNT;"
+   ],
+   "answerIndex": 2,
+   "explanation": "Group by site and count rows to get patients per site. The others group or count the wrong things.",
+   "points": 1
+  },
+  {
+   "id": "onet-15-2051-02-08",
+   "skillId": "sql",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 2,
+   "prompt": "You must find patients in `patients` that have no row in `visits`. Which SQL idea works?",
+   "options": [
+    "INNER JOIN visits and sort by patient",
+    "LEFT JOIN visits and keep rows where the visit id is NULL",
+    "Select from visits and count the rows",
+    "Delete patients that have visits"
+   ],
+   "answerIndex": 1,
+   "explanation": "A LEFT JOIN keeps all patients, and NULL on the visit side marks those without a visit.",
+   "points": 1
+  },
+  {
+   "id": "onet-15-2051-02-09",
+   "skillId": "excel",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 2,
+   "prompt": "In Excel, you have a list of patient IDs in column A and want to find the repeated ones. Which feature helps most?",
+   "options": [
+    "Conditional formatting for duplicate values",
+    "A chart of the IDs by colour",
+    "Merging all the cells in the column",
+    "Protecting the sheet with a password"
+   ],
+   "answerIndex": 0,
+   "explanation": "Conditional formatting highlights duplicates so you can check them. The other features do not find repeats.",
+   "points": 1
+  },
+  {
+   "id": "onet-15-2051-02-10",
+   "skillId": "excel",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 3,
+   "prompt": "You want the number of visits in column C that are marked 'Missed'. Which formula do you use?",
+   "options": [
+    "=COUNTIF(C:C,\"Missed\")",
+    "=SUM(C:C,\"Missed\")",
+    "=IF(C:C,\"Missed\")",
+    "=FIND(C:C,\"Missed\")"
+   ],
+   "answerIndex": 0,
+   "explanation": "COUNTIF counts cells that equal the text. SUM adds numbers, and IF and FIND do not count matches.",
+   "points": 1
+  },
+  {
+   "id": "onet-15-2051-02-11",
+   "skillId": "onet-computers-and-electronics",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 1,
+   "prompt": "Why should clinical data be stored with an audit trail?",
+   "options": [
+    "To make the database faster to search",
+    "To make the file smaller on the disk",
+    "To record who changed what, when and why",
+    "To remove errors without any need for a check"
+   ],
+   "answerIndex": 2,
+   "explanation": "An audit trail shows every change, which regulators expect. It does not speed up or fix data.",
+   "points": 1
+  },
+  {
+   "id": "onet-15-2051-02-12",
+   "skillId": "onet-computers-and-electronics",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 2,
+   "prompt": "A site sends patient data by ordinary email. What is the best response?",
+   "options": [
+    "Explain the risk and move to secure transfer",
+    "Accept the data, since it has arrived on time",
+    "Delete the email and take no further action",
+    "Forward it to the full study team"
+   ],
+   "answerIndex": 0,
+   "explanation": "Patient data needs a secure route. Explaining and moving to a safe method protects the patients and the study.",
+   "points": 1
+  },
+  {
+   "id": "onet-15-2051-02-13",
+   "skillId": "onet-customer-and-personal-service",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 2,
+   "prompt": "A study nurse calls to say your data query is unclear. What do you do?",
+   "options": [
+    "Tell the nurse to read the query again",
+    "Close the query as answered",
+    "Send the same query again with 'urgent' added",
+    "Listen and reword the query"
+   ],
+   "answerIndex": 3,
+   "explanation": "A clear query gets a useful answer. Listening and rewording is better than pressing or closing it.",
+   "points": 1
+  },
+  {
+   "id": "onet-15-2051-02-14",
+   "skillId": "onet-customer-and-personal-service",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 3,
+   "prompt": "A site has 40 open queries and says it has no time. What is the best step?",
+   "options": [
+    "Close all the queries so that the report looks good",
+    "Tell the site its data will be removed from the study",
+    "Agree a plan and do the key ones first",
+    "Wait until the end of the study"
+   ],
+   "answerIndex": 2,
+   "explanation": "Helping the site to prioritise keeps the data clean and the relationship good. Closing queries hides problems.",
+   "points": 1
+  },
+  {
+   "id": "onet-15-2051-02-15",
+   "skillId": "critical-thinking",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 1,
+   "prompt": "Two reports show different numbers of patients, 480 and 492. How do you find out which is correct?",
+   "options": [
+    "Use the larger number, since it includes more",
+    "Use the smaller number, since it is safer",
+    "Check each report’s rules against the database",
+    "Use the average of the two numbers"
+   ],
+   "answerIndex": 2,
+   "explanation": "Different definitions or dates often explain a gap. Checking the rules against the database shows which is right.",
+   "points": 1
+  },
+  {
+   "id": "onet-15-2051-02-16",
+   "skillId": "critical-thinking",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 2,
+   "prompt": "A programmer says a data check 'can never fail', but you see a failing case in a test. What do you conclude?",
+   "options": [
+    "The check or its assumptions are wrong, so review it",
+    "The test data is wrong because the check never fails",
+    "The check is perfect and should not be changed",
+    "The case does not matter, since it is rare"
+   ],
+   "answerIndex": 0,
+   "explanation": "A real counterexample shows the claim is false. Evidence should change the belief, not the other way round.",
+   "points": 1
+  },
+  {
+   "id": "onet-15-2051-02-17",
+   "skillId": "work-4-a-2-b-2-f-4",
+   "form": "A",
+   "type": "short",
+   "difficulty": 2,
+   "prompt": "A new study starts and you must plan a database for its data. Explain what you would do to make sure it will hold correct data.",
+   "checklist": [
+    "Gathers the data to be collected from the protocol and designs forms and fields to match",
+    "Adds checks, such as ranges, required fields and logic between fields",
+    "Tests the database with sample data and gets approval before data entry starts"
+   ],
+   "points": 3
+  },
+  {
+   "id": "onet-15-2051-02-18",
+   "skillId": "work-4-a-3-b-1-f-7",
+   "form": "A",
+   "type": "short",
+   "difficulty": 2,
+   "prompt": "Data from three sites will be combined for analysis. Explain how you would prepare it.",
+   "checklist": [
+    "Checks the structure, units and codes of each site and maps them to one standard",
+    "Cleans errors and resolves queries, and records every change",
+    "Checks the final data against the sources and locks the database before analysis"
+   ],
+   "points": 3
+  },
+  {
+   "id": "onet-15-2051-02-19",
+   "skillId": "sql",
+   "form": "A",
+   "type": "short",
+   "difficulty": 2,
+   "prompt": "Management asks for the number of patients with at least one missed visit, by site, from a SQL database. Explain how you would find it.",
+   "checklist": [
+    "Identifies the table and the field that records missed visits",
+    "Uses a filter on missed visits and groups by site, counting each patient once",
+    "Checks the result, for example against a sample or another query"
+   ],
+   "points": 3
+  },
+  {
+   "id": "onet-15-2051-02-20",
+   "skillId": "work-4-a-2-a-2-a-6",
+   "form": "A",
+   "type": "practical",
+   "difficulty": 3,
+   "prompt": "Practical task: At the end of a study, you must check the quality of the data before it is locked. Describe, in order, how you would do it.",
+   "checklist": [
+    "Runs all the checks and lists the open errors and queries",
+    "Gets answers from the sites and updates the data, with an audit trail",
+    "Compares key fields with the source records on a sample",
+    "Reviews missing, unusual or inconsistent values and documents decisions",
+    "Gets sign-off, locks the database and records the final state"
+   ],
+   "points": 5
+  }
+ ]
+}

@@ -1,0 +1,336 @@
+{
+ "roleId": "onet-19-2021-00",
+ "reviewed": false,
+ "questions": [
+  {
+   "id": "onet-19-2021-00-01",
+   "skillId": "work-4-a-2-b-2-u-1",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 2,
+   "prompt": "When building a numerical weather prediction model, why divide the atmosphere into a three-dimensional grid of cells?",
+   "options": [
+    "To make satellite photographs appear slightly more colorful",
+    "Solve equations numerically",
+    "To avoid using any real thermometer measurements",
+    "To permanently freeze air movement between adjacent cells"
+   ],
+   "answerIndex": 1,
+   "explanation": "Discretization allows computers to approximate fluid equations step by step.",
+   "points": 1
+  },
+  {
+   "id": "onet-19-2021-00-02",
+   "skillId": "work-4-a-2-b-2-u-1",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 3,
+   "prompt": "Forecast models often run an ensemble of slightly different starting conditions. What is the main advantage of ensemble forecasting?",
+   "options": [
+    "Guarantees the exact rainfall amount three months ahead",
+    "Replaces the need for all ground weather stations",
+    "Shows forecast uncertainty",
+    "Reduces computer runtime to under one single second"
+   ],
+   "answerIndex": 2,
+   "explanation": "Ensembles show the range of plausible outcomes and confidence levels.",
+   "points": 1
+  },
+  {
+   "id": "onet-19-2021-00-03",
+   "skillId": "work-4-a-2-a-4-g-5",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 1,
+   "prompt": "On a surface weather map, closely spaced isobars (lines of equal pressure) typically indicate what condition?",
+   "options": [
+    "Completely calm air with zero movement across the region",
+    "Clear sunny skies lasting for the entire next month",
+    "Heavy snow occurring regardless of air temperature",
+    "Stronger winds"
+   ],
+   "answerIndex": 3,
+   "explanation": "Steep pressure gradients drive faster horizontal wind speeds.",
+   "points": 1
+  },
+  {
+   "id": "onet-19-2021-00-04",
+   "skillId": "work-4-a-2-a-4-g-5",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 2,
+   "prompt": "When interpreting Doppler radar reflectivity data, what does a bright red echo band usually signal?",
+   "options": [
+    "Heavy precipitation",
+    "Dry desert dust drifting slowly above the office",
+    "A calm cloudless morning with light morning dew",
+    "Exact air pressure measured at sea level height"
+   ],
+   "answerIndex": 0,
+   "explanation": "Strong radar returns correspond to dense rain, hail, or heavy moisture.",
+   "points": 1
+  },
+  {
+   "id": "onet-19-2021-00-05",
+   "skillId": "work-4-a-1-a-1-h-3",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 2,
+   "prompt": "When conducting climatological research to identify long-term warming trends, why must weather station records span decades?",
+   "options": [
+    "Because thermometers only work once every ten years",
+    "Separates climate from weather",
+    "To hide any extreme storms that happened last summer",
+    "To avoid computing simple monthly average values"
+   ],
+   "answerIndex": 1,
+   "explanation": "Long records filter out short-term natural variability and single-year swings.",
+   "points": 1
+  },
+  {
+   "id": "onet-19-2021-00-06",
+   "skillId": "work-4-a-1-a-1-h-3",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 3,
+   "prompt": "Why do climate scientists adjust historical temperature records when a weather station moves to a new site or changes instruments?",
+   "options": [
+    "To artificially force old winters to look colder",
+    "To delete all records taken before the year 2000",
+    "Ensure consistent baseline",
+    "To avoid plotting data on standard horizontal axes"
+   ],
+   "answerIndex": 2,
+   "explanation": "Homogenization removes artificial jumps caused by non-climatic site changes.",
+   "points": 1
+  },
+  {
+   "id": "onet-19-2021-00-07",
+   "skillId": "onet-mathematics",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 1,
+   "prompt": "If atmospheric pressure drops from 1015 hPa to 995 hPa over 5 hours, what is the average rate of change per hour?",
+   "options": [
+    "-20 hPa per hour by ignoring the five-hour span",
+    "+4 hPa per hour by reversing the starting values",
+    "-5 hPa per hour by dividing the total by four",
+    "-4 hPa per hour"
+   ],
+   "answerIndex": 3,
+   "explanation": "The total change of -20 hPa divided by 5 hours equals -4 hPa per hour.",
+   "points": 1
+  },
+  {
+   "id": "onet-19-2021-00-08",
+   "skillId": "onet-mathematics",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 2,
+   "prompt": "A storm cell moves eastward at 30 kilometers per hour. How far will it travel in 2.5 hours at constant speed?",
+   "options": [
+    "32.5 km by adding the speed and time together",
+    "75 km",
+    "60 km by ignoring the extra half hour of motion",
+    "12 km by dividing the speed by the travel time"
+   ],
+   "answerIndex": 1,
+   "explanation": "Distance equals speed times time, so 30 times 2.5 equals 75 km.",
+   "points": 1
+  },
+  {
+   "id": "onet-19-2021-00-09",
+   "skillId": "onet-physics",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 2,
+   "prompt": "What physical force caused by Earth's rotation deflects moving air currents to the right in the Northern Hemisphere?",
+   "options": [
+    "Magnetic pull from iron ore inside mountain peaks",
+    "Direct tidal friction from passing highway traffic",
+    "Static electricity stored inside thin cirrus clouds",
+    "Coriolis force"
+   ],
+   "answerIndex": 3,
+   "explanation": "The Coriolis effect shapes large-scale wind circulation and storm spin.",
+   "points": 1
+  },
+  {
+   "id": "onet-19-2021-00-10",
+   "skillId": "onet-physics",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 3,
+   "prompt": "Why does rising moist air typically cool and form clouds as it climbs higher in the troposphere?",
+   "options": [
+    "Receives extra direct sunlight from the upper sky",
+    "Collides with solid rock layers floating aloft",
+    "Expands at lower pressure",
+    "Loses all nitrogen gas before reaching the middle"
+   ],
+   "answerIndex": 2,
+   "explanation": "Adiabatic expansion cools rising air until water vapor condenses.",
+   "points": 1
+  },
+  {
+   "id": "onet-19-2021-00-11",
+   "skillId": "onet-reading-comprehension",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 1,
+   "prompt": "You read an aviation weather discussion warning of 'rapid cyclogenesis.' What does this phrase indicate?",
+   "options": [
+    "A week of calm dry fog over flat coastal plains",
+    "Slow melting of mountain snow late in spring",
+    "Fast-strengthening storm",
+    "Normal daily breeze reversing direction at sunset"
+   ],
+   "answerIndex": 2,
+   "explanation": "Rapid cyclogenesis means a low-pressure system is deepening quickly.",
+   "points": 1
+  },
+  {
+   "id": "onet-19-2021-00-12",
+   "skillId": "onet-reading-comprehension",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 2,
+   "prompt": "A climate summary states that a drought anomaly is 'two standard deviations below the historical mean.' What does this convey?",
+   "options": [
+    "Unusually dry",
+    "Slightly wetter than a normal average summer",
+    "Identical to the exact historical average rainfall",
+    "Impossible to compare with any earlier years"
+   ],
+   "answerIndex": 0,
+   "explanation": "Being two standard deviations below indicates a rare, severe deficit.",
+   "points": 1
+  },
+  {
+   "id": "onet-19-2021-00-13",
+   "skillId": "work-4-a-2-a-4-a-4",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 2,
+   "prompt": "When analyzing environmental air quality data collected near an urban highway, why check wind direction alongside pollutant levels?",
+   "options": [
+    "To change the color of the air monitoring station",
+    "To avoid logging the exact time of each sample",
+    "To prove traffic never affects local air quality",
+    "Traces pollution source"
+   ],
+   "answerIndex": 3,
+   "explanation": "Wind direction helps distinguish local emissions from upwind sources.",
+   "points": 1
+  },
+  {
+   "id": "onet-19-2021-00-14",
+   "skillId": "work-4-a-2-a-4-a-4",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 3,
+   "prompt": "You inspect an automated solar radiation dataset and find nighttime readings showing impossible large positive values. What is the first step?",
+   "options": [
+    "Average those values into the midday peak readings",
+    "Flag sensor error",
+    "Delete all daytime records from the entire month",
+    "Publish the raw file without any quality checks"
+   ],
+   "answerIndex": 1,
+   "explanation": "Quality control flags implausible values caused by instrument faults.",
+   "points": 1
+  },
+  {
+   "id": "onet-19-2021-00-15",
+   "skillId": "work-4-a-4-a-3-b-5",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 1,
+   "prompt": "When issuing a severe thunderstorm warning to the public, what communication style works best?",
+   "options": [
+    "Clear and actionable",
+    "Dense paragraphs explaining upper-air equations",
+    "Technical acronyms with no plain-language meaning",
+    "Unformatted raw model grid files attached alone"
+   ],
+   "answerIndex": 0,
+   "explanation": "Plain, urgent guidance helps people take protective steps quickly.",
+   "points": 1
+  },
+  {
+   "id": "onet-19-2021-00-16",
+   "skillId": "work-4-a-4-a-3-b-5",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 2,
+   "prompt": "A member of the public asks why a 30 percent chance of rain still led to a dry afternoon. What is the clearest explanation?",
+   "options": [
+    "Probability not certainty",
+    "The weather radar completely broke before sunrise",
+    "Forecasts only apply to people standing indoors",
+    "Thirty percent means rain only falls at midnight"
+   ],
+   "answerIndex": 0,
+   "explanation": "A 30 percent chance means rain occurs in about 3 out of 10 similar setups.",
+   "points": 1
+  },
+  {
+   "id": "onet-19-2021-00-17",
+   "skillId": "work-4-a-2-a-4-g-5",
+   "form": "A",
+   "type": "short",
+   "difficulty": 2,
+   "prompt": "Explain the key steps you would follow to interpret surface weather maps, satellite imagery, and radar data for a short-term forecast.",
+   "checklist": [
+    "Check synoptic pressure systems, fronts, and wind patterns on surface maps",
+    "Inspect satellite imagery to track cloud cover, moisture, and storm tops",
+    "Use Doppler radar to monitor current precipitation intensity and movement"
+   ],
+   "points": 3
+  },
+  {
+   "id": "onet-19-2021-00-18",
+   "skillId": "work-4-a-1-a-1-h-3",
+   "form": "A",
+   "type": "short",
+   "difficulty": 2,
+   "prompt": "Describe how you would design a climatological study to check whether summer heatwaves have increased in frequency over fifty years.",
+   "checklist": [
+    "Define a clear heatwave threshold using consistent temperature metrics",
+    "Acquire and quality-check long-term homogenized station or reanalysis data",
+    "Analyze trends in frequency, duration, and statistical significance over time"
+   ],
+   "points": 3
+  },
+  {
+   "id": "onet-19-2021-00-19",
+   "skillId": "onet-mathematics",
+   "form": "A",
+   "type": "short",
+   "difficulty": 2,
+   "prompt": "Outline how you would explain the difference between weather and climate to a curious local community group.",
+   "checklist": [
+    "Define weather as short-term daily atmospheric conditions",
+    "Define climate as long-term average patterns and variability over decades",
+    "Use a simple everyday analogy such as mood versus personality"
+   ],
+   "points": 3
+  },
+  {
+   "id": "onet-19-2021-00-20",
+   "skillId": "work-4-a-2-b-2-u-1",
+   "form": "A",
+   "type": "practical",
+   "difficulty": 3,
+   "prompt": "Practical task: Outline your workflow to develop and test a simple numerical model predicting overnight minimum air temperature.",
+   "checklist": [
+    "Select key physical drivers such as sunset temperature, cloud cover, wind, and humidity",
+    "Formulate a simplified mathematical equation linking those inputs to cooling rate",
+    "Gather historical evening and morning observations split into training and test sets",
+    "Run the model on test nights and measure error against actual observed lows",
+    "Refine parameters to reduce bias and document model assumptions and limits"
+   ],
+   "points": 5
+  }
+ ]
+}

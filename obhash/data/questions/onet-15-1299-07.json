@@ -1,0 +1,336 @@
+{
+ "roleId": "onet-15-1299-07",
+ "reviewed": false,
+ "questions": [
+  {
+   "id": "onet-15-1299-07-01",
+   "skillId": "work-4-a-4-a-2-h-6",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 2,
+   "prompt": "A client wants a blockchain to share documents between 3 companies who do not fully trust each other. What should you discuss with them first?",
+   "options": [
+    "Which colours the client wants in the final application",
+    "How many staff the client had last year in the office",
+    "Which coin the client wants to launch in the first month",
+    "Who may write and read, and who runs the nodes"
+   ],
+   "answerIndex": 3,
+   "explanation": "Access and who runs the network decide whether the design fits. Colours, headcount and coins do not shape the architecture.",
+   "points": 1
+  },
+  {
+   "id": "onet-15-1299-07-02",
+   "skillId": "work-4-a-4-a-2-h-6",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 3,
+   "prompt": "A solution architect says the chain needs to handle 5,000 transactions per second. Your design reaches 500. What is the best response?",
+   "options": [
+    "Tell the team the gap and discuss options and trade-offs",
+    "Promise 5,000 and try to fix it after the launch date",
+    "Say nothing until the performance test shows the problem",
+    "Reduce the requirement in the document without telling them"
+   ],
+   "answerIndex": 0,
+   "explanation": "A known gap should be raised early so the team can choose a design, change the target or accept a limit. Hiding it causes bigger problems.",
+   "points": 1
+  },
+  {
+   "id": "onet-15-1299-07-03",
+   "skillId": "work-4-a-3-b-1-b-1",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 1,
+   "prompt": "Which key practice best protects the private key of a wallet that holds company funds?",
+   "options": [
+    "Store it in a text file on the shared company drive",
+    "Send it by email to two colleagues as a backup",
+    "Put it in the source code so the program can find it",
+    "Keep it in a hardware module with limited access"
+   ],
+   "answerIndex": 3,
+   "explanation": "Hardware storage with controlled access keeps the key out of reach. Files, email and source code expose it to many people.",
+   "points": 1
+  },
+  {
+   "id": "onet-15-1299-07-04",
+   "skillId": "work-4-a-3-b-1-b-1",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 2,
+   "prompt": "A smart contract lets anyone call a function that moves funds. What is the problem?",
+   "options": [
+    "It uses too many lines of code to keep it readable",
+    "It is not written in the most popular language of the day",
+    "It runs on a chain that has too many users",
+    "It has no check of who is allowed to call it"
+   ],
+   "answerIndex": 3,
+   "explanation": "Without an access check, anybody can take funds. The other points are style or size, not a security hole.",
+   "points": 1
+  },
+  {
+   "id": "onet-15-1299-07-05",
+   "skillId": "work-4-a-1-b-2-h-2",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 2,
+   "prompt": "You are about to deploy a contract that cannot be changed after release. What must you do first?",
+   "options": [
+    "Deploy it and fix the errors in the next version",
+    "Test it fully and have it reviewed by others",
+    "Deploy it to the main chain to test with real funds",
+    "Skip the review since it has been tested by its author"
+   ],
+   "answerIndex": 1,
+   "explanation": "A contract that cannot be changed must be right before release. Review and tests catch errors that are costly later.",
+   "points": 1
+  },
+  {
+   "id": "onet-15-1299-07-06",
+   "skillId": "work-4-a-1-b-2-h-2",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 3,
+   "prompt": "Your performance test shows throughput drops sharply when 100 nodes join. What is the best next step?",
+   "options": [
+    "Remove all the nodes above 50 and ignore the test",
+    "Find the bottleneck, for example the network or the consensus step",
+    "Make the test shorter so that the drop is not seen",
+    "Buy bigger servers for every node before checking anything"
+   ],
+   "answerIndex": 1,
+   "explanation": "Finding the cause lets you fix it directly. Removing nodes or buying hardware first can waste time and miss the real problem.",
+   "points": 1
+  },
+  {
+   "id": "onet-15-1299-07-07",
+   "skillId": "python-pandas",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 1,
+   "prompt": "In Python, you want to compute the SHA-256 hash of a text string. Which is the right start?",
+   "options": [
+    "import hash, then hash(text, 256).text()",
+    "import hashlib, then hashlib.sha256(text.encode()).hexdigest()",
+    "import sha, then sha.run(text)",
+    "text.hash256() on the string directly"
+   ],
+   "answerIndex": 1,
+   "explanation": "The hashlib module provides sha256, and text must be encoded to bytes first. The others are not real functions.",
+   "points": 1
+  },
+  {
+   "id": "onet-15-1299-07-08",
+   "skillId": "python-pandas",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 2,
+   "prompt": "A Python script that verifies block hashes fails with a type error when it joins a number and a string. What is the fix?",
+   "options": [
+    "Remove the number from the data being hashed",
+    "Change the hash function to another algorithm",
+    "Convert the number to text before joining them",
+    "Wrap the code in a try block to hide the error"
+   ],
+   "answerIndex": 2,
+   "explanation": "A number and text cannot be joined without conversion. Hiding or removing data would change the hash.",
+   "points": 1
+  },
+  {
+   "id": "onet-15-1299-07-09",
+   "skillId": "sql",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 2,
+   "prompt": "A table 'transactions' has the columns sender, receiver and amount. Which SQL gives the total amount sent by each sender?",
+   "options": [
+    "SELECT sender, SUM(amount) FROM transactions GROUP BY sender;",
+    "SELECT sender, amount FROM transactions HAVING SUM(sender);",
+    "SELECT SUM(sender) FROM transactions GROUP BY amount;",
+    "SELECT receiver, COUNT(amount) FROM transactions;"
+   ],
+   "answerIndex": 0,
+   "explanation": "GROUP BY sender with SUM(amount) gives the total per sender. The others group or sum the wrong columns.",
+   "points": 1
+  },
+  {
+   "id": "onet-15-1299-07-10",
+   "skillId": "sql",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 3,
+   "prompt": "You store the blockchain's data in a database for fast search. Which design helps most with queries by wallet address?",
+   "options": [
+    "A single column that holds all fields as one long text",
+    "Deleting older blocks to keep the table small",
+    "Storing each address in a separate database file",
+    "An index on the address column"
+   ],
+   "answerIndex": 3,
+   "explanation": "An index makes address lookups fast. Merging fields or splitting files makes queries slower and harder.",
+   "points": 1
+  },
+  {
+   "id": "onet-15-1299-07-11",
+   "skillId": "onet-computers-and-electronics",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 1,
+   "prompt": "A node is slow to sync with the network. Which hardware is most likely to be the limit?",
+   "options": [
+    "Disk speed and network bandwidth",
+    "The size of the monitor attached to the node",
+    "The colour of the node case in the room",
+    "The number of keys on the keyboard it uses"
+   ],
+   "answerIndex": 0,
+   "explanation": "Syncing means reading, writing and transferring lots of data, so disk and network matter most.",
+   "points": 1
+  },
+  {
+   "id": "onet-15-1299-07-12",
+   "skillId": "onet-computers-and-electronics",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 2,
+   "prompt": "Why is a hardware security module used for signing keys on production blockchain nodes?",
+   "options": [
+    "It makes the chain process transactions many times faster",
+    "It removes the need for any passwords on the nodes",
+    "It keeps keys inside the device so they cannot be copied out",
+    "It makes the stored data smaller and cheaper to hold"
+   ],
+   "answerIndex": 2,
+   "explanation": "An HSM performs signing inside secure hardware, so the key never leaves the device. It does not speed up the chain.",
+   "points": 1
+  },
+  {
+   "id": "onet-15-1299-07-13",
+   "skillId": "onet-engineering-and-technology",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 2,
+   "prompt": "Why do many blockchains require many nodes to agree before a block is final?",
+   "options": [
+    "So that blocks are smaller and quicker to send",
+    "So that each node can keep a different version of the data",
+    "So that no single party can change the record alone",
+    "So that the network needs less electricity to run"
+   ],
+   "answerIndex": 2,
+   "explanation": "Agreement by many parties, called consensus, makes tampering by one party hard. It is not about size or energy.",
+   "points": 1
+  },
+  {
+   "id": "onet-15-1299-07-14",
+   "skillId": "onet-engineering-and-technology",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 3,
+   "prompt": "A system must be fault tolerant, so a few nodes failing do not stop it. Which design supports that?",
+   "options": [
+    "One strong node that holds all the data in one room",
+    "A backup copy that is saved once a year on a disk",
+    "Several nodes in different places that share the same data",
+    "Fewer nodes so that fewer parts can fail in total"
+   ],
+   "answerIndex": 2,
+   "explanation": "Redundant nodes in separate places continue to work when some fail. A single point or an old backup does not.",
+   "points": 1
+  },
+  {
+   "id": "onet-15-1299-07-15",
+   "skillId": "onet-reading-comprehension",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 1,
+   "prompt": "A project note says: 'Funds may be released if two of three approvers sign, unless the amount is over 10,000, when all three must sign.' A payment of 12,000 has two signatures. What happens?",
+   "options": [
+    "The payment is released, since two signatures are enough",
+    "The payment is not released yet",
+    "The payment is released after one more day passes",
+    "The payment is cancelled and cannot be resubmitted"
+   ],
+   "answerIndex": 1,
+   "explanation": "Above 10,000 the rule needs all three signatures. With two, the payment waits for the third.",
+   "points": 1
+  },
+  {
+   "id": "onet-15-1299-07-16",
+   "skillId": "onet-reading-comprehension",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 2,
+   "prompt": "A requirement says: 'The system must log failed sign-ins and alert after 5 failures in a minute.' Which test case checks this?",
+   "options": [
+    "Make 5 failed sign-ins in a minute and check for the alert",
+    "Make 1 failed sign-in and check that it was logged only",
+    "Make 5 correct sign-ins and check that no alert appears",
+    "Check that the log file is more than 1 MB in size"
+   ],
+   "answerIndex": 0,
+   "explanation": "The case should produce the 5 failures in one minute and see the alert. The others do not test the rule.",
+   "points": 1
+  },
+  {
+   "id": "onet-15-1299-07-17",
+   "skillId": "work-4-a-3-b-1-b-1",
+   "form": "A",
+   "type": "short",
+   "difficulty": 2,
+   "prompt": "A new blockchain application stores customer data. Explain how you would add protection against a serious failure or breach.",
+   "checklist": [
+    "Limits what is stored on the chain and keeps personal data off it or encrypted",
+    "Adds monitoring and automatic safeguards, such as pausing the contract, when unusual activity appears",
+    "Plans recovery, such as key rotation and a tested response procedure"
+   ],
+   "points": 3
+  },
+  {
+   "id": "onet-15-1299-07-18",
+   "skillId": "work-4-a-1-b-2-h-2",
+   "form": "A",
+   "type": "short",
+   "difficulty": 2,
+   "prompt": "Before release, explain how you would test the performance of a blockchain network.",
+   "checklist": [
+    "Sets targets for speed, such as transactions per second and confirmation time",
+    "Runs load tests with realistic traffic and node counts, and records results",
+    "Finds the bottlenecks, fixes them and repeats the test"
+   ],
+   "points": 3
+  },
+  {
+   "id": "onet-15-1299-07-19",
+   "skillId": "python-pandas",
+   "form": "A",
+   "type": "short",
+   "difficulty": 2,
+   "prompt": "Write a Python script plan that checks every block in a list to find if any hash does not match its content. Describe it.",
+   "checklist": [
+    "Loops over the blocks in order",
+    "Recomputes each block's hash from its content and compares it with the stored value",
+    "Reports the first mismatch with the block number"
+   ],
+   "points": 3
+  },
+  {
+   "id": "onet-15-1299-07-20",
+   "skillId": "work-4-a-4-a-2-h-6",
+   "form": "A",
+   "type": "practical",
+   "difficulty": 3,
+   "prompt": "Practical task: A client wants a blockchain system to track shipments between five companies. Describe, in order, how you would plan it with the architects and security team.",
+   "checklist": [
+    "Gathers requirements, such as who takes part, what data is shared and how much traffic",
+    "Chooses the type of network and decides who can read, write and run nodes",
+    "Designs key management, access control and what data is kept off the chain",
+    "Plans testing for security and performance, and a review before release",
+    "Documents the design, agrees it with the client and plans operations and support"
+   ],
+   "points": 5
+  }
+ ]
+}

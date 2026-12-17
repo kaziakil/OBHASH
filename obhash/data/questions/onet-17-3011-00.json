@@ -1,0 +1,336 @@
+{
+ "roleId": "onet-17-3011-00",
+ "reviewed": false,
+ "questions": [
+  {
+   "id": "onet-17-3011-00-01",
+   "skillId": "work-4-a-2-b-2-o-3",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 2,
+   "prompt": "When drawing a civil site plan for a new drainage culvert, which line type shows hidden underground pipes?",
+   "options": [
+    "Dashed line",
+    "Thick solid continuous line used for main building exterior walls",
+    "Very thin cross-hatch pattern covering the entire parking lot area",
+    "Wavy freehand line drawn across the edge of the title block"
+   ],
+   "answerIndex": 0,
+   "explanation": "Dashed lines indicate hidden or underground features not visible from above.",
+   "points": 1
+  },
+  {
+   "id": "onet-17-3011-00-02",
+   "skillId": "work-4-a-2-b-2-o-3",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 3,
+   "prompt": "You are drafting a road cross-section showing elevation changes along a hill. What label is essential on the vertical axis?",
+   "options": [
+    "Elevation datum",
+    "The total number of trees planted along the roadside shoulder",
+    "The zip code of the municipal engineering office downtown",
+    "The brand name of the asphalt roller scheduled for paving"
+   ],
+   "answerIndex": 0,
+   "explanation": "An elevation datum provides the reference height for reading slope and cut-or-fill levels.",
+   "points": 1
+  },
+  {
+   "id": "onet-17-3011-00-03",
+   "skillId": "work-4-a-2-a-4-e-1",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 1,
+   "prompt": "A geotechnical report shows soft clay soil where a building foundation was planned. How does this affect the architectural drawings?",
+   "options": [
+    "Keep the shallow footing drawing unchanged to avoid extra drafting",
+    "Move the interior bathroom doors six inches closer to the hallway",
+    "Revise foundation type and depth",
+    "Remove all dimension lines from the structural foundation plan sheet"
+   ],
+   "answerIndex": 2,
+   "explanation": "Soil bearing capacity directly governs foundation design and footing dimensions.",
+   "points": 1
+  },
+  {
+   "id": "onet-17-3011-00-04",
+   "skillId": "work-4-a-2-a-4-e-1",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 2,
+   "prompt": "Checking the project survey shows a planned driveway crosses the property setback line. What should you do?",
+   "options": [
+    "Erase the property boundary line so the driveway looks compliant",
+    "Scale down only the text labels without moving any geometry",
+    "Adjust layout and notify lead",
+    "Approve the drawing because setbacks apply only to tall roofs"
+   ],
+   "answerIndex": 2,
+   "explanation": "Designs must respect setback boundaries, so the layout needs revision and review.",
+   "points": 1
+  },
+  {
+   "id": "onet-17-3011-00-05",
+   "skillId": "work-4-a-2-b-2-o-16",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 2,
+   "prompt": "On a landscape grading plan, contour lines are packed very closely together. What does that indicate?",
+   "options": [
+    "A completely flat and level surface ideal for a sports field",
+    "An underground utility tunnel running beneath the garden bed",
+    "Steep slope",
+    "A section of the plan that has not been dimensioned yet"
+   ],
+   "answerIndex": 2,
+   "explanation": "Closely spaced contour lines represent a rapid change in elevation.",
+   "points": 1
+  },
+  {
+   "id": "onet-17-3011-00-06",
+   "skillId": "work-4-a-2-b-2-o-16",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 3,
+   "prompt": "A client asks for a floor plan showing where walls, doors, and windows sit at a consistent ratio. What type of drawing is this?",
+   "options": [
+    "An unscaled artistic sketch drawn from a street corner perspective",
+    "Scaled plan view",
+    "A materials spreadsheet listing only paint colors and tile prices",
+    "A structural steel weld schedule for the roof truss connections"
+   ],
+   "answerIndex": 1,
+   "explanation": "A scaled plan view shows a top-down layout at an exact measurable ratio.",
+   "points": 1
+  },
+  {
+   "id": "onet-17-3011-00-07",
+   "skillId": "excel",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 1,
+   "prompt": "In Microsoft Excel, you list room lengths in column A and widths in column B. Which formula calculates each room's area?",
+   "options": [
+    "=A2+B2 which adds the two wall dimensions together incorrectly",
+    "=A2/B2 which divides the room length by the room width",
+    "=SUM(A2,B2) which totals the two numbers instead of multiplying",
+    "=A2*B2"
+   ],
+   "answerIndex": 3,
+   "explanation": "Area equals length times width, so multiplication gives the square units.",
+   "points": 1
+  },
+  {
+   "id": "onet-17-3011-00-08",
+   "skillId": "excel",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 2,
+   "prompt": "You have a drawing log in Excel with status labels like Draft, Review, and Approved. How can you count how many are Approved?",
+   "options": [
+    "=COUNTIF(C2:C50,\"Approved\")",
+    "=SUM(C2:C50) which tries to add text status labels together",
+    "=AVERAGE(C2:C50) which cannot compute a mean from words",
+    "=MAX(C2:C50) which only works on numeric dimension columns"
+   ],
+   "answerIndex": 0,
+   "explanation": "COUNTIF counts cells that match a specific text criterion.",
+   "points": 1
+  },
+  {
+   "id": "onet-17-3011-00-09",
+   "skillId": "sw-autodesk-autocad",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 2,
+   "prompt": "In Autodesk AutoCAD, you want a floor plan to print at exactly 1:100 scale on paper. Where should you set the viewport scale?",
+   "options": [
+    "Stretch all model space walls down to 1 percent of true size",
+    "Paper space layout",
+    "Print directly from model space using fit to paper option",
+    "Manually type fake dimension numbers over the scaled geometry"
+   ],
+   "answerIndex": 1,
+   "explanation": "Model space stays at 1:1 real size while paper space viewports control print scale.",
+   "points": 1
+  },
+  {
+   "id": "onet-17-3011-00-10",
+   "skillId": "sw-autodesk-autocad",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 3,
+   "prompt": "You need to align several window blocks precisely along an exterior wall line in AutoCAD. Which feature ensures accuracy?",
+   "options": [
+    "Turn off the grid and drag each window roughly with the mouse",
+    "Object snap",
+    "Eyeball the gap while zoomed far out to see the whole site",
+    "Draw guide lines and erase them by deleting the wall line"
+   ],
+   "answerIndex": 1,
+   "explanation": "Object snap locks cursor points to exact endpoints, midpoints, and intersections.",
+   "points": 1
+  },
+  {
+   "id": "onet-17-3011-00-11",
+   "skillId": "onet-design",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 1,
+   "prompt": "A hallway floor plan shows a door swinging directly into the path of a stairwell exit. What is the design flaw?",
+   "options": [
+    "The door frame is drawn with the wrong hatch pattern color",
+    "The room label font size is slightly smaller than the title",
+    "The exterior roof overhang is missing from the interior plan",
+    "Safety and egress hazard"
+   ],
+   "answerIndex": 3,
+   "explanation": "Blocked egress paths violate basic safety and building circulation standards.",
+   "points": 1
+  },
+  {
+   "id": "onet-17-3011-00-12",
+   "skillId": "onet-design",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 2,
+   "prompt": "Why do architectural drawings include a north arrow on site and floor plans?",
+   "options": [
+    "Indicate which page number comes next in the drawing package",
+    "Show the direction a contractor should haul away scrap wood",
+    "Mark the exact location of the main electrical breaker panel",
+    "Show orientation and sun exposure"
+   ],
+   "answerIndex": 3,
+   "explanation": "Orientation helps evaluate sunlight, wind, and site alignment.",
+   "points": 1
+  },
+  {
+   "id": "onet-17-3011-00-13",
+   "skillId": "onet-building-and-construction",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 2,
+   "prompt": "In building construction, what is the main role of a vapor barrier placed under a concrete slab?",
+   "options": [
+    "Block ground moisture",
+    "Increase the structural tensile strength of the steel rebar grid",
+    "Hold the concrete forms upright while the wet mix is poured",
+    "Provide a decorative colored finish for the garage floor surface"
+   ],
+   "answerIndex": 0,
+   "explanation": "Vapor barriers prevent ground moisture from wicking up through concrete slabs.",
+   "points": 1
+  },
+  {
+   "id": "onet-17-3011-00-14",
+   "skillId": "onet-building-and-construction",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 3,
+   "prompt": "When drawing a residential exterior wall section, which material is usually placed between framing studs for thermal control?",
+   "options": [
+    "Thick asphalt shingles typically reserved for sloped exterior roofs",
+    "Insulation",
+    "Crushed drainage gravel used underneath perimeter foundation footings",
+    "Ceramic wall tiles glued directly inside the hollow stud cavity"
+   ],
+   "answerIndex": 1,
+   "explanation": "Insulation slows heat transfer through the exterior building envelope.",
+   "points": 1
+  },
+  {
+   "id": "onet-17-3011-00-15",
+   "skillId": "onet-reading-comprehension",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 1,
+   "prompt": "A local code note states minimum stair tread depth must be 280 mm, and a draft shows 250 mm. What must happen?",
+   "options": [
+    "Leave the 250 mm tread because the difference looks very small",
+    "Remove the stair dimension callout so the reviewer skips it",
+    "Ask the carpenter to cut every third tread slightly deeper instead",
+    "Redesign stairs to meet code"
+   ],
+   "answerIndex": 3,
+   "explanation": "Drafts must comply with stated dimensional code limits before approval.",
+   "points": 1
+  },
+  {
+   "id": "onet-17-3011-00-16",
+   "skillId": "onet-reading-comprehension",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 2,
+   "prompt": "A specification note calls for \"two coats of exterior primer on all exposed timber.\" Who needs this detail clearly shown on the drawings?",
+   "options": [
+    "Only the municipal tax assessor reviewing the property value",
+    "The software vendor who licensed the AutoCAD drafting program",
+    "Architect and contractor",
+    "The office receptionist who logs incoming courier deliveries"
+   ],
+   "answerIndex": 2,
+   "explanation": "Clear notes ensure both design reviewers and builders follow material requirements.",
+   "points": 1
+  },
+  {
+   "id": "onet-17-3011-00-17",
+   "skillId": "work-4-a-2-a-4-e-1",
+   "form": "A",
+   "type": "short",
+   "difficulty": 2,
+   "prompt": "Explain how you check whether a proposed building footprint fits a site's zoning and setback requirements.",
+   "checklist": [
+    "Verify exact property boundary dimensions from the certified survey",
+    "Apply required front, side, and rear setback offsets on the plan",
+    "Confirm maximum lot coverage and height limits are not exceeded"
+   ],
+   "points": 3
+  },
+  {
+   "id": "onet-17-3011-00-18",
+   "skillId": "work-4-a-2-b-2-o-16",
+   "form": "A",
+   "type": "short",
+   "difficulty": 2,
+   "prompt": "Describe the essential elements needed on a scaled landscape or site plan before issuing it for review.",
+   "checklist": [
+    "Scale bar, north arrow, and clear title block with revision date",
+    "Existing and proposed contours, boundaries, and major structures",
+    "Drainage direction, utility locations, and plant or material legend"
+   ],
+   "points": 3
+  },
+  {
+   "id": "onet-17-3011-00-19",
+   "skillId": "excel",
+   "form": "A",
+   "type": "short",
+   "difficulty": 2,
+   "prompt": "List three ways Microsoft Excel helps manage an architectural drawing set or room schedule.",
+   "checklist": [
+    "Track drawing numbers, titles, revisions, and approval status",
+    "Calculate room areas, floor totals, and finish quantities with formulas",
+    "Filter and sort schedules by level, phase, or discipline for checking"
+   ],
+   "points": 3
+  },
+  {
+   "id": "onet-17-3011-00-20",
+   "skillId": "work-4-a-2-b-2-o-3",
+   "form": "A",
+   "type": "practical",
+   "difficulty": 3,
+   "prompt": "Practical task: Create a scaled civil foundation plan drawing from given survey and structural data.",
+   "checklist": [
+    "Set up drawing units, layers, and 1:1 model space accurately",
+    "Plot property lines, setbacks, and site reference datum points",
+    "Draw footing outlines, foundation walls, and grid centerlines to scale",
+    "Add dimensions, elevation callouts, and material specification notes",
+    "Place plan in a paper space viewport with title block, scale, and north arrow"
+   ],
+   "points": 5
+  }
+ ]
+}

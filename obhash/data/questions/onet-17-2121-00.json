@@ -1,0 +1,336 @@
+{
+ "roleId": "onet-17-2121-00",
+ "reviewed": false,
+ "questions": [
+  {
+   "id": "onet-17-2121-00-01",
+   "skillId": "work-4-a-1-a-2-k-6",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 2,
+   "prompt": "During a ship compliance audit, you find an expired lifeboat davit inspection certificate. What must you do?",
+   "options": [
+    "Wait until the next dry-docking in two years to fix it",
+    "Paint over the davit and sign the certificate yourself",
+    "Flag it as non-compliant",
+    "Ignore it because the lifeboats look clean on deck"
+   ],
+   "answerIndex": 2,
+   "explanation": "Valid inspection certificates are mandatory for maritime safety compliance.",
+   "points": 1
+  },
+  {
+   "id": "onet-17-2121-00-02",
+   "skillId": "work-4-a-1-a-2-k-6",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 3,
+   "prompt": "You monitor ballast water treatment records before entering port. Why is this compliance check critical?",
+   "options": [
+    "Reduce the weight of the ship's anchor chain",
+    "Increase the top speed of the main diesel engine",
+    "Keep the ship's paint from fading below the waterline",
+    "Prevent invasive species transfer"
+   ],
+   "answerIndex": 3,
+   "explanation": "Ballast water rules stop aquatic organisms from spreading across ecosystems.",
+   "points": 1
+  },
+  {
+   "id": "onet-17-2121-00-03",
+   "skillId": "work-4-a-3-b-2-b-4",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 1,
+   "prompt": "When designing a vessel hull, which parameter describes the distance from waterline to keel?",
+   "options": [
+    "Draft",
+    "Beam measured across the widest part of the deck",
+    "Freeboard measured from waterline to main deck",
+    "Air draft measured to the top of the mast"
+   ],
+   "answerIndex": 0,
+   "explanation": "Draft is the vertical depth of the hull below the waterline.",
+   "points": 1
+  },
+  {
+   "id": "onet-17-2121-00-04",
+   "skillId": "work-4-a-3-b-2-b-4",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 2,
+   "prompt": "For a ship superstructure, why do naval architects prefer lightweight aluminum in upper decks?",
+   "options": [
+    "Make the hull cheaper to weld at any shipyard",
+    "Lower center of gravity",
+    "Increase the weight of the vessel above the waterline",
+    "Reduce the vessel's overall fuel tank capacity"
+   ],
+   "answerIndex": 1,
+   "explanation": "Less weight high up lowers the center of gravity and improves stability.",
+   "points": 1
+  },
+  {
+   "id": "onet-17-2121-00-05",
+   "skillId": "work-4-a-2-a-1-g-7",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 2,
+   "prompt": "A ship's main propulsion bearing shows rising vibration and temperature. What does this evaluation indicate?",
+   "options": [
+    "Normal break-in period requiring faster engine speed",
+    "A faulty navigation radar screen on the bridge",
+    "The hull antifouling paint is too thick",
+    "Impending bearing failure"
+   ],
+   "answerIndex": 3,
+   "explanation": "Rising heat and vibration are classic early signs of mechanical bearing wear.",
+   "points": 1
+  },
+  {
+   "id": "onet-17-2121-00-06",
+   "skillId": "work-4-a-2-a-1-g-7",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 3,
+   "prompt": "When evaluating a marine pump's performance curve, what happens as head (pressure) increases?",
+   "options": [
+    "Flow rate increases exponentially with no limit",
+    "Flow rate decreases",
+    "Motor power always drops straight to zero",
+    "Pump suction depth doubles automatically"
+   ],
+   "answerIndex": 1,
+   "explanation": "For centrifugal pumps, higher discharge head reduces flow capacity.",
+   "points": 1
+  },
+  {
+   "id": "onet-17-2121-00-07",
+   "skillId": "excel",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 1,
+   "prompt": "You calculate a vessel's deadweight by summing fuel, cargo, crew, and stores in B2:B15. Which Excel formula works?",
+   "options": [
+    "=AVERAGE(B2:B15) to find the typical item weight",
+    "=COUNT(B2:B15) to count how many categories exist",
+    "=MAX(B2:B15) to return only the heaviest cargo item",
+    "=SUM(B2:B15)"
+   ],
+   "answerIndex": 3,
+   "explanation": "SUM adds all individual weight components together.",
+   "points": 1
+  },
+  {
+   "id": "onet-17-2121-00-08",
+   "skillId": "excel",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 2,
+   "prompt": "In an Excel weight-estimate sheet, you want to find the moment of each item (Weight in C5 times Arm in D5). What formula goes in E5?",
+   "options": [
+    "=C5*D5",
+    "=C5+D5 to add weight and distance together",
+    "=C5/D5 to divide weight by distance",
+    "=SUM(C5,D5) to combine them into a total"
+   ],
+   "answerIndex": 0,
+   "explanation": "Moment equals weight multiplied by its lever arm distance.",
+   "points": 1
+  },
+  {
+   "id": "onet-17-2121-00-09",
+   "skillId": "sw-autodesk-autocad",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 2,
+   "prompt": "In AutoCAD, you need to mirror a symmetrical port-side hull frame to create the starboard side. Which command do you use?",
+   "options": [
+    "MIRROR",
+    "ARRAY to scatter random copies along the axis",
+    "ROTATE to turn the frame upside down on screen",
+    "SCALE to double the size of the single frame"
+   ],
+   "answerIndex": 0,
+   "explanation": "MIRROR creates an exact reflected copy across the centerline.",
+   "points": 1
+  },
+  {
+   "id": "onet-17-2121-00-10",
+   "skillId": "sw-autodesk-autocad",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 3,
+   "prompt": "What does the AutoCAD OSNAP (Object Snap) tool ensure when connecting structural bulkheads?",
+   "options": [
+    "Automatic calculation of steel plate thickness",
+    "Live simulation of ocean wave slamming forces",
+    "Exact endpoint alignment",
+    "Automatic export of the drawing to a CNC cutter"
+   ],
+   "answerIndex": 2,
+   "explanation": "OSNAP snaps lines precisely to endpoints, midpoints, or intersections.",
+   "points": 1
+  },
+  {
+   "id": "onet-17-2121-00-11",
+   "skillId": "onet-engineering-and-technology",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 1,
+   "prompt": "What is the metacentric height (GM) used to evaluate in ship design?",
+   "options": [
+    "The maximum speed of the emergency generator",
+    "Initial transverse stability",
+    "The fuel efficiency of the ship's auxiliary boiler",
+    "The corrosion rate of the rudder stock in seawater"
+   ],
+   "answerIndex": 1,
+   "explanation": "Positive GM measures a vessel's initial resistance to capsizing.",
+   "points": 1
+  },
+  {
+   "id": "onet-17-2121-00-12",
+   "skillId": "onet-engineering-and-technology",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 2,
+   "prompt": "Why are watertight bulkheads installed across a ship's hull?",
+   "options": [
+    "Limit flooding spread",
+    "Increase cargo hold volume by removing walls",
+    "Make the ship sit deeper in calm harbor water",
+    "Reduce the number of bilge pumps required"
+   ],
+   "answerIndex": 0,
+   "explanation": "Subdivision keeps flooding contained so the vessel stays afloat.",
+   "points": 1
+  },
+  {
+   "id": "onet-17-2121-00-13",
+   "skillId": "onet-mechanical",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 2,
+   "prompt": "What is the main purpose of a ship's sacrificial zinc anodes?",
+   "options": [
+    "Increase propeller thrust during harbor docking",
+    "Absorb vibration from the main diesel engine",
+    "Prevent galvanic corrosion",
+    "Seal minor cracks along the hull weld seams"
+   ],
+   "answerIndex": 2,
+   "explanation": "Zinc corrodes preferentially to protect the steel hull.",
+   "points": 1
+  },
+  {
+   "id": "onet-17-2121-00-14",
+   "skillId": "onet-mechanical",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 3,
+   "prompt": "In a marine diesel engine, what does a turbocharger do?",
+   "options": [
+    "Cools the ship's main seawater condenser unit",
+    "Filters heavy fuel oil before the storage tank",
+    "Drives the anchor windlass on the bow deck",
+    "Boosts intake air"
+   ],
+   "answerIndex": 3,
+   "explanation": "More compressed air allows more fuel to burn efficiently for higher power.",
+   "points": 1
+  },
+  {
+   "id": "onet-17-2121-00-15",
+   "skillId": "onet-complex-problem-solving",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 1,
+   "prompt": "A vessel gains 200 tons of deck cargo high above the waterline, and its GM drops dangerously low. What solves this?",
+   "options": [
+    "Pump out all bottom ballast tanks immediately",
+    "Add low ballast water",
+    "Move even more cargo onto the upper weather deck",
+    "Increase engine speed to push through large waves"
+   ],
+   "answerIndex": 1,
+   "explanation": "Adding weight low in the hull lowers the center of gravity and restores GM.",
+   "points": 1
+  },
+  {
+   "id": "onet-17-2121-00-16",
+   "skillId": "onet-complex-problem-solving",
+   "form": "A",
+   "type": "mcq",
+   "difficulty": 2,
+   "prompt": "During sea trials, a new vessel fails its stopping-distance requirement. What should you investigate first?",
+   "options": [
+    "Change the color of the bridge navigation lights",
+    "Rewrite the sea trial report to raise the limit",
+    "Propulsion and rudder response",
+    "Remove half the fuel from the day tanks"
+   ],
+   "answerIndex": 2,
+   "explanation": "Stopping distance depends on astern thrust, hull resistance, and steering.",
+   "points": 1
+  },
+  {
+   "id": "onet-17-2121-00-17",
+   "skillId": "work-4-a-3-b-2-b-4",
+   "form": "A",
+   "type": "short",
+   "difficulty": 2,
+   "prompt": "Outline three key factors you evaluate when designing a ship's hull and superstructure to specification.",
+   "checklist": [
+    "Hydrodynamic shape and resistance for speed and fuel efficiency",
+    "Structural strength against wave loads, bending, and slamming",
+    "Weight distribution and center of gravity to maintain safe stability"
+   ],
+   "points": 3
+  },
+  {
+   "id": "onet-17-2121-00-18",
+   "skillId": "work-4-a-2-a-1-g-7",
+   "form": "A",
+   "type": "short",
+   "difficulty": 2,
+   "prompt": "You are evaluating a ship's main ballast pump after complaints of low flow. List three diagnostic checks.",
+   "checklist": [
+    "Check suction/discharge valves, strainers, and pipes for blockages",
+    "Compare actual pressure and flow readings against the pump curve",
+    "Inspect impeller wear, shaft seals, and motor amperage"
+   ],
+   "points": 3
+  },
+  {
+   "id": "onet-17-2121-00-19",
+   "skillId": "excel",
+   "form": "A",
+   "type": "short",
+   "difficulty": 2,
+   "prompt": "Describe three Excel features or formulas you would use to build a ship's lightship weight and center of gravity sheet.",
+   "checklist": [
+    "SUM formulas to total weights and longitudinal/vertical moments",
+    "Multiplication formulas (Weight x Arm) for each structural item",
+    "Calculated division (Total Moment / Total Weight) to find CG"
+   ],
+   "points": 3
+  },
+  {
+   "id": "onet-17-2121-00-20",
+   "skillId": "work-4-a-1-a-2-k-6",
+   "form": "A",
+   "type": "practical",
+   "difficulty": 3,
+   "prompt": "Practical task: Conduct a compliance monitoring check on a vessel's fire-safety and lifesaving systems before departure.",
+   "checklist": [
+    "Gather required international certificates and previous inspection logs",
+    "Visually inspect lifeboats, davits, lifejackets, and release gear",
+    "Check fire extinguishers, hoses, alarms, and fixed suppression readiness",
+    "Record any expired items, defects, or non-conformities with photos",
+    "Issue corrective action deadlines and hold sign-off until critical fixes close"
+   ],
+   "points": 5
+  }
+ ]
+}
