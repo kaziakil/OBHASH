@@ -100,7 +100,7 @@ export function Reel({ items }: { items: { label: string; text: string; link?: R
   };
   return (
     <div ref={track} style={{ height: `${n * 60 + 40}vh`, position: "relative" }}>
-      <div style={{ position: "sticky", top: "16vh", display: "flex", flexDirection: "column", gap: 44 }}>
+      <div className="reel-stick" style={{ position: "sticky", top: "16vh", display: "flex", flexDirection: "column", gap: 44 }}>
         <div style={{ display: "flex", gap: 10 }} aria-hidden="true">
           {items.map((_, i) => {
             const seg = useTransform(scrollYProgress, [i / n, (i + 1) / n], [0, 1], { clamp: true }); // eslint-disable-line react-hooks/rules-of-hooks
@@ -114,14 +114,14 @@ export function Reel({ items }: { items: { label: string; text: string; link?: R
         <div className="g2" style={{ display: "grid", gridTemplateColumns: "minmax(0,1.1fr) minmax(0,.9fr)", gap: 56, alignItems: "center" }}>
           <div style={{ display: "flex", flexDirection: "column", gap: 10 }}>
             {items.map((it, i) => (
-              <div key={it.label}>
-                <button type="button" onClick={() => go(i)} aria-expanded={open === i} style={{ all: "unset", cursor: "pointer", display: "flex", alignItems: "baseline", gap: 18, opacity: open === i ? 1 : 0.28, transition: "opacity .4s", fontSize: "clamp(34px,3vw,56px)", letterSpacing: "-.035em", lineHeight: 1.1 }}>
-                  <span style={{ fontSize: 15, letterSpacing: ".08em", color: "#4ade80" }}>{String(i + 1).padStart(2, "0")}</span>{it.label}
+              <div key={it.label} className={`reel-item${open === i ? " on" : ""}`}>
+                <button type="button" className="reel-t" onClick={() => go(i)} aria-expanded={open === i} style={{ all: "unset", cursor: "pointer", display: "flex", alignItems: "baseline", gap: 18, opacity: open === i ? 1 : 0.28, transition: "opacity .4s", fontSize: "clamp(34px,3vw,56px)", letterSpacing: "-.035em", lineHeight: 1.1 }}>
+                  <span className="reel-n" style={{ fontSize: 15, letterSpacing: ".08em", color: "#4ade80" }}>{String(i + 1).padStart(2, "0")}</span>{it.label}
                 </button>
                 <AnimatePresence initial={false}>
                   {open === i && (
                     <motion.div initial={{ height: 0, opacity: 0 }} animate={{ height: "auto", opacity: 1 }} exit={{ height: 0, opacity: 0 }} transition={{ duration: 0.4, ease: [0.22, 1, 0.36, 1] }} style={{ overflow: "hidden" }}>
-                      <div style={{ padding: "16px 0 14px 48px", display: "flex", flexDirection: "column", gap: 14 }}>
+                      <div className="reel-body" style={{ padding: "16px 0 14px 48px", display: "flex", flexDirection: "column", gap: 14 }}>
                         <p style={{ margin: 0, fontSize: 18, lineHeight: 1.6, color: "#a3a3a3", maxWidth: 520 }}>{it.text}</p>
                         {it.link}
                       </div>

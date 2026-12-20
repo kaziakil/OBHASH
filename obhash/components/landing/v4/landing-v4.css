@@ -133,3 +133,33 @@
 .lv4 .hs-n{order:3;margin-left:auto;font-size:13px;color:#a3a3a3;font-variant-numeric:tabular-nums}
 .lv4 .hs-t{font-size:16px;line-height:1.3;font-weight:500;color:#0a0a0a;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 }
+
+/* Learn reel on phones: pin it under the header, smaller titles, body lined up with its title */
+@media (max-width:560px){
+.lv4 .reel-stick{top:64px !important;gap:24px !important;min-height:calc(100svh - 64px);justify-content:center;box-sizing:border-box;padding:16px 0}
+.lv4 .reel-stick .g2{gap:24px !important}
+.lv4 .reel-t{font-size:26px !important;gap:12px !important}
+.lv4 .reel-n{flex:none;width:22px;font-size:13px !important}
+.lv4 .reel-body{padding:10px 0 8px 34px !important}
+.lv4 .reel-body p{font-size:16px !important}
+.lv4 .reel-item:not(.on){display:none}
+.lv4 .reel-item.on .reel-t{opacity:1 !important}
+}
+
+/* Closing CTA on phones: a key under the meter instead of labels under each dot */
+.lv4 .m-key{display:none}
+@media (max-width:560px){
+.lv4 .cta-static{padding-top:72px !important;padding-bottom:72px !important;gap:28px !important}
+.lv4 .cta-static h4{text-wrap:balance}
+.lv4 .cta-static .m-lab{display:none}
+.lv4 .cta-static div:has(> .m-key){padding-bottom:0 !important}
+.lv4 .cta-static .m-key{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;margin:24px 0 0;padding:0;list-style:none;text-align:center}
+.lv4 .cta-static .m-key li{counter-increment:mk}
+/* Dots spaced to sit over the key's columns; the fill ends on Re-test and the hiring line sits between the last two steps */
+.lv4 .cta-static .m-dot-0{left:16.667% !important}
+.lv4 .cta-static .m-dot-1{left:50% !important}
+.lv4 .cta-static .m-dot-2{left:83.333% !important}
+.lv4 .cta-static .m-fill{width:83.333% !important}
+.lv4 .cta-static .m-hire{left:70% !important}
+.lv4 .cta-static .m-key li::before{content:"0" counter(mk);display:block;margin-bottom:4px;font-size:12px;letter-spacing:.08em;color:#4ade80}
+}
