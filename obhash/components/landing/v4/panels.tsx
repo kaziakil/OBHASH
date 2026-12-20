@@ -217,7 +217,7 @@ export function Part2() {
     <>
       <section className="sec-pad" style={{ padding: "100px 0 140px", borderTop: "1px solid #ededed" }}>
         <div style={{ display: "flex", flexDirection: "column", gap: 72 }}>
-          <h3 data-reveal style={{ fontSize: "clamp(40px,3.2vw,64px)", lineHeight: 1.12, textAlign: "center", maxWidth: 680, margin: "0 auto", padding: "0 24px" }}>Open skills data plus the payments people already use.</h3>
+          <h3 data-reveal className="partners-h" style={{ fontSize: "clamp(40px,3.2vw,64px)", lineHeight: 1.12, textAlign: "center", maxWidth: 680, margin: "0 auto", padding: "0 24px" }}>Open skills data plus the payments people already use.</h3>
           <div style={{ display: "flex", flexDirection: "column", gap: 8 }} role="img" aria-label="Data sources and payment partners: O*NET, ESCO, Lightcast Open Skills, open courseware, bKash, Nagad, Rocket, UddoktaPay, card and internet banking">
             <Row items={top} /><Row items={bot} rev />
           </div>

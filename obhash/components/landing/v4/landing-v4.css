@@ -99,7 +99,7 @@
 .lv4 .cv-row > span:last-child{justify-self:start}
 .lv4 [data-dash] [style*="repeat(3,1fr)"]{gap:6px !important}
 }
-@media (max-width:560px){.lv4 .rail > div{--pad:20px !important}.lv4 .rail-card{flex-basis:calc(100vw - 40px) !important}}
+@media (max-width:560px){.lv4 .wrap{padding:0 16px}.lv4 .sc,.lv4 .rail-card{padding:20px 16px !important}.lv4 .partners-h{padding:0 !important}.lv4 .rail > div{--pad:16px !important}.lv4 .rail-card{flex-basis:calc(100vw - 32px) !important}}
 /* Tighter vertical rhythm on tablets and phones */
 @media (max-width:900px){
 .lv4 .shead{padding:72px 0 40px;gap:16px}
@@ -107,4 +107,15 @@
 .lv4 .sec-pad{padding:56px 0 64px !important}
 .lv4 .sec-pad2{padding:24px 0 72px !important}
 .lv4 .hero-side{padding-bottom:40px !important}
+}
+
+/* Mobile menu: the burger shows where the inline nav links are hidden */
+.lv4 .hdr-burger{display:none;align-items:center;justify-content:center;width:40px;height:40px;margin-right:-8px;border:0;border-radius:10px;background:transparent;color:#0a0a0a;cursor:pointer}
+.lv4 .hdr-burger:hover{background:rgba(0,0,0,.05)}
+.lv4 .hdr-menu{display:none}
+@media (max-width:900px){
+.lv4 .hdr-burger{display:inline-flex}
+.lv4 .hdr-menu{display:flex;flex-direction:column;padding:8px 16px 16px;background:#fff;border-bottom:1px solid #ededed;box-shadow:0 16px 32px -24px rgba(0,0,0,.25)}
+.lv4 .hdr-menu a{padding:14px 0;font-size:17px;color:#0a0a0a;text-decoration:none;border-bottom:1px solid #f0f0f0}
+.lv4 .hdr-menu a:last-child{border-bottom:0}
 }

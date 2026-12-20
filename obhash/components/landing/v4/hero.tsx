@@ -25,6 +25,13 @@ const cubes: CubeDef[] = [
 
 export function Header() {
   const [stuck, setStuck] = useState(false);
+  const [menu, setMenu] = useState(false);
+  useEffect(() => {
+    if (!menu) return;
+    const k = (e: KeyboardEvent) => { if (e.key === "Escape") setMenu(false); };
+    window.addEventListener("keydown", k);
+    return () => window.removeEventListener("keydown", k);
+  }, [menu]);
   useEffect(() => {
     const f = () => setStuck(window.scrollY > 24);
     f();
@@ -41,8 +48,19 @@ export function Header() {
         </nav>
         <div className="hdr-act" style={{ display: "flex", gap: 14, alignItems: "center" }}>
           <HeaderAuth />
+          <button type="button" className="hdr-burger" aria-label={menu ? "Close menu" : "Open menu"} aria-expanded={menu} aria-controls="mobile-nav" onClick={() => setMenu((m) => !m)}>
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden="true">
+              {menu ? <path d="M6 6l12 12M18 6L6 18" /> : <path d="M4 7h16M4 12h16M4 17h16" />}
+            </svg>
+          </button>
         </div>
       </div>
+      {menu && (
+        <nav id="mobile-nav" className="hdr-menu" aria-label="Mobile">
+          <Link href="/pricing" onClick={() => setMenu(false)}>Pricing</Link>
+          <Link href="/docs" onClick={() => setMenu(false)}>Docs</Link>
+        </nav>
+      )}
     </motion.header>
   );
 }
