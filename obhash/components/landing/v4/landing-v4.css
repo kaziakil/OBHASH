@@ -119,3 +119,17 @@
 .lv4 .hdr-menu a{padding:14px 0;font-size:17px;color:#0a0a0a;text-decoration:none;border-bottom:1px solid #f0f0f0}
 .lv4 .hdr-menu a:last-child{border-bottom:0}
 }
+
+/* Hero on phones: headline, a quieter summary, then the three steps as tiles */
+.lv4 .hero-steps{display:none}
+.lv4 .hero-h-mob{display:none}
+@media (max-width:900px){
+.lv4 .hero-ai,.lv4 .hero-sub,.lv4 .hero-h-desk{display:none !important}
+.lv4 .hero-h-mob{display:block}
+.lv4 .hero-steps{display:flex;flex-direction:column;gap:0;margin:0;padding:4px 16px;list-style:none;border-radius:20px;background:#fff;box-shadow:0 0 0 1px #ececec,0 18px 30px -24px rgba(10,60,30,.35)}
+.lv4 .hero-steps li{position:relative;display:flex;align-items:center;gap:14px;padding:12px 0}
+.lv4 .hero-steps li + li{border-top:1px solid #f2f2f2}
+.lv4 .hs-tile{flex:none;display:inline-flex;align-items:center;justify-content:center;width:40px;height:40px;border-radius:12px;background:var(--face);box-shadow:0 4px 0 var(--side)}
+.lv4 .hs-n{order:3;margin-left:auto;font-size:13px;color:#a3a3a3;font-variant-numeric:tabular-nums}
+.lv4 .hs-t{font-size:16px;line-height:1.3;font-weight:500;color:#0a0a0a;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+}

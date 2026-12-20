@@ -67,6 +67,12 @@ export function Header() {
 
 const words = "The job-readiness score you earn without AI.".split(" ");
 
+const heroSteps = [
+  { label: "Upload your CV", icon: P.doc, face: "linear-gradient(145deg,#ecfdf5,#bbf7d0)", side: "#4ade80", stroke: "#15803d" },
+  { label: "Learn free, with an AI coach", icon: P.chat, face: "linear-gradient(145deg,#fef3c7,#fcd34d)", side: "#d97706", stroke: "#92400e" },
+  { label: "Prove it in an AI-free test", icon: P.lock, face: "linear-gradient(145deg,#404040,#0a0a0a)", side: "#000", stroke: "#4ade80" },
+];
+
 export function Hero() {
   return (
     <section data-hero style={{ position: "relative", background: "linear-gradient(180deg,#fff 0%,#f6f7f6 100%)", overflow: "hidden", marginTop: -76 }}>
@@ -84,19 +90,34 @@ export function Hero() {
       <div style={{ height: 76 }} />
       <div className="wrap hero-g" style={{ maxWidth: 1600, display: "grid", gridTemplateColumns: "minmax(0,1.35fr) minmax(0,.8fr) minmax(0,.8fr)", minHeight: 780, position: "relative", zIndex: 2 }}>
         <div className="hero-h" style={{ display: "flex", flexDirection: "column", justifyContent: "flex-end", paddingBottom: 120 }}>
-          <h1 style={{ fontSize: "clamp(44px,3.5vw,72px)", lineHeight: 1.06 }} aria-label="The job-readiness score you earn without AI.">
+          <h1 style={{ fontSize: "clamp(44px,3.5vw,72px)", lineHeight: 1.06 }}>
+            {/* Desktop and mobile headlines differ; CSS shows one, and display:none also hides the other from screen readers. */}
+            <span className="hero-h-desk">
+            <span className="sr-only">The job-readiness score you earn without AI.</span>
             {words.map((w, i) => (
               <span key={i} aria-hidden="true" style={{ display: "inline-block", overflow: "hidden", verticalAlign: "top", paddingBottom: "0.08em" }}>
                 <motion.span style={{ display: "inline-block" }} initial={{ y: "105%" }} animate={{ y: 0 }} transition={{ duration: 0.8, delay: 0.25 + i * 0.07, ease }}>{w}&nbsp;</motion.span>
               </span>
             ))}
+            </span>
+            <motion.span className="hero-h-mob" initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.8, delay: 0.25, ease }}>Find the skills you&apos;re missing for the job you want.</motion.span>
           </h1>
         </div>
         <div />
         <motion.div className="hero-side" style={{ display: "flex", flexDirection: "column", justifyContent: "space-between", padding: "80px 0 120px" }} initial={{ opacity: 0, y: 24 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.8, delay: 0.7, ease }}>
-          <p style={{ margin: 0, fontSize: "clamp(22px,1.5vw,30px)", lineHeight: 1.35, letterSpacing: "-.02em" }}>Upload your CV, close your skill gaps for free, then prove it.</p>
+          <p className="hero-sub" style={{ margin: 0, fontSize: "clamp(22px,1.5vw,30px)", lineHeight: 1.35, letterSpacing: "-.02em" }}>Upload your CV, close your skill gaps for free, then prove it.</p>
+          {/* Phones only: the desktop cubes are hidden there, so the three steps are spelled out instead. */}
+          <ol className="hero-steps" aria-label="How it works">
+            {heroSteps.map((st, i) => (
+              <li key={st.label} style={{ ["--face" as string]: st.face, ["--side" as string]: st.side }}>
+                <span className="hs-tile"><Ic d={st.icon} size={20} stroke={st.stroke} sw={2.2} /></span>
+                <span className="hs-n">{i + 1}</span>
+                <span className="hs-t">{st.label}</span>
+              </li>
+            ))}
+          </ol>
           <div style={{ display: "flex", flexDirection: "column", gap: 16, alignItems: "flex-start" }}>
-            <p style={{ margin: 0, fontSize: 17, lineHeight: 1.6, color: "#525252", maxWidth: 300 }}>AI can coach you while you learn.</p>
+            <p className="hero-ai" style={{ margin: 0, fontSize: 17, lineHeight: 1.6, color: "#525252", maxWidth: 300 }}>AI can coach you while you learn.</p>
             <motion.span whileHover={{ y: -2 }} whileTap={{ scale: 0.96 }} style={{ display: "inline-flex" }}><Link className="btn" href="/sign-in">Check my readiness</Link></motion.span>
           </div>
         </motion.div>
