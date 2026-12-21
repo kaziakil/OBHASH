@@ -99,14 +99,17 @@ export async function openSession(roleId: string, form: Form, req: Request): Pro
     const base = await db().testResult.findFirst({ where: { roleId, form: "A", learner: { authUserId: userId } }, select: { id: true } });
     if (!base) throw new HttpError(403, "Take the baseline test first.");
   }
-  const open = await db().testSession.findFirst({ where: { learnerId: learner, roleId, form, submittedAt: null }, orderBy: { startedAt: "desc" } });
-  // Past its deadline it is still returned (expired: true) so the browser submits it.
-  if (open) return stateOf(open);
   const minutes = hasStaticTest(roleId) ? (await testInfo(roleId))?.durationMinutes ?? DURATION_MINUTES : DURATION_MINUTES;
-  const created = await db().testSession.create({
-    data: { learnerId: learner, roleId, form, deadline: new Date(Date.now() + minutes * 60_000), questionIds: [] },
+  // Locked per learner+role+form, so two requests at once (a page mounting twice) can't both create a session.
+  const session = await db().$transaction(async (tx) => {
+    await tx.$executeRaw`SELECT pg_advisory_xact_lock(hashtext(${`session:${learner}:${roleId}:${form}`}))`;
+    const open = await tx.testSession.findFirst({ where: { learnerId: learner, roleId, form, submittedAt: null }, orderBy: { startedAt: "desc" } });
+    // Past its deadline it is still returned (expired: true) so the browser submits it.
+    return open ?? tx.testSession.create({
+      data: { learnerId: learner, roleId, form, deadline: new Date(Date.now() + minutes * 60_000), questionIds: [] },
+    });
   });
-  return stateOf(created);
+  return stateOf(session);
 }
 
 function shuffle<T>(a: T[]): T[] {
@@ -210,8 +213,11 @@ export async function submitSession(id: string, integrity: AssessmentResult["int
   const byId = new Map((await formQuestions(s.roleId, s.form as Form)).map((q) => [q.id, q]));
   const { count } = await db().testSession.updateMany({ where: { id: s.id, submittedAt: null }, data: { submittedAt: new Date() } });
   if (!count) throw new HttpError(409, "This test was already submitted.");
+  // Every question of the form counts, not only the ones served: a question never reached scores zero.
+  // (Questions not yet written when the learner submits can't be counted; there is nothing to score them against.)
   const served = s.questionIds.flatMap((qid) => byId.get(qid) ?? []);
-  const result = scoreAssessment(s.form as Form, served, answersOf(s) as AssessmentAnswers, integrity);
+  const unserved = [...byId.values()].filter((q) => !s.questionIds.includes(q.id));
+  const result = scoreAssessment(s.form as Form, [...served, ...unserved], answersOf(s) as AssessmentAnswers, integrity);
   let saved = false;
   try {
     saved = await saveTestResult(userId, s.roleId, result);
