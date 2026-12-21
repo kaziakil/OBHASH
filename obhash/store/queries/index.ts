@@ -1,11 +1,11 @@
 "use client";
 
 // Screens read server-side data only through these hooks, never by importing JSON or calling store/api directly.
-import { useMemo } from "react";
-import { keepPreviousData, useQuery } from "@tanstack/react-query";
+import { useEffect, useMemo } from "react";
+import { keepPreviousData, useQuery, useQueryClient } from "@tanstack/react-query";
 import { buildSkillIndex } from "@/lib/skills/match";
 import {
-  getAssessment, getCoachScripts, getDemoLearner, getDemoUplift, getInterview, getJobs, getOrders, getPath,
+  getAssessment, prepareAssessment, getCoachScripts, getDemoLearner, getDemoUplift, getInterview, getJobs, getOrders, getPath,
   getNearRoles, getPortfolio, getRole, getSkills, searchRoles, getUplift,
 } from "@/store/api";
 import { queryKeys } from "@/store/queries/keys";
@@ -48,7 +48,11 @@ export function useDemoLearner() {
 }
 
 export function useAssessment(roleId: string) {
-  return useQuery({ queryKey: queryKeys.assessment(roleId), queryFn: () => getAssessment(roleId), enabled: Boolean(roleId) });
+  return useQuery({
+    queryKey: queryKeys.assessment(roleId), queryFn: () => getAssessment(roleId), enabled: Boolean(roleId),
+    // Questions arrive in batches; keep checking while more are being written.
+    refetchInterval: (q) => (q.state.data?.status === "generating" ? 4000 : false),
+  });
 }
 export function usePath(roleId: string) {
   return useQuery({ queryKey: queryKeys.path(roleId), queryFn: () => getPath(roleId), enabled: Boolean(roleId) });
@@ -76,3 +80,16 @@ export function usePortfolio() {
 }
 
 export { queryKeys };
+
+// Roles already asked to prepare in this tab, so revisiting the dashboard doesn't ask again.
+const preparing = new Set<string>();
+
+/** Starts writing the target role's test in the background (first questions now, the rest on the server). */
+export function usePrepareAssessment(roleId: string | null | undefined, enabled: boolean) {
+  const client = useQueryClient();
+  useEffect(() => {
+    if (!roleId || !enabled || preparing.has(roleId)) return;
+    preparing.add(roleId);
+    prepareAssessment(roleId).then(() => client.invalidateQueries({ queryKey: queryKeys.assessment(roleId) }));
+  }, [roleId, enabled, client]);
+}

@@ -4,7 +4,6 @@
 
 import skillsJson from "@/store/data/skills.json";
 import demoLearnerJson from "@/store/data/demo-learner.json";
-import assessmentsJson from "@/store/data/assessments.json";
 import pathJson from "@/store/data/path.json";
 import coachJson from "@/store/data/coach-scripts.json";
 import interviewJson from "@/store/data/interview-scripts.json";
@@ -12,9 +11,9 @@ import upliftJson from "@/store/data/uplift.json";
 import jobsJson from "@/store/data/jobs.json";
 import ordersJson from "@/store/data/orders.json";
 import portfolioJson from "@/store/data/portfolio.json";
-import { hasTest } from "@/lib/roles/shared";
+import { hasStaticTest } from "@/lib/roles/shared";
 import type {
-  AssessmentSet, CoachScripts, InterviewScript, Job, LearnerProfile, LearnerSkill, LearningPath, Order,
+  AssessmentAnswers, AssessmentResult, AssessmentSet, CoachScripts, InterviewScript, Job, LearnerProfile, LearnerSkill, LearningPath, Order,
   PortfolioItem, Role, RoleDetail, Skill, Uplift,
 } from "@/store/types";
 
@@ -63,11 +62,28 @@ export async function getDemoLearner(): Promise<{ profile: LearnerProfile; skill
 // Only roles with a test (lib/roles/shared.ts) get one. Every other role gets null and screens say "Your test is being prepared",
 // never another role's questions.
 export async function getAssessment(roleId: string): Promise<AssessmentSet | null> {
-  if (!hasTest(roleId)) return null;
-  return clone({ ...(assessmentsJson as AssessmentSet), roleId });
+  const res = await fetch(`/api/assessment/${encodeURIComponent(roleId)}`);
+  if (res.status === 404) return null;
+  if (!res.ok) throw new Error("The test is not available right now.");
+  const set: AssessmentSet = await res.json();
+  // Nothing written and writing stopped: screens say "being prepared"
+  return set.status === "failed" && !set.forms.A.length ? null : set;
+}
+/** Starts writing the role's questions if it has none; resolves once the first few exist (or another request is writing them) */
+export async function prepareAssessment(roleId: string): Promise<void> {
+  await fetch(`/api/assessment/${encodeURIComponent(roleId)}/prepare`, { method: "POST" }).catch(() => null);
+}
+/** Scores a finished test on the server, which has the answer keys */
+export async function scoreTest(roleId: string, form: "A" | "B", shown: string[], answers: AssessmentAnswers, integrity: AssessmentResult["integrity"]): Promise<AssessmentResult> {
+  const res = await fetch(`/api/assessment/${encodeURIComponent(roleId)}/score`, {
+    method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ form, shown, answers, integrity }),
+  });
+  if (!res.ok) throw new Error("We couldn't score your test. Check your connection and try again.");
+  return res.json();
 }
 export async function getPath(roleId: string): Promise<LearningPath | null> {
-  if (!hasTest(roleId)) return null;
+  // Learning paths are still written by hand, so only those roles have one.
+  if (!hasStaticTest(roleId)) return null;
   return clone({ ...(pathJson as LearningPath), roleId });
 }
 export async function getCoachScripts(): Promise<CoachScripts> {

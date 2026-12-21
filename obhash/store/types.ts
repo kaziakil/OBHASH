@@ -95,6 +95,11 @@ export interface Question {
 export interface AssessmentSet {
   roleId: string;
   durationMinutes: number;
+  /** generating: more questions are still being written; failed: writing stopped (it is retried later) */
+  status: "generating" | "ready" | "failed";
+  /** How many questions each form will have once written */
+  expected: { A: number; B: number };
+  /** From the API, answerIndex and rubric are left out: answers are checked on the server */
   forms: { A: Question[]; B: Question[] };
 }
 export type AssessmentAnswers = Record<string, string | number>;

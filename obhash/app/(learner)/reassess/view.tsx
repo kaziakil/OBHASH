@@ -8,9 +8,9 @@ import { MissingContent } from "@/components/app/test-being-prepared";
 import { ReassessTest } from "@/components/reassess/reassess-test";
 import { buttonVariants } from "@/components/ui/button";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
-import { scoreAssessment } from "@/lib/scoring";
 import { useLearnerStore } from "@/store/client/learner-store";
 import { useAssessment, useRole, useSkills } from "@/store/queries";
+import { scoreTest } from "@/store/api";
 import type { AssessmentAnswers, AssessmentResult } from "@/store/types";
 
 export default function ReassessPage() {
@@ -20,6 +20,7 @@ export default function ReassessPage() {
   const assessment = useAssessment(targetRoleId ?? "");
   const skills = useSkills();
   const [started, setStarted] = useState(false);
+  const [error, setError] = useState<string | null>(null);
 
   const skillName = useMemo(() => {
     const m = new Map((skills.data ?? []).map((s) => [s.id, s.name]));
@@ -46,15 +47,30 @@ export default function ReassessPage() {
     return <p className="text-sm text-muted-foreground">Loading the test…</p>;
   }
 
-  const handleSubmit = (answers: AssessmentAnswers, integrity: AssessmentResult["integrity"]) => {
-    setReassessment(scoreAssessment("B", formB, answers, integrity));
-    router.push("/uplift");
+  // Form B is written after form A. It is almost always done long before a learner gets here, but never start half a test.
+  if (assessment.data.status === "generating" && formB.length < assessment.data.expected.B) {
+    return (
+      <div role="status">
+        <PageHeader eyebrow={`${role.data?.title ?? "Role"} · parallel form B`} title="Your re-assessment is being written" intro={`${formB.length} of ${assessment.data.expected.B} questions are ready. This page updates by itself.`} />
+      </div>
+    );
+  }
+
+  const handleSubmit = async (answers: AssessmentAnswers, integrity: AssessmentResult["integrity"]) => {
+    try {
+      setReassessment(await scoreTest(targetRoleId, "B", formB.map((q) => q.id), answers, integrity));
+      router.push("/uplift");
+    } catch (e) {
+      setError((e as Error).message);
+      throw e;
+    }
   };
 
   if (started) {
     return (
       <div>
         <PageHeader eyebrow={`${role.data?.title ?? "Role"} · parallel form B`} title="Re-assessment" />
+        {error && <p role="alert" className="mb-3 border border-destructive p-3 text-sm text-destructive">{error} Your answers are kept; submit again.</p>}
         <ReassessTest questions={formB} durationMinutes={assessment.data.durationMinutes} skillName={skillName} onSubmit={handleSubmit} />
       </div>
     );

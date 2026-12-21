@@ -14,7 +14,8 @@ interface Props {
   questions: Question[];
   durationMinutes: number;
   skillName: (id: string) => string;
-  onSubmit: (answers: AssessmentAnswers, integrity: AssessmentResult["integrity"]) => void;
+  /** Rejects when the test could not be scored, so the learner can submit again */
+  onSubmit: (answers: AssessmentAnswers, integrity: AssessmentResult["integrity"]) => void | Promise<void>;
 }
 
 const SAMPLE_TEXT =
@@ -41,7 +42,7 @@ export function ReassessTest({ questions, durationMinutes, skillName, onSubmit }
     if (submitted.current) return;
     submitted.current = true;
     const { answers: a, tabSwitches: t, pastes: p } = live.current;
-    onSubmit(a, { tabSwitches: t, pastes: p, webcam: "not used" });
+    Promise.resolve(onSubmit(a, { tabSwitches: t, pastes: p, webcam: "not used" })).catch(() => { submitted.current = false; });
   }, [onSubmit]);
 
   useEffect(() => {

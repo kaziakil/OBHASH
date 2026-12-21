@@ -1,0 +1,31 @@
+// Used by both the server and the browser: how a role's test is built up, batch by batch.
+
+/**
+ * Questions on each form after each batch. The first batch is small so a learner can start within seconds;
+ * the rest are written in the background, one batch at a time (the free models allow a few requests a minute).
+ * Form A (baseline) is written first, then form B (re-assessment).
+ */
+export const BATCH_TOTALS = { A: [3, 8, 13, 18], B: [6, 12, 18] } as const;
+export type Form = keyof typeof BATCH_TOTALS;
+export const FORM_SIZE = { A: 18, B: 18 } as const;
+export const DURATION_MINUTES = 20;
+
+export type PrepStatus = "generating" | "ready" | "failed";
+
+/** The batch to write next, given how many questions each form already has, or null when both forms are full */
+export function nextBatch(have: Record<Form, number>): { form: Form; batch: number; from: number; to: number } | null {
+  for (const form of ["A", "B"] as const) {
+    const totals = BATCH_TOTALS[form];
+    const i = totals.findIndex((t) => t > have[form]);
+    if (i !== -1) return { form, batch: form === "A" ? i : BATCH_TOTALS.A.length + i, from: have[form], to: totals[i] };
+  }
+  return null;
+}
+
+/** Question type for a slot on a form: mostly multiple choice, a short answer every sixth, a practical task last */
+export function slotType(form: Form, position: number): "mcq" | "short" | "practical" {
+  if (position === FORM_SIZE[form] - 1) return "practical";
+  return position % 6 === 4 ? "short" : "mcq";
+}
+
+export const POINTS = { mcq: 1, short: 2, practical: 4 } as const;

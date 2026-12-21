@@ -104,3 +104,38 @@ model AiRequest {
 
   @@index([model, at])
 }
+
+/// AI-written test questions, made once per role and shared by every learner aiming for it (lib/assessment/generate.ts).
+/// Answer keys and rubrics stay on the server: the browser only gets prompts and options.
+model AssessmentQuestion {
+  id          String   @id @default(uuid())
+  roleId      String
+  /// A = baseline, B = re-assessment
+  form        String
+  position    Int
+  /// Which generation batch wrote it, starting at 0
+  batch       Int
+  skillId     String
+  /// mcq | short | practical
+  type        String
+  prompt      String
+  options     String[]
+  answerIndex Int?
+  rubric      String?
+  points      Int
+  createdAt   DateTime @default(now())
+
+  @@unique([roleId, form, position])
+}
+
+/// Where question writing stands for a role. One row per role; whoever holds the lease writes the next batch.
+model AssessmentPrep {
+  roleId      String   @id
+  /// generating | ready | failed
+  status      String
+  /// Another server may take over after this time, if the writer died mid-way
+  leaseUntil  DateTime?
+  /// Batches that failed in a row; writing stops at 5 (MAX_FAILURES)
+  failures    Int      @default(0)
+  updatedAt   DateTime @updatedAt
+}

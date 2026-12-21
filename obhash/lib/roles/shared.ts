@@ -1,12 +1,14 @@
 // Used by both the server and the browser.
 
-/** Roles that have a test. Step 2 of docs/todo.md adds more here, and nothing else needs to change. */
-const ROLES_WITH_TEST: ReadonlySet<string> = new Set(["junior-data-analyst"]);
-export const hasTest = (roleId: string): boolean => ROLES_WITH_TEST.has(roleId);
+/** Roles whose test, learning path and interview were written by hand (store/data). */
+const ROLES_WITH_STATIC_CONTENT: ReadonlySet<string> = new Set(["junior-data-analyst"]);
+export const hasStaticTest = (roleId: string): boolean => ROLES_WITH_STATIC_CONTENT.has(roleId);
+/** Every listed role can be tested: other roles' questions are written by AI on first use (lib/assessment). "Other" has no skills to test. */
+export const hasTest = (roleId: string): boolean => roleId !== OTHER_ROLE_ID;
 
 /** Shown when a role has no questions yet */
 export const NO_TEST_TITLE = "Your test is being prepared";
-export const NO_TEST_TEXT = "We haven't written the questions for this role yet. You can still see the skills it needs and update your CV.";
+export const NO_TEST_TEXT = "We couldn't write the questions for this role yet. We'll try again shortly. You can still see the skills it needs and update your CV.";
 
 /** The roles shown when nobody has searched yet */
 export const MAIN_ROLE_IDS = ["junior-data-analyst", "software-engineer", "data-scientist", "digital-marketing-associate", "customer-support-specialist"] as const;

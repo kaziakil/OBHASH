@@ -10,7 +10,7 @@ import { useNextStep, useReadiness } from "@/lib/use-readiness";
 import { cn } from "@/lib/utils";
 import { useHydrated, useLearnerStore } from "@/store/client/learner-store";
 import { Roadmap } from "@/components/app/roadmap";
-import { usePath, useSkills } from "@/store/queries";
+import { usePath, usePrepareAssessment, useSkills } from "@/store/queries";
 
 export default function DashboardPage() {
   const hydrated = useHydrated();
@@ -21,6 +21,8 @@ export default function DashboardPage() {
   const skills = useSkills();
   const skillNames = Object.fromEntries((skills.data ?? []).map((s) => [s.id, s.name]));
   const [drafts, setDrafts] = useState<Record<string, string>>({});
+  // Right after onboarding: get the role's first questions written, so the test is ready when they open it.
+  usePrepareAssessment(targetRoleId, hydrated && !baseline && !!r.role?.hasTest);
 
   if (!hydrated) return null;
 
