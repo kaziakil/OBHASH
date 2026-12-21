@@ -80,7 +80,8 @@ interface LearnerState {
   settings: Settings;
   signIn: (profile: NonNullable<LearnerState["profile"]>) => void;
   signOut: () => void;
-  completeOnboarding: (profile: NonNullable<LearnerState["profile"]>, targetRoleId: string) => void;
+  /** targetRoleId is null when the learner chose "Other" and will pick a role later. */
+  completeOnboarding: (profile: NonNullable<LearnerState["profile"]>, targetRoleId: string | null) => void;
   updateProfile: (p: Partial<NonNullable<LearnerState["profile"]>>) => void;
   setCvConsent: (v: boolean) => void;
   setCvProfile: (p: CvProfile | null) => void;
@@ -158,7 +159,7 @@ export const useLearnerStore = create<LearnerState>()(
       // A returning learner keeps their saved profile; a new one starts blank and goes through onboarding.
       signIn: (profile) => set((s) => (s.onboarded && s.profile?.name ? { signedIn: true } : { signedIn: true, profile, onboarded: false })),
       signOut: () => set({ ...initialState, ownerId: newOwnerId() }),
-      completeOnboarding: (profile, targetRoleId) => set((s) => ({ profile, onboarded: true, ...switchRole(s, targetRoleId) })),
+      completeOnboarding: (profile, targetRoleId) => set((s) => ({ profile, onboarded: true, ...(targetRoleId ? switchRole(s, targetRoleId) : {}) })),
       updateProfile: (p) => set((s) => ({ profile: s.profile ? { ...s.profile, ...p } : s.profile })),
       setCvConsent: (v) => set({ cvConsent: v }),
       setCvFile: (f) => set({ cvFile: f }),

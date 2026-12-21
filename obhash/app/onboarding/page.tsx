@@ -30,7 +30,7 @@ const selectCls = "h-11 w-full border border-input bg-background px-3 text-sm ou
 // The draft is kept in this tab's sessionStorage, so a refresh or Back never loses answers.
 // The "-2" drops older drafts, which could hold the sample learner's answers.
 const DRAFT_KEY = "obhash-onboarding-2";
-type Draft = { step: number; cvResult: CvReadResult | null; cvSkills: FoundSkill[]; cvData: CvProfile | null; cvFile: CvReadResult["file"]; name: string | null; education: string; status: LearnerProfile["status"] | null; roleId: string | null; weeklyHours: number | null };
+type Draft = { step: number; cvResult: CvReadResult | null; cvSkills: FoundSkill[]; cvData: CvProfile | null; cvFile: CvReadResult["file"]; name: string | null; education: string; status: LearnerProfile["status"] | null; roleId: string | null; roleOther: boolean; weeklyHours: number | null };
 function loadDraft(): Partial<Draft> {
   if (typeof window === "undefined") return {};
   try { return JSON.parse(sessionStorage.getItem(DRAFT_KEY) ?? "{}"); } catch { return {}; }
@@ -78,14 +78,16 @@ export default function OnboardingPage() {
   const [education, setEducation] = useState(draft.education ?? profile?.education ?? "");
   const [status, setStatus] = useState<LearnerProfile["status"] | null>(draft.status ?? null);
   const [roleId, setRoleId] = useState<string | null>(draft.roleId ?? null);
+  // "Other": the role isn't listed (or the list failed to load). Onboarding finishes without a role; the overview then asks for one.
+  const [roleOther, setRoleOther] = useState(draft.roleOther ?? false);
   const [weeklyHours, setWeeklyHours] = useState<number | null>(draft.weeklyHours ?? null);
   const [tried, setTried] = useState(false);
 
   useEffect(() => {
     if (onboarded) return;
-    const d: Draft = { step, cvResult, cvSkills, cvData, cvFile, name: typedName, education, status, roleId, weeklyHours };
+    const d: Draft = { step, cvResult, cvSkills, cvData, cvFile, name: typedName, education, status, roleId, roleOther, weeklyHours };
     sessionStorage.setItem(DRAFT_KEY, JSON.stringify(d));
-  }, [onboarded, step, cvResult, cvSkills, cvData, cvFile, typedName, education, status, roleId, weeklyHours]);
+  }, [onboarded, step, cvResult, cvSkills, cvData, cvFile, typedName, education, status, roleId, roleOther, weeklyHours]);
 
   // Wait for the Neon session too: right after Google sign-in the store has not caught up yet.
   const auth = useAuthGate();
@@ -100,7 +102,8 @@ export default function OnboardingPage() {
   }
 
   const step1Ok = name.trim().length > 1 && !!education && !!status;
-  const step2Ok = !!roleId && !!weeklyHours;
+  const roleOk = !!roleId || roleOther;
+  const step2Ok = roleOk && !!weeklyHours;
 
   function cvDone(r: CvReadResult) {
     setCvSkills(r.skills.filter((s) => s.keep));
@@ -117,7 +120,7 @@ export default function OnboardingPage() {
     e?.preventDefault();
     if (!step1Ok) { setStep(1); setTried(true); return; }
     if (!step2Ok) { setTried(true); return; }
-    completeOnboarding({ name: name.trim(), education, status: status!, weeklyHours: weeklyHours!, language: "en" }, roleId!);
+    completeOnboarding({ name: name.trim(), education, status: status!, weeklyHours: weeklyHours!, language: "en" }, roleOther ? null : roleId);
     if (cvSkills.length) {
       setConfirmedSkills(cvSkills.map((s) => ({ skillId: s.id, confidence: s.confidence === "high" ? "high" : "check", evidence: s.evidence })));
     }
@@ -189,9 +192,13 @@ export default function OnboardingPage() {
                   <p className="mt-1 text-sm text-muted-foreground">We build your test and learning path around this role. Not sure? Pick the closest one. The assistant can help you compare and switch later, and your progress is kept.</p>
                 </div>
                 <div className="space-y-2">
-                  <RoleSearch id="onboarding-role" label="Target role" onSelect={(r) => setRoleId(r.id)} />
-                  {roleId && <ChosenRole roleId={roleId} />}
-                  {err(!!roleId) && <p className="text-xs text-destructive">Choose a target role.</p>}
+                  <RoleSearch id="onboarding-role" label="Target role" onSelect={(r) => { setRoleId(r.id); setRoleOther(false); }} />
+                  {roleId && !roleOther && <ChosenRole roleId={roleId} />}
+                  <div role="radiogroup" aria-label="Role not listed">
+                    <Choice checked={roleOther} onClick={() => setRoleOther(!roleOther)}>Other: my role isn&rsquo;t listed</Choice>
+                  </div>
+                  {roleOther && <p className="text-xs text-muted-foreground">No problem. You can finish now and choose a role later from your overview.</p>}
+                  {err(roleOk) && <p className="text-xs text-destructive">Choose a target role, or pick Other.</p>}
                 </div>
                 <div className="space-y-2" role="radiogroup" aria-labelledby="hours-l">
                   <div id="hours-l" className="text-sm font-medium">Time you can give each week</div>
