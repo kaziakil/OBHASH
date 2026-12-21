@@ -15,6 +15,7 @@ import { authClient } from "@/lib/auth/client";
 import { useLearnerStore } from "@/store/client/learner-store";
 import { RoleSearch } from "@/components/app/role-search";
 import { useRole } from "@/store/queries";
+import { OTHER_ROLE_ID } from "@/lib/roles/shared";
 import type { CvProfile, LearnerProfile } from "@/store/types";
 
 const statuses: { id: LearnerProfile["status"]; label: string }[] = [
@@ -78,7 +79,7 @@ export default function OnboardingPage() {
   const [education, setEducation] = useState(draft.education ?? profile?.education ?? "");
   const [status, setStatus] = useState<LearnerProfile["status"] | null>(draft.status ?? null);
   const [roleId, setRoleId] = useState<string | null>(draft.roleId ?? null);
-  // "Other": the role isn't listed (or the list failed to load). Onboarding finishes without a role; the overview then asks for one.
+  // "Other": the role isn't listed (or the list failed to load). Saves OTHER_ROLE_ID, a stored role with no skills, so it works even when roles don't load.
   const [roleOther, setRoleOther] = useState(draft.roleOther ?? false);
   const [weeklyHours, setWeeklyHours] = useState<number | null>(draft.weeklyHours ?? null);
   const [tried, setTried] = useState(false);
@@ -120,7 +121,7 @@ export default function OnboardingPage() {
     e?.preventDefault();
     if (!step1Ok) { setStep(1); setTried(true); return; }
     if (!step2Ok) { setTried(true); return; }
-    completeOnboarding({ name: name.trim(), education, status: status!, weeklyHours: weeklyHours!, language: "en" }, roleOther ? null : roleId);
+    completeOnboarding({ name: name.trim(), education, status: status!, weeklyHours: weeklyHours!, language: "en" }, roleOther ? OTHER_ROLE_ID : roleId);
     if (cvSkills.length) {
       setConfirmedSkills(cvSkills.map((s) => ({ skillId: s.id, confidence: s.confidence === "high" ? "high" : "check", evidence: s.evidence })));
     }
@@ -197,7 +198,7 @@ export default function OnboardingPage() {
                   <div role="radiogroup" aria-label="Role not listed">
                     <Choice checked={roleOther} onClick={() => setRoleOther(!roleOther)}>Other: my role isn&rsquo;t listed</Choice>
                   </div>
-                  {roleOther && <p className="text-xs text-muted-foreground">No problem. You can finish now and choose a role later from your overview.</p>}
+                  {roleOther && <p className="text-xs text-muted-foreground">No problem. You can finish now and choose a closer role later.</p>}
                   {err(roleOk) && <p className="text-xs text-destructive">Choose a target role, or pick Other.</p>}
                 </div>
                 <div className="space-y-2" role="radiogroup" aria-labelledby="hours-l">

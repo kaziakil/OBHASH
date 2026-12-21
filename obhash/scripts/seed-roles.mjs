@@ -16,6 +16,8 @@ if (!["localhost", "127.0.0.1"].includes(hostname) && !process.argv.includes("--
 const { version, roles } = JSON.parse(await readFile("data/onet-roles.json", "utf8"));
 // Our own rule, not employer demand: the first 3 skills are core, the next 3 important, the rest useful.
 const importance = (position) => (position < 3 ? "core" : position < 6 ? "important" : "useful");
+// The "Other" role (OTHER_ROLE_ID in lib/roles/shared.ts): no skills, so learners can still finish onboarding when their job isn't listed.
+roles.push({ id: "other", title: "Other", onetId: "", onetTitle: "", description: "My role isn't listed. Choose a closer role later to see the skills it needs.", otherTitles: [], tasks: [], skills: [] });
 const roleRows = roles.map((r) => ({ id: r.id, title: r.title, description: r.description, onetId: r.onetId, onetTitle: r.onetTitle, otherTitles: r.otherTitles, tasks: r.tasks }));
 const skillRows = roles.flatMap((r) => r.skills.map((s, position) => ({ roleId: r.id, skillId: s.id, label: s.name, position, importance: importance(position) })));
 

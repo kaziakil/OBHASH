@@ -11,4 +11,8 @@ export const NO_TEST_TEXT = "We haven't written the questions for this role yet.
 /** The roles shown when nobody has searched yet */
 export const MAIN_ROLE_IDS = ["junior-data-analyst", "software-engineer", "data-scientist", "digital-marketing-associate", "customer-support-specialist"] as const;
 
+/** The "Other" role, for learners whose job isn't listed or when the role list fails to load. It has no skills or test.
+ *  scripts/seed-roles.mjs adds it to the Role table with this id; keep the two in step. */
+export const OTHER_ROLE_ID = "other";
+
 export const IMPORTANCE_WEIGHT = { core: 3, important: 2, useful: 1 } as const;
