@@ -34,7 +34,16 @@ export default function ReassessPage() {
     return [...map.entries()];
   }, [formB]);
 
-  if (targetRoleId && !assessment.isLoading && !assessment.data) return <MissingContent roleId={targetRoleId} loading={false} what="the test" />;
+  // The server only sends form B once a baseline is saved for this role (403 otherwise).
+  if (baseline && targetRoleId && assessment.isError) {
+    return (
+      <div>
+        <PageHeader eyebrow="Re-assessment" title="The re-assessment isn't available yet" intro={assessment.error.message} />
+        <Link href="/assessment/check" className={buttonVariants()}>Go to the baseline assessment</Link>
+      </div>
+    );
+  }
+  if (targetRoleId && baseline && !assessment.isLoading && !assessment.data) return <MissingContent roleId={targetRoleId} loading={false} what="the test" />;
   if (!baseline || !targetRoleId) {
     return (
       <div>

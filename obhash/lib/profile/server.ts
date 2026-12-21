@@ -1,17 +1,30 @@
 import "server-only";
 import { Prisma } from "@/lib/generated/prisma/client";
 import { db } from "@/lib/prisma";
-import type { ProfileData } from "@/lib/profile/schema";
+import type { ProfileData, SavedProfile, SavedResults } from "@/lib/profile/schema";
+import type { AssessmentResult } from "@/store/types";
 
 const json = (v: object | null) => (v === null ? Prisma.DbNull : (v as Prisma.InputJsonObject));
 
-export async function readProfile(authUserId: string): Promise<ProfileData | null> {
+export async function readProfile(authUserId: string): Promise<SavedProfile | null> {
   const row = await db().learnerProfile.findUnique({
     where: { authUserId },
-    include: { skills: { orderBy: { position: "asc" } } },
+    include: { skills: { orderBy: { position: "asc" } }, testResults: true },
   });
   if (!row) return null;
+  const results: SavedResults = {};
+  for (const t of row.testResults) {
+    const form = t.form === "B" ? "B" : "A";
+    const r: AssessmentResult = {
+      form, takenAt: t.takenAt.toISOString(), scorePct: t.scorePct,
+      bySkill: t.bySkill as AssessmentResult["bySkill"], answers: t.answers as AssessmentResult["answers"],
+      integrity: t.integrity as AssessmentResult["integrity"],
+    };
+    const slot = (results[t.roleId] ??= { baseline: null, reassessment: null });
+    if (form === "A") slot.baseline = r; else slot.reassessment = r;
+  }
   return {
+    results,
     profile: {
       name: row.name, status: row.status as ProfileData["profile"]["status"], education: row.education,
       weeklyHours: row.weeklyHours, language: row.language,
@@ -48,4 +61,19 @@ export async function deleteProfile(authUserId: string): Promise<string | null> 
   const row = await db().learnerProfile.findUnique({ where: { authUserId }, select: { cvFile: true } });
   await db().learnerProfile.deleteMany({ where: { authUserId } });
   return (row?.cvFile as ProfileData["cvFile"])?.pathname ?? null;
+}
+
+/** Keeps the latest attempt of one test. Returns false when the user has no saved profile to attach it to. */
+export async function saveTestResult(authUserId: string, roleId: string, r: AssessmentResult): Promise<boolean> {
+  const learner = await db().learnerProfile.findUnique({ where: { authUserId }, select: { id: true } });
+  if (!learner) return false;
+  const fields = {
+    takenAt: new Date(r.takenAt), scorePct: r.scorePct, bySkill: r.bySkill as Prisma.InputJsonObject,
+    answers: r.answers as Prisma.InputJsonObject, integrity: r.integrity as Prisma.InputJsonObject,
+  };
+  await db().testResult.upsert({
+    where: { learnerId_roleId_form: { learnerId: learner.id, roleId, form: r.form } },
+    create: { learnerId: learner.id, roleId, form: r.form, ...fields }, update: fields,
+  });
+  return true;
 }

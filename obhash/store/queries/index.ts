@@ -49,7 +49,7 @@ export function useDemoLearner() {
 
 export function useAssessment(roleId: string, form: "A" | "B" = "A") {
   return useQuery({
-    queryKey: queryKeys.assessment(roleId), queryFn: () => getAssessment(roleId), enabled: Boolean(roleId),
+    queryKey: queryKeys.assessment(roleId, form), queryFn: () => getAssessment(roleId, form), enabled: Boolean(roleId),
     // Questions arrive in batches; keep checking only while this page's form is still missing some.
     // (The role stays "generating" while the other form is written; that is no reason to keep asking.)
     refetchInterval: (q) => {

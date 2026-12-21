@@ -1,9 +1,10 @@
 import { create } from "zustand";
-import type { ProfileData } from "@/lib/profile/schema";
+import type { ProfileData, SavedProfile } from "@/lib/profile/schema";
 import { useLearnerStore } from "@/store/client/learner-store";
 
 // Keeps the profile part of the learner store and the database in step.
-// Only the fields in pick() are sent. Tests, progress, portfolio and settings never leave the browser.
+// Only the fields in pick() are sent. Test results are saved by the scoring route and only read here.
+// Progress, portfolio and settings never leave the browser.
 
 type State = ReturnType<typeof useLearnerStore.getState>;
 
@@ -74,7 +75,7 @@ export function startProfileSync(userId: string): () => void {
   async function load() {
     for (let tries = 0; !stopped; tries++) {
       const res = await fetch("/api/profile", { cache: "no-store" }).catch(() => null);
-      const body = res?.ok ? ((await res.json().catch(() => null)) as { profile: ProfileData | null } | null) : null;
+      const body = res?.ok ? ((await res.json().catch(() => null)) as { profile: SavedProfile | null } | null) : null;
       if (stopped) return;
       if (!body) {
         useProfileSync.setState({ failing: "load" });
@@ -85,7 +86,11 @@ export function startProfileSync(userId: string): () => void {
       // A change made here that never reached the database is newer than the saved copy: keep it and send it.
       const keepLocal = s.ownerUserId === userId && s.profileUnsaved && pick(s) !== null;
       applying = true;
-      s.loadProfile(userId, keepLocal ? null : body.profile);
+      const { results, ...saved } = body.profile ?? { results: null };
+      const profile = body.profile ? (saved as ProfileData) : null;
+      s.loadProfile(userId, keepLocal ? null : profile);
+      // Results are never edited here, so the saved ones always apply.
+      if (results) useLearnerStore.getState().loadResults(results);
       lastSaved = body.profile && !keepLocal ? JSON.stringify(pick(useLearnerStore.getState())) : null;
       // Data from before profiles were saved to accounts has no owner. Let it fill what the account is missing.
       const old = s.ownerUserId === null ? pick(s) : null;

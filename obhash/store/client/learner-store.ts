@@ -5,7 +5,7 @@ import { useSyncExternalStore } from "react";
 // Stage 2 moves each action to an API mutation; components keep calling the same actions.
 import { create } from "zustand";
 import { createJSONStorage, persist } from "zustand/middleware";
-import type { ProfileData } from "@/lib/profile/schema";
+import type { ProfileData, SavedResults } from "@/lib/profile/schema";
 import type { AssessmentResult, AssistLevel, CvFile, CvProfile, LearnerProfile, LearnerSkill, PortfolioItem } from "@/store/types";
 
 export interface Settings {
@@ -42,6 +42,8 @@ interface LearnerState {
   profileUnsaved: boolean;
   /** Puts the account's saved profile (or none) in the store. Another user's data is cleared first. */
   loadProfile: (userId: string, data: ProfileData | null) => void;
+  /** Puts test results saved to the account in the store. A saved result wins; a local one stays where none is saved. */
+  loadResults: (results: SavedResults) => void;
   signedIn: boolean;
   /** True once the learner has given the basic profile data on /onboarding */
   onboarded: boolean;
@@ -155,6 +157,19 @@ export const useLearnerStore = create<LearnerState>()(
           ...base, ...rest, ...(targetRoleId ? switchRole(base, targetRoleId) : {}),
           ownerUserId: userId, signedIn: true, onboarded: true, profileUnsaved: false,
         };
+      }),
+      loadResults: (results) => set((s) => {
+        const byRole = { ...s.progressByRole };
+        let current = {};
+        for (const [roleId, r] of Object.entries(results)) {
+          if (roleId === s.targetRoleId) {
+            current = { baseline: r.baseline ?? s.baseline, reassessment: r.reassessment ?? s.reassessment };
+          } else {
+            const p = byRole[roleId] ?? emptyProgress();
+            byRole[roleId] = { ...p, baseline: r.baseline ?? p.baseline, reassessment: r.reassessment ?? p.reassessment };
+          }
+        }
+        return { ...current, progressByRole: byRole };
       }),
       // A returning learner keeps their saved profile; a new one starts blank and goes through onboarding.
       signIn: (profile) => set((s) => (s.onboarded && s.profile?.name ? { signedIn: true } : { signedIn: true, profile, onboarded: false })),

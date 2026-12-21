@@ -61,13 +61,14 @@ export async function getDemoLearner(): Promise<{ profile: LearnerProfile; skill
 
 // Only roles with a test (lib/roles/shared.ts) get one. Every other role gets null and screens say "Your test is being prepared",
 // never another role's questions.
-export async function getAssessment(roleId: string): Promise<AssessmentSet | null> {
-  const res = await fetch(`/api/assessment/${encodeURIComponent(roleId)}`);
+export async function getAssessment(roleId: string, form: "A" | "B" = "A"): Promise<AssessmentSet | null> {
+  const res = await fetch(`/api/assessment/${encodeURIComponent(roleId)}?form=${form}`);
   if (res.status === 404) return null;
+  if (res.status === 403) throw new Error((await res.json().catch(() => null))?.error ?? "Take the baseline test first.");
   if (!res.ok) throw new Error("The test is not available right now.");
   const set: AssessmentSet = await res.json();
   // Nothing written and writing stopped: screens say "being prepared"
-  return set.status === "failed" && !set.forms.A.length ? null : set;
+  return set.status === "failed" && !set.forms[form].length ? null : set;
 }
 /** Starts writing the role's questions if it has none; resolves once the first few exist (or another request is writing them) */
 export async function prepareAssessment(roleId: string): Promise<void> {

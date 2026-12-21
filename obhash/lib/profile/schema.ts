@@ -1,4 +1,5 @@
 import { z } from "zod";
+import type { AssessmentResult } from "@/store/types";
 
 // What the browser may save about a learner's profile. Shared by the API route and the sync code.
 const text = (max: number) => z.string().max(max);
@@ -41,3 +42,8 @@ export const profileSchema = z.object({
 });
 
 export type ProfileData = z.infer<typeof profileSchema>;
+
+/** Test results saved to the account, by role id. Read only: they are written when a test is scored, never by the profile PUT. */
+export type SavedResults = Record<string, { baseline: AssessmentResult | null; reassessment: AssessmentResult | null }>;
+/** What GET /api/profile returns. */
+export type SavedProfile = ProfileData & { results: SavedResults };

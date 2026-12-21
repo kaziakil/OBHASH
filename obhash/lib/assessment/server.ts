@@ -26,17 +26,18 @@ export async function fullQuestions(roleId: string): Promise<Record<Form, Questi
 const forLearner = (q: Question): Question => ({ id: q.id, skillId: q.skillId, type: q.type, prompt: q.prompt, points: q.points, ...(q.options && { options: q.options }) });
 
 /** The role's test as far as it is written, or null for a role that can't have one */
-export async function publicAssessment(roleId: string): Promise<(AssessmentSet & { leaseFree: boolean; retryable: boolean }) | null> {
+export async function publicAssessment(roleId: string, form: "A" | "B" = "A"): Promise<(AssessmentSet & { leaseFree: boolean; retryable: boolean }) | null> {
   if (roleId === OTHER_ROLE_ID) return null;
   if (hasStaticTest(roleId)) {
     const f = staticSet.forms;
-    return { roleId, durationMinutes: staticSet.durationMinutes, status: "ready", expected: { A: f.A.length, B: f.B.length }, forms: { A: f.A.map(forLearner), B: f.B.map(forLearner) }, leaseFree: false, retryable: false };
+    return { roleId, durationMinutes: staticSet.durationMinutes, status: "ready", expected: { A: f.A.length, B: f.B.length }, forms: { A: form === "A" ? f.A.map(forLearner) : [], B: form === "B" ? f.B.map(forLearner) : [] }, leaseFree: false, retryable: false };
   }
   const [state, forms] = await Promise.all([prepState(roleId), fullQuestions(roleId)]);
   const status: PrepStatus = state.status;
   return {
     roleId, durationMinutes: DURATION_MINUTES, status, expected: { ...FORM_SIZE },
-    forms: { A: forms.A.map(forLearner), B: forms.B.map(forLearner) },
+    // Only the requested form leaves the server, so the re-assessment cannot be read early.
+    forms: { A: form === "A" ? forms.A.map(forLearner) : [], B: form === "B" ? forms.B.map(forLearner) : [] },
     leaseFree: state.leaseFree, retryable: state.retryable,
   };
 }

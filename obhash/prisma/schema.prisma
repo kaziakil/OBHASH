@@ -31,6 +31,7 @@ model LearnerProfile {
   updatedAt    DateTime       @updatedAt
   skills       LearnerSkill[]
   testResults  TestResult[]
+  testSessions TestSession[]
 }
 
 model LearnerSkill {
@@ -160,4 +161,29 @@ model TestResult {
   createdAt DateTime       @default(now())
 
   @@unique([learnerId, roleId, form])
+}
+
+/// One sitting of a test, run by the server: it holds the clock, hands out one question at a time and keeps the answers.
+model TestSession {
+  id           String         @id @default(uuid(7))
+  learnerId    String
+  learner      LearnerProfile @relation(fields: [learnerId], references: [id], onDelete: Cascade)
+  roleId       String
+  form         String
+  startedAt    DateTime       @default(now())
+  /// Server clock; pushed back while the learner waits for a question that is still being written
+  deadline     DateTime
+  /// Question ids in the order they were served (position n = question n)
+  questionIds  String[]
+  /// { "question id": [original option index, ...] } in the order this learner sees them
+  optionOrder  Json           @default("{}")
+  /// { "question id": answer }, mcq answers stored as the ORIGINAL option index
+  answers      Json           @default("{}")
+  /// How many questions the learner may open (the next one unlocks once the current one is answered or skipped)
+  unlocked     Int            @default(1)
+  /// Set while the learner waits for an unwritten question; the wait is added to the deadline
+  waitingSince DateTime?
+  submittedAt  DateTime?
+
+  @@index([learnerId, roleId, form])
 }
