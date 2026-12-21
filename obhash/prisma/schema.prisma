@@ -11,7 +11,7 @@ datasource db {
 }
 
 model LearnerProfile {
-  id           String         @id @default(uuid())
+  id           String         @id @default(uuid(7))
   /// Neon Auth user id. No foreign key, so Prisma leaves the auth tables alone.
   authUserId   String         @unique
   name         String
@@ -30,6 +30,7 @@ model LearnerProfile {
   createdAt    DateTime       @default(now())
   updatedAt    DateTime       @updatedAt
   skills       LearnerSkill[]
+  testResults  TestResult[]
 }
 
 model LearnerSkill {
@@ -108,7 +109,7 @@ model AiRequest {
 /// AI-written test questions, made once per role and shared by every learner aiming for it (lib/assessment/generate.ts).
 /// Answer keys and rubrics stay on the server: the browser only gets prompts and options.
 model AssessmentQuestion {
-  id          String   @id @default(uuid())
+  id          String   @id @default(uuid(7))
   roleId      String
   /// A = baseline, B = re-assessment
   form        String
@@ -138,4 +139,25 @@ model AssessmentPrep {
   /// Batches that failed in a row; writing stops at 5 (MAX_FAILURES)
   failures    Int      @default(0)
   updatedAt   DateTime @updatedAt
+}
+
+/// A learner's latest scored test per role and form (A = baseline, B = re-assessment), so results follow them to any device.
+/// Written only by the scoring route, from the server's own scoring, never from numbers the browser sends.
+model TestResult {
+  id        String         @id @default(uuid(7))
+  learnerId String
+  learner   LearnerProfile @relation(fields: [learnerId], references: [id], onDelete: Cascade)
+  roleId    String
+  form      String
+  takenAt   DateTime
+  scorePct  Int
+  /// { "skill id": percent }
+  bySkill   Json
+  /// What the learner answered: { "question id": answer }
+  answers   Json
+  /// { tabSwitches, pastes, webcam }
+  integrity Json
+  createdAt DateTime       @default(now())
+
+  @@unique([learnerId, roleId, form])
 }
