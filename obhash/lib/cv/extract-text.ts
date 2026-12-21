@@ -9,7 +9,19 @@ export const CV_ACCEPT = ".pdf,.docx,.txt,application/pdf,application/vnd.openxm
 /** 4.5 MB: the most a Vercel Function accepts in one request, so the file can also be kept in Blob storage. */
 export const MAX_CV_BYTES = 4_500_000;
 
-export class CvReadError extends Error {}
+/** status: the HTTP status when the error came from the server, e.g. 422 when the CV had nothing to match */
+export class CvReadError extends Error {
+  constructor(message: string, readonly status?: number) { super(message); }
+}
+
+// Email addresses, phone numbers and links, but not year ranges like "2018 - 2024" that look like phone numbers.
+const YEARS = /^\d{4}\s*-\s*\d{4}$/;
+const CONTACT = /[\w.+-]+@[\w-]+\.[\w.]+|\+?\d[\d\s()-]{7,}\d|https?:\/\/\S+|\bwww\.\S+|\b[\w-]+\.(?:com|net|org|bd)(?:\/\S*)?/gi;
+
+/** Removes contact details before the text leaves the browser: reading skills never needs them. */
+export function stripContacts(text: string): string {
+  return text.replace(CONTACT, (m) => (YEARS.test(m.trim()) ? m : ""));
+}
 
 const READ_TIMEOUT_MS = 15_000;
 

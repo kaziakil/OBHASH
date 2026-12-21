@@ -94,3 +94,13 @@ model RoleSkill {
   @@id([roleId, skillId])
   @@index([skillId])
 }
+
+/// One request to a free AI model, for the shared per-minute limit (lib/ai/rate-limit.ts).
+/// Rows older than a minute are deleted as new ones are added, so the table stays tiny.
+model AiRequest {
+  id    BigInt   @id @default(autoincrement())
+  model String
+  at    DateTime @default(now())
+
+  @@index([model, at])
+}

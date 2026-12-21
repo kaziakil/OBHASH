@@ -1,14 +1,16 @@
 import { InvalidToolInputError, NoSuchToolError, convertToModelMessages, createUIMessageStreamResponse, smoothStream, streamText, toUIMessageStream, type StreamTextTransform, type ToolSet } from "ai";
 import { z } from "zod";
 import { isExamRoute, tools, type AssistantMessage } from "@/lib/assistant/tools";
+import { FLINT, NEMOTRON, pickModel } from "@/lib/ai/rate-limit";
 
 // Streaming replies can take a while; allow up to 30 seconds.
 export const maxDuration = 30;
 
 
-const MODEL = "nvidia/nemotron-3.5-lightning-free";
-
-const FALLBACKS = ["recursive/flint-v1.1"];
+// Free models share a per-minute limit with the CV reader (lib/ai/rate-limit.ts): Nemotron when it has a free slot,
+// otherwise Flint (slower), otherwise a short wait for a slot.
+const MODELS = [NEMOTRON, FLINT] as const;
+const SLOT_WAIT_MS = 3_000;
 
 // Sent with every message, so every word costs tokens. Keep it tight; the page list lives in the navigate tool's enum.
 const SYSTEM = `You are OBHASH Assistant, the learner's guide inside OBHASH SkillBridge (skill gaps for a target job, free learning path, coach, AI-free tests). Many learners are beginners: very simple words, one step at a time, under 80 words, simple Markdown.
@@ -214,8 +216,11 @@ export async function POST(req: Request) {
   const testReady = context.cvSkills > 0 && !!context.targetRole && context.roleHasTest && context.baselineScore === null;
   const active = (Object.keys(tools) as (keyof typeof tools)[]).filter((t) => t !== "use_sample_cv" || /\b(sample|try)\b/i.test(userText));
 
+  const model = await pickModel(MODELS, SLOT_WAIT_MS);
+  if (!model) return Response.json({ error: "The assistant is busy right now. Try again in a minute." }, { status: 429 });
+
   const result = streamText({
-    model: MODEL,
+    model,
     system: `${SYSTEM}\n\n<about>${ABOUT}</about>\n<page>${PAGE_GUIDE[context.page] ?? "Another app page."}</page>\n${glossary ? `<glossary>${GLOSSARY}</glossary>\n` : ""}${roleInfo ? `<roles>${ROLES}</roles>\n` : ""}\n<test>${testReady ? "ready" : context.baselineScore !== null ? `the baseline test is already done (score ${context.baselineScore}). The next test is the re-assessment, after the learning path${context.reassessed ? " (also done)" : ""}` : `not ready: ${context.targetRole && !context.roleHasTest ? "the test for this role is being prepared, so there is no test to take yet (they can still see the role's skills and update their CV). Also " : ""}first ${context.cvSkills ? "" : "add your skills (CV or tell me what you can do)"}${!context.cvSkills && !context.targetRole ? " and " : ""}${context.targetRole ? "" : "choose a target role"}`}</test>\n<context>\n${contextText(context, allModules)}\n</context>`,
     messages: await convertToModelMessages(messages as unknown as AssistantMessage[]),
     tools,
@@ -224,7 +229,8 @@ export async function POST(req: Request) {
     // The default reasoning pass took ~20s before the first word; short dashboard replies don't need it.
     reasoning: "none",
     maxOutputTokens: 600,
-    providerOptions: { gateway: { models: FALLBACKS } },
+    // Gateway fallback when Nemotron itself errors; not counted, so the shared count can run a little low.
+    ...(model === NEMOTRON ? { providerOptions: { gateway: { models: [FLINT] } } } : {}),
     // Release text a sentence at a time so the guard sees whole phrases, then scrub it.
     experimental_transform: [smoothStream({ delayInMs: null, chunking: /[^.!?\n]*(?:[.!?]+|\n)\s*/ }), guardIdentity(asksIdentity(userText), ON_TOPIC.test(userText))],
   });

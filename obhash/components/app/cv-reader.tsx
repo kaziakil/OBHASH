@@ -4,7 +4,7 @@ import { useEffect, useRef, useState } from "react";
 import { Check, FileText, Loader2, Upload, X } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
-import { CV_ACCEPT, CvReadError, MAX_CV_BYTES, extractCvText } from "@/lib/cv/extract-text";
+import { CV_ACCEPT, CvReadError, MAX_CV_BYTES, extractCvText, stripContacts } from "@/lib/cv/extract-text";
 import type { CvResult } from "@/app/api/cv/route";
 import type { CvFile } from "@/store/types";
 import { useLearnerStore } from "@/store/client/learner-store";
@@ -65,19 +65,20 @@ export function CvReader({
     setTick(0);
     try {
       setBusy("reading");
-      const text = mode === "file" && file ? await extractCvText(file) : pasted.trim();
+      const text = stripContacts(mode === "file" && file ? await extractCvText(file) : pasted.trim());
       setBusy("finding");
       const kept = mode === "file" && file ? keepFile(file, ownerId) : Promise.resolve(null);
-      abort.current = new AbortController();
+      const controller = new AbortController();
+      abort.current = controller;
       let res: Response;
       try {
-        res = await fetch("/api/cv", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ text: text.slice(0, 20_000), consent: true }), signal: AbortSignal.any([abort.current.signal, AbortSignal.timeout(40_000)]) });
+        res = await fetch("/api/cv", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ text: text.slice(0, 20_000), consent: true }), signal: AbortSignal.any([controller.signal, AbortSignal.timeout(40_000)]) });
       } catch {
-        if (abort.current?.signal.aborted) return;
+        if (controller.signal.aborted) return;
         throw new CvReadError("Reading took too long or the connection dropped. Check your internet and try again, or add skills yourself.");
       }
-      const data = await res.json();
-      if (!res.ok) throw new CvReadError(data.error ?? "Something went wrong. Try again.");
+      const data = await res.json().catch(() => ({}));
+      if (!res.ok) throw new CvReadError(data.error ?? "Something went wrong. Try again.", res.status);
       const r = data as CvResult;
       const p = r.profile;
       if (!r.skills.length && !p?.experience.length && !p?.allSkills.length) throw new CvReadError("We couldn't find skills or work history in this CV. You can add skills yourself, or tell the assistant what you can do.");
