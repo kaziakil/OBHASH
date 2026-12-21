@@ -16,6 +16,19 @@ const SLOT_WAIT_MS = 20_000;
 const MAX_FAILURES = 5;
 const RETRY_FAILED_MS = 10 * 60_000;
 
+// Each question gets a random workplace and angle, so the model can't fall back on the same stock question every time.
+const SETTINGS = ["a small online shop", "a hospital", "a school", "a bank branch", "a delivery company", "a mobile phone company",
+  "a garment factory", "a travel agency", "a restaurant chain", "a government office", "a software startup", "a news website",
+  "a pharmacy", "a hotel", "a charity", "a university", "a farm supply store", "a ride-sharing app", "an electronics store", "a gym"];
+const ANGLES = ["spotting a mistake", "choosing the best next step", "explaining something to a beginner", "comparing two options",
+  "handling an unexpected problem", "checking work for quality", "planning a small task", "reading and using given information"];
+
+/** Random picks without repeats inside one batch */
+function draw<T>(list: readonly T[], n: number): T[] {
+  const pool = [...list].sort(() => Math.random() - 0.5);
+  return Array.from({ length: n }, (_, i) => pool[i % pool.length]);
+}
+
 /** One question as the model writes it, after readJson has filled any missing fields */
 type ModelQuestion = { skill: string; prompt: string; options: string[]; answerIndex: number; rubric: string };
 
@@ -23,7 +36,8 @@ const SYSTEM = `You write questions for a timed skills test for job seekers, man
 Rules: each question tests one named skill at entry level, in plain English. No trick questions, no trivia about versions or dates.
 Multiple choice: 4 options of similar length, exactly one clearly correct, no "all of the above". Short answer: answerable in 2-4 sentences.
 Practical: a small realistic task done in writing (a query, a plan, a short draft), answerable in about 10 minutes.
-Never repeat or closely reword a question from the "already used" list.`;
+Never repeat or closely reword a question from the "already used" list.
+Inside any text (prompts, options, rubrics), quote speech with single quotes ('like this'), never double quotes, so the JSON stays valid.`;
 
 type Prep = { status: PrepStatus; questions: Record<Form, number> };
 
@@ -71,24 +85,40 @@ async function roleForPrompt(roleId: string) {
 function readJson(text: string): { questions: ModelQuestion[] } | null {
   const start = text.indexOf("{"), end = text.lastIndexOf("}");
   if (start === -1 || end <= start) return null;
+  let list: unknown[];
   try {
     const raw = JSON.parse(text.slice(start, end + 1)) as { questions?: unknown };
-    const list = Array.isArray(raw.questions) ? raw.questions : [];
-    return {
-      questions: list.map((q) => {
-        const o = (q && typeof q === "object" ? q : {}) as Record<string, unknown>;
-        return {
-          skill: typeof o.skill === "string" ? o.skill : "",
-          prompt: typeof o.prompt === "string" ? o.prompt : "",
-          options: Array.isArray(o.options) ? o.options.map(String) : [],
-          answerIndex: Number(o.answerIndex ?? -1),
-          rubric: Array.isArray(o.rubric) ? o.rubric.join("; ") : typeof o.rubric === "string" ? o.rubric : "",
-        };
-      }),
-    };
+    list = Array.isArray(raw.questions) ? raw.questions : [];
   } catch {
-    return null;
+    // One bad question (often an unescaped " in quoted speech) breaks the whole reply: keep the questions that parse.
+    list = salvage(text);
+    if (!list.length) return null;
   }
+  return {
+    questions: list.map((q) => {
+      const o = (q && typeof q === "object" ? q : {}) as Record<string, unknown>;
+      return {
+        skill: typeof o.skill === "string" ? o.skill : "",
+        prompt: typeof o.prompt === "string" ? o.prompt : "",
+        options: Array.isArray(o.options) ? o.options.map(String) : [],
+        answerIndex: Number(o.answerIndex ?? -1),
+        rubric: Array.isArray(o.rubric) ? o.rubric.join("; ") : typeof o.rubric === "string" ? o.rubric : "",
+      };
+    }),
+  };
+}
+
+/** Each question object that parses on its own, from a reply whose JSON as a whole is broken */
+function salvage(text: string): unknown[] {
+  const starts = [...text.matchAll(/\{\s*"skill"\s*:/g)].map((m) => m.index!);
+  return starts.flatMap((from, k) => {
+    const limit = starts[k + 1] ?? text.length;
+    // Try each closing brace before the next question, shortest first.
+    for (let to = text.indexOf("}", from); to !== -1 && to < limit; to = text.indexOf("}", to + 1)) {
+      try { return [JSON.parse(text.slice(from, to + 1))]; } catch { /* try a longer slice */ }
+    }
+    return [];
+  });
 }
 
 /** Puts the options in a random order, so the right answer is not always in the same place */
@@ -110,6 +140,7 @@ async function writeBatch(roleId: string, have: Record<Form, number>): Promise<b
     const skill = role.rotation[position % role.rotation.length];
     return { position, skill, type: slotType(next.form, position) };
   });
+  const settings = draw(SETTINGS, slots.length), angles = draw(ANGLES, slots.length);
   const used = await db().assessmentQuestion.findMany({ where: { roleId }, select: { prompt: true }, orderBy: { position: "asc" } });
 
   const model = await pickModel(MODELS, SLOT_WAIT_MS);
@@ -122,7 +153,7 @@ async function writeBatch(roleId: string, have: Record<Form, number>): Promise<b
   const prompt = `Role: ${role.title}
 Daily tasks: ${role.tasks.join("; ") || "not listed"}
 Write exactly ${slots.length} questions, in this order:
-${slots.map((s, i) => `${i + 1}. Skill "${s.skill.label}" - ${typeName[s.type]}`).join("\n")}
+${slots.map((s, i) => `${i + 1}. Skill "${s.skill.label}" - ${typeName[s.type]}. Set it in ${settings[i]}; focus on ${angles[i]}.`).join("\n")}
 Each question must test only its own skill (a "Git" question is about Git, not SQL). Set "skill" to that skill's name exactly as written above.
 Each question must test a different sub-topic or situation from every question in the "already used" list${next.form === "B" ? " (this is a second, parallel test: same skills and difficulty, new situations)" : ""}.
 Already used (do not repeat):

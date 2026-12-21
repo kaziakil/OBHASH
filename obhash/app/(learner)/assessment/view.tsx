@@ -96,9 +96,12 @@ export default function AssessmentPage() {
   useEffect(() => {
     if (!ready) return;
     let last = Date.now();
+    let paused = 0; // time spent waiting, added to the deadline once the question shows up
     const t = setInterval(() => {
       const at = Date.now();
-      if (waitingRef.current) setDeadline((d) => (d === null ? d : d + (at - last)));
+      // While waiting the clock is frozen: nothing it shows changes.
+      if (waitingRef.current) { paused += at - last; last = at; return; }
+      if (paused) { const p = paused; setDeadline((d) => (d === null ? d : d + p)); paused = 0; }
       last = at;
       setNow(at);
     }, 1000);
@@ -176,8 +179,8 @@ export default function AssessmentPage() {
         eyebrow={`Baseline assessment · form A${role.data ? ` · ${role.data.title}` : ""}`}
         title="Baseline assessment"
         actions={
-          <div className={cn("flex items-center gap-2 border px-3 py-2 font-heading text-xl font-semibold tabular-nums", low && "border-destructive text-destructive")} role="timer" aria-label={`Time left ${mm} minutes ${ss} seconds`}>
-            <Clock className="size-4" aria-hidden />{mm}:{ss}
+          <div className={cn("flex items-center gap-2 border px-3 py-2 font-heading text-xl font-semibold tabular-nums", low && "border-destructive text-destructive")} role="timer" aria-label={`Time left ${mm} minutes ${ss} seconds${waiting ? ", paused" : ""}`}>
+            <Clock className="size-4" aria-hidden />{mm}:{ss}{waiting && <span className="text-xs font-medium text-muted-foreground">Paused</span>}
           </div>
         }
       />

@@ -47,11 +47,15 @@ export function useDemoLearner() {
   return useQuery({ queryKey: queryKeys.demoLearner, queryFn: getDemoLearner });
 }
 
-export function useAssessment(roleId: string) {
+export function useAssessment(roleId: string, form: "A" | "B" = "A") {
   return useQuery({
     queryKey: queryKeys.assessment(roleId), queryFn: () => getAssessment(roleId), enabled: Boolean(roleId),
-    // Questions arrive in batches; keep checking while more are being written.
-    refetchInterval: (q) => (q.state.data?.status === "generating" ? 4000 : false),
+    // Questions arrive in batches; keep checking only while this page's form is still missing some.
+    // (The role stays "generating" while the other form is written; that is no reason to keep asking.)
+    refetchInterval: (q) => {
+      const d = q.state.data;
+      return d?.status === "generating" && d.forms[form].length < d.expected[form] ? 4000 : false;
+    },
   });
 }
 export function usePath(roleId: string) {

@@ -17,7 +17,13 @@ export async function GET(req: Request, ctx: RouteContext<"/api/assessment/[role
     if (!set) return Response.json({ error: "This role has no test." }, { status: 404, headers });
     const { leaseFree, retryable, ...body } = set;
     const stalled = (body.status === "generating" && leaseFree) || retryable;
-    if (stalled && (await auth.getSession()).data?.user) continueInBackground(roleId, req);
+    const signedIn = stalled && !!(await auth.getSession()).data?.user;
+    if (stalled && !signedIn) console.warn(`[assessment] ${roleId} needs writing (${body.status}), but the request is not signed in, so it was not started`);
+    if (signedIn) {
+      continueInBackground(roleId, req);
+      // A failed role is being tried again: say so, or the page stops asking and never sees the new questions.
+      if (retryable) body.status = "generating";
+    }
     return Response.json(body, { headers });
   } catch (e) {
     console.error("[assessment]", (e as Error).name, (e as { code?: string }).code ?? "");

@@ -2,10 +2,10 @@
 
 /**
  * Questions on each form after each batch. The first batch is small so a learner can start within seconds;
- * the rest are written in the background, one batch at a time (the free models allow a few requests a minute).
+ * the rest are written in the background, at most 5 per batch (the free models allow a few requests a minute).
  * Form A (baseline) is written first, then form B (re-assessment).
  */
-export const BATCH_TOTALS = { A: [3, 8, 13, 18], B: [6, 12, 18] } as const;
+export const BATCH_TOTALS = { A: [2, 6, 10, 14, 18], B: [5, 10, 15, 18] } as const;
 export type Form = keyof typeof BATCH_TOTALS;
 export const FORM_SIZE = { A: 18, B: 18 } as const;
 export const DURATION_MINUTES = 20;

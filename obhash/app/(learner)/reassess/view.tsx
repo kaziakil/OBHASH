@@ -17,7 +17,7 @@ export default function ReassessPage() {
   const router = useRouter();
   const { targetRoleId, baseline, setReassessment, completedModuleIds } = useLearnerStore();
   const role = useRole(targetRoleId ?? "");
-  const assessment = useAssessment(targetRoleId ?? "");
+  const assessment = useAssessment(targetRoleId ?? "", "B");
   const skills = useSkills();
   const [started, setStarted] = useState(false);
   const [error, setError] = useState<string | null>(null);
