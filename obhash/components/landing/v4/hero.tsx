@@ -65,7 +65,7 @@ export function Header() {
   );
 }
 
-const words = "The job-readiness score you earn without AI.".split(" ");
+const words = "Find the missing skills for the job you want.".split(" ");
 
 const heroSteps = [
   { label: "Upload your CV", icon: P.doc, face: "linear-gradient(145deg,#ecfdf5,#bbf7d0)", side: "#4ade80", stroke: "#15803d" },
@@ -93,14 +93,15 @@ export function Hero() {
           <h1 style={{ fontSize: "clamp(44px,3.5vw,72px)", lineHeight: 1.06 }}>
             {/* Desktop and mobile headlines differ; CSS shows one, and display:none also hides the other from screen readers. */}
             <span className="hero-h-desk">
-            <span className="sr-only">The job-readiness score you earn without AI.</span>
-            {words.map((w, i) => (
+            <span className="sr-only">Find the missing skills for the job you want.</span>
+            {words.map((w, i) => [
+              w === "for" ? <br key="br" /> : null,
               <span key={i} aria-hidden="true" style={{ display: "inline-block", overflow: "hidden", verticalAlign: "top", paddingBottom: "0.08em" }}>
                 <motion.span style={{ display: "inline-block" }} initial={{ y: "105%" }} animate={{ y: 0 }} transition={{ duration: 0.8, delay: 0.25 + i * 0.07, ease }}>{w}&nbsp;</motion.span>
-              </span>
-            ))}
+              </span>,
+            ])}
             </span>
-            <motion.span className="hero-h-mob" initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.8, delay: 0.25, ease }}>Find the skills you&apos;re missing for the job you want.</motion.span>
+            <motion.span className="hero-h-mob" initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.8, delay: 0.25, ease }}>Find the missing skills for the job you want.</motion.span>
           </h1>
         </div>
         <div />
