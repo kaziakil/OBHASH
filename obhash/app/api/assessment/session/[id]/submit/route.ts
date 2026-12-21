@@ -1,0 +1,20 @@
+import { connection } from "next/server";
+import { z } from "zod";
+import { errorResponse, fail, headers, submitSession } from "@/lib/assessment/session";
+
+// Ends the sitting: scores the questions the learner was served, with the answers stored on the server, and saves the result.
+const bodySchema = z.object({
+  integrity: z.object({ tabSwitches: z.number().int().min(0), pastes: z.number().int().min(0), webcam: z.enum(["passed", "not used"]) }),
+});
+
+export async function POST(req: Request, ctx: RouteContext<"/api/assessment/session/[id]/submit">) {
+  await connection();
+  const { id } = await ctx.params;
+  const parsed = bodySchema.safeParse(await req.json().catch(() => null));
+  if (!parsed.success) return fail(400, "Invalid request.");
+  try {
+    return Response.json(await submitSession(id, parsed.data.integrity), { headers });
+  } catch (e) {
+    return errorResponse(e, "submit");
+  }
+}

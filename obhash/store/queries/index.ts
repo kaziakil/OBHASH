@@ -54,7 +54,7 @@ export function useAssessment(roleId: string, form: "A" | "B" = "A") {
     // (The role stays "generating" while the other form is written; that is no reason to keep asking.)
     refetchInterval: (q) => {
       const d = q.state.data;
-      return d?.status === "generating" && d.forms[form].length < d.expected[form] ? 4000 : false;
+      return d?.status === "generating" && d.written[form] < d.expected[form] ? 4000 : false;
     },
   });
 }
@@ -97,3 +97,4 @@ export function usePrepareAssessment(roleId: string | null | undefined, enabled:
     prepareAssessment(roleId).then(() => client.invalidateQueries({ queryKey: queryKeys.assessment(roleId) }));
   }, [roleId, enabled, client]);
 }
+export { useTestSession } from "@/store/queries/test-session";

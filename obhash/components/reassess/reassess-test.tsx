@@ -1,81 +1,45 @@
 "use client";
 
-import { useCallback, useEffect, useRef, useState } from "react";
-import { Button } from "@/components/ui/button";
+import { useState } from "react";
+import Link from "next/link";
+import { Loader2 } from "lucide-react";
+import { Button, buttonVariants } from "@/components/ui/button";
 import { Textarea } from "@/components/ui/textarea";
 import {
   Dialog, DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogTitle,
 } from "@/components/ui/dialog";
-import { DemoBadge } from "@/components/app/ui-bits";
+import { DemoBadge, PageHeader } from "@/components/app/ui-bits";
 import { cn } from "@/lib/utils";
-import type { AssessmentAnswers, AssessmentResult, Question } from "@/store/types";
+import type { useTestSession } from "@/store/queries/test-session";
 
 interface Props {
-  questions: Question[];
-  durationMinutes: number;
+  test: ReturnType<typeof useTestSession>;
   skillName: (id: string) => string;
-  /** Rejects when the test could not be scored, so the learner can submit again */
-  onSubmit: (answers: AssessmentAnswers, integrity: AssessmentResult["integrity"]) => void | Promise<void>;
 }
 
 const SAMPLE_TEXT =
   "First I would check the data for duplicates and missing values, then confirm the definitions with the team, run the query or calculation step by step, compare the result with a second source, and write a short summary that states the number, the assumption behind it and what could change it.";
 
-function isAnswered(q: Question, a: string | number | undefined) {
-  return q.type === "mcq" ? typeof a === "number" : String(a ?? "").trim().length > 0;
+/** Shown instead of a test to someone who is not signed in: tests are kept on the server per learner. */
+export function SignInToTest({ eyebrow }: { eyebrow?: string }) {
+  return (
+    <div role="status">
+      <PageHeader eyebrow={eyebrow} title="Sign in to take the test" intro="Your test runs on our server so your answers, clock and score are kept safe and follow you to any device. Sign in to start or continue it." />
+      <Link href="/sign-in" className={buttonVariants({ size: "lg" })}>Sign in</Link>
+    </div>
+  );
 }
 
-export function ReassessTest({ questions, durationMinutes, skillName, onSubmit }: Props) {
-  const [answers, setAnswers] = useState<AssessmentAnswers>({});
-  const [index, setIndex] = useState(0);
-  const [secondsLeft, setSecondsLeft] = useState(durationMinutes * 60);
-  const [tabSwitches, setTabSwitches] = useState(0);
-  const [pastes, setPastes] = useState(0);
+export function ReassessTest({ test: t, skillName }: Props) {
   const [confirmOpen, setConfirmOpen] = useState(false);
-  const submitted = useRef(false);
-  const live = useRef({ answers, tabSwitches, pastes });
-  useEffect(() => {
-    live.current = { answers, tabSwitches, pastes };
-  });
+  const { index, total, waiting, question: q, remainingMs } = t;
+  const answeredCount = Array.from({ length: total }, (_, i) => i).filter((i) => t.isAnswered(i)).length;
+  const mm = String(Math.floor(remainingMs / 60000)).padStart(2, "0");
+  const ss = String(Math.floor((remainingMs % 60000) / 1000)).padStart(2, "0");
+  const scoring = t.phase === "submitting" || t.phase === "done";
+  const blank = t.answer === undefined || String(t.answer).trim() === "";
 
-  const submit = useCallback(() => {
-    if (submitted.current) return;
-    submitted.current = true;
-    const { answers: a, tabSwitches: t, pastes: p } = live.current;
-    Promise.resolve(onSubmit(a, { tabSwitches: t, pastes: p, webcam: "not used" })).catch(() => { submitted.current = false; });
-  }, [onSubmit]);
-
-  useEffect(() => {
-    const id = window.setInterval(() => setSecondsLeft((s) => Math.max(0, s - 1)), 1000);
-    return () => window.clearInterval(id);
-  }, []);
-  useEffect(() => {
-    if (secondsLeft === 0) submit();
-  }, [secondsLeft, submit]);
-
-  useEffect(() => {
-    const onVisibility = () => {
-      if (document.visibilityState === "hidden") setTabSwitches((n) => n + 1);
-    };
-    const onPaste = () => setPastes((n) => n + 1);
-    document.addEventListener("visibilitychange", onVisibility);
-    document.addEventListener("paste", onPaste);
-    return () => {
-      document.removeEventListener("visibilitychange", onVisibility);
-      document.removeEventListener("paste", onPaste);
-    };
-  }, []);
-
-  const q = questions[index];
-  const answeredCount = questions.filter((x) => isAnswered(x, answers[x.id])).length;
-  const mm = String(Math.floor(secondsLeft / 60)).padStart(2, "0");
-  const ss = String(secondsLeft % 60).padStart(2, "0");
-
-  const fillDemo = () => {
-    const filled: AssessmentAnswers = {};
-    for (const x of questions) filled[x.id] = x.type === "mcq" ? (x.answerIndex ?? 0) : SAMPLE_TEXT;
-    setAnswers(filled);
-  };
+  const fillDemo = () => { if (q) t.setAnswer(q.type === "mcq" ? 0 : SAMPLE_TEXT); };
 
   return (
     <div className="space-y-4">
@@ -85,21 +49,28 @@ export function ReassessTest({ questions, durationMinutes, skillName, onSubmit }
 
       <div className="sticky top-0 z-10 flex flex-wrap items-center justify-between gap-2 border bg-card p-3">
         <div className="text-sm">
-          Question {index + 1} of {questions.length} · {answeredCount} answered
+          Question {index + 1} of {total} · {answeredCount} answered
         </div>
         <div className="flex items-center gap-3">
-          <span className="text-xs text-muted-foreground">Tab switches {tabSwitches} · Pastes {pastes}</span>
+          <span className="text-xs text-muted-foreground">Tab switches {t.counts.tabSwitches} · Pastes {t.counts.pastes}</span>
           <span
-            className={cn("font-heading text-lg font-semibold tabular-nums", secondsLeft < 120 && "text-destructive")}
-            aria-label={`Time left ${mm} minutes ${ss} seconds`}
+            className={cn("font-heading text-lg font-semibold tabular-nums", remainingMs < 120_000 && "text-destructive")}
+            role="timer"
+            aria-label={`Time left ${mm} minutes ${ss} seconds${waiting ? ", paused" : ""}`}
           >
-            {mm}:{ss}
+            {mm}:{ss}{waiting && <span className="ml-1 text-xs font-medium text-muted-foreground">Paused</span>}
           </span>
         </div>
       </div>
 
       <div className="grid gap-4 md:grid-cols-[1fr_200px]">
         <section className="border bg-card p-4 sm:p-6" aria-labelledby="q-prompt">
+          {waiting || !q ? (
+            <div role="status" className="flex items-start gap-3 py-6 text-sm">
+              <Loader2 className="mt-0.5 size-4 shrink-0 animate-spin text-primary" aria-hidden />
+              <p><strong>Question {index + 1} is being written.</strong> It will appear here in a few seconds. Your clock is paused while you wait.</p>
+            </div>
+          ) : (<>
           <p className="text-xs uppercase tracking-wide text-muted-foreground">
             {skillName(q.skillId)} · {q.type === "mcq" ? "Multiple choice" : q.type === "short" ? "Short answer" : "Practical"} · {q.points} pt
           </p>
@@ -108,13 +79,13 @@ export function ReassessTest({ questions, durationMinutes, skillName, onSubmit }
             <fieldset className="mt-4 space-y-2">
               <legend className="sr-only">Choose one answer</legend>
               {q.options?.map((opt, i) => (
-                <label key={i} className={cn("flex cursor-pointer items-start gap-3 border p-3 text-sm has-[:focus-visible]:ring-3 has-[:focus-visible]:ring-ring/50", answers[q.id] === i && "border-primary bg-primary/5")}>
+                <label key={i} className={cn("flex cursor-pointer items-start gap-3 border p-3 text-sm has-[:focus-visible]:ring-3 has-[:focus-visible]:ring-ring/50", t.answer === i && "border-primary bg-primary/5")}>
                   <input
                     type="radio"
-                    name={q.id}
+                    name={`q-${index}`}
                     className="mt-0.5 accent-[var(--primary)]"
-                    checked={answers[q.id] === i}
-                    onChange={() => setAnswers((a) => ({ ...a, [q.id]: i }))}
+                    checked={t.answer === i}
+                    onChange={() => t.setAnswer(i)}
                   />
                   <span>{opt}</span>
                 </label>
@@ -122,22 +93,24 @@ export function ReassessTest({ questions, durationMinutes, skillName, onSubmit }
             </fieldset>
           ) : (
             <div className="mt-4">
-              <label htmlFor={`ans-${q.id}`} className="sr-only">Your answer</label>
+              <label htmlFor={`ans-${index}`} className="sr-only">Your answer</label>
               <Textarea
-                id={`ans-${q.id}`}
+                id={`ans-${index}`}
                 rows={q.type === "practical" ? 9 : 5}
-                value={String(answers[q.id] ?? "")}
-                onChange={(e) => setAnswers((a) => ({ ...a, [q.id]: e.target.value }))}
+                value={String(t.answer ?? "")}
+                onChange={(e) => t.setAnswer(e.target.value)}
+                onPaste={t.onPaste}
                 placeholder="Type your answer here"
               />
             </div>
           )}
+          </>)}
           <div className="mt-6 flex flex-wrap justify-between gap-2">
-            <Button variant="outline" onClick={() => setIndex((i) => Math.max(0, i - 1))} disabled={index === 0}>Previous</Button>
-            {index < questions.length - 1 ? (
-              <Button onClick={() => setIndex((i) => i + 1)}>Next</Button>
+            <Button variant="outline" onClick={() => void t.goTo(index - 1)} disabled={index === 0 || t.busy || scoring}>Previous</Button>
+            {index < total - 1 ? (
+              <Button onClick={() => void t.next()} disabled={waiting || t.busy || scoring}>{blank ? "Skip" : "Next"}</Button>
             ) : (
-              <Button onClick={() => setConfirmOpen(true)}>Review and submit</Button>
+              <Button onClick={() => setConfirmOpen(true)} disabled={waiting || scoring}>Review and submit</Button>
             )}
           </div>
         </section>
@@ -145,16 +118,17 @@ export function ReassessTest({ questions, durationMinutes, skillName, onSubmit }
         <aside className="space-y-3">
           <nav aria-label="Question navigator" className="border bg-card p-3">
             <div className="grid grid-cols-7 gap-1.5 md:grid-cols-4">
-              {questions.map((x, i) => (
+              {Array.from({ length: total }, (_, i) => (
                 <button
-                  key={x.id}
+                  key={i}
                   type="button"
-                  onClick={() => setIndex(i)}
-                  aria-label={`Question ${i + 1}${isAnswered(x, answers[x.id]) ? ", answered" : ""}`}
+                  onClick={() => void t.goTo(i)}
+                  disabled={i >= t.unlocked || t.busy || scoring}
+                  aria-label={`Question ${i + 1}${i >= t.unlocked ? ", not reached yet" : ""}${t.isAnswered(i) ? ", answered" : ""}`}
                   aria-current={i === index ? "step" : undefined}
                   className={cn(
-                    "h-8 border text-xs font-medium outline-none focus-visible:ring-3 focus-visible:ring-ring/50",
-                    isAnswered(x, answers[x.id]) && "bg-primary/10",
+                    "h-8 border text-xs font-medium outline-none focus-visible:ring-3 focus-visible:ring-ring/50 disabled:opacity-40",
+                    t.isAnswered(i) && "bg-primary/10",
                     i === index && "border-primary border-2",
                   )}
                 >
@@ -165,10 +139,11 @@ export function ReassessTest({ questions, durationMinutes, skillName, onSubmit }
           </nav>
           <div className="border border-dashed p-3 text-xs text-muted-foreground">
             <DemoBadge />
-            <p className="mt-2">For judges: fills every item so you can move fast.</p>
-            <Button variant="outline" size="sm" className="mt-2" onClick={fillDemo}>Fill demo answers</Button>
+            <p className="mt-2">For judges: fills this question so you can move fast.</p>
+            <Button variant="outline" size="sm" className="mt-2" onClick={fillDemo} disabled={!q || waiting}>Fill demo answer</Button>
           </div>
-          <Button variant="outline" className="w-full" onClick={() => setConfirmOpen(true)}>Submit test</Button>
+          <Button variant="outline" className="w-full" onClick={() => setConfirmOpen(true)} disabled={scoring}>Submit test</Button>
+          {t.error && !confirmOpen && <p role="alert" className="text-xs text-destructive">{t.error}</p>}
         </aside>
       </div>
 
@@ -177,12 +152,13 @@ export function ReassessTest({ questions, durationMinutes, skillName, onSubmit }
           <DialogHeader>
             <DialogTitle>Submit your re-assessment?</DialogTitle>
             <DialogDescription>
-              You answered {answeredCount} of {questions.length} items. You cannot change answers after submitting.
+              You answered {answeredCount} of {total} items. Unanswered ones score zero. You cannot change answers after submitting.
             </DialogDescription>
           </DialogHeader>
+          {t.error && <p role="alert" className="text-sm text-destructive">{t.error}</p>}
           <DialogFooter>
             <Button variant="outline" onClick={() => setConfirmOpen(false)}>Keep working</Button>
-            <Button onClick={submit}>Submit</Button>
+            <Button onClick={() => void t.submit()} disabled={scoring}>{scoring ? "Scoring…" : "Submit"}</Button>
           </DialogFooter>
         </DialogContent>
       </Dialog>

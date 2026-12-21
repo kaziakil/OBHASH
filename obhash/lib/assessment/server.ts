@@ -4,7 +4,7 @@ import { db } from "@/lib/prisma";
 import { hasStaticTest, OTHER_ROLE_ID } from "@/lib/roles/shared";
 import { prepState } from "@/lib/assessment/generate";
 import { DURATION_MINUTES, FORM_SIZE, type Form, type PrepStatus } from "@/lib/assessment/plan";
-import type { AssessmentSet, Question } from "@/store/types";
+import type { Question } from "@/store/types";
 
 const staticSet = assessmentsJson as { durationMinutes: number; forms: Record<Form, Question[]> };
 
@@ -22,22 +22,21 @@ export async function fullQuestions(roleId: string): Promise<Record<Form, Questi
   return forms;
 }
 
-/** What the browser may see: prompts and options, no answers */
-const forLearner = (q: Question): Question => ({ id: q.id, skillId: q.skillId, type: q.type, prompt: q.prompt, points: q.points, ...(q.options && { options: q.options }) });
+export type TestInfo = {
+  roleId: string; durationMinutes: number; status: PrepStatus; expected: Record<Form, number>; written: Record<Form, number>;
+  leaseFree: boolean; retryable: boolean;
+};
 
-/** The role's test as far as it is written, or null for a role that can't have one */
-export async function publicAssessment(roleId: string, form: "A" | "B" = "A"): Promise<(AssessmentSet & { leaseFree: boolean; retryable: boolean }) | null> {
+/** How far the role's test is written: counts only, never question content. Null for a role that can't have one. */
+export async function testInfo(roleId: string): Promise<TestInfo | null> {
   if (roleId === OTHER_ROLE_ID) return null;
   if (hasStaticTest(roleId)) {
-    const f = staticSet.forms;
-    return { roleId, durationMinutes: staticSet.durationMinutes, status: "ready", expected: { A: f.A.length, B: f.B.length }, forms: { A: form === "A" ? f.A.map(forLearner) : [], B: form === "B" ? f.B.map(forLearner) : [] }, leaseFree: false, retryable: false };
+    const n = { A: staticSet.forms.A.length, B: staticSet.forms.B.length };
+    return { roleId, durationMinutes: staticSet.durationMinutes, status: "ready", expected: n, written: { ...n }, leaseFree: false, retryable: false };
   }
-  const [state, forms] = await Promise.all([prepState(roleId), fullQuestions(roleId)]);
-  const status: PrepStatus = state.status;
+  const state = await prepState(roleId);
   return {
-    roleId, durationMinutes: DURATION_MINUTES, status, expected: { ...FORM_SIZE },
-    // Only the requested form leaves the server, so the re-assessment cannot be read early.
-    forms: { A: form === "A" ? forms.A.map(forLearner) : [], B: form === "B" ? forms.B.map(forLearner) : [] },
+    roleId, durationMinutes: DURATION_MINUTES, status: state.status, expected: { ...FORM_SIZE }, written: state.questions,
     leaseFree: state.leaseFree, retryable: state.retryable,
   };
 }

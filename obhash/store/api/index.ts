@@ -13,8 +13,8 @@ import ordersJson from "@/store/data/orders.json";
 import portfolioJson from "@/store/data/portfolio.json";
 import { hasStaticTest } from "@/lib/roles/shared";
 import type {
-  AssessmentAnswers, AssessmentResult, AssessmentSet, CoachScripts, InterviewScript, Job, LearnerProfile, LearnerSkill, LearningPath, Order,
-  PortfolioItem, Role, RoleDetail, Skill, Uplift,
+  AssessmentInfo, AssessmentResult, CoachScripts, InterviewScript, Job, LearnerProfile, LearnerSkill, LearningPath, Order,
+  PortfolioItem, Role, RoleDetail, Skill, TestQuestionResponse, TestSessionState, Uplift,
 } from "@/store/types";
 
 const skills = skillsJson as Skill[];
@@ -61,26 +61,60 @@ export async function getDemoLearner(): Promise<{ profile: LearnerProfile; skill
 
 // Only roles with a test (lib/roles/shared.ts) get one. Every other role gets null and screens say "Your test is being prepared",
 // never another role's questions.
-export async function getAssessment(roleId: string, form: "A" | "B" = "A"): Promise<AssessmentSet | null> {
+export async function getAssessment(roleId: string, form: "A" | "B" = "A"): Promise<AssessmentInfo | null> {
   const res = await fetch(`/api/assessment/${encodeURIComponent(roleId)}?form=${form}`);
   if (res.status === 404) return null;
   if (res.status === 403) throw new Error((await res.json().catch(() => null))?.error ?? "Take the baseline test first.");
   if (!res.ok) throw new Error("The test is not available right now.");
-  const set: AssessmentSet = await res.json();
+  const info: AssessmentInfo = await res.json();
   // Nothing written and writing stopped: screens say "being prepared"
-  return set.status === "failed" && !set.forms[form].length ? null : set;
+  return info.status === "failed" && !info.written[form] ? null : info;
 }
 /** Starts writing the role's questions if it has none; resolves once the first few exist (or another request is writing them) */
 export async function prepareAssessment(roleId: string): Promise<void> {
   await fetch(`/api/assessment/${encodeURIComponent(roleId)}/prepare`, { method: "POST" }).catch(() => null);
 }
-/** Scores a finished test on the server, which has the answer keys */
-export async function scoreTest(roleId: string, form: "A" | "B", shown: string[], answers: AssessmentAnswers, integrity: AssessmentResult["integrity"]): Promise<AssessmentResult> {
-  const res = await fetch(`/api/assessment/${encodeURIComponent(roleId)}/score`, {
-    method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ form, shown, answers, integrity }),
-  });
-  if (!res.ok) throw new Error("We couldn't score your test. Check your connection and try again.");
-  return res.json();
+
+/** A failed test-session request. status is the HTTP status (0 when the network failed). */
+export class TestApiError extends Error {
+  constructor(message: string, readonly status: number) { super(message); }
+}
+async function testRequest<T>(url: string, init?: { method: string; body?: unknown }): Promise<{ status: number; body: T }> {
+  const res = await fetch(url, {
+    method: init?.method ?? "GET",
+    headers: init?.body === undefined ? undefined : { "content-type": "application/json" },
+    body: init?.body === undefined ? undefined : JSON.stringify(init.body),
+    cache: "no-store",
+  }).catch(() => null);
+  if (!res) throw new TestApiError("You seem to be offline. Check your connection and try again.", 0);
+  const body = await res.json().catch(() => null);
+  if (!res.ok) {
+    const fallback = res.status === 401 ? "Sign in to take the test." : "Something went wrong with your test. Try again.";
+    throw new TestApiError(body?.error ?? fallback, res.status);
+  }
+  return { status: res.status, body: body as T };
+}
+const sessionUrl = (id: string) => `/api/assessment/session/${encodeURIComponent(id)}`;
+
+/** Starts the learner's test for this form, or resumes the one in progress */
+export async function startTestSession(roleId: string, form: "A" | "B"): Promise<TestSessionState> {
+  return (await testRequest<TestSessionState>(`/api/assessment/${encodeURIComponent(roleId)}/session`, { method: "POST", body: { form } })).body;
+}
+export async function getTestSession(id: string): Promise<TestSessionState> {
+  return (await testRequest<TestSessionState>(sessionUrl(id))).body;
+}
+/** Question n, or { waiting: true } while it is still being written */
+export async function getTestQuestion(id: string, n: number): Promise<TestQuestionResponse> {
+  const { status, body } = await testRequest<TestQuestionResponse>(`${sessionUrl(id)}/question/${n}`);
+  return status === 202 ? { ...body, waiting: true } : body;
+}
+/** Saves the answer at position n; null skips it */
+export async function saveTestAnswer(id: string, n: number, answer: string | number | null): Promise<TestSessionState> {
+  return (await testRequest<TestSessionState>(`${sessionUrl(id)}/answer`, { method: "PUT", body: { n, answer } })).body;
+}
+/** Ends the test; the server scores it and saves the result when it can */
+export async function submitTestSession(id: string, integrity: AssessmentResult["integrity"]): Promise<AssessmentResult & { saved: boolean }> {
+  return (await testRequest<AssessmentResult & { saved: boolean }>(`${sessionUrl(id)}/submit`, { method: "POST", body: { integrity } })).body;
 }
 export async function getPath(roleId: string): Promise<LearningPath | null> {
   // Learning paths are still written by hand, so only those roles have one.

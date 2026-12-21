@@ -1,0 +1,223 @@
+import "server-only";
+import { randomInt } from "node:crypto";
+import { auth } from "@/lib/auth/server";
+import { continueInBackground } from "@/lib/assessment/background";
+import { fullQuestions, testInfo } from "@/lib/assessment/server";
+import { DURATION_MINUTES, type Form, type PrepStatus } from "@/lib/assessment/plan";
+import { db } from "@/lib/prisma";
+import type { Prisma, TestSession } from "@/lib/generated/prisma/client";
+import { saveTestResult } from "@/lib/profile/server";
+import { hasStaticTest } from "@/lib/roles/shared";
+import { scoreAssessment } from "@/lib/scoring";
+import type { AssessmentAnswers, AssessmentResult, Question } from "@/store/types";
+
+// A test sitting run by the server: it keeps the clock, hands out one question at a time in a per-learner
+// shuffled order (with shuffled options), stores the answers and scores on submit.
+
+export const headers = { "cache-control": "private, no-store" };
+/** Answers that arrive a little after the deadline (network delay) still count */
+const GRACE_MS = 5_000;
+
+export class HttpError extends Error {
+  constructor(public status: number, message: string) { super(message); }
+}
+
+export const fail = (status: number, error: string) => Response.json({ error }, { status, headers });
+
+/** Turns thrown HttpErrors into their response; anything else is logged by type only and becomes a 503 */
+export function errorResponse(e: unknown, what: string): Response {
+  if (e instanceof HttpError) return fail(e.status, e.message);
+  // Prisma errors can quote saved values, so only their type is logged; plain code errors (TypeError…) are safe to show.
+  const err = e as Error & { code?: string };
+  const prisma = err?.name?.startsWith("Prisma");
+  console.error(`[assessment] ${what}`, err?.name, err?.code ?? "", prisma ? "" : String(err?.message ?? "").slice(0, 200));
+  return fail(503, "The test is not available right now.");
+}
+
+/** The signed-in learner's profile id, or throws 401 */
+export async function learnerId(): Promise<{ userId: string; learnerId: string }> {
+  const user = (await auth.getSession()).data?.user;
+  if (!user) throw new HttpError(401, "Sign in first.");
+  const p = await db().learnerProfile.findUnique({ where: { authUserId: user.id }, select: { id: true } });
+  if (!p) throw new HttpError(403, "Save your profile first.");
+  return { userId: user.id, learnerId: p.id };
+}
+
+/** A session of this learner, or 404 (also for someone else's) */
+export async function ownSession(id: string, learner: string): Promise<TestSession> {
+  const uuid = /^[0-9a-f-]{36}$/i.test(id);
+  const s = uuid ? await db().testSession.findUnique({ where: { id } }) : null;
+  if (!s || s.learnerId !== learner) throw new HttpError(404, "Test not found.");
+  return s;
+}
+
+export type SessionState = {
+  sessionId: string; roleId: string; form: Form; total: number; deadline: string; serverNow: string;
+  unlocked: number; answered: number[]; expired: boolean; status: PrepStatus;
+};
+
+type Answers = Record<string, string | number>;
+const answersOf = (s: TestSession) => (s.answers ?? {}) as Answers;
+const orderOf = (s: TestSession) => (s.optionOrder ?? {}) as Record<string, number[]>;
+
+async function formQuestions(roleId: string, form: Form): Promise<Question[]> {
+  return (await fullQuestions(roleId))[form];
+}
+
+/** Writing status for the role; restarts a stalled writer when a request is at hand */
+async function roleStatus(roleId: string, req?: Request): Promise<{ status: PrepStatus; total: Record<Form, number>; written: Record<Form, number> } | null> {
+  const info = await testInfo(roleId);
+  if (!info) return null;
+  let status = info.status;
+  if (req && ((status === "generating" && info.leaseFree) || info.retryable)) {
+    continueInBackground(roleId, req);
+    if (info.retryable) status = "generating";
+  }
+  return { status, total: info.expected, written: info.written };
+}
+
+export async function stateOf(s: TestSession, req?: Request): Promise<SessionState> {
+  const r = await roleStatus(s.roleId, req);
+  const form = s.form as Form;
+  const answers = answersOf(s);
+  const now = new Date();
+  return {
+    sessionId: s.id, roleId: s.roleId, form, total: r?.total[form] ?? s.questionIds.length,
+    deadline: s.deadline.toISOString(), serverNow: now.toISOString(), unlocked: s.unlocked,
+    answered: s.questionIds.flatMap((q, n) => (q in answers ? [n] : [])),
+    expired: !s.submittedAt && now.getTime() > s.deadline.getTime(), status: r?.status ?? "failed",
+  };
+}
+
+/** POST /session: resume the open sitting for role+form, or start one */
+export async function openSession(roleId: string, form: Form, req: Request): Promise<SessionState> {
+  const { learnerId: learner, userId } = await learnerId();
+  const r = await roleStatus(roleId, req);
+  if (!r) throw new HttpError(404, "This role has no test.");
+  if (r.status === "failed" && !r.written[form]) throw new HttpError(404, "This test could not be written. Try again later.");
+  if (form === "B" && !hasStaticTest(roleId)) {
+    const base = await db().testResult.findFirst({ where: { roleId, form: "A", learner: { authUserId: userId } }, select: { id: true } });
+    if (!base) throw new HttpError(403, "Take the baseline test first.");
+  }
+  const open = await db().testSession.findFirst({ where: { learnerId: learner, roleId, form, submittedAt: null }, orderBy: { startedAt: "desc" } });
+  // Past its deadline it is still returned (expired: true) so the browser submits it.
+  if (open) return stateOf(open);
+  const minutes = hasStaticTest(roleId) ? (await testInfo(roleId))?.durationMinutes ?? DURATION_MINUTES : DURATION_MINUTES;
+  const created = await db().testSession.create({
+    data: { learnerId: learner, roleId, form, deadline: new Date(Date.now() + minutes * 60_000), questionIds: [] },
+  });
+  return stateOf(created);
+}
+
+function shuffle<T>(a: T[]): T[] {
+  const b = [...a];
+  for (let i = b.length - 1; i > 0; i--) { const j = randomInt(i + 1); [b[i], b[j]] = [b[j], b[i]]; }
+  return b;
+}
+
+type Served = { n: number; question: Omit<Question, "answerIndex" | "rubric">; answer: string | number | null };
+
+/** The learner-facing question at position n, mcq options in this learner's order */
+function present(s: TestSession, q: Question, n: number): Served {
+  const order = orderOf(s)[q.id];
+  const options = q.options && (order ?? q.options.map((_, i) => i)).map((i) => q.options![i]);
+  const raw = answersOf(s)[q.id];
+  const answer = raw === undefined ? null : q.type === "mcq" && typeof raw === "number" ? (order ? order.indexOf(raw) : raw) : raw;
+  return { n, question: { id: q.id, skillId: q.skillId, type: q.type, prompt: q.prompt, points: q.points, ...(options && { options }) }, answer };
+}
+
+/** GET /question/n: serves an assigned question, assigns a new one, or says to wait */
+export async function questionAt(id: string, n: number, req: Request): Promise<{ waiting: true; state: SessionState } | { waiting: false; served: Served; state: SessionState }> {
+  const { learnerId: learner } = await learnerId();
+  for (let attempt = 0; attempt < 4; attempt++) {
+    const s = await ownSession(id, learner);
+    const form = s.form as Form;
+    const questions = await formQuestions(s.roleId, form);
+    const r = await roleStatus(s.roleId);
+    const total = r?.total[form] ?? questions.length;
+    if (!Number.isInteger(n) || n < 0 || n >= s.unlocked || n >= total) throw new HttpError(403, "Answer the current question first.");
+    const byId = new Map(questions.map((q) => [q.id, q]));
+    if (n < s.questionIds.length) {
+      const q = byId.get(s.questionIds[n]);
+      if (!q) throw new HttpError(404, "Question not found.");
+      return { waiting: false, served: present(s, q, n), state: await stateOf(s) };
+    }
+    // Positions are assigned in order; unlocked never runs ahead of questionIds by more than one.
+    if (n > s.questionIds.length) throw new HttpError(403, "Answer the current question first.");
+    const used = new Set(s.questionIds);
+    const last = n === total - 1;
+    const pool = questions.filter((q) => !used.has(q.id) && (last || q.type !== "practical"));
+    if (!pool.length) {
+      const waitingSince = s.waitingSince ?? new Date();
+      if (!s.waitingSince) await db().testSession.updateMany({ where: { id: s.id, waitingSince: null }, data: { waitingSince } });
+      return { waiting: true, state: await stateOf({ ...s, waitingSince }, req) };
+    }
+    const q = pool[randomInt(pool.length)];
+    const optionOrder = { ...orderOf(s) };
+    if (q.type === "mcq" && q.options) optionOrder[q.id] = shuffle(q.options.map((_, i) => i));
+    const now = Date.now();
+    const deadline = s.waitingSince ? new Date(s.deadline.getTime() + (now - s.waitingSince.getTime())) : s.deadline;
+    // Conditional on the served list being unchanged, so two requests can't both assign position n.
+    const { count } = await db().testSession.updateMany({
+      where: { id: s.id, questionIds: { equals: s.questionIds } },
+      data: { questionIds: [...s.questionIds, q.id], optionOrder: optionOrder as Prisma.InputJsonObject, deadline, waitingSince: null },
+    });
+    if (count) {
+      const next = { ...s, questionIds: [...s.questionIds, q.id], optionOrder, deadline, waitingSince: null };
+      return { waiting: false, served: present(next, q, n), state: await stateOf(next) };
+    }
+  }
+  throw new HttpError(409, "Try again.");
+}
+
+/** PUT /answer: stores (or clears, for null) the answer at n and unlocks the next question */
+export async function saveAnswer(id: string, n: number, answer: string | number | null): Promise<SessionState> {
+  const { learnerId: learner } = await learnerId();
+  for (let attempt = 0; attempt < 4; attempt++) {
+    const s = await ownSession(id, learner);
+    if (s.submittedAt || Date.now() > s.deadline.getTime() + GRACE_MS) throw new HttpError(409, "Time is up.");
+    if (n >= s.unlocked || n >= s.questionIds.length) throw new HttpError(403, "Answer the current question first.");
+    const qid = s.questionIds[n];
+    const q = (await formQuestions(s.roleId, s.form as Form)).find((x) => x.id === qid);
+    if (!q) throw new HttpError(404, "Question not found.");
+    const answers = { ...answersOf(s) };
+    if (answer === null) delete answers[qid];
+    else if (q.type === "mcq") {
+      const order = orderOf(s)[qid] ?? (q.options ?? []).map((_, i) => i);
+      if (typeof answer !== "number" || !Number.isInteger(answer) || answer < 0 || answer >= order.length) throw new HttpError(400, "Invalid answer.");
+      answers[qid] = order[answer];
+    } else {
+      if (typeof answer !== "string") throw new HttpError(400, "Invalid answer.");
+      answers[qid] = answer;
+    }
+    const total = (await testInfo(s.roleId))?.expected[s.form as Form] ?? s.questionIds.length;
+    const unlocked = Math.min(Math.max(s.unlocked, n + 2), total);
+    // Conditional on the stored answers being unchanged, so concurrent saves don't overwrite each other.
+    const { count } = await db().testSession.updateMany({
+      where: { id: s.id, submittedAt: null, unlocked: s.unlocked, answers: { equals: s.answers as Prisma.InputJsonValue } },
+      data: { answers: answers as Prisma.InputJsonObject, unlocked },
+    });
+    if (count) return stateOf({ ...s, answers, unlocked });
+  }
+  throw new HttpError(409, "Try again.");
+}
+
+/** POST /submit: scores the questions this learner was served and saves the result */
+export async function submitSession(id: string, integrity: AssessmentResult["integrity"]): Promise<AssessmentResult & { saved: boolean }> {
+  const { learnerId: learner, userId } = await learnerId();
+  const s = await ownSession(id, learner);
+  if (s.submittedAt) throw new HttpError(409, "This test was already submitted.");
+  const byId = new Map((await formQuestions(s.roleId, s.form as Form)).map((q) => [q.id, q]));
+  const { count } = await db().testSession.updateMany({ where: { id: s.id, submittedAt: null }, data: { submittedAt: new Date() } });
+  if (!count) throw new HttpError(409, "This test was already submitted.");
+  const served = s.questionIds.flatMap((qid) => byId.get(qid) ?? []);
+  const result = scoreAssessment(s.form as Form, served, answersOf(s) as AssessmentAnswers, integrity);
+  let saved = false;
+  try {
+    saved = await saveTestResult(userId, s.roleId, result);
+  } catch (e) {
+    // Prisma errors can quote the values being saved, so only the error's type is logged.
+    console.error("[assessment] save result", (e as Error).name, (e as { code?: string }).code ?? "");
+  }
+  return { ...result, saved };
+}

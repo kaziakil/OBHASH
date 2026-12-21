@@ -92,16 +92,36 @@ export interface Question {
   rubric?: string;
   points: number;
 }
-export interface AssessmentSet {
+/** What GET /api/assessment/[roleId] says about a role's test. Questions are never sent here: the test session hands them out one at a time. */
+export interface AssessmentInfo {
   roleId: string;
   durationMinutes: number;
   /** generating: more questions are still being written; failed: writing stopped (it is retried later) */
   status: "generating" | "ready" | "failed";
   /** How many questions each form will have once written */
   expected: { A: number; B: number };
-  /** From the API, answerIndex and rubric are left out: answers are checked on the server */
-  forms: { A: Question[]; B: Question[] };
+  /** How many questions each form has so far */
+  written: { A: number; B: number };
 }
+/** A question as the test session shows it: no answer key or rubric */
+export type TestQuestion = Omit<Question, "answerIndex" | "rubric">;
+/** A learner's test in progress, kept on the server. Positions are 0-based. */
+export interface TestSessionState {
+  sessionId: string;
+  roleId: string;
+  form: "A" | "B";
+  total: number;
+  deadline: string;
+  serverNow: string;
+  /** Positions below this can be opened */
+  unlocked: number;
+  answered: number[];
+  expired: boolean;
+  status: "generating" | "ready" | "failed";
+}
+export type TestQuestionResponse =
+  | (TestSessionState & { waiting?: false; n: number; question: TestQuestion; answer?: string | number })
+  | (TestSessionState & { waiting: true });
 export type AssessmentAnswers = Record<string, string | number>;
 export interface AssessmentResult {
   form: "A" | "B";
