@@ -2,7 +2,6 @@
 
 import Link from "next/link";
 import { Printer } from "lucide-react";
-import { Badge } from "@/components/ui/badge";
 import { Button, buttonVariants } from "@/components/ui/button";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
 import { Bar, PageHeader, ScoreRing } from "@/components/app/ui-bits";
@@ -29,7 +28,13 @@ export default function ReadinessPage() {
 
   const strengths = Object.entries(baseline.bySkill).filter(([, v]) => v >= 70).map(([id, v]) => `${r.skillName(id)} (${v}%)`);
   const date = new Date(baseline.takenAt).toLocaleDateString("en-GB", { day: "numeric", month: "short" });
-  const prio = (p: string) => (p === "Start here" ? "default" : p === "Next" ? "secondary" : "outline") as "default" | "secondary" | "outline";
+  // A plain label with a dot, so it does not read as a button.
+  const Prio = ({ p }: { p: string }) => (
+    <span className="inline-flex shrink-0 items-center gap-1.5 whitespace-nowrap text-xs font-medium">
+      <span aria-hidden className={p === "Start here" ? "size-2 rounded-full bg-primary" : p === "Next" ? "size-2 rounded-full bg-primary/50" : "size-2 rounded-full border border-muted-foreground"} />
+      <span className={p === "Start here" ? "text-primary" : "text-muted-foreground"}>{p}</span>
+    </span>
+  );
 
   return (
     <div>
@@ -80,7 +85,7 @@ export default function ReadinessPage() {
               <li key={g.skillId} className="border bg-card p-3 text-sm">
                 <div className="flex items-center justify-between gap-2">
                   <span className="font-medium"><span className="mr-2 text-muted-foreground">{i + 1}</span>{r.skillName(g.skillId)}</span>
-                  <Badge variant={prio(g.priority)}>{g.priority}</Badge>
+                  <Prio p={g.priority} />
                 </div>
                 <p className="mt-1.5 text-muted-foreground">{g.why}</p>
                 <p className="mt-1 text-muted-foreground"><span className="font-medium text-foreground">Your evidence: </span>{g.evidence}</p>
@@ -101,7 +106,7 @@ export default function ReadinessPage() {
                     <TableCell className="font-medium">{r.skillName(g.skillId)}</TableCell>
                     <TableCell className="whitespace-normal">{g.why}</TableCell>
                     <TableCell className="whitespace-normal">{g.evidence}</TableCell>
-                    <TableCell><Badge variant={prio(g.priority)}>{g.priority}</Badge></TableCell>
+                    <TableCell><Prio p={g.priority} /></TableCell>
                   </TableRow>
                 ))}
               </TableBody>

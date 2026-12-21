@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { useParams, useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
-import { ArrowDown, ArrowUp, Check, ChevronLeft, Minus } from "lucide-react";
+import { ArrowDown, ArrowUp, Check, ChevronLeft, Minus, Plus, X } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { OnetCredit } from "@/components/app/onet-credit";
 import { PageHeader, Stat } from "@/components/app/ui-bits";
@@ -15,7 +15,7 @@ import { useRole, useSkills } from "@/store/queries";
 export default function RolePage() {
   const { id } = useParams<{ id: string }>();
   const router = useRouter();
-  const { confirmedSkills, targetRoleId, setTargetRole, skillOrder, setSkillOrder } = useLearnerStore();
+  const { confirmedSkills, setConfirmedSkills, targetRoleId, setTargetRole, skillOrder, setSkillOrder } = useLearnerStore();
   const role = useRole(id);
   const skills = useSkills();
   // After a move the list re-renders; this puts the keyboard focus back on the button that was used.
@@ -49,6 +49,17 @@ export default function RolePage() {
   const name = (sid: string, label: string) => label || skills.data?.find((s) => s.id === sid)?.name || sid;
   const mine = new Map(confirmedSkills.map((s) => [s.skillId, s]));
   const matched = rows.filter((x) => mine.has(x.skillId)).length;
+
+  // Saves to the same skill list the CV page uses, so every role page and the test see it.
+  function toggleHave(skillId: string, label: string) {
+    if (mine.has(skillId)) {
+      setConfirmedSkills(confirmedSkills.filter((s) => s.skillId !== skillId));
+      setAnnounce(`${label} removed from your skills`);
+    } else {
+      setConfirmedSkills([...confirmedSkills, { skillId, confidence: "high", evidence: "Added by you" }]);
+      setAnnounce(`${label} added to your skills`);
+    }
+  }
 
   function move(skillId: string, label: string, by: -1 | 1) {
     const ids = rows.map((x) => x.skillId);
@@ -91,12 +102,14 @@ export default function RolePage() {
           const has = mine.get(x.skillId);
           const label = name(x.skillId, x.label);
           return (
-            <li key={x.skillId} className="grid grid-cols-[1fr_auto] items-center gap-x-3 gap-y-1 p-3 sm:grid-cols-[1.4fr_100px_150px_auto]">
+            <li key={x.skillId} className="grid grid-cols-[1fr_auto] items-center gap-x-3 gap-y-1 p-3 sm:grid-cols-[1.4fr_100px_220px_auto]">
               <span className="font-medium"><span className="mr-2 text-xs text-muted-foreground">{i + 1}</span>{label}</span>
               <span className={cn("justify-self-end text-xs font-semibold sm:justify-self-start", x.importance === "core" ? "text-primary" : "text-muted-foreground")}>{x.importance[0].toUpperCase() + x.importance.slice(1)}</span>
               <span className={cn("col-span-2 flex items-center gap-1 text-sm sm:col-span-1", has ? "text-primary" : "text-muted-foreground")}>
                 {has ? <Check className="size-4" aria-hidden /> : <Minus className="size-4" aria-hidden />}
-                {has ? (has.confidence === "check" ? "On your CV, check" : "On your CV") : "Missing"}
+                {has ? (has.evidence === "Added by you" ? "Added by you" : has.confidence === "check" ? "On your CV, check" : "On your CV") : "Missing"}
+                {!has && <Button variant="outline" size="sm" className="ml-2 h-7" aria-label={`I have ${label}`} onClick={() => toggleHave(x.skillId, label)}><Plus aria-hidden />I have this</Button>}
+                {has?.evidence === "Added by you" && <Button variant="ghost" size="icon" className="ml-1 size-7" aria-label={`Remove ${label} from your skills`} onClick={() => toggleHave(x.skillId, label)}><X aria-hidden /></Button>}
               </span>
               {isTarget && (
                 <span className="col-span-2 flex gap-1 sm:col-span-1 sm:justify-self-end">
