@@ -14,5 +14,7 @@ export const MAIN_ROLE_IDS = ["junior-data-analyst", "software-engineer", "data-
 /** The "Other" role, for learners whose job isn't listed or when the role list fails to load. It has no skills or test.
  *  scripts/seed-roles.mjs adds it to the Role table with this id; keep the two in step. */
 export const OTHER_ROLE_ID = "other";
+/** The same role kept in code, offered in the role search when the role list fails to load */
+export const OTHER_ROLE = { id: OTHER_ROLE_ID, title: "Other", description: "My role isn't listed. Choose a closer role later to see the skills it needs.", hasTest: false } as const;
 
 export const IMPORTANCE_WEIGHT = { core: 3, important: 2, useful: 1 } as const;

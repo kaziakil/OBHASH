@@ -25,8 +25,8 @@ const demoLearner = demoLearnerJson as { profile: LearnerProfile; skills: Learne
 const clone = <T>(value: T): T => structuredClone(value);
 
 /** Up to 20 roles matching the text (job title or another title for it), or the main roles when it is empty */
-export async function searchRoles(query: string): Promise<Role[]> {
-  const res = await fetch(`/api/roles?q=${encodeURIComponent(query.trim())}`);
+export async function searchRoles(query: string, signal?: AbortSignal): Promise<Role[]> {
+  const res = await fetch(`/api/roles?q=${encodeURIComponent(query.trim())}`, { signal });
   if (!res.ok) throw new Error("Roles are not available right now.");
   return res.json();
 }

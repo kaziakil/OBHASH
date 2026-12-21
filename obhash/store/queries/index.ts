@@ -12,7 +12,9 @@ import { queryKeys } from "@/store/queries/keys";
 
 /** Roles matching the text, or the main roles when it is empty. Keeps the last result while typing. */
 export function useRoleSearch(query: string) {
-  return useQuery({ queryKey: queryKeys.roleSearch(query.trim().toLowerCase()), queryFn: () => searchRoles(query), placeholderData: keepPreviousData, staleTime: 5 * 60_000 });
+  // The signal cancels a search the learner has typed past.
+  return useQuery({ queryKey: queryKeys.roleSearch(query.trim().toLowerCase()),
+    queryFn: ({ signal }) => searchRoles(query, signal), placeholderData: keepPreviousData, staleTime: 5 * 60_000 });
 }
 
 /** One role with its skills. Null data means there is no such role. */

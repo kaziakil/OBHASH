@@ -6,6 +6,7 @@ import { ChevronDown } from "lucide-react";
 import { Label } from "@/components/ui/label";
 import { useRoleSearch } from "@/store/queries";
 import type { Role } from "@/store/types";
+import { OTHER_ROLE } from "@/lib/roles/shared";
 
 /**
  * Dropdown over every role. Opens on click with the main roles, and searches job titles
@@ -20,10 +21,11 @@ export function RoleSearch({ id = "role-search", label = "Search roles", labelHi
   }, [text]);
 
   const found = useRoleSearch(query);
-  const roles = found.data ?? [];
-  const waiting = found.isFetching || text !== query;
   // No result should only be said once the search for the current text has finished.
   const failed = found.isError;
+  // "Other" is not offered up front: searching "other" finds it on the server, and when the list fails it is offered from code so the learner is never stuck.
+  const roles: Role[] = failed ? [OTHER_ROLE] : (found.data ?? []);
+  const waiting = !failed && (found.isFetching || text !== query);
 
   return (
     <div className="space-y-1">
@@ -43,26 +45,23 @@ export function RoleSearch({ id = "role-search", label = "Search roles", labelHi
         <Combobox.Portal>
           <Combobox.Positioner sideOffset={4} className="z-50 outline-none">
             <Combobox.Popup className="w-(--anchor-width) max-w-(--available-width) border bg-popover text-popover-foreground shadow-md">
-              {failed ? (
-                <p role="alert" className="p-3 text-sm">
-                  We couldn&rsquo;t load roles. <button type="button" onClick={() => found.refetch()} className="text-primary underline underline-offset-2">Try again</button>
+              {failed && (
+                <p role="alert" className="border-b p-3 text-sm">
+                  We couldn&rsquo;t load roles. <button type="button" onClick={() => found.refetch()} className="text-primary underline underline-offset-2">Try again</button>, or choose Other and pick a role later.
                 </p>
-              ) : (
-                <>
-                  <Combobox.Empty>
-                    <p className="p-3 text-sm text-muted-foreground empty:hidden">{waiting ? "Searching…" : `No job found for “${text.trim()}”. Try a shorter word, e.g. “nurse”.`}</p>
-                  </Combobox.Empty>
-                  <Combobox.List className="max-h-[min(20rem,var(--available-height))] overflow-y-auto overscroll-contain outline-none data-empty:hidden">
-                    {(r: Role) => (
-                      <Combobox.Item key={r.id} value={r} className="flex min-h-11 cursor-default flex-col justify-center gap-0.5 px-3 py-2 text-sm outline-none select-none data-highlighted:bg-muted">
-                        <span className="font-medium">{r.title}</span>
-                        {r.matchedTitle && <span className="text-xs text-muted-foreground">also called {r.matchedTitle}</span>}
-                      </Combobox.Item>
-                    )}
-                  </Combobox.List>
-                  {waiting && roles.length > 0 && <p className="border-t px-3 py-1.5 text-xs text-muted-foreground">Searching…</p>}
-                </>
               )}
+              <Combobox.Empty>
+                <p className="p-3 text-sm text-muted-foreground empty:hidden">{waiting ? "Searching…" : `No job found for “${text.trim()}”. Try a shorter word, e.g. “nurse”.`}</p>
+              </Combobox.Empty>
+              <Combobox.List className="max-h-[min(20rem,var(--available-height))] overflow-y-auto overscroll-contain outline-none data-empty:hidden">
+                {(r: Role) => (
+                  <Combobox.Item key={r.id} value={r} className="flex min-h-11 cursor-default flex-col justify-center gap-0.5 px-3 py-2 text-sm outline-none select-none data-highlighted:bg-muted">
+                    <span className="font-medium">{r.title}</span>
+                    {r.matchedTitle && <span className="text-xs text-muted-foreground">also called {r.matchedTitle}</span>}
+                  </Combobox.Item>
+                )}
+              </Combobox.List>
+              {waiting && roles.length > 0 && <p className="border-t px-3 py-1.5 text-xs text-muted-foreground">Searching…</p>}
             </Combobox.Popup>
           </Combobox.Positioner>
         </Combobox.Portal>
