@@ -1,71 +1,88 @@
 # Todo
 
-Build in this order. Each step needs the one before it.
+Status: checked against the code on 22 Dec 2026. A tick means the code is there. It does not mean it is released, or tested with real learners.
 
-Status: proposed on 17 Dec 2026, only the ticked items are done. Dynamic skills are already done.
+| Part | Status |
+|---|---|
+| 1. Dynamic target role | Built. Release not confirmed |
+| 2. Questions for each role and skill | Built: AI writes them when a learner chooses a role. Answers are not double-checked yet |
+| 3. Dynamic test | Mostly built. Written answers are still scored by length. No webcam check |
+| 4. Path, coach and interviews for every role | Not started. Only Junior Data Analyst has them |
+| 5. Results employers can check | Not started. The public page shows a sample |
+
+## Do next
+
+In this order:
+
+1. **Score written answers properly** (step 3). A long wrong answer still gets full marks, which makes every score less reliable.
+2. **Check the AI's answer keys** (step 2). A wrong key marks a right answer as wrong.
+3. **Load the 308 finished question sets** (step 2). They are written and pass the checker, but the app does not use them.
+4. **Limit test retakes** (step 3). A learner can take the same re-test again and replace the score.
+5. **Learning path for every role** (step 4). Today a nurse gets a test, then has no path to follow.
+6. **Real public result page** (step 5).
 
 ## 1. Dynamic target role
 
-All 922 roles now come from the database (built, not yet released: see step 9 of the plan). Full plan: [dynamic-target-role-plan.md](dynamic-target-role-plan.md).
+Full plan: [dynamic-target-role-plan.md](dynamic-target-role-plan.md).
 
 - [x] Load the 922 roles from `data/onet-roles.json` into the database, with their skills and daily tasks
 - [x] Make `/roles` a searchable dropdown, the same as skills, and search by job title too
 - [x] Use the same roles in onboarding, the role page, profile, pivots, readiness and the assistant
 - [x] Let learners change the order of a role's skills, without changing their score
 - [x] Remove the made-up job-post figures
-- [x] Until a role has its own questions (step 2), show "Your test is being prepared" instead of the Data Analyst test
+- [x] Add an "Other" role for people whose job is not listed
 - [x] Hide the webcam option (see step 3)
+- [ ] Release: back up the Neon database, run the migrations, seed, then deploy (step 9 of the plan). Tick this if it is already live
 
-**Done when:** a nurse can find and choose a nursing role, and sees the skills that role needs.
+**Done when:** a nurse can find and choose a nursing role on the live site, and sees the skills that role needs.
 
 ## 2. Questions that depend on role and skill
 
-The AI gets the skill, the role and that role's real O*NET tasks, so the same skill gives different questions:
+When a learner chooses a role, AI writes its questions in the background from the role's skills and O*NET tasks. They are saved and shared by everyone who chooses that role. Junior Data Analyst still uses its handwritten test.
 
-| Role | Skill | Example question |
-|---|---|---|
-| Software Engineer | Python | This API function fails when two users call it at once. What is the fix? |
-| Data Scientist | Python | This table has missing values. Which pandas step handles them without skewing the average? |
+Code: `lib/assessment/generate.ts`. Original plan: [on-demand-questions-plan.md](on-demand-questions-plan.md).
 
-Another AI, such as Gemini, writes the questions into JSON files from a ready-made prompt. We check them, then load them into the database, so no learner waits or sees an unchecked question. For now each role gets 20 questions (first test only).
+### Written by the app
 
-- Rules and steps: [question-writing.md](question-writing.md)
-- The prompt: [question-prompt.md](question-prompt.md). `scripts/question-prompts.mjs` fills it in for each role and saves it in `data/question-prompts/`
-- Finished sets: `data/questions/<role id>.json`
+- [x] Add the question tables
+- [x] Write 18 questions for the baseline (form A) and 18 for the re-test (form B)
+- [x] Let the learner start after the first few questions, while the rest are written
+- [x] Carry on if the page is closed, and try again after a failure
+- [x] Limit requests to the free AI models
+- [x] Reject broken questions: repeats, missing options, no scoring notes
+- [ ] Have a second AI answer each multiple-choice question without seeing the key, and rewrite any it disagrees with
+- [ ] Use the full rules from `scripts/check-questions.mjs` in the app too
+- [ ] Limit how many new roles one learner can start in a day
+- [ ] Add a "Report this question" button
+- [ ] Try 20 roles, and write down the time, failures and wrong answers
 
-- [x] Make the list of 922 roles with their skills and tasks: `data/onet-roles.json`
-- [x] Make the question checker: `scripts/check-questions.mjs`
-- [x] Write the first role: `data/questions/software-engineer.json`, 40 questions
-- [x] Make the prompt, and the script that fills it in for each role
-- [x] Test it with Gemini on 3 roles: Data Scientist, Junior Data Analyst and Registered Nurses, 20 questions each
-- [ ] Vary the answer positions more between roles in `scripts/question-prompts.mjs`
-- [ ] Write the last 2 main roles: Digital Marketing, Customer Support
-- [ ] Write the most common roles from other industries
-- [ ] Write the remaining roles in batches
-- [ ] Write the re-test (test B, 20 more questions) for roles that only have the first test
-- [ ] Have a new agent answer each set without seeing the answers, and fix every disagreement
-- [ ] Add a question table and a seed script, then load the files into the database
-- [ ] Have someone who does the job check health, safety, legal and electrical sets
+### Written ahead of time
 
-**Done when:** Software Engineer and Data Scientist get different Python questions.
+308 of 922 roles have a file in `data/questions/`: 6,180 questions. All pass the checker. None is marked as reviewed.
 
-This replaces the shared skill questions in section 4 of [role-content-plan.md](role-content-plan.md).
+- [x] Make the role list, the question checker and the prompt for each role
+- [x] Vary the answer positions between roles
+- [x] Write the 5 main roles, and 303 more
+- [ ] Load the 308 sets into the database as form A. They have 20 questions or more and the app expects 18, so settle the size first
+- [ ] Have someone who does the job check health, safety, legal and electrical questions
+- [ ] Decide: write the other 614 roles ahead of time, or leave them to the app
+
+**Done when:** Software Engineer and Data Scientist get different Python questions, and a second check agrees with every answer key.
 
 ## 3. Dynamic test
 
-Problems today:
-
-- Every role gets the Data Analyst test.
-- Written answers are scored by length, so a long wrong answer gets full marks.
-- The webcam check says "passed" if the camera turns on. It never looks for a face.
-
 ### Test
 
-- [ ] Pick about 20 questions from the role's saved set
-- [ ] Cover every skill the role needs, including ones missing from the CV, to find the gaps
-- [ ] Use different questions of the same difficulty in the re-test
-- [ ] Mark answers on the server, and never send the correct answers to the browser
-- [ ] Have AI check written answers against a list of expected points
+- [x] Give each role its own test
+- [x] Cover the role's top 8 skills, including ones missing from the CV
+- [x] Use different questions in the re-test, and open it only after the baseline
+- [x] Mark answers on the server, and never send the correct answers to the browser
+- [x] Keep the clock on the server, show one question at a time, and mix the order of questions and options
+- [x] Save results to the learner's account
+- [ ] Have AI check written answers against the scoring notes. Today `openScore` in `lib/scoring.ts` only counts words
+- [ ] Limit retakes on the server. Today the re-test can be taken again with the same questions, and the new score replaces the old one. The baseline is blocked only by the page
+- [ ] Ask for the baseline before the Junior Data Analyst re-test on the server too. Today only the page checks
+- [ ] Give each question a difficulty, so both tests are equally hard
 
 ### Webcam
 
@@ -74,4 +91,32 @@ Problems today:
 - [ ] Keep it optional, upload no video, and never fail anyone automatically
 - [ ] Show the webcam option again only when this works
 
-**Done when:** two roles get different tests, the re-test repeats no question, and covering the camera is noted in the result.
+**Done when:** a long wrong answer scores low, the re-test repeats no question, and covering the camera is noted in the result.
+
+## 4. Path, coach and interviews for every role
+
+Only Junior Data Analyst has these, from fixed files in `store/data/`. Other roles see a "being prepared" message. Full plan: [role-content-plan.md](role-content-plan.md).
+
+- [ ] Build a learning path from the learner's biggest gaps, with free resources
+- [ ] Check that every link works before showing it
+- [ ] Make the coach reply to what the learner writes. Today it follows a script
+- [ ] Write interview questions for each role
+- [ ] Save path progress, portfolio and settings to the account. Today they stay in one browser
+
+**Done when:** a nurse can go from baseline to path to re-test without a "being prepared" page.
+
+## 5. Results employers can check
+
+The public page only shows the sample learner, Nadia R.
+
+- [ ] Give each real result its own public link
+- [ ] Share only when the learner turns it on, and stop when they turn it off
+- [ ] Show the score change, the dates and the test conditions
+
+**Done when:** an employer can open a learner's link and see their real result.
+
+## 6. Before real learners use it
+
+- [ ] Add automatic tests for scoring, test sessions and sharing. The project has none
+- [ ] Run [qa-test-plan.md](qa-test-plan.md) on the live site
+- [ ] Take real payments, or hide the paid plans
