@@ -162,6 +162,8 @@
   html {
     /* Keeps a focused or linked element clear of the sticky header */
     scroll-padding-top: 5rem;
+    /* and clear of the floating assistant button */
+    scroll-padding-bottom: 5rem;
     scrollbar-gutter: stable;
     @apply font-sans;
   }

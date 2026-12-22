@@ -88,7 +88,8 @@ export function Roadmap({ modules, skillNames, completed, hasBaseline, hasReasse
                     <Link key={m.id} href="/path" className={cn("block border px-3 py-1.5 text-xs transition-colors hover:border-primary", ms === "done" ? "border-primary/50 bg-[color-mix(in_oklab,var(--primary)_10%,var(--card))] text-foreground" : ms === "now" ? "bg-card" : "border-dashed bg-card text-muted-foreground")}>
                       {ms === "done" && <Check className="mr-1 inline size-3 text-primary" aria-hidden />}
                       {m.title}
-                      <span className="ml-1 text-muted-foreground">· {m.minutes} min</span>
+                      {/* Grey on the green tint is below 4.5:1, so finished modules use a darker tone. */}
+                      <span className={cn("ml-1", ms === "done" ? "text-foreground/80" : "text-muted-foreground")}>· {m.minutes} min</span>
                     </Link>
                   );
                 })}

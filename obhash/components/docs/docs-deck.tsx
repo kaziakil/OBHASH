@@ -171,12 +171,12 @@ export function DocsDeck() {
         <div className="h-0.5 bg-neutral-100"><motion.div className="h-full" style={{ background: G }} animate={{ width: `${((i + 1) / total) * 100}%` }} /></div>
 
         {/* mobile section picker */}
-        <div className="border-b border-neutral-200 px-4 py-2 md:hidden">
+        <nav aria-label="Sections" className="border-b border-neutral-200 px-4 py-2 md:hidden">
           <select aria-label="Jump to section" value={i} onChange={(e) => go(Number(e.target.value))} className="h-9 w-full rounded-lg border border-neutral-500 bg-white px-2 text-sm text-neutral-900">
             <option value={-1}>Cover</option>
             {groups.map((g) => <optgroup key={g.name} label={g.label}>{sections.map((x, n) => x.group === g.name && <option key={x.id} value={n}>{x.label}</option>)}</optgroup>)}
           </select>
-        </div>
+        </nav>
 
         <div className="flex min-h-0 flex-1">
           <nav aria-label="Documentation" className="hidden w-60 shrink-0 overflow-y-auto border-r border-neutral-200 p-4 md:block">

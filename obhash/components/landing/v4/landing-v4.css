@@ -171,3 +171,16 @@
 .lv4 .cta-static .m-hire{left:70% !important}
 .lv4 .cta-static .m-key li::before{content:"0" counter(mk);display:block;margin-bottom:4px;font-size:12px;letter-spacing:.08em;color:#4ade80}
 }
+
+/* Short screens and 200% zoom: the pinned sections become normal ones, so everything can be scrolled to.
+   Same query as SHORT in bits.tsx. */
+@media (max-height:560px),(max-width:900px) and (max-height:640px),(min-width:561px) and (max-width:900px) and (max-height:920px){
+.lv4 .reel,.lv4 .rail{height:auto !important}
+.lv4 .reel .reel-stick,.lv4 .rail-stick{position:static !important;height:auto !important;min-height:0 !important}
+.lv4 .reel .reel-item:not(.on){display:block}
+.lv4 .reel-bars,.lv4 .rail-bar{display:none !important}
+.lv4 .rail-stick{padding:24px 0}
+.lv4 .rail-row{transform:none !important;flex-direction:column}
+.lv4 .rail .rail-card{flex:none !important}
+.lv4 .rail-row > span{display:none}
+}
