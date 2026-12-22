@@ -1,6 +1,7 @@
 import { del, get, put } from "@vercel/blob";
 import { auth } from "@/lib/auth/server";
 import { cvFolder, ownsCvPath } from "@/lib/cv/file-owner";
+import { attachment, personFileName } from "@/lib/file-name";
 import { deleteCvFiles, storageConfigured as configured } from "@/lib/cv/storage";
 import { isClosed, savedCvPath, withdrawCv } from "@/lib/profile/server";
 
@@ -98,11 +99,12 @@ export async function GET(req: Request) {
   if (typeof pathname !== "string") return pathname;
   const result = await get(pathname, { access: "private" }).catch(() => null);
   if (!result || result.statusCode !== 200) return fail("Not found.", 404);
-  const ext = pathname.split(".").pop();
+  const ext = pathname.split(".").pop()!;
+  const name = (await auth.getSession().catch(() => null))?.data?.user?.name;
   return new Response(result.stream, {
     headers: {
       "content-type": result.blob.contentType,
-      "content-disposition": `attachment; filename="my-cv.${ext}"`,
+      "content-disposition": attachment(personFileName(name, "CV", ext), `CV.${ext}`),
       "x-content-type-options": "nosniff",
       "cache-control": "private, no-store",
     },

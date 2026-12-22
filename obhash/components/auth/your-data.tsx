@@ -4,6 +4,7 @@ import { useRef, useState } from "react";
 import { Button, buttonVariants } from "@/components/ui/button";
 import { Dialog, DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogTitle } from "@/components/ui/dialog";
 import { authClient } from "@/lib/auth/client";
+import { personFileName } from "@/lib/file-name";
 import { deleteSavedProfile, setAccountClosed } from "@/lib/profile/sync";
 import { useLearnerStore } from "@/store/client/learner-store";
 
@@ -38,7 +39,9 @@ export function ExportData({ label }: { label: string }) {
     const url = URL.createObjectURL(new Blob([JSON.stringify({ exportedAt: new Date().toISOString(), account, browser }, null, 2)], { type: "application/json" }));
     const a = document.createElement("a");
     a.href = url;
-    a.download = "obhash-data.json";
+    const now = new Date(); // the date where the person is, not in UTC
+    const day = [now.getFullYear(), now.getMonth() + 1, now.getDate()].map((n) => String(n).padStart(2, "0")).join("-");
+    a.download = personFileName(account.signIn?.name, `OBHASH-data-${day}`, "json");
     a.click();
     URL.revokeObjectURL(url);
     setState("");
