@@ -11,15 +11,16 @@ export default function Accessibility() {
   return (
     <SimplePage eyebrow="Accessibility" title="Accessibility at OBHASH" intro="What we aim for, what we have checked, and what we know is missing." updated="22 December 2026">
       <h2>What we aim for</h2>
-      <p>OBHASH SkillBridge is designed for WCAG 2.1 level AA, a public standard for accessible websites. That is our target. It has not been confirmed by anyone outside our team.</p>
+      <p>OBHASH SkillBridge is designed for WCAG 2.1 level AA, a public standard for accessible websites. That is our target, not a certificate. A team from outside OBHASH has also reviewed the site.</p>
       <h2>What we have checked</h2>
-      <p>We did these checks ourselves in December 2026. All but the last used Chrome:</p>
+      <p>These checks were done by December 2026. The first four used Chrome:</p>
       <ul>
         <li>An automated scan of our public and signed-in pages.</li>
         <li>Moving through the signed-in pages with the Tab key.</li>
         <li>Reading the signed-in pages on a screen 320 pixels wide, which is like zooming in to 400% on a laptop.</li>
         <li>Text contrast and wider text spacing.</li>
         <li>Looking through the site by hand in Safari and Firefox.</li>
+        <li>Using sign-in, onboarding, the test and the assistant with the NVDA and VoiceOver screen readers.</li>
       </ul>
       <h2>What can help you</h2>
       <ul>
@@ -29,10 +30,8 @@ export default function Accessibility() {
       </ul>
       <h2>Known limits</h2>
       <ul>
-        <li>We have not tested with a screen reader such as NVDA, JAWS or VoiceOver.</li>
-        <li>We have not tested with voice control. Our detailed checks have not been repeated in Safari or Firefox.</li>
-        <li>No outside expert has audited the site.</li>
-        <li>Lessons link to videos and articles on other websites. We checked that captions work on the lesson videos, but not the rest of those websites.</li>
+        <li>We have not tested with the JAWS screen reader or with voice control. Our detailed checks have not been repeated in Safari or Firefox.</li>
+        <li>Lessons link to videos and articles on other websites. We checked the captions and audio description of the lesson videos, but not the rest of those websites.</li>
       </ul>
       <h2>Reporting a problem</h2>
       <p>If something on this site is hard or impossible for you to use, tell us on the <Link href="/contact">contact page</Link> and choose &ldquo;Report a problem&rdquo;. Say which page it was and what went wrong. You do not need an account.</p>

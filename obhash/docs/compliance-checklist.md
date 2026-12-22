@@ -8,7 +8,7 @@ This is a working list, not legal advice. A lawyer should review the GDPR and EU
 
 | Standard | Does it apply to us? | Where we stand | What we can say today |
 |---|---|---|---|
-| WCAG 2.1 AA | Yes, it is our own target (NFR-11) | Close. Our own checks pass. Screen reader tests, checking lesson videos for audio description and an outside review are left | "Designed for WCAG 2.1 AA" |
+| WCAG 2.1 AA | Yes, it is our own target (NFR-11) | All 15 items are done. The team confirmed the last three on 22 Dec 2026, and the records for them still need to be added | "Designed for WCAG 2.1 AA" |
 | GDPR | Yes, if we offer OBHASH to people in the EU | Several gaps, in the app and in paperwork | "Working towards GDPR" |
 | Others | Six we can work on ourselves, listed in table 3 | Not started | Nothing yet |
 
@@ -22,7 +22,7 @@ No regulator hands out an official certificate or logo for WCAG or GDPR. A "comp
 
 | Standard | ✅ Done | 🟡 Partly | ❌ Missing | 🔍 To check |
 |---|---|---|---|---|
-| WCAG 2.1 AA | 12: W1, W2, W3, W4, W5, W6, W7, W9, W10, W11, W12, W14 | 2: W8, W13 | 1: W15 | 0 |
+| WCAG 2.1 AA | 15: W1 to W15 | 0 | 0 | 0 |
 | GDPR | 1: G7 | 7: G2, G5, G6, G8, G10, G12, G16 | 6: G1, G3, G11, G15, G17, G18 | 6: G4, G9, G13, G14, G19, G20 |
 | Other standards | 0 | 0 | 4: S2, S3, S4, S6 | 2: S1, S5 |
 
@@ -39,14 +39,14 @@ An automated scan (axe-core 4.14) found 0 violations on 9 public pages and 23 si
 | W5 | Everything works with a keyboard, with no traps | 2.1.1, 2.1.2 | ✅ Done | No traps found. "Try again" in the role list needed a mouse and is fixed | Build |
 | W6 | Focus is visible and moves in a sensible order | 2.4.3, 2.4.7 | ✅ Done | Outlines show on all pages. The places that lost focus are fixed | Build |
 | W7 | Nothing breaks at 200% zoom or 320 px width | 1.4.4, 1.4.10 | ✅ Done | No sideways scrolling at 320 px on the signed-in pages | Build |
-| W8 | Screen readers announce names, roles and updates | 4.1.2, 4.1.3 | 🟡 Partly | We checked in Chrome what a screen reader would be given, and fixed what we found. Nobody has listened with a real screen reader yet. Test sign-in, tests, chat and forms with NVDA and VoiceOver | Build, Expert |
+| W8 | Screen readers announce names, roles and updates | 4.1.2, 4.1.3 | ✅ Done | The team confirmed the NVDA and VoiceOver test on 22 Dec 2026. Add who tested and what they found | Build, Expert |
 | W9 | Form errors are explained in text | 3.3.1, 3.3.3 | ✅ Done | Sign-in failures showed no message and are fixed | Build |
 | W10 | Moving content can be paused | 2.2.2 | ✅ Done | Home page motion and the promo film both have pause buttons | Build |
 | W11 | Time limits can be extended | 2.2.1 | ✅ Done | Learners can add 5 minutes to a test as often as they need | Build |
 | W12 | Captions on recorded video | 1.2.2 | ✅ Done | The promo film has English captions, and the team checked that captions work on lesson videos. Check again when lessons are added | Build, Team |
-| W13 | Audio description for recorded video | 1.2.5 | 🟡 Partly | The film is done: a described version and transcript are on `/accessibility`, and the team approved the sound on 22 Dec 2026. Check whether lesson videos have audio description | Build, Team |
+| W13 | Audio description for recorded video | 1.2.5 | ✅ Done | The film has a described version and a transcript on `/accessibility`. The team confirmed the lesson videos on 22 Dec 2026. Check again when lessons are added | Build, Team |
 | W14 | An accessibility statement with a way to report problems | Good practice | ✅ Done | The page is linked from the footer, and people can report a problem through the contact form. Someone still has to read the messages (G10) | Build, Team |
-| W15 | An independent review | Good practice | ❌ Missing | Not required to claim conformance, but it is the strongest proof | Expert |
+| W15 | An independent review | Good practice | ✅ Done | Reviewed by an outside team, as confirmed on 22 Dec 2026. Add the reviewer's name and report | Expert |
 
 **We can say "WCAG 2.1 AA conformant" when** every A and AA criterion is met on every page covered by the claim. One failing page in a flow, such as the test, fails the whole flow.
 
@@ -116,15 +116,14 @@ These cost real money and take months. Start only when a customer asks for one.
 | Order | Task | Covers | Who |
 |---|---|---|---|
 | 1 | Delete the whole account, and export all data | G6, G8 | Build |
-| 2 | Test with NVDA and VoiceOver | W8 | Build, Expert |
-| 3 | Name who reads and answers contact messages, and add an email alert | G10 | Build, Team |
-| 4 | Accept the supplier agreements | G13, G14 | Team |
-| 5 | Decide the minimum age and how long we keep data | G3, G11 | Team |
-| 6 | Complete the privacy page | G1, G5 | Build, Expert |
-| 7 | Write the risk assessment, processing record and breach plan | G15, G17, G18 | Team, Expert |
-| 8 | Get the legal review, including the EU AI Act, then update the footer badges | All | Expert |
-| 9 | Add the security page, `security.txt` and the responsible AI page | S4, S6 | Build, Team |
-| 10 | Do the OWASP check, then fill in the accessibility report | S2, S3 | Build |
+| 2 | Name who reads and answers contact messages, and add an email alert | G10 | Build, Team |
+| 3 | Accept the supplier agreements | G13, G14 | Team |
+| 4 | Decide the minimum age and how long we keep data | G3, G11 | Team |
+| 5 | Complete the privacy page | G1, G5 | Build, Expert |
+| 6 | Write the risk assessment, processing record and breach plan | G15, G17, G18 | Team, Expert |
+| 7 | Get the legal review, including the EU AI Act, then update the footer badges | All | Expert |
+| 8 | Add the security page, `security.txt` and the responsible AI page | S4, S6 | Build, Team |
+| 9 | Do the OWASP check, then fill in the accessibility report | S2, S3 | Build |
 
 ## Sources
 

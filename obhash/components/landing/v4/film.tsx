@@ -1,7 +1,6 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import Link from "next/link";
 import { useReducedMotion } from "motion/react";
 import { Ic, P } from "./bits";
 
@@ -57,7 +56,7 @@ export function Film({ paused }: { paused: boolean }) {
           <div className="film-title" data-shead><h2 id="film-h">See it work in 30 seconds</h2></div>
           <div className="film-frame" data-film-frame>
             <video ref={video} poster="/promo/obhash-promo-poster.jpg" width={1920} height={1080} preload="none" playsInline muted={!sound} loop={!sound} controls={sound}
-              aria-label="OBHASH product film: from a CV to a verified readiness score" onPlay={() => setPlaying(true)} onPause={() => setPlaying(false)}>
+              aria-label="OBHASH product film: from a CV to a verified readiness score. An audio-described version is linked in the footer." onPlay={() => setPlaying(true)} onPause={() => setPlaying(false)}>
               <source src="/promo/obhash-promo.mp4" type="video/mp4" />
               <track kind="captions" src="/promo/obhash-promo.en.vtt" srcLang="en" label="English" />
             </video>
@@ -70,7 +69,6 @@ export function Film({ paused }: { paused: boolean }) {
               </div>
             )}
           </div>
-          <Link className="film-alt" href="/accessibility#film">Audio-described version and transcript</Link>
         </div>
       </div>
     </section>

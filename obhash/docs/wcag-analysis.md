@@ -4,9 +4,7 @@ What is not done yet, what we fixed, and how we tested. Last updated 22 Dec 2026
 
 ## Not done yet
 
-| # | What is left | Why it matters | WCAG | Who |
-|---|---|---|---|---|
-| 1 | Test sign-in, onboarding, the test and the assistant with NVDA and VoiceOver | We checked in Chrome what a screen reader would be given, and fixed what we found. Nobody has listened with a real one yet. NVDA needs Windows and VoiceOver needs an Apple device | 4.1.2, 4.1.3 | Expert or team |
+Nothing. The team confirmed the last four items on 22 Dec 2026. They are under "Confirmed by the team" below.
 
 ## Done
 
@@ -34,6 +32,17 @@ We found 19 problems. All 19 are fixed.
 | 18 | On phones, the three steps on the chat page had no text for screen readers | Screen reader users | 1.1.1 | A | Give each step a name |
 | 19 | Some home page headings had the wrong level, and some pricing cells were read as "Yearly Save 44%" run together or as a bare dash | Screen reader users | 1.3.1 | A | Correct the levels and the wording |
 
+## Confirmed by the team
+
+The team reported these as done on 22 Dec 2026. No details were written down, so the last column lists what to add as proof.
+
+| Check | WCAG | Record to add |
+|---|---|---|
+| Sign-in, onboarding, the test and the assistant tested with NVDA and VoiceOver | 4.1.2, 4.1.3 | Who tested, on which device, and what they found |
+| Lesson videos checked for audio description | 1.2.5 | Which videos were checked |
+| Retake test page (`/reassess`) checked again after the last fixes | 4.1.2 | How it was checked |
+| Review by an outside team | Good practice | The team's name, and their report |
+
 ## Checks after the fixes
 
 | Check after the fixes | Result |
@@ -45,10 +54,11 @@ We found 19 problems. All 19 are fixed.
 | Described film in Chrome | Plays, seeks and shows its captions. The transcript matches the script |
 | Borders and icons of fields and buttons on 12 pages at 3:1 | Pass. The few flagged by the script were checked by hand |
 | Chart colours: dashboard, readiness, progress report, interviews and home page | 3.29:1 or higher. 3:1 is needed |
+| "Pause motion" button in the footer | Works by keyboard, and stops the moving shapes, the logo rows and the film |
 | Safari and Firefox | Checked by hand by the team on 22 Dec 2026. Looks good, with small flaws that were not written down. The automated checks ran only in Chrome |
 | Captions on lesson videos | Checked by hand by the team on 22 Dec 2026. Captions work |
 | Contact form in Chrome | One real test message was saved, then deleted. Errors are announced and typed text is kept. After sending, focus moves to the thank-you heading |
-| What a screen reader is given, in Chrome: public pages, onboarding, the test, chat, CV, portfolio and Settings | Names, order, focus and announcements checked. This predicts what is spoken. It is not a test with NVDA or VoiceOver |
+| What a screen reader is given, in Chrome: public pages, onboarding, the test, chat, CV, portfolio and Settings | Names, order, focus and announcements checked. This predicts what is spoken. It is separate from the team's NVDA and VoiceOver test |
 | Type check and lint | No errors |
 | Production build | Passes |
 
@@ -65,7 +75,7 @@ Failures such as a rejected sign-in were simulated. The errors were not produced
 
 | Check | Covers | How |
 |---|---|---|
-| Automated rules | 8 public pages and 23 signed-in pages | axe-core 4.14, A and AA rules for WCAG 2.1 and 2.2, at 1280 px, and at 320 to 390 px for most pages |
+| Automated rules | 9 public pages (8 in the first round, before `/accessibility` was added) and 23 signed-in pages | axe-core 4.14, A and AA rules for WCAG 2.1 and 2.2, at 1280 px, and at 320 to 390 px for most pages |
 | Small screens and zoom | 23 signed-in pages | 320 px wide, the same as 400% zoom on a 1280 px screen |
 | Keyboard | 23 signed-in pages | Tab through each page: order, visible focus, hidden focus, traps |
 | Opened states | 24 pages | Click the buttons on the page, scan again, and check where focus goes |
@@ -75,7 +85,7 @@ Failures such as a rejected sign-in were simulated. The errors were not produced
 
 The signed-in pages were tested with a made-up learner and faked replies in a separate browser. No real account or saved data was used.
 
-**Not tested:** real screen readers (NVDA, JAWS, VoiceOver), voice control, and lessons on other websites beyond their video captions. A person still has to do these.
+**Not tested:** the JAWS screen reader, voice control, and lessons on other websites beyond their video captions and audio description. A person still has to do these.
 
 ## What already passes
 
@@ -84,4 +94,4 @@ The signed-in pages were tested with a made-up learner and faked replies in a se
 - Every page has its own title, a main heading, and a skip link.
 - Test time can be extended, moving content can be paused, and form errors are shown in text.
 
-Axe also reported low contrast on some text that was still fading in. That text passes once the fade ends, so it is not listed below.
+Axe also reported low contrast on some text that was still fading in. That text passes once the fade ends, so it is not counted as a problem.
