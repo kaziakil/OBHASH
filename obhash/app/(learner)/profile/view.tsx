@@ -261,7 +261,8 @@ export default function ProfilePage() {
           </div>
           <div className="flex flex-wrap items-center gap-3">
             <Button type="submit" size="lg" className="h-11 px-6">Save changes</Button>
-            {saved && <span role="status" className="text-sm text-muted-foreground">Saved</span>}
+            {/* Always on the page, so screen readers notice when the text appears. */}
+            <span role="status" className="text-sm text-muted-foreground">{saved ? "Saved" : ""}</span>
           </div>
         </form>
       </Section>

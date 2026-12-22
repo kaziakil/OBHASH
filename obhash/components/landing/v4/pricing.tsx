@@ -87,7 +87,7 @@ export function PricingPage() {
               <h2 style={{ fontSize: "clamp(32px,2.6vw,48px)" }}>Compare plans</h2>
               <div style={{ overflowX: "auto" }} tabIndex={0} role="region" aria-label="Compare plans">
                 <table style={{ width: "100%", borderCollapse: "collapse", fontSize: 16, minWidth: 640 }}>
-                  <thead><tr>{["", "Free", "Readiness pass", "Plus"].map((h) => <th key={h} scope="col" style={{ textAlign: "left", padding: "14px 12px", fontWeight: 500, color: "#737373", borderBottom: "1px solid #e5e5e5" }}>{h}</th>)}</tr></thead>
+                  <thead><tr>{["", "Free", "Readiness pass", "Plus"].map((h) => <th key={h} scope="col" style={{ textAlign: "left", padding: "14px 12px", fontWeight: 500, color: "#737373", borderBottom: "1px solid #e5e5e5" }}>{h || <span className="sr-only">Feature</span>}</th>)}</tr></thead>
                   <tbody>{compare.map(([k, ...v]) => (
                     <tr key={k}><th scope="row" style={{ textAlign: "left", padding: "16px 12px", fontWeight: 500, borderBottom: "1px solid #f0f0f0" }}>{k}</th>{v.map((c, i) => <td key={i} style={{ padding: "16px 12px", borderBottom: "1px solid #f0f0f0", color: c === "—" ? "#737373" : "#0a0a0a" }}>{c}</td>)}</tr>
                   ))}</tbody>
@@ -103,9 +103,9 @@ export function PricingPage() {
             </div>
           </section>
         </main>
-        <section style={{ background: "#0a0a0a", color: "#fafafa" }}>
+        <div style={{ background: "#0a0a0a", color: "#fafafa" }}>
           <SiteFooter />
-        </section>
+        </div>
       </div>
     </MotionConfig>
   );

@@ -27,7 +27,8 @@ export function SimplePage({ eyebrow, title, intro, updated, children }: { eyebr
             <div className="wrap prose-lv4" style={{ maxWidth: 860 }}>{children}</div>
           </motion.section>
         </main>
-        <section style={{ background: "#0a0a0a", color: "#fafafa" }}><SiteFooter /></section>
+        {/* A div, not a section: a footer inside a section is not a page landmark. */}
+        <div style={{ background: "#0a0a0a", color: "#fafafa" }}><SiteFooter /></div>
       </div>
     </MotionConfig>
   );

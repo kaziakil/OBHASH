@@ -51,8 +51,8 @@ export default function AssessmentPage() {
   }
   // A role without questions must never start a test, even when this address is opened directly.
   if (t.blocked?.status === 404) return <MissingContent roleId={targetRoleId} loading={false} what="the test" />;
-  if (t.blocked) return <p role="alert" className="text-sm text-destructive">{t.blocked.message}</p>;
-  if (t.phase === "starting" || !t.session) return <p className="text-sm text-muted-foreground">Loading the assessment…</p>;
+  if (t.blocked) return <><PageHeader title="Baseline assessment" /><p role="alert" className="text-sm text-destructive">{t.blocked.message}</p></>;
+  if (t.phase === "starting" || !t.session) return <><PageHeader title="Baseline assessment" /><p role="status" className="text-sm text-muted-foreground">Loading the assessment…</p></>;
 
   const { index, total, waiting, question: q, remainingMs } = t;
   const skillName = (id: string) => skills.data?.find((s) => s.id === id)?.name ?? id;
