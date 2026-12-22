@@ -170,7 +170,7 @@ export function LandingV4() {
       <div ref={root} className="lv4">
         <motion.div aria-hidden="true" style={{ scaleX: progress, transformOrigin: "0 50%", position: "fixed", left: 0, right: 0, top: 0, height: 3, background: "#15803d", zIndex: 60 }} />
         <Header />
-        <main id="main"><Hero paused={paused} onToggle={toggleMotion} /><Film paused={paused} /><Panels /><Part2 paused={paused} onToggle={toggleMotion} /></main>
+        <main id="main"><Hero /><Film paused={paused} /><Panels /><Part2 paused={paused} onToggle={toggleMotion} /></main>
       </div>
     </MotionConfig>
   );

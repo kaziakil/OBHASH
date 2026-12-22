@@ -221,7 +221,6 @@ export function Part2({ paused, onToggle }: { paused: boolean; onToggle: () => v
           <div style={{ display: "flex", flexDirection: "column", gap: 8 }} role="img" aria-label="Data sources and payment partners: O*NET, ESCO, Lightcast Open Skills, open courseware, bKash, Nagad, Rocket, UddoktaPay, card and internet banking">
             <Row items={top} /><Row items={bot} rev />
           </div>
-          <MotionToggle paused={paused} onToggle={onToggle} className="mo-rows" />
           <div className="wrap" style={{ display: "flex", flexDirection: "column", gap: 40, alignItems: "center" }}>
             <p className="inl" data-reveal>
               {feats.map(([d, t]) => <span key={t}><Ic d={d} size={20} stroke="#15803d" sw={2} />{t}</span>)}
@@ -244,13 +243,14 @@ export function Part2({ paused, onToggle }: { paused: boolean; onToggle: () => v
       <section data-cta style={{ position: "relative", isolation: "isolate", background: "#0a0a0a", color: "#fafafa", overflow: "clip" }}>
         <div aria-hidden="true" data-glow style={{ position: "absolute", zIndex: -1, left: "15%", top: 0, width: "70%", height: "100%", maxHeight: 2400, background: "radial-gradient(closest-side,rgba(21,128,61,.4),rgba(21,128,61,0))", pointerEvents: "none" }} />
         <CtaParallax />
-        <SiteFooter />
+        <SiteFooter motion={<MotionToggle paused={paused} onToggle={onToggle} />} />
       </section>
     </>
   );
 }
 
-export function SiteFooter() {
+/** `motion` is the pause button for pages that move by themselves. */
+export function SiteFooter({ motion }: { motion?: React.ReactNode }) {
   return (
         <footer style={{ position: "relative", borderTop: "1px solid #262626" }}>
           <div className="wrap" style={{ maxWidth: 1400, paddingTop: 48, paddingBottom: 32, display: "flex", flexDirection: "column", gap: 40 }}>
@@ -265,6 +265,7 @@ export function SiteFooter() {
             <Wordmark text="OBHASH" />
             <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", flexWrap: "wrap", gap: 16, fontSize: 14, color: "#a3a3a3" }}>
               <span>© 2026 OBHASH. All rights reserved.</span>
+              {motion}
               <Badges />
             </div>
           </div>

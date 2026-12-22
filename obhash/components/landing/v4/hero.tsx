@@ -5,7 +5,7 @@ import Link from "next/link";
 import { useEffect, useState } from "react";
 import { motion } from "motion/react";
 import { HeaderAuth } from "@/components/landing/v4/header-auth";
-import { Ic, MotionToggle, P } from "./bits";
+import { Ic, P } from "./bits";
 
 const ease = [0.22, 1, 0.36, 1] as const;
 const Logo = ({ s = 20 }: { s?: number }) => (
@@ -73,7 +73,7 @@ const heroSteps = [
   { label: "Prove it in an AI-free test", icon: P.lock, face: "linear-gradient(145deg,#404040,#0a0a0a)", side: "#000", stroke: "#4ade80" },
 ];
 
-export function Hero({ paused, onToggle }: { paused: boolean; onToggle: () => void }) {
+export function Hero() {
   return (
     <section data-hero style={{ position: "relative", background: "linear-gradient(180deg,#fff 0%,#f6f7f6 100%)", overflow: "hidden", marginTop: -76 }}>
       <div className="hero-art" aria-hidden="true" style={{ position: "absolute", inset: 0, pointerEvents: "none" }}>
@@ -122,7 +122,6 @@ export function Hero({ paused, onToggle }: { paused: boolean; onToggle: () => vo
             <motion.span whileHover={{ y: -2 }} whileTap={{ scale: 0.96 }} style={{ display: "inline-flex" }}><Link className="btn" href="/sign-in">Check my readiness</Link></motion.span>
           </div>
         </motion.div>
-        <MotionToggle paused={paused} onToggle={onToggle} className="mo-hero" />
       </div>
     </section>
   );

@@ -189,11 +189,8 @@
 }
 
 /* Pause button for the cubes and logo rows (WCAG 2.2.2). */
-.lv4 .mo-btn{display:inline-flex;align-items:center;gap:8px;height:36px;padding:0 14px;border-radius:8px;border:1px solid #858585;background:#fff;color:#262626;font-family:inherit;font-size:14px;font-weight:500;cursor:pointer}
-.lv4 .mo-btn:hover{background:#f5f5f5;color:#0a0a0a}
-.lv4 .mo-hero{position:absolute;z-index:5;left:40px;bottom:40px}
-.lv4 .mo-rows{align-self:center;margin-top:-40px}
-@media (max-width:900px){.lv4 .mo-hero{display:none}}
+.lv4 .mo-btn{display:inline-flex;align-items:center;gap:8px;height:36px;padding:0 14px;border-radius:8px;border:1px solid #737373;background:transparent;color:#e5e5e5;font-family:inherit;font-size:14px;font-weight:500;cursor:pointer;transition:color .2s,border-color .2s}
+.lv4 .mo-btn:hover{color:#4ade80;border-color:#4ade80}
 @media (prefers-reduced-motion:reduce){.lv4 .mo-btn{display:none}}
 
 /* Product film after the hero. Starts on the colour the hero ends on. */

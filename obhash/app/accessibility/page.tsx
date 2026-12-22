@@ -23,7 +23,7 @@ export default function Accessibility() {
       <h2>What can help you</h2>
       <ul>
         <li>In a timed test, you can add 5 minutes when 5 minutes are left, as often as you need.</li>
-        <li>You can pause the moving parts of the home page. If your device is set to reduce motion, most of them do not move at all.</li>
+        <li>You can pause the moving parts of the home page with the &ldquo;Pause motion&rdquo; button in its footer. If your device is set to reduce motion, most of them do not move at all.</li>
         <li>Our film has captions, and there is a <a href="#film">described version with a transcript</a> on this page.</li>
       </ul>
       <h2>Known limits</h2>
