@@ -13,6 +13,7 @@ Tracker of every markdown file in the active project (`obhash/`). Update it when
 | 7 | [submission-score.md](submission-score.md) | Submission Score (208/215): full form questions, all options with ticks, and complete current answers | Active snapshot |
 | 8 | [../README.md](../README.md) | Default create-next-app README (run instructions) | Boilerplate, to be rewritten |
 | 9 | [../AGENTS.md](../AGENTS.md) | Next.js agent rules block, auto-written by `next dev` | Generated, don't edit by hand |
+| 10 | [usp.md](usp.md) | USP, comparison with learner and employer products, which claims are true today, ready-to-use messages | Active, researched 2026-12-22 |
 
 ## Notes
 - Docs to add as the project grows: architecture, data sources, submission checklist (8 required sections + YouTube demo), demo script.
