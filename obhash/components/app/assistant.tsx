@@ -88,6 +88,7 @@ const SETTING_LABEL = { reminders: "Study reminders", publicVerification: "Publi
 /** "panel": the side panel on every page. "full": the big chat on the Home page. */
 export function Assistant({ className, onClose, variant = "panel" }: { className?: string; onClose?: () => void; variant?: "panel" | "full" }) {
   const full = variant === "full";
+  const Title = full ? "h1" : "span";
   // In the full view the conversation sits in a centred column, like a chat app.
   const col = full ? "mx-auto w-full max-w-3xl" : "";
   const router = useRouter();
@@ -295,7 +296,8 @@ export function Assistant({ className, onClose, variant = "panel" }: { className
   return (
     <section aria-label="Assistant" className={cn("flex min-h-0 flex-col", full ? "bg-background" : "border bg-card", className)}>
       <header className={cn("flex items-center justify-between px-3 py-2", full ? "mx-auto w-full max-w-3xl" : "border-b")}>
-        <span className={cn("flex items-center gap-1.5 text-sm font-semibold", full && "text-muted-foreground")}><Sparkles className="size-4 text-primary" aria-hidden />{full ? "Your OBHASH guide" : "Assistant"}</span>
+        {/* The Home page has no other title, so this is its main heading. */}
+        <Title className={cn("flex items-center gap-1.5 text-sm font-semibold", full && "text-muted-foreground")}><Sparkles className="size-4 text-primary" aria-hidden />{full ? "Your OBHASH guide" : "Assistant"}</Title>
         <span className="flex items-center gap-1">
           <span className="text-[11px] text-muted-foreground">Asks before every action</span>
           {messages.length > 0 && (
