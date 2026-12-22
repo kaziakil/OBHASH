@@ -3,7 +3,7 @@
 // Runs one AI-free test against the server: it keeps the questions, the order, the answers and the clock.
 // The browser only ever holds the questions the learner has already reached.
 import { useCallback, useEffect, useRef, useState } from "react";
-import { getTestQuestion, saveTestAnswer, startTestSession, submitTestSession, TestApiError } from "@/store/api";
+import { extendTestSession, getTestQuestion, saveTestAnswer, startTestSession, submitTestSession, TestApiError } from "@/store/api";
 import type { AssessmentResult, TestQuestion, TestQuestionResponse, TestSessionState } from "@/store/types";
 
 type Answer = string | number;
@@ -118,6 +118,21 @@ export function useTestSession({ roleId, form, enabled, onResult }: Options) {
     }
   }, [take]);
 
+  /** Adds time near the end. Resolves to the time left, or null when it failed. */
+  const extend = useCallback(async (): Promise<number | null> => {
+    const s = live.current.session;
+    if (!s) return null;
+    try {
+      const next = await extendTestSession(s.sessionId);
+      apply(next);
+      setFrozenMs((f) => (f === null ? null : f + Date.parse(next.deadline) - Date.parse(s.deadline)));
+      return Date.parse(next.deadline) - Date.parse(next.serverNow);
+    } catch (e) {
+      setError((e as Error).message);
+      return null;
+    }
+  }, [apply]);
+
   // Start or resume
   useEffect(() => {
     if (!enabled || !roleId) return;
@@ -228,6 +243,7 @@ export function useTestSession({ roleId, form, enabled, onResult }: Options) {
       await open(n);
       setMoves((m) => m + 1);
     }),
+    extend,
     submit,
   };
 }

@@ -79,7 +79,7 @@ export default function CvPage() {
       <p className="mb-2 text-xs font-medium uppercase tracking-wide text-primary">Step 1 · Know your level</p>
       <PageHeader title="Your CV and skills" intro="Add your CV and we'll find the skills you already have. Check them, then save. We match skills to international skill lists, so your report compares fairly with real job posts." />
 
-      {fromTest && <p role="status" className="mb-4 border border-primary/40 bg-primary/5 p-3 text-sm">Before the test, we need your skills. Add your CV or pick at least one skill below, then save.</p>}
+      <div aria-live="polite" aria-atomic="true">{fromTest && <p className="mb-4 border border-primary/40 bg-primary/5 p-3 text-sm">Before the test, we need your skills. Add your CV or pick at least one skill below, then save.</p>}</div>
       <section className="border bg-card p-4 sm:p-6" aria-label="Read a CV">
         <CvReader onResult={onResult} sample={demo.data ? useSample : undefined} />
       </section>

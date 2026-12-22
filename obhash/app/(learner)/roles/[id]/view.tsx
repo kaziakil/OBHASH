@@ -25,7 +25,7 @@ export default function RolePage() {
     if (focus) document.getElementById(focus)?.focus();
   }, [focus, skillOrder]);
 
-  if (role.isLoading) return <p role="status" className="text-sm text-muted-foreground">Loading…</p>;
+  if (role.isLoading) return <div role="status"><p className="text-sm text-muted-foreground">Loading…</p></div>;
   if (role.isError) {
     return (
       <p role="alert" className="text-sm">
@@ -96,7 +96,7 @@ export default function RolePage() {
         Core, important and useful follow the order O*NET lists the skills for this job. It is our own grouping, not employer demand.
         {isTarget ? " Move skills to choose which gaps you work on first. This never changes your score." : " Set this as your target role to put the skills in your own order."}
       </p>
-      <p role="status" className="sr-only">{announce}</p>
+      <div aria-live="polite" aria-atomic="true" className="sr-only"><p>{announce}</p></div>
       <ul className="divide-y border bg-card">
         {rows.map((x, i) => {
           const has = mine.get(x.skillId);

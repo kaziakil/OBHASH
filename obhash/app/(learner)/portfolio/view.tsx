@@ -55,7 +55,7 @@ export default function PortfolioPage() {
         <Switch id="pf-share" checked={settings.employerVisibility} onCheckedChange={(v) => setSettings({ employerVisibility: v })} />
       </div>
 
-      {portfolio.isLoading && <p role="status" className="text-sm text-muted-foreground">Loading</p>}
+      <div aria-live="polite" aria-atomic="true">{portfolio.isLoading && <p className="text-sm text-muted-foreground">Loading</p>}</div>
       <ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
         <Presence>
         {all.map((p) => (

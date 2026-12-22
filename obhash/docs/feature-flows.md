@@ -135,7 +135,7 @@ O*NET's own values are read-only. They change only through an O*NET update (sect
 **Learner**
 1. Opens `/assessment/check` and reads what is recorded: tab switches, pastes and the optional webcam check.
 2. Presses "I understand, start the test". AI help is now off everywhere.
-3. Answers 20 questions in 25 minutes, or 15 for roles with few skills. They can skip, flag and go back. A reload keeps the answers and the same end time.
+3. Answers 20 questions in 25 minutes, or 15 for roles with few skills. They can skip, flag and go back. A reload keeps the answers and the same end time. When 5 minutes are left they can add 5 more, as often as they need (WCAG 2.2.1); this is not shown on the result.
 4. Submits, or the test submits itself when time runs out.
 5. Sees the result. Open answers may show "Not marked yet" for a short time.
 6. Can press "Report this question" on the results page.

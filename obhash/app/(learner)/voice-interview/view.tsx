@@ -118,12 +118,12 @@ export default function VoiceInterviewPage() {
       />
 
       {!supported && (
-        <p role="status" className="mb-4 border border-dashed p-3 text-sm">
-          This browser has no speech recognition, so answers are typed. The text interview works on any connection.
-        </p>
+        <div role="status" className="mb-4 border border-dashed p-3 text-sm">
+          <p>This browser has no speech recognition, so answers are typed. The text interview works on any connection.</p>
+        </div>
       )}
 
-      {interview.isLoading && <p role="status" className="text-sm text-muted-foreground">Loading questions</p>}
+      <div aria-live="polite" aria-atomic="true">{interview.isLoading && <p className="text-sm text-muted-foreground">Loading questions</p>}</div>
 
       {done ? (
         <section className="border bg-card p-5" aria-live="polite">

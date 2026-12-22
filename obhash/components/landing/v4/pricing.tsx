@@ -50,7 +50,7 @@ export function PricingPage() {
                   return (
                     <button key={l} type="button" aria-pressed={on} onClick={() => setYearly(i === 1)} style={{ all: "unset", cursor: "pointer", position: "relative", padding: "10px 22px", fontSize: 15, borderRadius: 99, color: on ? "#fff" : "#404040", transition: "color .25s" }}>
                       {on && <motion.span layoutId="bill" transition={{ type: "spring", stiffness: 400, damping: 32 }} style={{ position: "absolute", inset: 0, borderRadius: 99, background: "#0a0a0a" }} />}
-                      <span style={{ position: "relative" }}>{l}{i === 1 && <span style={{ marginLeft: 8, fontSize: 12, color: on ? "#4ade80" : "#15803d" }}>Save 44%</span>}</span>
+                      <span style={{ position: "relative" }}>{l}{i === 1 && <span style={{ marginLeft: 8, fontSize: 12, color: on ? "#4ade80" : "#14532d" }}>Save 44%</span>}</span>
                     </button>
                   );
                 })}

@@ -52,7 +52,7 @@ export default function AssessmentPage() {
   // A role without questions must never start a test, even when this address is opened directly.
   if (t.blocked?.status === 404) return <MissingContent roleId={targetRoleId} loading={false} what="the test" />;
   if (t.blocked) return <><PageHeader title="Baseline assessment" /><p role="alert" className="text-sm text-destructive">{t.blocked.message}</p></>;
-  if (t.phase === "starting" || !t.session) return <><PageHeader title="Baseline assessment" /><p role="status" className="text-sm text-muted-foreground">Loading the assessment…</p></>;
+  if (t.phase === "starting" || !t.session) return <><PageHeader title="Baseline assessment" /><div role="status"><p className="text-sm text-muted-foreground">Loading the assessment…</p></div></>;
 
   const { index, total, waiting, question: q, remainingMs } = t;
   const skillName = (id: string) => skills.data?.find((s) => s.id === id)?.name ?? id;
@@ -75,7 +75,6 @@ export default function AssessmentPage() {
           </div>
         }
       />
-      <TimeWarning remainingMs={remainingMs} />
       <div className="mb-4 flex items-start gap-3 border border-primary/40 bg-primary/5 p-3 text-sm">
         <ShieldOff className="mt-0.5 size-4 shrink-0 text-primary" aria-hidden />
         <p><strong>AI is off for this test.</strong> This score shows what you can do on your own. The coach comes back as soon as you submit.</p>
@@ -160,6 +159,8 @@ export default function AssessmentPage() {
           {t.error && !confirm && <p role="alert" className="text-xs text-destructive">{t.error}</p>}
         </aside>
       </div>
+
+      <TimeWarning remainingMs={remainingMs} extend={t.extend} disabled={scoring} />
 
       <Dialog open={confirm} onOpenChange={setConfirm}>
         <DialogContent>

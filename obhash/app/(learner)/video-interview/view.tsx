@@ -202,7 +202,7 @@ export default function VideoInterviewPage() {
         actions={<InterviewModes active="video" />}
       />
 
-      {interview.isLoading && <p role="status" className="text-sm text-muted-foreground">Loading questions…</p>}
+      <div aria-live="polite" aria-atomic="true">{interview.isLoading && <p className="text-sm text-muted-foreground">Loading questions…</p>}</div>
 
       {done ? (
         <section ref={bottom as React.RefObject<HTMLDivElement | null>} className="border bg-card p-5" aria-labelledby="vsum">
@@ -236,7 +236,7 @@ export default function VideoInterviewPage() {
             </div>
             <h2 className="mt-2 font-heading text-lg font-semibold sm:text-xl">{questions[idx]}</h2>
 
-            <p role="status" className="sr-only">{recordingStatus}</p>
+            <div aria-live="polite" aria-atomic="true" className="sr-only"><p>{recordingStatus}</p></div>
             <div className="relative mt-4 aspect-video w-full overflow-hidden bg-neutral-900">
               <video ref={video} playsInline muted className={cn("size-full -scale-x-100 object-cover", !camOn && "hidden")} aria-label="Your camera preview" />
               {!camOn && (

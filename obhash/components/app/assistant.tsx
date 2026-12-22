@@ -49,7 +49,7 @@ function RoleChoice({ query, onPick }: { query: string; onPick: (r: Role) => voi
   const list = found.data ?? [];
   const exact = list.find((r) => r.title.toLowerCase() === query.trim().toLowerCase());
   if (found.isError) return <p role="alert" className="mt-1 text-sm">I couldn&rsquo;t look up roles right now. Try again in a moment.</p>;
-  if (found.isLoading) return <p role="status" className="mt-1 text-sm text-muted-foreground">Looking for “{query}”…</p>;
+  if (found.isLoading) return <div role="status"><p className="mt-1 text-sm text-muted-foreground">Looking for “{query}”…</p></div>;
   if (!list.length) return <p className="mt-1 text-sm">No job found for “{query}”. Tell me another title.</p>;
   if (exact) {
     return (
@@ -307,7 +307,7 @@ export function Assistant({ className, onClose, variant = "panel" }: { className
         </span>
       </header>
 
-      <div ref={list} className={cn("min-h-0 flex-1 overflow-y-auto", full ? "px-4 py-6 text-[15px]" : "p-3 text-sm")} aria-live="polite">
+      <div ref={list} className={cn("min-h-0 flex-1 overflow-y-auto", full ? "px-4 py-6 text-[15px]" : "p-3 text-sm")} aria-live={messages.length ? "polite" : "off"}>
        <div className={cn("space-y-3", col)}>
         {messages.length === 0 && (
           <div className={cn("space-y-3", full && "pt-[8vh]")}>
@@ -424,11 +424,11 @@ function ThinkingLine() {
   }, []);
   const word = i < 0 ? "Reading your message" : MOODS[i];
   return (
-    <p className="flex items-center gap-1.5 text-xs text-muted-foreground" role="status">
+    <div className="flex items-center gap-1.5 text-xs text-muted-foreground" role="status">
       <span className="size-1.5 animate-pulse rounded-full bg-primary" aria-hidden />
       {/* The changing words are only for show: read out, they would interrupt every 1.6 seconds. */}
-      <span className="sr-only">Working on a reply</span>
+      <p className="sr-only">Working on a reply</p>
       <span key={word} aria-hidden className="animate-in fade-in slide-in-from-bottom-1 duration-300 motion-reduce:animate-none">{word}…</span>
-    </p>
+    </div>
   );
 }

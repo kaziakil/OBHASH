@@ -112,6 +112,10 @@ export async function getTestQuestion(id: string, n: number): Promise<TestQuesti
 export async function saveTestAnswer(id: string, n: number, answer: string | number | null): Promise<TestSessionState> {
   return (await testRequest<TestSessionState>(`${sessionUrl(id)}/answer`, { method: "PUT", body: { n, answer } })).body;
 }
+/** Adds time near the end of the test */
+export async function extendTestSession(id: string): Promise<TestSessionState> {
+  return (await testRequest<TestSessionState>(`${sessionUrl(id)}/extend`, { method: "POST" })).body;
+}
 /** Ends the test; the server scores it and saves the result when it can */
 export async function submitTestSession(id: string, integrity: AssessmentResult["integrity"]): Promise<AssessmentResult & { saved: boolean }> {
   return (await testRequest<AssessmentResult & { saved: boolean }>(`${sessionUrl(id)}/submit`, { method: "POST", body: { integrity } })).body;

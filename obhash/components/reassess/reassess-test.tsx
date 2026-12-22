@@ -44,7 +44,6 @@ export function ReassessTest({ test: t, skillName }: Props) {
 
   return (
     <div className="space-y-4">
-      <TimeWarning remainingMs={remainingMs} />
       <div role="status" className="border border-primary/40 bg-primary/5 p-3 text-sm">
         <strong>AI off.</strong> The coach and all AI help are locked until you submit. Your uplift is computed only from AI-free work.
       </div>
@@ -76,7 +75,8 @@ export function ReassessTest({ test: t, skillName }: Props) {
           <p className="text-xs uppercase tracking-wide text-muted-foreground">
             {skillName(q.skillId)} · {q.type === "mcq" ? "Multiple choice" : q.type === "short" ? "Short answer" : "Practical"} · {q.points} pt
           </p>
-          <QuestionTitle id="q-prompt" moves={t.moves} questionId={q.id} className="mt-2 scroll-mt-20 font-heading text-lg font-semibold">{q.prompt}</QuestionTitle>
+          {/* +1: the first question takes focus too, because the start button it replaces is gone. */}
+          <QuestionTitle id="q-prompt" moves={t.moves + 1} questionId={q.id} className="mt-2 scroll-mt-20 font-heading text-lg font-semibold">{q.prompt}</QuestionTitle>
           {q.type === "mcq" ? (
             <fieldset className="mt-4 space-y-2" aria-describedby="q-prompt">
               <legend className="sr-only">Choose one answer</legend>
@@ -149,6 +149,8 @@ export function ReassessTest({ test: t, skillName }: Props) {
           {t.error && !confirmOpen && <p role="alert" className="text-xs text-destructive">{t.error}</p>}
         </aside>
       </div>
+
+      <TimeWarning remainingMs={remainingMs} extend={t.extend} disabled={scoring} />
 
       <Dialog open={confirmOpen} onOpenChange={setConfirmOpen}>
         <DialogContent>

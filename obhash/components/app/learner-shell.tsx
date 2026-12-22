@@ -90,7 +90,7 @@ export function LearnerShell({ children }: { children: React.ReactNode }) {
   ];
 
   if (!auth.ready || !auth.signedIn || !onboarded) {
-    return <div role="status" className="flex min-h-screen items-center justify-center text-sm text-muted-foreground">Loading…</div>;
+    return <div role="status" className="flex min-h-screen items-center justify-center text-sm text-muted-foreground"><p>Loading…</p></div>;
   }
 
   const nav = (

@@ -114,7 +114,7 @@ export default function OnboardingPage() {
   }, [auth.ready, auth.signedIn, onboarded, router]);
 
   if (!auth.ready || !auth.signedIn || onboarded) {
-    return <div role="status" className="flex min-h-screen items-center justify-center text-sm text-muted-foreground">Loading…</div>;
+    return <div role="status" className="flex min-h-screen items-center justify-center text-sm text-muted-foreground"><p>Loading…</p></div>;
   }
 
   const step1Ok = name.trim().length > 1 && !!education && !!status;
@@ -160,7 +160,7 @@ export default function OnboardingPage() {
     <div className="flex min-h-screen flex-col bg-muted/30">
       <header className="flex h-16 items-center justify-between border-b bg-background px-4 sm:px-8">
         <Image src="/brand/obhash-logo-primary.svg" alt="OBHASH SkillBridge" width={130} height={26} priority />
-        <span className="text-sm text-muted-foreground">Step {step + 1} of 3</span>
+        <div aria-live="polite" aria-atomic="true" className="text-sm text-muted-foreground"><p key={step}>Step {step + 1} of 3</p></div>
       </header>
       <div className="h-1 bg-muted"><motion.div className="h-full bg-primary" animate={{ width: `${((step + 1) / 3) * 100}%` }} /></div>
 

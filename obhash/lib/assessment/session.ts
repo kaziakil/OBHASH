@@ -3,7 +3,7 @@ import { randomInt } from "node:crypto";
 import { auth } from "@/lib/auth/server";
 import { continueInBackground } from "@/lib/assessment/background";
 import { fullQuestions, testInfo } from "@/lib/assessment/server";
-import { DURATION_MINUTES, type Form, type PrepStatus } from "@/lib/assessment/plan";
+import { DURATION_MINUTES, EXTEND_MINUTES, type Form, type PrepStatus } from "@/lib/assessment/plan";
 import { db } from "@/lib/prisma";
 import type { Prisma, TestSession } from "@/lib/generated/prisma/client";
 import { saveTestResult } from "@/lib/profile/server";
@@ -160,9 +160,10 @@ export async function questionAt(id: string, n: number, req: Request): Promise<{
     if (q.type === "mcq" && q.options) optionOrder[q.id] = shuffle(q.options.map((_, i) => i));
     const now = Date.now();
     const deadline = s.waitingSince ? new Date(s.deadline.getTime() + (now - s.waitingSince.getTime())) : s.deadline;
-    // Conditional on the served list being unchanged, so two requests can't both assign position n.
+    // Conditional on the served list and deadline being unchanged, so two requests can't both assign position n
+    // and time added meanwhile (extendSession) is not overwritten.
     const { count } = await db().testSession.updateMany({
-      where: { id: s.id, questionIds: { equals: s.questionIds } },
+      where: { id: s.id, questionIds: { equals: s.questionIds }, deadline: s.deadline },
       data: { questionIds: [...s.questionIds, q.id], optionOrder: optionOrder as Prisma.InputJsonObject, deadline, waitingSince: null },
     });
     if (count) {
@@ -203,6 +204,21 @@ export async function saveAnswer(id: string, n: number, answer: string | number 
     if (count) return stateOf({ ...s, answers, unlocked });
   }
   throw new HttpError(409, "Try again.");
+}
+
+/** POST /extend: adds time near the end of a running test. There is no limit on how often, and it is not shown on the result. */
+export async function extendSession(id: string): Promise<SessionState> {
+  const { learnerId: learner } = await learnerId();
+  const s = await ownSession(id, learner);
+  const now = Date.now();
+  if (s.submittedAt || now > s.deadline.getTime() + GRACE_MS) throw new HttpError(409, "Time is up.");
+  // While a question is being written the clock is paused, so time left counts from when the wait began.
+  const left = s.deadline.getTime() - (s.waitingSince?.getTime() ?? now);
+  if (left > EXTEND_MINUTES * 60_000 + GRACE_MS) return stateOf(s);
+  const deadline = new Date(s.deadline.getTime() + EXTEND_MINUTES * 60_000);
+  // Conditional on the deadline being unchanged, so a double click adds time once.
+  await db().testSession.updateMany({ where: { id: s.id, submittedAt: null, deadline: s.deadline }, data: { deadline } });
+  return stateOf(await ownSession(id, learner));
 }
 
 /** POST /submit: scores the questions this learner was served and saves the result */

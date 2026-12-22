@@ -117,7 +117,7 @@ export default function RemindersPage() {
         <div className="flex flex-wrap items-center gap-3">
           <Button variant="outline" disabled={!settings.reminders} onClick={() => setTested(true)}>Send me a test reminder</Button>
           <DemoBadge>Demo</DemoBadge>
-          {tested && <p role="status" className="text-sm text-primary">Test reminder queued by {channelLabel}. Nothing was actually sent in this demo.</p>}
+          <div aria-live="polite" aria-atomic="true">{tested && <p className="text-sm text-primary">Test reminder queued by {channelLabel}. Nothing was actually sent in this demo.</p>}</div>
         </div>
       </div>
     </div>

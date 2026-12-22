@@ -231,7 +231,7 @@ export function DocsDeck() {
             </footer>
           </div>
         </div>
-        {toast && <div role="status" className="fixed bottom-16 left-1/2 -translate-x-1/2 rounded-lg bg-neutral-900 px-4 py-2 text-sm text-white shadow-lg">{toast}</div>}
+        {toast && <div role="status" className="fixed bottom-16 left-1/2 -translate-x-1/2 rounded-lg bg-neutral-900 px-4 py-2 text-sm text-white shadow-lg"><p>{toast}</p></div>}
       </div>
 
       {/* Every section stacked: used for print/PDF, Markdown export and full-text search. */}

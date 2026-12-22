@@ -96,7 +96,7 @@ export default function AgentAccessPage() {
 
         <div className="flex flex-wrap items-center gap-3">
           <Button variant="destructive" onClick={revokeAll}>Revoke all access</Button>
-          {revoked && <p role="status" className="text-sm">All agent access removed. Switch the setting on to allow it again.</p>}
+          <div aria-live="polite" aria-atomic="true">{revoked && <p className="text-sm">All agent access removed. Switch the setting on to allow it again.</p>}</div>
         </div>
       </div>
     </div>

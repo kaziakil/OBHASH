@@ -8,6 +8,7 @@ import { Button } from "@/components/ui/button";
 import { PageHeader } from "@/components/app/ui-bits";
 import { ChooseRoleAgain, TestBeingPrepared } from "@/components/app/test-being-prepared";
 import { useHydrated, useLearnerStore } from "@/store/client/learner-store";
+import { DURATION_MINUTES, EXTEND_MINUTES } from "@/lib/assessment/plan";
 import { useRole } from "@/store/queries";
 
 const signals = [
@@ -38,7 +39,7 @@ export default function IntegrityCheckPage() {
   }
 
   if (!hydrated || !targetRoleId || !confirmedSkills.length) return null;
-  if (role.isLoading) return <p role="status" className="text-sm text-muted-foreground">Loading…</p>;
+  if (role.isLoading) return <div role="status"><p className="text-sm text-muted-foreground">Loading…</p></div>;
   if (role.isError) return <p role="alert" className="text-sm">We couldn&rsquo;t load your role. <button type="button" onClick={() => role.refetch()} className="text-primary underline underline-offset-2">Try again</button></p>;
   if (role.data === null) return <ChooseRoleAgain />;
   if (role.data && !role.data.hasTest) return <TestBeingPrepared roleId={targetRoleId} roleTitle={role.data.title} eyebrow={`Before your baseline · ${role.data.title}`} />;
@@ -65,7 +66,10 @@ export default function IntegrityCheckPage() {
         </p>
       </section>
 
-      <div className="mt-6 flex flex-wrap items-center gap-3">
+      <p className="mt-6 text-sm">
+        <strong>Time:</strong> the test takes about {DURATION_MINUTES} minutes and the clock starts when you do. When {EXTEND_MINUTES} minutes are left you can add {EXTEND_MINUTES} more, as often as you need.
+      </p>
+      <div className="mt-4 flex flex-wrap items-center gap-3">
         <Button size="lg" onClick={start} disabled={starting}>I understand, start the test</Button>
         <span className="text-sm text-muted-foreground">After the test you will see every signal we recorded.</span>
       </div>

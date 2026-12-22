@@ -2,7 +2,7 @@
 
 import { itemMotion, motion, Presence } from "@/components/app/motion";
 import Link from "next/link";
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { sendOnCtrlEnter, ShortcutHint, useScrollToLatest } from "@/components/app/compose";
 import { DemoBadge, PageHeader, Stat } from "@/components/app/ui-bits";
 import { Button, buttonVariants } from "@/components/ui/button";
@@ -39,10 +39,17 @@ export default function InterviewPage() {
   const [draft, setDraft] = useState("");
   const input = useRef<HTMLTextAreaElement>(null);
   const bottom = useScrollToLatest<HTMLDivElement>(turns.length, input);
+  /** How many answers have had their feedback read out. Trails turns, because moving focus to the next answer box cuts speech off. */
+  const [spoken, setSpoken] = useState(0);
+  useEffect(() => {
+    const t = setTimeout(() => setSpoken(turns.length), 800);
+    return () => clearTimeout(t);
+  }, [turns.length]);
 
   if (!script.data) return <MissingContent roleId={targetRoleId} loading={script.isLoading} what="the interview" />;
   const { questions, feedback } = script.data;
   const done = turns.length >= questions.length;
+  const last = turns.at(-1);
 
   const submit = () => {
     if (!draft.trim()) return;
@@ -64,7 +71,16 @@ export default function InterviewPage() {
         actions={<div className="flex flex-wrap items-center gap-2"><InterviewModes active="text" /><DemoBadge>Demo: scripted agents</DemoBadge></div>}
       />
 
-      <ol className="space-y-4" aria-live="polite">
+      {/* Reads out only what is new after an answer: the feedback and the next question. */}
+      <div aria-live="polite" aria-atomic="true" className="sr-only">
+        {last && spoken === turns.length && (
+          <p key={turns.length}>
+            Mentor: {feedback[turns.length - 1]} Relevance {last.rubric.relevance} of 5, structure {last.rubric.structure} of 5, evidence {last.rubric.evidence} of 5.{" "}
+            {done ? `Interview finished. Rubric score ${total} of ${questions.length * 5}.` : `Next question: ${questions[turns.length]}`}
+          </p>
+        )}
+      </div>
+      <ol className="space-y-4">
         <Presence>
         {turns.map((t, i) => (
           <motion.li key={i} {...itemMotion} className="space-y-2">

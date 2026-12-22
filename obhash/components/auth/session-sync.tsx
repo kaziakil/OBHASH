@@ -33,9 +33,9 @@ export function SessionSync() {
 
   if (!failing) return null;
   return (
-    <p role="status" className="fixed inset-x-4 bottom-4 z-50 mx-auto max-w-md border bg-background p-3 text-center text-sm shadow-md print:hidden">
-      {MESSAGE[failing]}
-    </p>
+    <div role="status" className="fixed inset-x-4 bottom-4 z-50 mx-auto max-w-md border bg-background p-3 text-center text-sm shadow-md print:hidden">
+      <p>{MESSAGE[failing]}</p>
+    </div>
   );
 }
 
