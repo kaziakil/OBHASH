@@ -5,6 +5,7 @@ import { useSyncExternalStore } from "react";
 // Stage 2 moves each action to an API mutation; components keep calling the same actions.
 import { create } from "zustand";
 import { createJSONStorage, persist } from "zustand/middleware";
+import { withoutCvQuotes } from "@/lib/cv/consent";
 import type { ProfileData, SavedResults } from "@/lib/profile/schema";
 import type { AssessmentResult, AssistLevel, CvFile, CvProfile, LearnerProfile, LearnerSkill, PortfolioItem } from "@/store/types";
 
@@ -48,6 +49,9 @@ interface LearnerState {
   /** True once the learner has given the basic profile data on /onboarding */
   onboarded: boolean;
   profile: Pick<LearnerProfile, "name" | "status" | "education" | "weeklyHours" | "language"> | null;
+  /** The learner said they are 16 or older. Asked once; the server keeps the date. */
+  ageConfirmed: boolean;
+  confirmAge: () => void;
   cvConsent: boolean;
   /** What the learner's CV says (jobs, education, all skills), kept to personalise advice */
   cvProfile: (CvProfile & { readAt: string }) | null;
@@ -84,6 +88,8 @@ interface LearnerState {
   completeOnboarding: (profile: NonNullable<LearnerState["profile"]>, targetRoleId: string | null) => void;
   updateProfile: (p: Partial<NonNullable<LearnerState["profile"]>>) => void;
   setCvConsent: (v: boolean) => void;
+  /** Withdraws CV consent: forgets the CV, and keeps the confirmed skills without the lines quoted from it */
+  withdrawCv: () => void;
   setCvProfile: (p: CvProfile | null) => void;
   setCvFile: (f: CvFile | null) => void;
   setConfirmedSkills: (skills: LearnerSkill[]) => void;
@@ -110,6 +116,7 @@ const initialState = {
   signedIn: false,
   onboarded: false,
   profile: null as LearnerState["profile"],
+  ageConfirmed: false,
   cvConsent: false,
   cvProfile: null as LearnerState["cvProfile"],
   cvFile: null as CvFile | null,
@@ -171,7 +178,9 @@ export const useLearnerStore = create<LearnerState>()(
       signOut: () => set({ ...initialState }),
       completeOnboarding: (profile, targetRoleId) => set((s) => ({ profile, onboarded: true, ...(targetRoleId ? switchRole(s, targetRoleId) : {}) })),
       updateProfile: (p) => set((s) => ({ profile: s.profile ? { ...s.profile, ...p } : s.profile })),
+      confirmAge: () => set({ ageConfirmed: true }),
       setCvConsent: (v) => set({ cvConsent: v }),
+      withdrawCv: () => set((s) => ({ cvConsent: false, cvProfile: null, cvFile: null, confirmedSkills: withoutCvQuotes(s.confirmedSkills) })),
       setCvFile: (f) => set({ cvFile: f }),
       setCvProfile: (p) => set({ cvProfile: p ? { ...p, readAt: new Date().toISOString() } : null }),
       setConfirmedSkills: (skills) => set({ confirmedSkills: skills }),

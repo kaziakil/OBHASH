@@ -7,7 +7,7 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { PAGE_TITLE_ID, PageHeader } from "@/components/app/ui-bits";
-import { forgetFile } from "@/components/app/cv-reader";
+import { deleteCvData } from "@/lib/profile/sync";
 import { focusSoon } from "@/lib/focus-soon";
 import { cn } from "@/lib/utils";
 import { radioKeys } from "@/lib/radio-keys";
@@ -70,8 +70,15 @@ const Chip = ({ children, tone = "muted" }: { children: React.ReactNode; tone?: 
 );
 
 export default function ProfilePage() {
-  const { profile, updateProfile, cvProfile, setCvProfile, cvFile, setCvFile, confirmedSkills, targetRoleId, skillOrder } = useLearnerStore();
+  const { profile, updateProfile, cvProfile, cvFile, confirmedSkills, targetRoleId, skillOrder } = useLearnerStore();
   const [confirmCv, setConfirmCv] = useState(false);
+  const [cvDelete, setCvDelete] = useState<"" | "busy" | "failed">("");
+  const deleteCv = async () => {
+    setCvDelete("busy");
+    if (!(await deleteCvData())) return setCvDelete("failed");
+    setCvDelete("");
+    focusSoon(PAGE_TITLE_ID);
+  };
   const skills = useSkills();
   const index = useSkillIndex();
   const role = useRole(targetRoleId ?? "");
@@ -212,11 +219,12 @@ export default function ProfilePage() {
 
             <div className="flex flex-wrap items-center justify-between gap-2 border-t pt-4 text-xs text-muted-foreground">
               <span>{cvFile ? "Your file is stored privately." : "Saved to your account."}</span>
-              <button type="button" onClick={() => setConfirmCv(true)} className="underline underline-offset-2 hover:text-destructive">Delete CV data</button>
+              <button type="button" aria-disabled={cvDelete === "busy"} onClick={() => { if (cvDelete !== "busy") setConfirmCv(true); }} className="underline underline-offset-2 hover:text-destructive aria-disabled:opacity-50">{cvDelete === "busy" ? "Deleting…" : "Delete CV data"}</button>
+              {cvDelete === "failed" && <p role="alert" className="w-full text-sm text-destructive">We couldn&apos;t delete all of your CV data. Some of it may already be gone. Try again.</p>}
               <ConfirmDialog
                 open={confirmCv} onOpenChange={setConfirmCv} title="Delete your CV data?" action="Delete CV data"
-                text="This removes your CV file and the work history, education and skills list we read from it. It cannot be undone. Your confirmed skills stay."
-                onConfirm={() => { forgetFile(cvFile); setCvFile(null); setCvProfile(null); focusSoon(PAGE_TITLE_ID); }}
+                text="This removes your CV file and the work history, education and skills list we read from it. It also withdraws your consent for us to read and keep your CV. It cannot be undone. Your confirmed skills stay, but the lines quoted from your CV are removed and the skills show as added by you."
+                onConfirm={() => void deleteCv()}
               />
             </div>
           </div>

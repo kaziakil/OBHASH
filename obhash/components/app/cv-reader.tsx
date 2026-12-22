@@ -5,6 +5,7 @@ import { Check, FileText, Loader2, Upload, X } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
 import { CV_ACCEPT, CvReadError, MAX_CV_BYTES, extractCvText, stripContacts } from "@/lib/cv/extract-text";
+import { CV_CONSENT_LABEL, CV_CONSENT_NOTE } from "@/lib/cv/consent";
 import type { CvResult } from "@/app/api/cv/route";
 import type { CvFile } from "@/store/types";
 import { useSkills } from "@/store/queries";
@@ -146,8 +147,8 @@ export function CvReader({
       <label className="flex cursor-pointer items-start gap-3 text-sm">
         <input type="checkbox" aria-labelledby="cv-consent" aria-describedby="cv-consent-note" className="mt-0.5 size-4 accent-[var(--color-primary)]" checked={consent} onChange={(e) => setConsent(e.target.checked)} />
         <span>
-          <span id="cv-consent">I agree that OBHASH may read and keep my CV.</span>
-          <span id="cv-consent-note" className="block text-xs text-muted-foreground">We read it to fill your profile and find your skills. An uploaded file is stored privately so you can download it; you can delete it from your profile at any time. We remove email addresses, phone numbers and links from the text before AI reads it.</span>
+          <span id="cv-consent">{CV_CONSENT_LABEL}</span>
+          <span id="cv-consent-note" className="block text-xs text-muted-foreground">{CV_CONSENT_NOTE}</span>
         </span>
       </label>
 
@@ -184,7 +185,7 @@ async function keepFile(file: File): Promise<CvFile | null> {
   }
 }
 
-/** Removes a kept file. Fire and forget. */
+/** Removes a file that was replaced or never saved. Fire and forget: "Delete CV data" removes any that are left. */
 export function forgetFile(f: CvFile | null) {
   if (f) fetch(`/api/cv/file?p=${encodeURIComponent(f.pathname)}`, { method: "DELETE" }).catch(() => {});
 }

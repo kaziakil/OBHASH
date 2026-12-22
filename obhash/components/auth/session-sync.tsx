@@ -42,6 +42,7 @@ export function SessionSync() {
 /**
  * For route gates. `ready` is false until the store, the Neon session and the learner's saved profile are known,
  * so a returning learner on a new device is not sent to onboarding while their profile is still loading.
+ * `askAge` waits for the saved profile, so the question never flashes for someone who answered it on another device.
  */
 export function useAuthGate() {
   const { data: session, isPending } = authClient.useSession();
@@ -50,5 +51,7 @@ export function useAuthGate() {
   const loaded = useProfileSync((s) => s.loadedFor === userId);
   // This browser already holds this learner's profile: no need to wait for the network.
   const known = useLearnerStore((s) => s.onboarded && s.ownerUserId === userId);
-  return { ready: hydrated && !isPending && (!userId || loaded || known), signedIn: !!userId };
+  const closed = useProfileSync((s) => s.closed);
+  const ageConfirmed = useLearnerStore((s) => s.ageConfirmed);
+  return { closed: closed && !!userId, askAge: !!userId && loaded && !closed && !ageConfirmed, ready: hydrated && !isPending && (!userId || loaded || known), signedIn: !!userId };
 }

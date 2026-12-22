@@ -1,7 +1,8 @@
 import { del, get, put } from "@vercel/blob";
 import { auth } from "@/lib/auth/server";
 import { cvFolder, ownsCvPath } from "@/lib/cv/file-owner";
-import { savedCvPath } from "@/lib/profile/server";
+import { deleteCvFiles, storageConfigured as configured } from "@/lib/cv/storage";
+import { isClosed, savedCvPath, withdrawCv } from "@/lib/profile/server";
 
 // Keeps the learner's original CV file in a private Vercel Blob store, so it can be downloaded again
 // from the profile. Files are never public: they are read back only through this route, by the account that owns them.
@@ -11,7 +12,6 @@ import { savedCvPath } from "@/lib/profile/server";
 const MAX_FILE_BYTES = 4_500_000;
 
 const fail = (error: string, status: number) => Response.json({ error }, { status });
-const configured = () => !!(process.env.BLOB_READ_WRITE_TOKEN || process.env.BLOB_STORE_ID);
 
 /** The file type from its first bytes, never from the name or the browser's claim. */
 function sniff(b: Uint8Array): { ext: string; type: string } | null {
@@ -63,6 +63,12 @@ export async function POST(req: Request) {
   if (req.headers.get("x-cv-consent") !== "yes") return fail("Consent is needed to keep your CV.", 400);
   const userId = await sessionUser().catch(() => null);
   if (!userId) return fail("Sign in first.", 401);
+  try {
+    if (process.env.DATABASE_URL && (await isClosed(userId))) return fail("This account is closed.", 403);
+  } catch (e) {
+    console.error("[cv-file] account check failed:", (e as Error).name);
+    return fail("We couldn't reach your account. Try again.", 503);
+  }
   const declared = Number(req.headers.get("content-length") ?? 0);
   if (declared > MAX_FILE_BYTES) return fail("That file is over 4.5 MB.", 413);
 
@@ -103,11 +109,34 @@ export async function GET(req: Request) {
   });
 }
 
-/** Delete a kept CV (from "Delete CV data" or when a new CV replaces it). Owner only. */
+/**
+ * With ?p=, deletes one kept file (when a new CV replaces it). Without it ("Delete CV data"), deletes every CV file
+ * of the account and what we read from them, and withdraws consent. Owner only.
+ */
 export async function DELETE(req: Request) {
+  if (!new URL(req.url).searchParams.has("p")) return deleteAll();
   if (!configured()) return fail("File storage is not set up.", 503);
   const pathname = await ownFile(req);
   if (typeof pathname !== "string") return pathname;
-  await del(pathname).catch((e) => console.error("[cv-file] delete failed:", (e as Error).message));
+  try {
+    await del(pathname);
+  } catch (e) {
+    console.error("[cv-file] delete failed:", (e as Error).name);
+    return fail("We couldn't delete your file. Try again.", 502);
+  }
   return new Response(null, { status: 204 });
+}
+
+async function deleteAll(): Promise<Response> {
+  try {
+    const userId = await sessionUser();
+    if (!userId) return fail("Sign in first.", 401);
+    // Files first: if that fails, the saved profile still points to them and the person can try again.
+    await deleteCvFiles(userId, await savedCvPath(userId));
+    await withdrawCv(userId);
+    return new Response(null, { status: 204 });
+  } catch (e) {
+    console.error("[cv-file] delete all failed:", (e as Error).name);
+    return fail("We couldn't delete your CV data. Try again.", 502);
+  }
 }

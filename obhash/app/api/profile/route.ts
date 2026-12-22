@@ -1,8 +1,9 @@
 import { del } from "@vercel/blob";
 import { auth } from "@/lib/auth/server";
 import { cvFolder, ownsCvPath } from "@/lib/cv/file-owner";
+import { deleteCvFiles } from "@/lib/cv/storage";
 import { profileSchema } from "@/lib/profile/schema";
-import { deleteProfile, readProfile, savedCvPath, saveProfile } from "@/lib/profile/server";
+import { deleteProfile, isClosed, readProfile, savedCvFile, savedCvPath, saveProfile } from "@/lib/profile/server";
 
 // The signed-in learner's own profile. The user always comes from the session, never from the request.
 
@@ -24,7 +25,11 @@ async function handle(work: (userId: string) => Promise<Response>): Promise<Resp
 }
 
 export async function GET() {
-  return handle(async (id) => reply({ profile: await readProfile(id) }));
+  return handle(async (id) => {
+    if (!(await isClosed(id))) return reply({ profile: await readProfile(id) });
+    // The closed-account page only needs to know whether there is a CV file to download.
+    return reply({ profile: null, closed: true, cvFile: await savedCvFile(id) });
+  });
 }
 
 export async function PUT(req: Request) {
@@ -35,25 +40,30 @@ export async function PUT(req: Request) {
     try { body = JSON.parse(raw); } catch { return reply({ error: "Invalid request." }, 400); }
     const parsed = profileSchema.safeParse(body);
     if (!parsed.success) return reply({ error: "Invalid request." }, 400);
+    if (await isClosed(id)) return reply({ error: "This account is closed.", closed: true }, 403);
     const path = parsed.data.cvFile?.pathname ?? null;
     const saved = await savedCvPath(id);
     // The CV file route trusts the saved path, so a path that isn't this account's is never saved.
     // The rest of the profile still is: refusing it all would leave an older browser unable to save anything.
     const foreign = path !== null && !ownsCvPath(id, path, saved);
+    // A file from before account folders can be found only while the profile points to it, so a replaced one is
+    // deleted before the save. If that fails nothing is saved, and the browser tries again.
+    if (saved && !foreign && saved !== path && !saved.startsWith(cvFolder(id))) await del(saved);
     await saveProfile(id, parsed.data, foreign);
-    // A file from before account folders can be deleted only while the profile points to it. The browser's own
-    // delete request may arrive after this save, so remove the replaced file here.
-    if (saved && !foreign && saved !== path && !saved.startsWith(cvFolder(id))) {
-      await del(saved).catch((e) => console.error("[profile] old CV file delete failed:", (e as Error).name));
-    }
     return reply({ ok: true });
   });
 }
 
 export async function DELETE() {
   return handle(async (id) => {
-    const pathname = await deleteProfile(id);
-    if (pathname) await del(pathname).catch((e) => console.error("[profile] CV file delete failed:", (e as Error).name));
+    // Files first: if storage fails, the profile is still there and the person can try again.
+    try {
+      await deleteCvFiles(id, await savedCvPath(id));
+    } catch (e) {
+      console.error("[profile] CV files delete failed:", (e as Error).name);
+      return reply({ error: "We couldn't delete your CV file. Try again." }, 502);
+    }
+    await deleteProfile(id);
     return reply({ ok: true });
   });
 }

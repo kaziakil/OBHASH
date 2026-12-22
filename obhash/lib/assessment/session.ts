@@ -38,8 +38,9 @@ export function errorResponse(e: unknown, what: string): Response {
 export async function learnerId(): Promise<{ userId: string; learnerId: string }> {
   const user = (await auth.getSession()).data?.user;
   if (!user) throw new HttpError(401, "Sign in first.");
-  const p = await db().learnerProfile.findUnique({ where: { authUserId: user.id }, select: { id: true } });
+  const p = await db().learnerProfile.findUnique({ where: { authUserId: user.id }, select: { id: true, deletionRequestedAt: true } });
   if (!p) throw new HttpError(403, "Save your profile first.");
+  if (p.deletionRequestedAt) throw new HttpError(403, "This account is closed.");
   return { userId: user.id, learnerId: p.id };
 }
 

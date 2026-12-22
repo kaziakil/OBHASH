@@ -11,6 +11,8 @@ import { Label } from "@/components/ui/label";
 import { CvStep, forgetFile, type CvReadResult, type FoundSkill } from "@/components/app/cv-reader";
 import { cn } from "@/lib/utils";
 import { radioKeys } from "@/lib/radio-keys";
+import { AgeCheck } from "@/components/auth/age-check";
+import { ClosedAccount } from "@/components/auth/closed-account";
 import { useAuthGate } from "@/components/auth/session-sync";
 import { authClient } from "@/lib/auth/client";
 import { useLearnerStore } from "@/store/client/learner-store";
@@ -108,14 +110,17 @@ export default function OnboardingPage() {
   // Wait for the Neon session too: right after Google sign-in the store has not caught up yet.
   const auth = useAuthGate();
   useEffect(() => {
-    if (!auth.ready) return;
+    if (!auth.ready || auth.closed) return;
     if (!auth.signedIn) router.replace("/sign-in");
     else if (onboarded) router.replace("/chat");
-  }, [auth.ready, auth.signedIn, onboarded, router]);
+  }, [auth.ready, auth.closed, auth.signedIn, onboarded, router]);
 
+  if (auth.ready && auth.closed) return <ClosedAccount />;
   if (!auth.ready || !auth.signedIn || onboarded) {
     return <div role="status" className="flex min-h-screen items-center justify-center text-sm text-muted-foreground"><p>Loading…</p></div>;
   }
+
+  if (auth.askAge) return <AgeCheck />;
 
   const step1Ok = name.trim().length > 1 && !!education && !!status;
   const step2Ok = !!roleId && !!weeklyHours;

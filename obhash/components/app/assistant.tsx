@@ -119,7 +119,6 @@ export function Assistant({ className, onClose, variant = "panel" }: { className
   const next = useNextStep();
   const rd = useReadiness();
   const context: AssistantContext = {
-    name: store.profile?.name ?? "",
     page: pathname,
     targetRole: store.targetRoleId ? (targetRole.data?.title ?? "your role") : null,
     roleHasTest: targetRole.data?.hasTest ?? true,

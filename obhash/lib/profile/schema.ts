@@ -14,6 +14,8 @@ export const profileSchema = z.object({
   }),
   targetRoleId: text(80).nullable(),
   cvConsent: z.boolean(),
+  /** "I am 16 or older". Optional: a page opened before this existed leaves it out, and the saved date stays. */
+  ageConfirmed: z.boolean().optional(),
   cvProfile: z.object({
     headline: text(300),
     location: text(200),

@@ -3,6 +3,7 @@ import { auth } from "@/lib/auth/server";
 import { continueInBackground, RUN_SECONDS } from "@/lib/assessment/background";
 import { generate } from "@/lib/assessment/generate";
 import { testInfo } from "@/lib/assessment/server";
+import { isClosed } from "@/lib/profile/server";
 
 // Called from the dashboard after onboarding, for the learner's target role. Writes the first few questions now
 // (if the role has none yet) and leaves the rest to the server in the background, so it carries on when the tab closes.
@@ -14,7 +15,9 @@ export async function POST(req: Request, ctx: RouteContext<"/api/assessment/[rol
   await connection();
   const roleId = (await ctx.params).roleId.slice(0, 120);
   try {
-    if (!(await auth.getSession()).data?.user) return Response.json({ error: "Sign in first." }, { status: 401, headers });
+    const user = (await auth.getSession()).data?.user;
+    if (!user) return Response.json({ error: "Sign in first." }, { status: 401, headers });
+    if (await isClosed(user.id)) return Response.json({ error: "This account is closed." }, { status: 403, headers });
     const set = await testInfo(roleId);
     if (!set) return Response.json({ error: "This role has no test." }, { status: 404, headers });
     if (set.status === "ready" || (set.status === "failed" && !set.retryable)) return Response.json({ status: set.status, questions: set.written.A }, { headers });

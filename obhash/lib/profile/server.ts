@@ -1,5 +1,6 @@
 import "server-only";
 import { Prisma } from "@/lib/generated/prisma/client";
+import { ADDED_BY_YOU, CV_CONSENT_VERSION, OWN_EVIDENCE, withoutCvQuotes } from "@/lib/cv/consent";
 import { db } from "@/lib/prisma";
 import type { ProfileData, SavedProfile, SavedResults } from "@/lib/profile/schema";
 import type { AssessmentResult } from "@/store/types";
@@ -31,6 +32,7 @@ export async function readProfile(authUserId: string): Promise<SavedProfile | nu
     },
     targetRoleId: row.targetRoleId,
     cvConsent: row.cvConsent,
+    ageConfirmed: !!row.ageConfirmedAt,
     cvProfile: row.cvProfile as ProfileData["cvProfile"],
     cvFile: row.cvFile as ProfileData["cvFile"],
     skillOrder: (row.skillOrder ?? {}) as Record<string, string[]>,
@@ -47,27 +49,66 @@ export async function saveProfile(authUserId: string, d: ProfileData, keepSavedF
     // Left out by a page opened before the release: keep what is saved.
     ...(skillOrder !== undefined && { skillOrder: skillOrder as Prisma.InputJsonObject }),
   };
-  const skills = d.confirmedSkills.map((s, position) => ({ ...s, position }));
   await db().$transaction(async (tx) => {
+    const was = await tx.learnerProfile.findUnique({ where: { authUserId }, select: { cvConsent: true, ageConfirmedAt: true } });
+    const now = new Date();
+    const withdrawn = !!was?.cvConsent && !d.cvConsent;
+    // Dates come from this server's clock and only when something changes: an older consent without a date stays without one.
+    const stamps = {
+      ...(d.cvConsent && !was?.cvConsent && { cvConsentAt: now, cvConsentVersion: CV_CONSENT_VERSION, cvConsentWithdrawnAt: null }),
+      ...(withdrawn && { cvConsentWithdrawnAt: now }),
+      ...(d.ageConfirmed && !was?.ageConfirmedAt && { ageConfirmedAt: now }),
+    };
     const { id } = await tx.learnerProfile.upsert({
-      where: { authUserId }, create: { authUserId, ...fields }, update: fields, select: { id: true },
+      where: { authUserId }, create: { authUserId, ...fields, ...stamps }, update: { ...fields, ...stamps }, select: { id: true },
     });
+    const skills = (withdrawn ? withoutCvQuotes(d.confirmedSkills) : d.confirmedSkills).map((s, position) => ({ ...s, position }));
     await tx.learnerSkill.deleteMany({ where: { learnerId: id } });
     if (skills.length) await tx.learnerSkill.createMany({ data: skills.map((s) => ({ ...s, learnerId: id })) });
   });
 }
 
-/** The path of the CV file saved on the account's profile, if any */
-export async function savedCvPath(authUserId: string): Promise<string | null> {
-  const row = await db().learnerProfile.findUnique({ where: { authUserId }, select: { cvFile: true } });
-  return (row?.cvFile as ProfileData["cvFile"])?.pathname ?? null;
+/** True when the learner has closed their account. Its data must not be used until they reopen it. */
+export async function isClosed(authUserId: string): Promise<boolean> {
+  const row = await db().learnerProfile.findUnique({ where: { authUserId }, select: { deletionRequestedAt: true } });
+  return !!row?.deletionRequestedAt;
 }
 
-/** Deletes the profile and its skills. Returns the kept CV file's path, so the caller can delete that too. */
-export async function deleteProfile(authUserId: string): Promise<string | null> {
-  const pathname = await savedCvPath(authUserId);
+/** Closes the account and keeps the first date if it is already closed. Returns false when there is no saved profile. */
+export async function closeAccount(authUserId: string): Promise<boolean> {
+  const { count } = await db().learnerProfile.updateMany({ where: { authUserId, deletionRequestedAt: null }, data: { deletionRequestedAt: new Date() } });
+  return count > 0 || isClosed(authUserId);
+}
+
+/** Reopens a closed account. Returns false when there is no saved profile. */
+export async function reopenAccount(authUserId: string): Promise<boolean> {
+  const { count } = await db().learnerProfile.updateMany({ where: { authUserId }, data: { deletionRequestedAt: null } });
+  return count > 0;
+}
+
+/** The CV file saved on the account's profile, if any */
+export async function savedCvFile(authUserId: string): Promise<ProfileData["cvFile"]> {
+  const row = await db().learnerProfile.findUnique({ where: { authUserId }, select: { cvFile: true } });
+  return (row?.cvFile as ProfileData["cvFile"]) ?? null;
+}
+export const savedCvPath = async (authUserId: string) => (await savedCvFile(authUserId))?.pathname ?? null;
+
+/** Withdraws CV consent and removes what we read from the CV. Confirmed skills stay, without the lines quoted from it. */
+export async function withdrawCv(authUserId: string): Promise<void> {
+  await db().$transaction(async (tx) => {
+    const row = await tx.learnerProfile.findUnique({ where: { authUserId }, select: { id: true, cvConsent: true } });
+    if (!row) return;
+    await tx.learnerProfile.update({
+      where: { id: row.id },
+      data: { cvConsent: false, cvProfile: Prisma.DbNull, cvFile: Prisma.DbNull, ...(row.cvConsent && { cvConsentWithdrawnAt: new Date() }) },
+    });
+    await tx.learnerSkill.updateMany({ where: { learnerId: row.id, evidence: { notIn: OWN_EVIDENCE } }, data: { evidence: ADDED_BY_YOU } });
+  });
+}
+
+/** Deletes the profile with its skills, test results and test sessions. Delete the CV files first: the saved path is lost here. */
+export async function deleteProfile(authUserId: string): Promise<void> {
   await db().learnerProfile.deleteMany({ where: { authUserId } });
-  return pathname;
 }
 
 /** Keeps the latest attempt of one test. Returns false when the user has no saved profile to attach it to. */

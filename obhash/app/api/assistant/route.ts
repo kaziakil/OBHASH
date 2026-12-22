@@ -40,12 +40,12 @@ const PAGE_GUIDE: Record<string, string> = {
   "/coach": "Coach: practise a task with step-by-step help: 'Give me a hint', 'Explain it'. Help used is recorded.",
   "/interview": "Text mock interview: answer questions, get a rubric score. Practice only.",
   "/jobs": "Job matches ranked by skills you have; shows skills to close per job.",
-  "/settings": "Settings: profile, language, public result page, employer visibility, study reminders, agent access, delete data.",
+  "/settings": "Settings: profile, language, public result page, employer visibility, study reminders, agent access, download or delete your data, close your account.",
 };
 // Always sent (short): lets the assistant introduce OBHASH and say why it is worth using.
 const ABOUT = `OBHASH SkillBridge turns your CV into a clear plan for one job: it finds the skills you have, ranks the gaps by what employers ask for, gives a free learning path with a coach that hints before it explains, then checks you with a short AI-free test. Why it matters: AI helps you learn, but it switches off for tests, so your readiness score shows what you can do on your own and employers can trust it. You can share a verified result anyone can check. Free to start; a CV and about 30 minutes is enough.
 Price: Free (৳0): gap analysis for one role, baseline test, learning path, coach with limited messages. Readiness pass (৳499 once): one AI-free re-assessment plus a verified uplift report and public link. Plus (৳299 a month or ৳1,999 a year): unlimited coach and mock interviews, up to 3 roles, re-assessments included. Details on the Plans page.
-Privacy: your profile, CV details, skills and test results are saved to your account; an uploaded CV file is stored privately. Emails and phone numbers are removed from CV text before AI reads it. Public result pages are not live yet. Delete your CV, skills and results in Settings; the sign-in account cannot be deleted in the app yet. Details on the Privacy page.`;
+Privacy: your profile, CV details, skills and test results are saved to your account; an uploaded CV file is stored privately. Emails and phone numbers are removed from CV text before AI reads it. Public result pages are not live yet. In Settings you can download your data, delete your CV, skills and results, or close your account (the data is then stored but not used); the sign-in account cannot be deleted in the app yet. Details on the Privacy page.`;
 const GLOSSARY = `Baseline test: a short AI-free test of your skills for the target role, taken before learning. Readiness score: 0-100, combining your CV skill match (40%) and the baseline test (60%). Skill gaps are skills, not modules. Skill gap: a skill the role needs that you scored low on. Learning path: free modules picked for your gaps. Coach: AI practice help while learning (not during tests). Re-assessment: the same kind of test after learning. Uplift: how much your score rose. AI-free: no AI help is allowed during tests. ESCO and O*NET: international skill lists we match your skills to, so results compare fairly with job posts.`;
 const ROLES = `The learner can choose from about 900 jobs (nurse, electrician, accountant, data analyst, software engineer and more) on the Target role page or by asking you to change it with the job title. Only some jobs have a test yet; for the others the test is being prepared, but the skills for the job can still be seen. To help pick a role, ask what they enjoy and suggest one.`;
 
@@ -57,8 +57,8 @@ const MAX_TEXT = 2_000;
 
 const clean = (max: number) => z.string().max(max).transform((s) => s.replace(/[\u0000-\u001f\u007f]/g, " ").trim());
 
+// Pages opened before the learner's name was removed still send `name`; it is dropped here and never reaches the model.
 const contextSchema = z.object({
-  name: clean(80),
   page: z.string().max(200).regex(/^\/[a-z0-9\-/]*$/i, "Unknown page"),
   targetRole: clean(120).nullable(), // the role title shown to the learner, e.g. "Junior Data Analyst"
   roleHasTest: z.boolean().default(true), // older clients do not send it
@@ -93,7 +93,7 @@ function contextText(c: z.infer<typeof contextSchema>, allModules: boolean) {
   const on = (v: boolean) => (v ? "on" : "off");
   const done = c.modules.filter((m) => m.done).length;
   return [
-    `Learner: ${c.name || "unknown"}. Page: ${c.page}. Target role: ${c.targetRole ?? "none"}.`,
+    `Page: ${c.page}. Target role: ${c.targetRole ?? "none"}.`,
     `CV: ${c.cvSkills ? `${c.cvSkills} skills confirmed` : "not added yet"}. Readiness score (the number on the report): ${c.readiness ?? "none yet"} out of 100${c.cvMatch !== undefined && c.baselineScore !== null ? ` (made from: CV match ${c.cvMatch}/100, counts 40%; baseline test ${c.baselineScore}/100, counts 60%)` : ""}. Baseline test result: ${c.baselineScore === null ? "not taken" : `${c.baselineScore}%`}. Re-assessed: ${c.reassessed ? "yes" : "no"}.`,
     `App's next step for this learner: ${c.nextStep.replace(/\s*\(\/[^)]*\)/g, "")}.`,
     ...(c.background ? [

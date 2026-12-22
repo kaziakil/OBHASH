@@ -1,16 +1,11 @@
 "use client";
 
 import Link from "next/link";
-import { useRef, useState } from "react";
 import { PageHeader } from "@/components/app/ui-bits";
-import { authClient } from "@/lib/auth/client";
+import { CloseAccount, DeleteData, ExportData, leaveAccount } from "@/components/auth/your-data";
 import { Button } from "@/components/ui/button";
-import {
-  Dialog, DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogTitle,
-} from "@/components/ui/dialog";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { Switch } from "@/components/ui/switch";
-import { deleteSavedProfile } from "@/lib/profile/sync";
 import { useLearnerStore, type Settings } from "@/store/client/learner-store";
 
 type ToggleKey = "publicVerification" | "employerVisibility" | "reminders" | "agentAccess";
@@ -24,35 +19,7 @@ const LANGS = [{ v: "en", l: "English" }, { v: "bn", l: "Bangla (planned)" }];
 
 export default function SettingsPage() {
   const store = useLearnerStore();
-  const { profile, settings, setSettings, reset, signOut } = store;
-  const [confirm, setConfirm] = useState(false);
-  const [deleting, setDeleting] = useState(false);
-  const [deleteFailed, setDeleteFailed] = useState(false);
-  const deleteSent = useRef(false); // state updates too late to stop a second click in the same tick
-
-  // The account copy goes first: if only the browser were cleared, the data would come back at the next visit.
-  const deleteAll = async () => {
-    if (deleteSent.current) return;
-    deleteSent.current = true;
-    setDeleting(true);
-    setDeleteFailed(false);
-    const ok = await deleteSavedProfile();
-    setDeleting(false);
-    if (!ok) { deleteSent.current = false; setDeleteFailed(true); return; }
-    reset();
-    window.location.assign("/"); // a full load, so saving starts fresh for the next profile
-  };
-
-  const exportData = () => {
-    const state = Object.fromEntries(Object.entries(useLearnerStore.getState()).filter(([, v]) => typeof v !== "function"));
-    const blob = new Blob([JSON.stringify(state, null, 2)], { type: "application/json" });
-    const url = URL.createObjectURL(blob);
-    const a = document.createElement("a");
-    a.href = url;
-    a.download = "obhash-data.json";
-    a.click();
-    URL.revokeObjectURL(url);
-  };
+  const { profile, settings, setSettings } = store;
 
   return (
     <div className="space-y-6">
@@ -92,25 +59,12 @@ export default function SettingsPage() {
         <h2 id="data-h" className="font-heading text-lg font-semibold">Your data</h2>
         <p className="mt-1 text-sm text-muted-foreground">Your profile, CV details, skills and test results are saved to your account. Learning progress, portfolio samples and settings are stored in this browser.</p>
         <div className="mt-3 flex flex-wrap gap-2">
-          <Button variant="outline" onClick={exportData}>Export my data (JSON)</Button>
-          <Button variant="destructive" onClick={() => setConfirm(true)}>Delete my CV and data</Button>
-          <Button variant="outline" onClick={async () => { await authClient.signOut(); signOut(); window.location.assign("/"); }}>Sign out</Button>
+          <ExportData label="Export my data (JSON)" />
+          <DeleteData />
+          <CloseAccount />
+          <Button variant="outline" onClick={() => void leaveAccount()}>Sign out</Button>
         </div>
       </section>
-
-      <Dialog open={confirm} onOpenChange={setConfirm}>
-        <DialogContent>
-          <DialogHeader>
-            <DialogTitle>Delete your CV and data?</DialogTitle>
-            <DialogDescription>This removes your skills, scores, progress and settings from your account and this browser. It cannot be undone.</DialogDescription>
-          </DialogHeader>
-          {deleteFailed && <p role="alert" className="text-sm text-destructive">We couldn&apos;t delete your data. Nothing was removed. Try again.</p>}
-          <DialogFooter>
-            <Button variant="outline" onClick={() => setConfirm(false)}>Cancel</Button>
-            <Button variant="destructive" aria-disabled={deleting} className="aria-disabled:opacity-50" onClick={deleteAll}>{deleting ? "Deleting…" : "Delete everything"}</Button>
-          </DialogFooter>
-        </DialogContent>
-      </Dialog>
     </div>
   );
 }

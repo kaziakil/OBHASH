@@ -27,6 +27,14 @@ model LearnerProfile {
   cvFile       Json?
   /// The learner's own skill order for each role: { "role id": ["skill id", ...] }. Never changes the score.
   skillOrder   Json?
+  /// Set when the learner closes their account, cleared when they reopen it. Nothing deletes closed accounts yet.
+  deletionRequestedAt  DateTime?
+  /// When cvConsent last became true, and which wording was shown (lib/cv/consent.ts). Empty for consents given before this was recorded.
+  cvConsentAt          DateTime?
+  cvConsentVersion     String?
+  cvConsentWithdrawnAt DateTime?
+  /// When the learner's "I am 16 or older" first reached the server
+  ageConfirmedAt       DateTime?
   createdAt    DateTime       @default(now())
   updatedAt    DateTime       @updatedAt
   skills       LearnerSkill[]
