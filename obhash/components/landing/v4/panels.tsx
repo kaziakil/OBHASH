@@ -263,11 +263,38 @@ export function SiteFooter() {
               </nav>
             </div>
             <Wordmark text="OBHASH" />
-            <div style={{ display: "flex", justifyContent: "space-between", flexWrap: "wrap", gap: 16, fontSize: 14, color: "#a3a3a3" }}>
+            <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", flexWrap: "wrap", gap: 16, fontSize: 14, color: "#a3a3a3" }}>
               <span>© 2026 OBHASH. All rights reserved.</span>
+              <Badges />
             </div>
           </div>
         </footer>
+  );
+}
+
+// Standards we work to. Neither is certified or audited, so the wording must not say "compliant" or "certified".
+// GDPR stays "Working towards" until the gaps on /privacy are closed (deleting the sign-in account, a working contact).
+const badges: { name: string; note: string; icon: string[]; href?: string }[] = [
+  { name: "WCAG 2.1 AA", note: "Designed for", icon: ["M12 5.6h.01", "M7 9.2l5 1 5-1", "M12 10.2v3.6M9.4 18.4l2.6-4.6 2.6 4.6"] },
+  { name: "GDPR", note: "Working towards", icon: ["M9.2 11V9a2.8 2.8 0 0 1 5.6 0v2", "M7.8 11h8.4v6H7.8z"], href: "/privacy" },
+];
+
+function Badges() {
+  return (
+    <ul className="badges" aria-label="Accessibility and privacy standards">
+      {badges.map((b) => {
+        const body = (
+          <>
+            <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.3" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+              <circle cx="12" cy="12" r="11.2" strokeWidth=".8" /><circle cx="12" cy="12" r="9.6" strokeWidth=".8" strokeDasharray=".1 1.9" />
+              {b.icon.map((d, i) => <path key={d} d={d} strokeWidth={b.name !== "GDPR" && i === 0 ? 2.4 : undefined} />)}
+            </svg>
+            <span><small>{b.note}</small> <b>{b.name}</b></span>
+          </>
+        );
+        return <li key={b.name}>{b.href ? <Link className="badge" href={b.href}>{body}</Link> : <span className="badge">{body}</span>}</li>;
+      })}
+    </ul>
   );
 }
 
