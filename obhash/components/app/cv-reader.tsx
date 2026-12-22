@@ -37,6 +37,7 @@ export function CvReader({
   const [error, setError] = useState("");
   const [drag, setDrag] = useState(false);
   const input = useRef<HTMLInputElement>(null);
+  const choose = useRef<HTMLButtonElement>(null);
   const [tick, setTick] = useState(0);
   const abort = useRef<AbortController | null>(null);
 
@@ -57,6 +58,8 @@ export function CvReader({
 
   const hasInput = mode === "file" ? !!file && file.size <= MAX_CV_BYTES : pasted.trim().length >= 40;
   const ready = consent && (mode === "file" ? !!file : pasted.trim().length >= 40) && !busy;
+
+  const askConsent = !busy && !error && hasInput && !consent;
 
   async function read() {
     setError("");
@@ -116,7 +119,7 @@ export function CvReader({
             <div className="flex items-center gap-2 text-sm">
               <FileText className="size-4 text-primary" aria-hidden />
               <span className="max-w-[16rem] truncate font-medium">{file.name}</span>
-              <button type="button" onClick={() => setFile(null)} aria-label="Remove file" className="p-1 text-muted-foreground hover:text-foreground"><X className="size-4" /></button>
+              <button type="button" onClick={() => { setFile(null); choose.current?.focus(); }} aria-label="Remove file" className="p-1 text-muted-foreground hover:text-foreground"><X className="size-4" /></button>
             </div>
           ) : (
             <>
@@ -126,30 +129,36 @@ export function CvReader({
             </>
           )}
           <input ref={input} type="file" accept={CV_ACCEPT} className="sr-only" tabIndex={-1} aria-label="CV file" onChange={(e) => { const f = e.target.files?.[0]; if (f) pick(f); e.target.value = ""; }} />
-          <Button type="button" variant="outline" size="sm" onClick={() => input.current?.click()}>{file ? "Choose another file" : "Choose a file"}</Button>
+          <Button ref={choose} type="button" variant="outline" size="sm" onClick={() => input.current?.click()}>{file ? "Choose another file" : "Choose a file"}</Button>
         </div>
       ) : (
         <div className="space-y-1">
           <label htmlFor="cv-text" className="sr-only">CV text</label>
           <textarea
-            id="cv-text" rows={8} value={pasted} onChange={(e) => setPasted(e.target.value)} maxLength={20_000}
+            id="cv-text" aria-describedby="cv-text-n" rows={8} value={pasted} onChange={(e) => setPasted(e.target.value)} maxLength={20_000}
             placeholder="Paste your CV here: education, work, projects and skills."
             className="w-full resize-y border border-input bg-background p-3 text-sm outline-none focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/50"
           />
-          <p className="text-xs text-muted-foreground">{pasted.trim().length < 40 ? "Paste a bit more to continue." : `${pasted.length.toLocaleString()} characters`}</p>
+          <p id="cv-text-n" className="text-xs text-muted-foreground">{pasted.trim().length < 40 ? "Paste a bit more to continue." : `${pasted.length.toLocaleString()} characters`}</p>
         </div>
       )}
 
       <label className="flex cursor-pointer items-start gap-3 text-sm">
-        <input type="checkbox" className="mt-0.5 size-4 accent-[var(--color-primary)]" checked={consent} onChange={(e) => setConsent(e.target.checked)} />
+        <input type="checkbox" aria-labelledby="cv-consent" aria-describedby="cv-consent-note" className="mt-0.5 size-4 accent-[var(--color-primary)]" checked={consent} onChange={(e) => setConsent(e.target.checked)} />
         <span>
-          I agree that OBHASH may read and keep my CV.
-          <span className="block text-xs text-muted-foreground">We read it to fill your profile and find your skills. An uploaded file is stored privately so you can download it; you can delete it from your profile at any time. We remove email addresses, phone numbers and links from the text before AI reads it.</span>
+          <span id="cv-consent">I agree that OBHASH may read and keep my CV.</span>
+          <span id="cv-consent-note" className="block text-xs text-muted-foreground">We read it to fill your profile and find your skills. An uploaded file is stored privately so you can download it; you can delete it from your profile at any time. We remove email addresses, phone numbers and links from the text before AI reads it.</span>
         </span>
       </label>
 
-      {!busy && !error && hasInput && !consent && <p className="text-xs text-muted-foreground">Tick the box above so we can read your CV.</p>}
-      {busy && <ReadProgress tick={tick} />}
+      {/* Always on the page, so screen readers notice new lines. The same news on screen below is hidden from them. */}
+      <div aria-live="polite" className="sr-only">
+        {mode === "file" && file && hasInput && <p key={file.name}>{file.name} chosen.</p>}
+        {askConsent && <p>Tick the box above so we can read your CV.</p>}
+        {busy && <p>Reading your CV. This can take up to 30 seconds.</p>}
+      </div>
+      {askConsent && <p aria-hidden className="text-xs text-muted-foreground">Tick the box above so we can read your CV.</p>}
+      {busy && <ReadProgress tick={tick} canSkip={!!footer} />}
       {error && <p role="alert" className="border border-destructive/40 p-3 text-sm text-destructive">{error}</p>}
 
       <div className="flex flex-col-reverse items-stretch gap-3 sm:flex-row sm:items-center sm:justify-end">
@@ -266,14 +275,14 @@ const PROGRESS = [
   "Still working. Long CVs can take up to 30 seconds…",
 ];
 
-/** A status line and bar that move every 2 seconds while the CV is read. */
-function ReadProgress({ tick }: { tick: number }) {
+/** A status line and bar that move every 2 seconds while the CV is read. Only for show: read out, they would interrupt every 2 seconds. */
+function ReadProgress({ tick, canSkip }: { tick: number; canSkip: boolean }) {
   const msg = PROGRESS[Math.min(tick, PROGRESS.length - 1)];
   const pct = Math.min(95, 10 + tick * 7);
   return (
-    <div role="status" aria-live="polite" className="space-y-1.5">
+    <div aria-hidden className="space-y-1.5">
       <div className="h-1.5 overflow-hidden bg-muted"><div className="h-full bg-primary transition-[width] duration-700" style={{ width: `${pct}%` }} /></div>
-      <p className="text-xs text-muted-foreground">{msg} <span className="tabular-nums" aria-hidden>({tick * 2}s)</span> You can keep reading this page or skip with &ldquo;I don&apos;t have a CV&rdquo;.</p>
+      <p className="text-xs text-muted-foreground">{msg} <span className="tabular-nums">({tick * 2}s)</span> You can keep reading this page{canSkip && <> or skip with &ldquo;I don&apos;t have a CV&rdquo;</>}.</p>
     </div>
   );
 }

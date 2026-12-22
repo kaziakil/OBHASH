@@ -80,9 +80,9 @@ export default function SettingsPage() {
             <li key={t.key} className="flex items-start justify-between gap-4 py-3">
               <div>
                 <label htmlFor={t.key} className="text-sm font-medium">{t.label}</label>
-                <p className="text-xs text-muted-foreground">{t.hint}</p>
+                <p id={`${t.key}-hint`} className="text-xs text-muted-foreground">{t.hint}</p>
               </div>
-              <Switch id={t.key} checked={settings[t.key]} onCheckedChange={(v) => setSettings({ [t.key]: v })} />
+              <Switch id={t.key} aria-describedby={`${t.key}-hint`} checked={settings[t.key]} onCheckedChange={(v) => setSettings({ [t.key]: v })} />
             </li>
           ))}
         </ul>

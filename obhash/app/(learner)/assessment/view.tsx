@@ -91,7 +91,7 @@ export default function AssessmentPage() {
           <p className="text-xs uppercase tracking-wide text-muted-foreground">
             Question {index + 1} of {total} · {skillName(q.skillId)} · {typeLabel[q.type]} · {q.points} {q.points === 1 ? "point" : "points"}
           </p>
-          <QuestionTitle id="qtitle" moves={t.moves} questionId={q.id} className="mt-2 text-base font-medium leading-relaxed">{q.prompt}</QuestionTitle>
+          <QuestionTitle id="qtitle" number={index + 1} total={total} moves={t.moves} questionId={q.id} className="mt-2 text-base font-medium leading-relaxed">{q.prompt}</QuestionTitle>
 
           {q.type === "mcq" && q.options ? (
             <fieldset className="mt-4 grid gap-2" aria-describedby="qtitle">

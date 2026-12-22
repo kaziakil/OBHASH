@@ -76,7 +76,7 @@ export function ReassessTest({ test: t, skillName }: Props) {
             {skillName(q.skillId)} · {q.type === "mcq" ? "Multiple choice" : q.type === "short" ? "Short answer" : "Practical"} · {q.points} pt
           </p>
           {/* +1: the first question takes focus too, because the start button it replaces is gone. */}
-          <QuestionTitle id="q-prompt" moves={t.moves + 1} questionId={q.id} className="mt-2 scroll-mt-20 font-heading text-lg font-semibold">{q.prompt}</QuestionTitle>
+          <QuestionTitle id="q-prompt" number={index + 1} total={total} moves={t.moves + 1} questionId={q.id} className="mt-2 scroll-mt-20 font-heading text-lg font-semibold">{q.prompt}</QuestionTitle>
           {q.type === "mcq" ? (
             <fieldset className="mt-4 space-y-2" aria-describedby="q-prompt">
               <legend className="sr-only">Choose one answer</legend>

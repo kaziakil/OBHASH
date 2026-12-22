@@ -4,13 +4,13 @@ import { useEffect, useRef, useState } from "react";
 import { Button } from "@/components/ui/button";
 import { EXTEND_MINUTES } from "@/lib/assessment/plan";
 
-/** The question text. Takes focus when the learner moves to another question, so a screen reader reads it out. */
-export function QuestionTitle({ id, moves, questionId, className, children }: { id: string; moves: number; questionId: string; className?: string; children: React.ReactNode }) {
+/** The question text. Takes focus when the learner moves to another question, so a screen reader reads out its number and text. */
+export function QuestionTitle({ id, number, total, moves, questionId, className, children }: { id: string; number: number; total: number; moves: number; questionId: string; className?: string; children: React.ReactNode }) {
   const ref = useRef<HTMLHeadingElement>(null);
   useEffect(() => {
     if (moves > 0) ref.current?.focus();
   }, [moves, questionId]);
-  return <h2 id={id} ref={ref} tabIndex={-1} className={className}>{children}</h2>;
+  return <h2 ref={ref} tabIndex={-1} className={className}><span className="sr-only">{`Question ${number} of ${total}. `}</span><span id={id}>{children}</span></h2>;
 }
 
 /**

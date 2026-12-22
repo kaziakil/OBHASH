@@ -51,9 +51,9 @@ export default function PortfolioPage() {
       <div className="mb-5 flex items-center justify-between gap-4 border bg-card p-4">
         <div>
           <Label htmlFor="pf-share" className="text-sm font-medium">Share with employers I approve</Label>
-          <p className="text-xs text-muted-foreground">Approved employers see these pieces next to your verified scores.</p>
+          <p id="pf-share-hint" className="text-xs text-muted-foreground">Approved employers see these pieces next to your verified scores.</p>
         </div>
-        <Switch id="pf-share" checked={settings.employerVisibility} onCheckedChange={(v) => setSettings({ employerVisibility: v })} />
+        <Switch id="pf-share" aria-describedby="pf-share-hint" checked={settings.employerVisibility} onCheckedChange={(v) => setSettings({ employerVisibility: v })} />
       </div>
 
       <div aria-live="polite" aria-atomic="true">{portfolio.isLoading && <p className="text-sm text-muted-foreground">Loading</p>}</div>

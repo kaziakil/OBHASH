@@ -11,9 +11,10 @@ import { OTHER_ROLE } from "@/lib/roles/shared";
 /**
  * Dropdown over every role. Opens on click with the main roles, and searches job titles
  * (and other titles for the same job) on the server while typing. Picking a role calls onSelect.
+ * The open list hides the rest of the page, label included, from screen readers, so the field also carries its name itself.
  * Pass errorId while an error with that id is shown, to link it to the field.
  */
-export function RoleSearch({ id = "role-search", label = "Search roles", labelHidden, errorId, onSelect }: { id?: string; label?: string; labelHidden?: boolean; errorId?: string; onSelect: (role: Role) => void }) {
+export function RoleSearch({ id = "role-search", label = "Search roles", labelHidden, required, errorId, onSelect }: { id?: string; label?: string; labelHidden?: boolean; required?: boolean; errorId?: string; onSelect: (role: Role) => void }) {
   const [text, setText] = useState("");
   const [query, setQuery] = useState("");
   const [opened, setOpened] = useState(false);
@@ -40,7 +41,7 @@ export function RoleSearch({ id = "role-search", label = "Search roles", labelHi
         onValueChange={(r) => { if (r) { onSelect(r); setText(""); setQuery(""); } }}
       >
         <Combobox.InputGroup className="flex h-11 w-full items-center border border-input bg-background focus-within:border-ring focus-within:ring-3 focus-within:ring-ring/50">
-          <Combobox.Input ref={input} id={id} placeholder="Search 900+ jobs, e.g. nurse or electrician" maxLength={80} autoComplete="off" aria-invalid={errorId ? true : undefined} aria-describedby={errorId} className="h-full min-w-0 flex-1 bg-transparent px-3 text-base outline-none sm:text-sm" />
+          <Combobox.Input ref={input} id={id} aria-label={label} aria-required={required} placeholder="Search 900+ jobs, e.g. nurse or electrician" maxLength={80} autoComplete="off" aria-invalid={errorId ? true : undefined} aria-describedby={errorId} className="h-full min-w-0 flex-1 bg-transparent px-3 text-base outline-none sm:text-sm" />
           <Combobox.Trigger aria-label="Show roles" className="grid h-full w-11 shrink-0 place-items-center text-muted-foreground outline-none">
             <ChevronDown className="size-4" aria-hidden />
           </Combobox.Trigger>

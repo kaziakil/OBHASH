@@ -3,7 +3,7 @@
 import { Chat, useChat } from "@ai-sdk/react";
 import { DefaultChatTransport, lastAssistantMessageIsCompleteWithToolCalls } from "ai";
 import { usePathname, useRouter } from "next/navigation";
-import { useEffect, useId, useRef, useState } from "react";
+import { useCallback, useEffect, useId, useRef, useState } from "react";
 import { ArrowRight, ArrowUp, Check, RotateCcw, Sparkles, Square, X } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { AssistantMarkdown } from "@/components/app/assistant-markdown";
@@ -43,13 +43,20 @@ const DECLINED = "The learner declined this action.";
 const SKIPPED = "The learner skipped this and wrote something else.";
 const isPending = (p: AssistantMessage["parts"][number]) => p.type.startsWith("tool-") && "state" in p && (p.state === "input-available" || p.state === "input-streaming");
 
-/** The approval card for a role change: the exact role found for the learner's words, or a short list to pick from. */
-function RoleChoice({ query, onPick }: { query: string; onPick: (r: Role) => void }) {
+/** The approval card for a role change: the exact role found for the learner's words, or a short list to pick from.
+ *  `say` reads the result out once the reply has finished. */
+function RoleChoice({ query, say, onPick }: { query: string; say?: (text: string) => void; onPick: (r: Role) => void }) {
   const found = useRoleSearch(query);
   const list = found.data ?? [];
   const exact = list.find((r) => r.title.toLowerCase() === query.trim().toLowerCase());
-  if (found.isError) return <p role="alert" className="mt-1 text-sm">I couldn&rsquo;t look up roles right now. Try again in a moment.</p>;
-  if (found.isLoading) return <div role="status"><p className="mt-1 text-sm text-muted-foreground">Looking for “{query}”…</p></div>;
+  const news = found.isError ? "I couldn\u2019t look up roles right now. Try again in a moment."
+    : found.isLoading ? ""
+    : !list.length ? `No job found for “${query}”. Tell me another title.`
+    : exact ? `Approve this action? Change target role to ${exact.title}.${exact.hasTest ? "" : " Its test is being prepared."}`
+    : `Which job do you mean by “${query}”? ${list.slice(0, 5).map((r) => r.title).join(", ")}`;
+  useEffect(() => { if (news) say?.(news); }, [news, say]);
+  if (found.isError) return <p className="mt-1 text-sm">I couldn&rsquo;t look up roles right now. Try again in a moment.</p>;
+  if (found.isLoading) return <p className="mt-1 text-sm text-muted-foreground">Looking for “{query}”…</p>;
   if (!list.length) return <p className="mt-1 text-sm">No job found for “{query}”. Tell me another title.</p>;
   if (exact) {
     return (
@@ -77,6 +84,12 @@ function RoleChoice({ query, onPick }: { query: string; onPick: (r: Role) => voi
 }
 
 type ToolPart = Extract<AssistantMessage["parts"][number], { type: `tool-${ToolName}` }>;
+
+/** How an answered action ended, shown after its description. */
+const outcome = (t: ToolPart) => t.state === "output-error" ? `: ${t.errorText}` : t.state !== "output-available" ? "" : t.output === SKIPPED ? " (not answered)" : t.output === DECLINED ? " (declined)" : "";
+
+/** A reply without its Markdown signs, for reading out. */
+const plainText = (s: string) => s.replace(/\[([^\]]+)\]\([^)]*\)/g, "$1").replace(/^\s*(?:[-*•]|#{1,6}|>)\s+/gm, "").replace(/^[|\s:-]+$/gm, "").replace(/\*|`|~~|__/g, "").replace(/\|/g, " ").trim();
 
 /** Ids and dates for items made from an approved action (never during render). */
 const newLocalId = () => `local-${Date.now()}`;
@@ -147,6 +160,24 @@ export function Assistant({ className, onClose, variant = "panel" }: { className
   const last = messages.at(-1);
   const thinking = busy && (last?.role !== "assistant" || !last.parts.some((p) => (p.type === "text" && p.text.trim()) || p.type.startsWith("tool-")));
 
+  // The conversation is not a live region: a streamed reply would be read again at every word.
+  // Instead the finished reply is read out once, then cleared so it is not met twice while browsing the page.
+  const [wasBusy, setWasBusy] = useState(busy);
+  const [said, setSaid] = useState("");
+  const [turned, setTurned] = useState(false); // a card saved from an earlier page is not read out again
+  if (busy !== wasBusy) {
+    setWasBusy(busy);
+    setSaid(busy || error ? "" : spoken(last));
+    setTurned(true);
+  }
+  /** Adds a line to what is read out, once. */
+  const say = useCallback((text: string) => setSaid((s) => (s.split("\n").includes(text) ? s : s ? `${s}\n${text}` : text)), []);
+  useEffect(() => {
+    if (!said) return;
+    const t = setTimeout(() => setSaid(""), 5000);
+    return () => clearTimeout(t);
+  }, [said]);
+
   // Save finished turns only, so a reload never restores a half-streamed reply.
   useEffect(() => {
     if (status === "ready" || status === "error") sessionStorage.setItem(SAVE_KEY, JSON.stringify(messages.slice(-40)));
@@ -164,6 +195,19 @@ export function Assistant({ className, onClose, variant = "panel" }: { className
 
   // Tests are taken alone: no assistant on assessment pages.
   if (isExamRoute(pathname)) return null;
+
+  /** What is new in a finished reply, as plain text: from the last answered action on, because a turn continues in the same message. */
+  function spoken(m?: AssistantMessage): string {
+    if (m?.role !== "assistant") return "";
+    const from = m.parts.findLastIndex((p) => p.type.startsWith("tool-") && !isPending(p));
+    return m.parts.slice(Math.max(0, from)).map((p) => {
+      if (p.type === "text") return plainText(p.text);
+      if (!p.type.startsWith("tool-")) return "";
+      const t = p as ToolPart;
+      if (isPending(p) && t.type === "tool-set_target_role") return ""; // its card reads itself out, see RoleChoice
+      return isPending(p) ? `Approve this action? ${describe(t)}` : `${describe(t)}${outcome(t)}`;
+    }).filter(Boolean).join("\n");
+  }
 
   function describe(p: ToolPart): string {
     switch (p.type) {
@@ -321,7 +365,7 @@ export function Assistant({ className, onClose, variant = "panel" }: { className
         </span>
       </header>
 
-      <div ref={list} className={cn("min-h-0 flex-1 overflow-y-auto", full ? "px-4 py-6 text-[15px]" : "p-3 text-sm")} aria-live={messages.length ? "polite" : "off"}>
+      <div ref={list} className={cn("min-h-0 flex-1 overflow-y-auto", full ? "px-4 py-6 text-[15px]" : "p-3 text-sm")}>
        <div ref={talk} tabIndex={-1} role="group" aria-label="Conversation" className={cn("space-y-3 outline-none", col)}>
         {messages.length === 0 && (
           <div className={cn("space-y-3", full && "pt-[8vh]")}>
@@ -357,7 +401,7 @@ export function Assistant({ className, onClose, variant = "panel" }: { className
                 return (
                   <div key={i} className="max-w-[90%] rounded-[16px] border border-primary/40 bg-primary/5 p-3">
                     <p className="text-xs font-medium uppercase tracking-wide text-primary">Approve this action?</p>
-                    {t.type === "tool-set_target_role" ? <RoleChoice query={t.input?.role ?? ""} onPick={(r) => chooseRole(t, r)} /> : <p className="mt-1 font-medium">{describe(t)}</p>}
+                    {t.type === "tool-set_target_role" ? <RoleChoice query={t.input?.role ?? ""} say={turned && !busy ? say : undefined} onPick={(r) => chooseRole(t, r)} /> : <p className="mt-1 font-medium">{describe(t)}</p>}
                     {t.type === "tool-save_reflection" && <p className="mt-1 border-l-2 pl-2 text-xs text-muted-foreground">{t.input.text}</p>}
                     <div className="mt-2 flex gap-2">
                       {t.type !== "tool-set_target_role" && <Button size="sm" onClick={() => decide(t, true)}><Check aria-hidden />Approve</Button>}
@@ -370,7 +414,7 @@ export function Assistant({ className, onClose, variant = "panel" }: { className
               return (
                 <p key={i} className={cn("flex items-center gap-1.5 text-xs", t.state === "output-error" ? "text-destructive" : "text-muted-foreground")}>
                   {t.state === "output-error" ? <X className="size-3.5" aria-hidden /> : declined ? <X className="size-3.5" aria-hidden /> : <Check className="size-3.5 text-primary" aria-hidden />}
-                  {describe(t)}{t.state === "output-error" ? `: ${t.errorText}` : declined ? (t.output === SKIPPED ? " (not answered)" : " (declined)") : ""}
+                  {describe(t)}{outcome(t)}
                 </p>
               );
             })}
@@ -385,6 +429,8 @@ export function Assistant({ className, onClose, variant = "panel" }: { className
         )}
        </div>
       </div>
+
+      <div aria-live="polite" className="sr-only">{said && said.split(/\n+/).map((line, i) => <p key={i}>{line}</p>)}</div>
 
       {/* One rounded composer, like a chat app: the text grows with the message and the button sits inside. */}
       <form onSubmit={submit} className={cn(full ? "mx-auto w-full max-w-3xl px-4 pb-4" : "border-t p-2")}>
