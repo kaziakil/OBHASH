@@ -39,7 +39,7 @@ export default function SignInPage() {
           </ul>
         </div>
       </aside>
-      <main className="flex items-center justify-center p-6 sm:p-10">
+      <main id="main" className="flex items-center justify-center p-6 sm:p-10">
         <div className="w-full max-w-sm">
           <h1 className="font-heading text-2xl font-semibold">Sign in to OBHASH</h1>
           <p className="mt-1 text-sm text-muted-foreground">Save your skills, scores and learning path. One account, no password to remember.</p>

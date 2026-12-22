@@ -80,8 +80,14 @@ export function DocsDeck() {
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
       const tag = (e.target as HTMLElement).tagName;
-      if (tag === "INPUT" || tag === "TEXTAREA") return;
-      if (e.key === "/") { e.preventDefault(); document.getElementById("docs-search")?.focus(); }
+      if (e.key === "Escape") setMenu(false);
+      // Not a single character key: those get in the way of speech input.
+      if (e.key.toLowerCase() === "k" && (e.ctrlKey || e.metaKey)) { e.preventDefault(); document.getElementById("docs-search")?.focus(); return; }
+      if (tag === "INPUT" || tag === "TEXTAREA" || tag === "SELECT" || e.ctrlKey || e.metaKey || e.altKey) return;
+      // Scroll a long section to its end before moving on, as the wheel does.
+      const el = main.current;
+      const by = { ArrowDown: 80, ArrowUp: -80, PageDown: 0.85 * (el?.clientHeight ?? 0), PageUp: -0.85 * (el?.clientHeight ?? 0) }[e.key];
+      if (el && by && (by > 0 ? el.scrollTop + el.clientHeight < el.scrollHeight - 2 : el.scrollTop > 0)) { e.preventDefault(); el.scrollBy({ top: by }); return; }
       if (["ArrowDown", "ArrowRight", "PageDown"].includes(e.key)) { e.preventDefault(); go(i + 1); }
       if (["ArrowUp", "ArrowLeft", "PageUp"].includes(e.key)) { e.preventDefault(); go(i - 1); }
     };
@@ -135,7 +141,7 @@ export function DocsDeck() {
           <Link href="/" className="shrink-0"><Image src="/brand/obhash-logo-primary.svg" alt="OBHASH home" width={120} height={22} priority /></Link>
           <span className="hidden text-sm text-neutral-500 lg:inline">/ Docs and pitch</span>
           <div className="relative mx-auto w-full max-w-sm">
-            <input id="docs-search" value={q} onChange={(e) => setQ(e.target.value)} onKeyDown={(e) => { if (e.key === "Enter" && hits?.[0]) { go(hits[0].n); setQ(""); } if (e.key === "Escape") setQ(""); }} placeholder="Search docs…  /" aria-label="Search docs" className="h-9 w-full rounded-lg border border-neutral-200 bg-neutral-50 px-3 text-sm outline-none focus:border-neutral-400" />
+            <input id="docs-search" value={q} onChange={(e) => setQ(e.target.value)} onKeyDown={(e) => { if (e.key === "Enter" && hits?.[0]) { go(hits[0].n); setQ(""); } if (e.key === "Escape") setQ(""); }} placeholder="Search docs… (Ctrl K)" aria-label="Search docs" className="h-9 w-full rounded-lg border border-neutral-500 bg-neutral-50 px-3 text-sm outline-none focus:border-neutral-900 focus:ring-2 focus:ring-neutral-500" />
             {hits && (
               <ul className="absolute inset-x-0 top-11 z-30 max-h-96 overflow-auto rounded-lg border border-neutral-200 bg-white p-1 shadow-lg">
                 {hits.length ? hits.map((h) => (
@@ -166,7 +172,7 @@ export function DocsDeck() {
 
         {/* mobile section picker */}
         <div className="border-b border-neutral-200 px-4 py-2 md:hidden">
-          <select aria-label="Jump to section" value={i} onChange={(e) => go(Number(e.target.value))} className="h-9 w-full rounded-lg border border-neutral-200 bg-white px-2 text-sm text-neutral-900">
+          <select aria-label="Jump to section" value={i} onChange={(e) => go(Number(e.target.value))} className="h-9 w-full rounded-lg border border-neutral-500 bg-white px-2 text-sm text-neutral-900">
             <option value={-1}>Cover</option>
             {groups.map((g) => <optgroup key={g.name} label={g.label}>{sections.map((x, n) => x.group === g.name && <option key={x.id} value={n}>{x.label}</option>)}</optgroup>)}
           </select>
@@ -188,7 +194,7 @@ export function DocsDeck() {
           </nav>
 
           <div className="relative flex min-w-0 flex-1 flex-col">
-            <div ref={main} onWheel={onWheel} className="min-h-0 flex-1 overflow-y-auto">
+            <div ref={main} id="main" role="main" tabIndex={0} aria-label="Documentation section" onWheel={onWheel} className="min-h-0 flex-1 overflow-y-auto focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-neutral-600">
               <AnimatePresence mode="wait">
                 {s ? (
                   <motion.article key={s.id} initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -12 }} transition={{ duration: 0.25 }} className="mx-auto max-w-3xl px-5 py-10 md:px-10">
@@ -205,7 +211,7 @@ export function DocsDeck() {
                       <div className="flex justify-center gap-2 text-xs"><span className="rounded-md border border-neutral-200 px-2 py-0.5 font-mono">v1.0</span><span className="rounded-md bg-green-50 px-2 py-0.5 text-green-700">Live</span></div>
                       <h1 className="mt-5 text-5xl font-semibold tracking-tight sm:text-6xl">OBHASH SkillBridge</h1>
                       <p className="mx-auto mt-4 max-w-xl text-lg text-neutral-600">From CV to proven job-readiness. <strong className="text-neutral-900">AI coaches you, the score is earned without it.</strong></p>
-                      <p className="mt-4 text-xs text-neutral-500">{total} sections · scroll or use ↑ ↓ · press / to search</p>
+                      <p className="mt-4 text-xs text-neutral-600">{total} sections · scroll or use ↑ ↓ · press Ctrl K to search</p>
                       <div className="mt-6 flex flex-wrap justify-center gap-3">
                         <button onClick={() => go(0)} className="rounded-lg bg-neutral-900 px-5 py-2.5 text-sm font-medium text-white">View pitch deck</button>
                         <button onClick={() => go(firstTech)} className="rounded-lg border border-neutral-200 bg-white px-5 py-2.5 text-sm font-medium">Technical docs</button>

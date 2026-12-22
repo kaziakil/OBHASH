@@ -67,7 +67,7 @@ export function LandingV4() {
 
       // Statements: words light up as you scroll.
       q("[data-say]").forEach((el) => {
-        gsap.fromTo(el.querySelectorAll(".w"), { opacity: 0.14, y: 10 }, { opacity: 1, y: 0, ease: "none", stagger: 0.1, scrollTrigger: { trigger: el, start: "top 82%", end: "bottom 48%", scrub: 0.5 } });
+        gsap.fromTo(el.querySelectorAll(".w"), { opacity: 0.6, y: 10 }, { opacity: 1, y: 0, ease: "none", stagger: 0.1, scrollTrigger: { trigger: el, start: "top 82%", end: "bottom 48%", scrub: 0.5 } });
       });
 
       // Product panels: cards fly together while scrolling, cursor glides in.
@@ -151,8 +151,7 @@ export function LandingV4() {
       <div ref={root} className="lv4">
         <motion.div aria-hidden="true" style={{ scaleX: progress, transformOrigin: "0 50%", position: "fixed", left: 0, right: 0, top: 0, height: 3, background: "#15803d", zIndex: 60 }} />
         <Header />
-        <Hero />
-        <main id="main"><Panels /><Part2 /></main>
+        <main id="main"><Hero /><Panels /><Part2 /></main>
       </div>
     </MotionConfig>
   );

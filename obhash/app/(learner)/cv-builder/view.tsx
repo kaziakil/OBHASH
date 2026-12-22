@@ -126,7 +126,7 @@ export default function CvBuilderPage() {
         </form>
 
         <div>
-          <div id="cv-preview" aria-label="CV preview" className="border bg-white p-6 text-black print:border-0 print:p-0">
+          <div id="cv-preview" role="region" aria-label="CV preview" className="border bg-white p-6 text-black print:border-0 print:p-0">
             <h2 className="font-heading text-2xl font-semibold">{name || "Your name"}</h2>
             <p className="text-sm">{roleTitle}</p>
             <hr className="my-3 border-black/30" />

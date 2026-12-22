@@ -374,7 +374,7 @@ export function Assistant({ className, onClose, variant = "panel" }: { className
       <form onSubmit={submit} className={cn(full ? "mx-auto w-full max-w-3xl px-4 pb-4" : "border-t p-2")}>
         <div
           className={cn(
-            "flex items-end gap-2 border bg-background shadow-sm transition-colors focus-within:border-primary/60",
+            "flex items-end gap-2 border bg-background shadow-sm transition-colors focus-within:border-primary focus-within:ring-1 focus-within:ring-primary",
             full ? "rounded-[28px] py-2 pl-5 pr-2" : "rounded-[20px] py-1.5 pl-3 pr-1.5",
           )}
           onClick={(e) => (e.currentTarget.querySelector("textarea") as HTMLTextAreaElement | null)?.focus()}
@@ -424,7 +424,9 @@ function ThinkingLine() {
   return (
     <p className="flex items-center gap-1.5 text-xs text-muted-foreground" role="status">
       <span className="size-1.5 animate-pulse rounded-full bg-primary" aria-hidden />
-      <span key={word} className="animate-in fade-in slide-in-from-bottom-1 duration-300 motion-reduce:animate-none">{word}…</span>
+      {/* The changing words are only for show: read out, they would interrupt every 1.6 seconds. */}
+      <span className="sr-only">Working on a reply</span>
+      <span key={word} aria-hidden className="animate-in fade-in slide-in-from-bottom-1 duration-300 motion-reduce:animate-none">{word}…</span>
     </p>
   );
 }

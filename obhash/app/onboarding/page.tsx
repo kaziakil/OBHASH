@@ -2,7 +2,7 @@
 
 import Image from "next/image";
 import { useRouter } from "next/navigation";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { AnimatePresence, motion } from "motion/react";
 import { Check } from "lucide-react";
 import { Button } from "@/components/ui/button";
@@ -10,6 +10,7 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { CvStep, forgetFile, type CvReadResult, type FoundSkill } from "@/components/app/cv-reader";
 import { cn } from "@/lib/utils";
+import { radioKeys } from "@/lib/radio-keys";
 import { useAuthGate } from "@/components/auth/session-sync";
 import { authClient } from "@/lib/auth/client";
 import { useLearnerStore } from "@/store/client/learner-store";
@@ -35,6 +36,14 @@ type Draft = { step: number; cvResult: CvReadResult | null; cvSkills: FoundSkill
 function loadDraft(): Partial<Draft> {
   if (typeof window === "undefined") return {};
   try { return JSON.parse(sessionStorage.getItem(DRAFT_KEY) ?? "{}"); } catch { return {}; }
+}
+
+/** After a failed submit: moves focus to the first field with a problem, whose message is then read out. */
+function focusFirstError() {
+  requestAnimationFrame(() => {
+    const field = document.querySelector("[data-err]")?.parentElement;
+    field?.querySelector<HTMLElement>("input, select, [role=radio]")?.focus();
+  });
 }
 
 function Choice({ checked, onClick, children }: { checked: boolean; onClick: () => void; children: React.ReactNode }) {
@@ -73,7 +82,9 @@ export default function OnboardingPage() {
 
   // Steps: 0 = CV, 1 = about you, 2 = target role
   const [draft] = useState(loadDraft);
-  const [step, setStep] = useState(draft.step ?? 0);
+  const [step, goToStep] = useState(draft.step ?? 0);
+  const moved = useRef(false);
+  const setStep = (n: number) => { moved.current = true; goToStep(n); };
   const [cvResult, setCvResult] = useState<CvReadResult | null>(draft.cvResult ?? null);
   const [cvSkills, setCvSkills] = useState<FoundSkill[]>(draft.cvSkills ?? []);
   const [cvData, setCvData] = useState<CvProfile | null>(draft.cvData ?? null);
@@ -123,7 +134,7 @@ export default function OnboardingPage() {
   function finish(e?: React.FormEvent) {
     e?.preventDefault();
     if (!step1Ok) { setStep(1); setTried(true); return; }
-    if (!step2Ok) { setTried(true); return; }
+    if (!step2Ok) { setTried(true); focusFirstError(); return; }
     completeOnboarding({ name: name.trim(), education, status: status!, weeklyHours: weeklyHours!, language: "en" }, roleId!);
     if (cvSkills.length) {
       setConfirmedSkills(cvSkills.map((s) => ({ skillId: s.id, confidence: s.confidence === "high" ? "high" : "check", evidence: s.evidence })));
@@ -137,11 +148,13 @@ export default function OnboardingPage() {
 
   function next(e: React.FormEvent) {
     e.preventDefault();
-    if (!step1Ok) { setTried(true); return; }
+    if (!step1Ok) { setTried(true); focusFirstError(); return; }
     setTried(false); setStep(2);
   }
 
   const err = (ok: boolean) => tried && !ok;
+  // Each step replaces the last one: move focus to its heading, or a keyboard user is left on a button that is gone.
+  const focusStep = () => { if (moved.current) { moved.current = false; document.querySelector<HTMLElement>("#main h1")?.focus(); } };
 
   return (
     <div className="flex min-h-screen flex-col bg-muted/30">
@@ -151,9 +164,9 @@ export default function OnboardingPage() {
       </header>
       <div className="h-1 bg-muted"><motion.div className="h-full bg-primary" animate={{ width: `${((step + 1) / 3) * 100}%` }} /></div>
 
-      <main className="flex flex-1 justify-center px-4 py-8 sm:py-14">
+      <main id="main" className="flex flex-1 justify-center px-4 py-8 sm:py-14">
         <div className="w-full max-w-xl">
-          <AnimatePresence mode="wait">
+          <AnimatePresence mode="wait" onExitComplete={() => requestAnimationFrame(focusStep)}>
             {step === 0 ? (
               <motion.div key="s0" initial={{ opacity: 0, x: 16 }} animate={{ opacity: 1, x: 0 }} exit={{ opacity: 0, x: -16 }} className="border bg-background p-5 sm:p-8">
                 <CvStep result={cvResult} setResult={setCvResult} onDone={cvDone} onSkip={() => { setCvResult(null); setCvSkills([]); setCvData(null); forgetFile(cvFile); setCvFileLocal(null); setStep(1); }} />
@@ -161,28 +174,28 @@ export default function OnboardingPage() {
             ) : step === 1 ? (
               <motion.form key="s1" onSubmit={next} noValidate initial={{ opacity: 0, x: 16 }} animate={{ opacity: 1, x: 0 }} exit={{ opacity: 0, x: -16 }} className="space-y-6 border bg-background p-5 sm:p-8">
                 <div>
-                  <h1 className="font-heading text-2xl font-semibold sm:text-3xl">{cvData ? "Check your details" : "Welcome to OBHASH"}</h1>
+                  <h1 tabIndex={-1} className="font-heading outline-none text-2xl font-semibold sm:text-3xl">{cvData ? "Check your details" : "Welcome to OBHASH"}</h1>
                   <p className="mt-1 text-sm text-muted-foreground">{cvData ? `We filled in what we found in your CV${cvSkills.length ? ` and kept ${cvSkills.length} skill${cvSkills.length === 1 ? "" : "s"}` : ""}. Fix anything that's wrong and fill in the rest.` : "Tell us a little about you. It takes under a minute."}</p>
                 </div>
                 <div className="space-y-2">
                   <Label htmlFor="name">Your name</Label>
-                  <Input id="name" className="h-11" value={name} onChange={(e) => setName(e.target.value)} autoComplete="name" aria-invalid={err(name.trim().length > 1)} placeholder="e.g. Nadia Rahman" />
-                  {err(name.trim().length > 1) && <p className="text-xs text-destructive">Enter your name.</p>}
+                  <Input id="name" className="h-11" value={name} onChange={(e) => setName(e.target.value)} autoComplete="name" aria-invalid={err(name.trim().length > 1)} aria-required aria-describedby={err(name.trim().length > 1) ? "name-err" : undefined} placeholder="e.g. Nadia Rahman" />
+                  {err(name.trim().length > 1) && <p id="name-err" data-err className="text-xs text-destructive">Enter your name.</p>}
                 </div>
                 <div className="space-y-2">
                   <Label htmlFor="edu">Highest education</Label>
-                  <select id="edu" className={selectCls} value={education} onChange={(e) => setEducation(e.target.value)} aria-invalid={err(!!education)}>
+                  <select id="edu" className={selectCls} value={education} onChange={(e) => setEducation(e.target.value)} aria-invalid={err(!!education)} aria-required aria-describedby={err(!!education) ? "edu-err" : undefined}>
                     <option value="" disabled>Choose one</option>
                     {educations.map((x) => <option key={x}>{x}</option>)}
                   </select>
-                  {err(!!education) && <p className="text-xs text-destructive">Choose your education level.</p>}
+                  {err(!!education) && <p id="edu-err" data-err className="text-xs text-destructive">Choose your education level.</p>}
                 </div>
-                <div className="space-y-2" role="radiogroup" aria-labelledby="status-l">
+                <div className="space-y-2" role="radiogroup" onKeyDown={radioKeys} aria-required aria-labelledby="status-l" aria-describedby={err(!!status) ? "status-err" : undefined}>
                   <div id="status-l" className="text-sm font-medium">Where are you now?</div>
                   <div className="grid gap-2 sm:grid-cols-2">
                     {statuses.map((s) => <Choice key={s.id} checked={status === s.id} onClick={() => setStatus(s.id)}>{s.label}</Choice>)}
                   </div>
-                  {err(!!status) && <p className="text-xs text-destructive">Pick the one closest to you.</p>}
+                  {err(!!status) && <p id="status-err" data-err className="text-xs text-destructive">Pick the one closest to you.</p>}
                 </div>
                 <div className="flex flex-col-reverse gap-3 sm:flex-row">
                   <Button type="button" variant="outline" size="lg" className="h-11" onClick={() => { setTried(false); setStep(0); }}>Back</Button>
@@ -192,20 +205,20 @@ export default function OnboardingPage() {
             ) : (
               <motion.form key="s2" onSubmit={finish} noValidate initial={{ opacity: 0, x: 16 }} animate={{ opacity: 1, x: 0 }} exit={{ opacity: 0, x: -16 }} className="space-y-6 border bg-background p-5 sm:p-8">
                 <div>
-                  <h1 className="font-heading text-2xl font-semibold sm:text-3xl">What are you aiming for?</h1>
+                  <h1 tabIndex={-1} className="font-heading outline-none text-2xl font-semibold sm:text-3xl">What are you aiming for?</h1>
                   <p className="mt-1 text-sm text-muted-foreground">We build your test and learning path around this role. Not sure? Pick the closest one. The assistant can help you compare and switch later, and your progress is kept.</p>
                 </div>
                 <div className="space-y-2">
                   <RoleSearch id="onboarding-role" label="Target role" onSelect={(r) => setRoleId(r.id)} />
                   {roleId && <ChosenRole roleId={roleId} />}
-                  {err(!!roleId) && <p className="text-xs text-destructive">Choose a target role.</p>}
+                  {err(!!roleId) && <p id="role-err" data-err className="text-xs text-destructive">Choose a target role.</p>}
                 </div>
-                <div className="space-y-2" role="radiogroup" aria-labelledby="hours-l">
+                <div className="space-y-2" role="radiogroup" onKeyDown={radioKeys} aria-required aria-labelledby="hours-l" aria-describedby={err(!!weeklyHours) ? "hours-err" : undefined}>
                   <div id="hours-l" className="text-sm font-medium">Time you can give each week</div>
                   <div className="grid grid-cols-2 gap-2 sm:grid-cols-4">
                     {hours.map((h) => <Choice key={h} checked={weeklyHours === h} onClick={() => setWeeklyHours(h)}>{h} hours</Choice>)}
                   </div>
-                  {err(!!weeklyHours) && <p className="text-xs text-destructive">Choose your weekly time.</p>}
+                  {err(!!weeklyHours) && <p id="hours-err" data-err className="text-xs text-destructive">Choose your weekly time.</p>}
                 </div>
                 <p className="text-xs text-muted-foreground">We use these answers only to plan your path. Change or delete them any time in Settings.</p>
                 <div className="flex flex-col-reverse gap-3 sm:flex-row">

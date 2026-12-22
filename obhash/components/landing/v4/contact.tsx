@@ -5,7 +5,7 @@ import { useState } from "react";
 import { AnimatePresence, motion } from "motion/react";
 import { SimplePage } from "./simple-page";
 
-const field = { width: "100%", boxSizing: "border-box", height: 48, padding: "0 14px", borderRadius: 10, border: 0, boxShadow: "inset 0 0 0 1px #e5e5e5", fontSize: 16, fontFamily: "inherit", background: "#fff", color: "#0a0a0a", lineHeight: 1.4 } as const;
+const field = { width: "100%", boxSizing: "border-box", height: 48, padding: "0 14px", borderRadius: 10, border: 0, boxShadow: "inset 0 0 0 1px #858585", fontSize: 16, fontFamily: "inherit", background: "#fff", color: "#0a0a0a", lineHeight: 1.4 } as const;
 const selectStyle = { ...field, appearance: "none", WebkitAppearance: "none", paddingRight: 44, cursor: "pointer", backgroundImage: "url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 10 10'%3E%3Cpath d='M1 3l4 4 4-4' fill='none' stroke='%23525252' stroke-width='1.5'/%3E%3C/svg%3E\")", backgroundRepeat: "no-repeat", backgroundPosition: "right 16px center" } as const;
 const label = { display: "flex", flexDirection: "column", gap: 8, fontSize: 15, color: "#0a0a0a" } as const;
 
@@ -17,7 +17,7 @@ export function ContactPage() {
         <AnimatePresence mode="wait">
           {sent ? (
             <motion.div key="ok" initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} style={{ borderRadius: 16, padding: 28, background: "#f0fdf4", boxShadow: "inset 0 0 0 1px #bbf7d0" }}>
-              <h2 style={{ marginTop: 0 }}>Thanks, we have your message.</h2>
+              <h2 tabIndex={-1} ref={(el) => el?.focus()} style={{ marginTop: 0 }}>Thanks, we have your message.</h2>
               <p>This demo build does not send email yet, so nothing left your browser. In the live product, replies come within two working days.</p>
               <button type="button" className="btn btn-w" onClick={() => setSent(false)}>Send another</button>
             </motion.div>

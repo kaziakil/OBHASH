@@ -8,6 +8,7 @@ import { Button, buttonVariants } from "@/components/ui/button";
 import { Dialog, DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogTitle } from "@/components/ui/dialog";
 import { Textarea } from "@/components/ui/textarea";
 import { PageHeader } from "@/components/app/ui-bits";
+import { QuestionTitle, TimeWarning } from "@/components/app/test-a11y";
 import { MissingContent } from "@/components/app/test-being-prepared";
 import { SignInToTest } from "@/components/reassess/reassess-test";
 import { cn } from "@/lib/utils";
@@ -74,13 +75,14 @@ export default function AssessmentPage() {
           </div>
         }
       />
+      <TimeWarning remainingMs={remainingMs} />
       <div className="mb-4 flex items-start gap-3 border border-primary/40 bg-primary/5 p-3 text-sm">
         <ShieldOff className="mt-0.5 size-4 shrink-0 text-primary" aria-hidden />
         <p><strong>AI is off for this test.</strong> This score shows what you can do on your own. The coach comes back as soon as you submit.</p>
       </div>
 
       <div className="grid gap-4 lg:grid-cols-[1fr_260px]">
-        <section className="border bg-card p-4 sm:p-6" aria-labelledby="qtitle">
+        <section className="border bg-card p-4 sm:p-6" aria-labelledby={q && !waiting ? "qtitle" : undefined}>
           {waiting || !q ? (
             <div role="status" className="flex items-start gap-3 py-6 text-sm">
               <Loader2 className="mt-0.5 size-4 shrink-0 animate-spin text-primary" aria-hidden />
@@ -90,10 +92,10 @@ export default function AssessmentPage() {
           <p className="text-xs uppercase tracking-wide text-muted-foreground">
             Question {index + 1} of {total} · {skillName(q.skillId)} · {typeLabel[q.type]} · {q.points} {q.points === 1 ? "point" : "points"}
           </p>
-          <h2 id="qtitle" className="mt-2 text-base font-medium leading-relaxed">{q.prompt}</h2>
+          <QuestionTitle id="qtitle" moves={t.moves} questionId={q.id} className="mt-2 text-base font-medium leading-relaxed">{q.prompt}</QuestionTitle>
 
           {q.type === "mcq" && q.options ? (
-            <fieldset className="mt-4 grid gap-2">
+            <fieldset className="mt-4 grid gap-2" aria-describedby="qtitle">
               <legend className="sr-only">Answer options</legend>
               {q.options.map((o, i) => (
                 <label key={i} className={cn("flex cursor-pointer items-start gap-3 border p-3 text-sm has-[:focus-visible]:ring-3 has-[:focus-visible]:ring-ring/50", t.answer === i && "border-primary bg-primary/5")}>
@@ -105,7 +107,7 @@ export default function AssessmentPage() {
           ) : (
             <div className="mt-4">
               <label htmlFor="ans" className="sr-only">Your answer</label>
-              <Textarea id="ans" key={index} rows={q.type === "practical" ? 10 : 5} value={String(t.answer ?? "")} onChange={(e) => t.setAnswer(e.target.value)} onPaste={t.onPaste} placeholder="Type your answer here" />
+              <Textarea id="ans" aria-describedby="qtitle" key={index} rows={q.type === "practical" ? 10 : 5} value={String(t.answer ?? "")} onChange={(e) => t.setAnswer(e.target.value)} onPaste={t.onPaste} placeholder="Type your answer here" />
               {q.type !== "mcq" && <p className="mt-2 text-xs text-muted-foreground">Marked with a fixed rubric. You can read it in your report after you submit.</p>}
             </div>
           )}
@@ -146,7 +148,7 @@ export default function AssessmentPage() {
                     )}
                   >
                     {i + 1}
-                    {t.flagged.includes(i) && <span className="absolute right-0.5 top-0.5 size-1.5 rounded-full bg-amber-500" aria-hidden />}
+                    {t.flagged.includes(i) && <span className="absolute right-0.5 top-0.5 size-1.5 rounded-full bg-amber-700" aria-hidden />}
                   </button>
                 </li>
               ))}

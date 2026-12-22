@@ -26,7 +26,7 @@ export function VerifyView({ id }: { id: string }) {
           <span className="text-xs text-muted-foreground">Public verification page</span>
         </div>
       </header>
-      <main className="mx-auto max-w-3xl space-y-5 px-4 py-6">
+      <main id="main" className="mx-auto max-w-3xl space-y-5 px-4 py-6">
         {uplift.isLoading ? (
           <p className="text-sm text-muted-foreground">Checking this link…</p>
         ) : !u ? (

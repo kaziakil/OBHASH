@@ -91,9 +91,9 @@ export function CvReader({
   return (
     <div className="space-y-5">
       <div className="flex gap-1 border-b text-sm">
-        <div className="flex gap-1" role="tablist" aria-label="How to add your CV">
+        <div className="flex gap-1" role="group" aria-label="How to add your CV">
         {(["file", "paste"] as const).map((m) => (
-          <button key={m} type="button" role="tab" aria-selected={mode === m} onClick={() => { setMode(m); setError(""); }}
+          <button key={m} type="button" aria-pressed={mode === m} onClick={() => { setMode(m); setError(""); }}
             className={cn("-mb-px border-b-2 px-3 py-2", mode === m ? "border-primary font-medium text-foreground" : "border-transparent text-muted-foreground hover:text-foreground")}>
             {m === "file" ? "Upload a file" : "Paste the text"}
           </button>
@@ -125,7 +125,7 @@ export function CvReader({
               <p className="text-xs text-muted-foreground">PDF, Word (.docx) or text, up to 4.5 MB</p>
             </>
           )}
-          <input ref={input} type="file" accept={CV_ACCEPT} className="sr-only" aria-label="CV file" onChange={(e) => { const f = e.target.files?.[0]; if (f) pick(f); e.target.value = ""; }} />
+          <input ref={input} type="file" accept={CV_ACCEPT} className="sr-only" tabIndex={-1} aria-label="CV file" onChange={(e) => { const f = e.target.files?.[0]; if (f) pick(f); e.target.value = ""; }} />
           <Button type="button" variant="outline" size="sm" onClick={() => input.current?.click()}>{file ? "Choose another file" : "Choose a file"}</Button>
         </div>
       ) : (
@@ -134,7 +134,7 @@ export function CvReader({
           <textarea
             id="cv-text" rows={8} value={pasted} onChange={(e) => setPasted(e.target.value)} maxLength={20_000}
             placeholder="Paste your CV here: education, work, projects and skills."
-            className="w-full resize-y border bg-background p-3 text-sm outline-none focus-visible:border-ring"
+            className="w-full resize-y border border-input bg-background p-3 text-sm outline-none focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/50"
           />
           <p className="text-xs text-muted-foreground">{pasted.trim().length < 40 ? "Paste a bit more to continue." : `${pasted.length.toLocaleString()} characters`}</p>
         </div>
@@ -190,7 +190,7 @@ export function CvStep({ onDone, onSkip, result, setResult }: { onDone: (r: CvRe
     return (
       <div className="space-y-5">
         <div>
-          <h1 className="font-heading text-2xl font-semibold sm:text-3xl">
+          <h1 tabIndex={-1} className="font-heading outline-none text-2xl font-semibold sm:text-3xl">
             {result.skills.length ? <>We found {result.skills.length} skill{result.skills.length === 1 ? "" : "s"}</> : "We read your CV"}
           </h1>
           <p className="mt-1 text-sm text-muted-foreground">
@@ -207,7 +207,7 @@ export function CvStep({ onDone, onSkip, result, setResult }: { onDone: (r: CvRe
         <ul className="space-y-2" aria-label="Skills found in your CV">
           {result.skills.map((s, i) => (
             <li key={s.id}>
-              <label className={cn("flex cursor-pointer items-start gap-3 border p-3 text-sm", s.keep ? "border-primary/50 bg-primary/5" : "opacity-60")}>
+              <label className={cn("flex cursor-pointer items-start gap-3 border p-3 text-sm", s.keep ? "border-primary/50 bg-primary/5" : "border-dashed")}>
                 <input
                   type="checkbox" className="mt-0.5 size-4 accent-[var(--color-primary)]" checked={s.keep}
                   onChange={() => setResult({ ...result, skills: result.skills.map((x, j) => (j === i ? { ...x, keep: !x.keep } : x)) })}
@@ -236,7 +236,7 @@ export function CvStep({ onDone, onSkip, result, setResult }: { onDone: (r: CvRe
   return (
     <div className="space-y-5">
       <div>
-        <h1 className="font-heading text-2xl font-semibold sm:text-3xl">Start with your CV</h1>
+        <h1 tabIndex={-1} className="font-heading outline-none text-2xl font-semibold sm:text-3xl">Start with your CV</h1>
         <p className="mt-1 text-sm text-muted-foreground">We read it to find the skills you already have and fill in the next step for you. No CV? You can skip this.</p>
       </div>
       <CvReader onResult={setResult} footer={<Button type="button" variant="ghost" size="lg" className="h-11" onClick={onSkip}>I don&apos;t have a CV</Button>} />
@@ -263,7 +263,7 @@ function ReadProgress({ tick }: { tick: number }) {
   return (
     <div role="status" aria-live="polite" className="space-y-1.5">
       <div className="h-1.5 overflow-hidden bg-muted"><div className="h-full bg-primary transition-[width] duration-700" style={{ width: `${pct}%` }} /></div>
-      <p className="text-xs text-muted-foreground">{msg} <span className="tabular-nums">({tick * 2}s)</span> You can keep reading this page or skip with &ldquo;I don&apos;t have a CV&rdquo;.</p>
+      <p className="text-xs text-muted-foreground">{msg} <span className="tabular-nums" aria-hidden>({tick * 2}s)</span> You can keep reading this page or skip with &ldquo;I don&apos;t have a CV&rdquo;.</p>
     </div>
   );
 }

@@ -69,14 +69,14 @@ export default function JobsPage() {
       <div className="mb-4 flex flex-wrap items-end gap-3">
         <div className="grid gap-1.5">
           <Label htmlFor="jb-loc">Location</Label>
-          <select id="jb-loc" value={location} onChange={(e) => setLocation(e.target.value)} className="h-9 border bg-background px-2 text-sm">
+          <select id="jb-loc" value={location} onChange={(e) => setLocation(e.target.value)} className="h-9 w-full min-w-0 border border-input bg-background px-2 text-sm">
             <option value="all">Any location</option>
             {locations.map((l) => <option key={l}>{l}</option>)}
           </select>
         </div>
         <div className="grid gap-1.5">
           <Label htmlFor="jb-sort">Sort by</Label>
-          <select id="jb-sort" value={sort} onChange={(e) => setSort(e.target.value)} className="h-9 border bg-background px-2 text-sm">
+          <select id="jb-sort" value={sort} onChange={(e) => setSort(e.target.value)} className="h-9 w-full min-w-0 border border-input bg-background px-2 text-sm">
             <option value="match">Best match</option>
             <option value="company">Company name</option>
           </select>
@@ -99,11 +99,11 @@ export default function JobsPage() {
                 <div className="text-xs text-muted-foreground">match</div>
               </div>
             </div>
-            <div className="mt-3 flex flex-wrap gap-1.5" aria-label="Skills you have">
+            <div className="mt-3 flex flex-wrap gap-1.5" role="group" aria-label="Skills you have">
               {matched.map((s) => <SkillChip key={s} tone="have">{mine.name(s)}</SkillChip>)}
             </div>
             {missing.length > 0 && (
-              <div className="mt-1.5 flex flex-wrap gap-1.5" aria-label="Skills to close">
+              <div className="mt-1.5 flex flex-wrap gap-1.5" role="group" aria-label="Skills to close">
                 {missing.map((s) => <SkillChip key={s} tone="missing">{mine.name(s)}</SkillChip>)}
               </div>
             )}
@@ -128,9 +128,9 @@ export default function JobsPage() {
           <h2 className="font-heading font-semibold">Ask about this job</h2>
           <DemoBadge>Demo, scripted answers</DemoBadge>
         </div>
-        <div className="mt-3 grid gap-1.5">
+        <div className="mt-3 grid grid-cols-[minmax(0,1fr)] gap-1.5">
           <Label htmlFor="jb-ask-job">Job</Label>
-          <select id="jb-ask-job" value={askJobId} onChange={(e) => setChatJob(e.target.value)} className="h-9 border bg-background px-2 text-sm">
+          <select id="jb-ask-job" value={askJobId} onChange={(e) => setChatJob(e.target.value)} className="h-9 w-full min-w-0 border border-input bg-background px-2 text-sm">
             {ranked.map((r) => <option key={r.job.id} value={r.job.id}>{r.job.title}, {r.job.company}</option>)}
           </select>
         </div>

@@ -3,7 +3,8 @@
 import Image from "next/image";
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
+import { Dialog } from "@base-ui/react/dialog";
 import { Check, Menu, Sparkles, X } from "lucide-react";
 import { Assistant } from "@/components/app/assistant";
 import { authClient } from "@/lib/auth/client";
@@ -23,6 +24,15 @@ export function LearnerShell({ children }: { children: React.ReactNode }) {
   const onboarded = done && !!profile?.name;
   const [open, setOpen] = useState(false);
   const [chatOpen, setChatOpen] = useState(false);
+  const chatPanel = useRef<HTMLDivElement>(null);
+  const chatButton = useRef<HTMLButtonElement>(null);
+  const chatWasOpen = useRef(false);
+  // The button and the panel replace each other, so focus is handed over instead of being lost.
+  useEffect(() => {
+    if (chatOpen) chatPanel.current?.querySelector("textarea")?.focus();
+    else if (chatWasOpen.current) chatButton.current?.focus();
+    chatWasOpen.current = chatOpen;
+  }, [chatOpen]);
   const exam = isExamRoute(pathname);
   // Home is the chat itself, so the side chat is not shown there.
   const home = pathname === "/chat";
@@ -159,21 +169,21 @@ export function LearnerShell({ children }: { children: React.ReactNode }) {
           <Link href="/chat"><Image src="/brand/obhash-logo-primary.svg" alt="OBHASH SkillBridge" width={120} height={24} /></Link>
           <button aria-label="Open menu" aria-expanded={open} onClick={() => setOpen(true)} className="p-2"><Menu className="size-5" /></button>
         </header>
-        {open && (
-          <div className="fixed inset-0 z-40 md:hidden">
-            <div className="absolute inset-0 bg-black/40" onClick={() => setOpen(false)} />
-            <aside className="absolute inset-y-0 left-0 flex w-72 max-w-[85vw] flex-col bg-sidebar">
+        <Dialog.Root open={open} onOpenChange={setOpen}>
+          <Dialog.Portal>
+            <Dialog.Backdrop className="fixed inset-0 z-40 bg-black/40 md:hidden" />
+            <Dialog.Popup className="fixed inset-y-0 left-0 z-50 flex w-72 max-w-[85vw] flex-col bg-sidebar outline-none md:hidden">
               <div className="flex h-14 items-center justify-between border-b px-4">
-                <span className="font-heading font-semibold">Menu</span>
+                <Dialog.Title className="font-heading font-semibold">Menu</Dialog.Title>
                 <button aria-label="Close menu" onClick={() => setOpen(false)} className="p-2"><X className="size-5" /></button>
               </div>
               {nav}
               {footer}
-            </aside>
-          </div>
-        )}
+            </Dialog.Popup>
+          </Dialog.Portal>
+        </Dialog.Root>
         {/* Home (chat) fills the whole area so its scrollbar sits at the window edge; other pages keep a readable width. */}
-        <main className={home ? "flex min-h-0 w-full flex-1 flex-col" : "mx-auto w-full max-w-5xl flex-1 p-4 sm:p-6 lg:p-8"}>{children}</main>
+        <main id="main" className={home ? "flex min-h-0 w-full flex-1 flex-col" : "mx-auto w-full max-w-5xl flex-1 p-4 sm:p-6 lg:p-8"}>{children}</main>
       </div>
 
       {/* Assistant: same conversation on every page. Right sidebar on wide screens, a floating panel below that.
@@ -184,12 +194,12 @@ export function LearnerShell({ children }: { children: React.ReactNode }) {
             <Assistant className="h-full w-full border-0" />
           </aside>
           {chatOpen ? (
-            <div className="fixed inset-x-3 bottom-3 z-40 h-[min(36rem,80dvh)] shadow-xl sm:left-auto sm:w-96 xl:hidden">
+            <div ref={chatPanel} onKeyDown={(e) => { if (e.key === "Escape") setChatOpen(false); }} className="fixed inset-x-3 bottom-3 z-40 h-[min(36rem,80dvh)] shadow-xl sm:left-auto sm:w-96 xl:hidden">
               <Assistant className="h-full" onClose={() => setChatOpen(false)} />
             </div>
           ) : (
             <button
-              type="button" onClick={() => setChatOpen(true)} aria-label="Open assistant"
+              ref={chatButton} type="button" onClick={() => setChatOpen(true)} aria-label="Open assistant"
               className="fixed bottom-4 right-4 z-40 flex items-center gap-2 bg-primary px-4 py-3 text-sm font-medium text-primary-foreground shadow-lg hover:bg-primary/90 xl:hidden"
             >
               <Sparkles className="size-4" aria-hidden />Assistant

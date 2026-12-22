@@ -156,7 +156,7 @@ export default function VoiceInterviewPage() {
                 <Label htmlFor="vi-lang">Language</Label>
                 <select
                   id="vi-lang" value={lang} onChange={(e) => setLang(e.target.value)} disabled={listening}
-                  className="h-9 border bg-background px-2 text-sm focus-visible:outline-2 focus-visible:outline-ring"
+                  className="h-9 border border-input bg-background px-2 text-sm focus-visible:outline-2 focus-visible:outline-ring"
                 >
                   {LANGUAGES.map((l) => <option key={l.code} value={l.code}>{l.label}</option>)}
                 </select>

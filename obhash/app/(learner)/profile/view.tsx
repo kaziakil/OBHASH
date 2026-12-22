@@ -9,6 +9,8 @@ import { Label } from "@/components/ui/label";
 import { PageHeader } from "@/components/app/ui-bits";
 import { forgetFile } from "@/components/app/cv-reader";
 import { cn } from "@/lib/utils";
+import { radioKeys } from "@/lib/radio-keys";
+import { ConfirmDialog } from "@/components/app/confirm-dialog";
 import { matchSkill, matchSkills } from "@/lib/skills/match";
 import { applySkillOrder } from "@/lib/roles/order";
 import { useRole, useRoleSkills, useSkillIndex, useSkills } from "@/store/queries";
@@ -68,6 +70,7 @@ const Chip = ({ children, tone = "muted" }: { children: React.ReactNode; tone?: 
 
 export default function ProfilePage() {
   const { profile, updateProfile, cvProfile, setCvProfile, cvFile, setCvFile, confirmedSkills, targetRoleId, skillOrder } = useLearnerStore();
+  const [confirmCv, setConfirmCv] = useState(false);
   const skills = useSkills();
   const index = useSkillIndex();
   const role = useRole(targetRoleId ?? "");
@@ -208,7 +211,12 @@ export default function ProfilePage() {
 
             <div className="flex flex-wrap items-center justify-between gap-2 border-t pt-4 text-xs text-muted-foreground">
               <span>{cvFile ? "Your file is stored privately." : "Saved to your account."}</span>
-              <button type="button" onClick={() => { forgetFile(cvFile); setCvFile(null); setCvProfile(null); }} className="underline underline-offset-2 hover:text-destructive">Delete CV data</button>
+              <button type="button" onClick={() => setConfirmCv(true)} className="underline underline-offset-2 hover:text-destructive">Delete CV data</button>
+              <ConfirmDialog
+                open={confirmCv} onOpenChange={setConfirmCv} title="Delete your CV data?" action="Delete CV data"
+                text="This removes your CV file and the work history, education and skills list we read from it. It cannot be undone. Your confirmed skills stay."
+                onConfirm={() => { forgetFile(cvFile); setCvFile(null); setCvProfile(null); }}
+              />
             </div>
           </div>
         </Section>
@@ -232,13 +240,13 @@ export default function ProfilePage() {
               </select>
             </div>
           </div>
-          <div className="space-y-2" role="radiogroup" aria-labelledby="status-l">
+          <div className="space-y-2" role="radiogroup" onKeyDown={radioKeys} aria-labelledby="status-l">
             <div id="status-l" className="text-sm font-medium">Where are you now?</div>
             <div className="grid gap-2 sm:grid-cols-4">
               {statuses.map((s) => <Choice key={s.id} checked={status === s.id} onClick={() => { setStatus(s.id); setSaved(false); }}>{s.label}</Choice>)}
             </div>
           </div>
-          <div className="space-y-2" role="radiogroup" aria-labelledby="hours-l">
+          <div className="space-y-2" role="radiogroup" onKeyDown={radioKeys} aria-labelledby="hours-l">
             <div id="hours-l" className="text-sm font-medium">Time you can give each week</div>
             <div className="grid grid-cols-2 gap-2 sm:grid-cols-4">
               {hours.map((h) => <Choice key={h} checked={weeklyHours === h} onClick={() => { setWeeklyHours(h); setSaved(false); }}>{h} hours</Choice>)}

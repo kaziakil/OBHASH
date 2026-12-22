@@ -7,6 +7,7 @@ import { DemoBadge, PageHeader } from "@/components/app/ui-bits";
 import { SkillChip } from "@/components/next-v1/skill-chip";
 import { useMySkills } from "@/components/next-v1/use-my-skills";
 import { Button } from "@/components/ui/button";
+import { ConfirmDialog } from "@/components/app/confirm-dialog";
 import { Dialog, DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogTitle } from "@/components/ui/dialog";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
@@ -20,6 +21,7 @@ export default function PortfolioPage() {
   const mine = useMySkills();
   const { settings, setSettings, addedPortfolio: added, addPortfolioItem, removePortfolioItem } = useLearnerStore();
   const [open, setOpen] = useState(false);
+  const [removing, setRemoving] = useState<{ id: string; title: string } | null>(null);
   const [title, setTitle] = useState("");
   const [summary, setSummary] = useState("");
   const [skills, setSkills] = useState("");
@@ -69,13 +71,19 @@ export default function PortfolioPage() {
             <div className="mt-auto flex items-center justify-between">
               <p className="text-xs text-muted-foreground">{p.date}</p>
               {p.id.startsWith("local-") && (
-                <button type="button" onClick={() => removePortfolioItem(p.id)} className="text-xs text-muted-foreground underline underline-offset-2 hover:text-destructive">Remove</button>
+                <button type="button" onClick={() => setRemoving({ id: p.id, title: p.title })} aria-label={`Remove ${p.title}`} className="text-xs text-muted-foreground underline underline-offset-2 hover:text-destructive">Remove</button>
               )}
             </div>
           </motion.li>
         ))}
         </Presence>
       </ul>
+
+      <ConfirmDialog
+        open={!!removing} onOpenChange={(o) => { if (!o) setRemoving(null); }} title="Remove this work sample?" action="Remove"
+        text={`"${removing?.title ?? ""}" will be deleted from this browser. It cannot be undone.`}
+        onConfirm={() => { if (removing) removePortfolioItem(removing.id); }}
+      />
 
       <Dialog open={open} onOpenChange={setOpen}>
         <DialogContent>

@@ -27,7 +27,7 @@ const box: Record<State, string> = {
 function Node({ state, href, children, className }: { state: State; href: string; children: React.ReactNode; className?: string }) {
   return (
     <Link href={href} className={cn("flex items-center gap-2 border px-3 py-2 text-sm font-medium transition-colors hover:border-primary", box[state], className)}>
-      {state === "done" ? <Check className="size-4 shrink-0" aria-hidden /> : state === "later" ? <Lock className="size-3.5 shrink-0 opacity-60" aria-hidden /> : <span className="size-2 shrink-0 animate-pulse bg-primary" aria-hidden />}
+      {state === "done" ? <Check className="size-4 shrink-0" aria-hidden /> : state === "later" ? <Lock className="size-3.5 shrink-0 opacity-60" aria-hidden /> : <span className="size-2 shrink-0 bg-primary" aria-hidden />}
       <span className="min-w-0">{children}</span>
       <span className="sr-only">{state === "done" ? "Done" : state === "now" ? "In progress" : "Not started"}</span>
     </Link>

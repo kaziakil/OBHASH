@@ -58,7 +58,7 @@ function CtaScene() {
   const ready = shown >= HIRE;
 
   const fill = useTransform(score, (v) => pos(v));
-  const headOpacity = useTransform(p, [0, 0.1], [0.3, 1]);
+  const headOpacity = useTransform(p, [0, 0.1], [0.6, 1]);
   const headY = useTransform(p, [0, 0.12], [40, 0]);
   const numY = useTransform(p, [0, 1], [30, -30]); // the number floats slightly slower than the meter: depth
   const btnOpacity = useTransform(p, [0.8, 0.92], [0, 1]);
@@ -80,12 +80,12 @@ function CtaScene() {
             >
               {shown}
             </span>
-            <span style={{ fontSize: 22, color: "#737373" }}>/ 100</span>
+            <span style={{ fontSize: 22, color: "#a3a3a3" }}>/ 100</span>
           </motion.div>
 
           <Meter fill={fill} shown={shown} />
 
-          <motion.div style={{ opacity: btnOpacity, y: btnY, display: "flex", gap: 10, flexWrap: "wrap", justifyContent: "center" }}>
+          <motion.div className="cta-btns" style={{ opacity: btnOpacity, y: btnY, display: "flex", gap: 10, flexWrap: "wrap", justifyContent: "center" }}>
             <Buttons />
           </motion.div>
         </div>
@@ -116,18 +116,18 @@ function Meter({ fill, shown }: { fill: MotionValue<string> | string; shown: num
       {marks.map((m) => {
         const passed = shown >= m.at;
         return (
-          <span key={m.label} className="m-lab" style={{ position: "absolute", left: pos(m.at), top: 62, transform: "translateX(-50%)", textAlign: "center", whiteSpace: "nowrap", opacity: passed ? 1 : 0.35, transition: "opacity .25s" }}>
+          <span key={m.label} className="m-lab" style={{ position: "absolute", left: pos(m.at), top: 62, transform: "translateX(-50%)", textAlign: "center", whiteSpace: "nowrap", opacity: passed ? 1 : 0.7, transition: "opacity .25s" }}>
             <span style={{ display: "block", fontSize: 15, fontWeight: 500, color: "#e5e5e5" }}>{m.label}</span>
-            <span style={{ display: "block", fontSize: 13, color: "#737373" }}>{m.sub}</span>
+            <span style={{ display: "block", fontSize: 13, color: "#a3a3a3" }}>{m.sub}</span>
           </span>
         );
       })}
       {/* Phones: the dots sit too close for labels under each one, so they are listed as a key instead. */}
       <ol className="m-key" aria-label="Steps">
         {marks.map((m) => (
-          <li key={m.label} style={{ opacity: shown >= m.at ? 1 : 0.35 }}>
+          <li key={m.label} style={{ opacity: shown >= m.at ? 1 : 0.7 }}>
             <span style={{ display: "block", fontSize: 14, fontWeight: 500, color: "#e5e5e5" }}>{m.label}</span>
-            <span style={{ display: "block", fontSize: 12, color: "#737373" }}>{m.sub}</span>
+            <span style={{ display: "block", fontSize: 12, color: "#a3a3a3" }}>{m.sub}</span>
           </li>
         ))}
       </ol>
@@ -142,7 +142,7 @@ function CtaStatic() {
       <Headline size="clamp(38px,8vw,60px)" />
       <div style={{ display: "flex", alignItems: "baseline", gap: 10 }}>
         <span className="gt-d" style={{ fontSize: "clamp(96px,26vw,150px)", fontWeight: 600, letterSpacing: "-.05em", lineHeight: 0.9 }}>{TO}</span>
-        <span style={{ fontSize: 18, color: "#737373" }}>/ 100 · from {FROM}</span>
+        <span style={{ fontSize: 18, color: "#a3a3a3" }}>/ 100 · from {FROM}</span>
       </div>
       <div style={{ width: "100%", maxWidth: 560 }}><Meter fill={pos(TO)} shown={TO} /></div>
       <div style={{ display: "flex", gap: 10, flexWrap: "wrap", justifyContent: "center" }}><Buttons /></div>

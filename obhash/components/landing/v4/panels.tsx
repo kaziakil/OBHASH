@@ -70,8 +70,8 @@ function Learn() {
             </div>
             <div><div style={{ fontWeight: 600 }}>SQL joins in 12 minutes</div><div className="t">Free video · open courseware</div></div>
             <div style={{ display: "flex", flexDirection: "column", gap: 6, fontSize: 14 }}>
-              <div style={{ display: "flex", justifyContent: "space-between" }}><span>1 · SELECT and WHERE</span><span style={{ color: G }}>Done</span></div>
-              <div style={{ display: "flex", justifyContent: "space-between" }}><span>2 · GROUP BY</span><span style={{ color: G }}>Done</span></div>
+              <div style={{ display: "flex", justifyContent: "space-between" }}><span>1 · SELECT and WHERE</span><span style={{ color: "#166534" }}>Done</span></div>
+              <div style={{ display: "flex", justifyContent: "space-between" }}><span>2 · GROUP BY</span><span style={{ color: "#166534" }}>Done</span></div>
               <div style={{ display: "flex", justifyContent: "space-between", fontWeight: 600 }}><span>4 · Joins</span><span>In progress</span></div>
             </div>
           </div>
@@ -82,7 +82,7 @@ function Learn() {
                 ? { alignSelf: "flex-end", background: "#0a0a0a", color: "#fff", borderRadius: "14px 14px 4px 14px", padding: "10px 12px" }
                 : { alignSelf: "flex-start", background: k === "g" ? "#dcfce7" : "#f5f5f5", color: k === "g" ? "#14532d" : undefined, borderRadius: "14px 14px 14px 4px", padding: "10px 12px", lineHeight: 1.45, maxWidth: "86%" }}>{t}</span>
             ))}
-            <span style={{ marginTop: "auto", display: "flex", gap: 6 }}><span style={{ flex: 1, borderRadius: 99, boxShadow: "inset 0 0 0 1px #e5e5e5", padding: "9px 12px", color: "#737373" }}>Ask the coach…</span><span style={{ borderRadius: 99, background: G, color: "#fff", padding: "9px 14px" }}>Hint</span></span>
+            <span style={{ marginTop: "auto", display: "flex", gap: 6 }}><span style={{ flex: 1, borderRadius: 99, boxShadow: "inset 0 0 0 1px #e5e5e5", padding: "9px 12px", color: "#595959" }}>Ask the coach…</span><span style={{ borderRadius: 99, background: G, color: "#fff", padding: "9px 14px" }}>Hint</span></span>
           </div>
           <Cursor left={612} top={516} />
           <div className="ui ui-d" style={{ left: 680, top: 80, width: 270 }}>
@@ -161,7 +161,7 @@ function Prove() {
         <Rail items={[
           { label: "Coach locked", text: "A new version of the same test. The coach is unavailable until you submit.",
             visual: <><div style={{ alignSelf: "flex-start", width: 72, height: 72, borderRadius: 20, background: "#0a0a0a", display: "flex", alignItems: "center", justifyContent: "center" }}><Ic d={P.lock} size={32} stroke="#4ade80" sw={2.2} /></div>
-              <div style={{ display: "flex", alignItems: "center", gap: 12, padding: "14px 16px", borderRadius: 14, background: "#fff" }}><span className="dot" style={{ background: "#fef3c7" }}><Ic d={P.alert} stroke="#92400e" /></span><div><div style={{ fontWeight: 600 }}>Coach unavailable</div><div style={{ fontSize: 14, color: "#737373" }}>Opens again after you submit</div></div></div>
+              <div style={{ display: "flex", alignItems: "center", gap: 12, padding: "14px 16px", borderRadius: 14, background: "#fff" }}><span className="dot" style={{ background: "#fef3c7" }}><Ic d={P.alert} stroke="#92400e" /></span><div><div style={{ fontWeight: 600 }}>Coach unavailable</div><div style={{ fontSize: 14, color: "#595959" }}>Opens again after you submit</div></div></div>
               <div style={{ display: "flex", alignItems: "center", gap: 12, padding: "14px 16px", borderRadius: 14, background: "#fff", justifyContent: "space-between" }}><span>Re-assessment · SQL</span><b style={{ fontVariantNumeric: "tabular-nums" }}>18:42</b></div></> },
           { label: "Integrity checks", text: "Tab and paste checks back up every score that counts.",
             visual: <>{[["Tab switches", "0"], ["Paste events", "0"]].map(([k, v]) => (
@@ -240,8 +240,8 @@ export function Part2() {
         </div>
       </section>
 
-      <section data-cta style={{ position: "relative", background: "#0a0a0a", color: "#fafafa", overflow: "clip" }}>
-        <div aria-hidden="true" data-glow style={{ position: "absolute", left: "15%", top: 0, width: "70%", height: "100%", maxHeight: 2400, background: "radial-gradient(closest-side,rgba(21,128,61,.4),rgba(21,128,61,0))", pointerEvents: "none" }} />
+      <section data-cta style={{ position: "relative", isolation: "isolate", background: "#0a0a0a", color: "#fafafa", overflow: "clip" }}>
+        <div aria-hidden="true" data-glow style={{ position: "absolute", zIndex: -1, left: "15%", top: 0, width: "70%", height: "100%", maxHeight: 2400, background: "radial-gradient(closest-side,rgba(21,128,61,.4),rgba(21,128,61,0))", pointerEvents: "none" }} />
         <CtaParallax />
         <SiteFooter />
       </section>
@@ -294,7 +294,7 @@ function PathVisual() {
           </li>
         ))}
       </ol>
-      <div style={{ padding: "12px 18px", borderTop: "1px solid #262626", fontSize: 13, color: "#737373" }}>All free · links checked 3 days ago</div>
+      <div style={{ padding: "12px 18px", borderTop: "1px solid #262626", fontSize: 13, color: "#8f8f8f" }}>All free · links checked 3 days ago</div>
     </>
   );
 }
@@ -312,7 +312,7 @@ function ChatVisual() {
         <span style={me}>The left side, so LEFT JOIN</span>
         <span style={co}>Right. Rewrite the query and run it.</span>
       </div>
-      <div style={{ display: "flex", gap: 8, padding: "12px 18px", borderTop: "1px solid #262626", fontSize: 14 }}><span style={{ flex: 1, color: "#525252" }}>Reply to the coach…</span><span style={{ color: "#737373" }}>Hint</span></div>
+      <div style={{ display: "flex", gap: 8, padding: "12px 18px", borderTop: "1px solid #262626", fontSize: 14 }}><span style={{ flex: 1, color: "#8f8f8f" }}>Reply to the coach…</span><span style={{ color: "#8f8f8f" }}>Hint</span></div>
     </>
   );
 }
@@ -344,8 +344,8 @@ function InterviewVisual() {
     <>
       <Bar2 title="Mock interview · voice" meta="02:14" />
       <div style={{ padding: 18, display: "flex", flexDirection: "column", gap: 10, fontSize: 14, lineHeight: 1.5 }}>
-        <div><span style={{ color: "#737373" }}>Interviewer · </span><span style={{ color: "#e5e5e5" }}>Tell me about a report you built.</span></div>
-        <div><span style={{ color: "#737373" }}>You · </span><span style={{ color: "#a3a3a3" }}>I built a monthly sales sheet in Excel that the team used to track targets by region…</span></div>
+        <div><span style={{ color: "#8f8f8f" }}>Interviewer · </span><span style={{ color: "#e5e5e5" }}>Tell me about a report you built.</span></div>
+        <div><span style={{ color: "#8f8f8f" }}>You · </span><span style={{ color: "#a3a3a3" }}>I built a monthly sales sheet in Excel that the team used to track targets by region…</span></div>
       </div>
       <div style={{ padding: "4px 18px 18px", display: "flex", flexDirection: "column", gap: 12 }}>
         {scores.map(([k, v]) => (
@@ -356,14 +356,14 @@ function InterviewVisual() {
           </div>
         ))}
       </div>
-      <div style={{ padding: "12px 18px", borderTop: "1px solid #262626", fontSize: 13, color: "#737373" }}>Scored on the same skills as your test</div>
+      <div style={{ padding: "12px 18px", borderTop: "1px solid #262626", fontSize: 13, color: "#8f8f8f" }}>Scored on the same skills as your test</div>
     </>
   );
 }
 
 // Right-hand screens for the Find the gap cards.
 function LBar({ title, meta }: { title: string; meta: string }) {
-  return <div style={{ display: "flex", justifyContent: "space-between", padding: "14px 18px", borderBottom: "1px solid #ededed", fontSize: 14 }}><span style={{ fontWeight: 500 }}>{title}</span><span style={{ color: "#737373" }}>{meta}</span></div>;
+  return <div style={{ display: "flex", justifyContent: "space-between", padding: "14px 18px", borderBottom: "1px solid #ededed", fontSize: 14 }}><span style={{ fontWeight: 500 }}>{title}</span><span style={{ color: "#595959" }}>{meta}</span></div>;
 }
 
 function CvVisual() {
@@ -397,7 +397,7 @@ function DemandVisual() {
           </div>
         ))}
       </div>
-      <div style={{ padding: "12px 18px", borderTop: "1px solid #ededed", fontSize: 13, color: "#737373", display: "flex", gap: 16 }}><span><span style={{ color: "#d97706" }}>■</span> Missing from your CV</span><span>Source: O*NET 31.1, sample</span></div>
+      <div style={{ padding: "12px 18px", borderTop: "1px solid #ededed", fontSize: 13, color: "#595959", display: "flex", gap: 16 }}><span><span style={{ color: "#d97706" }}>■</span> Missing from your CV</span><span>Source: O*NET 31.1, sample</span></div>
     </>
   );
 }
@@ -407,7 +407,7 @@ function BaselineVisual() {
   return (
     <>
       <LBar title="Baseline test" meta="AI-free · 20 min" />
-      <div style={{ padding: 18, display: "flex", alignItems: "baseline", gap: 10 }}><span style={{ fontSize: 48, fontWeight: 600, letterSpacing: "-.04em", lineHeight: 1 }}>48</span><span style={{ color: "#737373" }}>/ 100 overall</span></div>
+      <div style={{ padding: 18, display: "flex", alignItems: "baseline", gap: 10 }}><span style={{ fontSize: 48, fontWeight: 600, letterSpacing: "-.04em", lineHeight: 1 }}>48</span><span style={{ color: "#595959" }}>/ 100 overall</span></div>
       <div style={{ padding: "0 18px 18px", display: "grid", gridTemplateColumns: "1fr 1fr", gap: 8 }}>
         {rows.map(([k, v]) => (
           <div key={k} style={{ display: "flex", justifyContent: "space-between", padding: "10px 12px", borderRadius: 10, background: "#fff", boxShadow: "inset 0 0 0 1px #ededed", fontSize: 14 }}><span>{k}</span><b style={{ color: v < 40 ? "#b45309" : "#0a0a0a" }}>{v}</b></div>
