@@ -7,7 +7,6 @@ import { cn } from "@/lib/utils";
 import { CV_ACCEPT, CvReadError, MAX_CV_BYTES, extractCvText, stripContacts } from "@/lib/cv/extract-text";
 import type { CvResult } from "@/app/api/cv/route";
 import type { CvFile } from "@/store/types";
-import { useLearnerStore } from "@/store/client/learner-store";
 import { useSkills } from "@/store/queries";
 
 export type FoundSkill = CvResult["skills"][number] & { keep: boolean };
@@ -30,7 +29,6 @@ export function CvReader({
   /** Offer "Use a sample CV" as a third option */
   sample?: () => void;
 }) {
-  const ownerId = useLearnerStore((s) => s.ownerId);
   const [mode, setMode] = useState<"file" | "paste">("file");
   const [file, setFile] = useState<File | null>(null);
   const [pasted, setPasted] = useState("");
@@ -67,7 +65,7 @@ export function CvReader({
       setBusy("reading");
       const text = stripContacts(mode === "file" && file ? await extractCvText(file) : pasted.trim());
       setBusy("finding");
-      const kept = mode === "file" && file ? keepFile(file, ownerId) : Promise.resolve(null);
+      const kept = mode === "file" && file ? keepFile(file) : Promise.resolve(null);
       const controller = new AbortController();
       abort.current = controller;
       let res: Response;
@@ -165,9 +163,9 @@ export function CvReader({
 }
 
 /** Uploads the original file to private storage. Never throws: null when it can't be kept. */
-async function keepFile(file: File, ownerId: string): Promise<CvFile | null> {
+async function keepFile(file: File): Promise<CvFile | null> {
   try {
-    const res = await fetch("/api/cv/file", { method: "POST", headers: { "x-cv-consent": "yes", "x-cv-owner": ownerId }, body: file });
+    const res = await fetch("/api/cv/file", { method: "POST", headers: { "x-cv-consent": "yes" }, body: file });
     if (!res.ok) return null;
     const d = await res.json();
     return { pathname: d.pathname, name: file.name.slice(0, 120), size: d.size, type: d.type, uploadedAt: d.uploadedAt };

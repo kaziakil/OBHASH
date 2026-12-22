@@ -38,11 +38,12 @@ export async function readProfile(authUserId: string): Promise<SavedProfile | nu
   };
 }
 
-/** Replaces the learner's saved profile and skills in one transaction. */
-export async function saveProfile(authUserId: string, d: ProfileData): Promise<void> {
+/** Replaces the learner's saved profile and skills in one transaction. keepSavedFile leaves the saved CV file as it is. */
+export async function saveProfile(authUserId: string, d: ProfileData, keepSavedFile = false): Promise<void> {
   const { skillOrder, ...rest } = d;
   const fields = {
-    ...rest.profile, targetRoleId: d.targetRoleId, cvConsent: d.cvConsent, cvProfile: json(d.cvProfile), cvFile: json(d.cvFile),
+    ...rest.profile, targetRoleId: d.targetRoleId, cvConsent: d.cvConsent, cvProfile: json(d.cvProfile),
+    ...(!keepSavedFile && { cvFile: json(d.cvFile) }),
     // Left out by a page opened before the release: keep what is saved.
     ...(skillOrder !== undefined && { skillOrder: skillOrder as Prisma.InputJsonObject }),
   };
@@ -56,11 +57,17 @@ export async function saveProfile(authUserId: string, d: ProfileData): Promise<v
   });
 }
 
+/** The path of the CV file saved on the account's profile, if any */
+export async function savedCvPath(authUserId: string): Promise<string | null> {
+  const row = await db().learnerProfile.findUnique({ where: { authUserId }, select: { cvFile: true } });
+  return (row?.cvFile as ProfileData["cvFile"])?.pathname ?? null;
+}
+
 /** Deletes the profile and its skills. Returns the kept CV file's path, so the caller can delete that too. */
 export async function deleteProfile(authUserId: string): Promise<string | null> {
-  const row = await db().learnerProfile.findUnique({ where: { authUserId }, select: { cvFile: true } });
+  const pathname = await savedCvPath(authUserId);
   await db().learnerProfile.deleteMany({ where: { authUserId } });
-  return (row?.cvFile as ProfileData["cvFile"])?.pathname ?? null;
+  return pathname;
 }
 
 /** Keeps the latest attempt of one test. Returns false when the user has no saved profile to attach it to. */

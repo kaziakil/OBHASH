@@ -1,7 +1,8 @@
 import { del } from "@vercel/blob";
 import { auth } from "@/lib/auth/server";
+import { cvFolder, ownsCvPath } from "@/lib/cv/file-owner";
 import { profileSchema } from "@/lib/profile/schema";
-import { deleteProfile, readProfile, saveProfile } from "@/lib/profile/server";
+import { deleteProfile, readProfile, savedCvPath, saveProfile } from "@/lib/profile/server";
 
 // The signed-in learner's own profile. The user always comes from the session, never from the request.
 
@@ -34,7 +35,17 @@ export async function PUT(req: Request) {
     try { body = JSON.parse(raw); } catch { return reply({ error: "Invalid request." }, 400); }
     const parsed = profileSchema.safeParse(body);
     if (!parsed.success) return reply({ error: "Invalid request." }, 400);
-    await saveProfile(id, parsed.data);
+    const path = parsed.data.cvFile?.pathname ?? null;
+    const saved = await savedCvPath(id);
+    // The CV file route trusts the saved path, so a path that isn't this account's is never saved.
+    // The rest of the profile still is: refusing it all would leave an older browser unable to save anything.
+    const foreign = path !== null && !ownsCvPath(id, path, saved);
+    await saveProfile(id, parsed.data, foreign);
+    // A file from before account folders can be deleted only while the profile points to it. The browser's own
+    // delete request may arrive after this save, so remove the replaced file here.
+    if (saved && !foreign && saved !== path && !saved.startsWith(cvFolder(id))) {
+      await del(saved).catch((e) => console.error("[profile] old CV file delete failed:", (e as Error).name));
+    }
     return reply({ ok: true });
   });
 }

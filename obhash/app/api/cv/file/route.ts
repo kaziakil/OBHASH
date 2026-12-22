@@ -1,12 +1,14 @@
 import { del, get, put } from "@vercel/blob";
+import { auth } from "@/lib/auth/server";
+import { cvFolder, ownsCvPath } from "@/lib/cv/file-owner";
+import { savedCvPath } from "@/lib/profile/server";
 
 // Keeps the learner's original CV file in a private Vercel Blob store, so it can be downloaded again
-// from the profile. Files are never public: they are read back only through this route.
+// from the profile. Files are never public: they are read back only through this route, by the account that owns them.
 // Vercel Functions take at most 4.5 MB per request body, so the file is sent as the raw body (no form
 // wrapper) and capped at 4.5 MB. Needs BLOB_READ_WRITE_TOKEN (or Vercel OIDC with a connected store).
 
 const MAX_FILE_BYTES = 4_500_000;
-const PREFIX = "cvs/";
 
 const fail = (error: string, status: number) => Response.json({ error }, { status });
 const configured = () => !!(process.env.BLOB_READ_WRITE_TOKEN || process.env.BLOB_STORE_ID);
@@ -35,13 +37,32 @@ function limited(key: string) {
 }
 const ipOf = (req: Request) => req.headers.get("x-forwarded-for")?.split(",")[0]?.trim() || req.headers.get("x-real-ip") || "local";
 
-/** Upload: raw file bytes as the body. Headers: x-cv-consent: yes, x-cv-owner: the learner's browser id. */
+/** The signed-in user's id, always from the session and never from the request */
+const sessionUser = async () => (await auth.getSession()).data?.user?.id ?? null;
+
+/** The requested file's path when it belongs to the signed-in user, otherwise the response to send */
+async function ownFile(req: Request): Promise<string | Response> {
+  try {
+    const userId = await sessionUser();
+    if (!userId) return fail("Sign in first.", 401);
+    const pathname = new URL(req.url).searchParams.get("p");
+    // Someone else's file gets the same answer as a missing one.
+    if (!validPath(pathname)) return fail("Not found.", 404);
+    const saved = pathname.startsWith(cvFolder(userId)) ? null : await savedCvPath(userId);
+    return ownsCvPath(userId, pathname, saved) ? pathname : fail("Not found.", 404);
+  } catch (e) {
+    console.error("[cv-file] owner check failed:", (e as Error).name);
+    return fail("We couldn't reach your file. Try again.", 503);
+  }
+}
+
+/** Upload: raw file bytes as the body, with the header x-cv-consent: yes. */
 export async function POST(req: Request) {
   if (!configured()) return fail("File storage is not set up.", 503);
   if (limited(ipOf(req))) return fail("Too many uploads. Wait a minute and try again.", 429);
   if (req.headers.get("x-cv-consent") !== "yes") return fail("Consent is needed to keep your CV.", 400);
-  const owner = req.headers.get("x-cv-owner") ?? "";
-  if (!/^[a-z0-9-]{8,64}$/.test(owner)) return fail("Invalid request.", 400);
+  const userId = await sessionUser().catch(() => null);
+  if (!userId) return fail("Sign in first.", 401);
   const declared = Number(req.headers.get("content-length") ?? 0);
   if (declared > MAX_FILE_BYTES) return fail("That file is over 4.5 MB.", 413);
 
@@ -52,7 +73,7 @@ export async function POST(req: Request) {
   if (!kind) return fail("Only PDF, Word (.docx) or text files can be kept.", 415);
 
   try {
-    const blob = await put(`${PREFIX}${owner}/cv.${kind.ext}`, Buffer.from(bytes), {
+    const blob = await put(`${cvFolder(userId)}cv.${kind.ext}`, Buffer.from(bytes), {
       access: "private",
       addRandomSuffix: true,
       contentType: kind.type,
@@ -64,11 +85,11 @@ export async function POST(req: Request) {
   }
 }
 
-/** Download a kept CV. The pathname has a random part only its owner's browser knows. */
+/** Download a kept CV. Owner only. */
 export async function GET(req: Request) {
   if (!configured()) return fail("File storage is not set up.", 503);
-  const pathname = new URL(req.url).searchParams.get("p");
-  if (!validPath(pathname)) return fail("Not found.", 404);
+  const pathname = await ownFile(req);
+  if (typeof pathname !== "string") return pathname;
   const result = await get(pathname, { access: "private" }).catch(() => null);
   if (!result || result.statusCode !== 200) return fail("Not found.", 404);
   const ext = pathname.split(".").pop();
@@ -82,11 +103,11 @@ export async function GET(req: Request) {
   });
 }
 
-/** Delete a kept CV (from "Delete CV data" or when a new CV replaces it). */
+/** Delete a kept CV (from "Delete CV data" or when a new CV replaces it). Owner only. */
 export async function DELETE(req: Request) {
   if (!configured()) return fail("File storage is not set up.", 503);
-  const pathname = new URL(req.url).searchParams.get("p");
-  if (!validPath(pathname)) return fail("Not found.", 404);
+  const pathname = await ownFile(req);
+  if (typeof pathname !== "string") return pathname;
   await del(pathname).catch((e) => console.error("[cv-file] delete failed:", (e as Error).message));
   return new Response(null, { status: 204 });
 }

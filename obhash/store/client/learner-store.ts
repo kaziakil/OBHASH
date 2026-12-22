@@ -53,8 +53,6 @@ interface LearnerState {
   cvProfile: (CvProfile & { readAt: string }) | null;
   /** The original file, kept privately in Blob storage */
   cvFile: CvFile | null;
-  /** Random id for this browser's learner, used to group their stored files */
-  ownerId: string;
   confirmedSkills: LearnerSkill[];
   targetRoleId: string | null;
   /** The learner's own skill order for each role (skill ids). Changes which gaps come first, never the score. */
@@ -139,18 +137,15 @@ function switchRole(s: LearnerState, roleId: string): Partial<LearnerState> {
   return { targetRoleId: roleId, progressByRole: byRole, ...next };
 }
 
-const newOwnerId = () => (typeof crypto !== "undefined" && crypto.randomUUID ? crypto.randomUUID() : `id-${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 12)}`);
-
 const order: AssistLevel[] = ["question", "hint", "explain"];
 
 export const useLearnerStore = create<LearnerState>()(
   persist(
     (set) => ({
       ...initialState,
-      ownerId: newOwnerId(),
       loadProfile: (userId, data) => set((s) => {
         const foreign = s.ownerUserId !== null && s.ownerUserId !== userId;
-        const base: LearnerState = foreign ? { ...s, ...initialState, ownerId: newOwnerId() } : s;
+        const base: LearnerState = foreign ? { ...s, ...initialState } : s;
         if (!data) return { ...base, ownerUserId: userId, signedIn: true };
         const { targetRoleId, ...rest } = data;
         return {
@@ -173,7 +168,7 @@ export const useLearnerStore = create<LearnerState>()(
       }),
       // A returning learner keeps their saved profile; a new one starts blank and goes through onboarding.
       signIn: (profile) => set((s) => (s.onboarded && s.profile?.name ? { signedIn: true } : { signedIn: true, profile, onboarded: false })),
-      signOut: () => set({ ...initialState, ownerId: newOwnerId() }),
+      signOut: () => set({ ...initialState }),
       completeOnboarding: (profile, targetRoleId) => set((s) => ({ profile, onboarded: true, ...(targetRoleId ? switchRole(s, targetRoleId) : {}) })),
       updateProfile: (p) => set((s) => ({ profile: s.profile ? { ...s.profile, ...p } : s.profile })),
       setCvConsent: (v) => set({ cvConsent: v }),
@@ -216,7 +211,7 @@ export const useLearnerStore = create<LearnerState>()(
       // Demo helper: lets a judge jump to the learner's state after the learning path.
       loadDemoProgress: () =>
         set({ completedModuleIds: ["m1", "m2", "m3", "m4", "m5", "m6", "m7", "m8", "m9", "m10", "m11", "m12"], minutesSpent: 760 }),
-      reset: () => set({ ...initialState, ownerId: newOwnerId() }),
+      reset: () => set({ ...initialState }),
     }),
     {
       name: "obhash-learner",
@@ -233,7 +228,6 @@ export const useLearnerStore = create<LearnerState>()(
         s.cvProfile = s.cvProfile ?? null;
         s.cvFile = s.cvFile ?? null;
         s.skillOrder = s.skillOrder ?? {};
-        s.ownerId = s.ownerId ?? newOwnerId();
         return s;
       },
     },
