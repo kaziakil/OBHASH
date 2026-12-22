@@ -27,7 +27,7 @@ export default function Privacy() {
       <h2>Services that handle your data</h2>
       <ul>
         <li><strong>Neon</strong> runs our database and sign-in. <strong>Google</strong> confirms who you are when you sign in.</li>
-        <li><strong>Vercel</strong> hosts the site, stores CV files and passes AI requests to the companies that run the AI models.</li>
+        <li><strong>Vercel</strong> hosts the site, stores CV files, checks for bots when you use the contact form, and passes AI requests to the companies that run the AI models.</li>
         <li><strong>AI model providers</strong> receive the text of your CV when you ask us to read it. We remove email addresses, phone numbers and links from that text first. When you use the assistant, they receive your messages, your name, and a summary of your profile, skills and scores.</li>
         <li><strong>Your browser&rsquo;s speech service</strong> turns your voice into text if you speak your interview answers. Some browsers send the audio to their maker to do this.</li>
       </ul>
