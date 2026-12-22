@@ -29,7 +29,7 @@ export function HeaderAuth() {
         // eslint-disable-next-line @next/next/no-img-element
         <img src={image} alt={name ?? "Your profile"} width={36} height={36} referrerPolicy="no-referrer" style={{ width: 36, height: 36, borderRadius: "50%", objectFit: "cover" }} />
       ) : (
-        <span aria-label={name ?? "Your profile"} style={{ width: 36, height: 36, borderRadius: "50%", display: "inline-flex", alignItems: "center", justifyContent: "center", background: "#e5e5e5", fontWeight: 600 }}>{initial}</span>
+        <span role="img" aria-label={name ?? "Your profile"} style={{ width: 36, height: 36, borderRadius: "50%", display: "inline-flex", alignItems: "center", justifyContent: "center", background: "#e5e5e5", fontWeight: 600 }}>{initial}</span>
       )}
       <motion.span whileHover={{ y: -1 }} whileTap={{ scale: 0.96 }} style={{ display: "inline-flex" }}>
         <Link className="btn btn-w hdr-cta" href="/dashboard" style={{ height: 40, fontSize: 15, padding: "0 16px", whiteSpace: "nowrap" }}>Dashboard</Link>

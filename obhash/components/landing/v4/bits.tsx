@@ -12,6 +12,16 @@ export function Ic({ d, size = 14, stroke = "currentColor", sw = 2.4, fill = "no
   );
 }
 
+/** Pauses the movement that never stops by itself. Hidden when the visitor already asked for reduced motion. */
+export function MotionToggle({ paused, onToggle, className = "" }: { paused: boolean; onToggle: () => void; className?: string }) {
+  return (
+    <button type="button" className={`mo-btn ${className}`} onClick={onToggle}>
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d={paused ? "M8 5v14l11-7z" : "M6 5h4v14H6zM14 5h4v14h-4z"} /></svg>
+      {paused ? "Play motion" : "Pause motion"}
+    </button>
+  );
+}
+
 export const P = {
   doc: ["M14 3H6v18h12V7z", "M14 3v4h4M9 13h6M9 17h4"],
   docS: ["M14 3H6v18h12V7z", "M14 3v4h4"],

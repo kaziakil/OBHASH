@@ -158,7 +158,7 @@ export default function VoiceInterviewPage() {
                   id="vi-lang" value={lang} onChange={(e) => setLang(e.target.value)} disabled={listening}
                   className="h-9 border border-input bg-background px-2 text-sm focus-visible:outline-2 focus-visible:outline-ring"
                 >
-                  {LANGUAGES.map((l) => <option key={l.code} value={l.code}>{l.label}</option>)}
+                  {LANGUAGES.map((l) => <option key={l.code} value={l.code} lang={l.code === "bn-BD" ? "bn" : undefined}>{l.label}</option>)}
                 </select>
               </div>
               {supported && (
@@ -178,7 +178,7 @@ export default function VoiceInterviewPage() {
             <div className="mt-4 grid gap-1.5">
               <Label htmlFor="vi-answer">Your answer {supported ? "(edit the transcript before sending)" : "(type it here)"}</Label>
               <Textarea
-                id="vi-answer" rows={5} value={current ? current.answer : transcript} disabled={Boolean(current)}
+                id="vi-answer" lang={lang} rows={5} value={current ? current.answer : transcript} disabled={Boolean(current)}
                 onChange={(e) => setTranscript(e.target.value)} onKeyDown={(e) => { if (e.key === "Enter" && (e.ctrlKey || e.metaKey) && !listening) { e.preventDefault(); send(); } }} aria-keyshortcuts="Control+Enter Meta+Enter" placeholder="Your words appear here"
               />
             </div>

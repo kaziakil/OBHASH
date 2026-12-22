@@ -78,7 +78,7 @@ export default function RemindersPage() {
           </div>
           <div className="mt-4 grid gap-1.5">
             <Label htmlFor="rm-time">Time</Label>
-            <select id="rm-time" value={prefs.time} onChange={(e) => setPrefs((p) => ({ ...p, time: e.target.value }))} className="h-9 w-32 border bg-background px-2 text-sm">
+            <select id="rm-time" value={prefs.time} onChange={(e) => setPrefs((p) => ({ ...p, time: e.target.value }))} className="h-9 w-32 border border-input bg-background px-2 text-sm">
               {TIMES.map((t) => <option key={t}>{t}</option>)}
             </select>
           </div>

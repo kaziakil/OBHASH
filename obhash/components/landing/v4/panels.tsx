@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { motion } from "motion/react";
 import { CtaParallax } from "./cta-parallax";
-import { Cursor, Faq, Ic, P, Rail, Reel, SHead, Say, StackCards, Wordmark } from "./bits";
+import { Cursor, Faq, Ic, P, Rail, Reel, SHead, Say, StackCards, Wordmark, MotionToggle } from "./bits";
 
 const G = "#15803d";
 const flex = { display: "flex", alignItems: "center" } as const;
@@ -212,7 +212,7 @@ const faqs: [string, string][] = [
 const fl = { color: "#d4d4d4", textDecoration: "none" } as const;
 const col = { display: "flex", flexDirection: "column", gap: 9 } as const;
 
-export function Part2() {
+export function Part2({ paused, onToggle }: { paused: boolean; onToggle: () => void }) {
   return (
     <>
       <section className="sec-pad" style={{ padding: "100px 0 140px", borderTop: "1px solid #ededed" }}>
@@ -221,6 +221,7 @@ export function Part2() {
           <div style={{ display: "flex", flexDirection: "column", gap: 8 }} role="img" aria-label="Data sources and payment partners: O*NET, ESCO, Lightcast Open Skills, open courseware, bKash, Nagad, Rocket, UddoktaPay, card and internet banking">
             <Row items={top} /><Row items={bot} rev />
           </div>
+          <MotionToggle paused={paused} onToggle={onToggle} className="mo-rows" />
           <div className="wrap" style={{ display: "flex", flexDirection: "column", gap: 40, alignItems: "center" }}>
             <p className="inl" data-reveal>
               {feats.map(([d, t]) => <span key={t}><Ic d={d} size={20} stroke="#15803d" sw={2} />{t}</span>)}

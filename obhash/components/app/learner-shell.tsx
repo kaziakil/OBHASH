@@ -200,7 +200,7 @@ export function LearnerShell({ children }: { children: React.ReactNode }) {
           ) : (
             <button
               ref={chatButton} type="button" onClick={() => setChatOpen(true)} aria-label="Open assistant"
-              className="fixed bottom-4 right-4 z-40 flex items-center gap-2 bg-primary px-4 py-3 text-sm font-medium text-primary-foreground shadow-lg hover:bg-primary/90 xl:hidden"
+              className="fixed bottom-4 right-4 z-40 flex items-center gap-2 bg-primary px-4 py-3 text-sm font-medium text-primary-foreground shadow-lg hover:bg-[color-mix(in_oklab,var(--primary),black_15%)] xl:hidden"
             >
               <Sparkles className="size-4" aria-hidden />Assistant
             </button>

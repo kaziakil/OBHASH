@@ -73,7 +73,7 @@ function CtaScene() {
             <Headline size="clamp(40px,3.6vw,68px)" />
           </motion.div>
 
-          <motion.div style={{ y: numY, display: "flex", alignItems: "baseline", gap: 14 }} aria-label={`Readiness ${shown} out of 100`}>
+          <motion.div style={{ y: numY, display: "flex", alignItems: "baseline", gap: 14 }} role="img" aria-label={`Readiness ${shown} out of 100`}>
             <span
               className={ready ? "gt-d" : undefined}
               style={{ fontSize: "clamp(120px,13vw,210px)", fontWeight: 600, letterSpacing: "-.05em", lineHeight: 0.9, fontVariantNumeric: "tabular-nums", color: ready ? undefined : "#fafafa", transition: "color .3s" }}

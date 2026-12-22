@@ -376,7 +376,7 @@ export function Assistant({ className, onClose, variant = "panel" }: { className
       <form onSubmit={submit} className={cn(full ? "mx-auto w-full max-w-3xl px-4 pb-4" : "border-t p-2")}>
         <div
           className={cn(
-            "flex items-end gap-2 border bg-background shadow-sm transition-colors focus-within:border-primary focus-within:ring-1 focus-within:ring-primary",
+            "flex items-end gap-2 border border-input bg-background shadow-sm transition-colors focus-within:border-primary focus-within:ring-1 focus-within:ring-primary",
             full ? "rounded-[28px] py-2 pl-5 pr-2" : "rounded-[20px] py-1.5 pl-3 pr-1.5",
           )}
           onClick={(e) => (e.currentTarget.querySelector("textarea") as HTMLTextAreaElement | null)?.focus()}
@@ -394,7 +394,7 @@ export function Assistant({ className, onClose, variant = "panel" }: { className
               <Square className="size-3.5 fill-current" aria-hidden />
             </button>
           ) : (
-            <button type="submit" disabled={!input.trim()} aria-label="Send" className={cn("flex shrink-0 items-center justify-center rounded-full bg-primary text-primary-foreground hover:bg-primary/90 disabled:bg-muted disabled:text-muted-foreground", full ? "size-10" : "size-8")}>
+            <button type="submit" disabled={!input.trim()} aria-label="Send" className={cn("flex shrink-0 items-center justify-center rounded-full bg-primary text-primary-foreground hover:bg-[color-mix(in_oklab,var(--primary),black_15%)] disabled:bg-muted disabled:text-muted-foreground", full ? "size-10" : "size-8")}>
               <ArrowUp className="size-4" strokeWidth={2.5} aria-hidden />
             </button>
           )}
