@@ -6,16 +6,11 @@ What is not done yet, what we fixed, and how we tested. Last updated 22 Dec 2026
 
 | # | What is left | Why it matters | WCAG | Who |
 |---|---|---|---|---|
-| 1 | Listen to the described film and approve it, mainly how the voice says "OBHASH" and the web address | The film shows scores and screens that the voice never mentions. The described version and transcript are built, but nobody has approved the sound | 1.2.3, 1.2.5 | Team |
-| 2 | Connect the contact form to a real inbox, then update the accessibility statement | The statement is built at `/accessibility`, but people cannot report a barrier because the form sends nothing | Good practice | Build, Team |
-| 3 | Test sign-in, onboarding, the test and the assistant with NVDA and VoiceOver | Nobody has listened to the app with a real screen reader | 4.1.2, 4.1.3 | Expert or team |
-| 4 | Test in Safari and Firefox | All our checks ran in Chrome | Several | Team |
-| 5 | Check captions on the videos that lessons link to | We only know that our own film has captions | 1.2.2 | Team |
-| 6 | Check that chart colours reach 3:1 contrast | Fields, buttons and icons were checked, charts were not | 1.4.11 | Build |
+| 1 | Test sign-in, onboarding, the test and the assistant with NVDA and VoiceOver | We checked in Chrome what a screen reader would be given, and fixed what we found. Nobody has listened with a real one yet. NVDA needs Windows and VoiceOver needs an Apple device | 4.1.2, 4.1.3 | Expert or team |
 
 ## Done
 
-We found 13 problems in two rounds of testing. These 11 are fixed. The other two are numbers 1 and 2 in the list above.
+We found 19 problems. All 19 are fixed.
 
 | # | Problem | Who it affects | WCAG | Level | Fix |
 |---|---|---|---|---|---|
@@ -30,6 +25,14 @@ We found 13 problems in two rounds of testing. These 11 are fixed. The other two
 | 9 | When the role list fails to load, "Try again" works only with a mouse | Keyboard users | 2.1.1 | A | Move the button out of the list |
 | 10 | In Settings, focus is lost when deleting data fails | Keyboard and screen reader users | 2.4.3 | A | Keep focus on the button |
 | 11 | On the contact page, focus is lost after "Send another" | Keyboard and screen reader users | 2.4.3 | A | Move focus to the name field |
+| 12 | Some chart colours were too faint, such as the "Before" bars in the progress report (1.95:1). The dashboard goal line was the same green as the bars | Low-vision users | 1.4.11 | AA | Darker or lighter colours, at 3:1 or more, and a black goal line |
+| 13 | The film shows scores and screens that the voice never mentions | Blind and low-vision visitors | 1.2.3, 1.2.5 | A, AA | A described version and a transcript on `/accessibility`. The team listened to it and approved it on 22 Dec 2026 |
+| 14 | There was no accessibility statement and no way to report a barrier | Everyone who hits a barrier | Good practice | - | A statement at `/accessibility`, and a contact form that saves messages to our database |
+| 15 | The assistant's reply was announced again at every new word, about 30 times for one reply | Screen reader users | 4.1.3 | AA | Announce the reply once, when it is finished |
+| 16 | While a CV was read, the progress message repeated every 2 seconds. "Remove file" lost focus | Keyboard and screen reader users | 2.4.3, 4.1.3 | A, AA | Announce it once, and keep focus in place |
+| 17 | The role and skill fields lost their names while their lists were open | Screen reader users | 4.1.2 | A | Keep the name on the field |
+| 18 | On phones, the three steps on the chat page had no text for screen readers | Screen reader users | 1.1.1 | A | Give each step a name |
+| 19 | Some home page headings had the wrong level, and some pricing cells were read as "Yearly Save 44%" run together or as a bare dash | Screen reader users | 1.3.1 | A | Correct the levels and the wording |
 
 ## Checks after the fixes
 
@@ -41,6 +44,11 @@ We found 13 problems in two rounds of testing. These 11 are fixed. The other two
 | Focus after each fixed action | Lands on a heading, a field, the conversation or the button just used |
 | Described film in Chrome | Plays, seeks and shows its captions. The transcript matches the script |
 | Borders and icons of fields and buttons on 12 pages at 3:1 | Pass. The few flagged by the script were checked by hand |
+| Chart colours: dashboard, readiness, progress report, interviews and home page | 3.29:1 or higher. 3:1 is needed |
+| Safari and Firefox | Checked by hand by the team on 22 Dec 2026. Looks good, with small flaws that were not written down. The automated checks ran only in Chrome |
+| Captions on lesson videos | Checked by hand by the team on 22 Dec 2026. Captions work |
+| Contact form in Chrome | One real test message was saved, then deleted. Errors are announced and typed text is kept. After sending, focus moves to the thank-you heading |
+| What a screen reader is given, in Chrome: public pages, onboarding, the test, chat, CV, portfolio and Settings | Names, order, focus and announcements checked. This predicts what is spoken. It is not a test with NVDA or VoiceOver |
 | Type check and lint | No errors |
 | Production build | Passes |
 
@@ -67,7 +75,7 @@ Failures such as a rejected sign-in were simulated. The errors were not produced
 
 The signed-in pages were tested with a made-up learner and faked replies in a separate browser. No real account or saved data was used.
 
-**Not tested:** real screen readers (NVDA, JAWS, VoiceOver), Safari and Firefox, voice control, and lessons on other websites. A person still has to do these.
+**Not tested:** real screen readers (NVDA, JAWS, VoiceOver), voice control, and lessons on other websites beyond their video captions. A person still has to do these.
 
 ## What already passes
 

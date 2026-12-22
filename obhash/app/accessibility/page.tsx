@@ -13,12 +13,13 @@ export default function Accessibility() {
       <h2>What we aim for</h2>
       <p>OBHASH SkillBridge is designed for WCAG 2.1 level AA, a public standard for accessible websites. That is our target. It has not been confirmed by anyone outside our team.</p>
       <h2>What we have checked</h2>
-      <p>We did these checks ourselves in December 2026, using Chrome:</p>
+      <p>We did these checks ourselves in December 2026. All but the last used Chrome:</p>
       <ul>
         <li>An automated scan of our public and signed-in pages.</li>
         <li>Moving through the signed-in pages with the Tab key.</li>
         <li>Reading the signed-in pages on a screen 320 pixels wide, which is like zooming in to 400% on a laptop.</li>
         <li>Text contrast and wider text spacing.</li>
+        <li>Looking through the site by hand in Safari and Firefox.</li>
       </ul>
       <h2>What can help you</h2>
       <ul>
@@ -29,9 +30,9 @@ export default function Accessibility() {
       <h2>Known limits</h2>
       <ul>
         <li>We have not tested with a screen reader such as NVDA, JAWS or VoiceOver.</li>
-        <li>We have not tested in Safari or Firefox, or with voice control.</li>
+        <li>We have not tested with voice control. Our detailed checks have not been repeated in Safari or Firefox.</li>
         <li>No outside expert has audited the site.</li>
-        <li>Lessons link to videos and articles on other websites. We have not checked those, and some may have no captions.</li>
+        <li>Lessons link to videos and articles on other websites. We checked that captions work on the lesson videos, but not the rest of those websites.</li>
       </ul>
       <h2>Reporting a problem</h2>
       <p>If something on this site is hard or impossible for you to use, tell us on the <Link href="/contact">contact page</Link> and choose &ldquo;Report a problem&rdquo;. Say which page it was and what went wrong. You do not need an account.</p>
