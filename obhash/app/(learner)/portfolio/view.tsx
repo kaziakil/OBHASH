@@ -3,7 +3,7 @@
 import { itemMotion, motion, Presence } from "@/components/app/motion";
 import { useState } from "react";
 import { BadgeCheckIcon } from "lucide-react";
-import { DemoBadge, PageHeader } from "@/components/app/ui-bits";
+import { DemoBadge, PAGE_TITLE_ID, PageHeader } from "@/components/app/ui-bits";
 import { SkillChip } from "@/components/next-v1/skill-chip";
 import { useMySkills } from "@/components/next-v1/use-my-skills";
 import { Button } from "@/components/ui/button";
@@ -13,6 +13,7 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Switch } from "@/components/ui/switch";
 import { Textarea } from "@/components/ui/textarea";
+import { focusSoon } from "@/lib/focus-soon";
 import { useLearnerStore } from "@/store/client/learner-store";
 import { usePortfolio } from "@/store/queries";
 
@@ -82,7 +83,7 @@ export default function PortfolioPage() {
       <ConfirmDialog
         open={!!removing} onOpenChange={(o) => { if (!o) setRemoving(null); }} title="Remove this work sample?" action="Remove"
         text={`"${removing?.title ?? ""}" will be deleted from this browser. It cannot be undone.`}
-        onConfirm={() => { if (removing) removePortfolioItem(removing.id); }}
+        onConfirm={() => { if (!removing) return; removePortfolioItem(removing.id); focusSoon(PAGE_TITLE_ID); }}
       />
 
       <Dialog open={open} onOpenChange={setOpen}>

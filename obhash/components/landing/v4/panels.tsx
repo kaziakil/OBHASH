@@ -257,9 +257,9 @@ export function SiteFooter() {
             <div style={{ display: "flex", justifyContent: "space-between", alignItems: "flex-start", gap: 48, flexWrap: "wrap", fontSize: 15 }}>
               <p style={{ margin: 0, maxWidth: 360, fontSize: 18, lineHeight: 1.5, color: "#d4d4d4", letterSpacing: "-.01em" }}>From CV to proven job-readiness. AI coaches you, but your score is earned without AI.</p>
               <nav aria-label="Footer" style={{ display: "flex", gap: 72, flexWrap: "wrap" }}>
-                <div style={col}><span style={{ color: "#8f8f8f", fontSize: 13 }}>Product</span><Link href="/pricing" style={fl}>Pricing</Link><Link href="/verify" style={fl}>Verify a result</Link><Link href="/sign-in" style={fl}>Sign in</Link></div>
-                <div style={col}><span style={{ color: "#8f8f8f", fontSize: 13 }}>Resources</span><Link href="/docs" style={fl}>Docs</Link><Link href="/docs#scoring" style={fl}>Scoring method</Link></div>
-                <div style={col}><span style={{ color: "#8f8f8f", fontSize: 13 }}>Company</span><Link href="/contact" style={fl}>Contact</Link><Link href="/privacy" style={fl}>Privacy</Link><Link href="/terms" style={fl}>Terms</Link></div>
+                <div style={col}><span style={{ color: "#a3a3a3", fontSize: 13 }}>Product</span><Link href="/pricing" style={fl}>Pricing</Link><Link href="/verify" style={fl}>Verify a result</Link><Link href="/sign-in" style={fl}>Sign in</Link></div>
+                <div style={col}><span style={{ color: "#a3a3a3", fontSize: 13 }}>Resources</span><Link href="/docs" style={fl}>Docs</Link><Link href="/docs#scoring" style={fl}>Scoring method</Link></div>
+                <div style={col}><span style={{ color: "#a3a3a3", fontSize: 13 }}>Company</span><Link href="/contact" style={fl}>Contact</Link><Link href="/accessibility" style={fl}>Accessibility</Link><Link href="/privacy" style={fl}>Privacy</Link><Link href="/terms" style={fl}>Terms</Link></div>
               </nav>
             </div>
             <Wordmark text="OBHASH" />
@@ -275,7 +275,7 @@ export function SiteFooter() {
 // Standards we work to. Neither is certified or audited, so the wording must not say "compliant" or "certified".
 // GDPR stays "Working towards" until the gaps on /privacy are closed (deleting the sign-in account, a working contact).
 const badges: { name: string; note: string; icon: string[]; href?: string }[] = [
-  { name: "WCAG 2.1 AA", note: "Designed for", icon: ["M12 5.6h.01", "M7 9.2l5 1 5-1", "M12 10.2v3.6M9.4 18.4l2.6-4.6 2.6 4.6"] },
+  { name: "WCAG 2.1 AA", note: "Designed for", icon: ["M12 5.6h.01", "M7 9.2l5 1 5-1", "M12 10.2v3.6M9.4 18.4l2.6-4.6 2.6 4.6"], href: "/accessibility" },
   { name: "GDPR", note: "Working towards", icon: ["M9.2 11V9a2.8 2.8 0 0 1 5.6 0v2", "M7.8 11h8.4v6H7.8z"], href: "/privacy" },
 ];
 

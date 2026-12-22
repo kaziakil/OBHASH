@@ -1,11 +1,14 @@
 import { cn } from "@/lib/utils";
 
+/** The page heading: where focus goes when the control just used is gone. */
+export const PAGE_TITLE_ID = "page-title";
+
 export function PageHeader({ eyebrow, title, intro, actions }: { eyebrow?: string; title: string; intro?: string; actions?: React.ReactNode }) {
   return (
     <header className="mb-6 flex flex-wrap items-end justify-between gap-3">
       <div className="min-w-0">
         {eyebrow && <p className="text-xs font-medium uppercase tracking-wide text-primary">{eyebrow}</p>}
-        <h1 className="font-heading text-2xl font-semibold tracking-tight sm:text-3xl">{title}</h1>
+        <h1 id={PAGE_TITLE_ID} tabIndex={-1} className="font-heading outline-none text-2xl font-semibold tracking-tight sm:text-3xl">{title}</h1>
         {intro && <p className="mt-1 max-w-2xl text-sm text-muted-foreground">{intro}</p>}
       </div>
       {actions && <div className="flex flex-wrap gap-2">{actions}</div>}

@@ -154,7 +154,8 @@ export function CvReader({
 
       <div className="flex flex-col-reverse items-stretch gap-3 sm:flex-row sm:items-center sm:justify-end">
         {footer}
-        <Button type="button" size="lg" className="h-11 sm:px-8" disabled={!ready} onClick={read}>
+        {/* Can still be focused while busy, so a keyboard user keeps their place if reading fails. */}
+        <Button type="button" size="lg" className="h-11 sm:px-8 data-disabled:opacity-50" disabled={!ready} focusableWhenDisabled={!!busy} onClick={read}>
           {busy ? <><Loader2 className="size-4 animate-spin" aria-hidden />{busy === "reading" ? "Reading your CV…" : "Finding your skills…"}</> : <><Check className="size-4" aria-hidden />Read my CV</>}
         </Button>
       </div>
@@ -181,6 +182,15 @@ export function forgetFile(f: CvFile | null) {
 
 /** Onboarding step: read the CV, then review every skill before anything is saved. */
 export function CvStep({ onDone, onSkip, result, setResult }: { onDone: (r: CvReadResult) => void; onSkip: () => void; result: CvReadResult | null; setResult: (r: CvReadResult | null) => void }) {
+  const heading = useRef<HTMLHeadingElement>(null);
+  const reviewing = !!result;
+  const was = useRef(reviewing);
+  // The form and the review replace each other: move focus to the new heading, which also reads out the result.
+  useEffect(() => {
+    if (was.current === reviewing) return;
+    was.current = reviewing;
+    heading.current?.focus();
+  }, [reviewing]);
 
   const skills = useSkills();
   const name = (id: string) => skills.data?.find((s) => s.id === id)?.name ?? id;
@@ -190,7 +200,7 @@ export function CvStep({ onDone, onSkip, result, setResult }: { onDone: (r: CvRe
     return (
       <div className="space-y-5">
         <div>
-          <h1 tabIndex={-1} className="font-heading outline-none text-2xl font-semibold sm:text-3xl">
+          <h1 ref={heading} tabIndex={-1} className="font-heading outline-none text-2xl font-semibold sm:text-3xl">
             {result.skills.length ? <>We found {result.skills.length} skill{result.skills.length === 1 ? "" : "s"}</> : "We read your CV"}
           </h1>
           <p className="mt-1 text-sm text-muted-foreground">
@@ -217,7 +227,7 @@ export function CvStep({ onDone, onSkip, result, setResult }: { onDone: (r: CvRe
                     {name(s.id)}
                     <span className="text-[11px] font-normal text-muted-foreground">{confidenceLabel(s.confidence)}</span>
                   </span>
-                  <span className="mt-0.5 block truncate text-xs text-muted-foreground">“{s.evidence}”</span>
+                  <span className="mt-0.5 block break-words text-xs text-muted-foreground">“{s.evidence}”</span>
                 </span>
               </label>
             </li>
@@ -236,7 +246,7 @@ export function CvStep({ onDone, onSkip, result, setResult }: { onDone: (r: CvRe
   return (
     <div className="space-y-5">
       <div>
-        <h1 tabIndex={-1} className="font-heading outline-none text-2xl font-semibold sm:text-3xl">Start with your CV</h1>
+        <h1 ref={heading} tabIndex={-1} className="font-heading outline-none text-2xl font-semibold sm:text-3xl">Start with your CV</h1>
         <p className="mt-1 text-sm text-muted-foreground">We read it to find the skills you already have and fill in the next step for you. No CV? You can skip this.</p>
       </div>
       <CvReader onResult={setResult} footer={<Button type="button" variant="ghost" size="lg" className="h-11" onClick={onSkip}>I don&apos;t have a CV</Button>} />

@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { useState } from "react";
+import { useRef, useState } from "react";
 import { AnimatePresence, motion } from "motion/react";
 import { SimplePage } from "./simple-page";
 
@@ -11,6 +11,7 @@ const label = { display: "flex", flexDirection: "column", gap: 8, fontSize: 15, 
 
 export function ContactPage() {
   const [sent, setSent] = useState(false);
+  const again = useRef(false); // true after "Send another", so the first page load leaves focus alone
   return (
     <SimplePage eyebrow="Contact" title="Talk to us" intro="Questions about your score, a partnership, or something that looks wrong? Send a note and we will get back to you.">
       <div className="g2" style={{ display: "grid", gridTemplateColumns: "minmax(0,1.3fr) minmax(0,.7fr)", gap: 48, alignItems: "start" }}>
@@ -19,11 +20,11 @@ export function ContactPage() {
             <motion.div key="ok" initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} style={{ borderRadius: 16, padding: 28, background: "#f0fdf4", boxShadow: "inset 0 0 0 1px #bbf7d0" }}>
               <h2 tabIndex={-1} ref={(el) => el?.focus()} style={{ marginTop: 0 }}>Thanks, we have your message.</h2>
               <p>This demo build does not send email yet, so nothing left your browser. In the live product, replies come within two working days.</p>
-              <button type="button" className="btn btn-w" onClick={() => setSent(false)}>Send another</button>
+              <button type="button" className="btn btn-w" onClick={() => { again.current = true; setSent(false); }}>Send another</button>
             </motion.div>
           ) : (
             <motion.form key="f" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} onSubmit={(e) => { e.preventDefault(); setSent(true); }} style={{ display: "flex", flexDirection: "column", gap: 18 }}>
-              <label style={label}>Your name<input required name="name" autoComplete="name" style={field} /></label>
+              <label style={label}>Your name<input ref={(el) => { if (el && again.current) { again.current = false; el.focus(); } }} required name="name" autoComplete="name" style={field} /></label>
               <label style={label}>Email<input required type="email" name="email" autoComplete="email" style={field} /></label>
               <label style={label}>Topic
                 <select name="topic" style={selectStyle} defaultValue="Learner question">

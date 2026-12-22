@@ -3,8 +3,9 @@
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useSyncExternalStore } from "react";
-import { PageHeader } from "@/components/app/ui-bits";
+import { PAGE_TITLE_ID, PageHeader } from "@/components/app/ui-bits";
 import { RoleSearch } from "@/components/app/role-search";
+import { focusSoon } from "@/lib/focus-soon";
 import { cn } from "@/lib/utils";
 import { useLearnerStore } from "@/store/client/learner-store";
 import { useRole, useRoleSearch } from "@/store/queries";
@@ -28,7 +29,7 @@ export default function RolesPage() {
         <RoleSearch onSelect={(r) => router.push(`/roles/${r.id}`)} />
       </div>
       <h2 className="mb-3 font-heading text-lg font-semibold">{targetRoleId && current.data ? "Your target and popular roles" : "Popular roles"}</h2>
-      {main.isError && <p role="alert" className="text-sm">We couldn&rsquo;t load roles. <button type="button" onClick={() => main.refetch()} className="text-primary underline underline-offset-2">Try again</button></p>}
+      {main.isError && <p role="alert" className="text-sm">We couldn&rsquo;t load roles. <button type="button" onClick={() => { main.refetch(); focusSoon(PAGE_TITLE_ID); }} className="text-primary underline underline-offset-2">Try again</button></p>}
       <div aria-live="polite" aria-atomic="true">{main.isLoading && <p className="text-sm text-muted-foreground">Loading roles…</p>}</div>
       <ul className="grid gap-3 sm:grid-cols-2">
         {cards.map((r) => {

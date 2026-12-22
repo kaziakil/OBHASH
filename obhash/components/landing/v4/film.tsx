@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import Link from "next/link";
 import { useReducedMotion } from "motion/react";
 import { Ic, P } from "./bits";
 
@@ -69,6 +70,7 @@ export function Film({ paused }: { paused: boolean }) {
               </div>
             )}
           </div>
+          <Link className="film-alt" href="/accessibility#film">Audio-described version and transcript</Link>
         </div>
       </div>
     </section>

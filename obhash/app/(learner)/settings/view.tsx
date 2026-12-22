@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { useState } from "react";
+import { useRef, useState } from "react";
 import { PageHeader } from "@/components/app/ui-bits";
 import { authClient } from "@/lib/auth/client";
 import { Button } from "@/components/ui/button";
@@ -28,14 +28,17 @@ export default function SettingsPage() {
   const [confirm, setConfirm] = useState(false);
   const [deleting, setDeleting] = useState(false);
   const [deleteFailed, setDeleteFailed] = useState(false);
+  const deleteSent = useRef(false); // state updates too late to stop a second click in the same tick
 
   // The account copy goes first: if only the browser were cleared, the data would come back at the next visit.
   const deleteAll = async () => {
+    if (deleteSent.current) return;
+    deleteSent.current = true;
     setDeleting(true);
     setDeleteFailed(false);
     const ok = await deleteSavedProfile();
     setDeleting(false);
-    if (!ok) { setDeleteFailed(true); return; }
+    if (!ok) { deleteSent.current = false; setDeleteFailed(true); return; }
     reset();
     window.location.assign("/"); // a full load, so saving starts fresh for the next profile
   };
@@ -104,7 +107,7 @@ export default function SettingsPage() {
           {deleteFailed && <p role="alert" className="text-sm text-destructive">We couldn&apos;t delete your data. Nothing was removed. Try again.</p>}
           <DialogFooter>
             <Button variant="outline" onClick={() => setConfirm(false)}>Cancel</Button>
-            <Button variant="destructive" disabled={deleting} onClick={deleteAll}>{deleting ? "Deleting…" : "Delete everything"}</Button>
+            <Button variant="destructive" aria-disabled={deleting} className="aria-disabled:opacity-50" onClick={deleteAll}>{deleting ? "Deleting…" : "Delete everything"}</Button>
           </DialogFooter>
         </DialogContent>
       </Dialog>

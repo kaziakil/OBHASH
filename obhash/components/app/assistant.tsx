@@ -135,7 +135,10 @@ export function Assistant({ className, onClose, variant = "panel" }: { className
   const { messages, setMessages, sendMessage, addToolOutput, status, stop, error, clearError } = useChat({ chat: getChat() });
   const [input, setInput] = useState("");
   const list = useRef<HTMLDivElement>(null);
+  const talk = useRef<HTMLDivElement>(null);
   const box = useRef<HTMLTextAreaElement>(null);
+  // The button just pressed goes away: keep focus in the conversation, not the text box, which would open a phone's keyboard.
+  const focusTalk = () => talk.current?.focus({ preventScroll: true });
   const inputId = useId();
   // Grow the input with its text, up to its max height, then scroll inside it.
   const grow = (el: HTMLTextAreaElement) => { el.style.height = "auto"; el.style.height = `${el.scrollHeight}px`; };
@@ -154,6 +157,7 @@ export function Assistant({ className, onClose, variant = "panel" }: { className
     setMessages([]);
     clearError();
     sessionStorage.removeItem(SAVE_KEY);
+    focusTalk();
   }
 
   useEffect(() => { list.current?.scrollTo({ top: list.current.scrollHeight, behavior: "smooth" }); }, [messages, status]);
@@ -251,18 +255,22 @@ export function Assistant({ className, onClose, variant = "panel" }: { className
     const s = useLearnerStore.getState();
     s.setTargetRole(role.id);
     addToolOutput({ tool: "set_target_role", toolCallId: p.toolCallId, output: `Target role is now ${role.title}. That role's saved progress is loaded.${role.hasTest ? "" : " Its test is being prepared, so there is no test to take yet."}` });
+    focusTalk();
   }
 
   function decide(p: ToolPart, approve: boolean) {
     const tool = p.type.slice(5) as ToolName;
     if (!approve) {
       addToolOutput({ tool, toolCallId: p.toolCallId, output: DECLINED });
+      focusTalk();
       return;
     }
     try {
       addToolOutput({ tool, toolCallId: p.toolCallId, output: run(tool, p.input) });
+      focusTalk();
     } catch (e) {
       addToolOutput({ tool, toolCallId: p.toolCallId, state: "output-error", errorText: (e as Error).message });
+      focusTalk(); // the card is replaced by its error, so its buttons are gone too
     }
   }
 
@@ -272,6 +280,12 @@ export function Assistant({ className, onClose, variant = "panel" }: { className
       setMessages(messages.map((m) => ({ ...m, parts: m.parts.map((p) => (isPending(p) ? { ...p, state: "output-available", output: SKIPPED } as typeof p : p)) })));
     }
     sendMessage({ text });
+  }
+
+  /** Sends a suggested reply. */
+  function pick(text: string) {
+    send(text);
+    focusTalk();
   }
 
   function submit(e?: React.FormEvent) {
@@ -308,7 +322,7 @@ export function Assistant({ className, onClose, variant = "panel" }: { className
       </header>
 
       <div ref={list} className={cn("min-h-0 flex-1 overflow-y-auto", full ? "px-4 py-6 text-[15px]" : "p-3 text-sm")} aria-live={messages.length ? "polite" : "off"}>
-       <div className={cn("space-y-3", col)}>
+       <div ref={talk} tabIndex={-1} role="group" aria-label="Conversation" className={cn("space-y-3 outline-none", col)}>
         {messages.length === 0 && (
           <div className={cn("space-y-3", full && "pt-[8vh]")}>
             {full && <p className="font-heading text-2xl font-semibold tracking-tight sm:text-3xl">Hi{firstName ? ` ${firstName}` : ""}! 👋</p>}
@@ -317,7 +331,7 @@ export function Assistant({ className, onClose, variant = "panel" }: { className
             </p>
             <div className="flex flex-col items-start gap-1.5">
               {welcome.choices.map((t) => (
-                <button key={t} type="button" onClick={() => send(t)} className="group flex items-center gap-2 rounded-full border border-primary/30 bg-background px-4 py-1.5 text-left hover:border-primary hover:bg-primary/5">
+                <button key={t} type="button" onClick={() => pick(t)} className="group flex items-center gap-2 rounded-full border border-primary/30 bg-background px-4 py-1.5 text-left hover:border-primary hover:bg-primary/5">
                   {t}<ArrowRight aria-hidden className="size-4 shrink-0 text-primary transition-transform group-hover:translate-x-0.5" />
                 </button>
               ))}
@@ -333,7 +347,7 @@ export function Assistant({ className, onClose, variant = "panel" }: { className
                   ? <p key={i} className="max-w-[85%] whitespace-pre-wrap rounded-[18px] rounded-br-[6px] bg-primary px-3.5 py-2 text-primary-foreground">{p.text}</p>
                   : <div key={i} className="max-w-[90%] rounded-[18px] rounded-bl-[6px] bg-muted px-3.5 py-2.5">
                       {/* Choices are clickable only on the latest reply, and not while a reply is streaming. */}
-                      <AssistantMarkdown text={p.text} onPick={m.id === last?.id && !busy ? (t) => send(t) : undefined} />
+                      <AssistantMarkdown text={p.text} onPick={m.id === last?.id && !busy ? pick : undefined} />
                     </div>;
               }
               if (!p.type.startsWith("tool-")) return null;

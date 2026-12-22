@@ -6,8 +6,9 @@ import { Briefcase, Check, Download, FileText, GraduationCap, Minus, Plus } from
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
-import { PageHeader } from "@/components/app/ui-bits";
+import { PAGE_TITLE_ID, PageHeader } from "@/components/app/ui-bits";
 import { forgetFile } from "@/components/app/cv-reader";
+import { focusSoon } from "@/lib/focus-soon";
 import { cn } from "@/lib/utils";
 import { radioKeys } from "@/lib/radio-keys";
 import { ConfirmDialog } from "@/components/app/confirm-dialog";
@@ -215,7 +216,7 @@ export default function ProfilePage() {
               <ConfirmDialog
                 open={confirmCv} onOpenChange={setConfirmCv} title="Delete your CV data?" action="Delete CV data"
                 text="This removes your CV file and the work history, education and skills list we read from it. It cannot be undone. Your confirmed skills stay."
-                onConfirm={() => { forgetFile(cvFile); setCvFile(null); setCvProfile(null); }}
+                onConfirm={() => { forgetFile(cvFile); setCvFile(null); setCvProfile(null); focusSoon(PAGE_TITLE_ID); }}
               />
             </div>
           </div>

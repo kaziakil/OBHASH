@@ -209,7 +209,7 @@ export default function OnboardingPage() {
                   <p className="mt-1 text-sm text-muted-foreground">We build your test and learning path around this role. Not sure? Pick the closest one. The assistant can help you compare and switch later, and your progress is kept.</p>
                 </div>
                 <div className="space-y-2">
-                  <RoleSearch id="onboarding-role" label="Target role" onSelect={(r) => setRoleId(r.id)} />
+                  <RoleSearch id="onboarding-role" label="Target role" errorId={err(!!roleId) ? "role-err" : undefined} onSelect={(r) => setRoleId(r.id)} />
                   {roleId && <ChosenRole roleId={roleId} />}
                   {err(!!roleId) && <p id="role-err" data-err className="text-xs text-destructive">Choose a target role.</p>}
                 </div>
