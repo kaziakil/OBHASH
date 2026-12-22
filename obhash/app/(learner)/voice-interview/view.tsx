@@ -123,7 +123,7 @@ export default function VoiceInterviewPage() {
         </p>
       )}
 
-      {interview.isLoading && <p className="text-sm text-muted-foreground">Loading questions</p>}
+      {interview.isLoading && <p role="status" className="text-sm text-muted-foreground">Loading questions</p>}
 
       {done ? (
         <section className="border bg-card p-5" aria-live="polite">

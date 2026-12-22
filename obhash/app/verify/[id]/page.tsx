@@ -11,7 +11,7 @@ async function Verify({ params }: { params: PageProps<"/verify/[id]">["params"] 
 
 export default function VerifyPage({ params }: PageProps<"/verify/[id]">) {
   return (
-    <Suspense fallback={<div className="p-8 text-sm text-muted-foreground">Loading…</div>}>
+    <Suspense fallback={<div role="status" className="p-8 text-sm text-muted-foreground">Loading…</div>}>
       <Verify params={params} />
     </Suspense>
   );

@@ -49,7 +49,7 @@ function RoleChoice({ query, onPick }: { query: string; onPick: (r: Role) => voi
   const list = found.data ?? [];
   const exact = list.find((r) => r.title.toLowerCase() === query.trim().toLowerCase());
   if (found.isError) return <p role="alert" className="mt-1 text-sm">I couldn&rsquo;t look up roles right now. Try again in a moment.</p>;
-  if (found.isLoading) return <p className="mt-1 text-sm text-muted-foreground">Looking for “{query}”…</p>;
+  if (found.isLoading) return <p role="status" className="mt-1 text-sm text-muted-foreground">Looking for “{query}”…</p>;
   if (!list.length) return <p className="mt-1 text-sm">No job found for “{query}”. Tell me another title.</p>;
   if (exact) {
     return (

@@ -6,7 +6,7 @@ export const instant = false;
 
 export default function LearnerLayout({ children }: { children: React.ReactNode }) {
   return (
-    <Suspense fallback={<div className="flex min-h-screen items-center justify-center text-sm text-muted-foreground">Loading…</div>}>
+    <Suspense fallback={<div role="status" className="flex min-h-screen items-center justify-center text-sm text-muted-foreground">Loading…</div>}>
       <LearnerShell>{children}</LearnerShell>
     </Suspense>
   );

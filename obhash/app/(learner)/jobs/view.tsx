@@ -84,7 +84,7 @@ export default function JobsPage() {
         <DemoBadge>Sample listings</DemoBadge>
       </div>
 
-      {jobs.isLoading && <p className="text-sm text-muted-foreground">Loading jobs</p>}
+      {jobs.isLoading && <p role="status" className="text-sm text-muted-foreground">Loading jobs</p>}
       <ul className="grid gap-3">
         <Presence>
         {ranked.map(({ job, matched, missing, pct }) => (

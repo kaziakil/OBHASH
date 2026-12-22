@@ -25,7 +25,7 @@ export default function RolePage() {
     if (focus) document.getElementById(focus)?.focus();
   }, [focus, skillOrder]);
 
-  if (role.isLoading) return <p className="text-sm text-muted-foreground">Loading…</p>;
+  if (role.isLoading) return <p role="status" className="text-sm text-muted-foreground">Loading…</p>;
   if (role.isError) {
     return (
       <p role="alert" className="text-sm">

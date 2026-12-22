@@ -63,7 +63,7 @@ export default function PivotsPage() {
       ) : near.isError ? (
         <p role="alert" className="text-sm">We couldn&rsquo;t load roles. <button type="button" onClick={() => near.refetch()} className="text-primary underline underline-offset-2">Try again</button></p>
       ) : near.isLoading ? (
-        <p className="text-sm text-muted-foreground">Finding roles…</p>
+        <p role="status" className="text-sm text-muted-foreground">Finding roles…</p>
       ) : near.data?.length ? (
         <ol className="grid gap-4 md:grid-cols-3">
           {near.data.map((r, i) => <RoleCard key={r.id} role={r} rank={i + 1} isTarget={r.id === targetRoleId} />)}

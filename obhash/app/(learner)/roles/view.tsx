@@ -29,7 +29,7 @@ export default function RolesPage() {
       </div>
       <h2 className="mb-3 font-heading text-lg font-semibold">{targetRoleId && current.data ? "Your target and popular roles" : "Popular roles"}</h2>
       {main.isError && <p role="alert" className="text-sm">We couldn&rsquo;t load roles. <button type="button" onClick={() => main.refetch()} className="text-primary underline underline-offset-2">Try again</button></p>}
-      {main.isLoading && <p className="text-sm text-muted-foreground">Loading roles…</p>}
+      {main.isLoading && <p role="status" className="text-sm text-muted-foreground">Loading roles…</p>}
       <ul className="grid gap-3 sm:grid-cols-2">
         {cards.map((r) => {
           const selected = r.id === targetRoleId;

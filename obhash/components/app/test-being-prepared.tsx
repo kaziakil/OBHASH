@@ -29,6 +29,6 @@ export function ChooseRoleAgain() {
 /** What to show while a role's test, path or interview has not loaded: loading, no role chosen, or "being prepared". */
 export function MissingContent({ roleId, loading, what }: { roleId: string | null; loading: boolean; what: string }) {
   if (!roleId) return <ChooseRoleAgain />;
-  if (loading) return <p className="text-sm text-muted-foreground">Loading {what}…</p>;
+  if (loading) return <p role="status" className="text-sm text-muted-foreground">Loading {what}…</p>;
   return <TestBeingPrepared roleId={roleId} />;
 }

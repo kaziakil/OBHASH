@@ -202,7 +202,7 @@ export default function VideoInterviewPage() {
         actions={<InterviewModes active="video" />}
       />
 
-      {interview.isLoading && <p className="text-sm text-muted-foreground">Loading questions…</p>}
+      {interview.isLoading && <p role="status" className="text-sm text-muted-foreground">Loading questions…</p>}
 
       {done ? (
         <section ref={bottom as React.RefObject<HTMLDivElement | null>} className="border bg-card p-5" aria-labelledby="vsum">
