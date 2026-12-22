@@ -36,7 +36,7 @@ export function SkillTable({ before, after, skillName }: { before: Record<string
                 <TableCell className="font-medium">{skillName(id)}</TableCell>
                 <TableCell className="min-w-24">
                   <div className="text-xs tabular-nums">{b}</div>
-                  <Bar value={b} label={`${skillName(id)}, before`} className="h-1.5 [&>div]:bg-muted-foreground/50" />
+                  <Bar value={b} label={`${skillName(id)}, before`} className="h-1.5 [&>div]:bg-muted-foreground" />
                 </TableCell>
                 <TableCell className="min-w-24">
                   <div className="text-xs tabular-nums">{a}</div>

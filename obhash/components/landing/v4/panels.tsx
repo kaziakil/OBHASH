@@ -29,7 +29,7 @@ function Gap() {
             <span style={{ fontSize: 13, color: "#dcfce7" }}>Recommended next</span>
             <span style={{ fontSize: 28, lineHeight: 1.1, letterSpacing: "-.03em" }}>Your next skill is SQL.</span>
             <div aria-hidden="true" style={{ display: "flex", alignItems: "flex-end", gap: 6, height: 44 }}>
-              {[[100, 1], [72, .6], [54, .45], [38, .3], [22, .2]].map(([h, o]) => <span key={h} data-bar style={{ flex: 1, height: `${h}%`, borderRadius: 4, background: `rgba(255,255,255,${o})`, transformOrigin: "bottom" }} />)}
+              {[[100, 1], [72, .9], [54, .82], [38, .75], [22, .7]].map(([h, o]) => <span key={h} data-bar style={{ flex: 1, height: `${h}%`, borderRadius: 4, background: `rgba(255,255,255,${o})`, transformOrigin: "bottom" }} />)}
             </div>
             <span style={{ fontSize: 13, color: "#dcfce7" }}>SQL, Power BI, Excel, Statistics, Python · how often each is asked for</span>
             <span style={{ display: "flex", justifyContent: "space-between", alignItems: "center", background: "#0a0a0a", borderRadius: 10, padding: "11px 12px", fontSize: 14 }}>Start module 1<Ic d={P.arrow} size={16} stroke="#fff" sw={2} /></span>
@@ -132,8 +132,8 @@ function Prove() {
                 {upl.map(([n, a, b]) => (
                   <div key={n} style={{ ...flex, gap: 10 }}><span style={{ width: 96 }}>{n}</span>
                     <span style={{ flex: 1, height: 7, borderRadius: 99, background: "#f0f0f0", position: "relative", overflow: "hidden" }}>
-                      <span style={{ position: "absolute", inset: `0 ${100 - a}% 0 0`, background: "#bbf7d0" }} />
-                      <span data-fill style={{ position: "absolute", left: `${a}%`, right: `${100 - b}%`, top: 0, bottom: 0, borderRadius: "0 99px 99px 0", background: G, transformOrigin: "left" }} />
+                      <span style={{ position: "absolute", inset: `0 ${100 - a}% 0 0`, background: "#737373" }} />
+                      <span data-fill style={{ position: "absolute", left: `calc(${a}% + 2px)`, right: `${100 - b}%`, top: 0, bottom: 0, borderRadius: "0 99px 99px 0", background: G, transformOrigin: "left" }} />
                     </span><b>{a} → {b}</b></div>
                 ))}
               </div>

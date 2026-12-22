@@ -254,7 +254,7 @@ export default function VideoInterviewPage() {
                 </div>
               )}
               {camOn && (
-                <div className="absolute inset-x-3 bottom-3 h-1.5 bg-white/20" role="meter" aria-label="Microphone level" aria-valuemin={0} aria-valuemax={100} aria-valuenow={level}>
+                <div className="absolute inset-x-3 bottom-3 h-1.5 bg-black/70" role="meter" aria-label="Microphone level" aria-valuemin={0} aria-valuemax={100} aria-valuenow={level}>
                   <div className="h-full bg-green-500 transition-[width] duration-100" style={{ width: `${level}%` }} />
                 </div>
               )}

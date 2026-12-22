@@ -104,19 +104,19 @@ function Meter({ fill, shown }: { fill: MotionValue<string> | string; shown: num
         {ready ? "✓ Above the hiring line" : "Employers hire from about 70"}
       </span>
       <div style={{ position: "relative", height: 10, borderRadius: 99, background: "#1f1f1f", boxShadow: "inset 0 0 0 1px #2a2a2a" }}>
-        <motion.div className="m-fill" style={{ width: fill, height: "100%", borderRadius: 99, background: "linear-gradient(90deg,#166534,#22c55e 70%,#4ade80)", boxShadow: "0 0 24px rgba(74,222,128,.45)" }} />
-        <span aria-hidden="true" className="m-hire" style={{ position: "absolute", left: pos(HIRE), top: -10, bottom: -10, width: 2, background: ready ? "#4ade80" : "#525252", transition: "background .3s" }} />
+        <motion.div className="m-fill" style={{ width: fill, height: "100%", borderRadius: 99, background: "linear-gradient(90deg,#15803d,#22c55e 70%,#4ade80)", boxShadow: "0 0 24px rgba(74,222,128,.45)" }} />
+        <span aria-hidden="true" className="m-hire" style={{ position: "absolute", left: pos(HIRE), top: -10, bottom: -10, width: 2, background: ready ? "#4ade80" : "#737373", transition: "background .3s" }} />
         {marks.map((m, i) => {
           const passed = shown >= m.at;
           return (
-            <span key={m.label} aria-hidden="true" className={`m-dot m-dot-${i}`} style={{ position: "absolute", left: pos(m.at), top: "50%", width: 14, height: 14, borderRadius: 99, transform: "translate(-50%,-50%)", background: passed ? "#4ade80" : "#0a0a0a", boxShadow: `0 0 0 2px ${passed ? "#4ade80" : "#404040"}`, transition: "background .25s, box-shadow .25s" }} />
+            <span key={m.label} aria-hidden="true" className={`m-dot m-dot-${i}`} style={{ position: "absolute", left: pos(m.at), top: "50%", width: 14, height: 14, borderRadius: 99, transform: "translate(-50%,-50%)", background: passed ? "#4ade80" : "#0a0a0a", boxShadow: `0 0 0 2px ${passed ? "#4ade80" : "#737373"}`, transition: "background .25s, box-shadow .25s" }} />
           );
         })}
       </div>
       {marks.map((m) => {
         const passed = shown >= m.at;
         return (
-          <span key={m.label} className="m-lab" style={{ position: "absolute", left: pos(m.at), top: 62, transform: "translateX(-50%)", textAlign: "center", whiteSpace: "nowrap", opacity: passed ? 1 : 0.7, transition: "opacity .25s" }}>
+          <span key={m.label} className="m-lab" style={{ position: "absolute", left: pos(m.at), top: 62, transform: "translateX(-50%)", textAlign: "center", whiteSpace: "nowrap", opacity: passed ? 1 : 0.85, transition: "opacity .25s" }}>
             <span style={{ display: "block", fontSize: 15, fontWeight: 500, color: "#e5e5e5" }}>{m.label}</span>
             <span style={{ display: "block", fontSize: 13, color: "#a3a3a3" }}>{m.sub}</span>
           </span>
@@ -125,7 +125,7 @@ function Meter({ fill, shown }: { fill: MotionValue<string> | string; shown: num
       {/* Phones: the dots sit too close for labels under each one, so they are listed as a key instead. */}
       <ol className="m-key" aria-label="Steps">
         {marks.map((m) => (
-          <li key={m.label} style={{ opacity: shown >= m.at ? 1 : 0.7 }}>
+          <li key={m.label} style={{ opacity: shown >= m.at ? 1 : 0.85 }}>
             <span style={{ display: "block", fontSize: 14, fontWeight: 500, color: "#e5e5e5" }}>{m.label}</span>
             <span style={{ display: "block", fontSize: 12, color: "#a3a3a3" }}>{m.sub}</span>
           </li>
