@@ -40,9 +40,9 @@ function Eyebrow() {
 
 function Headline({ size }: { size: string }) {
   return (
-    <h4 style={{ fontSize: size, lineHeight: 1.04, letterSpacing: "-.03em", margin: 0 }}>
+    <h2 style={{ fontSize: size, lineHeight: 1.04, letterSpacing: "-.03em", margin: 0 }}>
       Find out how ready you are, <span className="gt-d">then prove it.</span>
-    </h4>
+    </h2>
   );
 }
 
@@ -73,7 +73,7 @@ function CtaScene() {
             <Headline size="clamp(40px,3.6vw,68px)" />
           </motion.div>
 
-          <motion.div style={{ y: numY, display: "flex", alignItems: "baseline", gap: 14 }} role="img" aria-label={`Readiness ${shown} out of 100`}>
+          <motion.div style={{ y: numY, display: "flex", alignItems: "baseline", gap: 14 }} aria-hidden="true">
             <span
               className={ready ? "gt-d" : undefined}
               style={{ fontSize: "clamp(120px,13vw,210px)", fontWeight: 600, letterSpacing: "-.05em", lineHeight: 0.9, fontVariantNumeric: "tabular-nums", color: ready ? undefined : "#fafafa", transition: "color .3s" }}
@@ -98,7 +98,10 @@ function CtaScene() {
 function Meter({ fill, shown }: { fill: MotionValue<string> | string; shown: number }) {
   const ready = shown >= HIRE;
   return (
-    <div style={{ width: "100%", maxWidth: 880, position: "relative", paddingTop: 34, paddingBottom: 58 }}>
+    <>
+    {/* Stands in for the score above and the meter, which change while scrolling and repeat the steps. */}
+    <p className="sr-only">Example: a readiness score rises from {FROM} to {TO} out of 100, above the {HIRE} or so that employers hire from. The steps are {marks.map((m) => `${m.label} (${m.sub})`).join(", ")}.</p>
+    <div aria-hidden="true" style={{ width: "100%", maxWidth: 880, position: "relative", paddingTop: 34, paddingBottom: 58 }}>
       {/* hiring line label */}
       <span className="m-hire" style={{ position: "absolute", left: pos(HIRE), top: 0, transform: "translateX(-50%)", fontSize: 13, whiteSpace: "nowrap", color: ready ? "#4ade80" : "#a3a3a3", transition: "color .3s" }}>
         {ready ? "✓ Above the hiring line" : "Employers hire from about 70"}
@@ -132,6 +135,7 @@ function Meter({ fill, shown }: { fill: MotionValue<string> | string; shown: num
         ))}
       </ol>
     </div>
+    </>
   );
 }
 
@@ -140,7 +144,7 @@ function CtaStatic() {
     <div className="wrap cta-static" style={{ maxWidth: 1100, display: "flex", flexDirection: "column", alignItems: "center", gap: 36, paddingTop: 110, paddingBottom: 110, textAlign: "center" }}>
       <Eyebrow />
       <Headline size="clamp(38px,8vw,60px)" />
-      <div style={{ display: "flex", alignItems: "baseline", gap: 10 }}>
+      <div aria-hidden="true" style={{ display: "flex", alignItems: "baseline", gap: 10 }}>
         <span className="gt-d" style={{ fontSize: "clamp(96px,26vw,150px)", fontWeight: 600, letterSpacing: "-.05em", lineHeight: 0.9 }}>{TO}</span>
         <span style={{ fontSize: 18, color: "#a3a3a3" }}>/ 100 · from {FROM}</span>
       </div>

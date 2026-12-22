@@ -50,7 +50,7 @@ export function PricingPage() {
                   return (
                     <button key={l} type="button" aria-pressed={on} onClick={() => setYearly(i === 1)} style={{ all: "unset", cursor: "pointer", position: "relative", padding: "10px 22px", fontSize: 15, borderRadius: 99, color: on ? "#fff" : "#404040", transition: "color .25s" }}>
                       {on && <motion.span layoutId="bill" transition={{ type: "spring", stiffness: 400, damping: 32 }} style={{ position: "absolute", inset: 0, borderRadius: 99, background: "#0a0a0a" }} />}
-                      <span style={{ position: "relative" }}>{l}{i === 1 && <span style={{ marginLeft: 8, fontSize: 12, color: on ? "#4ade80" : "#14532d" }}>Save 44%</span>}</span>
+                      <span style={{ position: "relative" }}>{i === 1 ? `${l} ` : l}{i === 1 && <span style={{ marginLeft: 4, fontSize: 12, color: on ? "#4ade80" : "#14532d" }}>Save 44%</span>}</span>
                     </button>
                   );
                 })}
@@ -89,7 +89,7 @@ export function PricingPage() {
                 <table style={{ width: "100%", borderCollapse: "collapse", fontSize: 16, minWidth: 640 }}>
                   <thead><tr>{["", "Free", "Readiness pass", "Plus"].map((h) => <th key={h} scope="col" style={{ textAlign: "left", padding: "14px 12px", fontWeight: 500, color: "#737373", borderBottom: "1px solid #e5e5e5" }}>{h || <span className="sr-only">Feature</span>}</th>)}</tr></thead>
                   <tbody>{compare.map(([k, ...v]) => (
-                    <tr key={k}><th scope="row" style={{ textAlign: "left", padding: "16px 12px", fontWeight: 500, borderBottom: "1px solid #f0f0f0" }}>{k}</th>{v.map((c, i) => <td key={i} style={{ padding: "16px 12px", borderBottom: "1px solid #f0f0f0", color: c === "—" ? "#737373" : "#0a0a0a" }}>{c}</td>)}</tr>
+                    <tr key={k}><th scope="row" style={{ textAlign: "left", padding: "16px 12px", fontWeight: 500, borderBottom: "1px solid #f0f0f0" }}>{k}</th>{v.map((c, i) => <td key={i} style={{ padding: "16px 12px", borderBottom: "1px solid #f0f0f0", color: c === "—" ? "#737373" : "#0a0a0a" }}>{c === "—" ? <><span aria-hidden="true">—</span><span className="sr-only">Not included</span></> : c}</td>)}</tr>
                   ))}</tbody>
                 </table>
               </div>

@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { motion } from "motion/react";
 import { CtaParallax } from "./cta-parallax";
-import { Cursor, Faq, Ic, P, Rail, Reel, SHead, Say, StackCards, Wordmark, MotionToggle } from "./bits";
+import { Cursor, Faq, Ic, P, Rail, Reel, Mock, SHead, Say, StackCards, Wordmark, MotionToggle } from "./bits";
 
 const G = "#15803d";
 const flex = { display: "flex", alignItems: "center" } as const;
@@ -13,7 +13,8 @@ function Gap() {
     <section id="gap">
       <SHead step={1}>Find the gap</SHead>
       <div className="panel" data-panel style={{ background: "radial-gradient(60% 90% at 0% 0%,#fde68a 0%,rgba(253,230,138,0) 70%),radial-gradient(60% 80% at 100% 100%,#86efac 0%,rgba(134,239,172,0) 70%),linear-gradient(115deg,#fef3c7,#f0fdf4 55%,#dcfce7)" }}>
-        <div className="stage" data-stage>
+        <p className="sr-only">Example screens: a sample CV with 12 skills found, 2 gaps for a Junior Data Analyst (SQL and Power BI), SQL suggested next, and a learning path of about 6 weeks.</p>
+        <div className="stage" data-stage aria-hidden="true">
           <div className="ui" style={{ left: 110, top: 30, width: 270 }}>
             <div style={{ ...flex, gap: 12 }}>
               <div aria-hidden="true" style={{ width: 38, height: 48, borderRadius: 6, background: "#fff", boxShadow: "0 0 0 1px #e5e5e5", padding: "7px 6px", boxSizing: "border-box", display: "flex", flexDirection: "column", gap: 3 }}>
@@ -45,10 +46,10 @@ function Gap() {
       <div className="wrap say-wrap" style={{ paddingTop: 140, paddingBottom: 150, display: "flex", flexDirection: "column", gap: 100 }}>
         <Say>Turn one CV into a clear plan, with every gap ranked by <span className="gt">what employers actually ask for.</span></Say>
         <StackCards items={[
-          { label: "Read your CV", text: "Upload a PDF or Word file, or paste the text. Every skill we find points back to the CV line it came from.", visual: <CvVisual /> },
-          { label: "Skills for 900+ jobs", text: "Search any job and see the skills it needs, grouped as core, important and useful, from the O*NET database.", visual: <DemandVisual /> },
+          { label: "Read your CV", text: "Upload a PDF or Word file, or paste the text. Every skill we find points back to the CV line it came from.", visual: <Mock alt="Example: three lines from a sample CV, each linked to the skill it shows, such as Excel or Statistics."><CvVisual /></Mock> },
+          { label: "Skills for 900+ jobs", text: "Search any job and see the skills it needs, grouped as core, important and useful, from the O*NET database.", visual: <Mock alt="Example: skills for a Junior Data Analyst. SQL and Excel are core, Power BI and Statistics important, Python useful. SQL and Power BI are missing from the CV. Sample from O*NET 31.1."><DemandVisual /></Mock> },
           { label: "Baseline test", text: "A short test sets your starting score for each skill, before any coaching.",
-            link: <Link href="/sign-in" style={{ fontSize: 16, fontWeight: 500 }}>Get your gap report →</Link>, visual: <BaselineVisual /> },
+            link: <Link href="/sign-in" style={{ fontSize: 16, fontWeight: 500 }}>Get your gap report →</Link>, visual: <Mock alt="Example: a 20-minute AI-free test with a score of 48 out of 100. Excel 66, Statistics 52, SQL 35, Power BI 30."><BaselineVisual /></Mock> },
         ]} />
       </div>
     </section>
@@ -61,7 +62,8 @@ function Learn() {
     <section className="dk" style={{ background: "#0a0a0a", color: "#fafafa" }}>
       <SHead dark step={2}>Learn</SHead>
       <div className="panel" data-panel style={{ background: "radial-gradient(55% 90% at 0% 100%,#4ade80 0%,rgba(74,222,128,0) 70%),radial-gradient(50% 70% at 100% 0%,#fef3c7 0%,rgba(254,243,199,0) 70%),linear-gradient(115deg,#bbf7d0,#dcfce7 50%,#f0fdf4)" }}>
-        <div className="stage" data-stage>
+        <p className="sr-only">Example screens: a free 12-minute SQL lesson, a chat where the coach answers with questions, a voice mock interview, and this week&apos;s 6 free lessons.</p>
+        <div className="stage" data-stage aria-hidden="true">
           <div className="ui" style={{ left: 50, top: 60, width: 280 }}>
             <div aria-hidden="true" style={{ height: 118, borderRadius: 12, background: "linear-gradient(135deg,#14532d,#0a0a0a)", position: "relative", overflow: "hidden" }}>
               <div style={{ position: "absolute", left: 14, top: 14, display: "flex", flexDirection: "column", gap: 5 }}><span style={{ height: 4, width: 90, background: "#4ade80", borderRadius: 2 }} /><span style={{ height: 3, width: 60, background: "rgba(255,255,255,.4)", borderRadius: 2 }} /><span style={{ height: 3, width: 74, background: "rgba(255,255,255,.4)", borderRadius: 2 }} /></div>
@@ -100,11 +102,11 @@ function Learn() {
       <div className="wrap say-wrap" style={{ paddingTop: 140, paddingBottom: 150, display: "flex", flexDirection: "column", gap: 100 }}>
         <Say>Learn with a coach that <span className="gt-d">asks before it explains,</span> so the thinking stays yours.</Say>
         <Reel items={[
-          { label: "Guide that acts for you", text: "Tell it what you can do or what to change. It shows the change, you approve, it's done. It never helps during tests.", visual: <GuideVisual /> },
-          { label: "Free resources first", text: "A path of free courses and videos, ordered for your gaps, with every link checked.", visual: <PathVisual /> },
+          { label: "Guide that acts for you", text: "Tell it what you can do or what to change. It shows the change, you approve, it's done. It never helps during tests.", visual: <Mock alt="Example: the learner names two skills, and the guide asks for approval before adding them."><GuideVisual /></Mock> },
+          { label: "Free resources first", text: "A path of free courses and videos, ordered for your gaps, with every link checked.", visual: <Mock alt="Example: week 2 of a 6-week path, with free SQL and Power BI lessons of 6 minutes to 2 hours."><PathVisual /></Mock> },
           { label: "Hints before answers", text: "The coach asks a question, then gives a hint, then explains. Never the other way round.",
-            link: <Link href="/sign-in" style={{ fontSize: 16, fontWeight: 500, color: "#4ade80" }}>Try the coach →</Link>, visual: <ChatVisual /> },
-          { label: "Practise out loud", text: "Mock interviews by text or voice, scored against the same skills.", visual: <InterviewVisual /> },
+            link: <Link href="/sign-in" style={{ fontSize: 16, fontWeight: 500, color: "#4ade80" }}>Try the coach →</Link>, visual: <Mock alt="Example: the coach gives one hint, and the learner works out that the answer is LEFT JOIN."><ChatVisual /></Mock> },
+          { label: "Practise out loud", text: "Mock interviews by text or voice, scored against the same skills.", visual: <Mock alt="Example: a spoken answer scored for clarity 78, structure 71 and SQL accuracy 64."><InterviewVisual /></Mock> },
         ]} />
       </div>
     </section>
@@ -117,7 +119,8 @@ function Prove() {
     <section>
       <SHead step={3}>Prove it</SHead>
       <div className="panel" data-panel style={{ background: "radial-gradient(55% 90% at 100% 0%,#bbf7d0 0%,rgba(187,247,208,0) 70%),radial-gradient(50% 80% at 0% 100%,#fde68a 0%,rgba(253,230,138,0) 65%),linear-gradient(115deg,#f0fdf4,#fafafa 50%,#dcfce7)" }}>
-        <div className="stage" data-stage>
+        <p className="sr-only">Example screens: an uplift report where a sample learner goes from 48 to 74 in 6 weeks, both tests AI-free, with integrity checks passed and three job matches of 78% to 86%.</p>
+        <div className="stage" data-stage aria-hidden="true">
           <div className="ui" style={{ left: 40, top: 50, width: 220 }}>
             <div style={{ ...flex, gap: 10 }}><span className="av" style={{ background: "#0a0a0a", color: "#4ade80" }}>SL</span><div><div style={{ fontWeight: 600 }}>Sample learner</div><div className="t">Junior Data Analyst</div></div></div>
             <div style={{ display: "flex", justifyContent: "space-between", alignItems: "flex-end" }}><div><div className="t">Before</div><div style={{ fontSize: 36, fontWeight: 600, letterSpacing: "-.03em", lineHeight: 1 }}>48</div></div><svg width="80" height="34" viewBox="0 0 80 34" aria-hidden="true"><path data-draw d="M2 30L18 26L34 28L50 16L66 12L78 4" fill="none" stroke={G} strokeWidth="2.5" strokeLinecap="round" /></svg></div>
@@ -160,18 +163,18 @@ function Prove() {
         <Say>A score employers can trust. Test again, track the change, and prove it <span className="gt">with AI switched off.</span></Say>
         <Rail items={[
           { label: "Coach locked", text: "A new version of the same test. The coach is unavailable until you submit.",
-            visual: <><div style={{ alignSelf: "flex-start", width: 72, height: 72, borderRadius: 20, background: "#0a0a0a", display: "flex", alignItems: "center", justifyContent: "center" }}><Ic d={P.lock} size={32} stroke="#4ade80" sw={2.2} /></div>
+            visual: <Mock alt="Example: an SQL re-assessment with 18:42 left and the coach unavailable."><div style={{ alignSelf: "flex-start", width: 72, height: 72, borderRadius: 20, background: "#0a0a0a", display: "flex", alignItems: "center", justifyContent: "center" }}><Ic d={P.lock} size={32} stroke="#4ade80" sw={2.2} /></div>
               <div style={{ display: "flex", alignItems: "center", gap: 12, padding: "14px 16px", borderRadius: 14, background: "#fff" }}><span className="dot" style={{ background: "#fef3c7" }}><Ic d={P.alert} stroke="#92400e" /></span><div><div style={{ fontWeight: 600 }}>Coach unavailable</div><div style={{ fontSize: 14, color: "#595959" }}>Opens again after you submit</div></div></div>
-              <div style={{ display: "flex", alignItems: "center", gap: 12, padding: "14px 16px", borderRadius: 14, background: "#fff", justifyContent: "space-between" }}><span>Re-assessment · SQL</span><b style={{ fontVariantNumeric: "tabular-nums" }}>18:42</b></div></> },
+              <div style={{ display: "flex", alignItems: "center", gap: 12, padding: "14px 16px", borderRadius: 14, background: "#fff", justifyContent: "space-between" }}><span>Re-assessment · SQL</span><b style={{ fontVariantNumeric: "tabular-nums" }}>18:42</b></div></Mock> },
           { label: "Integrity checks", text: "Tab and paste checks back up every score that counts.",
-            visual: <>{[["Tab switches", "0"], ["Paste events", "0"]].map(([k, v]) => (
+            visual: <Mock alt="Example: 0 tab switches, 0 paste events, all checks passed.">{[["Tab switches", "0"], ["Paste events", "0"]].map(([k, v]) => (
               <div key={k} style={{ display: "flex", alignItems: "center", gap: 12, padding: "14px 16px", borderRadius: 14, background: "#fff", justifyContent: "space-between" }}><span style={{ display: "flex", alignItems: "center", gap: 12 }}><span className="dot" style={{ background: "#dcfce7" }}><Ic d={P.check} stroke={G} sw={2.6} /></span>{k}</span><b>{v}</b></div>))}
-              <span style={{ fontSize: 14, color: G, fontWeight: 500 }}>All checks passed</span></> },
+              <span style={{ fontSize: 14, color: G, fontWeight: 500 }}>All checks passed</span></Mock> },
           { label: "Share your proof", text: "Send a verified uplift report anyone can check. Employers you opt in to see it next to your work.",
             link: <Link href="/verify/nadia-jda-1" style={{ fontSize: 16, fontWeight: 500, color: "#4ade80" }}>See an uplift report →</Link>,
-            visual: <><div style={{ display: "flex", alignItems: "baseline", gap: 12 }}><span style={{ fontSize: 64, fontWeight: 600, letterSpacing: "-.04em", lineHeight: 1, color: "#4ade80" }}>+26</span><span style={{ color: "#a3a3a3" }}>48 → 74</span></div>
+            visual: <Mock alt="Example: up 26 points, from 48 to 74, with 3 job matches above 75% fit."><div style={{ display: "flex", alignItems: "baseline", gap: 12 }}><span style={{ fontSize: 64, fontWeight: 600, letterSpacing: "-.04em", lineHeight: 1, color: "#4ade80" }}>+26</span><span style={{ color: "#a3a3a3" }}>48 → 74</span></div>
               
-              <div style={{ display: "flex", alignItems: "center", gap: 12, padding: "14px 16px", borderRadius: 14, background: "#171717" }}><span className="dot" style={{ background: "#0a0a0a", boxShadow: "inset 0 0 0 1px #262626" }}><Ic d={["M3 7h18v13H3z", "M8 7V4h8v3"]} stroke="#4ade80" /></span><span style={{ color: "#d4d4d4" }}>3 job matches above 75% fit</span></div></> },
+              <div style={{ display: "flex", alignItems: "center", gap: 12, padding: "14px 16px", borderRadius: 14, background: "#171717" }}><span className="dot" style={{ background: "#0a0a0a", boxShadow: "inset 0 0 0 1px #262626" }}><Ic d={["M3 7h18v13H3z", "M8 7V4h8v3"]} stroke="#4ade80" /></span><span style={{ color: "#d4d4d4" }}>3 job matches above 75% fit</span></div></Mock> },
         ]} />
       </div>
     </section>
@@ -217,7 +220,7 @@ export function Part2({ paused, onToggle }: { paused: boolean; onToggle: () => v
     <>
       <section className="sec-pad" style={{ padding: "100px 0 140px", borderTop: "1px solid #ededed" }}>
         <div style={{ display: "flex", flexDirection: "column", gap: 72 }}>
-          <h3 data-reveal className="partners-h" style={{ fontSize: "clamp(40px,3.2vw,64px)", lineHeight: 1.12, textAlign: "center", maxWidth: 680, margin: "0 auto", padding: "0 24px" }}>Open skills data plus the payments people already use.</h3>
+          <h2 data-reveal className="partners-h" style={{ fontSize: "clamp(40px,3.2vw,64px)", lineHeight: 1.12, textAlign: "center", maxWidth: 680, margin: "0 auto", padding: "0 24px" }}>Open skills data plus the payments people already use.</h2>
           <div style={{ display: "flex", flexDirection: "column", gap: 8 }} role="img" aria-label="Data sources and payment partners: O*NET, ESCO, Lightcast Open Skills, open courseware, bKash, Nagad, Rocket, UddoktaPay, card and internet banking">
             <Row items={top} /><Row items={bot} rev />
           </div>
@@ -235,7 +238,7 @@ export function Part2({ paused, onToggle }: { paused: boolean; onToggle: () => v
 
       <section className="sec-pad2" style={{ padding: "40px 0 160px" }}>
         <div className="wrap" style={{ display: "flex", flexDirection: "column", alignItems: "center", gap: 40 }}>
-          <h3 data-reveal style={{ fontSize: "clamp(32px,2.4vw,48px)" }}>Frequently asked questions</h3>
+          <h2 data-reveal style={{ fontSize: "clamp(32px,2.4vw,48px)" }}>Frequently asked questions</h2>
           <Faq items={faqs} />
         </div>
       </section>

@@ -35,7 +35,12 @@ export const P = {
   play: "M8 5v14l11-7z",
 };
 
-// Splits a sentence into word spans so GSAP can reveal it word by word on scroll.
+/** A made-up product screen. Screen readers get one sentence instead of its fake buttons and sample text. */
+export function Mock({ alt, children }: { alt: string; children: ReactNode }) {
+  return <><span className="sr-only">{alt}</span><div aria-hidden="true" style={{ display: "contents" }}>{children}</div></>;
+}
+
+// Splits a sentence into word spans so GSAP can reveal it word by word on scroll. Screen readers get the whole sentence.
 export function Say({ children }: { children: ReactNode }) {
   const walk = (node: ReactNode, key = "k"): ReactNode => {
     if (typeof node === "string")
@@ -45,10 +50,11 @@ export function Say({ children }: { children: ReactNode }) {
   const arr = Array.isArray(children) ? children : [children];
   return (
     <p className="say" data-say>
+      <span className="sr-only">{arr.map((c) => (typeof c === "string" ? c : (c as { props: { children: string } }).props.children)).join("")}</span>
       {arr.map((c, i) => {
-        if (typeof c === "string") return <span key={i}>{walk(c, `s${i}`)}</span>;
+        if (typeof c === "string") return <span key={i} aria-hidden="true">{walk(c, `s${i}`)}</span>;
         const el = c as { props: { className?: string; children: string } };
-        return <span key={i} className={el.props.className}>{walk(el.props.children, `g${i}`)}</span>;
+        return <span key={i} aria-hidden="true" className={el.props.className}>{walk(el.props.children, `g${i}`)}</span>;
       })}
     </p>
   );

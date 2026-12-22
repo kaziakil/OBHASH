@@ -161,7 +161,7 @@
 .lv4 .m-key{display:none}
 @media (max-width:560px){
 .lv4 .cta-static{padding-top:72px !important;padding-bottom:72px !important;gap:28px !important}
-.lv4 .cta-static h4{text-wrap:balance}
+.lv4 .cta-static h2{text-wrap:balance}
 .lv4 .cta-static .m-lab{display:none}
 .lv4 .cta-static div:has(> .m-key){padding-bottom:0 !important}
 .lv4 .cta-static .m-key{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;margin:24px 0 0;padding:0;list-style:none;text-align:center}
