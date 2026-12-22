@@ -187,3 +187,20 @@ model TestSession {
 
   @@index([learnerId, roleId, form])
 }
+
+/// A message from the contact form, for the team to read and answer. Written only by app/api/contact/route.ts;
+/// nothing in the app reads messages back.
+model ContactMessage {
+  id        String    @id @default(uuid(7))
+  name      String
+  email     String
+  /// learner | university | employer | problem
+  topic     String
+  message   String
+  createdAt DateTime  @default(now())
+  /// Set by the team once it has been answered
+  handledAt DateTime?
+
+  @@index([createdAt])
+  @@index([email, createdAt])
+}

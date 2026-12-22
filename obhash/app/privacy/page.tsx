@@ -16,6 +16,7 @@ export default function Privacy() {
         <li>Your test answers, scores and test times.</li>
         <li>Integrity signals during tests that count: how many times you switched tabs or pasted.</li>
         <li>Your learning progress, portfolio samples and settings.</li>
+        <li>Your name, email and message, if you use the contact form.</li>
         <li>Page visit statistics, collected with Vercel Web Analytics.</li>
       </ul>
       <h2>Why we use it</h2>
@@ -34,9 +35,9 @@ export default function Privacy() {
       <p>Other learners and employers cannot see your results. Public result pages and employer visibility are not live yet: the switches in Settings only save your choice, and the public result page shows sample data.</p>
       <h2>Keeping and deleting</h2>
       <p>We keep your data until you delete it. In <Link href="/settings">Settings</Link> you can download the data held in your browser, or delete your profile, CV, skills, test answers and scores from your account and your browser.</p>
-      <p>This does not remove your sign-in account (your name, email and photo). You cannot delete that in the app yet.</p>
+      <p>This does not remove your sign-in account (your name, email and photo), or messages you sent us from the contact page. You cannot delete those in the app yet. Ask us on the <Link href="/contact">contact page</Link>.</p>
       <h2>Questions</h2>
-      <p>The <Link href="/contact">contact page</Link> is a demo and does not send messages yet. We will add a working contact here before the full launch.</p>
+      <p>Send us your question on the <Link href="/contact">contact page</Link>. Your message is saved in our database for our team to read, and we use it only to answer you.</p>
     </SimplePage>
   );
 }

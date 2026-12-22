@@ -34,7 +34,7 @@ export default function Accessibility() {
         <li>Lessons link to videos and articles on other websites. We have not checked those, and some may have no captions.</li>
       </ul>
       <h2>Reporting a problem</h2>
-      <p>You cannot report a problem to us through this site yet. The <Link href="/contact">contact page</Link> is a demo and does not send messages. We will add a working contact here before the full launch.</p>
+      <p>If something on this site is hard or impossible for you to use, tell us on the <Link href="/contact">contact page</Link> and choose &ldquo;Report a problem&rdquo;. Say which page it was and what went wrong. You do not need an account.</p>
       <h2 id="film">Our film, with audio description</h2>
       <p>This version stops at each scene while a computer-generated voice describes what is on screen. It is longer than the film on the home page. The captions include the descriptions.</p>
       <video className="prose-film" controls playsInline preload="metadata" poster="/promo/obhash-promo-poster.jpg" width={1280} height={720} aria-label="OBHASH product film with audio description">
