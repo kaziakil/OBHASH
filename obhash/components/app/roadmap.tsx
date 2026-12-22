@@ -39,7 +39,7 @@ function Milestone({ state, href, label, sub }: { state: State; href: string; la
     <div className="relative z-10 flex justify-center">
       <Node state={state} href={href} className="w-full max-w-72 justify-center text-center">
         <span className="block">{label}</span>
-        <span className={cn("block text-xs font-normal", state === "done" ? "text-primary-foreground/80" : "text-muted-foreground")}>{sub}</span>
+        <span className={cn("block text-xs font-normal", state === "done" ? "text-primary-foreground/90" : "text-muted-foreground")}>{sub}</span>
       </Node>
     </div>
   );

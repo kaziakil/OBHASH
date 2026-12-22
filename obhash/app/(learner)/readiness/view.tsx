@@ -60,11 +60,11 @@ export default function ReadinessPage() {
           <div className="mt-4 space-y-4">
             <div>
               <div className="mb-1 flex justify-between text-sm"><span>CV skill match, counts 40%</span><strong>{r.cv}</strong></div>
-              <Bar value={r.cv} />
+              <Bar value={r.cv} label="CV skill match" />
             </div>
             <div>
               <div className="mb-1 flex justify-between text-sm"><span>Baseline assessment, AI-free, counts 60%</span><strong>{r.assessment}</strong></div>
-              <Bar value={r.assessment ?? 0} />
+              <Bar value={r.assessment ?? 0} label="Baseline assessment" />
             </div>
           </div>
           <p className="mt-4 text-sm text-muted-foreground">

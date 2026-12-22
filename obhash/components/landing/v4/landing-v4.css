@@ -79,6 +79,7 @@
 .lv4 .prose-lv4 p{margin:0 0 14px}
 .lv4 .prose-lv4 ul{margin:0 0 14px;padding-left:22px}
 .lv4 .prose-lv4 li{margin:6px 0}
+.lv4 .prose-lv4 p a,.lv4 .prose-lv4 li a{text-decoration:underline;text-underline-offset:3px}
 /* Header and hero on tablets and phones */
 @media (max-width:900px){
 .lv4 .hdr-act{margin-left:auto}

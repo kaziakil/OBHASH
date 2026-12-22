@@ -87,7 +87,7 @@ export default function SettingsPage() {
 
       <section className="border bg-card p-4" aria-labelledby="data-h">
         <h2 id="data-h" className="font-heading text-lg font-semibold">Your data</h2>
-        <p className="mt-1 text-sm text-muted-foreground">Your profile, CV details and skills are saved to your account. Test results, progress and settings are stored in this browser.</p>
+        <p className="mt-1 text-sm text-muted-foreground">Your profile, CV details, skills and test results are saved to your account. Learning progress, portfolio samples and settings are stored in this browser.</p>
         <div className="mt-3 flex flex-wrap gap-2">
           <Button variant="outline" onClick={exportData}>Export my data (JSON)</Button>
           <Button variant="destructive" onClick={() => setConfirm(true)}>Delete my CV and data</Button>

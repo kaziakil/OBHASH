@@ -26,7 +26,7 @@ function Gap() {
             ))}
           </div>
           <div className="ui" style={{ left: 200, top: 285, width: 290, background: G, borderColor: G, color: "#fff", padding: 22, gap: 14 }}>
-            <span style={{ fontSize: 13, color: "#bbf7d0" }}>Recommended next</span>
+            <span style={{ fontSize: 13, color: "#dcfce7" }}>Recommended next</span>
             <span style={{ fontSize: 28, lineHeight: 1.1, letterSpacing: "-.03em" }}>Your next skill is SQL.</span>
             <div aria-hidden="true" style={{ display: "flex", alignItems: "flex-end", gap: 6, height: 44 }}>
               {[[100, 1], [72, .6], [54, .45], [38, .3], [22, .2]].map(([h, o]) => <span key={h} data-bar style={{ flex: 1, height: `${h}%`, borderRadius: 4, background: `rgba(255,255,255,${o})`, transformOrigin: "bottom" }} />)}
@@ -256,9 +256,9 @@ export function SiteFooter() {
             <div style={{ display: "flex", justifyContent: "space-between", alignItems: "flex-start", gap: 48, flexWrap: "wrap", fontSize: 15 }}>
               <p style={{ margin: 0, maxWidth: 360, fontSize: 18, lineHeight: 1.5, color: "#d4d4d4", letterSpacing: "-.01em" }}>From CV to proven job-readiness. AI coaches you, but your score is earned without AI.</p>
               <nav aria-label="Footer" style={{ display: "flex", gap: 72, flexWrap: "wrap" }}>
-                <div style={col}><span style={{ color: "#737373", fontSize: 13 }}>Product</span><Link href="/pricing" style={fl}>Pricing</Link><Link href="/verify" style={fl}>Verify a result</Link><Link href="/sign-in" style={fl}>Sign in</Link></div>
-                <div style={col}><span style={{ color: "#737373", fontSize: 13 }}>Resources</span><Link href="/docs" style={fl}>Docs</Link><Link href="/docs#scoring" style={fl}>Scoring method</Link></div>
-                <div style={col}><span style={{ color: "#737373", fontSize: 13 }}>Company</span><Link href="/contact" style={fl}>Contact</Link><Link href="/privacy" style={fl}>Privacy</Link><Link href="/terms" style={fl}>Terms</Link></div>
+                <div style={col}><span style={{ color: "#8f8f8f", fontSize: 13 }}>Product</span><Link href="/pricing" style={fl}>Pricing</Link><Link href="/verify" style={fl}>Verify a result</Link><Link href="/sign-in" style={fl}>Sign in</Link></div>
+                <div style={col}><span style={{ color: "#8f8f8f", fontSize: 13 }}>Resources</span><Link href="/docs" style={fl}>Docs</Link><Link href="/docs#scoring" style={fl}>Scoring method</Link></div>
+                <div style={col}><span style={{ color: "#8f8f8f", fontSize: 13 }}>Company</span><Link href="/contact" style={fl}>Contact</Link><Link href="/privacy" style={fl}>Privacy</Link><Link href="/terms" style={fl}>Terms</Link></div>
               </nav>
             </div>
             <Wordmark text="OBHASH" />
@@ -272,7 +272,7 @@ export function SiteFooter() {
 
 // Right-hand screens for the Learn reel. Plain product UI, no decoration.
 function Bar2({ title, meta }: { title: string; meta: string }) {
-  return <div style={{ display: "flex", justifyContent: "space-between", padding: "14px 18px", borderBottom: "1px solid #262626", fontSize: 14 }}><span style={{ color: "#e5e5e5", fontWeight: 500 }}>{title}</span><span style={{ color: "#737373" }}>{meta}</span></div>;
+  return <div style={{ display: "flex", justifyContent: "space-between", padding: "14px 18px", borderBottom: "1px solid #262626", fontSize: 14 }}><span style={{ color: "#e5e5e5", fontWeight: 500 }}>{title}</span><span style={{ color: "#8f8f8f" }}>{meta}</span></div>;
 }
 
 function PathVisual() {
@@ -288,9 +288,9 @@ function PathVisual() {
       <Bar2 title="SQL · module 4" meta="Week 2 of 6" />
       <ol style={{ listStyle: "none", margin: 0, padding: "6px 0" }}>
         {rows.map(([t, k, m, st]) => (
-          <li key={t} style={{ display: "grid", gridTemplateColumns: "20px 1fr auto auto", gap: 14, alignItems: "center", padding: "12px 18px", color: st === "next" ? "#737373" : "#e5e5e5", background: st === "now" ? "#1c1c1c" : undefined }}>
+          <li key={t} style={{ display: "grid", gridTemplateColumns: "20px 1fr auto auto", gap: 14, alignItems: "center", padding: "12px 18px", color: st === "next" ? "#8f8f8f" : "#e5e5e5", background: st === "now" ? "#1c1c1c" : undefined }}>
             <span style={{ width: 14, height: 14, borderRadius: 4, boxShadow: st === "done" ? "none" : "inset 0 0 0 1.5px #525252", background: st === "done" ? "#15803d" : undefined, display: "flex", alignItems: "center", justifyContent: "center" }}>{st === "done" && <Ic d={P.check} size={10} stroke="#fff" sw={3.2} />}</span>
-            <span>{t}</span><span style={{ color: "#737373", fontSize: 13 }}>{k}</span><span style={{ color: "#737373", fontSize: 13, minWidth: 44, textAlign: "right" }}>{m}</span>
+            <span>{t}</span><span style={{ color: "#8f8f8f", fontSize: 13 }}>{k}</span><span style={{ color: "#8f8f8f", fontSize: 13, minWidth: 44, textAlign: "right" }}>{m}</span>
           </li>
         ))}
       </ol>
@@ -328,11 +328,11 @@ function GuideVisual() {
           <span style={{ fontSize: 12, color: "#4ade80", letterSpacing: ".04em", textTransform: "uppercase" }}>Approve this action?</span>
           <span style={{ color: "#e5e5e5" }}>Add to your skills: Microsoft Excel, Customer communication</span>
           <div style={{ display: "flex", gap: 8 }}>
-            <span style={{ background: "#16a34a", color: "#fff", borderRadius: 8, padding: "4px 12px" }}>Approve</span>
+            <span style={{ background: "#15803d", color: "#fff", borderRadius: 8, padding: "4px 12px" }}>Approve</span>
             <span style={{ border: "1px solid #404040", color: "#a3a3a3", borderRadius: 8, padding: "4px 12px" }}>Decline</span>
           </div>
         </div>
-        <span style={{ color: "#737373" }}>✓ Weekly time set to 8 hours</span>
+        <span style={{ color: "#8f8f8f" }}>✓ Weekly time set to 8 hours</span>
       </div>
     </>
   );

@@ -44,9 +44,9 @@ export function DemoBadge({ children = "Demo" }: { children?: React.ReactNode })
   return <span className="inline-block border border-dashed border-muted-foreground/50 px-1.5 py-0.5 text-[10px] font-medium uppercase tracking-wide text-muted-foreground">{children}</span>;
 }
 
-export function Bar({ value, className }: { value: number; className?: string }) {
+export function Bar({ value, label, className }: { value: number; label: string; className?: string }) {
   return (
-    <div className={cn("h-2 w-full bg-muted", className)} role="progressbar" aria-valuenow={value} aria-valuemin={0} aria-valuemax={100}>
+    <div className={cn("h-2 w-full bg-muted", className)} role="progressbar" aria-label={label} aria-valuenow={value} aria-valuemin={0} aria-valuemax={100}>
       <div className="h-full bg-primary" style={{ width: `${Math.max(0, Math.min(100, value))}%` }} />
     </div>
   );

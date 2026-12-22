@@ -50,7 +50,9 @@ export function LandingV4() {
     });
 
     mm.add({ ok: "(prefers-reduced-motion: no-preference)", wide: "(min-width: 901px)" }, (ctx) => {
-      const { wide } = ctx.conditions as { wide: boolean };
+      const { ok, wide } = ctx.conditions as { ok: boolean; wide: boolean };
+      // gsap runs this when either condition matches, so reduced motion has to be checked here.
+      if (!ok) return;
       const q = gsap.utils.selector(root);
 
       // Section heads rise in.

@@ -1,4 +1,4 @@
-// Profile data and the skill list only. Tests, progress, portfolio and settings still live in the browser.
+// Profiles, skills, roles and tests. Learning progress, portfolio and settings still live in the browser.
 // Accounts belong to Neon Auth (schema neon_auth); Prisma must never manage those tables.
 
 generator client {

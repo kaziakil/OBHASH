@@ -108,7 +108,7 @@ export default function RolePage() {
               <span className={cn("col-span-2 flex items-center gap-1 text-sm sm:col-span-1", has ? "text-primary" : "text-muted-foreground")}>
                 {has ? <Check className="size-4" aria-hidden /> : <Minus className="size-4" aria-hidden />}
                 {has ? (has.evidence === "Added by you" ? "Added by you" : has.confidence === "check" ? "On your CV, check" : "On your CV") : "Missing"}
-                {!has && <Button variant="outline" size="sm" className="ml-2 h-7" aria-label={`I have ${label}`} onClick={() => toggleHave(x.skillId, label)}><Plus aria-hidden />I have this</Button>}
+                {!has && <Button variant="outline" size="sm" className="ml-2 h-7" aria-label={`I have this: ${label}`} onClick={() => toggleHave(x.skillId, label)}><Plus aria-hidden />I have this</Button>}
                 {has?.evidence === "Added by you" && <Button variant="ghost" size="icon" className="ml-1 size-7" aria-label={`Remove ${label} from your skills`} onClick={() => toggleHave(x.skillId, label)}><X aria-hidden /></Button>}
               </span>
               {isTarget && (

@@ -92,13 +92,15 @@ export function CvReader({
 
   return (
     <div className="space-y-5">
-      <div className="flex gap-1 border-b text-sm" role="tablist">
+      <div className="flex gap-1 border-b text-sm">
+        <div className="flex gap-1" role="tablist" aria-label="How to add your CV">
         {(["file", "paste"] as const).map((m) => (
           <button key={m} type="button" role="tab" aria-selected={mode === m} onClick={() => { setMode(m); setError(""); }}
             className={cn("-mb-px border-b-2 px-3 py-2", mode === m ? "border-primary font-medium text-foreground" : "border-transparent text-muted-foreground hover:text-foreground")}>
             {m === "file" ? "Upload a file" : "Paste the text"}
           </button>
         ))}
+        </div>
         {sample && (
           <button type="button" onClick={sample} className="-mb-px ml-auto border-b-2 border-transparent px-3 py-2 text-muted-foreground hover:text-foreground">
             Use a sample CV
@@ -144,7 +146,7 @@ export function CvReader({
         <input type="checkbox" className="mt-0.5 size-4 accent-[var(--color-primary)]" checked={consent} onChange={(e) => setConsent(e.target.checked)} />
         <span>
           I agree that OBHASH may read and keep my CV.
-          <span className="block text-xs text-muted-foreground">We read it to fill your profile and find your skills. An uploaded file is stored privately so you can download it; you can delete it from your profile at any time. We never keep your email, phone or address.</span>
+          <span className="block text-xs text-muted-foreground">We read it to fill your profile and find your skills. An uploaded file is stored privately so you can download it; you can delete it from your profile at any time. We remove email addresses, phone numbers and links from the text before AI reads it.</span>
         </span>
       </label>
 

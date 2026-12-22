@@ -358,7 +358,7 @@ export const sections: Section[] = [
     <Rows items={[
       ["Authentication", "Today: Continue with Google button that signs in a demo learner. Stage 2: real Google sign-in with Better Auth."],
       ["Authorisation", "CASL roles (learner, institution admin, employer, admin), checked on the server for every route."],
-      ["Test integrity", "Tab switches, pastes and an optional in-browser face count are flagged, never auto-failed."],
+      ["Test integrity", "Tab switches and pastes are flagged, never auto-failed."],
       ["Data protection", "Public links are opt-in and can be turned off."],
       ["Partner access", "Invitation only, expires after 7 days, every role change logged."],
     ]} />

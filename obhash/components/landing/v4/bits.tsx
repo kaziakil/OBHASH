@@ -115,7 +115,7 @@ export function Reel({ items }: { items: { label: string; text: string; link?: R
           <div style={{ display: "flex", flexDirection: "column", gap: 10 }}>
             {items.map((it, i) => (
               <div key={it.label} className={`reel-item${open === i ? " on" : ""}`}>
-                <button type="button" className="reel-t" onClick={() => go(i)} aria-expanded={open === i} style={{ all: "unset", cursor: "pointer", display: "flex", alignItems: "baseline", gap: 18, opacity: open === i ? 1 : 0.28, transition: "opacity .4s", fontSize: "clamp(34px,3vw,56px)", letterSpacing: "-.035em", lineHeight: 1.1 }}>
+                <button type="button" className="reel-t" onClick={() => go(i)} aria-expanded={open === i} style={{ all: "unset", cursor: "pointer", display: "flex", alignItems: "baseline", gap: 18, opacity: open === i ? 1 : 0.62, transition: "opacity .4s", fontSize: "clamp(34px,3vw,56px)", letterSpacing: "-.035em", lineHeight: 1.1 }}>
                   <span className="reel-n" style={{ fontSize: 15, letterSpacing: ".08em", color: "#4ade80" }}>{String(i + 1).padStart(2, "0")}</span>{it.label}
                 </button>
                 <AnimatePresence initial={false}>

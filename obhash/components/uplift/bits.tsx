@@ -36,11 +36,11 @@ export function SkillTable({ before, after, skillName }: { before: Record<string
                 <TableCell className="font-medium">{skillName(id)}</TableCell>
                 <TableCell className="min-w-24">
                   <div className="text-xs tabular-nums">{b}</div>
-                  <Bar value={b} className="h-1.5 [&>div]:bg-muted-foreground/50" />
+                  <Bar value={b} label={`${skillName(id)}, before`} className="h-1.5 [&>div]:bg-muted-foreground/50" />
                 </TableCell>
                 <TableCell className="min-w-24">
                   <div className="text-xs tabular-nums">{a}</div>
-                  <Bar value={a} className="h-1.5" />
+                  <Bar value={a} label={`${skillName(id)}, after`} className="h-1.5" />
                 </TableCell>
                 <TableCell className="hidden tabular-nums sm:table-cell">{a - b >= 0 ? "+" : ""}{a - b}</TableCell>
                 <TableCell className="hidden sm:table-cell">{skillStatus(b, a)}</TableCell>

@@ -146,9 +146,7 @@ export function LearnerShell({ children }: { children: React.ReactNode }) {
     // With the assistant sidebar (xl), the page scrolls inside its own column, so its scrollbar sits beside the
     // content instead of next to the assistant's own scrollbar at the window edge.
     <div className={cn("flex min-h-screen", side && "xl:h-dvh xl:overflow-hidden")}>
-{/* Faded until hovered, so the page and chat stay in focus. Keyboard focus also brightens it; a mouse click
-          does not keep it bright after the page changes (focus-visible, not focus-within). */}
-      <aside className="sticky top-0 hidden h-screen w-60 shrink-0 flex-col border-r bg-sidebar opacity-50 transition-opacity duration-300 hover:opacity-100 has-[:focus-visible]:opacity-100 motion-reduce:transition-none md:flex">
+      <aside className="sticky top-0 hidden h-screen w-60 shrink-0 flex-col border-r bg-sidebar md:flex">
         <Link href="/chat" className="flex h-14 items-center border-b px-4">
           <Image src="/brand/obhash-logo-primary.svg" alt="OBHASH SkillBridge" width={140} height={28} priority />
         </Link>
