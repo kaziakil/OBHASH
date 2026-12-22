@@ -6,6 +6,7 @@ import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import "./landing-v4.css";
 import { Header, Hero } from "./hero";
+import { Film } from "./film";
 import { Panels, Part2 } from "./panels";
 
 gsap.registerPlugin(ScrollTrigger);
@@ -76,6 +77,12 @@ export function LandingV4() {
       q("[data-reveal]").forEach((el) => {
         gsap.from(el, { y: 36, opacity: 0, duration: 0.9, ease: "power3.out", scrollTrigger: { trigger: el, start: "top 88%" } });
       });
+
+      // Product film: lies tilted back below the hero, then stands up and fills the screen as it pins (pinning is CSS sticky).
+      q("[data-film-frame]").forEach((el) => {
+        gsap.fromTo(el, { transformOrigin: "50% 0%", transformPerspective: 1400, rotationX: wide ? 32 : 14, scale: wide ? 0.7 : 0.9 }, { rotationX: 0, scale: 1, ease: "none", scrollTrigger: { trigger: "[data-film]", start: "top bottom", end: wide ? "top top" : "top 35%", scrub: 0.6 } });
+      });
+      gsap.fromTo("[data-film-glow]", { yPercent: 18, opacity: 0 }, { yPercent: -10, opacity: 0.75, ease: "none", scrollTrigger: { trigger: "[data-film]", start: "top 80%", end: "bottom bottom", scrub: true } });
 
       // Statements: words light up as you scroll. Green words only slide in: dimmed, they fall below 3:1 contrast.
       q("[data-say]").forEach((el) => {
@@ -163,7 +170,7 @@ export function LandingV4() {
       <div ref={root} className="lv4">
         <motion.div aria-hidden="true" style={{ scaleX: progress, transformOrigin: "0 50%", position: "fixed", left: 0, right: 0, top: 0, height: 3, background: "#15803d", zIndex: 60 }} />
         <Header />
-        <main id="main"><Hero paused={paused} onToggle={toggleMotion} /><Panels /><Part2 paused={paused} onToggle={toggleMotion} /></main>
+        <main id="main"><Hero paused={paused} onToggle={toggleMotion} /><Film paused={paused} /><Panels /><Part2 paused={paused} onToggle={toggleMotion} /></main>
       </div>
     </MotionConfig>
   );
