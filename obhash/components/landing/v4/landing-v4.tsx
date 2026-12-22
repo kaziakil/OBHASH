@@ -65,9 +65,9 @@ export function LandingV4() {
         gsap.from(el, { y: 36, opacity: 0, duration: 0.9, ease: "power3.out", scrollTrigger: { trigger: el, start: "top 88%" } });
       });
 
-      // Statements: words light up as you scroll.
+      // Statements: words light up as you scroll. Green words only slide in: dimmed, they fall below 3:1 contrast.
       q("[data-say]").forEach((el) => {
-        gsap.fromTo(el.querySelectorAll(".w"), { opacity: 0.6, y: 10 }, { opacity: 1, y: 0, ease: "none", stagger: 0.1, scrollTrigger: { trigger: el, start: "top 82%", end: "bottom 48%", scrub: 0.5 } });
+        gsap.fromTo(el.querySelectorAll(".w"), { opacity: (_, w: Element) => (w.closest(".gt, .gt-d") ? 1 : 0.6), y: 10 }, { opacity: 1, y: 0, ease: "none", stagger: 0.1, scrollTrigger: { trigger: el, start: "top 82%", end: "bottom 48%", scrub: 0.5 } });
       });
 
       // Product panels: cards fly together while scrolling, cursor glides in.
