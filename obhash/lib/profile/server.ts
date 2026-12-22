@@ -5,6 +5,23 @@ import { db } from "@/lib/prisma";
 import type { ProfileData, SavedProfile, SavedResults } from "@/lib/profile/schema";
 import type { AssessmentResult } from "@/store/types";
 
+/**
+ * Changes when a profile is deleted and made again, or when CV consent is given or withdrawn. A page left open since
+ * before that still has the old version, so its copy is refused instead of bringing deleted data back.
+ */
+const profileVersion = (r: { createdAt: Date; cvConsentAt: Date | null; cvConsentWithdrawnAt: Date | null }) =>
+  [r.createdAt, r.cvConsentAt, r.cvConsentWithdrawnAt].map((d) => d?.getTime() ?? 0).join(".");
+const VERSION_FIELDS = { createdAt: true, cvConsentAt: true, cvConsentWithdrawnAt: true } as const;
+
+/** Held until the transaction ends, so a save and a consent change can't slip in between each other's check and write */
+const lockProfile = (tx: Prisma.TransactionClient, authUserId: string) =>
+  tx.$executeRaw`SELECT 1 FROM "LearnerProfile" WHERE "authUserId" = ${authUserId} FOR UPDATE`;
+
+/** The browser's copy is based on a profile that was deleted, or on CV consent that has changed since */
+export class StaleProfile extends Error {}
+/** No saved age confirmation, and none in this request */
+export class AgeNotConfirmed extends Error {}
+
 const json = (v: object | null) => (v === null ? Prisma.DbNull : (v as Prisma.InputJsonObject));
 
 export async function readProfile(authUserId: string): Promise<SavedProfile | null> {
@@ -26,6 +43,8 @@ export async function readProfile(authUserId: string): Promise<SavedProfile | nu
   }
   return {
     results,
+    version: profileVersion(row),
+    askConsent: row.cvConsent && row.cvConsentVersion !== CV_CONSENT_VERSION,
     profile: {
       name: row.name, status: row.status as ProfileData["profile"]["status"], education: row.education,
       weeklyHours: row.weeklyHours, language: row.language,
@@ -40,8 +59,19 @@ export async function readProfile(authUserId: string): Promise<SavedProfile | nu
   };
 }
 
-/** Replaces the learner's saved profile and skills in one transaction. keepSavedFile leaves the saved CV file as it is. */
-export async function saveProfile(authUserId: string, d: ProfileData, keepSavedFile = false): Promise<void> {
+/** Throws when this copy may not be saved. Without a version (a new profile, or a page from before versions) it is not checked. */
+function checkCopy(d: ProfileData, was: Parameters<typeof profileVersion>[0] & { ageConfirmedAt: Date | null } | null) {
+  if (d.version && (!was || profileVersion(was) !== d.version)) throw new StaleProfile();
+  if (!was?.ageConfirmedAt && !d.ageConfirmed) throw new AgeNotConfirmed();
+}
+
+/** The same check before anything else is touched, such as an older CV file */
+export async function checkSavable(authUserId: string, d: ProfileData): Promise<void> {
+  checkCopy(d, await db().learnerProfile.findUnique({ where: { authUserId }, select: { ...VERSION_FIELDS, ageConfirmedAt: true } }));
+}
+
+/** Replaces the learner's saved profile and skills in one transaction and returns its version. keepSavedFile leaves the saved CV file as it is. */
+export async function saveProfile(authUserId: string, d: ProfileData, keepSavedFile = false): Promise<string> {
   const { skillOrder, ...rest } = d;
   const fields = {
     ...rest.profile, targetRoleId: d.targetRoleId, cvConsent: d.cvConsent, cvProfile: json(d.cvProfile),
@@ -49,22 +79,26 @@ export async function saveProfile(authUserId: string, d: ProfileData, keepSavedF
     // Left out by a page opened before the release: keep what is saved.
     ...(skillOrder !== undefined && { skillOrder: skillOrder as Prisma.InputJsonObject }),
   };
-  await db().$transaction(async (tx) => {
-    const was = await tx.learnerProfile.findUnique({ where: { authUserId }, select: { cvConsent: true, ageConfirmedAt: true } });
+  return db().$transaction(async (tx) => {
+    await lockProfile(tx, authUserId);
+    const was = await tx.learnerProfile.findUnique({ where: { authUserId }, select: { ...VERSION_FIELDS, cvConsent: true, ageConfirmedAt: true } });
+    checkCopy(d, was);
     const now = new Date();
     const withdrawn = !!was?.cvConsent && !d.cvConsent;
+    // A page from before versions showed the older wording, so its consent gets no wording version and is asked again.
     // Dates come from this server's clock and only when something changes: an older consent without a date stays without one.
     const stamps = {
-      ...(d.cvConsent && !was?.cvConsent && { cvConsentAt: now, cvConsentVersion: CV_CONSENT_VERSION, cvConsentWithdrawnAt: null }),
+      ...(d.cvConsent && !was?.cvConsent && { cvConsentAt: now, cvConsentVersion: d.version === undefined ? null : CV_CONSENT_VERSION, cvConsentWithdrawnAt: null }),
       ...(withdrawn && { cvConsentWithdrawnAt: now }),
       ...(d.ageConfirmed && !was?.ageConfirmedAt && { ageConfirmedAt: now }),
     };
-    const { id } = await tx.learnerProfile.upsert({
-      where: { authUserId }, create: { authUserId, ...fields, ...stamps }, update: { ...fields, ...stamps }, select: { id: true },
+    const { id, ...row } = await tx.learnerProfile.upsert({
+      where: { authUserId }, create: { authUserId, ...fields, ...stamps }, update: { ...fields, ...stamps }, select: { ...VERSION_FIELDS, id: true },
     });
     const skills = (withdrawn ? withoutCvQuotes(d.confirmedSkills) : d.confirmedSkills).map((s, position) => ({ ...s, position }));
     await tx.learnerSkill.deleteMany({ where: { learnerId: id } });
     if (skills.length) await tx.learnerSkill.createMany({ data: skills.map((s) => ({ ...s, learnerId: id })) });
+    return profileVersion(row);
   });
 }
 
@@ -93,16 +127,42 @@ export async function savedCvFile(authUserId: string): Promise<ProfileData["cvFi
 }
 export const savedCvPath = async (authUserId: string) => (await savedCvFile(authUserId))?.pathname ?? null;
 
-/** Withdraws CV consent and removes what we read from the CV. Confirmed skills stay, without the lines quoted from it. */
-export async function withdrawCv(authUserId: string): Promise<void> {
-  await db().$transaction(async (tx) => {
-    const row = await tx.learnerProfile.findUnique({ where: { authUserId }, select: { id: true, cvConsent: true } });
-    if (!row) return;
-    await tx.learnerProfile.update({
+/**
+ * Withdraws CV consent and removes what we read from the CV. Confirmed skills stay, without the lines quoted from it.
+ * Returns the version before (`was`) and after, null without a saved profile. A browser whose copy is not `was` is outdated.
+ */
+export async function withdrawCv(authUserId: string): Promise<{ was: string | null; version: string | null }> {
+  return db().$transaction(async (tx) => {
+    await lockProfile(tx, authUserId);
+    const row = await tx.learnerProfile.findUnique({ where: { authUserId }, select: { ...VERSION_FIELDS, id: true, cvConsent: true, cvProfile: true, cvFile: true } });
+    if (!row) return { was: null, version: null };
+    // Also dated when only data was left: the new version keeps an open page from saving it back.
+    const had = row.cvConsent || row.cvProfile || row.cvFile;
+    const now = await tx.learnerProfile.update({
       where: { id: row.id },
-      data: { cvConsent: false, cvProfile: Prisma.DbNull, cvFile: Prisma.DbNull, ...(row.cvConsent && { cvConsentWithdrawnAt: new Date() }) },
+      data: { cvConsent: false, cvProfile: Prisma.DbNull, cvFile: Prisma.DbNull, ...(had && { cvConsentWithdrawnAt: new Date() }) },
+      select: VERSION_FIELDS,
     });
     await tx.learnerSkill.updateMany({ where: { learnerId: row.id, evidence: { notIn: OWN_EVIDENCE } }, data: { evidence: ADDED_BY_YOU } });
+    return { was: profileVersion(row), version: profileVersion(now) };
+  });
+}
+
+/**
+ * Dates a CV consent given now, to the current wording. Returns the new version, or null when there is no saved profile yet.
+ * Throws StaleProfile, and records nothing, when the page is out of date: its copy may hold a CV that was deleted since.
+ */
+export async function recordCvConsent(authUserId: string, pageVersion: string | null): Promise<string | null> {
+  return db().$transaction(async (tx) => {
+    await lockProfile(tx, authUserId);
+    const row = await tx.learnerProfile.findUnique({ where: { authUserId }, select: VERSION_FIELDS });
+    if (pageVersion && (!row || profileVersion(row) !== pageVersion)) throw new StaleProfile();
+    if (!row) return null;
+    return profileVersion(await tx.learnerProfile.update({
+      where: { authUserId },
+      data: { cvConsent: true, cvConsentAt: new Date(), cvConsentVersion: CV_CONSENT_VERSION, cvConsentWithdrawnAt: null },
+      select: VERSION_FIELDS,
+    }));
   });
 }
 

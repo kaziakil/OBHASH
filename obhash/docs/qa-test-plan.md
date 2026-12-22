@@ -153,7 +153,7 @@ The header shows "Step X of 3" and a progress bar. Run the three paths below, ea
 | C1.1 | Open after onboarding with a CV. | Shows the kept skills. |
 | C1.2 | Upload a different CV. | New skills found; old list replaced or merged, and the screen says which. |
 | C1.3 | Confirm and continue. | Goes to `/chat` if a target role is set, otherwise to `/roles`. |
-| C1.4 | **Flow**: Is the consent wording ("we keep your skills, not your full CV") visible before upload? | Yes, in plain language. |
+| C1.4 | **Flow**: Read the text at the consent box before uploading. | It says in plain language that we keep the file, that an AI company reads the text, and that we cannot promise it is not kept or used for training. A note asks people to leave out health, religion, political views and ID numbers. |
 
 ### C2. Target role `/roles` and `/roles/[id]`
 
@@ -297,6 +297,8 @@ The header shows "Step X of 3" and a progress bar. Run the three paths below, ea
 | F1.2 | Edit, "Save changes". | Saved message; persists after refresh; sidebar name updates. |
 | F1.3 | Edit, then click a sidebar link without saving. | **Flow**: warn about unsaved changes, or autosave. Silent loss is a Flow bug. |
 | F1.4 | No CV yet: "Add your CV". | Goes to `/cv`. |
+| F1.5 | With a CV: press the × next to the headline, a job, an education line, a skill, a certificate and a language. Then reload. | Each one goes away, focus moves to "From your CV", and it stays gone after the reload. The other details are unchanged. |
+| F1.6 | On an account with a location saved from an older CV: press the × next to "Location". | The location goes away and stays gone after a reload. A CV read now never adds one. |
 
 ### F2. Settings `/settings`
 
@@ -306,6 +308,17 @@ The header shows "Step X of 3" and a progress bar. Run the three paths below, ea
 | F2.2 | "Delete everything". | Confirm step; then all data gone and learner returns to `/`. Signing in again starts onboarding fresh. |
 | F2.3 | "Sign out". | Goes to `/`. |
 | F2.4 | Link to `/profile`. | Works. |
+| F2.5 | "Close my account", confirm. Use a spare Google account for F2.5 to F2.15, never a real learner's. | Signed out. Signing in again shows "Your account is closed" with Reopen, Download, Delete and Sign out. |
+| F2.6 | "Reopen" on the closed-account page. | Profile, skills and results are back. Portfolio samples and settings are not, as the dialog warned. |
+| F2.7 | "Export my data (JSON)" and "Download my CV file". | Both files download, named like `Your-Name-OBHASH-data-2026-12-23.json` and `Your-Name-CV.pdf`. The JSON has the profile, skills, results and sign-in details. Finished tests have `answersInWords`, with question and answer text and no correct answers. Questions left blank are not listed. `storedCvFiles` lists every stored CV file, or has a sentence saying that the list could not be made. |
+| F2.8 | `/profile`: "Delete CV data". | CV details and file are gone, and skills stay. The file is gone from Vercel Blob too. |
+| F2.9 | "Delete my CV and data", then sign in again. | The age question and onboarding start fresh, and no old data returns. |
+| F2.10 | Open OBHASH in two browsers with the same account and a CV. In A, "Delete CV data". In B, without reloading, change the weekly hours on `/profile` and save. | B says "Your data was changed on another device, so we loaded the latest version." The CV details go away in B, and the change from B is not saved. Reload A: the CV details have not come back. |
+| F2.11 | Same start. In A, "Delete my CV and data". In B, without reloading, change something and save. | B is refused and shows the age question or onboarding. Sign in again in A: no old data has come back. |
+| F2.12 | Repeat F2.10, but in B open `/cv` and press "Read my CV" instead of changing the hours. Then press it again. | First press: "We couldn't save your consent, so we did not read your CV. Try again.", and B loads the saved copy without the old CV details. Second press: the CV is read. Reload A: the old CV details have not come back. |
+| F2.13 | Consent question: sign in with an account that agreed to the CV text before version 2026-12-23. Press "I agree", then reload. | One screen asks "Can we keep using your CV?". After "I agree" the app opens with the CV details still there, and the question does not come back. |
+| F2.14 | Same screen on another such account: "No, delete my CV data", and confirm. | "Cancel" changes nothing. After confirming, the CV details and file are gone, skills stay, and the question does not come back. |
+| F2.15 | Age: sign in with a new account and stop at the age question. In the DevTools Console, run `fetch("/api/cv", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ text: "x".repeat(50), consent: true }) })` and look at the Network tab. Run it again signed out. | New account: 403 with "Confirm that you are 16 or older first." Signed out: 401 with "Sign in first." After "I am 16 or older", onboarding and "Read my CV" work. |
 
 ### F3. Plans `/plans`, reminders `/reminders`, agent access `/agent-access`
 

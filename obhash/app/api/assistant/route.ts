@@ -1,3 +1,5 @@
+import { logAiError } from "@/lib/ai/log";
+import { requireLearner } from "@/lib/profile/access";
 import { InvalidToolInputError, NoSuchToolError, convertToModelMessages, createUIMessageStreamResponse, smoothStream, streamText, toUIMessageStream, type StreamTextTransform, type ToolSet } from "ai";
 import { z } from "zod";
 import { isExamRoute, tools, type AssistantMessage } from "@/lib/assistant/tools";
@@ -161,7 +163,7 @@ function assistantError(e: unknown) {
     return e.toolName === "navigate" ? "I can't open that page." : "I couldn't do that with those details. Try saying it another way.";
   }
   if (NoSuchToolError.isInstance(e)) return "That action isn't available.";
-  console.error("[assistant]", e);
+  logAiError("[assistant]", e);
   return "Something went wrong. Try again.";
 }
 
@@ -189,6 +191,9 @@ export async function POST(req: Request) {
   const messages = parsed.data.messages.slice(-MAX_MESSAGES);
 
   if (messages.some(tooLong)) return fail(`Messages are limited to ${MAX_TEXT} characters.`, 413);
+
+  const who = await requireLearner(req.headers.get("x-age-confirmed") === "yes");
+  if (who instanceof Response) return who;
 
   // Defence in depth: the panel is hidden during tests, and the server refuses too.
   if (isExamRoute(context.page)) return fail("The assistant is off while an assessment is open.", 423);
@@ -222,6 +227,8 @@ export async function POST(req: Request) {
   const result = streamText({
     model,
     system: `${SYSTEM}\n\n<about>${ABOUT}</about>\n<page>${PAGE_GUIDE[context.page] ?? "Another app page."}</page>\n${glossary ? `<glossary>${GLOSSARY}</glossary>\n` : ""}${roleInfo ? `<roles>${ROLES}</roles>\n` : ""}\n<test>${testReady ? "ready" : context.baselineScore !== null ? `the baseline test is already done (score ${context.baselineScore}). The next test is the re-assessment, after the learning path${context.reassessed ? " (also done)" : ""}` : `not ready: ${context.targetRole && !context.roleHasTest ? "the test for this role is being prepared, so there is no test to take yet (they can still see the role's skills and update their CV). Also " : ""}first ${context.cvSkills ? "" : "add your skills (CV or tell me what you can do)"}${!context.cvSkills && !context.targetRole ? " and " : ""}${context.targetRole ? "" : "choose a target role"}`}</test>\n<context>\n${contextText(context, allModules)}\n</context>`,
+    // The default handler would log the whole error, with the messages in it.
+    onError: ({ error }) => logAiError("[assistant]", error),
     messages: await convertToModelMessages(messages as unknown as AssistantMessage[]),
     tools,
     activeTools: active,

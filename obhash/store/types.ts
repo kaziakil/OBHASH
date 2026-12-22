@@ -70,7 +70,8 @@ export interface LearnerProfile {
 /** Everything else the CV says, kept on the learner's profile to personalise advice. No contact details. */
 export interface CvProfile {
   headline: string;
-  location: string;
+  /** Only on profiles saved before we stopped reading it */
+  location?: string;
   experience: { title: string; company: string; start: string; end: string; summary: string }[];
   education: { degree: string; school: string; year: string }[];
   allSkills: string[];

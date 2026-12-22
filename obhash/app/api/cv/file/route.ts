@@ -3,7 +3,8 @@ import { auth } from "@/lib/auth/server";
 import { cvFolder, ownsCvPath } from "@/lib/cv/file-owner";
 import { attachment, personFileName } from "@/lib/file-name";
 import { deleteCvFiles, storageConfigured as configured } from "@/lib/cv/storage";
-import { isClosed, savedCvPath, withdrawCv } from "@/lib/profile/server";
+import { requireLearner } from "@/lib/profile/access";
+import { savedCvPath, withdrawCv } from "@/lib/profile/server";
 
 // Keeps the learner's original CV file in a private Vercel Blob store, so it can be downloaded again
 // from the profile. Files are never public: they are read back only through this route, by the account that owns them.
@@ -62,14 +63,9 @@ export async function POST(req: Request) {
   if (!configured()) return fail("File storage is not set up.", 503);
   if (limited(ipOf(req))) return fail("Too many uploads. Wait a minute and try again.", 429);
   if (req.headers.get("x-cv-consent") !== "yes") return fail("Consent is needed to keep your CV.", 400);
-  const userId = await sessionUser().catch(() => null);
-  if (!userId) return fail("Sign in first.", 401);
-  try {
-    if (process.env.DATABASE_URL && (await isClosed(userId))) return fail("This account is closed.", 403);
-  } catch (e) {
-    console.error("[cv-file] account check failed:", (e as Error).name);
-    return fail("We couldn't reach your account. Try again.", 503);
-  }
+  const who = await requireLearner(req.headers.get("x-age-confirmed") === "yes");
+  if (who instanceof Response) return who;
+  const { userId } = who;
   const declared = Number(req.headers.get("content-length") ?? 0);
   if (declared > MAX_FILE_BYTES) return fail("That file is over 4.5 MB.", 413);
 
@@ -135,8 +131,7 @@ async function deleteAll(): Promise<Response> {
     if (!userId) return fail("Sign in first.", 401);
     // Files first: if that fails, the saved profile still points to them and the person can try again.
     await deleteCvFiles(userId, await savedCvPath(userId));
-    await withdrawCv(userId);
-    return new Response(null, { status: 204 });
+    return Response.json(await withdrawCv(userId));
   } catch (e) {
     console.error("[cv-file] delete all failed:", (e as Error).name);
     return fail("We couldn't delete your CV data. Try again.", 502);

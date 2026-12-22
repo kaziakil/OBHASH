@@ -1,8 +1,8 @@
 # GDPR plan
 
-How OBHASH will handle personal data to the GDPR standard: what is decided, what we build for the MVP, and what waits. Updated 22 Dec 2026.
+How OBHASH will handle personal data to the GDPR standard: what is decided, what we build for the MVP, and what waits. Updated 23 Dec 2026.
 
-**The MVP work was approved and built on 22 Dec 2026.** It is not committed or deployed yet. The "Before" column describes the app before that work. The G numbers point to the GDPR table in [compliance-checklist.md](compliance-checklist.md), which holds the current status of each item. This is a working plan, not legal advice.
+**The MVP work was approved and built on 22 Dec 2026.** It was committed on 23 Dec 2026, but is not pushed or deployed yet. A second round of fixes was written on 23 Dec 2026 and is not committed yet. It is listed under "Second round". The "Before" column describes the app before the MVP work. The G numbers point to the GDPR table in [compliance-checklist.md](compliance-checklist.md), which holds the current status of each item. This is a working plan, not legal advice.
 
 ## Why we do this
 
@@ -10,32 +10,33 @@ We do not offer OBHASH in the EU for now. We follow GDPR as our own standard, be
 
 ## Where we stand
 
-| | Done | Started | Not started or to check |
+| | Done | Started | Missing, not started or to check |
 |---|---|---|---|
 | Before the MVP work | 1 of 20 | 7 of 20 | 12 of 20 |
-| Now, 22 Dec 2026 | 1 of 20 | 16 of 20 | 3 of 20 |
+| Now, 23 Dec 2026 | 1 of 20 | 16 of 20 | 3 of 20 |
 
-17 of 20 items (85%) are done or started, and 1 (5%) is fully done.
+17 of 20 items are done or started, and 1 of those is fully done. The totals did not change in the second round: many gaps were closed, but each started item still has something left.
 
 - **Done:** G7
 - **Started:** G1, G2, G3, G4, G5, G6, G8, G9, G10, G11, G12, G15, G16, G17, G18, G20
-- **To check:** G13, G14, G19
+- **Missing:** G13. We tested it on 23 Dec 2026, and our AI models have no agreement against training on our data
+- **To check:** G14, G19
 
 We expected six items to be done. Five of them are only started, because we found gaps while writing the documents:
 
 | Item | Why it is not done |
 |---|---|
-| G2 Consent | A page left open on another device can save old CV details back after consent is withdrawn |
-| G3 Minimum age | The server records the answer but does not enforce it, and a lawyer has to check the rules |
-| G6 Copy of data | The export leaves out sign-in session records and uploaded CV files that were never saved |
-| G12 Only what we need | The name is no longer sent to the assistant's AI model, but the field review found more to remove |
+| G2 Consent | During sign-up the consent is dated only at the end, the server trusts the browser's word when it reads a CV, and nobody has checked the new text |
+| G3 Minimum age | The server now enforces the answer, but it is only the person's own word, and a lawyer has to check the rules |
+| G6 Copy of data | The export leaves out sign-in session records, reminder choices and the assistant chat |
+| G12 Only what we need | Location is no longer read, and the name and employers are mostly kept from the AI. The webcam value, old test sessions and a few choices are left |
 | G15 Record of data | The record is a draft with open facts, and no lawyer has checked it |
 
 **What we could tell investors before this work:** "We have a GDPR plan covering all 20 items on our checklist. One is done and seven are started."
 
-**What we can tell them once this work is released:** "17 of the 20 GDPR items on our checklist are done or in progress: one is done and 16 are started. Fixing the known gaps, legal review and automatic deletion come next."
+**What we can tell them once this work is released:** "17 of the 20 GDPR items on our checklist are done or in progress: one is done and 16 are started. Our biggest open problem is that the AI models we use have no agreement against training on our data, so we have to choose others. Supplier agreements, legal review and automatic deletion come next."
 
-Do not say "80% GDPR compliant". There is no such measure, and an investor's lawyer may ask for proof.
+Do not turn these counts into a percentage or say "GDPR compliant". There is no official measure, and an investor's lawyer may ask for proof.
 
 ## Decisions
 
@@ -69,13 +70,45 @@ All seven tasks are built. The gaps that remain are listed under "Known gaps" in
 |---|---|---|---|---|---|
 | 1 | Close the account | Settings can delete the profile, CV, skills, answers and scores, but there is no way to close an account | Step 1 under "How account deletion will work" is in place | Built | G8 |
 | 2 | Make CV deletion reliable | If deleting a file fails, the app only logs it and reports success. A CV uploaded in onboarding and never saved to a profile can stay in storage | Every file in the person's CV folder is deleted, plus any older file saved outside it. If that fails, the person is told and can try again | Built | G8 |
-| 3 | Export everything | The download covers only data held in the browser | It also has the saved profile, skills, results, test sessions, sign-in details and contact messages. The CV file can be downloaded too | Built, with small parts left out | G6 |
-| 4 | Record consent | We save only yes or no | We save the date and the wording version. "Delete CV data" on the profile page also withdraws consent, which it did not do before | Built. An old open page can undo it | G2 |
-| 5 | Send less to AI models | The assistant sends the learner's name with every message | The name is no longer sent. We review the other fields we keep | Built, and reviewed in the records | G12 |
-| 6 | Age check | None. Onboarding asks for the CV first | People confirm they are 16 or older before they add a CV. Existing learners are asked once | Built. Not enforced by the server | G3 |
+| 3 | Export everything | The download covers only data held in the browser | It also has the saved profile, skills, results, test sessions, sign-in details and contact messages. The CV file can be downloaded too | Built. The second round added answers in words and a list of stored CV files. Small parts are left out | G6 |
+| 4 | Record consent | We save only yes or no | We save the date and the wording version. "Delete CV data" on the profile page also withdraws consent, which it did not do before | Built. The second round stops an out-of-date page from undoing it | G2 |
+| 5 | Send less to AI models | The assistant sends the learner's name with every message | The name is no longer sent. We review the other fields we keep | Built, and reviewed in the records. The second round also removed employers | G12 |
+| 6 | Age check | None. Onboarding asks for the CV first | People confirm they are 16 or older before they add a CV. Existing learners are asked once | Built. Enforced by the server since the second round | G3 |
 | 7 | Update the privacy page and terms | No legal basis, rights, time limits or minimum age | They are added, and the text matches what the app really does | Written, not reviewed by a lawyer | G3, G5 |
 
 **Database:** tasks 1, 4 and 6 needed five new columns. They were added to the production database on 22 Dec 2026 and confirmed. No existing data was changed.
+
+## Second round, 23 Dec 2026
+
+The owner asked for everything that can be built without deleting data. This code is not committed or released yet, and needs no database change.
+
+| # | What changed | What is left | Covers |
+|---|---|---|---|
+| 1 | The server refuses a save from an out-of-date page after data was deleted or CV consent changed. The page then loads the saved copy | Tabs opened before the release are not covered until they are reloaded. The reload drops the last unsaved change, and the notice says so | G2, G8 |
+| 2 | The server needs a confirmed age for profile saving, new tests, the assistant, CV reading and CV upload | It is still only the person's own word. A test that is already running can be continued without it | G3 |
+| 3 | CV reading and the assistant need sign-in and an open account. AI errors are logged by type and status only | Access review, backup test and security test | G16 |
+| 4 | New consent text, dated when "Read my CV" is pressed. People with an undated or older consent are asked again: agree, or delete the CV data. An out-of-date page cannot record consent: it loads the saved copy, and the person tries again | During sign-up there is no saved profile yet, so the date is saved at the end. After a future text change, a tab left open would record the new version while showing the old text | G2 |
+| 5 | A warning about sensitive details next to the CV box | Nothing finds or removes them | G4 |
+| 6 | The full name is taken out of CV text where we find it. Location is not read any more. The assistant does not get the list of employers | Older saved locations stay until the learner removes them. Only the sign-in name is looked for. An employer can still be in the headline or a message | G12 |
+| 7 | A CV file is stored only after reading worked. A replaced file is deleted after the new profile is saved. "Delete CV data" also shows when only a consent or a file is left | A file uploaded but never saved, or a replaced file that could not be deleted, stays until the person deletes their data | G8, G12 |
+| 8 | Learners can remove any wrong detail read from the CV: headline, location, jobs, education, skills, certificates and languages | Nothing | G7 |
+| 9 | The export has questions and answers in words, and every stored CV file, or a note if the file storage cannot be reached | Session records, reminders and the assistant chat | G6 |
+
+**How it was tested, 23 Dec 2026, all with made-up data:**
+
+| What | Result |
+|---|---|
+| Server routes | 45 of 45 passed |
+| Browser saving code, against the real routes and a temporary local database | 23 of 23 passed |
+| Other browser code | 5 of 5 and 3 of 3 passed |
+| Screens, on a simulated page | 8 of 8 passed |
+| Type check, lint and a separate production build | No errors |
+| Check of the screens in Chrome | Partly done. The CV consent question and the privacy page display properly, also in a narrow window. The new parts of the profile and CV pages are not checked, because the question covers them until the owner answers it. Two styling faults (a missing button border, missing list bullets) were fixed in the code afterwards and not looked at again |
+| Real file storage, real AI models, real sign-in and a screen reader | Not tested |
+
+Testing and review found 14 bugs, which are fixed. One of them let an old open page bring withdrawn CV details back.
+
+**What we found about AI providers:** on 23 Dec 2026 we asked Vercel AI Gateway to use only providers that do not train on our data. It refused all three of our models. The setting for no storage needs a paid Vercel plan, and we are on the free Hobby plan. So neither setting is on. **Open decision for the owner:** choose other models, which will probably cost money (G13).
 
 ## MVP: documents
 
@@ -91,6 +124,8 @@ First drafts of all six are in [gdpr-records.md](gdpr-records.md). No lawyer has
 | 6 | A list of our cookies and browser storage | G20 |
 
 ## Build session: what was approved
+
+This section is the record of the first round, as it was on 22 Dec 2026.
 
 **Result on 22 Dec 2026:** items 1 to 10 are built or written. The production database has the five new columns.
 
@@ -143,8 +178,8 @@ The project owner approved this scope on 22 Dec 2026, including the change to th
 
 1. Read the summary and review the changes.
 2. You do not need to update the production database. The five new columns are already there.
-3. Sign in with Google and try closing, reopening, exporting and deleting with a test account.
-4. Commit and deploy when you are happy.
+3. Answer the CV consent question on the owner's account, then check the profile and CV pages in Chrome. After that, sign in with Google and try closing, reopening, exporting and deleting with a test account. The steps are F1.5, F1.6 and F2.5 to F2.15 in [qa-test-plan.md](qa-test-plan.md).
+4. Commit the second round, then push and deploy when you are happy. The first round was committed on 23 Dec 2026.
 
 ## How account deletion will work
 
@@ -175,12 +210,15 @@ G8 stays 🟡 Partly after step 1, because the data is still in our database. Un
 
 | # | Task | Covers |
 |---|---|---|
-| 1 | Hard delete (step 2 above). Also stop another signed-in browser from saving deleted data back | G8 |
+| 1 | Hard delete (step 2 above). It waits because the owner asked for no data deletion for now | G8 |
 | 2 | A daily job that applies the 24 and 12 month limits and warns people first. Until it runs, the privacy page must not say that old data is deleted automatically | G11 |
 | 3 | An email alert when a contact message arrives, without the message text. It needs an email service | G10 |
-| 4 | Data agreements with Neon, Vercel and each AI model provider, with confirmation that none of them train on our data. Ask the AI Gateway to skip providers that do | G13 |
+| 4 | Choose AI models whose providers agree not to train on our data, probably paid ones, and turn on the setting. Then accept data agreements with Neon, Vercel and each AI provider. **Do this first:** it is the biggest open risk | G13 |
 | 5 | Safeguards for data leaving the EU. Our database is in Singapore | G14 |
 | 6 | An access review, a backup test and a security test. Decide how deleted data leaves the backups | G16 |
-| 7 | Legal review of the privacy page, legal basis, risk assessment and analytics | G1, G5, G9, G18, G20 |
+| 7 | Legal review of the privacy page, legal basis, consent text, rules for ages 16 and 17, risk assessment and analytics | G1, G2, G3, G4, G5, G9, G18, G20 |
+| 8 | Score written answers on quality, not length. Name a score reviewer, a backup for privacy requests and the breach roles | G9, G10, G17 |
+| 9 | Delete old test sessions, drop the webcam value, and compare the cookie list with a live browser | G12, G20 |
+| 10 | Add the registered name and address | G5, G15 |
 
 Keep the footer badge as "Working towards GDPR" until no checklist item is Missing or To check and a lawyer has reviewed the result.

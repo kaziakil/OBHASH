@@ -5,7 +5,9 @@ import { Check, FileText, Loader2, Upload, X } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
 import { CV_ACCEPT, CvReadError, MAX_CV_BYTES, extractCvText, stripContacts } from "@/lib/cv/extract-text";
-import { CV_CONSENT_LABEL, CV_CONSENT_NOTE } from "@/lib/cv/consent";
+import { CV_CONSENT_LABEL, CV_CONSENT_NOTE, CV_SENSITIVE_NOTE } from "@/lib/cv/consent";
+import { giveCvConsent } from "@/lib/profile/sync";
+import { useLearnerStore } from "@/store/client/learner-store";
 import type { CvResult } from "@/app/api/cv/route";
 import type { CvFile } from "@/store/types";
 import { useSkills } from "@/store/queries";
@@ -65,16 +67,18 @@ export function CvReader({
   async function read() {
     setError("");
     setTick(0);
+    // Made first: leaving at any point from here on must stop the rest.
+    const controller = new AbortController();
+    abort.current = controller;
     try {
       setBusy("reading");
       const text = stripContacts(mode === "file" && file ? await extractCvText(file) : pasted.trim());
       setBusy("finding");
-      const kept = mode === "file" && file ? keepFile(file) : Promise.resolve(null);
-      const controller = new AbortController();
-      abort.current = controller;
+      if (!(await giveCvConsent())) throw new CvReadError("We couldn't save your consent, so we did not read your CV. Try again.");
+      if (controller.signal.aborted) return;
       let res: Response;
       try {
-        res = await fetch("/api/cv", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ text: text.slice(0, 20_000), consent: true }), signal: AbortSignal.any([controller.signal, AbortSignal.timeout(40_000)]) });
+        res = await fetch("/api/cv", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ text: text.slice(0, 20_000), consent: true, ageConfirmed: useLearnerStore.getState().ageConfirmed }), signal: AbortSignal.any([controller.signal, AbortSignal.timeout(40_000)]) });
       } catch {
         if (controller.signal.aborted) return;
         throw new CvReadError("Reading took too long or the connection dropped. Check your internet and try again, or add skills yourself.");
@@ -84,7 +88,10 @@ export function CvReader({
       const r = data as CvResult;
       const p = r.profile;
       if (!r.skills.length && !p?.experience.length && !p?.allSkills.length) throw new CvReadError("We couldn't find skills or work history in this CV. You can add skills yourself, or tell the assistant what you can do.");
-      onResult({ ...r, skills: r.skills.map((s) => ({ ...s, keep: s.confidence !== "low" })), file: await kept });
+      if (controller.signal.aborted) return;
+      const kept = mode === "file" && file ? await keepFile(file) : null; // only once it could be read
+      if (controller.signal.aborted) return forgetFile(kept);
+      onResult({ ...r, skills: r.skills.map((s) => ({ ...s, keep: s.confidence !== "low" })), file: kept });
     } catch (e) {
       setError(e instanceof CvReadError ? e.message : "Something went wrong reading the file. Try pasting the text instead.");
     } finally {
@@ -144,6 +151,8 @@ export function CvReader({
         </div>
       )}
 
+      <p className="text-sm">{CV_SENSITIVE_NOTE}</p>
+
       <label className="flex cursor-pointer items-start gap-3 text-sm">
         <input type="checkbox" aria-labelledby="cv-consent" aria-describedby="cv-consent-note" className="mt-0.5 size-4 accent-[var(--color-primary)]" checked={consent} onChange={(e) => setConsent(e.target.checked)} />
         <span>
@@ -176,7 +185,7 @@ export function CvReader({
 /** Uploads the original file to private storage. Never throws: null when it can't be kept. */
 async function keepFile(file: File): Promise<CvFile | null> {
   try {
-    const res = await fetch("/api/cv/file", { method: "POST", headers: { "x-cv-consent": "yes" }, body: file });
+    const res = await fetch("/api/cv/file", { method: "POST", headers: { "x-cv-consent": "yes", "x-age-confirmed": useLearnerStore.getState().ageConfirmed ? "yes" : "no" }, body: file });
     if (!res.ok) return null;
     const d = await res.json();
     return { pathname: d.pathname, name: file.name.slice(0, 120), size: d.size, type: d.type, uploadedAt: d.uploadedAt };

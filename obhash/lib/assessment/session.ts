@@ -35,13 +35,13 @@ export function errorResponse(e: unknown, what: string): Response {
 }
 
 /** The signed-in learner's profile id, or throws 401 */
-export async function learnerId(): Promise<{ userId: string; learnerId: string }> {
+export async function learnerId(): Promise<{ userId: string; learnerId: string; ageConfirmed: boolean }> {
   const user = (await auth.getSession()).data?.user;
   if (!user) throw new HttpError(401, "Sign in first.");
-  const p = await db().learnerProfile.findUnique({ where: { authUserId: user.id }, select: { id: true, deletionRequestedAt: true } });
+  const p = await db().learnerProfile.findUnique({ where: { authUserId: user.id }, select: { id: true, deletionRequestedAt: true, ageConfirmedAt: true } });
   if (!p) throw new HttpError(403, "Save your profile first.");
   if (p.deletionRequestedAt) throw new HttpError(403, "This account is closed.");
-  return { userId: user.id, learnerId: p.id };
+  return { userId: user.id, learnerId: p.id, ageConfirmed: !!p.ageConfirmedAt };
 }
 
 /** A session of this learner, or 404 (also for someone else's) */
@@ -92,7 +92,7 @@ export async function stateOf(s: TestSession, req?: Request): Promise<SessionSta
 
 /** POST /session: resume the open sitting for role+form, or start one */
 export async function openSession(roleId: string, form: Form, req: Request): Promise<SessionState> {
-  const { learnerId: learner, userId } = await learnerId();
+  const { learnerId: learner, userId, ageConfirmed } = await learnerId();
   const r = await roleStatus(roleId, req);
   if (!r) throw new HttpError(404, "This role has no test.");
   if (r.status === "failed" && !r.written[form]) throw new HttpError(404, "This test could not be written. Try again later.");
@@ -106,7 +106,10 @@ export async function openSession(roleId: string, form: Form, req: Request): Pro
     await tx.$executeRaw`SELECT pg_advisory_xact_lock(hashtext(${`session:${learner}:${roleId}:${form}`}))`;
     const open = await tx.testSession.findFirst({ where: { learnerId: learner, roleId, form, submittedAt: null }, orderBy: { startedAt: "desc" } });
     // Past its deadline it is still returned (expired: true) so the browser submits it.
-    return open ?? tx.testSession.create({
+    if (open) return open;
+    // Only when starting: a test already running is never interrupted, also after a reload.
+    if (!ageConfirmed) throw new HttpError(403, "Confirm that you are 16 or older first. Go to your dashboard to answer.");
+    return tx.testSession.create({
       data: { learnerId: learner, roleId, form, deadline: new Date(Date.now() + minutes * 60_000), questionIds: [] },
     });
   });

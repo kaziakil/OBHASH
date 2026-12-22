@@ -72,7 +72,7 @@ export default function CvPage() {
     setConfirmedSkills(list);
     if (fromCv) setCvConsent(true);
     if (fromCv && cvData) setCvProfile(cvData);
-    if (fromCv && newFile) { if (oldFile?.pathname !== newFile.pathname) forgetFile(oldFile); setCvFile(newFile); }
+    if (fromCv && newFile) setCvFile(newFile); // the server deletes the replaced file once this is saved
     setSaved(true);
     // First time through, the next step is choosing a role; after that, back to the chat.
     router.push(targetRoleId ? "/chat" : "/roles");

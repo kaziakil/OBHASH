@@ -7,16 +7,16 @@ export const metadata: Metadata = pageMeta("Privacy", "What OBHASH SkillBridge c
 
 export default function Privacy() {
   return (
-    <SimplePage eyebrow="Privacy" title="Your data stays yours" intro="What we collect, why we need it, and who can see it. Written in plain words." updated="22 December 2026">
+    <SimplePage eyebrow="Privacy" title="Your data stays yours" intro="What we collect, why we need it, and who can see it. Written in plain words." updated="23 December 2026">
       <h2>Who runs OBHASH</h2>
       <p>Team PastForward runs OBHASH and is responsible for your data. You can reach us on the <Link href="/contact">contact page</Link>.</p>
       <h2>Minimum age</h2>
-      <p>You must be 16 or older to use OBHASH. We ask you to confirm this once. We do not check your age in any other way. If you are under 16 and gave us data, tell us on the contact page and we will delete it.</p>
+      <p>You must be 16 or older to use OBHASH. We ask you to confirm this once. You cannot save a profile, start a test, add a CV or use the assistant until you do. We do not check your age in any other way. If you are under 16 and gave us data, tell us on the contact page and we will delete it.</p>
       <h2>What we collect</h2>
       <ul>
         <li>Your name, email and profile photo from Google, so you can sign in. The sign-in service can also record your internet (IP) address and browser type.</li>
         <li>Your profile: name, education, current status, weekly study time, language and target role.</li>
-        <li>What we read from your CV: work history, education, location, certifications, languages and skills. If you upload a file, we keep the file too.</li>
+        <li>What we read from your CV: work history, education, certifications, languages and skills. If you upload a file and we can read it, we keep the file too. We no longer read your location. If we saved it before, you can remove it on your <Link href="/profile">profile page</Link>.</li>
         <li>Your skills, and the lines from your CV that show them.</li>
         <li>Your test answers, scores and test times.</li>
         <li>Integrity signals during tests that count: how many times you left the test window or pasted text.</li>
@@ -31,10 +31,10 @@ export default function Privacy() {
       <p>The law asks us to have a reason for each use of your data. These are ours:</p>
       <ul>
         <li><strong>To give you the service you asked for.</strong> We use your sign-in details, profile, target role, skills, test answers and scores to run your account, find your skill gaps, build your learning path and work out your readiness score. We use your messages to answer you in the assistant.</li>
-        <li><strong>Because you agreed.</strong> We read and keep your CV only if you tick the box. You can take this back at any time. What we did before that stays lawful.</li>
+        <li><strong>Because you agreed.</strong> We read and keep your CV only if you agree. If our text about this changes, we ask you again. You can take this back at any time. What we did before that stays lawful.</li>
         <li><strong>Because we have a fair reason (&ldquo;legitimate interest&rdquo;).</strong> We count window changes and pastes to keep tests fair. We use contact messages to answer you. We use visit statistics to improve the site. We check for bots and limit very frequent requests to protect the site. We keep the dates listed above to show what you chose.</li>
       </ul>
-      <p>You need to give us your profile details to use OBHASH. You do not need to add a CV: you can add your skills yourself. We do not sell your data, and we do not use your CV to train AI models.</p>
+      <p>You need to give us your profile details to use OBHASH. You do not need to add a CV: you can add your skills yourself. We do not sell your data. We do not train AI models ourselves, but the AI companies that receive your text might. Please read &ldquo;Services that handle your data&rdquo; below.</p>
       <h2>How your score is made</h2>
       <p>A computer works out your score. Your readiness score is 40% skill match and 60% test result. Multiple-choice answers are checked against the right answer. Written answers use a simple rule for now: it counts how much you wrote, and it does not judge the quality. AI does not score your test.</p>
       <p>Leaving the window or pasting never fails you automatically. If you think a score is wrong, tell us on the <Link href="/contact">contact page</Link> and a person will look at it.</p>
@@ -46,22 +46,24 @@ export default function Privacy() {
       <ul>
         <li><strong>Neon</strong> runs our database and sign-in. <strong>Google</strong> confirms who you are when you sign in.</li>
         <li><strong>Vercel</strong> hosts the site, stores CV files, collects visit statistics, checks for bots when you use the contact form, and passes AI requests to the companies that run the AI models.</li>
-        <li><strong>AI companies, for your CV,</strong> receive the text of your CV when you ask us to read it. We first remove the email addresses, phone numbers and links we can find. Your name and other details in the text are not removed.</li>
-        <li><strong>AI companies, for the assistant,</strong> receive your recent messages, your target role, skills, scores, education, status, study time, progress and some settings. If you added a CV, they also receive a short summary of it, with job titles, employers and dates. We do not add your name. They can still see it if you write it in a message.</li>
+        <li><strong>AI companies, for your CV,</strong> receive the text of your CV when you ask us to read it. We first remove your full name, email addresses, phone numbers and links where we can find them. We look only for the full name you sign in with, so a nickname or another spelling stays in. Other details in the text are not removed.</li>
+        <li><strong>AI companies, for the assistant,</strong> receive your recent messages, your target role, skills, scores, education, status, study time, progress and some settings. If you added a CV, they also receive a short summary of it, with your headline, job titles, dates and skills. We do not add your name or your list of employers. They can still see these if they are in your CV headline or if you write them in a message.</li>
         <li><strong>Your browser&rsquo;s speech service</strong> turns your voice into text if you speak your interview answers. Some browsers send the audio to their maker to do this.</li>
       </ul>
-      <p>We are still checking how long each AI company keeps this data, and whether it uses the data to train its models. Until then, do not share anything with the assistant that you want to keep secret.</p>
+      <p><strong>AI companies may keep what we send them and use it to train their AI.</strong> We tested this on 23 December 2026. Vercel has no agreement with the companies behind our AI models that they will not train on it. We also do not know how long they keep it. We have not solved this yet.</p>
+      <p>So do not put anything in your CV or in a message to the assistant that you want to keep secret. You can use OBHASH without adding a CV and without writing to the assistant.</p>
       <h2>Who can see your results</h2>
       <p>Other learners and employers cannot see your results. Public result pages and employer visibility are not live yet: the switches in Settings only save your choice, and the public result page shows sample data. People on our team who run the database can see saved data when they need to fix a problem or answer you.</p>
       <h2>Download your data</h2>
-      <p>In <Link href="/settings">Settings</Link> you can download one file with your sign-in details, saved profile, skills, test results, test sessions, and the learning data in your browser. It also has contact messages sent from your sign-in email, if that email is confirmed. If you saved a CV file, you can download it with a separate button.</p>
-      <p>The file does not have your assistant chat, reminder days and times, sign-in records such as your IP address, or a CV file you uploaded but did not save. Ask us if you want a copy of what we hold.</p>
+      <p>In <Link href="/settings">Settings</Link> you can download one file with your sign-in details, saved profile, skills, test results, test sessions, and the learning data in your browser. For finished tests, it shows the questions and your answers in words. It also lists every CV file we store for you, and has contact messages sent from your sign-in email, if that email is confirmed. If you saved a CV file, you can download it with a separate button.</p>
+      <p>The file does not have your assistant chat, your reminder days and times, or sign-in records such as your IP address. Ask us if you want a copy of what we hold.</p>
       <h2>Delete your data</h2>
       <ul>
         <li><strong>Delete CV data</strong> on your <Link href="/profile">profile page</Link> deletes your CV files and what we read from them. It also takes back your permission for us to read and keep your CV. Your skills stay, but the lines from your CV are removed and the skills show as &ldquo;Added by you&rdquo;.</li>
         <li><strong>Delete my CV and data</strong> in Settings deletes your profile, CV, skills, test answers and scores from your account, and your learning data from this browser.</li>
       </ul>
-      <p>If OBHASH is open on another device, close it there before you delete. A page that is still open can put your data back.</p>
+      <p>If OBHASH is open on another device, reload it there after you delete, so that it shows your latest data.</p>
+      <p>If you upload a CV and leave before you save it, we may still store the file. &ldquo;Delete my CV and data&rdquo; removes it too.</p>
       <p>You cannot delete these in the app yet: your sign-in account (name, email and photo) and messages you sent us. Ask us on the <Link href="/contact">contact page</Link> and we will do it by hand.</p>
       <h2>Close your account</h2>
       <p>Closing your account does not delete your data. We sign you out and stop using your saved data, but we still store it. Learning progress, portfolio samples and settings are cleared from the browser you use. You can sign in again to reopen your account, download your data or delete it.</p>
@@ -85,7 +87,7 @@ export default function Privacy() {
         <li>stop or limit a use of your data, above all where our reason is a legitimate interest</li>
         <li>have a person look at your score</li>
       </ul>
-      <p>You can change your profile and skills in the app. For anything else, use the <Link href="/contact">contact page</Link>. We aim to answer within one month. We may ask you to show that the account is yours. You can also complain to a data protection authority.</p>
+      <p>You can change your profile and skills in the app, and remove wrong details that we read from your CV. For anything else, use the <Link href="/contact">contact page</Link>. We aim to answer within one month. We may ask you to show that the account is yours. You can also complain to a data protection authority.</p>
       <h2>Questions</h2>
       <p>Send us your question on the <Link href="/contact">contact page</Link>. Your message is saved in our database for our team to read, and we use it only to answer you.</p>
     </SimplePage>

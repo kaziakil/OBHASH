@@ -1,8 +1,8 @@
 # GDPR records
 
-The records behind our GDPR work: what data we hold, what we do if it leaks, the risks, and how we answer people. Written from the code on 22 Dec 2026.
+The records behind our GDPR work: what data we hold, what we do if it leaks, the risks, and how we answer people. Written from the code on 22 Dec 2026 and updated on 23 Dec 2026.
 
-**Everything here is a first draft. No lawyer has reviewed it.** It describes the code in the working folder on that date, which may not be released yet. The status of each item is in [compliance-checklist.md](compliance-checklist.md), and the decisions are in [gdpr-plan.md](gdpr-plan.md).
+**Everything here is a first draft. No lawyer has reviewed it.** It describes the code of 23 Dec 2026, including changes that are not committed yet. None of it is released. The status of each item is in [compliance-checklist.md](compliance-checklist.md), and the decisions are in [gdpr-plan.md](gdpr-plan.md).
 
 "Not confirmed" means that the code does not show it and nobody has checked it.
 
@@ -19,18 +19,18 @@ The records behind our GDPR work: what data we hold, what we do if it leaks, the
 | Sign-in account: name, email, photo, date created | Sign-in | Needed to provide the service | Neon Auth, in our database project in Singapore | The learner, database admins | 24 months unused, planned |
 | Sign-in sessions. The sign-in package has fields for IP address and browser type | Keep people signed in | Needed to provide the service | Neon Auth | Database admins | Not confirmed |
 | Profile: name, status, education, weekly hours, language, target role, skill order (`LearnerProfile`) | Gap report and learning path | Needed to provide the service | Neon Postgres, Singapore | The learner, database admins | 24 months unused, planned |
-| What we read from the CV: headline, location, jobs, education, skills, certifications, languages (`cvProfile`) | Fill in the profile, find skills, personalise the assistant | Consent | Neon Postgres | The learner, database admins | Until deleted, or 24 months unused, planned |
-| Original CV file, with its name, size, type and upload date | Let the learner download it again | Consent | Private Vercel Blob store. Region not confirmed | The learner, Vercel project admins | Until deleted, or 24 months unused, planned |
+| What we read from the CV: headline, jobs, education, skills, certifications, languages (`cvProfile`). Older profiles can still have a location, until the learner removes it | Fill in the profile, find skills, personalise the assistant | Consent | Neon Postgres | The learner, database admins | Until deleted, or 24 months unused, planned |
+| Original CV file, with its name, size, type and upload date | Let the learner download it again | Consent | Private Vercel Blob store. Region not confirmed | The learner, Vercel project admins | Until replaced or deleted, or 24 months unused, planned |
 | Confirmed skills and the evidence for each (`LearnerSkill`). Evidence can be a line from the CV | Gap report and readiness score | Needed to provide the service. Consent for lines from the CV | Neon Postgres | The learner, database admins | 24 months unused, planned |
-| Consent record: yes or no, date given, wording version, date withdrawn | Show what the person agreed to | Our legitimate interest in keeping proof | Neon Postgres | Database admins, and the learner through the export | Deleted with the profile. How long to keep proof is not decided |
+| Consent record: yes or no, date given, wording version, date withdrawn. Dated when "Read my CV" is pressed, or at the first save during sign-up. A consent from a tab opened before the release gets no wording version, so the person is asked again. The withdrawal is also dated when only CV data or a file was left | Show what the person agreed to | Our legitimate interest in keeping proof | Neon Postgres | Database admins, and the learner through the export | Deleted with the profile. How long to keep proof is not decided |
 | Age confirmation date | Show that the person said they are 16 or older | Our legitimate interest in keeping proof | Neon Postgres | Same as above | Same as above |
 | Account closing date (`deletionRequestedAt`) | Stop using a closed account | Our legitimate interest in respecting the choice | Neon Postgres | Same as above | Cleared when the account is reopened |
 | Latest result for each role and test: score, score per skill, answers, date (`TestResult`) | Readiness score | Needed to provide the service | Neon Postgres | The learner, database admins | 24 months unused, planned |
 | Test sessions: questions served, answers, start, deadline, submit time (`TestSession`) | Run the test and its clock | Needed to provide the service | Neon Postgres | The learner through the export, database admins | 24 months unused, planned. Every session is kept, not only the latest |
 | Window changes and pastes during a test (`TestResult.integrity`) | Keep scores fair | Our legitimate interest in fair tests | Neon Postgres | The learner, database admins | Same as the result |
 | Contact messages: name, email, topic, message, dates (`ContactMessage`) | Answer people | Our legitimate interest in answering them | Neon Postgres | Database admins. The sender gets a copy in the export if their confirmed sign-in email matches | 12 months, planned |
-| CV text sent for reading | Find skills and work history | Consent | Passes through our server and Vercel AI Gateway to an AI provider. We do not save the text | AI provider | Provider's time limit not confirmed |
-| Assistant messages and a summary of the learner | Answer in the assistant | Needed to provide the service. Consent for the CV part | Same route. We do not save chats in the database | AI provider. An error log may hold a copy, see section 3 | Provider's and log time limits not confirmed |
+| CV text sent for reading | Find skills and work history | Consent | Passes through our server and Vercel AI Gateway to an AI provider. We do not save the text, and error logs hold only the type and status of the error | AI provider | Provider's time limit not confirmed. It may keep the text |
+| Assistant messages and a summary of the learner | Answer in the assistant | Needed to provide the service. Consent for the CV part | Same route. We do not save chats, and error logs hold only the type and status of the error | AI provider | Provider's time limit not confirmed. It may keep the messages |
 | IP address, for limits on frequent requests | Protect the service | Our legitimate interest in security | Memory of the server that handles the request | Nobody looks at it in normal use | Lost when that server stops |
 | Hosting logs | Run and fix the site | Our legitimate interest in security | Vercel | Vercel project admins | Not confirmed |
 | Page visits. Vercel lists the page, referrer, rough location, browser and device | Improve the site | Our legitimate interest, unless the lawyer says consent is needed | Vercel Web Analytics | Vercel project admins | Vercel says it discards the visitor session after 24 hours. Statistics: not confirmed |
@@ -48,8 +48,10 @@ Learning progress, reflections, coach use, time spent, portfolio samples, settin
 | Neon | Database and sign-in, Singapore | Not confirmed (G13) |
 | Google | Sign-in | Not confirmed |
 | Vercel | Hosting, CV files, visit statistics, bot check, AI Gateway | Not confirmed (G13) |
-| Providers of the AI models `inference-net/schematron-v2-turbo` (CV), `nvidia/nemotron-3.5-lightning-free` (CV backup and assistant) and `recursive/flint-v1.1` (assistant backup) | CV text or assistant messages | Not confirmed. We have not checked which companies run each model, or where |
+| Providers of the AI models `inference-net/schematron-v2-turbo` (CV), `nvidia/nemotron-3.5-lightning-free` (CV backup and assistant) and `recursive/flint-v1.1` (assistant backup) | CV text or assistant messages | None against training: tested on 23 Dec 2026, see below. We have not checked which companies run each model, or where |
 | Supabase | Hosts the team photos on `/docs`, so it sees the IP address of visitors to that page | Not confirmed |
+
+**AI training test, 23 Dec 2026:** we sent made-up text to all three models through Vercel AI Gateway, with the setting `disallowPromptTraining` on. The gateway refused each one: "No providers that disallow prompt training available". So Vercel has no agreement that these providers do not train on what we send. We must assume that they may. The setting for no storage, `zeroDataRetention`, needs a paid Vercel plan, and our account is on Hobby. Both settings are off, because CV reading and the assistant would stop working with these models. The way forward is to choose other models, probably paid ones. That is the owner's decision.
 
 **Transfers:** the database is in Singapore, and other services may use other countries. No safeguards are recorded yet (G14).
 
@@ -93,26 +95,30 @@ We probably need a DPIA because we score people, some of them aged 16 or 17, and
 
 | Risk | Level now | What protects people today | Open actions |
 |---|---|---|---|
-| **Young people.** Learners aged 16 and 17 may not understand scoring or consent. Children under 16 may use the app | High | One question about age before onboarding, and once for existing learners. Plain language | The server records the age answer but does not enforce it. The answer is not checked. Ask the lawyer about ages 16 and 17 |
+| **Young people.** Learners aged 16 and 17 may not understand scoring or consent. Children under 16 may use the app | High | One question about age before onboarding, and once for existing learners. The server refuses profile saving, new tests, the assistant, CV reading and upload without it. Plain language | The answer is only the person's own word. Ask the lawyer about ages 16 and 17 |
 | **Unfair scores.** A score could hurt someone's confidence or chances of a job | High | AI does not score. Employers cannot see scores. A person can look at a score on request | Written answers are scored by number of words, not quality. Fix this before anyone else can see scores. Then check scores for bias |
 | **Tracking of window changes and pastes.** A normal event, such as a notification or assistive software, can count as leaving | Medium | People are told before both tests. The counts never fail anyone automatically and are shown next to the score. Only counts are kept | The browser sends the counts, so they can be wrong or faked. Do not treat them as proof |
-| **CVs.** They hold a lot of detail, sometimes sensitive | High | Consent first. Private file storage, open only to the owner. Emails, phone numbers and links are removed from the text by pattern before AI reads it. CV data can be deleted | See the known gaps below. Follow the rule in section 4 |
-| **AI providers.** They may keep the data or train on it | High | The assistant does not add the learner's name. Contact details are removed from CV text | The code does not ask the gateway to exclude providers that train on data or keep it. Vercel says it does not filter for this by default. Turn on both settings, or confirm that they are on for the team, and get agreements |
+| **CVs.** They hold a lot of detail, sometimes sensitive | High | Consent first, with text that names the AI risk. A warning to leave out sensitive details. Private file storage, open only to the owner. The full name, emails, phone numbers and links are removed where we find them before AI reads the text. CV data can be deleted | See the known gaps below. Follow the rule in section 4 |
+| **AI providers.** They may keep the data or train on it | High | The assistant does not add the learner's name or list of employers. Name and contact details are removed from CV text where we find them. The consent text and the privacy page say openly that the companies may keep the data or train on it | Tested on 23 Dec 2026: none of our three models has a provider that agrees not to train. Choose other models, turn on both settings and get agreements. This is the most urgent open action |
 | **Data kept too long** | Medium | People can delete most data themselves | No automatic deletion. The sign-in account and contact messages need deleting by hand |
-| **A leak or wrong access** | High | Sign-in on profile, test and file routes. The user comes from the session, not the request. Security headers | Access review, backup test and security test |
+| **A leak or wrong access** | High | Sign-in on profile, test, file, CV reading and assistant routes. AI errors are logged without CV or chat text. The user comes from the session, not the request. Security headers | Access review, backup test and security test |
 
 ### Known gaps
 
-These were found in the code on 22 Dec 2026.
+These were found in the code on 22 and 23 Dec 2026.
 
-1. **Deleted data can come back from an open page.** If OBHASH is still open on another device when the data is deleted, a change made on that page can save the old data again. Opening OBHASH later in another browser no longer does this: that browser now clears its old copy.
-2. **Withdrawn CV details can come back.** A page left open on another device since before the withdrawal can save the old CV details again when something changes there.
-3. **`/api/cv` has no sign-in check.** It has limits on size and frequency, and it needs a consent value in the request. It does not save the text. `/api/assistant` has no sign-in check either, so neither route can refuse a closed account.
-4. **Consent is recorded late.** We save the date when the profile is saved, not when the box is ticked. Someone who has a CV read and then leaves onboarding has no consent record.
-5. **A CV file can stay in storage without the app showing it.** This happens if the upload works but reading fails, or if someone leaves onboarding early. "Delete CV data" appears only when CV details are saved. "Delete my CV and data" does remove the file.
-6. **Age is recorded but not enforced by the server.** Only the pages ask.
-7. **Other tabs keep their assistant chat.** Signing out, closing the account or deleting data now clears the chat in that tab and the reminder choices. A second open tab keeps its own chat until it closes.
-8. **Error logs may hold chat text.** The assistant route logs the whole error object. For some failed AI requests, that object can include the messages that were sent. This was read from the code and not seen in a real log.
+1. **Tabs opened before the release are not checked.** They do not send the version mark that the server compares, and the server accepts a request without one. So they can overwrite newer data, or save deleted data back, until they are reloaded. One case is left after a reload: if a browser holds an unsaved change from before the release and the whole profile was deleted elsewhere, it can save its copy back once.
+2. **Consent during sign-up is dated late.** There is no saved profile yet, so the date is saved at the end of onboarding. Someone who has a CV read and then leaves has no consent record.
+3. **CV reading and upload trust the browser about consent.** The page records the consent first, but `/api/cv` and the upload only check that the request says yes. They do not look up the saved consent.
+4. **A future change of the consent text.** A tab that stays open during that release would show the old text, but the server would record the new version.
+5. **A CV file can stay in storage.** This happens if a file is uploaded but never saved to the profile, for example when someone leaves onboarding, or if deleting a replaced file fails. It stays until the person uses "Delete CV data" or "Delete my CV and data". The first button shows only when CV details, a consent or a file are saved. The export lists these files.
+6. **Age is only the person's own word.** Until an age is saved, the server relies on what the browser sends. A test that is already running can be continued without a saved age. Only starting a new one is refused.
+7. **The name filter is simple.** It looks only for the full sign-in name. It handles capitals, dots, hyphens, and letters that can be stored in two ways. Single-word names, nicknames, names in another order and other spellings still reach the AI.
+8. **Employers can still reach the assistant.** We do not send the list of employers, but one can be named in the CV headline or in a message.
+9. **An out-of-date page loses the last change.** When it loads the saved copy, a change that was not saved yet is dropped. The notice on the page says so.
+10. **Other tabs keep their assistant chat.** Signing out, closing the account or deleting data clears the chat in that tab and the reminder choices. A second open tab keeps its own chat until it closes.
+
+**Closed on 23 Dec 2026, in code that is not released yet:** an out-of-date page can no longer save old data or record consent after a deletion or a consent change, `/api/cv` and `/api/assistant` need sign-in and an open account, the server enforces the age answer, and AI error logs no longer hold CV or chat text.
 
 **Result:** risks are still high for CVs, AI providers, young people and scoring. Before we offer public results or employer access, fix the scoring rule, settle the AI provider terms, and have a lawyer review this assessment.
 
@@ -122,12 +128,12 @@ Sensitive details are health, disability, religion, ethnic origin, political vie
 
 1. We do not ask for sensitive details and do not need them.
 2. We never use them for a score, a skill gap or a recommendation.
-3. We ask people on the privacy page to remove them before they add a CV.
+3. We ask people to leave them out, on the privacy page and next to the CV box.
 4. A team member who sees them does not copy or share them.
 5. If someone asks us to remove them, we do it, and we help them add a clean CV.
 6. We do not build a feature that looks for them without a new risk assessment.
 
-**What the app does not enforce:** nothing finds or removes sensitive details. The filter removes only email addresses, phone numbers and links that match its patterns. A sensitive detail in a CV is sent to the AI provider, stays in the stored file, and can end up in saved work history, skills or quoted lines. It can also be in the job summary sent to the assistant. The consent text does not mention sensitive details, so a lawyer must say whether that consent is enough. The CV screen does not show a warning yet.
+**What the app does not enforce:** nothing finds or removes sensitive details. The filter removes only the full name, email addresses, phone numbers and links that match its patterns. A sensitive detail in a CV is sent to the AI provider, which may keep it or train on it. It stays in the stored file, and can end up in saved work history, skills or quoted lines. It can also be in the job summary sent to the assistant. The warning is shown next to the consent box but is not part of what people agree to, so a lawyer must say whether that consent is enough.
 
 ## 5. Questioning a score
 
@@ -163,7 +169,7 @@ Google sets its own cookies on its sign-in pages.
 
 | Key | What it holds | Cleared by |
 |---|---|---|
-| `obhash-learner` | A copy of the profile, CV details, skills, results, progress, portfolio samples and settings | Signing out, closing the account or deleting data |
+| `obhash-learner` | A copy of the profile, CV details, skills, results, progress, portfolio samples and settings. Also a version mark, made from the dates of the profile and the CV consent, so the server can refuse an old copy | Signing out, closing the account or deleting data |
 | `obhash-reminders` | Reminder days, time and channel | Signing out, closing the account or deleting data |
 | `better-auth.message` | A short message that tells other tabs about a session change. In the sign-in package; use in our app not confirmed | Nothing in our code |
 
@@ -190,9 +196,9 @@ Google sets its own cookies on its sign-in pages.
 
 | Request | What to do |
 |---|---|
-| Copy of data | Point to "Export my data" in Settings. Add by hand what it leaves out: sign-in session records, messages sent from another email address, and CV files that were never saved to a profile |
-| Correction | Profile and skills can be changed in the app. CV details change when a corrected CV is read. We correct the rest by hand |
-| Deletion | Ask the person to sign out on other devices and use "Delete my CV and data". Then remove the sign-in account and contact messages by hand. Check that the data did not come back. The steps for deleting a Neon Auth user have not been tested |
+| Copy of data | Point to "Export my data" in Settings. It lists every stored CV file with a link, or says that the list could not be made. In that case, ask them to try again later. Add by hand what it leaves out: sign-in session records and messages sent from another email address. Reminder choices and the assistant chat are only in the person's own browser |
+| Correction | Profile and skills can be changed in the app. Every kind of detail read from the CV can be removed on the profile page, and reading a corrected CV replaces them. We correct the rest by hand |
+| Deletion | Ask the person to use "Delete my CV and data". Ask them to reload OBHASH on their other devices. Then remove the sign-in account and contact messages by hand. Check that the data did not come back. The steps for deleting a Neon Auth user have not been tested |
 | Withdraw CV consent | "Delete CV data" on the profile page. If it is not shown, do it by hand |
 | Object or limit | Stop that use if we can, or explain why not. Closing the account stops most use |
 | Question a score | Section 5 |
@@ -209,11 +215,11 @@ Backups may still hold deleted data for a time. That time is not confirmed (G16)
 | Status, education, weekly hours | Yes | Used for planning and advice |
 | Language | Not yet | Only English works. Keep it only if a second language is coming |
 | Target role, skill order, skills | Yes | Basis of the gap report |
-| CV headline, jobs, education, skills | Mostly | Used for advice. Check whether the assistant needs employer names and dates |
-| CV location | Doubtful | Shown on the profile only. Consider dropping it |
-| CV certifications and languages | Doubtful | Shown on the profile only. Consider dropping them |
-| Original CV file | Optional | Only for downloading it again. Consider asking separately, because today every uploaded file is kept |
-| Name inside the CV text | Only to fill an empty name | Usually Google has already given us the name. Consider removing it before the text goes to the AI provider |
+| CV headline, jobs, education, skills | Mostly | Used for advice. The assistant gets the headline, job titles, dates and skills, but no longer the list of employers. A headline can still name one |
+| CV location | No | We stopped reading it on 23 Dec 2026. Older values stay until the learner removes them |
+| CV certifications and languages | Doubtful | Shown on the profile only. Learners can remove them there. Consider dropping both |
+| Original CV file | Optional | Only for downloading it again. Consider asking separately, because today every uploaded file that we can read is kept |
+| Name inside the CV text | No | The full sign-in name is removed before AI reads the text, where we find it. See known gap 7 |
 | Test answers | Yes | Needed for the score and for questioning it |
 | Old test sessions | No, after a while | They repeat the answers. Delete them some time after submission |
 | Window and paste counts | Yes, as counts | Do not collect more detail |
@@ -222,4 +228,4 @@ Backups may still hold deleted data for a time. That time is not confirmed (G16)
 | Contact name, email, topic, message | Yes | Needed to answer |
 | Visit statistics | Useful, not essential | Wait for the lawyer's answer |
 
-The review is done, but its actions are not. That is why G12 is still Partly.
+The review is done, and some of its actions are too: name, location and employers. The photo, language, certificates, CV file, old test sessions and webcam value are still open. That is why G12 is still Partly.

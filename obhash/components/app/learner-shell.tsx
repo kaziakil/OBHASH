@@ -8,6 +8,7 @@ import { Dialog } from "@base-ui/react/dialog";
 import { Check, Menu, Sparkles, X } from "lucide-react";
 import { Assistant } from "@/components/app/assistant";
 import { AgeCheck } from "@/components/auth/age-check";
+import { ConsentCheck } from "@/components/auth/consent-check";
 import { ClosedAccount } from "@/components/auth/closed-account";
 import { leaveAccount } from "@/components/auth/your-data";
 import { useAuthGate } from "@/components/auth/session-sync";
@@ -97,6 +98,7 @@ export function LearnerShell({ children }: { children: React.ReactNode }) {
   }
 
   if (auth.askAge && !exam) return <AgeCheck />; // never over a running test: it is asked on the next page
+  if (auth.askConsent && !exam) return <ConsentCheck />;
 
   const nav = (
     <nav aria-label="Main" onClick={(e) => { if ((e.target as HTMLElement).closest("a")) setOpen(false); }} className="flex flex-1 flex-col gap-4 overflow-y-auto p-3">

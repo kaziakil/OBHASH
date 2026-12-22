@@ -6,6 +6,7 @@ import { Dialog, DialogContent, DialogDescription, DialogFooter, DialogHeader, D
 import { authClient } from "@/lib/auth/client";
 import { personFileName } from "@/lib/file-name";
 import { deleteSavedProfile, setAccountClosed } from "@/lib/profile/sync";
+import { cn } from "@/lib/utils";
 import { useLearnerStore } from "@/store/client/learner-store";
 
 // The controls over the learner's own data. Used in Settings and on the closed-account page.
@@ -50,7 +51,7 @@ export function ExportData({ label }: { label: string }) {
   return (
     <>
       <Button variant="outline" aria-disabled={state === "busy"} className="aria-disabled:opacity-50" onClick={download}>{state === "busy" ? "Collecting your data…" : label}</Button>
-      {cvFile && <a href={`/api/cv/file?p=${encodeURIComponent(cvFile.pathname)}`} className={buttonVariants({ variant: "outline" })}>Download my CV file</a>}
+      {cvFile && <a href={`/api/cv/file?p=${encodeURIComponent(cvFile.pathname)}`} className={cn(buttonVariants({ variant: "outline" }))}>Download my CV file</a>}
       {state === "failed" && <p role="alert" className="order-last w-full text-sm text-destructive">We couldn&apos;t collect your data, so nothing was downloaded. Try again.</p>}
     </>
   );

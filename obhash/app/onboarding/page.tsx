@@ -79,7 +79,7 @@ function RoleCard({ title, description }: { title: string; description?: string 
 
 export default function OnboardingPage() {
   const router = useRouter();
-  const { onboarded: done, profile, completeOnboarding, setConfirmedSkills, setCvConsent, setCvProfile, cvFile: oldFile, setCvFile } = useLearnerStore();
+  const { onboarded: done, profile, completeOnboarding, setConfirmedSkills, setCvConsent, setCvProfile, setCvFile } = useLearnerStore();
   const onboarded = done && !!profile?.name;
 
   // Steps: 0 = CV, 1 = about you, 2 = target role
@@ -146,7 +146,7 @@ export default function OnboardingPage() {
     }
     if (cvSkills.length || cvData) setCvConsent(true);
     if (cvData) setCvProfile(cvData);
-    if (cvFile) { if (oldFile?.pathname !== cvFile.pathname) forgetFile(oldFile); setCvFile(cvFile); }
+    if (cvFile) setCvFile(cvFile); // the server deletes a replaced file once this is saved
     sessionStorage.removeItem(DRAFT_KEY);
     router.replace("/chat");
   }

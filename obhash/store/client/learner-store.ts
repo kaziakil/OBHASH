@@ -41,6 +41,8 @@ interface LearnerState {
   ownerUserId: string | null;
   /** True while a profile change has not reached the database yet */
   profileUnsaved: boolean;
+  /** The saved profile this browser's copy is based on; null when none was saved yet. Lets the server refuse an outdated copy. */
+  savedVersion: string | null;
   /** Puts the account's saved profile (or none) in the store. Another user's data is cleared first. */
   loadProfile: (userId: string, data: ProfileData | null) => void;
   /** Puts test results saved to the account in the store. A saved result wins; a local one stays where none is saved. */
@@ -113,6 +115,7 @@ const defaultSettings: Settings = {
 const initialState = {
   ownerUserId: null as string | null,
   profileUnsaved: false,
+  savedVersion: null as string | null,
   signedIn: false,
   onboarded: false,
   profile: null as LearnerState["profile"],
@@ -195,7 +198,7 @@ export const useLearnerStore = create<LearnerState>()(
       setTargetRole: (roleId) => set((s) => switchRole(s, roleId)),
       addPortfolioItem: (item) => set((s) => ({ addedPortfolio: [...s.addedPortfolio, item] })),
       addOtherSkills: (names) => set((s) => {
-        const base = s.cvProfile ?? { headline: "", location: "", experience: [], education: [], allSkills: [], certifications: [], languages: [], readAt: new Date().toISOString() };
+        const base = s.cvProfile ?? { headline: "", experience: [], education: [], allSkills: [], certifications: [], languages: [], readAt: new Date().toISOString() };
         const have = new Set(base.allSkills.map((x) => x.toLowerCase()));
         return { cvProfile: { ...base, allSkills: [...base.allSkills, ...names.filter((n) => !have.has(n.toLowerCase()))] } };
       }),

@@ -85,7 +85,7 @@
 .lv4 .prose-lv4 [id]{scroll-margin-top:100px}
 .lv4 .prose-lv4 .prose-film{display:block;width:100%;height:auto;aspect-ratio:16/9;border-radius:14px;background:#0a0a0a}
 .lv4 .prose-lv4 p{margin:0 0 14px;overflow-wrap:anywhere}
-.lv4 .prose-lv4 ul{margin:0 0 14px;padding-left:22px}
+.lv4 .prose-lv4 ul{margin:0 0 14px;padding-left:22px;list-style:disc}
 .lv4 .prose-lv4 li{margin:6px 0}
 .lv4 .prose-lv4 p a,.lv4 .prose-lv4 li a{text-decoration:underline;text-underline-offset:3px}
 /* Header and hero on tablets and phones */

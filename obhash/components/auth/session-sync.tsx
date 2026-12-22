@@ -8,6 +8,7 @@ import { useHydrated, useLearnerStore } from "@/store/client/learner-store";
 const MESSAGE = {
   load: "We can't load your saved profile. Trying again…",
   save: "Your profile changes are not saved to your account yet.",
+  stale: "Your data was changed on another device, so we loaded the latest version. Your last change on this page was not saved.",
 };
 
 // Keeps the learner store in step with the Neon Auth session.
@@ -31,6 +32,13 @@ export function SessionSync() {
     if (!userId && signedIn) signOut();
   }, [hydrated, isPending, error, userId, signedIn, signOut]);
 
+  // Nothing is wrong any more, so this one goes away by itself.
+  useEffect(() => {
+    if (failing !== "stale") return;
+    const t = setTimeout(() => useProfileSync.setState({ failing: null }), 20_000);
+    return () => clearTimeout(t);
+  }, [failing]);
+
   if (!failing) return null;
   return (
     <div role="status" className="fixed inset-x-4 bottom-4 z-50 mx-auto max-w-md border bg-background p-3 text-center text-sm shadow-md print:hidden">
@@ -53,5 +61,6 @@ export function useAuthGate() {
   const known = useLearnerStore((s) => s.onboarded && s.ownerUserId === userId);
   const closed = useProfileSync((s) => s.closed);
   const ageConfirmed = useLearnerStore((s) => s.ageConfirmed);
-  return { closed: closed && !!userId, askAge: !!userId && loaded && !closed && !ageConfirmed, ready: hydrated && !isPending && (!userId || loaded || known), signedIn: !!userId };
+  const askConsent = useProfileSync((s) => s.askConsent);
+  return { closed: closed && !!userId, askConsent: !!userId && loaded && !closed && askConsent, askAge: !!userId && loaded && !closed && !ageConfirmed, ready: hydrated && !isPending && (!userId || loaded || known), signedIn: !!userId };
 }

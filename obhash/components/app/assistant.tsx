@@ -31,7 +31,7 @@ function getChat() {
     messages: loadSaved(),
     transport: new DefaultChatTransport({
       api: "/api/assistant",
-      prepareSendMessagesRequest: ({ messages }) => ({ body: { messages, context: latest.context } }),
+      prepareSendMessagesRequest: ({ messages }) => ({ body: { messages, context: latest.context }, headers: { "x-age-confirmed": useLearnerStore.getState().ageConfirmed ? "yes" : "no" } }),
     }),
     // After every pending tool call has an approved or declined result, continue the turn.
     sendAutomaticallyWhen: lastAssistantMessageIsCompleteWithToolCalls,
@@ -135,7 +135,7 @@ export function Assistant({ className, onClose, variant = "panel" }: { className
       education: store.profile.education,
       weeklyHours: store.profile.weeklyHours || undefined,
       headline: store.cvProfile?.headline ?? "",
-      jobs: (store.cvProfile?.experience ?? []).slice(0, 4).map((j) => `${j.title}${j.company ? ` at ${j.company}` : ""}${j.start || j.end ? ` (${[j.start, j.end].filter(Boolean).join("–")})` : ""}`.slice(0, 160)),
+      jobs: (store.cvProfile?.experience ?? []).slice(0, 4).map((j) => `${j.title}${j.start || j.end ? ` (${[j.start, j.end].filter(Boolean).join("–")})` : ""}`.slice(0, 160)),
       cvSkills: (store.cvProfile?.allSkills ?? []).slice(0, 25).map((x) => x.slice(0, 40)),
     } : undefined,
     modules: modules.map((m) => ({ id: m.id, title: m.title, done: store.completedModuleIds.includes(m.id) })),

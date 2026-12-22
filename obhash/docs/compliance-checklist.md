@@ -1,6 +1,6 @@
 # Compliance checklist: WCAG 2.1 AA, GDPR and other standards
 
-What OBHASH has, what is missing, and who has to do it. Checked against the code on 22 Dec 2026.
+What OBHASH has, what is missing, and who has to do it. Checked against the code on 23 Dec 2026.
 
 This is a working list, not legal advice. A lawyer should review the GDPR and EU AI Act parts before we make any public claim.
 
@@ -9,7 +9,7 @@ This is a working list, not legal advice. A lawyer should review the GDPR and EU
 | Standard | Does it apply to us? | Where we stand | What we can say today |
 |---|---|---|---|
 | WCAG 2.1 AA | Yes, it is our own target (NFR-11) | All 15 items are done. The team confirmed the last three on 22 Dec 2026, and the records for them still need to be added | "Designed for WCAG 2.1 AA" |
-| GDPR | Yes, if we offer OBHASH to people in the EU. We do not for now, and follow it as our own standard | 17 of 20 items are done or in progress, but only 1 is done. The code is not released yet | "Working towards GDPR" |
+| GDPR | Yes, if we offer OBHASH to people in the EU. We do not for now, and follow it as our own standard | 17 of 20 items are done or in progress, but only 1 is done and 1 is missing. The newest code is not committed or released yet | "Working towards GDPR" |
 | Others | Six we can work on ourselves, listed in table 3 | Not started | Nothing yet |
 
 No regulator hands out an official certificate or logo for WCAG or GDPR. A "compliant" badge is our own claim, so it has to be true.
@@ -23,7 +23,7 @@ No regulator hands out an official certificate or logo for WCAG or GDPR. A "comp
 | Standard | ✅ Done | 🟡 Partly | ❌ Missing | 🔍 To check |
 |---|---|---|---|---|
 | WCAG 2.1 AA | 15: W1 to W15 | 0 | 0 | 0 |
-| GDPR | 1: G7 | 16: G1, G2, G3, G4, G5, G6, G8, G9, G10, G11, G12, G15, G16, G17, G18, G20 | 0 | 3: G13, G14, G19 |
+| GDPR | 1: G7 | 16: G1, G2, G3, G4, G5, G6, G8, G9, G10, G11, G12, G15, G16, G17, G18, G20 | 1: G13 | 2: G14, G19 |
 | Other standards | 0 | 0 | 4: S2, S3, S4, S6 | 2: S1, S5 |
 
 ## 1. WCAG 2.1 AA
@@ -52,26 +52,26 @@ An automated scan (axe-core 4.14) found 0 violations on 9 public pages and 23 si
 
 ## 2. GDPR
 
-The plan is in [gdpr-plan.md](gdpr-plan.md), and the first drafts of the documents are in [gdpr-records.md](gdpr-records.md). A row is Done only when nothing is left to build, decide or review. The new code is in the working folder. It was checked in Chrome but has not been released.
+The plan is in [gdpr-plan.md](gdpr-plan.md), and the first drafts of the documents are in [gdpr-records.md](gdpr-records.md). A row is Done only when nothing is left to build, decide or review. The first round of code was committed on 23 Dec 2026. A second round was written the same day and is not committed yet. Neither is released. This table describes the code with both rounds. The second round passed its automated tests with made-up data. They are listed in the plan, with what they did not cover. The check in Chrome is still pending, and so are the manual steps with a real account (F1.5, F1.6 and F2.5 to F2.15 in [qa-test-plan.md](qa-test-plan.md)).
 
 | # | What we need | Article | Status | What is left | Who |
 |---|---|---|---|---|---|
 | G1 | A legal basis for each use of data | 6 | 🟡 Partly | A first draft is in the plan, the records and the privacy page. A lawyer has to check it | Expert |
-| G2 | Clear consent where we rely on it, and an easy way to withdraw it | 7 | 🟡 Partly | We now save the date and wording version, and "Delete CV data" withdraws consent. Still to fix: a page left open on another device can save old CV details back, the date is saved with the profile and not when the box is ticked, and `/api/cv` relies on a value from the browser | Build |
-| G3 | Rules for minors | 8 | 🟡 Partly | The minimum age is 16, in the terms and on a screen before onboarding. The server records the answer but does not enforce it. A lawyer has to check the rules for ages 16 and 17 | Build, Expert |
-| G4 | Special care for sensitive data | 9 | 🟡 Partly | A first rule is in the records, and the privacy page asks people to leave these details out. Nothing in the app finds or removes them. Add a warning where people add a CV, and get the rule checked | Build, Expert |
-| G5 | A complete privacy notice | 13, 14 | 🟡 Partly | The page now has the legal basis, rights, time limits, transfers, who is responsible and how to complain. Add the registered name and address, name the AI companies, and get a legal review | Team, Expert |
-| G6 | People can get a copy of all their data | 15, 20 | 🟡 Partly | The export now has the saved profile, skills, results, test sessions, sign-in details and contact messages, and the saved CV file can be downloaded. It leaves out sign-in session records, uploaded CV files that were never saved, and the assistant chat | Build |
-| G7 | People can correct their data | 16 | ✅ Done | Profile and skills can be edited in the app. CV details change when a corrected CV is read. Other corrections go through the contact page | Build |
-| G8 | People can delete everything | 17 | 🟡 Partly | Accounts can be closed, and CV deletion now reports failures. The sign-in account and contact messages still need deleting by hand. A page left open on another device during the deletion can still save data back, which must be fixed | Build |
+| G2 | Clear consent where we rely on it, and an easy way to withdraw it | 7 | 🟡 Partly | The text now says that an AI company reads the CV and may keep it or train on it. We save the date when "Read my CV" is pressed, and ask again if the text changes. "Delete CV data" withdraws consent. An out-of-date page cannot record consent: it loads the saved copy first. Still open: during sign-up the date is saved only at the end, CV reading and upload trust the browser's word that the person agreed, and a tab left open during a future text change would be recorded with the new version. Then get the text checked | Build, Expert |
+| G3 | Rules for minors | 8 | 🟡 Partly | The minimum age is 16. The server now refuses profile saving, new tests, the assistant, CV reading and CV upload until the person says they are 16 or older. It is still only their own word. A lawyer has to check the rules for ages 16 and 17 | Expert |
+| G4 | Special care for sensitive data | 9 | 🟡 Partly | A first rule is in the records. The privacy page and the CV screen ask people to leave these details out. Nothing in the app finds or removes them, so they can still reach an AI company (G13). Get the rule checked | Expert |
+| G5 | A complete privacy notice | 13, 14 | 🟡 Partly | The page has the legal basis, rights, time limits, transfers, who is responsible and how to complain. It now says openly that AI companies may keep or train on what we send. Add the registered name and address, name the AI companies, and get a legal review | Team, Expert |
+| G6 | People can get a copy of all their data | 15, 20 | 🟡 Partly | The export has the saved profile, skills, results, test sessions, sign-in details and contact messages. It now also has the questions and answers in words for finished tests, and a list of every stored CV file. If the file storage cannot be reached, it says so instead of the list. It leaves out sign-in session records, reminder choices and the assistant chat | Build |
+| G7 | People can correct their data | 16 | ✅ Done | Profile and skills can be edited. Every kind of detail read from the CV can be removed on the profile page: headline, location, jobs, education, skills, certificates and languages. Reading a corrected CV replaces them. We correct anything else by hand when asked on the contact page | Build |
+| G8 | People can delete everything | 17 | 🟡 Partly | Accounts can be closed, and CV deletion reports failures. The server now refuses an out-of-date page that tries to save deleted data back. This does not cover tabs opened before the release until they are reloaded, or a browser with an unsaved change from before it. A CV uploaded but never saved can stay in storage until the person deletes their data. The sign-in account and contact messages still need deleting by hand. The hard delete is not built, because the owner asked for no data deletion for now | Build |
 | G9 | Safeguards for automated scoring | 22 | 🟡 Partly | A first process for questioning a score is in the records and on the privacy page. Name a reviewer, and ask a lawyer whether a score has a serious effect. Written answers are scored by length only, so fix that before employers can see scores | Build, Team, Expert |
 | G10 | A working contact for privacy requests, answered within one month | 12 | 🟡 Partly | The project owner is the contact, and the steps are in the records. Name a backup and add an email alert, because nothing tells us when a message arrives | Build, Team |
-| G11 | Data is not kept longer than needed | 5 | 🟡 Partly | The limits are set: 24 months for inactive accounts and 12 months for contact messages. Nothing is deleted automatically yet | Build |
-| G12 | Collect only what we need | 5, 25 | 🟡 Partly | The assistant no longer adds the learner's name, and we have reviewed every field. Still to do: act on the review, such as dropping the webcam value, deleting old test sessions and removing the name from CV text | Build |
-| G13 | Contracts with companies that handle our data | 28 | 🔍 To check | Accept data processing agreements with Neon, Vercel and each AI model provider. Check that none of them train on our data. Our code does not ask the AI Gateway to exclude providers that do | Build, Team |
+| G11 | Data is not kept longer than needed | 5 | 🟡 Partly | The limits are set: 24 months for inactive accounts and 12 months for contact messages. Nothing is deleted automatically yet, because the owner asked for no data deletion for now | Build |
+| G12 | Collect only what we need | 5, 25 | 🟡 Partly | We have reviewed every field and acted on part of it. The full name is taken out of CV text where we find it, location is no longer read, and the assistant no longer gets the name or the list of employers. An employer can still be in the CV headline. Still to do: drop the webcam value, delete old test sessions, and decide on the Google photo, the language field and keeping every CV file | Build, Team |
+| G13 | Contracts with companies that handle our data | 28 | ❌ Missing | We tested this on 23 Dec 2026 with made-up text. Vercel AI Gateway refused all three of our AI models when we asked for no training on our data: "No providers that disallow prompt training available". So Vercel has no agreement that they do not train on it. The setting for no storage needs a paid Vercel plan. Neither setting is on. The owner has to choose other models, probably paid ones. Then turn the settings on, and accept data processing agreements with Neon, Vercel and each AI provider | Team, Build |
 | G14 | Safeguards for data leaving the EU | 44 to 49 | 🔍 To check | Our database is in Singapore. Put standard contractual clauses in place where they are needed | Team, Expert |
 | G15 | A record of how we process data | 30 | 🟡 Partly | The first record is written. Add the registered name and address, who has access, and the facts marked "Not confirmed", then get it checked | Team, Expert |
-| G16 | Suitable security | 32 | 🟡 Partly | Sign-in, private CV storage, security headers and basic rate limits are in place. Add an access review, a backup test and a security test. `/api/cv` and `/api/assistant` have no sign-in check | Build, Team |
+| G16 | Suitable security | 32 | 🟡 Partly | Sign-in, private CV storage, security headers and basic rate limits are in place. `/api/cv` and `/api/assistant` now need sign-in, an open account and a confirmed age, and their AI errors are logged without CV or chat text. Add an access review, a backup test and a security test | Build, Team |
 | G17 | A plan for data breaches | 33, 34 | 🟡 Partly | The first plan is written, with roles and the 72-hour rule. Name the people, find out which regulator applies, and practise it once | Team |
 | G18 | A risk assessment (DPIA) | 35 | 🟡 Partly | A first assessment is written. Work through its open actions and get it checked by a lawyer | Build, Team, Expert |
 | G19 | An EU representative or data protection officer | 27, 37 | 🔍 To check | We do not offer OBHASH in the EU for now. Ask a lawyer whether we need either before that changes | Expert |
@@ -117,13 +117,13 @@ These cost real money and take months. Start only when a customer asks for one.
 
 | Order | Task | Covers | Who |
 |---|---|---|---|
-| 1 | Stop pages left open on other devices from saving deleted or withdrawn data back | G2, G8 | Build |
-| 2 | Keep AI providers that train on data or store it out of our requests, and accept the supplier agreements | G13, G14 | Build, Team |
-| 3 | Enforce the age check on the server, and add a sign-in check to `/api/cv` and `/api/assistant` | G3, G16 | Build |
-| 4 | Name a backup for privacy requests, a score reviewer and the breach roles, and add an email alert | G9, G10, G17 | Build, Team |
-| 5 | Score written answers on quality, not length, before anyone else can see scores | G9, G18 | Build |
-| 6 | Build the hard delete, the automatic time limits and the missing parts of the export | G6, G8, G11 | Build |
-| 7 | Act on the field review, and fill in the facts marked "Not confirmed" in the records | G12, G15, G20 | Build, Team |
+| 1 | Choose AI models whose providers agree not to train on our data, probably paid ones. Then turn on the setting and accept the supplier agreements | G4, G13, G14 | Team, Build |
+| 2 | Finish the Chrome check and the manual tests with real sign-in, file storage and AI, then release the new code | G2, G3, G6, G7, G8 | Build, Team |
+| 3 | Name a backup for privacy requests, a score reviewer and the breach roles, and add an email alert | G9, G10, G17 | Build, Team |
+| 4 | Score written answers on quality, not length, before anyone else can see scores | G9, G18 | Build |
+| 5 | Decide when data may be deleted, then build the hard delete and the automatic time limits | G8, G11, G12 | Team, Build |
+| 6 | Finish the field review and the export, and fill in the facts marked "Not confirmed" in the records | G6, G12, G15 | Build, Team |
+| 7 | Compare the cookie list with a live browser | G20 | Build |
 | 8 | Do the access review, the backup test and the security test | G16 | Build, Team |
 | 9 | Get the legal review, including the EU AI Act, then update the footer badges | All | Expert |
 | 10 | Add the security page, `security.txt` and the responsible AI page | S4, S6 | Build, Team |

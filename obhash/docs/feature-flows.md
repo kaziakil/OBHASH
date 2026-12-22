@@ -91,6 +91,8 @@ Admins work on content in the background. **A learner never waits for an admin.*
 3. **Target role and time:** searches for any role, then chooses 2, 5, 8 or 12 hours a week.
 4. Lands on `/chat`.
 
+Before step 1, people confirm that they are 16 or older. The server refuses profile saving, new tests, the assistant and CV reading without this.
+
 A reload keeps the answers already given.
 
 **Admin**
@@ -100,12 +102,13 @@ A reload keeps the answers already given.
 ### 3.3 CV and skills (Live)
 
 **Learner**
-1. Opens `/cv`, ticks the consent box and uploads a file or pastes text.
-2. AI finds skills and shows the CV line behind each one.
-3. Keeps, removes or adds skills. Nothing counts until they confirm.
-4. Skills we don't test are saved as "other skills", which help the assistant but not the score.
+1. Opens `/cv` and uploads a file or pastes text. A note asks them to leave out private details, such as health or religion.
+2. Ticks the consent box, which says that an AI company reads the text, and presses "Read my CV". The consent is dated then. We take out the full name and contact details where we can find them. The file is stored only if reading works. If the page is out of date, it loads the saved copy and the learner tries again.
+3. AI finds skills and shows the CV line behind each one.
+4. Keeps, removes or adds skills. Nothing counts until they confirm.
+5. Skills we don't test are saved as "other skills", which help the assistant but not the score.
 
-The learner can replace or delete the CV at any time.
+The learner can replace or delete the CV at any time. The old file is deleted once the new one is saved. If the consent text changes, or an old consent has no date, one screen asks again: agree, or delete the CV data.
 
 **Admin**
 1. In `/admin/skills`, sees the skill names learners add most often that we don't test. Only names used by at least 5 people are listed, so nobody can be recognised.
@@ -354,17 +357,20 @@ The coach is off during any test.
 
 **Learner**
 1. Updates their name, education, status and weekly hours in `/profile`.
-2. Chooses what to share in `/settings`.
-3. Downloads all their data as a file.
+2. Removes wrong details read from the CV in `/profile`: headline, location, jobs, education, skills, certificates and languages.
+3. Chooses what to share in `/settings`.
+4. Downloads their data as a file, with their test answers in words and a list of stored CV files. It leaves out sign-in session records, reminders and the assistant chat.
 
 **Admin:** cannot edit a profile. Tells the learner how to do it themselves.
 
-### 8.2 Delete my data (Live for the browser, account deletion Planned)
+### 8.2 Close my account and delete my data (Live, full account deletion Planned)
 
 **Learner**
-1. Presses "Delete my CV and data" and confirms.
-2. Profile, skills, scores, progress, reports and the CV file are deleted. Public links stop working.
-3. They are signed out, and it cannot be undone.
+1. **Close:** presses "Close my account" in `/settings` and confirms. They are signed out and we stop using their data, but we still store it. Signing in again shows a page where they can reopen the account, download their data or delete it.
+2. **Delete:** presses "Delete my CV and data" and confirms. Profile, skills, scores, progress and the CV file are deleted, and it cannot be undone. The sign-in name, email and photo, and contact messages, stay until someone removes them by hand.
+3. **Delete the CV only:** presses "Delete CV data" in `/profile`. This also withdraws consent. Confirmed skills stay, without the CV lines behind them.
+4. If a file cannot be deleted, the learner sees an error and can try again.
+5. If OBHASH is still open on another device, that page cannot save the deleted data back. It loads the saved copy, and a notice says that the last change was not saved.
 
 **Admin**
 1. If someone asks by email, first points them to the button.
@@ -442,7 +448,4 @@ None of this is in the database plan's phases yet.
 | 3 | Users: list, block and delete | Before release |
 | 4 | Roles and roadmap editor | Phase 9, for Tailored roles |
 
-**Two things to fix in today's app**
-
-- The integrity page says we keep a count of faces seen by the webcam. The code only opens the camera and closes it again, so nothing is counted. Build the check or correct the text.
-- Settings says everything is stored in the browser, but the CV file is kept in Vercel Blob. "Delete my CV and data" clears only the browser, so the stored file stays.
+**Known gaps in deletion:** a tab opened before the release can save old data back until it is reloaded, and a CV file that was uploaded but never saved stays until the learner deletes their data. These and the other gaps are listed in [gdpr-records.md](gdpr-records.md).
