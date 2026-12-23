@@ -36,6 +36,9 @@ check("in a code fence", met(checkReply("Here:\n```json\n" + reply([yes, no, no,
 check("out of order", met(checkReply(reply([{ n: 2, ...no }, { n: 1, ...yes }, { n: 4, ...yes }, { n: 3, ...no }]), answer, list)), "1001");
 check("met without words from the answer", met(checkReply(reply(list.map(() => ({ met: true, quote: "I made this up" }))), answer, list)), "0000");
 check("three points", checkReply(reply([yes, no, no]), answer, list), null);
+check("a fifth point is left out", met(checkReply(reply([1, 2, 3, 4, 5].map((n) => ({ n, ...(n === 1 ? yes : no) }))), answer, list)), "1000");
+check("five points without numbers", checkReply(reply([yes, no, no, no, no]), answer, list), null);
+check("the name quote left out", met(checkReply('{"points":[{"n":1,"met":true,"quote":"I checked the data"},{"n":2,"met":true,"I checked the data"},{"n":3,"met":true,"I made this up"},{"n":4,"met":false,""}],"tip":"Say what changed."}', answer, list)), "1100");
 check("met is not true or false", checkReply(reply([{ met: "yes" }, no, no, no]), answer, list), null);
 check("not JSON", checkReply("Great answer!", answer, list), null);
 check("own tip kept", checkReply(reply([no, no, no, no]), answer, list)?.tip, "Say what changed for the manager.");
@@ -44,4 +47,4 @@ check("percent", percentMet([[true, true, false, false], [true, true, true, true
 check("percent of nothing", percentMet([]), null);
 
 if (wrong.length) { console.error(`${wrong.length} wrong:\n\n${wrong.join("\n\n")}`); process.exit(1); }
-console.log(`OK: ${quotes.length} quotes and 11 replies and scores`);
+console.log(`OK: ${quotes.length} quotes and 14 replies and scores`);

@@ -28,12 +28,15 @@ export function foundQuote(answer: string, quote: unknown): string | null {
   return found.replace(/\s+/g, " ");
 }
 
+// The free models sometimes leave out the name "quote": {"met":true,"I checked it"}. It is put back here. The words are still looked up in the answer.
+const NO_QUOTE_NAME = /("met"\s*:\s*(?:true|false)\s*,\s*)("(?:[^"\\]|\\.)*"\s*})/g;
+
 /** The first JSON object in the model's text, even inside a code fence or with words around it */
 export function readObject(text: string): Record<string, unknown> | null {
   const start = text.indexOf("{"), end = text.lastIndexOf("}");
   if (start === -1 || end <= start) return null;
   try {
-    const o: unknown = JSON.parse(text.slice(start, end + 1));
+    const o: unknown = JSON.parse(text.slice(start, end + 1).replace(NO_QUOTE_NAME, '$1"quote":$2'));
     return o && typeof o === "object" && !Array.isArray(o) ? (o as Record<string, unknown>) : null;
   } catch { return null; }
 }
@@ -44,12 +47,14 @@ export function readObject(text: string): Record<string, unknown> | null {
  */
 export function checkReply(reply: string, answer: string, checklist: readonly string[]): { points: CheckedPoint[]; tip: string } | null {
   const raw = readObject(reply);
-  if (!raw || !Array.isArray(raw.points) || raw.points.length !== checklist.length) return null;
+  if (!raw || !Array.isArray(raw.points) || raw.points.length < checklist.length) return null;
   const list = raw.points as unknown[];
   if (!list.every((p) => p && typeof p === "object" && typeof (p as { met?: unknown }).met === "boolean")) return null;
   const items = list as { n?: unknown; met: boolean; quote?: unknown }[];
   // Points are matched by number when the numbers are right, otherwise by place.
   const numbered = checklist.every((_, i) => items.some((p) => p.n === i + 1));
+  // The free models sometimes add a point 5 of their own. It is left out, but only when the others are numbered.
+  if (items.length > checklist.length && !numbered) return null;
   const points = checklist.map((text, i) => {
     const p = numbered ? items.find((x) => x.n === i + 1)! : items[i];
     const quote = p.met ? foundQuote(answer, p.quote) : null;

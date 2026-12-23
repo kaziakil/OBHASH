@@ -331,6 +331,17 @@ export const sections: Section[] = [
       ["Hard limit", "No model marks a test or sets a readiness score. The assistant, coach and mock interviews are off while a test is open."],
     ]} />
   </> },
+  { id: "scoring", group: "Technical", label: "Scoring method", title: "Scoring method", body: <>
+    <Lead>Fixed rules set every test and readiness score. AI never does.</Lead>
+    <Table head={["Score", "How it is worked out"]} rows={[
+      ["Test score", "Points earned out of points possible, for each skill and for the whole test"],
+      ["Multiple choice", "Full points for the right answer, none for a wrong one"],
+      ["Written answers", "Scored by length for now, so a long answer is not proof of a good one"],
+      ["CV match", "The share of the role's skills the learner has. Core skills count 3, important 2, useful 1"],
+      ["Readiness score", "40% CV match and 60% baseline test, from 0 to 100"],
+      ["Mock interviews and coach", "Practice only. They never change a test or readiness score"],
+    ]} />
+  </> },
   { id: "roadmap", group: "Technical", label: "Roadmap", title: "Product roadmap", body: <>
     <div className="mt-5 grid gap-3 sm:grid-cols-3">
       {([["Short term", "Now", ["Full learner loop on saved accounts", "Server-enforced AI lock", "Pricing and demo checkout"]], ["Mid term", "Next", ["Real payments", "Better marking of written answers", "Coach answers with citations"]], ["Long term", "Later", ["Institution cohorts and employer view", "Local-language coach and voice", "Regional demand insights"]]] as const).map(([t, s, l]) => (
@@ -373,7 +384,7 @@ export const sections: Section[] = [
     <ol className="mt-5 space-y-4 border-l border-neutral-200 pl-5">
       {([
         ["v1.0", ["New landing page, public pricing, verify lookup, contact, terms and privacy", "This docs page"]],
-        ["v0.4", ["Voice interview, job matches, CV builder, portfolio, reminders, agent access, plans"]],
+        ["v0.4", ["Voice interview, CV builder, portfolio, reminders, agent access, plans"]],
         ["v0.3", ["Re-assessment, uplift report, sample public result page, mock interview, pivots, settings"]],
         ["v0.2", ["Baseline assessment, readiness score, learning path, coach, dashboard"]],
         ["v0.1", ["Foundation: data, scoring rules, learner shell, ESCO and O*NET data"]],
