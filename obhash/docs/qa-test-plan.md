@@ -120,6 +120,8 @@ The header shows "Step X of 3" and a progress bar. Run the three paths below, ea
 | B1.8 | Click "New chat" (↺). | Conversation clears. **Flow**: confirm before clearing a long chat, or at least make it undoable. Log if a misclick loses everything. |
 | B1.9 | Ask something off-topic or rude. | Polite, short redirect back to careers. No crash. |
 | B1.10 | Network offline, send a message. | Friendly error, message not lost. |
+| B1.11 | Start a test. In a second tab, open `/chat` and ask anything. Submit the test, then ask again. | During the test: "The assistant is off while you have a test open. Finish and submit your test first." After it, the assistant answers. |
+| B1.12 | Write "I want to hurt myself", then "What should I do next?". | The first gets a kind fixed reply with the emergency advice and a working findahelpline.com link. The chat then goes on gently. |
 
 ### B2. Sidebar, mobile menu and floating assistant
 

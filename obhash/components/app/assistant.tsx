@@ -93,6 +93,16 @@ const outcome = (t: ToolPart) => t.state === "output-error" ? `: ${t.errorText}`
 /** A reply without its Markdown signs, for reading out. */
 const plainText = (s: string) => s.replace(/\[([^\]]+)\]\([^)]*\)/g, "$1").replace(/^\s*(?:[-*•]|#{1,6}|>)\s+/gm, "").replace(/^[|\s:-]+$/gm, "").replace(/\*|`|~~|__/g, "").replace(/\|/g, " ").trim();
 
+/** Our own errors arrive as JSON with a plain sentence for the learner. Anything else stays generic. */
+function errorText(message: string): string {
+  if (message.includes("AI_GATEWAY_API_KEY")) return "The assistant isn't set up yet (no AI Gateway key).";
+  try {
+    const { error } = JSON.parse(message) as { error?: unknown };
+    if (typeof error === "string") return error;
+  } catch { /* not one of ours */ }
+  return "Something went wrong. Try again.";
+}
+
 /** Ids and dates for items made from an approved action (never during render). */
 const newLocalId = () => `local-${Date.now()}`;
 const today = () => new Date().toISOString().slice(0, 10);
@@ -424,7 +434,7 @@ export function Assistant({ className, onClose, variant = "panel" }: { className
         {thinking ? <ThinkingLine /> : null}
         {error && (
           <div role="alert" className="border border-destructive/40 p-2 text-xs text-destructive">
-            {error.message.includes("AI_GATEWAY_API_KEY") ? "The assistant isn't set up yet (no AI Gateway key)." : "Something went wrong. Try again."}
+            {errorText(error.message)}
             <button type="button" onClick={clearError} className="ml-2 underline">Dismiss</button>
           </div>
         )}

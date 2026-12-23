@@ -225,6 +225,22 @@ export async function extendSession(id: string): Promise<SessionState> {
   return stateOf(await ownSession(id, learner));
 }
 
+/** A test left at an unwritten question keeps its clock paused. After this long it no longer keeps the assistant off. */
+const PAUSED_LOCK_MS = 24 * 3_600_000;
+
+/** Whether the learner has a test open that can still take answers. AI help is off until it ends, on every page and device. */
+export async function hasOpenTest(authUserId: string): Promise<boolean> {
+  const now = Date.now();
+  const open = await db().testSession.findFirst({
+    where: {
+      learner: { authUserId }, submittedAt: null,
+      OR: [{ deadline: { gte: new Date(now - GRACE_MS) } }, { waitingSince: { gte: new Date(now - PAUSED_LOCK_MS) } }],
+    },
+    select: { id: true },
+  });
+  return !!open;
+}
+
 /** POST /submit: scores the questions this learner was served and saves the result */
 export async function submitSession(id: string, integrity: AssessmentResult["integrity"]): Promise<AssessmentResult & { saved: boolean }> {
   const { learnerId: learner, userId } = await learnerId();

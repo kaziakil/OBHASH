@@ -2,7 +2,7 @@
 
 Status: checked against the code and the live site on 23 Dec 2026. A tick means the code is there. It does not mean it is tested with real learners.
 
-**On `develop`, not live yet:** spelling correction and local words in role search, study reminders, and the hidden language options.
+**On `develop`, not live yet:** spelling correction and local words in role search, study reminders, the hidden language options, and the assistant guardrails.
 
 | Part | Status |
 |---|---|
@@ -127,5 +127,10 @@ The public page only shows the sample learner, Nadia R.
 - [ ] Test erasing from the real BigQuery, and check that the daily job starts by itself. See [ai-logging-plan.md](ai-logging-plan.md)
 - [x] Study reminders by browser notification: built on 23 Dec 2026
 - [ ] Release reminders: add `VAPID_PUBLIC_KEY` and `VAPID_PRIVATE_KEY` on Vercel, run `npm run db:deploy`, deploy, then send a test on a computer, an Android phone and an iPhone
+- [x] Assistant off on every page and device while a test is open, checked on the server
+- [x] Fixed reply with a helpline directory for messages about self-harm or abuse, and a refusal for harmful requests (`npm run check:safety`)
+- [ ] Have someone with safeguarding experience review the reply and the word lists, above all the Bangla ones
+- [ ] Test the assistant with trick messages against the real AI: off topic, asking for its instructions, commands hidden in a CV
+- [ ] Take emails and phone numbers out of chat messages before the AI gets them. Today only the saved copy is cleaned
 - [x] Local language: not planned (decided on 23 Dec 2026). The choices are hidden and the app is in English
 - [x] Payments: decided on 23 Dec 2026 not to take real payments for now. Checkout stays a labelled demo

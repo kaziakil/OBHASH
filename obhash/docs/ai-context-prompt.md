@@ -111,7 +111,8 @@ Each learner route has a small `page.tsx` that exports `instant = false` and ren
 - **Logging:** basic facts about each AI request go to Neon. The newest assistant message and reply are saved for up to 60 days, unless the learner turns this off.
 - **Assistant:** the browser sends the messages and a summary of the learner. Tools have no server `execute`: the browser shows an Approve or Decline card and acts only after approval. Server code also hides model and vendor names from replies.
 - **CV reading:** text is extracted in the browser and sent after consent. The model returns data through one tool call, which the server cleans. Contact details are removed. The learner reviews the skills before they are saved.
-- **During tests:** the assistant is hidden on `/assessment` and `/reassess`, and the API refuses requests from those pages. The page name comes from the browser, so this is not yet tamper-proof.
+- **During tests:** the assistant is hidden on `/assessment` and `/reassess`. The server also refuses it on every page and device while the learner has a test open (`hasOpenTest` in `lib/assessment/session.ts`).
+- **Safety:** `lib/ai/safety.ts` answers clear messages about self-harm, abuse or harmful requests with a fixed text, before any AI sees them. They are not saved. After a change, run `npm run check:safety`.
 - AI and CV routes also have an in-memory rate limit that applies per server instance.
 
 # What is real and what is demo

@@ -280,8 +280,10 @@ Today a learner can repeat the re-test with the same questions, and the new scor
 **Learner**
 1. Asks a question on `/chat`, or in the side chat on other pages.
 2. The assistant can suggest an action, such as adding a skill or changing role. Nothing happens until the learner presses "Approve".
-3. It is hidden and blocked during tests.
+3. It is hidden and blocked during tests. The server checks for an open test itself, so a faked page name does not help.
 4. A line above the text box says whether chats are saved. They are by default, for up to 60 days, to improve OBHASH. A link goes to the switch in `/settings`.
+
+If a message clearly says that the learner may hurt themselves or is being hurt, the assistant gives a fixed reply with a helpline directory. No AI sees that message, and it is not saved. (Built 23 Dec 2026, not live yet.)
 
 We save only the newest message and the reply. We take out the sign-in name, emails, phone numbers and links where we can find them. Live since 23 Dec 2026: see [ai-logging-plan.md](ai-logging-plan.md).
 
