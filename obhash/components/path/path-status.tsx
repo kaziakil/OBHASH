@@ -7,13 +7,14 @@ const list = (names: string[]) => names.join(", ");
 export function WritingStatus({ path }: { path: LearningPath }) {
   const of = (state: string) => path.skills.filter((s) => s.state === state);
   const ready = of("ready").length, writing = of("writing"), failed = of("failed"), tomorrow = of("tomorrow");
+  const allDone = path.modules.length > 0 && path.modules.every((m) => m.doneAt);
   if (ready === path.skills.length) return null;
   return (
     <div role="status" className="mb-4 space-y-1 border border-primary/40 bg-primary/5 p-4 text-sm">
       {writing.length > 0 && (
         <>
           <p className="font-medium">Writing your lessons, {ready} of {path.skills.length} skills ready</p>
-          <p>{ready > 0 ? "You can start the first one now." : "Nobody has needed these skills here before, so AI is writing the lessons now."} This page updates by itself. You can also leave and come back later.</p>
+          <p>{allDone ? "You have done every lesson that is ready." : ready > 0 ? "You can start the first one now." : "Nobody has needed these skills here before, so AI is writing the lessons now."} This page updates by itself. You can also leave and come back later.</p>
         </>
       )}
       {failed.length > 0 && <p>We couldn&rsquo;t write lessons for {list(failed.map((s) => s.name))} yet. We&rsquo;ll try again when you open this page later. {ready > 0 ? "You don't need them for the re-assessment." : ""}</p>}

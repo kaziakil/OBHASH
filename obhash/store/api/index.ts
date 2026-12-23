@@ -10,7 +10,7 @@ import type { Tone } from "@/lib/cv/summary-check";
 import type { NameChoice } from "@/lib/uplift/shared";
 import type {
   AssessmentInfo, AssessmentResult, CoachTask, InterviewAnswerResult, InterviewDelivery, InterviewList, InterviewMode, InterviewSession, Job, LearnerProfile, LearnerSkill, LearningPath, Order,
-  Role, RoleDetail, Skill, TestQuestionResponse, TestSessionState, UpliftReport,
+  OpenTest, Role, RoleDetail, Skill, TestQuestionResponse, TestSessionState, UpliftReport,
 } from "@/store/types";
 
 const skills = skillsJson as Skill[];
@@ -143,11 +143,11 @@ export async function rewriteSummary(tone: Tone, projectIds: string[]): Promise<
   if (!res?.ok) throw new Error(await errorIn(res));
   return res.json();
 }
-/** Whether the learner has a test open now, in any tab or on any device */
-export async function getOpenTest(): Promise<boolean> {
+/** The test the learner has open now, in any tab or on any device, or null */
+export async function getOpenTest(): Promise<OpenTest | null> {
   const res = await fetch("/api/assessment/open");
   if (!res.ok) throw new Error("We couldn't check if you have a test open.");
-  return ((await res.json()) as { open: boolean }).open;
+  return ((await res.json()) as { open: OpenTest | null }).open;
 }
 /** A practice task with the coach's first question, or null when it is not available */
 export async function getCoach(lessonId: string): Promise<CoachTask | null> {

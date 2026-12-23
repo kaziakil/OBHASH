@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { Loader2 } from "lucide-react";
 import { buttonVariants } from "@/components/ui/button";
 import { PageHeader } from "@/components/app/ui-bits";
 import { NO_TEST_TEXT, NO_TEST_TITLE } from "@/lib/roles/shared";
@@ -12,6 +13,18 @@ export function TestBeingPrepared({ roleId, roleTitle, eyebrow }: { roleId: stri
         <Link href={`/roles/${roleId}`} className={buttonVariants({ size: "lg" })}>See the skills for this role</Link>
         <Link href="/cv" className={buttonVariants({ size: "lg", variant: "outline" })}>Update your CV</Link>
       </div>
+    </div>
+  );
+}
+
+/** Shown in a running test in place of a question that is not written yet */
+export function QuestionBeingWritten({ number, failed }: { number: number; failed: boolean }) {
+  return (
+    <div role="status" className="flex items-start gap-3 py-6 text-sm">
+      <Loader2 className="mt-0.5 size-4 shrink-0 animate-spin text-primary" aria-hidden />
+      {failed
+        ? <p><strong>Question {number} is taking longer than usual.</strong> We try again every few minutes. Your answers are saved and your clock is paused, so you can leave and come back later today.</p>
+        : <p><strong>Question {number} is being written.</strong> It will appear here in a few seconds. Your clock is paused while you wait.</p>}
     </div>
   );
 }

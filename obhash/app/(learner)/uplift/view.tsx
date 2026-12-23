@@ -89,7 +89,7 @@ function Report({ report }: { report: UpliftReport }) {
   return (
     <div className="space-y-6">
       <PageHeader
-        eyebrow={`${role.data?.title ?? "Your role"} · ${fmtDate(before.takenAt)} to ${fmtDate(after.takenAt)}`}
+        eyebrow={`${role.data?.title ?? "Your role"} · ${fmtDate(before.takenAt, true)} to ${fmtDate(after.takenAt, true)}`}
         title="Your uplift report"
         actions={<Button variant="outline" onClick={() => window.print()} className="print:hidden">Print or save as PDF</Button>}
       />

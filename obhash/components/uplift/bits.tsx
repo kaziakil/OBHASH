@@ -1,8 +1,9 @@
 import { Bar } from "@/components/app/ui-bits";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
 
-export function fmtDate(iso: string) {
-  return new Date(iso).toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric", timeZone: "UTC" });
+/** UTC on the public page, so everyone sees the same date. The learner's own pages pass `local`. */
+export function fmtDate(iso: string, local = false) {
+  return new Date(iso).toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric", ...(!local && { timeZone: "UTC" }) });
 }
 
 export function skillStatus(before: number, after: number) {

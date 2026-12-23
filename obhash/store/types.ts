@@ -106,6 +106,9 @@ export interface AssessmentInfo {
 }
 /** A question as the test session shows it: no answer key or rubric */
 export type TestQuestion = Omit<Question, "answerIndex" | "rubric">;
+/** A test that can still take answers */
+export type OpenTest = { roleId: string; form: "A" | "B" };
+
 /** A learner's test in progress, kept on the server. Positions are 0-based. */
 export interface TestSessionState {
   sessionId: string;

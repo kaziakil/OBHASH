@@ -13,7 +13,7 @@ import { usePath, useRole } from "@/store/queries";
 export default function PathPage() {
   const hydrated = useHydrated();
   const router = useRouter();
-  const { targetRoleId, baseline, setBaseline, hadOldPath, dismissOldPath } = useLearnerStore();
+  const { targetRoleId, baseline, reassessment, setBaseline, hadOldPath, dismissOldPath } = useLearnerStore();
   const role = useRole(targetRoleId ?? "");
   const query = usePath(targetRoleId ?? "", true);
 
@@ -73,9 +73,11 @@ export default function PathPage() {
       <PageHeader
         eyebrow={role.data ? `Built from your top gaps · ${role.data.title}` : "Built from your top gaps"}
         title="Your learning path"
-        intro={noGaps ? "You scored 70 or more on every skill for this role, so there are no gaps to close. The re-assessment is open when you are ready."
+        intro={noGaps ? "You scored 70 or more on every skill for this role, so there are no gaps to close." + (reassessment ? "" : " The re-assessment is open when you are ready.")
           : modules.length ? "Open a lesson, read it, then mark it done. Start at the top: your biggest gap comes first." : undefined}
-        actions={unlocked
+        actions={reassessment
+          ? <Link href="/uplift" className={buttonVariants()}>See my uplift report</Link>
+          : unlocked
           ? <Link href="/reassess" className={buttonVariants()}>Take the re-assessment</Link>
           : <Button disabled>Take the re-assessment</Button>}
       />

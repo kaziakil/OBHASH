@@ -60,9 +60,9 @@ export function TaskPicker({ missing }: { missing?: boolean }) {
 
 function First({ title, text, href, action }: { title: string; text: string; href: string; action: string }) {
   return (
-    <>
+    <div>
       <PageHeader eyebrow="Coach" title={title} intro={text} />
       <Link href={href} className={buttonVariants()}>{action}</Link>
-    </>
+    </div>
   );
 }

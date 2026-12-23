@@ -12,7 +12,7 @@ import { buttonVariants } from "@/components/ui/button";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
 import { bothTestsDone } from "@/lib/uplift/shared";
 import { useHydrated, useLearnerStore } from "@/store/client/learner-store";
-import { useAssessment, usePathProgress, useRole, useSkills, useTestSession } from "@/store/queries";
+import { useAssessment, useOpenTest, usePathProgress, useRole, useSkills, useTestSession } from "@/store/queries";
 import { queryKeys } from "@/store/queries/keys";
 
 export default function ReassessPage() {
@@ -24,6 +24,7 @@ export default function ReassessPage() {
   const { path, loading: pathLoading, done, left } = usePathProgress(targetRoleId ?? "");
   const assessment = useAssessment(targetRoleId ?? "", "B");
   const skills = useSkills();
+  const openTest = useOpenTest();
   const [started, setStarted] = useState(false);
   const [finished, setFinished] = useState(false);
   const test = useTestSession({
@@ -59,7 +60,7 @@ export default function ReassessPage() {
     return (
       <div>
         <PageHeader eyebrow="Re-assessment" title="Take the baseline again" intro="Your baseline result is only in this browser, not in your account. Take the baseline once more, then you can start the re-assessment." />
-        <Link href="/assessment/check" onClick={() => setBaseline(null)} className={buttonVariants()}>Go to the baseline assessment</Link>
+        <Link href="/assessment/check" onClick={() => setBaseline(null)} className={buttonVariants()}>Go to the baseline test</Link>
       </div>
     );
   }
@@ -73,42 +74,8 @@ export default function ReassessPage() {
       </div>
     );
   }
-  if (targetRoleId && baseline && ((!assessment.isLoading && !assessment.data) || test.blocked?.status === 404)) return <MissingContent roleId={targetRoleId} loading={false} what="the test" />;
-  if (!baseline || !targetRoleId) {
-    return (
-      <div>
-        <PageHeader eyebrow="Re-assessment" title="Take the baseline first" intro="The re-assessment compares your result with your baseline, so you need a baseline score before you start." />
-        <Link href="/assessment/check" className={buttonVariants()}>Go to the baseline assessment</Link>
-      </div>
-    );
-  }
-  if (!assessment.data) {
-    return <p className="text-sm text-muted-foreground">Loading the test…</p>;
-  }
-
-  // Form B is written after form A. It is almost always done long before a learner gets here, but never start a test with nothing written.
-  if (!started && assessment.data.status === "generating" && assessment.data.written.B === 0) {
-    return (
-      <div role="status">
-        <PageHeader eyebrow={`${role.data?.title ?? "Role"} · parallel form B`} title="Your re-assessment is being written" intro={`${assessment.data.written.B} of ${assessment.data.expected.B} questions are ready. This page updates by itself.`} />
-      </div>
-    );
-  }
-
-  if (started) {
-    return (
-      <div>
-        <PageHeader eyebrow={`${role.data?.title ?? "Role"} · parallel form B`} title="Re-assessment" />
-        {test.blocked && <p role="alert" className="mb-3 border border-destructive p-3 text-sm text-destructive">{test.blocked.message}</p>}
-        {test.phase === "starting" || !test.session
-          ? <p className="text-sm text-muted-foreground">Loading the test…</p>
-          : <ReassessTest test={test} skillName={skillName} />}
-      </div>
-    );
-  }
-
-  // The server checks this too when the test starts.
-  if (path && !path.unlocked) {
+  // Lessons come first, also while this test is still being written. The server checks this too when the test starts.
+  if (targetRoleId && baseline && !started && path && !path.unlocked) {
     return (
       <div>
         <PageHeader eyebrow="Re-assessment" title="The re-assessment isn't open yet" intro={
@@ -122,23 +89,65 @@ export default function ReassessPage() {
       </div>
     );
   }
+  if (targetRoleId && baseline && ((!assessment.isLoading && !assessment.data) || test.blocked?.status === 404)) return <MissingContent roleId={targetRoleId} loading={false} what="the test" />;
+  if (!baseline || !targetRoleId) {
+    return (
+      <div>
+        <PageHeader eyebrow="Re-assessment" title="Take the baseline test first" intro="The re-assessment compares your result with your baseline, so you need a baseline score before you start." />
+        <Link href="/assessment/check" className={buttonVariants()}>Go to the baseline test</Link>
+      </div>
+    );
+  }
+  if (!assessment.data) {
+    return <p className="text-sm text-muted-foreground">Loading the test…</p>;
+  }
+
+  // Form B is written after form A. It is almost always done long before a learner gets here, but never start a test with nothing written.
+  if (!started && assessment.data.status === "generating" && assessment.data.written.B === 0) {
+    return (
+      <div role="status">
+        <PageHeader eyebrow={`${role.data?.title ?? "Role"} · form B`} title="Your re-assessment is being written" intro={`${assessment.data.written.B} of ${assessment.data.expected.B} questions are ready. This page updates by itself.`} />
+      </div>
+    );
+  }
+
+  if (started) {
+    return (
+      <div>
+        <PageHeader eyebrow={`${role.data?.title ?? "Role"} · form B`} title="Re-assessment" />
+        {test.blocked && <p role="alert" className="mb-3 border border-destructive p-3 text-sm text-destructive">{test.blocked.message}</p>}
+        {test.phase === "starting" || !test.session
+          ? <p className="text-sm text-muted-foreground">Loading the test…</p>
+          : <ReassessTest test={test} skillName={skillName} />}
+      </div>
+    );
+  }
+
   if (pathLoading) return <p role="status" className="text-sm text-muted-foreground">Loading the test…</p>;
 
   const rows = Object.entries(baseline.bySkill);
+  // After a reload the learner lands here with the clock still running, so say so.
+  const resume = openTest.data?.form === "B" && openTest.data.roleId === targetRoleId;
   return (
     <div>
       <PageHeader
-        eyebrow={`${role.data?.title ?? "Role"} · parallel form B`}
+        eyebrow={`${role.data?.title ?? "Role"} · form B`}
         title="Re-assessment"
-        intro="Parallel form: different items, same skills and difficulty. The coach is locked while you take it."
+        intro="New questions on the same skills as your baseline test. The coach is locked while you take it."
       />
+      {resume && (
+        <div role="status" className="mb-4 flex flex-wrap items-center justify-between gap-3 border border-primary bg-primary/5 p-4 text-sm">
+          <p><strong>Your test is still open and the clock may be running.</strong> Your answers so far are saved.</p>
+          <button type="button" onClick={() => setStarted(true)} className={buttonVariants()}>Continue your test</button>
+        </div>
+      )}
       <div role="status" className="mb-4 border border-primary/40 bg-primary/5 p-3 text-sm">
         <strong>AI off.</strong> The coach and all AI help are locked until you submit. Your uplift is computed only from AI-free work.
       </div>
       <div className="mb-4 grid gap-3 sm:grid-cols-3">
         <Stat label="Baseline score" value={`${baseline.scorePct}%`} note="Form A, AI-free" />
         <Stat label="Path progress" value={path?.modules.length ? `${done.length} of ${path.modules.length}` : "–"} note={path?.modules.length ? "lessons done" : "no lessons for this role"} />
-        <Stat label="This test" value={`${assessment.data.durationMinutes} min`} note={`${assessment.data.expected.B} items, same skills, new questions`} />
+        <Stat label="This test" value={`${assessment.data.durationMinutes} min`} note={`${assessment.data.expected.B} new questions, same skills`} />
       </div>
       <h2 className="mb-2 font-heading text-lg font-semibold">What this test covers</h2>
       <div className="mb-6 border bg-card">
@@ -160,7 +169,7 @@ export default function ReassessPage() {
         </Table>
       </div>
       <button type="button" onClick={() => setStarted(true)} className={buttonVariants({ size: "lg" })}>
-        Start re-assessment
+        {resume ? "Continue your test" : "Start re-assessment"}
       </button>
       <p className="mt-2 text-xs text-muted-foreground">Timer starts when you click. When {EXTEND_MINUTES} minutes are left you can add {EXTEND_MINUTES} more, as often as you need. You can take this test once. Tab switches and pastes are counted and shown on your report.</p>
     </div>

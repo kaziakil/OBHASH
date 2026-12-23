@@ -3,13 +3,13 @@
 import { useEffect, useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { Check, Clock, Flag, Loader2, ShieldOff } from "lucide-react";
+import { Check, Clock, Flag, ShieldOff } from "lucide-react";
 import { Button, buttonVariants } from "@/components/ui/button";
 import { Dialog, DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogTitle } from "@/components/ui/dialog";
 import { Textarea } from "@/components/ui/textarea";
 import { PageHeader } from "@/components/app/ui-bits";
 import { QuestionTitle, TimeWarning } from "@/components/app/test-a11y";
-import { MissingContent } from "@/components/app/test-being-prepared";
+import { MissingContent, QuestionBeingWritten } from "@/components/app/test-being-prepared";
 import { SignInToTest } from "@/components/reassess/reassess-test";
 import { cn } from "@/lib/utils";
 import { useHydrated, useLearnerStore } from "@/store/client/learner-store";
@@ -35,7 +35,7 @@ export default function AssessmentPage() {
   }, [hydrated, targetRoleId, router]);
 
   if (!hydrated || !targetRoleId) return null;
-  if (!signedIn || t.blocked?.status === 401) return <SignInToTest eyebrow="Baseline assessment" />;
+  if (!signedIn || t.blocked?.status === 401) return <SignInToTest eyebrow="Baseline test" />;
 
   if (baseline && !finished) {
     return (
@@ -51,9 +51,9 @@ export default function AssessmentPage() {
   }
   // A role without questions must never start a test, even when this address is opened directly.
   if (t.blocked?.status === 404) return <MissingContent roleId={targetRoleId} loading={false} what="the test" />;
-  if (t.blocked?.status === 409) return <><PageHeader title="Baseline assessment" intro={t.blocked.message} /><Link href="/uplift" className={buttonVariants()}>See your uplift report</Link></>;
-  if (t.blocked) return <><PageHeader title="Baseline assessment" /><p role="alert" className="text-sm text-destructive">{t.blocked.message}</p></>;
-  if (t.phase === "starting" || !t.session) return <><PageHeader title="Baseline assessment" /><div role="status"><p className="text-sm text-muted-foreground">Loading the assessment…</p></div></>;
+  if (t.blocked?.status === 409) return <><PageHeader title="Baseline test" intro={t.blocked.message} /><Link href="/uplift" className={buttonVariants()}>See your uplift report</Link></>;
+  if (t.blocked) return <><PageHeader title="Baseline test" /><p role="alert" className="text-sm text-destructive">{t.blocked.message}</p></>;
+  if (t.phase === "starting" || !t.session) return <><PageHeader title="Baseline test" /><div role="status"><p className="text-sm text-muted-foreground">Loading the test…</p></div></>;
 
   const { index, total, waiting, question: q, remainingMs } = t;
   const skillName = (id: string) => skills.data?.find((s) => s.id === id)?.name ?? id;
@@ -68,8 +68,8 @@ export default function AssessmentPage() {
   return (
     <div>
       <PageHeader
-        eyebrow={`Baseline assessment · form A${role.data ? ` · ${role.data.title}` : ""}`}
-        title="Baseline assessment"
+        eyebrow={`Baseline test · form A${role.data ? ` · ${role.data.title}` : ""}`}
+        title="Baseline test"
         actions={
           <div className={cn("flex items-center gap-2 border px-3 py-2 font-heading text-xl font-semibold tabular-nums", low && "border-destructive text-destructive")} role="timer" aria-label={`Time left ${mm} minutes ${ss} seconds${waiting ? ", paused" : ""}`}>
             <Clock className="size-4" aria-hidden />{mm}:{ss}{waiting && <span className="text-xs font-medium text-muted-foreground">Paused</span>}
@@ -84,10 +84,7 @@ export default function AssessmentPage() {
       <div className="grid gap-4 lg:grid-cols-[1fr_260px]">
         <section className="border bg-card p-4 sm:p-6" aria-labelledby={q && !waiting ? "qtitle" : undefined}>
           {waiting || !q ? (
-            <div role="status" className="flex items-start gap-3 py-6 text-sm">
-              <Loader2 className="mt-0.5 size-4 shrink-0 animate-spin text-primary" aria-hidden />
-              <p><strong>Question {index + 1} is being written.</strong> It will appear here in a few seconds. Your clock is paused while you wait.</p>
-            </div>
+            <QuestionBeingWritten number={index + 1} failed={t.session?.status === "failed"} />
           ) : (<>
           <p className="text-xs uppercase tracking-wide text-muted-foreground">
             Question {index + 1} of {total} · {skillName(q.skillId)} · {typeLabel[q.type]} · {q.points} {q.points === 1 ? "point" : "points"}
@@ -122,9 +119,9 @@ export default function AssessmentPage() {
               </Button>
             )}
             {!last ? (
-              <Button className="ml-auto" onClick={() => void t.next()} disabled={waiting || t.busy || scoring}>{t.answer === undefined || String(t.answer).trim() === "" ? "Skip to next question" : "Next question"}</Button>
+              <Button className="ml-auto" onClick={() => void t.next()} disabled={waiting || t.busy || scoring}>{String(t.answer ?? "").trim() === "" ? "Skip to next question" : "Next question"}</Button>
             ) : (
-              <Button className="ml-auto" onClick={() => setConfirm(true)} disabled={waiting || scoring}>Submit assessment</Button>
+              <Button className="ml-auto" onClick={() => setConfirm(true)} disabled={waiting || scoring}>Submit test</Button>
             )}
           </div>
         </section>
@@ -157,7 +154,7 @@ export default function AssessmentPage() {
             {writing && <p className="mt-3 text-xs text-muted-foreground">Some questions are still being written. You can answer these meanwhile.</p>}
             <p className="mt-3 text-xs text-muted-foreground">One question at a time: answer or skip to open the next. A tick means answered, a dot means flagged.</p>
           </nav>
-          <Button className="w-full" variant="outline" onClick={() => setConfirm(true)} disabled={scoring}>Submit assessment</Button>
+          <Button className="w-full" variant="outline" onClick={() => setConfirm(true)} disabled={scoring}>Submit test</Button>
           {t.error && !confirm && <p role="alert" className="text-xs text-destructive">{t.error}</p>}
         </aside>
       </div>
@@ -167,9 +164,9 @@ export default function AssessmentPage() {
       <Dialog open={confirm} onOpenChange={setConfirm}>
         <DialogContent>
           <DialogHeader>
-            <DialogTitle>Submit your assessment?</DialogTitle>
+            <DialogTitle>Submit your test?</DialogTitle>
             <DialogDescription>
-              {unanswered > 0 ? `You have ${unanswered} unanswered ${unanswered === 1 ? "question" : "questions"}, including any you haven't reached. They will score zero.` : "All questions are answered."} You cannot change answers after submitting.
+              {unanswered > 0 ? `You have ${unanswered} unanswered ${unanswered === 1 ? "question" : "questions"}, including any you haven't reached. They will score zero${waiting ? ", except the ones that are not written yet" : ""}.` : "All questions are answered."} You cannot change answers after submitting.
             </DialogDescription>
           </DialogHeader>
           {t.error && <p role="alert" className="text-sm text-destructive">{t.error}</p>}

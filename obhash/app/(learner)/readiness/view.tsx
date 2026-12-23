@@ -20,8 +20,8 @@ export default function ReadinessPage() {
     return (
       <div className="mx-auto max-w-xl border bg-card p-6">
         <h1 className="font-heading text-2xl font-semibold">No readiness report yet</h1>
-        <p className="mt-2 text-sm text-muted-foreground">Your report is built from your CV and an AI-free baseline test. Take the baseline first.</p>
-        <Link href="/assessment/check" className={`${buttonVariants()} mt-4`}>Go to the baseline assessment</Link>
+        <p className="mt-2 text-sm text-muted-foreground">Your report is built from your CV and an AI-free baseline test. Take that test first.</p>
+        <Link href="/assessment/check" className={`${buttonVariants()} mt-4`}>Go to the baseline test</Link>
       </div>
     );
   }
@@ -45,7 +45,7 @@ export default function ReadinessPage() {
           <>
             <Button variant="outline" onClick={() => window.print()} className="print:hidden"><Printer aria-hidden />Print or download</Button>
             <Button variant="outline" disabled className="print:hidden" title="Sharing is not available yet">Share</Button>
-            <Link href="/path" className={`${buttonVariants()} print:hidden`}>Build my learning path</Link>
+            <Link href="/path" className={`${buttonVariants()} print:hidden`}>Open my learning path</Link>
           </>
         }
       />
@@ -53,7 +53,7 @@ export default function ReadinessPage() {
         <section className="flex flex-col items-center gap-2 border bg-card p-6 text-center" aria-label="Readiness score">
           <p className="text-xs uppercase tracking-wide text-muted-foreground">Readiness score</p>
           <ScoreRing value={r.score} />
-          <p className="text-sm text-muted-foreground">Roles like this usually hire from about 70.</p>
+          <p className="text-sm text-muted-foreground">Aim for 70 or more.</p>
         </section>
         <section className="border bg-card p-4 sm:p-6">
           <h2 className="font-heading text-lg font-semibold">How we got {r.score}</h2>
@@ -63,8 +63,8 @@ export default function ReadinessPage() {
               <Bar value={r.cv} label="CV skill match" />
             </div>
             <div>
-              <div className="mb-1 flex justify-between text-sm"><span>Baseline assessment, AI-free, counts 60%</span><strong>{r.assessment}</strong></div>
-              <Bar value={r.assessment ?? 0} label="Baseline assessment" />
+              <div className="mb-1 flex justify-between text-sm"><span>Baseline test, AI-free, counts 60%</span><strong>{r.assessment}</strong></div>
+              <Bar value={r.assessment ?? 0} label="Baseline test" />
             </div>
           </div>
           <p className="mt-4 text-sm text-muted-foreground">

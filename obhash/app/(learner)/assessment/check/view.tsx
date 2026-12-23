@@ -1,15 +1,16 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { ClipboardPaste, EyeOff, Lock } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
-import { Button } from "@/components/ui/button";
+import { Button, buttonVariants } from "@/components/ui/button";
 import { PageHeader } from "@/components/app/ui-bits";
 import { ChooseRoleAgain, TestBeingPrepared } from "@/components/app/test-being-prepared";
 import { useHydrated, useLearnerStore } from "@/store/client/learner-store";
-import { DURATION_MINUTES, EXTEND_MINUTES } from "@/lib/assessment/plan";
-import { useRole } from "@/store/queries";
+import { DURATION_MINUTES, EXTEND_MINUTES, FORM_SIZE } from "@/lib/assessment/plan";
+import { useOpenTest, useRole } from "@/store/queries";
 
 const signals = [
   { icon: Lock, label: "AI coach and hints", tag: "Locked" },
@@ -20,8 +21,10 @@ const signals = [
 export default function IntegrityCheckPage() {
   const router = useRouter();
   const hydrated = useHydrated();
-  const { targetRoleId, confirmedSkills } = useLearnerStore();
+  const { targetRoleId, confirmedSkills, baseline, reassessment } = useLearnerStore();
   const role = useRole(targetRoleId ?? "");
+  const openTest = useOpenTest();
+  const resume = openTest.data?.form === "A" && openTest.data.roleId === targetRoleId;
   const [starting, setStarting] = useState(false);
 
   useEffect(() => {
@@ -29,6 +32,9 @@ export default function IntegrityCheckPage() {
     if (!targetRoleId) router.replace("/roles?from=test");
     else if (!confirmedSkills.length) router.replace("/cv?from=test");
   }, [hydrated, targetRoleId, confirmedSkills.length, router]);
+
+  // The page is kept in the background, so coming back with the back button must find a working start button.
+  useEffect(() => () => setStarting(false), []);
 
   function start() {
     setStarting(true);
@@ -39,6 +45,24 @@ export default function IntegrityCheckPage() {
   if (role.isLoading) return <div role="status"><p className="text-sm text-muted-foreground">Loading…</p></div>;
   if (role.isError) return <p role="alert" className="text-sm">We couldn&rsquo;t load your role. <button type="button" onClick={() => role.refetch()} className="text-primary underline underline-offset-2">Try again</button></p>;
   if (role.data === null) return <ChooseRoleAgain />;
+  // The menu always leads here, so show both tests once the first one is done.
+  if (baseline) {
+    return (
+      <div className="w-full">
+        <PageHeader eyebrow={role.data?.title} title="Your tests" intro="You take two tests for your role: one before you learn and one after." />
+        <ol className="max-w-2xl divide-y border bg-card text-sm">
+          <li className="flex flex-wrap items-center justify-between gap-3 p-4">
+            <div className="min-w-0 flex-1 basis-60"><p className="font-medium">Baseline test</p><p className="text-muted-foreground">Done. Your score was {baseline.scorePct}%.</p></div>
+            <Link href="/readiness" className={buttonVariants({ variant: "outline", size: "sm" })}>See my readiness report</Link>
+          </li>
+          <li className="flex flex-wrap items-center justify-between gap-3 p-4">
+            <div className="min-w-0 flex-1 basis-60"><p className="font-medium">Re-assessment</p><p className="text-muted-foreground">{reassessment ? `Done. Your score was ${reassessment.scorePct}%.` : "New questions on the same skills. It opens when you have done enough lessons."}</p></div>
+            <Link href={reassessment ? "/uplift" : "/reassess"} className={buttonVariants({ variant: "outline", size: "sm" })}>{reassessment ? "See my uplift report" : "Go to the re-assessment"}</Link>
+          </li>
+        </ol>
+      </div>
+    );
+  }
   if (role.data && !role.data.hasTest) return <TestBeingPrepared roleId={targetRoleId} roleTitle={role.data.title} eyebrow={`Before your baseline · ${role.data.title}`} />;
 
   return (
@@ -48,6 +72,7 @@ export default function IntegrityCheckPage() {
         title="Integrity check"
         intro="Your score is only worth something if it is clearly your own work. Here is exactly what we check during the test. Nothing here fails you on its own; it is shown next to your score."
       />
+      <div role="status">{resume && <p className="mb-4 border border-primary bg-primary/5 p-4 text-sm"><strong>Your test is still open and the clock may be running.</strong> Your answers so far are saved.</p>}</div>
       <section aria-labelledby="rec" className="border bg-card">
         <h2 id="rec" className="border-b p-4 text-sm font-semibold">What we record</h2>
         <ul>
@@ -64,10 +89,10 @@ export default function IntegrityCheckPage() {
       </section>
 
       <p className="mt-6 text-sm">
-        <strong>Time:</strong> the test takes about {DURATION_MINUTES} minutes and the clock starts when you do. When {EXTEND_MINUTES} minutes are left you can add {EXTEND_MINUTES} more, as often as you need.
+        <strong>Time:</strong> the test has {FORM_SIZE.A} questions, takes about {DURATION_MINUTES} minutes, and the clock starts when you do. When {EXTEND_MINUTES} minutes are left you can add {EXTEND_MINUTES} more, as often as you need.
       </p>
       <div className="mt-4 flex flex-wrap items-center gap-3">
-        <Button size="lg" onClick={start} disabled={starting}>I understand, start the test</Button>
+        <Button size="lg" onClick={start} disabled={starting}>{resume ? "Continue your test" : "I understand, start the test"}</Button>
         <span className="text-sm text-muted-foreground">After the test you will see every signal we recorded.</span>
       </div>
     </div>
