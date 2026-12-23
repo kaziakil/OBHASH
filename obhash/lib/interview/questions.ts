@@ -4,6 +4,7 @@ import { generateText } from "ai";
 import { logAiError } from "@/lib/ai/log";
 import { FLINT, NEMOTRON, pickModel } from "@/lib/ai/rate-limit";
 import { logAiRequest } from "@/lib/ai/request-log";
+import { answeredBy } from "@/lib/assessment/generate";
 import type { InterviewQuestion } from "@/lib/generated/prisma/client";
 import { JUNIOR_DATA_ANALYST } from "@/lib/interview/junior-data-analyst";
 import { readObject } from "@/lib/interview/score";
@@ -78,7 +79,7 @@ async function tryToWrite(role: { title: string; tasks: string[]; skills: { labe
   const call = { feature: "interview_writing", requestedModel: model, startedAt: Date.now() } as const;
   try {
     // Plain text, not the SDK's structured output: the free models often return nothing in that mode.
-    const { text, usage, finishReason, response } = await generateText({
+    const { text, usage, finishReason, response, providerMetadata } = await generateText({
       model, system: SYSTEM,
       prompt: `Job: ${role.title}
 Daily tasks: ${role.tasks.slice(0, 8).join("; ") || "not listed"}
@@ -88,7 +89,7 @@ Write 3 experience, 4 situation and 3 skill questions. Each one is about a diffe
       ...(model === NEMOTRON ? { providerOptions: { gateway: { models: [FLINT] } } } : {}),
     });
     const set = readSet(text);
-    logAiRequest({ ...call, status: set ? "ok" : "unusable", usage, finishReason, usedModel: response.modelId });
+    logAiRequest({ ...call, status: set ? "ok" : "unusable", usage, finishReason, usedModel: answeredBy(response.modelId, providerMetadata) });
     return set;
   } catch (error) {
     logAiError("[interview] writing", error);

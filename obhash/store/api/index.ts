@@ -1,5 +1,5 @@
 // The only place that knows where data comes from.
-// Roles and skills come from the API. The rest is still static JSON in store/data, until its stage 2.
+// Almost everything comes from the API. Only the demo learner, orders and the spare skill list are static JSON in store/data.
 // Keep the signatures (async, same return types) so query hooks and screens never change.
 
 import skillsJson from "@/store/data/skills.json";
@@ -50,7 +50,7 @@ export async function getSkills(): Promise<Skill[]> {
   return clone(skills);
 }
 
-/** Stage 1 sign-in picks this demo learner; Stage 2 reads the signed-in user */
+/** The made-up sample learner. The signed-in learner is in the learner store. */
 export async function getDemoLearner(): Promise<{ profile: LearnerProfile; skills: LearnerSkill[] }> {
   return clone(demoLearner);
 }

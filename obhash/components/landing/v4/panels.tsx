@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { motion } from "motion/react";
+import { SHARING_OPEN } from "@/lib/uplift/shared";
 import { CtaParallax } from "./cta-parallax";
 import { Cursor, Faq, Ic, P, Rail, Reel, Mock, SHead, Say, StackCards, Wordmark, MotionToggle } from "./bits";
 
@@ -39,7 +40,7 @@ function Gap() {
           <div className="ui" data-depth="1" style={{ left: 580, top: 60, width: 250, flexDirection: "row", alignItems: "center" }}><span className="av" style={{ background: "#f5f5f5" }}><Ic d={P.play} size={12} fill="#0a0a0a" stroke="none" /></span><div><div>CV uploaded</div><div className="t">12 skills found</div></div></div>
           <div className="ui" data-depth="1" style={{ left: 580, top: 170, width: 250, flexDirection: "row", alignItems: "center", background: "rgba(10,10,10,.94)", color: "#fff", borderColor: "transparent" }}><span className="av" style={{ background: "#4ade80", color: "#0a0a0a" }}>JD</span><div><div>Target role</div><div style={{ fontSize: 13, color: "#a3a3a3" }}>Junior Data Analyst</div></div></div>
           <div className="ui" data-depth="1" style={{ left: 580, top: 280, width: 250, flexDirection: "row", alignItems: "center" }}><span className="av" style={{ background: "#fef3c7" }}><Ic d={P.alert} stroke="#92400e" /></span><div><div>2 gaps found</div><div className="t">SQL · Power BI</div></div></div>
-          <div className="ui" data-depth="1" style={{ left: 580, top: 390, width: 250, flexDirection: "row", alignItems: "center" }}><span className="av" style={{ background: "#dcfce7" }}><Ic d={P.check} stroke={G} sw={2.6} /></span><div><div>Path ready</div><div className="t">About 6 weeks, free resources</div></div></div>
+          <div className="ui" data-depth="1" style={{ left: 580, top: 390, width: 250, flexDirection: "row", alignItems: "center" }}><span className="av" style={{ background: "#dcfce7" }}><Ic d={P.check} stroke={G} sw={2.6} /></span><div><div>Path ready</div><div className="t">About 6 weeks, free lessons</div></div></div>
           <Cursor left={800} top={318} />
         </div>
       </div>
@@ -208,7 +209,7 @@ const faqs: [string, string][] = [
   ["What do I need to start?", "One CV, as a PDF or Word file (or pasted text), and about 30 minutes. No card needed."],
   ["Is it really free?", "Learning is free. You pay only for a re-assessment (৳499 once) or for Plus (৳299 a month)."],
   ["How do you know the score is AI-free?", "OBHASH's AI is locked during any test that counts, and the report shows the tab switches and pastes your browser counted. We cannot see other tools or devices."],
-  ["Who can see my results?", "Other learners and employers cannot see them. Sharing is your choice and is off until you turn it on."],
+  ["Who can see my results?", `Other learners and employers cannot see them. ${SHARING_OPEN ? "Sharing is your choice and is off until you turn it on." : "Sharing a result by link is not open yet."}`],
   ["Can I pay with bKash or Nagad?", "Yes, and with Rocket, a card or internet banking. The pass unlocks only after the payment is verified."],
 ];
 
@@ -261,7 +262,7 @@ export function SiteFooter({ motion }: { motion?: React.ReactNode }) {
               <p style={{ margin: 0, maxWidth: 360, fontSize: 18, lineHeight: 1.5, color: "#d4d4d4", letterSpacing: "-.01em" }}>From CV to proven job-readiness. AI coaches you, but your score is earned without AI.</p>
               <nav aria-label="Footer" style={{ display: "flex", gap: 72, flexWrap: "wrap" }}>
                 <div style={col}><span style={{ color: "#a3a3a3", fontSize: 13 }}>Product</span><Link href="/pricing" style={fl}>Pricing</Link><Link href="/verify" style={fl}>Shared results</Link><Link href="/sign-in" style={fl}>Sign in</Link></div>
-                <div style={col}><span style={{ color: "#a3a3a3", fontSize: 13 }}>Resources</span><Link href="/docs" style={fl}>Docs</Link><Link href="/docs#scoring" style={fl}>Scoring method</Link><Link href="/responsible-ai" style={fl}>How we use AI</Link><Link href="/accessibility#film" style={fl}>Audio-described film</Link></div>
+                <div style={col}><span style={{ color: "#a3a3a3", fontSize: 13 }}>Resources</span><Link href="/docs" style={fl}>Docs</Link><Link href="/responsible-ai#scoring" style={fl}>Scoring method</Link><Link href="/responsible-ai" style={fl}>How we use AI</Link><Link href="/accessibility#film" style={fl}>Audio-described film</Link></div>
                 <div style={col}><span style={{ color: "#a3a3a3", fontSize: 13 }}>Company</span><Link href="/contact" style={fl}>Contact</Link><Link href="/accessibility" style={fl}>Accessibility</Link><Link href="/security" style={fl}>Security</Link><Link href="/privacy" style={fl}>Privacy</Link><Link href="/terms" style={fl}>Terms</Link></div>
               </nav>
             </div>
