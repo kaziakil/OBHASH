@@ -1,6 +1,6 @@
 # Plan 3: Text mock interview
 
-Status: built and tested locally, not live, 24 Dec 2026. Still open: comparing the AI's marks with a person's on 30 answers (step 2), reading the questions of 10 roles (step 4; 2 were read), and deleting the scripted interview after plans 04 and 05 (step 7). Shared rules, table owners and build order: [init.md](init.md). [Voice](04-voice-interview.md) and [video](05-video-interview.md) use the API in this plan.
+Status: built and tested locally, not live, 24 Dec 2026. Still open: comparing the AI's marks with a person's on 30 answers (step 2) and reading the questions of 10 roles (step 4; 2 were read). Shared rules, table owners and build order: [init.md](init.md). [Voice](04-voice-interview.md) and [video](05-video-interview.md) use the API in this plan.
 
 ## What is static today
 
@@ -144,7 +144,7 @@ All routes need a signed-in learner. Another learner's session returns 404.
 - [ ] 4. Add question writing. Try 10 very different roles and read every question
 - [x] 5. Open it for every role, and show earlier scores
 - [x] 6. Update the export, the privacy page and the demo labels
-- [ ] 7. After plans 04 and 05 have moved, delete `interview-scripts.json`
+- [x] 7. After plans 04 and 05 have moved, delete `interview-scripts.json`
 
 Keep the current screen reader behaviour: feedback is read out before focus moves on.
 

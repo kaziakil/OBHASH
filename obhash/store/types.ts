@@ -209,12 +209,6 @@ export interface CoachTask {
   usage: CoachUsage;
 }
 
-export interface InterviewScript {
-  roleId: string;
-  questions: string[];
-  feedback: string[];
-}
-
 export type InterviewMode = "text" | "voice" | "video";
 /** How an answer was spoken, measured in the browser. It never changes the score. */
 export interface InterviewDelivery { seconds: number; words: number; fillers: number }

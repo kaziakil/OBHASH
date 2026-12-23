@@ -221,6 +221,6 @@ erDiagram
 ## Not in the database
 
 - **In the browser only:** most settings.
-- **Static JSON in `store/data/`:** video interview script, orders and the example uplift report. The Junior Data Analyst test is in `data/tests/`.
+- **Static JSON in `store/data/`:** orders and the example uplift report. The Junior Data Analyst test is in `data/tests/`.
 - **Vercel Blob:** the original CV files.
 - **Planned:** tables for learning paths, lessons and progress are in [role-content-plan.md](../content/role-content-plan.md).

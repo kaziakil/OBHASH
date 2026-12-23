@@ -6,7 +6,7 @@ import { keepPreviousData, useMutation, useQuery, useQueryClient } from "@tansta
 import type { NameChoice } from "@/lib/uplift/shared";
 import { buildSkillIndex } from "@/lib/skills/match";
 import {
-  getAssessment, prepareAssessment, getCoach, getDemoLearner, getInterview, getJobs, getOrders, getPath,
+  getAssessment, prepareAssessment, getCoach, getDemoLearner, getJobs, getOrders, getPath,
   getNearRoles, getOpenTest, getRole, getSkills, searchRoles, getUplift, reportLesson, saveLessonProgress, shareUplift, stopSharingUplift,
 } from "@/store/api";
 import { useLearnerStore } from "@/store/client/learner-store";
@@ -115,10 +115,6 @@ export function useOpenTest() {
 /** A practice task for the coach; null when it is not available. Asked again on every visit, because help can be used on another device. */
 export function useCoach(lessonId: string) {
   return useQuery({ queryKey: queryKeys.coach(lessonId), queryFn: () => getCoach(lessonId), enabled: Boolean(lessonId), staleTime: 0, gcTime: 0, refetchOnWindowFocus: false });
-}
-/** The scripted interview. Only the voice and video screens still use it. */
-export function useInterview(roleId: string) {
-  return useQuery({ queryKey: queryKeys.interview(roleId), queryFn: () => getInterview(roleId), enabled: Boolean(roleId) });
 }
 /** The learner's own report for a role; null when there is none */
 export function useUplift(roleId: string) {

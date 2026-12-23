@@ -9,7 +9,6 @@ export const queryKeys = {
   openTest: ["open-test"] as const,
   path: (roleId: string, userId = "", baseline = "") => ["path", roleId, userId, baseline] as const,
   coach: (lessonId: string) => ["coach", lessonId] as const,
-  interview: (roleId: string) => ["interview", roleId] as const,
   interviews: ["interviews"] as const,
   uplift: (roleId: string, userId?: string | null) => (userId ? ["uplift", roleId, userId] : ["uplift", roleId]) as readonly string[],
   jobs: ["jobs"] as const,
