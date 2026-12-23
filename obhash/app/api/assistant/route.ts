@@ -47,7 +47,7 @@ const PAGE_GUIDE: Record<string, string> = {
   "/readiness": "Readiness report: readiness score and skill gaps after the baseline test. Buttons: 'Build my learning path', 'Print or download'.",
   "/path": "Learning path: modules grouped by skill, each with 'Open' (free resource) and 'Mark done'. Practice tasks have 'Practice with coach'.",
   "/coach": "Coach: practise a task with step-by-step help: 'Give me a hint', 'Explain it'. Help used is recorded.",
-  "/interview": "Text mock interview: answer questions, get a rubric score. Practice only.",
+  "/interview": "Text mock interview: 5 questions for the target role. AI feedback after each answer shows the points covered and one tip. 2 interviews in 24 hours. Practice only.",
   "/jobs": "Job matches ranked by skills you have; shows skills to close per job.",
   "/reminders": "Study reminders, sent as browser notifications: turn them on or off, choose up to 3 days and a time, press 'Save changes', or 'Send me a test reminder'. Only the learner can turn them on, because the browser asks for permission.",
   "/settings": "Settings: profile, public result page, employer visibility, a link to study reminders, saved assistant chats on or off, agent access, download or delete your data, close your account.",

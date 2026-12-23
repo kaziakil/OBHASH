@@ -163,6 +163,40 @@ export interface InterviewScript {
   feedback: string[];
 }
 
+export type InterviewMode = "text" | "voice" | "video";
+/** How an answer was spoken, measured in the browser. It never changes the score. */
+export interface InterviewDelivery { seconds: number; words: number; fillers: number }
+/** A marked answer as it is saved: which of `points` were met, without the learner's words */
+export interface InterviewTurn { met: boolean[]; points: string[]; delivery?: InterviewDelivery }
+export interface InterviewSession {
+  id: string;
+  roleId: string;
+  mode: InterviewMode;
+  questions: { n: number; prompt: string }[];
+  /** By question number, starting at "0". No entry: not marked yet */
+  turns: Record<string, InterviewTurn>;
+  /** Percent. Null until all answers are marked */
+  scorePct: number | null;
+}
+/** What the AI found in one answer. `quote`: the learner's own words that cover the point */
+export interface InterviewFeedback {
+  n: number;
+  points: { text: string; met: boolean; quote: string | null }[];
+  tip: string;
+  /** Points met */
+  score: number;
+  scorePct: number | null;
+}
+/** Feedback, or a fixed reply when the answer holds something serious. Then nothing is scored. */
+export type InterviewAnswerResult = InterviewFeedback | { n: number; concern: true; reply: string };
+export interface InterviewListItem {
+  id: string; roleId: string; roleTitle: string; mode: InterviewMode; startedAt: string;
+  /** Answers marked so far, out of `total` */
+  marked: number; total: number; scorePct: number | null;
+}
+/** `nextStartAt`: when the learner can start another one, or null when they can now */
+export interface InterviewList { interviews: InterviewListItem[]; nextStartAt: string | null }
+
 /** One of the two tests in an uplift report */
 export interface UpliftTest {
   takenAt: string;

@@ -69,6 +69,7 @@ export function useOpenTest() {
 export function useCoachScripts() {
   return useQuery({ queryKey: queryKeys.coach, queryFn: getCoachScripts });
 }
+/** The scripted interview. Only the voice and video screens still use it. */
 export function useInterview(roleId: string) {
   return useQuery({ queryKey: queryKeys.interview(roleId), queryFn: () => getInterview(roleId), enabled: Boolean(roleId) });
 }
@@ -106,3 +107,4 @@ export function usePrepareAssessment(roleId: string | null | undefined, enabled:
   }, [roleId, enabled, client]);
 }
 export { useTestSession } from "@/store/queries/test-session";
+export { useInterviewRun, useInterviews, type InterviewRun } from "@/store/queries/interview";

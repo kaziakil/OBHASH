@@ -13,7 +13,7 @@ import ordersJson from "@/store/data/orders.json";
 import portfolioJson from "@/store/data/portfolio.json";
 import { hasPath } from "@/lib/roles/shared";
 import type {
-  AssessmentInfo, AssessmentResult, CoachScripts, InterviewScript, Job, LearnerProfile, LearnerSkill, LearningPath, Order,
+  AssessmentInfo, AssessmentResult, CoachScripts, InterviewAnswerResult, InterviewDelivery, InterviewList, InterviewMode, InterviewScript, InterviewSession, Job, LearnerProfile, LearnerSkill, LearningPath, Order,
   PortfolioItem, Role, RoleDetail, Skill, TestQuestionResponse, TestSessionState, Uplift, UpliftReport,
 } from "@/store/types";
 
@@ -134,10 +134,34 @@ export async function getOpenTest(): Promise<boolean> {
 export async function getCoachScripts(): Promise<CoachScripts> {
   return clone((coachJson as { modules: CoachScripts }).modules);
 }
+/** The scripted interview. Only the voice and video screens still use it. */
 export async function getInterview(roleId: string): Promise<InterviewScript | null> {
   const i = interviewJson as InterviewScript;
   return i.roleId === roleId ? clone(i) : null;
 }
+/** A failed interview request. status is the HTTP status (0 when the network failed). */
+export class InterviewApiError extends Error {
+  constructor(message: string, readonly status: number) { super(message); }
+}
+async function interviewRequest<T>(path: string, body?: unknown): Promise<T> {
+  const res = await fetch(`/api/interview${path}`, {
+    cache: "no-store",
+    ...(body !== undefined && { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify(body) }),
+  }).catch(() => null);
+  if (!res) throw new InterviewApiError("You seem to be offline. Check your connection and try again.", 0);
+  const data = await res.json().catch(() => null);
+  if (!res.ok) throw new InterviewApiError(data?.error ?? "Something went wrong. Try again.", res.status);
+  return data as T;
+}
+/** Starts a practice interview. The first one for a role can take up to a minute, while its questions are written. */
+export const startInterview = (roleId: string, mode: InterviewMode) => interviewRequest<InterviewSession>("", { roleId, mode });
+/** One interview, to go on with it */
+export const getInterviewSession = (id: string) => interviewRequest<InterviewSession>(`/${encodeURIComponent(id)}`);
+/** The last 10 interviews, newest first */
+export const getInterviews = () => interviewRequest<InterviewList>("");
+/** Marks one answer. The server does not save the answer text. */
+export const sendInterviewAnswer = (id: string, n: number, answer: string, delivery?: InterviewDelivery) =>
+  interviewRequest<InterviewAnswerResult>(`/${encodeURIComponent(id)}/answer`, { n, answer, delivery });
 /** The learner's own before-and-after report, or null when there is none for this role */
 export async function getUplift(roleId: string): Promise<UpliftReport | null> {
   const res = await fetch(`/api/uplift/${encodeURIComponent(roleId)}`, { cache: "no-store" });
