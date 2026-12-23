@@ -183,8 +183,13 @@ export interface Job {
   title: string;
   company: string;
   location: string;
+  /** Skills our code found in the advert */
   skills: string[];
-  posted: string;
+  /** The advert on the source's site */
+  url: string;
+  /** The source's name, shown on every job */
+  source: string;
+  postedAt: string;
 }
 export interface Order {
   id: string;

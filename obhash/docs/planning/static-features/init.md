@@ -30,7 +30,7 @@ Each one is small, needs no database change, and corrects something the app gets
 - [ ] Every learner's CV and portfolio includes 3 sample projects, two marked "Verified" ([plan 11](11-portfolio.md), step 1)
 - [ ] The video interview page says audio never leaves the browser. In some browsers it does ([plan 5](05-video-interview.md), step 1)
 - [ ] `/path` says its links are checked, but nothing checks them ([plan 1](01-learning-path.md), step 1)
-- [ ] `/jobs` shows made-up jobs ([plan 9](09-job-matches.md), step 1)
+- [x] `/jobs` shows made-up jobs ([plan 9](09-job-matches.md), step 1)
 
 ## Tables each plan adds
 

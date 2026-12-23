@@ -119,7 +119,7 @@ function Prove() {
     <section>
       <SHead step={3}>Prove it</SHead>
       <div className="panel" data-panel style={{ background: "radial-gradient(55% 90% at 100% 0%,#bbf7d0 0%,rgba(187,247,208,0) 70%),radial-gradient(50% 80% at 0% 100%,#fde68a 0%,rgba(253,230,138,0) 65%),linear-gradient(115deg,#f0fdf4,#fafafa 50%,#dcfce7)" }}>
-        <p className="sr-only">Example screens: an uplift report where a sample learner goes from 48 to 74 in 6 weeks, both tests AI-free, with integrity checks passed and three job matches of 78% to 86%.</p>
+        <p className="sr-only">Example screens: an uplift report where a sample learner goes from 48 to 74 in 6 weeks, both tests AI-free, with integrity checks passed.</p>
         <div className="stage" data-stage aria-hidden="true">
           <div className="ui" style={{ left: 40, top: 50, width: 220 }}>
             <div style={{ ...flex, gap: 10 }}><span className="av" style={{ background: "#0a0a0a", color: "#4ade80" }}>SL</span><div><div style={{ fontWeight: 600 }}>Sample learner</div><div className="t">Junior Data Analyst</div></div></div>
@@ -147,8 +147,8 @@ function Prove() {
             <b style={{ fontWeight: 600 }}>Integrity checks passed</b><span className="t">Tab · paste</span>
           </div>
           <div className="ui" style={{ left: 680, top: 340, width: 300, gap: 12, padding: 18 }}>
-            <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center" }}><b style={{ fontWeight: 600 }}>Job matches</b><span className="t">by verified fit</span></div>
-            {([["Junior Data Analyst", 86], ["Reporting Assistant", 81], ["Data Intern", 78]] as const).map(([r, v]) => (
+            <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center" }}><b style={{ fontWeight: 600 }}>Skills proven</b><span className="t">in the second test</span></div>
+            {upl.map(([r, , v]) => (
               <div key={r} style={{ display: "grid", gridTemplateColumns: "1fr 48px 34px", gap: 10, alignItems: "center", fontSize: 14 }}>
                 <span>{r}</span>
                 <span style={{ height: 5, borderRadius: 3, background: "#ededed" }}><span data-fill style={{ display: "block", height: "100%", width: `${v}%`, borderRadius: 3, background: G, transformOrigin: "left" }} /></span>
@@ -172,9 +172,9 @@ function Prove() {
               <span style={{ fontSize: 14, color: G, fontWeight: 500 }}>All checks passed</span></Mock> },
           { label: "Share your proof", text: "Send a verified uplift report anyone can check. Employers you opt in to see it next to your work.",
             link: <Link href="/verify/nadia-jda-1" style={{ fontSize: 16, fontWeight: 500, color: "#4ade80" }}>See an uplift report →</Link>,
-            visual: <Mock alt="Example: up 26 points, from 48 to 74, with 3 job matches above 75% fit."><div style={{ display: "flex", alignItems: "baseline", gap: 12 }}><span style={{ fontSize: 64, fontWeight: 600, letterSpacing: "-.04em", lineHeight: 1, color: "#4ade80" }}>+26</span><span style={{ color: "#a3a3a3" }}>48 → 74</span></div>
+            visual: <Mock alt="Example: up 26 points, from 48 to 74, with both tests AI-free."><div style={{ display: "flex", alignItems: "baseline", gap: 12 }}><span style={{ fontSize: 64, fontWeight: 600, letterSpacing: "-.04em", lineHeight: 1, color: "#4ade80" }}>+26</span><span style={{ color: "#a3a3a3" }}>48 → 74</span></div>
               
-              <div style={{ display: "flex", alignItems: "center", gap: 12, padding: "14px 16px", borderRadius: 14, background: "#171717" }}><span className="dot" style={{ background: "#0a0a0a", boxShadow: "inset 0 0 0 1px #262626" }}><Ic d={["M3 7h18v13H3z", "M8 7V4h8v3"]} stroke="#4ade80" /></span><span style={{ color: "#d4d4d4" }}>3 job matches above 75% fit</span></div></Mock> },
+              <div style={{ display: "flex", alignItems: "center", gap: 12, padding: "14px 16px", borderRadius: 14, background: "#171717" }}><span className="dot" style={{ background: "#0a0a0a", boxShadow: "inset 0 0 0 1px #262626" }}><Ic d="M5 13l4 4L19 7" stroke="#4ade80" /></span><span style={{ color: "#d4d4d4" }}>Both tests AI-free</span></div></Mock> },
         ]} />
       </div>
     </section>
@@ -201,7 +201,7 @@ function Row({ items, rev }: { items: Lg[]; rev?: boolean }) {
 const feats: [string | string[], string][] = [
   ["M14 3H6v18h12V7z", "CV skill extraction, "], ["M4 20V10M10 20V4M16 20v-7", "role skill lists, "], ["M4 6h16M4 12h10M4 18h7", "learning paths, "],
   ["M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z", "a Socratic coach, "], [["M9 3h6v11H9z", "M5 11a7 7 0 0 0 14 0"], "voice interviews, "], [["M5 11h14v10H5z", "M8 11V7a4 4 0 0 1 8 0v4"], "AI-free tests, "],
-  ["M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z", "integrity checks, "], ["M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1", "public proof links, "], ["M3 7h18v13H3z", "job matches by fit, "], ["M7 2h10v20H7z", "works on any phone"],
+  ["M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z", "integrity checks, "], ["M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1", "public proof links, "], ["M7 2h10v20H7z", "works on any phone"],
 ];
 
 const faqs: [string, string][] = [

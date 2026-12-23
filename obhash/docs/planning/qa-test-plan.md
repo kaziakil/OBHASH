@@ -288,7 +288,7 @@ The header shows "Step X of 3" and a progress bar. Run the three paths below, ea
 | E4.1 | `/portfolio`: "Add a work sample", fill, "Add sample". | Sample listed; persists after refresh. Empty fields show errors. |
 | E4.2 | `/cv-builder`: "Rewrite summary". | New summary appears; old one recoverable or confirmed before replacing. |
 | E4.3 | `/cv-builder`: "Download PDF". | PDF downloads and opens; text is correct. |
-| E4.4 | `/jobs`: list loads. | Matches tied to the learner's role and score; link to `/uplift` works. Empty state if no score. |
+| E4.4 | `/jobs` while `JOB_SOURCE` is empty. | "Page not found", and no link to it in the menu. With an approved source: adverts from it, best match first, each with its source and "View the advert". |
 | E4.5 | `/pivots`: compare roles, pick one. | **Flow**: switching role warns about progress before it goes to `/assessment/check`. |
 
 ---

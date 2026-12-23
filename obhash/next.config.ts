@@ -1,4 +1,5 @@
 import type { NextConfig } from "next";
+import { knownSource } from "./lib/jobs/open";
 
 const isDev = process.env.NODE_ENV === "development";
 
@@ -31,8 +32,16 @@ const securityHeaders = [
   { key: "Permissions-Policy", value: "camera=(self), microphone=(self), geolocation=(), payment=(), usb=()" },
 ];
 
+const jobSource = knownSource(process.env.JOB_SOURCE?.trim());
+
 const nextConfig: NextConfig = {
   poweredByHeader: false,
+  // The approved job source, for the server and the browser. Empty keeps job matches off (lib/jobs/open.ts).
+  env: { ACTIVE_JOB_SOURCE: jobSource },
+  // While they are off, /jobs answers with a real 404. The learner layout streams, so notFound() in the page is too late for the status.
+  async rewrites() {
+    return { beforeFiles: jobSource ? [] : [{ source: "/jobs", destination: "/404" }], afterFiles: [], fallback: [] };
+  },
   async headers() {
     return [{ source: "/:path*", headers: securityHeaders }];
   },

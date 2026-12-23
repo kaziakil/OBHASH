@@ -9,6 +9,7 @@ import { InvalidToolInputError, NoSuchToolError, convertToModelMessages, createU
 import { z } from "zod";
 import { isExamRoute, tools, type AssistantMessage } from "@/lib/assistant/tools";
 import { FLINT, NEMOTRON, pickModel } from "@/lib/ai/rate-limit";
+import { jobsOpen } from "@/lib/jobs/open";
 
 // Streaming replies can take a while; allow up to 30 seconds.
 export const maxDuration = 30;
@@ -48,7 +49,7 @@ const PAGE_GUIDE: Record<string, string> = {
   "/path": "Learning path: modules grouped by skill, each with 'Open' (free resource) and 'Mark done'. Practice tasks have 'Practice with coach'.",
   "/coach": "Coach: practise a task with step-by-step help: 'Give me a hint', 'Explain it'. Help used is recorded.",
   "/interview": "Text mock interview: answer questions, get a rubric score. Practice only.",
-  "/jobs": "Job matches ranked by skills you have; shows skills to close per job.",
+  ...(jobsOpen && { "/jobs": "Job matches: adverts from another site, ranked by the skills you have, with the missing skills for each. 'View the advert' opens the original advert, where the learner applies." }),
   "/reminders": "Study reminders, sent as browser notifications: turn them on or off, choose up to 3 days and a time, press 'Save changes', or 'Send me a test reminder'. Only the learner can turn them on, because the browser asks for permission.",
   "/settings": "Settings: profile, public result page, employer visibility, a link to study reminders, saved assistant chats on or off, agent access, download or delete your data, close your account.",
 };

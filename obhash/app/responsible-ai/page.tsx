@@ -20,7 +20,7 @@ export default function ResponsibleAi() {
       <ul>
         <li><strong>Scoring.</strong> AI does not mark your test or work out your readiness score.</li>
         <li><strong>Help during tests that count.</strong> The assistant and the coach are locked from the moment you start until you submit or the time runs out. This also works in another tab or on another device. If a test is paused because a question is still being written, the lock ends after 24 hours.</li>
-        <li><strong>Skill gaps and job matches.</strong> Fixed rules put these in order.</li>
+        <li><strong>Skill gaps.</strong> Fixed rules put these in order.</li>
         <li><strong>The coach and mock interviews.</strong> For now, their replies are written in advance or come from simple rules, such as counting words.</li>
       </ul>
       <p>We cannot see if you use an AI tool outside OBHASH during a test. We count how often you leave the test window or paste text, and show the counts in your uplift report. They do not change your score.</p>

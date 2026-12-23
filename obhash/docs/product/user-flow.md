@@ -29,7 +29,7 @@ The flow every screen must support today. Updated 23 Dec 2026. The planned versi
 - The coach is never linked from, and never open during, a test.
 
 ## Side routes
-Dashboard `/dashboard` (next-step card on top), mock interview `/interview`, voice interview `/voice-interview`, video interview `/video-interview`, pivots `/pivots`, jobs `/jobs`, CV builder `/cv-builder`, portfolio `/portfolio`, reminders `/reminders`, agent access `/agent-access`, plans `/plans`, profile `/profile`, settings `/settings`. Public: `/docs`, `/docs/architecture`, `/pricing`, `/contact`, `/privacy`, `/terms`, `/accessibility`.
+Dashboard `/dashboard` (next-step card on top), mock interview `/interview`, voice interview `/voice-interview`, video interview `/video-interview`, pivots `/pivots`, jobs `/jobs` (off until a job source agrees), CV builder `/cv-builder`, portfolio `/portfolio`, reminders `/reminders`, agent access `/agent-access`, plans `/plans`, profile `/profile`, settings `/settings`. Public: `/docs`, `/docs/architecture`, `/pricing`, `/contact`, `/privacy`, `/terms`, `/accessibility`.
 
 ## Not built yet
 Partner screens (cohort, insights, employers, API, admin, partner sign-in) are skipped for now.
