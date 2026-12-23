@@ -57,7 +57,7 @@ Every markdown file in the project (`obhash/`), except the installed skills in `
 | [s1-wcag-2.1.md](compliance/s1-wcag-2.1.md) | S1: WCAG 2.1 AA. Accessibility: what is done, what is left, and status of each item | Code done, final checks open |
 | [s2-gdpr.md](compliance/s2-gdpr.md) | S2: GDPR. Privacy: decisions, what is left, status of each item, and the records | Active, no legal review |
 | [s3-responsible-ai.md](compliance/s3-responsible-ai.md) | S3: page that explains where we use AI | Not started, do first |
-| [s4-security-page.md](compliance/s4-security-page.md) | S4: how people report a security problem | Not started, do first |
+| [s4-security-page.md](compliance/s4-security-page.md) | S4: how people report a security problem | Built, not live |
 | [s5-owasp-asvs.md](compliance/s5-owasp-asvs.md) | S5: security self-check | Not started |
 | [s6-wcag-2.2.md](compliance/s6-wcag-2.2.md) | S6: the 6 extra accessibility checks | To check |
 | [s7-accessibility-report.md](compliance/s7-accessibility-report.md) | S7: accessibility report for buyers | Not started, waits for WCAG |

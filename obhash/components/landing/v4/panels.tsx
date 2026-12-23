@@ -262,7 +262,7 @@ export function SiteFooter({ motion }: { motion?: React.ReactNode }) {
               <nav aria-label="Footer" style={{ display: "flex", gap: 72, flexWrap: "wrap" }}>
                 <div style={col}><span style={{ color: "#a3a3a3", fontSize: 13 }}>Product</span><Link href="/pricing" style={fl}>Pricing</Link><Link href="/verify" style={fl}>Verify a result</Link><Link href="/sign-in" style={fl}>Sign in</Link></div>
                 <div style={col}><span style={{ color: "#a3a3a3", fontSize: 13 }}>Resources</span><Link href="/docs" style={fl}>Docs</Link><Link href="/docs#scoring" style={fl}>Scoring method</Link><Link href="/accessibility#film" style={fl}>Audio-described film</Link></div>
-                <div style={col}><span style={{ color: "#a3a3a3", fontSize: 13 }}>Company</span><Link href="/contact" style={fl}>Contact</Link><Link href="/accessibility" style={fl}>Accessibility</Link><Link href="/privacy" style={fl}>Privacy</Link><Link href="/terms" style={fl}>Terms</Link></div>
+                <div style={col}><span style={{ color: "#a3a3a3", fontSize: 13 }}>Company</span><Link href="/contact" style={fl}>Contact</Link><Link href="/accessibility" style={fl}>Accessibility</Link><Link href="/security" style={fl}>Security</Link><Link href="/privacy" style={fl}>Privacy</Link><Link href="/terms" style={fl}>Terms</Link></div>
               </nav>
             </div>
             <Wordmark text="OBHASH" />
