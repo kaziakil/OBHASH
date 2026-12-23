@@ -3,10 +3,11 @@
 // Screens read server-side data only through these hooks, never by importing JSON or calling store/api directly.
 import { useEffect, useMemo } from "react";
 import { keepPreviousData, useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
+import type { NameChoice } from "@/lib/uplift/shared";
 import { buildSkillIndex } from "@/lib/skills/match";
 import {
   getAssessment, prepareAssessment, getCoachScripts, getDemoLearner, getInterview, getJobs, getOrders, getPath,
-  getNearRoles, getOpenTest, getPortfolio, getRole, getSkills, searchRoles, getSampleUplift, getUplift, reportLesson, saveLessonProgress,
+  getNearRoles, getOpenTest, getPortfolio, getRole, getSkills, searchRoles, getUplift, reportLesson, saveLessonProgress, shareUplift, stopSharingUplift,
 } from "@/store/api";
 import { useLearnerStore } from "@/store/client/learner-store";
 import { queryKeys } from "@/store/queries/keys";
@@ -124,8 +125,13 @@ export function useUplift(roleId: string) {
   const userId = useLearnerStore((s) => s.ownerUserId);
   return useQuery({ queryKey: queryKeys.uplift(roleId, userId), queryFn: () => getUplift(roleId), enabled: Boolean(roleId && userId) });
 }
-export function useSampleUplift(id: string) {
-  return useQuery({ queryKey: queryKeys.sampleUplift(id), queryFn: () => getSampleUplift(id), enabled: Boolean(id) });
+/** Shares the report with this name, or stops sharing it when the name is null. Settles after the report is read again. */
+export function useShareUplift(roleId: string) {
+  const client = useQueryClient();
+  return useMutation({
+    mutationFn: (name: NameChoice | null) => (name ? shareUplift(roleId, name) : stopSharingUplift(roleId)),
+    onSettled: () => client.invalidateQueries({ queryKey: queryKeys.uplift(roleId) }),
+  });
 }
 export function useJobs() {
   return useQuery({ queryKey: queryKeys.jobs, queryFn: getJobs });

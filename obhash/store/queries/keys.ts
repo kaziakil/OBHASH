@@ -12,7 +12,6 @@ export const queryKeys = {
   interview: (roleId: string) => ["interview", roleId] as const,
   interviews: ["interviews"] as const,
   uplift: (roleId: string, userId?: string | null) => (userId ? ["uplift", roleId, userId] : ["uplift", roleId]) as readonly string[],
-  sampleUplift: (id: string) => ["uplift", "sample", id] as const,
   jobs: ["jobs"] as const,
   orders: ["orders"] as const,
   portfolio: ["portfolio"] as const,

@@ -10,7 +10,6 @@ import type { ProfileData, SavedResults } from "@/lib/profile/schema";
 import type { AssessmentResult, AssistLevel, CvFile, CvProfile, LearnerProfile, LearnerSkill, PortfolioItem } from "@/store/types";
 
 export interface Settings {
-  publicVerification: boolean;
   employerVisibility: boolean;
   agentAccess: boolean;
 }
@@ -101,7 +100,7 @@ interface LearnerState {
 }
 
 const defaultSettings: Settings = {
-  publicVerification: false, employerVisibility: false, agentAccess: false,
+  employerVisibility: false, agentAccess: false,
 };
 
 const initialState = {
@@ -213,7 +212,7 @@ export const useLearnerStore = create<LearnerState>()(
       // v5 adds the CV profile and the kept CV file.
       // v6 adds the learner's own skill order per role.
       // v7 drops two settings: reminders are on the account now, and there is no language choice.
-      // v8 drops lesson progress: it is on the account now, and the old modules no longer exist.
+      // v8 drops lesson progress (it is on the account now) and the old "public page" switch, which never shared anything.
       migrate: (old, version) => {
         const s = { ...(old as LearnerState) };
         if (version < 3) s.onboarded = false;
@@ -222,8 +221,8 @@ export const useLearnerStore = create<LearnerState>()(
         s.cvFile = s.cvFile ?? null;
         s.skillOrder = s.skillOrder ?? {};
         if (s.settings) {
-          const { publicVerification, employerVisibility, agentAccess } = s.settings;
-          s.settings = { publicVerification, employerVisibility, agentAccess };
+          const { employerVisibility, agentAccess } = s.settings;
+          s.settings = { employerVisibility, agentAccess };
         }
         if (version < 8) {
           for (const p of [s, ...Object.values(s.progressByRole)] as (RoleProgress & { completedModuleIds?: string[]; reflections?: unknown; minutesSpent?: unknown })[]) {

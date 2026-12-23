@@ -7,12 +7,12 @@ import { CloseAccount, DeleteData, ExportData, leaveAccount } from "@/components
 import { Button } from "@/components/ui/button";
 import { Switch } from "@/components/ui/switch";
 import { useAiTextChoice } from "@/lib/profile/ai-text";
+import { SHARING_OPEN } from "@/lib/uplift/shared";
 import { useLearnerStore } from "@/store/client/learner-store";
 
-type ToggleKey = "publicVerification" | "employerVisibility" | "agentAccess";
+type ToggleKey = "employerVisibility" | "agentAccess";
 const TOGGLES: { key: ToggleKey; label: string; hint: string }[] = [
-  { key: "publicVerification", label: "Public verification page", hint: "Let anyone with the link see your verified scores." },
-  { key: "employerVisibility", label: "Employer visibility", hint: "Let employers who use OBHASH find your verified profile." },
+  { key: "employerVisibility", label: "Employer visibility", hint: "Let employers who use OBHASH find your profile." },
   { key: "agentAccess", label: "Agent access", hint: "Let an AI assistant you choose read your readiness data." },
 ];
 
@@ -90,6 +90,11 @@ export default function SettingsPage() {
       <section className="border bg-card p-4" aria-labelledby="cons-h">
         <h2 id="cons-h" className="font-heading text-lg font-semibold">Consent and sharing</h2>
         <ul className="mt-2 divide-y">
+          <li className="py-3">
+            <p className="text-sm font-medium">Public result page</p>
+            <p className="text-xs text-muted-foreground">{SHARING_OPEN ? "Off until you share a result. You turn it on and off on your uplift report." : "Sharing a result by link is not open yet, so nobody can open yours."}</p>
+            <Link href="/uplift" className="mt-1 inline-block text-sm text-primary underline">Open your uplift report</Link>
+          </li>
           {TOGGLES.map((t) => (
             <li key={t.key} className="flex items-start justify-between gap-4 py-3">
               <div>

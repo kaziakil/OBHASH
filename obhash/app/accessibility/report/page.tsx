@@ -62,7 +62,7 @@ export default function AccessibilityReport() {
         <li>Real phones. Phone widths were a narrow window on a computer.</li>
         <li>Any screen reader on the changes we made on 23 and 24 December 2026.</li>
         <li>Lesson pages on other websites, beyond the captions and audio description of their videos.</li>
-        <li>Pop-ups for deleting data and closing an account, and a verified result page with a real result.</li>
+        <li>Pop-ups for deleting data and closing an account, and a shared result page with a real result.</li>
       </ul>
 
       <h2>What the answers mean</h2>

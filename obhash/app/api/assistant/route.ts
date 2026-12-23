@@ -1,3 +1,4 @@
+import { SHARING_OPEN } from "@/lib/uplift/shared";
 import { AsyncResource } from "node:async_hooks";
 import { textForAi } from "@/lib/ai/clean-text";
 import { logAiError } from "@/lib/ai/log";
@@ -51,12 +52,12 @@ const PAGE_GUIDE: Record<string, string> = {
   "/interview": "Text mock interview: 5 questions for the target role. AI feedback after each answer shows the points covered and one tip. 2 interviews in 24 hours. Practice only.",
   ...(jobsOpen && { "/jobs": "Job matches: adverts from another site, ranked by the skills you have, with the missing skills for each. 'View the advert' opens the original advert, where the learner applies." }),
   "/reminders": "Study reminders, sent as browser notifications: turn them on or off, choose up to 3 days and a time, press 'Save changes', or 'Send me a test reminder'. Only the learner can turn them on, because the browser asks for permission.",
-  "/settings": "Settings: profile, public result page, employer visibility, a link to study reminders, saved assistant chats on or off, agent access, download or delete your data, close your account.",
+  "/settings": "Settings: profile, employer visibility, a link to study reminders, saved assistant chats on or off, agent access, download or delete your data, close your account.",
 };
 // Always sent (short): lets the assistant introduce OBHASH and say why it is worth using.
-const ABOUT = `OBHASH SkillBridge turns your CV into a clear plan for one job: it finds the skills you have, ranks the gaps by what employers ask for, gives a free learning path with a coach that hints before it explains, then checks you with a short AI-free test. Why it matters: AI helps you learn, but it switches off for tests, so your readiness score shows what you can do on your own and employers can trust it. You can share a verified result anyone can check. Free to start; a CV and about 30 minutes is enough.
-Price: Free (৳0): gap analysis for one role, baseline test, learning path, coach with limited messages. Readiness pass (৳499 once): one AI-free re-assessment plus a verified uplift report and public link. Plus (৳299 a month or ৳1,999 a year): unlimited coach and mock interviews, up to 3 roles, re-assessments included. Details on the Plans page.
-Privacy: your profile, CV details, skills and test results are saved to your account; an uploaded CV file is kept, privately, only if the learner ticks that box. Full names, emails, phone numbers, links and labelled private details (like religion or date of birth) are removed from CV text and messages before AI reads them, where the app can find them. The newest message and reply in this assistant are saved for up to 60 days to improve OBHASH, unless the learner turns this off in Settings, which also erases saved chats; only the learner can change it, there. Public result pages are not live yet. In Settings you can download your data, delete your CV, skills and results, or close your account (the data is then stored but not used); the sign-in account cannot be deleted in the app yet. Details on the Privacy page.`;
+const ABOUT = `OBHASH SkillBridge turns your CV into a clear plan for one job: it finds the skills you have, ranks the gaps by what employers ask for, gives a free learning path with a coach that hints before it explains, then checks you with a short AI-free test. Why it matters: AI helps you learn, but it switches off for tests, so your test score shows what you did without our AI. Do not call a score or result "verified": written answers are scored by length for now, and we cannot see other tools. Free to start; a CV and about 30 minutes is enough.
+Price: Free (৳0): gap analysis for one role, baseline test, learning path, coach with limited messages. Readiness pass (৳499 once): one AI-free re-assessment plus an uplift report. Plus (৳299 a month or ৳1,999 a year): unlimited coach and mock interviews, up to 3 roles, re-assessments included. Details on the Plans page.
+Privacy: your profile, CV details, skills and test results are saved to your account; an uploaded CV file is kept, privately, only if the learner ticks that box. Full names, emails, phone numbers, links and labelled private details (like religion or date of birth) are removed from CV text and messages before AI reads them, where the app can find them. The newest message and reply in this assistant are saved for up to 60 days to improve OBHASH, unless the learner turns this off in Settings, which also erases saved chats; only the learner can change it, there. ${SHARING_OPEN ? "On the Uplift report page the learner can share their test scores by a private link, choose to show a short name or no name, and stop at any time; sharing is off until they turn it on, and you cannot change it." : "Sharing a result by a public link is not open yet."} In Settings you can download your data, delete your CV, skills and results, or close your account (the data is then stored but not used); the sign-in account cannot be deleted in the app yet. Details on the Privacy page.`;
 const GLOSSARY = `Baseline test: a short AI-free test of your skills for the target role, taken before learning. Readiness score: 0-100, combining your CV skill match (40%) and the baseline test (60%). Skill gaps are skills, not modules. Skill gap: a skill the role needs that you scored low on. Learning path: free lessons (modules) for your biggest gaps, written by AI. Coach: AI practice help while learning (not during tests). Re-assessment: the same kind of test after learning. Uplift: how much your score rose. AI-free: no AI help is allowed during tests. ESCO and O*NET: international skill lists we match your skills to, so results compare fairly with job posts.`;
 const ROLES = `The learner can choose from about 900 jobs (nurse, electrician, accountant, data analyst, software engineer and more) on the Target role page or by asking you to change it with the job title. Only some jobs have a test yet; for the others the test is being prepared, but the skills for the job can still be seen. To help pick a role, ask what they enjoy and suggest one.`;
 
@@ -88,7 +89,7 @@ const contextSchema = z.object({
     weeklyHours: z.number().int().min(0).max(40).optional(),
   }).optional(),
   modules: z.array(z.object({ id: z.string().regex(/^m[0-9a-f]{1,8}$/), title: clean(160), done: z.boolean() })).max(60),
-  settings: z.object({ publicVerification: z.boolean(), employerVisibility: z.boolean() }),
+  settings: z.object({ employerVisibility: z.boolean() }),
 });
 
 const partSchema = z.object({ type: z.string().max(60) }).passthrough();
@@ -114,7 +115,7 @@ function contextText(c: z.infer<typeof contextSchema>, allModules: boolean) {
     ] : []),
     `Confirmed skills: ${c.skills.length ? c.skills.join(", ") : "none"}.`,
     `Skill gaps, most important first (keep this order; it matches the report): ${c.gaps.length ? c.gaps.map((g) => `${g.skill} (${g.score})`).join(", ") : c.baselineScore === null ? "unknown until the baseline test" : "none"}.`,
-    `Settings: public result page ${on(c.settings.publicVerification)}, employer visibility ${on(c.settings.employerVisibility)}.`,
+    `Settings: employer visibility ${on(c.settings.employerVisibility)}.`,
     ...(allModules
       ? [`Modules ${done}/${c.modules.length} done ([x] done, [ ] not):`, ...c.modules.map((m) => `${m.id} [${m.done ? "x" : " "}] ${m.title}`)]
       : [`Modules ${done}/${c.modules.length} done. Next: ${c.modules.filter((m) => !m.done).slice(0, 2).map((m) => m.title).join("; ") || "none"}.`]),

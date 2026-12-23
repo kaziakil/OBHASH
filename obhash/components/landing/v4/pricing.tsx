@@ -14,7 +14,7 @@ const taka = (n: number) => `৳${n.toLocaleString("en-US")}`;
 type Plan = { name: string; price: (yearly: boolean) => string; unit: (yearly: boolean) => string; note?: (yearly: boolean) => string; blurb: string; features: string[]; cta: string; dark?: boolean };
 const plans: Plan[] = [
   { name: "Free", price: () => taka(0), unit: () => "forever", blurb: "Find your gaps and start learning.", features: ["CV gap analysis for one role", "Baseline assessment", "Learning path of free resources", "Coach, limited messages"], cta: "Start free" },
-  { name: "Readiness pass", price: () => taka(499), unit: () => "once", blurb: "Prove your progress with one verified test.", features: ["One AI-free re-assessment", "Integrity checks on the test", "Verified uplift report", "Public proof link"], cta: "Get the pass" },
+  { name: "Readiness pass", price: () => taka(499), unit: () => "once", blurb: "Prove your progress with a second AI-free test.", features: ["One AI-free re-assessment", "Tab and paste counts in your report", "Uplift report, skill by skill"], cta: "Get the pass" },
   { name: "Plus", price: (y) => (y ? taka(1999) : taka(299)), unit: (y) => (y ? "/ year" : "/ month"), note: (y) => (y ? "About 2 months free" : `or ${taka(1999)} a year`), blurb: "Practise without limits until you are hired.", features: ["Unlimited coach", "Unlimited mock interviews, text or voice", "Up to 3 target roles", "Re-assessments included"], cta: "Go Plus", dark: true },
 ];
 
@@ -23,12 +23,12 @@ const compare: [string, string, string, string][] = [
   ["Coach", "Limited", "Limited", "Unlimited"],
   ["Mock interviews", "—", "—", "Unlimited"],
   ["AI-free re-assessment", "—", "One", "Included"],
-  ["Verified uplift report", "—", "Yes", "Yes"],
+  ["Uplift report", "—", "Yes", "Yes"],
 ];
 
 const faqs: [string, string][] = [
   ["Do I need a card to start?", "No. The free plan needs only a CV and about 15 minutes."],
-  ["What does the readiness pass add?", "One new AI-free test with integrity checks, and a verified uplift report you can share."],
+  ["What does the readiness pass add?", "One new AI-free test, and an uplift report that compares it with your first test."],
   ["Can I cancel Plus?", "Yes, any time. You keep access until the end of the period you paid for."],
   ["How can I pay?", "bKash, Nagad, Rocket, a card or internet banking. Access unlocks once the payment is verified."],
 ];
@@ -43,7 +43,7 @@ export function PricingPage() {
           <section style={{ background: "radial-gradient(60% 60% at 50% 0%,#dcfce7 0%,rgba(220,252,231,0) 70%)", padding: "180px 0 40px", marginTop: -76 }}>
             <div className="wrap" style={{ display: "flex", flexDirection: "column", alignItems: "center", textAlign: "center", gap: 20 }}>
               <motion.h1 initial={{ y: 24 }} animate={{ y: 0 }} transition={{ duration: 0.7, ease }} style={{ fontSize: "clamp(44px,4.4vw,84px)", lineHeight: 1.04, maxWidth: 900 }}>Learning is free. Pay only to prove it.</motion.h1>
-              <motion.p initial={{ y: 16 }} animate={{ y: 0 }} transition={{ duration: 0.7, delay: 0.1, ease }} style={{ margin: 0, fontSize: 20, color: "#525252", maxWidth: 560, lineHeight: 1.5 }}>Start with your gap report and a learning path at no cost. Upgrade when you want more practice or a verified score.</motion.p>
+              <motion.p initial={{ y: 16 }} animate={{ y: 0 }} transition={{ duration: 0.7, delay: 0.1, ease }} style={{ margin: 0, fontSize: 20, color: "#525252", maxWidth: 560, lineHeight: 1.5 }}>Start with your gap report and a learning path at no cost. Upgrade when you want more practice or a second test.</motion.p>
               <div role="group" aria-label="Billing period" style={{ marginTop: 16, display: "inline-flex", padding: 4, borderRadius: 99, background: "#f5f5f5", boxShadow: "inset 0 0 0 1px #e5e5e5", position: "relative" }}>
                 {["Monthly", "Yearly"].map((l, i) => {
                   const on = yearly === (i === 1);

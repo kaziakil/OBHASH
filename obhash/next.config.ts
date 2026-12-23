@@ -33,6 +33,12 @@ const securityHeaders = [
 ];
 
 const jobSource = knownSource(process.env.JOB_SOURCE?.trim());
+// A shared result holds a real person's scores: no copy in a cache or a search engine, and its secret link goes nowhere.
+const sharedResultHeaders = [
+  { key: "Cache-Control", value: "private, no-store" },
+  { key: "X-Robots-Tag", value: "noindex" },
+  { key: "Referrer-Policy", value: "no-referrer" },
+];
 
 const nextConfig: NextConfig = {
   poweredByHeader: false,
@@ -43,7 +49,11 @@ const nextConfig: NextConfig = {
     return { beforeFiles: jobSource ? [] : [{ source: "/jobs", destination: "/404" }], afterFiles: [], fallback: [] };
   },
   async headers() {
-    return [{ source: "/:path*", headers: securityHeaders }];
+    // Later entries win when both set the same header.
+    return [{ source: "/:path*", headers: securityHeaders }, { source: "/verify/:id", headers: sharedResultHeaders }];
+  },
+  async redirects() {
+    return [{ source: "/verify/nadia-jda-1", destination: "/verify/example", permanent: false }]; // the old sample link
   },
   experimental: {
     agentFeedback: true,

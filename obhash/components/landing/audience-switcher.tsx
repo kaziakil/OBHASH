@@ -7,8 +7,8 @@ import { buttonVariants } from "@/components/ui/button";
 
 const audiences = [
   { id: "learners", label: "For learners", head: "AI coaches you. Your score is earned without it.", body: "Upload your CV, pick a job, and see exactly what you are missing. Learn with free resources and a coach that makes you think. Then prove your progress on a test with AI switched off.", cta: "Check my readiness, free", href: "/sign-in" },
-  { id: "institutions", label: "For institutions", head: "Show how much each cohort really improved.", body: "Run the same AI-free test before and after a term. Funders and students see skill-by-skill uplift, backed by integrity checks.", cta: "Start free to try the learner view", href: "/sign-in" },
-  { id: "employers", label: "For employers", head: "Meet candidates whose skills were tested without AI help.", body: "Opted-in candidates share a verified score and work samples. Check any result with a public link.", cta: "Start free to try the learner view", href: "/sign-in" },
+  { id: "institutions", label: "For institutions", head: "Show how much each cohort really improved.", body: "Run the same AI-free test before and after a term. Funders and students see skill-by-skill uplift.", cta: "Start free to try the learner view", href: "/sign-in" },
+  { id: "employers", label: "For employers", head: "Meet candidates whose skills were tested without AI help.", body: "See a test score before and after learning, skill by skill. Look at an example result.", cta: "Start free to try the learner view", href: "/sign-in" },
 ];
 
 export function AudienceSwitcher() {
@@ -21,7 +21,7 @@ export function AudienceSwitcher() {
       <p className="mt-4 max-w-xl text-base text-muted-foreground sm:text-lg">{a.body}</p>
       <div className="mt-6 flex flex-wrap gap-3">
         <Link href={a.href} className={cn(buttonVariants({ size: "lg" }), "h-11 px-5 text-base")}>{a.cta}</Link>
-        <Link href="/verify/nadia-jda-1" className={cn(buttonVariants({ size: "lg", variant: "outline" }), "h-11 px-5 text-base")}>See a verified result</Link>
+        <Link href="/verify/example" className={cn(buttonVariants({ size: "lg", variant: "outline" }), "h-11 px-5 text-base")}>See an example result</Link>
       </div>
       <div role="group" aria-label="Choose your audience" className="mt-6 flex flex-wrap gap-2">
         {audiences.map((x) => (

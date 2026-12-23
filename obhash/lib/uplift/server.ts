@@ -2,6 +2,8 @@ import "server-only";
 import type { Prisma } from "@/lib/generated/prisma/client";
 import { db } from "@/lib/prisma";
 import { cvMatch, SCORING_VERSION } from "@/lib/scoring";
+import { nameWithInitial } from "@/lib/uplift/name";
+import { sharingProblem } from "@/lib/uplift/share";
 import type { LearnerSkill, RoleSkill, UpliftReport, UpliftTest } from "@/store/types";
 
 // A learner's before and after for one role. It is made once, from the two saved test results, and never changes.
@@ -56,9 +58,18 @@ export async function createReport(tx: Prisma.TransactionClient, learnerId: stri
 export async function readReport(authUserId: string, roleId: string): Promise<UpliftReport | null> {
   const r = await db().upliftReport.findFirst({
     where: { roleId, learner: { authUserId } },
-    select: { roleId: true, before: true, after: true, cvMatchPct: true, scoringVersion: true, createdAt: true },
+    select: {
+      roleId: true, before: true, after: true, cvMatchPct: true, scoringVersion: true, createdAt: true,
+      learnerId: true, publicId: true, displayName: true, learner: { select: { name: true } },
+    },
   });
-  return r && {
-    ...r, before: r.before as unknown as UpliftTest, after: r.after as unknown as UpliftTest, createdAt: r.createdAt.toISOString(),
+  if (!r) return null;
+  const { learnerId, learner, publicId, displayName, ...report } = r;
+  return {
+    ...report, before: r.before as unknown as UpliftTest, after: r.after as unknown as UpliftTest, createdAt: r.createdAt.toISOString(),
+    sharing: {
+      publicId, displayName, nameWithInitial: nameWithInitial(learner.name),
+      problem: await sharingProblem({ learnerId, roleId, scoringVersion: r.scoringVersion }),
+    },
   };
 }

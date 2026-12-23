@@ -32,7 +32,7 @@ export const PAGES = {
 export const pageHref = (p: Page) => (p === "/assessment" ? "/assessment/check" : p);
 export type Page = keyof typeof PAGES;
 
-export const SETTINGS = ["publicVerification", "employerVisibility"] as const;
+export const SETTINGS = ["employerVisibility"] as const;
 
 export const STATUSES = ["student", "graduate", "working", "switching"] as const;
 export const EDUCATIONS = ["Higher secondary", "Diploma", "Bachelor's degree", "Master's degree"] as const;

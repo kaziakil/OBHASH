@@ -27,7 +27,7 @@ const COMPARE: [string, string, string, string][] = [
   ["Coach", "Limited messages", "—", "Unlimited"],
   ["Mock interviews", "—", "—", "Unlimited"],
   ["Re-assessment", "—", "One AI-free re-assessment", "Included"],
-  ["Verified uplift report and public link", "—", "Yes", "—"],
+  ["Uplift report", "—", "Yes", "—"],
 ];
 
 function Feature({ children }: { children: React.ReactNode }) {
@@ -66,7 +66,7 @@ export default function PlansPage() {
       <PageHeader
         eyebrow="Plans"
         title="Plans"
-        intro="Learning stays free. Pay only for extra practice and verification."
+        intro="Learning stays free. Pay only for extra practice and a second test."
         actions={<DemoBadge>Sandbox checkout, no real money</DemoBadge>}
       />
 
@@ -100,7 +100,7 @@ export default function PlansPage() {
           <p className="font-heading text-3xl font-bold">{taka(499)} <span className="text-sm font-normal text-muted-foreground">once</span></p>
           <ul className="grid gap-2">
             <Feature>One AI-free re-assessment</Feature>
-            <Feature>Verified uplift report and public link</Feature>
+            <Feature>Uplift report</Feature>
             <Feature>No subscription</Feature>
           </ul>
           <Button className="mt-auto" variant="outline" nativeButton={false} render={<a href="#pay" />}>Buy the pass</Button>
