@@ -224,7 +224,7 @@ The coach is off during any test.
 2. Sees how many people finish each project and which points they miss most.
 3. Cannot read submissions or mark them by hand.
 
-### 5.5 Mock interviews (Text: AI questions and feedback for every role except "Other", not live yet. Voice and video: Demo, scripted, Junior Data Analyst only)
+### 5.5 Mock interviews (Text and voice: AI questions and feedback for every role except "Other", not live yet. Video: Demo, scripted, Junior Data Analyst only)
 
 **Learner**
 1. Chooses text, voice or video.

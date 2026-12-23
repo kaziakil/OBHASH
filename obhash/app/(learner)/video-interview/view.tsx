@@ -9,6 +9,7 @@ import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
 import { ShortcutHint, useFocusOnChange, useScrollToLatest } from "@/components/app/compose";
 import { InterviewModes } from "@/components/app/interview-modes";
+import { useMicLevel } from "@/lib/interview/use-mic-level";
 import { cn } from "@/lib/utils";
 import { useLearnerStore } from "@/store/client/learner-store";
 import { MissingContent } from "@/components/app/test-being-prepared";
@@ -56,7 +57,8 @@ export default function VideoInterviewPage() {
   const [camError, setCamError] = useState("");
   const [recording, setRecording] = useState(false);
   const [elapsed, setElapsed] = useState(0);
-  const [level, setLevel] = useState(0);
+  const [micStream, setMicStream] = useState<MediaStream | null>(null);
+  const level = useMicLevel(micStream);
   const [transcript, setTranscript] = useState("");
   const [take, setTake] = useState<{ url: string; seconds: number } | null>(null);
   const [speech, setSpeech] = useState(false);
@@ -66,7 +68,6 @@ export default function VideoInterviewPage() {
   const recorder = useRef<MediaRecorder | null>(null);
   const chunks = useRef<Blob[]>([]);
   const rec = useRef<Recognition | null>(null);
-  const audio = useRef<{ ctx: AudioContext; raf: number } | null>(null);
   const startedAt = useRef(0);
   const urls = useRef<string[]>([]);
   const input = useRef<HTMLTextAreaElement>(null);
@@ -93,8 +94,7 @@ export default function VideoInterviewPage() {
     if (recorder.current?.state === "recording") recorder.current.stop();
     stream.current?.getTracks().forEach((t) => t.stop());
     stream.current = null;
-    if (audio.current) { cancelAnimationFrame(audio.current.raf); audio.current.ctx.close(); audio.current = null; }
-    setCamOn(false); setRecording(false); setLevel(0);
+    setCamOn(false); setRecording(false); setMicStream(null);
   }, []);
 
   // Release the camera and every local recording when leaving the page.
@@ -117,17 +117,7 @@ export default function VideoInterviewPage() {
       const s = await navigator.mediaDevices.getUserMedia({ video: { width: 1280, height: 720, facingMode: "user" }, audio: true });
       stream.current = s;
       if (video.current) { video.current.srcObject = s; video.current.muted = true; await video.current.play().catch(() => {}); }
-      // Real microphone level from the audio track.
-      const ctx = new AudioContext();
-      const an = ctx.createAnalyser(); an.fftSize = 256;
-      ctx.createMediaStreamSource(s).connect(an);
-      const buf = new Uint8Array(an.frequencyBinCount);
-      const tick = () => {
-        an.getByteFrequencyData(buf);
-        setLevel(Math.min(100, Math.round((buf.reduce((a, b) => a + b, 0) / buf.length) * 1.6)));
-        if (audio.current) audio.current.raf = requestAnimationFrame(tick);
-      };
-      audio.current = { ctx, raf: requestAnimationFrame(tick) };
+      setMicStream(s);
       setCamOn(true);
     } catch {
       setCamError("The camera or microphone could not be opened. Allow access in the browser, or type your answer below.");
@@ -255,7 +245,7 @@ export default function VideoInterviewPage() {
                   <span className="size-2 animate-pulse rounded-full bg-red-500" aria-hidden /> REC {fmt(elapsed)} / {fmt(MAX_SECONDS)}
                 </div>
               )}
-              {camOn && (
+              {camOn && level !== null && (
                 <div className="absolute inset-x-3 bottom-3 h-1.5 bg-black/70" role="meter" aria-label="Microphone level" aria-valuemin={0} aria-valuemax={100} aria-valuenow={level}>
                   <div className="h-full bg-green-500 transition-[width] duration-100" style={{ width: `${level}%` }} />
                 </div>

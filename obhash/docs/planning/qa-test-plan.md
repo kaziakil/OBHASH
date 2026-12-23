@@ -244,8 +244,12 @@ The header shows "Step X of 3" and a progress bar. Run the three paths below, ea
 |---|---|---|
 | D3.1 | Open `/interview`. | Mode choice (text, voice, video). Sidebar keeps "Mock interview" highlighted on all three routes. |
 | D3.2 | Text: answer a question, "Send answer". | Feedback; next question. "Try again" restarts. |
-| D3.3 | Voice: allow mic, answer. | Speech transcribed; "Send answer" works; "Practice again" restarts. |
-| D3.4 | Voice: deny mic. | Friendly fallback (type instead). Not a dead screen. |
+| D3.3 | Voice: start, "Use my voice", allow mic, answer, "Stop recording", "Send answer". | Before the first recording the page says where speech goes. The level bar is flat in silence and moves with speech (computer only). Words appear as text. Feedback comes, with speaking time, pace and filler words. |
+| D3.3a | Voice: record twice for one answer, then edit the text for 2 minutes. | "Record more" adds words and time. Editing does not change the pace. "Start again" clears both. |
+| D3.3b | Voice: stay silent until the browser stops. | "Recording stopped." with what to do next. The clock has stopped too. |
+| D3.3c | Voice: open in a browser without speech recognition. | "This browser can't turn speech into text, so type your answer." All 5 questions can be typed. |
+| D3.3d | Voice: watch the network tab while recording. | No audio goes to OBHASH, only the text after "Send answer". |
+| D3.4 | Voice: deny mic, or choose "Type instead". | A message says to type. All 5 questions can be finished by typing. |
 | D3.5 | Video: allow camera, record, "Get feedback". | Feedback shown. Camera light turns **off** after leaving the page. |
 | D3.6 | Video: deny camera. | Friendly fallback. |
 | D3.7 | "Back to learning path" | Goes to `/path`. |

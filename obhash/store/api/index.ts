@@ -134,7 +134,7 @@ export async function getOpenTest(): Promise<boolean> {
 export async function getCoachScripts(): Promise<CoachScripts> {
   return clone((coachJson as { modules: CoachScripts }).modules);
 }
-/** The scripted interview. Only the voice and video screens still use it. */
+/** The scripted interview. Only the video screen still uses it. */
 export async function getInterview(roleId: string): Promise<InterviewScript | null> {
   const i = interviewJson as InterviewScript;
   return i.roleId === roleId ? clone(i) : null;
