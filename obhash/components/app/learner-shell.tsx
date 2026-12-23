@@ -13,6 +13,7 @@ import { ClosedAccount } from "@/components/auth/closed-account";
 import { leaveAccount } from "@/components/auth/your-data";
 import { useAuthGate } from "@/components/auth/session-sync";
 import { isExamRoute } from "@/lib/assistant/tools";
+import { jobsOpen } from "@/lib/jobs/open";
 import { cn } from "@/lib/utils";
 import { useLearnerStore } from "@/store/client/learner-store";
 
@@ -89,7 +90,7 @@ export function LearnerShell({ children }: { children: React.ReactNode }) {
         { href: "/uplift", label: "Uplift report" },
         { href: "/portfolio", label: "Portfolio" },
         { href: "/cv-builder", label: "CV builder" },
-        { href: "/jobs", label: "Job matches" },
+        ...(jobsOpen ? [{ href: "/jobs", label: "Job matches" }] : []),
         { href: "/pivots", label: "Explore roles" },
       ],
     },

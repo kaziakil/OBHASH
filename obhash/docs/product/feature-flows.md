@@ -323,7 +323,7 @@ We save only the newest message and the reply. We take out the sign-in name, ema
 
 **Admin:** no access to CVs. Sees only how many are made.
 
-### 7.6 Job matches (Demo: sample jobs, hidden at release)
+### 7.6 Job matches (Built, switched off until a job source agrees in writing)
 
 **Learner, once there is a real job source**
 1. Opens `/jobs` and sees jobs ranked by skill match, with missing skills listed.

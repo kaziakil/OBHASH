@@ -1,10 +1,21 @@
 # Plan 9: Job matches
 
-Status: not built, 24 Dec 2026. Shared rules and build order: [init.md](init.md).
+Status: built and tested locally with made-up test adverts, 24 Dec 2026. Not live. **Switched off** until a source agrees in writing. Shared rules and build order: [init.md](init.md).
 
 **In short:** hide `/jobs` now. Bring it back when one job source has agreed in writing. A daily job then saves its adverts, our own code finds the skills in them, and each learner sees them ranked.
 
-## What is static today
+## How to switch it on
+
+1. Get the source's written yes, and record it and its rules in this file.
+2. Run its adapter against the real source once and check the result. `lib/jobs/sources/remotive.ts` was written from Remotive's public page and has never called Remotive.
+3. Check `skillsInText()` by hand on 50 real adverts (step 3 below).
+4. Set `JOB_SOURCE=remotive` on Vercel and redeploy. `lib/jobs/open.ts` lists the names it accepts.
+5. Update `/docs` and `/responsible-ai` ("Job matches: fixed rules put these in order"), and [feature-flows.md](../../product/feature-flows.md).
+
+The switch opens the menu link, the page, the assistant's link and the import together, so the week of watching the import first needs a preview deployment with its own database.
+To switch it off, empty `JOB_SOURCE` and redeploy. Saved adverts are then hidden but stay in the table: delete them with `DELETE FROM "Job"` if the source asks.
+
+## What was static
 
 - `store/data/jobs.json` holds made-up jobs at made-up companies. `getJobs()` in `store/api/index.ts` returns them to everyone.
 - "Posted 2 days ago" is fixed text, so it never gets older.
@@ -122,11 +133,11 @@ model Job {
 
 ## Build steps
 
-- [ ] **1. Hide it.** Remove `/jobs` from the menu, the assistant and `/docs`, close the page and delete `jobs.json`. This can ship today
+- [x] **1. Hide it.** Remove `/jobs` from the menu, the assistant and `/docs`, close the page and delete `jobs.json`. This can ship today
 - [ ] **2. Get permission.** Write to the source. Save the answer and its rules in this file. Stop here without a yes
-- [ ] **3. Test the skill finder.** Add `skillsInText()` and run it on 50 real adverts. Check by hand that at least 9 of 10 skills found are right
-- [ ] **4. Import.** Add the table, adapter, route and cron. The page stays hidden. Watch it for a week
-- [ ] **5. Open the page.** Connect the real data, then put `/jobs` back in the menu and the assistant
+- [ ] **3. Test the skill finder.** `skillsInText()` is added, with a script of short made-up lines (`npm run check:advert-skills`). Still to do: run it on 50 real adverts. Check by hand that at least 9 of 10 skills found are right
+- [ ] **4. Import.** Built: table, adapter, route and cron, all off. The page stays hidden. Watch it for a week
+- [ ] **5. Open the page.** The page is built. The switch puts `/jobs` back in the menu and the assistant
 - [ ] **6. Update the docs:** `/docs`, [feature-flows.md](../../product/feature-flows.md), the QA plan and [todo.md](../todo.md)
 
 ## Limits and risks
@@ -148,11 +159,11 @@ model Job {
 
 ## Done when
 
-- [ ] No made-up job or company appears anywhere in the app or on `/docs`
+- [x] No made-up job or company appears anywhere in the app or on `/docs`
 - [ ] The source's written permission is recorded here
-- [ ] Every job names its source and opens the original advert
-- [ ] Running the import twice adds nothing new, and a failed fetch deletes nothing
-- [ ] The import route answers 401 without the secret
-- [ ] An advert with HTML or a script in its title shows as plain text
-- [ ] A learner with 3 of an advert's 5 found skills sees 60% and the 2 missing skills
-- [ ] A job removed at the source is gone from `/jobs` after 3 daily runs
+- [x] Every job names its source and opens the original advert
+- [x] Running the import twice adds nothing new, and a failed fetch deletes nothing
+- [x] The import route answers 401 without the secret
+- [x] An advert with HTML or a script in its title shows as plain text
+- [x] A learner with 3 of an advert's 5 found skills sees 60% and the 2 missing skills
+- [x] A job removed at the source is gone from `/jobs` after 3 daily runs

@@ -8,7 +8,6 @@ import pathJson from "@/store/data/path.json";
 import coachJson from "@/store/data/coach-scripts.json";
 import interviewJson from "@/store/data/interview-scripts.json";
 import upliftJson from "@/store/data/uplift.json";
-import jobsJson from "@/store/data/jobs.json";
 import ordersJson from "@/store/data/orders.json";
 import portfolioJson from "@/store/data/portfolio.json";
 import { hasPath } from "@/lib/roles/shared";
@@ -174,8 +173,11 @@ export async function getSampleUplift(id: string): Promise<Uplift | null> {
   const u = upliftJson as Uplift;
   return u.id === id ? clone(u) : null;
 }
+/** Current job adverts from the approved source, newest first */
 export async function getJobs(): Promise<Job[]> {
-  return clone(jobsJson as Job[]);
+  const res = await fetch("/api/job-matches");
+  if (!res.ok) throw new Error("Jobs are not available right now.");
+  return res.json();
 }
 export async function getOrders(): Promise<Order[]> {
   return clone(ordersJson as Order[]);

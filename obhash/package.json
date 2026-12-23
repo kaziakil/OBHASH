@@ -18,6 +18,7 @@
     "check:questions": "node scripts/check-questions.mjs",
     "check:answers": "node scripts/check-answers.mjs",
     "check:types": "next typegen && tsc --noEmit",
+    "check:advert-skills": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON scripts/check-advert-skills.mjs",
     "evidence:soc2": "node scripts/soc2-evidence.mjs",
     "eval:search": "node scripts/eval-role-search.mjs"
   },

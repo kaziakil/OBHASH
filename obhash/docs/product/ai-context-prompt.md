@@ -51,7 +51,7 @@ app/
     assessment/               question writing, test sessions, answers, scoring
     reminders/                study reminder settings and test notification
     contact/route.ts          contact form
-    jobs/                     scheduled jobs: ai-logs (daily), reminders (hourly)
+    jobs/                     scheduled jobs: ai-logs (daily), import-jobs (daily, off while JOB_SOURCE is empty), reminders (hourly)
 components/
   ui/                         shadcn primitives
   app/                        learner shell, assistant, CV reader, shared app UI
@@ -91,7 +91,7 @@ Each learner route has a small `page.tsx` that exports `instant = false` and ren
 # Data flow
 
 - **In the database:** profiles, skills, target role, CV details, test sessions, test results, reminders, roles, skill list, test questions, contact messages and AI request logs. The schema is `prisma/schema.prisma`, explained in `docs/technical/database-schema.md`.
-- **App data:** `store/queries` hooks → `store/api` → our API, or `store/data/*.json` for the learning path, coach scripts, interviews, jobs, orders, sample portfolio and sample uplift report. Screens never import the JSON or call `store/api` directly.
+- **App data:** `store/queries` hooks → `store/api` → our API, or `store/data/*.json` for the learning path, coach scripts, interviews, orders, sample portfolio and sample uplift report. Screens never import the JSON or call `store/api` directly.
 - **Learner state:** the Zustand store in the browser. `lib/profile/sync.ts` saves the profile part to the account. Learning progress, reflections, added portfolio items and most settings stay in one browser. Progress is kept separately for each role.
 - **Tests:** they run on the server. It keeps the clock, sends one question at a time, never sends the answer key, and scores the test.
 - **Scores:** readiness is 40% CV skill match and 60% baseline test (`lib/scoring.ts`).
@@ -119,8 +119,8 @@ Each learner route has a small `page.tsx` that exports `instant = false` and ren
 
 # What is real and what is demo
 
-- **Real:** Google sign-in, saved profiles, role search, assistant chat, CV reading, CV file storage, tests and saved results, data export, account closing, contact form. Study reminders are built, but not live yet.
-- **Demo or scripted:** coach replies, voice and video mock interviews, checkout on `/plans`, job listings, CV builder rewrites, agent access, the sample uplift report, and the public result page.
+- **Real:** Google sign-in, saved profiles, role search, assistant chat, CV reading, CV file storage, tests and saved results, data export, account closing, contact form. Study reminders are built, but not live yet. Job matches (`/jobs`) are built, but off until a job source agrees in writing.
+- **Demo or scripted:** coach replies, voice and video mock interviews, checkout on `/plans`, CV builder rewrites, agent access, the sample uplift report, and the public result page.
 - **Simplified:** written answers are scored by length, not quality. A re-test can be repeated, and the new score replaces the old one.
 - **One role only:** the learning path, coach, and voice and video interviews exist only for Junior Data Analyst. Other roles see "being prepared".
 - **Not planned:** real payments (for now) and languages other than English.

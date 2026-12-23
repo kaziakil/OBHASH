@@ -1,5 +1,6 @@
 import { tool, type InferUITools, type UIDataTypes, type UIMessage } from "ai";
 import { z } from "zod";
+import { jobsOpen } from "@/lib/jobs/open";
 
 /**
  * Pages the assistant may open. It never starts, answers or submits a test: "/assessment" opens only
@@ -19,7 +20,7 @@ export const PAGES = {
   "/uplift": "Uplift report",
   "/portfolio": "Portfolio",
   "/cv-builder": "CV builder",
-  "/jobs": "Job matches",
+  ...(jobsOpen && { "/jobs": "Job matches" }), // hidden until a job source has agreed
   "/pivots": "Explore nearby roles",
   "/plans": "Plans",
   "/settings": "Settings",
