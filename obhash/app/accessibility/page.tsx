@@ -34,6 +34,7 @@ export default function Accessibility() {
         <li>We have not tested with the JAWS screen reader or with voice control. We tested phone widths in Chrome on a computer, and have not repeated the WCAG 2.2 checks on a real phone or with a screen reader. Our detailed checks have not been repeated in Safari or Firefox.</li>
         <li>Lessons link to videos and articles on other websites. We checked the captions and audio description of the lesson videos, but not the rest of those websites.</li>
       </ul>
+      <p>Our <Link href="/accessibility/report">accessibility report</Link> goes through each WCAG 2.2 check at levels A and AA, and says where we fall short. We wrote it ourselves.</p>
       <h2>Reporting a problem</h2>
       <p>If something on this site is hard or impossible for you to use, tell us on the <Link href="/contact">contact page</Link> and choose &ldquo;Report a problem&rdquo;. Say which page it was and what went wrong. You do not need an account.</p>
       <h2 id="film">Our film, with audio description</h2>
