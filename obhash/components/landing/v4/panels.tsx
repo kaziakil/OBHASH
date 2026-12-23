@@ -119,7 +119,7 @@ function Prove() {
     <section>
       <SHead step={3}>Prove it</SHead>
       <div className="panel" data-panel style={{ background: "radial-gradient(55% 90% at 100% 0%,#bbf7d0 0%,rgba(187,247,208,0) 70%),radial-gradient(50% 80% at 0% 100%,#fde68a 0%,rgba(253,230,138,0) 65%),linear-gradient(115deg,#f0fdf4,#fafafa 50%,#dcfce7)" }}>
-        <p className="sr-only">Example screens: an uplift report where a sample learner goes from 48 to 74 in 6 weeks, both tests AI-free, with integrity checks passed and three job matches of 78% to 86%.</p>
+        <p className="sr-only">Example screens: an uplift report where a sample learner goes from 48 to 74 in 6 weeks, both tests AI-free, with tab and paste counts reported by the browser, and three job matches of 78% to 86%.</p>
         <div className="stage" data-stage aria-hidden="true">
           <div className="ui" style={{ left: 40, top: 50, width: 220 }}>
             <div style={{ ...flex, gap: 10 }}><span className="av" style={{ background: "#0a0a0a", color: "#4ade80" }}>SL</span><div><div style={{ fontWeight: 600 }}>Sample learner</div><div className="t">Junior Data Analyst</div></div></div>
@@ -143,11 +143,11 @@ function Prove() {
             </div>
           </div>
           <div className="ui" style={{ left: 740, top: 40, width: 200, alignItems: "center", textAlign: "center", gap: 8 }}>
-            <svg width="86" height="86" viewBox="0 0 80 80" role="img" aria-label="Integrity checks passed"><circle cx="40" cy="40" r="32" fill="none" stroke="#f0f0f0" strokeWidth="8" /><circle data-ring cx="40" cy="40" r="32" fill="none" stroke={G} strokeWidth="8" strokeLinecap="round" strokeDasharray="201 201" transform="rotate(-90 40 40)" /><path data-tick d="M28 41l8 8 16-17" fill="none" stroke={G} strokeWidth="4" strokeLinecap="round" strokeLinejoin="round" /></svg>
-            <b style={{ fontWeight: 600 }}>Integrity checks passed</b><span className="t">Tab · paste</span>
+            <svg width="86" height="86" viewBox="0 0 80 80" role="img" aria-label="Tab and paste counts"><circle cx="40" cy="40" r="32" fill="none" stroke="#f0f0f0" strokeWidth="8" /><circle data-ring cx="40" cy="40" r="32" fill="none" stroke={G} strokeWidth="8" strokeLinecap="round" strokeDasharray="201 201" transform="rotate(-90 40 40)" /><path data-tick d="M28 41l8 8 16-17" fill="none" stroke={G} strokeWidth="4" strokeLinecap="round" strokeLinejoin="round" /></svg>
+            <b style={{ fontWeight: 600 }}>Tab and paste counts</b><span className="t">Reported by the browser</span>
           </div>
           <div className="ui" style={{ left: 680, top: 340, width: 300, gap: 12, padding: 18 }}>
-            <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center" }}><b style={{ fontWeight: 600 }}>Job matches</b><span className="t">by verified fit</span></div>
+            <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center" }}><b style={{ fontWeight: 600 }}>Job matches</b><span className="t">by skill fit</span></div>
             {([["Junior Data Analyst", 86], ["Reporting Assistant", 81], ["Data Intern", 78]] as const).map(([r, v]) => (
               <div key={r} style={{ display: "grid", gridTemplateColumns: "1fr 48px 34px", gap: 10, alignItems: "center", fontSize: 14 }}>
                 <span>{r}</span>
@@ -160,18 +160,18 @@ function Prove() {
         </div>
       </div>
       <div className="wrap say-wrap" style={{ paddingTop: 140, paddingBottom: 150, display: "flex", flexDirection: "column", gap: 100 }}>
-        <Say>A score employers can trust. Test again, track the change, and prove it <span className="gt">with AI switched off.</span></Say>
+        <Say>A score you earn yourself. Test again, track the change, and prove it <span className="gt">with AI switched off.</span></Say>
         <Rail items={[
           { label: "Coach locked", text: "A new version of the same test. The coach is unavailable until you submit.",
             visual: <Mock alt="Example: an SQL re-assessment with 18:42 left and the coach unavailable."><div style={{ alignSelf: "flex-start", width: 72, height: 72, borderRadius: 20, background: "#0a0a0a", display: "flex", alignItems: "center", justifyContent: "center" }}><Ic d={P.lock} size={32} stroke="#4ade80" sw={2.2} /></div>
               <div style={{ display: "flex", alignItems: "center", gap: 12, padding: "14px 16px", borderRadius: 14, background: "#fff" }}><span className="dot" style={{ background: "#fef3c7" }}><Ic d={P.alert} stroke="#92400e" /></span><div><div style={{ fontWeight: 600 }}>Coach unavailable</div><div style={{ fontSize: 14, color: "#525252" }}>Opens again after you submit</div></div></div>
               <div style={{ display: "flex", alignItems: "center", gap: 12, padding: "14px 16px", borderRadius: 14, background: "#fff", justifyContent: "space-between" }}><span>Re-assessment · SQL</span><b style={{ fontVariantNumeric: "tabular-nums" }}>18:42</b></div></Mock> },
-          { label: "Integrity checks", text: "Tab and paste checks back up every score that counts.",
-            visual: <Mock alt="Example: 0 tab switches, 0 paste events, all checks passed.">{[["Tab switches", "0"], ["Paste events", "0"]].map(([k, v]) => (
+          { label: "Tab and paste counts", text: "Your report shows how often the browser saw you leave the test or paste.",
+            visual: <Mock alt="Example: 0 tab switches, 0 paste events, reported by the browser.">{[["Tab switches", "0"], ["Paste events", "0"]].map(([k, v]) => (
               <div key={k} style={{ display: "flex", alignItems: "center", gap: 12, padding: "14px 16px", borderRadius: 14, background: "#fff", justifyContent: "space-between" }}><span style={{ display: "flex", alignItems: "center", gap: 12 }}><span className="dot" style={{ background: "#dcfce7" }}><Ic d={P.check} stroke={G} sw={2.6} /></span>{k}</span><b>{v}</b></div>))}
-              <span style={{ fontSize: 14, color: G, fontWeight: 500 }}>All checks passed</span></Mock> },
-          { label: "Share your proof", text: "Send a verified uplift report anyone can check. Employers you opt in to see it next to your work.",
-            link: <Link href="/verify/nadia-jda-1" style={{ fontSize: 16, fontWeight: 500, color: "#4ade80" }}>See an uplift report →</Link>,
+              <span style={{ fontSize: 14, color: G, fontWeight: 500 }}>Reported by the browser</span></Mock> },
+          { label: "See your progress", text: "Your uplift report shows both test scores and what changed, skill by skill.",
+            link: <Link href="/verify/example" style={{ fontSize: 16, fontWeight: 500, color: "#4ade80" }}>See an example result →</Link>,
             visual: <Mock alt="Example: up 26 points, from 48 to 74, with 3 job matches above 75% fit."><div style={{ display: "flex", alignItems: "baseline", gap: 12 }}><span style={{ fontSize: 64, fontWeight: 600, letterSpacing: "-.04em", lineHeight: 1, color: "#4ade80" }}>+26</span><span style={{ color: "#a3a3a3" }}>48 → 74</span></div>
               
               <div style={{ display: "flex", alignItems: "center", gap: 12, padding: "14px 16px", borderRadius: 14, background: "#171717" }}><span className="dot" style={{ background: "#0a0a0a", boxShadow: "inset 0 0 0 1px #262626" }}><Ic d={["M3 7h18v13H3z", "M8 7V4h8v3"]} stroke="#4ade80" /></span><span style={{ color: "#d4d4d4" }}>3 job matches above 75% fit</span></div></Mock> },
@@ -201,14 +201,14 @@ function Row({ items, rev }: { items: Lg[]; rev?: boolean }) {
 const feats: [string | string[], string][] = [
   ["M14 3H6v18h12V7z", "CV skill extraction, "], ["M4 20V10M10 20V4M16 20v-7", "role skill lists, "], ["M4 6h16M4 12h10M4 18h7", "learning paths, "],
   ["M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z", "a Socratic coach, "], [["M9 3h6v11H9z", "M5 11a7 7 0 0 0 14 0"], "voice interviews, "], [["M5 11h14v10H5z", "M8 11V7a4 4 0 0 1 8 0v4"], "AI-free tests, "],
-  ["M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z", "integrity checks, "], ["M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1", "public proof links, "], ["M3 7h18v13H3z", "job matches by fit, "], ["M7 2h10v20H7z", "works on any phone"],
+  ["M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z", "tab and paste counts, "], ["M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1", "uplift reports, "], ["M3 7h18v13H3z", "job matches by fit, "], ["M7 2h10v20H7z", "works on any phone"],
 ];
 
 const faqs: [string, string][] = [
   ["What do I need to start?", "One CV, as a PDF or Word file (or pasted text), and about 30 minutes. No card needed."],
-  ["Is it really free?", "Learning is free. You pay only for a verified re-assessment (৳499 once) or for Plus (৳299 a month)."],
-  ["How do you know the score is AI-free?", "The coach is locked during any test that counts. Tab and paste checks run, and the report states that both tests were AI-free."],
-  ["Who can see my results?", "Only people you share your link with, and employers you opt in to. Your data stays yours."],
+  ["Is it really free?", "Learning is free. You pay only for a re-assessment (৳499 once) or for Plus (৳299 a month)."],
+  ["How do you know the score is AI-free?", "OBHASH's AI is locked during any test that counts, and the report shows the tab switches and pastes your browser counted. We cannot see other tools or devices."],
+  ["Who can see my results?", "Other learners and employers cannot see them. Sharing is your choice and is off until you turn it on."],
   ["Can I pay with bKash or Nagad?", "Yes, and with Rocket, a card or internet banking. The pass unlocks only after the payment is verified."],
 ];
 
@@ -229,7 +229,7 @@ export function Part2({ paused, onToggle }: { paused: boolean; onToggle: () => v
               {feats.map(([d, t]) => <span key={t}><Ic d={d} size={20} stroke="#15803d" sw={2} />{t}</span>)}
             </p>
             <div data-reveal style={{ width: "100%", maxWidth: 860, boxSizing: "border-box", background: "#0a0a0a", color: "#fafafa", borderRadius: 12, padding: "10px 10px 10px 22px", display: "flex", justifyContent: "space-between", alignItems: "center", gap: 16, flexWrap: "wrap" }}>
-              <span style={{ fontSize: 15 }}>All the essentials to go from CV to a verified score</span>
+              <span style={{ fontSize: 15 }}>All the essentials to go from CV to a test score</span>
               <motion.span whileHover={{ y: -2 }} whileTap={{ scale: 0.96 }} tabIndex={-1} style={{ display: "inline-flex" }}><a className="btn btn-w" href="#gap" onClick={(e) => { e.preventDefault(); document.getElementById("gap")?.scrollIntoView({ behavior: "smooth" }); }} style={{ height: 32, fontSize: 14 }}>Discover features</a></motion.span>
             </div>
           </div>
@@ -260,7 +260,7 @@ export function SiteFooter({ motion }: { motion?: React.ReactNode }) {
             <div style={{ display: "flex", justifyContent: "space-between", alignItems: "flex-start", gap: 48, flexWrap: "wrap", fontSize: 15 }}>
               <p style={{ margin: 0, maxWidth: 360, fontSize: 18, lineHeight: 1.5, color: "#d4d4d4", letterSpacing: "-.01em" }}>From CV to proven job-readiness. AI coaches you, but your score is earned without AI.</p>
               <nav aria-label="Footer" style={{ display: "flex", gap: 72, flexWrap: "wrap" }}>
-                <div style={col}><span style={{ color: "#a3a3a3", fontSize: 13 }}>Product</span><Link href="/pricing" style={fl}>Pricing</Link><Link href="/verify" style={fl}>Verify a result</Link><Link href="/sign-in" style={fl}>Sign in</Link></div>
+                <div style={col}><span style={{ color: "#a3a3a3", fontSize: 13 }}>Product</span><Link href="/pricing" style={fl}>Pricing</Link><Link href="/verify" style={fl}>Shared results</Link><Link href="/sign-in" style={fl}>Sign in</Link></div>
                 <div style={col}><span style={{ color: "#a3a3a3", fontSize: 13 }}>Resources</span><Link href="/docs" style={fl}>Docs</Link><Link href="/docs#scoring" style={fl}>Scoring method</Link><Link href="/responsible-ai" style={fl}>How we use AI</Link><Link href="/accessibility#film" style={fl}>Audio-described film</Link></div>
                 <div style={col}><span style={{ color: "#a3a3a3", fontSize: 13 }}>Company</span><Link href="/contact" style={fl}>Contact</Link><Link href="/accessibility" style={fl}>Accessibility</Link><Link href="/security" style={fl}>Security</Link><Link href="/privacy" style={fl}>Privacy</Link><Link href="/terms" style={fl}>Terms</Link></div>
               </nav>

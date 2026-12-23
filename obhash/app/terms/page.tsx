@@ -3,13 +3,13 @@ import { pageMeta } from "@/lib/seo";
 import Link from "next/link";
 import { SimplePage } from "@/components/landing/v4/simple-page";
 
-export const metadata: Metadata = pageMeta("Terms", "The terms for using OBHASH SkillBridge, its AI-free assessments and verified results.", "/terms");
+export const metadata: Metadata = pageMeta("Terms", "The terms for using OBHASH SkillBridge, its AI-free assessments and its results.", "/terms");
 
 export default function Terms() {
   return (
     <SimplePage eyebrow="Terms" title="Terms of use" intro="The rules for using OBHASH, kept short." updated="23 December 2026">
       <h2>Using the service</h2>
-      <p>OBHASH helps you find skill gaps, learn, and prove your progress. Learning is free. Some features, such as a verified re-assessment or Plus, are paid. See the <Link href="/pricing">pricing page</Link>.</p>
+      <p>OBHASH helps you find skill gaps, learn, and prove your progress. Learning is free. Some features, such as a re-assessment or Plus, are paid. See the <Link href="/pricing">pricing page</Link>.</p>
       <h2>Minimum age</h2>
       <p>You must be 16 or older to use OBHASH. We ask you to confirm this before you start. If you are under 16, please do not use OBHASH or add a CV.</p>
       <h2>Fair tests</h2>

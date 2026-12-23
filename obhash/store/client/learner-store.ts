@@ -10,7 +10,6 @@ import type { ProfileData, SavedResults } from "@/lib/profile/schema";
 import type { AssessmentResult, AssistLevel, CvFile, CvProfile, LearnerProfile, LearnerSkill, PortfolioItem } from "@/store/types";
 
 export interface Settings {
-  publicVerification: boolean;
   employerVisibility: boolean;
   agentAccess: boolean;
 }
@@ -107,7 +106,7 @@ interface LearnerState {
 }
 
 const defaultSettings: Settings = {
-  publicVerification: false, employerVisibility: false, agentAccess: false,
+  employerVisibility: false, agentAccess: false,
 };
 
 const initialState = {
@@ -226,12 +225,13 @@ export const useLearnerStore = create<LearnerState>()(
     {
       name: "obhash-learner",
       storage: createJSONStorage(() => localStorage),
-      version: 7,
+      version: 8,
       // v3 added onboarding: learners saved before it go through onboarding once.
       // v4 adds progress per role: existing progress stays with the current target role.
       // v5 adds the CV profile and the kept CV file.
       // v6 adds the learner's own skill order per role.
       // v7 drops two settings: reminders are on the account now, and there is no language choice.
+      // v8 drops the old "public page" switch. It never shared anything, so it is not turned into sharing.
       migrate: (old, version) => {
         const s = { ...(old as LearnerState) };
         if (version < 3) s.onboarded = false;
@@ -240,8 +240,8 @@ export const useLearnerStore = create<LearnerState>()(
         s.cvFile = s.cvFile ?? null;
         s.skillOrder = s.skillOrder ?? {};
         if (s.settings) {
-          const { publicVerification, employerVisibility, agentAccess } = s.settings;
-          s.settings = { publicVerification, employerVisibility, agentAccess };
+          const { employerVisibility, agentAccess } = s.settings;
+          s.settings = { employerVisibility, agentAccess };
         }
         return s;
       },

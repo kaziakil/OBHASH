@@ -17,8 +17,8 @@ The flow every screen must support today. Updated 23 Dec 2026. The planned versi
 | 9 | Learning path | `/path` | Marks modules done, opens practice tasks. Only Junior Data Analyst has a path; other roles see "being prepared" | `/coach?module=…`, `/reassess` |
 | 10 | Coach | `/coach` | Question → hint → explanation, assistance level logged. Replies are scripted | back to `/path` |
 | 11 | Re-assessment (form B) | `/reassess` | Takes 18 different questions, AI off | `/uplift` |
-| 12 | Uplift report | `/uplift` | Sees before and after. The share link opens a sample | `/verify/[id]` |
-| 13 | Verification page | `/verify/[id]` | Public page without sign-in. Shows the sample learner only | `/` |
+| 12 | Uplift report | `/uplift` | Sees before and after. Sharing by link is built but switched off | `/verify/[id]` |
+| 13 | Verification page | `/verify/[id]` | Public page without sign-in. Shows a result its owner shared. `/verify/example` shows a labelled example | `/` |
 
 ## Gates
 - Any learner route redirects to `/sign-in` when signed out, and to `/onboarding` before onboarding is finished.

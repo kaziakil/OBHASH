@@ -7,14 +7,14 @@ import demoLearnerJson from "@/store/data/demo-learner.json";
 import pathJson from "@/store/data/path.json";
 import coachJson from "@/store/data/coach-scripts.json";
 import interviewJson from "@/store/data/interview-scripts.json";
-import upliftJson from "@/store/data/uplift.json";
 import jobsJson from "@/store/data/jobs.json";
 import ordersJson from "@/store/data/orders.json";
 import portfolioJson from "@/store/data/portfolio.json";
 import { hasPath } from "@/lib/roles/shared";
+import type { NameChoice } from "@/lib/uplift/shared";
 import type {
   AssessmentInfo, AssessmentResult, CoachScripts, InterviewScript, Job, LearnerProfile, LearnerSkill, LearningPath, Order,
-  PortfolioItem, Role, RoleDetail, Skill, TestQuestionResponse, TestSessionState, Uplift, UpliftReport,
+  PortfolioItem, Role, RoleDetail, Skill, TestQuestionResponse, TestSessionState, UpliftReport,
 } from "@/store/types";
 
 const skills = skillsJson as Skill[];
@@ -145,10 +145,16 @@ export async function getUplift(roleId: string): Promise<UpliftReport | null> {
   if (!res.ok) throw new Error("We couldn't load your report.");
   return res.json();
 }
-/** The sample behind the public page */
-export async function getSampleUplift(id: string): Promise<Uplift | null> {
-  const u = upliftJson as Uplift;
-  return u.id === id ? clone(u) : null;
+/** Shares the learner's report by link, or changes the name on a page that is already shared */
+export async function shareUplift(roleId: string, name: NameChoice): Promise<void> {
+  const res = await fetch(`/api/uplift/${encodeURIComponent(roleId)}/share`, {
+    method: "PUT", headers: { "content-type": "application/json" }, body: JSON.stringify({ name }),
+  });
+  if (!res.ok) throw new Error(((await res.json().catch(() => null)) as { error?: string } | null)?.error ?? "We couldn't save this. Try again.");
+}
+export async function stopSharingUplift(roleId: string): Promise<void> {
+  const res = await fetch(`/api/uplift/${encodeURIComponent(roleId)}/share`, { method: "DELETE" });
+  if (!res.ok) throw new Error("We couldn't turn sharing off, so your link may still work. Try again.");
 }
 export async function getJobs(): Promise<Job[]> {
   return clone(jobsJson as Job[]);

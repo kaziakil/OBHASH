@@ -18,7 +18,7 @@ export default function OgImage() {
           <div style={{ marginTop: 24, fontSize: 34, color: "#a3a3a3" }}>AI coaches you. Your score is earned without it.</div>
         </div>
         <div style={{ display: "flex", gap: 14, fontSize: 24, color: "#d4d4d4" }}>
-          {["Skill gaps", "Free learning path", "AI-free verified uplift"].map((t) => <div key={t} style={{ display: "flex", padding: "10px 20px", border: "1px solid #404040", borderRadius: 999 }}>{t}</div>)}
+          {["Skill gaps", "Free learning path", "AI-free tests"].map((t) => <div key={t} style={{ display: "flex", padding: "10px 20px", border: "1px solid #404040", borderRadius: 999 }}>{t}</div>)}
         </div>
       </div>
     ),

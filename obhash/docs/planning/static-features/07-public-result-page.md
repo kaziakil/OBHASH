@@ -1,6 +1,6 @@
 # Plan 7: Public result page
 
-Status: **plan, not built** (24 Dec 2026). Needs [plan 8](08-uplift-report.md) first. Build order and shared rules: [init.md](init.md).
+Status: **built and tested locally, not live. Sharing is switched off** (24 Dec 2026): written answers are still scored by length, so `SHARING_OPEN` in `lib/uplift/shared.ts` is false. The server then makes no link and opens none. Set it to true when AI marking is live. Needs [plan 8](08-uplift-report.md) first. Build order and shared rules: [init.md](init.md).
 
 **Goal:** a learner can share a link, and an employer who opens it sees that learner's real result.
 
@@ -97,10 +97,10 @@ Keep one, because the landing page needs something to show. It moves to `/verify
 
 ## Build steps
 
-- [ ] 1. **Do this now, before the rest:** build the example page, redirect the old link, and hide the share box on `/uplift`. This stops learners from sharing Nadia's scores
-- [ ] 2. Add the fields and the share routes, with the switch still hidden
-- [ ] 3. Draw the real page on the server with the new wording
-- [ ] 4. Update the privacy page, assistant text and settings
+- [x] 1. **Do this now, before the rest:** build the example page, redirect the old link, and hide the share box on `/uplift`. This stops learners from sharing Nadia's scores
+- [x] 2. Add the fields and the share routes, with the switch still hidden
+- [x] 3. Draw the real page on the server with the new wording
+- [x] 4. Update the privacy page, assistant text and settings
 - [ ] 5. When both blockers are fixed, show the switch
 
 ## Limits and risks
@@ -122,10 +122,10 @@ Keep one, because the landing page needs something to show. It moves to `/verify
 
 ## Done when
 
-- [ ] In a private window, a shared link shows that learner's real scores
-- [ ] A learner who never turned sharing on has no public page
-- [ ] After turning it off, a reload shows "Result not found". After turning it on again, the old link still fails
-- [ ] Closing the account hides the page, and deleting the data removes it
-- [ ] The page source holds no email, account id, learner id, answer or CV text
-- [ ] The response headers say `no-store` and `noindex`
-- [ ] The example cannot be mistaken for a real person, and no other page uses `nadia-jda-1`
+- [x] In a private window, a shared link shows that learner's real scores
+- [x] A learner who never turned sharing on has no public page
+- [x] After turning it off, a reload shows "Result not found". After turning it on again, the old link still fails
+- [x] Closing the account hides the page, and deleting the data removes it
+- [x] The page source holds no email, account id, learner id, answer or CV text
+- [ ] The response headers say `no-store` and `noindex` (true on the dev server; check on a preview deployment)
+- [x] The example cannot be mistaken for a real person, and no other page uses `nadia-jda-1`

@@ -8,6 +8,7 @@ import { ArrowRight, Check, X as XIcon, type LucideIcon } from "lucide-react";
 import skills from "@/store/data/skills.json";
 import path from "@/store/data/path.json";
 import jobs from "@/store/data/jobs.json";
+import { SHARING_OPEN } from "@/lib/uplift/shared";
 import uplift from "@/store/data/uplift.json";
 
 export type Group = "Pitch" | "Technical";
@@ -181,7 +182,7 @@ export const sections: Section[] = [
       <Ok>Shows the skills the target role needs, for any of 900+ jobs, from the O*NET database.</Ok>
       <Ok>Runs a baseline test with AI switched off, then gives a 0–100 readiness score and ranked gaps.</Ok>
       <Ok>Builds a learning path from free resources first, with a coach that asks before it tells.</Ok>
-      <Ok>Runs a second AI-free test on a parallel form and reports the verified uplift, shared only if the learner opts in.</Ok>
+      <Ok>Runs a second AI-free test on a parallel form and reports the uplift, shared only if the learner opts in.</Ok>
     </List>
   </> },
   { id: "why-now", group: "Pitch", label: "Why now", title: "Why now", body: <>
@@ -200,7 +201,7 @@ export const sections: Section[] = [
       ["Learn", "Open a module and talk to the Socratic coach."],
       ["Re-assess", "Take form B of the AI-free test."],
       ["Uplift", "See before and after, skill by skill."],
-      ["Verify", "Open the public verification page."],
+      ["Share", "Look at the example of a shared result."],
     ]} />
   </> },
   { id: "market", group: "Pitch", label: "Market", title: "Market opportunity", body: <>
@@ -213,7 +214,7 @@ export const sections: Section[] = [
     ]} />
   </> },
   { id: "business", group: "Pitch", label: "Business model", title: "Business model", body: <>
-    <Lead>Free for learners. Paid by the people who benefit from verified readiness.</Lead>
+    <Lead>Free for learners. Paid by the people who benefit from job-ready people.</Lead>
     <Table head={["Stream", "Who pays", "Price (proposed)"]} rows={[
       ["Free core", "Nobody", "৳0"],
       ["Readiness pass", "Learner", "৳499 once"],
@@ -242,9 +243,9 @@ export const sections: Section[] = [
   </> },
   { id: "gtm", group: "Pitch", label: "Go-to-market", title: "Go-to-market", body: <>
     <Steps items={[
-      ["Learners", "Free gap report and a shareable readiness score bring people in."],
+      ["Learners", "Free gap report and a readiness score bring people in."],
       ["Institution pilot", "Run one or two cohorts through both tests and publish the uplift."],
-      ["Employers", "Use pilot results to sell verified candidates for hard-to-fill entry roles."],
+      ["Employers", "Use pilot results to offer tested candidates for hard-to-fill entry roles."],
       ["Agencies", "Sell demand insights once job-post data is credible at scale."],
     ]} />
   </> },
@@ -254,16 +255,16 @@ export const sections: Section[] = [
     <List>
       <Go>Every learner knows their exact gaps for any role, and the cheapest way to close them.</Go>
       <Go>Institutions are judged on uplift, not enrolment.</Go>
-      <Go>Employers hire on verified skills, and an AI-polished CV stops being an advantage.</Go>
+      <Go>Employers hire on tested skills, and an AI-polished CV stops being an advantage.</Go>
     </List>
   </> },
 
   /* ----- technical ----- */
   { id: "overview", group: "Technical", label: "Product overview", title: "Product overview", body: <>
     <Rows items={[
-      ["What it does", "Turns a CV and a target role into a readiness score, ranked gaps, a free learning path and a verified before/after uplift."],
+      ["What it does", "Turns a CV and a target role into a readiness score, ranked gaps, a free learning path and a before/after uplift."],
       ["Target users", "Graduates and career switchers first. Institutions and employers next."],
-      ["Core use cases", "Find my gaps · Learn with a coach · Prove readiness · Share a verified result"],
+      ["Core use cases", "Find my gaps · Learn with a coach · Prove readiness · Share a result"],
       ["Rule that shapes everything", "AI may coach and explain. It never decides a score."],
     ]} />
   </> },
@@ -276,7 +277,7 @@ export const sections: Section[] = [
       ["Learning path", <Pill key="s" s="Live" />, "/path"],
       ["Socratic coach", <Pill key="s" s="Demo" />, "/coach"],
       ["Re-assessment and uplift", <Pill key="s" s="Live" />, "/reassess, /uplift"],
-      ["Public verification", <Pill key="s" s="Live" />, <A key="l" href="/verify">/verify</A>],
+      ["Public result page", <Pill key="s" s={SHARING_OPEN ? "Live" : "Next"} />, <A key="l" href="/verify/example">/verify/example</A>],
       ["Mock interview (text and voice)", <Pill key="s" s="Demo" />, "/interview"],
       ["Job matches, CV builder, portfolio", <Pill key="s" s="Demo" />, "/jobs, /cv-builder"],
       ["Institution and employer dashboards", <Pill key="s" s="Next" />, "—"],
@@ -319,7 +320,7 @@ export const sections: Section[] = [
       ["Sample job listings", "The Jobs page demo", "Sample data now"],
       ["Open courseware, YouTube", "Free modules, link-checked", "Curated sample now"],
     ]} />
-    <Note>Privacy: the learner can delete their CV and data at any time. Verification and employer visibility are off until they turn them on.</Note>
+    <Note>Privacy: the learner can delete their CV and data at any time. Public result pages and employer visibility are off until they turn them on.</Note>
     <OnetCredit className="mt-4 text-xs leading-5 text-neutral-500" />
   </> },
   { id: "ai-layer", group: "Technical", label: "AI layer", title: "AI layer", body: <>
@@ -334,7 +335,7 @@ export const sections: Section[] = [
   </> },
   { id: "roadmap", group: "Technical", label: "Roadmap", title: "Product roadmap", body: <>
     <div className="mt-5 grid gap-3 sm:grid-cols-3">
-      {([["Short term", "Now", ["Full learner loop on static data", "Public verification", "Pricing and demo checkout"]], ["Mid term", "Stage 2", ["Postgres, Better Auth, CASL", "Real extraction and coach with citations", "Server-enforced AI lock"]], ["Long term", "Later", ["Institution cohorts and employer view", "Local-language coach and voice", "Regional demand insights"]]] as const).map(([t, s, l]) => (
+      {([["Short term", "Now", ["Full learner loop on static data", "Example of a public result page", "Pricing and demo checkout"]], ["Mid term", "Stage 2", ["Postgres, Better Auth, CASL", "Real extraction and coach with citations", "Server-enforced AI lock"]], ["Long term", "Later", ["Institution cohorts and employer view", "Local-language coach and voice", "Regional demand insights"]]] as const).map(([t, s, l]) => (
         <div key={t} className="rounded-xl border border-neutral-200 p-4">
           <div className="text-xs font-semibold uppercase tracking-wider text-green-700">{s}</div>
           <div className="mt-1 font-semibold text-neutral-900">{t}</div>
@@ -375,7 +376,7 @@ export const sections: Section[] = [
       {([
         ["v1.0", ["New landing page, public pricing, verify lookup, contact, terms and privacy", "This docs page"]],
         ["v0.4", ["Voice interview, job matches, CV builder, portfolio, reminders, agent access, plans"]],
-        ["v0.3", ["Re-assessment, uplift report, public verification, mock interview, pivots, settings"]],
+        ["v0.3", ["Re-assessment, uplift report, sample public result page, mock interview, pivots, settings"]],
         ["v0.2", ["Baseline assessment, readiness score, learning path, coach, dashboard"]],
         ["v0.1", ["Foundation: data, scoring rules, learner shell, ESCO and O*NET data"]],
       ] as const).map(([v, l]) => (

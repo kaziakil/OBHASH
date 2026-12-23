@@ -179,22 +179,16 @@ export interface UpliftReport {
   cvMatchPct: number;
   scoringVersion: number;
   createdAt: string;
-}
-
-/** The sample on the public page */
-export interface UpliftSnapshot {
-  date: string;
-  score: number;
-  skills: Record<string, number>;
-}
-export interface Uplift {
-  id: string;
-  roleId: string;
-  before: UpliftSnapshot;
-  after: UpliftSnapshot;
-  weeksToReady: number;
-  integrity: { tabSwitches: number; pastes: number };
-  aiFree: boolean;
+  sharing: {
+    /** The id in the public link, or null when the report is not shared */
+    publicId: string | null;
+    /** The name on the public page now */
+    displayName: string | null;
+    /** The name it can show, such as "Nadia R.", or null when the profile has no usable name */
+    nameWithInitial: string | null;
+    /** Why it cannot be shared, or null when it can */
+    problem: string | null;
+  };
 }
 
 export interface Job {

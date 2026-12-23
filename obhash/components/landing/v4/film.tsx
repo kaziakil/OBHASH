@@ -56,7 +56,7 @@ export function Film({ paused }: { paused: boolean }) {
           <div className="film-title" data-shead><h2 id="film-h">See it work in 30 seconds</h2></div>
           <div className="film-frame" data-film-frame>
             <video ref={video} poster="/promo/obhash-promo-poster.jpg" width={1600} height={900} preload="none" playsInline muted={!sound} loop={!sound} controls={sound}
-              aria-label="OBHASH product film: from a CV to a verified readiness score. An audio-described version is linked in the footer." onPlay={() => setPlaying(true)} onPause={() => setPlaying(false)}>
+              aria-label="OBHASH product film: from a CV to a readiness score. An audio-described version is linked in the footer." onPlay={() => setPlaying(true)} onPause={() => setPlaying(false)}>
               {/* Sized to the frame: 1600px at most on desktop, about 360px (3x pixels) on phones. */}
               <source src="/promo/obhash-promo-720.mp4" type="video/mp4" media="(max-width: 767px)" />
               <source src="/promo/obhash-promo.mp4" type="video/mp4" />

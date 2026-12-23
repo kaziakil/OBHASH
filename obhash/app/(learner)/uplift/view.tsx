@@ -3,10 +3,11 @@
 import Link from "next/link";
 import { useMemo } from "react";
 import { PageHeader, Stat } from "@/components/app/ui-bits";
+import { ShareResult } from "@/components/uplift/share-result";
 import { AiFreeBadge, fmtDate, SkillTable } from "@/components/uplift/bits";
 import { Button, buttonVariants } from "@/components/ui/button";
 import { readiness } from "@/lib/scoring";
-import { bothTestsDone } from "@/lib/uplift/shared";
+import { bothTestsDone, SHARING_OPEN } from "@/lib/uplift/shared";
 import { useNextStep } from "@/lib/use-readiness";
 import { useHydrated, useLearnerStore } from "@/store/client/learner-store";
 import { useRole, useSkills, useUplift } from "@/store/queries";
@@ -71,7 +72,8 @@ function NoReport() {
   );
 }
 
-function Report({ report: { roleId, before, after, cvMatchPct } }: { report: UpliftReport }) {
+function Report({ report }: { report: UpliftReport }) {
+  const { roleId, before, after, cvMatchPct } = report;
   const role = useRole(roleId);
   const skills = useSkills();
   const skillName = useMemo(() => {
@@ -126,6 +128,9 @@ function Report({ report: { roleId, before, after, cvMatchPct } }: { report: Upl
         </dl>
         <p className="mt-2 text-xs text-muted-foreground">These counts do not change your score.</p>
       </section>
+
+      {/* A result that is already shared can always be stopped. */}
+      {(SHARING_OPEN || report.sharing.publicId) && role.data && skills.data && <ShareResult report={report} roleTitle={role.data.title} skills={skills.data} />}
 
       <p className="text-sm text-muted-foreground">This report is saved to your account and does not change when you edit your CV or skills.</p>
 
