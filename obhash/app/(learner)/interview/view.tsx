@@ -3,7 +3,7 @@
 import { itemMotion, motion, Presence } from "@/components/app/motion";
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
-import { sendOnCtrlEnter, ShortcutHint, useScrollToLatest } from "@/components/app/compose";
+import { sendOnCtrlEnter, ShortcutHint, useFocusOnChange, useScrollToLatest } from "@/components/app/compose";
 import { DemoBadge, PageHeader, Stat } from "@/components/app/ui-bits";
 import { Button, buttonVariants } from "@/components/ui/button";
 import { Textarea } from "@/components/ui/textarea";
@@ -46,9 +46,13 @@ export default function InterviewPage() {
     return () => clearTimeout(t);
   }, [turns.length]);
 
+  // The answer box is gone after the last answer, and the button is gone after "Try again".
+  const finished = turns.length > 0 && turns.length >= (script.data?.questions.length ?? Infinity);
+  const summary = useFocusOnChange<HTMLHeadingElement>(String(finished));
+
   if (!script.data) return <MissingContent roleId={targetRoleId} loading={script.isLoading} what="the interview" />;
   const { questions, feedback } = script.data;
-  const done = turns.length >= questions.length;
+  const done = finished;
   const last = turns.at(-1);
 
   const submit = () => {
@@ -110,7 +114,7 @@ export default function InterviewPage() {
         </div>
       ) : (
         <section ref={bottom as React.RefObject<HTMLElement | null>} className="mt-6 space-y-4 border bg-card p-5" aria-labelledby="sum-h">
-          <h2 id="sum-h" className="font-heading text-xl font-semibold">Interview summary</h2>
+          <h2 ref={summary} tabIndex={-1} id="sum-h" className="font-heading text-xl font-semibold outline-none">Interview summary</h2>
           <div className="grid gap-3 sm:grid-cols-2">
             <Stat label="Rubric score" value={`${total} / ${questions.length * 5}`} note="average of relevance, structure and evidence per answer" />
             <Stat label="Communication sub-score" value={`${comm}%`} note="relevance and structure, practice only" />
@@ -119,7 +123,7 @@ export default function InterviewPage() {
           <div className="flex flex-wrap gap-2">
             <Link href="/path" className={buttonVariants()}>Back to my path</Link>
             <Link href="/dashboard" className={buttonVariants({ variant: "outline" })}>Dashboard</Link>
-            <Button variant="ghost" onClick={() => { setTurns([]); setDraft(""); }}>Try again</Button>
+            <Button variant="ghost" onClick={() => { setTurns([]); setDraft(""); requestAnimationFrame(() => input.current?.focus()); }}>Try again</Button>
           </div>
         </section>
       )}

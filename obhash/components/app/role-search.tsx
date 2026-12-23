@@ -1,5 +1,6 @@
 "use client";
 
+import { OtherName } from "@/components/app/ui-bits";
 import { useEffect, useRef, useState } from "react";
 import { Combobox } from "@base-ui/react/combobox";
 import { ChevronDown } from "lucide-react";
@@ -59,7 +60,7 @@ export function RoleSearch({ id = "role-search", label = "Search roles", labelHi
                 {(r: Role) => (
                   <Combobox.Item key={r.id} value={r} className="flex min-h-11 cursor-default flex-col justify-center gap-0.5 px-3 py-2 text-sm outline-none select-none data-highlighted:bg-muted">
                     <span className="font-medium">{r.title}</span>
-                    {r.matchedTitle && <span className="text-xs text-muted-foreground">also called {r.matchedTitle}</span>}
+                    {r.matchedTitle && <span className="text-xs text-muted-foreground"><OtherName name={r.matchedTitle} /></span>}
                   </Combobox.Item>
                 )}
               </Combobox.List>

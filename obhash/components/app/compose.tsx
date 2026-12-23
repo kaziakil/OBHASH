@@ -41,3 +41,18 @@ export function useScrollToLatest<T extends HTMLElement>(count: number, focusRef
   }, [count, focusRef]);
   return ref;
 }
+
+/**
+ * Moves focus to the returned element when `view` changes, not on the first render.
+ * For steps that replace each other: the button just pressed is gone, so keyboard focus would be lost.
+ */
+export function useFocusOnChange<T extends HTMLElement>(view: string) {
+  const ref = useRef<T>(null);
+  const prev = useRef(view);
+  useEffect(() => {
+    if (prev.current === view) return;
+    prev.current = view;
+    ref.current?.focus();
+  }, [view]);
+  return ref;
+}

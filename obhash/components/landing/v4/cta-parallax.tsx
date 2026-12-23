@@ -155,8 +155,8 @@ function CtaStatic() {
 function Buttons() {
   return (
     <>
-      <motion.span whileHover={{ y: -2 }} whileTap={{ scale: 0.96 }} style={{ display: "inline-flex" }}><Link className="btn" href="/sign-in">Get started</Link></motion.span>
-      <motion.span whileHover={{ y: -2 }} whileTap={{ scale: 0.96 }} style={{ display: "inline-flex" }}><Link className="btn btn-k" href="/contact" style={{ boxShadow: "inset 0 0 0 1px #404040", color: "#fff" }}>Request a partner demo</Link></motion.span>
+      <motion.span whileHover={{ y: -2 }} whileTap={{ scale: 0.96 }} tabIndex={-1} style={{ display: "inline-flex" }}><Link className="btn" href="/sign-in">Get started</Link></motion.span>
+      <motion.span whileHover={{ y: -2 }} whileTap={{ scale: 0.96 }} tabIndex={-1} style={{ display: "inline-flex" }}><Link className="btn btn-k" href="/contact" style={{ boxShadow: "inset 0 0 0 1px #404040", color: "#fff" }}>Request a partner demo</Link></motion.span>
     </>
   );
 }

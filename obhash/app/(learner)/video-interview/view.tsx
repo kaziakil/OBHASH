@@ -7,7 +7,7 @@ import { DemoBadge, PageHeader } from "@/components/app/ui-bits";
 import { Button } from "@/components/ui/button";
 import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
-import { ShortcutHint, useScrollToLatest } from "@/components/app/compose";
+import { ShortcutHint, useFocusOnChange, useScrollToLatest } from "@/components/app/compose";
 import { InterviewModes } from "@/components/app/interview-modes";
 import { cn } from "@/lib/utils";
 import { useLearnerStore } from "@/store/client/learner-store";
@@ -74,6 +74,8 @@ export default function VideoInterviewPage() {
   const bottom = useScrollToLatest<HTMLDivElement>(answered);
 
   const current = answers[idx];
+  // Each step replaces the last one, so focus moves to the heading of the new step.
+  const heading = useFocusOnChange<HTMLHeadingElement>(`${idx}-${Boolean(current)}`);
   const done = questions.length > 0 && idx >= questions.length;
   // Read out by screen readers. Changes only at key moments; the visible clock is not read out every second.
   const recordingStatus = recording
@@ -206,7 +208,7 @@ export default function VideoInterviewPage() {
 
       {done ? (
         <section ref={bottom as React.RefObject<HTMLDivElement | null>} className="border bg-card p-5" aria-labelledby="vsum">
-          <h2 id="vsum" className="font-heading text-xl font-semibold">Interview finished</h2>
+          <h2 ref={heading} tabIndex={-1} id="vsum" className="font-heading text-xl font-semibold outline-none">Interview finished</h2>
           <p className="mt-1 text-sm text-muted-foreground">You answered {answered} of {questions.length} questions. Recordings stay in this tab and are gone when you leave.</p>
           <dl className="mt-4 grid grid-cols-2 gap-2 text-sm sm:grid-cols-4">
             <div className="border p-3"><dt className="text-xs text-muted-foreground">Clarity</dt><dd className="text-lg font-semibold">{avg("clarity")} / 5</dd></div>
@@ -234,7 +236,7 @@ export default function VideoInterviewPage() {
               <p className="text-xs font-medium uppercase tracking-wide text-muted-foreground">Question {idx + 1} of {questions.length}</p>
               <DemoBadge>Demo, scripted questions</DemoBadge>
             </div>
-            <h2 className="mt-2 font-heading text-lg font-semibold sm:text-xl">{questions[idx]}</h2>
+            <h2 ref={current ? undefined : heading} tabIndex={-1} className="mt-2 font-heading text-lg font-semibold outline-none sm:text-xl">{questions[idx]}</h2>
 
             <div aria-live="polite" aria-atomic="true" className="sr-only"><p>{recordingStatus}</p></div>
             <div className="relative mt-4 aspect-video w-full overflow-hidden bg-neutral-900">
@@ -291,9 +293,9 @@ export default function VideoInterviewPage() {
             )}
 
             {current && (
-              <div ref={bottom} className="mt-4 scroll-mb-6 border bg-background p-4" aria-live="polite">
+              <div ref={bottom} className="mt-4 scroll-mb-6 border bg-background p-4">
                 <div className="flex items-center justify-between gap-3">
-                  <h3 className="font-heading font-semibold">Mentor feedback, answer {idx + 1}</h3>
+                  <h3 ref={heading} tabIndex={-1} className="font-heading font-semibold outline-none">Mentor feedback, answer {idx + 1}</h3>
                   <DemoBadge>Demo, from the script</DemoBadge>
                 </div>
                 <p className="mt-2 text-sm">{current.feedback}</p>
@@ -314,7 +316,7 @@ export default function VideoInterviewPage() {
               <ol className="mt-2 space-y-1.5 text-sm">
                 {questions.map((q, i) => (
                   <li key={i} className={cn("flex gap-2", i === idx ? "font-medium" : "text-muted-foreground")}>
-                    <span className={cn("mt-0.5 flex size-5 shrink-0 items-center justify-center border text-[11px] leading-none tabular-nums", answers[i] ? "border-primary bg-primary text-primary-foreground" : i === idx ? "border-primary" : "")}>{answers[i] ? <Check className="size-3" strokeWidth={3} /> : i + 1}</span>
+                    <span className={cn("mt-0.5 flex size-5 shrink-0 items-center justify-center border text-[11px] leading-none tabular-nums", answers[i] ? "border-primary bg-primary text-primary-foreground" : i === idx ? "border-primary" : "")}>{answers[i] ? <><Check className="size-3" strokeWidth={3} aria-hidden /><span className="sr-only">Answered</span></> : i + 1}</span>
                     <span className="line-clamp-2">{q}</span>
                   </li>
                 ))}

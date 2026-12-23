@@ -119,7 +119,7 @@ export function Hero() {
           </ol>
           <div style={{ display: "flex", flexDirection: "column", gap: 16, alignItems: "flex-start" }}>
             <p className="hero-ai" style={{ margin: 0, fontSize: 17, lineHeight: 1.6, color: "#525252", maxWidth: 300 }}>AI can coach you while you learn.</p>
-            <motion.span whileHover={{ y: -2 }} whileTap={{ scale: 0.96 }} style={{ display: "inline-flex" }}><Link className="btn" href="/sign-in">Check my readiness</Link></motion.span>
+            <motion.span whileHover={{ y: -2 }} whileTap={{ scale: 0.96 }} tabIndex={-1} style={{ display: "inline-flex" }}><Link className="btn" href="/sign-in">Check my readiness</Link></motion.span>
           </div>
         </motion.div>
       </div>

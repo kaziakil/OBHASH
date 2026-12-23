@@ -33,7 +33,11 @@ export function SkillTable({ before, after, skillName }: { before: Record<string
             const a = after[id] ?? 0;
             return (
               <TableRow key={id}>
-                <TableCell className="font-medium">{skillName(id)}</TableCell>
+                <TableCell className="whitespace-normal font-medium">
+                  {skillName(id)}
+                  {/* Small screens have no room for the last two columns. */}
+                  <div className="text-xs font-normal text-muted-foreground sm:hidden">{a - b >= 0 ? "+" : ""}{a - b}, {skillStatus(b, a).toLowerCase()}</div>
+                </TableCell>
                 <TableCell className="min-w-24">
                   <div className="text-xs tabular-nums">{b}</div>
                   <Bar value={b} label={`${skillName(id)}, before`} className="h-1.5 [&>div]:bg-muted-foreground" />

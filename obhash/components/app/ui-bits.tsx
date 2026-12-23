@@ -1,4 +1,4 @@
-import { cn } from "@/lib/utils";
+import { cn, langOf } from "@/lib/utils";
 
 /** The page heading: where focus goes when the control just used is gone. */
 export const PAGE_TITLE_ID = "page-title";
@@ -14,6 +14,11 @@ export function PageHeader({ eyebrow, title, intro, actions }: { eyebrow?: strin
       {actions && <div className="flex flex-wrap gap-2">{actions}</div>}
     </header>
   );
+}
+
+/** Another name for a role, marked with its language. */
+export function OtherName({ name }: { name: string }) {
+  return <>also called <span lang={langOf(name)}>{name}</span></>;
 }
 
 export function Stat({ label, value, note, className }: { label: string; value: React.ReactNode; note?: string; className?: string }) {

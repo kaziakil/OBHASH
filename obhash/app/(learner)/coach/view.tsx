@@ -1,13 +1,13 @@
 "use client";
 
 import { itemMotion, motion, Presence } from "@/components/app/motion";
-import { Suspense, useRef, useState } from "react";
+import { Suspense, useEffect, useRef, useState } from "react";
 import { sendOnCtrlEnter, ShortcutHint, useScrollToLatest } from "@/components/app/compose";
 import Link from "next/link";
 import { useSearchParams } from "next/navigation";
 import { Button } from "@/components/ui/button";
 import { Textarea } from "@/components/ui/textarea";
-import { DemoBadge, PageHeader } from "@/components/app/ui-bits";
+import { DemoBadge, PAGE_TITLE_ID, PageHeader } from "@/components/app/ui-bits";
 import { cn } from "@/lib/utils";
 import { useLearnerStore } from "@/store/client/learner-store";
 import { MissingContent } from "@/components/app/test-being-prepared";
@@ -31,9 +31,22 @@ function CoachInner() {
   const params = useSearchParams();
   const moduleId = params.get("module") ?? "m4";
   const test = useOpenTest();
+  // The chat, the lock and another task replace each other while the learner is on the page. Lost focus goes to the new title.
+  const view = test.isPending ? "" : test.data === undefined ? "error" : test.data ? "locked" : moduleId;
+  const before = useRef("");
+  useEffect(() => {
+    if (before.current && view && before.current !== view && document.activeElement === document.body) document.getElementById(PAGE_TITLE_ID)?.focus();
+    if (view) before.current = view;
+  }, [view]);
   // Tests are taken alone, so the coach stays closed until we know that none is open.
   if (test.isPending) return <div role="status"><p className="text-sm text-muted-foreground">Loading the coach…</p></div>;
-  if (test.isError) return <p role="alert" className="text-sm">We couldn&rsquo;t check if you have a test open. <button type="button" onClick={() => test.refetch()} className="text-primary underline underline-offset-2">Try again</button></p>;
+  // Only a first check that fails closes the page. A later one that fails keeps the last answer, so a chat and its draft stay.
+  if (test.data === undefined) return (
+    <>
+      <PageHeader title="We can&rsquo;t open the coach yet" />
+      <p role="alert" className="text-sm">We couldn&rsquo;t check if you have a test open. <button type="button" onClick={() => test.refetch()} className="text-primary underline underline-offset-2">Try again</button></p>
+    </>
+  );
   if (test.data) return <div role="status"><PageHeader title="The coach is locked" intro="You have a test open. The coach comes back when you submit it or the time runs out." /></div>;
   return <CoachChat key={moduleId} moduleId={moduleId} />;
 }

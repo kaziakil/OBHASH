@@ -8,7 +8,8 @@ import { useCallback, useEffect, useId, useRef, useState } from "react";
 import { ArrowRight, ArrowUp, Check, RotateCcw, Sparkles, Square, X } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { AssistantMarkdown } from "@/components/app/assistant-markdown";
-import { cn } from "@/lib/utils";
+import { OtherName } from "@/components/app/ui-bits";
+import { cn, langOf } from "@/lib/utils";
 import { isExamRoute, pageHref, PAGES, schemas, type AssistantContext, type AssistantMessage, type Page, type ToolName } from "@/lib/assistant/tools";
 import { useAiTextChoice } from "@/lib/profile/ai-text";
 import { useLearnerStore } from "@/store/client/learner-store";
@@ -76,7 +77,7 @@ function RoleChoice({ query, say, onPick }: { query: string; say?: (text: string
         {list.slice(0, 5).map((r) => (
           <li key={r.id}>
             <Button size="sm" variant="outline" className="h-auto min-h-8 w-full justify-start whitespace-normal py-1.5 text-left" onClick={() => onPick(r)}>
-              {r.title}{r.matchedTitle ? <span className="ml-1 text-xs font-normal text-muted-foreground">also called {r.matchedTitle}</span> : null}
+              {r.title}{r.matchedTitle ? <span className="ml-1 text-xs font-normal text-muted-foreground"><OtherName name={r.matchedTitle} /></span> : null}
             </Button>
           </li>
         ))}
@@ -399,7 +400,7 @@ export function Assistant({ className, onClose, variant = "panel" }: { className
             {m.parts.map((p, i) => {
               if (p.type === "text") {
                 return m.role === "user"
-                  ? <p key={i} className="max-w-[85%] whitespace-pre-wrap rounded-[18px] rounded-br-[6px] bg-primary px-3.5 py-2 text-primary-foreground">{p.text}</p>
+                  ? <p key={i} lang={langOf(p.text)} className="max-w-[85%] whitespace-pre-wrap rounded-[18px] rounded-br-[6px] bg-primary px-3.5 py-2 text-primary-foreground">{p.text}</p>
                   : <div key={i} className="max-w-[90%] rounded-[18px] rounded-bl-[6px] bg-muted px-3.5 py-2.5">
                       {/* Choices are clickable only on the latest reply, and not while a reply is streaming. */}
                       <AssistantMarkdown text={p.text} onPick={m.id === last?.id && !busy ? pick : undefined} />
@@ -441,7 +442,7 @@ export function Assistant({ className, onClose, variant = "panel" }: { className
        </div>
       </div>
 
-      <div aria-live="polite" className="sr-only">{said && said.split(/\n+/).map((line, i) => <p key={i}>{line}</p>)}</div>
+      <div aria-live="polite" className="sr-only">{said && said.split(/\n+/).map((line, i) => <p key={i} lang={langOf(line)}>{line}</p>)}</div>
 
       {/* Before the text box, so it is met before writing. */}
       <SavingNotice full={full} onLeave={onClose} />
