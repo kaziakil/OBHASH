@@ -73,6 +73,12 @@ function SampleForm({ item, busy, setBusy, onSaved }: { item: PortfolioItem | nu
     }
   }
 
+  /** A field's message goes away as soon as the learner changes that field */
+  function fixed(e: React.FormEvent) {
+    const f = (Object.keys(FIELD_ID) as Field[]).find((k) => FIELD_ID[k] === (e.target as HTMLElement).id);
+    if (f && errors[f]) setErrors({ ...errors, [f]: undefined });
+  }
+
   const drop = (name: string, work: () => void) => { work(); setNews(`${name} removed.`); focusSoon("pf-skills"); };
   const chosen = [
     ...ids.map((id) => ({ key: id, name: mine.name(id), remove: () => setIds(ids.filter((x) => x !== id)) })),
@@ -85,7 +91,7 @@ function SampleForm({ item, busy, setBusy, onSaved }: { item: PortfolioItem | nu
   const problem = (f: Field) => errors[f] && <p id={`${FIELD_ID[f]}-error`} className="text-xs text-destructive">{errors[f]}</p>;
 
   return (
-    <form onSubmit={save} noValidate className="grid min-w-0 gap-4">
+    <form onSubmit={save} onInput={fixed} noValidate className="grid min-w-0 gap-4">
       <DialogHeader>
         <DialogTitle>{item ? "Edit your work sample" : "Add a work sample"}</DialogTitle>
         <DialogDescription>Saved on your account. Only you can see it.</DialogDescription>

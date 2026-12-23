@@ -52,7 +52,7 @@ function WaitingFeedback({ item: { n, given, busy }, onRetry }: { item: Intervie
   return (
     <div>
       <p className="font-medium">Feedback is waiting</p>
-      <p className="mt-1 text-muted-foreground">Your answer is only in this open page. If you reload or leave, you will need to answer again.</p>
+      <p className="mt-1 text-muted-foreground">The AI could not check this answer yet. Press “Get feedback” to try again now, or go on and come back to it. Your answer is only in this open page. If you reload or leave, you will need to answer again.</p>
       <Button size="sm" variant="outline" className="mt-2" disabled={busy} focusableWhenDisabled onClick={retry}>{busy ? "Checking your answer…" : "Get feedback"}</Button>
       <p role="status" className="mt-2 text-muted-foreground empty:hidden">{tried && !busy ? given?.error : ""}</p>
     </div>

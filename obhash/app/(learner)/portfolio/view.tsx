@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { useState } from "react";
 import { ExternalLink } from "lucide-react";
 import { ConfirmDialog } from "@/components/app/confirm-dialog";
@@ -7,7 +8,7 @@ import { itemMotion, motion, Presence } from "@/components/app/motion";
 import { PAGE_TITLE_ID, PageHeader } from "@/components/app/ui-bits";
 import { SkillChip } from "@/components/next-v1/skill-chip";
 import { useMySkills } from "@/components/next-v1/use-my-skills";
-import { Button } from "@/components/ui/button";
+import { Button, buttonVariants } from "@/components/ui/button";
 import { focusSoon } from "@/lib/focus-soon";
 import { useLearnerStore } from "@/store/client/learner-store";
 import { usePortfolio, usePortfolioActions } from "@/store/queries";
@@ -55,7 +56,7 @@ export default function PortfolioPage() {
         eyebrow="Work samples"
         title="Portfolio"
         intro="Work you have done, in your own words. You can use it in your CV. Only you can see this page."
-        actions={data && !empty ? <Button onClick={() => edit(null)}>Add a work sample</Button> : undefined}
+        actions={data && !empty ? <><Link href="/cv-builder" className={buttonVariants({ variant: "outline" })}>Use in my CV</Link><Button onClick={() => edit(null)}>Add a work sample</Button></> : undefined}
       />
 
       <p role="status" className="text-sm text-muted-foreground not-empty:mb-4">{isPending ? "Loading your portfolio…" : news}</p>

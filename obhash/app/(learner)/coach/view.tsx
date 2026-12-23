@@ -1,11 +1,13 @@
 "use client";
 
 import { Suspense, useEffect, useRef } from "react";
+import Link from "next/link";
 import { useSearchParams } from "next/navigation";
 import { CoachChat } from "@/components/coach/coach-chat";
 import { TaskPicker } from "@/components/coach/task-picker";
-import { Button } from "@/components/ui/button";
+import { Button, buttonVariants } from "@/components/ui/button";
 import { PAGE_TITLE_ID, PageHeader } from "@/components/app/ui-bits";
+import { useLearnerStore } from "@/store/client/learner-store";
 import { useCoach, useOpenTest } from "@/store/queries";
 
 export default function CoachPage() {
@@ -21,6 +23,7 @@ const Loading = () => <div role="status"><p className="text-sm text-muted-foregr
 function CoachInner() {
   const lessonId = useSearchParams().get("lesson") ?? "";
   const test = useOpenTest();
+  const baseline = useLearnerStore((s) => s.baseline);
   // The chat, the lock and another task replace each other while the learner is on the page. Lost focus goes to the new title.
   const view = test.isPending ? "" : test.data === undefined ? "error" : test.data ? "locked" : `task ${lessonId}`;
   const before = useRef("");
@@ -36,7 +39,7 @@ function CoachInner() {
       <p role="alert" className="text-sm">We couldn&rsquo;t check if you have a test open. <button type="button" onClick={() => test.refetch()} className="text-primary underline underline-offset-2">Try again</button></p>
     </>
   );
-  if (test.data) return <div role="status"><PageHeader title="The coach is locked" intro="You have a test open. The coach comes back when you submit it or the time runs out." /></div>;
+  if (test.data) return <div role="status"><PageHeader title="The coach is locked" intro="You have a test open. The coach comes back when you submit it or the time runs out." /><Link href={baseline ? "/reassess" : "/assessment"} className={buttonVariants()}>Go back to my test</Link></div>;
   if (!lessonId) return <TaskPicker />;
   return <Task key={lessonId} lessonId={lessonId} onError={() => void test.refetch()} />;
 }

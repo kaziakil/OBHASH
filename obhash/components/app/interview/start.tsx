@@ -8,6 +8,7 @@ import { hasTest } from "@/lib/roles/shared";
 import { useInterviews, useRole, type InterviewRun } from "@/store/queries";
 import type { InterviewListItem, InterviewMode } from "@/store/types";
 
+const MODE_PAGE: Record<InterviewMode, string> = { text: "/interview", voice: "/voice-interview", video: "/video-interview" };
 const MODE_NAME: Record<InterviewMode, string> = { text: "Text", voice: "Voice", video: "Video" };
 const when = (iso: string, time = false) => new Date(iso).toLocaleString("en", { day: "numeric", month: "short", ...(time ? { hour: "numeric", minute: "2-digit" } : { year: "numeric" }) });
 
@@ -19,8 +20,8 @@ export function InterviewStart({ run, roleId, mode, children }: {
 }) {
   const list = useInterviews();
   const role = useRole(roleId ?? "");
-  if (!roleId || role.data === null) return <ChooseRoleAgain />;
-  if (!hasTest(roleId)) {
+  if (roleId && role.data === null) return <ChooseRoleAgain />;
+  if (!roleId || !hasTest(roleId)) {
     return (
       <section className="border bg-card p-5">
         <h2 className="font-heading text-lg font-semibold">Choose a role first</h2>
@@ -43,6 +44,8 @@ export function InterviewStart({ run, roleId, mode, children }: {
           <li>After each answer you see which points you covered, which you missed, and one tip.</li>
           <li>AI checks your answers and can be wrong. Leave out names and private details.</li>
           <li>We save your scores, not your answers.</li>
+          <li>You can start {DAILY_INTERVIEWS} interviews in 24 hours. Text, voice and video count together.</li>
+          <li>You can leave at any time and continue later.</li>
         </ul>
         {children}
 
@@ -76,21 +79,25 @@ export function InterviewStart({ run, roleId, mode, children }: {
             <Button size="sm" variant="outline" className="mt-2" onClick={() => list.refetch()}>Try again</Button>
           </div>
         ) : earlier.length ? (
-          <ul className="mt-2 divide-y border">{earlier.map((i) => <Earlier key={i.id} item={i} />)}</ul>
+          <ul className="mt-2 divide-y border">{earlier.map((i) => <Earlier key={i.id} item={i} elsewhere={i.roleId === roleId && i.mode !== mode} />)}</ul>
         ) : !list.isPending && <p className="mt-2 text-sm text-muted-foreground">None yet. Your scores will be listed here.</p>}
       </section>
     </div>
   );
 }
 
-function Earlier({ item }: { item: InterviewListItem }) {
+/** `elsewhere`: it is for this role, and its own page can continue it */
+function Earlier({ item, elsewhere }: { item: InterviewListItem; elsewhere: boolean }) {
   return (
     <li className="flex flex-wrap items-center justify-between gap-x-4 gap-y-1 bg-card p-3 text-sm">
       <span className="min-w-0">
         <span className="font-medium">{item.roleTitle}</span>
         <span className="block text-xs text-muted-foreground">{MODE_NAME[item.mode]}, {when(item.startedAt)}</span>
       </span>
-      <span>{item.scorePct === null ? `${item.marked} of ${item.total} answers marked` : `${item.scorePct}%`}</span>
+      <span>
+        {item.scorePct === null ? `${item.marked} of ${item.total} answers marked` : `${item.scorePct}%`}
+        {elsewhere && item.marked < item.total && <Link href={MODE_PAGE[item.mode]} className="ml-3 underline underline-offset-4">Continue in {MODE_NAME[item.mode].toLowerCase()}</Link>}
+      </span>
     </li>
   );
 }
