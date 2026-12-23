@@ -18,7 +18,7 @@ export const live = {
   roles: 922, // data/onet-roles.json, loaded by `npm run db:seed`
   skills: skills.length,
   roleSkills: 7368,
-  // From store/data/assessments.json, which holds the answers and must never reach the browser (scripts/check-answers.mjs)
+  // From data/tests/junior-data-analyst.json, which holds the answers and must never reach the browser (scripts/check-answers.mjs)
   items: 36,
   forms: 2,
   modules: path.modules.length,

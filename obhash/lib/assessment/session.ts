@@ -3,11 +3,10 @@ import { randomInt } from "node:crypto";
 import { auth } from "@/lib/auth/server";
 import { continueInBackground } from "@/lib/assessment/background";
 import { fullQuestions, testInfo } from "@/lib/assessment/server";
-import { DURATION_MINUTES, EXTEND_MINUTES, type Form, type PrepStatus } from "@/lib/assessment/plan";
+import { DURATION_MINUTES, EXTEND_MINUTES, NO_BASELINE, type Form, type PrepStatus } from "@/lib/assessment/plan";
 import { db } from "@/lib/prisma";
 import type { Prisma, TestSession } from "@/lib/generated/prisma/client";
 import { saveTestResult } from "@/lib/profile/server";
-import { hasStaticTest } from "@/lib/roles/shared";
 import { scoreAssessment } from "@/lib/scoring";
 import type { AssessmentAnswers, AssessmentResult, Question } from "@/store/types";
 
@@ -96,11 +95,10 @@ export async function openSession(roleId: string, form: Form, req: Request): Pro
   const r = await roleStatus(roleId, req);
   if (!r) throw new HttpError(404, "This role has no test.");
   if (r.status === "failed" && !r.written[form]) throw new HttpError(404, "This test could not be written. Try again later.");
-  if (form === "B" && !hasStaticTest(roleId)) {
+  if (form === "B") {
     const base = await db().testResult.findFirst({ where: { roleId, form: "A", learner: { authUserId: userId } }, select: { id: true } });
-    if (!base) throw new HttpError(403, "Take the baseline test first.");
+    if (!base) throw new HttpError(403, NO_BASELINE);
   }
-  const minutes = hasStaticTest(roleId) ? (await testInfo(roleId))?.durationMinutes ?? DURATION_MINUTES : DURATION_MINUTES;
   // Locked per learner+role+form, so two requests at once (a page mounting twice) can't both create a session.
   const session = await db().$transaction(async (tx) => {
     await tx.$executeRaw`SELECT pg_advisory_xact_lock(hashtext(${`session:${learner}:${roleId}:${form}`}))`;
@@ -110,7 +108,7 @@ export async function openSession(roleId: string, form: Form, req: Request): Pro
     // Only when starting: a test already running is never interrupted, also after a reload.
     if (!ageConfirmed) throw new HttpError(403, "Confirm that you are 16 or older first. Go to your dashboard to answer.");
     return tx.testSession.create({
-      data: { learnerId: learner, roleId, form, deadline: new Date(Date.now() + minutes * 60_000), questionIds: [] },
+      data: { learnerId: learner, roleId, form, deadline: new Date(Date.now() + DURATION_MINUTES * 60_000), questionIds: [] },
     });
   });
   return stateOf(session);

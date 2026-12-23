@@ -3,7 +3,7 @@ import { generateText } from "ai";
 import { db } from "@/lib/prisma";
 import { FLINT, NEMOTRON, pickModel } from "@/lib/ai/rate-limit";
 import { logAiRequest } from "@/lib/ai/request-log";
-import { IMPORTANCE_WEIGHT, OTHER_ROLE_ID, hasStaticTest } from "@/lib/roles/shared";
+import { IMPORTANCE_WEIGHT, OTHER_ROLE_ID } from "@/lib/roles/shared";
 import { POINTS, nextBatch, slotType, type Form, type PrepStatus } from "@/lib/assessment/plan";
 import type { Importance } from "@/store/types";
 
@@ -242,7 +242,7 @@ ${used.map((u) => `- ${u.prompt.slice(0, 140)}`).join("\n") || "- none"}`;
  * Does nothing when another server is already writing for this role. Returns whether this call did the writing.
  */
 export async function generate(roleId: string, { maxBatches = Infinity, budgetMs = 45_000 } = {}): Promise<boolean> {
-  if (roleId === OTHER_ROLE_ID || hasStaticTest(roleId)) return false;
+  if (roleId === OTHER_ROLE_ID) return false;
   if (!(await claim(roleId))) return false;
   const end = Date.now() + budgetMs;
   try {

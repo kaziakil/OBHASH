@@ -12,6 +12,9 @@ export const DURATION_MINUTES = 20;
 /** Once this much time or less is left, the learner can add the same amount again, as often as they need (WCAG 2.2.1) */
 export const EXTEND_MINUTES = 5;
 
+/** The server's refusal of form B when no baseline is saved. The re-assessment page looks for this exact text. */
+export const NO_BASELINE = "Take the baseline test first.";
+
 export type PrepStatus = "generating" | "ready" | "failed";
 
 /** The batch to write next, given how many questions each form already has, or null when both forms are full */

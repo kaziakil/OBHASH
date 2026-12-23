@@ -11,7 +11,7 @@ import upliftJson from "@/store/data/uplift.json";
 import jobsJson from "@/store/data/jobs.json";
 import ordersJson from "@/store/data/orders.json";
 import portfolioJson from "@/store/data/portfolio.json";
-import { hasStaticTest } from "@/lib/roles/shared";
+import { hasPath } from "@/lib/roles/shared";
 import type {
   AssessmentInfo, AssessmentResult, CoachScripts, InterviewScript, Job, LearnerProfile, LearnerSkill, LearningPath, Order,
   PortfolioItem, Role, RoleDetail, Skill, TestQuestionResponse, TestSessionState, Uplift,
@@ -122,7 +122,7 @@ export async function submitTestSession(id: string, integrity: AssessmentResult[
 }
 export async function getPath(roleId: string): Promise<LearningPath | null> {
   // Learning paths are still written by hand, so only those roles have one.
-  if (!hasStaticTest(roleId)) return null;
+  if (!hasPath(roleId)) return null;
   return clone({ ...(pathJson as LearningPath), roleId });
 }
 /** Whether the learner has a test open now, in any tab or on any device */

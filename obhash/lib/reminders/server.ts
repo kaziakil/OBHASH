@@ -3,7 +3,7 @@ import { sendNotification } from "web-push";
 import { z } from "zod";
 import { db } from "@/lib/prisma";
 import { nextReminder, type Schedule } from "@/lib/reminders/schedule";
-import { hasStaticTest } from "@/lib/roles/shared";
+import { hasPath } from "@/lib/roles/shared";
 import { site } from "@/lib/seo";
 
 /** Browser makers' push services. The endpoint comes from the browser and our server posts to it, so no other host is allowed. */
@@ -69,7 +69,7 @@ export function messageFor(roleId: string | null, forms: string[]): Message {
   if (!roleId) return { title, body: "Choose a target job to see which skills it needs.", url: "/roles" };
   if (!forms.includes("A")) return { title, body: "Take your baseline test to find your skill gaps.", url: "/assessment/check" };
   if (forms.includes("B")) return { title, body: "Look at how far you have come and pick what to practise next.", url: "/uplift" };
-  if (hasStaticTest(roleId)) return { title, body: "Your next learning module is waiting.", url: "/path" };
+  if (hasPath(roleId)) return { title, body: "Your next learning module is waiting.", url: "/path" };
   return { title, body: "Pick one skill gap from your report and practise it today.", url: "/readiness" };
 }
 
