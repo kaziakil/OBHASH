@@ -97,7 +97,7 @@ The planned Postgres schema is in `docs/database-schema.md`. It is not connected
 # What is real and what is demo
 
 - **Real:** Google sign-in, assistant chat, CV reading, CV file storage, scoring rules.
-- **Demo or scripted:** coach replies, all mock interviews, checkout on `/plans`, job listings, reminders (nothing is sent), the sample uplift report.
+- **Demo or scripted:** coach replies, all mock interviews, checkout on `/plans`, job listings, the sample uplift report.
 - **Simplified:** every role currently reuses the same test questions and learning path. Open answers are scored by length, not by AI.
 
 Label demo features with `DemoBadge`. Never describe a demo feature as working.

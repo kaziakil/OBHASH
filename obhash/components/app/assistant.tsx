@@ -98,7 +98,7 @@ const newLocalId = () => `local-${Date.now()}`;
 const today = () => new Date().toISOString().slice(0, 10);
 
 const STATUS_LABEL = { student: "Student", graduate: "Fresh graduate", working: "Working", switching: "Changing careers" } as const;
-const SETTING_LABEL = { reminders: "Study reminders", publicVerification: "Public result page", employerVisibility: "Employer visibility" } as const;
+const SETTING_LABEL = { publicVerification: "Public result page", employerVisibility: "Employer visibility" } as const;
 
 /** "panel": the side panel on every page. "full": the big chat on the Home page. */
 export function Assistant({ className, onClose, variant = "panel" }: { className?: string; onClose?: () => void; variant?: "panel" | "full" }) {
@@ -141,7 +141,7 @@ export function Assistant({ className, onClose, variant = "panel" }: { className
       cvSkills: (store.cvProfile?.allSkills ?? []).slice(0, 25).map((x) => x.slice(0, 40)),
     } : undefined,
     modules: modules.map((m) => ({ id: m.id, title: m.title, done: store.completedModuleIds.includes(m.id) })),
-    settings: { reminders: store.settings.reminders, publicVerification: store.settings.publicVerification, employerVisibility: store.settings.employerVisibility },
+    settings: { publicVerification: store.settings.publicVerification, employerVisibility: store.settings.employerVisibility },
   };
 
   useEffect(() => { latest.context = context; });

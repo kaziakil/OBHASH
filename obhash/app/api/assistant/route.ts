@@ -44,7 +44,8 @@ const PAGE_GUIDE: Record<string, string> = {
   "/coach": "Coach: practise a task with step-by-step help: 'Give me a hint', 'Explain it'. Help used is recorded.",
   "/interview": "Text mock interview: answer questions, get a rubric score. Practice only.",
   "/jobs": "Job matches ranked by skills you have; shows skills to close per job.",
-  "/settings": "Settings: profile, public result page, employer visibility, study reminders, saved assistant chats on or off, agent access, download or delete your data, close your account.",
+  "/reminders": "Study reminders, sent as browser notifications: turn them on or off, choose up to 3 days and a time, press 'Save changes', or 'Send me a test reminder'. Only the learner can turn them on, because the browser asks for permission.",
+  "/settings": "Settings: profile, public result page, employer visibility, a link to study reminders, saved assistant chats on or off, agent access, download or delete your data, close your account.",
 };
 // Always sent (short): lets the assistant introduce OBHASH and say why it is worth using.
 const ABOUT = `OBHASH SkillBridge turns your CV into a clear plan for one job: it finds the skills you have, ranks the gaps by what employers ask for, gives a free learning path with a coach that hints before it explains, then checks you with a short AI-free test. Why it matters: AI helps you learn, but it switches off for tests, so your readiness score shows what you can do on your own and employers can trust it. You can share a verified result anyone can check. Free to start; a CV and about 30 minutes is enough.
@@ -81,7 +82,7 @@ const contextSchema = z.object({
     weeklyHours: z.number().int().min(0).max(40).optional(),
   }).optional(),
   modules: z.array(z.object({ id: z.string().regex(/^m\d{1,3}$/), title: clean(160), done: z.boolean() })).max(60),
-  settings: z.object({ reminders: z.boolean(), publicVerification: z.boolean(), employerVisibility: z.boolean() }),
+  settings: z.object({ publicVerification: z.boolean(), employerVisibility: z.boolean() }),
 });
 
 const partSchema = z.object({ type: z.string().max(60) }).passthrough();
@@ -107,7 +108,7 @@ function contextText(c: z.infer<typeof contextSchema>, allModules: boolean) {
     ] : []),
     `Confirmed skills: ${c.skills.length ? c.skills.join(", ") : "none"}.`,
     `Skill gaps, most important first (keep this order; it matches the report): ${c.gaps.length ? c.gaps.map((g) => `${g.skill} (${g.score})`).join(", ") : c.baselineScore === null ? "unknown until the baseline test" : "none"}.`,
-    `Settings: study reminders ${on(c.settings.reminders)}, public result page ${on(c.settings.publicVerification)}, employer visibility ${on(c.settings.employerVisibility)}.`,
+    `Settings: public result page ${on(c.settings.publicVerification)}, employer visibility ${on(c.settings.employerVisibility)}.`,
     ...(allModules
       ? [`Modules ${done}/${c.modules.length} done ([x] done, [ ] not):`, ...c.modules.map((m) => `${m.id} [${m.done ? "x" : " "}] ${m.title}`)]
       : [`Modules ${done}/${c.modules.length} done. Next: ${c.modules.filter((m) => !m.done).slice(0, 2).map((m) => m.title).join("; ") || "none"}.`]),
@@ -144,7 +145,7 @@ const asksIdentity = (t: string) => /\b(who|what) (are|r) (you|u)\b|\bwho (made|
 
 const REFUSAL_LINE = /^\s*I can only help with your OBHASH journey\.\s*/;
 /** Words that make a message clearly about OBHASH, so the off-topic line never belongs in the reply. */
-const ON_TOPIC = /\b(obhash|test|tests|score|readiness|skill|skills|gap|gaps|path|module|coach|cv|role|job|jobs|price|pricing|plan|plans|privacy|data|portfolio|interview|uplift|baseline|progress|next|help|settings)\b/i;
+const ON_TOPIC = /\b(obhash|test|tests|score|readiness|skill|skills|gap|gaps|path|module|coach|cv|role|job|jobs|price|pricing|plan|plans|privacy|data|portfolio|interview|uplift|baseline|progress|next|help|settings|reminders?)\b/i;
 
 /** Scrubs vendor names; drops the identity line unless asked, and the off-topic line for on-topic messages. */
 function guardIdentity<T extends ToolSet>(keepIdentity: boolean, onTopic: boolean): StreamTextTransform<T> {

@@ -42,6 +42,37 @@ model LearnerProfile {
   skills       LearnerSkill[]
   testResults  TestResult[]
   testSessions TestSession[]
+  reminder     Reminder?
+  pushDevices  PushDevice[]
+}
+
+/// A learner's study reminders. No row means reminders are off.
+model Reminder {
+  learnerId String         @id
+  /// 0 is Sunday. At most 3 (lib/reminders/schedule.ts)
+  days      Int[]
+  /// Local time, such as "08:00"
+  time      String
+  /// IANA name, such as "Asia/Dhaka"
+  timeZone  String
+  /// When the next one is due. The job moves it on before it sends, so a repeated run sends nothing twice.
+  nextAt    DateTime
+  createdAt DateTime       @default(now())
+  learner   LearnerProfile @relation(fields: [learnerId], references: [id], onDelete: Cascade)
+
+  @@index([nextAt])
+}
+
+/// A browser that agreed to show reminders. The endpoint is an address at the browser maker's push service.
+model PushDevice {
+  endpoint  String         @id
+  learnerId String
+  p256dh    String
+  auth      String
+  createdAt DateTime       @default(now())
+  learner   LearnerProfile @relation(fields: [learnerId], references: [id], onDelete: Cascade)
+
+  @@index([learnerId])
 }
 
 model LearnerSkill {

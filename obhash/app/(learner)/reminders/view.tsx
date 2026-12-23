@@ -1,125 +1,165 @@
 "use client";
 
-import { useEffect, useMemo, useState } from "react";
-import { DemoBadge, PageHeader } from "@/components/app/ui-bits";
+import { useQuery, useQueryClient } from "@tanstack/react-query";
+import { useState } from "react";
+import { PageHeader } from "@/components/app/ui-bits";
 import { Button } from "@/components/ui/button";
 import { Label } from "@/components/ui/label";
-import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group";
 import { Switch } from "@/components/ui/switch";
-import { useHydrated, useLearnerStore } from "@/store/client/learner-store";
+import { addThisDevice, canPush, dropThisDevice, thisDevice } from "@/lib/reminders/device";
+import { MAX_DAYS, nextReminder, TIMES, type Schedule } from "@/lib/reminders/schedule";
+import type { ReminderState } from "@/lib/reminders/server";
+import { useLearnerStore } from "@/store/client/learner-store";
 
-const KEY = "obhash-reminders";
 const DAYS = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
-const TIMES = ["08:00", "12:00", "18:00", "20:00"];
-interface Prefs { days: number[]; time: string; channel: "email" | "push" }
-const DEFAULTS: Prefs = { days: [1, 3, 5], time: "08:00", channel: "email" };
+const DAY_NAMES = ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"];
+type Choice = Pick<Schedule, "days" | "time">;
+const DEFAULTS: Choice = { days: [1, 3, 5], time: "08:00" };
 
-function nextDates(prefs: Prefs, count: number) {
+async function call<T>(url: string, method: "GET" | "PUT" | "DELETE", body?: unknown): Promise<T> {
+  const res = await fetch(url, {
+    method, cache: "no-store", signal: AbortSignal.timeout(30_000),
+    ...(body !== undefined && { headers: { "content-type": "application/json" }, body: JSON.stringify(body) }),
+  });
+  if (!res.ok) throw new Error(String(res.status));
+  return res.json();
+}
+
+const load = async () => {
+  const [state, sub] = await Promise.all([call<ReminderState>("/api/reminders", "GET"), thisDevice()]);
+  return { ...state, endpoint: sub?.endpoint ?? null, supported: canPush(), now: Date.now() };
+};
+
+function nextDates(s: Schedule, from: number, count: number) {
   const out: Date[] = [];
-  if (!prefs.days.length) return out;
-  const [h, m] = prefs.time.split(":").map(Number);
-  const now = new Date();
-  for (let i = 0; i < 60 && out.length < count; i++) {
-    const d = new Date(now.getFullYear(), now.getMonth(), now.getDate() + i, h, m);
-    if (prefs.days.includes(d.getDay()) && d > now) out.push(d);
-  }
+  for (let at = new Date(from); out.length < count; out.push(at)) at = nextReminder(s, at);
   return out;
 }
 
-const MESSAGES = [
-  "This week: your next learning path modules. Open the path to see the hours.",
-  "A short study session today keeps your re-assessment on schedule.",
-  "You are close to your re-assessment. Finish the remaining modules first.",
-];
-
 export default function RemindersPage() {
-  const hydrated = useHydrated();
-  const { settings, setSettings } = useLearnerStore();
-  const [prefs, setPrefs] = useState<Prefs>(DEFAULTS);
-  const [loaded, setLoaded] = useState(false);
-  const [tested, setTested] = useState(false);
+  const client = useQueryClient();
+  const userId = useLearnerStore((s) => s.ownerUserId);
+  const key = ["reminders", userId];
+  const { data, isError, refetch } = useQuery({ queryKey: key, queryFn: load, enabled: !!userId, staleTime: 0 });
+  const [draft, setDraft] = useState<Choice | null>(null);
+  const [busy, setBusy] = useState(false);
+  const [news, setNews] = useState("");
+  const [problem, setProblem] = useState("");
 
-  useEffect(() => {
-    try {
-      const raw = localStorage.getItem(KEY);
-      // eslint-disable-next-line react-hooks/set-state-in-effect
-      if (raw) setPrefs({ ...DEFAULTS, ...JSON.parse(raw) });
-    } catch { /* ignore bad data */ }
-    setLoaded(true);
-  }, []);
-  useEffect(() => { if (loaded) localStorage.setItem(KEY, JSON.stringify(prefs)); }, [prefs, loaded]);
+  const on = !!data?.schedule;
+  const here = !!data?.endpoint && data.endpoints.includes(data.endpoint);
+  const choice = draft ?? data?.schedule ?? DEFAULTS;
+  const changed = on && !!draft;
+  const canTurnOn = !!data?.supported && !!data.publicKey;
 
-  const upcoming = useMemo(() => (hydrated ? nextDates(prefs, 3) : []), [prefs, hydrated]);
-  const toggleDay = (d: number) =>
-    setPrefs((p) => ({ ...p, days: p.days.includes(d) ? p.days.filter((x) => x !== d) : [...p.days, d].sort() }));
-  const channelLabel = prefs.channel === "email" ? "email" : "browser push";
+  /** One action at a time. `work` returns what to tell the learner. */
+  async function act(work: () => Promise<string>, failed: string) {
+    if (busy) return;
+    setBusy(true); setNews(""); setProblem("");
+    try { setNews(await work()); } catch { setProblem(failed); }
+    await client.invalidateQueries({ queryKey: key });
+    setBusy(false);
+  }
+
+  const save = async (device?: PushSubscription) => {
+    await call("/api/reminders", "PUT", { ...choice, timeZone: Intl.DateTimeFormat().resolvedOptions().timeZone, device: device?.toJSON() });
+    setDraft(null);
+  };
+  const turnOn = () => act(async () => {
+    const device = await addThisDevice(data!.publicKey!);
+    if (device === "blocked") { setProblem("Your browser is blocking notifications. Allow them for this site in your browser settings, then try again."); return ""; }
+    await save(device);
+    return "Reminders are on in this browser.";
+  }, "We couldn't turn on reminders in this browser. Try again.");
+  const turnOff = () => act(async () => {
+    await call("/api/reminders", "DELETE");
+    await dropThisDevice();
+    return "Reminders are off on all your devices.";
+  }, "We couldn't turn off your reminders. Try again.");
+  const sendTest = () => act(async () => {
+    await call("/api/reminders/test", "PUT", { endpoint: data!.endpoint });
+    return "Sent. It should appear in a few seconds. If it doesn't, check that your device allows notifications from this browser.";
+  }, "We couldn't send the test. Try again.");
+
+  const toggleDay = (d: number) => {
+    setNews("");
+    setDraft({ ...choice, days: choice.days.includes(d) ? choice.days.filter((x) => x !== d) : [...choice.days, d].sort() });
+  };
 
   return (
     <div className="w-full">
-      <PageHeader eyebrow="Settings" title="Reminders and nudges" intro="A few gentle prompts to keep you on your learning path. At most 3 a week." />
+      <PageHeader eyebrow="Settings" title="Study reminders" intro={`A browser notification to keep you learning, up to ${MAX_DAYS} days a week.`} />
 
-      <div className="grid gap-5">
-        <div className="flex items-center justify-between gap-4 border bg-card p-4">
-          <div>
-            <Label htmlFor="rm-on" className="text-sm font-medium">Send me reminders</Label>
-            <p className="text-xs text-muted-foreground">Turn off to stop every nudge.</p>
+      {!data ? (
+        isError ? (
+          <div className="border bg-card p-4">
+            <p role="alert" className="text-sm text-destructive">We couldn&apos;t load your reminders.</p>
+            <Button className="mt-3" variant="outline" onClick={() => void refetch()}>Try again</Button>
           </div>
-          <Switch id="rm-on" checked={settings.reminders} onCheckedChange={(v) => setSettings({ reminders: v })} />
-        </div>
+        ) : <p role="status" className="text-sm text-muted-foreground">Loading your reminders…</p>
+      ) : (
+        <div className="grid gap-5">
+          <div className="border bg-card p-4">
+            <div className="flex items-center justify-between gap-4">
+              <div>
+                <Label htmlFor="rm-on" className="text-sm font-medium">Send me reminders</Label>
+                <p id="rm-hint" className="text-xs text-muted-foreground">Your browser asks for permission first. Turning this off stops reminders on all your devices.</p>
+              </div>
+              <Switch id="rm-on" aria-describedby="rm-hint" checked={on} readOnly={busy} disabled={!on && (!canTurnOn || !choice.days.length)} onCheckedChange={(v) => void (v ? turnOn() : turnOff())} />
+            </div>
+            {!data.supported ? (
+              <p className="mt-3 text-sm">This browser can&apos;t show reminders. On an iPhone or iPad, add OBHASH to your Home Screen and open it from there.</p>
+            ) : !data.publicKey ? (
+              <p className="mt-3 text-sm">Reminders are not available yet.</p>
+            ) : on && !here && (
+              <div className="mt-3 flex flex-wrap items-center gap-3">
+                <p className="text-sm">This browser does not get your reminders.</p>
+                <Button size="sm" variant="outline" aria-disabled={busy} disabled={!choice.days.length} onClick={() => void turnOn()}>Add this browser</Button>
+              </div>
+            )}
+          </div>
 
-        <fieldset className="border bg-card p-4" disabled={!settings.reminders}>
-          <legend className="px-1 text-sm font-medium">Days</legend>
-          <div className="flex flex-wrap gap-2">
-            {DAYS.map((d, i) => (
-              <Button key={d} type="button" size="sm" variant={prefs.days.includes(i) ? "default" : "outline"} aria-pressed={prefs.days.includes(i)} onClick={() => toggleDay(i)}>
-                {d}
-              </Button>
-            ))}
-          </div>
-          <div className="mt-4 grid gap-1.5">
-            <Label htmlFor="rm-time">Time</Label>
-            <select id="rm-time" value={prefs.time} onChange={(e) => setPrefs((p) => ({ ...p, time: e.target.value }))} className="h-9 w-32 border border-input bg-background px-2 text-sm">
-              {TIMES.map((t) => <option key={t}>{t}</option>)}
-            </select>
-          </div>
-          <div className="mt-4">
-            <p className="mb-1.5 text-sm font-medium">Send by</p>
-            <RadioGroup value={prefs.channel} onValueChange={(v) => setPrefs((p) => ({ ...p, channel: v as Prefs["channel"] }))} className="grid-cols-2">
-              {([["email", "Email"], ["push", "Browser push"]] as const).map(([v, l]) => (
-                <label key={v} className="flex items-center gap-2 border p-2 text-sm"><RadioGroupItem value={v} /> {l}</label>
-              ))}
-            </RadioGroup>
-          </div>
-        </fieldset>
+          <fieldset className="border bg-card p-4">
+            <legend className="px-1 text-sm font-medium">Days and time</legend>
+            <div className="flex flex-wrap gap-2">
+              {DAYS.map((d, i) => {
+                const picked = choice.days.includes(i);
+                return (
+                  <Button key={d} type="button" size="sm" variant={picked ? "default" : "outline"} aria-label={DAY_NAMES[i]} aria-pressed={picked} disabled={!picked && choice.days.length >= MAX_DAYS} onClick={() => toggleDay(i)}>
+                    {d}
+                  </Button>
+                );
+              })}
+            </div>
+            <p className="mt-2 text-xs text-muted-foreground">Pick 1 to {MAX_DAYS} days.</p>
+            <div className="mt-4 grid gap-1.5">
+              <Label htmlFor="rm-time">Time</Label>
+              <select id="rm-time" value={choice.time} aria-describedby="rm-time-hint" onChange={(e) => { setNews(""); setDraft({ ...choice, time: e.target.value as Choice["time"] }); }} className="h-9 w-32 border border-input bg-background px-2 text-sm">
+                {TIMES.map((t) => <option key={t}>{t}</option>)}
+              </select>
+              <p id="rm-time-hint" className="text-xs text-muted-foreground">In your local time. It can arrive up to an hour and a half later.</p>
+            </div>
+            {changed && <Button className="mt-4" aria-disabled={busy} disabled={!choice.days.length} onClick={() => void act(async () => { await save(); return "Saved."; }, "We couldn't save your changes. Try again.")}>Save changes</Button>}
+          </fieldset>
 
-        <section className="border bg-card p-4" aria-label="Next reminders">
-          <div className="flex items-center justify-between gap-2">
-            <h2 className="font-heading font-semibold">Next three reminders</h2>
-            <DemoBadge>Preview</DemoBadge>
-          </div>
-          {!settings.reminders ? (
-            <p className="mt-2 text-sm text-muted-foreground">Reminders are off.</p>
-          ) : upcoming.length === 0 ? (
-            <p className="mt-2 text-sm text-muted-foreground">Pick at least one day.</p>
-          ) : (
-            <ol className="mt-2 divide-y">
-              {upcoming.map((d, i) => (
-                <li key={d.toISOString()} className="py-2 text-sm">
-                  <p className="font-medium">{d.toLocaleDateString("en-GB", { weekday: "short", day: "numeric", month: "short" })}, {prefs.time} by {channelLabel}</p>
-                  <p className="text-muted-foreground">{MESSAGES[i % MESSAGES.length]}</p>
-                </li>
-              ))}
-            </ol>
+          {data.schedule && (
+            <section className="border bg-card p-4" aria-labelledby="rm-next">
+              <h2 id="rm-next" className="font-heading font-semibold">Next three reminders</h2>
+              <ol className="mt-2 divide-y">
+                {nextDates(data.schedule, data.now, 3).map((d) => (
+                  <li key={d.toISOString()} className="py-2 text-sm">
+                    {d.toLocaleString("en-GB", { weekday: "short", day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" })}
+                  </li>
+                ))}
+              </ol>
+            </section>
           )}
-          <p className="mt-2 text-xs text-muted-foreground">Quiet hours 22:00 to 07:00.</p>
-        </section>
 
-        <div className="flex flex-wrap items-center gap-3">
-          <Button variant="outline" disabled={!settings.reminders} onClick={() => setTested(true)}>Send me a test reminder</Button>
-          <DemoBadge>Demo</DemoBadge>
-          <div aria-live="polite" aria-atomic="true">{tested && <p className="text-sm text-primary">Test reminder queued by {channelLabel}. Nothing was actually sent in this demo.</p>}</div>
+          {on && here && <div><Button variant="outline" aria-disabled={busy} onClick={() => void sendTest()}>Send me a test reminder</Button></div>}
+          <p role="status" className="text-sm text-primary">{busy ? "Working…" : news}</p>
+          {problem && <p role="alert" className="text-sm text-destructive">{problem}</p>}
         </div>
-      </div>
+      )}
     </div>
   );
 }

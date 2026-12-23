@@ -34,6 +34,7 @@ The records behind our GDPR work: what data we hold, what we do if it leaks, the
 | Saved assistant chats: the learner's newest message and the reply, never the summary or older messages (`AiRequestText`, then BigQuery). On by default, only with a saved profile | Find wrong or unhelpful answers and improve OBHASH | Our legitimate interest, checked in section 9. Not consent | Neon Postgres until the daily copy, then Google BigQuery. Both in Singapore. BigQuery holds a request number, not the account ID | The learner through the export, while the text is still in Neon. Database admins and Google Cloud project admins | 60 days after the copy to BigQuery. Text that is never copied is deleted from Neon after 60 days. Both need the daily job or BigQuery's own time limit to work. To object: the switch in Settings, which also erases saved chats |
 | Basic facts about each AI request: account ID (only with a saved profile), feature, AI model, amount of text as a count, duration, result, error type, date (`AiRequestLog`). Never the words | See what fails, what is slow and how much AI we use | Our legitimate interest, checked in section 9 | Neon Postgres, Singapore | The learner through the export, database admins | 12 months, policy only: nothing is deleted automatically. "Delete my CV and data" removes the account ID and keeps the rest. To object: the contact page, by hand |
 | Date the learner switched off saved chats (`aiTextOptOutAt`) | Respect the choice | Our legitimate interest in respecting the choice | Neon Postgres | The learner through the export, database admins | Cleared when switched on again. Deleted with the profile |
+| Study reminders: days, time, time zone, next date (`Reminder`), and for each browser its push address and keys (`PushDevice`). Only if turned on | Send the reminders the learner asked for | Needed to provide the service | Neon Postgres. Each reminder goes, encrypted, through the push service of the browser's maker (Google, Apple, Mozilla or Microsoft) | The learner through the export (without the keys), database admins | Deleted when turned off or with the profile. A browser that is gone is removed at the next send |
 | IP address, for limits on frequent requests | Protect the service | Our legitimate interest in security | Memory of the server that handles the request | Nobody looks at it in normal use | Lost when that server stops |
 | Hosting logs | Run and fix the site | Our legitimate interest in security | Vercel | Vercel project admins | Not confirmed |
 | Page visits. Vercel lists the page, referrer, rough location, browser and device | Improve the site | Our legitimate interest, unless the lawyer says consent is needed | Vercel Web Analytics | Vercel project admins | Vercel says it discards the visitor session after 24 hours. Statistics: not confirmed |
@@ -42,7 +43,7 @@ These tables hold no personal data: `Skill`, `Role`, `RoleSkill`, `AssessmentQue
 
 ### Data only in the browser
 
-Learning progress, reflections, coach use, time spent, portfolio samples, settings, reminder choices and unfinished sign-up answers are not saved in our database. Parts of them go to the AI provider when the learner uses the assistant. The choice about saved chats is the one setting kept on the account. The open tab also keeps its own copy of the assistant chat (section 6). Mock interview recordings stay in the open tab. A browser's own speech service may send audio to its maker.
+Learning progress, reflections, coach use, time spent, portfolio samples, settings and unfinished sign-up answers are not saved in our database. Parts of them go to the AI provider when the learner uses the assistant. The choice about saved chats is the one setting kept on the account. The open tab also keeps its own copy of the assistant chat (section 6). Mock interview recordings stay in the open tab. A browser's own speech service may send audio to its maker.
 
 ### Companies that handle data for us
 
@@ -121,7 +122,7 @@ These were found on 22 and 23 Dec 2026. Gaps 11 to 16 are about AI request loggi
 7. **The name filter is simple.** It looks only for the full sign-in name. It handles capitals, dots, hyphens, and letters that can be stored in two ways. Single-word names, nicknames, names in another order and other spellings still reach the AI.
 8. **Employers can still reach the assistant.** We do not send the list of employers, but one can be named in the CV headline or in a message.
 9. **An out-of-date page loses the last change.** When it loads the saved copy, a change that was not saved yet is dropped. The notice on the page says so.
-10. **Other tabs keep their assistant chat.** Signing out, closing the account or deleting data clears the chat in that tab and the reminder choices. A second open tab keeps its own chat until it closes.
+10. **Other tabs keep their assistant chat.** Signing out, closing the account or deleting data clears the chat in that tab. A second open tab keeps its own chat until it closes.
 11. **Cleaning saved chats is best effort.** Nicknames, other spellings, names under 3 letters, other people's names and private details can stay in. A reply can repeat CV details, such as a job title.
 12. **"Delete CV data" does not erase saved chats.** A chat that repeats a CV detail stays until the learner turns saving off, deletes their data, or the time limit passes.
 13. **Nobody can switch off basic facts.** The privacy page tells people to ask us. We can remove the account ID from old rows by hand, but the app has no way to stop new ones for one person.
@@ -181,7 +182,6 @@ Google sets its own cookies on its sign-in pages.
 | Key | What it holds | Cleared by |
 |---|---|---|
 | `obhash-learner` | A copy of the profile, CV details, skills, results, progress, portfolio samples and settings. Also a version mark, made from the dates of the profile and the CV consent, so the server can refuse an old copy | Signing out, closing the account or deleting data |
-| `obhash-reminders` | Reminder days, time and channel | Signing out, closing the account or deleting data |
 | `better-auth.message` | A short message that tells other tabs about a session change. In the sign-in package; use in our app not confirmed | Nothing in our code |
 
 ### sessionStorage (normally until the tab closes)
@@ -207,7 +207,7 @@ Google sets its own cookies on its sign-in pages.
 
 | Request | What to do |
 |---|---|
-| Copy of data | Point to "Export my data" in Settings. It lists every stored CV file with a link, or says that the list could not be made. In that case, ask them to try again later. Add by hand what it leaves out: sign-in session records and messages sent from another email address. The file has the basic facts and the chats still waiting in Neon. For chats already in BigQuery, take the request numbers and `textTable` from the person's rows in `AiRequestLog` and look them up there. Nobody has tried this yet. Reminder choices and the chat in the open tab are only in the person's own browser |
+| Copy of data | Point to "Export my data" in Settings. It lists every stored CV file with a link, or says that the list could not be made. In that case, ask them to try again later. Add by hand what it leaves out: sign-in session records and messages sent from another email address. The file has the basic facts and the chats still waiting in Neon. For chats already in BigQuery, take the request numbers and `textTable` from the person's rows in `AiRequestLog` and look them up there. Nobody has tried this yet. The chat in the open tab is only in the person's own browser |
 | Correction | Profile and skills can be changed in the app. Every kind of detail read from the CV can be removed on the profile page, and reading a corrected CV replaces them. We correct the rest by hand |
 | Deletion | Ask the person to use "Delete my CV and data". Ask them to reload OBHASH on their other devices. Then remove the sign-in account and contact messages by hand. Check that the data did not come back. Saved chats are erased from Neon at once and from BigQuery by the daily job. The steps for deleting a Neon Auth user have not been tested |
 | Withdraw CV consent | "Delete CV data" on the profile page. If it is not shown, do it by hand |

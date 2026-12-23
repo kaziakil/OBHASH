@@ -6,6 +6,7 @@ import { Dialog, DialogContent, DialogDescription, DialogFooter, DialogHeader, D
 import { authClient } from "@/lib/auth/client";
 import { personFileName } from "@/lib/file-name";
 import { deleteSavedProfile, setAccountClosed } from "@/lib/profile/sync";
+import { dropThisDevice } from "@/lib/reminders/device";
 import { cn } from "@/lib/utils";
 import { useLearnerStore } from "@/store/client/learner-store";
 
@@ -13,13 +14,14 @@ import { useLearnerStore } from "@/store/client/learner-store";
 
 /** Clears what this browser keeps outside the learner store, then does a full load, so the next person starts fresh. */
 const goHome = () => {
-  localStorage.removeItem("obhash-reminders"); // reminder choices
+  localStorage.removeItem("obhash-reminders"); // left by an older version
   sessionStorage.removeItem("obhash-assistant"); // assistant chat
   window.location.assign("/");
 };
 
 /** Ends the session, clears this browser's copy and goes to the home page. */
 export async function leaveAccount() {
+  await dropThisDevice(); // the next person here must not get these reminders
   await authClient.signOut().catch(() => {}); // a session left behind only leads back to the closed-account page
   useLearnerStore.getState().signOut();
   goHome();
@@ -103,11 +105,12 @@ export function DeleteData() {
   return (
     <AskFirst
       button="Delete my CV and data" variant="destructive" title="Delete your CV and data?" action="Delete everything" busyText="Deleting…"
-      text="This removes your profile, CV, skills, answers, scores, progress and settings from your account and this browser. It also erases your saved assistant chats, which can take a day or more. It cannot be undone. Your sign-in name, email and photo, and messages you sent us, are not removed."
+      text="This removes your profile, CV, skills, answers, scores, progress, reminders and settings from your account and this browser. It also erases your saved assistant chats, which can take a day or more. It cannot be undone. Your sign-in name, email and photo, and messages you sent us, are not removed."
       error="We couldn't delete everything. Some of your files may already be gone. Try again."
       // The account copy goes first: if only the browser were cleared, the data would come back at the next visit.
       work={async () => {
         if (!(await deleteSavedProfile())) return false;
+        await dropThisDevice();
         useLearnerStore.getState().reset();
         goHome();
         return true;

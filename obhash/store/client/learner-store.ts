@@ -12,7 +12,6 @@ import type { AssessmentResult, AssistLevel, CvFile, CvProfile, LearnerProfile, 
 export interface Settings {
   publicVerification: boolean;
   employerVisibility: boolean;
-  reminders: boolean;
   agentAccess: boolean;
 }
 
@@ -108,7 +107,7 @@ interface LearnerState {
 }
 
 const defaultSettings: Settings = {
-  publicVerification: false, employerVisibility: false, reminders: true, agentAccess: false,
+  publicVerification: false, employerVisibility: false, agentAccess: false,
 };
 
 const initialState = {
@@ -227,11 +226,12 @@ export const useLearnerStore = create<LearnerState>()(
     {
       name: "obhash-learner",
       storage: createJSONStorage(() => localStorage),
-      version: 6,
+      version: 7,
       // v3 added onboarding: learners saved before it go through onboarding once.
       // v4 adds progress per role: existing progress stays with the current target role.
       // v5 adds the CV profile and the kept CV file.
       // v6 adds the learner's own skill order per role.
+      // v7 drops two settings: reminders are on the account now, and there is no language choice.
       migrate: (old, version) => {
         const s = { ...(old as LearnerState) };
         if (version < 3) s.onboarded = false;
@@ -239,6 +239,10 @@ export const useLearnerStore = create<LearnerState>()(
         s.cvProfile = s.cvProfile ?? null;
         s.cvFile = s.cvFile ?? null;
         s.skillOrder = s.skillOrder ?? {};
+        if (s.settings) {
+          const { publicVerification, employerVisibility, agentAccess } = s.settings;
+          s.settings = { publicVerification, employerVisibility, agentAccess };
+        }
         return s;
       },
     },

@@ -335,7 +335,7 @@ The header shows "Step X of 3" and a progress bar. Run the three paths below, ea
 | F3.1 | `/plans`: free plan clearly shown as enough to start. | No pressure copy for a 16-year-old. |
 | F3.2 | `/plans`: enter a promo code, "Apply". | Valid and invalid codes both give clear messages. |
 | F3.3 | `/plans`: "Buy the pass". | Clearly marked as demo; no real payment form. `#pay` and `#history` anchors scroll correctly. |
-| F3.4 | `/reminders`: set a reminder, "Send me a test reminder". | Confirmation shown. Browser notification permission is asked only after this click, never on page load. |
+| F3.4 | `/reminders`: turn on "Send me reminders", then "Send me a test reminder". Then turn it off. | The browser asks for permission only after the switch is pressed, never on page load. The test notification appears within seconds. Off shows a confirmation. |
 | F3.5 | `/agent-access`: "Revoke all access". | Confirm step; list empties. |
 
 ### F4. AI request logging, after going live

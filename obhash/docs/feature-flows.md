@@ -327,14 +327,15 @@ We save only the newest message and the reply. We take out the sign-in name, ema
 1. Sees when jobs were last updated and any import errors.
 2. Removes expired or suspicious adverts.
 
-### 7.7 Reminders (Demo: settings save, nothing is sent)
+### 7.7 Reminders (browser notifications)
 
 **Learner**
-1. Chooses days and time in `/reminders`, up to 3 a week and never at night.
-2. Turns them off with one switch, or from a link in the message.
+1. Chooses up to 3 days and a time in `/reminders`, never at night, and allows notifications in the browser.
+2. Turns them off with one switch, or opens that page from a button in the notification.
+3. Signing out stops them in that browser. An iPhone or iPad needs OBHASH on the Home Screen first.
 
 **Admin**
-1. Edits the message text and sees how many were sent or failed.
+1. Sees how many were sent or failed in the Vercel logs (`[reminders]`). The message text is in `lib/reminders/server.ts`.
 2. Cannot send one to people who turned reminders off.
 
 ### 7.8 Plans (Demo: no real money)
@@ -363,7 +364,7 @@ We save only the newest message and the reply. We take out the sign-in name, ema
 2. Removes wrong details read from the CV in `/profile`: headline, location, jobs, education, skills, certificates and languages.
 3. Chooses what to share in `/settings`.
 4. Can turn off "Save my assistant chats to improve OBHASH" in `/settings`. We stop saving at once and erase the saved chats, which can take a day or more. Basic facts about AI requests, without any words, are still saved.
-5. Downloads their data as a file, with their test answers in words, a list of stored CV files, basic facts about their AI requests, and chats we have not copied to Google BigQuery yet. It leaves out sign-in session records, reminders and the chats already in BigQuery. They can ask us for those.
+5. Downloads their data as a file, with their test answers in words, a list of stored CV files, basic facts about their AI requests, and chats we have not copied to Google BigQuery yet. It leaves out sign-in session records and the chats already in BigQuery. They can ask us for those.
 
 **Admin:** cannot edit a profile. Tells the learner how to do it themselves.
 

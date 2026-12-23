@@ -120,5 +120,7 @@ The public page only shows the sample learner, Nadia R.
 - [ ] Add automatic tests for scoring, test sessions and sharing. The project has none
 - [ ] Run [qa-test-plan.md](qa-test-plan.md) on the live site
 - [ ] Release AI request logging. It is built, but not live: follow "Going live" in [ai-logging-plan.md](ai-logging-plan.md)
+- [x] Study reminders by browser notification: built on 23 Dec 2026
+- [ ] Release reminders: add `VAPID_PUBLIC_KEY` and `VAPID_PRIVATE_KEY` on Vercel, run `npm run db:deploy`, deploy, then send a test on a computer, an Android phone and an iPhone
 - [x] Local language: not planned (decided on 23 Dec 2026). The choices are hidden and the app is in English
 - [x] Payments: decided on 23 Dec 2026 not to take real payments for now. Checkout stays a labelled demo

@@ -122,7 +122,7 @@ Priority: **M** = must (core loop), **S** = should (in MVP if time). Each FR lis
 | FR-16 | Voice mock interview (local-language coach: **not planned**, 23 Dec 2026) | Speaking practice | Speech-to-text, low-bandwidth fallback to text |
 | FR-17 | Plans and payments (Plus, passes) | Pay small amounts with local methods | Demo checkout via **UddoktaPay sandbox** (local mobile wallets); see FR-17 note below |
 | FR-18 | Partner API, webhooks, exports (CSV/PDF) | Institutions integrate results | Auth, rate limits, OpenAPI |
-| FR-19 | Reminders and nudges | Learners keep going | Email or push, scheduled workflows |
+| FR-19 | Reminders and nudges | Learners keep going | Browser push, sent by an hourly job. No email |
 | FR-20 | Partner agent access via MCP | Other AI agents use OBHASH tools | Read-only, per-user consent |
 | FR-21 | Portfolio of work samples | Show practical evidence to employers | From practice tasks |
 | FR-23 | Job matches | See open jobs that fit my verified readiness | Ranked by skill overlap with readiness score; a chat to ask about a job. Adapted from CareerLift job matching |

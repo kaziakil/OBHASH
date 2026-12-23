@@ -28,7 +28,7 @@ We expected six items to be done. Five of them are only started, because we foun
 |---|---|
 | G2 Consent | During sign-up the consent is dated only at the end, the server trusts the browser's word when it reads a CV, and nobody has checked the new text |
 | G3 Minimum age | The server now enforces the answer, but it is only the person's own word, and a lawyer has to check the rules |
-| G6 Copy of data | The export leaves out sign-in session records, reminder choices, and saved chats that are already in Google BigQuery |
+| G6 Copy of data | The export leaves out sign-in session records and saved chats that are already in Google BigQuery |
 | G12 Only what we need | Location is no longer read, and the name and employers are mostly kept from the AI. The webcam value, old test sessions and a few choices are left |
 | G15 Record of data | The record is a draft with open facts, and no lawyer has checked it |
 
@@ -94,7 +94,7 @@ The owner asked for everything that can be built without deleting data. This cod
 | 6 | The full name is taken out of CV text where we find it. Location is not read any more. The assistant does not get the list of employers | Older saved locations stay until the learner removes them. Only the sign-in name is looked for. An employer can still be in the headline or a message | G12 |
 | 7 | A CV file is stored only after reading worked. A replaced file is deleted after the new profile is saved. "Delete CV data" also shows when only a consent or a file is left | A file uploaded but never saved, or a replaced file that could not be deleted, stays until the person deletes their data | G8, G12 |
 | 8 | Learners can remove any wrong detail read from the CV: headline, location, jobs, education, skills, certificates and languages | Nothing | G7 |
-| 9 | The export has questions and answers in words, and every stored CV file, or a note if the file storage cannot be reached | Session records, reminders and saved chats in BigQuery | G6 |
+| 9 | The export has questions and answers in words, and every stored CV file, or a note if the file storage cannot be reached | Session records and saved chats in BigQuery | G6 |
 
 **How it was tested, 23 Dec 2026, all with made-up data:**
 

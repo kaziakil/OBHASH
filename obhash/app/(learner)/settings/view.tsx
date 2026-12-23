@@ -9,11 +9,10 @@ import { Switch } from "@/components/ui/switch";
 import { useAiTextChoice } from "@/lib/profile/ai-text";
 import { useLearnerStore } from "@/store/client/learner-store";
 
-type ToggleKey = "publicVerification" | "employerVisibility" | "reminders" | "agentAccess";
+type ToggleKey = "publicVerification" | "employerVisibility" | "agentAccess";
 const TOGGLES: { key: ToggleKey; label: string; hint: string }[] = [
   { key: "publicVerification", label: "Public verification page", hint: "Let anyone with the link see your verified scores." },
   { key: "employerVisibility", label: "Employer visibility", hint: "Let employers who use OBHASH find your verified profile." },
-  { key: "reminders", label: "Study reminders", hint: "Weekly nudges to stay on your path." },
   { key: "agentAccess", label: "Agent access", hint: "Let an AI assistant you choose read your readiness data." },
 ];
 
@@ -103,11 +102,17 @@ export default function SettingsPage() {
         </ul>
       </section>
 
+      <section className="border bg-card p-4" aria-labelledby="rem-h">
+        <h2 id="rem-h" className="font-heading text-lg font-semibold">Study reminders</h2>
+        <p className="mt-1 text-sm text-muted-foreground">Get a browser notification on the days you choose.</p>
+        <Link href="/reminders" className="mt-1 inline-block text-sm text-primary underline">Set up reminders</Link>
+      </section>
+
       <AssistantChats />
 
       <section className="border bg-card p-4" aria-labelledby="data-h">
         <h2 id="data-h" className="font-heading text-lg font-semibold">Your data</h2>
-        <p className="mt-1 text-sm text-muted-foreground">Your profile, CV details, skills, test results and your choice about assistant chats are saved to your account. Learning progress, portfolio samples and the other settings are stored in this browser.</p>
+        <p className="mt-1 text-sm text-muted-foreground">Your profile, CV details, skills, test results, reminders and your choice about assistant chats are saved to your account. Learning progress, portfolio samples and the other settings are stored in this browser.</p>
         <div className="mt-3 flex flex-wrap gap-2">
           <ExportData label="Export my data (JSON)" />
           <DeleteData />
