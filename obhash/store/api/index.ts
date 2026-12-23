@@ -4,13 +4,11 @@
 
 import skillsJson from "@/store/data/skills.json";
 import demoLearnerJson from "@/store/data/demo-learner.json";
-import pathJson from "@/store/data/path.json";
 import coachJson from "@/store/data/coach-scripts.json";
 import interviewJson from "@/store/data/interview-scripts.json";
 import upliftJson from "@/store/data/uplift.json";
 import ordersJson from "@/store/data/orders.json";
 import portfolioJson from "@/store/data/portfolio.json";
-import { hasPath } from "@/lib/roles/shared";
 import type {
   AssessmentInfo, AssessmentResult, CoachScripts, InterviewAnswerResult, InterviewDelivery, InterviewList, InterviewMode, InterviewScript, InterviewSession, Job, LearnerProfile, LearnerSkill, LearningPath, Order,
   PortfolioItem, Role, RoleDetail, Skill, TestQuestionResponse, TestSessionState, Uplift, UpliftReport,
@@ -119,10 +117,26 @@ export async function extendTestSession(id: string): Promise<TestSessionState> {
 export async function submitTestSession(id: string, integrity: AssessmentResult["integrity"]): Promise<AssessmentResult & { saved: boolean }> {
   return (await testRequest<AssessmentResult & { saved: boolean }>(`${sessionUrl(id)}/submit`, { method: "POST", body: { integrity } })).body;
 }
+/** The signed-in learner's path for a role, or null when the role has none. Asking also starts lessons that are missing. */
 export async function getPath(roleId: string): Promise<LearningPath | null> {
-  // Learning paths are still written by hand, so only those roles have one.
-  if (!hasPath(roleId)) return null;
-  return clone({ ...(pathJson as LearningPath), roleId });
+  const res = await fetch(`/api/path/${encodeURIComponent(roleId)}`, { cache: "no-store" }).catch(() => null);
+  if (res?.status === 404) return null;
+  if (!res?.ok) throw new Error(await errorIn(res));
+  return res.json();
+}
+/** Marks a lesson done or not done, or saves the learner's reflection on it */
+export async function saveLessonProgress(change: { lessonId: string; done?: boolean; reflection?: string }): Promise<void> {
+  const res = await fetch("/api/path/progress", { method: "PUT", headers: { "content-type": "application/json" }, body: JSON.stringify(change) }).catch(() => null);
+  if (!res?.ok) throw new Error(await errorIn(res));
+}
+/** Tells us that something is wrong with a lesson */
+export async function reportLesson(lessonId: string): Promise<void> {
+  const res = await fetch("/api/path/report", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ lessonId }) }).catch(() => null);
+  if (!res?.ok) throw new Error(await errorIn(res));
+}
+async function errorIn(res: Response | null): Promise<string> {
+  if (!res) return "You seem to be offline. Check your connection and try again.";
+  return ((await res.json().catch(() => null)) as { error?: string } | null)?.error ?? "Something went wrong. Try again.";
 }
 /** Whether the learner has a test open now, in any tab or on any device */
 export async function getOpenTest(): Promise<boolean> {

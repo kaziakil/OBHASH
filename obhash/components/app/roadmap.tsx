@@ -11,8 +11,9 @@ type State = "done" | "now" | "later";
 export interface RoadmapProps {
   modules: PathModule[];
   skillNames: Record<string, string>;
-  completed: string[];
   hasBaseline: boolean;
+  /** The re-assessment is open */
+  unlocked: boolean;
   hasReassessment: boolean;
   /** The learner has confirmed at least one skill (CV step done) */
   hasCv: boolean;
@@ -53,7 +54,7 @@ function Reveal({ children, className }: { children: React.ReactNode; className?
   );
 }
 
-export function Roadmap({ modules, skillNames, completed, hasBaseline, hasReassessment, hasCv }: RoadmapProps) {
+export function Roadmap({ modules, skillNames, hasBaseline, unlocked, hasReassessment, hasCv }: RoadmapProps) {
   // Group modules by the gap skill they close, in path order
   const groups: { skillId: string; items: PathModule[] }[] = [];
   for (const m of modules) {
@@ -62,10 +63,9 @@ export function Roadmap({ modules, skillNames, completed, hasBaseline, hasReasse
     else groups.push({ skillId: m.gapSkillId, items: [m] });
   }
   const groupState = (items: PathModule[]): State => {
-    const n = items.filter((m) => completed.includes(m.id)).length;
+    const n = items.filter((m) => !!m.doneAt).length;
     return n === items.length ? "done" : n > 0 || hasBaseline ? "now" : "later";
   };
-  const allDone = modules.length > 0 && modules.every((m) => completed.includes(m.id));
   // The first unfinished group is "now", later ones stay locked
   const firstOpen = groups.findIndex((g) => groupState(g.items) !== "done");
 
@@ -83,7 +83,7 @@ export function Roadmap({ modules, skillNames, completed, hasBaseline, hasReasse
             <Reveal key={g.skillId} className="relative grid grid-cols-[2rem_1fr] gap-x-3 2xl:grid-cols-[1fr_12rem_1fr] 2xl:gap-x-6">
               <div className={cn("order-2 col-start-2 space-y-2 2xl:order-none", left ? "2xl:col-start-1 2xl:row-start-1 2xl:text-right" : "2xl:col-start-3 2xl:row-start-1")}>
                 {g.items.map((m) => {
-                  const ms: State = completed.includes(m.id) ? "done" : st === "later" ? "later" : "now";
+                  const ms: State = !!m.doneAt ? "done" : st === "later" ? "later" : "now";
                   return (
                     <Link key={m.id} href="/path" className={cn("block border px-3 py-1.5 text-xs transition-colors hover:border-primary", ms === "done" ? "border-primary/50 bg-[color-mix(in_oklab,var(--primary)_10%,var(--card))] text-foreground" : ms === "now" ? "bg-card" : "border-dashed bg-card text-muted-foreground")}>
                       {ms === "done" && <Check className="mr-1 inline size-3 text-primary" aria-hidden />}
@@ -103,7 +103,7 @@ export function Roadmap({ modules, skillNames, completed, hasBaseline, hasReasse
           );
         })}
 
-        <Reveal><Milestone state={hasReassessment ? "done" : allDone ? "now" : "later"} href="/reassess" label="Re-assessment" sub="Same skills, new questions, no AI" /></Reveal>
+        <Reveal><Milestone state={hasReassessment ? "done" : unlocked && hasBaseline ? "now" : "later"} href="/reassess" label="Re-assessment" sub="Same skills, new questions, no AI" /></Reveal>
         <Reveal><Milestone state={hasReassessment ? "done" : "later"} href="/uplift" label="Uplift report" sub="Your test scores, before and after" /></Reveal>
       </div></MotionConfig>
     </div>

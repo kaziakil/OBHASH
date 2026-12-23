@@ -1,23 +1,21 @@
 "use client";
 
 import Link from "next/link";
+import { useRouter } from "next/navigation";
 import { ExternalLink } from "lucide-react";
-import { Badge } from "@/components/ui/badge";
+import { LessonCard } from "@/components/path/lesson-card";
+import { NotOnPath, weeksOf, WritingStatus } from "@/components/path/path-status";
 import { Button, buttonVariants } from "@/components/ui/button";
-import { DemoBadge, PageHeader, Stat } from "@/components/app/ui-bits";
-import { cn } from "@/lib/utils";
+import { PageHeader, Stat } from "@/components/app/ui-bits";
 import { useHydrated, useLearnerStore } from "@/store/client/learner-store";
-import { MissingContent } from "@/components/app/test-being-prepared";
-import { usePath, useSkills } from "@/store/queries";
-import type { PathModule } from "@/store/types";
-
-const UNLOCK_AT = 8;
+import { usePath, useRole } from "@/store/queries";
 
 export default function PathPage() {
   const hydrated = useHydrated();
-  const { targetRoleId, completedModuleIds, toggleModule, loadDemoProgress } = useLearnerStore();
-  const path = usePath(targetRoleId ?? "");
-  const skills = useSkills();
+  const router = useRouter();
+  const { targetRoleId, baseline, setBaseline, hadOldPath, dismissOldPath } = useLearnerStore();
+  const role = useRole(targetRoleId ?? "");
+  const query = usePath(targetRoleId ?? "", true);
 
   if (!hydrated) return null;
   if (!targetRoleId) {
@@ -29,89 +27,111 @@ export default function PathPage() {
       </div>
     );
   }
-  if (!path.data) return <MissingContent roleId={targetRoleId} loading={path.isLoading} what="your path" />;
-
-  const modules = path.data.modules;
-  const done = modules.filter((m) => completedModuleIds.includes(m.id)).length;
-  const skillName = (id: string) => skills.data?.find((s) => s.id === id)?.name ?? id;
-  const weeksEnd = Math.max(...modules.map((m) => Number(m.week.split("-").pop())));
-
-  const groups: { key: string; week: string; skillId: string; items: PathModule[] }[] = [];
-  for (const m of modules) {
-    const key = `${m.week}|${m.gapSkillId}`;
-    const g = groups.find((x) => x.key === key);
-    if (g) g.items.push(m); else groups.push({ key, week: m.week, skillId: m.gapSkillId, items: [m] });
+  if (query.isPending) return <div role="status"><p className="text-sm text-muted-foreground">Loading your path…</p></div>;
+  if (query.data === undefined) {
+    return (
+      <>
+        <PageHeader title="We can't open your path right now" />
+        <p role="alert" className="mb-4 text-sm">{query.error?.message}</p>
+        <Button onClick={() => query.refetch()} disabled={query.isFetching}>Try again</Button>
+      </>
+    );
   }
-  const remaining = Math.max(0, UNLOCK_AT - done);
+  const path = query.data;
+  if (!path) {
+    return (
+      <>
+        <PageHeader eyebrow={role.data?.title} title="No lessons for this role yet" intro="Most skills for this role are ones where a wrong lesson could hurt someone. AI does not write those, so there is no learning path. You can still see your gaps and take the re-assessment." />
+        <div className="flex flex-wrap gap-3">
+          <Link href={baseline ? "/readiness" : "/assessment/check"} className={buttonVariants()}>{baseline ? "See my skill gaps" : "Take the baseline test"}</Link>
+          <Link href={`/roles/${targetRoleId}`} className={buttonVariants({ variant: "outline" })}>See the skills for this role</Link>
+        </div>
+      </>
+    );
+  }
+  if (!path.hasBaseline) {
+    return (
+      <>
+        <PageHeader eyebrow={role.data?.title} title="Take the baseline test first" intro={baseline
+          ? "Your result is only in this browser, not on your account. Take the test again and we'll build your path from it."
+          : "We build your path from the skills you score low on, so we need your result first."} />
+        <Button onClick={() => { if (baseline) setBaseline(null); router.push("/assessment/check"); }}>{baseline ? "Take the baseline again" : "Go to the baseline test"}</Button>
+      </>
+    );
+  }
+
+  const { modules, needed, unlocked } = path;
+  const done = modules.filter((m) => m.doneAt).length;
+  const left = Math.max(0, needed - done);
+  const firstOpen = modules.find((m) => !m.doneAt)?.id;
+  const weeks = Math.max(1, ...modules.map((m) => Number(m.week.split("-").pop())));
+  const noGaps = !path.skills.length && !path.noLesson.length && !path.hidden.length;
+  const waiting = path.skills.some((s) => s.state === "writing" || s.state === "tomorrow");
 
   return (
     <div>
       <PageHeader
-        eyebrow="Built from your top gaps"
+        eyebrow={role.data ? `Built from your top gaps · ${role.data.title}` : "Built from your top gaps"}
         title="Your learning path"
-        actions={
-          <>
-            <Button variant="ghost" onClick={loadDemoProgress}>Load demo progress <DemoBadge /></Button>
-            {remaining === 0 ? (
-              <Link href="/reassess" className={buttonVariants()}>Take the re-assessment</Link>
-            ) : (
-              <Button disabled>Take the re-assessment</Button>
-            )}
-          </>
-        }
+        intro={noGaps ? "You scored 70 or more on every skill for this role, so there are no gaps to close. The re-assessment is open when you are ready."
+          : modules.length ? "Open a lesson, read it, then mark it done. Start at the top: your biggest gap comes first." : undefined}
+        actions={unlocked
+          ? <Link href="/reassess" className={buttonVariants()}>Take the re-assessment</Link>
+          : <Button disabled>Take the re-assessment</Button>}
       />
-      {remaining > 0 && <p className="-mt-3 mb-4 text-sm text-muted-foreground">Finish {remaining} more {remaining === 1 ? "module" : "modules"} to unlock the re-assessment ({UNLOCK_AT} of {modules.length} needed).</p>}
+      {!unlocked && modules.length > 0 && (
+        <p className="-mt-3 mb-4 text-sm text-muted-foreground">
+          {left > 0 && `Finish ${left} more ${left === 1 ? "lesson" : "lessons"} to open the re-assessment (${needed} of ${modules.length} needed).`}
+          {waiting && " It opens after all your lessons are written."}
+        </p>
+      )}
+      {hadOldPath && (
+        <div className="mb-4 flex flex-wrap items-center justify-between gap-3 border bg-card p-4 text-sm">
+          <p>Your learning path is new. The old modules are gone, so this one starts from zero. Your test results are safe.</p>
+          <Button size="sm" variant="outline" onClick={dismissOldPath}>OK</Button>
+        </div>
+      )}
+      <WritingStatus path={path} />
 
-      <div className="grid grid-cols-2 gap-3 md:grid-cols-4">
-        <Stat label="Plan" value={`${weeksEnd} weeks`} />
-        <Stat label="Per week" value={`${path.data.weeklyHours} hours`} />
-        <Stat label="Modules" value={`${done} of ${modules.length}`} note="done" />
-        <Stat label="Cost" value="All free" />
-      </div>
+      {modules.length > 0 && (
+        <div className="grid grid-cols-2 gap-3 md:grid-cols-4">
+          <Stat label="Plan" value={`${weeks} ${weeks === 1 ? "week" : "weeks"}`} />
+          <Stat label="Your study time" value={`${path.weeklyHours} h a week`} />
+          <Stat label="Lessons" value={`${done} of ${modules.length}`} note="done" />
+          <Stat label="Cost" value="All free" />
+        </div>
+      )}
 
       <div className="mt-6 space-y-6">
-        {groups.map((g) => {
-          const gd = g.items.filter((m) => completedModuleIds.includes(m.id)).length;
+        {path.skills.map((s) => {
+          const items = modules.filter((m) => m.gapSkillId === s.id);
+          if (!items.length) return null;
           return (
-            <section key={g.key} aria-label={`Weeks ${g.week}, ${skillName(g.skillId)}`} className="border bg-card">
+            <section key={s.id} aria-labelledby={`skill-${s.id}`} className="border bg-card">
               <header className="flex flex-wrap items-center justify-between gap-2 border-b bg-muted/40 px-4 py-3">
-                <h2 className="font-heading text-base font-semibold">Weeks {g.week} · {skillName(g.skillId)}</h2>
-                <span className="text-xs text-muted-foreground">{gd} of {g.items.length} done</span>
+                <h2 id={`skill-${s.id}`} className="font-heading text-base font-semibold">{weeksOf(items)} · {s.name}</h2>
+                <span className="text-xs text-muted-foreground">{items.filter((m) => m.doneAt).length} of {items.length} done</span>
               </header>
-              <ul>
-                {g.items.map((m) => {
-                  const isDone = completedModuleIds.includes(m.id);
-                  const practice = m.kind === "Practice task";
-                  return (
-                    <li key={m.id} className="flex flex-wrap items-center justify-between gap-3 border-b px-4 py-3 last:border-b-0">
-                      <div className="min-w-0 flex-1 basis-60">
-                        <p className={cn("text-sm font-medium transition-colors duration-300", isDone && "text-muted-foreground line-through")}>{m.title}</p>
-                        <p className="mt-1 flex flex-wrap items-center gap-2 text-xs text-muted-foreground">
-                          <span>{m.kind} · {m.minutes} min</span><span>{m.source}</span>
-                          {m.free && <Badge variant="secondary">Free</Badge>}
-                        </p>
-                      </div>
-                      <div className="flex flex-wrap items-center gap-2">
-                        {practice ? (
-                          <Link href={`/coach?module=${m.id}`} className={buttonVariants({ variant: "outline", size: "sm" })}>Practice with coach</Link>
-                        ) : (
-                          <a href={m.url} target="_blank" rel="noopener noreferrer" className={buttonVariants({ variant: "outline", size: "sm" })}>
-                            Open<ExternalLink aria-hidden /><span className="sr-only"> (opens in a new tab)</span>
-                          </a>
-                        )}
-                        <Button size="sm" variant={isDone ? "secondary" : "default"} aria-pressed={isDone} onClick={() => toggleModule(m.id, m.minutes)}>
-                          {isDone ? "Done" : "Mark done"}<span className="sr-only">: {m.title}</span>
-                        </Button>
-                      </div>
-                    </li>
-                  );
-                })}
-              </ul>
+              <ul>{items.map((m) => <LessonCard key={m.id} lesson={m} startOpen={m.id === firstOpen} />)}</ul>
+              {s.links.length > 0 && (
+                <div className="border-t px-4 py-3 text-sm">
+                  <h3 className="font-medium">More to read, free</h3>
+                  <ul className="mt-1 space-y-1">
+                    {s.links.map((l) => (
+                      <li key={l.url}>
+                        <a href={l.url} target="_blank" rel="noopener noreferrer" className="text-primary underline underline-offset-2">{l.title}<ExternalLink className="ml-1 inline size-3" aria-hidden /><span className="sr-only"> (opens in a new tab)</span></a>
+                        <span className="text-muted-foreground"> · {l.source}{l.minutes ? ` · ${l.minutes} min` : ""}</span>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              )}
             </section>
           );
         })}
       </div>
-      <p className="mt-4 text-xs text-muted-foreground">Each link is checked before it is shown.</p>
+      <NotOnPath path={path} />
+      {path.linksCheckedAt && <p className="mt-4 text-xs text-muted-foreground">Links are checked every week. Last check: {new Date(path.linksCheckedAt).toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric" })}.</p>}
     </div>
   );
 }

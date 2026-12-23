@@ -145,7 +145,7 @@ function CoachChat({ moduleId }: { moduleId: string }) {
             <section className="border bg-card p-4" aria-label="Sources">
               <h2 className="text-xs font-semibold uppercase tracking-wide text-muted-foreground">Sources the coach used</h2>
               <ul className="mt-2 space-y-1 text-sm">
-                {sources.map((s) => <li key={s.id}>{s.title} <span className="text-muted-foreground">· {s.source}</span></li>)}
+                {sources.map((s) => <li key={s.id}>{s.title} <span className="text-muted-foreground">· {s.minutes} min</span></li>)}
               </ul>
             </section>
             <p className="border border-dashed p-3 text-xs text-muted-foreground">Not allowed during an assessment. The coach is switched off for every test.</p>

@@ -1,8 +1,5 @@
 // Used by both the server and the browser.
 
-/** Roles with a learning path, which is still written by hand (store/data). */
-const ROLES_WITH_PATH: ReadonlySet<string> = new Set(["junior-data-analyst"]);
-export const hasPath = (roleId: string): boolean => ROLES_WITH_PATH.has(roleId);
 /** Every listed role can be tested: questions come from the database, and AI writes any that are missing on first use (lib/assessment). "Other" has no skills to test. */
 export const hasTest = (roleId: string): boolean => roleId !== OTHER_ROLE_ID;
 

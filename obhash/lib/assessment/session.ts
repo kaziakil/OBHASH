@@ -4,6 +4,7 @@ import { auth } from "@/lib/auth/server";
 import { continueInBackground } from "@/lib/assessment/background";
 import { fullQuestions, testInfo } from "@/lib/assessment/server";
 import { DURATION_MINUTES, EXTEND_MINUTES, NO_BASELINE, type Form, type PrepStatus } from "@/lib/assessment/plan";
+import { reassessLock, startLessons } from "@/lib/path/server";
 import { db } from "@/lib/prisma";
 import type { Prisma, TestSession } from "@/lib/generated/prisma/client";
 import { saveTestResult } from "@/lib/profile/server";
@@ -92,13 +93,15 @@ export async function stateOf(s: TestSession, req?: Request): Promise<SessionSta
 
 /** POST /session: resume the open sitting for role+form, or start one */
 export async function openSession(roleId: string, form: Form, req: Request): Promise<SessionState> {
-  const { learnerId: learner, userId, ageConfirmed } = await learnerId();
+  const { learnerId: learner, ageConfirmed } = await learnerId();
   const r = await roleStatus(roleId, req);
   if (!r) throw new HttpError(404, "This role has no test.");
   if (r.status === "failed" && !r.written[form]) throw new HttpError(404, "This test could not be written. Try again later.");
   if (form === "B") {
-    const base = await db().testResult.findFirst({ where: { roleId, form: "A", learner: { authUserId: userId } }, select: { id: true } });
+    const base = await db().testResult.findFirst({ where: { roleId, form: "A", learnerId: learner }, select: { id: true } });
     if (!base) throw new HttpError(403, NO_BASELINE);
+    const locked = await reassessLock(learner, roleId);
+    if (locked) throw new HttpError(403, locked);
   }
   // Locked per learner+role+form, so two requests at once (a page mounting twice) can't both create a session.
   const session = await db().$transaction(async (tx) => {
@@ -262,5 +265,6 @@ export async function submitSession(id: string, integrity: AssessmentResult["int
     if (!count) throw new HttpError(409, "This test was already submitted.");
     return ok;
   });
+  if (saved && s.form === "A") startLessons(learner, s.roleId);
   return { ...result, saved };
 }

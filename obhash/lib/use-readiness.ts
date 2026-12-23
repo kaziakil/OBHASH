@@ -3,7 +3,7 @@
 import { useMemo } from "react";
 import { cvMatch, rankGaps, readiness } from "@/lib/scoring";
 import { useLearnerStore } from "@/store/client/learner-store";
-import { useRole, useRoleSkills, useSkills } from "@/store/queries";
+import { usePathProgress, useRole, useRoleSkills, useSkills } from "@/store/queries";
 
 /** Readiness numbers for the signed-in learner, computed in the browser from baseline and CV */
 export function useReadiness() {
@@ -28,14 +28,21 @@ export function useReadiness() {
 
 /** The single next action for the sidebar card and dashboard */
 export function useNextStep() {
-  const { confirmedSkills, targetRoleId, baseline, reassessment, completedModuleIds } = useLearnerStore();
+  const { confirmedSkills, targetRoleId, baseline, reassessment } = useLearnerStore();
   const role = useRole(targetRoleId ?? "");
+  const { path, done, left } = usePathProgress(targetRoleId ?? "");
   if (!confirmedSkills.length) return { href: "/cv", label: "Add your CV", hint: "3 minutes" };
   if (!targetRoleId) return { href: "/roles", label: "Pick a target role", hint: "See what employers ask for" };
   // A role without a test must never lead to one. Until the role has loaded, point at the role page too.
   if (!role.data?.hasTest) return { href: role.data === null ? "/roles" : `/roles/${targetRoleId}`, label: role.data === null ? "Choose your role again" : "See the skills for your role", hint: role.data === null ? "That role is no longer listed" : "Your test is being prepared" };
   if (!baseline) return { href: "/assessment/check", label: "Take the baseline assessment", hint: "About 20 minutes, AI off" };
-  if (completedModuleIds.length < 12) return { href: "/path", label: "Continue your learning path", hint: `${completedModuleIds.length} of 12 modules done` };
+  if (!reassessment && path?.hasBaseline && !path.unlocked) {
+    return done.length || path.modules.length
+      ? { href: "/path", label: done.length ? "Continue your learning path" : "Start your learning path", hint: left ? `${done.length} of ${path.needed} lessons done before the re-assessment` : "Your last lessons are being written" }
+      : { href: "/path", label: "Open your learning path", hint: "Your lessons are being written" };
+  }
+  // Still loading, or it could not be loaded: the path page says which. A role without a path (null) goes on to the re-assessment.
+  if (!reassessment && path !== null && !path?.unlocked) return { href: "/path", label: "Open your learning path", hint: "Lessons for your gaps" };
   if (!reassessment) return { href: "/reassess", label: "Take the re-assessment", hint: "Prove your progress, AI off" };
   return { href: "/uplift", label: "See your uplift report", hint: "Your test scores, before and after" };
 }

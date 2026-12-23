@@ -3,7 +3,7 @@ import { sendNotification } from "web-push";
 import { z } from "zod";
 import { db } from "@/lib/prisma";
 import { nextReminder, type Schedule } from "@/lib/reminders/schedule";
-import { hasPath } from "@/lib/roles/shared";
+import { roleHasPath } from "@/lib/path/allowed";
 import { site } from "@/lib/seo";
 
 /** Browser makers' push services. The endpoint comes from the browser and our server posts to it, so no other host is allowed. */
@@ -64,12 +64,12 @@ export async function stopReminder(authUserId: string): Promise<void> {
 type Message = { title: string; body: string; url: string };
 
 /** What to do next. No scores or job names: a notification can show on a locked screen. */
-export function messageFor(roleId: string | null, forms: string[]): Message {
+export function messageFor(roleId: string | null, forms: string[], hasPath: boolean): Message {
   const title = "Time to study";
   if (!roleId) return { title, body: "Choose a target job to see which skills it needs.", url: "/roles" };
   if (!forms.includes("A")) return { title, body: "Take your baseline test to find your skill gaps.", url: "/assessment/check" };
   if (forms.includes("B")) return { title, body: "Look at how far you have come and pick what to practise next.", url: "/uplift" };
-  if (hasPath(roleId)) return { title, body: "Your next learning module is waiting.", url: "/path" };
+  if (hasPath) return { title, body: "Your next lesson is waiting.", url: "/path" };
   return { title, body: "Pick one skill gap from your report and practise it today.", url: "/readiness" };
 }
 
@@ -122,7 +122,8 @@ export async function sendDueReminders(now = new Date()): Promise<SendReport> {
       const { count } = await db().reminder.updateMany({ where: { learnerId: r.learnerId, nextAt: r.nextAt }, data: { nextAt: nextReminder(r as Schedule, now) } });
       if (!count) return;
       if (learner.deletionRequestedAt || now.getTime() - r.nextAt.getTime() > MAX_LATE_MS) { report.skipped++; return; }
-      const message = messageFor(learner.targetRoleId, learner.testResults.filter((t) => t.roleId === learner.targetRoleId).map((t) => t.form));
+      const hasPath = !!learner.targetRoleId && (await roleHasPath(learner.targetRoleId).catch(() => false));
+      const message = messageFor(learner.targetRoleId, learner.testResults.filter((t) => t.roleId === learner.targetRoleId).map((t) => t.form), hasPath);
       for (const result of await Promise.all(learner.pushDevices.map((d) => send(d, message)))) report[result]++;
     }));
   }

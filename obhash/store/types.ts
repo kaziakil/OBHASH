@@ -133,21 +133,57 @@ export interface AssessmentResult {
   integrity: { tabSwitches: number; pastes: number };
 }
 
+/** One lesson or practice task on a learner's path. Lessons are written once per skill and shared. */
 export interface PathModule {
   id: string;
+  /** "1" or "2-3": the weeks it falls in at the learner's weekly hours */
   week: string;
   gapSkillId: string;
   title: string;
-  kind: string;
+  kind: "Lesson" | "Practice task";
   minutes: number;
-  source: string;
-  url: string;
-  free: boolean;
+  why: string;
+  /** Paragraphs with `code` in backticks. Empty for a practice task */
+  body: string;
+  /** The task, for a practice task */
+  practice: string | null;
+  checklist: string[];
+  /** False until a person has read it */
+  reviewed: boolean;
+  /** When the learner marked it done */
+  doneAt: string | null;
+  reflection: string;
+  /** The learner reported a problem with it */
+  reported: boolean;
+}
+export interface PathLink { url: string; title: string; source: string; minutes: number | null }
+export interface PathSkill {
+  id: string;
+  name: string;
+  /** writing: AI is writing its lessons; failed: tried again later; tomorrow: the learner's daily limit is reached */
+  state: "ready" | "writing" | "failed" | "tomorrow";
+  links: PathLink[];
 }
 export interface LearningPath {
   roleId: string;
   weeklyHours: number;
+  /** False until a baseline is saved to the account. Everything below is empty then. */
+  hasBaseline: boolean;
+  /** The gaps this path covers, most urgent first */
+  skills: PathSkill[];
   modules: PathModule[];
+  /** Gaps AI may not write lessons for */
+  noLesson: string[];
+  /** Gaps whose lessons are hidden until a person has checked them */
+  hidden: string[];
+  /** Gaps that come after this path */
+  later: string[];
+  /** How many lessons open the re-assessment */
+  needed: number;
+  /** The re-assessment is open */
+  unlocked: boolean;
+  /** When the oldest shown link was last checked */
+  linksCheckedAt: string | null;
 }
 
 export type AssistLevel = "question" | "hint" | "explain";

@@ -10,14 +10,15 @@ import { useNextStep, useReadiness } from "@/lib/use-readiness";
 import { cn } from "@/lib/utils";
 import { useHydrated, useLearnerStore } from "@/store/client/learner-store";
 import { Roadmap } from "@/components/app/roadmap";
-import { usePath, usePrepareAssessment, useSkills } from "@/store/queries";
+import { useLessonProgress, usePathProgress, usePrepareAssessment, useSkills } from "@/store/queries";
 
 export default function DashboardPage() {
   const hydrated = useHydrated();
-  const { profile, targetRoleId, baseline, reassessment, completedModuleIds, confirmedSkills, minutesSpent, reflections, setReflection } = useLearnerStore();
+  const { profile, targetRoleId, baseline, reassessment, confirmedSkills } = useLearnerStore();
   const next = useNextStep();
   const r = useReadiness();
-  const path = usePath(targetRoleId ?? "");
+  const { path, loading: pathLoading, done, minutes } = usePathProgress(targetRoleId ?? "");
+  const save = useLessonProgress();
   const skills = useSkills();
   const skillNames = Object.fromEntries((skills.data ?? []).map((s) => [s.id, s.name]));
   const [drafts, setDrafts] = useState<Record<string, string>>({});
@@ -26,24 +27,26 @@ export default function DashboardPage() {
 
   if (!hydrated) return null;
 
-  const modules = path.data?.modules ?? [];
+  const modules = path?.modules ?? [];
   const goal = profile?.weeklyHours ?? 5;
   const weeks = modules.length ? Math.max(...modules.map((m) => Number(m.week.split("-").pop()))) : 0;
-  // Minutes of completed modules spread evenly over the weeks of their block
+  // Minutes of finished lessons spread evenly over the weeks of their block
   const hours = Array.from({ length: weeks }, () => 0);
   for (const m of modules) {
-    if (!completedModuleIds.includes(m.id)) continue;
-    const [a, b] = m.week.split("-").map(Number);
+    if (!m.doneAt) continue;
+    const [a, b = a] = m.week.split("-").map(Number); // "1" or "2-3"
     for (let w = a; w <= b; w++) hours[w - 1] += m.minutes / 60 / (b - a + 1);
   }
   const maxH = Math.max(goal * 1.2, ...hours, 1);
-  const recent = [...completedModuleIds].reverse().slice(0, 3).map((id) => modules.find((m) => m.id === id)).filter((m) => !!m);
-  const total = minutesSpent / 60;
+  const recent = [...done].sort((a, b) => b.doneAt!.localeCompare(a.doneAt!)).slice(0, 3);
+  const total = minutes / 60;
 
+  // A role without a path (null) goes from the baseline to the re-assessment.
+  const learned = path === null || !!path?.unlocked;
   const phases = [
     { title: "1 · Know where you stand", state: baseline ? "done" : "now" },
-    { title: "2 · Learn and practise", state: !baseline ? "later" : completedModuleIds.length >= 8 ? "done" : "now" },
-    { title: "3 · Prove it and apply", state: reassessment ? "done" : baseline && completedModuleIds.length >= 8 ? "now" : "later" },
+    { title: "2 · Learn and practise", state: !baseline ? "later" : learned ? "done" : "now" },
+    { title: "3 · Prove it and apply", state: reassessment ? "done" : baseline && learned ? "now" : "later" },
   ];
 
   return (
@@ -67,7 +70,7 @@ export default function DashboardPage() {
 
               <div className="grid grid-cols-2 gap-3">
                 <Stat label="Readiness" value={r.score ?? "Not yet"} note={r.score === null ? (r.role && !r.role.hasTest ? "Test being prepared" : "Take the baseline") : "Retest to see your uplift"} />
-                <Stat label="Modules done" value={`${completedModuleIds.length} / ${modules.length || 12}`} />
+                <Stat label="Lessons done" value={modules.length ? `${done.length} / ${modules.length}` : "–"} />
                 <Stat label="Time spent" value={`${total.toFixed(1)} h`} />
                 <Stat label="Weeks in plan" value={weeks || "–"} />
               </div>
@@ -90,7 +93,7 @@ export default function DashboardPage() {
                       ))}
                     </div>
                   )}
-                  {weeks > 0 && total === 0 && <p className="mt-2 text-xs text-muted-foreground">No study time yet. Your bars fill in as you finish modules.</p>}
+                  {weeks > 0 && total === 0 && <p className="mt-2 text-xs text-muted-foreground">No study time yet. Your bars fill in as you finish lessons.</p>}
                   <div className="mt-1 flex gap-2 text-center text-xs text-muted-foreground" aria-hidden>
                     {hours.map((_, i) => <span key={i} className="flex-1">W{i + 1}</span>)}
                   </div>
@@ -112,28 +115,34 @@ export default function DashboardPage() {
                 <h2 id="rm" className="font-heading text-base font-semibold">Your roadmap</h2>
                 <p className="mb-3 text-xs text-muted-foreground">Filled: done · Outlined: now · Dashed: next. Click a box to open it.</p>
                 {modules.length === 0 ? (
-                  <p className="border bg-card p-4 text-sm text-muted-foreground">Pick a target role and take the baseline to see your roadmap.</p>
+                  <p className="border bg-card p-4 text-sm text-muted-foreground">
+                    {pathLoading && baseline ? "Loading your roadmap…"
+                      : path?.hasBaseline ? <>Your <Link href="/path" className="text-primary underline underline-offset-4">learning path</Link> has no lessons to show yet.</>
+                      : baseline && path === null ? "We have no lessons for this role yet, so there is no roadmap."
+                      : baseline && !path ? <>We couldn&rsquo;t load your roadmap. Open your <Link href="/path" className="text-primary underline underline-offset-4">learning path</Link> to try again.</>
+                      : "Pick a target role and take the baseline to see your roadmap."}
+                  </p>
                 ) : (
                   <div className="border bg-card p-4 md:p-6">
-                    <Roadmap modules={modules} skillNames={skillNames} completed={completedModuleIds} hasBaseline={!!baseline} hasReassessment={!!reassessment} hasCv={confirmedSkills.length > 0} />
+                    <Roadmap modules={modules} skillNames={skillNames} hasBaseline={!!baseline} unlocked={learned} hasReassessment={!!reassessment} hasCv={confirmedSkills.length > 0} />
                   </div>
                 )}
               </section>
               <section className="mt-6" aria-labelledby="rf">
                 <h2 id="rf" className="font-heading text-base font-semibold">Your latest reflections</h2>
-                <p className="mb-3 text-sm text-muted-foreground">Two or three sentences on what you learned in each module.</p>
+                <p className="mb-3 text-sm text-muted-foreground">Two or three sentences on what you learned in each lesson.</p>
                 {recent.length === 0 ? (
-                  <p className="border bg-card p-4 text-sm text-muted-foreground">Finish a module on your <Link href="/path" className="text-primary underline underline-offset-4">learning path</Link> and write a short reflection here.</p>
+                  <p className="border bg-card p-4 text-sm text-muted-foreground">Finish a lesson on your <Link href="/path" className="text-primary underline underline-offset-4">learning path</Link> and write a short reflection here.</p>
                 ) : (
                   <div className="grid gap-3 xl:grid-cols-2">
                     {recent.map((m) => {
-                      const saved = reflections[m.id] ?? "";
+                      const saved = m.reflection;
                       const val = drafts[m.id] ?? saved;
                       return (
                         <div key={m.id} className="border bg-card p-4">
                           <label htmlFor={`rf-${m.id}`} className="text-sm font-medium">{m.title}</label>
-                          <Textarea id={`rf-${m.id}`} rows={3} className="mt-2" value={val} onChange={(e) => setDrafts((d) => ({ ...d, [m.id]: e.target.value }))} placeholder="What did you learn, in your own words?" />
-                          <Button size="sm" variant="outline" className="mt-2" disabled={val.trim() === saved} onClick={() => setReflection(m.id, val.trim())}>
+                          <Textarea id={`rf-${m.id}`} rows={3} maxLength={1000} className="mt-2" value={val} onChange={(e) => setDrafts((d) => ({ ...d, [m.id]: e.target.value }))} placeholder="What did you learn, in your own words?" />
+                          <Button size="sm" variant="outline" className="mt-2" disabled={val.trim() === saved || save.isPending} onClick={() => save.mutate({ lessonId: m.id, reflection: val.trim() })}>
                             {saved && val.trim() === saved ? "Saved" : "Save reflection"}
                           </Button>
                         </div>
@@ -141,6 +150,7 @@ export default function DashboardPage() {
                     })}
                   </div>
                 )}
+                {save.isError && <p role="alert" className="mt-2 text-sm text-destructive">{save.error.message}</p>}
               </section>
         </div>
       </div>

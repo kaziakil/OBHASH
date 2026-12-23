@@ -2,14 +2,15 @@
 
 // Screens read server-side data only through these hooks, never by importing JSON or calling store/api directly.
 import { useEffect, useMemo } from "react";
-import { keepPreviousData, useQuery, useQueryClient } from "@tanstack/react-query";
+import { keepPreviousData, useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { buildSkillIndex } from "@/lib/skills/match";
 import {
   getAssessment, prepareAssessment, getCoachScripts, getDemoLearner, getInterview, getJobs, getOrders, getPath,
-  getNearRoles, getOpenTest, getPortfolio, getRole, getSkills, searchRoles, getSampleUplift, getUplift,
+  getNearRoles, getOpenTest, getPortfolio, getRole, getSkills, searchRoles, getSampleUplift, getUplift, reportLesson, saveLessonProgress,
 } from "@/store/api";
 import { useLearnerStore } from "@/store/client/learner-store";
 import { queryKeys } from "@/store/queries/keys";
+import type { LearningPath, PathModule } from "@/store/types";
 
 /** Roles matching the text, or the main roles when it is empty. Keeps the last result while typing. */
 export function useRoleSearch(query: string) {
@@ -59,8 +60,52 @@ export function useAssessment(roleId: string, form: "A" | "B" = "A") {
     },
   });
 }
-export function usePath(roleId: string) {
-  return useQuery({ queryKey: queryKeys.path(roleId), queryFn: () => getPath(roleId), enabled: Boolean(roleId) });
+/** The learner's own path, or null data when the role has none. `watch` keeps asking while lessons are being written. */
+export function usePath(roleId: string, watch = false) {
+  // The key holds the user and the baseline, so another account or a new result never shows an old path.
+  const userId = useLearnerStore((s) => s.ownerUserId);
+  const baseline = useLearnerStore((s) => s.baseline?.takenAt);
+  return useQuery({
+    queryKey: queryKeys.path(roleId, userId ?? "", baseline), queryFn: () => getPath(roleId), enabled: Boolean(roleId && userId), staleTime: 5_000,
+    refetchInterval: (q) => (watch && q.state.data?.skills.some((s) => s.state === "writing") ? 5_000 : false),
+  });
+}
+/** How far the learner is on their path */
+export function usePathProgress(roleId: string) {
+  const { data, isPending, isError } = usePath(roleId);
+  return useMemo(() => {
+    const done = (data?.modules ?? []).filter((m) => m.doneAt);
+    return {
+      /** Undefined while loading, null when the role has no path */
+      path: data, loading: isPending && !isError, done,
+      minutes: done.reduce((n, m) => n + m.minutes, 0),
+      left: Math.max(0, (data?.needed ?? 0) - done.length),
+    };
+  }, [data, isPending, isError]);
+}
+/** Changes one lesson on every copy of the path in the cache */
+function useEditLesson() {
+  const client = useQueryClient();
+  return {
+    edit: (id: string, change: Partial<PathModule>) => client.setQueriesData<LearningPath | null>({ queryKey: ["path"] },
+      (p) => p && { ...p, modules: p.modules.map((m) => (m.id === id ? { ...m, ...change } : m)) }),
+    refresh: () => client.invalidateQueries({ queryKey: ["path"] }),
+  };
+}
+/** Saves "done" or a reflection to the account */
+export function useLessonProgress() {
+  const { edit, refresh } = useEditLesson();
+  return useMutation({
+    mutationFn: saveLessonProgress,
+    onSuccess: (_, { lessonId, done, reflection }) => {
+      edit(lessonId, { ...(done !== undefined && { doneAt: done ? new Date().toISOString() : null }), ...(reflection !== undefined && { reflection: reflection.trim() }) });
+      return refresh(); // the server decides if the re-assessment is open now
+    },
+  });
+}
+export function useReportLesson() {
+  const { edit } = useEditLesson();
+  return useMutation({ mutationFn: reportLesson, onSuccess: (_, id) => edit(id, { reported: true }) });
 }
 /** Whether a test is open. Never served from an old answer: asked on every visit, on coming back to the tab, and while the page stays open. */
 export function useOpenTest() {
