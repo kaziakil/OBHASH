@@ -1,6 +1,6 @@
 # Docs index
 
-Every markdown file in the project (`obhash/`), except the installed skills in `.claude/`. Update it when you add, rename or remove a `.md`. Updated 23 Dec 2026.
+Every markdown file in the project (`obhash/`), except the installed skills in `.claude/`. Update it when you add, rename or remove a `.md`. Updated 24 Dec 2026.
 
 | Folder | What is in it |
 |---|---|
@@ -20,6 +20,7 @@ Every markdown file in the project (`obhash/`), except the installed skills in `
 | [recall-plan.md](planning/recall-plan.md) | Measuring and improving role search | Active, latest work not live |
 | [on-demand-questions-plan.md](planning/on-demand-questions-plan.md) | AI writes test questions when a role is chosen | Partly built |
 | [qa-test-plan.md](planning/qa-test-plan.md) | Manual browser tests and their results | Active |
+| [static-features/](planning/static-features/init.md) | 13 plans, one for each static feature, with the build order | Plans, not built. 2 are ignored for now |
 | [implementation-plan.md](planning/implementation-plan.md) | Stage 1 plan for the static screens | Done, kept as history |
 
 ## product/

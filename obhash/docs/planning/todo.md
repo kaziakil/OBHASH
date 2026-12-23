@@ -26,6 +26,26 @@ In this order:
 5. **Learning path for every role** (step 4). Today a nurse gets a test, then has no path to follow.
 6. **Real public result page** (step 5).
 
+## Static features right now
+
+Each links to its plan. Build order and what to fix first: [static-features/init.md](static-features/init.md).
+
+| # | Static feature |
+|---|---|
+| 1 | [Learning path](static-features/01-learning-path.md) |
+| 2 | [Coach](static-features/02-coach.md) |
+| 3 | [Text mock interview](static-features/03-text-interview.md) |
+| 4 | [Voice mock interview](static-features/04-voice-interview.md) |
+| 5 | [Video mock interview](static-features/05-video-interview.md) |
+| 6 | [Junior Data Analyst test questions](static-features/06-junior-data-analyst-test.md) |
+| 7 | [Public result page](static-features/07-public-result-page.md) |
+| 8 | [Sample uplift report](static-features/08-uplift-report.md) |
+| 9 | [Job matches](static-features/09-job-matches.md) |
+| 10 | [CV builder](static-features/10-cv-builder.md) |
+| 11 | [Portfolio sample items](static-features/11-portfolio.md) |
+| 12 | [Plans, checkout and purchase history](static-features/12-plans-and-checkout.md) (ignore) |
+| 13 | [Agent access](static-features/13-agent-access.md) (ignore) |
+
 ## 1. Dynamic target role
 
 Full plan: [dynamic-target-role-plan.md](dynamic-target-role-plan.md).
