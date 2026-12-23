@@ -1,22 +1,15 @@
 import "server-only";
 import { db } from "@/lib/prisma";
+import { trusted } from "@/lib/path/trusted";
 
-// Checks the free pages in the Resource table. People add them (scripts/review-lessons.mjs), never AI.
+// Checks the free pages in the Resource table. They come from data/lessons (scripts/seed-lessons.mjs)
+// or from a person (scripts/review-lessons.mjs). The free model never adds one.
 
 /** A link is hidden after this many failed checks in a row */
 export const HIDE_AFTER = 2;
-const TRUSTED = ["learn.microsoft.com", "support.microsoft.com", "developer.mozilla.org", "www.freecodecamp.org", "www.khanacademy.org", "docs.python.org", "pandas.pydata.org", "www.postgresql.org"];
 const TIMEOUT_MS = 8_000;
 const RUN_MS = 45_000;
 const AT_ONCE = 5;
-
-/** https, on the trusted list, and not only a site's home page */
-export function trusted(address: string): boolean {
-  try {
-    const u = new URL(address);
-    return u.protocol === "https:" && !u.port && !u.username && TRUSTED.includes(u.hostname) && u.pathname.replace(/\/+$/, "") !== "";
-  } catch { return false; }
-}
 
 /** Opens a page and follows up to 3 redirects by hand, so a page can't send us to a site that is not trusted. */
 async function works(address: string): Promise<boolean> {
