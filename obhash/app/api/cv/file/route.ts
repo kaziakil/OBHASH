@@ -4,7 +4,7 @@ import { dropConsentProof } from "@/lib/cv/consent-proof";
 import { cvFolder, ownsCvPath } from "@/lib/cv/file-owner";
 import { requireCvConsent } from "@/lib/cv/require-consent";
 import { attachment, personFileName } from "@/lib/file-name";
-import { deleteCvFiles, storageConfigured as configured } from "@/lib/cv/storage";
+import { MAX_CV_FILES, cvFolderFull, deleteCvFiles, storageConfigured as configured } from "@/lib/cv/storage";
 import { requireLearner } from "@/lib/profile/access";
 import { savedCvPath, withdrawCv } from "@/lib/profile/server";
 
@@ -80,6 +80,7 @@ export async function POST(req: Request) {
   if (!kind) return fail("Only PDF, Word (.docx) or text files can be kept.", 415);
 
   try {
+    if (await cvFolderFull(userId)) return fail(`You already have ${MAX_CV_FILES} CV files. Use "Delete CV data" on your profile first.`, 409);
     const blob = await put(`${cvFolder(userId)}cv.${kind.ext}`, Buffer.from(bytes), {
       access: "private",
       addRandomSuffix: true,
@@ -87,7 +88,7 @@ export async function POST(req: Request) {
     });
     return Response.json({ pathname: blob.pathname, size: bytes.length, type: kind.ext, uploadedAt: new Date().toISOString() });
   } catch (e) {
-    console.error("[cv-file] upload failed:", (e as Error).message);
+    console.error("[cv-file] upload failed:", (e as Error).name);
     return fail("We couldn't keep your file. Your skills were still read.", 502);
   }
 }

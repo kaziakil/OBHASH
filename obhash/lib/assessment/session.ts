@@ -27,10 +27,10 @@ export const fail = (status: number, error: string) => Response.json({ error }, 
 /** Turns thrown HttpErrors into their response; anything else is logged by type only and becomes a 503 */
 export function errorResponse(e: unknown, what: string): Response {
   if (e instanceof HttpError) return fail(e.status, e.message);
-  // Prisma errors can quote saved values, so only their type is logged; plain code errors (TypeError…) are safe to show.
+  // Database errors can quote saved values, so only their type is logged; mistakes in our own code are safe to show.
   const err = e as Error & { code?: string };
-  const prisma = err?.name?.startsWith("Prisma");
-  console.error(`[assessment] ${what}`, err?.name, err?.code ?? "", prisma ? "" : String(err?.message ?? "").slice(0, 200));
+  const ours = e instanceof TypeError || e instanceof ReferenceError || e instanceof RangeError;
+  console.error(`[assessment] ${what}`, err?.name, err?.code ?? "", ours ? err.message.slice(0, 200) : "");
   return fail(503, "The test is not available right now.");
 }
 

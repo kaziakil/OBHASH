@@ -1,6 +1,7 @@
 import { connection } from "next/server";
 import { z } from "zod";
 import { errorResponse, fail, headers, submitSession } from "@/lib/assessment/session";
+import { readJson } from "@/lib/request";
 
 // Ends the sitting: scores the questions the learner was served, with the answers stored on the server, and saves the result.
 // Pages opened before the webcam value was dropped still send it; it is left out here.
@@ -11,7 +12,7 @@ const bodySchema = z.object({
 export async function POST(req: Request, ctx: RouteContext<"/api/assessment/session/[id]/submit">) {
   await connection();
   const { id } = await ctx.params;
-  const parsed = bodySchema.safeParse(await req.json().catch(() => null));
+  const parsed = bodySchema.safeParse(await readJson(req));
   if (!parsed.success) return fail(400, "Invalid request.");
   try {
     return Response.json(await submitSession(id, parsed.data.integrity), { headers });

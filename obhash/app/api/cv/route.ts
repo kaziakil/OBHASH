@@ -26,6 +26,7 @@ export const maxDuration = 30;
 // count (lib/ai/rate-limit.ts) has a slot for it.
 const MODELS = ["inference-net/schematron-v2-turbo", NEMOTRON] as const;
 const MAX_TEXT = 20_000;
+const MAX_BODY = 150_000; // JSON can write one character as six
 
 
 const EDUCATION = ["Higher secondary", "Diploma", "Bachelor's degree", "Master's degree"] as const;
@@ -208,6 +209,7 @@ function limited(key: string) {
 }
 
 const fail = (error: string, status: number) => Response.json({ error }, { status });
+const TOO_LONG = "That CV is too long. Paste the main parts (skills, experience, education).";
 const bodySchema = z.object({ text: z.string().min(40).max(MAX_TEXT), consent: z.literal(true), ageConfirmed: z.boolean().optional() });
 
 /** The gateway's rate limit was reached */
@@ -279,11 +281,13 @@ export async function POST(req: Request) {
   if (limited(ip)) return fail("Too many tries. Wait a minute and try again.", 429);
 
   let body: unknown;
-  try { body = await req.json(); } catch { return fail("Invalid request.", 400); }
+  const raw = await req.text().catch(() => "");
+  if (raw.length > MAX_BODY) return fail(TOO_LONG, 413);
+  try { body = JSON.parse(raw); } catch { return fail("Invalid request.", 400); }
   const parsed = bodySchema.safeParse(body);
   if (!parsed.success) {
     const tooLong = parsed.error.issues.some((i) => i.code === "too_big");
-    return fail(tooLong ? "That CV is too long. Paste the main parts (skills, experience, education)." : "Invalid request.", tooLong ? 413 : 400);
+    return fail(tooLong ? TOO_LONG : "Invalid request.", tooLong ? 413 : 400);
   }
 
   const who = await requireLearner(parsed.data.ageConfirmed);
