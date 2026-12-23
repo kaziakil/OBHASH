@@ -60,7 +60,7 @@ Every markdown file in the project (`obhash/`), except the installed skills in `
 | [s4-security-page.md](compliance/s4-security-page.md) | S4: how people report a security problem | Built, not live |
 | [s5-owasp-asvs.md](compliance/s5-owasp-asvs.md) | S5: security self-check | Not started |
 | [s6-wcag-2.2.md](compliance/s6-wcag-2.2.md) | S6: the 6 extra accessibility checks | Done, self-tested |
-| [s7-accessibility-report.md](compliance/s7-accessibility-report.md) | S7: accessibility report for buyers | Not started, waits for WCAG |
+| [s7-accessibility-report.md](compliance/s7-accessibility-report.md) | S7: self-assessed accessibility report | Built, not live |
 | [s8-eu-ai-act.md](compliance/s8-eu-ai-act.md) | S8: questions for a lawyer | To check |
 | [s9-soc-2.md](compliance/s9-soc-2.md) | S9: our own security controls, policies and records | Period running until 22 Jun 2027 |
 

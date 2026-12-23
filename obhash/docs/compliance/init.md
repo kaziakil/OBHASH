@@ -14,7 +14,7 @@ The S numbers are the order to work in. The exception is S8, which goes with the
 | [S4: Security page](s4-security-page.md) | 🟡 Partly | 6 of 9 steps. Built, not live yet | Deploy it, then send a test report. Name a backup person | Team, Build | Nothing until it is live |
 | [S5: OWASP ASVS level 1](s5-owasp-asvs.md) | ❌ Missing | 0 of 17 areas checked | Check the first area | Build | Nothing yet |
 | [S6: WCAG 2.2 AA](s6-wcag-2.2.md) | ✅ Done | 6 of 6 checks passed our own test | Check again when a page gets a new sticky bar, pop-up, form or small button | Build | "Designed for WCAG 2.2 AA" |
-| [S7: Accessibility report](s7-accessibility-report.md) | ❌ Missing | 0 of 10 steps | Wait until WCAG 2.1 is finished | Build, Team, Expert | Nothing yet |
+| [S7: Accessibility report](s7-accessibility-report.md) | 🟡 Partly | Report built: 44 supported, 6 partly, 0 not, 5 not applicable. Not live yet | Deploy it. Write down who did the NVDA and VoiceOver tests | Build, Team | Nothing until it is live |
 | [S8: EU AI Act](s8-eu-ai-act.md) | 🔍 To check | 0 of 9 steps | Send the 3 questions to a lawyer | Expert, Team, Build | Nothing yet |
 | [S9: SOC 2](s9-soc-2.md) | 🟡 Partly | 5 of 12 steps. The Type 2 period runs from 23 Dec 2026 to 22 Jun 2027 | Deploy it, then do the "Open" list in the file | Team, Build | "We run our own security controls, based on the SOC 2 criteria" |
 
