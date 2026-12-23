@@ -2,7 +2,7 @@
 
 We measure how well the role search finds the right job, then improve it one step at a time. A change stays only if the score goes up.
 
-**Status, 23 Dec 2026:** the test, spelling correction and our own word list are built on `develop-recall`. Nothing is live. A person still has to review the correct answers, so all scores are drafts.
+**Status, 23 Dec 2026:** the test, spelling correction, our own word list and a better order for "teacher" are built on `develop-recall`. Nothing is live. A person still has to review the correct answers, so all scores are drafts.
 
 ## Words we use
 
@@ -51,13 +51,15 @@ Recall@5 is lower than "a correct job in the top 5" because many searches have s
 
 **First test, recall@5** (use it to notice when a change breaks something):
 
-| | Original | With spelling correction | With the word list |
-|---|---|---|---|
-| `title` | 87% | 87% | 95% |
-| `everyday` | 36% | 41% | 94% |
-| `typo` | 0% | 79% | 85% |
-| `local` | 10% | 10% | 99% |
-| **All** | **33%** | **52%** | **93%** |
+| | Original | With spelling correction | With the word list | With the new order |
+|---|---|---|---|---|
+| `title` | 87% | 87% | 95% | 98% |
+| `everyday` | 36% | 41% | 94% | 94% |
+| `typo` | 0% | 79% | 85% | 88% |
+| `local` | 10% | 10% | 99% | 99% |
+| **All** | **33%** | **52%** | **93%** | **95%** |
+
+The new order did not change the blind test's recall@5 (60%) or "a correct job in the top 5" (81%).
 
 ## Steps
 
@@ -67,12 +69,14 @@ Recall@5 is lower than "a correct job in the top 5" because many searches have s
 - [x] **4. Spelling correction:** if a search finds nothing, each unknown word is replaced by the closest word in our job titles. It only runs when nothing was found
 - [ ] **5. Review the correct answers** and the words in `local-words.ts` (a person who knows Bangla). Then set `reviewed` to `true` in the test file and score again
 - [x] **6. Local and everyday words:** `lib/roles/local-words.ts` has names ("darji", "দর্জি") and plain descriptions for 225 of the 922 jobs. Bangla script also works now: before, the search removed every Bangla letter. Words like "job" and "want to" are ignored when the full text finds nothing
-- [ ] **7. Better order for broad words:** "teacher" shows university teachers before school teachers
+- [x] **7. Better order for "teacher":** school teachers now come before university teachers. Equal matches are sorted by title length, and we now ignore "Except ..." in a title and put ", Postsecondary" titles last. Still open: "driver" does not show truck drivers in the top 5, and "engineer" shows engineering teachers first
 - [ ] **8. Search by meaning:** for everyday descriptions that no word list covers. 9 of the 35 in the blind test still find nothing. Use `pgvector` in our Neon database, not a separate vector database. It needs an AI model to turn text into numbers, so check cost and privacy first
 
 ## Tried and dropped
 
 - **Preferring words of the same length** when two corrections are equally close. It fixed "laywer" but broke a search in the check part. The total did not change.
+
+- **Putting every "Except ..." title first.** It moved school teachers up as well, but put unusual jobs at the top for "engineer", "clerk" and "operator".
 
 ## Known limits
 

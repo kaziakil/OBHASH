@@ -37,6 +37,12 @@ export function searchRoles(roles: Searchable[], query: string, limit = 20): Hit
   return fixed ? find(roles, fixed, limit) : [];
 }
 
+/**
+ * Equal matches are sorted by title length, shortest first. "Except ..." only narrows a title, so it does not count.
+ * University teachers come last: there is one for each subject, and they would hide the school teachers.
+ */
+const sortLength = (title: string) => norm(title.split(", Except ")[0]).length + (title.endsWith(", Postsecondary") ? 1000 : 0);
+
 function find(roles: Searchable[], q: string, limit: number): Hit[] {
   const tokens = q.split(" ");
   const scored: { hit: Hit; tier: number; len: number; title: string }[] = [];
@@ -65,7 +71,7 @@ function find(roles: Searchable[], q: string, limit: number): Hit[] {
         if (tokens.every((t) => about.some((w) => w.startsWith(t)))) tier = 8;
       }
     }
-    if (tier >= 0) scored.push({ hit: { id: r.id, matchedTitle }, tier, len: title.length, title: r.title });
+    if (tier >= 0) scored.push({ hit: { id: r.id, matchedTitle }, tier, len: sortLength(r.title), title: r.title });
   }
   return scored
     .sort((a, b) => a.tier - b.tier || a.len - b.len || a.title.localeCompare(b.title))
