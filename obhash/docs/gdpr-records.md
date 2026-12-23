@@ -224,7 +224,7 @@ Backups may still hold deleted data for a time. For BigQuery it is up to 14 days
 | Email | Yes | Sign-in, and matching requests to an account |
 | Photo from Google | No | It comes with Google sign-in, and we found no page in the app that shows it. Check whether we can leave it out |
 | Status, education, weekly hours | Yes | Used for planning and advice |
-| Language | Not yet | Only English works. Keep it only if a second language is coming |
+| Language | No | Only English works and no second language is planned (23 Dec 2026). The choice is hidden, but the field is still saved as "en" |
 | Target role, skill order, skills | Yes | Basis of the gap report |
 | CV headline, jobs, education, skills | Mostly | Used for advice. The assistant gets the headline, job titles, dates and skills, but no longer the list of employers. A headline can still name one |
 | CV location | No | We stopped reading it on 23 Dec 2026. Older values stay until the learner removes them |

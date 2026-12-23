@@ -39,7 +39,7 @@ Product requirements, written generically:
 - **Local payment methods:** mobile wallets and local bank payments, not only international cards. The demo checkout uses the UddoktaPay sandbox (FR-17).
 - **Pay-as-you-go:** one-off passes for people who avoid subscriptions.
 - **Mobile-first and low-bandwidth:** text-first, light pages, works on mid-range phones and unstable connections (NFR-01).
-- **Local-language support:** UI and coach in the learner's own language (FR-16, Next).
+- **Local-language support:** not planned (decided 23 Dec 2026).
 - **Local relevance:** roles and demand data reflect local job posts, with international taxonomies as the backbone.
 - **Free learning first:** paths prefer free or low-cost resources (FR-06).
 

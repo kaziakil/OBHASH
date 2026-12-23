@@ -44,7 +44,7 @@ const PAGE_GUIDE: Record<string, string> = {
   "/coach": "Coach: practise a task with step-by-step help: 'Give me a hint', 'Explain it'. Help used is recorded.",
   "/interview": "Text mock interview: answer questions, get a rubric score. Practice only.",
   "/jobs": "Job matches ranked by skills you have; shows skills to close per job.",
-  "/settings": "Settings: profile, language, public result page, employer visibility, study reminders, saved assistant chats on or off, agent access, download or delete your data, close your account.",
+  "/settings": "Settings: profile, public result page, employer visibility, study reminders, saved assistant chats on or off, agent access, download or delete your data, close your account.",
 };
 // Always sent (short): lets the assistant introduce OBHASH and say why it is worth using.
 const ABOUT = `OBHASH SkillBridge turns your CV into a clear plan for one job: it finds the skills you have, ranks the gaps by what employers ask for, gives a free learning path with a coach that hints before it explains, then checks you with a short AI-free test. Why it matters: AI helps you learn, but it switches off for tests, so your readiness score shows what you can do on your own and employers can trust it. You can share a verified result anyone can check. Free to start; a CV and about 30 minutes is enough.

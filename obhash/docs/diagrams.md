@@ -32,7 +32,7 @@ mindmap
       FR-13 Institution dashboard
       FR-14 Employer view
       FR-15 Regional demand insights
-      FR-16 Voice and local language
+      FR-16 Voice
       FR-17 Plans and payments
       FR-18 Partner API and exports
       FR-19 Reminders

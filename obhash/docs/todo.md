@@ -120,4 +120,5 @@ The public page only shows the sample learner, Nadia R.
 - [ ] Add automatic tests for scoring, test sessions and sharing. The project has none
 - [ ] Run [qa-test-plan.md](qa-test-plan.md) on the live site
 - [ ] Release AI request logging. It is built, but not live: follow "Going live" in [ai-logging-plan.md](ai-logging-plan.md)
-- [ ] Take real payments, or hide the paid plans
+- [x] Local language: not planned (decided on 23 Dec 2026). The choices are hidden and the app is in English
+- [x] Payments: decided on 23 Dec 2026 not to take real payments for now. Checkout stays a labelled demo

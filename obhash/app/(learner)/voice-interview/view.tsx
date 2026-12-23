@@ -22,12 +22,6 @@ interface Recognition {
 }
 type RecognitionCtor = new () => Recognition;
 
-const LANGUAGES = [
-  { label: "English", code: "en-US" },
-  { label: "বাংলা", code: "bn-BD" },
-  { label: "Hindi", code: "hi-IN" },
-  { label: "Urdu", code: "ur-PK" },
-];
 
 interface Sent { question: string; answer: string; feedback: string; clarity: number; evidence: number; wpm: number }
 
@@ -35,7 +29,6 @@ export default function VoiceInterviewPage() {
   const { targetRoleId } = useLearnerStore();
   const interview = useInterview(targetRoleId ?? "");
   const [idx, setIdx] = useState(0);
-  const [lang, setLang] = useState("en-US");
   const [supported, setSupported] = useState(true);
   const [listening, setListening] = useState(false);
   const [level, setLevel] = useState(0);
@@ -72,7 +65,7 @@ export default function VoiceInterviewPage() {
     if (!Ctor) return;
     setNote("");
     const r = new Ctor();
-    r.lang = lang; r.continuous = true; r.interimResults = true;
+    r.lang = "en-US"; r.continuous = true; r.interimResults = true;
     const base = transcript ? transcript.trim() + " " : "";
     r.onresult = (e) => {
       let text = "";
@@ -152,15 +145,6 @@ export default function VoiceInterviewPage() {
             <h2 className="mt-2 font-heading text-lg font-semibold">{questions[idx]}</h2>
 
             <div className="mt-4 flex flex-wrap items-end gap-3">
-              <div className="grid gap-1.5">
-                <Label htmlFor="vi-lang">Language</Label>
-                <select
-                  id="vi-lang" value={lang} onChange={(e) => setLang(e.target.value)} disabled={listening}
-                  className="h-9 border border-input bg-background px-2 text-sm focus-visible:outline-2 focus-visible:outline-ring"
-                >
-                  {LANGUAGES.map((l) => <option key={l.code} value={l.code} lang={l.code === "bn-BD" ? "bn" : undefined}>{l.label}</option>)}
-                </select>
-              </div>
               {supported && (
                 listening
                   ? <Button variant="destructive" onClick={stop}><SquareIcon /> Stop</Button>
@@ -178,7 +162,7 @@ export default function VoiceInterviewPage() {
             <div className="mt-4 grid gap-1.5">
               <Label htmlFor="vi-answer">Your answer {supported ? "(edit the transcript before sending)" : "(type it here)"}</Label>
               <Textarea
-                id="vi-answer" lang={lang} rows={5} value={current ? current.answer : transcript} disabled={Boolean(current)}
+                id="vi-answer" rows={5} value={current ? current.answer : transcript} disabled={Boolean(current)}
                 onChange={(e) => setTranscript(e.target.value)} onKeyDown={(e) => { if (e.key === "Enter" && (e.ctrlKey || e.metaKey) && !listening) { e.preventDefault(); send(); } }} aria-keyshortcuts="Control+Enter Meta+Enter" placeholder="Your words appear here"
               />
             </div>

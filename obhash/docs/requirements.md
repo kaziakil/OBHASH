@@ -119,7 +119,7 @@ Priority: **M** = must (core loop), **S** = should (in MVP if time). Each FR lis
 | FR-13 | Institution / cohort dashboard | Universities and training centers prove program outcomes | Aggregate uplift, privacy-protected |
 | FR-14 | Employer view of verified-ready candidates | Hire people who are really ready | Opt-in profiles, consent per employer |
 | FR-15 | Regional demand insights and 5-year outlook | Agencies plan reskilling | Warehouse analytics over job posts |
-| FR-16 | Voice mock interview and local-language coach | Speaking practice, comfort in own language | Speech-to-text, low-bandwidth fallback to text |
+| FR-16 | Voice mock interview (local-language coach: **not planned**, 23 Dec 2026) | Speaking practice | Speech-to-text, low-bandwidth fallback to text |
 | FR-17 | Plans and payments (Plus, passes) | Pay small amounts with local methods | Demo checkout via **UddoktaPay sandbox** (local mobile wallets); see FR-17 note below |
 | FR-18 | Partner API, webhooks, exports (CSV/PDF) | Institutions integrate results | Auth, rate limits, OpenAPI |
 | FR-19 | Reminders and nudges | Learners keep going | Email or push, scheduled workflows |

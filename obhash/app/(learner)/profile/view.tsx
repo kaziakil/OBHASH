@@ -102,12 +102,11 @@ export default function ProfilePage() {
   const [status, setStatus] = useState<LearnerProfile["status"]>(profile?.status ?? "student");
   const [education, setEducation] = useState(profile?.education ?? "Bachelor's degree");
   const [weeklyHours, setWeeklyHours] = useState(profile?.weeklyHours ?? 5);
-  const [language, setLanguage] = useState(profile?.language ?? "en");
   const [saved, setSaved] = useState(false);
 
   function save(e: React.FormEvent) {
     e.preventDefault();
-    updateProfile({ name: name.trim() || profile?.name || "Learner", status, education, weeklyHours, language });
+    updateProfile({ name: name.trim() || profile?.name || "Learner", status, education, weeklyHours });
     setSaved(true);
   }
 
@@ -295,13 +294,6 @@ export default function ProfilePage() {
             <div className="grid grid-cols-2 gap-2 sm:grid-cols-4">
               {hours.map((h) => <Choice key={h} checked={weeklyHours === h} onClick={() => { setWeeklyHours(h); setSaved(false); }}>{h} hours</Choice>)}
             </div>
-          </div>
-          <div className="space-y-2 sm:max-w-xs">
-            <Label htmlFor="lang">Preferred language</Label>
-            <select id="lang" className={selectCls} value={language} onChange={(e) => setLanguage(e.target.value)}>
-              <option value="en">English</option>
-              <option value="local" disabled>Local language (coming soon)</option>
-            </select>
           </div>
           <div className="flex flex-wrap items-center gap-3">
             <Button type="submit" size="lg" className="h-11 px-6">Save changes</Button>

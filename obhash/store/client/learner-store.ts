@@ -14,7 +14,6 @@ export interface Settings {
   employerVisibility: boolean;
   reminders: boolean;
   agentAccess: boolean;
-  language: string;
 }
 
 /** Everything a learner does for one target role. Each role keeps its own copy. */
@@ -109,7 +108,7 @@ interface LearnerState {
 }
 
 const defaultSettings: Settings = {
-  publicVerification: false, employerVisibility: false, reminders: true, agentAccess: false, language: "en",
+  publicVerification: false, employerVisibility: false, reminders: true, agentAccess: false,
 };
 
 const initialState = {
