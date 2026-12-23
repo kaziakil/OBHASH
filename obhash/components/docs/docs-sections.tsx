@@ -6,7 +6,6 @@ import { useState } from "react";
 import { OnetCredit } from "@/components/app/onet-credit";
 import { ArrowRight, Check, X as XIcon, type LucideIcon } from "lucide-react";
 import skills from "@/store/data/skills.json";
-import assessments from "@/store/data/assessments.json";
 import path from "@/store/data/path.json";
 import jobs from "@/store/data/jobs.json";
 import uplift from "@/store/data/uplift.json";
@@ -15,13 +14,13 @@ export type Group = "Pitch" | "Technical";
 export type Section = { id: string; group: Group; label: string; title: string; body: React.ReactNode };
 
 /* ---------- live figures, read from the same JSON the app runs on ---------- */
-const items = Object.values(assessments.forms).reduce((n, f) => n + f.length, 0);
 export const live = {
   roles: 922, // data/onet-roles.json, loaded by `npm run db:seed`
   skills: skills.length,
   roleSkills: 7368,
-  items,
-  forms: Object.keys(assessments.forms).length,
+  // From store/data/assessments.json, which holds the answers and must never reach the browser (scripts/check-answers.mjs)
+  items: 36,
+  forms: 2,
   modules: path.modules.length,
   jobs: jobs.length,
   before: uplift.before.score,

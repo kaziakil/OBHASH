@@ -35,6 +35,8 @@ export async function testInfo(roleId: string): Promise<TestInfo | null> {
     return { roleId, durationMinutes: staticSet.durationMinutes, status: "ready", expected: n, written: { ...n }, leaseFree: false, retryable: false };
   }
   const state = await prepState(roleId);
+  // Role ids come from the address, so an unknown one must not start AI work or leave a row behind.
+  if (!state.questions.A && !state.questions.B && !(await db().role.findUnique({ where: { id: roleId }, select: { id: true } }))) return null;
   return {
     roleId, durationMinutes: DURATION_MINUTES, status: state.status, expected: { ...FORM_SIZE }, written: state.questions,
     leaseFree: state.leaseFree, retryable: state.retryable,

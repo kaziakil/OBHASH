@@ -1,5 +1,6 @@
 import { connection } from "next/server";
 import { requireLearner } from "@/lib/profile/access";
+import { readJson } from "@/lib/request";
 import { scheduleSchema } from "@/lib/reminders/schedule";
 import { deviceSchema, publicKey, readReminder, saveReminder, stopReminder } from "@/lib/reminders/server";
 
@@ -28,7 +29,7 @@ export async function GET() {
 }
 
 export const PUT = (req: Request) => handle(async (id) => {
-  const body = putSchema.safeParse(await req.json().catch(() => null));
+  const body = putSchema.safeParse(await readJson(req));
   if (!body.success) return reply({ error: "These reminder settings can't be used." }, 400);
   if (!publicKey()) return reply({ error: "Reminders are not set up yet." }, 503);
   const { device, ...schedule } = body.data;

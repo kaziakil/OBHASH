@@ -54,7 +54,7 @@ export async function pickModel(models: readonly string[], waitMs = 0): Promise<
       await new Promise((r) => setTimeout(r, soonest.inMs));
     }
   } catch (e) {
-    console.error("[ai-limit] check failed, sending unchecked:", (e as Error).message);
+    console.error("[ai-limit] check failed, sending unchecked:", (e as Error).name, (e as { code?: string }).code ?? "");
     return models[0] ?? null;
   }
 }

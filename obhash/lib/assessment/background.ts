@@ -39,6 +39,6 @@ export function continueInBackground(roleId: string, req: Request, budgetMs = (R
     await fetch(`${base}/api/assessment/${encodeURIComponent(roleId)}/continue`, {
       method: "POST",
       headers: { "x-assessment-signature": sign(roleId) },
-    }).catch((e) => console.error("[assessment] hand-over failed:", (e as Error).message));
+    }).catch((e) => console.error("[assessment] hand-over failed:", (e as Error).name));
   });
 }
