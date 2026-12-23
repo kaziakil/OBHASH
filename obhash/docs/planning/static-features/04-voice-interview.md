@@ -1,6 +1,6 @@
 # Plan 4: Voice mock interview
 
-Status: **not built**, 24 Dec 2026. Order, table owners and shared rules: [init.md](init.md). It needs [plan 3, text mock interview](03-text-interview.md) first, because all three modes use the same questions, feedback and saved session.
+Status: built and tested locally with a stubbed speech recogniser and a stubbed microphone, not live, 24 Dec 2026. **A real microphone was not tested.** Still open: step 6, with real speech in Chrome, Edge, Safari and Firefox and on phones. The level bar is hidden on phones until it is known that it does not disturb the speech recognition. On-device recognition is used only when the browser says it is ready; we do not start a language download. Order, table owners and shared rules: [init.md](init.md). It uses [plan 3, text mock interview](03-text-interview.md), because all three modes use the same questions, feedback and saved session.
 
 ## What is static today
 
@@ -88,11 +88,11 @@ No new routes. The page uses the ones from plan 3:
 
 ## Build steps
 
-- [ ] **1. Say where speech goes.** Add the text about the browser's maker next to "Record answer". This can be released alone, together with step 1 of [plan 5](05-video-interview.md)
-- [ ] **2. Fix the false numbers.** Add `useMicLevel` and `delivery.ts`, remove `Math.random`, and stop the clock when recording stops. This also works with today's fixed questions
-- [ ] **3. Share the speech code.** Add `useSpeech`, with "Record more" and "Start again"
-- [ ] **4. Ask before sending speech away.** Add the choice in the table above, and use on-device recognition where it is ready
-- [ ] **5. Connect plan 3.** Real questions for each role, real feedback, a saved session
+- [x] **1. Say where speech goes.** Add the text about the browser's maker next to "Record answer". This can be released alone, together with step 1 of [plan 5](05-video-interview.md)
+- [x] **2. Fix the false numbers.** Add `useMicLevel` and `delivery.ts`, remove `Math.random`, and stop the clock when recording stops. This also works with today's fixed questions
+- [x] **3. Share the speech code.** Add `useSpeech`, with "Record more" and "Start again"
+- [x] **4. Ask before sending speech away.** Add the choice in the table above, and use on-device recognition where it is ready
+- [x] **5. Connect plan 3.** Real questions for each role, real feedback, a saved session
 - [ ] **6. Test** in Chrome, Edge, Safari and Firefox, and on an Android phone and an iPhone. Then remove the demo badges
 
 ## Limits and risks
@@ -120,8 +120,8 @@ A separate paid speech service is not part of this plan. It would mean sending a
 - [ ] A nurse gets nursing questions by voice, and two different answers to one question get different feedback
 - [ ] The level bar is flat in silence and moves with speech
 - [ ] Recording for 30 seconds, then editing for 2 minutes, gives the same pace as sending at once
-- [ ] Two recordings for one answer add up their words and their seconds
-- [ ] No recording starts before the learner has seen where the speech goes
-- [ ] With the microphone blocked, the learner can finish all 5 questions by typing
+- [x] Two recordings for one answer add up their words and their seconds
+- [x] No recording starts before the learner has seen where the speech goes
+- [x] With the microphone blocked, the learner can finish all 5 questions by typing
 - [ ] The network tab shows no audio sent to OBHASH
 - [ ] The page works with a keyboard and a screen reader, and recording start and stop are announced

@@ -13,7 +13,7 @@ export default function ResponsibleAi() {
       <ul>
         <li><strong>Reading your CV.</strong> If you agree, AI reads the text of your CV and lists your skills, jobs and education. Our own code then matches the skills to our skill list. You see the skills before you save them, and you can untick or remove the wrong ones.</li>
         <li><strong>The assistant.</strong> AI writes its answers. It can also suggest an action, such as adding a skill. Nothing happens until you approve it.</li>
-        <li><strong>Text mock interviews.</strong> AI writes the questions for most roles, and gets nothing about you for that. When you answer, AI says which points of a fixed checklist your answer covers, and gives one tip. Our code counts a point only if the words the AI points to are really in your answer, and our code works out the score. This score is practice: it never changes your readiness score.</li>
+        <li><strong>Text and voice mock interviews.</strong> AI writes the questions for most roles, and gets nothing about you for that. When you answer, AI says which points of a fixed checklist your answer covers, and gives one tip. Our code counts a point only if the words the AI points to are really in your answer, and our code works out the score. This score is practice: it never changes your readiness score. In a voice interview, your browser turns your speech into text, and AI gets only the text you send. Our code counts your pace and filler words. They never change the score.</li>
         <li><strong>Writing test questions.</strong> AI writes the questions for most roles, and the right answers to the multiple-choice ones. It gets the role and its skills, and nothing about you. The test for Junior Data Analyst is a fixed set that is not written this way.</li>
       </ul>
 
@@ -22,7 +22,7 @@ export default function ResponsibleAi() {
         <li><strong>Scoring.</strong> AI does not mark your test or work out your readiness score.</li>
         <li><strong>Help during tests that count.</strong> The assistant and the coach are locked from the moment you start until you submit or the time runs out. This also works in another tab or on another device. If a test is paused because a question is still being written, the lock ends after 24 hours.</li>
         <li><strong>Skill gaps.</strong> Fixed rules put these in order.</li>
-        <li><strong>The coach, and voice and video interviews.</strong> For now, their replies are written in advance or come from simple rules, such as counting words.</li>
+        <li><strong>The coach and video interviews.</strong> For now, their replies are written in advance or come from simple rules, such as counting words.</li>
       </ul>
       <p>We cannot see if you use an AI tool outside OBHASH during a test. We count how often you leave the test window or paste text, and show the counts in your uplift report. They do not change your score.</p>
 

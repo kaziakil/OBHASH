@@ -46,6 +46,9 @@ interface LearnerState {
   /** The learner said they are 16 or older. Asked once; the server keeps the date. */
   ageConfirmed: boolean;
   confirmAge: () => void;
+  /** The learner agreed that this browser may send their voice to its maker to turn it into text */
+  speechToMaker: boolean;
+  setSpeechToMaker: (v: boolean) => void;
   cvConsent: boolean;
   /** What the learner's CV says (jobs, education, all skills), kept to personalise advice */
   cvProfile: (CvProfile & { readAt: string }) | null;
@@ -110,6 +113,7 @@ const initialState = {
   onboarded: false,
   profile: null as LearnerState["profile"],
   ageConfirmed: false,
+  speechToMaker: false,
   cvConsent: false,
   cvProfile: null as LearnerState["cvProfile"],
   cvFile: null as CvFile | null,
@@ -170,6 +174,7 @@ export const useLearnerStore = create<LearnerState>()(
       completeOnboarding: (profile, targetRoleId) => set((s) => ({ profile, onboarded: true, ...(targetRoleId ? switchRole(s, targetRoleId) : {}) })),
       updateProfile: (p) => set((s) => ({ profile: s.profile ? { ...s.profile, ...p } : s.profile })),
       confirmAge: () => set({ ageConfirmed: true }),
+      setSpeechToMaker: (v) => set({ speechToMaker: v }),
       setCvConsent: (v) => set({ cvConsent: v }),
       withdrawCv: () => set((s) => ({ cvConsent: false, cvProfile: null, cvFile: null, confirmedSkills: withoutCvQuotes(s.confirmedSkills) })),
       setCvFile: (f) => set({ cvFile: f }),
