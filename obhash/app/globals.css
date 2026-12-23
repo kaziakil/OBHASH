@@ -167,6 +167,10 @@
     scrollbar-gutter: stable;
     @apply font-sans;
   }
+  /* The "Add 5 minutes" bar of a test is taller than that, above all on a phone */
+  html:has([data-time-warning]) {
+    scroll-padding-bottom: 9rem;
+  }
 }
 
 /* Custom scrollbars: thin, square, green on hover. Applies to the page and to every scroll area. */

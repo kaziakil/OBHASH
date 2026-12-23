@@ -1,6 +1,6 @@
 # S1: WCAG 2.1 AA
 
-The code work is done. The final checks are not. Updated 23 Dec 2026.
+The code work is done. The final checks are not. Updated 24 Dec 2026.
 
 **What we can say:** "Designed for WCAG 2.1 AA". Not "compliant" or "certified".
 
@@ -13,8 +13,9 @@ The code work is done. The final checks are not. Updated 23 Dec 2026.
 ## Still to do
 
 - [ ] Deploy the fade fix, then scan the live site again.
-- [ ] Check the pages at phone size after the fade fix.
-- [ ] Check keyboard, focus and screen reader use on what changed on 23 Dec 2026: `/reminders`, `/settings`, `/profile`, `/voice-interview`, `/verify`, `/uplift`, `/assessment/check`, sign-in, the assistant, and the CV reader with its consent check.
+- [x] Check the pages at phone size after the fade fix. Self-tested on 23 and 24 Dec 2026 at 320 and 390 px. axe found nothing at the end. `/pricing` scrolled sideways at 320 px and `/docs` still faded its text in. Both are fixed.
+- [x] Check keyboard and focus on what changed on 23 Dec 2026: `/reminders`, `/settings`, `/profile`, `/voice-interview`, `/verify`, `/uplift`, `/assessment/check`, sign-in, the assistant, and the CV reader with its consent check. Self-tested on 23 and 24 Dec 2026, see [s6-wcag-2.2.md](s6-wcag-2.2.md) for how and for what was left out.
+- [ ] Check the same pages and parts with a screen reader. Not done.
 - [ ] Write down the proof for what the team confirmed on 22 Dec 2026: the NVDA and VoiceOver tests, audio description on lesson videos, the `/reassess` check, and the outside review.
 
 ## Keep in mind

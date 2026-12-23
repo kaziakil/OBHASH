@@ -37,7 +37,7 @@ export function TimeWarning({ remainingMs, extend, disabled }: { remainingMs: nu
     <>
       <div aria-live="polite" aria-atomic="true" className="sr-only">{(low || note) && <p>{low ? `${left} You can add ${EXTEND_MINUTES} more minutes with the button after the question.` : note}</p>}</div>
       {shown && (
-        <div className="sticky bottom-2 z-20 mt-4 flex flex-wrap items-center justify-between gap-2 border border-primary/40 bg-card p-3 text-sm shadow-lg">
+        <div data-time-warning className="sticky bottom-2 z-20 mt-4 flex flex-wrap items-center justify-between gap-2 border border-primary/40 bg-card p-3 text-sm shadow-lg">
           <p>{low ? <><strong>{left}</strong> Need longer?</> : note || "You can add time again near the end."}</p>
           <Button size="sm" onClick={() => void add()} disabled={disabled} aria-disabled={!low || busy} className="aria-disabled:opacity-60">Add {EXTEND_MINUTES} minutes</Button>
         </div>
