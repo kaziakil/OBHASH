@@ -8,7 +8,7 @@ export const metadata: Metadata = pageMeta("Privacy", "What OBHASH SkillBridge c
 
 export default function Privacy() {
   return (
-    <SimplePage eyebrow="Privacy" title="Your data stays yours" intro="What we collect, why we need it, and who can see it. Written in plain words." updated="23 December 2026">
+    <SimplePage eyebrow="Privacy" title="Your data stays yours" intro="What we collect, why we need it, and who can see it. Written in plain words." updated="24 December 2026">
       <h2>Who runs OBHASH</h2>
       <p>Team PastForward runs OBHASH and is responsible for your data. You can reach us on the <Link href="/contact">contact page</Link>.</p>
       <h2>Minimum age</h2>
@@ -23,8 +23,9 @@ export default function Privacy() {
         <li>Your mock interview scores and dates, but not your answers.</li>
         <li>Integrity signals during tests that count: how many times you left the test window or pasted text. We do not use your webcam in tests. Older results can still hold a note that says so.</li>
         <li>Dates we need as a record: when you agreed that we may read your CV and which text you agreed to, when you took that back, when you said you are 16 or older, and when you closed your account.</li>
+        <li>Your work samples, if you add them to your portfolio: a title, what you did, skills, a date and a link. We do not open or check the link.</li>
         <li>Your learning progress: which lessons you marked done and when, what you wrote about them, and which lessons you reported. This is saved to your account.</li>
-        <li>Your portfolio samples and settings. These stay in your browser, except your choice about saving assistant chats, which is saved to your account.</li>
+        <li>Your settings. These stay in your browser, except your choice about saving assistant chats, which is saved to your account.</li>
         <li>Your study reminders, if you turn them on: the days, time and time zone, and for each browser an address and keys that let us send it notifications.</li>
         <li>What you write to the assistant, and its replies. We save your newest message and the reply, unless you turn this off in <Link href="/settings">Settings</Link>.</li>
         <li>Basic facts about each request to an AI model: which feature and AI model were used, the date, how long it took, how much text it handled (a count, not the words), and whether it worked. If you have a saved profile and saving chats is on, your account ID is saved with them.</li>
@@ -53,8 +54,8 @@ export default function Privacy() {
       <p>When you submit the re-assessment, we save an uplift report with the scores, dates, tab switches and pastes from your two tests, and your skill match on that day. It does not change later.</p>
       <p>Leaving the window or pasting never fails you automatically. If you think a score is wrong, tell us on the <Link href="/contact">contact page</Link> and a person will look at it.</p>
       <h2>Where we keep it</h2>
-      <p>Your profile, the details from your CV, your skills, and your test answers, scores, integrity signals and study reminders are saved to your account in our database. The database is in Singapore. A CV file that you asked us to keep is in private storage. They are there when you sign in on another device. Saved assistant chats move from the database to Google Cloud, also in Singapore.</p>
-      <p>Learning progress, portfolio samples and settings are kept only in the browser you use, except your choice about saving assistant chats. Mock interview recordings stay in your browser and are not uploaded to us.</p>
+      <p>Your profile, the details from your CV, your skills, and your test answers, scores, integrity signals, lesson progress, work samples and study reminders are saved to your account in our database. The database is in Singapore. A CV file that you asked us to keep is in private storage. They are there when you sign in on another device. Saved assistant chats move from the database to Google Cloud, also in Singapore.</p>
+      <p>Your settings are kept only in the browser you use, except your choice about saving assistant chats. Mock interview recordings stay in your browser and are not uploaded to us.</p>
       <p>For a text mock interview, we save the role, the questions you got, which points your answers covered, your score and the dates. We do not save your answers, or the AI&rsquo;s feedback about them. If a message in an answer clearly says that you may hurt yourself, or that someone is hurting you, we treat it as we do in the assistant: a fixed reply, and nothing is sent to an AI company.</p>
       <p>Some of the services below may handle your data in other countries. Privacy laws there can be different from the laws where you live.</p>
       <h2>Services that handle your data</h2>
@@ -75,13 +76,13 @@ export default function Privacy() {
       <p>Sharing is off until you turn it on in your <Link href="/uplift">uplift report</Link>. You then get a private link, and anyone who has it can open the page without signing in. The page shows your test score before and after, your scores by skill, the role, the dates of both tests, and how often the browser reported that you left the window or pasted. You choose if it shows your first name and initial, or no name. It does not show your email, CV, answers or readiness score. We ask search engines not to list it, and we do not count visits to it.</p>
       <p>You can turn sharing off at any time. The link then stops working for good, and turning it on again makes a new one. Closing your account hides the page until you reopen the account. Deleting your data removes it. We cannot take back a screenshot, PDF or copy that someone already saved.</p>
       <h2>Download your data</h2>
-      <p>In <Link href="/settings">Settings</Link> you can download one file with your sign-in details, saved profile, skills, test results, test sessions, uplift reports, mock interview scores, lesson progress and reflections, study reminders, and the learning data in your browser. For finished tests, it shows the questions and your answers in words. It also lists every CV file we store for you, and has contact messages sent from your sign-in email, if that email is confirmed. It has the basic facts about AI requests that are linked to your account, and assistant chats that are still waiting in our database. If you saved a CV file, you can download it with a separate button.</p>
+      <p>In <Link href="/settings">Settings</Link> you can download one file with your sign-in details, saved profile, skills, test results, test sessions, uplift reports, mock interview scores, lesson progress and reflections, work samples, study reminders, and the learning data in your browser. For finished tests, it shows the questions and your answers in words. It also lists every CV file we store for you, and has contact messages sent from your sign-in email, if that email is confirmed. It has the basic facts about AI requests that are linked to your account, and assistant chats that are still waiting in our database. If you saved a CV file, you can download it with a separate button.</p>
       <p>The file does not have assistant chats that we already moved to Google BigQuery, the chat in your open browser tab, the keys for sending reminders, or sign-in records such as your IP address. To get a copy of what we hold, ask us on the <Link href="/contact">contact page</Link>.</p>
       <h2>Delete your data</h2>
       <ul>
         <li><strong>Delete file</strong> on your <Link href="/profile">profile page</Link> deletes only the CV file you asked us to keep.</li>
         <li><strong>Delete CV data</strong> on your <Link href="/profile">profile page</Link> deletes your CV files and what we read from them. It also takes back your permission for us to read your CV. Your skills stay, but the lines from your CV are removed and the skills show as &ldquo;Added by you&rdquo;.</li>
-        <li><strong>Delete my CV and data</strong> in Settings deletes your profile, CV, skills, test answers, scores, uplift reports, mock interviews, lesson progress and study reminders from your account, and your learning data from this browser. It also erases your saved assistant chats and takes your account ID out of the basic facts about AI requests. We keep those facts without it.</li>
+        <li><strong>Delete my CV and data</strong> in Settings deletes your profile, CV, skills, test answers, scores, uplift reports, mock interviews, lesson progress, work samples and study reminders from your account, and your learning data from this browser. It also erases your saved assistant chats and takes your account ID out of the basic facts about AI requests. We keep those facts without it.</li>
         <li><strong>Turning off study reminders</strong> on the <Link href="/reminders">reminders page</Link> deletes your reminder settings and the browser addresses.</li>
         <li><strong>Turning off saved chats</strong> in Settings erases your saved assistant chats and takes your account ID out of the basic facts about AI requests. It deletes nothing else.</li>
       </ul>
@@ -90,14 +91,14 @@ export default function Privacy() {
       <p>If you ask us to keep your CV file and leave before you save, we may still store the file. &ldquo;Delete my CV and data&rdquo; removes it too.</p>
       <p>You cannot delete these in the app yet: your sign-in account (name, email and photo) and messages you sent us. Ask us on the <Link href="/contact">contact page</Link> and we will do it by hand.</p>
       <h2>Close your account</h2>
-      <p>Closing your account does not delete your data. We sign you out and stop using your saved data, but we still store it. We send no study reminders while it is closed. Assistant chats that still wait in our database are not moved to BigQuery while your account is closed, and we delete them after 60 days. Learning progress, portfolio samples and settings are cleared from the browser you use. You can sign in again to reopen your account, download your data or delete it.</p>
+      <p>Closing your account does not delete your data. We sign you out and stop using your saved data, but we still store it. We send no study reminders while it is closed. Assistant chats that still wait in our database are not moved to BigQuery while your account is closed, and we delete them after 60 days. Learning progress and settings are cleared from the browser you use. You can sign in again to reopen your account, download your data or delete it.</p>
       <h2>How long we keep it</h2>
       <p>We keep your data until you delete it or ask us to, except saved assistant chats: BigQuery deletes those within 60 days after we move them there. We plan three other time limits: 24 months for accounts nobody uses, 12 months for contact messages, and 12 months for the basic facts about AI requests. These limits are not automatic yet, so nothing is deleted when the time is up.</p>
       <h2>Cookies and browser storage</h2>
       <ul>
         <li><strong>Sign-in cookies</strong> keep you signed in. You cannot sign in without them.</li>
         <li><strong>A CV consent cookie</strong> (<code>obhash-cv-consent</code>) is set if you agree that we may read your CV before you have a saved profile. It holds the date and which text you agreed to, with a signature so that nobody can change it. Our server uses it to check that you agreed, and copies it when your profile is first saved. It is then removed. If you do not finish signing up, it ends after 24 hours.</li>
-        <li><strong>Browser storage</strong> keeps a copy of your profile, CV details, skills and results, and your learning progress, portfolio samples and settings. Signing out, closing your account or deleting your data clears it.</li>
+        <li><strong>Browser storage</strong> keeps a copy of your profile, CV details, skills and results, and your learning progress and settings. Signing out, closing your account or deleting your data clears it.</li>
         <li><strong>Storage for one tab</strong> keeps your assistant chat, your unfinished sign-up answers, and the window and paste counts of an open test. Closing the tab normally clears it. Signing out, closing your account or deleting your data also clears the chat.</li>
         <li><strong>The bot check</strong> on the contact form may use its own cookies.</li>
         <li><strong>Visit statistics</strong> use Vercel Web Analytics. Vercel says it does not use third-party cookies for this.</li>

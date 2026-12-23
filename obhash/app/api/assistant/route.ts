@@ -52,7 +52,7 @@ const PAGE_GUIDE: Record<string, string> = {
   "/interview": "Text mock interview: 5 questions for the target role. AI feedback after each answer shows the points covered and one tip. 2 interviews in 24 hours. Practice only.",
   ...(jobsOpen && { "/jobs": "Job matches: adverts from another site, ranked by the skills you have, with the missing skills for each. 'View the advert' opens the original advert, where the learner applies." }),
   "/reminders": "Study reminders, sent as browser notifications: turn them on or off, choose up to 3 days and a time, press 'Save changes', or 'Send me a test reminder'. Only the learner can turn them on, because the browser asks for permission.",
-  "/settings": "Settings: profile, employer visibility, a link to study reminders, saved assistant chats on or off, agent access, download or delete your data, close your account.",
+  "/settings": "Settings: profile, a link to study reminders, saved assistant chats on or off, agent access, download or delete your data, close your account.",
 };
 // Always sent (short): lets the assistant introduce OBHASH and say why it is worth using.
 const ABOUT = `OBHASH SkillBridge turns your CV into a clear plan for one job: it finds the skills you have, ranks the gaps by what employers ask for, gives a free learning path with a coach that hints before it explains, then checks you with a short AI-free test. Why it matters: AI helps you learn, but it switches off for tests, so your test score shows what you did without our AI. Do not call a score or result "verified": written answers are scored by length for now, and we cannot see other tools. Free to start; a CV and about 30 minutes is enough.
@@ -89,7 +89,6 @@ const contextSchema = z.object({
     weeklyHours: z.number().int().min(0).max(40).optional(),
   }).optional(),
   modules: z.array(z.object({ id: z.string().regex(/^m[0-9a-f]{1,8}$/), title: clean(160), done: z.boolean() })).max(60),
-  settings: z.object({ employerVisibility: z.boolean() }),
 });
 
 const partSchema = z.object({ type: z.string().max(60) }).passthrough();
@@ -115,7 +114,6 @@ function contextText(c: z.infer<typeof contextSchema>, allModules: boolean) {
     ] : []),
     `Confirmed skills: ${c.skills.length ? c.skills.join(", ") : "none"}.`,
     `Skill gaps, most important first (keep this order; it matches the report): ${c.gaps.length ? c.gaps.map((g) => `${g.skill} (${g.score})`).join(", ") : c.baselineScore === null ? "unknown until the baseline test" : "none"}.`,
-    `Settings: employer visibility ${on(c.settings.employerVisibility)}.`,
     ...(allModules
       ? [`Modules ${done}/${c.modules.length} done ([x] done, [ ] not):`, ...c.modules.map((m) => `${m.id} [${m.done ? "x" : " "}] ${m.title}`)]
       : [`Modules ${done}/${c.modules.length} done. Next: ${c.modules.filter((m) => !m.done).slice(0, 2).map((m) => m.title).join("; ") || "none"}.`]),

@@ -5,7 +5,7 @@ import { useLearnerStore } from "@/store/client/learner-store";
 
 // Keeps the profile part of the learner store and the database in step.
 // Only the fields in pick() are sent. Test results are saved by the scoring route and only read here.
-// Progress, portfolio and settings never leave the browser.
+// Work samples have their own requests (store/api/portfolio.ts). Progress and settings never leave the browser.
 
 type State = ReturnType<typeof useLearnerStore.getState>;
 

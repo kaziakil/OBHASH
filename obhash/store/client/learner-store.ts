@@ -7,10 +7,9 @@ import { create } from "zustand";
 import { createJSONStorage, persist } from "zustand/middleware";
 import { withoutCvQuotes } from "@/lib/cv/consent";
 import type { ProfileData, SavedResults } from "@/lib/profile/schema";
-import type { AssessmentResult, AssistLevel, CvFile, CvProfile, LearnerProfile, LearnerSkill, PortfolioItem } from "@/store/types";
+import type { AssessmentResult, AssistLevel, CvFile, CvProfile, LearnerProfile, LearnerSkill, OldPortfolioItem } from "@/store/types";
 
 export interface Settings {
-  employerVisibility: boolean;
   agentAccess: boolean;
 }
 
@@ -70,10 +69,10 @@ interface LearnerState {
    * The fields above (baseline … coachLevels) always belong to targetRoleId.
    */
   progressByRole: Record<string, RoleProgress>;
-  /** Work samples the learner added by hand (kept across reloads) */
-  addedPortfolio: PortfolioItem[];
-  addPortfolioItem: (item: PortfolioItem) => void;
-  removePortfolioItem: (id: string) => void;
+  /** Work samples from before they were saved to the account. Nothing is added here now: usePortfolioImport moves them once. */
+  addedPortfolio: OldPortfolioItem[];
+  /** Forgets the ones the account has now */
+  dropImported: (ids: string[]) => void;
   /** Keeps skills that our tests don't cover, so the assistant still knows about them */
   addOtherSkills: (names: string[]) => void;
   settings: Settings;
@@ -100,7 +99,7 @@ interface LearnerState {
 }
 
 const defaultSettings: Settings = {
-  employerVisibility: false, agentAccess: false,
+  agentAccess: false,
 };
 
 const initialState = {
@@ -122,7 +121,7 @@ const initialState = {
   coachLevels: {} as Record<string, AssistLevel>,
   hadOldPath: false,
   progressByRole: {} as Record<string, RoleProgress>,
-  addedPortfolio: [] as PortfolioItem[],
+  addedPortfolio: [] as OldPortfolioItem[],
   settings: defaultSettings,
 };
 
@@ -185,14 +184,13 @@ export const useLearnerStore = create<LearnerState>()(
         return { skillOrder: next };
       }),
       setTargetRole: (roleId) => set((s) => switchRole(s, roleId)),
-      addPortfolioItem: (item) => set((s) => ({ addedPortfolio: [...s.addedPortfolio, item] })),
       addOtherSkills: (names) => set((s) => {
         const base = s.cvProfile ?? { headline: "", experience: [], education: [], allSkills: [], certifications: [], languages: [], readAt: new Date().toISOString() };
         const have = new Set(base.allSkills.map((x) => x.toLowerCase()));
         return { cvProfile: { ...base, allSkills: [...base.allSkills, ...names.filter((n) => !have.has(n.toLowerCase()))] } };
       }),
-      removePortfolioItem: (id) => set((s) => ({ addedPortfolio: s.addedPortfolio.filter((x) => x.id !== id) })),
       dismissOldPath: () => set({ hadOldPath: false }),
+      dropImported: (ids) => set((s) => ({ addedPortfolio: s.addedPortfolio.filter((x) => !ids.includes(x.id)) })),
       setBaseline: (r) => set({ baseline: r }),
       setReassessment: (r) => set({ reassessment: r }),
       recordCoachLevel: (id, level) =>
@@ -221,8 +219,8 @@ export const useLearnerStore = create<LearnerState>()(
         s.cvFile = s.cvFile ?? null;
         s.skillOrder = s.skillOrder ?? {};
         if (s.settings) {
-          const { employerVisibility, agentAccess } = s.settings;
-          s.settings = { employerVisibility, agentAccess };
+          const { agentAccess } = s.settings;
+          s.settings = { agentAccess };
         }
         if (version < 8) {
           for (const p of [s, ...Object.values(s.progressByRole)] as (RoleProgress & { completedModuleIds?: string[]; reflections?: unknown; minutesSpent?: unknown })[]) {

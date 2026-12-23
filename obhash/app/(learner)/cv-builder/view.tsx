@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { useState } from "react";
 import { DemoBadge, PageHeader } from "@/components/app/ui-bits";
 import { useMySkills } from "@/components/next-v1/use-my-skills";
@@ -32,15 +33,13 @@ export default function CvBuilderPage() {
   const items = (portfolio.data ?? []).filter((p) => (picked ?? (portfolio.data ?? []).map((x) => x.id)).includes(p.id));
   const education = profile?.education;
 
-  // Only what the data shows: verified skills, finished lessons and verified practice projects.
+  // Only what the data shows: verified skills and finished lessons.
   function rewrite() {
-    const verifiedProjects = items.filter((p) => p.verified).length;
     const modulesDone = lessons.done.length;
     const parts = [`${roleTitle} candidate`];
     if (verifiedNames.length) parts.push(`with verified skills in ${verifiedNames.slice(0, 3).join(", ")}`);
     const claims: string[] = [];
     if (modulesDone) claims.push(`completed ${modulesDone} ${modulesDone === 1 ? "lesson" : "lessons"}`);
-    if (verifiedProjects) claims.push(`${verifiedProjects} verified practice ${verifiedProjects === 1 ? "project" : "projects"}`);
     setSummary(`${parts.join(" ")}.${claims.length ? ` Has ${claims.join(" and ")}.` : ""}`);
   }
   function toggle(id: string) {
@@ -60,7 +59,7 @@ export default function CvBuilderPage() {
     <section>
       <h3 className="text-xs font-semibold uppercase tracking-wide">Projects</h3>
       <ul className="mt-1 grid gap-1 text-sm">
-        {items.map((p) => <li key={p.id}><span className="font-medium">{p.title}</span>: {p.summary}</li>)}
+        {items.map((p) => <li key={p.id}><span className="font-medium">{p.title}</span>{p.summary && `: ${p.summary}`}</li>)}
         {items.length === 0 && <li className="text-muted-foreground">No projects selected.</li>}
       </ul>
     </section>
@@ -107,6 +106,7 @@ export default function CvBuilderPage() {
           </fieldset>
           <fieldset className="grid gap-2">
             <legend className="mb-1 text-sm font-medium">Portfolio items to include</legend>
+            {portfolio.data?.length === 0 && <p className="text-sm text-muted-foreground">No work samples yet. <Link href="/portfolio" className="text-primary underline">Add one to your portfolio</Link></p>}
             {(portfolio.data ?? []).map((p) => (
               <label key={p.id} className="flex items-center gap-2 text-sm">
                 <input type="checkbox" className="size-4 accent-primary" checked={items.some((i) => i.id === p.id)} onChange={() => toggle(p.id)} />

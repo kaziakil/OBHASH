@@ -105,7 +105,7 @@ export function DeleteData() {
   return (
     <AskFirst
       button="Delete my CV and data" variant="destructive" title="Delete your CV and data?" action="Delete everything" busyText="Deleting…"
-      text="This removes your profile, CV, skills, answers, scores, progress, reminders and settings from your account and this browser. It also erases your saved assistant chats, which can take a day or more. It cannot be undone. Your sign-in name, email and photo, and messages you sent us, are not removed."
+      text="This removes your profile, CV, skills, answers, scores, progress, work samples, reminders and settings from your account and this browser. It also erases your saved assistant chats, which can take a day or more. It cannot be undone. Your sign-in name, email and photo, and messages you sent us, are not removed."
       error="We couldn't delete everything. Some of your files may already be gone. Try again."
       // The account copy goes first: if only the browser were cleared, the data would come back at the next visit.
       work={async () => {
@@ -123,7 +123,7 @@ export function CloseAccount() {
   return (
     <AskFirst
       button="Close my account" variant="outline" title="Close your account?" action="Close my account" busyText="Closing…"
-      text="We sign you out and stop using your saved data, but we still store it. Sign in again to reopen your account. Learning progress, portfolio samples and settings are cleared from this browser and cannot be brought back. Export your data first if you want to keep them. To erase your saved data, use “Delete my CV and data” instead."
+      text="We sign you out and stop using your saved data, but we still store it. Sign in again to reopen your account. Learning progress and settings are cleared from this browser and cannot be brought back. Export your data first if you want to keep them. To erase your saved data, use “Delete my CV and data” instead."
       error="We couldn't close your account. Try again."
       work={async () => {
         if (!(await setAccountClosed(true))) return false;

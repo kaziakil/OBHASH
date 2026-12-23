@@ -16,14 +16,14 @@ const KIND: Record<NonNullable<Skill["kind"]>, string> = {
  * Dropdown over the whole skill list: opens on click, filters while typing, and picking a skill adds it.
  * The open list hides the rest of the page, label included, from screen readers, so the field also carries its name itself.
  */
-export function SkillSearch({ skills, loading, onAdd }: { skills: Skill[]; loading: boolean; onAdd: (s: Skill) => void }) {
+export function SkillSearch({ label = "Add a skill yourself", skills, loading, onAdd }: { label?: string; skills: Skill[]; loading: boolean; onAdd: (s: Skill) => void }) {
   const [text, setText] = useState("");
   const found = searchSkills(skills, text);
   const shown = found.slice(0, SHOWN);
 
   return (
     <div className="space-y-1">
-      <Label htmlFor="add-skill">Add a skill yourself</Label>
+      <Label htmlFor="add-skill">{label}</Label>
       <Combobox.Root<Skill>
         items={skills} filteredItems={shown} filter={null} value={null} inputValue={text} disabled={loading} autoHighlight
         itemToStringLabel={(s) => s.name} isItemEqualToValue={(a, b) => a.id === b.id}
@@ -32,7 +32,7 @@ export function SkillSearch({ skills, loading, onAdd }: { skills: Skill[]; loadi
         onValueChange={(s) => { if (s) { onAdd(s); setText(""); } }}
       >
         <Combobox.InputGroup className="flex h-11 w-full items-center border border-input bg-background focus-within:border-ring focus-within:ring-3 focus-within:ring-ring/50 has-disabled:opacity-60">
-          <Combobox.Input id="add-skill" aria-label="Add a skill yourself" placeholder={loading ? "Loading skills…" : "Choose or type a skill"} maxLength={80} className="h-full min-w-0 flex-1 bg-transparent px-3 text-base outline-none sm:text-sm" />
+          <Combobox.Input id="add-skill" aria-label={label} placeholder={loading ? "Loading skills…" : "Choose or type a skill"} maxLength={80} className="h-full min-w-0 flex-1 bg-transparent px-3 text-base outline-none sm:text-sm" />
           <Combobox.Trigger aria-label="Show skills" className="grid h-full w-11 shrink-0 place-items-center text-muted-foreground outline-none">
             <ChevronDown className="size-4" aria-hidden />
           </Combobox.Trigger>

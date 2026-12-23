@@ -7,7 +7,7 @@ import type { NameChoice } from "@/lib/uplift/shared";
 import { buildSkillIndex } from "@/lib/skills/match";
 import {
   getAssessment, prepareAssessment, getCoachScripts, getDemoLearner, getInterview, getJobs, getOrders, getPath,
-  getNearRoles, getOpenTest, getPortfolio, getRole, getSkills, searchRoles, getUplift, reportLesson, saveLessonProgress, shareUplift, stopSharingUplift,
+  getNearRoles, getOpenTest, getRole, getSkills, searchRoles, getUplift, reportLesson, saveLessonProgress, shareUplift, stopSharingUplift,
 } from "@/store/api";
 import { useLearnerStore } from "@/store/client/learner-store";
 import { queryKeys } from "@/store/queries/keys";
@@ -139,9 +139,7 @@ export function useJobs() {
 export function useOrders() {
   return useQuery({ queryKey: queryKeys.orders, queryFn: getOrders });
 }
-export function usePortfolio() {
-  return useQuery({ queryKey: queryKeys.portfolio, queryFn: getPortfolio });
-}
+export { usePortfolio, usePortfolioActions, usePortfolioImport } from "@/store/queries/portfolio";
 
 export { queryKeys };
 

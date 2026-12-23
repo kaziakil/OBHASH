@@ -276,7 +276,8 @@ export const sections: Section[] = [
       ["Public result page", <Pill key="s" s={SHARING_OPEN ? "Live" : "Next"} />, <A key="l" href="/verify/example">/verify/example</A>],
       ["Mock interview, text", <Pill key="s" s="Live" />, "/interview"],
       ["Mock interview, voice and video", <Pill key="s" s="Demo" />, "/voice-interview, /video-interview"],
-      ["CV builder, portfolio", <Pill key="s" s="Demo" />, "/cv-builder, /portfolio"],
+      ["CV builder", <Pill key="s" s="Demo" />, "/cv-builder"],
+      ["Portfolio", <Pill key="s" s="Live" />, "/portfolio"],
       ["Institution and employer dashboards", <Pill key="s" s="Next" />, "—"],
       ["Regional demand insights", <Pill key="s" s="Later" />, "—"],
     ]} />
@@ -316,7 +317,7 @@ export const sections: Section[] = [
       ["Lightcast Open Skills", "Skill taxonomy for matching", "Planned"],
       ["AI-written lessons", "Lessons and practice tasks for each skill, shared by all learners", "Live, labelled until a person reviews them"],
     ]} />
-    <Note>Privacy: the learner can delete their CV and data at any time. Public result pages and employer visibility are off until they turn them on.</Note>
+    <Note>Privacy: the learner can delete their CV and data at any time. The public result page is off until they turn it on.</Note>
     <OnetCredit className="mt-4 text-xs leading-5 text-neutral-500" />
   </> },
   { id: "ai-layer", group: "Technical", label: "AI layer", title: "AI layer", body: <>
