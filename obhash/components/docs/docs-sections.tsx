@@ -279,7 +279,8 @@ export const sections: Section[] = [
       ["Re-assessment and uplift", <Pill key="s" s="Live" />, "/reassess, /uplift"],
       ["Public verification", <Pill key="s" s="Live" />, <A key="l" href="/verify">/verify</A>],
       ["Mock interview (text and voice)", <Pill key="s" s="Demo" />, "/interview"],
-      ["Job matches, CV builder, portfolio", <Pill key="s" s="Demo" />, "/jobs, /cv-builder"],
+      ["Job matches, CV builder", <Pill key="s" s="Demo" />, "/jobs, /cv-builder"],
+      ["Portfolio", <Pill key="s" s="Live" />, "/portfolio"],
       ["Institution and employer dashboards", <Pill key="s" s="Next" />, "—"],
       ["Regional demand insights", <Pill key="s" s="Later" />, "—"],
     ]} />
@@ -320,7 +321,7 @@ export const sections: Section[] = [
       ["Sample job listings", "The Jobs page demo", "Sample data now"],
       ["Open courseware, YouTube", "Free modules, link-checked", "Curated sample now"],
     ]} />
-    <Note>Privacy: the learner can delete their CV and data at any time. Verification and employer visibility are off until they turn them on.</Note>
+    <Note>Privacy: the learner can delete their CV and data at any time. The public result page is off until they turn it on.</Note>
     <OnetCredit className="mt-4 text-xs leading-5 text-neutral-500" />
   </> },
   { id: "ai-layer", group: "Technical", label: "AI layer", title: "AI layer", body: <>

@@ -199,14 +199,23 @@ export interface Order {
   accessFrom: string;
   accessTo: string;
 }
+/** A work sample the learner added. Nothing in it is checked by us. */
 export interface PortfolioItem {
   id: string;
   title: string;
+  /** Skill ids from our list */
   skills: string[];
+  /** Skills the learner named that are not in our list */
+  otherSkills: string[];
+  /** The day the work was done, as YYYY-MM-DD */
   date: string;
   summary: string;
-  verified: boolean;
+  /** Always https */
+  url: string | null;
 }
+
+/** A work sample from an older version, still kept in this browser. Skills are the words the learner typed. */
+export type OldPortfolioItem = Pick<PortfolioItem, "id" | "title" | "skills" | "date" | "summary">;
 
 export interface Gap {
   skillId: string;

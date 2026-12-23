@@ -10,11 +10,10 @@ import interviewJson from "@/store/data/interview-scripts.json";
 import upliftJson from "@/store/data/uplift.json";
 import jobsJson from "@/store/data/jobs.json";
 import ordersJson from "@/store/data/orders.json";
-import portfolioJson from "@/store/data/portfolio.json";
 import { hasStaticTest } from "@/lib/roles/shared";
 import type {
   AssessmentInfo, AssessmentResult, CoachScripts, InterviewScript, Job, LearnerProfile, LearnerSkill, LearningPath, Order,
-  PortfolioItem, Role, RoleDetail, Skill, TestQuestionResponse, TestSessionState, Uplift,
+  Role, RoleDetail, Skill, TestQuestionResponse, TestSessionState, Uplift,
 } from "@/store/types";
 
 const skills = skillsJson as Skill[];
@@ -151,6 +150,4 @@ export async function getJobs(): Promise<Job[]> {
 export async function getOrders(): Promise<Order[]> {
   return clone(ordersJson as Order[]);
 }
-export async function getPortfolio(): Promise<PortfolioItem[]> {
-  return clone(portfolioJson as PortfolioItem[]);
-}
+export { addPortfolioItem, changePortfolioItem, getPortfolio, importPortfolio, removePortfolioItem } from "@/store/api/portfolio";

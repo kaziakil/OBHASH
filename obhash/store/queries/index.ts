@@ -6,7 +6,7 @@ import { keepPreviousData, useQuery, useQueryClient } from "@tanstack/react-quer
 import { buildSkillIndex } from "@/lib/skills/match";
 import {
   getAssessment, prepareAssessment, getCoachScripts, getDemoLearner, getDemoUplift, getInterview, getJobs, getOrders, getPath,
-  getNearRoles, getOpenTest, getPortfolio, getRole, getSkills, searchRoles, getUplift,
+  getNearRoles, getOpenTest, getRole, getSkills, searchRoles, getUplift,
 } from "@/store/api";
 import { queryKeys } from "@/store/queries/keys";
 
@@ -83,9 +83,7 @@ export function useJobs() {
 export function useOrders() {
   return useQuery({ queryKey: queryKeys.orders, queryFn: getOrders });
 }
-export function usePortfolio() {
-  return useQuery({ queryKey: queryKeys.portfolio, queryFn: getPortfolio });
-}
+export { usePortfolio, usePortfolioActions, usePortfolioImport } from "@/store/queries/portfolio";
 
 export { queryKeys };
 

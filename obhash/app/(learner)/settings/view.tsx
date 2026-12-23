@@ -9,10 +9,9 @@ import { Switch } from "@/components/ui/switch";
 import { useAiTextChoice } from "@/lib/profile/ai-text";
 import { useLearnerStore } from "@/store/client/learner-store";
 
-type ToggleKey = "publicVerification" | "employerVisibility" | "agentAccess";
+type ToggleKey = "publicVerification" | "agentAccess";
 const TOGGLES: { key: ToggleKey; label: string; hint: string }[] = [
   { key: "publicVerification", label: "Public verification page", hint: "Let anyone with the link see your verified scores." },
-  { key: "employerVisibility", label: "Employer visibility", hint: "Let employers who use OBHASH find your verified profile." },
   { key: "agentAccess", label: "Agent access", hint: "Let an AI assistant you choose read your readiness data." },
 ];
 
@@ -112,7 +111,7 @@ export default function SettingsPage() {
 
       <section className="border bg-card p-4" aria-labelledby="data-h">
         <h2 id="data-h" className="font-heading text-lg font-semibold">Your data</h2>
-        <p className="mt-1 text-sm text-muted-foreground">Your profile, CV details, skills, test results, reminders and your choice about assistant chats are saved to your account. Learning progress, portfolio samples and the other settings are stored in this browser.</p>
+        <p className="mt-1 text-sm text-muted-foreground">Your profile, CV details, skills, test results, work samples, reminders and your choice about assistant chats are saved to your account. Learning progress and the other settings are stored in this browser.</p>
         <div className="mt-3 flex flex-wrap gap-2">
           <ExportData label="Export my data (JSON)" />
           <DeleteData />
