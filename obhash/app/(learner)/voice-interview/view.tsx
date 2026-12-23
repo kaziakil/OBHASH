@@ -11,7 +11,7 @@ import { InterviewModes } from "@/components/app/interview-modes";
 import { useLearnerStore } from "@/store/client/learner-store";
 import { useInterview } from "@/store/queries";
 import { MissingContent } from "@/components/app/test-being-prepared";
-import { ShortcutHint, useScrollToLatest } from "@/components/app/compose";
+import { ShortcutHint, useFocusOnChange, useScrollToLatest } from "@/components/app/compose";
 
 interface Recognition {
   lang: string; continuous: boolean; interimResults: boolean;
@@ -58,6 +58,8 @@ export default function VoiceInterviewPage() {
   const feedbacks = interview.data?.feedback ?? [];
   const done = questions.length > 0 && idx >= questions.length;
   const current = sent[idx];
+  // Each step replaces the last one, so focus moves to the heading of the new step.
+  const heading = useFocusOnChange<HTMLHeadingElement>(`${idx}-${Boolean(current)}`);
 
   function start() {
     const w = window as unknown as { SpeechRecognition?: RecognitionCtor; webkitSpeechRecognition?: RecognitionCtor };
@@ -119,8 +121,8 @@ export default function VoiceInterviewPage() {
       <div aria-live="polite" aria-atomic="true">{interview.isLoading && <p className="text-sm text-muted-foreground">Loading questions</p>}</div>
 
       {done ? (
-        <section className="border bg-card p-5" aria-live="polite">
-          <h2 className="font-heading text-xl font-semibold">Interview finished</h2>
+        <section className="border bg-card p-5">
+          <h2 ref={heading} tabIndex={-1} className="font-heading text-xl font-semibold outline-none">Interview finished</h2>
           <p className="mt-1 text-sm text-muted-foreground">You answered {sent.filter(Boolean).length} of {questions.length} questions.</p>
           <ul className="mt-4 divide-y border">
             {sent.map((s, i) => s && (
@@ -142,7 +144,7 @@ export default function VoiceInterviewPage() {
               <p className="text-xs font-medium uppercase tracking-wide text-muted-foreground">Question {idx + 1} of {questions.length}</p>
               <DemoBadge>Demo, scripted questions</DemoBadge>
             </div>
-            <h2 className="mt-2 font-heading text-lg font-semibold">{questions[idx]}</h2>
+            <h2 ref={current ? undefined : heading} tabIndex={-1} className="mt-2 font-heading text-lg font-semibold outline-none">{questions[idx]}</h2>
 
             <div className="mt-4 flex flex-wrap items-end gap-3">
               {supported && (
@@ -175,9 +177,9 @@ export default function VoiceInterviewPage() {
           </section>
 
           {current && (
-            <section ref={feedbackRef} className="scroll-mb-6 border bg-card p-5" aria-live="polite">
+            <section ref={feedbackRef} className="scroll-mb-6 border bg-card p-5">
               <div className="flex items-center justify-between gap-3">
-                <h3 className="font-heading font-semibold">Mentor feedback, answer {idx + 1}</h3>
+                <h3 ref={heading} tabIndex={-1} className="font-heading font-semibold outline-none">Mentor feedback, answer {idx + 1}</h3>
                 <DemoBadge>Demo, from the script</DemoBadge>
               </div>
               <p className="mt-2 text-sm">{current.feedback}</p>

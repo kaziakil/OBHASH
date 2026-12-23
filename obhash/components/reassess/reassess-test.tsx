@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import Link from "next/link";
-import { Loader2 } from "lucide-react";
+import { Check, Loader2 } from "lucide-react";
 import { Button, buttonVariants } from "@/components/ui/button";
 import { Textarea } from "@/components/ui/textarea";
 import {
@@ -130,15 +130,17 @@ export function ReassessTest({ test: t, skillName }: Props) {
                   aria-label={`Question ${i + 1}${i >= t.unlocked ? ", not reached yet" : ""}${t.isAnswered(i) ? ", answered" : ""}`}
                   aria-current={i === index ? "step" : undefined}
                   className={cn(
-                    "h-8 border text-xs font-medium outline-none focus-visible:ring-3 focus-visible:ring-ring/50 disabled:opacity-40",
+                    "relative h-8 border text-xs font-medium outline-none focus-visible:ring-3 focus-visible:ring-ring/50 disabled:opacity-40",
                     t.isAnswered(i) && "bg-primary/10",
                     i === index && "border-primary border-2",
                   )}
                 >
                   {i + 1}
+                  {t.isAnswered(i) && <Check className="absolute bottom-0.5 right-0.5 size-2.5 text-primary" strokeWidth={3.5} aria-hidden />}
                 </button>
               ))}
             </div>
+            <p className="mt-2 text-xs text-muted-foreground">A tick means answered.</p>
           </nav>
           <div className="border border-dashed p-3 text-xs text-muted-foreground">
             <DemoBadge />

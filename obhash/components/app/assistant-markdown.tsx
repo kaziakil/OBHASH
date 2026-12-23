@@ -2,6 +2,7 @@ import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import { Fragment, type ReactNode } from "react";
 import { PAGES } from "@/lib/assistant/tools";
+import { langOf } from "@/lib/utils";
 
 /**
  * A small Markdown renderer for assistant replies: paragraphs, bullet and numbered lists,
@@ -187,7 +188,8 @@ function inline(s: string): ReactNode[] {
     if (t.length > 2 && ((t.startsWith("*") && t.endsWith("*")) || (t.startsWith("_") && t.endsWith("_")))) return <em key={i}>{t.slice(1, -1)}</em>;
     // A bare app path like /jobs becomes a link, but only for pages the assistant knows.
     if (t.startsWith("/") && t in PAGES) return <SafeLink key={i} href={t}>{PAGES[t as keyof typeof PAGES]}</SafeLink>;
-    return <Fragment key={i}>{t}</Fragment>;
+    const lang = langOf(t);
+    return lang ? <span key={i} lang={lang}>{t}</span> : <Fragment key={i}>{t}</Fragment>;
   });
 }
 

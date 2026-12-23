@@ -3,7 +3,7 @@
 import { useEffect, useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { Clock, Flag, Loader2, ShieldOff } from "lucide-react";
+import { Check, Clock, Flag, Loader2, ShieldOff } from "lucide-react";
 import { Button, buttonVariants } from "@/components/ui/button";
 import { Dialog, DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogTitle } from "@/components/ui/dialog";
 import { Textarea } from "@/components/ui/textarea";
@@ -147,13 +147,14 @@ export default function AssessmentPage() {
                     )}
                   >
                     {i + 1}
+                    {t.isAnswered(i) && <Check className={cn("absolute bottom-0.5 right-0.5 size-2.5", i !== index && "text-primary")} strokeWidth={3.5} aria-hidden />}
                     {t.flagged.includes(i) && <span className="absolute right-0.5 top-0.5 size-1.5 rounded-full bg-amber-700" aria-hidden />}
                   </button>
                 </li>
               ))}
             </ol>
             {writing && <p className="mt-3 text-xs text-muted-foreground">Some questions are still being written. You can answer these meanwhile.</p>}
-            <p className="mt-3 text-xs text-muted-foreground">One question at a time: answer or skip to open the next. Green is answered, a dot is flagged.</p>
+            <p className="mt-3 text-xs text-muted-foreground">One question at a time: answer or skip to open the next. A tick means answered, a dot means flagged.</p>
           </nav>
           <Button className="w-full" variant="outline" onClick={() => setConfirm(true)} disabled={scoring}>Submit assessment</Button>
           {t.error && !confirm && <p role="alert" className="text-xs text-destructive">{t.error}</p>}

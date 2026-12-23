@@ -88,6 +88,18 @@
 .lv4 .prose-lv4 ul{margin:0 0 14px;padding-left:22px;list-style:disc}
 .lv4 .prose-lv4 li{margin:6px 0}
 .lv4 .prose-lv4 p a,.lv4 .prose-lv4 li a{text-decoration:underline;text-underline-offset:3px}
+/* Accessibility report: three columns, and one block per row on phones */
+.lv4 .report-t{width:100%;border-collapse:collapse;font-size:16px;line-height:1.55;text-align:left}
+.lv4 .report-t caption{text-align:left;padding-bottom:12px;color:#525252}
+.lv4 .report-t th,.lv4 .report-t td{padding:14px 16px 14px 0;vertical-align:top;border-bottom:1px solid #e5e5e5}
+.lv4 .report-t th{font-weight:500;color:#0a0a0a}
+@media (min-width:701px){.lv4 .report-t th:first-child{width:30%}.lv4 .report-t th:nth-child(2){width:20%}}
+@media (max-width:700px){
+.lv4 .report-t,.lv4 .report-t caption,.lv4 .report-t tbody,.lv4 .report-t tr,.lv4 .report-t tbody th,.lv4 .report-t td{display:block}
+.lv4 .report-t thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.lv4 .report-t tr{padding:14px 0;border-bottom:1px solid #e5e5e5}
+.lv4 .report-t tbody th,.lv4 .report-t td{width:auto;padding:0 0 4px;border:0}
+}
 /* Header and hero on tablets and phones */
 @media (max-width:900px){
 .lv4 .hdr-act{margin-left:auto}
@@ -121,7 +133,7 @@
 }
 
 /* Mobile menu: the burger shows where the inline nav links are hidden */
-.lv4 .hdr-burger{display:none;align-items:center;justify-content:center;width:40px;height:40px;margin-right:-8px;border:0;border-radius:10px;background:transparent;color:#0a0a0a;cursor:pointer}
+.lv4 .hdr-burger{display:none;flex-shrink:0;align-items:center;justify-content:center;width:40px;height:40px;margin-right:-8px;border:0;border-radius:10px;background:transparent;color:#0a0a0a;cursor:pointer}
 .lv4 .hdr-burger:hover{background:rgba(0,0,0,.05)}
 .lv4 .hdr-menu{display:none}
 @media (max-width:900px){
