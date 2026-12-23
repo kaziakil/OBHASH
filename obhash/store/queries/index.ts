@@ -3,11 +3,12 @@
 // Screens read server-side data only through these hooks, never by importing JSON or calling store/api directly.
 import { useEffect, useMemo } from "react";
 import { keepPreviousData, useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
+import type { Tone } from "@/lib/cv/summary-check";
 import type { NameChoice } from "@/lib/uplift/shared";
 import { buildSkillIndex } from "@/lib/skills/match";
 import {
   getAssessment, prepareAssessment, getCoach, getDemoLearner, getJobs, getOrders, getPath,
-  getNearRoles, getOpenTest, getRole, getSkills, searchRoles, getUplift, reportLesson, saveLessonProgress, shareUplift, stopSharingUplift,
+  getNearRoles, getOpenTest, getRole, getSkills, searchRoles, getUplift, reportLesson, rewriteSummary, saveLessonProgress, shareUplift, stopSharingUplift,
 } from "@/store/api";
 import { useLearnerStore } from "@/store/client/learner-store";
 import { queryKeys } from "@/store/queries/keys";
@@ -107,6 +108,10 @@ export function useLessonProgress() {
 export function useReportLesson() {
   const { edit } = useEditLesson();
   return useMutation({ mutationFn: reportLesson, onSuccess: (_, id) => edit(id, { reported: true }) });
+}
+/** A new CV summary to compare with the old one */
+export function useRewriteSummary() {
+  return useMutation({ mutationFn: ({ tone, projectIds }: { tone: Tone; projectIds: string[] }) => rewriteSummary(tone, projectIds) });
 }
 /** Whether a test is open. Never served from an old answer: asked on every visit, on coming back to the tab, and while the page stays open. */
 export function useOpenTest() {

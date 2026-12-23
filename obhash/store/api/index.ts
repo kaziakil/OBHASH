@@ -5,6 +5,8 @@
 import skillsJson from "@/store/data/skills.json";
 import demoLearnerJson from "@/store/data/demo-learner.json";
 import ordersJson from "@/store/data/orders.json";
+import type { SummaryReply } from "@/lib/cv/summary";
+import type { Tone } from "@/lib/cv/summary-check";
 import type { NameChoice } from "@/lib/uplift/shared";
 import type {
   AssessmentInfo, AssessmentResult, CoachTask, InterviewAnswerResult, InterviewDelivery, InterviewList, InterviewMode, InterviewSession, Job, LearnerProfile, LearnerSkill, LearningPath, Order,
@@ -134,6 +136,12 @@ export async function reportLesson(lessonId: string): Promise<void> {
 async function errorIn(res: Response | null): Promise<string> {
   if (!res) return "You seem to be offline. Check your connection and try again.";
   return ((await res.json().catch(() => null)) as { error?: string } | null)?.error ?? "Something went wrong. Try again.";
+}
+/** Asks for a new CV summary, written on the server from the learner's saved facts. Not saved anywhere. */
+export async function rewriteSummary(tone: Tone, projectIds: string[]): Promise<SummaryReply> {
+  const res = await fetch("/api/cv/summary", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ tone, projectIds }) }).catch(() => null);
+  if (!res?.ok) throw new Error(await errorIn(res));
+  return res.json();
 }
 /** Whether the learner has a test open now, in any tab or on any device */
 export async function getOpenTest(): Promise<boolean> {

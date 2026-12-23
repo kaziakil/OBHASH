@@ -314,7 +314,7 @@ We save only the newest message and the reply. We take out the sign-in name, ema
 
 **Admin:** no access. Portfolios are private.
 
-### 7.5 CV builder (Demo: scripted rewrites)
+### 7.5 CV builder (Built, not live yet)
 
 **Learner**
 1. Opens `/cv-builder`, which fills in from their profile, skills and portfolio.

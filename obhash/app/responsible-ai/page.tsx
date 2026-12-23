@@ -8,13 +8,14 @@ export const metadata: Metadata = pageMeta("How we use AI", "Where OBHASH SkillB
 // Keep this page true: check it again when a model, a prompt or the scoring changes (docs/compliance/s3-responsible-ai.md).
 export default function ResponsibleAi() {
   return (
-    <SimplePage eyebrow="Responsible AI" title="How we use AI" intro="Where we use AI, where we do not, and what to do when it gets something wrong." updated="23 December 2026">
+    <SimplePage eyebrow="Responsible AI" title="How we use AI" intro="Where we use AI, where we do not, and what to do when it gets something wrong." updated="24 December 2026">
       <h2>Where we use AI</h2>
       <ul>
         <li><strong>Reading your CV.</strong> If you agree, AI reads the text of your CV and lists your skills, jobs and education. Our own code then matches the skills to our skill list. You see the skills before you save them, and you can untick or remove the wrong ones.</li>
         <li><strong>The assistant.</strong> AI writes its answers. It can also suggest an action, such as adding a skill. Nothing happens until you approve it.</li>
         <li><strong>The practice coach.</strong> AI reads your answer to a practice task and replies with a question, a hint or an explanation. Our own code decides which of these you get. When AI is busy, you get an answer that was prepared in advance, and it is marked.</li>
         <li><strong>Mock interviews.</strong> AI writes the questions for most roles, and gets nothing about you for that. When you answer, AI says which points of a fixed checklist your answer covers, and gives one tip. Our code counts a point only if the words the AI points to are really in your answer, and our code works out the score. This score is practice: it never changes your readiness score. In a voice or video interview, your browser can turn your speech into text, and AI gets only the text you send. Your video stays in your browser tab: neither AI nor our code looks at your face, eyes or expression. Our code counts your pace and filler words. They never change the score.</li>
+        <li><strong>CV summaries.</strong> In the CV builder, AI can suggest a summary from your saved facts. Our code refuses a suggestion with a skill or number that is not in those facts. If AI has no usable answer, our code puts the facts into sentences and says so. Your summary changes only when you choose the new one.</li>
         <li><strong>Writing test questions.</strong> AI writes the questions for most roles, and the right answers to the multiple-choice ones. It gets the role and its skills, and nothing about you. The test for Junior Data Analyst is a fixed set that is not written this way.</li>
       </ul>
 
@@ -40,6 +41,7 @@ export default function ResponsibleAi() {
       <ul>
         <li>The assistant can give wrong facts, misunderstand you, or give advice that does not fit you.</li>
         <li>CV reading can miss skills, mix up dates or job titles, or find a skill you do not have.</li>
+        <li>A CV summary can describe your work in a wrong way. Our checks look for made-up skills, numbers and some big claims, not for every mistake. Read it before you use it.</li>
         <li>Interview feedback can miss a point you covered, or count one that you only half covered. An interview question can fit your role badly.</li>
         <li>A test question can be unclear or have a wrong answer. Our code checks the form of each question, such as four different options. No person reads every question before it is used.</li>
       </ul>
@@ -48,6 +50,7 @@ export default function ResponsibleAi() {
       <h2>What we send to AI companies</h2>
       <ul>
         <li><strong>For your CV:</strong> its text.</li>
+        <li><strong>For a CV summary:</strong> your target role, job titles with dates, education, skills, test scores of 60 or more and the projects you ticked. We take out schools and employers where we can find them.</li>
         <li><strong>For the assistant:</strong> your recent messages and its replies, your target role, skills, scores, progress, education, status, study time and some settings. If you added a CV, it also gets your headline, job titles and dates.</li>
       </ul>
       <p>Before we send your CV or your messages, we take out your full name, email addresses, phone and ID numbers, links, and private details with a label, such as &ldquo;Religion: &hellip;&rdquo;, where we can find them. This is not perfect, so some can stay in.</p>

@@ -275,7 +275,7 @@ export const sections: Section[] = [
       ["Re-assessment and uplift", <Pill key="s" s="Live" />, "/reassess, /uplift"],
       ["Public result page", <Pill key="s" s={SHARING_OPEN ? "Live" : "Next"} />, <A key="l" href="/verify/example">/verify/example</A>],
       ["Mock interview, text, voice and video", <Pill key="s" s="Live" />, "/interview, /voice-interview, /video-interview"],
-      ["CV builder", <Pill key="s" s="Demo" />, "/cv-builder"],
+      ["CV builder", <Pill key="s" s="Live" />, "/cv-builder"],
       ["Portfolio", <Pill key="s" s="Live" />, "/portfolio"],
       ["Institution and employer dashboards", <Pill key="s" s="Next" />, "—"],
       ["Regional demand insights", <Pill key="s" s="Later" />, "—"],
