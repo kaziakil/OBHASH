@@ -37,5 +37,5 @@ export function useNextStep() {
   if (!baseline) return { href: "/assessment/check", label: "Take the baseline assessment", hint: "About 20 minutes, AI off" };
   if (completedModuleIds.length < 12) return { href: "/path", label: "Continue your learning path", hint: `${completedModuleIds.length} of 12 modules done` };
   if (!reassessment) return { href: "/reassess", label: "Take the re-assessment", hint: "Prove your progress, AI off" };
-  return { href: "/uplift", label: "See your uplift report", hint: "Share it if you like" };
+  return { href: "/uplift", label: "See your uplift report", hint: "Your test scores, before and after" };
 }

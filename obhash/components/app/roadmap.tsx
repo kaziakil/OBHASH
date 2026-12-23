@@ -104,7 +104,7 @@ export function Roadmap({ modules, skillNames, completed, hasBaseline, hasReasse
         })}
 
         <Reveal><Milestone state={hasReassessment ? "done" : allDone ? "now" : "later"} href="/reassess" label="Re-assessment" sub="Same skills, new questions, no AI" /></Reveal>
-        <Reveal><Milestone state={hasReassessment ? "done" : "later"} href="/uplift" label="Verified uplift report" sub="Share a link employers can check" /></Reveal>
+        <Reveal><Milestone state={hasReassessment ? "done" : "later"} href="/uplift" label="Uplift report" sub="Your test scores, before and after" /></Reveal>
       </div></MotionConfig>
     </div>
   );

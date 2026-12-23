@@ -23,8 +23,7 @@ export const live = {
   forms: 2,
   modules: path.modules.length,
   jobs: jobs.length,
-  before: uplift.before.score,
-  after: uplift.after.score,
+  // From the sample learner, not a real one
   weeks: uplift.weeksToReady,
 };
 
@@ -366,7 +365,7 @@ export const sections: Section[] = [
     <Table head={["KPI", "Why it matters"]} rows={[
       ["Average readiness uplift (AI-free)", "Direct proof of job-readiness"],
       ["Gaps closed per learner", "Impact of the path"],
-      ["Time to ready (weeks)", `Efficiency. Sample case: ${live.weeks} weeks`],
+      ["Time to ready (weeks)", `Efficiency. Made-up sample learner: ${live.weeks} weeks`],
       ["Share of learners reaching re-assessment", "Engagement and product quality"],
       ["Coach assistance level per module", "How much help learning took"],
     ]} />

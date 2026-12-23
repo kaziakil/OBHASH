@@ -163,6 +163,25 @@ export interface InterviewScript {
   feedback: string[];
 }
 
+/** One of the two tests in an uplift report */
+export interface UpliftTest {
+  takenAt: string;
+  scorePct: number;
+  bySkill: Record<string, number>;
+  integrity: { tabSwitches: number; pastes: number };
+}
+/** The learner's own report for a role, made by the server when the re-test is submitted */
+export interface UpliftReport {
+  roleId: string;
+  before: UpliftTest;
+  after: UpliftTest;
+  /** Skill match when the report was made, 0 to 100 */
+  cvMatchPct: number;
+  scoringVersion: number;
+  createdAt: string;
+}
+
+/** The sample on the public page */
 export interface UpliftSnapshot {
   date: string;
   score: number;
