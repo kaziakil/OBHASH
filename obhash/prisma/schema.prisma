@@ -235,7 +235,7 @@ model ContactMessage {
   id        String    @id @default(uuid(7))
   name      String
   email     String
-  /// learner | university | employer | problem
+  /// learner | university | employer | problem | security
   topic     String
   message   String
   createdAt DateTime  @default(now())

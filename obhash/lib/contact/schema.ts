@@ -5,7 +5,11 @@ export const TOPICS = {
   university: "Universities and training centres",
   employer: "Employers",
   problem: "Report a problem",
+  security: "Report a security problem",
 } as const;
+
+/** The topic a link asks for, such as /contact?topic=security. Anything else gives the first topic. */
+export const topicFrom = (asked: string | null) => (asked && Object.hasOwn(TOPICS, asked) ? asked : "learner") as keyof typeof TOPICS;
 
 export const MAX = { name: 100, email: 200, message: 4000 } as const;
 

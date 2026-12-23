@@ -162,6 +162,8 @@ A breach is any loss, leak, change or lockout of personal data. Examples are a l
 
 One person can have more than one role. Except for the project owner, nobody has been named yet.
 
+**Security reports can start this plan.** They arrive through the contact form with the topic "Report a security problem" (see [s4-security-page.md](s4-security-page.md)). The project owner has to look for them every working day, because there is no alert. If a report shows that personal data was lost, leaked, changed or locked, start the steps below and write down the time.
+
 | When | What to do |
 |---|---|
 | Straight away | Write down the time we found out. The 72 hours start when we become aware of the breach |

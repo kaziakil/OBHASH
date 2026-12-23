@@ -13,6 +13,7 @@
     "db:seed": "node scripts/seed.mjs",
     "check:safety": "node scripts/check-safety.mjs",
     "check:private": "node scripts/check-private.mjs",
+    "check:security-txt": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON scripts/check-security-txt.mjs",
     "eval:search": "node scripts/eval-role-search.mjs"
   },
   "dependencies": {

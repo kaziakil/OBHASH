@@ -1,14 +1,28 @@
 "use client";
 
 import Link from "next/link";
-import { useRef, useState } from "react";
+import { useSearchParams } from "next/navigation";
+import { Suspense, useRef, useState } from "react";
 import { AnimatePresence, motion } from "motion/react";
-import { MAX, TOPICS } from "@/lib/contact/schema";
+import { MAX, TOPICS, topicFrom } from "@/lib/contact/schema";
 import { SimplePage } from "./simple-page";
 
 const field = { width: "100%", boxSizing: "border-box", height: 48, padding: "0 14px", borderRadius: 10, border: 0, boxShadow: "inset 0 0 0 1px #858585", fontSize: 16, fontFamily: "inherit", background: "#fff", color: "#0a0a0a", lineHeight: 1.4 } as const;
 const selectStyle = { ...field, appearance: "none", WebkitAppearance: "none", paddingRight: 44, cursor: "pointer", backgroundImage: "url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 10 10'%3E%3Cpath d='M1 3l4 4 4-4' fill='none' stroke='%23525252' stroke-width='1.5'/%3E%3C/svg%3E\")", backgroundRepeat: "no-repeat", backgroundPosition: "right 16px center" } as const;
 const label = { display: "flex", flexDirection: "column", gap: 8, fontSize: 15, color: "#0a0a0a" } as const;
+
+function TopicSelect({ topic = "learner" }: { topic?: keyof typeof TOPICS }) {
+  return (
+    <select name="topic" style={selectStyle} defaultValue={topic}>
+      {Object.entries(TOPICS).map(([id, name]) => <option key={id} value={id}>{name}</option>)}
+    </select>
+  );
+}
+
+// Read in the browser, so the page itself can still be prerendered.
+function AskedTopic() {
+  return <TopicSelect topic={topicFrom(useSearchParams().get("topic"))} />;
+}
 
 export function ContactPage() {
   const [sent, setSent] = useState(false);
@@ -53,9 +67,7 @@ export function ContactPage() {
               <label style={label}>Your name<input ref={(el) => { if (el && again.current) { again.current = false; el.focus(); } }} required maxLength={MAX.name} name="name" autoComplete="name" style={field} /></label>
               <label style={label}>Email<input required type="email" maxLength={MAX.email} name="email" autoComplete="email" style={field} /></label>
               <label style={label}>Topic
-                <select name="topic" style={selectStyle} defaultValue="learner">
-                  {Object.entries(TOPICS).map(([id, name]) => <option key={id} value={id}>{name}</option>)}
-                </select>
+                <Suspense fallback={<TopicSelect />}><AskedTopic /></Suspense>
               </label>
               <label style={label}>Message<textarea required maxLength={MAX.message} name="message" rows={6} style={{ ...field, height: "auto", padding: 14, resize: "vertical" }} /></label>
               {/* A trap for bots: people never see or reach this field */}
