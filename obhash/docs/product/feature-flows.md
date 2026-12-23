@@ -197,11 +197,11 @@ Optional topics have a dashed line and don't count. In "Pick one" groups, one is
 2. Edits text, changes links, and presses "Mark as reviewed". The "Checked automatically" note then goes away for learners.
 3. In `/admin/links`, sees links that failed the weekly check and chooses a replacement. One change fixes every role that uses the lesson.
 
-### 5.3 Coach (Demo: scripted replies, Junior Data Analyst only)
+### 5.3 Coach (Built, 24 Dec 2026: AI replies, with prepared steps when AI is busy)
 
 **Learner**
-1. Opens the coach from a practice topic.
-2. The coach asks a question first, then gives a hint, then an explanation.
+1. Opens the coach from a practice task, or chooses a task on the coach page.
+2. The coach asks a question first and reacts to the answer. A hint is always open; the explanation opens after one try.
 3. The page shows how much help was used. This never lowers a score.
 
 The coach is off during any test.

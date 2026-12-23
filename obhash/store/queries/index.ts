@@ -5,7 +5,7 @@ import { useEffect, useMemo } from "react";
 import { keepPreviousData, useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { buildSkillIndex } from "@/lib/skills/match";
 import {
-  getAssessment, prepareAssessment, getCoachScripts, getDemoLearner, getInterview, getJobs, getOrders, getPath,
+  getAssessment, prepareAssessment, getCoach, getDemoLearner, getInterview, getJobs, getOrders, getPath,
   getNearRoles, getOpenTest, getPortfolio, getRole, getSkills, searchRoles, getSampleUplift, getUplift, reportLesson, saveLessonProgress,
 } from "@/store/api";
 import { useLearnerStore } from "@/store/client/learner-store";
@@ -111,8 +111,9 @@ export function useReportLesson() {
 export function useOpenTest() {
   return useQuery({ queryKey: queryKeys.openTest, queryFn: getOpenTest, staleTime: 0, gcTime: 0, refetchOnWindowFocus: "always", refetchInterval: 30_000 });
 }
-export function useCoachScripts() {
-  return useQuery({ queryKey: queryKeys.coach, queryFn: getCoachScripts });
+/** A practice task for the coach; null when it is not available. Asked again on every visit, because help can be used on another device. */
+export function useCoach(lessonId: string) {
+  return useQuery({ queryKey: queryKeys.coach(lessonId), queryFn: () => getCoach(lessonId), enabled: Boolean(lessonId), staleTime: 0, gcTime: 0, refetchOnWindowFocus: false });
 }
 /** The scripted interview. Only the voice and video screens still use it. */
 export function useInterview(roleId: string) {

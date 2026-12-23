@@ -4,13 +4,12 @@
 
 import skillsJson from "@/store/data/skills.json";
 import demoLearnerJson from "@/store/data/demo-learner.json";
-import coachJson from "@/store/data/coach-scripts.json";
 import interviewJson from "@/store/data/interview-scripts.json";
 import upliftJson from "@/store/data/uplift.json";
 import ordersJson from "@/store/data/orders.json";
 import portfolioJson from "@/store/data/portfolio.json";
 import type {
-  AssessmentInfo, AssessmentResult, CoachScripts, InterviewAnswerResult, InterviewDelivery, InterviewList, InterviewMode, InterviewScript, InterviewSession, Job, LearnerProfile, LearnerSkill, LearningPath, Order,
+  AssessmentInfo, AssessmentResult, CoachTask, InterviewAnswerResult, InterviewDelivery, InterviewList, InterviewMode, InterviewScript, InterviewSession, Job, LearnerProfile, LearnerSkill, LearningPath, Order,
   PortfolioItem, Role, RoleDetail, Skill, TestQuestionResponse, TestSessionState, Uplift, UpliftReport,
 } from "@/store/types";
 
@@ -144,8 +143,12 @@ export async function getOpenTest(): Promise<boolean> {
   if (!res.ok) throw new Error("We couldn't check if you have a test open.");
   return ((await res.json()) as { open: boolean }).open;
 }
-export async function getCoachScripts(): Promise<CoachScripts> {
-  return clone((coachJson as { modules: CoachScripts }).modules);
+/** A practice task with the coach's first question, or null when it is not available */
+export async function getCoach(lessonId: string): Promise<CoachTask | null> {
+  const res = await fetch(`/api/coach?lesson=${encodeURIComponent(lessonId)}`, { cache: "no-store" }).catch(() => null);
+  if (res?.status === 404) return null;
+  if (!res?.ok) throw new Error(await errorIn(res));
+  return res.json();
 }
 /** The scripted interview. Only the voice and video screens still use it. */
 export async function getInterview(roleId: string): Promise<InterviewScript | null> {

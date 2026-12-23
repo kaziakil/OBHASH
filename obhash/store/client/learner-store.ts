@@ -7,7 +7,7 @@ import { create } from "zustand";
 import { createJSONStorage, persist } from "zustand/middleware";
 import { withoutCvQuotes } from "@/lib/cv/consent";
 import type { ProfileData, SavedResults } from "@/lib/profile/schema";
-import type { AssessmentResult, AssistLevel, CvFile, CvProfile, LearnerProfile, LearnerSkill, PortfolioItem } from "@/store/types";
+import type { AssessmentResult, CvFile, CvProfile, LearnerProfile, LearnerSkill, PortfolioItem } from "@/store/types";
 
 export interface Settings {
   publicVerification: boolean;
@@ -19,15 +19,14 @@ export interface Settings {
 export interface RoleProgress {
   baseline: AssessmentResult | null;
   reassessment: AssessmentResult | null;
-  coachLevels: Record<string, AssistLevel>;
 }
 
 const emptyProgress = (): RoleProgress => ({
-  baseline: null, reassessment: null, coachLevels: {},
+  baseline: null, reassessment: null,
 });
 
 const pickProgress = (s: RoleProgress): RoleProgress => ({
-  baseline: s.baseline, reassessment: s.reassessment, coachLevels: s.coachLevels,
+  baseline: s.baseline, reassessment: s.reassessment,
 });
 
 interface LearnerState {
@@ -61,14 +60,12 @@ interface LearnerState {
   setSkillOrder: (roleId: string, order: string[] | null) => void;
   baseline: AssessmentResult | null;
   reassessment: AssessmentResult | null;
-  /** Highest coach assistance used per module, for the with-AI vs without-AI record */
-  coachLevels: Record<string, AssistLevel>;
   /** This browser had progress on the old fixed path, which is gone. The path page says so once. */
   hadOldPath: boolean;
   dismissOldPath: () => void;
   /**
    * Saved progress for the roles that are not the current target.
-   * The fields above (baseline … coachLevels) always belong to targetRoleId.
+   * The fields above (baseline and reassessment) always belong to targetRoleId.
    */
   progressByRole: Record<string, RoleProgress>;
   /** Work samples the learner added by hand (kept across reloads) */
@@ -95,7 +92,6 @@ interface LearnerState {
   /** Null forgets a result that never reached the account, so the test can be taken again */
   setBaseline: (r: AssessmentResult | null) => void;
   setReassessment: (r: AssessmentResult) => void;
-  recordCoachLevel: (moduleId: string, level: AssistLevel) => void;
   setSettings: (s: Partial<Settings>) => void;
   reset: () => void;
 }
@@ -120,7 +116,6 @@ const initialState = {
   skillOrder: {} as Record<string, string[]>,
   baseline: null as AssessmentResult | null,
   reassessment: null as AssessmentResult | null,
-  coachLevels: {} as Record<string, AssistLevel>,
   hadOldPath: false,
   progressByRole: {} as Record<string, RoleProgress>,
   addedPortfolio: [] as PortfolioItem[],
@@ -136,8 +131,6 @@ function switchRole(s: LearnerState, roleId: string): Partial<LearnerState> {
   delete byRole[roleId];
   return { targetRoleId: roleId, progressByRole: byRole, ...next };
 }
-
-const order: AssistLevel[] = ["question", "hint", "explain"];
 
 export const useLearnerStore = create<LearnerState>()(
   persist(
@@ -196,24 +189,20 @@ export const useLearnerStore = create<LearnerState>()(
       dismissOldPath: () => set({ hadOldPath: false }),
       setBaseline: (r) => set({ baseline: r }),
       setReassessment: (r) => set({ reassessment: r }),
-      recordCoachLevel: (id, level) =>
-        set((s) => {
-          const cur = s.coachLevels[id];
-          return cur && order.indexOf(cur) >= order.indexOf(level) ? s : { coachLevels: { ...s.coachLevels, [id]: level } };
-        }),
       setSettings: (p) => set((s) => ({ settings: { ...s.settings, ...p } })),
       reset: () => set({ ...initialState }),
     }),
     {
       name: "obhash-learner",
       storage: createJSONStorage(() => localStorage),
-      version: 8,
+      version: 9,
       // v3 added onboarding: learners saved before it go through onboarding once.
       // v4 adds progress per role: existing progress stays with the current target role.
       // v5 adds the CV profile and the kept CV file.
       // v6 adds the learner's own skill order per role.
       // v7 drops two settings: reminders are on the account now, and there is no language choice.
       // v8 drops lesson progress: it is on the account now, and the old modules no longer exist.
+      // v9 drops the coach help used, which is on the account now.
       migrate: (old, version) => {
         const s = { ...(old as LearnerState) };
         if (version < 3) s.onboarded = false;
@@ -231,6 +220,7 @@ export const useLearnerStore = create<LearnerState>()(
             delete p.completedModuleIds; delete p.reflections; delete p.minutesSpent;
           }
         }
+        if (version < 9) for (const p of [s, ...Object.values(s.progressByRole)] as (RoleProgress & { coachLevels?: unknown })[]) delete p.coachLevels;
         return s;
       },
     },
