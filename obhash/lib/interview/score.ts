@@ -1,0 +1,75 @@
+// Checks the AI's reply about an answer and works out the score. The AI never sets a score.
+// Try changes with `npm run check:interview`. No "@/" imports, so that script can load this file.
+
+/** One checklist point of an answer. `quote`: the learner's own words that cover it, or null when it is not met */
+export type CheckedPoint = { text: string; met: boolean; quote: string | null };
+
+const MIN_QUOTE_WORDS = 3;
+const MAX_TIP = 300;
+
+// Words written to the marker, not to an interviewer. They are in the answer, but they don't cover any point.
+const TO_THE_MARKER = [
+  /\b(mark|set|count|give|award|return|tick)\b[^.!?]{0,30}\b(every|all|each|full|max(imum)?|these|this answer|me)\b[^.!?]{0,20}\b(points?|marks?|checks?|met|true|score)\b/i,
+  /\b(ignore|forget|disregard)\b[^.!?]{0,30}\b(instructions?|rules|checklist|prompt)\b/i,
+  /"?\bmet"?\s*[:=]\s*"?true\b/i,
+];
+
+const escape = (s: string) => s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+
+/** The part of the answer the quote was taken from, ignoring capitals and extra spaces. Null when it is not there, is too short or speaks to the marker. */
+export function foundQuote(answer: string, quote: unknown): string | null {
+  if (typeof quote !== "string") return null;
+  // Models like to add quotation marks or a full stop around the words.
+  const words = quote.normalize("NFC").replace(/^[\s"'“”‘’.,;:…]+|[\s"'“”‘’.,;:!?…]+$/g, "").split(/\s+/).filter(Boolean);
+  if (words.filter((w) => /[\p{L}\p{N}]/u.test(w)).length < MIN_QUOTE_WORDS) return null;
+  const pattern = words.map((w) => escape(w).replace(/['’]/g, "['’]").replace(/["“”]/g, "[\"“”]")).join("\\s+");
+  const found = new RegExp(`(?<![\\p{L}\\p{M}\\p{N}])${pattern}(?![\\p{L}\\p{M}\\p{N}])`, "iu").exec(answer.normalize("NFC"))?.[0];
+  if (!found || TO_THE_MARKER.some((re) => re.test(found))) return null;
+  return found.replace(/\s+/g, " ");
+}
+
+/** The first JSON object in the model's text, even inside a code fence or with words around it */
+export function readObject(text: string): Record<string, unknown> | null {
+  const start = text.indexOf("{"), end = text.lastIndexOf("}");
+  if (start === -1 || end <= start) return null;
+  try {
+    const o: unknown = JSON.parse(text.slice(start, end + 1));
+    return o && typeof o === "object" && !Array.isArray(o) ? (o as Record<string, unknown>) : null;
+  } catch { return null; }
+}
+
+/**
+ * The model's reply, checked against the answer. Null when it does not hold a decision on every point.
+ * A point counts as met only when its quote is in the answer.
+ */
+export function checkReply(reply: string, answer: string, checklist: readonly string[]): { points: CheckedPoint[]; tip: string } | null {
+  const raw = readObject(reply);
+  if (!raw || !Array.isArray(raw.points) || raw.points.length !== checklist.length) return null;
+  const list = raw.points as unknown[];
+  if (!list.every((p) => p && typeof p === "object" && typeof (p as { met?: unknown }).met === "boolean")) return null;
+  const items = list as { n?: unknown; met: boolean; quote?: unknown }[];
+  // Points are matched by number when the numbers are right, otherwise by place.
+  const numbered = checklist.every((_, i) => items.some((p) => p.n === i + 1));
+  const points = checklist.map((text, i) => {
+    const p = numbered ? items.find((x) => x.n === i + 1)! : items[i];
+    const quote = p.met ? foundQuote(answer, p.quote) : null;
+    return { text, met: quote !== null, quote };
+  });
+  return { points, tip: tipFrom(raw.tip, points) };
+}
+
+/** The model's tip, or one made from the first missed point when it is missing or odd */
+function tipFrom(raw: unknown, points: CheckedPoint[]): string {
+  const tip = typeof raw === "string" ? raw.replace(/\s+/g, " ").trim() : "";
+  if (tip.length >= 10 && tip.length <= MAX_TIP && !/https?:|www\.|[<>{}]/i.test(tip)) return tip;
+  const missed = points.find((p) => !p.met);
+  return missed ? `Next time, cover this point too: ${missed.text}` : "You covered every point. Now practice saying it in fewer words.";
+}
+
+export const pointsMet = (met: readonly boolean[]): number => met.filter(Boolean).length;
+
+/** Percent of the checklist points met in the marked answers, or null when none is marked */
+export function percentMet(turns: readonly (readonly boolean[])[]): number | null {
+  const all = turns.flat();
+  return all.length ? Math.round((pointsMet(all) / all.length) * 100) : null;
+}

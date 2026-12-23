@@ -1,6 +1,6 @@
 // Used by both the server and the browser.
 
-/** Roles whose test, learning path and interview were written by hand (store/data). */
+/** Roles whose test and learning path were written by hand (store/data). */
 const ROLES_WITH_STATIC_CONTENT: ReadonlySet<string> = new Set(["junior-data-analyst"]);
 export const hasStaticTest = (roleId: string): boolean => ROLES_WITH_STATIC_CONTENT.has(roleId);
 /** Every listed role can be tested: other roles' questions are written by AI on first use (lib/assessment). "Other" has no skills to test. */

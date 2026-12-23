@@ -10,6 +10,7 @@ export const queryKeys = {
   path: (roleId: string) => ["path", roleId] as const,
   coach: ["coach"] as const,
   interview: (roleId: string) => ["interview", roleId] as const,
+  interviews: ["interviews"] as const,
   uplift: (id: string) => ["uplift", id] as const,
   jobs: ["jobs"] as const,
   orders: ["orders"] as const,

@@ -120,9 +120,9 @@ Each learner route has a small `page.tsx` that exports `instant = false` and ren
 # What is real and what is demo
 
 - **Real:** Google sign-in, saved profiles, role search, assistant chat, CV reading, CV file storage, tests and saved results, data export, account closing, contact form. Study reminders are built, but not live yet.
-- **Demo or scripted:** coach replies, all mock interviews, checkout on `/plans`, job listings, CV builder rewrites, agent access, the sample uplift report, and the public result page.
+- **Demo or scripted:** coach replies, voice and video mock interviews, checkout on `/plans`, job listings, CV builder rewrites, agent access, the sample uplift report, and the public result page.
 - **Simplified:** written answers are scored by length, not quality. A re-test can be repeated, and the new score replaces the old one.
-- **One role only:** the learning path, coach and interviews exist only for Junior Data Analyst. Other roles see "being prepared".
+- **One role only:** the learning path, coach, and voice and video interviews exist only for Junior Data Analyst. Other roles see "being prepared".
 - **Not planned:** real payments (for now) and languages other than English.
 
 Label demo features with `DemoBadge`. Never describe a demo feature as working.
