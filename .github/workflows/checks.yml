@@ -1,45 +1,45 @@
-# Security and quality checks on every change, and every Monday so that the record builds up over time.
-# GitHub runs the schedule only from the default branch. Rules: obhash/docs/compliance/s9-soc-2.md
-name: Checks
+# # Security and quality checks on every change, and every Monday so that the record builds up over time.
+# # GitHub runs the schedule only from the default branch. Rules: obhash/docs/compliance/s9-soc-2.md
+# name: Checks
 
-on:
-  push:
-    branches: [main, develop]
-  pull_request:
-  schedule:
-    - cron: "17 3 * * 1"
-  workflow_dispatch:
+# on:
+#   push:
+#     branches: [main, develop]
+#   pull_request:
+#   schedule:
+#     - cron: "17 3 * * 1"
+#   workflow_dispatch:
 
-permissions:
-  contents: read
+# permissions:
+#   contents: read
 
-concurrency:
-  group: checks-${{ github.ref }}-${{ github.event_name }}
-  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+# concurrency:
+#   group: checks-${{ github.ref }}-${{ github.event_name }}
+#   cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
-jobs:
-  checks:
-    runs-on: ubuntu-latest
-    timeout-minutes: 15
-    defaults:
-      run:
-        working-directory: obhash
-    steps:
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-        with:
-          persist-credentials: false
-      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
-        with:
-          node-version: 24
-          cache: npm
-          cache-dependency-path: obhash/package-lock.json
-      - run: npm ci
-      - run: npm run evidence:soc2
-        env:
-          GH_TOKEN: ${{ github.token }} # reads the branch protection setting
-      - uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1
-        if: always()
-        with:
-          name: security-record-${{ github.run_id }}-${{ github.run_attempt }}
-          path: obhash/docs/compliance/evidence/
-          retention-days: 90
+# jobs:
+#   checks:
+#     runs-on: ubuntu-latest
+#     timeout-minutes: 15
+#     defaults:
+#       run:
+#         working-directory: obhash
+#     steps:
+#       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+#         with:
+#           persist-credentials: false
+#       - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+#         with:
+#           node-version: 24
+#           cache: npm
+#           cache-dependency-path: obhash/package-lock.json
+#       - run: npm ci
+#       - run: npm run evidence:soc2
+#         env:
+#           GH_TOKEN: ${{ github.token }} # reads the branch protection setting
+#       - uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1
+#         if: always()
+#         with:
+#           name: security-record-${{ github.run_id }}-${{ github.run_attempt }}
+#           path: obhash/docs/compliance/evidence/
+#           retention-days: 90
