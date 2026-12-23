@@ -2,6 +2,7 @@
 
 import { Chat, useChat } from "@ai-sdk/react";
 import { DefaultChatTransport, lastAssistantMessageIsCompleteWithToolCalls } from "ai";
+import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import { useCallback, useEffect, useId, useRef, useState } from "react";
 import { ArrowRight, ArrowUp, Check, RotateCcw, Sparkles, Square, X } from "lucide-react";
@@ -9,6 +10,7 @@ import { Button } from "@/components/ui/button";
 import { AssistantMarkdown } from "@/components/app/assistant-markdown";
 import { cn } from "@/lib/utils";
 import { isExamRoute, pageHref, PAGES, schemas, type AssistantContext, type AssistantMessage, type Page, type ToolName } from "@/lib/assistant/tools";
+import { useAiTextChoice } from "@/lib/profile/ai-text";
 import { useLearnerStore } from "@/store/client/learner-store";
 import { useNextStep, useReadiness } from "@/lib/use-readiness";
 import { matchSkill, matchSkills } from "@/lib/skills/match";
@@ -431,8 +433,10 @@ export function Assistant({ className, onClose, variant = "panel" }: { className
 
       <div aria-live="polite" className="sr-only">{said && said.split(/\n+/).map((line, i) => <p key={i}>{line}</p>)}</div>
 
+      {/* Before the text box, so it is met before writing. */}
+      <SavingNotice full={full} onLeave={onClose} />
       {/* One rounded composer, like a chat app: the text grows with the message and the button sits inside. */}
-      <form onSubmit={submit} className={cn(full ? "mx-auto w-full max-w-3xl px-4 pb-4" : "border-t p-2")}>
+      <form onSubmit={submit} className={cn(full ? "mx-auto w-full max-w-3xl px-4 pb-4" : "p-2")}>
         <div
           className={cn(
             "flex items-end gap-2 border border-input bg-background shadow-sm transition-colors focus-within:border-primary focus-within:ring-1 focus-within:ring-primary",
@@ -461,6 +465,19 @@ export function Assistant({ className, onClose, variant = "panel" }: { className
         {full && <p className="mt-2 text-center text-[11px] text-muted-foreground">Enter to send · Shift+Enter for a new line · I ask before changing anything</p>}
       </form>
     </section>
+  );
+}
+
+/** Always says whether this chat is saved. While that is not known, it says that it is. */
+function SavingNotice({ full, onLeave }: { full: boolean; onLeave?: () => void }) {
+  const { choice, failed } = useAiTextChoice();
+  const settings = <Link href="/settings#assistant-chats" onClick={onLeave} className="underline underline-offset-2 hover:text-foreground">Settings</Link>;
+  return (
+    <p className={cn("text-xs text-muted-foreground", full ? "mx-auto w-full max-w-3xl px-4 pb-2 text-center" : "border-t px-3 pt-2")}>
+      {!failed && choice === "off" ? <>Your chats are not saved. You can change this in {settings}.</>
+        : !failed && choice === "none" ? "Your chats are not saved, because you have no saved profile yet."
+        : <>We save chats for up to 60 days to improve OBHASH. You can turn this off in {settings}.</>}
+    </p>
   );
 }
 

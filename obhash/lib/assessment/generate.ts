@@ -2,6 +2,7 @@ import "server-only";
 import { generateText } from "ai";
 import { db } from "@/lib/prisma";
 import { FLINT, NEMOTRON, pickModel } from "@/lib/ai/rate-limit";
+import { logAiRequest } from "@/lib/ai/request-log";
 import { IMPORTANCE_WEIGHT, OTHER_ROLE_ID, hasStaticTest } from "@/lib/roles/shared";
 import { POINTS, nextBatch, slotType, type Form, type PrepStatus } from "@/lib/assessment/plan";
 import type { Importance } from "@/store/types";
@@ -127,6 +128,13 @@ function shuffle(options: string[], answerIndex: number) {
   return { options: order.map((i) => options[i]), answerIndex: order.indexOf(answerIndex) };
 }
 
+/** The model that answered. After a gateway fallback the SDK can still report the one we asked for; the gateway's own list is right. */
+function answeredBy(reported: string | undefined, metadata: unknown): string | undefined {
+  const tried = (metadata as { gateway?: { routing?: { modelAttempts?: unknown } } } | undefined)?.gateway?.routing?.modelAttempts;
+  if (!Array.isArray(tried) || tried.length < 2) return reported;
+  return (tried as ({ success?: boolean; canonicalSlug?: string } | null)[]).find((t) => t?.success)?.canonicalSlug ?? reported;
+}
+
 /** Writes and saves one batch. Returns false when the model's answer could not be used. */
 async function writeBatch(roleId: string, have: Record<Form, number>): Promise<boolean> {
   const next = nextBatch(have);
@@ -160,7 +168,8 @@ Already used (do not repeat):
 ${used.map((u) => `- ${u.prompt.slice(0, 140)}`).join("\n") || "- none"}`;
 
   // Plain text, not the SDK's structured output: the free models often return nothing in that mode.
-  const { text } = await generateText({
+  const call = { feature: "question_writing", requestedModel: model, startedAt: Date.now() } as const;
+  const { text, usage, finishReason, response, providerMetadata } = await generateText({
     model,
     system: `${SYSTEM}\nReply with JSON only, no other text: {"questions":[{"skill":"...","prompt":"...","options":["...","...","...","..."],"answerIndex":0,"rubric":""}]}`,
     prompt,
@@ -169,6 +178,9 @@ ${used.map((u) => `- ${u.prompt.slice(0, 140)}`).join("\n") || "- none"}`;
     temperature: 0.9,
     maxOutputTokens: 400 * slots.length + 300,
     ...(model === NEMOTRON ? { providerOptions: { gateway: { models: [FLINT] } } } : {}),
+  }).catch((error: unknown) => {
+    logAiRequest({ ...call, status: "error", error, text: { input: prompt, output: "" } });
+    throw error;
   });
   const output = readJson(text);
 
@@ -205,7 +217,12 @@ ${used.map((u) => `- ${u.prompt.slice(0, 140)}`).join("\n") || "- none"}`;
   // Positions must have no gaps: renumber what was usable. A dropped question (a repeat, a bad option list) is made up
   // by the next batch, which starts where this one ends.
   const kept = rows.map((r, i) => ({ ...r, position: next.from + i }));
-  if (!kept.length) { console.warn("[assessment] unusable answer:", model, text.slice(0, 300).replace(/\s+/g, " ")); return false; }
+  logAiRequest({
+    ...call, status: kept.length ? "ok" : "unusable", usage, finishReason,
+    usedModel: answeredBy(response.modelId, providerMetadata), text: { input: prompt, output: text },
+  });
+  // The answer itself stays out of the server log: it can hold answer keys.
+  if (!kept.length) { console.warn("[assessment] unusable answer:", model, finishReason, `${text.length} characters`); return false; }
   await db().assessmentQuestion.createMany({ data: kept, skipDuplicates: true });
   return true;
 }
@@ -233,7 +250,7 @@ export async function generate(roleId: string, { maxBatches = Infinity, budgetMs
           await db().assessmentPrep.update({ where: { roleId }, data: { status: "failed", leaseUntil: null } });
           return true;
         }
-        console.error("[assessment] batch failed:", (e as Error).name, (e as Error).message.slice(0, 200));
+        console.error("[assessment] batch failed:", (e as Error).name, (e as { statusCode?: number }).statusCode ?? (e as { code?: string }).code ?? "");
       }
       const prep = await db().assessmentPrep.update({
         where: { roleId },

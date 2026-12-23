@@ -2,7 +2,7 @@
 
 The records behind our GDPR work: what data we hold, what we do if it leaks, the risks, and how we answer people. Written from the code on 22 Dec 2026 and updated on 23 Dec 2026.
 
-**Everything here is a first draft. No lawyer has reviewed it.** It describes the code of 23 Dec 2026, including changes that are not committed yet. None of it is released. The status of each item is in [compliance-checklist.md](compliance-checklist.md), and the decisions are in [gdpr-plan.md](gdpr-plan.md).
+**Everything here is a first draft. No lawyer has reviewed it.** It describes the code of 23 Dec 2026, including AI request logging, which is not committed yet. None of it is released. The status of each item is in [compliance-checklist.md](compliance-checklist.md), and the decisions are in [gdpr-plan.md](gdpr-plan.md).
 
 "Not confirmed" means that the code does not show it and nobody has checked it.
 
@@ -30,16 +30,19 @@ The records behind our GDPR work: what data we hold, what we do if it leaks, the
 | Window changes and pastes during a test (`TestResult.integrity`) | Keep scores fair | Our legitimate interest in fair tests | Neon Postgres | The learner, database admins | Same as the result |
 | Contact messages: name, email, topic, message, dates (`ContactMessage`) | Answer people | Our legitimate interest in answering them | Neon Postgres | Database admins. The sender gets a copy in the export if their confirmed sign-in email matches | 12 months, planned |
 | CV text sent for reading | Find skills and work history | Consent | Passes through our server and Vercel AI Gateway to an AI provider. We do not save the text, and error logs hold only the type and status of the error | AI provider | Provider's time limit not confirmed. It may keep the text |
-| Assistant messages and a summary of the learner | Answer in the assistant | Needed to provide the service. Consent for the CV part | Same route. We do not save chats, and error logs hold only the type and status of the error | AI provider | Provider's time limit not confirmed. It may keep the messages |
+| Assistant messages and a summary of the learner, sent to the AI | Answer in the assistant | Needed to provide the service. Consent for the CV part | Same route. What we save is in the next row. Error logs hold only the type and status of the error | AI provider | Provider's time limit not confirmed. It may keep the messages |
+| Saved assistant chats: the learner's newest message and the reply, never the summary or older messages (`AiRequestText`, then BigQuery). On by default, only with a saved profile | Find wrong or unhelpful answers and improve OBHASH | Our legitimate interest, checked in section 9. Not consent | Neon Postgres until the daily copy, then Google BigQuery. Both in Singapore. BigQuery holds a request number, not the account ID | The learner through the export, while the text is still in Neon. Database admins and Google Cloud project admins | 60 days after the copy to BigQuery. Text that is never copied is deleted from Neon after 60 days. Both need the daily job or BigQuery's own time limit to work. To object: the switch in Settings, which also erases saved chats |
+| Basic facts about each AI request: account ID (only with a saved profile), feature, AI model, amount of text as a count, duration, result, error type, date (`AiRequestLog`). Never the words | See what fails, what is slow and how much AI we use | Our legitimate interest, checked in section 9 | Neon Postgres, Singapore | The learner through the export, database admins | 12 months, policy only: nothing is deleted automatically. "Delete my CV and data" removes the account ID and keeps the rest. To object: the contact page, by hand |
+| Date the learner switched off saved chats (`aiTextOptOutAt`) | Respect the choice | Our legitimate interest in respecting the choice | Neon Postgres | The learner through the export, database admins | Cleared when switched on again. Deleted with the profile |
 | IP address, for limits on frequent requests | Protect the service | Our legitimate interest in security | Memory of the server that handles the request | Nobody looks at it in normal use | Lost when that server stops |
 | Hosting logs | Run and fix the site | Our legitimate interest in security | Vercel | Vercel project admins | Not confirmed |
 | Page visits. Vercel lists the page, referrer, rough location, browser and device | Improve the site | Our legitimate interest, unless the lawyer says consent is needed | Vercel Web Analytics | Vercel project admins | Vercel says it discards the visitor session after 24 hours. Statistics: not confirmed |
 
-These tables hold no personal data: `Skill`, `Role`, `RoleSkill`, `AssessmentQuestion`, `AssessmentPrep`, `AiRequest`. AI writes the test questions from the role and its skills, with no learner data.
+These tables hold no personal data: `Skill`, `Role`, `RoleSkill`, `AssessmentQuestion`, `AssessmentPrep`, `AiRequest`, `AiTextBatch`. AI writes the test questions from the role and its skills, with no learner data. The text of those requests, including answer keys, is also saved and copied to BigQuery. `AiTextErase` lists the request numbers of chats to erase, with no names or text.
 
 ### Data only in the browser
 
-Learning progress, reflections, coach use, time spent, portfolio samples, settings, reminder choices, unfinished sign-up answers and the assistant chat are not saved in our database. Parts of them go to the AI provider when the learner uses the assistant. Mock interview recordings stay in the open tab. A browser's own speech service may send audio to its maker.
+Learning progress, reflections, coach use, time spent, portfolio samples, settings, reminder choices and unfinished sign-up answers are not saved in our database. Parts of them go to the AI provider when the learner uses the assistant. The choice about saved chats is the one setting kept on the account. The open tab also keeps its own copy of the assistant chat (section 6). Mock interview recordings stay in the open tab. A browser's own speech service may send audio to its maker.
 
 ### Companies that handle data for us
 
@@ -47,6 +50,7 @@ Learning progress, reflections, coach use, time spent, portfolio samples, settin
 |---|---|---|
 | Neon | Database and sign-in, Singapore | Not confirmed (G13) |
 | Google | Sign-in | Not confirmed |
+| Google Cloud (BigQuery, free version, Singapore) | Saved assistant chats and the text of question writing. It is a personal Google project for now | None recorded, no legal review (G13) |
 | Vercel | Hosting, CV files, visit statistics, bot check, AI Gateway | Not confirmed (G13) |
 | Providers of the AI models `inference-net/schematron-v2-turbo` (CV), `nvidia/nemotron-3.5-lightning-free` (CV backup and assistant) and `recursive/flint-v1.1` (assistant backup) | CV text or assistant messages | None against training: tested on 23 Dec 2026, see below. We have not checked which companies run each model, or where |
 | Supabase | Hosts the team photos on `/docs`, so it sees the IP address of visitors to that page | Not confirmed |
@@ -74,7 +78,7 @@ One person can have more than one role. Except for the project owner, nobody has
 |---|---|
 | Straight away | Write down the time we found out. The 72 hours start when we become aware of the breach |
 | First hours | Stop the leak: change passwords and keys, close the route, end sessions. Save the logs before they expire. Do not delete evidence |
-| First day | Find out what data, how many people, and what could happen to them. Ask Neon, Vercel or the AI provider for facts if it started there |
+| First day | Find out what data, how many people, and what could happen to them. Ask Neon, Vercel, Google or the AI provider for facts if it started there |
 | Within 72 hours | Tell the data protection authority, unless a risk to people is unlikely. If facts are missing, send what we have and add the rest later. If we are late, say why |
 | Without undue delay | Tell the people affected if the risk to them is high |
 | Within 2 weeks | Write what went wrong and what we changed |
@@ -100,12 +104,13 @@ We probably need a DPIA because we score people, some of them aged 16 or 17, and
 | **Tracking of window changes and pastes.** A normal event, such as a notification or assistive software, can count as leaving | Medium | People are told before both tests. The counts never fail anyone automatically and are shown next to the score. Only counts are kept | The browser sends the counts, so they can be wrong or faked. Do not treat them as proof |
 | **CVs.** They hold a lot of detail, sometimes sensitive | High | Consent first, with text that names the AI risk. A warning to leave out sensitive details. Private file storage, open only to the owner. The full name, emails, phone numbers and links are removed where we find them before AI reads the text. CV data can be deleted | See the known gaps below. Follow the rule in section 4 |
 | **AI providers.** They may keep the data or train on it | High | The assistant does not add the learner's name or list of employers. Name and contact details are removed from CV text where we find them. The consent text and the privacy page say openly that the companies may keep the data or train on it | Tested on 23 Dec 2026: none of our three models has a provider that agrees not to train. Choose other models, turn on both settings and get agreements. This is the most urgent open action |
-| **Data kept too long** | Medium | People can delete most data themselves | No automatic deletion. The sign-in account and contact messages need deleting by hand |
+| **Saved assistant chats.** People may write private things, and names or CV details can stay in | High | A notice in the assistant, a switch in Settings, and a 60-day limit. Only the newest message and reply are saved. The sign-in name, emails, phone numbers and links are removed where we find them. BigQuery gets no account ID | Get section 9 checked by a lawyer, above all for ages 16 and 17 and sensitive details. Test the real Google connection. Move the data to a company account. Name who may read chats |
+| **Data kept too long** | Medium | People can delete most data themselves. Saved chats expire in BigQuery | No other automatic deletion, so basic facts about AI requests stay past 12 months. The sign-in account and contact messages need deleting by hand |
 | **A leak or wrong access** | High | Sign-in on profile, test, file, CV reading and assistant routes. AI errors are logged without CV or chat text. The user comes from the session, not the request. Security headers | Access review, backup test and security test |
 
 ### Known gaps
 
-These were found in the code on 22 and 23 Dec 2026.
+These were found on 22 and 23 Dec 2026. Gaps 11 to 16 are about AI request logging.
 
 1. **Tabs opened before the release are not checked.** They do not send the version mark that the server compares, and the server accepts a request without one. So they can overwrite newer data, or save deleted data back, until they are reloaded. One case is left after a reload: if a browser holds an unsaved change from before the release and the whole profile was deleted elsewhere, it can save its copy back once.
 2. **Consent during sign-up is dated late.** There is no saved profile yet, so the date is saved at the end of onboarding. Someone who has a CV read and then leaves has no consent record.
@@ -117,10 +122,16 @@ These were found in the code on 22 and 23 Dec 2026.
 8. **Employers can still reach the assistant.** We do not send the list of employers, but one can be named in the CV headline or in a message.
 9. **An out-of-date page loses the last change.** When it loads the saved copy, a change that was not saved yet is dropped. The notice on the page says so.
 10. **Other tabs keep their assistant chat.** Signing out, closing the account or deleting data clears the chat in that tab and the reminder choices. A second open tab keeps its own chat until it closes.
+11. **Cleaning saved chats is best effort.** Nicknames, other spellings, names under 3 letters, other people's names and private details can stay in. A reply can repeat CV details, such as a job title.
+12. **"Delete CV data" does not erase saved chats.** A chat that repeats a CV detail stays until the learner turns saving off, deletes their data, or the time limit passes.
+13. **Nobody can switch off basic facts.** The privacy page tells people to ask us. We can remove the account ID from old rows by hand, but the app has no way to stop new ones for one person.
+14. **Erasing from BigQuery takes time.** The daily job does it, at the earliest after the day of the copy. Erased or expired data then stays recoverable for up to 14 days: 7 by Google's normal tools and 7 more through Google support. If the job stops, erasing waits, and text can stay in Neon for more than 60 days.
+15. **The notice does not know our main switch.** While `AI_LOG_TEXT` is off, no chat text is saved, but the assistant, Settings and the privacy page still say that chats are saved.
+16. **Real BigQuery is not tested.** The checks used a fake BigQuery and a fake AI.
 
 **Closed on 23 Dec 2026, in code that is not released yet:** an out-of-date page can no longer save old data or record consent after a deletion or a consent change, `/api/cv` and `/api/assistant` need sign-in and an open account, the server enforces the age answer, and AI error logs no longer hold CV or chat text.
 
-**Result:** risks are still high for CVs, AI providers, young people and scoring. Before we offer public results or employer access, fix the scoring rule, settle the AI provider terms, and have a lawyer review this assessment.
+**Result:** risks are still high for CVs, saved chats, AI providers, young people and scoring. Before we offer public results or employer access, fix the scoring rule, settle the AI provider terms, and have a lawyer review this assessment.
 
 ## 4. Rule for sensitive details in CVs
 
@@ -133,7 +144,7 @@ Sensitive details are health, disability, religion, ethnic origin, political vie
 5. If someone asks us to remove them, we do it, and we help them add a clean CV.
 6. We do not build a feature that looks for them without a new risk assessment.
 
-**What the app does not enforce:** nothing finds or removes sensitive details. The filter removes only the full name, email addresses, phone numbers and links that match its patterns. A sensitive detail in a CV is sent to the AI provider, which may keep it or train on it. It stays in the stored file, and can end up in saved work history, skills or quoted lines. It can also be in the job summary sent to the assistant. The warning is shown next to the consent box but is not part of what people agree to, so a lawyer must say whether that consent is enough.
+**What the app does not enforce:** nothing finds or removes sensitive details. The filter removes only the full name, email addresses, phone numbers and links that match its patterns. A sensitive detail in a CV is sent to the AI provider, which may keep it or train on it. It stays in the stored file, and can end up in saved work history, skills or quoted lines. It can also be in the job summary sent to the assistant, and in a saved chat. The warning is shown next to the consent box but is not part of what people agree to, so a lawyer must say whether that consent is enough.
 
 ## 5. Questioning a score
 
@@ -196,14 +207,14 @@ Google sets its own cookies on its sign-in pages.
 
 | Request | What to do |
 |---|---|
-| Copy of data | Point to "Export my data" in Settings. It lists every stored CV file with a link, or says that the list could not be made. In that case, ask them to try again later. Add by hand what it leaves out: sign-in session records and messages sent from another email address. Reminder choices and the assistant chat are only in the person's own browser |
+| Copy of data | Point to "Export my data" in Settings. It lists every stored CV file with a link, or says that the list could not be made. In that case, ask them to try again later. Add by hand what it leaves out: sign-in session records and messages sent from another email address. The file has the basic facts and the chats still waiting in Neon. For chats already in BigQuery, take the request numbers and `textTable` from the person's rows in `AiRequestLog` and look them up there. Nobody has tried this yet. Reminder choices and the chat in the open tab are only in the person's own browser |
 | Correction | Profile and skills can be changed in the app. Every kind of detail read from the CV can be removed on the profile page, and reading a corrected CV replaces them. We correct the rest by hand |
-| Deletion | Ask the person to use "Delete my CV and data". Ask them to reload OBHASH on their other devices. Then remove the sign-in account and contact messages by hand. Check that the data did not come back. The steps for deleting a Neon Auth user have not been tested |
+| Deletion | Ask the person to use "Delete my CV and data". Ask them to reload OBHASH on their other devices. Then remove the sign-in account and contact messages by hand. Check that the data did not come back. Saved chats are erased from Neon at once and from BigQuery by the daily job. The steps for deleting a Neon Auth user have not been tested |
 | Withdraw CV consent | "Delete CV data" on the profile page. If it is not shown, do it by hand |
-| Object or limit | Stop that use if we can, or explain why not. Closing the account stops most use |
+| Object or limit | Stop that use if we can, or explain why not. Closing the account stops most use. **Saved chats:** point to the switch in Settings. **Basic facts:** remove the account ID from their rows by hand, and tell them that new requests still add rows (known gap 13) |
 | Question a score | Section 5 |
 
-Backups may still hold deleted data for a time. That time is not confirmed (G16).
+Backups may still hold deleted data for a time. For BigQuery it is up to 14 days. For the others it is not confirmed (G16).
 
 ## 8. Review of the fields we collect
 
@@ -226,6 +237,24 @@ Backups may still hold deleted data for a time. That time is not confirmed (G16)
 | Webcam value | No | Always "not used". Remove it until the check exists |
 | Consent, age and closing dates | Yes | Proof of what the person chose |
 | Contact name, email, topic, message | Yes | Needed to answer |
+| Saved assistant chats | Useful, not essential | They show us bad answers. The app works the same without them, so learners can switch them off |
+| Basic facts about AI requests | Yes. The account ID is doubtful | They show errors, speed and use. The ID lets us export and erase a person's chats. Consider dropping it once the chat has expired |
 | Visit statistics | Useful, not essential | Wait for the lawyer's answer |
 
 The review is done, and some of its actions are too: name, location and employers. The photo, language, certificates, CV file, old test sessions and webcam value are still open. That is why G12 is still Partly.
+
+## 9. Legitimate-interest check for AI request logging
+
+**Draft of 23 Dec 2026. A lawyer must confirm it before we rely on it.** Neither use is based on consent: saving starts without asking, so we have to show that our reason is fair.
+
+| Question | Saved assistant chats | Basic facts about AI requests |
+|---|---|---|
+| **Purpose** | Find wrong, unclear or unhelpful answers and make the assistant better | See which requests fail or are slow, and how much AI we use |
+| **Why it is needed** | Counts and error types do not show that an answer was wrong. We save only the newest message and the reply | Without them we would not notice faults. No words are saved |
+| **Could we do it with less?** | Perhaps: a smaller sample, or asking first. We have not tried either | Perhaps: without the account ID, but then we could not find a person's rows to export or erase them |
+| **The learner's interests and expectations** | A chat can hold worries, plans or private details, and some learners are 16 or 17. Many would not expect a chat to be saved, so we have to tell them | Low impact. People expect a service to keep technical records, but the ID links them to an account |
+| **Safeguards** | A notice in the assistant at all times. A switch that stops saving at once and erases saved chats. Names and contact details removed where we find them. No account ID in BigQuery. 60-day limit. No text from CV reading. Closed accounts are not copied | No words from the learner or the AI. In the export. The account ID is removed by "Delete my CV and data" |
+| **Weak points** | Known gaps 11, 12, 14 and 15 | Known gap 13. The 12-month limit is not automatic |
+| **Result (draft)** | We think the interest is fair only with the notice, the switch and the short limit. Do not use the chats for scores, adverts or AI training | We think the interest is fair. Build a way to object and the automatic limit |
+
+**Ask the lawyer:** may we save chats by default for learners aged 16 and 17, or must we ask first? What about sensitive details in a chat, which legitimate interest alone does not cover? Are the notice and the privacy page clear enough?

@@ -103,7 +103,7 @@ export function DeleteData() {
   return (
     <AskFirst
       button="Delete my CV and data" variant="destructive" title="Delete your CV and data?" action="Delete everything" busyText="Deleting…"
-      text="This removes your profile, CV, skills, answers, scores, progress and settings from your account and this browser. It cannot be undone. Your sign-in name, email and photo, and messages you sent us, are not removed."
+      text="This removes your profile, CV, skills, answers, scores, progress and settings from your account and this browser. It also erases your saved assistant chats, which can take a day or more. It cannot be undone. Your sign-in name, email and photo, and messages you sent us, are not removed."
       error="We couldn't delete everything. Some of your files may already be gone. Try again."
       // The account copy goes first: if only the browser were cleared, the data would come back at the next visit.
       work={async () => {

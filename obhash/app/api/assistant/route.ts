@@ -1,6 +1,8 @@
+import { AsyncResource } from "node:async_hooks";
 import { logAiError } from "@/lib/ai/log";
+import { logAiRequest, type AiLogEntry } from "@/lib/ai/request-log";
 import { requireLearner } from "@/lib/profile/access";
-import { InvalidToolInputError, NoSuchToolError, convertToModelMessages, createUIMessageStreamResponse, smoothStream, streamText, toUIMessageStream, type StreamTextTransform, type ToolSet } from "ai";
+import { InvalidToolInputError, NoSuchToolError, convertToModelMessages, createUIMessageStreamResponse, smoothStream, streamText, toUIMessageStream, type StreamTextTransform, type TextStreamPart, type ToolSet } from "ai";
 import { z } from "zod";
 import { isExamRoute, tools, type AssistantMessage } from "@/lib/assistant/tools";
 import { FLINT, NEMOTRON, pickModel } from "@/lib/ai/rate-limit";
@@ -42,12 +44,12 @@ const PAGE_GUIDE: Record<string, string> = {
   "/coach": "Coach: practise a task with step-by-step help: 'Give me a hint', 'Explain it'. Help used is recorded.",
   "/interview": "Text mock interview: answer questions, get a rubric score. Practice only.",
   "/jobs": "Job matches ranked by skills you have; shows skills to close per job.",
-  "/settings": "Settings: profile, language, public result page, employer visibility, study reminders, agent access, download or delete your data, close your account.",
+  "/settings": "Settings: profile, language, public result page, employer visibility, study reminders, saved assistant chats on or off, agent access, download or delete your data, close your account.",
 };
 // Always sent (short): lets the assistant introduce OBHASH and say why it is worth using.
 const ABOUT = `OBHASH SkillBridge turns your CV into a clear plan for one job: it finds the skills you have, ranks the gaps by what employers ask for, gives a free learning path with a coach that hints before it explains, then checks you with a short AI-free test. Why it matters: AI helps you learn, but it switches off for tests, so your readiness score shows what you can do on your own and employers can trust it. You can share a verified result anyone can check. Free to start; a CV and about 30 minutes is enough.
 Price: Free (৳0): gap analysis for one role, baseline test, learning path, coach with limited messages. Readiness pass (৳499 once): one AI-free re-assessment plus a verified uplift report and public link. Plus (৳299 a month or ৳1,999 a year): unlimited coach and mock interviews, up to 3 roles, re-assessments included. Details on the Plans page.
-Privacy: your profile, CV details, skills and test results are saved to your account; an uploaded CV file is stored privately. Emails and phone numbers are removed from CV text before AI reads it. Public result pages are not live yet. In Settings you can download your data, delete your CV, skills and results, or close your account (the data is then stored but not used); the sign-in account cannot be deleted in the app yet. Details on the Privacy page.`;
+Privacy: your profile, CV details, skills and test results are saved to your account; an uploaded CV file is stored privately. Emails and phone numbers are removed from CV text before AI reads it. The newest message and reply in this assistant are saved for up to 60 days to improve OBHASH, unless the learner turns this off in Settings, which also erases saved chats; only the learner can change it, there. Public result pages are not live yet. In Settings you can download your data, delete your CV, skills and results, or close your account (the data is then stored but not used); the sign-in account cannot be deleted in the app yet. Details on the Privacy page.`;
 const GLOSSARY = `Baseline test: a short AI-free test of your skills for the target role, taken before learning. Readiness score: 0-100, combining your CV skill match (40%) and the baseline test (60%). Skill gaps are skills, not modules. Skill gap: a skill the role needs that you scored low on. Learning path: free modules picked for your gaps. Coach: AI practice help while learning (not during tests). Re-assessment: the same kind of test after learning. Uplift: how much your score rose. AI-free: no AI help is allowed during tests. ESCO and O*NET: international skill lists we match your skills to, so results compare fairly with job posts.`;
 const ROLES = `The learner can choose from about 900 jobs (nurse, electrician, accountant, data analyst, software engineer and more) on the Target role page or by asking you to change it with the job title. Only some jobs have a test yet; for the others the test is being prepared, but the skills for the job can still be seen. To help pick a role, ask what they enjoy and suggest one.`;
 
@@ -157,6 +159,74 @@ function guardIdentity<T extends ToolSet>(keepIdentity: boolean, onTopic: boolea
   });
 }
 
+/* ---------- request log ---------- */
+
+/** The model that answered. After a gateway fallback the SDK can still report the one we asked for; the gateway's own list is right. */
+function answeredBy(reported: string | undefined, metadata: unknown): string | undefined {
+  const tried = (metadata as { gateway?: { routing?: { modelAttempts?: unknown } } } | undefined)?.gateway?.routing?.modelAttempts;
+  if (!Array.isArray(tried) || tried.length < 2) return reported;
+  return (tried as ({ success?: boolean; canonicalSlug?: string } | null)[]).find((t) => t?.success)?.canonicalSlug ?? reported;
+}
+
+type Outcome = Pick<Extract<AiLogEntry, { feature: "assistant" }>, "status" | "usedModel" | "usage" | "finishReason" | "error"> & { reply: string };
+
+/**
+ * Passes the reply on unchanged and calls `done` exactly once: at its end, on an error, or when the learner leaves.
+ * It reads the stream after the guard, so `reply` is the text the learner was sent. streamText's own callbacks can't do
+ * this: onEnd also runs after onError, onError runs before the last text is out, and neither runs on a disconnect.
+ */
+function watchReply<T extends ToolSet>(stream: ReadableStream<TextStreamPart<T>>, signal: AbortSignal, done: (o: Outcome) => void) {
+  const seen: Omit<Outcome, "status"> = { reply: "" };
+  let acted = false, failed = false, over = false;
+  // bind: a disconnect arrives outside the request, where after() could not keep the server alive for the save.
+  const finish = AsyncResource.bind((left: boolean) => {
+    if (over) return;
+    over = true;
+    signal.removeEventListener("abort", leave);
+    const status = failed ? "error" : left && !seen.finishReason ? "aborted" : seen.reply.trim() || acted ? "ok" : "unusable";
+    done({ ...seen, status });
+  });
+  const leave = () => finish(true);
+  const failedWith = (error: unknown) => {
+    if (failed || signal.aborted) return; // stopping a request can also throw
+    failed = true;
+    seen.error = error ?? "unknown";
+  };
+  // Also covers a learner who leaves before anyone reads the stream.
+  signal.addEventListener("abort", leave);
+  const reader = stream.getReader();
+  return new ReadableStream<TextStreamPart<T>>({
+    async pull(ctl) {
+      try {
+        const { done: ended, value: part } = await reader.read();
+        if (ended) {
+          finish(signal.aborted);
+          return ctl.close();
+        }
+        if (part.type === "text-delta") seen.reply += part.text;
+        else if (part.type === "tool-call") {
+          if (part.invalid) seen.error ??= part.error;
+          else acted = true;
+        } else if (part.type === "error") failedWith(part.error);
+        else if (part.type === "finish-step") {
+          seen.usage = part.usage;
+          seen.finishReason = part.finishReason;
+          seen.usedModel = answeredBy(part.response.modelId, part.providerMetadata);
+        }
+        ctl.enqueue(part);
+      } catch (e) {
+        failedWith(e);
+        finish(signal.aborted);
+        ctl.error(e);
+      }
+    },
+    cancel(reason) {
+      leave();
+      return reader.cancel(reason);
+    },
+  }, { highWaterMark: 0 });
+}
+
 /** What the learner sees when something fails. Tool mistakes get a plain reason; anything else stays generic. */
 function assistantError(e: unknown) {
   if (InvalidToolInputError.isInstance(e)) {
@@ -223,9 +293,13 @@ export async function POST(req: Request) {
 
   const model = await pickModel(MODELS, SLOT_WAIT_MS);
   if (!model) return Response.json({ error: "The assistant is busy right now. Try again in a minute." }, { status: 429 });
+  if (req.signal.aborted) return fail("Cancelled.", 499); // the learner left during the wait: no AI call
 
+  const startedAt = Date.now();
   const result = streamText({
     model,
+    // Stops the AI call when the learner leaves or presses Stop.
+    abortSignal: req.signal,
     system: `${SYSTEM}\n\n<about>${ABOUT}</about>\n<page>${PAGE_GUIDE[context.page] ?? "Another app page."}</page>\n${glossary ? `<glossary>${GLOSSARY}</glossary>\n` : ""}${roleInfo ? `<roles>${ROLES}</roles>\n` : ""}\n<test>${testReady ? "ready" : context.baselineScore !== null ? `the baseline test is already done (score ${context.baselineScore}). The next test is the re-assessment, after the learning path${context.reassessed ? " (also done)" : ""}` : `not ready: ${context.targetRole && !context.roleHasTest ? "the test for this role is being prepared, so there is no test to take yet (they can still see the role's skills and update their CV). Also " : ""}first ${context.cvSkills ? "" : "add your skills (CV or tell me what you can do)"}${!context.cvSkills && !context.targetRole ? " and " : ""}${context.targetRole ? "" : "choose a target role"}`}</test>\n<context>\n${contextText(context, allModules)}\n</context>`,
     // The default handler would log the whole error, with the messages in it.
     onError: ({ error }) => logAiError("[assistant]", error),
@@ -242,8 +316,14 @@ export async function POST(req: Request) {
     experimental_transform: [smoothStream({ delayInMs: null, chunking: /[^.!?\n]*(?:[.!?]+|\n)\s*/ }), guardIdentity(asksIdentity(userText), ON_TOPIC.test(userText))],
   });
 
+  // Only the newest message is saved. After an approval the turn goes on without a new one, and the last was saved already.
+  const input = lastMsg?.role === "user" ? userText : "";
+  const stream = watchReply(result.stream, req.signal, ({ reply, ...facts }) => logAiRequest({
+    feature: "assistant", userId: who.userId, name: who.name, requestedModel: model, startedAt, ...facts, text: { input, output: reply },
+  }));
+
   // Errors reach the browser as a generic message; details stay in the server log.
   return createUIMessageStreamResponse({
-    stream: toUIMessageStream({ stream: result.stream, sendReasoning: false, onError: assistantError }),
+    stream: toUIMessageStream({ stream, sendReasoning: false, onError: assistantError }),
   });
 }

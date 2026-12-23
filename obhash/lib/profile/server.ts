@@ -2,6 +2,7 @@ import "server-only";
 import { Prisma } from "@/lib/generated/prisma/client";
 import { ADDED_BY_YOU, CV_CONSENT_VERSION, OWN_EVIDENCE, withoutCvQuotes } from "@/lib/cv/consent";
 import { db } from "@/lib/prisma";
+import type { AiTextChoice } from "@/lib/profile/ai-text";
 import type { ProfileData, SavedProfile, SavedResults } from "@/lib/profile/schema";
 import type { AssessmentResult } from "@/store/types";
 
@@ -166,9 +167,66 @@ export async function recordCvConsent(authUserId: string, pageVersion: string | 
   });
 }
 
-/** Deletes the profile with its skills, test results and test sessions. Delete the CV files first: the saved path is lost here. */
+/** Erasing saved chats can touch many rows, and a busy database must not stop it half-way: it is all or nothing. */
+const ERASE = { maxWait: 5_000, timeout: 20_000 };
+
+/**
+ * Erases the learner's saved AI text: deletes what still waits here, and lists what may be in BigQuery for the daily job.
+ * Change or delete the profile first, in the same transaction: that makes a save in flight finish before this
+ * (lib/ai/request-log.ts), so its text is found here.
+ */
+async function eraseAiText(tx: Prisma.TransactionClient, authUserId: string) {
+  // The waiting rows go first. If the daily job is moving one, this waits for it, and the row then shows up as copied below.
+  // Separate queries, because each one sees what the job has saved by then.
+  const waiting = await tx.$queryRaw<{ requestId: string; batchId: string | null }[]>`
+    DELETE FROM "AiRequestText" t USING "AiRequestLog" l
+    WHERE l."id" = t."requestId" AND l."authUserId" = ${authUserId} RETURNING t."requestId", t."batchId"`;
+  // A row in a batch may already be in BigQuery, even if the job has not confirmed it yet.
+  const batchIds = [...new Set(waiting.flatMap((w) => w.batchId ?? []))];
+  const batches = batchIds.length ? await tx.aiTextBatch.findMany({ where: { id: { in: batchIds } }, select: { id: true, tableName: true } }) : [];
+  const tableOf = new Map(batches.map((b) => [b.id, b.tableName]));
+  const copied = await tx.aiRequestLog.findMany({ where: { authUserId, textTable: { not: null } }, select: { id: true, textTable: true } });
+  const erase = [
+    ...waiting.map((w) => ({ requestId: w.requestId, tableName: tableOf.get(w.batchId ?? "") })),
+    ...copied.map((c) => ({ requestId: c.id, tableName: c.textTable })),
+  ].flatMap(({ requestId, tableName }) => (tableName ? [{ requestId, tableName }] : []));
+  // Rows already listed, or already erased, stay as they are.
+  if (erase.length) await tx.aiTextErase.createMany({ data: erase, skipDuplicates: true });
+}
+
+/** Whether new assistant chats may be saved: "none" without a saved profile, when they never are. */
+export async function readAiTextChoice(authUserId: string): Promise<AiTextChoice> {
+  const row = await db().learnerProfile.findUnique({ where: { authUserId }, select: { aiTextOptOutAt: true } });
+  return !row ? "none" : row.aiTextOptOutAt ? "off" : "on";
+}
+
+/**
+ * Switches saving assistant chats on or off. Off also erases the saved ones, and on does not cancel that.
+ * Not part of the versioned profile save, so an open page stays up to date. Returns "none" when there is no saved profile.
+ */
+export async function setAiTextChoice(authUserId: string, choice: "on" | "off"): Promise<AiTextChoice> {
+  return db().$transaction(async (tx) => {
+    await lockProfile(tx, authUserId);
+    const row = await tx.learnerProfile.findUnique({ where: { authUserId }, select: { aiTextOptOutAt: true } });
+    if (!row) return "none";
+    // Switched off twice: the first date stays.
+    const aiTextOptOutAt = choice === "on" ? null : row.aiTextOptOutAt ?? new Date();
+    await tx.learnerProfile.update({ where: { authUserId }, data: { aiTextOptOutAt }, select: { id: true } });
+    if (choice === "off") await eraseAiText(tx, authUserId);
+    return choice;
+  }, ERASE);
+}
+
+/**
+ * Deletes the profile with its skills, test results and test sessions, erases saved assistant chats, and takes the user
+ * out of the basic facts about AI requests. Delete the CV files first: the saved path is lost here.
+ */
 export async function deleteProfile(authUserId: string): Promise<void> {
-  await db().learnerProfile.deleteMany({ where: { authUserId } });
+  await db().$transaction(async (tx) => {
+    await tx.learnerProfile.deleteMany({ where: { authUserId } }); // first, see eraseAiText
+    await eraseAiText(tx, authUserId);
+    await tx.aiRequestLog.updateMany({ where: { authUserId }, data: { authUserId: null } });
+  }, ERASE);
 }
 
 /** Keeps the latest attempt of one test. Returns false when the user has no saved profile to attach it to. */

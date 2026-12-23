@@ -1,12 +1,13 @@
-import { Output, generateText } from "ai";
+import { NoObjectGeneratedError, NoOutputGeneratedError, Output, generateText } from "ai";
 import { z } from "zod";
 import skillsData from "@/store/data/skills.json";
 import { buildSkillIndex, closestSkills, matchSkills, shareOfWords } from "@/lib/skills/match";
 import { getSkillList } from "@/lib/skills/server";
 import { logAiError } from "@/lib/ai/log";
 import { NEMOTRON, pickModel } from "@/lib/ai/rate-limit";
+import { logAiRequest, type AiLogEntry } from "@/lib/ai/request-log";
 import { withoutName } from "@/lib/cv/without-name";
-import { requireLearner } from "@/lib/profile/access";
+import { requireLearner, type Learner } from "@/lib/profile/access";
 import type { CvProfile, Skill } from "@/store/types";
 
 
@@ -209,7 +210,7 @@ const bodySchema = z.object({ text: z.string().min(40).max(MAX_TEXT), consent: z
 class BusyError extends Error {}
 
 /** The CV's details and skills matched to our skill list, or null when nothing was found. `name` is taken out of what the AI sees. */
-async function readCv(cv: string, list: Skill[], name: string): Promise<CvResult | null> {
+async function readCv(cv: string, list: Skill[], { userId, name }: Learner): Promise<CvResult | null> {
   const text = cv.normalize("NFC"); // as withoutName does, so quotes from the AI are found in it
   const prompt = `<cv>\n${withoutName(text, name).replace(/<\/?cv>/gi, "")}\n</cv>`;
   const usable = (r: CvResult) => r.profile.allSkills.length + r.profile.experience.length > 0;
@@ -219,8 +220,13 @@ async function readCv(cv: string, list: Skill[], name: string): Promise<CvResult
 
   /** One model call. Throws when it fails or finds nothing, so it can be tried again. */
   const attempt = async (model: string): Promise<CvResult> => {
+    const startedAt = Date.now();
+    // Facts for the request log. Nothing from the CV or the answer goes in it.
+    let facts: Pick<AiLogEntry, "usedModel" | "usage" | "finishReason"> = {};
+    let status: AiLogEntry["status"] = "error";
+    let error: unknown;
     try {
-      const { output } = await generateText({
+      const answer = await generateText({
         model, prompt,
         system,
         output: Output.object({ schema: cvSchema }),
@@ -228,13 +234,21 @@ async function readCv(cv: string, list: Skill[], name: string): Promise<CvResult
         maxRetries: 0,
         abortSignal: signal,
       });
-      const result = clean(repair(output), new Map());
-      if (usable(result)) return result;
+      facts = { usedModel: answer.response.modelId, usage: answer.usage, finishReason: answer.finishReason };
+      const result = clean(repair(answer.output), new Map()); // `output` throws when there is none
+      status = usable(result) ? "ok" : "unusable";
+      if (status === "ok") return result;
       if (!best || size(result) > size(best)) best = result;
-      throw new Error("no usable result");
+      throw Object.assign(new Error("no usable result"), { name: "NoUsableResult" });
     } catch (e) {
+      const unread = NoObjectGeneratedError.isInstance(e);
+      if (unread) facts = { usedModel: e.response?.modelId, usage: e.usage, finishReason: e.finishReason };
+      if (unread || NoOutputGeneratedError.isInstance(e)) status = "unusable";
+      error = e;
       logAiError(`[cv] ${model}`, e);
       throw e;
+    } finally {
+      logAiRequest({ feature: "cv", userId, requestedModel: model, startedAt, status, error, ...facts });
     }
   };
 
@@ -273,7 +287,7 @@ export async function POST(req: Request) {
 
   try {
     const text = parsed.data.text;
-    const result = await readCv(text, await skillList(), who.name);
+    const result = await readCv(text, await skillList(), who);
     if (result) return Response.json(result);
     return fail("We couldn't find skills or work history in that text. If it's your CV, try again, or add skills yourself.", 422);
   } catch (e) {

@@ -2,7 +2,7 @@
 
 How OBHASH will handle personal data to the GDPR standard: what is decided, what we build for the MVP, and what waits. Updated 23 Dec 2026.
 
-**The MVP work was approved and built on 22 Dec 2026.** It was committed on 23 Dec 2026, but is not pushed or deployed yet. A second round of fixes was written on 23 Dec 2026 and is not committed yet. It is listed under "Second round". The "Before" column describes the app before the MVP work. The G numbers point to the GDPR table in [compliance-checklist.md](compliance-checklist.md), which holds the current status of each item. This is a working plan, not legal advice.
+**The MVP work was approved and built on 22 Dec 2026.** A second round of fixes followed on 23 Dec 2026. Both are committed and on the `develop` branch, but not in `main`. AI request logging was built the same day and is not committed yet. See "Second round" and "AI request logging". The "Before" column describes the app before the MVP work. The G numbers point to the GDPR table in [compliance-checklist.md](compliance-checklist.md), which holds the current status of each item. This is a working plan, not legal advice.
 
 ## Why we do this
 
@@ -15,7 +15,7 @@ We do not offer OBHASH in the EU for now. We follow GDPR as our own standard, be
 | Before the MVP work | 1 of 20 | 7 of 20 | 12 of 20 |
 | Now, 23 Dec 2026 | 1 of 20 | 16 of 20 | 3 of 20 |
 
-17 of 20 items are done or started, and 1 of those is fully done. The totals did not change in the second round: many gaps were closed, but each started item still has something left.
+17 of 20 items are done or started, and 1 of those is fully done. The totals did not change in the second round or with AI request logging: each started item still has something left.
 
 - **Done:** G7
 - **Started:** G1, G2, G3, G4, G5, G6, G8, G9, G10, G11, G12, G15, G16, G17, G18, G20
@@ -28,7 +28,7 @@ We expected six items to be done. Five of them are only started, because we foun
 |---|---|
 | G2 Consent | During sign-up the consent is dated only at the end, the server trusts the browser's word when it reads a CV, and nobody has checked the new text |
 | G3 Minimum age | The server now enforces the answer, but it is only the person's own word, and a lawyer has to check the rules |
-| G6 Copy of data | The export leaves out sign-in session records, reminder choices and the assistant chat |
+| G6 Copy of data | The export leaves out sign-in session records, reminder choices, and saved chats that are already in Google BigQuery |
 | G12 Only what we need | Location is no longer read, and the name and employers are mostly kept from the AI. The webcam value, old test sessions and a few choices are left |
 | G15 Record of data | The record is a draft with open facts, and no lawyer has checked it |
 
@@ -44,7 +44,7 @@ Do not turn these counts into a percentage or say "GDPR compliant". There is no 
 |---|---|---|---|
 | 1 | Do we offer OBHASH in the EU? | Not for now. We look at an EU representative and data protection officer again if that changes | G19 |
 | 2 | Minimum age | 16 | G3 |
-| 3 | How long we keep data | 24 months for inactive accounts and 12 months for contact messages. This is our policy, but nothing is deleted automatically yet | G11 |
+| 3 | How long we keep data | 24 months for inactive accounts, 12 months for contact messages and 12 months for basic facts about AI requests. This is our policy, but nothing is deleted automatically yet. Saved assistant chats: 60 days, which BigQuery applies itself | G11 |
 | 4 | Who answers privacy requests | The project owner. **Open:** a second person as backup | G10 |
 | 5 | Legal basis for each use of data | First draft below. A lawyer checks it later | G1 |
 
@@ -60,6 +60,8 @@ Do not turn these counts into a percentage or say "GDPR compliant". There is no 
 | CV text and file | Finding skills and filling in the profile | Consent, which people can withdraw |
 | Tab switches and pastes during tests | Keeping scores fair | Our legitimate interest in fair tests |
 | Contact messages | Answering people | Our legitimate interest in answering them |
+| Saved assistant chats, on by default with a switch-off | Finding bad answers and improving OBHASH | Our legitimate interest, not consent |
+| Basic facts about AI requests | Seeing faults, speed and use | Our legitimate interest |
 | Page visit statistics | Improving the site | Our legitimate interest, unless the lawyer says consent is needed |
 
 ## MVP: code
@@ -80,7 +82,7 @@ All seven tasks are built. The gaps that remain are listed under "Known gaps" in
 
 ## Second round, 23 Dec 2026
 
-The owner asked for everything that can be built without deleting data. This code is not committed or released yet, and needs no database change.
+The owner asked for everything that can be built without deleting data. This code is committed but not released yet, and needed no database change.
 
 | # | What changed | What is left | Covers |
 |---|---|---|---|
@@ -92,7 +94,7 @@ The owner asked for everything that can be built without deleting data. This cod
 | 6 | The full name is taken out of CV text where we find it. Location is not read any more. The assistant does not get the list of employers | Older saved locations stay until the learner removes them. Only the sign-in name is looked for. An employer can still be in the headline or a message | G12 |
 | 7 | A CV file is stored only after reading worked. A replaced file is deleted after the new profile is saved. "Delete CV data" also shows when only a consent or a file is left | A file uploaded but never saved, or a replaced file that could not be deleted, stays until the person deletes their data | G8, G12 |
 | 8 | Learners can remove any wrong detail read from the CV: headline, location, jobs, education, skills, certificates and languages | Nothing | G7 |
-| 9 | The export has questions and answers in words, and every stored CV file, or a note if the file storage cannot be reached | Session records, reminders and the assistant chat | G6 |
+| 9 | The export has questions and answers in words, and every stored CV file, or a note if the file storage cannot be reached | Session records, reminders and saved chats in BigQuery | G6 |
 
 **How it was tested, 23 Dec 2026, all with made-up data:**
 
@@ -109,6 +111,19 @@ The owner asked for everything that can be built without deleting data. This cod
 Testing and review found 14 bugs, which are fixed. One of them let an old open page bring withdrawn CV details back.
 
 **What we found about AI providers:** on 23 Dec 2026 we asked Vercel AI Gateway to use only providers that do not train on our data. It refused all three of our models. The setting for no storage needs a paid Vercel plan, and we are on the free Hobby plan. So neither setting is on. **Open decision for the owner:** choose other models, which will probably cost money (G13).
+
+## AI request logging, 23 Dec 2026
+
+The new code saves basic facts about every AI request. It also saves the learner's newest assistant message and the reply, unless they switch this off. The specification and tests are in [ai-logging-plan.md](ai-logging-plan.md). **Nothing is live.** The code is not committed, and the live database does not have the new tables yet.
+
+| What was built | What is left | Covers |
+|---|---|---|
+| A notice in the assistant, a switch in Settings and new text on the privacy page | A lawyer checks the legitimate-interest draft, above all for ages 16 and 17 | G1, G3, G5 |
+| Name, emails, phone numbers and links are removed before saving | This is best effort. Private details can stay in | G4, G12 |
+| Chats are kept for 60 days in Google BigQuery in Singapore | Basic facts have a 12-month limit on paper only. The real Google connection is not tested | G11 |
+| Switching off, or "Delete my CV and data", erases saved chats | BigQuery takes a day or more, then keeps erased data recoverable for up to 14 days. "Delete CV data" does not erase chats | G8 |
+| The export has the basic facts and the chats not yet copied | Chats in BigQuery are looked up by hand. Nobody can switch off basic facts in the app | G6 |
+| Google Cloud is a new supplier. We use no Google key file | No agreement or legal review. The data is in a personal Google project | G13, G14 |
 
 ## MVP: documents
 
@@ -179,7 +194,7 @@ The project owner approved this scope on 22 Dec 2026, including the change to th
 1. Read the summary and review the changes.
 2. You do not need to update the production database. The five new columns are already there.
 3. Answer the CV consent question on the owner's account, then check the profile and CV pages in Chrome. After that, sign in with Google and try closing, reopening, exporting and deleting with a test account. The steps are F1.5, F1.6 and F2.5 to F2.15 in [qa-test-plan.md](qa-test-plan.md).
-4. Commit the second round, then push and deploy when you are happy. The first round was committed on 23 Dec 2026.
+4. Deploy when you are happy. Both rounds are committed. For AI request logging, follow "Going live, by the owner" in [ai-logging-plan.md](ai-logging-plan.md), then steps F4.1 to F4.9 in the QA plan.
 
 ## How account deletion will work
 
@@ -211,12 +226,12 @@ G8 stays 🟡 Partly after step 1, because the data is still in our database. Un
 | # | Task | Covers |
 |---|---|---|
 | 1 | Hard delete (step 2 above). It waits because the owner asked for no data deletion for now | G8 |
-| 2 | A daily job that applies the 24 and 12 month limits and warns people first. Until it runs, the privacy page must not say that old data is deleted automatically | G11 |
+| 2 | A daily job that applies the 24 and 12 month limits, also to basic facts about AI requests, and warns people before an account is deleted. Until it runs, the privacy page must not say that old data is deleted automatically | G11 |
 | 3 | An email alert when a contact message arrives, without the message text. It needs an email service | G10 |
-| 4 | Choose AI models whose providers agree not to train on our data, probably paid ones, and turn on the setting. Then accept data agreements with Neon, Vercel and each AI provider. **Do this first:** it is the biggest open risk | G13 |
-| 5 | Safeguards for data leaving the EU. Our database is in Singapore | G14 |
+| 4 | Choose AI models whose providers agree not to train on our data, probably paid ones, and turn on the setting. Then accept data agreements with Neon, Vercel, Google Cloud and each AI provider. **Do this first:** it is the biggest open risk | G13 |
+| 5 | Safeguards for data leaving the EU. Our database and the saved chats in BigQuery are in Singapore | G14 |
 | 6 | An access review, a backup test and a security test. Decide how deleted data leaves the backups | G16 |
-| 7 | Legal review of the privacy page, legal basis, consent text, rules for ages 16 and 17, risk assessment and analytics | G1, G2, G3, G4, G5, G9, G18, G20 |
+| 7 | Legal review of the privacy page, legal basis, consent text, rules for ages 16 and 17, risk assessment, analytics and the legitimate-interest check for AI request logging | G1, G2, G3, G4, G5, G9, G18, G20 |
 | 8 | Score written answers on quality, not length. Name a score reviewer, a backup for privacy requests and the breach roles | G9, G10, G17 |
 | 9 | Delete old test sessions, drop the webcam value, and compare the cookie list with a live browser | G12, G20 |
 | 10 | Add the registered name and address | G5, G15 |
