@@ -125,6 +125,12 @@ export async function getPath(roleId: string): Promise<LearningPath | null> {
   if (!hasStaticTest(roleId)) return null;
   return clone({ ...(pathJson as LearningPath), roleId });
 }
+/** Whether the learner has a test open now, in any tab or on any device */
+export async function getOpenTest(): Promise<boolean> {
+  const res = await fetch("/api/assessment/open");
+  if (!res.ok) throw new Error("We couldn't check if you have a test open.");
+  return ((await res.json()) as { open: boolean }).open;
+}
 export async function getCoachScripts(): Promise<CoachScripts> {
   return clone((coachJson as { modules: CoachScripts }).modules);
 }

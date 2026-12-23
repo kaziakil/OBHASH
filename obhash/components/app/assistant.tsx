@@ -445,6 +445,7 @@ export function Assistant({ className, onClose, variant = "panel" }: { className
 
       {/* Before the text box, so it is met before writing. */}
       <SavingNotice full={full} onLeave={onClose} />
+      <AiNotice full={full} onLeave={onClose} />
       {/* One rounded composer, like a chat app: the text grows with the message and the button sits inside. */}
       <form onSubmit={submit} className={cn(full ? "mx-auto w-full max-w-3xl px-4 pb-4" : "p-2")}>
         <div
@@ -487,6 +488,18 @@ function SavingNotice({ full, onLeave }: { full: boolean; onLeave?: () => void }
       {!failed && choice === "off" ? <>Your chats are not saved. You can change this in {settings}.</>
         : !failed && choice === "none" ? "Your chats are not saved, because you have no saved profile yet."
         : <>We save chats for up to 60 days to improve OBHASH. You can turn this off in {settings}.</>}
+    </p>
+  );
+}
+
+/** Says that AI answers can be wrong, and where to read more or report one. The chat is still there on the way back. */
+function AiNotice({ full, onLeave }: { full: boolean; onLeave?: () => void }) {
+  const link = "inline-flex min-h-6 items-center underline underline-offset-2 hover:text-foreground";
+  return (
+    <p className={cn("flex flex-wrap items-center gap-x-3 text-xs text-muted-foreground", full ? "mx-auto w-full max-w-3xl justify-center px-4 pb-2" : "px-3")}>
+      <span>AI can be wrong. Check its answers.</span>
+      <Link href="/responsible-ai" onClick={onLeave} className={link}>How we use AI</Link>
+      <Link href="/responsible-ai#report" onClick={onLeave} className={link}>Report a bad answer</Link>
     </p>
   );
 }

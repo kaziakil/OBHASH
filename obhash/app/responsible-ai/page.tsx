@@ -1,0 +1,69 @@
+import type { Metadata } from "next";
+import { pageMeta } from "@/lib/seo";
+import Link from "next/link";
+import { SimplePage } from "@/components/landing/v4/simple-page";
+
+export const metadata: Metadata = pageMeta("How we use AI", "Where OBHASH SkillBridge uses AI and where it does not, how your score is made, what AI gets wrong, and how to report a bad answer.", "/responsible-ai");
+
+// Keep this page true: check it again when a model, a prompt or the scoring changes (docs/compliance/s3-responsible-ai.md).
+export default function ResponsibleAi() {
+  return (
+    <SimplePage eyebrow="Responsible AI" title="How we use AI" intro="Where we use AI, where we do not, and what to do when it gets something wrong." updated="23 December 2026">
+      <h2>Where we use AI</h2>
+      <ul>
+        <li><strong>Reading your CV.</strong> If you agree, AI reads the text of your CV and lists your skills, jobs and education. Our own code then matches the skills to our skill list. You see the skills before you save them, and you can untick or remove the wrong ones.</li>
+        <li><strong>The assistant.</strong> AI writes its answers. It can also suggest an action, such as adding a skill. Nothing happens until you approve it.</li>
+        <li><strong>Writing test questions.</strong> AI writes the questions for most roles, and the right answers to the multiple-choice ones. It gets the role and its skills, and nothing about you. The test for Junior Data Analyst is a fixed set that is not written this way.</li>
+      </ul>
+
+      <h2>Where we do not use AI</h2>
+      <ul>
+        <li><strong>Scoring.</strong> AI does not mark your test or work out your readiness score.</li>
+        <li><strong>Help during tests that count.</strong> The assistant and the coach are locked from the moment you start until you submit or the time runs out. This also works in another tab or on another device. If a test is paused because a question is still being written, the lock ends after 24 hours.</li>
+        <li><strong>Skill gaps and job matches.</strong> Fixed rules put these in order.</li>
+        <li><strong>The coach and mock interviews.</strong> For now, their replies are written in advance or come from simple rules, such as counting words.</li>
+      </ul>
+      <p>We cannot see if you use an AI tool outside OBHASH during a test. We count how often you leave the test window or paste text, and show the counts in your uplift report. They do not change your score.</p>
+
+      <h2>How your score is made</h2>
+      <p>Your readiness score is 40% skill match and 60% test result.</p>
+      <ul>
+        <li><strong>Skill match</strong> is how many of the role&rsquo;s skills are on your skill list. More important skills count more.</li>
+        <li><strong>Multiple-choice answers</strong> are compared with the saved right answer.</li>
+        <li><strong>Written answers</strong> use a simple rule for now. It counts how many words you wrote, up to a limit. It does not judge if the answer is good or correct.</li>
+      </ul>
+      <p>AI can still affect your score in two ways. It may miss a skill in your CV or find a wrong one, so check your skill list. It may also write a poor question or mark the wrong option as right.</p>
+
+      <h2>What AI gets wrong</h2>
+      <p>AI can sound sure and still be wrong. Please check its answers, above all before you make a decision about a job, a course or money.</p>
+      <ul>
+        <li>The assistant can give wrong facts, misunderstand you, or give advice that does not fit you.</li>
+        <li>CV reading can miss skills, mix up dates or job titles, or find a skill you do not have.</li>
+        <li>A test question can be unclear or have a wrong answer. Our code checks the form of each question, such as four different options. No person reads every question before it is used.</li>
+      </ul>
+      <p>We have not tested our AI features for unfair treatment of different groups of people.</p>
+
+      <h2>What we send to AI companies</h2>
+      <ul>
+        <li><strong>For your CV:</strong> its text.</li>
+        <li><strong>For the assistant:</strong> your recent messages and its replies, your target role, skills, scores, progress, education, status, study time and some settings. If you added a CV, it also gets your headline, job titles and dates.</li>
+      </ul>
+      <p>Before we send your CV or your messages, we take out your full name, email addresses, phone and ID numbers, links, and private details with a label, such as &ldquo;Religion: &hellip;&rdquo;, where we can find them. This is not perfect, so some can stay in.</p>
+      <p><strong>AI companies may keep what we send and use it to train their AI.</strong> We have no agreement that stops this. Do not put anything in your CV or in a message that you want to keep secret. You can use OBHASH without adding a CV and without writing to the assistant.</p>
+      <p>We also save assistant chats to improve OBHASH, unless you turn this off in <Link href="/settings">Settings</Link>. The <Link href="/privacy">privacy page</Link> has the details.</p>
+
+      <h2>If you may be in danger</h2>
+      <p>If a message to the assistant clearly says that you may hurt yourself, or that someone is hurting you, AI does not answer it. You get a fixed text that tells you to call your local emergency number if you are in danger now, and links to <a href="https://findahelpline.com">findahelpline.com</a>, where you can find a free helpline.</p>
+      <p>We do not send that message to an AI company or save it. Nobody at OBHASH is told, so nobody will contact you. If you keep chatting, the AI gets a short note that you shared something personal, but not your words.</p>
+      <p>This check looks for certain words and can miss some messages. AI answers those. We tell it to be kind and to point you to real help, but we cannot promise that it will. The assistant is not an emergency service.</p>
+
+      <h2 id="report">Report a bad AI answer</h2>
+      <p>Tell us if an AI answer was wrong, harmful or unfair, or if a test question looks wrong. Use the <Link href="/contact">contact page</Link> and choose &ldquo;Report a problem&rdquo;. You do not need an account.</p>
+      <p>Copy the answer or question into your message and say what is wrong with it. We may not be able to find the chat ourselves. Leave out private details. Your report is saved for our team to read.</p>
+
+      <h2 id="score">Question a score</h2>
+      <p>If you think a score is wrong, write to us on the <Link href="/contact">contact page</Link> and choose &ldquo;Learner question&rdquo;. Use the email address of your account. Tell us the role, the date of the test and what looks wrong.</p>
+      <p>The project owner is responsible for these requests. A person, not AI, looks at the questions and your answers, and judges written answers on quality. They can keep the score, correct it or offer you a new test. We aim to answer within one month and tell you the reason.</p>
+    </SimplePage>
+  );
+}

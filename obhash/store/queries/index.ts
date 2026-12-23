@@ -6,7 +6,7 @@ import { keepPreviousData, useQuery, useQueryClient } from "@tanstack/react-quer
 import { buildSkillIndex } from "@/lib/skills/match";
 import {
   getAssessment, prepareAssessment, getCoachScripts, getDemoLearner, getDemoUplift, getInterview, getJobs, getOrders, getPath,
-  getNearRoles, getPortfolio, getRole, getSkills, searchRoles, getUplift,
+  getNearRoles, getOpenTest, getPortfolio, getRole, getSkills, searchRoles, getUplift,
 } from "@/store/api";
 import { queryKeys } from "@/store/queries/keys";
 
@@ -60,6 +60,10 @@ export function useAssessment(roleId: string, form: "A" | "B" = "A") {
 }
 export function usePath(roleId: string) {
   return useQuery({ queryKey: queryKeys.path(roleId), queryFn: () => getPath(roleId), enabled: Boolean(roleId) });
+}
+/** Whether a test is open. Never served from an old answer: asked on every visit, on coming back to the tab, and while the page stays open. */
+export function useOpenTest() {
+  return useQuery({ queryKey: queryKeys.openTest, queryFn: getOpenTest, staleTime: 0, gcTime: 0, refetchOnWindowFocus: "always", refetchInterval: 30_000 });
 }
 export function useCoachScripts() {
   return useQuery({ queryKey: queryKeys.coach, queryFn: getCoachScripts });

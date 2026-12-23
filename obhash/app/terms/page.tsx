@@ -7,13 +7,13 @@ export const metadata: Metadata = pageMeta("Terms", "The terms for using OBHASH 
 
 export default function Terms() {
   return (
-    <SimplePage eyebrow="Terms" title="Terms of use" intro="The rules for using OBHASH, kept short." updated="22 December 2026">
+    <SimplePage eyebrow="Terms" title="Terms of use" intro="The rules for using OBHASH, kept short." updated="23 December 2026">
       <h2>Using the service</h2>
       <p>OBHASH helps you find skill gaps, learn, and prove your progress. Learning is free. Some features, such as a verified re-assessment or Plus, are paid. See the <Link href="/pricing">pricing page</Link>.</p>
       <h2>Minimum age</h2>
       <p>You must be 16 or older to use OBHASH. We ask you to confirm this before you start. If you are under 16, please do not use OBHASH or add a CV.</p>
       <h2>Fair tests</h2>
-      <p>Tests that count toward your score must be your own work, without AI or outside help. The coach is locked during these tests and integrity checks run. A result that breaks these rules can be withdrawn.</p>
+      <p>Tests that count toward your score must be your own work, without AI or outside help. The assistant and the coach are locked during these tests, and we count how often you leave the test window or paste text. See <Link href="/responsible-ai">how we use AI</Link>. A result that breaks these rules can be withdrawn.</p>
       <h2>Your content</h2>
       <p>You own your CV and your answers. You give us permission to process them only to run the service for you. See the <Link href="/privacy">privacy page</Link> for details.</p>
       <h2>Closing your account or deleting your data</h2>

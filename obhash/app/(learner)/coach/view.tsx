@@ -11,7 +11,7 @@ import { DemoBadge, PageHeader } from "@/components/app/ui-bits";
 import { cn } from "@/lib/utils";
 import { useLearnerStore } from "@/store/client/learner-store";
 import { MissingContent } from "@/components/app/test-being-prepared";
-import { useCoachScripts, usePath } from "@/store/queries";
+import { useCoachScripts, useOpenTest, usePath } from "@/store/queries";
 import type { AssistLevel } from "@/store/types";
 
 const levelName: Record<AssistLevel, string> = { question: "Level 1 · Question", hint: "Level 2 · Hint", explain: "Level 3 · Explanation" };
@@ -30,6 +30,11 @@ export default function CoachPage() {
 function CoachInner() {
   const params = useSearchParams();
   const moduleId = params.get("module") ?? "m4";
+  const test = useOpenTest();
+  // Tests are taken alone, so the coach stays closed until we know that none is open.
+  if (test.isPending) return <div role="status"><p className="text-sm text-muted-foreground">Loading the coach…</p></div>;
+  if (test.isError) return <p role="alert" className="text-sm">We couldn&rsquo;t check if you have a test open. <button type="button" onClick={() => test.refetch()} className="text-primary underline underline-offset-2">Try again</button></p>;
+  if (test.data) return <div role="status"><PageHeader title="The coach is locked" intro="You have a test open. The coach comes back when you submit it or the time runs out." /></div>;
   return <CoachChat key={moduleId} moduleId={moduleId} />;
 }
 
