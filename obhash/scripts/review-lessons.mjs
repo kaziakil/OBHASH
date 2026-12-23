@@ -48,7 +48,7 @@ try {
     const [address, title, source, minutes] = rest;
     if (!/^https:\/\/[^/]+\/.+/.test(address)) throw new Error("Give the https address of a page, not a site's home page.");
     await client.query(`INSERT INTO "Resource" ("id", "skillId", "url", "title", "source", "minutes") VALUES (gen_random_uuid(), $1, $2, $3, $4, $5)`, [id, address, title, source, minutes ? Number(minutes) : null]);
-    console.log("Saved. Learners see it after the next link check finds that it works. Its site must be in TRUSTED in lib/path/links.ts.");
+    console.log("Saved. Learners see it after the next link check finds that it works. Its site must be in TRUSTED in lib/path/trusted.ts.");
   } else {
     console.log("Unknown command. See the top of this file.");
     process.exitCode = 1;

@@ -11,6 +11,8 @@
     "db:migrate": "prisma migrate dev",
     "db:deploy": "prisma migrate deploy",
     "db:seed": "node scripts/seed.mjs",
+    "db:seed:lessons": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON scripts/seed-lessons.mjs",
+    "check:lessons": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON scripts/seed-lessons.mjs --check",
     "check:safety": "node scripts/check-safety.mjs",
     "check:private": "node scripts/check-private.mjs",
     "check:interview": "node scripts/check-interview.mjs",
