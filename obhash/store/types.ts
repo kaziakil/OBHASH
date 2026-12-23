@@ -130,7 +130,7 @@ export interface AssessmentResult {
   answers: AssessmentAnswers;
   scorePct: number;
   bySkill: Record<string, number>;
-  integrity: { tabSwitches: number; pastes: number; webcam: "passed" | "not used" };
+  integrity: { tabSwitches: number; pastes: number };
 }
 
 export interface PathModule {
@@ -174,7 +174,7 @@ export interface Uplift {
   before: UpliftSnapshot;
   after: UpliftSnapshot;
   weeksToReady: number;
-  integrity: { tabSwitches: number; pastes: number; webcam: string };
+  integrity: { tabSwitches: number; pastes: number };
   aiFree: boolean;
 }
 

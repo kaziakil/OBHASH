@@ -6,7 +6,9 @@ import { getSkillList } from "@/lib/skills/server";
 import { logAiError } from "@/lib/ai/log";
 import { NEMOTRON, pickModel } from "@/lib/ai/rate-limit";
 import { logAiRequest, type AiLogEntry } from "@/lib/ai/request-log";
-import { withoutName } from "@/lib/cv/without-name";
+import { cvForAi } from "@/lib/ai/clean-text";
+import { withoutPrivate } from "@/lib/ai/private-text";
+import { requireCvConsent } from "@/lib/cv/require-consent";
 import { requireLearner, type Learner } from "@/lib/profile/access";
 import type { CvProfile, Skill } from "@/store/types";
 
@@ -63,7 +65,9 @@ const txt = (v: unknown, max: number) => { const t = typeof v === "string" ? v.r
 // Contact details are never kept, even if the model copies them into a field.
 const YEARS = /^\d{4}\s*-\s*\d{4}$/; // "2018 - 2024" looks like a phone number but is not
 const CONTACT = /[\w.+-]+@[\w-]+\.[\w.]+|\+?\d[\d\s()-]{7,}\d|https?:\/\/\S+/g;
-const safe = (v: unknown, max: number) => txt(typeof v === "string" ? v.replace(CONTACT, (m) => (YEARS.test(m) ? m : "")) : v, max);
+/** The marks our filter leaves are for the AI only, and must not end up in a profile */
+const MARK = /\[(?:name|email|link|number|private)\]/gi;
+const safe = (v: unknown, max: number) => txt(typeof v === "string" ? v.replace(MARK, " ").replace(CONTACT, (m) => (YEARS.test(m) ? m : "")).replace(/^[\s,;:|-]+/, "") : v, max);
 function uniq(list: unknown, max: number, len: number) {
   const seen = new Set<string>();
   return (Array.isArray(list) ? list : []).map((x) => safe(x, len)).filter((x) => x && !seen.has(x.toLowerCase()) && seen.add(x.toLowerCase())).slice(0, max);
@@ -209,10 +213,10 @@ const bodySchema = z.object({ text: z.string().min(40).max(MAX_TEXT), consent: z
 /** The gateway's rate limit was reached */
 class BusyError extends Error {}
 
-/** The CV's details and skills matched to our skill list, or null when nothing was found. `name` is taken out of what the AI sees. */
-async function readCv(cv: string, list: Skill[], { userId, name }: Learner): Promise<CvResult | null> {
-  const text = cv.normalize("NFC"); // as withoutName does, so quotes from the AI are found in it
-  const prompt = `<cv>\n${withoutName(text, name).replace(/<\/?cv>/gi, "")}\n</cv>`;
+/** The CV's details and skills matched to our skill list, or null when nothing was found. `names` are taken out of what the AI sees. */
+async function readCv(cv: string, list: Skill[], { userId, names }: Learner): Promise<CvResult | null> {
+  const text = withoutPrivate(cv); // the browser did this too, but it is not trusted. Also what quotes are taken from
+  const prompt = `<cv>\n${cvForAi(text, names).replace(/<\/?cv>/gi, "")}\n</cv>`;
   const usable = (r: CvResult) => r.profile.allSkills.length + r.profile.experience.length > 0;
   const size = (r: CvResult) => r.profile.allSkills.length + r.profile.experience.length + r.profile.education.length;
   let best: CvResult | null = null;
@@ -284,6 +288,8 @@ export async function POST(req: Request) {
 
   const who = await requireLearner(parsed.data.ageConfirmed);
   if (who instanceof Response) return who;
+  const refused = await requireCvConsent(who.userId);
+  if (refused) return refused;
 
   try {
     const text = parsed.data.text;

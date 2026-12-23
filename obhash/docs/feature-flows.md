@@ -104,12 +104,13 @@ A reload keeps the answers already given.
 
 **Learner**
 1. Opens `/cv` and uploads a file or pastes text. A note asks them to leave out private details, such as health or religion.
-2. Ticks the consent box, which says that an AI company reads the text, and presses "Read my CV". The consent is dated then. We take out the full name and contact details where we can find them. The file is stored only if reading works. If the page is out of date, it loads the saved copy and the learner tries again.
+2. Ticks the consent box, which says that an AI company reads the text, and presses "Read my CV". The consent is dated then. The server checks its own record of the consent before it reads anything. We take out the full name, contact details, ID numbers and labelled private lines, such as religion or date of birth, where we can find them. If the page is out of date, it loads the saved copy and the learner tries again. If our text changed since the page was opened, it asks them to reload.
+   - For a file, a second box, "Also keep my file, so I can download it again.", is optional and not ticked. The file is stored only if they tick it and reading works.
 3. AI finds skills and shows the CV line behind each one.
 4. Keeps, removes or adds skills. Nothing counts until they confirm.
 5. Skills we don't test are saved as "other skills", which help the assistant but not the score.
 
-The learner can replace or delete the CV at any time. The old file is deleted once the new one is saved. If the consent text changes, or an old consent has no date, one screen asks again: agree, or delete the CV data.
+The learner can replace or delete the CV at any time. The old file is deleted once a new file is saved. If they read a new CV without ticking the box, the old file stays. If the consent text changes in a way that needs a new answer, or an old consent has no date, one screen asks again: agree, or delete the CV data.
 
 **Admin**
 1. In `/admin/skills`, sees the skill names learners add most often that we don't test. Only names used by at least 5 people are listed, so nobody can be recognised.
@@ -368,8 +369,8 @@ We save only the newest message and the reply. We take out the sign-in name, ema
 1. Updates their name, education, status and weekly hours in `/profile`.
 2. Removes wrong details read from the CV in `/profile`: headline, location, jobs, education, skills, certificates and languages.
 3. Chooses what to share in `/settings`.
-4. Can turn off "Save my assistant chats to improve OBHASH" in `/settings`. We stop saving at once and erase the saved chats, which can take a day or more. Basic facts about AI requests, without any words, are still saved.
-5. Downloads their data as a file, with their test answers in words, a list of stored CV files, basic facts about their AI requests, and chats we have not copied to Google BigQuery yet. It leaves out sign-in session records and the chats already in BigQuery. They can ask us for those.
+4. Can turn off "Save my assistant chats to improve OBHASH" in `/settings`. We stop saving at once and erase the saved chats, which can take a day or more. Basic facts about AI requests, without any words, are still saved, but the account ID is taken out of the old ones and not added to new ones.
+5. Downloads their data as a file, with their test answers in words, a list of stored CV files, basic facts about AI requests linked to their account, and chats we have not copied to Google BigQuery yet. It leaves out sign-in session records and the chats already in BigQuery. They can ask us for those.
 
 **Admin:** cannot edit a profile. Tells the learner how to do it themselves.
 

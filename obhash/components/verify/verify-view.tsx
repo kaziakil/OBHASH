@@ -54,7 +54,7 @@ export function VerifyView({ id }: { id: string }) {
                 {[
                   ["Baseline assessment", `${fmtDate(u.before.date)} · AI-free`],
                   ["Re-assessment", `${fmtDate(u.after.date)} · AI-free`],
-                  ["Integrity checks", `Webcam ${u.integrity.webcam} · ${u.integrity.tabSwitches} tab switch${u.integrity.tabSwitches === 1 ? "" : "es"} · ${u.integrity.pastes} pastes`],
+                  ["Integrity checks", `${u.integrity.tabSwitches} tab switch${u.integrity.tabSwitches === 1 ? "" : "es"} · ${u.integrity.pastes} pastes`],
                   ["Question sets", "Form A, then parallel form B"],
                   ["Skills standard", "ESCO / O*NET"],
                   ["Issued", fmtDate(u.after.date)],

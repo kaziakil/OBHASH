@@ -1,6 +1,6 @@
 import { create } from "zustand";
 import type { ProfileData, SavedProfile } from "@/lib/profile/schema";
-import { withoutCvQuotes } from "@/lib/cv/consent";
+import { CV_CONSENT_VERSION, withoutCvQuotes } from "@/lib/cv/consent";
 import { useLearnerStore } from "@/store/client/learner-store";
 
 // Keeps the profile part of the learner store and the database in step.
@@ -219,18 +219,19 @@ export async function deleteCvData(): Promise<boolean> {
 }
 
 /**
- * Records on the account that the learner agrees, now, to us reading and keeping their CV. False when it could not be
- * saved, also when this page was out of date: then the saved copy is loaded, and the learner can try again.
+ * Records that the learner agrees, now, to us reading their CV. False when it could not be saved, also when this page was out of date: then the saved copy is loaded, and the learner can try again.
+ * "old-text": our wording changed since this page was opened, so it has to be reloaded first.
  */
-export async function giveCvConsent(): Promise<boolean> {
-  const done = await inTurn(async () => {
+export async function giveCvConsent(): Promise<boolean | "old-text"> {
+  const done = await inTurn(async (): Promise<{ ok: boolean | "old-text"; reloaded?: Promise<void> }> => {
     const { ageConfirmed, savedVersion } = useLearnerStore.getState();
-    const headers = { "x-age-confirmed": ageConfirmed ? "yes" : "no", ...(savedVersion && { "x-profile-version": savedVersion }) };
+    const headers = { "x-age-confirmed": ageConfirmed ? "yes" : "no", "x-consent-version": CV_CONSENT_VERSION, ...(savedVersion && { "x-profile-version": savedVersion }) };
     const res = await fetch("/api/cv/consent", { method: "PUT", headers, signal: AbortSignal.timeout(TIMEOUT_MS) }).catch(() => null);
-    const answer = (await res?.json().catch(() => null)) as { version?: string | null; stale?: boolean } | null;
+    const answer = (await res?.json().catch(() => null)) as { version?: string | null; stale?: boolean; oldText?: boolean } | null;
+    if (answer?.oldText) return { ok: "old-text" };
     if (answer?.stale) return { ok: false, reloaded: refresh?.() };
     if (!res?.ok) return { ok: false };
-    // Without a saved profile (onboarding) the first save records it.
+    // Without a saved profile (onboarding) the server keeps it in a cookie until the first save.
     if (answer?.version) useLearnerStore.setState({ savedVersion: answer.version, cvConsent: true });
     useProfileSync.setState({ askConsent: false });
     return { ok: true };

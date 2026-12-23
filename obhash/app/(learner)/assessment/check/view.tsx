@@ -32,9 +32,6 @@ export default function IntegrityCheckPage() {
 
   function start() {
     setStarting(true);
-    // The webcam check is not offered yet, so every result is marked "webcam not used".
-    sessionStorage.setItem("obhash-webcam", "0");
-    sessionStorage.setItem("obhash-webcam-ok", "0");
     router.push("/assessment");
   }
 

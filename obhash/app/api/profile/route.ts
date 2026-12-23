@@ -1,5 +1,6 @@
 import { del } from "@vercel/blob";
 import { auth } from "@/lib/auth/server";
+import { dropConsentProof, readConsentProof } from "@/lib/cv/consent-proof";
 import { cvFolder, ownsCvPath } from "@/lib/cv/file-owner";
 import { deleteCvFiles } from "@/lib/cv/storage";
 import { profileSchema } from "@/lib/profile/schema";
@@ -52,7 +53,9 @@ export async function PUT(req: Request) {
     // A file from before account folders can be found only while the profile points to it, so a replaced one is
     // deleted before the save. If that fails nothing is saved, and the browser tries again.
     if (saved && !foreign && saved !== path && !saved.startsWith(cvFolder(id))) await del(saved);
-    const version = await saveProfile(id, parsed.data, foreign);
+    const proof = await readConsentProof(id);
+    const version = await saveProfile(id, parsed.data, foreign, proof);
+    if (proof) await dropConsentProof(); // it is on the profile now
     // Any other replaced file goes only after the save, so a refused save never costs the learner their file.
     // If this fails the file is still in the account's folder, where "Delete CV data" removes it.
     if (saved && path && !foreign && saved !== path && saved.startsWith(cvFolder(id))) {
@@ -72,6 +75,7 @@ export async function DELETE() {
       return reply({ error: "We couldn't delete your CV file. Try again." }, 502);
     }
     await deleteProfile(id);
+    await dropConsentProof();
     return reply({ ok: true });
   });
 }

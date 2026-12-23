@@ -212,7 +212,11 @@ erDiagram
 - `authUserId` is the Neon Auth user ID. It has no foreign key, so Prisma leaves the auth tables alone.
 - `targetRoleId` and `LearnerSkill.skillId` have no foreign key either, so loading roles and skills again never touches learner data.
 - Deleting a profile also deletes its skills, tests, results, reminders and devices.
-- Skill gaps are not stored. They are worked out from the role's skills, the learner's skills and the latest result (`lib/scoring.ts`).
+- Skill gaps are not stored.
+- `cvConsentAt` and `cvConsentVersion` come from the server's own record of the consent. During sign-up that is a signed cookie, copied at the first save. An empty version means there was no proof, so the learner is asked again.
+- `cvFile` is filled only if the learner chose to keep the file. Older profiles can have one without that choice.
+- `TestResult.integrity` holds `{ tabSwitches, pastes }`. Older rows also hold an unused `webcam` value.
+- `AiRequestLog.authUserId` is empty when saving chats is switched off, without a saved profile, for question writing, and after "Delete my CV and data". They are worked out from the role's skills, the learner's skills and the latest result (`lib/scoring.ts`).
 
 ## Not in the database
 

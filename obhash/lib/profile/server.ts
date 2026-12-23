@@ -1,6 +1,7 @@
 import "server-only";
 import { Prisma } from "@/lib/generated/prisma/client";
-import { ADDED_BY_YOU, CV_CONSENT_VERSION, OWN_EVIDENCE, withoutCvQuotes } from "@/lib/cv/consent";
+import { ADDED_BY_YOU, CV_CONSENT_ACCEPTED, OWN_EVIDENCE, withoutCvQuotes } from "@/lib/cv/consent";
+import type { ConsentProof } from "@/lib/cv/consent-proof";
 import { db } from "@/lib/prisma";
 import type { AiTextChoice } from "@/lib/profile/ai-text";
 import type { ProfileData, SavedProfile, SavedResults } from "@/lib/profile/schema";
@@ -45,7 +46,7 @@ export async function readProfile(authUserId: string): Promise<SavedProfile | nu
   return {
     results,
     version: profileVersion(row),
-    askConsent: row.cvConsent && row.cvConsentVersion !== CV_CONSENT_VERSION,
+    askConsent: row.cvConsent && !CV_CONSENT_ACCEPTED.includes(row.cvConsentVersion ?? ""),
     profile: {
       name: row.name, status: row.status as ProfileData["profile"]["status"], education: row.education,
       weeklyHours: row.weeklyHours, language: row.language,
@@ -71,8 +72,8 @@ export async function checkSavable(authUserId: string, d: ProfileData): Promise<
   checkCopy(d, await db().learnerProfile.findUnique({ where: { authUserId }, select: { ...VERSION_FIELDS, ageConfirmedAt: true } }));
 }
 
-/** Replaces the learner's saved profile and skills in one transaction and returns its version. keepSavedFile leaves the saved CV file as it is. */
-export async function saveProfile(authUserId: string, d: ProfileData, keepSavedFile = false): Promise<string> {
+/** Replaces the learner's saved profile and skills in one transaction and returns its version. keepSavedFile leaves the saved CV file as it is. `proof`: the CV consent given during sign-up, if this browser holds one. */
+export async function saveProfile(authUserId: string, d: ProfileData, keepSavedFile = false, proof: ConsentProof | null = null): Promise<string> {
   const { skillOrder, ...rest } = d;
   const fields = {
     ...rest.profile, targetRoleId: d.targetRoleId, cvConsent: d.cvConsent, cvProfile: json(d.cvProfile),
@@ -86,10 +87,11 @@ export async function saveProfile(authUserId: string, d: ProfileData, keepSavedF
     checkCopy(d, was);
     const now = new Date();
     const withdrawn = !!was?.cvConsent && !d.cvConsent;
-    // A page from before versions showed the older wording, so its consent gets no wording version and is asked again.
+    // The page's word that someone agreed is not proof. Without ours the consent gets no wording version, and is asked again.
+    const agreed = proof && !(was?.cvConsentWithdrawnAt && was.cvConsentWithdrawnAt >= proof.at) ? proof : null;
     // Dates come from this server's clock and only when something changes: an older consent without a date stays without one.
     const stamps = {
-      ...(d.cvConsent && !was?.cvConsent && { cvConsentAt: now, cvConsentVersion: d.version === undefined ? null : CV_CONSENT_VERSION, cvConsentWithdrawnAt: null }),
+      ...(d.cvConsent && !was?.cvConsent && { cvConsentAt: agreed?.at ?? now, cvConsentVersion: agreed?.version ?? null, cvConsentWithdrawnAt: null }),
       ...(withdrawn && { cvConsentWithdrawnAt: now }),
       ...(d.ageConfirmed && !was?.ageConfirmedAt && { ageConfirmedAt: now }),
     };
@@ -150,10 +152,10 @@ export async function withdrawCv(authUserId: string): Promise<{ was: string | nu
 }
 
 /**
- * Dates a CV consent given now, to the current wording. Returns the new version, or null when there is no saved profile yet.
+ * Dates a CV consent given now, to the wording the page showed. Returns the new version, or null when there is no saved profile yet.
  * Throws StaleProfile, and records nothing, when the page is out of date: its copy may hold a CV that was deleted since.
  */
-export async function recordCvConsent(authUserId: string, pageVersion: string | null): Promise<string | null> {
+export async function recordCvConsent(authUserId: string, pageVersion: string | null, wording: string): Promise<string | null> {
   return db().$transaction(async (tx) => {
     await lockProfile(tx, authUserId);
     const row = await tx.learnerProfile.findUnique({ where: { authUserId }, select: VERSION_FIELDS });
@@ -161,10 +163,16 @@ export async function recordCvConsent(authUserId: string, pageVersion: string | 
     if (!row) return null;
     return profileVersion(await tx.learnerProfile.update({
       where: { authUserId },
-      data: { cvConsent: true, cvConsentAt: new Date(), cvConsentVersion: CV_CONSENT_VERSION, cvConsentWithdrawnAt: null },
+      data: { cvConsent: true, cvConsentAt: new Date(), cvConsentVersion: wording, cvConsentWithdrawnAt: null },
       select: VERSION_FIELDS,
     }));
   });
+}
+
+/** Whether the account holds a CV consent that still counts. Null without a saved profile: then only the sign-up proof can tell. */
+export async function savedCvConsent(authUserId: string): Promise<boolean | null> {
+  const row = await db().learnerProfile.findUnique({ where: { authUserId }, select: { cvConsent: true, cvConsentVersion: true } });
+  return row && row.cvConsent && CV_CONSENT_ACCEPTED.includes(row.cvConsentVersion ?? "");
 }
 
 /** Erasing saved chats can touch many rows, and a busy database must not stop it half-way: it is all or nothing. */
@@ -201,7 +209,8 @@ export async function readAiTextChoice(authUserId: string): Promise<AiTextChoice
 }
 
 /**
- * Switches saving assistant chats on or off. Off also erases the saved ones, and on does not cancel that.
+ * Switches saving assistant chats on or off. Off also erases the saved ones and takes the user out of
+ * the basic facts about AI requests, now and for later requests (lib/ai/request-log.ts). On does not bring either back.
  * Not part of the versioned profile save, so an open page stays up to date. Returns "none" when there is no saved profile.
  */
 export async function setAiTextChoice(authUserId: string, choice: "on" | "off"): Promise<AiTextChoice> {
@@ -212,7 +221,10 @@ export async function setAiTextChoice(authUserId: string, choice: "on" | "off"):
     // Switched off twice: the first date stays.
     const aiTextOptOutAt = choice === "on" ? null : row.aiTextOptOutAt ?? new Date();
     await tx.learnerProfile.update({ where: { authUserId }, data: { aiTextOptOutAt }, select: { id: true } });
-    if (choice === "off") await eraseAiText(tx, authUserId);
+    if (choice === "off") {
+      await eraseAiText(tx, authUserId); // first: it finds the chats by the user
+      await tx.aiRequestLog.updateMany({ where: { authUserId }, data: { authUserId: null } });
+    }
     return choice;
   }, ERASE);
 }

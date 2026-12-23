@@ -86,6 +86,18 @@ export default function ProfilePage() {
     focusSoon(PAGE_TITLE_ID);
   };
   const [removed, setRemoved] = useState("");
+  const [fileDelete, setFileDelete] = useState<"" | "ask" | "busy" | "failed">("");
+  /** Only the kept file: what we read from the CV stays, and so does the consent to read it. */
+  const deleteFile = async () => {
+    if (!cvFile) return;
+    setFileDelete("busy");
+    const res = await fetch(`/api/cv/file?p=${encodeURIComponent(cvFile.pathname)}`, { method: "DELETE" }).catch(() => null);
+    if (!res?.ok) return setFileDelete("failed");
+    useLearnerStore.setState({ cvFile: null });
+    setFileDelete("");
+    setRemoved("CV file deleted.");
+    focusSoon(CV_TITLE_ID); // the button just pressed is gone
+  };
   /** Takes one wrong detail out of what we read from the CV. The next save sends it to the account. */
   const drop = (change: (p: CvProfile) => Partial<CvProfile>, what: string) => {
     if (cvProfile) useLearnerStore.setState({ cvProfile: { ...cvProfile, ...change(cvProfile) } });
@@ -127,7 +139,7 @@ export default function ProfilePage() {
       {cvDelete === "failed" && <p role="alert" className="w-full text-sm text-destructive">We couldn&apos;t delete all of your CV data. Some of it may already be gone. Try again.</p>}
       <ConfirmDialog
         open={confirmCv} onOpenChange={setConfirmCv} title="Delete your CV data?" action="Delete CV data"
-        text="This removes your CV file and the work history, education and skills list we read from it. It also withdraws your consent for us to read and keep your CV. It cannot be undone. Your confirmed skills stay, but the lines quoted from your CV are removed and the skills show as added by you."
+        text="This removes your CV file and the work history, education and skills list we read from it. It also withdraws your consent for us to read your CV. It cannot be undone. Your confirmed skills stay, but the lines quoted from your CV are removed and the skills show as added by you."
         onConfirm={() => void deleteCv()}
       />
     </>
@@ -192,8 +204,15 @@ export default function ProfilePage() {
                   <div className="text-xs text-muted-foreground">{(cvFile.size / 1_000_000).toFixed(1)} MB · uploaded {new Date(cvFile.uploadedAt).toLocaleDateString()}</div>
                 </div>
                 <a href={`/api/cv/file?p=${encodeURIComponent(cvFile.pathname)}`} className="inline-flex items-center gap-1.5 text-primary underline underline-offset-2"><Download className="size-4" />Download</a>
+                <button type="button" aria-disabled={fileDelete === "busy"} onClick={() => { if (fileDelete !== "busy") setFileDelete("ask"); }} className="underline underline-offset-2 hover:text-destructive aria-disabled:opacity-50">{fileDelete === "busy" ? "Deleting…" : "Delete file"}</button>
               </div>
             )}
+            {fileDelete === "failed" && <p role="alert" className="text-sm text-destructive">We couldn&apos;t delete your file. Try again.</p>}
+            <ConfirmDialog
+              open={fileDelete === "ask"} onOpenChange={(open) => setFileDelete((s) => (open ? "ask" : s === "ask" ? "" : s))} title="Delete your CV file?" action="Delete file"
+              text="This deletes only the file you uploaded. It cannot be undone. The details we read from it stay on your profile."
+              onConfirm={() => void deleteFile()}
+            />
             {cvProfile.experience.length > 0 && (
               <div>
                 <h3 className="mb-2 flex items-center gap-2 text-sm font-medium"><Briefcase className="size-4 text-muted-foreground" />Work experience</h3>
@@ -262,7 +281,7 @@ export default function ProfilePage() {
           <Button nativeButton={false} render={<Link href="/cv" />} className="h-10"><Plus className="size-4" />Add your CV</Button>
           {(cvConsent || cvFile) && (
             <div className="mt-4 flex flex-wrap items-center justify-between gap-2 border-t pt-4 text-xs text-muted-foreground">
-              <span>{cvFile ? "We still store a CV file for you." : "You agreed that we may read and keep your CV."}</span>
+              <span>{cvFile ? "We still store a CV file for you." : "You agreed that we may read your CV and save what it finds."}</span>
               {deleteControls}
             </div>
           )}

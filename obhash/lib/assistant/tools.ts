@@ -51,7 +51,7 @@ export const schemas = {
   // Names in the learner's words are fine; the browser matches them to tested skills and keeps the rest.
   add_skills: z.object({ skills: z.array(z.string().min(1).max(60)).min(1).max(15) }),
   update_profile: z.object({
-    name: z.string().min(2).max(80).optional(),
+    name: z.string().min(2).max(80).regex(/^[^[\]]*$/, "Not a name").optional() /* no "[name]" */,
     education: z.enum(EDUCATIONS).optional(),
     status: z.enum(STATUSES).optional(),
     weekly_hours: z.union([z.literal(2), z.literal(5), z.literal(8), z.literal(12)]).optional(),

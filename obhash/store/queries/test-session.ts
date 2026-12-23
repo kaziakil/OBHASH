@@ -66,7 +66,7 @@ export function useTestSession({ roleId, form, enabled, onResult }: Options) {
     const a = live.current.answers[n];
     if (a !== undefined && a !== saved.current[n]) await saveTestAnswer(s.sessionId, n, isFilled(a) ? a : null).catch(() => null);
     try {
-      const result = await submitTestSession(s.sessionId, { ...live.current.counts, webcam: "not used" });
+      const result = await submitTestSession(s.sessionId, live.current.counts);
       sessionStorage.removeItem(countsKey(s.sessionId));
       setPhase("done");
       onResultRef.current(result);

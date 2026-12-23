@@ -131,7 +131,7 @@ sequenceDiagram
     participant T as Taxonomy + skill graph
     participant M as Market data
     L->>W: Upload CV (PDF, DOCX or photo)
-    W->>A: POST /cv (with consent flag)
+    W->>A: POST /cv (server checks its record of consent)
     A->>X: OCR if image, then extract skills
     X-->>A: Skills + evidence lines + confidence
     A->>T: Map to standard skill IDs

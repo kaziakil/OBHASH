@@ -68,13 +68,14 @@ flowchart LR
 | CV reading | Yes, one row per model tried | Never |
 | Question writing | Yes, no user | Yes. It includes answer keys |
 
-Never save the assistant's system prompt, learner summary or older messages: they hold CV details. Before saving, remove emails, phones, links and the sign-in name. This is best effort, and a reply can still repeat CV details.
+Never save the assistant's system prompt, learner summary or older messages: they hold CV details. Before saving, remove emails, phones, links and the sign-in name. Since the third privacy round (built 23 Dec 2026, not live yet), ID numbers and labelled private lines go too, and most of this is already removed before the AI gets the text. This is best effort, and a reply can still repeat CV details.
 
 ## Neon tables
 
 One migration that only adds things. `AiRequest` already exists for the rate limit, so don't reuse that name.
 
 - **`AiRequestLog`:** `id` (uuid, the request ID), `authUserId?`, `feature` (`assistant`, `cv`, `question_writing`), `requestedModel`, `usedModel?`, `inputTokens?`, `outputTokens?`, `durationMs`, `status` (`ok`, `error`, `aborted`, `unusable`), `finishReason?`, `errorType?`, `statusCode?`, `environment`, `textTable?`, `createdAt`. Index `createdAt`, alone and with `feature` and `authUserId`.
+  Since the third privacy round, switching off saved chats empties `authUserId` in the learner's rows, and new rows are saved without it.
 - **`AiRequestText`** (waiting text): `requestId`, `input`, `output`, `batchId?`, `createdAt`.
 - **`AiTextBatch`** (one per copy): `id`, `tableName`, `status`, `leaseUntil`, `rows`, `createdAt`, `finishedAt`.
 - **`AiTextErase`** (to erase from BigQuery): `requestId`, `tableName`, `requestedAt`, `doneAt`.

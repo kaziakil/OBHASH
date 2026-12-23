@@ -1,6 +1,8 @@
 import { del, get, put } from "@vercel/blob";
 import { auth } from "@/lib/auth/server";
+import { dropConsentProof } from "@/lib/cv/consent-proof";
 import { cvFolder, ownsCvPath } from "@/lib/cv/file-owner";
+import { requireCvConsent } from "@/lib/cv/require-consent";
 import { attachment, personFileName } from "@/lib/file-name";
 import { deleteCvFiles, storageConfigured as configured } from "@/lib/cv/storage";
 import { requireLearner } from "@/lib/profile/access";
@@ -58,7 +60,7 @@ async function ownFile(req: Request): Promise<string | Response> {
   }
 }
 
-/** Upload: raw file bytes as the body, with the header x-cv-consent: yes. */
+/** Upload: raw file bytes as the body, with the header x-cv-consent: yes, sent when the learner ticked "keep my file". */
 export async function POST(req: Request) {
   if (!configured()) return fail("File storage is not set up.", 503);
   if (limited(ipOf(req))) return fail("Too many uploads. Wait a minute and try again.", 429);
@@ -66,6 +68,8 @@ export async function POST(req: Request) {
   const who = await requireLearner(req.headers.get("x-age-confirmed") === "yes");
   if (who instanceof Response) return who;
   const { userId } = who;
+  const refused = await requireCvConsent(userId);
+  if (refused) return refused;
   const declared = Number(req.headers.get("content-length") ?? 0);
   if (declared > MAX_FILE_BYTES) return fail("That file is over 4.5 MB.", 413);
 
@@ -131,7 +135,9 @@ async function deleteAll(): Promise<Response> {
     if (!userId) return fail("Sign in first.", 401);
     // Files first: if that fails, the saved profile still points to them and the person can try again.
     await deleteCvFiles(userId, await savedCvPath(userId));
-    return Response.json(await withdrawCv(userId));
+    const withdrawn = await withdrawCv(userId);
+    await dropConsentProof();
+    return Response.json(withdrawn);
   } catch (e) {
     console.error("[cv-file] delete all failed:", (e as Error).name);
     return fail("We couldn't delete your CV data. Try again.", 502);

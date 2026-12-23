@@ -3,8 +3,9 @@ import { z } from "zod";
 import { errorResponse, fail, headers, submitSession } from "@/lib/assessment/session";
 
 // Ends the sitting: scores the questions the learner was served, with the answers stored on the server, and saves the result.
+// Pages opened before the webcam value was dropped still send it; it is left out here.
 const bodySchema = z.object({
-  integrity: z.object({ tabSwitches: z.number().int().min(0), pastes: z.number().int().min(0), webcam: z.enum(["passed", "not used"]) }),
+  integrity: z.object({ tabSwitches: z.number().int().min(0), pastes: z.number().int().min(0) }),
 });
 
 export async function POST(req: Request, ctx: RouteContext<"/api/assessment/session/[id]/submit">) {

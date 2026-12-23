@@ -5,7 +5,7 @@ import { Check, FileText, Loader2, Upload, X } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
 import { CV_ACCEPT, CvReadError, MAX_CV_BYTES, extractCvText, stripContacts } from "@/lib/cv/extract-text";
-import { CV_CONSENT_LABEL, CV_CONSENT_NOTE, CV_SENSITIVE_NOTE } from "@/lib/cv/consent";
+import { CV_CONSENT_LABEL, CV_CONSENT_NOTE, CV_KEEP_LABEL, CV_KEEP_NOTE, CV_SENSITIVE_NOTE } from "@/lib/cv/consent";
 import { giveCvConsent } from "@/lib/profile/sync";
 import { useLearnerStore } from "@/store/client/learner-store";
 import type { CvResult } from "@/app/api/cv/route";
@@ -18,8 +18,8 @@ export type CvReadResult = { skills: FoundSkill[]; name: string; education: stri
 
 /**
  * Reads a CV: upload (PDF, Word, text) or paste. The file is read in the browser and its text is sent,
- * after consent, to find skills. An uploaded file is also kept privately (Vercel Blob) so the learner can
- * download it from their profile; if keeping it fails, reading still works. Used by onboarding and the CV page.
+ * after consent, to find skills. Only if the learner also ticks "keep my file", an uploaded file is kept privately
+ * (Vercel Blob) so they can download it from their profile; if keeping it fails, reading still works. Used by onboarding and the CV page.
  */
 export function CvReader({
   onResult,
@@ -36,6 +36,7 @@ export function CvReader({
   const [file, setFile] = useState<File | null>(null);
   const [pasted, setPasted] = useState("");
   const [consent, setConsent] = useState(false);
+  const [keep, setKeep] = useState(false);
   const [busy, setBusy] = useState<"" | "reading" | "finding">("");
   const [error, setError] = useState("");
   const [drag, setDrag] = useState(false);
@@ -74,7 +75,9 @@ export function CvReader({
       setBusy("reading");
       const text = stripContacts(mode === "file" && file ? await extractCvText(file) : pasted.trim());
       setBusy("finding");
-      if (!(await giveCvConsent())) throw new CvReadError("We couldn't save your consent, so we did not read your CV. Try again.");
+      const agreed = await giveCvConsent();
+      if (agreed === "old-text") throw new CvReadError("Our text about your CV has changed. Reload this page to read it, then try again.");
+      if (!agreed) throw new CvReadError("We couldn't save your consent, so we did not read your CV. Try again.");
       if (controller.signal.aborted) return;
       let res: Response;
       try {
@@ -89,7 +92,7 @@ export function CvReader({
       const p = r.profile;
       if (!r.skills.length && !p?.experience.length && !p?.allSkills.length) throw new CvReadError("We couldn't find skills or work history in this CV. You can add skills yourself, or tell the assistant what you can do.");
       if (controller.signal.aborted) return;
-      const kept = mode === "file" && file ? await keepFile(file) : null; // only once it could be read
+      const kept = keep && mode === "file" && file ? await keepFile(file) : null; // only once it could be read
       if (controller.signal.aborted) return forgetFile(kept);
       onResult({ ...r, skills: r.skills.map((s) => ({ ...s, keep: s.confidence !== "low" })), file: kept });
     } catch (e) {
@@ -154,20 +157,29 @@ export function CvReader({
       <p className="text-sm">{CV_SENSITIVE_NOTE}</p>
 
       <label className="flex cursor-pointer items-start gap-3 text-sm">
-        <input type="checkbox" aria-labelledby="cv-consent" aria-describedby="cv-consent-note" className="mt-0.5 size-4 accent-[var(--color-primary)]" checked={consent} onChange={(e) => setConsent(e.target.checked)} />
+        <input type="checkbox" aria-labelledby="cv-consent" aria-describedby="cv-consent-note" className="mt-0.5 size-4 shrink-0 accent-[var(--color-primary)]" checked={consent} onChange={(e) => setConsent(e.target.checked)} />
         <span>
           <span id="cv-consent">{CV_CONSENT_LABEL}</span>
           <span id="cv-consent-note" className="block text-xs text-muted-foreground">{CV_CONSENT_NOTE}</span>
         </span>
       </label>
+      {mode === "file" && (
+        <label className="flex cursor-pointer items-start gap-3 text-sm">
+          <input type="checkbox" aria-labelledby="cv-keep" aria-describedby="cv-keep-note" className="mt-0.5 size-4 shrink-0 accent-[var(--color-primary)]" checked={keep} onChange={(e) => setKeep(e.target.checked)} />
+          <span>
+            <span id="cv-keep">{CV_KEEP_LABEL}</span>
+            <span id="cv-keep-note" className="block text-xs text-muted-foreground">{CV_KEEP_NOTE}</span>
+          </span>
+        </label>
+      )}
 
       {/* Always on the page, so screen readers notice new lines. The same news on screen below is hidden from them. */}
       <div aria-live="polite" className="sr-only">
         {mode === "file" && file && hasInput && <p key={file.name}>{file.name} chosen.</p>}
-        {askConsent && <p>Tick the box above so we can read your CV.</p>}
+        {askConsent && <p>Tick &ldquo;I agree&rdquo; above so we can read your CV.</p>}
         {busy && <p>Reading your CV. This can take up to 30 seconds.</p>}
       </div>
-      {askConsent && <p aria-hidden className="text-xs text-muted-foreground">Tick the box above so we can read your CV.</p>}
+      {askConsent && <p aria-hidden className="text-xs text-muted-foreground">Tick &ldquo;I agree&rdquo; above so we can read your CV.</p>}
       {busy && <ReadProgress tick={tick} canSkip={!!footer} />}
       {error && <p role="alert" className="border border-destructive/40 p-3 text-sm text-destructive">{error}</p>}
 

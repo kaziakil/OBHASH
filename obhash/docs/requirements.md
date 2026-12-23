@@ -241,7 +241,7 @@ Each rubric item, mapped to what earns it in this build. **Feature** = comes fro
 **Status (23 Dec 2026):** Stage 1 is done, and Stage 2 has started.
 
 - **Really working:** sign-in and saved profiles (FR-01), CV reading from PDF, Word and text (FR-02), 922 O*NET roles (FR-03), a baseline and re-test for each role, run on the server (FR-04, FR-09), the gap report (FR-05), and reminders (FR-19, built but not live).
-- **Partly:** the learning path (FR-06) exists for Junior Data Analyst only. Integrity checks (FR-22) count window changes and pastes, without a webcam check. The result page (part of FR-09) shows a sample.
+- **Partly:** the learning path (FR-06) exists for Junior Data Analyst only. Integrity checks (FR-22) count window changes and pastes, without a webcam check, and no webcam value is saved. The result page (part of FR-09) shows a sample.
 - **Demo:** coach (FR-07), interviews (FR-11, FR-16), plans (FR-17), agent access (FR-20), job matches (FR-23) and CV builder (FR-24).
 - **Not built:** partner and admin screens (FR-13 to FR-15, FR-18, FR-25, FR-26).
 - **Not planned:** real payments for now, and languages other than English.

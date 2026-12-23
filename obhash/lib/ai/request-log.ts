@@ -87,11 +87,15 @@ async function write(e: AiLogEntry, facts: ReturnType<typeof factsRow>) {
         // The lock makes this save and a switch-off or delete wait for each other. If the save is first, its rows are there
         // for the erase that follows the switch; if it is second, it sees the switch. So those must change the profile
         // BEFORE they erase text or empty authUserId.
-        const [learner] = await tx.$queryRaw<{ name: string; textOff: boolean }[]>`
-          SELECT "name", ("deletionRequestedAt" IS NOT NULL OR "aiTextOptOutAt" IS NOT NULL) AS "textOff"
+        const [learner] = await tx.$queryRaw<{ name: string; textOff: boolean; optedOut: boolean }[]>`
+          SELECT "name", ("deletionRequestedAt" IS NOT NULL OR "aiTextOptOutAt" IS NOT NULL) AS "textOff",
+            "aiTextOptOutAt" IS NOT NULL AS "optedOut"
           FROM "LearnerProfile" WHERE "authUserId" = ${e.userId} FOR SHARE`;
         // Without a profile the row gets no user: a save that ends after "Delete my CV and data" must not bring the ID back.
-        if (learner) authUserId = e.userId;
+        // Nor for someone who switched saving off: their requests are counted, but not linked to them.
+        if (learner && !learner.optedOut) authUserId = e.userId;
+        // People who switched off before that rule still have linked rows. Their chats were already erased then.
+        if (learner?.optedOut) await tx.aiRequestLog.updateMany({ where: { authUserId: e.userId }, data: { authUserId: null } });
         if (learner && !learner.textOff && e.feature === "assistant") names = [e.name, learner.name];
       }
       await tx.aiRequestLog.create({ data: { ...facts, authUserId }, select: { id: true } });

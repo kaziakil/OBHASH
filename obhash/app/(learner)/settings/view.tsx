@@ -54,7 +54,7 @@ function AssistantChats() {
           <label htmlFor="ai-text" className="text-sm font-medium">Save my assistant chats to improve OBHASH</label>
           <div id="ai-text-hint" className="mt-1 space-y-1 text-xs text-muted-foreground">
             <p>When this is on, we save your newest message and the reply for up to 60 days. We remove your name, emails, phone numbers and links where we can find them, but we can miss some.</p>
-            <p>When you turn it off, we stop saving chats and erase the ones we saved. The assistant works the same either way.</p>
+            <p>When you turn it off, we stop saving chats and erase the ones we saved. We also stop linking records of your AI requests to your account. The assistant works the same either way.</p>
             <p><Link href="/privacy" className="text-primary underline">Read more on the privacy page</Link></p>
           </div>
         </div>

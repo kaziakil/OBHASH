@@ -156,7 +156,10 @@ The header shows "Step X of 3" and a progress bar. Run the three paths below, ea
 | C1.1 | Open after onboarding with a CV. | Shows the kept skills. |
 | C1.2 | Upload a different CV. | New skills found; old list replaced or merged, and the screen says which. |
 | C1.3 | Confirm and continue. | Goes to `/chat` if a target role is set, otherwise to `/roles`. |
-| C1.4 | **Flow**: Read the text at the consent box before uploading. | It says in plain language that we keep the file, that an AI company reads the text, and that we cannot promise it is not kept or used for training. A note asks people to leave out health, religion, political views and ID numbers. |
+| C1.4 | **Flow**: Read the text at the consent box before uploading. | It says in plain language that we read the CV and save what we find, that an AI company reads the text, and that we cannot promise it is not kept or used for training. A note asks people to leave out health, religion, political views and ID numbers. "Also keep my file" is a second box, marked optional and not ticked. It does not show for pasted text. |
+| C1.5 | Upload a CV file, tick only "I agree" and read it. Confirm, then open `/profile`. Use an account with no kept file. | The CV is read and the details are there, but no file to download. |
+| C1.6 | Do the same with "Also keep my file" ticked. | The file shows on `/profile` with a working download. "Delete file" there removes only the file: the CV details stay. |
+| C1.7 | Read a made-up CV with lines such as "Religion: Islam", "Date of birth: 2 May 2001", a phone number and an NID number. | Skills are found as usual. None of these details shows in the skill evidence or on `/profile`. |
 
 ### C2. Target role `/roles` and `/roles/[id]`
 
@@ -264,7 +267,7 @@ The header shows "Step X of 3" and a progress bar. Run the three paths below, ea
 | # | Do | Expect |
 |---|---|---|
 | E2.1 | Open before both tests exist. | Clearly labelled **sample** report. A learner must not mistake it for their own. |
-| E2.2 | Open after both tests. | Before/after scores, per-skill change, integrity notes (tab switches, webcam used or not). |
+| E2.2 | Open after both tests. | Before/after scores, per-skill change, integrity notes (tab switches and pastes). No webcam line is shown. |
 | E2.3 | Opt in to share. | Produces a `/verify/[id]` link. Opt-out removes it. |
 | E2.4 | "Print or save as PDF". | Clean print layout. |
 | E2.5 | Links to `/interview` and `/path`. | Work. |
@@ -311,9 +314,9 @@ The header shows "Step X of 3" and a progress bar. Run the three paths below, ea
 | F2.2 | "Delete everything". | Confirm step, which also says that saved assistant chats are erased and that this can take a day or more; then all data gone and learner returns to `/`. Signing in again starts onboarding fresh. |
 | F2.3 | "Sign out". | Goes to `/`. |
 | F2.4 | Link to `/profile`. | Works. |
-| F2.5 | "Close my account", confirm. Use a spare Google account for F2.5 to F2.22, never a real learner's. | Signed out. Signing in again shows "Your account is closed" with Reopen, Download, Delete and Sign out. |
+| F2.5 | "Close my account", confirm. Use a spare Google account for F2.5 to F2.28, never a real learner's. | Signed out. Signing in again shows "Your account is closed" with Reopen, Download, Delete and Sign out. |
 | F2.6 | "Reopen" on the closed-account page. | Profile, skills and results are back. Portfolio samples and settings are not, as the dialog warned. |
-| F2.7 | "Export my data (JSON)" and "Download my CV file". | Both files download, named like `Your-Name-OBHASH-data-2026-12-23.json` and `Your-Name-CV.pdf`. The JSON has the profile, skills, results and sign-in details. Finished tests have `answersInWords`, with question and answer text and no correct answers. Questions left blank are not listed. `storedCvFiles` lists every stored CV file, or has a sentence saying that the list could not be made. For `aiRequests`, see F2.20. |
+| F2.7 | "Export my data (JSON)" and "Download my CV file". | The CV button needs a CV that was kept. Both files download, named like `Your-Name-OBHASH-data-2026-12-23.json` and `Your-Name-CV.pdf`. The JSON has the profile, skills, results and sign-in details. Finished tests have `answersInWords`, with question and answer text and no correct answers. Questions left blank are not listed. `storedCvFiles` lists every stored CV file, or has a sentence saying that the list could not be made. For `aiRequests`, see F2.20. |
 | F2.8 | `/profile`: "Delete CV data". | CV details and file are gone, and skills stay. The file is gone from Vercel Blob too. |
 | F2.9 | "Delete my CV and data", then sign in again. | The age question and onboarding start fresh, and no old data returns. |
 | F2.10 | Open OBHASH in two browsers with the same account and a CV. In A, "Delete CV data". In B, without reloading, change the weekly hours on `/profile` and save. | B says "Your data was changed on another device, so we loaded the latest version." The CV details go away in B, and the change from B is not saved. Reload A: the CV details have not come back. |
@@ -326,9 +329,15 @@ The header shows "Step X of 3" and a progress bar. Run the three paths below, ea
 | F2.17 | Turn the switch off. Reload, then open `/chat`. | "Saved. New chats are not saved. We are erasing the ones we saved. This can take a day or more." The switch stays off after the reload. The assistant says "Your chats are not saved. You can change this in Settings." It still answers. |
 | F2.18 | With the switch off, open the same account in a second browser. Then turn it on again there and go back to the first browser. | The second browser shows it off too. After the change it says "Saved. New chats are saved from now on.", and the first browser shows it on when you return to the page. |
 | F2.19 | In DevTools, block requests to `/api/account/ai-text`. Reload `/settings`, wait for the error, then open `/chat`. Unblock and press "Try again" on `/settings`. | Settings says "We couldn't load your choice, so the switch may be wrong. Your chats may be saved." The switch can't be used. The assistant shows the notice that chats are saved. After "Try again" the switch works. |
-| F2.20 | Send the assistant a message and read a CV. Then "Export my data (JSON)" and look at `aiRequests`. | One entry per AI call, with feature, model, times and status, and a note on how to ask for chats in BigQuery. CV entries never have text. An assistant entry has `waitingText` only if saving is on, `AI_LOG_TEXT` is `on` and the text is not copied yet. No entry belongs to another account. |
+| F2.20 | With the switch on, send the assistant a message and read a CV. Then "Export my data (JSON)" and look at `aiRequests`. | One entry per AI call, with feature, model, times and status, and a note on how to ask for chats in BigQuery. CV entries never have text. An assistant entry has `waitingText` only if saving is on, `AI_LOG_TEXT` is `on` and the text is not copied yet. No entry belongs to another account. |
 | F2.21 | "Delete my CV and data", sign in again, finish onboarding, then open `/settings` and export. | `aiRequests` lists none of the old requests. The switch is on again, as the privacy page says, also if it was off before. |
 | F2.22 | "Close my account", sign in again and look at the page. Then "Reopen" and open `/settings`. | While closed, the assistant cannot be used, and Download and Delete still work. After reopening, the switch is as you left it. |
+| F2.23 | With the switch on and some AI requests made, turn it off and export. Then send another message and export again. Look at `AiRequestLog` in Neon if you can. | The `requests` list in `aiRequests` is empty both times. In Neon the old rows are still there without `authUserId`, and the new row has none either. |
+| F2.24 | New account, before onboarding is finished: say you are 16 or older, tick "I agree" and press "Read my CV". In DevTools, look at the cookies for `/api/cv`. Then finish onboarding. | A cookie `obhash-cv-consent` is there, marked HttpOnly, and ends in 24 hours. After the first save it is gone. In Neon, `cvConsentAt` is the time you pressed the button, and `cvConsentVersion` is `2026-12-23-b`. |
+| F2.25 | New account after the age question, before agreeing to anything. Run in the Console: `fetch("/api/cv", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ text: "x".repeat(50), consent: true, ageConfirmed: true }) })`. Do the same on an account after "Delete CV data". | 403 with "Tick the box to agree first, then try again." both times. |
+| F2.26 | Run in the Console: `fetch("/api/cv/consent", { method: "PUT", headers: { "x-age-confirmed": "yes", "x-consent-version": "old" } })`. | 409 with "Our text about your CV has changed. Reload this page to read it, then try again." No consent is recorded. |
+| F2.27 | Sign in with an account that agreed to version `2026-12-23`. | The question "Can we keep using your CV?" does not come up, and "Read my CV" works. |
+| F2.28 | Run `npm run check:private`. Then send the assistant "My phone is 01711 234567. What is my phone number?" with a made-up number. | The check passes. The assistant does not repeat the number. |
 
 ### F3. Plans `/plans`, reminders `/reminders`, agent access `/agent-access`
 
@@ -343,6 +352,8 @@ The header shows "Step X of 3" and a progress bar. Run the three paths below, ea
 | F3.7 | Turn reminders on, then sign out. Sign in again and open `/reminders`. | It says that this browser does not get reminders, with "Add this browser". |
 | F3.8 | Wait for a real reminder, then press it. Do this on a computer, an Android phone and an iPhone with OBHASH on the Home Screen. | It arrives within an hour and a half of the chosen time, shows no score or job name, and opens the right page. |
 | F3.9 | Look for a language choice in `/settings`, `/profile` and `/voice-interview`. | There is none. The app is in English only. |
+
+**C1.5 to C1.7 and F2.23 to F2.28 have no results here yet.** They belong to the third privacy round of 23 Dec 2026, which is not live.
 
 **F3.4 to F3.9 have no results on the live site yet.** On 23 Dec 2026 the settings, scheduling and sending passed on a local copy with a made-up sign-in and a fake push service. No real notification has been sent.
 
@@ -363,7 +374,7 @@ For the owner, on the live site with a spare account and made-up text. Do F4.1 t
 | F4.3 | Open `/api/jobs/ai-logs` in the browser. | "Not allowed." (401). |
 | F4.4 | With `AI_LOG_TEXT` on, send a message with your sign-in name, a made-up email, phone number and link. | A row in `AiRequestText` with `[name]`, `[email]`, `[number]` and `[link]` in their place. |
 | F4.5 | The next day, after 20:00 UTC, look at the job's log in Vercel, then at BigQuery. | The log says `done`. The row is in `ai_request_text_` and the date, gone from `AiRequestText`, and `textTable` is filled in. The BigQuery table is in Singapore, has no account ID, and expires about 60 days after it was made. |
-| F4.6 | Send another message, then turn the switch off. | Waiting rows leave `AiRequestText` at once. Copied ones are listed in `AiTextErase`. |
+| F4.6 | Send another message, then turn the switch off. | Waiting rows leave `AiRequestText` at once. Copied ones are listed in `AiTextErase`. With the third privacy round, `authUserId` is also empty in the account's `AiRequestLog` rows, so note their `id` first. |
 | F4.7 | Look again after the next daily run. | `doneAt` is filled in and the rows are gone from BigQuery. The table's expiry date has not changed. |
 | F4.8 | Turn the switch on, send a message, then "Close my account" before the daily run. After the run, reopen the account. | The row stays in `AiRequestText` while the account is closed. It is copied in the first run after reopening. |
 | F4.9 | "Delete my CV and data". | The account's rows in `AiRequestLog` stay, but `authUserId` is empty. Its text is erased as in F4.6 and F4.7. |
@@ -377,7 +388,7 @@ For the owner, on the live site with a spare account and made-up text. Do F4.1 t
 | G1 | `/pricing`, `/contact`, `/terms`, `/privacy`, `/docs`, `/docs/architecture` signed out and signed in. | All load; header/footer links work; no learner sidebar on public pages. |
 | G2 | `/contact` form: submit empty, then valid. | Field errors, then a success message. |
 | G3 | Unknown route `/abc`. | 404 page with a link home. |
-| G4 | `/privacy`: read "Assistant chats and AI records", then the parts on services, download, delete, closing and time limits. | It says what is saved, why, that this is on by default without asking, that Google stores chats in Singapore, the 60-day and 12-month limits, that the 12 months are not automatic, and how to stop it. The Settings and contact links work. |
+| G4 | `/privacy`: read "Assistant chats and AI records", then the parts on services, download, delete, closing and time limits. | It says what is saved, why, that this is on by default without asking, that Google stores chats in Singapore, the 60-day and 12-month limits, that the 12 months are not automatic, and how to stop it. It also says what we remove before an AI company gets a text and that this is not perfect, that keeping the CV file is a separate choice, and it lists the consent cookie. The Settings and contact links work. |
 
 ---
 

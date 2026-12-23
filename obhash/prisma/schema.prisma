@@ -197,7 +197,7 @@ model TestResult {
   bySkill   Json
   /// What the learner answered: { "question id": answer }
   answers   Json
-  /// { tabSwitches, pastes, webcam }
+  /// { tabSwitches, pastes }. Older rows also hold an unused webcam value
   integrity Json
   createdAt DateTime       @default(now())
 

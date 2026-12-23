@@ -406,7 +406,7 @@ Rules:
 
 - **Caching:** put role queries in a helper with `'use cache'` and `cacheLife('days')`. Next.js does not allow `'use cache'` directly in a route handler. Call `connection()` first in these handlers so the build does not need a database. Learner routes send `cache-control: private, no-store`.
 - **Tests:** one attempt of each kind per role. Starting again returns the open attempt with its original deadline. Late submits are accepted for 30 seconds. Submitting twice returns the first result.
-- **Limits of "verified":** tab switches, pastes and webcam status are reported by the browser and can be faked. The page should say "reported by the browser".
+- **Limits of "verified":** tab switches and pastes are reported by the browser and can be faked. The page should say "reported by the browser".
 - **Public report:** shows first name and initial, role, scores, dates and integrity summary. Never email, CV or answers.
 - **Not yours:** return 404, not 403, for another learner's record.
 

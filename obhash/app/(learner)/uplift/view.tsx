@@ -38,7 +38,6 @@ export default function UpliftPage() {
         integrity: {
           tabSwitches: baseline.integrity.tabSwitches + reassessment.integrity.tabSwitches,
           pastes: baseline.integrity.pastes + reassessment.integrity.pastes,
-          webcam: reassessment.integrity.webcam,
         },
       };
     }
@@ -114,7 +113,6 @@ export default function UpliftPage() {
         <dl className="mt-2 grid gap-2 text-sm sm:grid-cols-3">
           <div><dt className="text-muted-foreground">Tab switches</dt><dd className="font-medium">{view.integrity.tabSwitches}</dd></div>
           <div><dt className="text-muted-foreground">Pastes</dt><dd className="font-medium">{view.integrity.pastes}</dd></div>
-          <div><dt className="text-muted-foreground">Webcam</dt><dd className="font-medium capitalize">{view.integrity.webcam}</dd></div>
         </dl>
       </section>
 

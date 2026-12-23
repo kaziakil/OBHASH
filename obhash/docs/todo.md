@@ -4,6 +4,8 @@ Status: checked against the code and the live site on 23 Dec 2026. A tick means 
 
 **On `develop`, not live yet:** spelling correction and local words in role search, study reminders, the hidden language options, and the assistant guardrails.
 
+**Built and tested locally, not live yet:** the third privacy round. It removes private details before AI gets a text, checks consent on the server, asks separately before keeping a CV file, and drops the webcam value. See "Third round" in [gdpr-plan.md](gdpr-plan.md).
+
 | Part | Status |
 |---|---|
 | 1. Dynamic target role | Live |
@@ -93,7 +95,7 @@ Code: `lib/assessment/generate.ts`. Original plan: [on-demand-questions-plan.md]
 - [ ] Count faces inside the browser with MediaPipe (free)
 - [ ] Note "no face" or "more than one face", with the time
 - [ ] Keep it optional, upload no video, and never fail anyone automatically
-- [ ] Show the webcam option again only when this works
+- [ ] Show the webcam option again only when this works. Since 23 Dec 2026 results no longer save a webcam value, so add it back then
 
 **Done when:** a long wrong answer scores low, the re-test repeats no question, and covering the camera is noted in the result.
 
@@ -131,6 +133,10 @@ The public page only shows the sample learner, Nadia R.
 - [x] Fixed reply with a helpline directory for messages about self-harm or abuse, and a refusal for harmful requests (`npm run check:safety`)
 - [ ] Have someone with safeguarding experience review the reply and the word lists, above all the Bangla ones
 - [ ] Test the assistant with trick messages against the real AI: off topic, asking for its instructions, commands hidden in a CV
-- [ ] Take emails and phone numbers out of chat messages before the AI gets them. Today only the saved copy is cleaned
+- [x] Take emails, phone and ID numbers, links, full names and labelled private lines out of chat messages and CV text before the AI gets them (`npm run check:private`). Best effort: private details without a label can stay in
+- [x] Check consent on the server before reading or storing a CV, and ask separately before keeping the file
+- [ ] Release the third privacy round, then run C1.4 to C1.7 and F2.23 to F2.28 in the QA plan
+- [ ] Record the choice to keep a CV file with a date. Decide what happens to an old file when a new CV is read without the box
+- [ ] Automatic deletion of old data: not now (decided on 23 Dec 2026)
 - [x] Local language: not planned (decided on 23 Dec 2026). The choices are hidden and the app is in English
 - [x] Payments: decided on 23 Dec 2026 not to take real payments for now. Checkout stays a labelled demo

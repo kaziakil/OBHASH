@@ -1,5 +1,7 @@
 "use client";
 
+import { withoutPrivate } from "@/lib/ai/private-text";
+
 /**
  * Reads the text out of a CV file in the browser. The file itself never leaves the device;
  * only the text is sent on, and only after the learner agrees.
@@ -14,14 +16,8 @@ export class CvReadError extends Error {
   constructor(message: string, readonly status?: number) { super(message); }
 }
 
-// Email addresses, phone numbers and links, but not year ranges like "2018 - 2024" that look like phone numbers.
-const YEARS = /^\d{4}\s*-\s*\d{4}$/;
-const CONTACT = /[\w.+-]+@[\w-]+\.[\w.]+|\+?\d[\d\s()-]{7,}\d|https?:\/\/\S+|\bwww\.\S+|\b[\w-]+\.(?:com|net|org|bd)(?:\/\S*)?/gi;
-
-/** Removes contact details before the text leaves the browser: reading skills never needs them. */
-export function stripContacts(text: string): string {
-  return text.replace(CONTACT, (m) => (YEARS.test(m.trim()) ? m : ""));
-}
+/** Removes contact and private details before the text leaves the browser: reading skills never needs them. The server does it again. */
+export const stripContacts = withoutPrivate;
 
 const READ_TIMEOUT_MS = 15_000;
 

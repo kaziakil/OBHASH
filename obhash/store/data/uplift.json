@@ -32,8 +32,7 @@
   "weeksToReady": 6,
   "integrity": {
     "tabSwitches": 1,
-    "pastes": 0,
-    "webcam": "passed"
+    "pastes": 0
   },
   "aiFree": true
 }

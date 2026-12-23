@@ -108,10 +108,12 @@ Each learner route has a small `page.tsx` that exports `instant = false` and ren
 
 - Assistant and question writing: `nvidia/nemotron-3.5-lightning-free`, with `recursive/flint-v1.1` as the fallback. CV reading: `inference-net/schematron-v2-turbo`, then Nemotron. The free models share a limit of requests a minute, kept in the database (`lib/ai/rate-limit.ts`).
 - **Question writing:** 18 questions for the baseline and 18 for the re-test, written in the background and shared by everyone with that role. Nobody checks the answer keys yet.
-- **Logging:** basic facts about each AI request go to Neon. The newest assistant message and reply are saved for up to 60 days, unless the learner turns this off.
+- **Logging:** basic facts about each AI request go to Neon. The newest assistant message and reply are saved for up to 60 days, unless the learner turns this off. Then the basic facts are kept without the account ID.
 - **Assistant:** the browser sends the messages and a summary of the learner. Tools have no server `execute`: the browser shows an Approve or Decline card and acts only after approval. Server code also hides model and vendor names from replies.
-- **CV reading:** text is extracted in the browser and sent after consent. The model returns data through one tool call, which the server cleans. Contact details are removed. The learner reviews the skills before they are saved.
+- **CV reading:** text is extracted in the browser and sent after consent. The server checks its own record of the consent first (`lib/cv/require-consent.ts`): the saved profile, or during sign-up a signed cookie (`lib/cv/consent-proof.ts`). The model returns data through one tool call, which the server cleans. The original file is kept only if the learner ticks a separate box. The learner reviews the skills before they are saved.
 - **During tests:** the assistant is hidden on `/assessment` and `/reassess`. The server also refuses it on every page and device while the learner has a test open (`hasOpenTest` in `lib/assessment/session.ts`).
+- **Private details:** `lib/ai/private-text.ts` and `lib/ai/clean-text.ts` take emails, links, phone and ID numbers, full names and labelled private lines out of CV text, the learner's messages and the CV summary before an AI gets them. Best effort. Send new text to an AI only through them. After a change, run `npm run check:private`.
+- **Consent wording:** if you change the text in `lib/cv/consent.ts`, change `CV_CONSENT_VERSION` too, and decide which older versions still count.
 - **Safety:** `lib/ai/safety.ts` answers clear messages about self-harm, abuse or harmful requests with a fixed text, before any AI sees them. They are not saved. After a change, run `npm run check:safety`.
 - AI and CV routes also have an in-memory rate limit that applies per server instance.
 

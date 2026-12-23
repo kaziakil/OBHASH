@@ -140,7 +140,7 @@ For every other role:
 - `useNextStep` must not send the learner to the test. It points to the role page instead.
 - The dashboard, sidebar and assistant must not say "Take the baseline".
 
-**Webcam:** remove the option and its wording from the check page, and record "not used". Also remove the webcam claims on the landing and privacy pages until step 3 is done.
+**Webcam:** remove the option and its wording from the check page, and record "not used". Also remove the webcam claims on the landing and privacy pages until step 3 is done. Changed on 23 Dec 2026: "not used" is no longer recorded either.
 
 ## 8. Remove made-up figures
 

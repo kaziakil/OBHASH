@@ -65,7 +65,7 @@ export default function SignInPage() {
           </Button>
           {error && <SignInAlert>{error}</SignInAlert>}
           {!error && !pending && <Suspense fallback={null}><ReturnedError /></Suspense>}
-          <p className="mt-4 text-xs text-muted-foreground">We read and keep your CV only if you agree. Free to start. No card needed.</p>
+          <p className="mt-4 text-xs text-muted-foreground">We read your CV only if you agree. Free to start. No card needed.</p>
           <p className="mt-2 text-xs text-muted-foreground">By continuing you agree to the <Link href="/terms" className="underline underline-offset-2">terms</Link> and <Link href="/privacy" className="underline underline-offset-2">privacy notice</Link>.</p>
         </div>
       </main>
