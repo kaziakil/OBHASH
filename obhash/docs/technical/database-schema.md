@@ -220,7 +220,7 @@ erDiagram
 
 ## Not in the database
 
-- **In the browser only:** learning progress, reflections, coach use, study time and most settings.
-- **Static JSON in `store/data/`:** the learning path, coach scripts, interviews, jobs, orders, sample uplift report and the Junior Data Analyst test.
+- **In the browser only:** most settings.
+- **Static JSON in `store/data/`:** video interview script, orders and the example uplift report. The Junior Data Analyst test is in `data/tests/`.
 - **Vercel Blob:** the original CV files.
 - **Planned:** tables for learning paths, lessons and progress are in [role-content-plan.md](../content/role-content-plan.md).

@@ -191,7 +191,23 @@ export interface CoachStep {
   level: AssistLevel;
   text: string;
 }
-export type CoachScripts = Record<string, CoachStep[]>;
+/** How much help a learner used on one practice task, and what is left today */
+export interface CoachUsage {
+  highest: AssistLevel;
+  /** Answers long enough to count. "Explain it" opens after one */
+  tries: number;
+  /** AI replies left today. Null when AI replies are switched off */
+  left: number | null;
+}
+export interface CoachTask {
+  id: string;
+  title: string;
+  practice: string;
+  /** The coach's first question */
+  question: string;
+  links: PathLink[];
+  usage: CoachUsage;
+}
 
 export interface InterviewScript {
   roleId: string;

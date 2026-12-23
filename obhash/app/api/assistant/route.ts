@@ -48,7 +48,7 @@ const PAGE_GUIDE: Record<string, string> = {
   "/roles": "Target role page: a search box for about 900 jobs, plus popular roles; each role shows the skills it needs. Link: 'Explore roles near your skills'.",
   "/readiness": "Readiness report: readiness score and skill gaps after the baseline test. Buttons: 'Build my learning path', 'Print or download'.",
   "/path": "Learning path: short lessons (modules) grouped by skill, for the learner's biggest gaps. Press a title to read it, then 'Mark done'. Practice tasks have 'Practice with coach'. Lessons are written by AI; 'Report a problem' flags a mistake.",
-  "/coach": "Coach: practise a task with step-by-step help: 'Give me a hint', 'Explain it'. Help used is recorded.",
+  "/coach": "Coach: choose a practice task from the learning path, write an answer and 'Send'; the coach reacts with a question. 'Give me a hint' gives one small step; 'Explain it' opens after one try. 20 AI replies a day, then prepared answers. The chat is not saved; the help used is, and never changes a score.",
   "/interview": "Text mock interview: 5 questions for the target role. AI feedback after each answer shows the points covered and one tip. 2 interviews in 24 hours. Practice only.",
   ...(jobsOpen && { "/jobs": "Job matches: adverts from another site, ranked by the skills you have, with the missing skills for each. 'View the advert' opens the original advert, where the learner applies." }),
   "/reminders": "Study reminders, sent as browser notifications: turn them on or off, choose up to 3 days and a time, press 'Save changes', or 'Send me a test reminder'. Only the learner can turn them on, because the browser asks for permission.",

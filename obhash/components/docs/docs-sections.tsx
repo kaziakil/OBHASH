@@ -271,7 +271,7 @@ export const sections: Section[] = [
       ["Baseline AI-free assessment", <Pill key="s" s="Live" />, "/assessment"],
       ["Readiness score and ranked gaps", <Pill key="s" s="Live" />, "/readiness"],
       ["Learning path", <Pill key="s" s="Live" />, "/path"],
-      ["Socratic coach", <Pill key="s" s="Demo" />, "/coach"],
+      ["Socratic coach", <Pill key="s" s="Live" />, "/coach"],
       ["Re-assessment and uplift", <Pill key="s" s="Live" />, "/reassess, /uplift"],
       ["Public result page", <Pill key="s" s={SHARING_OPEN ? "Live" : "Next"} />, <A key="l" href="/verify/example">/verify/example</A>],
       ["Mock interview, text and voice", <Pill key="s" s="Live" />, "/interview, /voice-interview"],
