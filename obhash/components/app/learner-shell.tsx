@@ -182,7 +182,8 @@ export function LearnerShell({ children }: { children: React.ReactNode }) {
         {footer}
       </aside>
 
-      <div className={cn("flex min-w-0 flex-1 flex-col", side && "xl:overflow-y-auto")}>
+      {/* relative: keeps absolutely placed content (sr-only labels) inside this scroll area, so it can't stretch the page. */}
+      <div className={cn("relative flex min-w-0 flex-1 flex-col", side && "xl:overflow-y-auto")}>
         <header className="sticky top-0 z-30 flex h-14 items-center justify-between border-b bg-background px-4 md:hidden">
           <Link href="/chat"><Image src="/brand/obhash-logo-primary.svg" alt="OBHASH SkillBridge" width={120} height={24} /></Link>
           <button aria-label="Open menu" aria-expanded={open} onClick={() => setOpen(true)} className="p-2"><Menu className="size-5" /></button>
