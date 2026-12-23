@@ -51,6 +51,7 @@ export default function AssessmentPage() {
   }
   // A role without questions must never start a test, even when this address is opened directly.
   if (t.blocked?.status === 404) return <MissingContent roleId={targetRoleId} loading={false} what="the test" />;
+  if (t.blocked?.status === 409) return <><PageHeader title="Baseline assessment" intro={t.blocked.message} /><Link href="/uplift" className={buttonVariants()}>See your uplift report</Link></>;
   if (t.blocked) return <><PageHeader title="Baseline assessment" /><p role="alert" className="text-sm text-destructive">{t.blocked.message}</p></>;
   if (t.phase === "starting" || !t.session) return <><PageHeader title="Baseline assessment" /><div role="status"><p className="text-sm text-muted-foreground">Loading the assessment…</p></div></>;
 

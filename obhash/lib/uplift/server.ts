@@ -1,0 +1,64 @@
+import "server-only";
+import type { Prisma } from "@/lib/generated/prisma/client";
+import { db } from "@/lib/prisma";
+import { cvMatch, SCORING_VERSION } from "@/lib/scoring";
+import type { LearnerSkill, RoleSkill, UpliftReport, UpliftTest } from "@/store/types";
+
+// A learner's before and after for one role. It is made once, from the two saved test results, and never changes.
+
+type Saved = { takenAt: Date; scorePct: number; bySkill: unknown; integrity: unknown };
+
+/** The numbers a report keeps from a saved test. The answers stay out. */
+function copyOf(t: Saved): UpliftTest {
+  const i = (t.integrity ?? {}) as { tabSwitches?: number; pastes?: number };
+  return {
+    takenAt: t.takenAt.toISOString(), scorePct: t.scorePct, bySkill: t.bySkill as UpliftTest["bySkill"],
+    integrity: { tabSwitches: i.tabSwitches ?? 0, pastes: i.pastes ?? 0 },
+  };
+}
+
+/** Both saved results, or null unless the re-test came after the baseline */
+async function testPair(tx: Prisma.TransactionClient, learnerId: string, roleId: string) {
+  const rows = await tx.testResult.findMany({
+    where: { learnerId, roleId }, select: { form: true, takenAt: true, scorePct: true, bySkill: true, integrity: true },
+  });
+  const before = rows.find((r) => r.form === "A");
+  const after = rows.find((r) => r.form === "B");
+  return before && after && before.takenAt <= after.takenAt ? { before, after } : null;
+}
+
+export async function hasReport(tx: Prisma.TransactionClient, learnerId: string, roleId: string): Promise<boolean> {
+  return !!(await tx.upliftReport.findUnique({ where: { learnerId_roleId: { learnerId, roleId } }, select: { id: true } }));
+}
+
+/** Both tests are done, so neither may be taken again. Also true for older results that have no report yet. */
+export async function testsFinished(tx: Prisma.TransactionClient, learnerId: string, roleId: string): Promise<boolean> {
+  return (await hasReport(tx, learnerId, roleId)) || !!(await testPair(tx, learnerId, roleId));
+}
+
+/** Makes the report from the saved results. Call it in the transaction that saves the re-test, with the profile locked. */
+export async function createReport(tx: Prisma.TransactionClient, learnerId: string, roleId: string): Promise<void> {
+  const pair = await testPair(tx, learnerId, roleId);
+  if (!pair) return;
+  const roleSkills = await tx.roleSkill.findMany({ where: { roleId }, select: { skillId: true, importance: true } });
+  const skills = await tx.learnerSkill.findMany({ where: { learnerId }, select: { skillId: true } });
+  await tx.upliftReport.create({
+    data: {
+      learnerId, roleId, scoringVersion: SCORING_VERSION,
+      before: copyOf(pair.before) as unknown as Prisma.InputJsonObject,
+      after: copyOf(pair.after) as unknown as Prisma.InputJsonObject,
+      cvMatchPct: cvMatch(roleSkills as RoleSkill[], skills as LearnerSkill[]),
+    },
+  });
+}
+
+/** The signed-in learner's own report for a role */
+export async function readReport(authUserId: string, roleId: string): Promise<UpliftReport | null> {
+  const r = await db().upliftReport.findFirst({
+    where: { roleId, learner: { authUserId } },
+    select: { roleId: true, before: true, after: true, cvMatchPct: true, scoringVersion: true, createdAt: true },
+  });
+  return r && {
+    ...r, before: r.before as unknown as UpliftTest, after: r.after as unknown as UpliftTest, createdAt: r.createdAt.toISOString(),
+  };
+}

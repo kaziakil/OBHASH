@@ -3,6 +3,9 @@ import type {
   AssessmentAnswers, AssessmentResult, Gap, LearnerSkill, Question, RoleSkill,
 } from "@/store/types";
 
+/** Goes up when tests are scored in a new way. Scores from different versions must not be compared. */
+export const SCORING_VERSION = 1;
+
 const WEIGHT = { core: 3, important: 2, useful: 1 } as const;
 
 /** Share of the role's skills found on the CV, weighted by importance, 0 to 100 */

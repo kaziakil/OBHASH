@@ -3,13 +3,13 @@
 import Link from "next/link";
 import { useMemo } from "react";
 import { AiFreeBadge, fmtDate, SkillTable } from "@/components/uplift/bits";
-import { useRole, useSkills, useUplift } from "@/store/queries";
+import { useRole, useSkills, useSampleUplift } from "@/store/queries";
 
 // TODO move to store/data: the display name belongs on the uplift record
 const LEARNER_NAME = "Nadia R.";
 
 export function VerifyView({ id }: { id: string }) {
-  const uplift = useUplift(id);
+  const uplift = useSampleUplift(id);
   const role = useRole(uplift.data?.roleId ?? "");
   const skills = useSkills();
   const skillName = useMemo(() => {

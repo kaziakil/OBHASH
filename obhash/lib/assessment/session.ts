@@ -8,6 +8,7 @@ import { db } from "@/lib/prisma";
 import type { Prisma, TestSession } from "@/lib/generated/prisma/client";
 import { saveTestResult } from "@/lib/profile/server";
 import { scoreAssessment } from "@/lib/scoring";
+import { testsFinished } from "@/lib/uplift/server";
 import type { AssessmentAnswers, AssessmentResult, Question } from "@/store/types";
 
 // A test sitting run by the server: it keeps the clock, hands out one question at a time in a per-learner
@@ -103,6 +104,10 @@ export async function openSession(roleId: string, form: Form, req: Request): Pro
   const session = await db().$transaction(async (tx) => {
     await tx.$executeRaw`SELECT pg_advisory_xact_lock(hashtext(${`session:${learner}:${roleId}:${form}`}))`;
     const open = await tx.testSession.findFirst({ where: { learnerId: learner, roleId, form, submittedAt: null }, orderBy: { startedAt: "desc" } });
+    // After the search above, so a re-test submitted a moment ago is seen here.
+    if (await testsFinished(tx, learner, roleId)) {
+      throw new HttpError(409, form === "B" ? "You already took the re-assessment for this role. You can take it once." : "You finished both tests for this role, so you can't take the baseline again.");
+    }
     // Past its deadline it is still returned (expired: true) so the browser submits it.
     if (open) return open;
     // Only when starting: a test already running is never interrupted, also after a reload.
@@ -245,19 +250,17 @@ export async function submitSession(id: string, integrity: AssessmentResult["int
   const s = await ownSession(id, learner);
   if (s.submittedAt) throw new HttpError(409, "This test was already submitted.");
   const byId = new Map((await formQuestions(s.roleId, s.form as Form)).map((q) => [q.id, q]));
-  const { count } = await db().testSession.updateMany({ where: { id: s.id, submittedAt: null }, data: { submittedAt: new Date() } });
-  if (!count) throw new HttpError(409, "This test was already submitted.");
   // Every question of the form counts, not only the ones served: a question never reached scores zero.
   // (Questions not yet written when the learner submits can't be counted; there is nothing to score them against.)
   const served = s.questionIds.flatMap((qid) => byId.get(qid) ?? []);
   const unserved = [...byId.values()].filter((q) => !s.questionIds.includes(q.id));
   const result = scoreAssessment(s.form as Form, [...served, ...unserved], answersOf(s) as AssessmentAnswers, integrity);
-  let saved = false;
-  try {
-    saved = await saveTestResult(userId, s.roleId, result);
-  } catch (e) {
-    // Prisma errors can quote the values being saved, so only the error's type is logged.
-    console.error("[assessment] save result", (e as Error).name, (e as { code?: string }).code ?? "");
-  }
+  // Together: if saving fails, the test stays open and the learner can submit it again.
+  const saved = await db().$transaction(async (tx) => {
+    const ok = await saveTestResult(tx, userId, s.roleId, result); // first: it locks the profile, as deleting one does
+    const { count } = await tx.testSession.updateMany({ where: { id: s.id, submittedAt: null }, data: { submittedAt: new Date() } });
+    if (!count) throw new HttpError(409, "This test was already submitted.");
+    return ok;
+  });
   return { ...result, saved };
 }

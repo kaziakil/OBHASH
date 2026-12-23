@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { useRouter } from "next/navigation";
+import { useQueryClient } from "@tanstack/react-query";
 import { useMemo, useState } from "react";
 import { PageHeader, Stat } from "@/components/app/ui-bits";
 import { EXTEND_MINUTES, NO_BASELINE } from "@/lib/assessment/plan";
@@ -9,20 +10,29 @@ import { MissingContent } from "@/components/app/test-being-prepared";
 import { ReassessTest, SignInToTest } from "@/components/reassess/reassess-test";
 import { buttonVariants } from "@/components/ui/button";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
+import { bothTestsDone } from "@/lib/uplift/shared";
 import { useHydrated, useLearnerStore } from "@/store/client/learner-store";
 import { useAssessment, useRole, useSkills, useTestSession } from "@/store/queries";
+import { queryKeys } from "@/store/queries/keys";
 
 export default function ReassessPage() {
   const router = useRouter();
   const hydrated = useHydrated();
-  const { targetRoleId, baseline, setBaseline, setReassessment, completedModuleIds, signedIn } = useLearnerStore();
+  const client = useQueryClient();
+  const { targetRoleId, baseline, setBaseline, reassessment, setReassessment, completedModuleIds, signedIn } = useLearnerStore();
   const role = useRole(targetRoleId ?? "");
   const assessment = useAssessment(targetRoleId ?? "", "B");
   const skills = useSkills();
   const [started, setStarted] = useState(false);
+  const [finished, setFinished] = useState(false);
   const test = useTestSession({
     roleId: targetRoleId, form: "B", enabled: started && signedIn,
-    onResult: (result) => { setReassessment(result); router.push("/uplift"); },
+    onResult: (result) => {
+      setFinished(true);
+      setReassessment(result);
+      void client.invalidateQueries({ queryKey: queryKeys.uplift(targetRoleId ?? "") });
+      router.push("/uplift");
+    },
   });
 
   const skillName = useMemo(() => {
@@ -32,6 +42,15 @@ export default function ReassessPage() {
 
   if (!hydrated) return null;
   if (!signedIn || test.blocked?.status === 401) return <SignInToTest eyebrow="Re-assessment" />;
+  // One re-test per role: the server answers 409 to a second one. While this page is leaving for the report, keep the test on screen.
+  if ((bothTestsDone(baseline, reassessment) && !finished) || test.blocked?.status === 409) {
+    return (
+      <div>
+        <PageHeader eyebrow="Re-assessment" title="You already took this" intro="You can take the re-assessment once for each role. Its questions stay the same, so a second try would not show what you learned." />
+        <Link href="/uplift" className={buttonVariants()}>See your uplift report</Link>
+      </div>
+    );
+  }
   // The server only starts form B once a baseline is saved for this role (403 otherwise).
   const notYet = assessment.isError ? assessment.error.message : test.blocked?.status === 403 ? test.blocked.message : null;
   // The baseline is only in this browser. Forget that copy when they go to retake it, or the test page says it is already done.
@@ -123,7 +142,7 @@ export default function ReassessPage() {
       <button type="button" onClick={() => setStarted(true)} className={buttonVariants({ size: "lg" })}>
         Start re-assessment
       </button>
-      <p className="mt-2 text-xs text-muted-foreground">Timer starts when you click. When {EXTEND_MINUTES} minutes are left you can add {EXTEND_MINUTES} more, as often as you need. Tab switches and pastes are counted and shown on your report.</p>
+      <p className="mt-2 text-xs text-muted-foreground">Timer starts when you click. When {EXTEND_MINUTES} minutes are left you can add {EXTEND_MINUTES} more, as often as you need. You can take this test once. Tab switches and pastes are counted and shown on your report.</p>
     </div>
   );
 }

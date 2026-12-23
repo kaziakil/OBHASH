@@ -5,9 +5,10 @@ import { useEffect, useMemo } from "react";
 import { keepPreviousData, useQuery, useQueryClient } from "@tanstack/react-query";
 import { buildSkillIndex } from "@/lib/skills/match";
 import {
-  getAssessment, prepareAssessment, getCoachScripts, getDemoLearner, getDemoUplift, getInterview, getJobs, getOrders, getPath,
-  getNearRoles, getOpenTest, getPortfolio, getRole, getSkills, searchRoles, getUplift,
+  getAssessment, prepareAssessment, getCoachScripts, getDemoLearner, getInterview, getJobs, getOrders, getPath,
+  getNearRoles, getOpenTest, getPortfolio, getRole, getSkills, searchRoles, getSampleUplift, getUplift,
 } from "@/store/api";
+import { useLearnerStore } from "@/store/client/learner-store";
 import { queryKeys } from "@/store/queries/keys";
 
 /** Roles matching the text, or the main roles when it is empty. Keeps the last result while typing. */
@@ -71,11 +72,14 @@ export function useCoachScripts() {
 export function useInterview(roleId: string) {
   return useQuery({ queryKey: queryKeys.interview(roleId), queryFn: () => getInterview(roleId), enabled: Boolean(roleId) });
 }
-export function useUplift(id: string) {
-  return useQuery({ queryKey: queryKeys.uplift(id), queryFn: () => getUplift(id), enabled: Boolean(id) });
+/** The learner's own report for a role; null when there is none */
+export function useUplift(roleId: string) {
+  // The account is in the key, so the next person to sign in on this browser never sees this report.
+  const userId = useLearnerStore((s) => s.ownerUserId);
+  return useQuery({ queryKey: queryKeys.uplift(roleId, userId), queryFn: () => getUplift(roleId), enabled: Boolean(roleId && userId) });
 }
-export function useDemoUplift() {
-  return useQuery({ queryKey: queryKeys.uplift("demo"), queryFn: getDemoUplift });
+export function useSampleUplift(id: string) {
+  return useQuery({ queryKey: queryKeys.sampleUplift(id), queryFn: () => getSampleUplift(id), enabled: Boolean(id) });
 }
 export function useJobs() {
   return useQuery({ queryKey: queryKeys.jobs, queryFn: getJobs });

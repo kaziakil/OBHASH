@@ -14,7 +14,7 @@ import portfolioJson from "@/store/data/portfolio.json";
 import { hasPath } from "@/lib/roles/shared";
 import type {
   AssessmentInfo, AssessmentResult, CoachScripts, InterviewScript, Job, LearnerProfile, LearnerSkill, LearningPath, Order,
-  PortfolioItem, Role, RoleDetail, Skill, TestQuestionResponse, TestSessionState, Uplift,
+  PortfolioItem, Role, RoleDetail, Skill, TestQuestionResponse, TestSessionState, Uplift, UpliftReport,
 } from "@/store/types";
 
 const skills = skillsJson as Skill[];
@@ -138,12 +138,17 @@ export async function getInterview(roleId: string): Promise<InterviewScript | nu
   const i = interviewJson as InterviewScript;
   return i.roleId === roleId ? clone(i) : null;
 }
-export async function getUplift(id: string): Promise<Uplift | null> {
+/** The learner's own before-and-after report, or null when there is none for this role */
+export async function getUplift(roleId: string): Promise<UpliftReport | null> {
+  const res = await fetch(`/api/uplift/${encodeURIComponent(roleId)}`, { cache: "no-store" });
+  if (res.status === 404) return null;
+  if (!res.ok) throw new Error("We couldn't load your report.");
+  return res.json();
+}
+/** The sample behind the public page */
+export async function getSampleUplift(id: string): Promise<Uplift | null> {
   const u = upliftJson as Uplift;
   return u.id === id ? clone(u) : null;
-}
-export async function getDemoUplift(): Promise<Uplift> {
-  return clone(upliftJson as Uplift);
 }
 export async function getJobs(): Promise<Job[]> {
   return clone(jobsJson as Job[]);
