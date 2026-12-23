@@ -6,7 +6,8 @@ import { ArrowRight, Check } from "lucide-react";
 import { Button, buttonVariants } from "@/components/ui/button";
 import { Textarea } from "@/components/ui/textarea";
 import { PageHeader, Stat } from "@/components/app/ui-bits";
-import { useNextStep, useReadiness } from "@/lib/use-readiness";
+import { useNextStep, usePhases, useReadiness } from "@/lib/use-readiness";
+import { readiness } from "@/lib/scoring";
 import { cn } from "@/lib/utils";
 import { useHydrated, useLearnerStore } from "@/store/client/learner-store";
 import { Roadmap } from "@/components/app/roadmap";
@@ -17,6 +18,9 @@ export default function DashboardPage() {
   const { profile, targetRoleId, baseline, reassessment, confirmedSkills } = useLearnerStore();
   const next = useNextStep();
   const r = useReadiness();
+  const states = usePhases();
+  // After the re-assessment the newer score counts, as on the uplift report.
+  const retest = r.score !== null && reassessment ? readiness(r.cv, reassessment.scorePct) : null;
   const { path, loading: pathLoading, done, minutes } = usePathProgress(targetRoleId ?? "");
   const save = useLessonProgress();
   const skills = useSkills();
@@ -43,11 +47,7 @@ export default function DashboardPage() {
 
   // A role without a path (null) goes from the baseline to the re-assessment.
   const learned = path === null || !!path?.unlocked;
-  const phases = [
-    { title: "1 · Know where you stand", state: baseline ? "done" : "now" },
-    { title: "2 · Learn and practise", state: !baseline ? "later" : learned ? "done" : "now" },
-    { title: "3 · Prove it and apply", state: reassessment ? "done" : baseline && learned ? "now" : "later" },
-  ];
+  const phases = ["1 · Know your level", "2 · Learn and practise", "3 · Prove it and apply"].map((title, i) => ({ title, state: states[i] }));
 
   return (
     <div>
@@ -69,7 +69,7 @@ export default function DashboardPage() {
               </section>
 
               <div className="grid grid-cols-2 gap-3">
-                <Stat label="Readiness" value={r.score ?? "Not yet"} note={r.score === null ? (r.role && !r.role.hasTest ? "Test being prepared" : "Take the baseline") : "Retest to see your uplift"} />
+                <Stat label="Readiness" value={retest ?? r.score ?? "Not yet"} note={r.score === null ? (r.role && !r.role.hasTest ? "Test being prepared" : "Take the baseline test") : retest === null ? "From your baseline test" : `It was ${r.score} at your baseline test`} />
                 <Stat label="Lessons done" value={modules.length ? `${done.length} / ${modules.length}` : "–"} />
                 <Stat label="Time spent" value={`${total.toFixed(1)} h`} />
                 <Stat label="Weeks in plan" value={weeks || "–"} />
@@ -120,7 +120,7 @@ export default function DashboardPage() {
                       : path?.hasBaseline ? <>Your <Link href="/path" className="text-primary underline underline-offset-4">learning path</Link> has no lessons to show yet.</>
                       : baseline && path === null ? "We have no lessons for this role yet, so there is no roadmap."
                       : baseline && !path ? <>We couldn&rsquo;t load your roadmap. Open your <Link href="/path" className="text-primary underline underline-offset-4">learning path</Link> to try again.</>
-                      : "Pick a target role and take the baseline to see your roadmap."}
+                      : targetRoleId ? "Take the baseline test to see your roadmap." : "Pick a target role and take the baseline test to see your roadmap."}
                   </p>
                 ) : (
                   <div className="border bg-card p-4 md:p-6">

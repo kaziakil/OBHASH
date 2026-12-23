@@ -75,7 +75,7 @@ export function rankGaps(
     const score = tested ?? (onCv ? 60 : 0);
     const rank = ((100 - score) / 100) * WEIGHT[r.importance];
     const evidence = tested !== undefined
-      ? `${onCv ? "On CV" : "Not on CV"}; assessment ${tested}%`
+      ? `${onCv ? "On CV" : "Not on CV"}; test score ${tested}%`
       : onCv ? "On CV, not tested" : "Not on CV";
     return {
       gap: {

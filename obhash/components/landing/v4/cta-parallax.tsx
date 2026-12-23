@@ -6,7 +6,7 @@ import { motion, useMotionValueEvent, useReducedMotion, useScroll, useSpring, us
 
 const FROM = 48;
 const TO = 74;
-const HIRE = 70; // "Roles like this usually hire from about 70", as on the readiness report
+const HIRE = 70; // "Aim for 70 or more", as on the readiness report
 // The meter shows 30 to 100, so the journey (48 → 74) gets room to read.
 const LOW = 30;
 const pos = (v: number) => `${((v - LOW) / (100 - LOW)) * 100}%`;
@@ -24,7 +24,7 @@ const useWide = () => useSyncExternalStore(subscribe, () => window.matchMedia(WI
 
 /**
  * Closing call to action, told with the product's own readiness meter: as the page scrolls,
- * the learner's score climbs from 48 to 74 and crosses the line employers hire from.
+ * the learner's score climbs from 48 to 74 and crosses the line to aim for.
  * Pinned on wide screens; a still, finished meter on phones and with reduced motion.
  */
 export function CtaParallax() {
@@ -99,11 +99,11 @@ function Meter({ fill, shown }: { fill: MotionValue<string> | string; shown: num
   return (
     <>
     {/* Stands in for the score above and the meter, which change while scrolling and repeat the steps. */}
-    <p className="sr-only">Example: a readiness score rises from {FROM} to {TO} out of 100, above the {HIRE} or so that employers hire from. The steps are {marks.map((m) => `${m.label} (${m.sub})`).join(", ")}.</p>
+    <p className="sr-only">Example: a readiness score rises from {FROM} to {TO} out of 100, above the {HIRE} to aim for. The steps are {marks.map((m) => `${m.label} (${m.sub})`).join(", ")}.</p>
     <div aria-hidden="true" style={{ width: "100%", maxWidth: 880, position: "relative", paddingTop: 34, paddingBottom: 58 }}>
       {/* hiring line label */}
       <span className="m-hire" style={{ position: "absolute", left: pos(HIRE), top: 0, transform: "translateX(-50%)", fontSize: 13, whiteSpace: "nowrap", color: ready ? "#4ade80" : "#d4d4d4", transition: "color .3s" }}>
-        {ready ? "✓ Above the hiring line" : "Employers hire from about 70"}
+        {ready ? "✓ Above the target" : "Aim for 70 or more"}
       </span>
       <div style={{ position: "relative", height: 10, borderRadius: 99, background: "#1f1f1f", boxShadow: "inset 0 0 0 1px #2a2a2a" }}>
         <motion.div className="m-fill" style={{ width: fill, height: "100%", borderRadius: 99, background: "linear-gradient(90deg,#15803d,#22c55e 70%,#4ade80)", boxShadow: "0 0 24px rgba(74,222,128,.45)" }} />

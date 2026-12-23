@@ -1,6 +1,6 @@
 "use client";
 
-import { useId, useState } from "react";
+import { useId, useRef, useState } from "react";
 import Link from "next/link";
 import { ChevronDown } from "lucide-react";
 import { LessonText } from "@/components/path/lesson-text";
@@ -21,15 +21,25 @@ export function LessonCard({ lesson: m, startOpen }: { lesson: PathModule; start
   const save = useLessonProgress();
   const report = useReportLesson();
   const id = useId();
+  const title = useRef<HTMLButtonElement>(null);
   const isDone = !!m.doneAt;
   const text = draft ?? m.reflection;
   const unsaved = text.trim() !== m.reflection;
+  /** Also saves a note that was typed but not saved yet, because the lesson closes. */
+  const toggleDone = (fromEnd = false) => {
+    setChosen(null);
+    save.mutate({ lessonId: m.id, done: !isDone, ...(unsaved && { reflection: text.trim() }) }, { onSuccess: () => {
+      setDraft(null);
+      // This lesson closes and the next one opens, so go to its row: the next lesson starts right below it.
+      if (fromEnd) requestAnimationFrame(() => { title.current?.scrollIntoView({ block: "start" }); title.current?.focus({ preventScroll: true }); });
+    } });
+  };
 
   return (
     <li className="border-b last:border-b-0">
       <div className="flex flex-wrap items-center justify-between gap-3 px-4 py-3">
         <h3 className="min-w-0 flex-1 basis-60">
-          <button type="button" aria-expanded={open} aria-controls={id} onClick={() => setChosen(!open)} className="flex w-full items-start gap-2 text-left outline-none focus-visible:ring-3 focus-visible:ring-ring/50">
+          <button ref={title} type="button" aria-expanded={open} aria-controls={id} onClick={() => setChosen(!open)} className="flex w-full scroll-mt-4 items-start gap-2 text-left outline-none focus-visible:ring-3 focus-visible:ring-ring/50">
             <ChevronDown className={cn("mt-0.5 size-4 shrink-0 transition-transform", !open && "-rotate-90")} aria-hidden />
             <span className="min-w-0">
               <span className={cn("block text-sm font-medium", isDone && "text-muted-foreground line-through")}>{m.title}</span>
@@ -37,7 +47,7 @@ export function LessonCard({ lesson: m, startOpen }: { lesson: PathModule; start
             </span>
           </button>
         </h3>
-        <Button size="sm" variant={isDone ? "secondary" : "default"} aria-pressed={isDone} disabled={save.isPending} onClick={() => { setChosen(null); save.mutate({ lessonId: m.id, done: !isDone }); }}>
+        <Button size="sm" variant={isDone ? "secondary" : "default"} aria-pressed={isDone} disabled={save.isPending} onClick={() => toggleDone()}>
           {isDone ? "Done" : "Mark done"}<span className="sr-only">: {m.title}</span>
         </Button>
       </div>
@@ -66,6 +76,8 @@ export function LessonCard({ lesson: m, startOpen }: { lesson: PathModule; start
           <Button size="sm" variant="outline" disabled={!unsaved || save.isPending} onClick={() => save.mutate({ lessonId: m.id, reflection: text.trim() }, { onSuccess: () => setDraft(null) })}>
             {m.reflection && !unsaved ? "Saved" : "Save"}<span className="sr-only"> your note on {m.title}</span>
           </Button>
+          {/* Again at the end, so a reader does not have to scroll back up */}
+          {!isDone && <Button size="sm" className="ml-2" disabled={save.isPending} onClick={() => toggleDone(true)}>Mark done<span className="sr-only">: {m.title}</span></Button>}
         </div>
         <div className="border-t pt-3 text-xs text-muted-foreground" aria-live="polite">
           {m.reported ? <p>Thank you. You reported a problem with this lesson.</p> : (

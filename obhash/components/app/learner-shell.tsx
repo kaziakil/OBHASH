@@ -14,11 +14,12 @@ import { leaveAccount } from "@/components/auth/your-data";
 import { useAuthGate } from "@/components/auth/session-sync";
 import { isExamRoute } from "@/lib/assistant/tools";
 import { jobsOpen } from "@/lib/jobs/open";
+import { usePhases, type PhaseState } from "@/lib/use-readiness";
 import { cn } from "@/lib/utils";
 import { useLearnerStore } from "@/store/client/learner-store";
 
 type Item = { href: string; label: string; done?: boolean };
-type Group = { title: string; state?: "done" | "now" | "later"; items: Item[] };
+type Group = { title: string; state?: PhaseState; items: Item[] };
 
 export function LearnerShell({ children }: { children: React.ReactNode }) {
   const pathname = usePathname();
@@ -49,6 +50,7 @@ export function LearnerShell({ children }: { children: React.ReactNode }) {
     return () => document.removeEventListener("keydown", onKey);
   }, [chatOpen]);
   const exam = isExamRoute(pathname);
+  const [know, learn, prove] = usePhases(onboarded);
   // Home is the chat itself, so the side chat is not shown there.
   const home = pathname === "/chat";
   const side = !exam && !home;
@@ -65,7 +67,7 @@ export function LearnerShell({ children }: { children: React.ReactNode }) {
     { title: "Home", items: [{ href: "/chat", label: "Chat with your guide" }, { href: "/dashboard", label: "Progress" }] },
     {
       title: "1 · Know your level",
-      state: baseline ? "done" : "now",
+      state: know,
       items: [
         { href: "/cv", label: "My skills", done: confirmedSkills.length > 0 },
         { href: "/roles", label: "Target role", done: !!targetRoleId },
@@ -75,7 +77,7 @@ export function LearnerShell({ children }: { children: React.ReactNode }) {
     },
     {
       title: "2 · Learn and practise",
-      state: baseline ? "now" : "later",
+      state: learn,
       items: [
         { href: "/path", label: "Learning path" },
         { href: "/coach", label: "Coach" },
@@ -84,10 +86,10 @@ export function LearnerShell({ children }: { children: React.ReactNode }) {
     },
     {
       title: "3 · Prove it and apply",
-      state: reassessment ? "now" : "later",
+      state: prove,
       items: [
         { href: "/reassess", label: "Re-assessment", done: !!reassessment },
-        { href: "/uplift", label: "Uplift report" },
+        { href: "/uplift", label: "Uplift report", done: !!reassessment },
         { href: "/portfolio", label: "Portfolio" },
         { href: "/cv-builder", label: "CV builder" },
         ...(jobsOpen ? [{ href: "/jobs", label: "Job matches" }] : []),
@@ -184,7 +186,7 @@ export function LearnerShell({ children }: { children: React.ReactNode }) {
       </aside>
 
       {/* relative: keeps absolutely placed content (sr-only labels) inside this scroll area, so it can't stretch the page. */}
-      <div className={cn("relative flex min-w-0 flex-1 flex-col", side && "xl:overflow-y-auto")}>
+      <div className={cn("relative flex min-w-0 flex-1 flex-col", side && "xl:scroll-pt-8 xl:overflow-y-auto")}>
         <header className="sticky top-0 z-30 flex h-14 items-center justify-between border-b bg-background px-4 md:hidden">
           <Link href="/chat"><Image src="/brand/obhash-logo-primary.svg" alt="OBHASH SkillBridge" width={120} height={24} /></Link>
           <button aria-label="Open menu" aria-expanded={open} onClick={() => setOpen(true)} className="p-2"><Menu className="size-5" /></button>

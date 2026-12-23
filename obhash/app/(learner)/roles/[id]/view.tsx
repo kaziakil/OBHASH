@@ -74,7 +74,7 @@ export default function RolePage() {
     <div>
       <Link href="/roles" className="mb-3 inline-flex items-center gap-1 text-sm text-muted-foreground hover:text-foreground"><ChevronLeft className="size-4" aria-hidden />All roles</Link>
       <PageHeader
-        eyebrow={r.hasTest ? "Test ready" : "Your test is being prepared"}
+        eyebrow={r.hasTest ? "Test available" : "Your test is being prepared"}
         title={r.title}
         intro={r.description}
         actions={

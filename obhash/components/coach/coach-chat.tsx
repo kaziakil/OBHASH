@@ -67,7 +67,7 @@ export function CoachChat({ task, onFailed }: { task: CoachTask; onFailed: () =>
 
   return (
     <div>
-      <PageHeader eyebrow="Coach · practice task" title={task.title} actions={<Link href="/coach" className={buttonVariants({ variant: "outline" })}>Other tasks</Link>} />
+      <PageHeader eyebrow="Coach · practice task" title={task.title} actions={<><Link href="/path" className={buttonVariants({ variant: "outline" })}>Back to my path</Link><Link href="/coach" className={buttonVariants({ variant: "outline" })}>Other tasks</Link></>} />
       <div className="grid gap-4 lg:grid-cols-[1fr_280px]">
         <div className="min-w-0 space-y-4">
           <section className="border bg-card p-4" aria-labelledby="coach-task">

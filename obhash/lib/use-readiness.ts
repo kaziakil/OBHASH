@@ -26,6 +26,17 @@ export function useReadiness() {
   }, [roleSkills.data, roleSkills.isLoading, role.data, skills.data, baseline, confirmedSkills, skillOrder, targetRoleId]);
 }
 
+export type PhaseState = "done" | "now" | "later";
+
+/** Where the learner is in the 3 phases. The menu, the chat bar and the Progress page all use this, so they always agree. */
+export function usePhases(enabled = true): [PhaseState, PhaseState, PhaseState] {
+  const { targetRoleId, baseline } = useLearnerStore();
+  const { path } = usePathProgress((enabled && targetRoleId) || "");
+  if (!baseline) return ["now", "later", "later"];
+  // A role without a path (null) goes from the baseline to the re-assessment.
+  return path === null || path?.unlocked ? ["done", "done", "now"] : ["done", "now", "later"];
+}
+
 /** The single next action for the sidebar card and dashboard */
 export function useNextStep() {
   const { confirmedSkills, targetRoleId, baseline, reassessment } = useLearnerStore();
@@ -35,7 +46,7 @@ export function useNextStep() {
   if (!targetRoleId) return { href: "/roles", label: "Pick a target role", hint: "See what employers ask for" };
   // A role without a test must never lead to one. Until the role has loaded, point at the role page too.
   if (!role.data?.hasTest) return { href: role.data === null ? "/roles" : `/roles/${targetRoleId}`, label: role.data === null ? "Choose your role again" : "See the skills for your role", hint: role.data === null ? "That role is no longer listed" : "Your test is being prepared" };
-  if (!baseline) return { href: "/assessment/check", label: "Take the baseline assessment", hint: "About 20 minutes, AI off" };
+  if (!baseline) return { href: "/assessment/check", label: "Take the baseline test", hint: "About 20 minutes, AI off" };
   if (!reassessment && path?.hasBaseline && !path.unlocked) {
     return done.length || path.modules.length
       ? { href: "/path", label: done.length ? "Continue your learning path" : "Start your learning path", hint: left ? `${done.length} of ${path.needed} lessons done before the re-assessment` : "Your last lessons are being written" }

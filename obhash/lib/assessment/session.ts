@@ -10,7 +10,7 @@ import type { Prisma, TestSession } from "@/lib/generated/prisma/client";
 import { saveTestResult } from "@/lib/profile/server";
 import { scoreAssessment } from "@/lib/scoring";
 import { testsFinished } from "@/lib/uplift/server";
-import type { AssessmentAnswers, AssessmentResult, Question } from "@/store/types";
+import type { AssessmentAnswers, AssessmentResult, OpenTest, Question } from "@/store/types";
 
 // A test sitting run by the server: it keeps the clock, hands out one question at a time in a per-learner
 // shuffled order (with shuffled options), stores the answers and scores on submit.
@@ -235,16 +235,20 @@ export async function extendSession(id: string): Promise<SessionState> {
 const PAUSED_LOCK_MS = 24 * 3_600_000;
 
 /** Whether the learner has a test open that can still take answers. AI help is off until it ends, on every page and device. */
-export async function hasOpenTest(authUserId: string): Promise<boolean> {
+export const hasOpenTest = async (authUserId: string): Promise<boolean> => !!(await findOpenTest(authUserId));
+
+/** The newest open test, so a page can lead the learner back to it */
+export async function findOpenTest(authUserId: string): Promise<OpenTest | null> {
   const now = Date.now();
   const open = await db().testSession.findFirst({
+    orderBy: { startedAt: "desc" },
     where: {
       learner: { authUserId }, submittedAt: null,
       OR: [{ deadline: { gte: new Date(now - GRACE_MS) } }, { waitingSince: { gte: new Date(now - PAUSED_LOCK_MS) } }],
     },
-    select: { id: true },
+    select: { roleId: true, form: true },
   });
-  return !!open;
+  return open && { roleId: open.roleId, form: open.form as Form };
 }
 
 /** POST /submit: scores the questions this learner was served and saves the result */

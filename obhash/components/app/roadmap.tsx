@@ -25,10 +25,10 @@ const box: Record<State, string> = {
   later: "border-dashed bg-card text-muted-foreground",
 };
 
-function Node({ state, href, children, className }: { state: State; href: string; children: React.ReactNode; className?: string }) {
+function Node({ state, href, open, children, className }: { state: State; href: string; /** Can be started already, so it never shows a lock */ open?: boolean; children: React.ReactNode; className?: string }) {
   return (
     <Link href={href} className={cn("flex items-center gap-2 border px-3 py-2 text-sm font-medium transition-colors hover:border-primary", box[state], className)}>
-      {state === "done" ? <Check className="size-4 shrink-0" aria-hidden /> : state === "later" ? <Lock className="size-3.5 shrink-0 opacity-60" aria-hidden /> : <span className="size-2 shrink-0 bg-primary" aria-hidden />}
+      {state === "done" ? <Check className="size-4 shrink-0" aria-hidden /> : state === "later" && !open ? <Lock className="size-3.5 shrink-0 opacity-60" aria-hidden /> : <span className={cn("size-2 shrink-0", state === "later" ? "border border-muted-foreground" : "bg-primary")} aria-hidden />}
       <span className="min-w-0">{children}</span>
       <span className="sr-only">{state === "done" ? "Done" : state === "now" ? "In progress" : "Not started"}</span>
     </Link>
@@ -74,7 +74,7 @@ export function Roadmap({ modules, skillNames, hasBaseline, unlocked, hasReasses
       <div className="absolute inset-y-0 left-4 w-px bg-border 2xl:left-1/2" aria-hidden />
       <MotionConfig reducedMotion="user"><div className="space-y-8">
         <Reveal><Milestone state={hasCv ? "done" : "now"} href="/cv" label="Start: your CV and target role" sub={hasCv ? "Skills confirmed" : "Add your CV to begin"} /></Reveal>
-        <Reveal><Milestone state={hasBaseline ? "done" : hasCv ? "now" : "later"} href="/assessment/check" label="Baseline assessment" sub="AI-free, before you learn" /></Reveal>
+        <Reveal><Milestone state={hasBaseline ? "done" : hasCv ? "now" : "later"} href="/assessment/check" label="Baseline test" sub="AI-free, before you learn" /></Reveal>
 
         {groups.map((g, i) => {
           const st: State = groupState(g.items) === "done" ? "done" : !hasBaseline || i > firstOpen ? "later" : "now";
@@ -95,7 +95,7 @@ export function Roadmap({ modules, skillNames, hasBaseline, unlocked, hasReasses
                 })}
               </div>
               <div className="relative z-10 order-1 col-start-2 2xl:order-none 2xl:col-start-2 2xl:row-start-1">
-                <Node state={st} href="/path" className="justify-center">
+                <Node state={st} href="/path" open={hasBaseline} className="justify-center">
                   {skillNames[g.skillId] ?? g.skillId}
                 </Node>
               </div>
