@@ -4,6 +4,7 @@ import { auth } from "@/lib/auth/server";
 import { continueInBackground } from "@/lib/assessment/background";
 import { fullQuestions, testInfo } from "@/lib/assessment/server";
 import { DURATION_MINUTES, EXTEND_MINUTES, type Form, type PrepStatus } from "@/lib/assessment/plan";
+import { reassessLock, startLessons } from "@/lib/path/server";
 import { db } from "@/lib/prisma";
 import type { Prisma, TestSession } from "@/lib/generated/prisma/client";
 import { saveTestResult } from "@/lib/profile/server";
@@ -92,14 +93,12 @@ export async function stateOf(s: TestSession, req?: Request): Promise<SessionSta
 
 /** POST /session: resume the open sitting for role+form, or start one */
 export async function openSession(roleId: string, form: Form, req: Request): Promise<SessionState> {
-  const { learnerId: learner, userId, ageConfirmed } = await learnerId();
+  const { learnerId: learner, ageConfirmed } = await learnerId();
   const r = await roleStatus(roleId, req);
   if (!r) throw new HttpError(404, "This role has no test.");
   if (r.status === "failed" && !r.written[form]) throw new HttpError(404, "This test could not be written. Try again later.");
-  if (form === "B" && !hasStaticTest(roleId)) {
-    const base = await db().testResult.findFirst({ where: { roleId, form: "A", learner: { authUserId: userId } }, select: { id: true } });
-    if (!base) throw new HttpError(403, "Take the baseline test first.");
-  }
+  const locked = form === "B" && (await reassessLock(learner, roleId));
+  if (locked) throw new HttpError(403, locked);
   const minutes = hasStaticTest(roleId) ? (await testInfo(roleId))?.durationMinutes ?? DURATION_MINUTES : DURATION_MINUTES;
   // Locked per learner+role+form, so two requests at once (a page mounting twice) can't both create a session.
   const session = await db().$transaction(async (tx) => {
@@ -261,5 +260,6 @@ export async function submitSession(id: string, integrity: AssessmentResult["int
     // Prisma errors can quote the values being saved, so only the error's type is logged.
     console.error("[assessment] save result", (e as Error).name, (e as { code?: string }).code ?? "");
   }
+  if (saved && s.form === "A") startLessons(learner, s.roleId);
   return { ...result, saved };
 }

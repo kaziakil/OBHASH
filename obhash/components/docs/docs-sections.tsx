@@ -6,7 +6,6 @@ import { useState } from "react";
 import { OnetCredit } from "@/components/app/onet-credit";
 import { ArrowRight, Check, X as XIcon, type LucideIcon } from "lucide-react";
 import skills from "@/store/data/skills.json";
-import path from "@/store/data/path.json";
 import jobs from "@/store/data/jobs.json";
 import uplift from "@/store/data/uplift.json";
 
@@ -21,7 +20,6 @@ export const live = {
   // From store/data/assessments.json, which holds the answers and must never reach the browser (scripts/check-answers.mjs)
   items: 36,
   forms: 2,
-  modules: path.modules.length,
   jobs: jobs.length,
   before: uplift.before.score,
   after: uplift.after.score,
@@ -311,14 +309,14 @@ export const sections: Section[] = [
     ]} />
   </> },
   { id: "data-layer", group: "Technical", label: "Data layer", title: "Data layer", body: <>
-    <Stats items={[[live.skills, "skills in the taxonomy"], [live.roles, "roles"], [live.roleSkills, "role–skill links"], [live.jobs, "sample job posts"], [live.modules, "learning modules"]]} />
-    <p className="mt-2 text-xs text-neutral-500">Skill, job and module counts read from <code className="font-mono">store/data</code>; role counts from the O*NET load<LiveTag /></p>
+    <Stats items={[[live.skills, "skills in the taxonomy"], [live.roles, "roles"], [live.roleSkills, "role–skill links"], [live.jobs, "sample job posts"]]} />
+    <p className="mt-2 text-xs text-neutral-500">Skill and job counts read from <code className="font-mono">store/data</code>; role counts from the O*NET load<LiveTag /></p>
     <Table head={["Source", "Used for", "Status"]} rows={[
       ["ESCO", "Skill and occupation labels", "Live (public API)"],
       ["O*NET 31.1 Database", "Occupations, their skills and daily tasks", "Live (our database)"],
       ["Lightcast Open Skills", "Skill taxonomy for matching", "Planned"],
       ["Sample job listings", "The Jobs page demo", "Sample data now"],
-      ["Open courseware, YouTube", "Free modules, link-checked", "Curated sample now"],
+      ["AI-written lessons", "Lessons and practice tasks for each skill, shared by all learners", "Live, labelled until a person reviews them"],
     ]} />
     <Note>Privacy: the learner can delete their CV and data at any time. Verification and employer visibility are off until they turn them on.</Note>
     <OnetCredit className="mt-4 text-xs leading-5 text-neutral-500" />

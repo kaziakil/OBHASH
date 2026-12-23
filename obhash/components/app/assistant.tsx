@@ -16,7 +16,7 @@ import { useLearnerStore } from "@/store/client/learner-store";
 import { useNextStep, useReadiness } from "@/lib/use-readiness";
 import { matchSkill, matchSkills } from "@/lib/skills/match";
 import type { Role } from "@/store/types";
-import { useDemoLearner, usePath, useRole, useRoleSearch, useSkillIndex, useSkills } from "@/store/queries";
+import { useDemoLearner, useLessonProgress, usePath, useRole, useRoleSearch, useSkillIndex, useSkills } from "@/store/queries";
 
 // Latest learner context, read when each request is sent. Updated after each render.
 const latest: { context: AssistantContext | null } = { context: null };
@@ -127,7 +127,11 @@ export function Assistant({ className, onClose, variant = "panel" }: { className
   const skillName = (id: string) => skillList.data?.find((s) => s.id === id)?.name ?? id;
   const path = usePath(store.targetRoleId ?? "");
   const modules = path.data?.modules ?? [];
-  const moduleName = (id: string) => modules.find((m) => m.id === id)?.title ?? id;
+  // The assistant gets a short id for each lesson: the full one costs tokens in every message and is easy to copy wrong.
+  const shortId = (id: string) => `m${id.slice(-7)}`;
+  const byShortId = (id: string) => modules.find((m) => shortId(m.id) === id);
+  const lesson = useLessonProgress();
+  const moduleName = (id: string) => byShortId(id)?.title ?? "a lesson";
 
   const next = useNextStep();
   const rd = useReadiness();
@@ -151,7 +155,7 @@ export function Assistant({ className, onClose, variant = "panel" }: { className
       jobs: (store.cvProfile?.experience ?? []).slice(0, 4).map((j) => `${j.title}${j.start || j.end ? ` (${[j.start, j.end].filter(Boolean).join("–")})` : ""}`.slice(0, 160)),
       cvSkills: (store.cvProfile?.allSkills ?? []).slice(0, 25).map((x) => x.slice(0, 40)),
     } : undefined,
-    modules: modules.map((m) => ({ id: m.id, title: m.title, done: store.completedModuleIds.includes(m.id) })),
+    modules: modules.map((m) => ({ id: shortId(m.id), title: m.title, done: !!m.doneAt })),
     settings: { publicVerification: store.settings.publicVerification, employerVisibility: store.settings.employerVisibility },
   };
 
@@ -239,7 +243,7 @@ export function Assistant({ className, onClose, variant = "panel" }: { className
   }
 
   /** Checks the input again, then runs one approved action. Returns the text the model sees. */
-  function run(name: ToolName, input: unknown): string {
+  async function run(name: ToolName, input: unknown): Promise<string> {
     const s = useLearnerStore.getState();
     switch (name) {
       case "navigate": {
@@ -250,15 +254,16 @@ export function Assistant({ className, onClose, variant = "panel" }: { className
       case "set_target_role": throw new Error("A role change is approved on its own card."); // see chooseRole
       case "set_module_done": {
         const { module_id, done } = schemas.set_module_done.parse(input);
-        const m = modules.find((x) => x.id === module_id);
-        if (!m) throw new Error(`No module with id ${module_id} on the current path.`);
-        if (s.completedModuleIds.includes(module_id) !== done) s.toggleModule(module_id, m.minutes);
+        const m = byShortId(module_id);
+        if (!m) throw new Error("That lesson is not on the current path.");
+        if (!!m.doneAt !== done) await lesson.mutateAsync({ lessonId: m.id, done });
         return `“${m.title}” is ${done ? "done" : "not done"}.`;
       }
       case "save_reflection": {
         const { module_id, text } = schemas.save_reflection.parse(input);
-        if (!modules.some((x) => x.id === module_id)) throw new Error(`No module with id ${module_id} on the current path.`);
-        s.setReflection(module_id, text.trim());
+        const m = byShortId(module_id);
+        if (!m) throw new Error("That lesson is not on the current path.");
+        await lesson.mutateAsync({ lessonId: m.id, reflection: text.trim() });
         return "Reflection saved.";
       }
       case "add_skills": {
@@ -314,7 +319,7 @@ export function Assistant({ className, onClose, variant = "panel" }: { className
     focusTalk();
   }
 
-  function decide(p: ToolPart, approve: boolean) {
+  async function decide(p: ToolPart, approve: boolean) {
     const tool = p.type.slice(5) as ToolName;
     if (!approve) {
       addToolOutput({ tool, toolCallId: p.toolCallId, output: DECLINED });
@@ -322,7 +327,7 @@ export function Assistant({ className, onClose, variant = "panel" }: { className
       return;
     }
     try {
-      addToolOutput({ tool, toolCallId: p.toolCallId, output: run(tool, p.input) });
+      addToolOutput({ tool, toolCallId: p.toolCallId, output: await run(tool, p.input) });
       focusTalk();
     } catch (e) {
       addToolOutput({ tool, toolCallId: p.toolCallId, state: "output-error", errorText: (e as Error).message });

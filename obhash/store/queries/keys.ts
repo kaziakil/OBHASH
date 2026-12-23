@@ -7,7 +7,7 @@ export const queryKeys = {
   demoLearner: ["learner", "demo"] as const,
   assessment: (roleId: string, form?: "A" | "B") => (form ? ["assessment", roleId, form] : ["assessment", roleId]) as readonly string[],
   openTest: ["open-test"] as const,
-  path: (roleId: string) => ["path", roleId] as const,
+  path: (roleId: string, userId = "", baseline = "") => ["path", roleId, userId, baseline] as const,
   coach: ["coach"] as const,
   interview: (roleId: string) => ["interview", roleId] as const,
   uplift: (id: string) => ["uplift", id] as const,

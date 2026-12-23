@@ -1,6 +1,10 @@
 # Plan 1: Learning path
 
-Status: not built, 24 Dec 2026. Shared rules, build order and table owners: [init.md](init.md). The full design is [role-content-plan.md](../../content/role-content-plan.md); this is a smaller first version.
+Status: built and tested locally, not live, 24 Dec 2026. **Not done: step 3.** Only two skills were written with AI (SQL, Power BI or Tableau), and both have factual mistakes: one says the table name comes right after SELECT, one says Power BI saves by itself. Decide on Decisions 1 and 3 before opening this to learners. No links are added yet: add them with `scripts/review-lessons.mjs link`.
+
+Different from the plan: work skills without an industry are held back too (first aid and cranes are among them), so AI may write 905 skills, 628 roles get a path and 296 have every skill allowed. The daily limit is two newly tested roles for each learner.
+
+ Shared rules, build order and table owners: [init.md](init.md). The full design is [role-content-plan.md](../../content/role-content-plan.md); this is a smaller first version.
 
 ## What is static today
 

@@ -9,12 +9,13 @@ import { Label } from "@/components/ui/label";
 import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group";
 import { Textarea } from "@/components/ui/textarea";
 import { useLearnerStore } from "@/store/client/learner-store";
-import { usePortfolio, useRole } from "@/store/queries";
+import { usePathProgress, usePortfolio, useRole } from "@/store/queries";
 
 export default function CvBuilderPage() {
-  const { profile, targetRoleId, confirmedSkills, completedModuleIds } = useLearnerStore();
+  const { profile, targetRoleId, confirmedSkills } = useLearnerStore();
   const role = useRole(targetRoleId ?? "");
   const portfolio = usePortfolio();
+  const lessons = usePathProgress(targetRoleId ?? "");
   const mine = useMySkills();
 
   const roleTitle = role.data?.title ?? "your target role";
@@ -31,14 +32,14 @@ export default function CvBuilderPage() {
   const items = (portfolio.data ?? []).filter((p) => (picked ?? (portfolio.data ?? []).map((x) => x.id)).includes(p.id));
   const education = profile?.education;
 
-  // Only what the data shows: verified skills, finished modules and verified practice projects.
+  // Only what the data shows: verified skills, finished lessons and verified practice projects.
   function rewrite() {
     const verifiedProjects = items.filter((p) => p.verified).length;
-    const modulesDone = completedModuleIds.length;
+    const modulesDone = lessons.done.length;
     const parts = [`${roleTitle} candidate`];
     if (verifiedNames.length) parts.push(`with verified skills in ${verifiedNames.slice(0, 3).join(", ")}`);
     const claims: string[] = [];
-    if (modulesDone) claims.push(`completed ${modulesDone} learning ${modulesDone === 1 ? "module" : "modules"}`);
+    if (modulesDone) claims.push(`completed ${modulesDone} ${modulesDone === 1 ? "lesson" : "lessons"}`);
     if (verifiedProjects) claims.push(`${verifiedProjects} verified practice ${verifiedProjects === 1 ? "project" : "projects"}`);
     setSummary(`${parts.join(" ")}.${claims.length ? ` Has ${claims.join(" and ")}.` : ""}`);
   }

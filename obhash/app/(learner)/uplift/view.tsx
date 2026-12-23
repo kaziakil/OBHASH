@@ -8,13 +8,14 @@ import { Button, buttonVariants } from "@/components/ui/button";
 import { Switch } from "@/components/ui/switch";
 import { cvMatch, readiness } from "@/lib/scoring";
 import { useLearnerStore } from "@/store/client/learner-store";
-import { useDemoUplift, useRole, useRoleSkills, useSkills } from "@/store/queries";
+import { useDemoUplift, usePathProgress, useRole, useRoleSkills, useSkills } from "@/store/queries";
 
 const VERIFY_PATH = "/verify/nadia-jda-1";
 
 export default function UpliftPage() {
-  const { baseline, reassessment, targetRoleId, confirmedSkills, minutesSpent, settings, setSettings } = useLearnerStore();
+  const { baseline, reassessment, targetRoleId, confirmedSkills, settings, setSettings } = useLearnerStore();
   const demo = useDemoUplift();
+  const { minutes } = usePathProgress(targetRoleId ?? "");
   const skills = useSkills();
   const own = Boolean(baseline && reassessment && targetRoleId);
   const roleId = own ? targetRoleId! : demo.data?.roleId ?? "";
@@ -99,7 +100,7 @@ export default function UpliftPage() {
       <div className="grid gap-3 sm:grid-cols-3">
         <Stat label="Gaps closed" value={`${closed} of ${gapIds.length}`} note="skills moved from under 70 to 70 or more" />
         <Stat label="Time to ready" value={`${view.weeks} ${view.weeks === 1 ? "week" : "weeks"}`} note="between the two assessments" />
-        <Stat label="Learning time" value={own ? `${Math.round(minutesSpent / 60)} h` : "24 h"} note={own ? "logged on your path" : "sample figure"} />
+        <Stat label="Learning time" value={own ? `${(minutes / 60).toFixed(1)} h` : "24 h"} note={own ? "planned time of the lessons you finished" : "sample figure"} />
       </div>
 
       <section>

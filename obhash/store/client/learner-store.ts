@@ -19,19 +19,15 @@ export interface Settings {
 export interface RoleProgress {
   baseline: AssessmentResult | null;
   reassessment: AssessmentResult | null;
-  completedModuleIds: string[];
-  reflections: Record<string, string>;
   coachLevels: Record<string, AssistLevel>;
-  minutesSpent: number;
 }
 
 const emptyProgress = (): RoleProgress => ({
-  baseline: null, reassessment: null, completedModuleIds: [], reflections: {}, coachLevels: {}, minutesSpent: 0,
+  baseline: null, reassessment: null, coachLevels: {},
 });
 
 const pickProgress = (s: RoleProgress): RoleProgress => ({
-  baseline: s.baseline, reassessment: s.reassessment, completedModuleIds: s.completedModuleIds,
-  reflections: s.reflections, coachLevels: s.coachLevels, minutesSpent: s.minutesSpent,
+  baseline: s.baseline, reassessment: s.reassessment, coachLevels: s.coachLevels,
 });
 
 interface LearnerState {
@@ -65,14 +61,14 @@ interface LearnerState {
   setSkillOrder: (roleId: string, order: string[] | null) => void;
   baseline: AssessmentResult | null;
   reassessment: AssessmentResult | null;
-  completedModuleIds: string[];
-  reflections: Record<string, string>;
   /** Highest coach assistance used per module, for the with-AI vs without-AI record */
   coachLevels: Record<string, AssistLevel>;
-  minutesSpent: number;
+  /** This browser had progress on the old fixed path, which is gone. The path page says so once. */
+  hadOldPath: boolean;
+  dismissOldPath: () => void;
   /**
    * Saved progress for the roles that are not the current target.
-   * The fields above (baseline … minutesSpent) always belong to targetRoleId.
+   * The fields above (baseline … coachLevels) always belong to targetRoleId.
    */
   progressByRole: Record<string, RoleProgress>;
   /** Work samples the learner added by hand (kept across reloads) */
@@ -96,13 +92,11 @@ interface LearnerState {
   addSkill: (skill: LearnerSkill) => void;
   removeSkill: (skillId: string) => void;
   setTargetRole: (roleId: string) => void;
-  setBaseline: (r: AssessmentResult) => void;
+  /** Null forgets a result that never reached the account, so the test can be taken again */
+  setBaseline: (r: AssessmentResult | null) => void;
   setReassessment: (r: AssessmentResult) => void;
-  toggleModule: (moduleId: string, minutes?: number) => void;
-  setReflection: (moduleId: string, text: string) => void;
   recordCoachLevel: (moduleId: string, level: AssistLevel) => void;
   setSettings: (s: Partial<Settings>) => void;
-  loadDemoProgress: () => void;
   reset: () => void;
 }
 
@@ -126,10 +120,8 @@ const initialState = {
   skillOrder: {} as Record<string, string[]>,
   baseline: null as AssessmentResult | null,
   reassessment: null as AssessmentResult | null,
-  completedModuleIds: [] as string[],
-  reflections: {} as Record<string, string>,
   coachLevels: {} as Record<string, AssistLevel>,
-  minutesSpent: 0,
+  hadOldPath: false,
   progressByRole: {} as Record<string, RoleProgress>,
   addedPortfolio: [] as PortfolioItem[],
   settings: defaultSettings,
@@ -201,37 +193,27 @@ export const useLearnerStore = create<LearnerState>()(
         return { cvProfile: { ...base, allSkills: [...base.allSkills, ...names.filter((n) => !have.has(n.toLowerCase()))] } };
       }),
       removePortfolioItem: (id) => set((s) => ({ addedPortfolio: s.addedPortfolio.filter((x) => x.id !== id) })),
+      dismissOldPath: () => set({ hadOldPath: false }),
       setBaseline: (r) => set({ baseline: r }),
       setReassessment: (r) => set({ reassessment: r }),
-      toggleModule: (id, minutes = 0) =>
-        set((s) => {
-          const done = s.completedModuleIds.includes(id);
-          return {
-            completedModuleIds: done ? s.completedModuleIds.filter((x) => x !== id) : [...s.completedModuleIds, id],
-            minutesSpent: Math.max(0, s.minutesSpent + (done ? -minutes : minutes)),
-          };
-        }),
-      setReflection: (id, text) => set((s) => ({ reflections: { ...s.reflections, [id]: text } })),
       recordCoachLevel: (id, level) =>
         set((s) => {
           const cur = s.coachLevels[id];
           return cur && order.indexOf(cur) >= order.indexOf(level) ? s : { coachLevels: { ...s.coachLevels, [id]: level } };
         }),
       setSettings: (p) => set((s) => ({ settings: { ...s.settings, ...p } })),
-      // Demo helper: lets a judge jump to the learner's state after the learning path.
-      loadDemoProgress: () =>
-        set({ completedModuleIds: ["m1", "m2", "m3", "m4", "m5", "m6", "m7", "m8", "m9", "m10", "m11", "m12"], minutesSpent: 760 }),
       reset: () => set({ ...initialState }),
     }),
     {
       name: "obhash-learner",
       storage: createJSONStorage(() => localStorage),
-      version: 7,
+      version: 8,
       // v3 added onboarding: learners saved before it go through onboarding once.
       // v4 adds progress per role: existing progress stays with the current target role.
       // v5 adds the CV profile and the kept CV file.
       // v6 adds the learner's own skill order per role.
       // v7 drops two settings: reminders are on the account now, and there is no language choice.
+      // v8 drops lesson progress: it is on the account now, and the old modules no longer exist.
       migrate: (old, version) => {
         const s = { ...(old as LearnerState) };
         if (version < 3) s.onboarded = false;
@@ -242,6 +224,12 @@ export const useLearnerStore = create<LearnerState>()(
         if (s.settings) {
           const { publicVerification, employerVisibility, agentAccess } = s.settings;
           s.settings = { publicVerification, employerVisibility, agentAccess };
+        }
+        if (version < 8) {
+          for (const p of [s, ...Object.values(s.progressByRole)] as (RoleProgress & { completedModuleIds?: string[]; reflections?: unknown; minutesSpent?: unknown })[]) {
+            if (p.completedModuleIds?.length) s.hadOldPath = true;
+            delete p.completedModuleIds; delete p.reflections; delete p.minutesSpent;
+          }
         }
         return s;
       },

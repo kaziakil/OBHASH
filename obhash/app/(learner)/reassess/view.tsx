@@ -10,13 +10,14 @@ import { ReassessTest, SignInToTest } from "@/components/reassess/reassess-test"
 import { buttonVariants } from "@/components/ui/button";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
 import { useHydrated, useLearnerStore } from "@/store/client/learner-store";
-import { useAssessment, useRole, useSkills, useTestSession } from "@/store/queries";
+import { useAssessment, usePathProgress, useRole, useSkills, useTestSession } from "@/store/queries";
 
 export default function ReassessPage() {
   const router = useRouter();
   const hydrated = useHydrated();
-  const { targetRoleId, baseline, setReassessment, completedModuleIds, signedIn } = useLearnerStore();
+  const { targetRoleId, baseline, setBaseline, setReassessment, signedIn } = useLearnerStore();
   const role = useRole(targetRoleId ?? "");
+  const { path, loading: pathLoading, done, left } = usePathProgress(targetRoleId ?? "");
   const assessment = useAssessment(targetRoleId ?? "", "B");
   const skills = useSkills();
   const [started, setStarted] = useState(false);
@@ -38,7 +39,9 @@ export default function ReassessPage() {
     return (
       <div>
         <PageHeader eyebrow="Re-assessment" title="The re-assessment isn't available yet" intro={notYet} />
-        <Link href="/assessment/check" className={buttonVariants()}>Go to the baseline assessment</Link>
+        {path && !path.hasBaseline
+          ? <button type="button" className={buttonVariants()} onClick={() => { setBaseline(null); router.push("/assessment/check"); }}>Take the baseline again</button>
+          : <Link href="/path" className={buttonVariants()}>Go to your learning path</Link>}
       </div>
     );
   }
@@ -76,6 +79,23 @@ export default function ReassessPage() {
     );
   }
 
+  // The server checks this too when the test starts.
+  if (path && !path.unlocked) {
+    return (
+      <div>
+        <PageHeader eyebrow="Re-assessment" title="The re-assessment isn't open yet" intro={
+          !path.hasBaseline ? "Your baseline result is not saved to your account, so there is nothing to compare with. Take the baseline again."
+            : left > 0 ? `Finish ${left} more ${left === 1 ? "lesson" : "lessons"} on your learning path to open it. You have done ${done.length} of ${path.needed}.`
+              : "Some of your lessons are still being written. The re-assessment opens after that."
+        } />
+        {path.hasBaseline
+          ? <Link href="/path" className={buttonVariants()}>Go to your learning path</Link>
+          : <button type="button" className={buttonVariants()} onClick={() => { setBaseline(null); router.push("/assessment/check"); }}>Take the baseline again</button>}
+      </div>
+    );
+  }
+  if (pathLoading) return <p role="status" className="text-sm text-muted-foreground">Loading the test…</p>;
+
   const rows = Object.entries(baseline.bySkill);
   return (
     <div>
@@ -89,7 +109,7 @@ export default function ReassessPage() {
       </div>
       <div className="mb-4 grid gap-3 sm:grid-cols-3">
         <Stat label="Baseline score" value={`${baseline.scorePct}%`} note="Form A, AI-free" />
-        <Stat label="Path progress" value={`${completedModuleIds.length} of 12`} note="modules done" />
+        <Stat label="Path progress" value={path?.modules.length ? `${done.length} of ${path.modules.length}` : "–"} note={path?.modules.length ? "lessons done" : "no lessons for this role"} />
         <Stat label="This test" value={`${assessment.data.durationMinutes} min`} note={`${assessment.data.expected.B} items, same skills, new questions`} />
       </div>
       <h2 className="mb-2 font-heading text-lg font-semibold">What this test covers</h2>
