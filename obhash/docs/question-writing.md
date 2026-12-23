@@ -1,6 +1,8 @@
 # Writing test questions
 
-Questions are written by an AI outside the app, such as Gemini or Claude Code, checked, then loaded into the database. The app never writes questions while a learner waits.
+Questions are written by an AI outside the app, such as Gemini or Claude Code, checked, then loaded into the database.
+
+**Update, 22 Dec 2026:** the app now also writes questions itself when a learner chooses a role (`lib/assessment/generate.ts`). The files described here are not loaded into the database yet. See step 2 of [todo.md](todo.md).
 
 ```
 data/onet-roles.json  ->  data/question-prompts/<role id>.md  ->  data/questions/<role id>.json  ->  checks  ->  database

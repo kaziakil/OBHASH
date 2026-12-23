@@ -7,6 +7,8 @@ function Table({ className, ...props }: React.ComponentProps<"table">) {
   return (
     <div
       data-slot="table-container"
+      // Keyboard users can scroll a table that is wider than the screen
+      tabIndex={0}
       className="relative w-full overflow-x-auto"
     >
       <table

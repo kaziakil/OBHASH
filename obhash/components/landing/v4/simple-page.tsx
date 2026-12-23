@@ -20,14 +20,15 @@ export function SimplePage({ eyebrow, title, intro, updated, children }: { eyebr
               <span style={{ fontSize: 14, color: "#15803d", letterSpacing: ".04em" }}>{eyebrow}</span>
               <motion.h1 initial={{ opacity: 0, y: 24 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.7, ease }} style={{ fontSize: "clamp(44px,4.2vw,80px)", lineHeight: 1.04 }}>{title}</motion.h1>
               <motion.p initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.7, delay: 0.1, ease }} style={{ margin: 0, fontSize: 20, lineHeight: 1.5, color: "#525252", maxWidth: 640 }}>{intro}</motion.p>
-              {updated && <span style={{ fontSize: 14, color: "#737373" }}>Last updated {updated}</span>}
+              {updated && <span style={{ fontSize: 14, color: "#595959" }}>Last updated {updated}</span>}
             </div>
           </section>
           <motion.section initial={{ opacity: 0, y: 24 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.7, delay: 0.2, ease }} style={{ padding: "0 0 140px" }}>
             <div className="wrap prose-lv4" style={{ maxWidth: 860 }}>{children}</div>
           </motion.section>
         </main>
-        <section style={{ background: "#0a0a0a", color: "#fafafa" }}><SiteFooter /></section>
+        {/* A div, not a section: a footer inside a section is not a page landmark. */}
+        <div style={{ background: "#0a0a0a", color: "#fafafa" }}><SiteFooter /></div>
       </div>
     </MotionConfig>
   );

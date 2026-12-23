@@ -80,8 +80,14 @@ export function DocsDeck() {
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
       const tag = (e.target as HTMLElement).tagName;
-      if (tag === "INPUT" || tag === "TEXTAREA") return;
-      if (e.key === "/") { e.preventDefault(); document.getElementById("docs-search")?.focus(); }
+      if (e.key === "Escape") setMenu(false);
+      // Not a single character key: those get in the way of speech input.
+      if (e.key.toLowerCase() === "k" && (e.ctrlKey || e.metaKey)) { e.preventDefault(); document.getElementById("docs-search")?.focus(); return; }
+      if (tag === "INPUT" || tag === "TEXTAREA" || tag === "SELECT" || e.ctrlKey || e.metaKey || e.altKey) return;
+      // Scroll a long section to its end before moving on, as the wheel does.
+      const el = main.current;
+      const by = { ArrowDown: 80, ArrowUp: -80, PageDown: 0.85 * (el?.clientHeight ?? 0), PageUp: -0.85 * (el?.clientHeight ?? 0) }[e.key];
+      if (el && by && (by > 0 ? el.scrollTop + el.clientHeight < el.scrollHeight - 2 : el.scrollTop > 0)) { e.preventDefault(); el.scrollBy({ top: by }); return; }
       if (["ArrowDown", "ArrowRight", "PageDown"].includes(e.key)) { e.preventDefault(); go(i + 1); }
       if (["ArrowUp", "ArrowLeft", "PageUp"].includes(e.key)) { e.preventDefault(); go(i - 1); }
     };
@@ -133,15 +139,15 @@ export function DocsDeck() {
       <div className="flex h-dvh flex-col bg-white text-neutral-900 print:hidden" style={{ fontFamily: "var(--font-inter), system-ui, sans-serif" }}>
         <header className="flex h-14 shrink-0 items-center gap-3 border-b border-neutral-200 px-4">
           <Link href="/" className="shrink-0"><Image src="/brand/obhash-logo-primary.svg" alt="OBHASH home" width={120} height={22} priority /></Link>
-          <span className="hidden text-sm text-neutral-400 lg:inline">/ Docs and pitch</span>
+          <span className="hidden text-sm text-neutral-500 lg:inline">/ Docs and pitch</span>
           <div className="relative mx-auto w-full max-w-sm">
-            <input id="docs-search" value={q} onChange={(e) => setQ(e.target.value)} onKeyDown={(e) => { if (e.key === "Enter" && hits?.[0]) { go(hits[0].n); setQ(""); } if (e.key === "Escape") setQ(""); }} placeholder="Search docs…  /" aria-label="Search docs" className="h-9 w-full rounded-lg border border-neutral-200 bg-neutral-50 px-3 text-sm outline-none focus:border-neutral-400" />
+            <input id="docs-search" value={q} onChange={(e) => setQ(e.target.value)} onKeyDown={(e) => { if (e.key === "Enter" && hits?.[0]) { go(hits[0].n); setQ(""); } if (e.key === "Escape") setQ(""); }} placeholder="Search docs… (Ctrl K)" aria-label="Search docs" className="h-9 w-full rounded-lg border border-neutral-500 bg-neutral-50 px-3 text-sm outline-none focus:border-neutral-900 focus:ring-2 focus:ring-neutral-500" />
             {hits && (
               <ul className="absolute inset-x-0 top-11 z-30 max-h-96 overflow-auto rounded-lg border border-neutral-200 bg-white p-1 shadow-lg">
                 {hits.length ? hits.map((h) => (
                   <li key={h.s.id}>
                     <button onClick={() => { go(h.n); setQ(""); }} className="w-full rounded-md px-3 py-2 text-left hover:bg-neutral-100">
-                      <span className="flex justify-between text-sm"><span>{h.s.title}</span><span className="text-xs text-neutral-400">{groupLabel(h.s.group)}</span></span>
+                      <span className="flex justify-between text-sm"><span>{h.s.title}</span><span className="text-xs text-neutral-500">{groupLabel(h.s.group)}</span></span>
                       {h.snip && <span className="mt-0.5 block truncate text-xs text-neutral-500">…{h.snip}…</span>}
                     </button>
                   </li>
@@ -149,7 +155,7 @@ export function DocsDeck() {
               </ul>
             )}
           </div>
-          <span className="hidden font-mono text-xs text-neutral-400 sm:inline">{String(i + 1).padStart(2, "0")} / {total}</span>
+          <span className="hidden font-mono text-xs text-neutral-500 sm:inline">{String(i + 1).padStart(2, "0")} / {total}</span>
           <div className="relative">
             <button onClick={() => setMenu((m) => !m)} aria-expanded={menu} className="rounded-lg border border-neutral-200 px-3 py-1.5 text-sm font-medium hover:bg-neutral-50">Export</button>
             {menu && (
@@ -165,18 +171,18 @@ export function DocsDeck() {
         <div className="h-0.5 bg-neutral-100"><motion.div className="h-full" style={{ background: G }} animate={{ width: `${((i + 1) / total) * 100}%` }} /></div>
 
         {/* mobile section picker */}
-        <div className="border-b border-neutral-200 px-4 py-2 md:hidden">
-          <select aria-label="Jump to section" value={i} onChange={(e) => go(Number(e.target.value))} className="h-9 w-full rounded-lg border border-neutral-200 bg-white px-2 text-sm text-neutral-900">
+        <nav aria-label="Sections" className="border-b border-neutral-200 px-4 py-2 md:hidden">
+          <select aria-label="Jump to section" value={i} onChange={(e) => go(Number(e.target.value))} className="h-9 w-full rounded-lg border border-neutral-500 bg-white px-2 text-sm text-neutral-900">
             <option value={-1}>Cover</option>
             {groups.map((g) => <optgroup key={g.name} label={g.label}>{sections.map((x, n) => x.group === g.name && <option key={x.id} value={n}>{x.label}</option>)}</optgroup>)}
           </select>
-        </div>
+        </nav>
 
         <div className="flex min-h-0 flex-1">
           <nav aria-label="Documentation" className="hidden w-60 shrink-0 overflow-y-auto border-r border-neutral-200 p-4 md:block">
             {groups.map((g) => (
               <div key={g.name} className="mb-6">
-                <button onClick={() => go(sections.findIndex((x) => x.group === g.name))} className="mb-2 flex items-center gap-2 px-2 text-[11px] font-semibold uppercase tracking-wider text-neutral-400 hover:text-neutral-700"><span className="size-1.5 rounded-full" style={{ background: g.dot }} />{g.label}</button>
+                <button onClick={() => go(sections.findIndex((x) => x.group === g.name))} className="mb-2 flex items-center gap-2 px-2 text-[11px] font-semibold uppercase tracking-wider text-neutral-500 hover:text-neutral-700"><span className="size-1.5 rounded-full" style={{ background: g.dot }} />{g.label}</button>
                 <ul className="space-y-0.5">
                   {sections.map((sl, n) => sl.group === g.name && (
                     <li key={sl.id}><a href={`#${sl.id}`} onClick={(e) => { e.preventDefault(); go(n); }} aria-current={n === i ? "page" : undefined} className={`block rounded-md px-2 py-1.5 text-sm transition-colors ${n === i ? "bg-green-50 font-medium text-green-800" : "text-neutral-600 hover:bg-neutral-100"}`}>{sl.label}</a></li>
@@ -184,17 +190,17 @@ export function DocsDeck() {
                 </ul>
               </div>
             ))}
-            <p className="mt-8 flex items-center gap-2 px-2 text-xs text-neutral-400"><span className="rounded border border-neutral-200 px-1.5 py-0.5 font-mono">v1.0</span><span className="rounded bg-green-50 px-1.5 py-0.5 text-green-700">Live</span></p>
+            <p className="mt-8 flex items-center gap-2 px-2 text-xs text-neutral-500"><span className="rounded border border-neutral-200 px-1.5 py-0.5 font-mono">v1.0</span><span className="rounded bg-green-50 px-1.5 py-0.5 text-green-700">Live</span></p>
           </nav>
 
           <div className="relative flex min-w-0 flex-1 flex-col">
-            <div ref={main} onWheel={onWheel} className="min-h-0 flex-1 overflow-y-auto">
+            <div ref={main} id="main" role="main" tabIndex={0} aria-label="Documentation section" onWheel={onWheel} className="min-h-0 flex-1 overflow-y-auto focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-neutral-600">
               <AnimatePresence mode="wait">
                 {s ? (
                   <motion.article key={s.id} initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -12 }} transition={{ duration: 0.25 }} className="mx-auto max-w-3xl px-5 py-10 md:px-10">
                     <div className="flex items-center justify-between">
                       <span className={`rounded-md px-2 py-1 text-[11px] font-semibold uppercase tracking-wider ${s.group === "Pitch" ? "bg-green-50 text-green-700" : "bg-neutral-100 text-neutral-700"}`}>{groupLabel(s.group)}</span>
-                      <span className="font-mono text-xs text-neutral-400">{i + 1} / {total}</span>
+                      <span className="font-mono text-xs text-neutral-500">{i + 1} / {total}</span>
                     </div>
                     <h1 className="mt-4 text-3xl font-semibold tracking-tight sm:text-4xl">{s.title}</h1>
                     <div className="mt-6 border-t border-neutral-200 pt-8">{s.body}</div>
@@ -205,7 +211,7 @@ export function DocsDeck() {
                       <div className="flex justify-center gap-2 text-xs"><span className="rounded-md border border-neutral-200 px-2 py-0.5 font-mono">v1.0</span><span className="rounded-md bg-green-50 px-2 py-0.5 text-green-700">Live</span></div>
                       <h1 className="mt-5 text-5xl font-semibold tracking-tight sm:text-6xl">OBHASH SkillBridge</h1>
                       <p className="mx-auto mt-4 max-w-xl text-lg text-neutral-600">From CV to proven job-readiness. <strong className="text-neutral-900">AI coaches you, the score is earned without it.</strong></p>
-                      <p className="mt-4 text-xs text-neutral-400">{total} sections · scroll or use ↑ ↓ · press / to search</p>
+                      <p className="mt-4 text-xs text-neutral-600">{total} sections · scroll or use ↑ ↓ · press Ctrl K to search</p>
                       <div className="mt-6 flex flex-wrap justify-center gap-3">
                         <button onClick={() => go(0)} className="rounded-lg bg-neutral-900 px-5 py-2.5 text-sm font-medium text-white">View pitch deck</button>
                         <button onClick={() => go(firstTech)} className="rounded-lg border border-neutral-200 bg-white px-5 py-2.5 text-sm font-medium">Technical docs</button>
@@ -218,14 +224,14 @@ export function DocsDeck() {
 
             <footer className="flex h-12 shrink-0 items-center justify-between gap-3 border-t border-neutral-200 px-4 text-sm sm:px-6">
               <button onClick={() => go(i - 1)} disabled={i < 0} className="truncate text-neutral-500 hover:text-neutral-900 disabled:opacity-30">↑ {i > 0 ? sections[i - 1].label : "Previous"}</button>
-              <div className="hidden gap-1 lg:flex">
-                {sections.map((sl, n) => <button key={sl.id} aria-label={sl.label} title={sl.label} onClick={() => go(n)} className="h-1.5 rounded-full transition-all" style={{ width: n === i ? 18 : 6, background: n === i ? G : sl.group === "Pitch" ? "#d4d4d4" : "#e5e5e5" }} />)}
+              <div className="hidden lg:flex">
+                {sections.map((sl, n) => <button key={sl.id} aria-label={sl.label} title={sl.label} onClick={() => go(n)} aria-current={n === i ? "true" : undefined} className="grid h-6 min-w-6 place-items-center"><span className="h-1.5 rounded-full transition-all" style={{ width: n === i ? 18 : 6, background: n === i ? G : sl.group === "Pitch" ? "#d4d4d4" : "#e5e5e5" }} /></button>)}
               </div>
               <button onClick={() => go(i + 1)} disabled={i >= total - 1} className="truncate text-neutral-500 hover:text-neutral-900 disabled:opacity-30">{i < total - 1 ? sections[i + 1].label : "Next"} ↓</button>
             </footer>
           </div>
         </div>
-        {toast && <div role="status" className="fixed bottom-16 left-1/2 -translate-x-1/2 rounded-lg bg-neutral-900 px-4 py-2 text-sm text-white shadow-lg">{toast}</div>}
+        {toast && <div role="status" className="fixed bottom-16 left-1/2 -translate-x-1/2 rounded-lg bg-neutral-900 px-4 py-2 text-sm text-white shadow-lg"><p>{toast}</p></div>}
       </div>
 
       {/* Every section stacked: used for print/PDF, Markdown export and full-text search. */}

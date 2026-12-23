@@ -1,21 +1,34 @@
 "use client";
 
-import { useLayoutEffect, useRef } from "react";
+import { useLayoutEffect, useRef, useState } from "react";
 import { MotionConfig, useScroll, useSpring, motion } from "motion/react";
 import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import "./landing-v4.css";
 import { Header, Hero } from "./hero";
+import { Film } from "./film";
 import { Panels, Part2 } from "./panels";
 
 gsap.registerPlugin(ScrollTrigger);
 
 export function LandingV4() {
   const root = useRef<HTMLDivElement>(null);
+  // Movement that never stops by itself (hero cubes, logo rows). WCAG 2.2.2: people must be able to pause it.
+  const ambient = useRef(new Set<gsap.core.Tween>());
+  const pausedRef = useRef(false);
+  const [paused, setPaused] = useState(false);
+  const toggleMotion = () => {
+    const next = !paused;
+    pausedRef.current = next;
+    setPaused(next);
+    ambient.current.forEach((t) => t.paused(next));
+  };
   const { scrollYProgress } = useScroll();
   const progress = useSpring(scrollYProgress, { stiffness: 140, damping: 28, mass: 0.2 });
 
   useLayoutEffect(() => {
+    const endless = ambient.current;
+    const keep = (t: gsap.core.Tween) => { endless.add(t); t.paused(pausedRef.current); return t; };
     const fit = () => {
       const pn = root.current?.querySelector<HTMLElement>("[data-panel]");
       if (!pn || !root.current) return;
@@ -33,7 +46,7 @@ export function LandingV4() {
       // Hero: floating cubes, scroll parallax, mouse tilt.
       if (wide) {
         q("[data-cube]").forEach((el, i) => {
-          gsap.to(el, { y: -14, duration: 3 + i * 0.4, ease: "sine.inOut", yoyo: true, repeat: -1, delay: -i * 0.9 });
+          keep(gsap.to(el, { y: -14, duration: 3 + i * 0.4, ease: "sine.inOut", yoyo: true, repeat: -1, delay: -i * 0.9 }));
           const sp = Number((el as HTMLElement).dataset.speed ?? 0.5);
           gsap.to(el, { yPercent: -60 * sp, ease: "none", scrollTrigger: { trigger: "[data-hero]", start: "top top", end: "bottom top", scrub: 0.6 } });
         });
@@ -50,7 +63,9 @@ export function LandingV4() {
     });
 
     mm.add({ ok: "(prefers-reduced-motion: no-preference)", wide: "(min-width: 901px)" }, (ctx) => {
-      const { wide } = ctx.conditions as { wide: boolean };
+      const { ok, wide } = ctx.conditions as { ok: boolean; wide: boolean };
+      // gsap runs this when either condition matches, so reduced motion has to be checked here.
+      if (!ok) return;
       const q = gsap.utils.selector(root);
 
       // Section heads rise in.
@@ -63,9 +78,15 @@ export function LandingV4() {
         gsap.from(el, { y: 36, opacity: 0, duration: 0.9, ease: "power3.out", scrollTrigger: { trigger: el, start: "top 88%" } });
       });
 
-      // Statements: words light up as you scroll.
+      // Product film: lies tilted back below the hero, then stands up and fills the screen as it pins (pinning is CSS sticky).
+      q("[data-film-frame]").forEach((el) => {
+        gsap.fromTo(el, { transformOrigin: "50% 0%", transformPerspective: 1400, rotationX: wide ? 32 : 14, scale: wide ? 0.7 : 0.9 }, { rotationX: 0, scale: 1, ease: "none", scrollTrigger: { trigger: "[data-film]", start: "top bottom", end: wide ? "top top" : "top 35%", scrub: 0.6 } });
+      });
+      gsap.fromTo("[data-film-glow]", { yPercent: 18, opacity: 0 }, { yPercent: -10, opacity: 0.75, ease: "none", scrollTrigger: { trigger: "[data-film]", start: "top 80%", end: "bottom bottom", scrub: true } });
+
+      // Statements: words light up as you scroll. Green words only slide in: dimmed, they fall below 3:1 contrast.
       q("[data-say]").forEach((el) => {
-        gsap.fromTo(el.querySelectorAll(".w"), { opacity: 0.14, y: 10 }, { opacity: 1, y: 0, ease: "none", stagger: 0.1, scrollTrigger: { trigger: el, start: "top 82%", end: "bottom 48%", scrub: 0.5 } });
+        gsap.fromTo(el.querySelectorAll(".w"), { opacity: (_, w: Element) => (w.closest(".gt, .gt-d") ? 1 : 0.6), y: 10 }, { opacity: 1, y: 0, ease: "none", stagger: 0.1, scrollTrigger: { trigger: el, start: "top 82%", end: "bottom 48%", scrub: 0.5 } });
       });
 
       // Product panels: cards fly together while scrolling, cursor glides in.
@@ -126,7 +147,7 @@ export function LandingV4() {
       q("[data-mq]").forEach((row) => {
         const dir = (row as HTMLElement).dataset.mq === "r" ? 1 : -1;
         const tracks = row.querySelectorAll(".mq-t");
-        loops.push(gsap.fromTo(tracks, { xPercent: dir === -1 ? 0 : -100 }, { xPercent: dir === -1 ? -100 : 0, duration: 40, ease: "none", repeat: -1 }));
+        loops.push(keep(gsap.fromTo(tracks, { xPercent: dir === -1 ? 0 : -100 }, { xPercent: dir === -1 ? -100 : 0, duration: 40, ease: "none", repeat: -1 })));
       });
       ScrollTrigger.create({
         onUpdate: (self) => {
@@ -141,7 +162,7 @@ export function LandingV4() {
 
     const refresh = () => ScrollTrigger.refresh();
     window.addEventListener("load", refresh);
-    return () => { window.removeEventListener("load", refresh); window.removeEventListener("resize", fit); mm.revert(); };
+    return () => { window.removeEventListener("load", refresh); window.removeEventListener("resize", fit); mm.revert(); endless.clear(); };
   }, []);
 
   return (
@@ -149,8 +170,7 @@ export function LandingV4() {
       <div ref={root} className="lv4">
         <motion.div aria-hidden="true" style={{ scaleX: progress, transformOrigin: "0 50%", position: "fixed", left: 0, right: 0, top: 0, height: 3, background: "#15803d", zIndex: 60 }} />
         <Header />
-        <Hero />
-        <main id="main"><Panels /><Part2 /></main>
+        <main id="main"><Hero /><Film paused={paused} /><Panels /><Part2 paused={paused} onToggle={toggleMotion} /></main>
       </div>
     </MotionConfig>
   );

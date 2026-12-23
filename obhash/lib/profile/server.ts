@@ -1,8 +1,27 @@
 import "server-only";
 import { Prisma } from "@/lib/generated/prisma/client";
+import { ADDED_BY_YOU, CV_CONSENT_VERSION, OWN_EVIDENCE, withoutCvQuotes } from "@/lib/cv/consent";
 import { db } from "@/lib/prisma";
+import type { AiTextChoice } from "@/lib/profile/ai-text";
 import type { ProfileData, SavedProfile, SavedResults } from "@/lib/profile/schema";
 import type { AssessmentResult } from "@/store/types";
+
+/**
+ * Changes when a profile is deleted and made again, or when CV consent is given or withdrawn. A page left open since
+ * before that still has the old version, so its copy is refused instead of bringing deleted data back.
+ */
+const profileVersion = (r: { createdAt: Date; cvConsentAt: Date | null; cvConsentWithdrawnAt: Date | null }) =>
+  [r.createdAt, r.cvConsentAt, r.cvConsentWithdrawnAt].map((d) => d?.getTime() ?? 0).join(".");
+const VERSION_FIELDS = { createdAt: true, cvConsentAt: true, cvConsentWithdrawnAt: true } as const;
+
+/** Held until the transaction ends, so a save and a consent change can't slip in between each other's check and write */
+const lockProfile = (tx: Prisma.TransactionClient, authUserId: string) =>
+  tx.$executeRaw`SELECT 1 FROM "LearnerProfile" WHERE "authUserId" = ${authUserId} FOR UPDATE`;
+
+/** The browser's copy is based on a profile that was deleted, or on CV consent that has changed since */
+export class StaleProfile extends Error {}
+/** No saved age confirmation, and none in this request */
+export class AgeNotConfirmed extends Error {}
 
 const json = (v: object | null) => (v === null ? Prisma.DbNull : (v as Prisma.InputJsonObject));
 
@@ -25,12 +44,15 @@ export async function readProfile(authUserId: string): Promise<SavedProfile | nu
   }
   return {
     results,
+    version: profileVersion(row),
+    askConsent: row.cvConsent && row.cvConsentVersion !== CV_CONSENT_VERSION,
     profile: {
       name: row.name, status: row.status as ProfileData["profile"]["status"], education: row.education,
       weeklyHours: row.weeklyHours, language: row.language,
     },
     targetRoleId: row.targetRoleId,
     cvConsent: row.cvConsent,
+    ageConfirmed: !!row.ageConfirmedAt,
     cvProfile: row.cvProfile as ProfileData["cvProfile"],
     cvFile: row.cvFile as ProfileData["cvFile"],
     skillOrder: (row.skillOrder ?? {}) as Record<string, string[]>,
@@ -38,29 +60,173 @@ export async function readProfile(authUserId: string): Promise<SavedProfile | nu
   };
 }
 
-/** Replaces the learner's saved profile and skills in one transaction. */
-export async function saveProfile(authUserId: string, d: ProfileData): Promise<void> {
+/** Throws when this copy may not be saved. Without a version (a new profile, or a page from before versions) it is not checked. */
+function checkCopy(d: ProfileData, was: Parameters<typeof profileVersion>[0] & { ageConfirmedAt: Date | null } | null) {
+  if (d.version && (!was || profileVersion(was) !== d.version)) throw new StaleProfile();
+  if (!was?.ageConfirmedAt && !d.ageConfirmed) throw new AgeNotConfirmed();
+}
+
+/** The same check before anything else is touched, such as an older CV file */
+export async function checkSavable(authUserId: string, d: ProfileData): Promise<void> {
+  checkCopy(d, await db().learnerProfile.findUnique({ where: { authUserId }, select: { ...VERSION_FIELDS, ageConfirmedAt: true } }));
+}
+
+/** Replaces the learner's saved profile and skills in one transaction and returns its version. keepSavedFile leaves the saved CV file as it is. */
+export async function saveProfile(authUserId: string, d: ProfileData, keepSavedFile = false): Promise<string> {
   const { skillOrder, ...rest } = d;
   const fields = {
-    ...rest.profile, targetRoleId: d.targetRoleId, cvConsent: d.cvConsent, cvProfile: json(d.cvProfile), cvFile: json(d.cvFile),
+    ...rest.profile, targetRoleId: d.targetRoleId, cvConsent: d.cvConsent, cvProfile: json(d.cvProfile),
+    ...(!keepSavedFile && { cvFile: json(d.cvFile) }),
     // Left out by a page opened before the release: keep what is saved.
     ...(skillOrder !== undefined && { skillOrder: skillOrder as Prisma.InputJsonObject }),
   };
-  const skills = d.confirmedSkills.map((s, position) => ({ ...s, position }));
-  await db().$transaction(async (tx) => {
-    const { id } = await tx.learnerProfile.upsert({
-      where: { authUserId }, create: { authUserId, ...fields }, update: fields, select: { id: true },
+  return db().$transaction(async (tx) => {
+    await lockProfile(tx, authUserId);
+    const was = await tx.learnerProfile.findUnique({ where: { authUserId }, select: { ...VERSION_FIELDS, cvConsent: true, ageConfirmedAt: true } });
+    checkCopy(d, was);
+    const now = new Date();
+    const withdrawn = !!was?.cvConsent && !d.cvConsent;
+    // A page from before versions showed the older wording, so its consent gets no wording version and is asked again.
+    // Dates come from this server's clock and only when something changes: an older consent without a date stays without one.
+    const stamps = {
+      ...(d.cvConsent && !was?.cvConsent && { cvConsentAt: now, cvConsentVersion: d.version === undefined ? null : CV_CONSENT_VERSION, cvConsentWithdrawnAt: null }),
+      ...(withdrawn && { cvConsentWithdrawnAt: now }),
+      ...(d.ageConfirmed && !was?.ageConfirmedAt && { ageConfirmedAt: now }),
+    };
+    const { id, ...row } = await tx.learnerProfile.upsert({
+      where: { authUserId }, create: { authUserId, ...fields, ...stamps }, update: { ...fields, ...stamps }, select: { ...VERSION_FIELDS, id: true },
     });
+    const skills = (withdrawn ? withoutCvQuotes(d.confirmedSkills) : d.confirmedSkills).map((s, position) => ({ ...s, position }));
     await tx.learnerSkill.deleteMany({ where: { learnerId: id } });
     if (skills.length) await tx.learnerSkill.createMany({ data: skills.map((s) => ({ ...s, learnerId: id })) });
+    return profileVersion(row);
   });
 }
 
-/** Deletes the profile and its skills. Returns the kept CV file's path, so the caller can delete that too. */
-export async function deleteProfile(authUserId: string): Promise<string | null> {
+/** True when the learner has closed their account. Its data must not be used until they reopen it. */
+export async function isClosed(authUserId: string): Promise<boolean> {
+  const row = await db().learnerProfile.findUnique({ where: { authUserId }, select: { deletionRequestedAt: true } });
+  return !!row?.deletionRequestedAt;
+}
+
+/** Closes the account and keeps the first date if it is already closed. Returns false when there is no saved profile. */
+export async function closeAccount(authUserId: string): Promise<boolean> {
+  const { count } = await db().learnerProfile.updateMany({ where: { authUserId, deletionRequestedAt: null }, data: { deletionRequestedAt: new Date() } });
+  return count > 0 || isClosed(authUserId);
+}
+
+/** Reopens a closed account. Returns false when there is no saved profile. */
+export async function reopenAccount(authUserId: string): Promise<boolean> {
+  const { count } = await db().learnerProfile.updateMany({ where: { authUserId }, data: { deletionRequestedAt: null } });
+  return count > 0;
+}
+
+/** The CV file saved on the account's profile, if any */
+export async function savedCvFile(authUserId: string): Promise<ProfileData["cvFile"]> {
   const row = await db().learnerProfile.findUnique({ where: { authUserId }, select: { cvFile: true } });
-  await db().learnerProfile.deleteMany({ where: { authUserId } });
-  return (row?.cvFile as ProfileData["cvFile"])?.pathname ?? null;
+  return (row?.cvFile as ProfileData["cvFile"]) ?? null;
+}
+export const savedCvPath = async (authUserId: string) => (await savedCvFile(authUserId))?.pathname ?? null;
+
+/**
+ * Withdraws CV consent and removes what we read from the CV. Confirmed skills stay, without the lines quoted from it.
+ * Returns the version before (`was`) and after, null without a saved profile. A browser whose copy is not `was` is outdated.
+ */
+export async function withdrawCv(authUserId: string): Promise<{ was: string | null; version: string | null }> {
+  return db().$transaction(async (tx) => {
+    await lockProfile(tx, authUserId);
+    const row = await tx.learnerProfile.findUnique({ where: { authUserId }, select: { ...VERSION_FIELDS, id: true, cvConsent: true, cvProfile: true, cvFile: true } });
+    if (!row) return { was: null, version: null };
+    // Also dated when only data was left: the new version keeps an open page from saving it back.
+    const had = row.cvConsent || row.cvProfile || row.cvFile;
+    const now = await tx.learnerProfile.update({
+      where: { id: row.id },
+      data: { cvConsent: false, cvProfile: Prisma.DbNull, cvFile: Prisma.DbNull, ...(had && { cvConsentWithdrawnAt: new Date() }) },
+      select: VERSION_FIELDS,
+    });
+    await tx.learnerSkill.updateMany({ where: { learnerId: row.id, evidence: { notIn: OWN_EVIDENCE } }, data: { evidence: ADDED_BY_YOU } });
+    return { was: profileVersion(row), version: profileVersion(now) };
+  });
+}
+
+/**
+ * Dates a CV consent given now, to the current wording. Returns the new version, or null when there is no saved profile yet.
+ * Throws StaleProfile, and records nothing, when the page is out of date: its copy may hold a CV that was deleted since.
+ */
+export async function recordCvConsent(authUserId: string, pageVersion: string | null): Promise<string | null> {
+  return db().$transaction(async (tx) => {
+    await lockProfile(tx, authUserId);
+    const row = await tx.learnerProfile.findUnique({ where: { authUserId }, select: VERSION_FIELDS });
+    if (pageVersion && (!row || profileVersion(row) !== pageVersion)) throw new StaleProfile();
+    if (!row) return null;
+    return profileVersion(await tx.learnerProfile.update({
+      where: { authUserId },
+      data: { cvConsent: true, cvConsentAt: new Date(), cvConsentVersion: CV_CONSENT_VERSION, cvConsentWithdrawnAt: null },
+      select: VERSION_FIELDS,
+    }));
+  });
+}
+
+/** Erasing saved chats can touch many rows, and a busy database must not stop it half-way: it is all or nothing. */
+const ERASE = { maxWait: 5_000, timeout: 20_000 };
+
+/**
+ * Erases the learner's saved AI text: deletes what still waits here, and lists what may be in BigQuery for the daily job.
+ * Change or delete the profile first, in the same transaction: that makes a save in flight finish before this
+ * (lib/ai/request-log.ts), so its text is found here.
+ */
+async function eraseAiText(tx: Prisma.TransactionClient, authUserId: string) {
+  // The waiting rows go first. If the daily job is moving one, this waits for it, and the row then shows up as copied below.
+  // Separate queries, because each one sees what the job has saved by then.
+  const waiting = await tx.$queryRaw<{ requestId: string; batchId: string | null }[]>`
+    DELETE FROM "AiRequestText" t USING "AiRequestLog" l
+    WHERE l."id" = t."requestId" AND l."authUserId" = ${authUserId} RETURNING t."requestId", t."batchId"`;
+  // A row in a batch may already be in BigQuery, even if the job has not confirmed it yet.
+  const batchIds = [...new Set(waiting.flatMap((w) => w.batchId ?? []))];
+  const batches = batchIds.length ? await tx.aiTextBatch.findMany({ where: { id: { in: batchIds } }, select: { id: true, tableName: true } }) : [];
+  const tableOf = new Map(batches.map((b) => [b.id, b.tableName]));
+  const copied = await tx.aiRequestLog.findMany({ where: { authUserId, textTable: { not: null } }, select: { id: true, textTable: true } });
+  const erase = [
+    ...waiting.map((w) => ({ requestId: w.requestId, tableName: tableOf.get(w.batchId ?? "") })),
+    ...copied.map((c) => ({ requestId: c.id, tableName: c.textTable })),
+  ].flatMap(({ requestId, tableName }) => (tableName ? [{ requestId, tableName }] : []));
+  // Rows already listed, or already erased, stay as they are.
+  if (erase.length) await tx.aiTextErase.createMany({ data: erase, skipDuplicates: true });
+}
+
+/** Whether new assistant chats may be saved: "none" without a saved profile, when they never are. */
+export async function readAiTextChoice(authUserId: string): Promise<AiTextChoice> {
+  const row = await db().learnerProfile.findUnique({ where: { authUserId }, select: { aiTextOptOutAt: true } });
+  return !row ? "none" : row.aiTextOptOutAt ? "off" : "on";
+}
+
+/**
+ * Switches saving assistant chats on or off. Off also erases the saved ones, and on does not cancel that.
+ * Not part of the versioned profile save, so an open page stays up to date. Returns "none" when there is no saved profile.
+ */
+export async function setAiTextChoice(authUserId: string, choice: "on" | "off"): Promise<AiTextChoice> {
+  return db().$transaction(async (tx) => {
+    await lockProfile(tx, authUserId);
+    const row = await tx.learnerProfile.findUnique({ where: { authUserId }, select: { aiTextOptOutAt: true } });
+    if (!row) return "none";
+    // Switched off twice: the first date stays.
+    const aiTextOptOutAt = choice === "on" ? null : row.aiTextOptOutAt ?? new Date();
+    await tx.learnerProfile.update({ where: { authUserId }, data: { aiTextOptOutAt }, select: { id: true } });
+    if (choice === "off") await eraseAiText(tx, authUserId);
+    return choice;
+  }, ERASE);
+}
+
+/**
+ * Deletes the profile with its skills, test results and test sessions, erases saved assistant chats, and takes the user
+ * out of the basic facts about AI requests. Delete the CV files first: the saved path is lost here.
+ */
+export async function deleteProfile(authUserId: string): Promise<void> {
+  await db().$transaction(async (tx) => {
+    await tx.learnerProfile.deleteMany({ where: { authUserId } }); // first, see eraseAiText
+    await eraseAiText(tx, authUserId);
+    await tx.aiRequestLog.updateMany({ where: { authUserId }, data: { authUserId: null } });
+  }, ERASE);
 }
 
 /** Keeps the latest attempt of one test. Returns false when the user has no saved profile to attach it to. */

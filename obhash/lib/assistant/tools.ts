@@ -85,9 +85,8 @@ export const tools = {
 export type AssistantTools = InferUITools<typeof tools>;
 export type AssistantMessage = UIMessage<never, UIDataTypes, AssistantTools>;
 
-/** What the browser tells the server about the learner for each request. */
+/** What the browser tells the server about the learner for each request. Never their name: the model does not need it. */
 export interface AssistantContext {
-  name: string;
   page: string;
   targetRole: string | null;
   /** Whether the target role has a test yet. False: the test is being prepared. */

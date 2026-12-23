@@ -3,15 +3,17 @@
 import { itemMotion, motion, Presence } from "@/components/app/motion";
 import { useState } from "react";
 import { BadgeCheckIcon } from "lucide-react";
-import { DemoBadge, PageHeader } from "@/components/app/ui-bits";
+import { DemoBadge, PAGE_TITLE_ID, PageHeader } from "@/components/app/ui-bits";
 import { SkillChip } from "@/components/next-v1/skill-chip";
 import { useMySkills } from "@/components/next-v1/use-my-skills";
 import { Button } from "@/components/ui/button";
+import { ConfirmDialog } from "@/components/app/confirm-dialog";
 import { Dialog, DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogTitle } from "@/components/ui/dialog";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Switch } from "@/components/ui/switch";
 import { Textarea } from "@/components/ui/textarea";
+import { focusSoon } from "@/lib/focus-soon";
 import { useLearnerStore } from "@/store/client/learner-store";
 import { usePortfolio } from "@/store/queries";
 
@@ -20,6 +22,7 @@ export default function PortfolioPage() {
   const mine = useMySkills();
   const { settings, setSettings, addedPortfolio: added, addPortfolioItem, removePortfolioItem } = useLearnerStore();
   const [open, setOpen] = useState(false);
+  const [removing, setRemoving] = useState<{ id: string; title: string } | null>(null);
   const [title, setTitle] = useState("");
   const [summary, setSummary] = useState("");
   const [skills, setSkills] = useState("");
@@ -48,12 +51,12 @@ export default function PortfolioPage() {
       <div className="mb-5 flex items-center justify-between gap-4 border bg-card p-4">
         <div>
           <Label htmlFor="pf-share" className="text-sm font-medium">Share with employers I approve</Label>
-          <p className="text-xs text-muted-foreground">Approved employers see these pieces next to your verified scores.</p>
+          <p id="pf-share-hint" className="text-xs text-muted-foreground">Approved employers see these pieces next to your verified scores.</p>
         </div>
-        <Switch id="pf-share" checked={settings.employerVisibility} onCheckedChange={(v) => setSettings({ employerVisibility: v })} />
+        <Switch id="pf-share" aria-describedby="pf-share-hint" checked={settings.employerVisibility} onCheckedChange={(v) => setSettings({ employerVisibility: v })} />
       </div>
 
-      {portfolio.isLoading && <p className="text-sm text-muted-foreground">Loading</p>}
+      <div aria-live="polite" aria-atomic="true">{portfolio.isLoading && <p className="text-sm text-muted-foreground">Loading</p>}</div>
       <ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
         <Presence>
         {all.map((p) => (
@@ -69,13 +72,19 @@ export default function PortfolioPage() {
             <div className="mt-auto flex items-center justify-between">
               <p className="text-xs text-muted-foreground">{p.date}</p>
               {p.id.startsWith("local-") && (
-                <button type="button" onClick={() => removePortfolioItem(p.id)} className="text-xs text-muted-foreground underline underline-offset-2 hover:text-destructive">Remove</button>
+                <button type="button" onClick={() => setRemoving({ id: p.id, title: p.title })} aria-label={`Remove ${p.title}`} className="text-xs text-muted-foreground underline underline-offset-2 hover:text-destructive">Remove</button>
               )}
             </div>
           </motion.li>
         ))}
         </Presence>
       </ul>
+
+      <ConfirmDialog
+        open={!!removing} onOpenChange={(o) => { if (!o) setRemoving(null); }} title="Remove this work sample?" action="Remove"
+        text={`"${removing?.title ?? ""}" will be deleted from this browser. It cannot be undone.`}
+        onConfirm={() => { if (!removing) return; removePortfolioItem(removing.id); focusSoon(PAGE_TITLE_ID); }}
+      />
 
       <Dialog open={open} onOpenChange={setOpen}>
         <DialogContent>

@@ -75,7 +75,7 @@ const Pill = ({ s }: { s: "Live" | "Demo" | "Next" | "Later" }) => {
   const c = { Live: "bg-green-50 text-green-700", Demo: "bg-amber-50 text-amber-700", Next: "bg-blue-50 text-blue-700", Later: "bg-neutral-100 text-neutral-600" }[s];
   return <span className={`whitespace-nowrap rounded px-1.5 py-0.5 text-[11px] font-semibold ${c}`}>{s}</span>;
 };
-export const LiveTag = () => <span className="ml-2 inline-flex items-center gap-1 rounded bg-green-50 px-1.5 py-0.5 align-middle text-[11px] font-semibold text-green-700"><span className="size-1.5 animate-pulse rounded-full bg-green-500" />from app data</span>;
+export const LiveTag = () => <span className="ml-2 inline-flex items-center gap-1 rounded bg-green-50 px-1.5 py-0.5 align-middle text-[11px] font-semibold text-green-700"><span className="size-1.5 rounded-full bg-green-500" />from app data</span>;
 
 /* ---------- diagrams (inline SVG) ---------- */
 function Box({ x, y, w, h, t, s, dark }: { x: number; y: number; w: number; h: number; t: string; s?: string; dark?: boolean }) {
@@ -358,7 +358,7 @@ export const sections: Section[] = [
     <Rows items={[
       ["Authentication", "Today: Continue with Google button that signs in a demo learner. Stage 2: real Google sign-in with Better Auth."],
       ["Authorisation", "CASL roles (learner, institution admin, employer, admin), checked on the server for every route."],
-      ["Test integrity", "Tab switches, pastes and an optional in-browser face count are flagged, never auto-failed."],
+      ["Test integrity", "Tab switches and pastes are flagged, never auto-failed."],
       ["Data protection", "Public links are opt-in and can be turned off."],
       ["Partner access", "Invitation only, expires after 7 days, every role change logged."],
     ]} />

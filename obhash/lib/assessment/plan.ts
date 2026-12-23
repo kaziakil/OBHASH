@@ -9,6 +9,8 @@ export const BATCH_TOTALS = { A: [2, 6, 10, 14, 18], B: [5, 10, 15, 18] } as con
 export type Form = keyof typeof BATCH_TOTALS;
 export const FORM_SIZE = { A: 18, B: 18 } as const;
 export const DURATION_MINUTES = 20;
+/** Once this much time or less is left, the learner can add the same amount again, as often as they need (WCAG 2.2.1) */
+export const EXTEND_MINUTES = 5;
 
 export type PrepStatus = "generating" | "ready" | "failed";
 

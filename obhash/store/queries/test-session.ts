@@ -3,7 +3,7 @@
 // Runs one AI-free test against the server: it keeps the questions, the order, the answers and the clock.
 // The browser only ever holds the questions the learner has already reached.
 import { useCallback, useEffect, useRef, useState } from "react";
-import { getTestQuestion, saveTestAnswer, startTestSession, submitTestSession, TestApiError } from "@/store/api";
+import { extendTestSession, getTestQuestion, saveTestAnswer, startTestSession, submitTestSession, TestApiError } from "@/store/api";
 import type { AssessmentResult, TestQuestion, TestQuestionResponse, TestSessionState } from "@/store/types";
 
 type Answer = string | number;
@@ -35,6 +35,8 @@ export function useTestSession({ roleId, form, enabled, onResult }: Options) {
   const [flagged, setFlagged] = useState<number[]>([]);
   const [waiting, setWaiting] = useState(false);
   const [busy, setBusy] = useState(false);
+  /** How many times the learner moved to another question; the page moves focus when it changes */
+  const [moves, setMoves] = useState(0);
   const [error, setError] = useState<string | null>(null);
   const [now, setNow] = useState(() => Date.now());
   const [frozenMs, setFrozenMs] = useState<number | null>(null);
@@ -115,6 +117,21 @@ export function useTestSession({ roleId, form, enabled, onResult }: Options) {
       setError((e as Error).message);
     }
   }, [take]);
+
+  /** Adds time near the end. Resolves to the time left, or null when it failed. */
+  const extend = useCallback(async (): Promise<number | null> => {
+    const s = live.current.session;
+    if (!s) return null;
+    try {
+      const next = await extendTestSession(s.sessionId);
+      apply(next);
+      setFrozenMs((f) => (f === null ? null : f + Date.parse(next.deadline) - Date.parse(s.deadline)));
+      return Date.parse(next.deadline) - Date.parse(next.serverNow);
+    } catch (e) {
+      setError((e as Error).message);
+      return null;
+    }
+  }, [apply]);
 
   // Start or resume
   useEffect(() => {
@@ -207,7 +224,7 @@ export function useTestSession({ roleId, form, enabled, onResult }: Options) {
   const unlocked = session?.unlocked ?? 0;
 
   return {
-    session, phase, blocked, error, busy, waiting, index, total, unlocked, remainingMs, counts, flagged,
+    session, phase, blocked, error, busy, moves, waiting, index, total, unlocked, remainingMs, counts, flagged,
     question: waiting ? undefined : questions[index],
     answer: answers[index],
     answers,
@@ -218,13 +235,15 @@ export function useTestSession({ roleId, form, enabled, onResult }: Options) {
     toggleFlag: () => setFlagged((f) => (f.includes(index) ? f.filter((x) => x !== index) : [...f, index])),
     onPaste: () => setCounts((c) => ({ ...c, pastes: c.pastes + 1 })),
     /** Sends this answer (or a skip) and opens the next question */
-    next: () => run(async () => { if (await save(index, true)) await open(index + 1); }),
+    next: () => run(async () => { if (await save(index, true)) { await open(index + 1); setMoves((m) => m + 1); } }),
     /** Opens a question already reached, saving the current answer first */
     goTo: (n: number) => run(async () => {
       if (n < 0 || n >= unlocked || n === index) return;
       if (!waiting && !(await save(index))) return;
       await open(n);
+      setMoves((m) => m + 1);
     }),
+    extend,
     submit,
   };
 }

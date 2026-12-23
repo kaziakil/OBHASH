@@ -81,7 +81,7 @@ export default function DashboardPage() {
                     <p className="mt-4 text-sm text-muted-foreground">Your weekly chart appears once you have a path.</p>
                   ) : (
                     <div className="relative mt-4 flex h-28 items-end gap-2 border-b" role="img" aria-label={`Hours per week: ${hours.map((h, i) => `week ${i + 1}, ${h.toFixed(1)}`).join("; ")}. Goal ${goal} hours.`}>
-                      <div className="absolute inset-x-0 border-t border-dashed border-primary" style={{ bottom: `${(goal / maxH) * 100}%` }} aria-hidden />
+                      <div className="absolute inset-x-0 border-t-2 border-dashed border-foreground" style={{ bottom: `${(goal / maxH) * 100}%` }} aria-hidden />
                       {hours.map((h, i) => (
                         <div key={i} className="flex h-full flex-1 flex-col items-center justify-end gap-1">
                           <span className="text-[10px] text-muted-foreground">{h ? h.toFixed(1) : "–"}</span>

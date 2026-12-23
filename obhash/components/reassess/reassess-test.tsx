@@ -9,6 +9,7 @@ import {
   Dialog, DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogTitle,
 } from "@/components/ui/dialog";
 import { DemoBadge, PageHeader } from "@/components/app/ui-bits";
+import { QuestionTitle, TimeWarning } from "@/components/app/test-a11y";
 import { cn } from "@/lib/utils";
 import type { useTestSession } from "@/store/queries/test-session";
 
@@ -64,7 +65,7 @@ export function ReassessTest({ test: t, skillName }: Props) {
       </div>
 
       <div className="grid gap-4 md:grid-cols-[1fr_200px]">
-        <section className="border bg-card p-4 sm:p-6" aria-labelledby="q-prompt">
+        <section className="border bg-card p-4 sm:p-6" aria-labelledby={q && !waiting ? "q-prompt" : undefined}>
           {waiting || !q ? (
             <div role="status" className="flex items-start gap-3 py-6 text-sm">
               <Loader2 className="mt-0.5 size-4 shrink-0 animate-spin text-primary" aria-hidden />
@@ -74,9 +75,10 @@ export function ReassessTest({ test: t, skillName }: Props) {
           <p className="text-xs uppercase tracking-wide text-muted-foreground">
             {skillName(q.skillId)} · {q.type === "mcq" ? "Multiple choice" : q.type === "short" ? "Short answer" : "Practical"} · {q.points} pt
           </p>
-          <h2 id="q-prompt" className="mt-2 font-heading text-lg font-semibold">{q.prompt}</h2>
+          {/* +1: the first question takes focus too, because the start button it replaces is gone. */}
+          <QuestionTitle id="q-prompt" number={index + 1} total={total} moves={t.moves + 1} questionId={q.id} className="mt-2 scroll-mt-20 font-heading text-lg font-semibold">{q.prompt}</QuestionTitle>
           {q.type === "mcq" ? (
-            <fieldset className="mt-4 space-y-2">
+            <fieldset className="mt-4 space-y-2" aria-describedby="q-prompt">
               <legend className="sr-only">Choose one answer</legend>
               {q.options?.map((opt, i) => (
                 <label key={i} className={cn("flex cursor-pointer items-start gap-3 border p-3 text-sm has-[:focus-visible]:ring-3 has-[:focus-visible]:ring-ring/50", t.answer === i && "border-primary bg-primary/5")}>
@@ -96,6 +98,7 @@ export function ReassessTest({ test: t, skillName }: Props) {
               <label htmlFor={`ans-${index}`} className="sr-only">Your answer</label>
               <Textarea
                 id={`ans-${index}`}
+                aria-describedby="q-prompt"
                 rows={q.type === "practical" ? 9 : 5}
                 value={String(t.answer ?? "")}
                 onChange={(e) => t.setAnswer(e.target.value)}
@@ -146,6 +149,8 @@ export function ReassessTest({ test: t, skillName }: Props) {
           {t.error && !confirmOpen && <p role="alert" className="text-xs text-destructive">{t.error}</p>}
         </aside>
       </div>
+
+      <TimeWarning remainingMs={remainingMs} extend={t.extend} disabled={scoring} />
 
       <Dialog open={confirmOpen} onOpenChange={setConfirmOpen}>
         <DialogContent>

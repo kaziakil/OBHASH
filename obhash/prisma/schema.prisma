@@ -1,4 +1,4 @@
-// Profile data and the skill list only. Tests, progress, portfolio and settings still live in the browser.
+// Profiles, skills, roles and tests. Learning progress, portfolio and settings still live in the browser.
 // Accounts belong to Neon Auth (schema neon_auth); Prisma must never manage those tables.
 
 generator client {
@@ -27,6 +27,16 @@ model LearnerProfile {
   cvFile       Json?
   /// The learner's own skill order for each role: { "role id": ["skill id", ...] }. Never changes the score.
   skillOrder   Json?
+  /// Set when the learner closes their account, cleared when they reopen it. Nothing deletes closed accounts yet.
+  deletionRequestedAt  DateTime?
+  /// When cvConsent last became true, and which wording was shown (lib/cv/consent.ts). Empty for consents given before this was recorded.
+  cvConsentAt          DateTime?
+  cvConsentVersion     String?
+  cvConsentWithdrawnAt DateTime?
+  /// When the learner's "I am 16 or older" first reached the server
+  ageConfirmedAt       DateTime?
+  /// When the learner switched off saving assistant chats. Empty means chats are saved (lib/ai/request-log.ts).
+  aiTextOptOutAt       DateTime?
   createdAt    DateTime       @default(now())
   updatedAt    DateTime       @updatedAt
   skills       LearnerSkill[]
@@ -186,4 +196,95 @@ model TestSession {
   submittedAt  DateTime?
 
   @@index([learnerId, roleId, form])
+}
+
+/// A message from the contact form, for the team to read and answer. Written only by app/api/contact/route.ts;
+/// nothing in the app reads messages back.
+model ContactMessage {
+  id        String    @id @default(uuid(7))
+  name      String
+  email     String
+  /// learner | university | employer | problem
+  topic     String
+  message   String
+  createdAt DateTime  @default(now())
+  /// Set by the team once it has been answered
+  handledAt DateTime?
+
+  @@index([createdAt])
+  @@index([email, createdAt])
+}
+
+/// Basic facts about one AI call, never what was asked or answered. Written only by lib/ai/request-log.ts.
+/// Not AiRequest, which is the rate limit's own short-lived count.
+model AiRequestLog {
+  /// The request ID, the same one as in AiRequestText and BigQuery
+  id             String         @id @default(uuid(7))
+  /// Neon Auth user id, only when they have a saved profile. Emptied when the learner deletes their data.
+  authUserId     String?
+  /// assistant | cv | question_writing
+  feature        String
+  requestedModel String
+  /// The model that answered, which can be a fallback
+  usedModel      String?
+  inputTokens    Int?
+  outputTokens   Int?
+  durationMs     Int
+  /// ok | error | aborted | unusable (it answered, but we could not use the answer)
+  status         String
+  finishReason   String?
+  /// The error's type, never its message: that can hold what was sent
+  errorType      String?
+  statusCode     Int?
+  /// production | preview | development
+  environment    String
+  /// The BigQuery table its text was copied to. Empty when no text was saved or it is still waiting.
+  textTable      String?
+  createdAt      DateTime       @default(now())
+  text           AiRequestText?
+
+  @@index([createdAt])
+  @@index([feature, createdAt])
+  @@index([authUserId, createdAt])
+}
+
+/// Question and answer text waiting for the daily copy to BigQuery, then deleted from here. Never CV text.
+model AiRequestText {
+  requestId String       @id
+  request   AiRequestLog @relation(fields: [requestId], references: [id], onDelete: Cascade)
+  /// Cleaned by lib/ai/clean-text.ts, as is output
+  input     String
+  output    String
+  /// The AiTextBatch copying it. Not a foreign key. Empty until a copy starts.
+  batchId   String?
+  createdAt DateTime     @default(now())
+
+  @@index([batchId, createdAt])
+}
+
+/// One copy of waiting text to BigQuery. The job ID there is made from this id, so a repeated copy adds nothing twice.
+model AiTextBatch {
+  id         String    @id @default(uuid(7))
+  tableName  String
+  /// loading | done | failed
+  status     String
+  /// Another run may take over after this time, if the job died mid-way
+  leaseUntil DateTime?
+  /// How many rows are in the copy
+  rows       Int       @default(0)
+  createdAt  DateTime  @default(now())
+  finishedAt DateTime?
+
+  @@index([status])
+}
+
+/// Text to erase from BigQuery, by the daily job. No foreign key, so it outlives the log row.
+model AiTextErase {
+  requestId   String    @id
+  tableName   String
+  requestedAt DateTime  @default(now())
+  /// Set once BigQuery confirms the row is gone
+  doneAt      DateTime?
+
+  @@index([doneAt])
 }

@@ -1,6 +1,6 @@
 # Plan: make a role's test when a learner chooses it
 
-Status: plan only. Written 17 Dec 2026. Nothing here is built yet.
+Status: **partly built, in a simpler form** (checked 22 Dec 2026). Background writing, progress states and test B work. The second AI check, loading the 308 existing sets, daily limits and the 20-role pilot are not built. What is left: step 2 of [todo.md](todo.md). Written 17 Dec 2026; the text below is the original plan.
 
 **Problem:** we cannot write and load questions for all 922 roles in advance. Only 308 roles have question files today, so 614 roles show "Your test is being prepared" for a long time.
 

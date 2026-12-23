@@ -19,7 +19,7 @@ export function VerifyLookup() {
     <SimplePage eyebrow="Verify a result" title="Check a readiness score" intro="Every verified result has a public link. Paste the link or its ID to see the scores, the tests behind them, and whether both tests were AI-free.">
       <form onSubmit={(e) => { e.preventDefault(); open(value); }} style={{ display: "flex", gap: 10, flexWrap: "wrap" }}>
         <label htmlFor="vid" className="sr-only">Result link or ID</label>
-        <input id="vid" value={value} onChange={(e) => setValue(e.target.value)} required placeholder="Paste a result link or ID" style={{ flex: "1 1 320px", height: 52, padding: "0 16px", borderRadius: 12, border: 0, boxShadow: "inset 0 0 0 1px #d4d4d4", fontSize: 17, fontFamily: "inherit" }} />
+        <input id="vid" value={value} onChange={(e) => setValue(e.target.value)} required placeholder="Paste a result link or ID" style={{ flex: "1 1 320px", height: 52, padding: "0 16px", borderRadius: 12, border: 0, boxShadow: "inset 0 0 0 1px #858585", fontSize: 17, fontFamily: "inherit" }} />
         <button type="submit" className="btn" style={{ height: 52, fontSize: 16, padding: "0 22px" }}>Check result</button>
       </form>
       <p style={{ marginTop: 16, fontSize: 16, color: "#525252" }}>

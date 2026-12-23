@@ -3,7 +3,7 @@ import { randomInt } from "node:crypto";
 import { auth } from "@/lib/auth/server";
 import { continueInBackground } from "@/lib/assessment/background";
 import { fullQuestions, testInfo } from "@/lib/assessment/server";
-import { DURATION_MINUTES, type Form, type PrepStatus } from "@/lib/assessment/plan";
+import { DURATION_MINUTES, EXTEND_MINUTES, type Form, type PrepStatus } from "@/lib/assessment/plan";
 import { db } from "@/lib/prisma";
 import type { Prisma, TestSession } from "@/lib/generated/prisma/client";
 import { saveTestResult } from "@/lib/profile/server";
@@ -35,12 +35,13 @@ export function errorResponse(e: unknown, what: string): Response {
 }
 
 /** The signed-in learner's profile id, or throws 401 */
-export async function learnerId(): Promise<{ userId: string; learnerId: string }> {
+export async function learnerId(): Promise<{ userId: string; learnerId: string; ageConfirmed: boolean }> {
   const user = (await auth.getSession()).data?.user;
   if (!user) throw new HttpError(401, "Sign in first.");
-  const p = await db().learnerProfile.findUnique({ where: { authUserId: user.id }, select: { id: true } });
+  const p = await db().learnerProfile.findUnique({ where: { authUserId: user.id }, select: { id: true, deletionRequestedAt: true, ageConfirmedAt: true } });
   if (!p) throw new HttpError(403, "Save your profile first.");
-  return { userId: user.id, learnerId: p.id };
+  if (p.deletionRequestedAt) throw new HttpError(403, "This account is closed.");
+  return { userId: user.id, learnerId: p.id, ageConfirmed: !!p.ageConfirmedAt };
 }
 
 /** A session of this learner, or 404 (also for someone else's) */
@@ -91,7 +92,7 @@ export async function stateOf(s: TestSession, req?: Request): Promise<SessionSta
 
 /** POST /session: resume the open sitting for role+form, or start one */
 export async function openSession(roleId: string, form: Form, req: Request): Promise<SessionState> {
-  const { learnerId: learner, userId } = await learnerId();
+  const { learnerId: learner, userId, ageConfirmed } = await learnerId();
   const r = await roleStatus(roleId, req);
   if (!r) throw new HttpError(404, "This role has no test.");
   if (r.status === "failed" && !r.written[form]) throw new HttpError(404, "This test could not be written. Try again later.");
@@ -105,7 +106,10 @@ export async function openSession(roleId: string, form: Form, req: Request): Pro
     await tx.$executeRaw`SELECT pg_advisory_xact_lock(hashtext(${`session:${learner}:${roleId}:${form}`}))`;
     const open = await tx.testSession.findFirst({ where: { learnerId: learner, roleId, form, submittedAt: null }, orderBy: { startedAt: "desc" } });
     // Past its deadline it is still returned (expired: true) so the browser submits it.
-    return open ?? tx.testSession.create({
+    if (open) return open;
+    // Only when starting: a test already running is never interrupted, also after a reload.
+    if (!ageConfirmed) throw new HttpError(403, "Confirm that you are 16 or older first. Go to your dashboard to answer.");
+    return tx.testSession.create({
       data: { learnerId: learner, roleId, form, deadline: new Date(Date.now() + minutes * 60_000), questionIds: [] },
     });
   });
@@ -160,9 +164,10 @@ export async function questionAt(id: string, n: number, req: Request): Promise<{
     if (q.type === "mcq" && q.options) optionOrder[q.id] = shuffle(q.options.map((_, i) => i));
     const now = Date.now();
     const deadline = s.waitingSince ? new Date(s.deadline.getTime() + (now - s.waitingSince.getTime())) : s.deadline;
-    // Conditional on the served list being unchanged, so two requests can't both assign position n.
+    // Conditional on the served list and deadline being unchanged, so two requests can't both assign position n
+    // and time added meanwhile (extendSession) is not overwritten.
     const { count } = await db().testSession.updateMany({
-      where: { id: s.id, questionIds: { equals: s.questionIds } },
+      where: { id: s.id, questionIds: { equals: s.questionIds }, deadline: s.deadline },
       data: { questionIds: [...s.questionIds, q.id], optionOrder: optionOrder as Prisma.InputJsonObject, deadline, waitingSince: null },
     });
     if (count) {
@@ -203,6 +208,21 @@ export async function saveAnswer(id: string, n: number, answer: string | number 
     if (count) return stateOf({ ...s, answers, unlocked });
   }
   throw new HttpError(409, "Try again.");
+}
+
+/** POST /extend: adds time near the end of a running test. There is no limit on how often, and it is not shown on the result. */
+export async function extendSession(id: string): Promise<SessionState> {
+  const { learnerId: learner } = await learnerId();
+  const s = await ownSession(id, learner);
+  const now = Date.now();
+  if (s.submittedAt || now > s.deadline.getTime() + GRACE_MS) throw new HttpError(409, "Time is up.");
+  // While a question is being written the clock is paused, so time left counts from when the wait began.
+  const left = s.deadline.getTime() - (s.waitingSince?.getTime() ?? now);
+  if (left > EXTEND_MINUTES * 60_000 + GRACE_MS) return stateOf(s);
+  const deadline = new Date(s.deadline.getTime() + EXTEND_MINUTES * 60_000);
+  // Conditional on the deadline being unchanged, so a double click adds time once.
+  await db().testSession.updateMany({ where: { id: s.id, submittedAt: null, deadline: s.deadline }, data: { deadline } });
+  return stateOf(await ownSession(id, learner));
 }
 
 /** POST /submit: scores the questions this learner was served and saves the result */

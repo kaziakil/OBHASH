@@ -118,12 +118,12 @@ export default function VoiceInterviewPage() {
       />
 
       {!supported && (
-        <p role="status" className="mb-4 border border-dashed p-3 text-sm">
-          This browser has no speech recognition, so answers are typed. The text interview works on any connection.
-        </p>
+        <div role="status" className="mb-4 border border-dashed p-3 text-sm">
+          <p>This browser has no speech recognition, so answers are typed. The text interview works on any connection.</p>
+        </div>
       )}
 
-      {interview.isLoading && <p className="text-sm text-muted-foreground">Loading questions</p>}
+      <div aria-live="polite" aria-atomic="true">{interview.isLoading && <p className="text-sm text-muted-foreground">Loading questions</p>}</div>
 
       {done ? (
         <section className="border bg-card p-5" aria-live="polite">
@@ -156,9 +156,9 @@ export default function VoiceInterviewPage() {
                 <Label htmlFor="vi-lang">Language</Label>
                 <select
                   id="vi-lang" value={lang} onChange={(e) => setLang(e.target.value)} disabled={listening}
-                  className="h-9 border bg-background px-2 text-sm focus-visible:outline-2 focus-visible:outline-ring"
+                  className="h-9 border border-input bg-background px-2 text-sm focus-visible:outline-2 focus-visible:outline-ring"
                 >
-                  {LANGUAGES.map((l) => <option key={l.code} value={l.code}>{l.label}</option>)}
+                  {LANGUAGES.map((l) => <option key={l.code} value={l.code} lang={l.code === "bn-BD" ? "bn" : undefined}>{l.label}</option>)}
                 </select>
               </div>
               {supported && (
@@ -178,7 +178,7 @@ export default function VoiceInterviewPage() {
             <div className="mt-4 grid gap-1.5">
               <Label htmlFor="vi-answer">Your answer {supported ? "(edit the transcript before sending)" : "(type it here)"}</Label>
               <Textarea
-                id="vi-answer" rows={5} value={current ? current.answer : transcript} disabled={Boolean(current)}
+                id="vi-answer" lang={lang} rows={5} value={current ? current.answer : transcript} disabled={Boolean(current)}
                 onChange={(e) => setTranscript(e.target.value)} onKeyDown={(e) => { if (e.key === "Enter" && (e.ctrlKey || e.metaKey) && !listening) { e.preventDefault(); send(); } }} aria-keyshortcuts="Control+Enter Meta+Enter" placeholder="Your words appear here"
               />
             </div>

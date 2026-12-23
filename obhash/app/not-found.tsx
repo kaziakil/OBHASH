@@ -44,7 +44,7 @@ export default function NotFound() {
           </p>
         </section>
       </main>
-      <section style={{ background: "#0a0a0a", color: "#fafafa" }}><SiteFooter /></section>
+      <div style={{ background: "#0a0a0a", color: "#fafafa" }}><SiteFooter /></div>
     </div>
   );
 }

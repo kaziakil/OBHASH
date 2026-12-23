@@ -168,7 +168,7 @@ export default function PlansPage() {
           </form>
           {couponError && <p role="alert" className="text-sm text-destructive">{couponError}</p>}
           <Button onClick={pay}>{total === 0 ? "Complete with coupon" : "Pay (sandbox)"}</Button>
-          {result && <p role="status" className="border border-dashed p-3 text-sm">{result}</p>}
+          <div aria-live="polite" aria-atomic="true" className="empty:absolute">{result && <p className="border border-dashed p-3 text-sm">{result}</p>}</div>
           <p className="text-xs text-muted-foreground">Cancel anytime before paying; nothing is unlocked or charged. <DemoBadge /></p>
         </div>
       </section>

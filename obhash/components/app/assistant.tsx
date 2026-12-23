@@ -2,13 +2,15 @@
 
 import { Chat, useChat } from "@ai-sdk/react";
 import { DefaultChatTransport, lastAssistantMessageIsCompleteWithToolCalls } from "ai";
+import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
-import { useEffect, useId, useRef, useState } from "react";
+import { useCallback, useEffect, useId, useRef, useState } from "react";
 import { ArrowRight, ArrowUp, Check, RotateCcw, Sparkles, Square, X } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { AssistantMarkdown } from "@/components/app/assistant-markdown";
 import { cn } from "@/lib/utils";
 import { isExamRoute, pageHref, PAGES, schemas, type AssistantContext, type AssistantMessage, type Page, type ToolName } from "@/lib/assistant/tools";
+import { useAiTextChoice } from "@/lib/profile/ai-text";
 import { useLearnerStore } from "@/store/client/learner-store";
 import { useNextStep, useReadiness } from "@/lib/use-readiness";
 import { matchSkill, matchSkills } from "@/lib/skills/match";
@@ -31,7 +33,7 @@ function getChat() {
     messages: loadSaved(),
     transport: new DefaultChatTransport({
       api: "/api/assistant",
-      prepareSendMessagesRequest: ({ messages }) => ({ body: { messages, context: latest.context } }),
+      prepareSendMessagesRequest: ({ messages }) => ({ body: { messages, context: latest.context }, headers: { "x-age-confirmed": useLearnerStore.getState().ageConfirmed ? "yes" : "no" } }),
     }),
     // After every pending tool call has an approved or declined result, continue the turn.
     sendAutomaticallyWhen: lastAssistantMessageIsCompleteWithToolCalls,
@@ -43,12 +45,19 @@ const DECLINED = "The learner declined this action.";
 const SKIPPED = "The learner skipped this and wrote something else.";
 const isPending = (p: AssistantMessage["parts"][number]) => p.type.startsWith("tool-") && "state" in p && (p.state === "input-available" || p.state === "input-streaming");
 
-/** The approval card for a role change: the exact role found for the learner's words, or a short list to pick from. */
-function RoleChoice({ query, onPick }: { query: string; onPick: (r: Role) => void }) {
+/** The approval card for a role change: the exact role found for the learner's words, or a short list to pick from.
+ *  `say` reads the result out once the reply has finished. */
+function RoleChoice({ query, say, onPick }: { query: string; say?: (text: string) => void; onPick: (r: Role) => void }) {
   const found = useRoleSearch(query);
   const list = found.data ?? [];
   const exact = list.find((r) => r.title.toLowerCase() === query.trim().toLowerCase());
-  if (found.isError) return <p role="alert" className="mt-1 text-sm">I couldn&rsquo;t look up roles right now. Try again in a moment.</p>;
+  const news = found.isError ? "I couldn\u2019t look up roles right now. Try again in a moment."
+    : found.isLoading ? ""
+    : !list.length ? `No job found for “${query}”. Tell me another title.`
+    : exact ? `Approve this action? Change target role to ${exact.title}.${exact.hasTest ? "" : " Its test is being prepared."}`
+    : `Which job do you mean by “${query}”? ${list.slice(0, 5).map((r) => r.title).join(", ")}`;
+  useEffect(() => { if (news) say?.(news); }, [news, say]);
+  if (found.isError) return <p className="mt-1 text-sm">I couldn&rsquo;t look up roles right now. Try again in a moment.</p>;
   if (found.isLoading) return <p className="mt-1 text-sm text-muted-foreground">Looking for “{query}”…</p>;
   if (!list.length) return <p className="mt-1 text-sm">No job found for “{query}”. Tell me another title.</p>;
   if (exact) {
@@ -78,6 +87,12 @@ function RoleChoice({ query, onPick }: { query: string; onPick: (r: Role) => voi
 
 type ToolPart = Extract<AssistantMessage["parts"][number], { type: `tool-${ToolName}` }>;
 
+/** How an answered action ended, shown after its description. */
+const outcome = (t: ToolPart) => t.state === "output-error" ? `: ${t.errorText}` : t.state !== "output-available" ? "" : t.output === SKIPPED ? " (not answered)" : t.output === DECLINED ? " (declined)" : "";
+
+/** A reply without its Markdown signs, for reading out. */
+const plainText = (s: string) => s.replace(/\[([^\]]+)\]\([^)]*\)/g, "$1").replace(/^\s*(?:[-*•]|#{1,6}|>)\s+/gm, "").replace(/^[|\s:-]+$/gm, "").replace(/\*|`|~~|__/g, "").replace(/\|/g, " ").trim();
+
 /** Ids and dates for items made from an approved action (never during render). */
 const newLocalId = () => `local-${Date.now()}`;
 const today = () => new Date().toISOString().slice(0, 10);
@@ -88,6 +103,7 @@ const SETTING_LABEL = { reminders: "Study reminders", publicVerification: "Publi
 /** "panel": the side panel on every page. "full": the big chat on the Home page. */
 export function Assistant({ className, onClose, variant = "panel" }: { className?: string; onClose?: () => void; variant?: "panel" | "full" }) {
   const full = variant === "full";
+  const Title = full ? "h1" : "span";
   // In the full view the conversation sits in a centred column, like a chat app.
   const col = full ? "mx-auto w-full max-w-3xl" : "";
   const router = useRouter();
@@ -105,7 +121,6 @@ export function Assistant({ className, onClose, variant = "panel" }: { className
   const next = useNextStep();
   const rd = useReadiness();
   const context: AssistantContext = {
-    name: store.profile?.name ?? "",
     page: pathname,
     targetRole: store.targetRoleId ? (targetRole.data?.title ?? "your role") : null,
     roleHasTest: targetRole.data?.hasTest ?? true,
@@ -122,7 +137,7 @@ export function Assistant({ className, onClose, variant = "panel" }: { className
       education: store.profile.education,
       weeklyHours: store.profile.weeklyHours || undefined,
       headline: store.cvProfile?.headline ?? "",
-      jobs: (store.cvProfile?.experience ?? []).slice(0, 4).map((j) => `${j.title}${j.company ? ` at ${j.company}` : ""}${j.start || j.end ? ` (${[j.start, j.end].filter(Boolean).join("–")})` : ""}`.slice(0, 160)),
+      jobs: (store.cvProfile?.experience ?? []).slice(0, 4).map((j) => `${j.title}${j.start || j.end ? ` (${[j.start, j.end].filter(Boolean).join("–")})` : ""}`.slice(0, 160)),
       cvSkills: (store.cvProfile?.allSkills ?? []).slice(0, 25).map((x) => x.slice(0, 40)),
     } : undefined,
     modules: modules.map((m) => ({ id: m.id, title: m.title, done: store.completedModuleIds.includes(m.id) })),
@@ -134,7 +149,10 @@ export function Assistant({ className, onClose, variant = "panel" }: { className
   const { messages, setMessages, sendMessage, addToolOutput, status, stop, error, clearError } = useChat({ chat: getChat() });
   const [input, setInput] = useState("");
   const list = useRef<HTMLDivElement>(null);
+  const talk = useRef<HTMLDivElement>(null);
   const box = useRef<HTMLTextAreaElement>(null);
+  // The button just pressed goes away: keep focus in the conversation, not the text box, which would open a phone's keyboard.
+  const focusTalk = () => talk.current?.focus({ preventScroll: true });
   const inputId = useId();
   // Grow the input with its text, up to its max height, then scroll inside it.
   const grow = (el: HTMLTextAreaElement) => { el.style.height = "auto"; el.style.height = `${el.scrollHeight}px`; };
@@ -142,6 +160,24 @@ export function Assistant({ className, onClose, variant = "panel" }: { className
   // Keep "Thinking…" up until the reply has something visible (text or an action), not only until the stream opens.
   const last = messages.at(-1);
   const thinking = busy && (last?.role !== "assistant" || !last.parts.some((p) => (p.type === "text" && p.text.trim()) || p.type.startsWith("tool-")));
+
+  // The conversation is not a live region: a streamed reply would be read again at every word.
+  // Instead the finished reply is read out once, then cleared so it is not met twice while browsing the page.
+  const [wasBusy, setWasBusy] = useState(busy);
+  const [said, setSaid] = useState("");
+  const [turned, setTurned] = useState(false); // a card saved from an earlier page is not read out again
+  if (busy !== wasBusy) {
+    setWasBusy(busy);
+    setSaid(busy || error ? "" : spoken(last));
+    setTurned(true);
+  }
+  /** Adds a line to what is read out, once. */
+  const say = useCallback((text: string) => setSaid((s) => (s.split("\n").includes(text) ? s : s ? `${s}\n${text}` : text)), []);
+  useEffect(() => {
+    if (!said) return;
+    const t = setTimeout(() => setSaid(""), 5000);
+    return () => clearTimeout(t);
+  }, [said]);
 
   // Save finished turns only, so a reload never restores a half-streamed reply.
   useEffect(() => {
@@ -153,12 +189,26 @@ export function Assistant({ className, onClose, variant = "panel" }: { className
     setMessages([]);
     clearError();
     sessionStorage.removeItem(SAVE_KEY);
+    focusTalk();
   }
 
   useEffect(() => { list.current?.scrollTo({ top: list.current.scrollHeight, behavior: "smooth" }); }, [messages, status]);
 
   // Tests are taken alone: no assistant on assessment pages.
   if (isExamRoute(pathname)) return null;
+
+  /** What is new in a finished reply, as plain text: from the last answered action on, because a turn continues in the same message. */
+  function spoken(m?: AssistantMessage): string {
+    if (m?.role !== "assistant") return "";
+    const from = m.parts.findLastIndex((p) => p.type.startsWith("tool-") && !isPending(p));
+    return m.parts.slice(Math.max(0, from)).map((p) => {
+      if (p.type === "text") return plainText(p.text);
+      if (!p.type.startsWith("tool-")) return "";
+      const t = p as ToolPart;
+      if (isPending(p) && t.type === "tool-set_target_role") return ""; // its card reads itself out, see RoleChoice
+      return isPending(p) ? `Approve this action? ${describe(t)}` : `${describe(t)}${outcome(t)}`;
+    }).filter(Boolean).join("\n");
+  }
 
   function describe(p: ToolPart): string {
     switch (p.type) {
@@ -250,18 +300,22 @@ export function Assistant({ className, onClose, variant = "panel" }: { className
     const s = useLearnerStore.getState();
     s.setTargetRole(role.id);
     addToolOutput({ tool: "set_target_role", toolCallId: p.toolCallId, output: `Target role is now ${role.title}. That role's saved progress is loaded.${role.hasTest ? "" : " Its test is being prepared, so there is no test to take yet."}` });
+    focusTalk();
   }
 
   function decide(p: ToolPart, approve: boolean) {
     const tool = p.type.slice(5) as ToolName;
     if (!approve) {
       addToolOutput({ tool, toolCallId: p.toolCallId, output: DECLINED });
+      focusTalk();
       return;
     }
     try {
       addToolOutput({ tool, toolCallId: p.toolCallId, output: run(tool, p.input) });
+      focusTalk();
     } catch (e) {
       addToolOutput({ tool, toolCallId: p.toolCallId, state: "output-error", errorText: (e as Error).message });
+      focusTalk(); // the card is replaced by its error, so its buttons are gone too
     }
   }
 
@@ -271,6 +325,12 @@ export function Assistant({ className, onClose, variant = "panel" }: { className
       setMessages(messages.map((m) => ({ ...m, parts: m.parts.map((p) => (isPending(p) ? { ...p, state: "output-available", output: SKIPPED } as typeof p : p)) })));
     }
     sendMessage({ text });
+  }
+
+  /** Sends a suggested reply. */
+  function pick(text: string) {
+    send(text);
+    focusTalk();
   }
 
   function submit(e?: React.FormEvent) {
@@ -295,7 +355,8 @@ export function Assistant({ className, onClose, variant = "panel" }: { className
   return (
     <section aria-label="Assistant" className={cn("flex min-h-0 flex-col", full ? "bg-background" : "border bg-card", className)}>
       <header className={cn("flex items-center justify-between px-3 py-2", full ? "mx-auto w-full max-w-3xl" : "border-b")}>
-        <span className={cn("flex items-center gap-1.5 text-sm font-semibold", full && "text-muted-foreground")}><Sparkles className="size-4 text-primary" aria-hidden />{full ? "Your OBHASH guide" : "Assistant"}</span>
+        {/* The Home page has no other title, so this is its main heading. */}
+        <Title className={cn("flex items-center gap-1.5 text-sm font-semibold", full && "text-muted-foreground")}><Sparkles className="size-4 text-primary" aria-hidden />{full ? "Your OBHASH guide" : "Assistant"}</Title>
         <span className="flex items-center gap-1">
           <span className="text-[11px] text-muted-foreground">Asks before every action</span>
           {messages.length > 0 && (
@@ -305,8 +366,8 @@ export function Assistant({ className, onClose, variant = "panel" }: { className
         </span>
       </header>
 
-      <div ref={list} className={cn("min-h-0 flex-1 overflow-y-auto", full ? "px-4 py-6 text-[15px]" : "p-3 text-sm")} aria-live="polite">
-       <div className={cn("space-y-3", col)}>
+      <div ref={list} className={cn("min-h-0 flex-1 overflow-y-auto", full ? "px-4 py-6 text-[15px]" : "p-3 text-sm")}>
+       <div ref={talk} tabIndex={-1} role="group" aria-label="Conversation" className={cn("space-y-3 outline-none", col)}>
         {messages.length === 0 && (
           <div className={cn("space-y-3", full && "pt-[8vh]")}>
             {full && <p className="font-heading text-2xl font-semibold tracking-tight sm:text-3xl">Hi{firstName ? ` ${firstName}` : ""}! 👋</p>}
@@ -315,7 +376,7 @@ export function Assistant({ className, onClose, variant = "panel" }: { className
             </p>
             <div className="flex flex-col items-start gap-1.5">
               {welcome.choices.map((t) => (
-                <button key={t} type="button" onClick={() => send(t)} className="group flex items-center gap-2 rounded-full border border-primary/30 bg-background px-4 py-1.5 text-left hover:border-primary hover:bg-primary/5">
+                <button key={t} type="button" onClick={() => pick(t)} className="group flex items-center gap-2 rounded-full border border-primary/30 bg-background px-4 py-1.5 text-left hover:border-primary hover:bg-primary/5">
                   {t}<ArrowRight aria-hidden className="size-4 shrink-0 text-primary transition-transform group-hover:translate-x-0.5" />
                 </button>
               ))}
@@ -331,7 +392,7 @@ export function Assistant({ className, onClose, variant = "panel" }: { className
                   ? <p key={i} className="max-w-[85%] whitespace-pre-wrap rounded-[18px] rounded-br-[6px] bg-primary px-3.5 py-2 text-primary-foreground">{p.text}</p>
                   : <div key={i} className="max-w-[90%] rounded-[18px] rounded-bl-[6px] bg-muted px-3.5 py-2.5">
                       {/* Choices are clickable only on the latest reply, and not while a reply is streaming. */}
-                      <AssistantMarkdown text={p.text} onPick={m.id === last?.id && !busy ? (t) => send(t) : undefined} />
+                      <AssistantMarkdown text={p.text} onPick={m.id === last?.id && !busy ? pick : undefined} />
                     </div>;
               }
               if (!p.type.startsWith("tool-")) return null;
@@ -341,7 +402,7 @@ export function Assistant({ className, onClose, variant = "panel" }: { className
                 return (
                   <div key={i} className="max-w-[90%] rounded-[16px] border border-primary/40 bg-primary/5 p-3">
                     <p className="text-xs font-medium uppercase tracking-wide text-primary">Approve this action?</p>
-                    {t.type === "tool-set_target_role" ? <RoleChoice query={t.input?.role ?? ""} onPick={(r) => chooseRole(t, r)} /> : <p className="mt-1 font-medium">{describe(t)}</p>}
+                    {t.type === "tool-set_target_role" ? <RoleChoice query={t.input?.role ?? ""} say={turned && !busy ? say : undefined} onPick={(r) => chooseRole(t, r)} /> : <p className="mt-1 font-medium">{describe(t)}</p>}
                     {t.type === "tool-save_reflection" && <p className="mt-1 border-l-2 pl-2 text-xs text-muted-foreground">{t.input.text}</p>}
                     <div className="mt-2 flex gap-2">
                       {t.type !== "tool-set_target_role" && <Button size="sm" onClick={() => decide(t, true)}><Check aria-hidden />Approve</Button>}
@@ -354,7 +415,7 @@ export function Assistant({ className, onClose, variant = "panel" }: { className
               return (
                 <p key={i} className={cn("flex items-center gap-1.5 text-xs", t.state === "output-error" ? "text-destructive" : "text-muted-foreground")}>
                   {t.state === "output-error" ? <X className="size-3.5" aria-hidden /> : declined ? <X className="size-3.5" aria-hidden /> : <Check className="size-3.5 text-primary" aria-hidden />}
-                  {describe(t)}{t.state === "output-error" ? `: ${t.errorText}` : declined ? (t.output === SKIPPED ? " (not answered)" : " (declined)") : ""}
+                  {describe(t)}{outcome(t)}
                 </p>
               );
             })}
@@ -370,11 +431,15 @@ export function Assistant({ className, onClose, variant = "panel" }: { className
        </div>
       </div>
 
+      <div aria-live="polite" className="sr-only">{said && said.split(/\n+/).map((line, i) => <p key={i}>{line}</p>)}</div>
+
+      {/* Before the text box, so it is met before writing. */}
+      <SavingNotice full={full} onLeave={onClose} />
       {/* One rounded composer, like a chat app: the text grows with the message and the button sits inside. */}
-      <form onSubmit={submit} className={cn(full ? "mx-auto w-full max-w-3xl px-4 pb-4" : "border-t p-2")}>
+      <form onSubmit={submit} className={cn(full ? "mx-auto w-full max-w-3xl px-4 pb-4" : "p-2")}>
         <div
           className={cn(
-            "flex items-end gap-2 border bg-background shadow-sm transition-colors focus-within:border-primary/60",
+            "flex items-end gap-2 border border-input bg-background shadow-sm transition-colors focus-within:border-primary focus-within:ring-1 focus-within:ring-primary",
             full ? "rounded-[28px] py-2 pl-5 pr-2" : "rounded-[20px] py-1.5 pl-3 pr-1.5",
           )}
           onClick={(e) => (e.currentTarget.querySelector("textarea") as HTMLTextAreaElement | null)?.focus()}
@@ -392,7 +457,7 @@ export function Assistant({ className, onClose, variant = "panel" }: { className
               <Square className="size-3.5 fill-current" aria-hidden />
             </button>
           ) : (
-            <button type="submit" disabled={!input.trim()} aria-label="Send" className={cn("flex shrink-0 items-center justify-center rounded-full bg-primary text-primary-foreground hover:bg-primary/90 disabled:bg-muted disabled:text-muted-foreground", full ? "size-10" : "size-8")}>
+            <button type="submit" disabled={!input.trim()} aria-label="Send" className={cn("flex shrink-0 items-center justify-center rounded-full bg-primary text-primary-foreground hover:bg-[color-mix(in_oklab,var(--primary),black_15%)] disabled:bg-muted disabled:text-muted-foreground", full ? "size-10" : "size-8")}>
               <ArrowUp className="size-4" strokeWidth={2.5} aria-hidden />
             </button>
           )}
@@ -400,6 +465,19 @@ export function Assistant({ className, onClose, variant = "panel" }: { className
         {full && <p className="mt-2 text-center text-[11px] text-muted-foreground">Enter to send · Shift+Enter for a new line · I ask before changing anything</p>}
       </form>
     </section>
+  );
+}
+
+/** Always says whether this chat is saved. While that is not known, it says that it is. */
+function SavingNotice({ full, onLeave }: { full: boolean; onLeave?: () => void }) {
+  const { choice, failed } = useAiTextChoice();
+  const settings = <Link href="/settings#assistant-chats" onClick={onLeave} className="underline underline-offset-2 hover:text-foreground">Settings</Link>;
+  return (
+    <p className={cn("text-xs text-muted-foreground", full ? "mx-auto w-full max-w-3xl px-4 pb-2 text-center" : "border-t px-3 pt-2")}>
+      {!failed && choice === "off" ? <>Your chats are not saved. You can change this in {settings}.</>
+        : !failed && choice === "none" ? "Your chats are not saved, because you have no saved profile yet."
+        : <>We save chats for up to 60 days to improve OBHASH. You can turn this off in {settings}.</>}
+    </p>
   );
 }
 
@@ -422,9 +500,11 @@ function ThinkingLine() {
   }, []);
   const word = i < 0 ? "Reading your message" : MOODS[i];
   return (
-    <p className="flex items-center gap-1.5 text-xs text-muted-foreground" role="status">
+    <div className="flex items-center gap-1.5 text-xs text-muted-foreground" role="status">
       <span className="size-1.5 animate-pulse rounded-full bg-primary" aria-hidden />
-      <span key={word} className="animate-in fade-in slide-in-from-bottom-1 duration-300 motion-reduce:animate-none">{word}…</span>
-    </p>
+      {/* The changing words are only for show: read out, they would interrupt every 1.6 seconds. */}
+      <p className="sr-only">Working on a reply</p>
+      <span key={word} aria-hidden className="animate-in fade-in slide-in-from-bottom-1 duration-300 motion-reduce:animate-none">{word}…</span>
+    </div>
   );
 }

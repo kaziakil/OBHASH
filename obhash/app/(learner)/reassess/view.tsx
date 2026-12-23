@@ -4,6 +4,7 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useMemo, useState } from "react";
 import { PageHeader, Stat } from "@/components/app/ui-bits";
+import { EXTEND_MINUTES } from "@/lib/assessment/plan";
 import { MissingContent } from "@/components/app/test-being-prepared";
 import { ReassessTest, SignInToTest } from "@/components/reassess/reassess-test";
 import { buttonVariants } from "@/components/ui/button";
@@ -113,7 +114,7 @@ export default function ReassessPage() {
       <button type="button" onClick={() => setStarted(true)} className={buttonVariants({ size: "lg" })}>
         Start re-assessment
       </button>
-      <p className="mt-2 text-xs text-muted-foreground">Timer starts when you click. Tab switches and pastes are counted and shown on your report.</p>
+      <p className="mt-2 text-xs text-muted-foreground">Timer starts when you click. When {EXTEND_MINUTES} minutes are left you can add {EXTEND_MINUTES} more, as often as you need. Tab switches and pastes are counted and shown on your report.</p>
     </div>
   );
 }

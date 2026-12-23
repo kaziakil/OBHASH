@@ -26,14 +26,16 @@
 .lv4 .stage{position:absolute;left:50%;top:50%;width:1000px;height:560px;transform:translate(-50%,calc(-50% + var(--py,0px))) scale(var(--s,1.1))}
 .lv4 .ui{position:absolute;color:#0a0a0a;background:rgba(255,255,255,.82);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border:1px solid rgba(255,255,255,.95);border-radius:18px;box-shadow:0 32px 60px -28px rgba(10,60,30,.42),0 2px 6px rgba(10,60,30,.06);padding:16px;box-sizing:border-box;display:flex;flex-direction:column;gap:10px;font-size:15px}
 .lv4 .ui-d{background:rgba(10,10,10,.92);color:#fafafa;border-color:rgba(255,255,255,.08)}
-.lv4 .ui .t{font-size:13px;color:#737373}
+.lv4 .ui .t{font-size:13px;color:#595959}
+/* The closing buttons fade in with the scroll; keyboard focus must never land on something invisible. */
+.lv4 .cta-btns:focus-within{opacity:1 !important}
 .lv4 .row{display:flex;align-items:center;gap:10px;padding:8px;border-radius:12px;background:rgba(245,245,245,.85)}
 .lv4 .dot{width:30px;height:30px;border-radius:9px;display:flex;align-items:center;justify-content:center;flex:none}
 .lv4 .av{width:30px;height:30px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:600;flex:none}
 .lv4 .cur{position:absolute;filter:drop-shadow(0 3px 4px rgba(0,0,0,.3))}
 .lv4 .say{margin:0;font-size:clamp(40px,3.5vw,68px);line-height:1.16;font-weight:400;letter-spacing:-.035em;max-width:1100px}
 .lv4 .say .w{display:inline-block;white-space:pre}
-.lv4 .gt{background:linear-gradient(90deg,#15803d,#4ade80);-webkit-background-clip:text;background-clip:text;color:transparent}
+.lv4 .gt{background:linear-gradient(90deg,#15803d,#16a34a);-webkit-background-clip:text;background-clip:text;color:transparent}
 .lv4 .gt-d{background:linear-gradient(90deg,#4ade80,#bbf7d0);-webkit-background-clip:text;background-clip:text;color:transparent}
 .lv4 .mq{display:flex;overflow:hidden}
 .lv4 .mq-t{display:flex;gap:8px;padding-right:8px;flex:none}
@@ -43,12 +45,15 @@
 .lv4 .faq{max-width:860px;display:flex;flex-direction:column;gap:10px}
 .lv4 .fq{border-radius:12px;box-shadow:inset 0 0 0 1px #e5e5e5;background:#fff;overflow:hidden}
 .lv4 .fq button{all:unset;box-sizing:border-box;width:100%;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:16px;min-height:60px;padding:0 22px;font-size:17px}
+/* Many controls here use all:unset, which also removes the browser's focus outline. */
+.lv4 :focus-visible{outline:2px solid #15803d !important;outline-offset:3px;border-radius:4px}
+.lv4 #main:focus{outline:none !important}
 .lv4 .fq button:focus-visible{outline:2px solid #15803d;outline-offset:-3px;border-radius:12px}
 .lv4 .fq button::after{content:"";width:7px;height:7px;border-right:1.5px solid #737373;border-bottom:1.5px solid #737373;transform:rotate(45deg);transition:transform .3s;flex:none}
 .lv4 .fq.open button::after{transform:rotate(-135deg)}
 .lv4 .fq p{margin:0;padding:0 22px 20px;font-size:16px;line-height:1.65;color:#525252}
 @media (max-width:900px){
-.lv4 .hero-g{grid-template-columns:1fr !important;min-height:0 !important}
+.lv4 .hero-g{grid-template-columns:minmax(0,1fr) !important;min-height:0 !important}
 .lv4 .hero-art{display:none !important}
 .lv4 .shead h2{font-size:40px}
 .lv4 .say{font-size:32px}
@@ -62,7 +67,7 @@
 }
 /* Gradient text is painted per word, because animated inline-block words cannot inherit a clipped background. */
 .lv4 .say .gt,.lv4 .say .gt-d{background:none;color:inherit}
-.lv4 .say .gt .w{background:linear-gradient(90deg,#15803d,#4ade80);-webkit-background-clip:text;background-clip:text;color:transparent}
+.lv4 .say .gt .w{background:linear-gradient(90deg,#15803d,#16a34a);-webkit-background-clip:text;background-clip:text;color:transparent}
 .lv4 .say .gt-d .w{background:linear-gradient(90deg,#4ade80,#bbf7d0);-webkit-background-clip:text;background-clip:text;color:transparent}
 @media (max-width:900px){.lv4 .rail-card{grid-template-columns:1fr !important;flex-basis:86vw !important;padding:24px !important}}
 .lv4 .inl svg{width:.78em;height:.78em;vertical-align:-.08em;margin-right:.3em}
@@ -76,9 +81,13 @@
 .lv4 .prose-lv4{font-size:18px;line-height:1.7;color:#404040}
 .lv4 .prose-lv4 h2{font-size:28px;color:#0a0a0a;margin:48px 0 12px;letter-spacing:-.02em}
 .lv4 .prose-lv4 h2:first-child{margin-top:0}
-.lv4 .prose-lv4 p{margin:0 0 14px}
-.lv4 .prose-lv4 ul{margin:0 0 14px;padding-left:22px}
+.lv4 .prose-lv4 h3{font-size:21px;color:#0a0a0a;margin:28px 0 12px;letter-spacing:-.02em}
+.lv4 .prose-lv4 [id]{scroll-margin-top:100px}
+.lv4 .prose-lv4 .prose-film{display:block;width:100%;height:auto;aspect-ratio:16/9;border-radius:14px;background:#0a0a0a}
+.lv4 .prose-lv4 p{margin:0 0 14px;overflow-wrap:anywhere}
+.lv4 .prose-lv4 ul{margin:0 0 14px;padding-left:22px;list-style:disc}
 .lv4 .prose-lv4 li{margin:6px 0}
+.lv4 .prose-lv4 p a,.lv4 .prose-lv4 li a{text-decoration:underline;text-underline-offset:3px}
 /* Header and hero on tablets and phones */
 @media (max-width:900px){
 .lv4 .hdr-act{margin-left:auto}
@@ -132,8 +141,8 @@
 .lv4 .hero-steps li{position:relative;display:flex;align-items:center;gap:14px;padding:12px 0}
 .lv4 .hero-steps li + li{border-top:1px solid #f2f2f2}
 .lv4 .hs-tile{flex:none;display:inline-flex;align-items:center;justify-content:center;width:40px;height:40px;border-radius:12px;background:var(--face);box-shadow:0 4px 0 var(--side)}
-.lv4 .hs-n{order:3;margin-left:auto;font-size:13px;color:#a3a3a3;font-variant-numeric:tabular-nums}
-.lv4 .hs-t{font-size:16px;line-height:1.3;font-weight:500;color:#0a0a0a;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.lv4 .hs-n{order:3;margin-left:auto;font-size:13px;color:#737373;font-variant-numeric:tabular-nums}
+.lv4 .hs-t{font-size:16px;line-height:1.3;font-weight:500;color:#0a0a0a;min-width:0}
 }
 
 /* Learn reel on phones: pin it under the header, smaller titles, body lined up with its title */
@@ -152,7 +161,7 @@
 .lv4 .m-key{display:none}
 @media (max-width:560px){
 .lv4 .cta-static{padding-top:72px !important;padding-bottom:72px !important;gap:28px !important}
-.lv4 .cta-static h4{text-wrap:balance}
+.lv4 .cta-static h2{text-wrap:balance}
 .lv4 .cta-static .m-lab{display:none}
 .lv4 .cta-static div:has(> .m-key){padding-bottom:0 !important}
 .lv4 .cta-static .m-key{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;margin:24px 0 0;padding:0;list-style:none;text-align:center}
@@ -165,3 +174,53 @@
 .lv4 .cta-static .m-hire{left:70% !important}
 .lv4 .cta-static .m-key li::before{content:"0" counter(mk);display:block;margin-bottom:4px;font-size:12px;letter-spacing:.08em;color:#4ade80}
 }
+
+/* Short screens and 200% zoom: the pinned sections become normal ones, so everything can be scrolled to.
+   Same query as SHORT in bits.tsx. */
+@media (max-height:560px),(max-width:900px) and (max-height:640px),(min-width:561px) and (max-width:900px) and (max-height:920px){
+.lv4 .reel,.lv4 .rail{height:auto !important}
+.lv4 .reel .reel-stick,.lv4 .rail-stick{position:static !important;height:auto !important;min-height:0 !important}
+.lv4 .reel .reel-item:not(.on){display:block}
+.lv4 .reel-bars,.lv4 .rail-bar{display:none !important}
+.lv4 .rail-stick{padding:24px 0}
+.lv4 .rail-row{transform:none !important;flex-direction:column}
+.lv4 .rail .rail-card{flex:none !important}
+.lv4 .rail-row > span{display:none}
+}
+
+/* Pause button for the cubes and logo rows (WCAG 2.2.2). */
+.lv4 .mo-btn{display:inline-flex;align-items:center;gap:8px;height:36px;padding:0 14px;border-radius:8px;border:1px solid #737373;background:transparent;color:#e5e5e5;font-family:inherit;font-size:14px;font-weight:500;cursor:pointer;transition:color .2s,border-color .2s}
+.lv4 .mo-btn:hover{color:#4ade80;border-color:#4ade80}
+@media (prefers-reduced-motion:reduce){.lv4 .mo-btn{display:none}}
+
+/* Product film after the hero. Starts on the colour the hero ends on. */
+/* Title and film share one screen: the film takes the height left after the header (76px), title, gaps and margins. */
+.lv4 .film{--fh:clamp(34px,6vh,60px);--gap:clamp(14px,3vh,28px);padding-top:64px;background:linear-gradient(180deg,#f6f7f6 0%,#fff 70%)}
+.lv4 .film-title{position:relative;text-align:center}
+.lv4 .film-title h2{font-size:var(--fh);line-height:1.15}
+.lv4 .film-stick{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:var(--gap);padding:0 16px}
+.lv4 .film-frame{position:relative;width:min(100%,max(320px,calc((100vh - 76px - var(--fh) * 1.15 - var(--gap) * 3) * 16 / 9)));max-width:1600px;aspect-ratio:16/9;border-radius:20px;overflow:hidden;background:#f0fdf4;box-shadow:0 0 0 1px rgba(10,60,30,.1),0 60px 110px -50px rgba(10,60,30,.5)}
+.lv4 .film-frame video{display:block;width:100%;height:100%;object-fit:cover}
+.lv4 .film-frame video:focus-visible{outline-offset:-3px;border-radius:20px}
+.lv4 .film-glow{position:absolute;inset:4% 0;background:radial-gradient(45% 42% at 18% 30%,#fde68a 0%,rgba(253,230,138,0) 70%),radial-gradient(50% 44% at 82% 68%,#86efac 0%,rgba(134,239,172,0) 70%);opacity:.75;pointer-events:none}
+.lv4 .film-act{position:absolute;right:20px;bottom:20px;display:flex;gap:8px}
+.lv4 .film-btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:44px;padding:0 18px;border:0;border-radius:10px;background:rgba(10,10,10,.88);color:#fff;font-family:inherit;font-size:15px;font-weight:500;cursor:pointer}
+.lv4 .film-btn:hover{background:#262626}
+.lv4 .film-ico{width:44px;padding:0}
+@media (min-width:901px) and (min-height:561px){
+.lv4 .film-track{height:150vh}
+.lv4 .film-stick{position:sticky;top:0;height:100vh;box-sizing:border-box;padding:calc(76px + var(--gap)) 32px var(--gap)}
+}
+@media (max-width:900px){
+.lv4 .film{--fh:clamp(26px,7.4vw,44px);padding-top:56px}
+.lv4 .film-frame{border-radius:14px}
+.lv4 .film-act{right:10px;bottom:10px}
+}
+
+/* Footer: accessibility and privacy badges */
+.lv4 .badges{display:flex;flex-wrap:wrap;gap:12px 32px;margin:0;padding:0;list-style:none}
+.lv4 .badge{display:flex;align-items:center;gap:10px;color:#a3a3a3;text-decoration:none;transition:color .2s}
+.lv4 .badge span{display:flex;flex-direction:column;line-height:1.3}
+.lv4 .badge small{font-size:12px}
+.lv4 .badge b{font-size:14px;font-weight:600;color:#e5e5e5}
+.lv4 a.badge:hover{color:#4ade80}

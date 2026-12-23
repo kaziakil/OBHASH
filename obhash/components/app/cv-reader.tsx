@@ -5,9 +5,11 @@ import { Check, FileText, Loader2, Upload, X } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
 import { CV_ACCEPT, CvReadError, MAX_CV_BYTES, extractCvText, stripContacts } from "@/lib/cv/extract-text";
+import { CV_CONSENT_LABEL, CV_CONSENT_NOTE, CV_SENSITIVE_NOTE } from "@/lib/cv/consent";
+import { giveCvConsent } from "@/lib/profile/sync";
+import { useLearnerStore } from "@/store/client/learner-store";
 import type { CvResult } from "@/app/api/cv/route";
 import type { CvFile } from "@/store/types";
-import { useLearnerStore } from "@/store/client/learner-store";
 import { useSkills } from "@/store/queries";
 
 export type FoundSkill = CvResult["skills"][number] & { keep: boolean };
@@ -30,7 +32,6 @@ export function CvReader({
   /** Offer "Use a sample CV" as a third option */
   sample?: () => void;
 }) {
-  const ownerId = useLearnerStore((s) => s.ownerId);
   const [mode, setMode] = useState<"file" | "paste">("file");
   const [file, setFile] = useState<File | null>(null);
   const [pasted, setPasted] = useState("");
@@ -39,6 +40,7 @@ export function CvReader({
   const [error, setError] = useState("");
   const [drag, setDrag] = useState(false);
   const input = useRef<HTMLInputElement>(null);
+  const choose = useRef<HTMLButtonElement>(null);
   const [tick, setTick] = useState(0);
   const abort = useRef<AbortController | null>(null);
 
@@ -60,19 +62,23 @@ export function CvReader({
   const hasInput = mode === "file" ? !!file && file.size <= MAX_CV_BYTES : pasted.trim().length >= 40;
   const ready = consent && (mode === "file" ? !!file : pasted.trim().length >= 40) && !busy;
 
+  const askConsent = !busy && !error && hasInput && !consent;
+
   async function read() {
     setError("");
     setTick(0);
+    // Made first: leaving at any point from here on must stop the rest.
+    const controller = new AbortController();
+    abort.current = controller;
     try {
       setBusy("reading");
       const text = stripContacts(mode === "file" && file ? await extractCvText(file) : pasted.trim());
       setBusy("finding");
-      const kept = mode === "file" && file ? keepFile(file, ownerId) : Promise.resolve(null);
-      const controller = new AbortController();
-      abort.current = controller;
+      if (!(await giveCvConsent())) throw new CvReadError("We couldn't save your consent, so we did not read your CV. Try again.");
+      if (controller.signal.aborted) return;
       let res: Response;
       try {
-        res = await fetch("/api/cv", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ text: text.slice(0, 20_000), consent: true }), signal: AbortSignal.any([controller.signal, AbortSignal.timeout(40_000)]) });
+        res = await fetch("/api/cv", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ text: text.slice(0, 20_000), consent: true, ageConfirmed: useLearnerStore.getState().ageConfirmed }), signal: AbortSignal.any([controller.signal, AbortSignal.timeout(40_000)]) });
       } catch {
         if (controller.signal.aborted) return;
         throw new CvReadError("Reading took too long or the connection dropped. Check your internet and try again, or add skills yourself.");
@@ -82,7 +88,10 @@ export function CvReader({
       const r = data as CvResult;
       const p = r.profile;
       if (!r.skills.length && !p?.experience.length && !p?.allSkills.length) throw new CvReadError("We couldn't find skills or work history in this CV. You can add skills yourself, or tell the assistant what you can do.");
-      onResult({ ...r, skills: r.skills.map((s) => ({ ...s, keep: s.confidence !== "low" })), file: await kept });
+      if (controller.signal.aborted) return;
+      const kept = mode === "file" && file ? await keepFile(file) : null; // only once it could be read
+      if (controller.signal.aborted) return forgetFile(kept);
+      onResult({ ...r, skills: r.skills.map((s) => ({ ...s, keep: s.confidence !== "low" })), file: kept });
     } catch (e) {
       setError(e instanceof CvReadError ? e.message : "Something went wrong reading the file. Try pasting the text instead.");
     } finally {
@@ -92,13 +101,15 @@ export function CvReader({
 
   return (
     <div className="space-y-5">
-      <div className="flex gap-1 border-b text-sm" role="tablist">
+      <div className="flex gap-1 border-b text-sm">
+        <div className="flex gap-1" role="group" aria-label="How to add your CV">
         {(["file", "paste"] as const).map((m) => (
-          <button key={m} type="button" role="tab" aria-selected={mode === m} onClick={() => { setMode(m); setError(""); }}
+          <button key={m} type="button" aria-pressed={mode === m} onClick={() => { setMode(m); setError(""); }}
             className={cn("-mb-px border-b-2 px-3 py-2", mode === m ? "border-primary font-medium text-foreground" : "border-transparent text-muted-foreground hover:text-foreground")}>
             {m === "file" ? "Upload a file" : "Paste the text"}
           </button>
         ))}
+        </div>
         {sample && (
           <button type="button" onClick={sample} className="-mb-px ml-auto border-b-2 border-transparent px-3 py-2 text-muted-foreground hover:text-foreground">
             Use a sample CV
@@ -116,7 +127,7 @@ export function CvReader({
             <div className="flex items-center gap-2 text-sm">
               <FileText className="size-4 text-primary" aria-hidden />
               <span className="max-w-[16rem] truncate font-medium">{file.name}</span>
-              <button type="button" onClick={() => setFile(null)} aria-label="Remove file" className="p-1 text-muted-foreground hover:text-foreground"><X className="size-4" /></button>
+              <button type="button" onClick={() => { setFile(null); choose.current?.focus(); }} aria-label="Remove file" className="p-1 text-muted-foreground hover:text-foreground"><X className="size-4" /></button>
             </div>
           ) : (
             <>
@@ -125,36 +136,45 @@ export function CvReader({
               <p className="text-xs text-muted-foreground">PDF, Word (.docx) or text, up to 4.5 MB</p>
             </>
           )}
-          <input ref={input} type="file" accept={CV_ACCEPT} className="sr-only" aria-label="CV file" onChange={(e) => { const f = e.target.files?.[0]; if (f) pick(f); e.target.value = ""; }} />
-          <Button type="button" variant="outline" size="sm" onClick={() => input.current?.click()}>{file ? "Choose another file" : "Choose a file"}</Button>
+          <input ref={input} type="file" accept={CV_ACCEPT} className="sr-only" tabIndex={-1} aria-label="CV file" onChange={(e) => { const f = e.target.files?.[0]; if (f) pick(f); e.target.value = ""; }} />
+          <Button ref={choose} type="button" variant="outline" size="sm" onClick={() => input.current?.click()}>{file ? "Choose another file" : "Choose a file"}</Button>
         </div>
       ) : (
         <div className="space-y-1">
           <label htmlFor="cv-text" className="sr-only">CV text</label>
           <textarea
-            id="cv-text" rows={8} value={pasted} onChange={(e) => setPasted(e.target.value)} maxLength={20_000}
+            id="cv-text" aria-describedby="cv-text-n" rows={8} value={pasted} onChange={(e) => setPasted(e.target.value)} maxLength={20_000}
             placeholder="Paste your CV here: education, work, projects and skills."
-            className="w-full resize-y border bg-background p-3 text-sm outline-none focus-visible:border-ring"
+            className="w-full resize-y border border-input bg-background p-3 text-sm outline-none focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/50"
           />
-          <p className="text-xs text-muted-foreground">{pasted.trim().length < 40 ? "Paste a bit more to continue." : `${pasted.length.toLocaleString()} characters`}</p>
+          <p id="cv-text-n" className="text-xs text-muted-foreground">{pasted.trim().length < 40 ? "Paste a bit more to continue." : `${pasted.length.toLocaleString()} characters`}</p>
         </div>
       )}
 
+      <p className="text-sm">{CV_SENSITIVE_NOTE}</p>
+
       <label className="flex cursor-pointer items-start gap-3 text-sm">
-        <input type="checkbox" className="mt-0.5 size-4 accent-[var(--color-primary)]" checked={consent} onChange={(e) => setConsent(e.target.checked)} />
+        <input type="checkbox" aria-labelledby="cv-consent" aria-describedby="cv-consent-note" className="mt-0.5 size-4 accent-[var(--color-primary)]" checked={consent} onChange={(e) => setConsent(e.target.checked)} />
         <span>
-          I agree that OBHASH may read and keep my CV.
-          <span className="block text-xs text-muted-foreground">We read it to fill your profile and find your skills. An uploaded file is stored privately so you can download it; you can delete it from your profile at any time. We never keep your email, phone or address.</span>
+          <span id="cv-consent">{CV_CONSENT_LABEL}</span>
+          <span id="cv-consent-note" className="block text-xs text-muted-foreground">{CV_CONSENT_NOTE}</span>
         </span>
       </label>
 
-      {!busy && !error && hasInput && !consent && <p className="text-xs text-muted-foreground">Tick the box above so we can read your CV.</p>}
-      {busy && <ReadProgress tick={tick} />}
+      {/* Always on the page, so screen readers notice new lines. The same news on screen below is hidden from them. */}
+      <div aria-live="polite" className="sr-only">
+        {mode === "file" && file && hasInput && <p key={file.name}>{file.name} chosen.</p>}
+        {askConsent && <p>Tick the box above so we can read your CV.</p>}
+        {busy && <p>Reading your CV. This can take up to 30 seconds.</p>}
+      </div>
+      {askConsent && <p aria-hidden className="text-xs text-muted-foreground">Tick the box above so we can read your CV.</p>}
+      {busy && <ReadProgress tick={tick} canSkip={!!footer} />}
       {error && <p role="alert" className="border border-destructive/40 p-3 text-sm text-destructive">{error}</p>}
 
       <div className="flex flex-col-reverse items-stretch gap-3 sm:flex-row sm:items-center sm:justify-end">
         {footer}
-        <Button type="button" size="lg" className="h-11 sm:px-8" disabled={!ready} onClick={read}>
+        {/* Can still be focused while busy, so a keyboard user keeps their place if reading fails. */}
+        <Button type="button" size="lg" className="h-11 sm:px-8 data-disabled:opacity-50" disabled={!ready} focusableWhenDisabled={!!busy} onClick={read}>
           {busy ? <><Loader2 className="size-4 animate-spin" aria-hidden />{busy === "reading" ? "Reading your CV…" : "Finding your skills…"}</> : <><Check className="size-4" aria-hidden />Read my CV</>}
         </Button>
       </div>
@@ -163,9 +183,9 @@ export function CvReader({
 }
 
 /** Uploads the original file to private storage. Never throws: null when it can't be kept. */
-async function keepFile(file: File, ownerId: string): Promise<CvFile | null> {
+async function keepFile(file: File): Promise<CvFile | null> {
   try {
-    const res = await fetch("/api/cv/file", { method: "POST", headers: { "x-cv-consent": "yes", "x-cv-owner": ownerId }, body: file });
+    const res = await fetch("/api/cv/file", { method: "POST", headers: { "x-cv-consent": "yes", "x-age-confirmed": useLearnerStore.getState().ageConfirmed ? "yes" : "no" }, body: file });
     if (!res.ok) return null;
     const d = await res.json();
     return { pathname: d.pathname, name: file.name.slice(0, 120), size: d.size, type: d.type, uploadedAt: d.uploadedAt };
@@ -174,13 +194,22 @@ async function keepFile(file: File, ownerId: string): Promise<CvFile | null> {
   }
 }
 
-/** Removes a kept file. Fire and forget. */
+/** Removes a file that was replaced or never saved. Fire and forget: "Delete CV data" removes any that are left. */
 export function forgetFile(f: CvFile | null) {
   if (f) fetch(`/api/cv/file?p=${encodeURIComponent(f.pathname)}`, { method: "DELETE" }).catch(() => {});
 }
 
 /** Onboarding step: read the CV, then review every skill before anything is saved. */
 export function CvStep({ onDone, onSkip, result, setResult }: { onDone: (r: CvReadResult) => void; onSkip: () => void; result: CvReadResult | null; setResult: (r: CvReadResult | null) => void }) {
+  const heading = useRef<HTMLHeadingElement>(null);
+  const reviewing = !!result;
+  const was = useRef(reviewing);
+  // The form and the review replace each other: move focus to the new heading, which also reads out the result.
+  useEffect(() => {
+    if (was.current === reviewing) return;
+    was.current = reviewing;
+    heading.current?.focus();
+  }, [reviewing]);
 
   const skills = useSkills();
   const name = (id: string) => skills.data?.find((s) => s.id === id)?.name ?? id;
@@ -190,7 +219,7 @@ export function CvStep({ onDone, onSkip, result, setResult }: { onDone: (r: CvRe
     return (
       <div className="space-y-5">
         <div>
-          <h1 className="font-heading text-2xl font-semibold sm:text-3xl">
+          <h1 ref={heading} tabIndex={-1} className="font-heading outline-none text-2xl font-semibold sm:text-3xl">
             {result.skills.length ? <>We found {result.skills.length} skill{result.skills.length === 1 ? "" : "s"}</> : "We read your CV"}
           </h1>
           <p className="mt-1 text-sm text-muted-foreground">
@@ -207,7 +236,7 @@ export function CvStep({ onDone, onSkip, result, setResult }: { onDone: (r: CvRe
         <ul className="space-y-2" aria-label="Skills found in your CV">
           {result.skills.map((s, i) => (
             <li key={s.id}>
-              <label className={cn("flex cursor-pointer items-start gap-3 border p-3 text-sm", s.keep ? "border-primary/50 bg-primary/5" : "opacity-60")}>
+              <label className={cn("flex cursor-pointer items-start gap-3 border p-3 text-sm", s.keep ? "border-primary/50 bg-primary/5" : "border-dashed")}>
                 <input
                   type="checkbox" className="mt-0.5 size-4 accent-[var(--color-primary)]" checked={s.keep}
                   onChange={() => setResult({ ...result, skills: result.skills.map((x, j) => (j === i ? { ...x, keep: !x.keep } : x)) })}
@@ -217,7 +246,7 @@ export function CvStep({ onDone, onSkip, result, setResult }: { onDone: (r: CvRe
                     {name(s.id)}
                     <span className="text-[11px] font-normal text-muted-foreground">{confidenceLabel(s.confidence)}</span>
                   </span>
-                  <span className="mt-0.5 block truncate text-xs text-muted-foreground">“{s.evidence}”</span>
+                  <span className="mt-0.5 block break-words text-xs text-muted-foreground">“{s.evidence}”</span>
                 </span>
               </label>
             </li>
@@ -236,7 +265,7 @@ export function CvStep({ onDone, onSkip, result, setResult }: { onDone: (r: CvRe
   return (
     <div className="space-y-5">
       <div>
-        <h1 className="font-heading text-2xl font-semibold sm:text-3xl">Start with your CV</h1>
+        <h1 ref={heading} tabIndex={-1} className="font-heading outline-none text-2xl font-semibold sm:text-3xl">Start with your CV</h1>
         <p className="mt-1 text-sm text-muted-foreground">We read it to find the skills you already have and fill in the next step for you. No CV? You can skip this.</p>
       </div>
       <CvReader onResult={setResult} footer={<Button type="button" variant="ghost" size="lg" className="h-11" onClick={onSkip}>I don&apos;t have a CV</Button>} />
@@ -256,14 +285,14 @@ const PROGRESS = [
   "Still working. Long CVs can take up to 30 seconds…",
 ];
 
-/** A status line and bar that move every 2 seconds while the CV is read. */
-function ReadProgress({ tick }: { tick: number }) {
+/** A status line and bar that move every 2 seconds while the CV is read. Only for show: read out, they would interrupt every 2 seconds. */
+function ReadProgress({ tick, canSkip }: { tick: number; canSkip: boolean }) {
   const msg = PROGRESS[Math.min(tick, PROGRESS.length - 1)];
   const pct = Math.min(95, 10 + tick * 7);
   return (
-    <div role="status" aria-live="polite" className="space-y-1.5">
+    <div aria-hidden className="space-y-1.5">
       <div className="h-1.5 overflow-hidden bg-muted"><div className="h-full bg-primary transition-[width] duration-700" style={{ width: `${pct}%` }} /></div>
-      <p className="text-xs text-muted-foreground">{msg} <span className="tabular-nums">({tick * 2}s)</span> You can keep reading this page or skip with &ldquo;I don&apos;t have a CV&rdquo;.</p>
+      <p className="text-xs text-muted-foreground">{msg} <span className="tabular-nums">({tick * 2}s)</span> You can keep reading this page{canSkip && <> or skip with &ldquo;I don&apos;t have a CV&rdquo;</>}.</p>
     </div>
   );
 }

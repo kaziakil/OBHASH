@@ -2,18 +2,21 @@
 
 import Link from "next/link";
 import { useState } from "react";
-import { Briefcase, Check, Download, FileText, GraduationCap, Minus, Plus } from "lucide-react";
+import { Briefcase, Check, Download, FileText, GraduationCap, Minus, Plus, X } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
-import { PageHeader } from "@/components/app/ui-bits";
-import { forgetFile } from "@/components/app/cv-reader";
+import { PAGE_TITLE_ID, PageHeader } from "@/components/app/ui-bits";
+import { deleteCvData } from "@/lib/profile/sync";
+import { focusSoon } from "@/lib/focus-soon";
 import { cn } from "@/lib/utils";
+import { radioKeys } from "@/lib/radio-keys";
+import { ConfirmDialog } from "@/components/app/confirm-dialog";
 import { matchSkill, matchSkills } from "@/lib/skills/match";
 import { applySkillOrder } from "@/lib/roles/order";
 import { useRole, useRoleSkills, useSkillIndex, useSkills } from "@/store/queries";
 import { useLearnerStore } from "@/store/client/learner-store";
-import type { LearnerProfile, Skill } from "@/store/types";
+import type { CvProfile, LearnerProfile, Skill } from "@/store/types";
 
 const statuses: { id: LearnerProfile["status"]; label: string }[] = [
   { id: "student", label: "Student" },
@@ -42,12 +45,12 @@ function sameSkill(cvName: string, s: Skill) {
   return [s.name, s.escoLabel ?? ""].map(norm).some((b) => b.length >= 2 && (a === b || (Math.min(a.length, b.length) >= 3 && (a.includes(b) || b.includes(a)))));
 }
 
-function Section({ title, intro, children, action }: { title: string; intro?: string; children: React.ReactNode; action?: React.ReactNode }) {
+function Section({ title, titleId, intro, children, action }: { title: string; titleId?: string; intro?: string; children: React.ReactNode; action?: React.ReactNode }) {
   return (
     <section className="rounded-[12px] border p-5">
       <div className="mb-4 flex items-start justify-between gap-3">
         <div>
-          <h2 className="font-heading text-lg font-semibold">{title}</h2>
+          <h2 id={titleId} tabIndex={titleId ? -1 : undefined} className="font-heading text-lg font-semibold">{title}</h2>
           {intro && <p className="mt-0.5 text-sm text-muted-foreground">{intro}</p>}
         </div>
         {action}
@@ -66,8 +69,31 @@ const Chip = ({ children, tone = "muted" }: { children: React.ReactNode; tone?: 
   </span>
 );
 
+/** Removes one wrong detail that was read from the CV */
+const Remove = ({ what, onClick }: { what: string; onClick: () => void }) => (
+  <button type="button" aria-label={`Remove ${what}`} onClick={onClick} className="grid size-6 shrink-0 place-items-center text-muted-foreground hover:text-destructive"><X className="size-4" aria-hidden /></button>
+);
+const CV_TITLE_ID = "from-cv";
+
 export default function ProfilePage() {
-  const { profile, updateProfile, cvProfile, setCvProfile, cvFile, setCvFile, confirmedSkills, targetRoleId, skillOrder } = useLearnerStore();
+  const { profile, updateProfile, cvProfile, cvFile, cvConsent, confirmedSkills, targetRoleId, skillOrder } = useLearnerStore();
+  const [confirmCv, setConfirmCv] = useState(false);
+  const [cvDelete, setCvDelete] = useState<"" | "busy" | "failed">("");
+  const deleteCv = async () => {
+    setCvDelete("busy");
+    if (!(await deleteCvData())) return setCvDelete("failed");
+    setCvDelete("");
+    focusSoon(PAGE_TITLE_ID);
+  };
+  const [removed, setRemoved] = useState("");
+  /** Takes one wrong detail out of what we read from the CV. The next save sends it to the account. */
+  const drop = (change: (p: CvProfile) => Partial<CvProfile>, what: string) => {
+    if (cvProfile) useLearnerStore.setState({ cvProfile: { ...cvProfile, ...change(cvProfile) } });
+    setRemoved(`${what} removed.`);
+    focusSoon(CV_TITLE_ID); // the button just pressed is gone
+  };
+  const dropSkill = (c: string) => drop((p) => ({ allSkills: p.allSkills.filter((x) => x !== c) }), c);
+  const without = <T,>(list: T[], i: number) => list.filter((_, j) => j !== i);
   const skills = useSkills();
   const index = useSkillIndex();
   const role = useRole(targetRoleId ?? "");
@@ -95,6 +121,18 @@ export default function ProfilePage() {
   const extra = cvSkills.filter((c) => !known(c));
   const toAdd = matchSkills(index, cvSkills).filter((m) => !confirmed.has(m.skill.id)).length;
   const needed = applySkillOrder(roleSkills.data ?? [], targetRoleId ? skillOrder[targetRoleId] : undefined);
+
+  const deleteControls = (
+    <>
+      <button type="button" aria-disabled={cvDelete === "busy"} onClick={() => { if (cvDelete !== "busy") setConfirmCv(true); }} className="underline underline-offset-2 hover:text-destructive aria-disabled:opacity-50">{cvDelete === "busy" ? "Deleting…" : "Delete CV data"}</button>
+      {cvDelete === "failed" && <p role="alert" className="w-full text-sm text-destructive">We couldn&apos;t delete all of your CV data. Some of it may already be gone. Try again.</p>}
+      <ConfirmDialog
+        open={confirmCv} onOpenChange={setConfirmCv} title="Delete your CV data?" action="Delete CV data"
+        text="This removes your CV file and the work history, education and skills list we read from it. It also withdraws your consent for us to read and keep your CV. It cannot be undone. Your confirmed skills stay, but the lines quoted from your CV are removed and the skills show as added by you."
+        onConfirm={() => void deleteCv()}
+      />
+    </>
+  );
 
   return (
     <div className="w-full space-y-6">
@@ -134,11 +172,19 @@ export default function ProfilePage() {
       {/* Everything read from the CV */}
       {cvProfile ? (
         <Section
-          title="From your CV"
-          intro={`${[cvProfile.headline, cvProfile.location].filter(Boolean).join(" · ") || "Read from your CV"}. Read ${new Date(cvProfile.readAt).toLocaleDateString()}.`}
+          title="From your CV" titleId={CV_TITLE_ID}
+          intro={`Read from your CV on ${new Date(cvProfile.readAt).toLocaleDateString()}.`}
           action={<Link href="/cv" className="shrink-0 text-sm text-primary underline underline-offset-2">Update CV</Link>}
         >
           <div className="space-y-6">
+            <p className="text-xs text-muted-foreground">AI read these details, so some may be wrong. Remove anything that is.</p>
+            <div aria-live="polite" className="sr-only">{removed && <p>{removed}</p>}</div>
+            {cvProfile.headline && (
+              <p className="flex items-center gap-1 text-sm">{cvProfile.headline}<Remove what="headline" onClick={() => drop(() => ({ headline: "" }), "Headline")} /></p>
+            )}
+            {cvProfile.location && (
+              <p className="flex items-center gap-1 text-sm">Location: {cvProfile.location}<Remove what="location" onClick={() => drop(() => ({ location: undefined }), "Location")} /></p>
+            )}
             {cvFile && (
               <div className="flex items-center gap-3 rounded-[8px] border bg-muted/30 p-3 text-sm">
                 <FileText className="size-5 shrink-0 text-muted-foreground" />
@@ -155,7 +201,7 @@ export default function ProfilePage() {
                 <ol className="space-y-3 border-l pl-4">
                   {cvProfile.experience.map((j, i) => (
                     <li key={i} className="text-sm">
-                      <div className="font-medium">{j.title}{j.company && <span className="font-normal text-muted-foreground"> · {j.company}</span>}</div>
+                      <div className="flex items-start justify-between gap-2 font-medium"><span>{j.title}{j.company && <span className="font-normal text-muted-foreground"> · {j.company}</span>}</span><Remove what={j.title || j.company} onClick={() => drop((p) => ({ experience: without(p.experience, i) }), j.title || j.company)} /></div>
                       {(j.start || j.end) && <div className="text-xs text-muted-foreground">{[j.start, j.end].filter(Boolean).join(" – ")}</div>}
                       {j.summary && <p className="mt-1 text-muted-foreground">{j.summary}</p>}
                     </li>
@@ -169,7 +215,7 @@ export default function ProfilePage() {
                 <h3 className="mb-2 flex items-center gap-2 text-sm font-medium"><GraduationCap className="size-4 text-muted-foreground" />Education</h3>
                 <ul className="space-y-1.5 text-sm">
                   {cvProfile.education.map((e, i) => (
-                    <li key={i}><span className="font-medium">{e.degree}</span>{e.school && <span className="text-muted-foreground"> · {e.school}</span>}{e.year && <span className="text-muted-foreground"> · {e.year}</span>}</li>
+                    <li key={i} className="flex items-start justify-between gap-2"><span><span className="font-medium">{e.degree}</span>{e.school && <span className="text-muted-foreground"> · {e.school}</span>}{e.year && <span className="text-muted-foreground"> · {e.year}</span>}</span><Remove what={e.degree || e.school} onClick={() => drop((p) => ({ education: without(p.education, i) }), e.degree || e.school)} /></li>
                   ))}
                 </ul>
               </div>
@@ -179,7 +225,7 @@ export default function ProfilePage() {
               <div className="space-y-3">
                 <h3 className="text-sm font-medium">Skills in your CV</h3>
                 <div className="flex flex-wrap gap-1.5">
-                  {cvSkills.filter(known).map((c) => <Chip key={c} tone="ok"><Check className="size-3" />{c}</Chip>)}
+                  {cvSkills.filter(known).map((c) => <Chip key={c} tone="ok"><Check className="size-3" />{c}<Remove what={c} onClick={() => dropSkill(c)} /></Chip>)}
                 </div>
                 {toAdd > 0 && (
                   <p className="text-xs text-muted-foreground">
@@ -189,7 +235,7 @@ export default function ProfilePage() {
                 {extra.length > 0 && (
                   <>
                     <p className="text-xs text-muted-foreground">Not on our skill list yet. The assistant still takes them into account.</p>
-                    <div className="flex flex-wrap gap-1.5">{extra.map((c) => <Chip key={c}>{c}</Chip>)}</div>
+                    <div className="flex flex-wrap gap-1.5">{extra.map((c) => <Chip key={c}>{c}<Remove what={c} onClick={() => dropSkill(c)} /></Chip>)}</div>
                   </>
                 )}
               </div>
@@ -198,23 +244,29 @@ export default function ProfilePage() {
             {(cvProfile.certifications.length > 0 || cvProfile.languages.length > 0) && (
               <div className="grid gap-4 sm:grid-cols-2">
                 {cvProfile.certifications.length > 0 && (
-                  <div><h3 className="mb-2 text-sm font-medium">Certifications</h3><ul className="list-disc space-y-1 pl-5 text-sm">{cvProfile.certifications.map((c) => <li key={c}>{c}</li>)}</ul></div>
+                  <div><h3 className="mb-2 text-sm font-medium">Certifications</h3><ul className="space-y-1 text-sm">{cvProfile.certifications.map((c, i) => <li key={c} className="flex items-start justify-between gap-2">{c}<Remove what={c} onClick={() => drop((p) => ({ certifications: without(p.certifications, i) }), c)} /></li>)}</ul></div>
                 )}
                 {cvProfile.languages.length > 0 && (
-                  <div><h3 className="mb-2 text-sm font-medium">Languages</h3><div className="flex flex-wrap gap-1.5">{cvProfile.languages.map((l) => <Chip key={l}>{l}</Chip>)}</div></div>
+                  <div><h3 className="mb-2 text-sm font-medium">Languages</h3><div className="flex flex-wrap gap-1.5">{cvProfile.languages.map((l) => <Chip key={l}>{l}<Remove what={l} onClick={() => drop((p) => ({ languages: p.languages.filter((x) => x !== l) }), l)} /></Chip>)}</div></div>
                 )}
               </div>
             )}
 
             <div className="flex flex-wrap items-center justify-between gap-2 border-t pt-4 text-xs text-muted-foreground">
-              <span>{cvFile ? "Your file is stored privately; only you can download it." : "Saved to your account."} We never keep your email, phone or address.</span>
-              <button type="button" onClick={() => { forgetFile(cvFile); setCvFile(null); setCvProfile(null); }} className="underline underline-offset-2 hover:text-destructive">Delete CV data</button>
+              <span>{cvFile ? "Your file is stored privately." : "Saved to your account."}</span>
+              {deleteControls}
             </div>
           </div>
         </Section>
       ) : (
         <Section title="From your CV" intro="Add your CV and we'll fill in your work history, education and skills, so advice fits what you've already done.">
           <Button nativeButton={false} render={<Link href="/cv" />} className="h-10"><Plus className="size-4" />Add your CV</Button>
+          {(cvConsent || cvFile) && (
+            <div className="mt-4 flex flex-wrap items-center justify-between gap-2 border-t pt-4 text-xs text-muted-foreground">
+              <span>{cvFile ? "We still store a CV file for you." : "You agreed that we may read and keep your CV."}</span>
+              {deleteControls}
+            </div>
+          )}
         </Section>
       )}
 
@@ -232,13 +284,13 @@ export default function ProfilePage() {
               </select>
             </div>
           </div>
-          <div className="space-y-2" role="radiogroup" aria-labelledby="status-l">
+          <div className="space-y-2" role="radiogroup" onKeyDown={radioKeys} aria-labelledby="status-l">
             <div id="status-l" className="text-sm font-medium">Where are you now?</div>
             <div className="grid gap-2 sm:grid-cols-4">
               {statuses.map((s) => <Choice key={s.id} checked={status === s.id} onClick={() => { setStatus(s.id); setSaved(false); }}>{s.label}</Choice>)}
             </div>
           </div>
-          <div className="space-y-2" role="radiogroup" aria-labelledby="hours-l">
+          <div className="space-y-2" role="radiogroup" onKeyDown={radioKeys} aria-labelledby="hours-l">
             <div id="hours-l" className="text-sm font-medium">Time you can give each week</div>
             <div className="grid grid-cols-2 gap-2 sm:grid-cols-4">
               {hours.map((h) => <Choice key={h} checked={weeklyHours === h} onClick={() => { setWeeklyHours(h); setSaved(false); }}>{h} hours</Choice>)}
@@ -253,7 +305,8 @@ export default function ProfilePage() {
           </div>
           <div className="flex flex-wrap items-center gap-3">
             <Button type="submit" size="lg" className="h-11 px-6">Save changes</Button>
-            {saved && <span role="status" className="text-sm text-muted-foreground">Saved</span>}
+            {/* Always on the page, so screen readers notice when the text appears. */}
+            <div aria-live="polite" aria-atomic="true" className="text-sm text-muted-foreground">{saved && <p>Saved</p>}</div>
           </div>
         </form>
       </Section>

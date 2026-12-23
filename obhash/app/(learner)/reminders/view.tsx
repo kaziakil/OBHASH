@@ -78,7 +78,7 @@ export default function RemindersPage() {
           </div>
           <div className="mt-4 grid gap-1.5">
             <Label htmlFor="rm-time">Time</Label>
-            <select id="rm-time" value={prefs.time} onChange={(e) => setPrefs((p) => ({ ...p, time: e.target.value }))} className="h-9 w-32 border bg-background px-2 text-sm">
+            <select id="rm-time" value={prefs.time} onChange={(e) => setPrefs((p) => ({ ...p, time: e.target.value }))} className="h-9 w-32 border border-input bg-background px-2 text-sm">
               {TIMES.map((t) => <option key={t}>{t}</option>)}
             </select>
           </div>
@@ -117,7 +117,7 @@ export default function RemindersPage() {
         <div className="flex flex-wrap items-center gap-3">
           <Button variant="outline" disabled={!settings.reminders} onClick={() => setTested(true)}>Send me a test reminder</Button>
           <DemoBadge>Demo</DemoBadge>
-          {tested && <p role="status" className="text-sm text-primary">Test reminder queued by {channelLabel}. Nothing was actually sent in this demo.</p>}
+          <div aria-live="polite" aria-atomic="true">{tested && <p className="text-sm text-primary">Test reminder queued by {channelLabel}. Nothing was actually sent in this demo.</p>}</div>
         </div>
       </div>
     </div>

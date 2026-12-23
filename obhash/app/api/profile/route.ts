@@ -1,7 +1,9 @@
 import { del } from "@vercel/blob";
 import { auth } from "@/lib/auth/server";
+import { cvFolder, ownsCvPath } from "@/lib/cv/file-owner";
+import { deleteCvFiles } from "@/lib/cv/storage";
 import { profileSchema } from "@/lib/profile/schema";
-import { deleteProfile, readProfile, saveProfile } from "@/lib/profile/server";
+import { AgeNotConfirmed, StaleProfile, checkSavable, deleteProfile, isClosed, readProfile, savedCvFile, savedCvPath, saveProfile } from "@/lib/profile/server";
 
 // The signed-in learner's own profile. The user always comes from the session, never from the request.
 
@@ -16,6 +18,8 @@ async function handle(work: (userId: string) => Promise<Response>): Promise<Resp
     if (!process.env.DATABASE_URL) return reply({ error: "The database is not set up." }, 503);
     return await work(data.user.id);
   } catch (e) {
+    if (e instanceof StaleProfile) return reply({ error: "This page is out of date.", stale: true }, 409);
+    if (e instanceof AgeNotConfirmed) return reply({ error: "Confirm that you are 16 or older first.", age: true }, 403);
     // Prisma errors can quote the values being saved, so only the error's type is logged.
     console.error("[profile]", (e as Error).name, (e as { code?: string }).code ?? "");
     return reply({ error: "We couldn't reach your saved profile. Try again." }, 500);
@@ -23,7 +27,11 @@ async function handle(work: (userId: string) => Promise<Response>): Promise<Resp
 }
 
 export async function GET() {
-  return handle(async (id) => reply({ profile: await readProfile(id) }));
+  return handle(async (id) => {
+    if (!(await isClosed(id))) return reply({ profile: await readProfile(id) });
+    // The closed-account page only needs to know whether there is a CV file to download.
+    return reply({ profile: null, closed: true, cvFile: await savedCvFile(id) });
+  });
 }
 
 export async function PUT(req: Request) {
@@ -34,15 +42,36 @@ export async function PUT(req: Request) {
     try { body = JSON.parse(raw); } catch { return reply({ error: "Invalid request." }, 400); }
     const parsed = profileSchema.safeParse(body);
     if (!parsed.success) return reply({ error: "Invalid request." }, 400);
-    await saveProfile(id, parsed.data);
-    return reply({ ok: true });
+    if (await isClosed(id)) return reply({ error: "This account is closed.", closed: true }, 403);
+    await checkSavable(id, parsed.data);
+    const path = parsed.data.cvFile?.pathname ?? null;
+    const saved = await savedCvPath(id);
+    // The CV file route trusts the saved path, so a path that isn't this account's is never saved.
+    // The rest of the profile still is: refusing it all would leave an older browser unable to save anything.
+    const foreign = path !== null && !ownsCvPath(id, path, saved);
+    // A file from before account folders can be found only while the profile points to it, so a replaced one is
+    // deleted before the save. If that fails nothing is saved, and the browser tries again.
+    if (saved && !foreign && saved !== path && !saved.startsWith(cvFolder(id))) await del(saved);
+    const version = await saveProfile(id, parsed.data, foreign);
+    // Any other replaced file goes only after the save, so a refused save never costs the learner their file.
+    // If this fails the file is still in the account's folder, where "Delete CV data" removes it.
+    if (saved && path && !foreign && saved !== path && saved.startsWith(cvFolder(id))) {
+      await del(saved).catch((e) => console.error("[profile] replaced CV file delete failed:", (e as Error).name));
+    }
+    return reply({ ok: true, version });
   });
 }
 
 export async function DELETE() {
   return handle(async (id) => {
-    const pathname = await deleteProfile(id);
-    if (pathname) await del(pathname).catch((e) => console.error("[profile] CV file delete failed:", (e as Error).name));
+    // Files first: if storage fails, the profile is still there and the person can try again.
+    try {
+      await deleteCvFiles(id, await savedCvPath(id));
+    } catch (e) {
+      console.error("[profile] CV files delete failed:", (e as Error).name);
+      return reply({ error: "We couldn't delete your CV file. Try again." }, 502);
+    }
+    await deleteProfile(id);
     return reply({ ok: true });
   });
 }

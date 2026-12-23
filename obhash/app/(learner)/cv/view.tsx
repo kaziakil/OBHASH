@@ -7,7 +7,8 @@ import { Plus, X } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { CvReader, confidenceLabel, forgetFile, type CvReadResult } from "@/components/app/cv-reader";
 import { SkillSearch } from "@/components/app/skill-search";
-import { PageHeader } from "@/components/app/ui-bits";
+import { PAGE_TITLE_ID, PageHeader } from "@/components/app/ui-bits";
+import { focusSoon } from "@/lib/focus-soon";
 import { matchSkills } from "@/lib/skills/match";
 import { cn } from "@/lib/utils";
 import { useLearnerStore } from "@/store/client/learner-store";
@@ -36,13 +37,16 @@ export default function CvPage() {
   const fromTest = useSyncExternalStore(() => () => {}, () => new URLSearchParams(window.location.search).get("from") === "test", () => false);
 
   const name = (id: string) => skills.data?.find((s) => s.id === id)?.name ?? id;
-  const edit = (next: LearnerSkill[]) => { setList(next); setSaved(false); };
+  const [said, setSaid] = useState("");
+  const edit = (next: LearnerSkill[], say = "") => { setList(next); setSaved(false); setSaid(say); };
+  /** For buttons that disappear once used: also moves focus to the list, or to the page heading when the list is empty. */
+  const editAndFocus = (next: LearnerSkill[], say: string) => { edit(next, say); focusSoon(next.length ? "found-h" : PAGE_TITLE_ID); };
 
   /** A new CV replaces the skills found in the last one; skills the learner added by hand stay. */
   function onResult(r: CvReadResult) {
     const found = r.skills.filter((s) => s.keep).map(toLearnerSkill);
     const manual = list.filter((s) => s.evidence === "Added by you" && !found.some((f) => f.skillId === s.skillId));
-    edit([...found, ...manual]);
+    edit([...found, ...manual], found.length ? `We found ${found.length} skill${found.length === 1 ? "" : "s"} in your CV.` : "We read your CV.");
     setMaybe(r.skills.filter((s) => !s.keep));
     setSource("the CV you just added.");
     setFromCv(true);
@@ -53,7 +57,7 @@ export default function CvPage() {
 
   function useSample() {
     if (!demo.data) return;
-    edit(demo.data.skills);
+    edit(demo.data.skills, `${demo.data.skills.length} skills added from a sample CV.`);
     setSource("a sample CV (not yours).");
     setFromCv(false);
   }
@@ -68,7 +72,7 @@ export default function CvPage() {
     setConfirmedSkills(list);
     if (fromCv) setCvConsent(true);
     if (fromCv && cvData) setCvProfile(cvData);
-    if (fromCv && newFile) { if (oldFile?.pathname !== newFile.pathname) forgetFile(oldFile); setCvFile(newFile); }
+    if (fromCv && newFile) setCvFile(newFile); // the server deletes the replaced file once this is saved
     setSaved(true);
     // First time through, the next step is choosing a role; after that, back to the chat.
     router.push(targetRoleId ? "/chat" : "/roles");
@@ -79,14 +83,16 @@ export default function CvPage() {
       <p className="mb-2 text-xs font-medium uppercase tracking-wide text-primary">Step 1 · Know your level</p>
       <PageHeader title="Your CV and skills" intro="Add your CV and we'll find the skills you already have. Check them, then save. We match skills to international skill lists, so your report compares fairly with real job posts." />
 
-      {fromTest && <p role="status" className="mb-4 border border-primary/40 bg-primary/5 p-3 text-sm">Before the test, we need your skills. Add your CV or pick at least one skill below, then save.</p>}
+      <div aria-live="polite" aria-atomic="true">{fromTest && <p className="mb-4 border border-primary/40 bg-primary/5 p-3 text-sm">Before the test, we need your skills. Add your CV or pick at least one skill below, then save.</p>}</div>
+      {/* Always on the page, so screen readers notice when the text changes. */}
+      <div aria-live="polite" aria-atomic="true" className="sr-only">{said && <p>{said}</p>}</div>
       <section className="border bg-card p-4 sm:p-6" aria-label="Read a CV">
         <CvReader onResult={onResult} sample={demo.data ? useSample : undefined} />
       </section>
 
       {list.length > 0 && (
         <section className="mt-6" aria-labelledby="found-h">
-          <h2 id="found-h" className="font-heading text-lg font-semibold">Your skills ({list.length})</h2>
+          <h2 id="found-h" tabIndex={-1} className="font-heading text-lg font-semibold">Your skills ({list.length})</h2>
           {source && <p className="text-xs text-muted-foreground">These come from {source}</p>}
           <ul className="mt-3 divide-y border">
             <Presence>
@@ -101,7 +107,7 @@ export default function CvPage() {
                     </div>
                     {s.evidence !== "Added by you" && <p className="text-sm text-muted-foreground">&ldquo;{s.evidence}&rdquo;</p>}
                   </div>
-                  <Button variant="outline" size="icon-sm" aria-label={`Remove ${name(s.skillId)}`} onClick={() => edit(list.filter((x) => x.skillId !== s.skillId))}><X /></Button>
+                  <Button variant="outline" size="icon-sm" aria-label={`Remove ${name(s.skillId)}`} onClick={() => editAndFocus(list.filter((x) => x.skillId !== s.skillId), `${name(s.skillId)} removed.`)}><X /></Button>
                 </motion.li>
               ))}
             </Presence>
@@ -114,12 +120,12 @@ export default function CvPage() {
         <section className="mt-6" aria-labelledby="named-h">
           <div className="flex flex-wrap items-center justify-between gap-2">
             <h2 id="named-h" className="text-sm font-medium">Also in your CV, not added yet</h2>
-            <Button variant="outline" size="sm" onClick={() => edit([...list, ...named.map(fromCvName)])}>Add all {named.length}</Button>
+            <Button variant="outline" size="sm" onClick={() => editAndFocus([...list, ...named.map(fromCvName)], `${named.length} skill${named.length === 1 ? "" : "s"} added.`)}>Add all {named.length}</Button>
           </div>
           <ul className="mt-2 flex flex-wrap gap-2">
             {named.map((m) => (
               <li key={m.skill.id}>
-                <Button variant="outline" size="sm" aria-label={`Add ${m.skill.name}`} onClick={() => edit([...list, fromCvName(m)])}><Plus />{m.skill.name}</Button>
+                <Button variant="outline" size="sm" aria-label={`Add ${m.skill.name}`} onClick={() => editAndFocus([...list, fromCvName(m)], `${m.skill.name} added.`)}><Plus />{m.skill.name}</Button>
               </li>
             ))}
           </ul>
@@ -133,7 +139,7 @@ export default function CvPage() {
           <ul className="mt-2 flex flex-wrap gap-2">
             {guesses.map((m) => (
               <li key={m.id}>
-                <Button variant="outline" size="sm" className="h-auto min-h-8 whitespace-normal text-left" aria-label={`Add ${name(m.id)}`} onClick={() => edit([...list, toLearnerSkill(m)])}><Plus />{name(m.id)}</Button>
+                <Button variant="outline" size="sm" className="h-auto min-h-8 whitespace-normal text-left" aria-label={`Add ${name(m.id)}`} onClick={() => editAndFocus([...list, toLearnerSkill(m)], `${name(m.id)} added.`)}><Plus />{name(m.id)}</Button>
               </li>
             ))}
           </ul>
@@ -141,7 +147,7 @@ export default function CvPage() {
       )}
 
       <div className="mt-6">
-        <SkillSearch skills={available} loading={skills.isLoading} onAdd={(s) => edit([...list, { skillId: s.id, confidence: "high", evidence: "Added by you" }])} />
+        <SkillSearch skills={available} loading={skills.isLoading} onAdd={(s) => edit([...list, { skillId: s.id, confidence: "high", evidence: "Added by you" }], `${s.name} added.`)} />
       </div>
 
       <div className="mt-6 flex flex-wrap items-center gap-3 border-t pt-6">

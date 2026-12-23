@@ -5,6 +5,7 @@ import { useSyncExternalStore } from "react";
 // Stage 2 moves each action to an API mutation; components keep calling the same actions.
 import { create } from "zustand";
 import { createJSONStorage, persist } from "zustand/middleware";
+import { withoutCvQuotes } from "@/lib/cv/consent";
 import type { ProfileData, SavedResults } from "@/lib/profile/schema";
 import type { AssessmentResult, AssistLevel, CvFile, CvProfile, LearnerProfile, LearnerSkill, PortfolioItem } from "@/store/types";
 
@@ -40,6 +41,8 @@ interface LearnerState {
   ownerUserId: string | null;
   /** True while a profile change has not reached the database yet */
   profileUnsaved: boolean;
+  /** The saved profile this browser's copy is based on; null when none was saved yet. Lets the server refuse an outdated copy. */
+  savedVersion: string | null;
   /** Puts the account's saved profile (or none) in the store. Another user's data is cleared first. */
   loadProfile: (userId: string, data: ProfileData | null) => void;
   /** Puts test results saved to the account in the store. A saved result wins; a local one stays where none is saved. */
@@ -48,13 +51,14 @@ interface LearnerState {
   /** True once the learner has given the basic profile data on /onboarding */
   onboarded: boolean;
   profile: Pick<LearnerProfile, "name" | "status" | "education" | "weeklyHours" | "language"> | null;
+  /** The learner said they are 16 or older. Asked once; the server keeps the date. */
+  ageConfirmed: boolean;
+  confirmAge: () => void;
   cvConsent: boolean;
   /** What the learner's CV says (jobs, education, all skills), kept to personalise advice */
   cvProfile: (CvProfile & { readAt: string }) | null;
   /** The original file, kept privately in Blob storage */
   cvFile: CvFile | null;
-  /** Random id for this browser's learner, used to group their stored files */
-  ownerId: string;
   confirmedSkills: LearnerSkill[];
   targetRoleId: string | null;
   /** The learner's own skill order for each role (skill ids). Changes which gaps come first, never the score. */
@@ -86,6 +90,8 @@ interface LearnerState {
   completeOnboarding: (profile: NonNullable<LearnerState["profile"]>, targetRoleId: string | null) => void;
   updateProfile: (p: Partial<NonNullable<LearnerState["profile"]>>) => void;
   setCvConsent: (v: boolean) => void;
+  /** Withdraws CV consent: forgets the CV, and keeps the confirmed skills without the lines quoted from it */
+  withdrawCv: () => void;
   setCvProfile: (p: CvProfile | null) => void;
   setCvFile: (f: CvFile | null) => void;
   setConfirmedSkills: (skills: LearnerSkill[]) => void;
@@ -109,9 +115,11 @@ const defaultSettings: Settings = {
 const initialState = {
   ownerUserId: null as string | null,
   profileUnsaved: false,
+  savedVersion: null as string | null,
   signedIn: false,
   onboarded: false,
   profile: null as LearnerState["profile"],
+  ageConfirmed: false,
   cvConsent: false,
   cvProfile: null as LearnerState["cvProfile"],
   cvFile: null as CvFile | null,
@@ -139,18 +147,15 @@ function switchRole(s: LearnerState, roleId: string): Partial<LearnerState> {
   return { targetRoleId: roleId, progressByRole: byRole, ...next };
 }
 
-const newOwnerId = () => (typeof crypto !== "undefined" && crypto.randomUUID ? crypto.randomUUID() : `id-${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 12)}`);
-
 const order: AssistLevel[] = ["question", "hint", "explain"];
 
 export const useLearnerStore = create<LearnerState>()(
   persist(
     (set) => ({
       ...initialState,
-      ownerId: newOwnerId(),
       loadProfile: (userId, data) => set((s) => {
         const foreign = s.ownerUserId !== null && s.ownerUserId !== userId;
-        const base: LearnerState = foreign ? { ...s, ...initialState, ownerId: newOwnerId() } : s;
+        const base: LearnerState = foreign ? { ...s, ...initialState } : s;
         if (!data) return { ...base, ownerUserId: userId, signedIn: true };
         const { targetRoleId, ...rest } = data;
         return {
@@ -173,10 +178,12 @@ export const useLearnerStore = create<LearnerState>()(
       }),
       // A returning learner keeps their saved profile; a new one starts blank and goes through onboarding.
       signIn: (profile) => set((s) => (s.onboarded && s.profile?.name ? { signedIn: true } : { signedIn: true, profile, onboarded: false })),
-      signOut: () => set({ ...initialState, ownerId: newOwnerId() }),
+      signOut: () => set({ ...initialState }),
       completeOnboarding: (profile, targetRoleId) => set((s) => ({ profile, onboarded: true, ...(targetRoleId ? switchRole(s, targetRoleId) : {}) })),
       updateProfile: (p) => set((s) => ({ profile: s.profile ? { ...s.profile, ...p } : s.profile })),
+      confirmAge: () => set({ ageConfirmed: true }),
       setCvConsent: (v) => set({ cvConsent: v }),
+      withdrawCv: () => set((s) => ({ cvConsent: false, cvProfile: null, cvFile: null, confirmedSkills: withoutCvQuotes(s.confirmedSkills) })),
       setCvFile: (f) => set({ cvFile: f }),
       setCvProfile: (p) => set({ cvProfile: p ? { ...p, readAt: new Date().toISOString() } : null }),
       setConfirmedSkills: (skills) => set({ confirmedSkills: skills }),
@@ -191,7 +198,7 @@ export const useLearnerStore = create<LearnerState>()(
       setTargetRole: (roleId) => set((s) => switchRole(s, roleId)),
       addPortfolioItem: (item) => set((s) => ({ addedPortfolio: [...s.addedPortfolio, item] })),
       addOtherSkills: (names) => set((s) => {
-        const base = s.cvProfile ?? { headline: "", location: "", experience: [], education: [], allSkills: [], certifications: [], languages: [], readAt: new Date().toISOString() };
+        const base = s.cvProfile ?? { headline: "", experience: [], education: [], allSkills: [], certifications: [], languages: [], readAt: new Date().toISOString() };
         const have = new Set(base.allSkills.map((x) => x.toLowerCase()));
         return { cvProfile: { ...base, allSkills: [...base.allSkills, ...names.filter((n) => !have.has(n.toLowerCase()))] } };
       }),
@@ -216,7 +223,7 @@ export const useLearnerStore = create<LearnerState>()(
       // Demo helper: lets a judge jump to the learner's state after the learning path.
       loadDemoProgress: () =>
         set({ completedModuleIds: ["m1", "m2", "m3", "m4", "m5", "m6", "m7", "m8", "m9", "m10", "m11", "m12"], minutesSpent: 760 }),
-      reset: () => set({ ...initialState, ownerId: newOwnerId() }),
+      reset: () => set({ ...initialState }),
     }),
     {
       name: "obhash-learner",
@@ -233,7 +240,6 @@ export const useLearnerStore = create<LearnerState>()(
         s.cvProfile = s.cvProfile ?? null;
         s.cvFile = s.cvFile ?? null;
         s.skillOrder = s.skillOrder ?? {};
-        s.ownerId = s.ownerId ?? newOwnerId();
         return s;
       },
     },

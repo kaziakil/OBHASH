@@ -27,7 +27,7 @@ const box: Record<State, string> = {
 function Node({ state, href, children, className }: { state: State; href: string; children: React.ReactNode; className?: string }) {
   return (
     <Link href={href} className={cn("flex items-center gap-2 border px-3 py-2 text-sm font-medium transition-colors hover:border-primary", box[state], className)}>
-      {state === "done" ? <Check className="size-4 shrink-0" aria-hidden /> : state === "later" ? <Lock className="size-3.5 shrink-0 opacity-60" aria-hidden /> : <span className="size-2 shrink-0 animate-pulse bg-primary" aria-hidden />}
+      {state === "done" ? <Check className="size-4 shrink-0" aria-hidden /> : state === "later" ? <Lock className="size-3.5 shrink-0 opacity-60" aria-hidden /> : <span className="size-2 shrink-0 bg-primary" aria-hidden />}
       <span className="min-w-0">{children}</span>
       <span className="sr-only">{state === "done" ? "Done" : state === "now" ? "In progress" : "Not started"}</span>
     </Link>
@@ -39,7 +39,7 @@ function Milestone({ state, href, label, sub }: { state: State; href: string; la
     <div className="relative z-10 flex justify-center">
       <Node state={state} href={href} className="w-full max-w-72 justify-center text-center">
         <span className="block">{label}</span>
-        <span className={cn("block text-xs font-normal", state === "done" ? "text-primary-foreground/80" : "text-muted-foreground")}>{sub}</span>
+        <span className={cn("block text-xs font-normal", state === "done" ? "text-primary-foreground/90" : "text-muted-foreground")}>{sub}</span>
       </Node>
     </div>
   );
@@ -88,7 +88,8 @@ export function Roadmap({ modules, skillNames, completed, hasBaseline, hasReasse
                     <Link key={m.id} href="/path" className={cn("block border px-3 py-1.5 text-xs transition-colors hover:border-primary", ms === "done" ? "border-primary/50 bg-[color-mix(in_oklab,var(--primary)_10%,var(--card))] text-foreground" : ms === "now" ? "bg-card" : "border-dashed bg-card text-muted-foreground")}>
                       {ms === "done" && <Check className="mr-1 inline size-3 text-primary" aria-hidden />}
                       {m.title}
-                      <span className="ml-1 text-muted-foreground">· {m.minutes} min</span>
+                      {/* Grey on the green tint is below 4.5:1, so finished modules use a darker tone. */}
+                      <span className={cn("ml-1", ms === "done" ? "text-foreground/80" : "text-muted-foreground")}>· {m.minutes} min</span>
                     </Link>
                   );
                 })}

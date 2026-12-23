@@ -36,7 +36,7 @@ export default function ChatHome() {
                 >
                   {i < current ? <Check className="size-3" strokeWidth={3} /> : i + 1}
                 </span>
-                <span className={cn("hidden sm:inline", i === current ? "font-medium text-foreground" : "text-muted-foreground")} aria-current={i === current ? "step" : undefined}>
+                <span className={cn("sr-only sm:not-sr-only", i === current ? "font-medium text-foreground" : "text-muted-foreground")} aria-current={i === current ? "step" : undefined}>
                   {s}
                 </span>
                 {i < steps.length - 1 && <span className="mx-1 h-px w-4 bg-border" aria-hidden />}

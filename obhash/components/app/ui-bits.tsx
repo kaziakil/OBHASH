@@ -1,11 +1,14 @@
 import { cn } from "@/lib/utils";
 
+/** The page heading: where focus goes when the control just used is gone. */
+export const PAGE_TITLE_ID = "page-title";
+
 export function PageHeader({ eyebrow, title, intro, actions }: { eyebrow?: string; title: string; intro?: string; actions?: React.ReactNode }) {
   return (
     <header className="mb-6 flex flex-wrap items-end justify-between gap-3">
       <div className="min-w-0">
         {eyebrow && <p className="text-xs font-medium uppercase tracking-wide text-primary">{eyebrow}</p>}
-        <h1 className="font-heading text-2xl font-semibold tracking-tight sm:text-3xl">{title}</h1>
+        <h1 id={PAGE_TITLE_ID} tabIndex={-1} className="font-heading outline-none text-2xl font-semibold tracking-tight sm:text-3xl">{title}</h1>
         {intro && <p className="mt-1 max-w-2xl text-sm text-muted-foreground">{intro}</p>}
       </div>
       {actions && <div className="flex flex-wrap gap-2">{actions}</div>}
@@ -44,9 +47,9 @@ export function DemoBadge({ children = "Demo" }: { children?: React.ReactNode })
   return <span className="inline-block border border-dashed border-muted-foreground/50 px-1.5 py-0.5 text-[10px] font-medium uppercase tracking-wide text-muted-foreground">{children}</span>;
 }
 
-export function Bar({ value, className }: { value: number; className?: string }) {
+export function Bar({ value, label, className }: { value: number; label: string; className?: string }) {
   return (
-    <div className={cn("h-2 w-full bg-muted", className)} role="progressbar" aria-valuenow={value} aria-valuemin={0} aria-valuemax={100}>
+    <div className={cn("h-2 w-full bg-muted", className)} role="progressbar" aria-label={label} aria-valuenow={value} aria-valuemin={0} aria-valuemax={100}>
       <div className="h-full bg-primary" style={{ width: `${Math.max(0, Math.min(100, value))}%` }} />
     </div>
   );

@@ -75,6 +75,10 @@ export default function VideoInterviewPage() {
 
   const current = answers[idx];
   const done = questions.length > 0 && idx >= questions.length;
+  // Read out by screen readers. Changes only at key moments; the visible clock is not read out every second.
+  const recordingStatus = recording
+    ? elapsed >= MAX_SECONDS - 15 ? "15 seconds left." : `Recording started. It stops by itself after ${MAX_SECONDS / 60} minutes.`
+    : take && !current ? "Recording stopped." : "";
 
   useEffect(() => {
     const w = window as unknown as { SpeechRecognition?: RecognitionCtor; webkitSpeechRecognition?: RecognitionCtor };
@@ -198,7 +202,7 @@ export default function VideoInterviewPage() {
         actions={<InterviewModes active="video" />}
       />
 
-      {interview.isLoading && <p className="text-sm text-muted-foreground">Loading questions…</p>}
+      <div aria-live="polite" aria-atomic="true">{interview.isLoading && <p className="text-sm text-muted-foreground">Loading questions…</p>}</div>
 
       {done ? (
         <section ref={bottom as React.RefObject<HTMLDivElement | null>} className="border bg-card p-5" aria-labelledby="vsum">
@@ -213,7 +217,7 @@ export default function VideoInterviewPage() {
           <ul className="mt-4 divide-y border">
             {answers.map((a, i) => a && (
               <li key={i} className="grid gap-3 p-3 text-sm sm:grid-cols-[200px_1fr]">
-                {a.videoUrl ? <video src={a.videoUrl} controls playsInline className="aspect-video w-full bg-black" /> : <div className="grid aspect-video place-items-center bg-muted text-xs text-muted-foreground">Typed answer</div>}
+                {a.videoUrl ? <video src={a.videoUrl} aria-label={`Your recorded answer to question ${i + 1}`} controls playsInline className="aspect-video w-full bg-black" /> : <div className="grid aspect-video place-items-center bg-muted text-xs text-muted-foreground">Typed answer</div>}
                 <div><p className="font-medium">{a.question}</p><p className="mt-1 text-muted-foreground">{a.feedback}</p></div>
               </li>
             ))}
@@ -232,6 +236,7 @@ export default function VideoInterviewPage() {
             </div>
             <h2 className="mt-2 font-heading text-lg font-semibold sm:text-xl">{questions[idx]}</h2>
 
+            <div aria-live="polite" aria-atomic="true" className="sr-only"><p>{recordingStatus}</p></div>
             <div className="relative mt-4 aspect-video w-full overflow-hidden bg-neutral-900">
               <video ref={video} playsInline muted className={cn("size-full -scale-x-100 object-cover", !camOn && "hidden")} aria-label="Your camera preview" />
               {!camOn && (
@@ -244,12 +249,12 @@ export default function VideoInterviewPage() {
                 </div>
               )}
               {recording && (
-                <div className="absolute left-3 top-3 flex items-center gap-2 bg-black/60 px-2 py-1 text-xs font-medium text-white" role="status">
+                <div className="absolute left-3 top-3 flex items-center gap-2 bg-black/60 px-2 py-1 text-xs font-medium text-white">
                   <span className="size-2 animate-pulse rounded-full bg-red-500" aria-hidden /> REC {fmt(elapsed)} / {fmt(MAX_SECONDS)}
                 </div>
               )}
               {camOn && (
-                <div className="absolute inset-x-3 bottom-3 h-1.5 bg-white/20" role="meter" aria-label="Microphone level" aria-valuemin={0} aria-valuemax={100} aria-valuenow={level}>
+                <div className="absolute inset-x-3 bottom-3 h-1.5 bg-black/70" role="meter" aria-label="Microphone level" aria-valuemin={0} aria-valuemax={100} aria-valuenow={level}>
                   <div className="h-full bg-green-500 transition-[width] duration-100" style={{ width: `${level}%` }} />
                 </div>
               )}
@@ -266,7 +271,7 @@ export default function VideoInterviewPage() {
             {take && !current && (
               <div className="mt-4">
                 <p className="mb-1.5 text-sm font-medium">Your take ({fmt(take.seconds)})</p>
-                <video src={take.url} controls playsInline className="aspect-video w-full bg-black" />
+                <video src={take.url} aria-label={`Your recorded answer to question ${idx + 1}`} controls playsInline className="aspect-video w-full bg-black" />
               </div>
             )}
 

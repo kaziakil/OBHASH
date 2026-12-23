@@ -82,7 +82,7 @@ export default function CvBuilderPage() {
         <form className="grid content-start gap-5 print:hidden" onSubmit={(e) => e.preventDefault()}>
           <div className="grid gap-1.5">
             <Label htmlFor="cv-name">Name</Label>
-            <Input id="cv-name" value={name} onChange={(e) => setName(e.target.value)} />
+            <Input id="cv-name" autoComplete="name" value={name} onChange={(e) => setName(e.target.value)} />
           </div>
           <div className="grid gap-1.5">
             <div className="flex items-center justify-between gap-2">
@@ -126,7 +126,7 @@ export default function CvBuilderPage() {
         </form>
 
         <div>
-          <div id="cv-preview" aria-label="CV preview" className="border bg-white p-6 text-black print:border-0 print:p-0">
+          <div id="cv-preview" role="region" aria-label="CV preview" className="border bg-white p-6 text-black print:border-0 print:p-0">
             <h2 className="font-heading text-2xl font-semibold">{name || "Your name"}</h2>
             <p className="text-sm">{roleTitle}</p>
             <hr className="my-3 border-black/30" />
