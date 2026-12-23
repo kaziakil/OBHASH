@@ -39,7 +39,7 @@ export function Header() {
     return () => window.removeEventListener("scroll", f);
   }, []);
   return (
-    <motion.header className={`hdr${stuck ? " stuck" : ""}`} initial={{ y: -24, opacity: 0 }} animate={{ y: 0, opacity: 1 }} transition={{ duration: 0.6, ease }}>
+    <motion.header className={`hdr${stuck ? " stuck" : ""}`} initial={{ y: -24 }} animate={{ y: 0 }} transition={{ duration: 0.6, ease }}>
       <div className="wrap hdr-in" style={{ maxWidth: 1600, height: stuck ? 64 : 76, display: "flex", alignItems: "center", gap: 32, transition: "height .25s" }}>
         <Link href="/" aria-label="OBHASH home" style={{ display: "flex", alignItems: "center" }}><Image className="hdr-logo" src="/brand/obhash-logo-primary.svg" alt="OBHASH" width={173} height={32} priority /></Link>
         <nav className="navlinks" aria-label="Main" style={{ display: "flex", gap: 26, marginLeft: "auto", paddingRight: 10, borderRight: "1px solid #e5e5e5", marginRight: -8 }}>
@@ -101,11 +101,11 @@ export function Hero() {
               </span>,
             ])}
             </span>
-            <motion.span className="hero-h-mob" initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.8, delay: 0.25, ease }}>Find the missing skills for the job you want.</motion.span>
+            <motion.span className="hero-h-mob" initial={{ y: 16 }} animate={{ y: 0 }} transition={{ duration: 0.8, delay: 0.25, ease }}>Find the missing skills for the job you want.</motion.span>
           </h1>
         </div>
         <div />
-        <motion.div className="hero-side" style={{ display: "flex", flexDirection: "column", justifyContent: "space-between", padding: "80px 0 120px" }} initial={{ opacity: 0, y: 24 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.8, delay: 0.7, ease }}>
+        <motion.div className="hero-side" style={{ display: "flex", flexDirection: "column", justifyContent: "space-between", padding: "80px 0 120px" }} initial={{ y: 24 }} animate={{ y: 0 }} transition={{ duration: 0.8, delay: 0.7, ease }}>
           <p className="hero-sub" style={{ margin: 0, fontSize: "clamp(22px,1.5vw,30px)", lineHeight: 1.35, letterSpacing: "-.02em" }}>Upload your CV, close your skill gaps for free, then prove it.</p>
           {/* Phones only: the desktop cubes are hidden there, so the three steps are spelled out instead. */}
           <ol className="hero-steps" aria-label="How it works">

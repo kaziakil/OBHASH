@@ -68,14 +68,15 @@ export function LandingV4() {
       if (!ok) return;
       const q = gsap.utils.selector(root);
 
+      // Text only moves, it never fades: half-faded text falls below WCAG 1.4.3 contrast, and scroll-linked fades can stay half-done.
       // Section heads rise in.
       q("[data-shead]").forEach((el) => {
-        gsap.from(el.children, { y: 40, opacity: 0, duration: 0.9, ease: "power3.out", stagger: 0.12, scrollTrigger: { trigger: el, start: "top 85%" } });
+        gsap.from(el.children, { y: 40, duration: 0.9, ease: "power3.out", stagger: 0.12, scrollTrigger: { trigger: el, start: "top 85%" } });
       });
 
       // Generic reveals.
       q("[data-reveal]").forEach((el) => {
-        gsap.from(el, { y: 36, opacity: 0, duration: 0.9, ease: "power3.out", scrollTrigger: { trigger: el, start: "top 88%" } });
+        gsap.from(el, { y: 36, duration: 0.9, ease: "power3.out", scrollTrigger: { trigger: el, start: "top 88%" } });
       });
 
       // Product film: lies tilted back below the hero, then stands up and fills the screen as it pins (pinning is CSS sticky).
@@ -86,7 +87,7 @@ export function LandingV4() {
 
       // Statements: words light up as you scroll. Green words only slide in: dimmed, they fall below 3:1 contrast.
       q("[data-say]").forEach((el) => {
-        gsap.fromTo(el.querySelectorAll(".w"), { opacity: (_, w: Element) => (w.closest(".gt, .gt-d") ? 1 : 0.6), y: 10 }, { opacity: 1, y: 0, ease: "none", stagger: 0.1, scrollTrigger: { trigger: el, start: "top 82%", end: "bottom 48%", scrub: 0.5 } });
+        gsap.fromTo(el.querySelectorAll(".w"), { opacity: (_, w: Element) => (w.closest(".gt, .gt-d") ? 1 : 0.7), y: 10 }, { opacity: 1, y: 0, ease: "none", stagger: 0.1, scrollTrigger: { trigger: el, start: "top 82%", end: "bottom 48%", scrub: 0.5 } });
       });
 
       // Product panels: cards fly together while scrolling, cursor glides in.
@@ -96,13 +97,13 @@ export function LandingV4() {
           const stage = panel.querySelector("[data-stage]");
           const tl = gsap.timeline({ scrollTrigger: { trigger: panel, start: "top 88%", end: "center 60%", scrub: 0.7 } });
           const part = (sel: string, v: gsap.TweenVars, at: number) => { const t = panel.querySelectorAll(sel); if (t.length) tl.from(t, v, at); };
-          tl.from(ui, { yPercent: 70, opacity: 0, scale: 0.92, rotate: (i) => (i % 2 ? 2 : -2), stagger: 0.12, ease: "power2.out" }, 0);
+          tl.from(ui, { yPercent: 70, scale: 0.92, rotate: (i) => (i % 2 ? 2 : -2), stagger: 0.12, ease: "power2.out" }, 0);
           const line = panel.querySelector("[data-line]");
           if (line) tl.from(line, { scaleY: 0, ease: "none" }, 0.3);
           const cur = panel.querySelector(".cur");
           if (cur) tl.from(cur, { x: -220, y: 140, opacity: 0, ease: "power2.out" }, 0.55);
           part("[data-bar]", { scaleY: 0, stagger: 0.08, ease: "power2.out" }, 0.4);
-          part("[data-msg]", { y: 20, opacity: 0, stagger: 0.12, ease: "power2.out" }, 0.4);
+          part("[data-msg]", { y: 20, stagger: 0.12, ease: "power2.out" }, 0.4);
           part("[data-wave]", { scaleY: 0.2, stagger: 0.03, ease: "power2.out" }, 0.5);
           part("[data-prog]", { scaleX: 0, ease: "power2.out" }, 0.5);
           part("[data-fill]", { scaleX: 0, stagger: 0.1, ease: "power2.out" }, 0.5);

@@ -173,11 +173,11 @@ export default function OnboardingPage() {
         <div className="w-full max-w-xl">
           <AnimatePresence mode="wait" onExitComplete={() => requestAnimationFrame(focusStep)}>
             {step === 0 ? (
-              <motion.div key="s0" initial={{ opacity: 0, x: 16 }} animate={{ opacity: 1, x: 0 }} exit={{ opacity: 0, x: -16 }} className="border bg-background p-5 sm:p-8">
+              <motion.div key="s0" initial={{ x: 16 }} animate={{ x: 0 }} exit={{ opacity: 0, x: -16 }} className="border bg-background p-5 sm:p-8">
                 <CvStep result={cvResult} setResult={setCvResult} onDone={cvDone} onSkip={() => { setCvResult(null); setCvSkills([]); setCvData(null); forgetFile(cvFile); setCvFileLocal(null); setStep(1); }} />
               </motion.div>
             ) : step === 1 ? (
-              <motion.form key="s1" onSubmit={next} noValidate initial={{ opacity: 0, x: 16 }} animate={{ opacity: 1, x: 0 }} exit={{ opacity: 0, x: -16 }} className="space-y-6 border bg-background p-5 sm:p-8">
+              <motion.form key="s1" onSubmit={next} noValidate initial={{ x: 16 }} animate={{ x: 0 }} exit={{ opacity: 0, x: -16 }} className="space-y-6 border bg-background p-5 sm:p-8">
                 <div>
                   <h1 tabIndex={-1} className="font-heading outline-none text-2xl font-semibold sm:text-3xl">{cvData ? "Check your details" : "Welcome to OBHASH"}</h1>
                   <p className="mt-1 text-sm text-muted-foreground">{cvData ? `We filled in what we found in your CV${cvSkills.length ? ` and kept ${cvSkills.length} skill${cvSkills.length === 1 ? "" : "s"}` : ""}. Fix anything that's wrong and fill in the rest.` : "Tell us a little about you. It takes under a minute."}</p>
@@ -208,7 +208,7 @@ export default function OnboardingPage() {
                 </div>
               </motion.form>
             ) : (
-              <motion.form key="s2" onSubmit={finish} noValidate initial={{ opacity: 0, x: 16 }} animate={{ opacity: 1, x: 0 }} exit={{ opacity: 0, x: -16 }} className="space-y-6 border bg-background p-5 sm:p-8">
+              <motion.form key="s2" onSubmit={finish} noValidate initial={{ x: 16 }} animate={{ x: 0 }} exit={{ opacity: 0, x: -16 }} className="space-y-6 border bg-background p-5 sm:p-8">
                 <div>
                   <h1 tabIndex={-1} className="font-heading outline-none text-2xl font-semibold sm:text-3xl">What are you aiming for?</h1>
                   <p className="mt-1 text-sm text-muted-foreground">We build your test and learning path around this role. Not sure? Pick the closest one. The assistant can help you compare and switch later, and your progress is kept.</p>

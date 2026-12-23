@@ -84,7 +84,7 @@ function Learn() {
                 ? { alignSelf: "flex-end", background: "#0a0a0a", color: "#fff", borderRadius: "14px 14px 4px 14px", padding: "10px 12px" }
                 : { alignSelf: "flex-start", background: k === "g" ? "#dcfce7" : "#f5f5f5", color: k === "g" ? "#14532d" : undefined, borderRadius: "14px 14px 14px 4px", padding: "10px 12px", lineHeight: 1.45, maxWidth: "86%" }}>{t}</span>
             ))}
-            <span style={{ marginTop: "auto", display: "flex", gap: 6 }}><span style={{ flex: 1, borderRadius: 99, boxShadow: "inset 0 0 0 1px #e5e5e5", padding: "9px 12px", color: "#595959" }}>Ask the coach…</span><span style={{ borderRadius: 99, background: G, color: "#fff", padding: "9px 14px" }}>Hint</span></span>
+            <span style={{ marginTop: "auto", display: "flex", gap: 6 }}><span style={{ flex: 1, borderRadius: 99, boxShadow: "inset 0 0 0 1px #e5e5e5", padding: "9px 12px", color: "#525252" }}>Ask the coach…</span><span style={{ borderRadius: 99, background: G, color: "#fff", padding: "9px 14px" }}>Hint</span></span>
           </div>
           <Cursor left={612} top={516} />
           <div className="ui ui-d" style={{ left: 680, top: 80, width: 270 }}>
@@ -164,7 +164,7 @@ function Prove() {
         <Rail items={[
           { label: "Coach locked", text: "A new version of the same test. The coach is unavailable until you submit.",
             visual: <Mock alt="Example: an SQL re-assessment with 18:42 left and the coach unavailable."><div style={{ alignSelf: "flex-start", width: 72, height: 72, borderRadius: 20, background: "#0a0a0a", display: "flex", alignItems: "center", justifyContent: "center" }}><Ic d={P.lock} size={32} stroke="#4ade80" sw={2.2} /></div>
-              <div style={{ display: "flex", alignItems: "center", gap: 12, padding: "14px 16px", borderRadius: 14, background: "#fff" }}><span className="dot" style={{ background: "#fef3c7" }}><Ic d={P.alert} stroke="#92400e" /></span><div><div style={{ fontWeight: 600 }}>Coach unavailable</div><div style={{ fontSize: 14, color: "#595959" }}>Opens again after you submit</div></div></div>
+              <div style={{ display: "flex", alignItems: "center", gap: 12, padding: "14px 16px", borderRadius: 14, background: "#fff" }}><span className="dot" style={{ background: "#fef3c7" }}><Ic d={P.alert} stroke="#92400e" /></span><div><div style={{ fontWeight: 600 }}>Coach unavailable</div><div style={{ fontSize: 14, color: "#525252" }}>Opens again after you submit</div></div></div>
               <div style={{ display: "flex", alignItems: "center", gap: 12, padding: "14px 16px", borderRadius: 14, background: "#fff", justifyContent: "space-between" }}><span>Re-assessment · SQL</span><b style={{ fontVariantNumeric: "tabular-nums" }}>18:42</b></div></Mock> },
           { label: "Integrity checks", text: "Tab and paste checks back up every score that counts.",
             visual: <Mock alt="Example: 0 tab switches, 0 paste events, all checks passed.">{[["Tab switches", "0"], ["Paste events", "0"]].map(([k, v]) => (
@@ -395,7 +395,7 @@ function InterviewVisual() {
 
 // Right-hand screens for the Find the gap cards.
 function LBar({ title, meta }: { title: string; meta: string }) {
-  return <div style={{ display: "flex", justifyContent: "space-between", padding: "14px 18px", borderBottom: "1px solid #ededed", fontSize: 14 }}><span style={{ fontWeight: 500 }}>{title}</span><span style={{ color: "#595959" }}>{meta}</span></div>;
+  return <div style={{ display: "flex", justifyContent: "space-between", padding: "14px 18px", borderBottom: "1px solid #ededed", fontSize: 14 }}><span style={{ fontWeight: 500 }}>{title}</span><span style={{ color: "#525252" }}>{meta}</span></div>;
 }
 
 function CvVisual() {
@@ -429,7 +429,7 @@ function DemandVisual() {
           </div>
         ))}
       </div>
-      <div style={{ padding: "12px 18px", borderTop: "1px solid #ededed", fontSize: 13, color: "#595959", display: "flex", gap: 16 }}><span><span style={{ color: "#d97706" }}>■</span> Missing from your CV</span><span>Source: O*NET 31.1, sample</span></div>
+      <div style={{ padding: "12px 18px", borderTop: "1px solid #ededed", fontSize: 13, color: "#525252", display: "flex", gap: 16 }}><span><span style={{ color: "#d97706" }}>■</span> Missing from your CV</span><span>Source: O*NET 31.1, sample</span></div>
     </>
   );
 }
@@ -439,7 +439,7 @@ function BaselineVisual() {
   return (
     <>
       <LBar title="Baseline test" meta="AI-free · 20 min" />
-      <div style={{ padding: 18, display: "flex", alignItems: "baseline", gap: 10 }}><span style={{ fontSize: 48, fontWeight: 600, letterSpacing: "-.04em", lineHeight: 1 }}>48</span><span style={{ color: "#595959" }}>/ 100 overall</span></div>
+      <div style={{ padding: 18, display: "flex", alignItems: "baseline", gap: 10 }}><span style={{ fontSize: 48, fontWeight: 600, letterSpacing: "-.04em", lineHeight: 1 }}>48</span><span style={{ color: "#525252" }}>/ 100 overall</span></div>
       <div style={{ padding: "0 18px 18px", display: "grid", gridTemplateColumns: "1fr 1fr", gap: 8 }}>
         {rows.map(([k, v]) => (
           <div key={k} style={{ display: "flex", justifyContent: "space-between", padding: "10px 12px", borderRadius: 10, background: "#fff", boxShadow: "inset 0 0 0 1px #ededed", fontSize: 14 }}><span>{k}</span><b style={{ color: v < 40 ? "#b45309" : "#0a0a0a" }}>{v}</b></div>

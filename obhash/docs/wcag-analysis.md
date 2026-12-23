@@ -1,14 +1,19 @@
 # WCAG 2.1 AA analysis
 
-What is not done yet, what we fixed, and how we tested. Last updated 22 Dec 2026. The wider checklist is in [compliance-checklist.md](compliance-checklist.md).
+What is not done yet, what we fixed, and how we tested. Last updated 23 Dec 2026. The wider checklist is in [compliance-checklist.md](compliance-checklist.md).
 
 ## Not done yet
 
-Nothing. The team confirmed the last four items on 22 Dec 2026. They are under "Confirmed by the team" below.
+| What | Status |
+|---|---|
+| Deploy the fix for problem 20, then scan the live site again | Pending |
+| Phone-size check after the fix for problem 20 | Pending |
+| Keyboard, focus and screen reader check of the parts listed under "Changed since the test" | Pending |
+| Written proof for the four items under "Confirmed by the team" | Pending |
 
 ## Done
 
-We found 19 problems. All 19 are fixed.
+We found 20 problems. All 20 are fixed in the code. Number 20 came from an outside scan, listed in [wcag-report-issues.md](wcag-report-issues.md).
 
 | # | Problem | Who it affects | WCAG | Level | Fix |
 |---|---|---|---|---|---|
@@ -31,6 +36,7 @@ We found 19 problems. All 19 are fixed.
 | 17 | The role and skill fields lost their names while their lists were open | Screen reader users | 4.1.2 | A | Keep the name on the field |
 | 18 | On phones, the three steps on the chat page had no text for screen readers | Screen reader users | 1.1.1 | A | Give each step a name |
 | 19 | Some home page headings had the wrong level, and some pricing cells were read as "Yearly Save 44%" run together or as a bare dash | Screen reader users | 1.3.1 | A | Correct the levels and the wording |
+| 20 | Text was too faint while pages and sections faded in, down to 3.99:1 in the scan. Text tied to scrolling could stay half-faded | Low-vision users | 1.4.3 | AA | Text moves into place without fading |
 
 ## Confirmed by the team
 
@@ -47,7 +53,7 @@ The team reported these as done on 22 Dec 2026. No details were written down, so
 
 | Check after the fixes | Result |
 |---|---|
-| Automated rules, 9 public pages at 1440 px and 390 px | No violations once the page has finished fading in |
+| Automated rules, 9 public pages at 1440 px and 390 px | No violations |
 | Automated rules, 23 signed-in pages at 1280 px and 320 px | No violations |
 | Sideways scrolling and keyboard traps on the same pages | None |
 | Focus after each fixed action | Lands on a heading, a field, the conversation or the button just used |
@@ -85,7 +91,7 @@ Failures such as a rejected sign-in were simulated. The errors were not produced
 
 The signed-in pages were tested with a made-up learner and faked replies in a separate browser. No real account or saved data was used.
 
-**Changed since the test:** `/reminders` was rebuilt on 23 Dec 2026, and the language choices were removed from `/settings`, `/profile` and `/voice-interview`. These pages need a new check.
+**Changed since the test:** `/reminders` was rebuilt on 23 Dec 2026, and the language choices were removed from `/settings`, `/profile` and `/voice-interview`. The assistant, the CV reader and its consent check, sign-in, `/verify`, `/uplift`, `/privacy` and `/assessment/check` also changed that day. On 23 Dec 2026 the automated rules found no violations on `/reminders`, `/settings`, `/profile`, `/voice-interview`, `/verify` and `/privacy` at desktop size. Keyboard, focus and screen reader checks are still needed.
 
 **Not tested:** the JAWS screen reader, voice control, and lessons on other websites beyond their video captions and audio description. A person still has to do these.
 
@@ -96,4 +102,4 @@ The signed-in pages were tested with a made-up learner and faked replies in a se
 - Every page has its own title, a main heading, and a skip link.
 - Test time can be extended, moving content can be paused, and form errors are shown in text.
 
-Axe also reported low contrast on some text that was still fading in. That text passes once the fade ends, so it is not counted as a problem.
+Axe also reported low contrast on some text that was still fading in. We first left this out, then removed the fades on 23 Dec 2026 (problem 20).

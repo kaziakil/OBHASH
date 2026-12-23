@@ -43,13 +43,13 @@ export function ContactPage() {
       <div className="g2" style={{ display: "grid", gridTemplateColumns: "minmax(0,1.3fr) minmax(0,.7fr)", gap: 48, alignItems: "start" }}>
         <AnimatePresence mode="wait">
           {sent ? (
-            <motion.div key="ok" initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} style={{ borderRadius: 16, padding: 28, background: "#f0fdf4", boxShadow: "inset 0 0 0 1px #bbf7d0" }}>
+            <motion.div key="ok" initial={{ y: 12 }} animate={{ y: 0 }} style={{ borderRadius: 16, padding: 28, background: "#f0fdf4", boxShadow: "inset 0 0 0 1px #bbf7d0" }}>
               <h2 tabIndex={-1} ref={(el) => el?.focus()} style={{ marginTop: 0 }}>Thanks, we have your message.</h2>
               <p>It is saved for our team to read. If you need an answer, we will write to the email address you gave.</p>
               <button type="button" className="btn btn-w" onClick={() => { again.current = true; busy.current = false; setSent(false); }}>Send another</button>
             </motion.div>
           ) : (
-            <motion.form key="f" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} onSubmit={submit} style={{ display: "flex", flexDirection: "column", gap: 18 }}>
+            <motion.form key="f" initial={false} exit={{ opacity: 0 }} onSubmit={submit} style={{ display: "flex", flexDirection: "column", gap: 18 }}>
               <label style={label}>Your name<input ref={(el) => { if (el && again.current) { again.current = false; el.focus(); } }} required maxLength={MAX.name} name="name" autoComplete="name" style={field} /></label>
               <label style={label}>Email<input required type="email" maxLength={MAX.email} name="email" autoComplete="email" style={field} /></label>
               <label style={label}>Topic

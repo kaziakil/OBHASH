@@ -65,11 +65,11 @@ export function Faq({ items }: { items: [string, string][] }) {
   return (
     <div className="faq" style={{ width: "100%" }}>
       {items.map(([q, a], i) => (
-        <motion.div key={q} className={`fq${open === i ? " open" : ""}`} initial={{ opacity: 0, y: 18 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, margin: "-40px" }} transition={{ duration: 0.5, delay: i * 0.06, ease: [0.22, 1, 0.36, 1] }}>
+        <motion.div key={q} className={`fq${open === i ? " open" : ""}`} initial={{ y: 18 }} whileInView={{ y: 0 }} viewport={{ once: true, margin: "-40px" }} transition={{ duration: 0.5, delay: i * 0.06, ease: [0.22, 1, 0.36, 1] }}>
           <button type="button" aria-expanded={open === i} onClick={() => setOpen(open === i ? null : i)}>{q}</button>
           <AnimatePresence initial={false}>
             {open === i && (
-              <motion.div initial={{ height: 0, opacity: 0 }} animate={{ height: "auto", opacity: 1 }} exit={{ height: 0, opacity: 0 }} transition={{ duration: 0.3, ease: [0.22, 1, 0.36, 1] }} style={{ overflow: "hidden" }}>
+              <motion.div initial={{ height: 0 }} animate={{ height: "auto" }} exit={{ height: 0 }} transition={{ duration: 0.3, ease: [0.22, 1, 0.36, 1] }} style={{ overflow: "hidden" }}>
                 <p>{a}</p>
               </motion.div>
             )}
@@ -144,7 +144,7 @@ export function Reel({ items }: { items: { label: string; text: string; link?: R
                 </button>
                 <AnimatePresence initial={false}>
                   {open === i && (
-                    <motion.div initial={{ height: 0, opacity: 0 }} animate={{ height: "auto", opacity: 1 }} exit={{ height: 0, opacity: 0 }} transition={{ duration: 0.4, ease: [0.22, 1, 0.36, 1] }} style={{ overflow: "hidden" }}>
+                    <motion.div initial={{ height: 0 }} animate={{ height: "auto" }} exit={{ height: 0 }} transition={{ duration: 0.4, ease: [0.22, 1, 0.36, 1] }} style={{ overflow: "hidden" }}>
                       <div className="reel-body" style={{ padding: "16px 0 14px 48px", display: "flex", flexDirection: "column", gap: 14 }}>
                         <p style={{ margin: 0, fontSize: 18, lineHeight: 1.6, color: "#a3a3a3", maxWidth: 520 }}>{it.text}</p>
                         {it.link}
@@ -157,7 +157,7 @@ export function Reel({ items }: { items: { label: string; text: string; link?: R
           </div>
           <div style={{ position: "relative", minHeight: 360 }}>
             <AnimatePresence mode="wait">
-              <motion.div key={open} initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -12 }} transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
+              <motion.div key={open} initial={{ y: 16 }} animate={{ y: 0 }} exit={{ opacity: 0, y: -12 }} transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
                 style={{ borderRadius: 14, background: "#141414", boxShadow: "0 0 0 1px #262626", fontSize: 15, overflow: "hidden" }}>
                 {items[open].visual}
               </motion.div>
@@ -243,7 +243,7 @@ function Letter({ ch, p, from, to }: { ch: string; p: MotionValue<number>; from:
   return <motion.span style={{ display: "inline-block", y, opacity }}>{ch}</motion.span>;
 }
 
-// Stacking cards: each topic pins a little lower than the last, and covered cards shrink back as the next arrives.
+// Stacking cards: each topic pins a little lower than the last, and covered cards shrink back (no dimming, it hurts text contrast) as the next arrives.
 export function StackCards({ items }: { items: { label: string; text: string; link?: ReactNode; visual: ReactNode }[] }) {
   const n = items.length;
   return (
@@ -257,7 +257,6 @@ function StackCard({ i, n, it }: { i: number; n: number; it: { label: string; te
   const ref = useRef<HTMLDivElement>(null);
   const { scrollYProgress } = useScroll({ target: ref, offset: ["start start", "end start"] });
   const scale = useTransform(scrollYProgress, [0, 1], [1, 1 - (n - i) * 0.035]);
-  const dim = useTransform(scrollYProgress, [0, 1], [0, i === n - 1 ? 0 : 0.35]);
   return (
     <div ref={ref} style={{ position: "sticky", top: `calc(14vh + ${i * 26}px)` }}>
       <motion.div className="sc g2" style={{ scale, transformOrigin: "50% 0%", position: "relative", borderRadius: 22, background: "#fff", boxShadow: "0 0 0 1px #e5e5e5, 0 -20px 50px -30px rgba(0,0,0,.18)", padding: 40, display: "grid", gridTemplateColumns: "minmax(0,.9fr) minmax(0,1.1fr)", gap: 48, alignItems: "center", minHeight: 380, overflow: "hidden" }}>
@@ -268,7 +267,6 @@ function StackCard({ i, n, it }: { i: number; n: number; it: { label: string; te
           {it.link}
         </div>
         <div style={{ borderRadius: 14, background: "#fafafa", boxShadow: "inset 0 0 0 1px #ededed", fontSize: 15, overflow: "hidden" }}>{it.visual}</div>
-        <motion.span aria-hidden="true" style={{ position: "absolute", inset: 0, background: "#f5f5f5", opacity: dim, pointerEvents: "none" }} />
       </motion.div>
     </div>
   );

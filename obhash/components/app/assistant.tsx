@@ -514,7 +514,7 @@ function ThinkingLine() {
       <span className="size-1.5 animate-pulse rounded-full bg-primary" aria-hidden />
       {/* The changing words are only for show: read out, they would interrupt every 1.6 seconds. */}
       <p className="sr-only">Working on a reply</p>
-      <span key={word} aria-hidden className="animate-in fade-in slide-in-from-bottom-1 duration-300 motion-reduce:animate-none">{word}…</span>
+      <span key={word} aria-hidden className="animate-in slide-in-from-bottom-1 duration-300 motion-reduce:animate-none">{word}…</span>
     </div>
   );
 }

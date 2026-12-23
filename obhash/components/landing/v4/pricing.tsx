@@ -42,8 +42,8 @@ export function PricingPage() {
         <main id="main">
           <section style={{ background: "radial-gradient(60% 60% at 50% 0%,#dcfce7 0%,rgba(220,252,231,0) 70%)", padding: "180px 0 40px", marginTop: -76 }}>
             <div className="wrap" style={{ display: "flex", flexDirection: "column", alignItems: "center", textAlign: "center", gap: 20 }}>
-              <motion.h1 initial={{ opacity: 0, y: 24 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.7, ease }} style={{ fontSize: "clamp(44px,4.4vw,84px)", lineHeight: 1.04, maxWidth: 900 }}>Learning is free. Pay only to prove it.</motion.h1>
-              <motion.p initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.7, delay: 0.1, ease }} style={{ margin: 0, fontSize: 20, color: "#525252", maxWidth: 560, lineHeight: 1.5 }}>Start with your gap report and a learning path at no cost. Upgrade when you want more practice or a verified score.</motion.p>
+              <motion.h1 initial={{ y: 24 }} animate={{ y: 0 }} transition={{ duration: 0.7, ease }} style={{ fontSize: "clamp(44px,4.4vw,84px)", lineHeight: 1.04, maxWidth: 900 }}>Learning is free. Pay only to prove it.</motion.h1>
+              <motion.p initial={{ y: 16 }} animate={{ y: 0 }} transition={{ duration: 0.7, delay: 0.1, ease }} style={{ margin: 0, fontSize: 20, color: "#525252", maxWidth: 560, lineHeight: 1.5 }}>Start with your gap report and a learning path at no cost. Upgrade when you want more practice or a verified score.</motion.p>
               <div role="group" aria-label="Billing period" style={{ marginTop: 16, display: "inline-flex", padding: 4, borderRadius: 99, background: "#f5f5f5", boxShadow: "inset 0 0 0 1px #e5e5e5", position: "relative" }}>
                 {["Monthly", "Yearly"].map((l, i) => {
                   const on = yearly === (i === 1);
@@ -61,7 +61,7 @@ export function PricingPage() {
           <section style={{ padding: "40px 0 120px" }}>
             <div className="wrap g2" style={{ display: "grid", gridTemplateColumns: "repeat(3,minmax(0,1fr))", gap: 20 }}>
               {plans.map((p, i) => (
-                <motion.article key={p.name} initial={{ opacity: 0, y: 40 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.7, delay: 0.15 + i * 0.1, ease }} whileHover={{ y: -6 }}
+                <motion.article key={p.name} initial={{ y: 40 }} animate={{ y: 0 }} transition={{ duration: 0.7, delay: 0.15 + i * 0.1, ease }} whileHover={{ y: -6 }}
                   style={{ borderRadius: 24, padding: 32, display: "flex", flexDirection: "column", gap: 20, background: p.dark ? "#0a0a0a" : "#fff", color: p.dark ? "#fafafa" : "#0a0a0a", boxShadow: p.dark ? "0 40px 80px -40px rgba(10,60,30,.6)" : "0 0 0 1px #e5e5e5, 0 30px 60px -40px rgba(0,0,0,.2)" }}>
                   <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center" }}>
                     <h2 style={{ fontSize: 22, fontWeight: 500 }}>{p.name}</h2>
@@ -69,7 +69,7 @@ export function PricingPage() {
                   </div>
                   <p style={{ margin: 0, fontSize: 16, color: p.dark ? "#a3a3a3" : "#525252" }}>{p.blurb}</p>
                   <div style={{ display: "flex", alignItems: "baseline", gap: 8, minHeight: 64 }}>
-                    <motion.span key={p.price(yearly)} initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.35, ease }} style={{ fontSize: 56, fontWeight: 600, letterSpacing: "-.04em", lineHeight: 1 }}>{p.price(yearly)}</motion.span>
+                    <motion.span key={p.price(yearly)} initial={{ y: 10 }} animate={{ y: 0 }} transition={{ duration: 0.35, ease }} style={{ fontSize: 56, fontWeight: 600, letterSpacing: "-.04em", lineHeight: 1 }}>{p.price(yearly)}</motion.span>
                     <span style={{ fontSize: 16, color: p.dark ? "#a3a3a3" : "#737373" }}>{p.unit(yearly)}</span>
                   </div>
                   <span style={{ fontSize: 14, color: p.dark ? "#4ade80" : "#15803d", minHeight: 20 }}>{p.note?.(yearly) ?? ""}</span>

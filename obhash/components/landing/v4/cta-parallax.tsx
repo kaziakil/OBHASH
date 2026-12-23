@@ -58,17 +58,16 @@ function CtaScene() {
   const ready = shown >= HIRE;
 
   const fill = useTransform(score, (v) => pos(v));
-  const headOpacity = useTransform(p, [0, 0.1], [0.6, 1]);
   const headY = useTransform(p, [0, 0.12], [40, 0]);
   const numY = useTransform(p, [0, 1], [30, -30]); // the number floats slightly slower than the meter: depth
-  const btnOpacity = useTransform(p, [0.8, 0.92], [0, 1]);
+  const btnOpacity = useTransform(p, (v) => (v < 0.8 ? 0 : 1)); // on or off: half-faded text fails WCAG contrast
   const btnY = useTransform(p, [0.8, 0.92], [20, 0]);
 
   return (
     <div ref={ref} style={{ position: "relative", height: "280vh" }}>
       <div style={{ position: "sticky", top: 0, height: "100vh", overflow: "hidden", display: "flex", alignItems: "center" }}>
         <div className="wrap" style={{ maxWidth: 1100, width: "100%", display: "flex", flexDirection: "column", alignItems: "center", gap: 40, textAlign: "center" }}>
-          <motion.div style={{ opacity: headOpacity, y: headY, display: "flex", flexDirection: "column", alignItems: "center", gap: 18 }}>
+          <motion.div style={{ y: headY, display: "flex", flexDirection: "column", alignItems: "center", gap: 18 }}>
             <Eyebrow />
             <Headline size="clamp(40px,3.6vw,68px)" />
           </motion.div>
@@ -80,7 +79,7 @@ function CtaScene() {
             >
               {shown}
             </span>
-            <span style={{ fontSize: 22, color: "#a3a3a3" }}>/ 100</span>
+            <span style={{ fontSize: 22, color: "#d4d4d4" }}>/ 100</span>
           </motion.div>
 
           <Meter fill={fill} shown={shown} />
@@ -103,7 +102,7 @@ function Meter({ fill, shown }: { fill: MotionValue<string> | string; shown: num
     <p className="sr-only">Example: a readiness score rises from {FROM} to {TO} out of 100, above the {HIRE} or so that employers hire from. The steps are {marks.map((m) => `${m.label} (${m.sub})`).join(", ")}.</p>
     <div aria-hidden="true" style={{ width: "100%", maxWidth: 880, position: "relative", paddingTop: 34, paddingBottom: 58 }}>
       {/* hiring line label */}
-      <span className="m-hire" style={{ position: "absolute", left: pos(HIRE), top: 0, transform: "translateX(-50%)", fontSize: 13, whiteSpace: "nowrap", color: ready ? "#4ade80" : "#a3a3a3", transition: "color .3s" }}>
+      <span className="m-hire" style={{ position: "absolute", left: pos(HIRE), top: 0, transform: "translateX(-50%)", fontSize: 13, whiteSpace: "nowrap", color: ready ? "#4ade80" : "#d4d4d4", transition: "color .3s" }}>
         {ready ? "✓ Above the hiring line" : "Employers hire from about 70"}
       </span>
       <div style={{ position: "relative", height: 10, borderRadius: 99, background: "#1f1f1f", boxShadow: "inset 0 0 0 1px #2a2a2a" }}>
@@ -117,20 +116,19 @@ function Meter({ fill, shown }: { fill: MotionValue<string> | string; shown: num
         })}
       </div>
       {marks.map((m) => {
-        const passed = shown >= m.at;
         return (
-          <span key={m.label} className="m-lab" style={{ position: "absolute", left: pos(m.at), top: 62, transform: "translateX(-50%)", textAlign: "center", whiteSpace: "nowrap", opacity: passed ? 1 : 0.85, transition: "opacity .25s" }}>
+          <span key={m.label} className="m-lab" style={{ position: "absolute", left: pos(m.at), top: 62, transform: "translateX(-50%)", textAlign: "center", whiteSpace: "nowrap" }}>
             <span style={{ display: "block", fontSize: 15, fontWeight: 500, color: "#e5e5e5" }}>{m.label}</span>
-            <span style={{ display: "block", fontSize: 13, color: "#a3a3a3" }}>{m.sub}</span>
+            <span style={{ display: "block", fontSize: 13, color: "#d4d4d4" }}>{m.sub}</span>
           </span>
         );
       })}
       {/* Phones: the dots sit too close for labels under each one, so they are listed as a key instead. */}
       <ol className="m-key" aria-label="Steps">
         {marks.map((m) => (
-          <li key={m.label} style={{ opacity: shown >= m.at ? 1 : 0.85 }}>
+          <li key={m.label}>
             <span style={{ display: "block", fontSize: 14, fontWeight: 500, color: "#e5e5e5" }}>{m.label}</span>
-            <span style={{ display: "block", fontSize: 12, color: "#a3a3a3" }}>{m.sub}</span>
+            <span style={{ display: "block", fontSize: 12, color: "#d4d4d4" }}>{m.sub}</span>
           </li>
         ))}
       </ol>
@@ -146,7 +144,7 @@ function CtaStatic() {
       <Headline size="clamp(38px,8vw,60px)" />
       <div aria-hidden="true" style={{ display: "flex", alignItems: "baseline", gap: 10 }}>
         <span className="gt-d" style={{ fontSize: "clamp(96px,26vw,150px)", fontWeight: 600, letterSpacing: "-.05em", lineHeight: 0.9 }}>{TO}</span>
-        <span style={{ fontSize: 18, color: "#a3a3a3" }}>/ 100 · from {FROM}</span>
+        <span style={{ fontSize: 18, color: "#d4d4d4" }}>/ 100 · from {FROM}</span>
       </div>
       <div style={{ width: "100%", maxWidth: 560 }}><Meter fill={pos(TO)} shown={TO} /></div>
       <div style={{ display: "flex", gap: 10, flexWrap: "wrap", justifyContent: "center" }}><Buttons /></div>
