@@ -1,4 +1,4 @@
-// Profiles, skills, roles and tests. Learning progress, portfolio and settings still live in the browser.
+// Profiles, skills, roles, tests, lessons, interviews, reports and portfolio. Settings still live in the browser.
 // Accounts belong to Neon Auth (schema neon_auth); Prisma must never manage those tables.
 
 generator client {
@@ -11,22 +11,22 @@ datasource db {
 }
 
 model LearnerProfile {
-  id           String         @id @default(uuid(7))
+  id                   String             @id @default(uuid(7))
   /// Neon Auth user id. No foreign key, so Prisma leaves the auth tables alone.
-  authUserId   String         @unique
-  name         String
-  status       String
-  education    String
-  weeklyHours  Int
-  language     String         @default("en")
-  targetRoleId String?
-  cvConsent    Boolean        @default(false)
+  authUserId           String             @unique
+  name                 String
+  status               String
+  education            String
+  weeklyHours          Int
+  language             String             @default("en")
+  targetRoleId         String?
+  cvConsent            Boolean            @default(false)
   /// What the CV says (CvProfile in store/types.ts), always read whole
-  cvProfile    Json?
+  cvProfile            Json?
   /// Where the original file is in Vercel Blob (CvFile in store/types.ts)
-  cvFile       Json?
+  cvFile               Json?
   /// The learner's own skill order for each role: { "role id": ["skill id", ...] }. Never changes the score.
-  skillOrder   Json?
+  skillOrder           Json?
   /// Set when the learner closes their account, cleared when they reopen it. Nothing deletes closed accounts yet.
   deletionRequestedAt  DateTime?
   /// When cvConsent last became true, and which wording was shown (lib/cv/consent.ts). Empty for consents given before this was recorded.
@@ -37,13 +37,18 @@ model LearnerProfile {
   ageConfirmedAt       DateTime?
   /// When the learner switched off saving assistant chats. Empty means chats are saved (lib/ai/request-log.ts).
   aiTextOptOutAt       DateTime?
-  createdAt    DateTime       @default(now())
-  updatedAt    DateTime       @updatedAt
-  skills       LearnerSkill[]
-  testResults  TestResult[]
-  testSessions TestSession[]
-  reminder     Reminder?
-  pushDevices  PushDevice[]
+  createdAt            DateTime           @default(now())
+  updatedAt            DateTime           @updatedAt
+  skills               LearnerSkill[]
+  testResults          TestResult[]
+  testSessions         TestSession[]
+  reminder             Reminder?
+  pushDevices          PushDevice[]
+  portfolio            PortfolioItem[]
+  lessonProgress       LessonProgress[]
+  coachUses            CoachUse[]
+  interviews           InterviewSession[]
+  upliftReports        UpliftReport[]
 }
 
 /// A learner's study reminders. No row means reminders are off.
@@ -89,7 +94,7 @@ model LearnerSkill {
 /// Skills a learner can have: the ones OBHASH tests, plus O*NET's. Written only by `npm run db:seed`.
 /// LearnerSkill.skillId is not a foreign key, so reloading this table never touches learner data.
 model Skill {
-  id          String   @id
+  id          String      @id
   name        String
   /// tested | software | work | essential | transferable | knowledge
   kind        String
@@ -102,7 +107,7 @@ model Skill {
   taxonomyRef String?
   escoLabel   String?
   /// How many O*NET occupations need it, used for ordering
-  occupations Int      @default(0)
+  occupations Int         @default(0)
   onetVersion String
   roles       RoleSkill[]
 }
@@ -173,14 +178,14 @@ model AssessmentQuestion {
 
 /// Where question writing stands for a role. One row per role; whoever holds the lease writes the next batch.
 model AssessmentPrep {
-  roleId      String   @id
+  roleId     String    @id
   /// generating | ready | failed
-  status      String
+  status     String
   /// Another server may take over after this time, if the writer died mid-way
-  leaseUntil  DateTime?
+  leaseUntil DateTime?
   /// Batches that failed in a row; writing stops at 5 (MAX_FAILURES)
-  failures    Int      @default(0)
-  updatedAt   DateTime @updatedAt
+  failures   Int       @default(0)
+  updatedAt  DateTime  @updatedAt
 }
 
 /// A learner's latest scored test per role and form (A = baseline, B = re-assessment), so results follow them to any device.
@@ -253,7 +258,7 @@ model AiRequestLog {
   id             String         @id @default(uuid(7))
   /// Neon Auth user id, only when they have a saved profile. Emptied when the learner deletes their data.
   authUserId     String?
-  /// assistant | cv | question_writing
+  /// assistant | cv | question_writing | lesson_writing | coach | interview | interview_writing | cv_summary
   feature        String
   requestedModel String
   /// The model that answered, which can be a fallback
@@ -318,4 +323,192 @@ model AiTextErase {
   doneAt      DateTime?
 
   @@index([doneAt])
+}
+
+/// A work sample the learner added. Nothing here is checked by us.
+model PortfolioItem {
+  id          String         @id @default(uuid(7))
+  learnerId   String
+  title       String
+  summary     String         @default("")
+  /// Skill ids from our list. No foreign key, like LearnerSkill
+  skillIds    String[]
+  /// Skills the learner named that are not in our list
+  otherSkills String[]
+  /// https only. Shown as a link, never opened by our server
+  url         String?
+  /// The day the work was done, chosen by the learner
+  doneOn      DateTime       @db.Date
+  /// The browser id of an imported item, so an import can be repeated safely
+  importKey   String?
+  createdAt   DateTime       @default(now())
+  updatedAt   DateTime       @updatedAt
+  learner     LearnerProfile @relation(fields: [learnerId], references: [id], onDelete: Cascade)
+
+  @@unique([learnerId, importKey])
+  @@index([learnerId, doneOn])
+}
+
+/// Written by AI once per skill and shared by every learner. Never holds learner data
+model Lesson {
+  id         String           @id @default(uuid(7))
+  /// no foreign key, like LearnerSkill
+  skillId    String
+  position   Int
+  /// learn | practice
+  kind       String
+  title      String
+  why        String
+  body       String
+  minutes    Int
+  practice   String?
+  checklist  String[]
+  /// [{ level, text }] for practice lessons: the coach's prepared steps (plan 2)
+  coachSteps Json?
+  /// published | hidden | retired
+  status     String           @default("published")
+  /// Empty means no person has reviewed it
+  reviewedAt DateTime?
+  createdAt  DateTime         @default(now())
+  progress   LessonProgress[]
+
+  @@index([skillId, status, position])
+}
+
+/// Where lesson writing stands for a skill. Works like AssessmentPrep
+model LessonPrep {
+  skillId    String    @id
+  /// generating | ready | failed
+  status     String
+  leaseUntil DateTime?
+  failures   Int       @default(0)
+  updatedAt  DateTime  @updatedAt
+}
+
+model LessonProgress {
+  learnerId  String
+  lessonId   String
+  doneAt     DateTime?
+  reflection String?
+  /// Set when the learner reports a problem. One report for each learner
+  reportedAt DateTime?
+  updatedAt  DateTime       @updatedAt
+  learner    LearnerProfile @relation(fields: [learnerId], references: [id], onDelete: Cascade)
+  lesson     Lesson         @relation(fields: [lessonId], references: [id])
+
+  @@id([learnerId, lessonId])
+}
+
+/// A free page about a skill, added by a person
+model Resource {
+  id        String    @id @default(uuid(7))
+  skillId   String
+  url       String
+  title     String
+  source    String
+  minutes   Int?
+  checkedAt DateTime?
+  /// Failed checks in a row. Hidden from 2
+  failures  Int       @default(0)
+
+  @@unique([skillId, url])
+}
+
+/// How much coach help a learner used on one lesson. Never holds what was said.
+model CoachUse {
+  learnerId     String
+  lessonId      String
+  /// question | hint | explain. Only goes up
+  highestLevel  String         @default("question")
+  /// Answers of 5 words or more. An explanation needs at least one
+  tries         Int            @default(0)
+  /// The UTC day messagesToday belongs to
+  day           DateTime       @db.Date
+  messagesToday Int            @default(0)
+  updatedAt     DateTime       @updatedAt
+  learner       LearnerProfile @relation(fields: [learnerId], references: [id], onDelete: Cascade)
+
+  @@id([learnerId, lessonId])
+}
+
+/// Interview questions, written once per role and shared. A role is ready when it has 10.
+model InterviewQuestion {
+  id        String   @id @default(uuid(7))
+  roleId    String
+  position  Int
+  /// experience | situation | skill
+  kind      String
+  prompt    String
+  /// 4 points a good answer covers
+  checklist String[]
+  createdAt DateTime @default(now())
+
+  @@unique([roleId, position])
+}
+
+/// One practice interview. Holds scores, never answer text. Not part of any test result.
+model InterviewSession {
+  id          String         @id @default(uuid(7))
+  learnerId   String
+  learner     LearnerProfile @relation(fields: [learnerId], references: [id], onDelete: Cascade)
+  roleId      String
+  /// text | voice | video
+  mode        String
+  questionIds String[]
+  /// { "0": { met: [true, false, ...], delivery?: { seconds, words, fillers } } }. No entry: not marked yet
+  turns       Json           @default("{}")
+  /// Percent. Set when all 5 answers are marked
+  scorePct    Int?
+  startedAt   DateTime       @default(now())
+  finishedAt  DateTime?
+
+  @@index([learnerId, startedAt])
+}
+
+/// A learner's before and after for one role, fixed when the re-test is submitted.
+/// Written only by the server, from its own scoring.
+model UpliftReport {
+  id             String         @id @default(uuid(7))
+  learnerId      String
+  learner        LearnerProfile @relation(fields: [learnerId], references: [id], onDelete: Cascade)
+  roleId         String
+  /// { takenAt, scorePct, bySkill, integrity: { tabSwitches, pastes } }, copied from TestResult
+  before         Json
+  after          Json
+  /// CV match when the report was made, 0 to 100. Counts skills the learner confirmed themselves.
+  cvMatchPct     Int
+  /// SCORING_VERSION in lib/scoring.ts
+  scoringVersion Int
+  /// Random id in the public link. Empty means not shared. A new one is made each time sharing is turned on.
+  publicId       String?        @unique
+  sharedAt       DateTime?
+  /// The name the learner chose to show, such as "Nadia R.". Empty means no name.
+  displayName    String?
+  createdAt      DateTime       @default(now())
+
+  @@unique([learnerId, roleId])
+}
+
+/// A job advert from an outside source. Written only by the import job. Holds no learner data.
+model Job {
+  id         String   @id @default(uuid(7))
+  /// Adapter name, such as "remotive"
+  source     String
+  /// The advert's ID at the source
+  sourceId   String
+  title      String
+  company    String
+  location   String
+  /// The advert on the source's site
+  url        String
+  /// Skill ids found by our code. Not a foreign key, like LearnerSkill.skillId
+  skillIds   String[]
+  postedAt   DateTime
+  lastSeenAt DateTime
+  /// Good runs in a row that did not include it. Deleted at 3
+  missedRuns Int      @default(0)
+  createdAt  DateTime @default(now())
+
+  @@unique([source, sourceId])
+  @@index([postedAt])
 }
