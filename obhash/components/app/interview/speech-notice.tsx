@@ -14,14 +14,16 @@ export function SpeechWhere({ support }: { support: SpeechSupport }) {
 }
 
 /** The question before the first recording, when the audio may leave the device */
-export function SpeechChoice({ onVoice, onType }: { onVoice: () => void; onType: () => void }) {
+export function SpeechChoice({ onVoice, onType, title = "Use your voice?", yes = "Use my voice", no = "Type instead", note }: {
+  onVoice: () => void; onType: () => void; title?: string; yes?: string; no?: string; note?: string;
+}) {
   return (
     <section aria-labelledby="speech-h" className="border border-primary bg-card p-4">
-      <h2 id="speech-h" className="font-medium">Use your voice?</h2>
-      <p className="mt-1 text-sm">{WHERE.browser}</p>
+      <h2 id="speech-h" className="font-medium">{title}</h2>
+      <p className="mt-1 text-sm">{WHERE.browser} {note}</p>
       <div className="mt-3 flex flex-wrap gap-2">
-        <Button onClick={onVoice}>Use my voice</Button>
-        <Button variant="outline" onClick={onType}>Type instead</Button>
+        <Button onClick={onVoice}>{yes}</Button>
+        <Button variant="outline" onClick={onType}>{no}</Button>
       </div>
     </section>
   );

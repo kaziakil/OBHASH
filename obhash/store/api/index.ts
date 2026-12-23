@@ -5,11 +5,10 @@
 import skillsJson from "@/store/data/skills.json";
 import demoLearnerJson from "@/store/data/demo-learner.json";
 import coachJson from "@/store/data/coach-scripts.json";
-import interviewJson from "@/store/data/interview-scripts.json";
 import ordersJson from "@/store/data/orders.json";
 import type { NameChoice } from "@/lib/uplift/shared";
 import type {
-  AssessmentInfo, AssessmentResult, CoachScripts, InterviewAnswerResult, InterviewDelivery, InterviewList, InterviewMode, InterviewScript, InterviewSession, Job, LearnerProfile, LearnerSkill, LearningPath, Order,
+  AssessmentInfo, AssessmentResult, CoachScripts, InterviewAnswerResult, InterviewDelivery, InterviewList, InterviewMode, InterviewSession, Job, LearnerProfile, LearnerSkill, LearningPath, Order,
   Role, RoleDetail, Skill, TestQuestionResponse, TestSessionState, UpliftReport,
 } from "@/store/types";
 
@@ -145,11 +144,6 @@ export async function getOpenTest(): Promise<boolean> {
 }
 export async function getCoachScripts(): Promise<CoachScripts> {
   return clone((coachJson as { modules: CoachScripts }).modules);
-}
-/** The scripted interview. Only the video screen still uses it. */
-export async function getInterview(roleId: string): Promise<InterviewScript | null> {
-  const i = interviewJson as InterviewScript;
-  return i.roleId === roleId ? clone(i) : null;
 }
 /** A failed interview request. status is the HTTP status (0 when the network failed). */
 export class InterviewApiError extends Error {

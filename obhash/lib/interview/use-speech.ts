@@ -88,8 +88,8 @@ export function useSpeech() {
 
   const needsConsent = support === "browser" && !agreed;
 
-  /** Starts a recording, or adds one to the answer. Does nothing until the learner has agreed, where that is needed. */
-  function start() {
+  /** Starts a recording and adds it to the answer, or replaces the answer when `fresh`. Does nothing until the learner has agreed, where that is needed. */
+  function begin(fresh: boolean) {
     const Ctor = recognitionCtor();
     if (!Ctor || running.current || needsConsent || (support !== "device" && support !== "browser")) return;
     setError(""); setEnded(null);
@@ -99,11 +99,12 @@ export function useSpeech() {
     r.lang = LANG; r.continuous = true; r.interimResults = true;
     if (support === "device") r.processLocally = true;
 
-    const before = { text, heard };
+    const before = fresh ? { text: "", heard: { words: "", seconds: 0 } } : { text, heard };
+    if (fresh) { setAnswer(""); setHeard(before.heard); }
     let words = "", problem = "", began = 0, seconds = 0, asked = false, over = false;
     let timer: ReturnType<typeof setTimeout> | undefined;
     // The clock runs only while the browser listens, not while it asks for the microphone.
-    const begin = () => { if (!began && !asked) { began = performance.now(); setStatus("listening"); } };
+    const startClock = () => { if (!began && !asked) { began = performance.now(); setStatus("listening"); } };
     const stopClock = () => { if (began && !seconds) seconds = (performance.now() - began) / 1000; };
     const close = () => { over = true; clearTimeout(timer); running.current = null; };
 
@@ -121,10 +122,10 @@ export function useSpeech() {
       }
     };
 
-    r.onstart = () => { if (!over) begin(); };
+    r.onstart = () => { if (!over) startClock(); };
     r.onresult = (e) => {
       if (over) return;
-      begin();
+      startClock();
       words = Array.from(e.results, (x) => x[0].transcript.trim()).filter(Boolean).join(" ");
       setAnswer(join(before.text, words));
     };
@@ -179,7 +180,10 @@ export function useSpeech() {
     error,
     /** How the last recording ended, or null when there was none, one is running or it failed */
     ended,
-    start, stop, reset,
+    start: () => begin(false),
+    /** Clears the answer and records it again */
+    startAgain: () => begin(true),
+    stop, reset,
   };
 }
 export type Speech = ReturnType<typeof useSpeech>;

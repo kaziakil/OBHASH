@@ -1,6 +1,6 @@
 # Plan 5: Video mock interview
 
-Status: **not built**, 24 Dec 2026. Order, table owners and shared rules: [init.md](init.md). It needs [plan 3, text mock interview](03-text-interview.md) for questions and feedback, and [plan 4, voice mock interview](04-voice-interview.md) for the shared speech code.
+Status: built and tested locally with a stubbed camera, microphone and speech recogniser, not live, 24 Dec 2026. **A real camera and microphone were not tested.** Still open: step 7, with real devices in Chrome, Edge, Safari and Firefox and on phones. "What is static today" describes the page before this work. Order, table owners and shared rules: [init.md](init.md). It needs [plan 3, text mock interview](03-text-interview.md) for questions and feedback, and [plan 4, voice mock interview](04-voice-interview.md) for the shared speech code.
 
 ## What is static today
 
@@ -71,7 +71,8 @@ No new routes. The page uses the ones from plan 3:
 | File | Change |
 |---|---|
 | `app/(learner)/video-interview/view.tsx` | Fix the wording first. Then use the shared hooks and plan 3's API, add "Download", remove the scoring formulas and the demo badges |
-| `lib/interview/use-speech.ts`, `use-mic-level.ts`, `delivery.ts` | Made in plan 4, used here |
+| `lib/interview/use-speech.ts`, `use-mic-level.ts`, `delivery.ts` | Made in plan 4, used here. `useSpeech` also got `startAgain` |
+| `lib/interview/use-recorder.ts`, `components/app/interview/take.tsx` | New. The camera and recordings, and the player with "Download" |
 | `app/privacy/page.tsx` | Say that video stays in the browser and that the answer text goes to our AI provider |
 | `docs/planning/qa-test-plan.md` | Update D3.5 and D3.6 and add the checks below |
 
@@ -79,13 +80,13 @@ No new routes. The page uses the ones from plan 3:
 
 ## Build steps
 
-- [ ] **1. Fix the wording now.** Replace "Video and audio never leave your browser" with: "Your video is never uploaded and stays in this tab. To turn speech into text, some browsers send the sound to their maker. There is no face or emotion analysis." A text change only, so it can be released alone
-- [ ] **2. Fix the filler count.** Use `delivery.ts` from plan 4
-- [ ] **3. Share the code.** Replace this page's own speech and level code with the two hooks
-- [ ] **4. Ask about speech.** Add the same choice as the voice page. Recording must work with either answer
-- [ ] **5. Connect plan 3.** Real questions for each role, real feedback, a saved session
-- [ ] **6. Add "Download"** for each recording, with a line that says recordings are gone after leaving
-- [ ] **7. Test** in Chrome, Edge, Safari and Firefox, and on an Android phone and an iPhone. Then remove the demo badges
+- [x] **1. Fix the wording now.** Replace "Video and audio never leave your browser" with: "Your video is never uploaded and stays in this tab. To turn speech into text, some browsers send the sound to their maker. There is no face or emotion analysis." A text change only, so it can be released alone
+- [x] **2. Fix the filler count.** Use `delivery.ts` from plan 4
+- [x] **3. Share the code.** Replace this page's own speech and level code with the two hooks
+- [x] **4. Ask about speech.** Add the same choice as the voice page. Recording must work with either answer
+- [x] **5. Connect plan 3.** Real questions for each role, real feedback, a saved session
+- [x] **6. Add "Download"** for each recording, with a line that says recordings are gone after leaving
+- [ ] **7. Test** in Chrome, Edge, Safari and Firefox, and on an Android phone and an iPhone. The demo badges are already gone, because the questions and feedback are real
 
 ## Limits and risks
 
@@ -109,10 +110,10 @@ No new routes. The page uses the ones from plan 3:
 ## Done when
 
 - [ ] The page, the privacy page and the network tab agree about what leaves the browser
-- [ ] No video or audio is sent to OBHASH during a full interview
+- [x] No video or audio is sent to OBHASH during a full interview
 - [ ] A nurse gets nursing questions, and two different answers to one question get different feedback
-- [ ] "I like working with data" counts 0 filler words, and "um, you know, I tried" counts 2
+- [x] "I like working with data" counts 0 filler words, and "um, you know, I tried" counts 2
 - [ ] The same speech gives the same pace on the voice and video pages
-- [ ] Saying no to speech recognition still lets the learner record, type and get feedback
+- [x] Saying no to speech recognition still lets the learner record, type and get feedback
 - [ ] The camera light goes off after "Turn off camera" and after leaving the page
-- [ ] With the camera blocked, the learner can finish all 5 questions by typing
+- [x] With the camera blocked, the learner can finish all 5 questions by typing

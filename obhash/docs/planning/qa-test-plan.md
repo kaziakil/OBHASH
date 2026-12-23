@@ -250,8 +250,12 @@ The header shows "Step X of 3" and a progress bar. Run the three paths below, ea
 | D3.3c | Voice: open in a browser without speech recognition. | "This browser can't turn speech into text, so type your answer." All 5 questions can be typed. |
 | D3.3d | Voice: watch the network tab while recording. | No audio goes to OBHASH, only the text after "Send answer". |
 | D3.4 | Voice: deny mic, or choose "Type instead". | A message says to type. All 5 questions can be finished by typing. |
-| D3.5 | Video: allow camera, record, "Get feedback". | Feedback shown. Camera light turns **off** after leaving the page. |
-| D3.6 | Video: deny camera. | Friendly fallback. |
+| D3.5 | Video: "Turn on camera", allow, record, "Stop recording", "Send answer". | Before the first recording the page asks about turning speech into text. The recording plays and can be downloaded. Feedback is about the words only. Camera light turns **off** after "Turn off camera", after the last answer and after leaving the page. |
+| D3.5a | Video: choose "I'll type what I said", record, type, send. | Recording works, no speech recognition starts, feedback comes. |
+| D3.5b | Video: watch the network tab for a full interview. | No video or audio goes to OBHASH, only the text and the speaking facts. |
+| D3.5c | Video: record for 2 minutes. | It stops by itself. "15 seconds left" is read out by a screen reader. |
+| D3.5d | Video: leave the page and come back, or reload. | Recordings are gone. |
+| D3.6 | Video: deny camera, or never turn it on. | A message says to type. All 5 questions can be finished by typing. |
 | D3.7 | "Back to learning path" | Goes to `/path`. |
 
 ---

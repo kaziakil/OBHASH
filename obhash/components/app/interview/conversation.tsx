@@ -1,6 +1,6 @@
 "use client";
 
-// The questions, answers and feedback of one interview, and the box to answer in. Shared by the text and voice interviews.
+// The questions, answers and feedback of one interview, and the box to answer in. Shared by the text, voice and video interviews.
 import { useEffect, useRef, useState } from "react";
 import { sendOnCtrlEnter, ShortcutHint, useFocusOnChange, useScrollToLatest } from "@/components/app/compose";
 import { deliveryAsText, DeliveryFacts, DeliverySummary } from "@/components/app/interview/delivery";
@@ -18,7 +18,7 @@ import type { InterviewDelivery } from "@/store/types";
 export const ANSWER_ID = "answer";
 const QUESTION_ID = "question-now";
 
-/** The answer being written. The voice interview fills it from speech. */
+/** The answer being written. The voice and video interviews fill it from speech. */
 export interface AnswerDraft {
   text: string;
   setText: (text: string) => void;
@@ -30,10 +30,12 @@ export interface AnswerDraft {
   delivery?: InterviewDelivery;
 }
 
-export function InterviewConversation({ run, draft, placeholder, children, focusQuestion = false }: {
+export function InterviewConversation({ run, draft, placeholder, children, underAnswer, focusQuestion = false }: {
   run: InterviewRun; draft: AnswerDraft; placeholder: string;
   /** Controls between the question and the answer box, such as "Record answer" */
   children?: React.ReactNode;
+  /** Extra content under a sent answer, such as its recording */
+  underAnswer?: (n: number) => React.ReactNode;
   /** Move focus to each new question instead of the answer box, so a phone does not open its keyboard */
   focusQuestion?: boolean;
 }) {
@@ -81,6 +83,7 @@ export function InterviewConversation({ run, draft, placeholder, children, focus
               <Bubble who="You" align="right">
                 {i.given ? <p className="whitespace-pre-wrap break-words">{i.given.text}</p> : <p className="text-muted-foreground">You answered this before. We do not save answers.</p>}
                 <DeliveryFacts delivery={i.turn?.delivery ?? i.given?.delivery} />
+                {underAnswer?.(i.n)}
               </Bubble>
               <Bubble who="Practice feedback"><AnswerFeedback item={i} onRetry={run.retry} /></Bubble>
             </motion.li>
