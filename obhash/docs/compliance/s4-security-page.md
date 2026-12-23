@@ -20,7 +20,7 @@ We checked this ourselves. We have no lawyer or outside auditor, so nobody outsi
 | ☑ | Link the page from the footer and from `security.txt` | Build | Both link to it |
 | ☑ | Connect reports to the breach plan in [s2-gdpr.md](s2-gdpr.md), record 2 | Team | Record 2 says when a report starts the breach plan |
 | ☐ | Send a test report and check that someone answers | Team | Not sent, because the form writes to the real database. We tested only that the form's rules accept the new topic and refuse unknown ones |
-| ☐ | Set a reminder to renew `security.txt` before it expires | Team | It expires on 30 Nov 2027. `npm run check:security-txt` fails when fewer than 30 days are left, but nothing runs it for us yet. Put 31 Oct 2027 in a calendar |
+| ☐ | Set a reminder to renew `security.txt` before it expires | Team | It expires on 30 Nov 2027. `npm run check:security-txt` fails when fewer than 30 days are left, and the weekly GitHub checks run it once they are on `main`. Also put 31 Oct 2027 in a calendar |
 
 **Finished when** both are live and a test report was answered.
 

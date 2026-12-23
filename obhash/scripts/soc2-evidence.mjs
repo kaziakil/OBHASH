@@ -93,6 +93,7 @@ run("Safety replies", "check:safety");
 run("Private details filter", "check:private");
 run("Question files", "check:questions");
 run("Test answers stay on the server", "check:answers");
+run("security.txt is not about to expire", "check:security-txt");
 audit();
 await headers();
 await secrets();
