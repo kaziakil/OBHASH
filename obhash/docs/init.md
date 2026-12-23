@@ -62,7 +62,7 @@ Every markdown file in the project (`obhash/`), except the installed skills in `
 | [s6-wcag-2.2.md](compliance/s6-wcag-2.2.md) | S6: the 6 extra accessibility checks | To check |
 | [s7-accessibility-report.md](compliance/s7-accessibility-report.md) | S7: accessibility report for buyers | Not started, waits for WCAG |
 | [s8-eu-ai-act.md](compliance/s8-eu-ai-act.md) | S8: questions for a lawyer | To check |
-| [s9-soc-2.md](compliance/s9-soc-2.md) | S9: security report by an outside auditor | Not started |
+| [s9-soc-2.md](compliance/s9-soc-2.md) | S9: our own security controls, policies and records | Period running until 22 Jun 2027 |
 
 ## business/
 

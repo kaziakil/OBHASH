@@ -16,7 +16,7 @@ The S numbers are the order to work in. The exception is S8, which goes with the
 | [S6: WCAG 2.2 AA](s6-wcag-2.2.md) | 🔍 To check | 0 of 6 checks finished | Test the focused item on every page | Build | Nothing yet |
 | [S7: Accessibility report](s7-accessibility-report.md) | ❌ Missing | 0 of 10 steps | Wait until WCAG 2.1 is finished | Build, Team, Expert | Nothing yet |
 | [S8: EU AI Act](s8-eu-ai-act.md) | 🔍 To check | 0 of 9 steps | Send the 3 questions to a lawyer | Expert, Team, Build | Nothing yet |
-| [S9: SOC 2](s9-soc-2.md) | ❌ Missing | 0 of 12 steps | Decide whether we need it now. Pay for the audit only when a customer asks | Team, Build, Expert | Nothing yet |
+| [S9: SOC 2](s9-soc-2.md) | 🟡 Partly | 5 of 12 steps. The Type 2 period runs from 23 Dec 2026 to 22 Jun 2027 | Deploy it, then do the "Open" list in the file | Team, Build | "We run our own security controls, based on the SOC 2 criteria" |
 
 **Who:** Build = work in the code · Team = a decision, contract or process · Expert = a lawyer or an outside tester
 
