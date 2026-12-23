@@ -1,0 +1,75 @@
+// Checks lib/cv/summary-check.ts with made-up CV summaries, without AI. Run: npm run check:cv-summary
+import { readFile } from "node:fs/promises";
+import { milder, openingLine, plainSummary, skillNames, summaryProblem, tidy } from "../lib/cv/summary-check.ts";
+
+const { skills } = JSON.parse(await readFile("data/onet-skills.json", "utf8"));
+const names = skillNames(skills);
+
+const full = {
+  role: "Junior Data Analyst",
+  jobs: [{ title: "Sales Assistant", years: "2021 – 2023" }],
+  education: ["BSc in Statistics"],
+  skills: [{ name: "SQL", score: 80 }, { name: "Microsoft Excel" }, { name: "Teamwork" }, { name: "C#" }],
+  projects: [{ title: "Monthly sales dashboard", summary: "I cleaned 1,200 rows and made three charts." }],
+};
+const start = { role: "Junior Data Analyst", jobs: [], education: ["Higher secondary"], skills: [{ name: "Microsoft Excel" }], projects: [] };
+
+// [facts, reply, the problem or null]
+const cases = [
+  [full, "Aspiring Junior Data Analyst with skills in SQL and Excel. Worked as a Sales Assistant from 2021 to 2023 and holds a BSc in Statistics.", null],
+  [full, "Aspiring data analyst who scored 80% in an OBHASH test of SQL. Cleaned 1,200 rows and made 3 charts for a monthly sales dashboard.", null],
+  [full, "Statistics graduate with a bachelor's degree, skills in SQL and spreadsheets, and one of the projects was a sales dashboard.", null],
+  [full, "Data analyst with skills in SQL and C#, keen to go further and get access to real data.", null],
+  [start, "Aspiring Junior Data Analyst with skills in Excel, ready to learn on the job.", null],
+  // Made-up skills
+  [full, "Aspiring Junior Data Analyst with skills in SQL, Excel and Tableau.", "skill"],
+  [full, "Aspiring Junior Data Analyst with skills in SQL and Python 3.", "skill"],
+  [full, "Aspiring Junior Data Analyst with skills in SQL and Python.", "skill"],
+  [full, "Aspiring Junior Data Analyst who uses Microsoft SQL Server at work.", "skill"],
+  [full, "Aspiring Junior Data Analyst with strong communication skills and SQL.", "skill"],
+  [start, "Aspiring Junior Data Analyst who writes R, Go and SQL.", "skill"],
+  // Made-up numbers
+  [full, "Aspiring Junior Data Analyst with 5 years of work in sales and SQL.", "number"],
+  [full, "Aspiring Junior Data Analyst with five years of work in sales and SQL.", "number"],
+  [full, "Sales Assistant with twenty-five projects in SQL and Excel.", "number"],
+  [full, "Sales Assistant who made reports 30 percent faster with SQL.", "number"],
+  [full, "Sales Assistant who cleaned 1,200% more rows with SQL.", "number"],
+  [full, "Sales Assistant with a decade of SQL and Excel.", "number"],
+  [full, "Sales Assistant who made dozens of charts in Excel.", "number"],
+  [full, "Sales Assistant with ৫ projects in SQL and Excel.", "number"],
+  // Claims
+  [full, "Expert in SQL and Excel, aiming for a Junior Data Analyst role.", "claim"],
+  [full, "Junior Data Analyst with verified skills in SQL and Excel.", "claim"],
+  [full, "Certified Junior Data Analyst with skills in SQL and Excel.", "claim"],
+  [full, "Sales Assistant with a master's degree and skills in SQL.", "claim"],
+  [start, "Recent graduate with skills in Excel, aiming to be a Junior Data Analyst.", "claim"],
+  [start, "Aspiring Junior Data Analyst with work experience in Excel.", "claim"],
+  // Shape
+  [full, "", "shape"], [full, "SQL and Excel.", "shape"],
+  [full, "My name is [name] and I have skills in SQL.", "shape"],
+  [full, "Skills in SQL and Excel.\n- Sales Assistant\n- Statistics", "shape"],
+  [full, "Skills in SQL and Excel, see https://example.com for more.", "shape"],
+  [full, "Here is your summary: skills in SQL and Excel.", "shape"],
+  [full, "Aspiring Junior Data Analyst with skills in SQL and", "shape"], // cut off
+  [full, `${"Skills in SQL and Excel ".repeat(17)}.`, "shape"],
+];
+const wrong = cases.flatMap(([facts, reply, want]) => {
+  const got = summaryProblem(tidy(reply), facts, names);
+  return got === want ? [] : [`${JSON.stringify(reply.slice(0, 140))}\n  expected ${want}, got ${got}`];
+});
+
+// What code writes must pass the same checks.
+const nothing = { role: null, jobs: [], education: [], skills: [], projects: [] };
+for (const f of [full, start, { ...full, role: null }, { ...start, role: "Sales Assistant" }]) for (const tone of ["plain", "confident"]) {
+  const text = plainSummary(f, tone);
+  const problem = summaryProblem(text, f, names);
+  if (problem) wrong.push(`Written without AI, but has a problem (${problem}): ${text}`);
+}
+if (openingLine(nothing) !== "") wrong.push("Nothing to say must give an empty text");
+if (openingLine({ ...full, role: "sales assistant" }).startsWith("Aspiring")) wrong.push("A role the learner has worked in is not aspiring");
+
+const mild = milder("Proficient in SQL. A person experienced with Excel. Expert in SQL.");
+if (mild !== "Skilled in SQL. A person skilled in Excel. Expert in SQL.") wrong.push(`Not milder as expected: ${mild}`);
+
+console.log(wrong.length ? wrong.join("\n") : `All ${cases.length} replies handled as expected.`);
+process.exitCode = wrong.length ? 1 : 0;

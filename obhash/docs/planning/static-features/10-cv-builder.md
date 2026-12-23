@@ -1,6 +1,6 @@
 # Plan 10: CV builder
 
-Status: not built. Written 24 Dec 2026. Shared rules, tables and build order: [init.md](init.md). Needs [plan 11](11-portfolio.md) first.
+Status: built and tested locally on 24 Dec 2026, not live. Still open: step 5's 20 made-up profiles, and a real print in Chrome, Firefox and Safari. Written 24 Dec 2026. Shared rules, tables and build order: [init.md](init.md). Needs [plan 11](11-portfolio.md) first.
 
 ## What is static today
 
@@ -81,12 +81,12 @@ Input: `{ tone: "plain" \| "confident", projectIds: string[] }`, with 10 ids at 
 
 ## Build steps
 
-- [ ] **1. Remove the samples** together with step 1 of [plan 11](11-portfolio.md). Read the learner's `addedPortfolio` until plan 11 moves it to the account. Stop counting "verified practice projects"
-- [ ] **2. Correct the wording:** the intro, and "verified" to "OBHASH test"
-- [ ] **3. Add real sections** from `cvProfile`, with tick boxes and contact fields. Check the print result in both templates
-- [ ] **4. Write the checks and their script** before any AI is used
-- [ ] **5. Add the route** and try it on 20 made-up profiles. Write down how many replies were rejected and why
-- [ ] **6. Add the side-by-side choice** and remove the `DemoBadge`
+- [x] **1. Remove the samples** together with step 1 of [plan 11](11-portfolio.md). Read the learner's `addedPortfolio` until plan 11 moves it to the account. Stop counting "verified practice projects"
+- [x] **2. Correct the wording:** the intro, and "verified" to "OBHASH test"
+- [x] **3. Add real sections** from `cvProfile`, with tick boxes and contact fields. Check the print result in both templates
+- [x] **4. Write the checks and their script** before any AI is used
+- [ ] **5. Add the route** and try it on 20 made-up profiles. Write down how many replies were rejected and why. *Route built. Only 9 AI calls made so far, for one made-up profile: 2 replies passed, 6 were refused (2 empty, 2 for a claim, 2 for a skill) and 1 timed out. After the first 4 calls, code began to change "Proficient in" to "Skilled in", and replies got more room*
+- [x] **6. Add the side-by-side choice** and remove the `DemoBadge`
 
 Steps 1 to 3 need no AI and fix the worst problems.
 
@@ -110,11 +110,11 @@ Steps 1 to 3 need no AI and fix the worst problems.
 
 ## Done when
 
-- [ ] A new learner's CV has no projects until they add one, and their own items appear
-- [ ] A learner with a read CV sees their jobs and degrees in the preview and the PDF
-- [ ] `npm run check:cv-summary` rejects a made-up skill, a made-up number and the word "expert"
-- [ ] The summary changes only after "Use this"
-- [ ] With both models busy, the learner still gets a summary with "Written without AI"
-- [ ] The text sent to AI holds no name, email, phone number, school or company from the profile fields
-- [ ] The rewrite is refused while a test is open
-- [ ] No demo label is left on the page
+- [x] A new learner's CV has no projects until they add one, and their own items appear
+- [ ] A learner with a read CV sees their jobs and degrees in the preview and the PDF (preview and print styles checked, no PDF made)
+- [x] `npm run check:cv-summary` rejects a made-up skill, a made-up number and the word "expert"
+- [x] The summary changes only after "Use this"
+- [x] With both models busy, the learner still gets a summary with "Written without AI"
+- [x] The text sent to AI holds no name, email, phone number, school or company from the profile fields
+- [x] The rewrite is refused while a test is open
+- [x] No demo label is left on the page

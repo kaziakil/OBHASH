@@ -1,154 +1,176 @@
 "use client";
 
 import Link from "next/link";
-import { useState } from "react";
-import { DemoBadge, PageHeader } from "@/components/app/ui-bits";
+import { type ReactNode, useState } from "react";
+import { PageHeader } from "@/components/app/ui-bits";
 import { useMySkills } from "@/components/next-v1/use-my-skills";
-import { Button } from "@/components/ui/button";
+import { Button, buttonVariants } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group";
-import { Textarea } from "@/components/ui/textarea";
+import { type CvFacts, hasFacts, MAX_PROJECTS, openingLine, SHOWN_SCORE } from "@/lib/cv/summary-check";
 import { useLearnerStore } from "@/store/client/learner-store";
-import { usePathProgress, usePortfolio, useRole } from "@/store/queries";
+import { usePortfolio, useRole, useSkills } from "@/store/queries";
+import { type Contact, type CvContent, CvPreview } from "./cv-preview";
+import { SummaryField } from "./summary-field";
+
+const link = "text-primary underline underline-offset-2";
+const contactFields: { key: keyof Contact; label: string; type: string; autoComplete: string }[] = [
+  { key: "email", label: "Email", type: "email", autoComplete: "email" },
+  { key: "phone", label: "Phone", type: "tel", autoComplete: "tel" },
+  { key: "place", label: "City or area", type: "text", autoComplete: "address-level2" },
+  { key: "link", label: "Link, such as LinkedIn", type: "url", autoComplete: "url" },
+];
+
+/** A group of entries to tick. The ids of unticked ones are in `off`. */
+function Ticks({ title, items, off, toggle, children }: {
+  title: string; items: { id: string; label: string }[]; off: Set<string>; toggle: (id: string) => void; children?: ReactNode;
+}) {
+  if (!items.length && !children) return null;
+  return (
+    <fieldset className="grid min-w-0 gap-1">
+      <legend className="mb-1 text-sm font-medium">{title}</legend>
+      {items.map((i) => (
+        <label key={i.id} className="flex min-w-0 items-start gap-2 py-0.5 text-sm">
+          <input type="checkbox" className="mt-0.5 size-4 shrink-0 accent-primary" checked={!off.has(i.id)} onChange={() => toggle(i.id)} />
+          <span className="min-w-0 break-words">{i.label}</span>
+        </label>
+      ))}
+      {children}
+    </fieldset>
+  );
+}
 
 export default function CvBuilderPage() {
-  const { profile, targetRoleId, confirmedSkills } = useLearnerStore();
+  const { profile, targetRoleId, cvProfile } = useLearnerStore();
   const role = useRole(targetRoleId ?? "");
   const portfolio = usePortfolio();
-  const lessons = usePathProgress(targetRoleId ?? "");
+  const skillList = useSkills();
   const mine = useMySkills();
 
-  const roleTitle = role.data?.title ?? "your target role";
-  const skillIds = Array.from(new Set([...confirmedSkills.map((s) => s.skillId), ...Array.from(mine.have)]));
-  const verifiedNames = skillIds.filter(mine.verified).map(mine.name);
-  const defaultSummary = `Aspiring ${roleTitle}${verifiedNames.length ? ` with verified skills in ${verifiedNames.slice(0, 3).join(", ")}` : ""}. Learning with practice tasks and AI-free assessments.`;
-
   const [name, setName] = useState(profile?.name ?? "");
-  const [summary, setSummary] = useState<string | null>(null);
+  const [contact, setContact] = useState<Contact>({ email: "", phone: "", place: "", link: "" });
+  const [typed, setTyped] = useState<string | null>(null);
   const [template, setTemplate] = useState("plain");
-  const [picked, setPicked] = useState<string[] | null>(null);
+  // Everything is the learner's own, so it is in until they untick it.
+  const [off, setOff] = useState<Set<string>>(new Set());
+  const toggle = (id: string) => setOff((was) => { const next = new Set(was); if (!next.delete(id)) next.add(id); return next; });
 
-  const text = summary ?? defaultSummary;
-  const items = (portfolio.data ?? []).filter((p) => (picked ?? (portfolio.data ?? []).map((x) => x.id)).includes(p.id));
-  const education = profile?.education;
+  const loading = skillList.isPending || portfolio.isPending || (!!targetRoleId && role.isPending);
+  const skills = Array.from(mine.have, (id) => ({ id, name: mine.name(id), ...((mine.scores[id] ?? 0) >= SHOWN_SCORE && { score: mine.scores[id] }) }));
+  const jobs = cvProfile?.experience ?? [];
+  const degrees = cvProfile?.education ?? [];
+  const certifications = cvProfile?.certifications ?? [];
+  const languages = cvProfile?.languages ?? [];
+  const items = portfolio.data ?? [];
+  const projects = items.filter((p) => !off.has(p.id));
+  const ticked = <T,>(kind: string, list: T[]) => list.filter((_, i) => !off.has(`${kind}:${i}`));
+  const ticks = <T,>(kind: string, list: T[], label: (item: T) => string) => list.map((x, i) => ({ id: `${kind}:${i}`, label: label(x) }));
 
-  // Only what the data shows: verified skills and finished lessons.
-  function rewrite() {
-    const modulesDone = lessons.done.length;
-    const parts = [`${roleTitle} candidate`];
-    if (verifiedNames.length) parts.push(`with verified skills in ${verifiedNames.slice(0, 3).join(", ")}`);
-    const claims: string[] = [];
-    if (modulesDone) claims.push(`completed ${modulesDone} ${modulesDone === 1 ? "lesson" : "lessons"}`);
-    setSummary(`${parts.join(" ")}.${claims.length ? ` Has ${claims.join(" and ")}.` : ""}`);
-  }
-  function toggle(id: string) {
-    const cur = picked ?? (portfolio.data ?? []).map((p) => p.id);
-    setPicked(cur.includes(id) ? cur.filter((x) => x !== id) : [...cur, id]);
-  }
-
-  const skillsBlock = (
-    <section>
-      <h3 className="text-xs font-semibold uppercase tracking-wide">Skills</h3>
-      <p className="mt-1 text-sm">
-        {skillIds.length ? skillIds.map((id) => (mine.verified(id) ? `${mine.name(id)} (verified ${mine.scores[id]})` : mine.name(id))).join(" · ") : "Add skills on the CV page."}
-      </p>
-    </section>
-  );
-  const projectsBlock = (
-    <section>
-      <h3 className="text-xs font-semibold uppercase tracking-wide">Projects</h3>
-      <ul className="mt-1 grid gap-1 text-sm">
-        {items.map((p) => <li key={p.id}><span className="font-medium">{p.title}</span>{p.summary && `: ${p.summary}`}</li>)}
-        {items.length === 0 && <li className="text-muted-foreground">No projects selected.</li>}
-      </ul>
-    </section>
-  );
+  const facts: CvFacts = {
+    role: role.data?.title ?? null, skills,
+    jobs: jobs.map((j) => ({ title: j.title, years: "" })),
+    education: degrees.length ? degrees.map((d) => d.degree).filter(Boolean) : profile?.education ? [profile.education] : [],
+    projects,
+  };
+  const summary = typed ?? (loading ? "" : openingLine(facts));
+  const cv: CvContent = {
+    name, contact, summary, projects, skills,
+    role: facts.role,
+    jobs: ticked("job", jobs),
+    education: degrees.length ? ticked("edu", degrees) : profile?.education ? [{ degree: profile.education, school: "", year: "" }] : [],
+    certifications: ticked("cert", certifications),
+    languages: ticked("lang", languages),
+  };
 
   return (
     <div className="w-full">
       {/* Print only the preview: hide everything else on the page */}
-      <style>{`@media print{body *{visibility:hidden}#cv-preview,#cv-preview *{visibility:visible}#cv-preview{position:absolute;left:0;top:0;width:100%}}`}</style>
+      <style>{`@media print{@page{margin:16mm}aside,header{display:none!important}body *{visibility:hidden}#cv-preview,#cv-preview *{visibility:visible}#cv-preview{position:absolute;left:0;top:0;width:100%}}`}</style>
       <div className="print:hidden">
         <PageHeader
-          eyebrow="Built from your verified skills"
+          eyebrow="From your profile"
           title="CV builder"
-          intro="Only skills you confirmed or scored 60 or more on appear as verified."
-          actions={<Button onClick={() => window.print()}>Download PDF</Button>}
+          intro="A CV from your own jobs, education, skills and projects. Untick what you want to leave out, then print it or save it as a PDF."
+          actions={<Button aria-disabled={loading} onClick={() => { if (!loading) window.print(); }}>Print or save as PDF</Button>}
         />
+        <p role="status" className="text-sm text-muted-foreground not-empty:mb-4">{loading ? "Loading your details…" : ""}</p>
+        {!cvProfile && (
+          <section aria-labelledby="cv-start" className="mb-6 border border-dashed bg-card p-4">
+            <h2 id="cv-start" className="font-heading font-semibold">Have a CV already?</h2>
+            <p className="mt-1 max-w-prose text-sm text-muted-foreground">Add it, and we fill in your jobs, education, certifications and languages here. No CV yet? You can still use your skills and projects.</p>
+            <Link href="/cv" className={buttonVariants({ variant: "outline", className: "mt-3" })}>Add my CV</Link>
+          </section>
+        )}
       </div>
 
       <div className="grid gap-6 lg:grid-cols-2">
-        <form className="grid content-start gap-5 print:hidden" onSubmit={(e) => e.preventDefault()}>
-          <div className="grid gap-1.5">
-            <Label htmlFor="cv-name">Name</Label>
-            <Input id="cv-name" autoComplete="name" value={name} onChange={(e) => setName(e.target.value)} />
-          </div>
-          <div className="grid gap-1.5">
-            <div className="flex items-center justify-between gap-2">
-              <Label htmlFor="cv-sum">Summary</Label>
-              <span className="flex items-center gap-2">
-                <DemoBadge>Demo, scripted</DemoBadge>
-                <Button type="button" variant="outline" size="sm" onClick={rewrite}>Rewrite summary</Button>
-              </span>
+        <form className="grid min-w-0 content-start gap-6 print:hidden" onSubmit={(e) => e.preventDefault()}>
+          <fieldset className="grid gap-3">
+            <legend className="mb-2 text-sm font-medium">Name and contact details</legend>
+            <div className="grid gap-1.5">
+              <Label htmlFor="cv-name">Name</Label>
+              <Input id="cv-name" autoComplete="name" maxLength={120} value={name} onChange={(e) => setName(e.target.value)} />
             </div>
-            <Textarea id="cv-sum" rows={4} value={text} onChange={(e) => setSummary(e.target.value)} />
-            <p className="text-xs text-muted-foreground">Every rewrite is a suggestion. Nothing is claimed that your scores or portfolio do not show.</p>
-          </div>
-          <fieldset className="grid gap-2">
-            <legend className="mb-1 text-sm font-medium">Skills</legend>
-            {skillIds.length === 0 && <p className="text-sm text-muted-foreground">No skills yet. Add your CV first.</p>}
-            <ul className="flex flex-wrap gap-1.5">
-              {skillIds.map((id) => (
-                <li key={id} className="border px-2 py-0.5 text-xs">{mine.name(id)}{mine.verified(id) && <span className="ml-1 font-medium text-primary">verified</span>}</li>
+            <div className="grid gap-3 sm:grid-cols-2">
+              {contactFields.map((f) => (
+                <div key={f.key} className="grid gap-1.5">
+                  <Label htmlFor={`cv-${f.key}`}>{f.label}</Label>
+                  <Input id={`cv-${f.key}`} type={f.type} autoComplete={f.autoComplete} maxLength={200} aria-describedby="cv-contact-note" value={contact[f.key]} onChange={(e) => setContact({ ...contact, [f.key]: e.target.value })} />
+                </div>
               ))}
-            </ul>
+            </div>
+            <p id="cv-contact-note" className="text-xs text-muted-foreground">Optional. We do not save these details or send them to AI. What you type on this page is gone when you close it.</p>
           </fieldset>
-          <fieldset className="grid gap-2">
-            <legend className="mb-1 text-sm font-medium">Portfolio items to include</legend>
-            {portfolio.data?.length === 0 && <p className="text-sm text-muted-foreground">No work samples yet. <Link href="/portfolio" className="text-primary underline">Add one to your portfolio</Link></p>}
-            {(portfolio.data ?? []).map((p) => (
-              <label key={p.id} className="flex items-center gap-2 text-sm">
-                <input type="checkbox" className="size-4 accent-primary" checked={items.some((i) => i.id === p.id)} onChange={() => toggle(p.id)} />
-                {p.title}
-              </label>
-            ))}
+
+          <SummaryField value={summary} onChange={setTyped} projectIds={projects.slice(0, MAX_PROJECTS).map((p) => p.id)} canRewrite={!loading && hasFacts(facts)} />
+
+          <fieldset className="grid min-w-0 gap-2">
+            <legend className="mb-1 text-sm font-medium">Skills</legend>
+            {skills.length > 0 && !skillList.isPending && (
+              <ul className="flex flex-wrap gap-1.5">
+                {skills.map((s) => <li key={s.id} className="border px-2 py-0.5 text-xs">{s.name}{s.score !== undefined && <span className="ml-1 font-medium text-primary">OBHASH test: {s.score}</span>}</li>)}
+              </ul>
+            )}
+            <p className="text-xs text-muted-foreground">
+              {skills.length ? `Skills you confirmed, or scored ${SHOWN_SCORE} or more on in an OBHASH test. Lower scores are not shown. ` : "No skills yet. "}
+              <Link href="/cv" className={link}>{skills.length ? "Change my skills" : "Add your skills"}</Link>
+            </p>
           </fieldset>
+
+          <Ticks title="Experience" items={ticks("job", jobs, (j) => [j.title, j.company].filter(Boolean).join(", "))} off={off} toggle={toggle} />
+          <Ticks title="Projects" items={items.map((p) => ({ id: p.id, label: p.title }))} off={off} toggle={toggle}>
+            {portfolio.data?.length === 0 && <p className="text-sm text-muted-foreground">No work samples yet. <Link href="/portfolio" className={link}>Add one to your portfolio</Link></p>}
+            {portfolio.isError && !portfolio.data && (
+              <div role="alert" className="grid justify-items-start gap-2 text-sm">
+                <p>{portfolio.error.message}</p>
+                <Button type="button" size="sm" variant="outline" aria-disabled={portfolio.isFetching} onClick={() => void portfolio.refetch()}>{portfolio.isFetching ? "Trying again…" : "Try again"}</Button>
+              </div>
+            )}
+          </Ticks>
+          <Ticks title="Education" items={ticks("edu", degrees, (e) => [e.degree, e.school].filter(Boolean).join(", "))} off={off} toggle={toggle}>
+            {!degrees.length && profile?.education && <p className="text-sm">{profile.education} <Link href="/profile" className={link}>Change</Link></p>}
+          </Ticks>
+          <Ticks title="Certifications" items={ticks("cert", certifications, (c) => c)} off={off} toggle={toggle} />
+          <Ticks title="Languages" items={ticks("lang", languages, (l) => l)} off={off} toggle={toggle} />
+          {cvProfile && <p className="text-xs text-muted-foreground">Jobs, education, certifications and languages come from the CV we read. Something wrong? <Link href="/profile" className={link}>Remove it on your profile</Link> or <Link href="/cv" className={link}>add a newer CV</Link>.</p>}
+
           <fieldset>
             <legend className="mb-1 text-sm font-medium">Template</legend>
-            <RadioGroup value={template} onValueChange={(v) => setTemplate(String(v))} className="grid-cols-2">
-              {[["plain", "Plain, ATS-friendly"], ["two", "Two column"]].map(([v, l]) => (
+            <RadioGroup value={template} onValueChange={(v) => setTemplate(String(v))} aria-label="Template" className="grid-cols-2">
+              {[["plain", "One column"], ["two", "Two columns"]].map(([v, l]) => (
                 <label key={v} className="flex items-center gap-2 border p-2 text-sm">
                   <RadioGroupItem value={v} /> {l}
                 </label>
               ))}
             </RadioGroup>
+            <p className="mt-1.5 text-xs text-muted-foreground">Many employers read CVs with software first. One column is the safer choice for that.</p>
           </fieldset>
         </form>
 
-        <div>
-          <div id="cv-preview" role="region" aria-label="CV preview" className="border bg-white p-6 text-black print:border-0 print:p-0">
-            <h2 className="font-heading text-2xl font-semibold">{name || "Your name"}</h2>
-            <p className="text-sm">{roleTitle}</p>
-            <hr className="my-3 border-black/30" />
-            <section>
-              <h3 className="text-xs font-semibold uppercase tracking-wide">Summary</h3>
-              <p className="mt-1 text-sm">{text}</p>
-            </section>
-            <div className={template === "two" ? "mt-4 grid gap-4 sm:grid-cols-[1fr_2fr]" : "mt-4 grid gap-4"}>
-              {skillsBlock}
-              <div className="grid gap-4">
-                {projectsBlock}
-                {education && (
-                  <section>
-                    <h3 className="text-xs font-semibold uppercase tracking-wide">Education</h3>
-                    <p className="mt-1 text-sm">{education}</p>
-                  </section>
-                )}
-              </div>
-            </div>
-          </div>
-          <p className="mt-2 text-xs text-muted-foreground print:hidden">Live preview. Plain text, standard headings and no images, so applicant tracking systems can read it.</p>
+        <div className="min-w-0">
+          <CvPreview cv={cv} columns={template === "two"} />
+          <p className="mt-2 text-xs text-muted-foreground print:hidden">This is how your CV will print: plain text, standard headings and no images.</p>
         </div>
       </div>
     </div>
