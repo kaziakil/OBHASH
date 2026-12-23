@@ -125,7 +125,7 @@ export default function RemindersPage() {
               {DAYS.map((d, i) => {
                 const picked = choice.days.includes(i);
                 return (
-                  <Button key={d} type="button" size="sm" variant={picked ? "default" : "outline"} aria-label={DAY_NAMES[i]} aria-pressed={picked} disabled={!picked && choice.days.length >= MAX_DAYS} onClick={() => toggleDay(i)}>
+                  <Button key={d} type="button" size="sm" variant={picked ? "default" : "outline"} aria-label={`${d}, ${DAY_NAMES[i]}`} aria-pressed={picked} disabled={!picked && choice.days.length >= MAX_DAYS} onClick={() => toggleDay(i)}>
                     {d}
                   </Button>
                 );

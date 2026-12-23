@@ -9,16 +9,17 @@ export const metadata: Metadata = pageMeta("Accessibility", "How accessible OBHA
 // Keep this page honest: no "compliant" or "certified", and update the limits when something is fixed or tested.
 export default function Accessibility() {
   return (
-    <SimplePage eyebrow="Accessibility" title="Accessibility at OBHASH" intro="What we aim for, what we have checked, and what we know is missing." updated="22 December 2026">
+    <SimplePage eyebrow="Accessibility" title="Accessibility at OBHASH" intro="What we aim for, what we have checked, and what we know is missing." updated="24 December 2026">
       <h2>What we aim for</h2>
-      <p>OBHASH SkillBridge is designed for WCAG 2.1 level AA, a public standard for accessible websites. That is our target, not a certificate. A team from outside OBHASH has also reviewed the site.</p>
+      <p>OBHASH SkillBridge is designed for WCAG 2.2 level AA, a public standard for accessible websites. That is our target, not a certificate. A team from outside OBHASH reviewed the site while our target was still version 2.1. We checked what version 2.2 adds ourselves.</p>
       <h2>What we have checked</h2>
-      <p>These checks were done by December 2026. The first four used Chrome:</p>
+      <p>These checks were done by December 2026. The first five used Chrome:</p>
       <ul>
         <li>An automated scan of our public and signed-in pages.</li>
         <li>Moving through the signed-in pages with the Tab key.</li>
         <li>Reading the signed-in pages on a screen 320 pixels wide, which is like zooming in to 400% on a laptop.</li>
         <li>Text contrast and wider text spacing.</li>
+        <li>The six checks that WCAG 2.2 adds at levels A and AA, at computer and phone widths. For example, nothing hides the item you have focused, and buttons are big enough or have space around them.</li>
         <li>Looking through the site by hand in Safari and Firefox.</li>
         <li>Using sign-in, onboarding, the test and the assistant with the NVDA and VoiceOver screen readers.</li>
       </ul>
@@ -30,7 +31,7 @@ export default function Accessibility() {
       </ul>
       <h2>Known limits</h2>
       <ul>
-        <li>We have not tested with the JAWS screen reader or with voice control. Our detailed checks have not been repeated in Safari or Firefox.</li>
+        <li>We have not tested with the JAWS screen reader or with voice control. We tested phone widths in Chrome on a computer, and have not repeated the WCAG 2.2 checks on a real phone or with a screen reader. Our detailed checks have not been repeated in Safari or Firefox.</li>
         <li>Lessons link to videos and articles on other websites. We checked the captions and audio description of the lesson videos, but not the rest of those websites.</li>
       </ul>
       <h2>Reporting a problem</h2>

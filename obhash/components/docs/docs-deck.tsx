@@ -197,7 +197,7 @@ export function DocsDeck() {
             <div ref={main} id="main" role="main" tabIndex={0} aria-label="Documentation section" onWheel={onWheel} className="min-h-0 flex-1 overflow-y-auto focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-neutral-600">
               <AnimatePresence mode="wait">
                 {s ? (
-                  <motion.article key={s.id} initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -12 }} transition={{ duration: 0.25 }} className="mx-auto max-w-3xl px-5 py-10 md:px-10">
+                  <motion.article key={s.id} initial={{ y: 20 }} animate={{ y: 0 }} exit={{ y: -12 }} transition={{ duration: 0.25 }} className="mx-auto max-w-3xl px-5 py-10 md:px-10">
                     <div className="flex items-center justify-between">
                       <span className={`rounded-md px-2 py-1 text-[11px] font-semibold uppercase tracking-wider ${s.group === "Pitch" ? "bg-green-50 text-green-700" : "bg-neutral-100 text-neutral-700"}`}>{groupLabel(s.group)}</span>
                       <span className="font-mono text-xs text-neutral-500">{i + 1} / {total}</span>
@@ -206,7 +206,7 @@ export function DocsDeck() {
                     <div className="mt-6 border-t border-neutral-200 pt-8">{s.body}</div>
                   </motion.article>
                 ) : (
-                  <motion.section key="cover" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0, y: -12 }} className="grid min-h-full place-items-center px-6 py-16 text-center" style={{ background: "radial-gradient(60% 50% at 50% 40%, rgba(22,163,74,.08), transparent)" }}>
+                  <motion.section key="cover" initial={{ y: 20 }} animate={{ y: 0 }} exit={{ y: -12 }} className="grid min-h-full place-items-center px-6 py-16 text-center" style={{ background: "radial-gradient(60% 50% at 50% 40%, rgba(22,163,74,.08), transparent)" }}>
                     <div>
                       <div className="flex justify-center gap-2 text-xs"><span className="rounded-md border border-neutral-200 px-2 py-0.5 font-mono">v1.0</span><span className="rounded-md bg-green-50 px-2 py-0.5 text-green-700">Live</span></div>
                       <h1 className="mt-5 text-5xl font-semibold tracking-tight sm:text-6xl">OBHASH SkillBridge</h1>

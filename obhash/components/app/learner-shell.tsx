@@ -29,12 +29,23 @@ export function LearnerShell({ children }: { children: React.ReactNode }) {
   const [chatOpen, setChatOpen] = useState(false);
   const chatPanel = useRef<HTMLDivElement>(null);
   const chatButton = useRef<HTMLButtonElement>(null);
-  const chatWasOpen = useRef(false);
   // The button and the panel replace each other, so focus is handed over instead of being lost.
   useEffect(() => {
-    if (chatOpen) chatPanel.current?.querySelector("textarea")?.focus();
-    else if (chatWasOpen.current) chatButton.current?.focus();
-    chatWasOpen.current = chatOpen;
+    if (!chatOpen) return;
+    chatPanel.current?.querySelector("textarea")?.focus();
+    return () => {
+      // The ref is read late on purpose: the button is only back on the page after the panel closes.
+      // Focus that has already moved to the page stays there: only lost focus goes to the button.
+      // eslint-disable-next-line react-hooks/exhaustive-deps
+      requestAnimationFrame(() => { if (!document.activeElement || document.activeElement === document.body) chatButton.current?.focus(); });
+    };
+  }, [chatOpen]);
+  // The panel floats over the page, so Escape closes it from anywhere: a focused item behind it can always be seen (WCAG 2.4.11).
+  useEffect(() => {
+    if (!chatOpen) return;
+    const onKey = (e: KeyboardEvent) => { if (e.key === "Escape" && !e.defaultPrevented) setChatOpen(false); };
+    document.addEventListener("keydown", onKey);
+    return () => document.removeEventListener("keydown", onKey);
   }, [chatOpen]);
   const exam = isExamRoute(pathname);
   // Home is the chat itself, so the side chat is not shown there.
@@ -189,8 +200,9 @@ export function LearnerShell({ children }: { children: React.ReactNode }) {
             </Dialog.Popup>
           </Dialog.Portal>
         </Dialog.Root>
+        {/* Below xl there is room at the end, so the last link can scroll clear of the floating assistant button. */}
         {/* Home (chat) fills the whole area so its scrollbar sits at the window edge; other pages keep a readable width. */}
-        <main id="main" className={home ? "flex min-h-0 w-full flex-1 flex-col" : "mx-auto w-full max-w-5xl flex-1 p-4 sm:p-6 lg:p-8"}>{children}</main>
+        <main id="main" className={home ? "flex min-h-0 w-full flex-1 flex-col" : cn("mx-auto w-full max-w-5xl flex-1 p-4 sm:p-6 lg:p-8", side && "max-xl:pb-20")}>{children}</main>
       </div>
 
       {/* Assistant: same conversation on every page. Right sidebar on wide screens, a floating panel below that.
@@ -201,7 +213,7 @@ export function LearnerShell({ children }: { children: React.ReactNode }) {
             <Assistant className="h-full w-full border-0" />
           </aside>
           {chatOpen ? (
-            <div ref={chatPanel} onKeyDown={(e) => { if (e.key === "Escape") setChatOpen(false); }} className="fixed inset-x-3 bottom-3 z-40 h-[min(36rem,80dvh)] shadow-xl sm:left-auto sm:w-96 xl:hidden">
+            <div ref={chatPanel} className="fixed inset-x-3 bottom-3 z-40 h-[min(36rem,80dvh)] shadow-xl sm:left-auto sm:w-96 xl:hidden">
               <Assistant className="h-full" onClose={() => setChatOpen(false)} />
             </div>
           ) : (
