@@ -261,7 +261,7 @@ export function SiteFooter({ motion }: { motion?: React.ReactNode }) {
               <p style={{ margin: 0, maxWidth: 360, fontSize: 18, lineHeight: 1.5, color: "#d4d4d4", letterSpacing: "-.01em" }}>From CV to proven job-readiness. AI coaches you, but your score is earned without AI.</p>
               <nav aria-label="Footer" style={{ display: "flex", gap: 72, flexWrap: "wrap" }}>
                 <div style={col}><span style={{ color: "#a3a3a3", fontSize: 13 }}>Product</span><Link href="/pricing" style={fl}>Pricing</Link><Link href="/verify" style={fl}>Verify a result</Link><Link href="/sign-in" style={fl}>Sign in</Link></div>
-                <div style={col}><span style={{ color: "#a3a3a3", fontSize: 13 }}>Resources</span><Link href="/docs" style={fl}>Docs</Link><Link href="/docs#scoring" style={fl}>Scoring method</Link><Link href="/accessibility#film" style={fl}>Audio-described film</Link></div>
+                <div style={col}><span style={{ color: "#a3a3a3", fontSize: 13 }}>Resources</span><Link href="/docs" style={fl}>Docs</Link><Link href="/docs#scoring" style={fl}>Scoring method</Link><Link href="/responsible-ai" style={fl}>How we use AI</Link><Link href="/accessibility#film" style={fl}>Audio-described film</Link></div>
                 <div style={col}><span style={{ color: "#a3a3a3", fontSize: 13 }}>Company</span><Link href="/contact" style={fl}>Contact</Link><Link href="/accessibility" style={fl}>Accessibility</Link><Link href="/security" style={fl}>Security</Link><Link href="/privacy" style={fl}>Privacy</Link><Link href="/terms" style={fl}>Terms</Link></div>
               </nav>
             </div>

@@ -296,7 +296,7 @@ export const sections: Section[] = [
     <Steps items={[
       ["Input", "CV text and the chosen role. The learner confirms every extracted skill."],
       ["Processing", "Skills are matched to ESCO and O*NET labels and grouped as core, important and useful."],
-      ["Assessment", "An AI-free test, marked by rules and a fixed rubric."],
+      ["Assessment", "An AI-free test, marked by fixed rules, not by AI."],
       ["AI + output", "The coach, interview and path use the gaps. Scores come only from tests."],
     ]} />
   </> },
@@ -330,7 +330,7 @@ export const sections: Section[] = [
       ["Coach", "Socratic: it asks first, hints second, answers last. Assistance level is recorded per module."],
       ["Retrieval", "Next: answers grounded in the module's sources, with citations."],
       ["Personalisation", "Gaps ranked by importance × the learner's result (or the learner's own skill order) drive the path order."],
-      ["Explainability", "Each gap shows its reasons. Each score rebuilds from stored answers and the rubric."],
+      ["Explainability", "Each gap shows its reasons. Each score rebuilds from stored answers and fixed rules."],
       ["Hard limit", "No model call can change a score, and none run while a test is open."],
     ]} />
   </> },

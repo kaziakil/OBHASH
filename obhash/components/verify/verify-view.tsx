@@ -72,7 +72,7 @@ export function VerifyView({ id }: { id: string }) {
 
             <section className="border bg-card p-5 text-sm">
               <h2 className="font-heading text-lg font-semibold">Both assessments were AI-free</h2>
-              <p className="mt-1 text-muted-foreground">While each assessment was open, the OBHASH coach was switched off and answers were scored against a fixed rubric. The score reflects what {LEARNER_NAME} did on their own. They chose to share this page and can withdraw it at any time.</p>
+              <p className="mt-1 text-muted-foreground">While each assessment was open, the OBHASH coach was switched off and answers were scored with fixed rules. The score reflects what {LEARNER_NAME} did on their own. They chose to share this page and can withdraw it at any time.</p>
             </section>
 
             <section className="border border-dashed p-5 text-sm">

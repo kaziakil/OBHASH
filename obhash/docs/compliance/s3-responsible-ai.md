@@ -22,7 +22,8 @@
 **Then:**
 
 - [x] Link the page from the assistant, the privacy page and the terms.
-- [ ] Link it from the footer and the sitemap, and publish it.
+- [x] Link it from the footer and the sitemap.
+- [ ] Deploy it.
 - [x] Check every sentence against the code before it goes live. Self-review, 23 Dec 2026. Nobody outside the team has reviewed it.
 - [ ] Update it when a model or the scoring changes. This never ends: check the page again at each change.
 

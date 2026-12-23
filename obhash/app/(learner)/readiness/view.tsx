@@ -68,7 +68,7 @@ export default function ReadinessPage() {
             </div>
           </div>
           <p className="mt-4 text-sm text-muted-foreground">
-            0.4 x {r.cv} + 0.6 x {r.assessment} = {r.score}. Multiple-choice answers are marked automatically; short answers use a fixed rubric.
+            0.4 x {r.cv} + 0.6 x {r.assessment} = {r.score}. Multiple-choice answers are marked automatically; written answers are marked by length for now, not by quality.
           </p>
         </section>
       </div>

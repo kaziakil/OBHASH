@@ -107,7 +107,7 @@ export default function AssessmentPage() {
             <div className="mt-4">
               <label htmlFor="ans" className="sr-only">Your answer</label>
               <Textarea id="ans" aria-describedby="qtitle" key={index} rows={q.type === "practical" ? 10 : 5} value={String(t.answer ?? "")} onChange={(e) => t.setAnswer(e.target.value)} onPaste={t.onPaste} placeholder="Type your answer here" />
-              {q.type !== "mcq" && <p className="mt-2 text-xs text-muted-foreground">Marked with a fixed rubric. You can read it in your report after you submit.</p>}
+              {q.type !== "mcq" && <p className="mt-2 text-xs text-muted-foreground">For now, marked by how much you write, up to a limit. The quality is not judged.</p>}
             </div>
           )}
 

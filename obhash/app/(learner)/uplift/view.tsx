@@ -105,7 +105,7 @@ export default function UpliftPage() {
       <section>
         <h2 className="mb-2 font-heading text-lg font-semibold">By skill</h2>
         <SkillTable before={view.before.skills} after={view.after.skills} skillName={skillName} />
-        <p className="mt-2 text-xs text-muted-foreground">Baseline used form A, re-assessment used form B: different questions of the same difficulty, scored with the same rubric.</p>
+        <p className="mt-2 text-xs text-muted-foreground">Baseline used form A, re-assessment used form B: different questions of the same difficulty, scored with the same rules.</p>
       </section>
 
       <section className="border bg-card p-5">
