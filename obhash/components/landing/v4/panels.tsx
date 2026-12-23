@@ -279,7 +279,7 @@ export function SiteFooter({ motion }: { motion?: React.ReactNode }) {
 // Standards we work to. Neither is certified, so the wording must not say "compliant" or "certified".
 // GDPR stays "Working towards" until the gaps on /privacy are closed (deleting the sign-in account, a working contact).
 const badges: { name: string; note: string; icon: string[]; href?: string }[] = [
-  { name: "WCAG 2.1 AA", note: "Designed for", icon: ["M12 5.6h.01", "M7 9.2l5 1 5-1", "M12 10.2v3.6M9.4 18.4l2.6-4.6 2.6 4.6"], href: "/accessibility" },
+  { name: "WCAG 2.2 AA", note: "Designed for", icon: ["M12 5.6h.01", "M7 9.2l5 1 5-1", "M12 10.2v3.6M9.4 18.4l2.6-4.6 2.6 4.6"], href: "/accessibility" },
   { name: "GDPR", note: "Working towards", icon: ["M9.2 11V9a2.8 2.8 0 0 1 5.6 0v2", "M7.8 11h8.4v6H7.8z"], href: "/privacy" },
 ];
 
