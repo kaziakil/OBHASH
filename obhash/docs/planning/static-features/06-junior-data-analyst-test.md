@@ -1,6 +1,6 @@
 # Plan 6: Junior Data Analyst test questions
 
-Status: not built, 24 Dec 2026. Shared rules and table owners: [init.md](init.md).
+Status: built and tested on a local database, 24 Dec 2026. Not live: run `npm run db:seed` (or `node scripts/seed-tests.mjs`) on the live database before releasing the code. Shared rules and table owners: [init.md](init.md).
 
 **In short:** move the 36 handwritten questions into the database, unchanged and with the same ids. Then remove the special case for this role from the test code.
 
@@ -64,6 +64,7 @@ No new routes. One answer changes: `POST /api/assessment/junior-data-analyst/ses
 | `lib/roles/shared.ts` | Replace `hasStaticTest` with `hasPath`, used only for the learning path until [plan 1](01-learning-path.md) replaces it |
 | `lib/assessment/server.ts` | Remove the file import and both special cases |
 | `lib/assessment/session.ts` | Always check the baseline for form B, and always use `DURATION_MINUTES` |
+| `lib/assessment/plan.ts`, `app/(learner)/reassess/view.tsx`, `store/client/learner-store.ts` | A learner whose baseline is only in their browser is told to take it again, and the browser copy is dropped so they can |
 | `lib/assessment/generate.ts` | Remove the special case. A `ready` role is never written again |
 | `store/api/index.ts`, `lib/reminders/server.ts` | Use `hasPath` |
 | `scripts/check-answers.mjs` | Read the new file, and allow no app file to import it |
@@ -71,15 +72,15 @@ No new routes. One answer changes: `POST /api/assessment/junior-data-analyst/ses
 
 ## Build steps
 
-- [ ] Write `scripts/seed-tests.mjs`. It runs in one transaction and:
-  - [ ] adds missing rows and changes nothing when run again
-  - [ ] stops with an error if a saved question differs from the file, or if the role has questions that are not in the file
-  - [ ] ends by checking that there are 18 + 18 rows and a `ready` row
-- [ ] Run it on a local or test database, and compare every row with the file
+- [x] Write `scripts/seed-tests.mjs`. It runs in one transaction and:
+  - [x] adds missing rows and changes nothing when run again
+  - [x] stops with an error if a saved question differs from the file, or if the role has questions that are not in the file
+  - [x] ends by checking that there are 18 + 18 rows and a `ready` row
+- [x] Run it on a local or test database, and compare every row with the file
 - [ ] Run it on the live database. The live code still reads the file, so learners see no change
 - [ ] Release the code that reads the database
 - [ ] Take both tests on the live site with a test account
-- [ ] Later, move the JSON to `data/tests/`, update both scripts and delete `store/data/assessments.json`
+- [x] Later, move the JSON to `data/tests/`, update both scripts and delete `store/data/assessments.json`
 
 **To undo:** release the previous code. It reads the file again, and results saved in between still match because the ids are the same. Leave the rows in place.
 
@@ -107,12 +108,12 @@ Not fixed here:
 
 ## Done when
 
-- [ ] No file in `app`, `components`, `lib` or `store` imports the question file, and `npm run check:answers` passes
-- [ ] The database has 18 + 18 questions for this role, equal to the file
-- [ ] Running the seed twice changes nothing
-- [ ] The same answers give the same score before and after the change
-- [ ] A test started before the release can be finished after it
-- [ ] The data export still shows the question text for an old result
-- [ ] Asking the server for the re-test without a baseline returns 403
-- [ ] No AI request is made when a learner chooses this role
-- [ ] `/path` and study reminders work as before for this role
+- [x] No file in `app`, `components`, `lib` or `store` imports the question file, and `npm run check:answers` passes
+- [x] The database has 18 + 18 questions for this role, equal to the file
+- [x] Running the seed twice changes nothing
+- [x] The same answers give the same score before and after the change
+- [x] A test started before the release can be finished after it
+- [x] The data export still shows the question text for an old result
+- [x] Asking the server for the re-test without a baseline returns 403
+- [x] No AI request is made when a learner chooses this role
+- [x] `/path` and study reminders work as before for this role

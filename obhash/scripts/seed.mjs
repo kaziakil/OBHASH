@@ -1,6 +1,6 @@
-// Runs the skill seed, then the role seed (roles point at skills), passing flags such as --confirm-production to both.
+// Runs the skill seed, the role seed (roles point at skills), then the handwritten test, passing flags such as --confirm-production to each.
 import { execFileSync } from "node:child_process";
 
-for (const script of ["seed-skills.mjs", "seed-roles.mjs"]) {
+for (const script of ["seed-skills.mjs", "seed-roles.mjs", "seed-tests.mjs"]) {
   execFileSync(process.execPath, [`scripts/${script}`, ...process.argv.slice(2)], { stdio: "inherit" });
 }

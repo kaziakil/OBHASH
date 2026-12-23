@@ -96,7 +96,7 @@ interface LearnerState {
   addSkill: (skill: LearnerSkill) => void;
   removeSkill: (skillId: string) => void;
   setTargetRole: (roleId: string) => void;
-  setBaseline: (r: AssessmentResult) => void;
+  setBaseline: (r: AssessmentResult | null) => void;
   setReassessment: (r: AssessmentResult) => void;
   toggleModule: (moduleId: string, minutes?: number) => void;
   setReflection: (moduleId: string, text: string) => void;

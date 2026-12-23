@@ -4,7 +4,7 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useMemo, useState } from "react";
 import { PageHeader, Stat } from "@/components/app/ui-bits";
-import { EXTEND_MINUTES } from "@/lib/assessment/plan";
+import { EXTEND_MINUTES, NO_BASELINE } from "@/lib/assessment/plan";
 import { MissingContent } from "@/components/app/test-being-prepared";
 import { ReassessTest, SignInToTest } from "@/components/reassess/reassess-test";
 import { buttonVariants } from "@/components/ui/button";
@@ -15,7 +15,7 @@ import { useAssessment, useRole, useSkills, useTestSession } from "@/store/queri
 export default function ReassessPage() {
   const router = useRouter();
   const hydrated = useHydrated();
-  const { targetRoleId, baseline, setReassessment, completedModuleIds, signedIn } = useLearnerStore();
+  const { targetRoleId, baseline, setBaseline, setReassessment, completedModuleIds, signedIn } = useLearnerStore();
   const role = useRole(targetRoleId ?? "");
   const assessment = useAssessment(targetRoleId ?? "", "B");
   const skills = useSkills();
@@ -34,6 +34,15 @@ export default function ReassessPage() {
   if (!signedIn || test.blocked?.status === 401) return <SignInToTest eyebrow="Re-assessment" />;
   // The server only starts form B once a baseline is saved for this role (403 otherwise).
   const notYet = assessment.isError ? assessment.error.message : test.blocked?.status === 403 ? test.blocked.message : null;
+  // The baseline is only in this browser. Forget that copy when they go to retake it, or the test page says it is already done.
+  if (baseline && targetRoleId && notYet === NO_BASELINE) {
+    return (
+      <div>
+        <PageHeader eyebrow="Re-assessment" title="Take the baseline again" intro="Your baseline result is only in this browser, not in your account. Take the baseline once more, then you can start the re-assessment." />
+        <Link href="/assessment/check" onClick={() => setBaseline(null)} className={buttonVariants()}>Go to the baseline assessment</Link>
+      </div>
+    );
+  }
   if (baseline && targetRoleId && notYet) {
     return (
       <div>
