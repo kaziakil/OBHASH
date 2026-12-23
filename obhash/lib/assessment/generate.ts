@@ -82,13 +82,23 @@ async function roleForPrompt(roleId: string) {
   return { title: role.title, tasks: role.tasks.slice(0, 6), skills, rotation };
 }
 
+/**
+ * JSON.parse that also accepts the model's habit of opening the options list twice and closing it once
+ * ("options":[["a","b","c","d"],"answerIndex":1), which is not valid JSON.
+ */
+function parseLoose(text: string): unknown {
+  try { return JSON.parse(text); } catch {
+    return JSON.parse(text.replace(/("options"\s*:\s*)\[\s*\[/g, "$1[").replace(/\]\s*\](\s*,\s*"answerIndex")/g, "]$1"));
+  }
+}
+
 /** The model's JSON, even when wrapped in a code fence or followed by chatter. Fields are checked one by one later. */
 function readJson(text: string): { questions: ModelQuestion[] } | null {
   const start = text.indexOf("{"), end = text.lastIndexOf("}");
   if (start === -1 || end <= start) return null;
   let list: unknown[];
   try {
-    const raw = JSON.parse(text.slice(start, end + 1)) as { questions?: unknown };
+    const raw = parseLoose(text.slice(start, end + 1)) as { questions?: unknown };
     list = Array.isArray(raw.questions) ? raw.questions : [];
   } catch {
     // One bad question (often an unescaped " in quoted speech) breaks the whole reply: keep the questions that parse.
@@ -101,7 +111,7 @@ function readJson(text: string): { questions: ModelQuestion[] } | null {
       return {
         skill: typeof o.skill === "string" ? o.skill : "",
         prompt: typeof o.prompt === "string" ? o.prompt : "",
-        options: Array.isArray(o.options) ? o.options.map(String) : [],
+        options: Array.isArray(o.options) ? o.options.flat().map(String) : [], // flat: sometimes a list inside a list
         answerIndex: Number(o.answerIndex ?? -1),
         rubric: Array.isArray(o.rubric) ? o.rubric.join("; ") : typeof o.rubric === "string" ? o.rubric : "",
       };
@@ -116,7 +126,7 @@ function salvage(text: string): unknown[] {
     const limit = starts[k + 1] ?? text.length;
     // Try each closing brace before the next question, shortest first.
     for (let to = text.indexOf("}", from); to !== -1 && to < limit; to = text.indexOf("}", to + 1)) {
-      try { return [JSON.parse(text.slice(from, to + 1))]; } catch { /* try a longer slice */ }
+      try { return [parseLoose(text.slice(from, to + 1))]; } catch { /* try a longer slice */ }
     }
     return [];
   });
