@@ -56,4 +56,4 @@ An automated scan (axe-core 4.14) found 0 violations on 9 public pages and 23 si
 
 - [WCAG 2.1](https://www.w3.org/TR/WCAG21/)
 
-The full test results are in git history: `git show f612d05:obhash/docs/wcag-analysis.md` and `git show f612d05:obhash/docs/wcag-report-issues.md`.
+The full test results are in git history: `git show b305d6f:obhash/docs/wcag-analysis.md` and `git show b305d6f:obhash/docs/wcag-report-issues.md`.

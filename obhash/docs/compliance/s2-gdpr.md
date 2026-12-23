@@ -360,4 +360,4 @@ The review is done, and some of its actions are too: name, location, employers, 
 
 Laws and guidance change. Check these again before making a public claim.
 
-The full plan, with test results and the approved scope, is in git history: `git show f612d05:obhash/docs/gdpr-plan.md`.
+The full plan, with test results and the approved scope, is in git history: `git show b305d6f:obhash/docs/gdpr-plan.md`.
