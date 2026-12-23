@@ -15,7 +15,7 @@ Main flow:
 7. `/reassess`: second AI-free test
 8. `/uplift`: before and after report, shareable at `/verify/[id]`
 
-There are three target roles: `junior-data-analyst`, `digital-marketing-associate` and `customer-support-specialist`.
+A learner can choose any of 922 roles from O*NET. AI writes the test questions for a role when someone first chooses it. Only `junior-data-analyst` has a handwritten test, a learning path, coach scripts and interview questions.
 
 # Stack
 
@@ -23,13 +23,15 @@ There are three target roles: `junior-data-analyst`, `digital-marketing-associat
 - Tailwind CSS 4, shadcn/ui on Base UI (not Radix), Motion, GSAP, lucide-react
 - TanStack Query for app data, Zustand for learner state
 - Vercel AI SDK 7 through Vercel AI Gateway
-- Neon Auth (managed Better Auth) with Google
-- Vercel Blob for CV files, Vercel Analytics, hosted on Vercel
+- Neon Postgres through Prisma 7, and Neon Auth (managed Better Auth) with Google
+- Google BigQuery for saved assistant chats, copied once a day
+- Web push (`web-push`) for study reminders
+- Vercel Blob for CV files, Vercel Analytics, BotID on the contact form, hosted on Vercel
 - zod for validation, mammoth and pdfjs-dist for reading CV files
 
 # Repository
 
-The repository root holds two folders. `obhash/` is the app. `obhash-old/` is an abandoned version: ignore it. All paths below are inside `obhash/`.
+The app is in the `obhash/` folder of the repository. All paths below are inside it.
 
 ```
 app/
@@ -37,12 +39,19 @@ app/
   page.tsx                    landing page
   sign-in/, onboarding/       entry flow
   (learner)/                  signed-in pages, wrapped by LearnerShell
-  verify/, docs/, pricing/, contact/, privacy/, terms/   public pages
+  verify/, docs/, pricing/, contact/, privacy/, terms/, accessibility/   public pages
+  manifest.ts                 lets people add OBHASH to a home screen
   api/
     auth/[...path]/route.ts   Neon Auth handler
     assistant/route.ts        streaming assistant chat
     cv/route.ts               CV text in, structured profile and skills out
     cv/file/route.ts          upload, download and delete the original CV file
+    profile/, account/        saved profile, export, close account, saved-chats switch
+    roles/, skills/           role search, role details, skill list
+    assessment/               question writing, test sessions, answers, scoring
+    reminders/                study reminder settings and test notification
+    contact/route.ts          contact form
+    jobs/                     scheduled jobs: ai-logs (daily), reminders (hourly)
 components/
   ui/                         shadcn primitives
   app/                        learner shell, assistant, CV reader, shared app UI
@@ -51,6 +60,13 @@ components/
   docs/, reassess/, uplift/, verify/   feature components
 lib/
   auth/client.ts, server.ts   Neon Auth clients
+  prisma.ts                   database client
+  profile/                    saves, loads, exports and deletes the learner's data
+  roles/, skills/             role search and skill matching
+  assessment/                 writes questions, runs and scores tests on the server
+  ai/, bigquery/              AI rate limit, request log, daily copy to BigQuery
+  reminders/                  schedule, push notifications, browser side
+  cron.ts                     checks that a job was started by Vercel
   assistant/tools.ts          assistant tools, allowed pages, exam routes
   cv/extract-text.ts          reads PDF, Word and text files in the browser
   scoring.ts                  pure scoring functions
@@ -58,10 +74,13 @@ lib/
   seo.ts                      site details and page metadata
 store/
   types.ts                    shared types
-  data/*.json                 static app data
-  api/index.ts                async functions that read store/data
+  data/*.json                 static data that is not in the database yet
+  api/index.ts                async functions that call the API or read store/data
   queries/                    TanStack Query hooks and keys
   client/learner-store.ts     Zustand store for the learner's own state
+prisma/                       schema and migrations
+scripts/                      seeds, O*NET import, question checks, role search score
+public/sw.js                  service worker: shows reminders, caches nothing
 docs/                         requirements, database schema, QA plan, diagrams
 ```
 
@@ -71,13 +90,12 @@ Each learner route has a small `page.tsx` that exports `instant = false` and ren
 
 # Data flow
 
-There is no application database yet.
-
-- **App data** (roles, skills, tests, paths, jobs): `store/data/*.json` → `store/api` → `store/queries` hooks → screen. Screens never import the JSON or call `store/api` directly. A future backend replaces only the function bodies in `store/api`.
-- **Learner state** (profile, skills, target role, results, progress, settings): the Zustand store, saved in the browser. It does not follow the learner to another device. Progress is kept separately for each role.
-- **Scores**: calculated in the browser by `lib/scoring.ts`. Readiness is 40% CV skill match and 60% baseline test.
-
-The planned Postgres schema is in `docs/database-schema.md`. It is not connected.
+- **In the database:** profiles, skills, target role, CV details, test sessions, test results, reminders, roles, skill list, test questions, contact messages and AI request logs. The schema is `prisma/schema.prisma`, explained in `docs/database-schema.md`.
+- **App data:** `store/queries` hooks → `store/api` → our API, or `store/data/*.json` for the learning path, coach scripts, interviews, jobs, orders, sample portfolio and sample uplift report. Screens never import the JSON or call `store/api` directly.
+- **Learner state:** the Zustand store in the browser. `lib/profile/sync.ts` saves the profile part to the account. Learning progress, reflections, added portfolio items and most settings stay in one browser. Progress is kept separately for each role.
+- **Tests:** they run on the server. It keeps the clock, sends one question at a time, never sends the answer key, and scores the test.
+- **Scores:** readiness is 40% CV skill match and 60% baseline test (`lib/scoring.ts`).
+- **Production:** `.env` points at the production database. Develop against a local Postgres set in `.env.local`. Production only gets `npm run db:deploy`.
 
 # Authentication
 
@@ -88,17 +106,21 @@ The planned Postgres schema is in `docs/database-schema.md`. It is not connected
 
 # AI
 
-- Models: `nvidia/nemotron-3.5-lightning-free`, with `recursive/flint-v1.1` as the fallback. Use free-tier gateway models only.
+- Assistant and question writing: `nvidia/nemotron-3.5-lightning-free`, with `recursive/flint-v1.1` as the fallback. CV reading: `inference-net/schematron-v2-turbo`, then Nemotron. The free models share a limit of requests a minute, kept in the database (`lib/ai/rate-limit.ts`).
+- **Question writing:** 18 questions for the baseline and 18 for the re-test, written in the background and shared by everyone with that role. Nobody checks the answer keys yet.
+- **Logging:** basic facts about each AI request go to Neon. The newest assistant message and reply are saved for up to 60 days, unless the learner turns this off.
 - **Assistant:** the browser sends the messages and a summary of the learner. Tools have no server `execute`: the browser shows an Approve or Decline card and acts only after approval. Server code also hides model and vendor names from replies.
 - **CV reading:** text is extracted in the browser and sent after consent. The model returns data through one tool call, which the server cleans. Contact details are removed. The learner reviews the skills before they are saved.
 - **During tests:** the assistant is hidden on `/assessment` and `/reassess`, and the API refuses requests from those pages. The page name comes from the browser, so this is not yet tamper-proof.
-- AI and CV routes have an in-memory rate limit that applies per server instance.
+- AI and CV routes also have an in-memory rate limit that applies per server instance.
 
 # What is real and what is demo
 
-- **Real:** Google sign-in, assistant chat, CV reading, CV file storage, scoring rules.
-- **Demo or scripted:** coach replies, all mock interviews, checkout on `/plans`, job listings, the sample uplift report.
-- **Simplified:** every role currently reuses the same test questions and learning path. Open answers are scored by length, not by AI.
+- **Real:** Google sign-in, saved profiles, role search, assistant chat, CV reading, CV file storage, tests and saved results, data export, account closing, contact form. Study reminders are built, but not live yet.
+- **Demo or scripted:** coach replies, all mock interviews, checkout on `/plans`, job listings, CV builder rewrites, agent access, the sample uplift report, and the public result page.
+- **Simplified:** written answers are scored by length, not quality. A re-test can be repeated, and the new score replaces the old one.
+- **One role only:** the learning path, coach and interviews exist only for Junior Data Analyst. Other roles see "being prepared".
+- **Not planned:** real payments (for now) and languages other than English.
 
 Label demo features with `DemoBadge`. Never describe a demo feature as working.
 
@@ -112,7 +134,7 @@ Label demo features with `DemoBadge`. Never describe a demo feature as working.
 6. Design for affordable, low-bandwidth use, but do not name a target country in public text.
 7. Run `npx tsc --noEmit`, `npm run lint` and `npm run build` before calling work finished.
 
-Environment variables: `NEXT_PUBLIC_SITE_URL`, `NEON_AUTH_BASE_URL` (a URL), `NEON_AUTH_COOKIE_SECRET` (a random secret), `AI_GATEWAY_API_KEY`, `BLOB_STORE_ID`, `BLOB_READ_WRITE_TOKEN`.
+Environment variables: `NEXT_PUBLIC_SITE_URL`, `NEON_AUTH_BASE_URL` (a URL), `NEON_AUTH_COOKIE_SECRET` (a random secret), `AI_GATEWAY_API_KEY`, `BLOB_STORE_ID`, `BLOB_READ_WRITE_TOKEN`, `DATABASE_URL`, `DATABASE_URL_UNPOOLED`, `CRON_SECRET`, `VAPID_PUBLIC_KEY`, `VAPID_PRIVATE_KEY`, `AI_LOG_TEXT`, and the BigQuery and Google Cloud settings listed in `.env.example`.
 
 # How to respond
 

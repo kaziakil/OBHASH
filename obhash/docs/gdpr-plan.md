@@ -2,7 +2,7 @@
 
 How OBHASH will handle personal data to the GDPR standard: what is decided, what we build for the MVP, and what waits. Updated 23 Dec 2026.
 
-**The MVP work was approved and built on 22 Dec 2026.** A second round of fixes followed on 23 Dec 2026. AI request logging was built the same day. All three went live on 23 Dec 2026. See "Second round" and "AI request logging". The "Before" column describes the app before the MVP work. The G numbers point to the GDPR table in [compliance-checklist.md](compliance-checklist.md), which holds the current status of each item. This is a working plan, not legal advice.
+**The MVP work was approved and built on 22 Dec 2026.** A second round of fixes followed on 23 Dec 2026. AI request logging was built the same day. All three went live on 23 Dec 2026. See "Second round" and "AI request logging". Study reminders were built on the same day but are not live yet: they add two tables, and the privacy page, export and deletion already cover them. The "Before" column describes the app before the MVP work. The G numbers point to the GDPR table in [compliance-checklist.md](compliance-checklist.md), which holds the current status of each item. This is a working plan, not legal advice.
 
 ## Why we do this
 

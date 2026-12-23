@@ -1,14 +1,17 @@
 # Todo
 
-Status: checked against the code on 22 Dec 2026. A tick means the code is there. It does not mean it is released, or tested with real learners.
+Status: checked against the code and the live site on 23 Dec 2026. A tick means the code is there. It does not mean it is tested with real learners.
+
+**On `develop`, not live yet:** spelling correction and local words in role search, study reminders, and the hidden language options.
 
 | Part | Status |
 |---|---|
-| 1. Dynamic target role | Built. Release not confirmed |
+| 1. Dynamic target role | Live |
 | 2. Questions for each role and skill | Built: AI writes them when a learner chooses a role. Answers are not double-checked yet |
 | 3. Dynamic test | Mostly built. Written answers are still scored by length. No webcam check |
 | 4. Path, coach and interviews for every role | Not started. Only Junior Data Analyst has them |
 | 5. Results employers can check | Not started. The public page shows a sample |
+| 6. Before real learners use it | Started. Reminders are built but not live. No automatic tests yet |
 
 ## Do next
 
@@ -32,7 +35,8 @@ Full plan: [dynamic-target-role-plan.md](dynamic-target-role-plan.md).
 - [x] Remove the made-up job-post figures
 - [x] Add an "Other" role for people whose job is not listed
 - [x] Hide the webcam option (see step 3)
-- [ ] Release: back up the Neon database, run the migrations, seed, then deploy (step 9 of the plan). Tick this if it is already live
+- [x] Release: live on 23 Dec 2026. The live search finds nursing roles
+- [ ] Release the better role search (spelling correction and local words). See [recall-plan.md](recall-plan.md)
 
 **Done when:** a nurse can find and choose a nursing role on the live site, and sees the skills that role needs.
 
@@ -119,7 +123,8 @@ The public page only shows the sample learner, Nadia R.
 
 - [ ] Add automatic tests for scoring, test sessions and sharing. The project has none
 - [ ] Run [qa-test-plan.md](qa-test-plan.md) on the live site
-- [ ] Release AI request logging. It is built, but not live: follow "Going live" in [ai-logging-plan.md](ai-logging-plan.md)
+- [x] Release AI request logging: live since 23 Dec 2026
+- [ ] Test erasing from the real BigQuery, and check that the daily job starts by itself. See [ai-logging-plan.md](ai-logging-plan.md)
 - [x] Study reminders by browser notification: built on 23 Dec 2026
 - [ ] Release reminders: add `VAPID_PUBLIC_KEY` and `VAPID_PRIVATE_KEY` on Vercel, run `npm run db:deploy`, deploy, then send a test on a computer, an Android phone and an iPhone
 - [x] Local language: not planned (decided on 23 Dec 2026). The choices are hidden and the app is in English

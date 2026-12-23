@@ -2,13 +2,14 @@
 
 How each OBHASH feature works, step by step, for the learner who uses it and the admin who looks after it.
 
-Written 17 Dec 2026. It describes the app **after** the work in [database-implementation-plan.md](database-implementation-plan.md) and [role-content-plan.md](role-content-plan.md). Until then, [user-flow.md](user-flow.md) describes the current version.
+Written 17 Dec 2026. It describes the app **after** the work in [database-implementation-plan.md](database-implementation-plan.md) and [role-content-plan.md](role-content-plan.md). Until then, [user-flow.md](user-flow.md) describes the current version. The labels were updated on 23 Dec 2026.
 
 **Status labels**
 
 | Label | Meaning |
 |---|---|
-| Live | Works today, and saves in the browser. It will move to the database |
+| Live | Works today. Profile, skills, tests and results are saved to the account. Learning progress stays in the browser |
+| Built | Works on `develop`, not on the live site yet |
 | Demo | The page exists, with sample data or scripted replies |
 | Planned | Not built yet |
 
@@ -115,7 +116,7 @@ The learner can replace or delete the CV at any time. The old file is deleted on
 2. Links a name to an existing skill, for example "MS Excel" to "Microsoft Excel", or puts it on the list of skills to build.
 3. Can see how often CV reading fails, but never the CV.
 
-### 3.4 Target role (Live for 3 roles, all roles Planned)
+### 3.4 Target role (Live for all 922 roles. Lessons Planned)
 
 **Learner**
 1. Opens `/roles` and searches by any job title, for example "digital marketing specialist".
@@ -133,15 +134,15 @@ O*NET's own values are read-only. They change only through an O*NET update (sect
 
 ## 4. Know your level
 
-### 4.1 Baseline test (Live with one shared test, own questions per role Planned)
+### 4.1 Baseline test (Live, with its own questions for each role)
 
 **Learner**
-1. Opens `/assessment/check` and reads what is recorded: tab switches, pastes and the optional webcam check.
+1. Opens `/assessment/check` and reads what is recorded: window changes and pastes. The webcam check is hidden until it works.
 2. Presses "I understand, start the test". AI help is now off everywhere.
-3. Answers 20 questions in 25 minutes, or 15 for roles with few skills. They can skip, flag and go back. A reload keeps the answers and the same end time. When 5 minutes are left they can add 5 more, as often as they need (WCAG 2.2.1); this is not shown on the result.
+3. Answers 18 questions in 20 minutes. AI writes them the first time someone chooses the role, and the learner can start once the first few are ready. They can skip, flag and go back. A reload keeps the answers and the same end time. When 5 minutes are left they can add 5 more, as often as they need (WCAG 2.2.1); this is not shown on the result.
 4. Submits, or the test submits itself when time runs out.
-5. Sees the result. Open answers may show "Not marked yet" for a short time.
-6. Can press "Report this question" on the results page.
+5. Sees the result. Written answers are scored by length for now, not quality.
+6. Planned: "Report this question" on the results page.
 
 There is one baseline per role.
 
@@ -165,7 +166,7 @@ There is one baseline per role.
 
 ## 5. Learn and practise
 
-### 5.1 Roadmap (Demo: one shared list of modules today)
+### 5.1 Roadmap (Live as a simple list for Junior Data Analyst only. The version below is Planned)
 
 **Learner**
 1. Opens `/path` and sees five stages: Foundations, Core skills, Job tools, Real projects, Prove it.
@@ -195,7 +196,7 @@ Optional topics have a dashed line and don't count. In "Pick one" groups, one is
 2. Edits text, changes links, and presses "Mark as reviewed". The "Checked automatically" note then goes away for learners.
 3. In `/admin/links`, sees links that failed the weekly check and chooses a replacement. One change fixes every role that uses the lesson.
 
-### 5.3 Coach (Demo: scripted replies)
+### 5.3 Coach (Demo: scripted replies, Junior Data Analyst only)
 
 **Learner**
 1. Opens the coach from a practice topic.
@@ -222,7 +223,7 @@ The coach is off during any test.
 2. Sees how many people finish each project and which points they miss most.
 3. Cannot read submissions or mark them by hand.
 
-### 5.5 Mock interviews (Demo: scripted questions and feedback)
+### 5.5 Mock interviews (Demo: scripted questions and feedback, Junior Data Analyst only)
 
 **Learner**
 1. Chooses text, voice or video.
@@ -236,12 +237,14 @@ The coach is off during any test.
 
 ## 6. Prove it
 
-### 6.1 Re-test (Live with a fixed second test, changing questions Planned)
+### 6.1 Re-test (Live, with different questions from the baseline)
 
 **Learner**
-1. It unlocks at 65% of the roadmap with one project done.
+1. Today it opens after the baseline. Planned: it unlocks at 65% of the roadmap with one project done.
 2. Takes a test with the same skills and difficulty, but no repeated questions and no AI.
 3. Goes to the uplift report.
+
+Today a learner can repeat the re-test with the same questions, and the new score replaces the old one.
 
 **Admin**
 1. Sees a warning if a skill has too few questions left for a fair re-test, and adds it to the build list.
@@ -292,7 +295,7 @@ We save only the newest message and the reply. We take out the sign-in name, ema
 
 **Admin:** has a separate overview at `/admin` (section 9.1).
 
-### 7.3 Roles close to your skills (Live for 3 roles)
+### 7.3 Roles close to your skills (Live for all roles)
 
 **Learner**
 1. Opens `/pivots` and sees nearby roles, with the skills they have and still need.
@@ -327,7 +330,7 @@ We save only the newest message and the reply. We take out the sign-in name, ema
 1. Sees when jobs were last updated and any import errors.
 2. Removes expired or suspicious adverts.
 
-### 7.7 Reminders (browser notifications)
+### 7.7 Reminders (Built, not live yet)
 
 **Learner**
 1. Chooses up to 3 days and a time in `/reminders`, never at night, and allows notifications in the browser.

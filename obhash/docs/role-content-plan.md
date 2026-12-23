@@ -1,6 +1,6 @@
 # Role content plan: roadmaps, questions and progress for every role
 
-Status: plan only. Written 17 Dec 2026. It works together with [database-implementation-plan.md](database-implementation-plan.md), which covers the database, API and sync.
+Status, 23 Dec 2026: learning paths, lessons, coach and interviews for every role are **not started**. Role tests were built in another way: see [on-demand-questions-plan.md](on-demand-questions-plan.md). Written 17 Dec 2026. It works together with [database-implementation-plan.md](database-implementation-plan.md), which covers the database, API and sync.
 
 **Goal:** a learner can choose any role and start at once. Each role has its own route from 0 to 100%: skills, roadmap, practice, tests and interview questions, all from the database.
 

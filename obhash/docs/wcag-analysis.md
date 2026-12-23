@@ -85,6 +85,8 @@ Failures such as a rejected sign-in were simulated. The errors were not produced
 
 The signed-in pages were tested with a made-up learner and faked replies in a separate browser. No real account or saved data was used.
 
+**Changed since the test:** `/reminders` was rebuilt on 23 Dec 2026, and the language choices were removed from `/settings`, `/profile` and `/voice-interview`. These pages need a new check.
+
 **Not tested:** the JAWS screen reader, voice control, and lessons on other websites beyond their video captions and audio description. A person still has to do these.
 
 ## What already passes

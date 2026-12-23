@@ -2,7 +2,7 @@
 
 We measure how well the role search finds the right job, then improve it one step at a time. A change stays only if the score goes up.
 
-**Status, 23 Dec 2026:** the test, spelling correction, our own word list and a better order for "teacher" are built on `develop-recall`. Nothing is live. A person still has to review the correct answers, so all scores are drafts.
+**Status, 23 Dec 2026:** the test, spelling correction, our own word list and a better order for "teacher" are built and pushed on `develop`. None of it is live: on the live site, "nurze" and "darji" still find nothing. A person still has to review the correct answers, so all scores are drafts.
 
 ## Words we use
 

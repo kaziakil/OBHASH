@@ -36,7 +36,7 @@ The asset that makes this a business is the **verified uplift**: a before/after 
 
 Product requirements, written generically:
 - **Affordable by design:** local-currency pricing, micro-prices, a genuinely useful free tier, no card required to start.
-- **Local payment methods:** mobile wallets and local bank payments, not only international cards. The demo checkout uses the UddoktaPay sandbox (FR-17).
+- **Local payment methods:** mobile wallets and local bank payments, not only international cards. Checkout is a demo for now, and real payments are not planned yet (decided 23 Dec 2026).
 - **Pay-as-you-go:** one-off passes for people who avoid subscriptions.
 - **Mobile-first and low-bandwidth:** text-first, light pages, works on mid-range phones and unstable connections (NFR-01).
 - **Local-language support:** not planned (decided 23 Dec 2026).
@@ -122,7 +122,7 @@ The learner screens are free. The partner screens (the "Next (v1) · Institution
 | Cost to serve per learner | Sustainability |
 
 ## 10. Cross-border readiness
-Currency, payment methods, language packs and job-data sources are configurable (NFR-12), and the skill backbone uses international taxonomies (NFR-13), so the same product localizes to new regions. A team member based abroad supports cross-border pilots.
+Currency, payment methods and job-data sources are configurable (NFR-12), and the skill backbone uses international taxonomies (NFR-13), so the same product localizes to new regions. A team member based abroad supports cross-border pilots.
 
 ## 11. Open questions
 - Validate willingness to pay with 5 to 10 learners and 1 to 2 institutions.

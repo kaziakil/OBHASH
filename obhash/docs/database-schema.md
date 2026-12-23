@@ -1,250 +1,222 @@
 # Database schema
 
-Postgres (Neon) schema for Stage 2. It follows the current data shapes in `store/types.ts`,
-the learner state in `store/client/learner-store.ts` and the static JSON in `store/data/`.
-Users and sessions come from Neon Auth (`neon_auth.users_sync`); our `learner` row links to it.
+The Neon Postgres tables that OBHASH uses, as of 23 Dec 2026. The source is `prisma/schema.prisma`: if they differ, trust that file. Neon Auth keeps users and sessions in its own `neon_auth` schema, and Prisma never manages those tables.
 
-## Entity relationship diagram
+`Reminder` and `PushDevice` are on `develop`. Their migration has not been run on production yet.
+
+## Diagram
 
 ```mermaid
 erDiagram
-    AUTH_USER ||--|| LEARNER : "is"
-    LEARNER ||--o| CV_PROFILE : has
-    LEARNER ||--o| CV_FILE : uploads
-    LEARNER ||--|| LEARNER_SETTINGS : has
-    LEARNER ||--o{ LEARNER_SKILL : confirms
-    LEARNER ||--o{ LEARNER_OTHER_SKILL : lists
-    LEARNER }o--o| ROLE : "targets"
-    LEARNER ||--o{ ROLE_PROGRESS : tracks
-    ROLE ||--o{ ROLE_PROGRESS : "for"
-    ROLE_PROGRESS ||--o{ ASSESSMENT_RESULT : records
-    ROLE_PROGRESS ||--o{ MODULE_PROGRESS : records
-    LEARNER ||--o{ PORTFOLIO_ITEM : owns
-    LEARNER ||--o{ UPLIFT : earns
-    LEARNER ||--o{ ORDERS : places
+    LearnerProfile ||--o| Reminder : has
+    LearnerProfile ||--o{ PushDevice : has
+    LearnerProfile ||--o{ LearnerSkill : has
+    Role ||--o{ RoleSkill : has
+    Skill ||--o{ RoleSkill : has
+    LearnerProfile ||--o{ TestResult : has
+    LearnerProfile ||--o{ TestSession : has
+    AiRequestLog ||--o| AiRequestText : has
 
-    SKILL ||--o{ LEARNER_SKILL : "is"
-    SKILL ||--o{ ROLE_SKILL : "is"
-    ROLE ||--o{ ROLE_SKILL : requires
-
-    ROLE ||--|| ASSESSMENT_SET : "tested by"
-    ASSESSMENT_SET ||--o{ QUESTION : contains
-    SKILL ||--o{ QUESTION : "measured by"
-    ASSESSMENT_RESULT }o--|| ASSESSMENT_SET : "taken from"
-
-    ROLE ||--|| LEARNING_PATH : "taught by"
-    LEARNING_PATH ||--o{ PATH_MODULE : contains
-    SKILL ||--o{ PATH_MODULE : "gap closed by"
-    PATH_MODULE ||--o{ MODULE_PROGRESS : "progress on"
-    PATH_MODULE ||--o{ COACH_STEP : "coached by"
-
-    ROLE ||--o| INTERVIEW_SCRIPT : "practised with"
-    ROLE ||--o{ UPLIFT : "measured for"
-    JOB }o--o{ SKILL : mentions
-    PORTFOLIO_ITEM }o--o{ SKILL : shows
-
-    AUTH_USER {
-        text id PK "neon_auth.users_sync.id"
-        text email
-        text name
-        timestamptz created_at
+    LearnerProfile {
+        String id PK
+        String authUserId UK
+        String name
+        String status
+        String education
+        Int weeklyHours
+        String language
+        String targetRoleId "optional"
+        Boolean cvConsent
+        Json cvProfile "optional"
+        Json cvFile "optional"
+        Json skillOrder "optional"
+        DateTime deletionRequestedAt "optional"
+        DateTime cvConsentAt "optional"
+        String cvConsentVersion "optional"
+        DateTime cvConsentWithdrawnAt "optional"
+        DateTime ageConfirmedAt "optional"
+        DateTime aiTextOptOutAt "optional"
+        DateTime createdAt
+        DateTime updatedAt
     }
-    LEARNER {
-        uuid id PK
-        text auth_user_id FK "unique"
-        text name
-        text status "student | graduate | working | switching"
-        text education
-        int weekly_hours
-        text language
-        bool onboarded
-        bool cv_consent
-        text target_role_id FK "nullable"
-        timestamptz created_at
-        timestamptz updated_at
+    Reminder {
+        String learnerId PK, FK
+        Int_list days
+        String time
+        String timeZone
+        DateTime nextAt
+        DateTime createdAt
     }
-    LEARNER_SETTINGS {
-        uuid learner_id PK, FK
-        bool public_verification
-        bool employer_visibility
-        bool reminders
-        bool agent_access
-        text language
+    PushDevice {
+        String endpoint PK
+        String learnerId FK
+        String p256dh
+        String auth
+        DateTime createdAt
     }
-    CV_PROFILE {
-        uuid learner_id PK, FK
-        text headline
-        text location
-        jsonb experience "title, company, start, end, summary"
-        jsonb education "degree, school, year"
-        text_array all_skills
-        text_array certifications
-        text_array languages
-        timestamptz read_at
+    LearnerSkill {
+        String learnerId PK, FK
+        String skillId PK
+        String confidence
+        String evidence
+        Int position
     }
-    CV_FILE {
-        uuid learner_id PK, FK
-        text pathname "Vercel Blob path"
-        text name
-        int size
-        text type
-        timestamptz uploaded_at
+    Skill {
+        String id PK
+        String name
+        String kind
+        String_list aliases
+        String industry "optional"
+        String onetId "optional"
+        String onetName "optional"
+        String taxonomyRef "optional"
+        String escoLabel "optional"
+        Int occupations
+        String onetVersion
     }
-    SKILL {
-        text id PK
-        text name
-        text taxonomy_ref
-        text esco_label
+    Role {
+        String id PK
+        String title
+        String description
+        String onetId UK
+        String onetTitle
+        String_list otherTitles
+        String_list tasks
+        String onetVersion
     }
-    ROLE {
-        text id PK
-        text title
-        text summary
-        text onet_code
-        text onet_title
-        jsonb onet_skills "name, importance"
-        text esco_uri
-        text esco_label
-        text demand "high | steady"
-        int job_posts_analysed
-        int weeks_to_ready_min
-        int weeks_to_ready_max
+    RoleSkill {
+        String roleId PK, FK
+        String skillId PK, FK
+        String label
+        Int position
+        String importance
     }
-    ROLE_SKILL {
-        text role_id PK, FK
-        text skill_id PK, FK
-        text importance "core | important | useful"
-        real demand_freq "0 to 1"
+    AiRequest {
+        BigInt id PK
+        String model
+        DateTime at
     }
-    LEARNER_SKILL {
-        uuid learner_id PK, FK
-        text skill_id PK, FK
-        text confidence "high | check"
-        text evidence "CV line"
+    AssessmentQuestion {
+        String id PK
+        String roleId
+        String form
+        Int position
+        Int batch
+        String skillId
+        String type
+        String prompt
+        String_list options
+        Int answerIndex "optional"
+        String rubric "optional"
+        Int points
+        DateTime createdAt
     }
-    LEARNER_OTHER_SKILL {
-        uuid learner_id PK, FK
-        text name PK
+    AssessmentPrep {
+        String roleId PK
+        String status
+        DateTime leaseUntil "optional"
+        Int failures
+        DateTime updatedAt
     }
-    ROLE_PROGRESS {
-        uuid id PK
-        uuid learner_id FK
-        text role_id FK
-        int minutes_spent
-        timestamptz updated_at
+    TestResult {
+        String id PK
+        String learnerId FK
+        String roleId
+        String form
+        DateTime takenAt
+        Int scorePct
+        Json bySkill
+        Json answers
+        Json integrity
+        DateTime createdAt
     }
-    ASSESSMENT_SET {
-        text role_id PK, FK
-        int duration_minutes
+    TestSession {
+        String id PK
+        String learnerId FK
+        String roleId
+        String form
+        DateTime startedAt
+        DateTime deadline
+        String_list questionIds
+        Json optionOrder
+        Json answers
+        Int unlocked
+        DateTime waitingSince "optional"
+        DateTime submittedAt "optional"
     }
-    QUESTION {
-        text id PK
-        text role_id FK
-        text form "A | B"
-        text skill_id FK
-        text type "mcq | short | practical"
-        text prompt
-        jsonb options
-        int answer_index
-        text rubric
-        int points
+    ContactMessage {
+        String id PK
+        String name
+        String email
+        String topic
+        String message
+        DateTime createdAt
+        DateTime handledAt "optional"
     }
-    ASSESSMENT_RESULT {
-        uuid id PK
-        uuid role_progress_id FK
-        text kind "baseline | reassessment"
-        text form "A | B"
-        timestamptz taken_at
-        jsonb answers "question_id -> answer"
-        real score_pct
-        jsonb by_skill "skill_id -> score"
-        int tab_switches
-        int pastes
-        text webcam "passed | not used"
+    AiRequestLog {
+        String id PK
+        String authUserId "optional"
+        String feature
+        String requestedModel
+        String usedModel "optional"
+        Int inputTokens "optional"
+        Int outputTokens "optional"
+        Int durationMs
+        String status
+        String finishReason "optional"
+        String errorType "optional"
+        Int statusCode "optional"
+        String environment
+        String textTable "optional"
+        DateTime createdAt
     }
-    LEARNING_PATH {
-        text role_id PK, FK
-        int weekly_hours
+    AiRequestText {
+        String requestId PK, FK
+        String input
+        String output
+        String batchId "optional"
+        DateTime createdAt
     }
-    PATH_MODULE {
-        text id PK
-        text role_id FK
-        text week
-        text gap_skill_id FK
-        text title
-        text kind
-        int minutes
-        text source
-        text url
-        bool free
+    AiTextBatch {
+        String id PK
+        String tableName
+        String status
+        DateTime leaseUntil "optional"
+        Int rows
+        DateTime createdAt
+        DateTime finishedAt "optional"
     }
-    MODULE_PROGRESS {
-        uuid role_progress_id PK, FK
-        text module_id PK, FK
-        bool completed
-        text reflection
-        text coach_level "question | hint | explain"
-        timestamptz completed_at
-    }
-    COACH_STEP {
-        text module_id PK, FK
-        int step_no PK
-        text level "question | hint | explain"
-        text text
-    }
-    INTERVIEW_SCRIPT {
-        text role_id PK, FK
-        jsonb questions
-        jsonb feedback
-    }
-    UPLIFT {
-        uuid id PK
-        uuid learner_id FK
-        text role_id FK
-        jsonb before_snapshot "date, score, skills"
-        jsonb after_snapshot "date, score, skills"
-        int weeks_to_ready
-        jsonb integrity
-        bool ai_free
-    }
-    PORTFOLIO_ITEM {
-        uuid id PK
-        uuid learner_id FK
-        text title
-        text_array skills
-        date date
-        text summary
-        bool verified
-    }
-    JOB {
-        text id PK
-        text title
-        text company
-        text location
-        text_array skills
-        date posted
-    }
-    ORDERS {
-        text id PK
-        uuid learner_id FK
-        date date
-        text item
-        numeric list_price
-        text coupon
-        int coupon_percent
-        numeric paid
-        text method
-        text status
-        date access_from
-        date access_to
+    AiTextErase {
+        String requestId PK
+        String tableName
+        DateTime requestedAt
+        DateTime doneAt "optional"
     }
 ```
 
+## What the tables hold
+
+| Tables | Purpose |
+|---|---|
+| `LearnerProfile`, `LearnerSkill` | The learner's profile, CV details, consent dates, target role and confirmed skills |
+| `TestSession`, `TestResult` | Tests in progress or submitted, and the latest result for each role and form |
+| `Reminder`, `PushDevice` | Study reminder settings, and the browsers that get them. No `Reminder` row means reminders are off |
+| `Role`, `RoleSkill`, `Skill` | 922 roles and the skill list from O*NET, written only by `npm run db:seed` |
+| `AssessmentQuestion`, `AssessmentPrep` | Test questions that AI wrote for each role, and how far the writing is |
+| `ContactMessage` | Messages from the contact form |
+| `AiRequest` | Counts requests for the shared AI rate limit. No personal data |
+| `AiRequestLog`, `AiRequestText`, `AiTextBatch`, `AiTextErase` | AI request logging and the daily copy to BigQuery. See [ai-logging-plan.md](ai-logging-plan.md) |
+
 ## Notes
 
-- **Reference data** (`skill`, `role`, `role_skill`, `assessment_set`, `question`, `learning_path`, `path_module`, `coach_step`, `interview_script`, `job`) is seeded from `store/data/*.json`.
-- **Learner data** replaces the Zustand store: `progressByRole` becomes `role_progress` rows; `baseline` / `reassessment` become `assessment_result.kind`; `completedModuleIds`, `reflections` and `coachLevels` merge into `module_progress`.
-- `Gap` is not stored. It is computed from `role_skill` + `learner_skill` + latest `assessment_result.by_skill` (`lib/scoring.ts`).
-- `ownerId` (browser-random id) goes away; `learner.id` groups Blob files instead.
-- `CV_PROFILE` holds no contact details, matching the current privacy rule.
-- `ORDERS` is plural because `order` is a reserved word in SQL.
+- `authUserId` is the Neon Auth user ID. It has no foreign key, so Prisma leaves the auth tables alone.
+- `targetRoleId` and `LearnerSkill.skillId` have no foreign key either, so loading roles and skills again never touches learner data.
+- Deleting a profile also deletes its skills, tests, results, reminders and devices.
+- Skill gaps are not stored. They are worked out from the role's skills, the learner's skills and the latest result (`lib/scoring.ts`).
+
+## Not in the database
+
+- **In the browser only:** learning progress, reflections, coach use, study time, portfolio items and most settings.
+- **Static JSON in `store/data/`:** the learning path, coach scripts, interviews, jobs, orders, sample uplift report and the Junior Data Analyst test.
+- **Vercel Blob:** the original CV files.
+- **Planned:** tables for learning paths, lessons and progress are in [role-content-plan.md](role-content-plan.md).

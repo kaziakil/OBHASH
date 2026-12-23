@@ -1,6 +1,9 @@
 # Database plan: Neon, Prisma and O*NET 31.1
 
-Status: **profile saving is built** (17 Dec 2026): tables `LearnerProfile` and `LearnerSkill`, route `/api/profile`, sync in `lib/profile/sync.ts`. It saves name, education, status, hours, language, target role, CV details, CV file link and confirmed skills. **The O*NET skill list is built too:** table `Skill` (2,319 skills: our 22 tested ones, plus software, general skills and 1,919 practical work activities for all industries from O*NET), made by `scripts/onet-skills.mjs`, loaded by `npm run db:seed`, read through `/api/skills`. O*NET roles, tasks and job titles are not loaded. **Contact messages are saved too** (22 Dec 2026): table `ContactMessage`, route `/api/contact`. Everything else here is still a plan. Written 17 Dec 2026 against branch `develop`. Updated the same day with the owner's answers.
+Status, 23 Dec 2026: **partly built, in a simpler form.** Written 17 Dec 2026; the text below is the original plan. The tables that really exist are in [database-schema.md](database-schema.md).
+
+- **Built:** profiles and skills, the O*NET skill list (2,319 skills), 922 roles with their tasks and other titles, role search, AI-written questions, test sessions and results, contact messages, AI request logs, and study reminders (not live yet).
+- **Not built:** learning paths, lessons, saved progress and the admin area.
 
 Read with [role-content-plan.md](role-content-plan.md), which covers roadmaps, questions and progress for each role.
 

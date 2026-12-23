@@ -1,34 +1,35 @@
-# User flow (Stage 1)
+# User flow
 
-The flow every screen must support. Browser checks in [implementation-plan.md](implementation-plan.md) phase 6 walk this list.
+The flow every screen must support today. Updated 23 Dec 2026. The planned version is in [feature-flows.md](feature-flows.md).
 
 ## Main path (learner)
 
 | # | Screen | Route | What the learner does | Goes to |
 |---|---|---|---|---|
 | 1 | Landing | `/` | Reads the pitch, clicks "Check my readiness, free" | `/sign-in` |
-| 2 | Sign in | `/sign-in` | Clicks "Continue with Google" (demo, no real auth) | `/dashboard` |
-| 3 | Dashboard | `/dashboard` | Sees the next-step card (new learner: "Add your CV"); profile is edited later in `/profile` or Settings | `/cv` |
-| 4 | CV and skills | `/cv` | Uses the sample CV, reviews extracted skills, ticks consent | `/roles` |
-| 5 | Target role | `/roles`, `/roles/[id]` | Opens a role, sees ranked skills, sets it as target | `/assessment/check` |
-| 6 | Integrity notice | `/assessment/check` | Reads what is checked, optional webcam | `/assessment` |
-| 7 | Baseline (form A) | `/assessment` | Answers 18 items with AI off, submits | `/readiness` |
+| 2 | Sign in | `/sign-in` | Clicks "Continue with Google" | `/onboarding` for a new learner, `/chat` for a returning one |
+| 3 | Onboarding | `/onboarding` | Confirms they are 16 or older, adds a CV or skips it, checks name, education and status, chooses a role and weekly hours | `/chat` |
+| 4 | Home | `/chat` | Sees the next step, asks the assistant | `/assessment/check` |
+| 5 | Skills and role (any time) | `/cv`, `/roles`, `/roles/[id]` | Edits skills, searches 922 roles, sets another target | `/assessment/check` |
+| 6 | Integrity notice | `/assessment/check` | Reads what is recorded: window changes and pastes. The webcam option is hidden | `/assessment` |
+| 7 | Baseline (form A) | `/assessment` | Answers 18 questions in 20 minutes with the assistant off, can add 5 minutes near the end, submits | `/readiness` |
 | 8 | Readiness | `/readiness` | Sees score (0.4 × CV + 0.6 × test) and ranked gaps | `/path` |
-| 9 | Learning path | `/path` | Marks modules done, opens practice tasks | `/coach?module=…`, `/reassess` |
-| 10 | Coach | `/coach` | Question → hint → explanation, assistance level logged | back to `/path` |
-| 11 | Re-assessment (form B) | `/reassess` | Takes the parallel form, AI off | `/uplift` |
-| 12 | Uplift report | `/uplift` | Sees before/after, opts in to share | `/verify/[id]` |
-| 13 | Verification page | `/verify/[id]` | Public, read-only proof (no sign-in) | `/` |
+| 9 | Learning path | `/path` | Marks modules done, opens practice tasks. Only Junior Data Analyst has a path; other roles see "being prepared" | `/coach?module=…`, `/reassess` |
+| 10 | Coach | `/coach` | Question → hint → explanation, assistance level logged. Replies are scripted | back to `/path` |
+| 11 | Re-assessment (form B) | `/reassess` | Takes 18 different questions, AI off | `/uplift` |
+| 12 | Uplift report | `/uplift` | Sees before and after. The share link opens a sample | `/verify/[id]` |
+| 13 | Verification page | `/verify/[id]` | Public page without sign-in. Shows the sample learner only | `/` |
 
 ## Gates
-- Any learner route redirects to `/sign-in` when signed out.
+- Any learner route redirects to `/sign-in` when signed out, and to `/onboarding` before onboarding is finished.
+- A closed account can only be reopened, downloaded or deleted.
 - `/assessment/check` needs a skills list and a target role; otherwise it sends the learner back to `/cv` or `/roles`.
 - `/reassess` needs a baseline.
 - `/uplift` shows a labelled sample report until both tests exist.
 - The coach is never linked from, and never open during, a test.
 
 ## Side routes
-Dashboard `/dashboard` (next-step card on top), mock interview `/interview`, voice interview `/voice-interview`, pivots `/pivots`, jobs `/jobs`, CV builder `/cv-builder`, portfolio `/portfolio`, reminders `/reminders`, agent access `/agent-access`, plans `/plans`, settings `/settings`, public docs `/docs` and `/docs/architecture`.
+Dashboard `/dashboard` (next-step card on top), mock interview `/interview`, voice interview `/voice-interview`, video interview `/video-interview`, pivots `/pivots`, jobs `/jobs`, CV builder `/cv-builder`, portfolio `/portfolio`, reminders `/reminders`, agent access `/agent-access`, plans `/plans`, profile `/profile`, settings `/settings`. Public: `/docs`, `/docs/architecture`, `/pricing`, `/contact`, `/privacy`, `/terms`, `/accessibility`.
 
 ## Not built yet
 Partner screens (cohort, insights, employers, API, admin, partner sign-in) are skipped for now.

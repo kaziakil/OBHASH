@@ -52,7 +52,7 @@ An automated scan (axe-core 4.14) found 0 violations on 9 public pages and 23 si
 
 ## 2. GDPR
 
-The plan is in [gdpr-plan.md](gdpr-plan.md), and the first drafts of the documents are in [gdpr-records.md](gdpr-records.md). A row is Done only when nothing is left to build, decide or review. The first round of code was committed on 23 Dec 2026. So was a second round. AI request logging was built the same day. All three went live on 23 Dec 2026. This table describes the code with all three. The second round passed its automated tests with made-up data. They are listed in the plan, with what they did not cover. The tests of AI request logging are in [ai-logging-plan.md](ai-logging-plan.md). Saving and copying were also checked on the live site with the real BigQuery and the real AI. Erasing was not. Manual steps with a real account are still pending: F1.5, F1.6, F2.5 to F2.22 and the open ones in F4 in [qa-test-plan.md](qa-test-plan.md).
+The plan is in [gdpr-plan.md](gdpr-plan.md), and the first drafts of the documents are in [gdpr-records.md](gdpr-records.md). A row is Done only when nothing is left to build, decide or review. The first round of code was committed on 23 Dec 2026. So was a second round. AI request logging was built the same day. All three went live on 23 Dec 2026. This table describes the code with all three. Study reminders came later that day and are not live yet. The privacy page, export and deletion cover them. The second round passed its automated tests with made-up data. They are listed in the plan, with what they did not cover. The tests of AI request logging are in [ai-logging-plan.md](ai-logging-plan.md). Saving and copying were also checked on the live site with the real BigQuery and the real AI. Erasing was not. Manual steps with a real account are still pending: F1.5, F1.6, F2.5 to F2.22 and the open ones in F4 in [qa-test-plan.md](qa-test-plan.md).
 
 | # | What we need | Article | Status | What is left | Who |
 |---|---|---|---|---|---|
@@ -118,7 +118,7 @@ These cost real money and take months. Start only when a customer asks for one.
 | Order | Task | Covers | Who |
 |---|---|---|---|
 | 1 | Choose AI models whose providers agree not to train on our data, probably paid ones. Then turn on the setting and accept the supplier agreements | G4, G13, G14 | Team, Build |
-| 2 | Finish the Chrome check and the manual tests with real sign-in, file storage and AI, then release the new code. For AI request logging, follow "Going live" in its plan | G2, G3, G6, G7, G8 | Build, Team |
+| 2 | Finish the Chrome check and the manual tests with real sign-in, file storage and AI, and test erasing chats from the real BigQuery (F4.6 and F4.7 in the QA plan). Test reminders before they go live (F3.4 to F3.8) | G2, G3, G6, G7, G8 | Build, Team |
 | 3 | Name a backup for privacy requests, a score reviewer and the breach roles, and add an email alert | G9, G10, G17 | Build, Team |
 | 4 | Score written answers on quality, not length, before anyone else can see scores | G9, G18 | Build |
 | 5 | Decide when data may be deleted, then build the hard delete and the automatic time limits | G8, G11, G12 | Team, Build |

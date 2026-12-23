@@ -1,5 +1,7 @@
 # Neon Auth with Google sign-in: plan
 
+**Status, 23 Dec 2026: built and live.** Google sign-in works and the session is connected to the learner's saved profile. Prisma uses the same Neon database. Still to confirm in the Neon console: our own Google client instead of the shared keys, and the trusted domains. The text below is the original plan.
+
 Scope for now: Google sign-in only, wired to the `/sign-in` page. Nothing else (no proxy, no database tables, no Prisma yet).
 
 ## What we know

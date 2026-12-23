@@ -1,6 +1,6 @@
 # Plan: dynamic target role
 
-Status: **steps 1 to 8 are built; step 9 (release) is not done.** Written 17 Dec 2026 against branch `develop`. This is step 1 of [todo.md](todo.md).
+Status: **done and live, checked on the live site on 23 Dec 2026.** Written 17 Dec 2026 against branch `develop`. This is step 1 of [todo.md](todo.md).
 
 **Goal:** a learner can find and choose any of 922 roles, and every screen shows the skills that role really needs.
 
@@ -164,7 +164,7 @@ Each step leaves the app working.
 - [x] 6. Update the role page, profile, pivots, readiness and assistant
 - [x] 7. Add skill reordering and save it with the profile
 - [x] 8. Delete the two JSON files, add the O*NET credit, run the checks below
-- [ ] 9. Release: make a Neon backup branch, run the migration, seed, then deploy the app
+- [x] 9. Release: make a Neon backup branch, run the migration, seed, then deploy the app
 
 Step 3 comes before step 5 on purpose. Otherwise a nurse could choose a role and get the Data Analyst test.
 

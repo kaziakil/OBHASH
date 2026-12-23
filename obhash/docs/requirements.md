@@ -155,6 +155,8 @@ CareerLift (React, Express, MySQL, Python services) is a prior winner in this sp
 
 
 ### FR-17 note: demo payments with the UddoktaPay sandbox
+**On hold (23 Dec 2026):** real payments are not planned for now, and the sandbox is not connected. `/plans` is a labelled demo.
+
 Source: UddoktaPay API reference (uddoktapay.readme.io), read 2026-12-13.
 - **Purpose:** a demo checkout for Learner Plus or a readiness pass, paid with local mobile wallets, using the **sandbox** (no real money).
 - **Flow:** our server calls **Create Charge** (`POST /api/checkout-v2` on the sandbox base `https://sandbox.uddoktapay.com/api`) with `full_name`, `email`, `amount` (string), `metadata` (JSON string, e.g. learner and plan IDs), `redirect_url`, `return_type` (`GET` or `POST`) and `cancel_url`; the learner pays; UddoktaPay sends the learner to `redirect_url` with an `invoice_id`; our server calls **Verify Payment** (`POST /api/verify-payment` with `invoice_id`) and unlocks the plan only if the verified status is paid. `cancel_url` handles cancellations.
@@ -236,7 +238,15 @@ Each rubric item, mapped to what earns it in this build. **Feature** = comes fro
 
 ### Stage 1: static frontend (build first)
 
-**Status (13 Dec 2026):** MVP screens (S1 to S3, FR-01 to FR-12, FR-22) and the learner Next screens (FR-16, FR-17, FR-19 to FR-21, FR-23, FR-24) are built as a clickable static demo. Partner screens (FR-13 to FR-15, FR-18, FR-25, FR-26) are not built yet. See [implementation-plan.md](implementation-plan.md) and [user-flow.md](user-flow.md).
+**Status (23 Dec 2026):** Stage 1 is done, and Stage 2 has started.
+
+- **Really working:** sign-in and saved profiles (FR-01), CV reading from PDF, Word and text (FR-02), 922 O*NET roles (FR-03), a baseline and re-test for each role, run on the server (FR-04, FR-09), the gap report (FR-05), and reminders (FR-19, built but not live).
+- **Partly:** the learning path (FR-06) exists for Junior Data Analyst only. Integrity checks (FR-22) count window changes and pastes, without a webcam check. The result page (part of FR-09) shows a sample.
+- **Demo:** coach (FR-07), interviews (FR-11, FR-16), plans (FR-17), agent access (FR-20), job matches (FR-23) and CV builder (FR-24).
+- **Not built:** partner and admin screens (FR-13 to FR-15, FR-18, FR-25, FR-26).
+- **Not planned:** real payments for now, and languages other than English.
+
+What is left is in [todo.md](todo.md). The text below is the original Stage 1 plan.
 
 Everything runs in the browser from static JSON in the repo. Learner actions (confirming skills, answering assessments, marking modules done) are kept in browser storage, so the full loop can be clicked through and demoed.
 
@@ -254,7 +264,9 @@ Rules for Stage 1:
 - Scoring and gap ranking are pure functions, reused later on the server.
 - Anything simulated (sign-in, extraction, coach replies, AI lock) is labeled as a demo in the UI and in the form answers.
 
-### Stage 2: backend and advanced tech (after the frontend is final)
+### Stage 2: backend and advanced tech (started)
+
+Built so far: Neon Postgres with Prisma, Neon Auth with Google, CV reading with AI, AI-written tests and server-run test sessions. CASL, RAG, rubric scoring, the data pipeline and MCP are not built.
 
 | Step | Scope |
 |------|-------|
@@ -286,7 +298,7 @@ If time runs short, cut from the bottom: FR-12, then FR-11. Never cut FR-04, FR-
 | NFR-09 | Evaluation | Regression set for extraction accuracy, rubric-scoring agreement with human graders, RAG faithfulness and link validity; run before each release |
 | NFR-10 | Reliability | Graceful fallback if an external API is down (cached demand data, curated catalog) |
 | NFR-11 | Accessibility | WCAG 2.1 AA basics: contrast, keyboard use, screen-reader labels |
-| NFR-12 | Localization-ready | All UI strings externalized; currency, language and payment methods configurable |
+| NFR-12 | Localization-ready | All UI strings externalized; currency and payment methods configurable. Another language is not planned (23 Dec 2026) |
 | NFR-13 | Interoperability | Standard taxonomies (ESCO, O*NET, Lightcast IDs); exports in CSV and PDF |
 | NFR-14 | Observability | Structured logs, error tracking, token and cost metrics, audit log of scoring events |
 | NFR-15 | Maintainability | Spec-driven development, AGENTS.md conventions, typed schemas (Zod) shared by app, API and MCP tools |

@@ -18,7 +18,7 @@ Learners are 16 to 22, mostly students. Many are on a phone, many have never wri
 ## Setup
 
 1. Run the app: `cd obhash && npm run dev`, open `http://localhost:3000`.
-2. Start every full run from a **clean state**: DevTools → Application → Local storage and Session storage → clear `localhost:3000`, then reload. (All learner state is in the browser.)
+2. Start every full run from a **clean state**: DevTools → Application → Local storage and Session storage → clear `localhost:3000`, then reload. (This clears the browser's copy only. The profile, skills, tests and results are saved to the account, so also use a new account or "Delete my CV and data".)
 3. Run the whole plan twice:
    - **Desktop**: 1440 × 900.
    - **Phone**: 390 × 844 (DevTools device mode). Check the mobile menu and that no button is hidden off-screen.
@@ -172,9 +172,9 @@ The header shows "Step X of 3" and a progress bar. Run the three paths below, ea
 |---|---|---|
 | C3.1 | Open with no skills. | Redirects to `/cv`. **Flow**: a message should say why. |
 | C3.2 | Open with skills but no role. | Redirects to `/roles`, with a reason. |
-| C3.3 | Open with both. | Lists what is checked (e.g. "Leaving this tab or window: Counted"). Webcam checkbox off by default with the note "Off: your result is marked 'webcam not used'." |
-| C3.4 | Tick webcam, click "I understand, start the test". | Browser asks for camera. Allow → test opens. |
-| C3.5 | Repeat, but deny the camera. | Note: "The webcam could not start, so your result will be marked 'webcam not used'." Test still possible. |
+| C3.3 | Open with both. | Lists what is checked (e.g. "Leaving this tab or window: Counted"). No webcam option is shown. |
+| C3.4 | Skip for now: allow the camera. | The webcam option is hidden until face counting is built (step 3 of [todo.md](todo.md)). It must not show. |
+| C3.5 | Skip for now: deny the camera. | Same as C3.4. |
 | C3.6 | **Flow**: Is the test length (questions, minutes) stated before starting? | Yes. A student must know it's ~20 minutes before committing. |
 
 ### C4. Baseline test `/assessment`
@@ -337,6 +337,12 @@ The header shows "Step X of 3" and a progress bar. Run the three paths below, ea
 | F3.3 | `/plans`: "Buy the pass". | Clearly marked as demo; no real payment form. `#pay` and `#history` anchors scroll correctly. |
 | F3.4 | `/reminders`: turn on "Send me reminders", then "Send me a test reminder". Then turn it off. | The browser asks for permission only after the switch is pressed, never on page load. The test notification appears within seconds. Off shows a confirmation. |
 | F3.5 | `/agent-access`: "Revoke all access". | Confirm step; list empties. |
+| F3.6 | `/reminders`: try a fourth day, change the time, "Save changes", then reload. Check on a phone too. | A fourth day cannot be chosen. The new days and time stay after the reload, and "Next three reminders" matches them. |
+| F3.7 | Turn reminders on, then sign out. Sign in again and open `/reminders`. | It says that this browser does not get reminders, with "Add this browser". |
+| F3.8 | Wait for a real reminder, then press it. Do this on a computer, an Android phone and an iPhone with OBHASH on the Home Screen. | It arrives within an hour and a half of the chosen time, shows no score or job name, and opens the right page. |
+| F3.9 | Look for a language choice in `/settings`, `/profile` and `/voice-interview`. | There is none. The app is in English only. |
+
+**F3.4 to F3.9 have no results on the live site yet.** On 23 Dec 2026 the settings, scheduling and sending passed on a local copy with a made-up sign-in and a fake push service. No real notification has been sent.
 
 ### F4. AI request logging, after going live
 

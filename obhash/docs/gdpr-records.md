@@ -2,7 +2,7 @@
 
 The records behind our GDPR work: what data we hold, what we do if it leaks, the risks, and how we answer people. Written from the code on 22 Dec 2026 and updated on 23 Dec 2026.
 
-**Everything here is a first draft. No lawyer has reviewed it.** It describes the code of 23 Dec 2026, including AI request logging. All of it went live that day, and learners' chats are now saved by default. The status of each item is in [compliance-checklist.md](compliance-checklist.md), and the decisions are in [gdpr-plan.md](gdpr-plan.md).
+**Everything here is a first draft. No lawyer has reviewed it.** It describes the code of 23 Dec 2026, including AI request logging and study reminders. All of it went live that day except study reminders, which are only on `develop`. Learners' chats are now saved by default. The status of each item is in [compliance-checklist.md](compliance-checklist.md), and the decisions are in [gdpr-plan.md](gdpr-plan.md).
 
 "Not confirmed" means that the code does not show it and nobody has checked it.
 
@@ -43,7 +43,7 @@ These tables hold no personal data: `Skill`, `Role`, `RoleSkill`, `AssessmentQue
 
 ### Data only in the browser
 
-Learning progress, reflections, coach use, time spent, portfolio samples, settings and unfinished sign-up answers are not saved in our database. Parts of them go to the AI provider when the learner uses the assistant. The choice about saved chats is the one setting kept on the account. The open tab also keeps its own copy of the assistant chat (section 6). Mock interview recordings stay in the open tab. A browser's own speech service may send audio to its maker.
+Learning progress, reflections, coach use, time spent, portfolio samples, settings and unfinished sign-up answers are not saved in our database. Parts of them go to the AI provider when the learner uses the assistant. The choice about saved chats and the study reminders are the only settings kept on the account. The open tab also keeps its own copy of the assistant chat (section 6). Mock interview recordings stay in the open tab. A browser's own speech service may send audio to its maker.
 
 ### Companies that handle data for us
 
@@ -54,6 +54,7 @@ Learning progress, reflections, coach use, time spent, portfolio samples, settin
 | Google Cloud (BigQuery, free version, Singapore) | Saved assistant chats and the text of question writing. It is a personal Google project for now | None recorded, no legal review (G13) |
 | Vercel | Hosting, CV files, visit statistics, bot check, AI Gateway | Not confirmed (G13) |
 | Providers of the AI models `inference-net/schematron-v2-turbo` (CV), `nvidia/nemotron-3.5-lightning-free` (CV backup and assistant) and `recursive/flint-v1.1` (assistant backup) | CV text or assistant messages | None against training: tested on 23 Dec 2026, see below. We have not checked which companies run each model, or where |
+| Browser makers' push services: Google, Apple, Mozilla, Microsoft (once reminders are live) | Deliver study reminders. The text is encrypted. They see the browser's push address and the time | None recorded (G13) |
 | Supabase | Hosts the team photos on `/docs`, so it sees the IP address of visitors to that page | Not confirmed |
 
 **AI training test, 23 Dec 2026:** we sent made-up text to all three models through Vercel AI Gateway, with the setting `disallowPromptTraining` on. The gateway refused each one: "No providers that disallow prompt training available". So Vercel has no agreement that these providers do not train on what we send. We must assume that they may. The setting for no storage, `zeroDataRetention`, needs a paid Vercel plan, and our account is on Hobby. Both settings are off, because CV reading and the assistant would stop working with these models. The way forward is to choose other models, probably paid ones. That is the owner's decision.

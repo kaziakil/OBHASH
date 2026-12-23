@@ -2,7 +2,7 @@
 
 Visual companion to [requirements.md](requirements.md). FR numbers match that file. Renders in VS Code Markdown preview (with Mermaid support) and on GitHub.
 
-**Build stages:** Stage 1 is a static frontend that reads static JSON (no backend); the system context and sequence diagrams below show the full Stage 2 design. See section 5 of [requirements.md](requirements.md).
+**These diagrams show the full design, not what is built** (23 Dec 2026). The status of each feature is in section 5 of [requirements.md](requirements.md), and the real tables are in [database-schema.md](database-schema.md).
 
 Pitch: *From CV to proven job-readiness: AI coaches you, but your score is earned without AI.*
 
@@ -244,7 +244,9 @@ flowchart LR
 
 ---
 
-## 10. Data model
+## 10. Data model (design)
+
+The tables that exist today are in [database-schema.md](database-schema.md).
 
 ```mermaid
 erDiagram
