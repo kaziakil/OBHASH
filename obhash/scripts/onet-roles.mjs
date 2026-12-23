@@ -1,5 +1,5 @@
 // Makes data/onet-roles.json: every O*NET role with the skills we test (5 to 8) and its most important tasks.
-// Questions are written from this list, see docs/question-writing.md. Skill ids come from data/onet-skills.json.
+// Questions are written from this list, see docs/content/question-writing.md. Skill ids come from data/onet-skills.json.
 // Usage: node scripts/onet-roles.mjs <folder with the downloaded O*NET JSON files>
 import { readFile, writeFile } from "node:fs/promises";
 import { join } from "node:path";

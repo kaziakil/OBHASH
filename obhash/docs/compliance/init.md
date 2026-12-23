@@ -1,0 +1,25 @@
+# Compliance tracker
+
+Where each standard stands. Updated 23 Dec 2026. When something changes, update the file of that standard first, then its row here.
+
+The S numbers are the order to work in. The exception is S8, which goes with the GDPR legal review (S2).
+
+**Status:** ✅ Done · 🟡 Partly · ❌ Missing · 🔍 To check
+
+| Standard | Status | Progress | Next step | Who | What we can say today |
+|---|---|---|---|---|---|
+| [S1: WCAG 2.1 AA](s1-wcag-2.1.md) | 🟡 Partly | All 20 problems fixed in the code. 4 final checks open | Deploy the fade fix, then scan the live site again | Build, Team | "Designed for WCAG 2.1 AA" |
+| [S2: GDPR](s2-gdpr.md) | 🟡 Partly | 1 of 20 done, 16 partly, 3 open | Choose AI models that don't train on our data | Team, Build, Expert | "Working towards GDPR" |
+| [S3: Responsible AI page](s3-responsible-ai.md) | ❌ Missing | 0 of 8 points on the page. 5 are already written on `/privacy` or `/terms` | Draft the page | Build, Team | Nothing yet |
+| [S4: Security page](s4-security-page.md) | ❌ Missing | 0 of 9 steps | Choose an inbox and who reads it | Team, Build | Nothing yet |
+| [S5: OWASP ASVS level 1](s5-owasp-asvs.md) | ❌ Missing | 0 of 17 areas checked | Check the first area | Build | Nothing yet |
+| [S6: WCAG 2.2 AA](s6-wcag-2.2.md) | 🔍 To check | 0 of 6 checks finished | Test the focused item on every page | Build | Nothing yet |
+| [S7: Accessibility report](s7-accessibility-report.md) | ❌ Missing | 0 of 10 steps | Wait until WCAG 2.1 is finished | Build, Team, Expert | Nothing yet |
+| [S8: EU AI Act](s8-eu-ai-act.md) | 🔍 To check | 0 of 9 steps | Send the 3 questions to a lawyer | Expert, Team, Build | Nothing yet |
+| [S9: SOC 2](s9-soc-2.md) | ❌ Missing | 0 of 12 steps | Decide whether we need it now. Pay for the audit only when a customer asks | Team, Build, Expert | Nothing yet |
+
+**Who:** Build = work in the code · Team = a decision, contract or process · Expert = a lawyer or an outside tester
+
+Nobody hands out an official certificate for WCAG or GDPR, so a "compliant" badge is our own claim and has to be true.
+
+Laws and guidance change. Check the sources in each file again before making a public claim.

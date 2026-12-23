@@ -2,7 +2,7 @@
 
 How each OBHASH feature works, step by step, for the learner who uses it and the admin who looks after it.
 
-Written 17 Dec 2026. It describes the app **after** the work in [database-implementation-plan.md](database-implementation-plan.md) and [role-content-plan.md](role-content-plan.md). Until then, [user-flow.md](user-flow.md) describes the current version. The labels were updated on 23 Dec 2026.
+Written 17 Dec 2026. It describes the app **after** the work in [database-implementation-plan.md](../technical/database-implementation-plan.md) and [role-content-plan.md](../content/role-content-plan.md). Until then, [user-flow.md](user-flow.md) describes the current version. The labels were updated on 23 Dec 2026.
 
 **Status labels**
 
@@ -286,7 +286,7 @@ Today a learner can repeat the re-test with the same questions, and the new scor
 
 If a message clearly says that the learner may hurt themselves or is being hurt, the assistant gives a fixed reply with a helpline directory. No AI sees that message, and it is not saved. (Built 23 Dec 2026, not live yet.)
 
-We save only the newest message and the reply. We take out the sign-in name, emails, phone numbers and links where we can find them. Live since 23 Dec 2026: see [ai-logging-plan.md](ai-logging-plan.md).
+We save only the newest message and the reply. We take out the sign-in name, emails, phone numbers and links where we can find them. Live since 23 Dec 2026: see [ai-logging-plan.md](../technical/ai-logging-plan.md).
 
 **Admin**
 1. Sees number of messages, errors and slow replies. The admin area does not show the messages. People with access to our database or Google Cloud can read saved chats to improve OBHASH, and the privacy page says so.
@@ -459,4 +459,4 @@ None of this is in the database plan's phases yet.
 | 3 | Users: list, block and delete | Before release |
 | 4 | Roles and roadmap editor | Phase 9, for Tailored roles |
 
-**Known gaps in deletion:** a tab opened before the release can save old data back until it is reloaded, and a CV file that was uploaded but never saved stays until the learner deletes their data. Google keeps erased chats recoverable for up to 14 days. These and the other gaps are listed in [gdpr-records.md](gdpr-records.md).
+**Known gaps in deletion:** a tab opened before the release can save old data back until it is reloaded, and a CV file that was uploaded but never saved stays until the learner deletes their data. Google keeps erased chats recoverable for up to 14 days. These and the other gaps are listed in "Known gaps" in [s2-gdpr.md](../compliance/s2-gdpr.md).

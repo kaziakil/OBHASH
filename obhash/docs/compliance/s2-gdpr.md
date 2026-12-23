@@ -1,18 +1,103 @@
-# GDPR records
+# S2: GDPR
 
-The records behind our GDPR work: what data we hold, what we do if it leaks, the risks, and how we answer people. Written from the code on 22 Dec 2026 and updated on 23 Dec 2026.
+GDPR is not finished. Of the 20 items, 1 is done, 16 are partly done and 3 are open. Updated 23 Dec 2026. This is a working file, not legal advice.
 
-**Everything here is a first draft. No lawyer has reviewed it.** It describes the code of 23 Dec 2026, including AI request logging and study reminders. All of it went live that day except study reminders and the third privacy round, which are not live yet. The third round covers private details, the consent proof, the separate choice to keep a CV file, the webcam value and the account ID in AI records. It is described in the plan. Learners' chats are now saved by default. The status of each item is in [compliance-checklist.md](compliance-checklist.md), and the decisions are in [gdpr-plan.md](gdpr-plan.md).
+This file has four parts: decisions and what is left, the status of each item (G1 to G20), the records (data we hold, breach plan, risks, privacy requests), and sources.
 
-"Not confirmed" means that the code does not show it and nobody has checked it.
+**What we can say:** "Working towards GDPR". Never "GDPR compliant", and no percentage. This stays until no item is Missing or To check and a lawyer has reviewed the result.
 
-## 1. Data processing record
+## Built
+
+| Round | What it added | Live? |
+|---|---|---|
+| First, 22 Dec 2026 | Close and reopen an account, reliable CV deletion, full export, consent record, age check, privacy page and terms, first drafts of the records | Yes |
+| Second, 23 Dec 2026 | Server checks for age, sign-in and out-of-date pages. New consent text. Name and employers kept from the AI where we find them | Yes |
+| AI request logging, 23 Dec 2026 | Basic facts about each AI request, and saved chats with a switch to turn them off. See [ai-logging-plan.md](../technical/ai-logging-plan.md) | Yes |
+| Third, 23 Dec 2026 | Private details removed before AI gets a text, consent checked on the server, a separate choice to keep the CV file, no webcam value | **Not yet** |
+| Study reminders, 23 Dec 2026 | Two new tables, covered by the privacy page, export and deletion | **Not yet** |
+
+To repeat the test of the private-details filter, run `npm run check:private`.
+
+## Decisions
+
+| Question | Decision |
+|---|---|
+| Do we offer OBHASH in the EU? | Not for now. We follow GDPR as our own standard |
+| Minimum age | 16 |
+| How long we keep data | 24 months for inactive accounts, 12 months for contact messages and for basic facts about AI requests, 60 days for saved chats. Only the 60 days is automatic |
+| Automatic deletion of old data | Not built for now, because deleted data cannot be brought back. The privacy page must not say it happens automatically |
+| Who answers privacy requests | The project owner, within one month. A backup person is still needed |
+| Saving assistant chats | On by default, with a switch to turn it off. A lawyer has to check this, above all for ages 16 and 17 |
+| Legal basis for each use of data | First draft in record 1. A lawyer has to check it |
+
+## Deleting an account
+
+1. **Close: built.** The person closes the account in Settings. We stop using the data but keep it, and they can sign in again to reopen it. "Delete my CV and data" still works on a closed account.
+2. **Hard delete: not built.** After a grace period, such as 30 days, delete that person's rows, CV files, sign-in account and contact messages. First check that Neon Auth lets us delete a user. Don't mention 30 days to users until this runs.
+
+Until step 2 exists, a request to erase everything is done by hand, normally within one month.
+
+## Still to do
+
+- [ ] **First, the biggest risk:** choose AI models whose providers agree not to train on our data. On 23 Dec 2026 all three of our models failed this test. Other models will probably cost money (G13).
+- [ ] Accept data agreements with Neon, Vercel, Google Cloud and each AI provider, and check the safeguards for data in Singapore (G13, G14).
+- [ ] Test study reminders (F3.4 to F3.8 in the QA plan), then put them and the third round live.
+- [ ] Finish the manual tests with a real account, and test erasing chats from the real BigQuery. The steps are in [qa-test-plan.md](../planning/qa-test-plan.md) (G2, G3, G6, G7, G8).
+- [ ] Get a legal review of the privacy page, legal basis, consent text, ages 16 and 17, risk assessment, analytics and AI request logging. Ask about an EU representative before we offer OBHASH in the EU (G1 to G5, G9, G18 to G20).
+- [ ] Name a backup for privacy requests, a score reviewer and the breach roles. Add an email alert for contact messages (G9, G10, G17).
+- [ ] Score written answers on quality, not length (G9).
+- [ ] Build the hard delete and the time limits, once the owner agrees to delete data (G8, G11).
+- [ ] Finish the review of the fields we collect and the export, and fill in the facts marked "Not confirmed" (G6, G12, G15).
+- [ ] Delete old test sessions and the webcam value in older results (G12).
+- [ ] Record the choice to keep a CV file, with a date (G2, G12).
+- [ ] Do an access review, a backup test and a security test (G16).
+- [ ] Compare the cookie list with a live browser (G20).
+- [ ] Add the registered name and address (G5, G15).
+
+## Status of each item
+
+**Status:** ✅ Done · 🟡 Partly · ❌ Missing · 🔍 To check (nobody has tested it yet)
+
+**Who:** Build = work in the code · Team = a decision, contract or process · Expert = a lawyer or an outside tester
+
+A row is Done only when nothing is left to build, decide or review. The table describes the code of 23 Dec 2026. Rows G2, G4, G5, G11, G12, G16 and G20 include the third round, which is not live yet.
+
+| # | What we need | Article | Status | What is left | Who |
+|---|---|---|---|---|---|
+| G1 | A legal basis for each use of data | 6 | 🟡 Partly | A first draft is in the records and the privacy page. Assistant chats are saved by default, on the ground of legitimate interest and not consent. A lawyer has to check this and the rest | Expert |
+| G2 | Clear consent where we rely on it, and an easy way to withdraw it | 7 | 🟡 Partly | The text now says that an AI company reads the CV and may keep it or train on it. We save the date when "Read my CV" is pressed, and ask again if the text changes. "Delete CV data" withdraws consent. An out-of-date page cannot record consent: it loads the saved copy first. The server now checks its own record before it reads or stores a CV. During sign-up the real date is kept in a signed cookie until the first save. The page sends the wording version it showed. Keeping the file is a separate box that is not ticked. Still open: that box is not recorded with a date, and someone who never finishes sign-up has no lasting record. Then get the text checked | Build, Expert |
+| G3 | Rules for minors | 8 | 🟡 Partly | The minimum age is 16. The server now refuses profile saving, new tests, the assistant, CV reading and CV upload until the person says they are 16 or older. It is still only their own word. A lawyer has to check the rules for ages 16 and 17 | Expert |
+| G4 | Special care for sensitive data | 9 | 🟡 Partly | A first rule is in the records. The privacy page and the CV screen ask people to leave these details out. A filter now removes labelled lines, such as religion, blood group or date of birth, before an AI company gets the text. It misses details without a label, so some can still reach an AI company (G13). Get the rule and the filter checked | Expert |
+| G5 | A complete privacy notice | 13, 14 | 🟡 Partly | The page has the legal basis, rights, time limits, transfers, who is responsible and how to complain. It now says openly that AI companies may keep or train on what we send. It also covers saved assistant chats, basic facts about AI requests, what we remove before AI gets a text, the separate choice to keep a CV file, and the consent cookie. Add the registered name and address, name the AI companies, and get a legal review | Team, Expert |
+| G6 | People can get a copy of all their data | 15, 20 | 🟡 Partly | The export has the saved profile, skills, results, test sessions, sign-in details and contact messages. It now also has the questions and answers in words for finished tests, and a list of every stored CV file. If the file storage cannot be reached, it says so instead of the list. It has the basic facts about AI requests and the chats not yet copied to BigQuery. It leaves out sign-in session records and the chats already in BigQuery, which we look up by hand | Build |
+| G7 | People can correct their data | 16 | ✅ Done | Profile and skills can be edited. Every kind of detail read from the CV can be removed on the profile page: headline, location, jobs, education, skills, certificates and languages. Reading a corrected CV replaces them. We correct anything else by hand when asked on the contact page | Build |
+| G8 | People can delete everything | 17 | 🟡 Partly | Accounts can be closed, and CV deletion reports failures. The server now refuses an out-of-date page that tries to save deleted data back. This does not cover tabs opened before the release until they are reloaded, or a browser with an unsaved change from before it. A CV uploaded but never saved can stay in storage until the person deletes their data. Deleting data, or switching off saved chats, also erases them from BigQuery. That takes a day or more, and Google keeps erased data recoverable for up to 14 days. "Delete CV data" does not erase saved chats. The sign-in account and contact messages still need deleting by hand. The hard delete is not built, because the owner asked for no data deletion for now | Build |
+| G9 | Safeguards for automated scoring | 22 | 🟡 Partly | A first process for questioning a score is in the records and on the privacy page. Name a reviewer, and ask a lawyer whether a score has a serious effect. Written answers are scored by length only, so fix that before employers can see scores | Build, Team, Expert |
+| G10 | A working contact for privacy requests, answered within one month | 12 | 🟡 Partly | The project owner is the contact, and the steps are in the records. Name a backup and add an email alert, because nothing tells us when a message arrives | Build, Team |
+| G11 | Data is not kept longer than needed | 5 | 🟡 Partly | The limits are set: 24 months for inactive accounts, 12 months for contact messages and 12 months for basic facts about AI requests. None of these is automatic yet: on 23 Dec 2026 the owner decided not to build deletion of old data for now. Saved assistant chats are deleted after 60 days. The real BigQuery table has that expiry date, but none has expired yet | Build |
+| G12 | Collect only what we need | 5, 25 | 🟡 Partly | We have reviewed every field and acted on part of it. Full names, contact details, ID numbers and labelled private lines are taken out of CV text and assistant messages where we find them. Location is no longer read, and the assistant no longer gets the name or the list of employers. An employer can still be in the CV headline. Saved chats hold only the newest message and reply, with the same details removed. All of this is best effort, so some can stay in. A CV file is kept only if the learner asks. The webcam value is no longer saved. Switching off saved chats also takes the account ID out of the basic facts about AI requests, but the facts stay. Still to do: delete old test sessions and the webcam value in older results, and decide on the Google photo and the language field | Build, Team |
+| G13 | Contracts with companies that handle our data | 28 | ❌ Missing | We tested this on 23 Dec 2026 with made-up text. Vercel AI Gateway refused all three of our AI models when we asked for no training on our data: "No providers that disallow prompt training available". So Vercel has no agreement that they do not train on it. The setting for no storage needs a paid Vercel plan. Neither setting is on. The owner has to choose other models, probably paid ones. Then turn the settings on, and accept data processing agreements with Neon, Vercel, Google Cloud and each AI provider. Google Cloud will store saved chats, in a personal project for now | Team, Build |
+| G14 | Safeguards for data leaving the EU | 44 to 49 | 🔍 To check | Our database is in Singapore, and so are the saved chats in Google BigQuery. Put standard contractual clauses in place where they are needed | Team, Expert |
+| G15 | A record of how we process data | 30 | 🟡 Partly | The first record is written. Add the registered name and address, who has access, and the facts marked "Not confirmed", then get it checked | Team, Expert |
+| G16 | Suitable security | 32 | 🟡 Partly | Sign-in, private CV storage, security headers and basic rate limits are in place. `/api/cv` and `/api/assistant` now need sign-in, an open account and a confirmed age, and their AI errors are logged without CV or chat text. The server checks its own record of consent before it reads or stores a CV, and the consent cookie is signed and cannot be read by the page. The app signs in to Google Cloud without a stored key, and this works live. Add an access review, including who can read saved chats, a backup test and a security test | Build, Team |
+| G17 | A plan for data breaches | 33, 34 | 🟡 Partly | The first plan is written, with roles and the 72-hour rule. Name the people, find out which regulator applies, and practise it once | Team |
+| G18 | A risk assessment (DPIA) | 35 | 🟡 Partly | A first assessment is written, and now covers saved chats. A draft legitimate-interest check is in the records too. Work through its open actions and get it checked by a lawyer | Build, Team, Expert |
+| G19 | An EU representative or data protection officer | 27, 37 | 🔍 To check | We do not offer OBHASH in the EU for now. Ask a lawyer whether we need either before that changes | Expert |
+| G20 | Cookies and analytics follow the rules | ePrivacy | 🟡 Partly | Cookies and browser storage are listed in the records and on the privacy page, with the new consent cookie. Compare the list with a live browser, and confirm whether analytics and the bot check need consent | Build, Expert |
+
+**We can say "GDPR compliant" when** no row is Missing or To check, and a lawyer has reviewed the result.
+
+## Records
+
+**Everything here is a first draft. No lawyer has reviewed it.** It describes the code of 23 Dec 2026, including study reminders and the third round, which are not live yet. "Not confirmed" means that the code does not show it and nobody has checked it.
+
+### 1. Data processing record
 
 **Who is responsible:** Team PastForward, who run OBHASH. The contact is the project owner, through the contact page. The registered name and address still have to be added.
 
 **Whose data:** learners aged 16 and over, and anyone who uses the contact form or visits the site.
 
-### Data on our servers
+#### Data on our servers
 
 | Data | Purpose | Legal basis (draft) | Where | Who can access it | Time limit |
 |---|---|---|---|---|---|
@@ -42,11 +127,11 @@ The records behind our GDPR work: what data we hold, what we do if it leaks, the
 
 These tables hold no personal data: `Skill`, `Role`, `RoleSkill`, `AssessmentQuestion`, `AssessmentPrep`, `AiRequest`, `AiTextBatch`. AI writes the test questions from the role and its skills, with no learner data. The text of those requests, including answer keys, is also saved and copied to BigQuery. `AiTextErase` lists the request numbers of chats to erase, with no names or text.
 
-### Data only in the browser
+#### Data only in the browser
 
 Learning progress, reflections, coach use, time spent, portfolio samples, settings and unfinished sign-up answers are not saved in our database. Parts of them go to the AI provider when the learner uses the assistant. The choice about saved chats and the study reminders are the only settings kept on the account. The open tab also keeps its own copy of the assistant chat (section 6). Mock interview recordings stay in the open tab. A browser's own speech service may send audio to its maker.
 
-### Companies that handle data for us
+#### Companies that handle data for us
 
 | Company | What it handles | Agreement |
 |---|---|---|
@@ -64,7 +149,7 @@ Learning progress, reflections, coach use, time spent, portfolio samples, settin
 
 **Who has access today:** no list exists. Write down who has Neon, Vercel and Google Cloud access, then remove anyone who does not need it (G16).
 
-## 2. Breach plan
+### 2. Breach plan
 
 A breach is any loss, leak, change or lockout of personal data. Examples are a leaked database password, a CV shown to the wrong person, or deleted results that we cannot restore.
 
@@ -94,7 +179,7 @@ One person can have more than one role. Except for the project owner, nobody has
 
 **Open:** which regulator applies to us, who fills the other roles, how alerts reach us, and one practice run.
 
-## 3. First risk assessment
+### 3. First risk assessment
 
 We probably need a DPIA because we score people, some of them aged 16 or 17, and track what they do in a test. This is a first version.
 
@@ -111,7 +196,7 @@ We probably need a DPIA because we score people, some of them aged 16 or 17, and
 | **Data kept too long** | Medium | People can delete most data themselves. Saved chats expire in BigQuery | No other automatic deletion, so basic facts about AI requests stay past 12 months. The sign-in account and contact messages need deleting by hand |
 | **A leak or wrong access** | High | Sign-in on profile, test, file, CV reading and assistant routes. AI errors are logged without CV or chat text. The user comes from the session, not the request. Security headers | Access review, backup test and security test |
 
-### Known gaps
+#### Known gaps
 
 These were found on 22 and 23 Dec 2026. Gaps 11 to 16 are about AI request logging, and 17 to 19 came with the third round. "Closed" and "reduced" in this list mean in the code of the third round, which is not live yet. The numbers stay the same, because other parts of this file use them.
 
@@ -139,7 +224,7 @@ These were found on 22 and 23 Dec 2026. Gaps 11 to 16 are about AI request loggi
 
 **Result:** risks are still high for CVs, saved chats, AI providers, young people and scoring. Before we offer public results or employer access, fix the scoring rule, settle the AI provider terms, and have a lawyer review this assessment.
 
-## 4. Rule for sensitive details in CVs
+### 4. Rule for sensitive details in CVs
 
 Sensitive details are health, disability, religion, ethnic origin, political views, union membership, sex life or sexual orientation, and genetic or biometric data. We also take care with criminal records, ID numbers, date of birth and photos.
 
@@ -152,7 +237,7 @@ Sensitive details are health, disability, religion, ethnic origin, political vie
 
 **What the app does and does not do:** since the third round, a filter removes some sensitive details, but only when they follow a known label, such as "Religion: Islam", "Blood group: O+" or "Date of birth: ...". It also removes ID numbers, the full name and contact details that match its patterns. It does not store what it finds or use it for anything else. A lawyer should confirm that this fits rule 6. Any other sensitive detail in a CV is sent to the AI provider, which may keep it or train on it. The stored file is never filtered. A detail that was missed can stay there, and can end up in saved work history, skills or quoted lines. It can also be in the job summary sent to the assistant, and in a saved chat. The warning is shown next to the consent box but is not part of what people agree to, so a lawyer must say whether that consent is enough.
 
-## 5. Questioning a score
+### 5. Questioning a score
 
 **How the score is made:** readiness is 40% skill match and 60% baseline test. Multiple-choice answers are compared with the right answer. Written answers get points for their number of words, up to a limit. Window changes and pastes do not change the score.
 
@@ -166,11 +251,11 @@ Sensitive details are health, disability, religion, ethnic origin, political vie
 
 **What is missing:** there is no button for this in the app and no tool for changing a score. A correction needs a careful manual change in the database. Nobody has been named as reviewer. A lawyer still has to say whether our score counts as an automated decision with a serious effect.
 
-## 6. Cookies and browser storage
+### 6. Cookies and browser storage
 
 Found in our code and in the installed packages. Nobody has compared this list with a live browser yet.
 
-### Cookies
+#### Cookies
 
 | Name | Set by | Purpose | How long |
 |---|---|---|---|
@@ -183,14 +268,14 @@ Found in our code and in the installed packages. Nobody has compared this list w
 
 Google sets its own cookies on its sign-in pages.
 
-### localStorage (stays until cleared)
+#### localStorage (stays until cleared)
 
 | Key | What it holds | Cleared by |
 |---|---|---|
 | `obhash-learner` | A copy of the profile, CV details, skills, results, progress, portfolio samples and settings. Also a version mark, made from the dates of the profile and the CV consent, so the server can refuse an old copy | Signing out, closing the account or deleting data |
 | `better-auth.message` | A short message that tells other tabs about a session change. In the sign-in package; use in our app not confirmed | Nothing in our code |
 
-### sessionStorage (normally until the tab closes)
+#### sessionStorage (normally until the tab closes)
 
 | Key | What it holds | Cleared by |
 |---|---|---|
@@ -202,7 +287,7 @@ Google sets its own cookies on its sign-in pages.
 
 **Still to decide:** the sign-in cookies, the consent cookie and most storage look necessary for the service. A lawyer has to say whether analytics and the bot check need consent (G20).
 
-## 7. Privacy request steps
+### 7. Privacy request steps
 
 **Contact:** the project owner. A backup still has to be named. Requests arrive as contact messages in the database. There is no email alert, so someone has to check at least once a week.
 
@@ -219,11 +304,11 @@ Google sets its own cookies on its sign-in pages.
 | Deletion | Ask the person to use "Delete my CV and data". Ask them to reload OBHASH on their other devices. Then remove the sign-in account and contact messages by hand. Check that the data did not come back. Saved chats are erased from Neon at once and from BigQuery by the daily job. The steps for deleting a Neon Auth user have not been tested |
 | Withdraw CV consent | "Delete CV data" on the profile page. If it is not shown, do it by hand |
 | Object or limit | Stop that use if we can, or explain why not. Closing the account stops most use. **Saved chats:** point to the switch in Settings. **Basic facts:** the same switch removes the account ID from old and new rows. Tell them that new requests still add rows without it (known gap 13) |
-| Question a score | Section 5 |
+| Question a score | Record 5 |
 
 Backups may still hold deleted data for a time. For BigQuery it is up to 14 days. For the others it is not confirmed (G16).
 
-## 8. Review of the fields we collect
+### 8. Review of the fields we collect
 
 | Field | Needed? | Why, or what to do |
 |---|---|---|
@@ -251,7 +336,7 @@ Backups may still hold deleted data for a time. For BigQuery it is up to 14 days
 
 The review is done, and some of its actions are too: name, location, employers, the CV file and the webcam value. The photo, language, certificates, old test sessions and the webcam value in older results are still open. That is why G12 is still Partly.
 
-## 9. Legitimate-interest check for AI request logging
+### 9. Legitimate-interest check for AI request logging
 
 **Draft of 23 Dec 2026. A lawyer must confirm it before we rely on it.** Neither use is based on consent: saving starts without asking, so we have to show that our reason is fair.
 
@@ -266,3 +351,11 @@ The review is done, and some of its actions are too: name, location, employers, 
 | **Result (draft)** | We think the interest is fair only with the notice, the switch and the short limit. Do not use the chats for scores, adverts or AI training | We think the interest is fair. The switch now removes the link to the person. Still build the automatic limit |
 
 **Ask the lawyer:** may we save chats by default for learners aged 16 and 17, or must we ask first? What about sensitive details in a chat, which legitimate interest alone does not cover? Are the notice and the privacy page clear enough?
+
+## Sources
+
+- [GDPR full text](https://eur-lex.europa.eu/eli/reg/2016/679/oj)
+
+Laws and guidance change. Check these again before making a public claim.
+
+The full plan, with test results and the approved scope, is in git history: `git show f612d05:obhash/docs/gdpr-plan.md`.

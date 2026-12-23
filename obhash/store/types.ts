@@ -1,4 +1,4 @@
-// Shared data shapes. They mirror the future database tables (docs/diagrams.md, data model),
+// Shared data shapes. They mirror the future database tables (docs/technical/diagrams.md, data model),
 // so swapping static JSON for API calls in Stage 2 does not change any screen.
 
 export type Importance = "core" | "important" | "useful";

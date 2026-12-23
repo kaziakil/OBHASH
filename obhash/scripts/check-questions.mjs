@@ -1,4 +1,4 @@
-// Checks the question files in data/questions/ against data/onet-roles.json. Rules: docs/question-writing.md.
+// Checks the question files in data/questions/ against data/onet-roles.json. Rules: docs/content/question-writing.md.
 // Usage: node scripts/check-questions.mjs [role id …]          check all files, or only these roles
 //        node scripts/check-questions.mjs --blind <role id>    print the questions without answers, for a second check
 //        node scripts/check-questions.mjs --compare <role id> <file with {"question id": answer index}>

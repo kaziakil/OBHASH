@@ -1,6 +1,6 @@
 # SkillBridge: Competitor and Data Source Comparison
 
-Researched 2026-12-12 by visiting the organizers' reference sites in Chrome. Compared against our requirements in [requirements.md](requirements.md) (FR-01 to FR-21).
+Researched 2026-12-12 by visiting the organizers' reference sites in Chrome. Compared against our requirements in [requirements.md](../product/requirements.md) (FR-01 to FR-21).
 
 **Evidence key:** *Observed* = read on the site's page. *Brief* = taken only from the organizer's one-line description in [planner.md](planner.md). *Not verified* = the site was blocked or returned no text, so nothing below is confirmed.
 

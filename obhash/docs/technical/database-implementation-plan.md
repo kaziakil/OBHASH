@@ -5,7 +5,7 @@ Status, 23 Dec 2026: **partly built, in a simpler form.** Written 17 Dec 2026; t
 - **Built:** profiles and skills, the O*NET skill list (2,319 skills), 922 roles with their tasks and other titles, role search, AI-written questions, test sessions and results, contact messages, AI request logs, and study reminders (not live yet).
 - **Not built:** learning paths, lessons, saved progress and the admin area.
 
-Read with [role-content-plan.md](role-content-plan.md), which covers roadmaps, questions and progress for each role.
+Read with [role-content-plan.md](../content/role-content-plan.md), which covers roadmaps, questions and progress for each role.
 
 **Goal:** role data comes from the O*NET 31.1 database stored in our own Neon Postgres, and each learner's progress is saved to their account, so it follows them to any device.
 
@@ -439,7 +439,7 @@ Each phase is one pull request and leaves the app working.
 - Add a Docker Postgres 18 for development and the production guards from section 1.
 - Add `prisma.config.ts` (reads `DATABASE_URL_UNPOOLED`), `prisma/schema.prisma` and `lib/prisma.ts` (one shared client, `server-only`).
 - Change the build script to `prisma generate && next build`. Ignore `lib/generated/` in git and ESLint. `prisma generate` must work without a database URL.
-- Update `.env.example` (names only) and `docs/database-schema.md`.
+- Update `.env.example` (names only) and `docs/technical/database-schema.md`.
 - **Done when:** the migration runs locally, and type check, lint and build pass.
 
 ### Phase 2: O*NET data

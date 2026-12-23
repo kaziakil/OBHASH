@@ -4,7 +4,7 @@ import { after } from "next/server";
 import { cleanText } from "@/lib/ai/clean-text";
 import { db } from "@/lib/prisma";
 
-// One row of basic facts per AI call, plus its text when that is allowed (docs/ai-logging-plan.md).
+// One row of basic facts per AI call, plus its text when that is allowed (docs/technical/ai-logging-plan.md).
 // Nothing here may slow or break the AI feature: no function throws, and a failed save is only noted in the server log.
 
 /** `unusable`: the model answered, but we could not use the answer */

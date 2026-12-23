@@ -1,6 +1,6 @@
 # OBHASH SkillBridge: Business Model
 
-Decision record for the **Business Model (+ Global Readiness)** criterion (20 points). Features referenced (FR-xx) are defined in [requirements.md](requirements.md); competitor context in [competitors.md](competitors.md).
+Decision record for the **Business Model (+ Global Readiness)** criterion (20 points). Features referenced (FR-xx) are defined in [requirements.md](../product/requirements.md); competitor context in [competitors.md](competitors.md).
 
 All prices and rates are **proposed assumptions, not validated**. Test them with real users before quoting numbers in the pitch.
 
@@ -77,7 +77,7 @@ Proposed by the team, not final. These are benchmarks, not a survey of our users
 - **Fees.** The order summary's fee and total are placeholders until the UddoktaPay fee rate is known.
 - **Pass vs Plus.** The one-off pass costs more than one month of Plus, and Plus also includes re-assessments, so a learner could buy one month of Plus instead of the pass. Decide whether the pass should cost less than a month of Plus, or whether Plus should leave out the verified uplift report (the comparison table currently shows "—" for Plus on that row).
 - **Sources.** Check each benchmark against its source before it appears in the pitch.
-- **During judging,** the demo account has Plus, yearly, through a 100% coupon (see [requirements.md](requirements.md), FR-17 note), so prices are shown but nothing is locked.
+- **During judging,** the demo account has Plus, yearly, through a 100% coupon (see [requirements.md](../product/requirements.md), FR-17 note), so prices are shown but nothing is locked.
 
 ## 7. Partner screens: institutions and employers (Next)
 

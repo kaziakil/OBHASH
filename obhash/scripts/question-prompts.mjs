@@ -1,11 +1,11 @@
-// Fills docs/question-prompt.md with each role's real context, ready to give to any AI. 20 questions per role (test A only).
+// Fills docs/content/question-prompt.md with each role's real context, ready to give to any AI. 20 questions per role (test A only).
 // Writes data/question-prompts/<role id>.md. Save each reply as data/questions/<role id>.json, then run scripts/check-questions.mjs.
 // Usage: node scripts/question-prompts.mjs [role id …]    these roles, or every role that has no questions yet
 import { access, mkdir, readFile, writeFile } from "node:fs/promises";
 
 const OUT = "data/question-prompts";
 const { roles } = JSON.parse(await readFile("data/onet-roles.json", "utf8"));
-const template = await readFile("docs/question-prompt.md", "utf8");
+const template = await readFile("docs/content/question-prompt.md", "utf8");
 const ids = process.argv.slice(2);
 for (const id of ids) if (!roles.some((r) => r.id === id)) throw new Error(`No role with id ${id} in data/onet-roles.json.`);
 const written = (id) => access(`data/questions/${id}.json`).then(() => true, () => false);

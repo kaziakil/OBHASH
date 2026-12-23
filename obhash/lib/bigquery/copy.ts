@@ -5,7 +5,7 @@ import { bigQuery, isTableName, missingSettings, reasonOf, type BigQueryClient, 
 import { db } from "@/lib/prisma";
 
 // The daily job: moves waiting AI text from Neon to BigQuery and erases what learners asked to erase
-// (docs/ai-logging-plan.md). It can stop at any point, and the next run carries on:
+// (docs/technical/ai-logging-plan.md). It can stop at any point, and the next run carries on:
 // - A batch and its rows are marked in Neon before anything is sent, and the BigQuery job ID comes from the batch ID.
 //   So a repeated copy adds nothing twice, and an unknown result can be looked up.
 // - A batch ends only when BigQuery has a job for it, so a slow old run can't send it later.

@@ -1,8 +1,8 @@
 # OBHASH SkillBridge: Requirement Diagrams
 
-Visual companion to [requirements.md](requirements.md). FR numbers match that file. Renders in VS Code Markdown preview (with Mermaid support) and on GitHub.
+Visual companion to [requirements.md](../product/requirements.md). FR numbers match that file. Renders in VS Code Markdown preview (with Mermaid support) and on GitHub.
 
-**These diagrams show the full design, not what is built** (23 Dec 2026). The status of each feature is in section 5 of [requirements.md](requirements.md), and the real tables are in [database-schema.md](database-schema.md).
+**These diagrams show the full design, not what is built** (23 Dec 2026). The status of each feature is in section 5 of [requirements.md](../product/requirements.md), and the real tables are in [database-schema.md](database-schema.md).
 
 Pitch: *From CV to proven job-readiness: AI coaches you, but your score is earned without AI.*
 

@@ -1,4 +1,4 @@
-// Scores the role search against data/eval/role-search.json. Offline: no database, no AI. Plan: docs/recall-plan.md.
+// Scores the role search against data/eval/role-search.json. Offline: no database, no AI. Plan: docs/planning/recall-plan.md.
 // Usage: npm run eval:search               scores, and the failed searches of the "tune" part
 //        npm run eval:search -- --review   every search with its correct jobs, for a person to check
 //        npm run eval:search -- --check    also lists the failed searches of the "check" part. Only look at the very end

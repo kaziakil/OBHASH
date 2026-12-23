@@ -3,7 +3,7 @@ import { BigQuery } from "@google-cloud/bigquery";
 import { getVercelOidcToken } from "@vercel/oidc";
 import { ExternalAccountClient } from "google-auth-library";
 
-// The few BigQuery calls the daily copy needs (docs/ai-logging-plan.md). The free version has no streaming, DELETE or MERGE.
+// The few BigQuery calls the daily copy needs (docs/technical/ai-logging-plan.md). The free version has no streaming, DELETE or MERGE.
 
 const NAMES = [
   "GCP_PROJECT_ID", "GCP_PROJECT_NUMBER", "GCP_SERVICE_ACCOUNT_EMAIL", "GCP_WORKLOAD_IDENTITY_POOL_ID",

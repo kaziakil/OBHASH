@@ -148,7 +148,7 @@ For every other role:
 - In `lib/scoring.ts`, rank gaps by the learner's own order if they set one. Otherwise use gap size and importance, then list order. Change the reason from "in 86% of job posts" to "Core skill for this role".
 - Fix the same claims on the landing page (`panels.tsx`), `/docs`, `/agent-access` and in the assistant's text.
 - `/docs` imports `roles.json` and `role-skills.json` directly. Change that before deleting both files.
-- Add the O*NET credit to role pages and `/docs`. The licence requires it, and the wording is in section 4.7 of the [database plan](database-implementation-plan.md).
+- Add the O*NET credit to role pages and `/docs`. The licence requires it, and the wording is in section 4.7 of the [database plan](../technical/database-implementation-plan.md).
 
 **Scores will change.** Customer Support, Digital Marketing and Data Analyst go from 10 skills to 8, so a learner's CV match can move without them doing anything. Mention this in the release note.
 

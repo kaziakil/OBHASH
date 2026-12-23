@@ -359,7 +359,7 @@ The header shows "Step X of 3" and a progress bar. Run the three paths below, ea
 
 ### F4. AI request logging, after going live
 
-For the owner, on the live site with a spare account and made-up text. Do F4.1 to F4.3 while `AI_LOG_TEXT` is `off`, then set it to `on` and deploy again. The steps for going live are in [ai-logging-plan.md](ai-logging-plan.md).
+For the owner, on the live site with a spare account and made-up text. Do F4.1 to F4.3 while `AI_LOG_TEXT` is `off`, then set it to `on` and deploy again. The steps for going live are in [ai-logging-plan.md](../technical/ai-logging-plan.md).
 
 **Results so far, 23 Dec 2026, on the live site:**
 
@@ -408,7 +408,7 @@ For the owner, on the live site with a spare account and made-up text. Do F4.1 t
 
 ## Run status (Chrome, desktop 1440 × 900)
 
-The steps for AI request logging (B2.9, F2.16 to F2.22, F4 and G4) are new and have no results here yet. What was tested during the build is in [ai-logging-plan.md](ai-logging-plan.md).
+The steps for AI request logging (B2.9, F2.16 to F2.22, F4 and G4) are new and have no results here yet. What was tested during the build is in [ai-logging-plan.md](../technical/ai-logging-plan.md).
 
 Run from a cleared localStorage/sessionStorage. The browser started signed in with old demo data, which broke A2.3, so it was cleared and re-run.
 Test files used: generated sample CV PDF, wrong-type zip, 5 MB PDF, and pasted CV text. They are in the scratchpad `qa/` folder.

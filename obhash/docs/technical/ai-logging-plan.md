@@ -173,7 +173,7 @@ The checks above used a fake BigQuery, a fake AI and a made-up sign-in.
 3. Run `npm run db:deploy`, then deploy. Done.
 4. Use the assistant once and check for a row in `AiRequestLog`. Done.
 5. Check the live privacy page and notice. Then set `AI_LOG_TEXT=on` and deploy again. It is on.
-6. The next day, check that the job started by itself, and test erasing (F4.6 and F4.7 in [qa-test-plan.md](qa-test-plan.md)).
+6. The next day, check that the job started by itself, and test erasing (F4.6 and F4.7 in [qa-test-plan.md](../planning/qa-test-plan.md)).
 
 **To undo:** set `AI_LOG_TEXT=off` and deploy.
 

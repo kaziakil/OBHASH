@@ -10,8 +10,8 @@ Status: **partly built, in a simpler form** (checked 22 Dec 2026). Background wr
 
 | Current rule | New rule | Why |
 |---|---|---|
-| All questions are written ahead of time, then loaded ([question-writing.md](question-writing.md)) | Questions for a role can also be written when the learner chooses it | Covers all 922 roles without a person writing each one |
-| No live generation while a learner waits ([role-content-plan.md](role-content-plan.md) section 4) | Generation runs in the background after the role is chosen. It never runs during a test | The learner waits only for the progress state, never for an AI answer during the test |
+| All questions are written ahead of time, then loaded ([question-writing.md](../content/question-writing.md)) | Questions for a role can also be written when the learner chooses it | Covers all 922 roles without a person writing each one |
+| No live generation while a learner waits ([role-content-plan.md](../content/role-content-plan.md) section 4) | Generation runs in the background after the role is chosen. It never runs during a test | The learner waits only for the progress state, never for an AI answer during the test |
 
 **Owner decision needed:** approve that change (section 9).
 
@@ -45,7 +45,7 @@ The existing routes have `maxDuration = 30`, so one request cannot write 20 ques
 |---|---|---|
 | 1–4 | Write 5 questions per step, from the role's plan rows in `data/question-prompts/` format (skill, type, difficulty, answer place). The prompt has role data only: title, tasks and skills. **No learner data goes in the prompt.** | One batch per run |
 | 5 | Run the shared checker. Save the questions as `draft`. Any error: rewrite only the bad questions, up to 3 rounds | Automatic |
-| 6 | Second model answers the multiple-choice questions without seeing the key. Disagreements: rewrite those questions, up to 3 rounds (the rule in [role-content-plan.md](role-content-plan.md)) | Use a different model family from the writer |
+| 6 | Second model answers the multiple-choice questions without seeing the key. Disagreements: rewrite those questions, up to 3 rounds (the rule in [role-content-plan.md](../content/role-content-plan.md)) | Use a different model family from the writer |
 | 7 | All checks pass: mark the set `live` and the job `ready` | |
 
 A job that fails after 3 rounds is marked `failed`. Nothing from it goes live.
@@ -58,7 +58,7 @@ The 308 roles in `data/questions/` have checked sets. Load them as `live` when t
 
 ## 6. Test B (re-test)
 
-Test B starts as its own job, for example after the learner finishes test A. It uses the same plan with different situations, as [question-writing.md](question-writing.md) describes.
+Test B starts as its own job, for example after the learner finishes test A. It uses the same plan with different situations, as [question-writing.md](../content/question-writing.md) describes.
 
 ## 7. What can go wrong
 
@@ -67,7 +67,7 @@ Test B starts as its own job, for example after the learner finishes test A. It 
 | Writing takes several minutes | The page says what step it is on. Target: under 3 minutes end to end. Measure on the first 20 roles |
 | Two learners pick the same new role at once | One job per role (unique key). The second learner just sees the same progress |
 | A learner picks many roles to run up the cost | Daily limit per learner, and a global daily budget. Over the limit: "Try again tomorrow" |
-| AI writes a wrong answer | Blind second check, same as the manual process. Report button already planned ([role-content-plan.md](role-content-plan.md)). Accuracy is only partly tested by machines, so a person still reviews the most used roles afterwards |
+| AI writes a wrong answer | Blind second check, same as the manual process. Report button already planned ([role-content-plan.md](../content/role-content-plan.md)). Accuracy is only partly tested by machines, so a person still reviews the most used roles afterwards |
 | The worker stops halfway | The job keeps its `step`. The next run continues from there. A job stuck for 15 minutes is put back in the queue |
 | The provider is down | Job goes back to `queued` with a short wait. After 3 failed attempts it is `failed`. Never fall back to old roles' questions |
 | Answer keys reach the browser | Same rule as today: the server marks answers and never sends the key |

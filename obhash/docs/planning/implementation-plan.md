@@ -1,8 +1,8 @@
 # Implementation plan: Stage 1 (static frontend)
 
-**Done, kept as history** (note added 23 Dec 2026). Sign-in, profiles, roles, tests and results have since moved to a real backend. For what is left, see [todo.md](todo.md). For the data, see [database-schema.md](database-schema.md).
+**Done, kept as history** (note added 23 Dec 2026). Sign-in, profiles, roles, tests and results have since moved to a real backend. For what is left, see [todo.md](todo.md). For the data, see [database-schema.md](../technical/database-schema.md).
 
-Scope: every screen on the design canvas, built one by one in the Next.js app. Stage 1 rules from [requirements.md](requirements.md) section 5 apply: static JSON in `store/data`, access through `store/api`, `store/queries` and `store/client`, anything simulated is labelled "Demo".
+Scope: every screen on the design canvas, built one by one in the Next.js app. Stage 1 rules from [requirements.md](../product/requirements.md) section 5 apply: static JSON in `store/data`, access through `store/api`, `store/queries` and `store/client`, anything simulated is labelled "Demo".
 
 Design source: the Claude Design canvas (boards in MVP 1–3 and Next v1). Tick a box only when the page renders, passes `npm run lint` and `npm run build`, and works on a 390px-wide phone.
 

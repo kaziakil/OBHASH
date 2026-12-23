@@ -90,7 +90,7 @@ Each learner route has a small `page.tsx` that exports `instant = false` and ren
 
 # Data flow
 
-- **In the database:** profiles, skills, target role, CV details, test sessions, test results, reminders, roles, skill list, test questions, contact messages and AI request logs. The schema is `prisma/schema.prisma`, explained in `docs/database-schema.md`.
+- **In the database:** profiles, skills, target role, CV details, test sessions, test results, reminders, roles, skill list, test questions, contact messages and AI request logs. The schema is `prisma/schema.prisma`, explained in `docs/technical/database-schema.md`.
 - **App data:** `store/queries` hooks → `store/api` → our API, or `store/data/*.json` for the learning path, coach scripts, interviews, jobs, orders, sample portfolio and sample uplift report. Screens never import the JSON or call `store/api` directly.
 - **Learner state:** the Zustand store in the browser. `lib/profile/sync.ts` saves the profile part to the account. Learning progress, reflections, added portfolio items and most settings stay in one browser. Progress is kept separately for each role.
 - **Tests:** they run on the server. It keeps the clock, sends one question at a time, never sends the answer key, and scores the test.

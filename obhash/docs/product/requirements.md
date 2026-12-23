@@ -1,6 +1,6 @@
 # OBHASH SkillBridge: Functional and Non-Functional Requirements
 
-Planning baseline for the **new** build (2026-12-13). Inputs: challenge brief and judging criteria ([planner.md](planner.md)), both score rubrics ([pre-judgment-score.md](pre-judgment-score.md), [submission-score.md](submission-score.md)), competitors ([competitors.md](competitors.md)), business model ([business-model.md](business-model.md)). Diagrams: [diagrams.md](diagrams.md).
+Planning baseline for the **new** build (2026-12-13). Inputs: challenge brief and judging criteria ([planner.md](../business/planner.md)), both score rubrics ([pre-judgment-score.md](../business/pre-judgment-score.md), [submission-score.md](../business/submission-score.md)), competitors ([competitors.md](../business/competitors.md)), business model ([business-model.md](../business/business-model.md)). Diagrams: [diagrams.md](../technical/diagrams.md).
 
 ---
 
@@ -179,7 +179,7 @@ Source: UddoktaPay API reference (uddoktapay.readme.io), read 2026-12-13.
 |-----------|-------:|------------------|
 | Innovation | 20 | AI-free verified uplift (FR-04, FR-09) backed by integrity checks (FR-22); Socratic, progressive coach (FR-07); skill distance (FR-12) |
 | Technical Execution | 20 | Clear pipeline CV → taxonomy → gap → path; RAG with citations; backend-enforced AI lock; explainable scores |
-| Business Model | 20 | Free for learners, paid by institutions and employers; verification link as an asset ([business-model.md](business-model.md)) |
+| Business Model | 20 | Free for learners, paid by institutions and employers; verification link as an asset ([business-model.md](../business/business-model.md)) |
 | Real-World Impact + Ethics | 20 | Uplift KPIs per learner and cohort; consent, PII minimization, bias checks on scoring |
 | Scalability + NRB | 10 | Standard taxonomies (ESCO/O*NET), modular services, cloud deploy; NRB team member for cross-border reach |
 | Presentation | 10 | Live demo of the full loop with a real before/after; /docs page |
@@ -246,7 +246,7 @@ Each rubric item, mapped to what earns it in this build. **Feature** = comes fro
 - **Not built:** partner and admin screens (FR-13 to FR-15, FR-18, FR-25, FR-26).
 - **Not planned:** real payments for now, and languages other than English.
 
-What is left is in [todo.md](todo.md). The text below is the original Stage 1 plan.
+What is left is in [todo.md](../planning/todo.md). The text below is the original Stage 1 plan.
 
 Everything runs in the browser from static JSON in the repo. Learner actions (confirming skills, answering assessments, marking modules done) are kept in browser storage, so the full loop can be clicked through and demoed.
 
@@ -259,7 +259,7 @@ Everything runs in the browser from static JSON in the repo. Learner actions (co
 | **S4: Should** | FR-11 (scripted mock interview), FR-12 (skill distance from precomputed values), FR-22 (tab, paste and webcam checks in the browser) | `interview-scripts.json`, `skill-distance.json` | Innovation, trust in the AI-free score |
 
 Rules for Stage 1:
-- Keep JSON shapes identical to the future database tables (section 10 of [diagrams.md](diagrams.md)), so Stage 2 swaps the data source without changing screens.
+- Keep JSON shapes identical to the future database tables (section 10 of [diagrams.md](../technical/diagrams.md)), so Stage 2 swaps the data source without changing screens.
 - All data is centralised in `store/` (see `store/README.md`): static JSON in `store/data`, async access functions in `store/api` (the only code that reads the JSON), TanStack Query hooks in `store/queries` for reading data, and Zustand stores in `store/client` for the learner's own state. Screens never import JSON directly, so Stage 2 swaps `store/api` bodies for API calls without touching screens.
 - Scoring and gap ranking are pure functions, reused later on the server.
 - Anything simulated (sign-in, extraction, coach replies, AI lock) is labeled as a demo in the UI and in the form answers.

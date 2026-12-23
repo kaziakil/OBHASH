@@ -4,7 +4,7 @@ Status: checked against the code and the live site on 23 Dec 2026. A tick means 
 
 **On `develop`, not live yet:** spelling correction and local words in role search, study reminders, the hidden language options, and the assistant guardrails.
 
-**Built and tested locally, not live yet:** the third privacy round. It removes private details before AI gets a text, checks consent on the server, asks separately before keeping a CV file, and drops the webcam value. See "Third round" in [gdpr-plan.md](gdpr-plan.md).
+**Built and tested locally, not live yet:** the third privacy round. It removes private details before AI gets a text, checks consent on the server, asks separately before keeping a CV file, and drops the webcam value. See [s2-gdpr.md](../compliance/s2-gdpr.md).
 
 | Part | Status |
 |---|---|
@@ -101,7 +101,7 @@ Code: `lib/assessment/generate.ts`. Original plan: [on-demand-questions-plan.md]
 
 ## 4. Path, coach and interviews for every role
 
-Only Junior Data Analyst has these, from fixed files in `store/data/`. Other roles see a "being prepared" message. Full plan: [role-content-plan.md](role-content-plan.md).
+Only Junior Data Analyst has these, from fixed files in `store/data/`. Other roles see a "being prepared" message. Full plan: [role-content-plan.md](../content/role-content-plan.md).
 
 - [ ] Build a learning path from the learner's biggest gaps, with free resources
 - [ ] Check that every link works before showing it
@@ -126,7 +126,7 @@ The public page only shows the sample learner, Nadia R.
 - [ ] Add automatic tests for scoring, test sessions and sharing. The project has none
 - [ ] Run [qa-test-plan.md](qa-test-plan.md) on the live site
 - [x] Release AI request logging: live since 23 Dec 2026
-- [ ] Test erasing from the real BigQuery, and check that the daily job starts by itself. See [ai-logging-plan.md](ai-logging-plan.md)
+- [ ] Test erasing from the real BigQuery, and check that the daily job starts by itself. See [ai-logging-plan.md](../technical/ai-logging-plan.md)
 - [x] Study reminders by browser notification: built on 23 Dec 2026
 - [ ] Release reminders: add `VAPID_PUBLIC_KEY` and `VAPID_PRIVATE_KEY` on Vercel, run `npm run db:deploy`, deploy, then send a test on a computer, an Android phone and an iPhone
 - [x] Assistant off on every page and device while a test is open, checked on the server
