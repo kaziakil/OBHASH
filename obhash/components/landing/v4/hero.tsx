@@ -39,7 +39,7 @@ export function Header() {
     return () => window.removeEventListener("scroll", f);
   }, []);
   return (
-    <motion.header className={`hdr${stuck ? " stuck" : ""}`} initial={{ y: -24 }} animate={{ y: 0 }} transition={{ duration: 0.6, ease }}>
+    <header className={`hdr${stuck ? " stuck" : ""}`}>
       <div className="wrap hdr-in" style={{ maxWidth: 1600, height: stuck ? 64 : 76, display: "flex", alignItems: "center", gap: 32, transition: "height .25s" }}>
         <Link href="/" aria-label="OBHASH home" style={{ display: "flex", alignItems: "center" }}><Image className="hdr-logo" src="/brand/obhash-logo-primary.svg" alt="OBHASH" width={173} height={32} priority /></Link>
         <nav className="navlinks" aria-label="Main" style={{ display: "flex", gap: 26, marginLeft: "auto", paddingRight: 10, borderRight: "1px solid #e5e5e5", marginRight: -8 }}>
@@ -61,7 +61,7 @@ export function Header() {
           <Link href="/docs" onClick={() => setMenu(false)}>Docs</Link>
         </nav>
       )}
-    </motion.header>
+    </header>
   );
 }
 

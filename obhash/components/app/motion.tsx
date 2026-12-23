@@ -16,7 +16,7 @@ export function Presence({ children }: { children: React.ReactNode }) {
   return <AnimatePresence initial={false} mode="popLayout">{children}</AnimatePresence>;
 }
 
-/** Lifts page content in on every navigation inside a section (used by the section templates). No fade: see app/template.tsx */
+/** Lifts page content in on every navigation inside a section (used by the section templates). No fade: a half-faded page has text below the 4.5:1 contrast of WCAG 1.4.3. */
 export function PageRise({ children }: { children: React.ReactNode }) {
   return (
     <MotionConfig reducedMotion="user">

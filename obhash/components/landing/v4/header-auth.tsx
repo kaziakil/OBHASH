@@ -5,9 +5,9 @@ import { motion } from "motion/react";
 import { authClient } from "@/lib/auth/client";
 
 // Header actions: guests see Log in / Get started; signed-in users see their Google photo and a Dashboard button.
+// The guest links also show while the session loads, so the header is complete on first paint.
 export function HeaderAuth() {
-  const { data: session, isPending } = authClient.useSession();
-  if (isPending) return null;
+  const { data: session } = authClient.useSession();
 
   if (!session?.user) {
     return (
