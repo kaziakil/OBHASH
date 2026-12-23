@@ -4,6 +4,7 @@ import { textForAi } from "@/lib/ai/clean-text";
 import { logAiError } from "@/lib/ai/log";
 import { FLINT, NEMOTRON, pickModel } from "@/lib/ai/rate-limit";
 import { logAiRequest } from "@/lib/ai/request-log";
+import { answeredBy } from "@/lib/assessment/generate";
 import { checkReply, type CheckedPoint } from "@/lib/interview/score";
 import type { Learner } from "@/lib/profile/access";
 
@@ -30,7 +31,7 @@ export async function markAnswer(q: { prompt: string; checklist: string[] }, ans
   if (!model) return null;
   const call = { feature: "interview", userId: who.userId, requestedModel: model, startedAt: Date.now() } as const;
   try {
-    const { text, usage, finishReason, response } = await generateText({
+    const { text, usage, finishReason, response, providerMetadata } = await generateText({
       model, system: SYSTEM,
       prompt: `Question: ${q.prompt}\nChecklist:\n${q.checklist.map((p, i) => `${i + 1}. ${p}`).join("\n")}\n<answer>\n${clean}\n</answer>`,
       // One request for each answer: the free models share a small limit.
@@ -38,7 +39,7 @@ export async function markAnswer(q: { prompt: string; checklist: string[] }, ans
       ...(model === NEMOTRON ? { providerOptions: { gateway: { models: [FLINT] } } } : {}),
     });
     const checked = checkReply(text, clean, q.checklist);
-    logAiRequest({ ...call, status: checked ? "ok" : "unusable", usage, finishReason, usedModel: response.modelId });
+    logAiRequest({ ...call, status: checked ? "ok" : "unusable", usage, finishReason, usedModel: answeredBy(response.modelId, providerMetadata) });
     return checked;
   } catch (error) {
     logAiError("[interview] marking", error);

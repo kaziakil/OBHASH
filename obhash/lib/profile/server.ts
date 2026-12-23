@@ -231,7 +231,7 @@ export async function setAiTextChoice(authUserId: string, choice: "on" | "off"):
 }
 
 /**
- * Deletes the profile with its skills, test results and test sessions, erases saved assistant chats, and takes the user
+ * Deletes the profile and everything that belongs to it (each table cascades), erases saved assistant chats, and takes the user
  * out of the basic facts about AI requests. Delete the CV files first: the saved path is lost here.
  */
 export async function deleteProfile(authUserId: string): Promise<void> {

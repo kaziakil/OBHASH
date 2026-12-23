@@ -23,11 +23,11 @@ const taka = (n: number) => `৳${n.toLocaleString("en-US")}`;
 
 const COMPARE: [string, string, string, string][] = [
   ["Price", "Free", `${taka(499)} once`, `${taka(299)} / month or ${taka(1999)} / year`],
-  ["Target roles", "One role (CV gap analysis)", "—", "Up to 3"],
-  ["Coach", "Limited messages", "—", "Unlimited"],
-  ["Mock interviews", "—", "—", "Unlimited"],
+  ["Target roles", "One", "One", "Up to 3"],
+  ["Coach, AI replies a day", "20", "20", "20"],
+  ["Mock interviews in 24 hours", "2", "2", "2"],
   ["Re-assessment", "—", "One AI-free re-assessment", "Included"],
-  ["Uplift report", "—", "Yes", "—"],
+  ["Uplift report", "—", "Yes", "Yes"],
 ];
 
 function Feature({ children }: { children: React.ReactNode }) {
@@ -66,7 +66,7 @@ export default function PlansPage() {
       <PageHeader
         eyebrow="Plans"
         title="Plans"
-        intro="Learning stays free. Pay only for extra practice and a second test."
+        intro="Learning stays free. Pay only for a second test or more target roles."
         actions={<DemoBadge>Sandbox checkout, no real money</DemoBadge>}
       />
 
@@ -88,7 +88,8 @@ export default function PlansPage() {
           <ul className="grid gap-2">
             <Feature>CV gap analysis for one role</Feature>
             <Feature>Baseline assessment and learning path</Feature>
-            <Feature>Coach, limited messages</Feature>
+            <Feature>Coach, 20 AI replies a day</Feature>
+            <Feature>2 mock interviews in 24 hours</Feature>
           </ul>
           <p className="mt-auto text-sm text-muted-foreground">Included in your plan</p>
         </article>
@@ -108,11 +109,11 @@ export default function PlansPage() {
         <article className="flex flex-col gap-3 border-2 border-primary bg-card p-5">
           <h2 className="font-heading font-semibold">Plus</h2>
           <p className="font-heading text-3xl font-bold">{taka(299)} <span className="text-sm font-normal text-muted-foreground">/ month</span></p>
-          <p className="text-sm text-muted-foreground">or {taka(1999)} / year (about 2 months free)</p>
+          <p className="text-sm text-muted-foreground">or {taka(1999)} / year (about 5 months free)</p>
           <ul className="grid gap-2">
-            <Feature>Unlimited coach and mock interviews</Feature>
             <Feature>Up to 3 target roles</Feature>
             <Feature>Re-assessments included</Feature>
+            <Feature>Coach and mock interviews, with the same daily limits as Free</Feature>
           </ul>
           {active && <p className="mt-auto text-sm font-medium text-primary">Your current plan · until {fmtDate(active.accessTo)}</p>}
         </article>

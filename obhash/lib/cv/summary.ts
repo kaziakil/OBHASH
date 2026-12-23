@@ -5,6 +5,7 @@ import { logAiError } from "@/lib/ai/log";
 import { FLINT, NEMOTRON, pickModel } from "@/lib/ai/rate-limit";
 import { logAiRequest } from "@/lib/ai/request-log";
 import { concernIn } from "@/lib/ai/safety";
+import { answeredBy } from "@/lib/assessment/generate";
 import { type CvFacts, hasFacts, milder, plainSummary, SHOWN_SCORE, skillNames, summaryProblem, type SummaryProblem, tidy, type Tone, yearsText } from "@/lib/cv/summary-check";
 import { db } from "@/lib/prisma";
 import type { Learner } from "@/lib/profile/access";
@@ -104,8 +105,20 @@ const factLines = (f: CvFacts) => [
   ...f.projects.map((p) => `Project: ${p.title}${p.summary ? `. ${p.summary}` : ""}`),
 ].filter(Boolean).join("\n");
 
+/**
+ * When each learner's last AI rewrites were, on this server only. People who switched off saved chats have no log rows
+ * with their id, so without this they would have no daily limit.
+ */
+const rewrites = new Map<string, number[]>();
+const recentRewrites = (userId: string) => (rewrites.get(userId) ?? []).filter((t) => Date.now() - t < DAY_MS);
+function countRewrite(userId: string) {
+  if (rewrites.size > 5_000) rewrites.clear();
+  rewrites.set(userId, [...recentRewrites(userId), Date.now()]);
+}
+
 /** Whether today's AI rewrites are used up. Each call has a log row, and a rewrite makes one or two. */
 async function usedUp(userId: string): Promise<boolean> {
+  if (recentRewrites(userId).length >= DAILY_REWRITES) return true;
   const rows = await db().aiRequestLog.groupBy({
     by: ["status"], where: { authUserId: userId, feature: "cv_summary", createdAt: { gt: new Date(Date.now() - DAY_MS) } }, _count: true,
   });
@@ -119,14 +132,14 @@ async function ask(userId: string, facts: CvFacts, names: Map<string, string>, t
   if (!model) return null;
   const call = { feature: "cv_summary", userId, requestedModel: model, startedAt: Date.now() } as const;
   try {
-    const { text, usage, finishReason, response } = await generateText({
+    const { text, usage, finishReason, response, providerMetadata } = await generateText({
       model, system: SYSTEM, prompt: `<facts>\n${factLines(facts)}\n</facts>\n${TONE[tone]}${last ? `\n${FIX[last]}` : ""}`,
       reasoning: "none", temperature: 0.3, maxOutputTokens: 900, maxRetries: 0, abortSignal: AbortSignal.timeout(CALL_MS),
       ...(model === NEMOTRON ? { providerOptions: { gateway: { models: [FLINT] } } } : {}),
     });
     const summary = milder(tidy(text));
     const problem = summaryProblem(summary, facts, names);
-    logAiRequest({ ...call, status: problem ? "unusable" : "ok", usage, finishReason, usedModel: response.modelId });
+    logAiRequest({ ...call, status: problem ? "unusable" : "ok", usage, finishReason, usedModel: answeredBy(response.modelId, providerMetadata) });
     if (problem) console.warn("[cv-summary] refused:", problem); // never the text: it is about the learner
     return problem ? { problem } : { text: summary };
   } catch (error) {
@@ -150,7 +163,10 @@ export async function writeSummary(who: Learner, tone: Tone, projectIds: string[
   for (let n = 0; n < TRIES; n++) {
     const got = await ask(who.userId, facts, names, tone, last);
     if (!got) break; // busy or down: a second try would only make the learner wait
-    if ("text" in got) return { summary: got.text, byAi: true };
+    if ("text" in got) {
+      countRewrite(who.userId);
+      return { summary: got.text, byAi: true };
+    }
     last = got.problem;
   }
   return own;

@@ -123,7 +123,7 @@ export function CloseAccount() {
   return (
     <AskFirst
       button="Close my account" variant="outline" title="Close your account?" action="Close my account" busyText="Closing…"
-      text="We sign you out and stop using your saved data, but we still store it. Sign in again to reopen your account. Learning progress and settings are cleared from this browser and cannot be brought back. Export your data first if you want to keep them. To erase your saved data, use “Delete my CV and data” instead."
+      text="We sign you out and stop using your saved data, but we still store it. Sign in again to reopen your account. Settings are cleared from this browser and cannot be brought back. To erase your saved data, use “Delete my CV and data” instead."
       error="We couldn't close your account. Try again."
       work={async () => {
         if (!(await setAccountClosed(true))) return false;

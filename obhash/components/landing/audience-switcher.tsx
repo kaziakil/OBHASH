@@ -6,7 +6,7 @@ import { cn } from "@/lib/utils";
 import { buttonVariants } from "@/components/ui/button";
 
 const audiences = [
-  { id: "learners", label: "For learners", head: "AI coaches you. Your score is earned without it.", body: "Upload your CV, pick a job, and see exactly what you are missing. Learn with free resources and a coach that makes you think. Then prove your progress on a test with AI switched off.", cta: "Check my readiness, free", href: "/sign-in" },
+  { id: "learners", label: "For learners", head: "AI coaches you. Your score is earned without it.", body: "Upload your CV, pick a job, and see exactly what you are missing. Learn with free lessons and a coach that makes you think. Then prove your progress on a test with AI switched off.", cta: "Check my readiness, free", href: "/sign-in" },
   { id: "institutions", label: "For institutions", head: "Show how much each cohort really improved.", body: "Run the same AI-free test before and after a term. Funders and students see skill-by-skill uplift.", cta: "Start free to try the learner view", href: "/sign-in" },
   { id: "employers", label: "For employers", head: "Meet candidates whose skills were tested without AI help.", body: "See a test score before and after learning, skill by skill. Look at an example result.", cta: "Start free to try the learner view", href: "/sign-in" },
 ];
