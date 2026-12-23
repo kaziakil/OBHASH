@@ -2,7 +2,7 @@
 
 The records behind our GDPR work: what data we hold, what we do if it leaks, the risks, and how we answer people. Written from the code on 22 Dec 2026 and updated on 23 Dec 2026.
 
-**Everything here is a first draft. No lawyer has reviewed it.** It describes the code of 23 Dec 2026, including AI request logging, which is not committed yet. None of it is released. The status of each item is in [compliance-checklist.md](compliance-checklist.md), and the decisions are in [gdpr-plan.md](gdpr-plan.md).
+**Everything here is a first draft. No lawyer has reviewed it.** It describes the code of 23 Dec 2026, including AI request logging. All of it went live that day, and learners' chats are now saved by default. The status of each item is in [compliance-checklist.md](compliance-checklist.md), and the decisions are in [gdpr-plan.md](gdpr-plan.md).
 
 "Not confirmed" means that the code does not show it and nobody has checked it.
 
@@ -104,7 +104,7 @@ We probably need a DPIA because we score people, some of them aged 16 or 17, and
 | **Tracking of window changes and pastes.** A normal event, such as a notification or assistive software, can count as leaving | Medium | People are told before both tests. The counts never fail anyone automatically and are shown next to the score. Only counts are kept | The browser sends the counts, so they can be wrong or faked. Do not treat them as proof |
 | **CVs.** They hold a lot of detail, sometimes sensitive | High | Consent first, with text that names the AI risk. A warning to leave out sensitive details. Private file storage, open only to the owner. The full name, emails, phone numbers and links are removed where we find them before AI reads the text. CV data can be deleted | See the known gaps below. Follow the rule in section 4 |
 | **AI providers.** They may keep the data or train on it | High | The assistant does not add the learner's name or list of employers. Name and contact details are removed from CV text where we find them. The consent text and the privacy page say openly that the companies may keep the data or train on it | Tested on 23 Dec 2026: none of our three models has a provider that agrees not to train. Choose other models, turn on both settings and get agreements. This is the most urgent open action |
-| **Saved assistant chats.** People may write private things, and names or CV details can stay in | High | A notice in the assistant, a switch in Settings, and a 60-day limit. Only the newest message and reply are saved. The sign-in name, emails, phone numbers and links are removed where we find them. BigQuery gets no account ID | Get section 9 checked by a lawyer, above all for ages 16 and 17 and sensitive details. Test the real Google connection. Move the data to a company account. Name who may read chats |
+| **Saved assistant chats.** People may write private things, and names or CV details can stay in | High | A notice in the assistant, a switch in Settings, and a 60-day limit. Only the newest message and reply are saved. The sign-in name, emails, phone numbers and links are removed where we find them. BigQuery gets no account ID | Get section 9 checked by a lawyer, above all for ages 16 and 17 and sensitive details. Test erasing on the real BigQuery. Move the data to a company account. Name who may read chats |
 | **Data kept too long** | Medium | People can delete most data themselves. Saved chats expire in BigQuery | No other automatic deletion, so basic facts about AI requests stay past 12 months. The sign-in account and contact messages need deleting by hand |
 | **A leak or wrong access** | High | Sign-in on profile, test, file, CV reading and assistant routes. AI errors are logged without CV or chat text. The user comes from the session, not the request. Security headers | Access review, backup test and security test |
 
@@ -127,9 +127,9 @@ These were found on 22 and 23 Dec 2026. Gaps 11 to 16 are about AI request loggi
 13. **Nobody can switch off basic facts.** The privacy page tells people to ask us. We can remove the account ID from old rows by hand, but the app has no way to stop new ones for one person.
 14. **Erasing from BigQuery takes time.** The daily job does it, at the earliest after the day of the copy. Erased or expired data then stays recoverable for up to 14 days: 7 by Google's normal tools and 7 more through Google support. If the job stops, erasing waits, and text can stay in Neon for more than 60 days.
 15. **The notice does not know our main switch.** While `AI_LOG_TEXT` is off, no chat text is saved, but the assistant, Settings and the privacy page still say that chats are saved.
-16. **Real BigQuery is not tested.** The checks used a fake BigQuery and a fake AI.
+16. **Erasing from the real BigQuery is not tested.** Signing in to Google and copying work on the live site, tested on 23 Dec 2026. Erasing has only been tested with a fake BigQuery. The daily job's own start at 20:00 UTC has not been seen yet: we started it by hand.
 
-**Closed on 23 Dec 2026, in code that is not released yet:** an out-of-date page can no longer save old data or record consent after a deletion or a consent change, `/api/cv` and `/api/assistant` need sign-in and an open account, the server enforces the age answer, and AI error logs no longer hold CV or chat text.
+**Closed on 23 Dec 2026, and live since that day:** an out-of-date page can no longer save old data or record consent after a deletion or a consent change, `/api/cv` and `/api/assistant` need sign-in and an open account, the server enforces the age answer, and AI error logs no longer hold CV or chat text.
 
 **Result:** risks are still high for CVs, saved chats, AI providers, young people and scoring. Before we offer public results or employer access, fix the scoring rule, settle the AI provider terms, and have a lawyer review this assessment.
 

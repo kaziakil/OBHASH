@@ -340,7 +340,13 @@ The header shows "Step X of 3" and a progress bar. Run the three paths below, ea
 
 ### F4. AI request logging, after going live
 
-For the owner, on the live site with a spare account and made-up text. Do F4.1 to F4.3 while `AI_LOG_TEXT` is `off`, then set it to `on` and deploy again. The steps for going live are in [ai-logging-plan.md](ai-logging-plan.md). None of this has been run on the real Google connection yet.
+For the owner, on the live site with a spare account and made-up text. Do F4.1 to F4.3 while `AI_LOG_TEXT` is `off`, then set it to `on` and deploy again. The steps for going live are in [ai-logging-plan.md](ai-logging-plan.md).
+
+**Results so far, 23 Dec 2026, on the live site:**
+
+- Passed: F4.2, F4.3 and F4.5. For F4.5 we started the job by hand, so its own start at 20:00 UTC is still to check.
+- Partly: F4.4. The email was replaced. The name, phone number and link were not tried.
+- Not done: F4.1 with `AI_LOG_TEXT` off, and F4.6 to F4.9. Erasing from the real BigQuery is the most important one.
 
 | # | Do | Expect |
 |---|---|---|

@@ -2,7 +2,7 @@
 
 How OBHASH will handle personal data to the GDPR standard: what is decided, what we build for the MVP, and what waits. Updated 23 Dec 2026.
 
-**The MVP work was approved and built on 22 Dec 2026.** A second round of fixes followed on 23 Dec 2026. Both are committed and on the `develop` branch, but not in `main`. AI request logging was built the same day and is not committed yet. See "Second round" and "AI request logging". The "Before" column describes the app before the MVP work. The G numbers point to the GDPR table in [compliance-checklist.md](compliance-checklist.md), which holds the current status of each item. This is a working plan, not legal advice.
+**The MVP work was approved and built on 22 Dec 2026.** A second round of fixes followed on 23 Dec 2026. AI request logging was built the same day. All three went live on 23 Dec 2026. See "Second round" and "AI request logging". The "Before" column describes the app before the MVP work. The G numbers point to the GDPR table in [compliance-checklist.md](compliance-checklist.md), which holds the current status of each item. This is a working plan, not legal advice.
 
 ## Why we do this
 
@@ -34,7 +34,7 @@ We expected six items to be done. Five of them are only started, because we foun
 
 **What we could tell investors before this work:** "We have a GDPR plan covering all 20 items on our checklist. One is done and seven are started."
 
-**What we can tell them once this work is released:** "17 of the 20 GDPR items on our checklist are done or in progress: one is done and 16 are started. Our biggest open problem is that the AI models we use have no agreement against training on our data, so we have to choose others. Supplier agreements, legal review and automatic deletion come next."
+**What we can tell them:** "17 of the 20 GDPR items on our checklist are done or in progress: one is done and 16 are started. Our biggest open problem is that the AI models we use have no agreement against training on our data, so we have to choose others. Supplier agreements, legal review and automatic deletion come next."
 
 Do not turn these counts into a percentage or say "GDPR compliant". There is no official measure, and an investor's lawyer may ask for proof.
 
@@ -82,7 +82,7 @@ All seven tasks are built. The gaps that remain are listed under "Known gaps" in
 
 ## Second round, 23 Dec 2026
 
-The owner asked for everything that can be built without deleting data. This code is committed but not released yet, and needed no database change.
+The owner asked for everything that can be built without deleting data. This code went live on 23 Dec 2026 and needed no database change.
 
 | # | What changed | What is left | Covers |
 |---|---|---|---|
@@ -114,13 +114,13 @@ Testing and review found 14 bugs, which are fixed. One of them let an old open p
 
 ## AI request logging, 23 Dec 2026
 
-The new code saves basic facts about every AI request. It also saves the learner's newest assistant message and the reply, unless they switch this off. The specification and tests are in [ai-logging-plan.md](ai-logging-plan.md). **Nothing is live.** The code is not committed, and the live database does not have the new tables yet.
+The new code saves basic facts about every AI request. It also saves the learner's newest assistant message and the reply, unless they switch this off. The specification and tests are in [ai-logging-plan.md](ai-logging-plan.md). **It is live since 23 Dec 2026**, and chat text is being saved. No lawyer has reviewed this yet. Copying to the real BigQuery works. Erasing from it is not tested.
 
 | What was built | What is left | Covers |
 |---|---|---|
 | A notice in the assistant, a switch in Settings and new text on the privacy page | A lawyer checks the legitimate-interest draft, above all for ages 16 and 17 | G1, G3, G5 |
 | Name, emails, phone numbers and links are removed before saving | This is best effort. Private details can stay in | G4, G12 |
-| Chats are kept for 60 days in Google BigQuery in Singapore | Basic facts have a 12-month limit on paper only. The real Google connection is not tested | G11 |
+| Chats are kept for 60 days in Google BigQuery in Singapore | Basic facts have a 12-month limit on paper only. The 60-day expiry date is set on the real table, but no table has expired yet | G11 |
 | Switching off, or "Delete my CV and data", erases saved chats | BigQuery takes a day or more, then keeps erased data recoverable for up to 14 days. "Delete CV data" does not erase chats | G8 |
 | The export has the basic facts and the chats not yet copied | Chats in BigQuery are looked up by hand. Nobody can switch off basic facts in the app | G6 |
 | Google Cloud is a new supplier. We use no Google key file | No agreement or legal review. The data is in a personal Google project | G13, G14 |
@@ -194,7 +194,7 @@ The project owner approved this scope on 22 Dec 2026, including the change to th
 1. Read the summary and review the changes.
 2. You do not need to update the production database. The five new columns are already there.
 3. Answer the CV consent question on the owner's account, then check the profile and CV pages in Chrome. After that, sign in with Google and try closing, reopening, exporting and deleting with a test account. The steps are F1.5, F1.6 and F2.5 to F2.15 in [qa-test-plan.md](qa-test-plan.md).
-4. Deploy when you are happy. Both rounds are committed. For AI request logging, follow "Going live, by the owner" in [ai-logging-plan.md](ai-logging-plan.md), then steps F4.1 to F4.9 in the QA plan.
+4. Done on 23 Dec 2026: everything is deployed. For AI request logging, finish the open steps in F4 of the QA plan, above all erasing (F4.6, F4.7 and F4.9).
 
 ## How account deletion will work
 

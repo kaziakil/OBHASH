@@ -280,7 +280,7 @@ The coach is off during any test.
 3. It is hidden and blocked during tests.
 4. A line above the text box says whether chats are saved. They are by default, for up to 60 days, to improve OBHASH. A link goes to the switch in `/settings`.
 
-We save only the newest message and the reply. We take out the sign-in name, emails, phone numbers and links where we can find them. Built, but not live yet: see [ai-logging-plan.md](ai-logging-plan.md).
+We save only the newest message and the reply. We take out the sign-in name, emails, phone numbers and links where we can find them. Live since 23 Dec 2026: see [ai-logging-plan.md](ai-logging-plan.md).
 
 **Admin**
 1. Sees number of messages, errors and slow replies. The admin area does not show the messages. People with access to our database or Google Cloud can read saved chats to improve OBHASH, and the privacy page says so.

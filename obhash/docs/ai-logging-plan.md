@@ -2,13 +2,13 @@
 
 Basic facts about every AI request go to Neon. Question and answer text goes to BigQuery once a day.
 
-**Status, 23 Dec 2026:** approved by the owner. Built and tested locally, not live yet.
+**Status, 23 Dec 2026:** approved by the owner and live, with chat text being saved. Saving and copying work on the real BigQuery. Still open: erasing on the real BigQuery, and the first automatic daily run.
 
 **Approved, no need to ask again:** building the code in this plan, creating the service account with the access listed under "Google access", and connecting it to the OBHASH project on Vercel.
 
 **Working alone, 23 Dec 2026:** the owner asked for all remaining work and checks to be finished without questions. If something needs the owner, skip it, finish the rest and list it in the final report.
 
-**Still the owner's own steps:** commit, push, deploy, the live database migration, secrets in Vercel, turning on `AI_LOG_TEXT`, and billing. Ask first about any access or data use that is not in this plan.
+**Always the owner's own steps:** push, deploy, live database migrations, secrets in Vercel, changing `AI_LOG_TEXT`, and billing. Ask first about any access or data use that is not in this plan.
 
 ## To-do
 
@@ -17,7 +17,7 @@ Basic facts about every AI request go to Neon. Question and answer text goes to 
 - [x] Create the BigQuery dataset `obhash_ai`
 - [x] Load two made-up rows and read them back (`load_test`, expires 21 Feb 2027)
 - [x] Create the service account and let it run BigQuery jobs
-- [x] Connect it to the live OBHASH site on Vercel. The first real sign-in is tested after going live
+- [x] Connect it to the live OBHASH site on Vercel. The first real sign-in worked on 23 Dec 2026, after turning on the IAM Service Account Credentials API
 - [x] Give it access to `obhash_ai` only
 - [x] Rebuild a table with fewer rows and a set expiry date, which erasing depends on
 - [x] Add the settings to `.env` and Vercel. All nine names are in Vercel; their values were not checked
@@ -26,7 +26,7 @@ Basic facts about every AI request go to Neon. Question and answer text goes to 
 
 - [x] Database tables and logger, tested on a local database
 - [x] Logging in the assistant, CV reading and question writing
-- [x] Daily copy to BigQuery (tested with a fake BigQuery; the real one runs after going live)
+- [x] Daily copy to BigQuery (tested with a fake BigQuery, then on the live site)
 - [x] Settings switch, assistant notice, export, deletion, privacy page
 - [x] Run all the checks below and fix what fails
 - [x] A different AI model reviews the finished code and repeats the main checks
@@ -35,7 +35,8 @@ Basic facts about every AI request go to Neon. Question and answer text goes to 
 
 **Owner**
 
-- [ ] Follow "Going live, by the owner"
+- [x] Deploy, run the live migration and save the first live chat
+- [ ] Finish the open steps under "Going live, by the owner"
 
 ## Decisions
 
@@ -152,22 +153,33 @@ Made-up data and a local Postgres only, because `.env` points to production. No 
 - [x] Type check, lint and build pass
 - [x] Settings, assistant and privacy pages look right in the owner's Chrome
 
-Tested with a fake BigQuery, a fake AI and a made-up sign-in. Not tested yet: the real Google sign-in, real BigQuery, Vercel's daily start, and the real AI.
+The checks above used a fake BigQuery, a fake AI and a made-up sign-in.
+
+**On the live site, 23 Dec 2026,** with the owner's account and made-up text:
+
+- [x] The assistant, CV reading and question writing each add a row to `AiRequestLog`
+- [x] No text is saved for CV reading
+- [x] The job signs in to Google and copies the text. After two copies BigQuery had 10 rows, the same as Neon
+- [x] The table is in Singapore, has no account ID, and expires on 21 Feb 2027
+- [x] After a failed copy (Google answered 403), the text stayed in Neon and the next run copied it
+- [ ] Erasing from the real BigQuery
+- [ ] The job's own start at 20:00 UTC. We started it by hand in Vercel
 
 ## Going live, by the owner
 
-1. Commit. In Vercel, change `CRON_SECRET` to type Secret and check that `AI_LOG_TEXT` is `off`.
-2. Run `npm run db:deploy`, then deploy.
-3. Use the assistant once and check for a row in `AiRequestLog`.
-4. Check the live privacy page and notice. Then set `AI_LOG_TEXT=on` and deploy again.
-5. The next day, check the BigQuery table.
+1. In Google Cloud, turn on the IAM Service Account Credentials API. Without it, the job fails with error 403. Done.
+2. Commit. In Vercel, change `CRON_SECRET` to type Secret and check that `AI_LOG_TEXT` is `off`.
+3. Run `npm run db:deploy`, then deploy. Done.
+4. Use the assistant once and check for a row in `AiRequestLog`. Done.
+5. Check the live privacy page and notice. Then set `AI_LOG_TEXT=on` and deploy again. It is on.
+6. The next day, check that the job started by itself, and test erasing (F4.6 and F4.7 in [qa-test-plan.md](qa-test-plan.md)).
 
 **To undo:** set `AI_LOG_TEXT=off` and deploy.
 
 ## Known limits
 
 - Copying to or erasing from BigQuery can take a day or more. If the job stops running, text waits in Neon past 60 days, because the job also does that cleaning.
-- If a learner leaves during a reply on the live site, the full reply may still be saved, including text they never saw. If Vercel stops a call at its time limit, that call may have no log row.
+- If a learner leaves during a reply on the live site, the full reply may still be saved, including text they never saw. If Vercel stops a call at its time limit, that call may have no log row. Question writing has no time limit on its AI calls: one took 131 seconds on a local copy, and Vercel stops a run after 60.
 - After text is erased or expires, BigQuery keeps it recoverable for 7 days ([time travel](https://docs.cloud.google.com/bigquery/docs/time-travel), can be shortened to 2) and then 7 more through Google support (fixed).
 - The dataset is in a personal Google project. Move it to a company account later.
 - AI companies may still keep and train on what we send (G13).
