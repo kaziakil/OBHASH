@@ -445,8 +445,6 @@ export function Assistant({ className, onClose, variant = "panel" }: { className
       <div aria-live="polite" className="sr-only">{said && said.split(/\n+/).map((line, i) => <p key={i} lang={langOf(line)}>{line}</p>)}</div>
 
       {/* Before the text box, so it is met before writing. */}
-      <SavingNotice full={full} onLeave={onClose} />
-      <AiNotice full={full} onLeave={onClose} />
       {/* One rounded composer, like a chat app: the text grows with the message and the button sits inside. */}
       <form onSubmit={submit} className={cn(full ? "mx-auto w-full max-w-3xl px-4 pb-4" : "p-2")}>
         <div
@@ -474,34 +472,28 @@ export function Assistant({ className, onClose, variant = "panel" }: { className
             </button>
           )}
         </div>
-        {full && <p className="mt-2 text-center text-[11px] text-muted-foreground">Enter to send · Shift+Enter for a new line · I ask before changing anything</p>}
+        <ChatNotice full={full} onLeave={onClose} />
       </form>
     </section>
   );
 }
 
-/** Always says whether this chat is saved. While that is not known, it says that it is. */
-function SavingNotice({ full, onLeave }: { full: boolean; onLeave?: () => void }) {
+/** One line under the message box: AI can be wrong, whether this chat is saved, and where to read more or report an answer. While saving is not known, it says that chats are saved. */
+function ChatNotice({ full, onLeave }: { full: boolean; onLeave?: () => void }) {
   const { choice, failed } = useAiTextChoice();
-  const settings = <Link href="/settings#assistant-chats" onClick={onLeave} className="underline underline-offset-2 hover:text-foreground">Settings</Link>;
-  return (
-    <p className={cn("text-xs text-muted-foreground", full ? "mx-auto w-full max-w-3xl px-4 pb-2 text-center" : "border-t px-3 pt-2")}>
-      {!failed && choice === "off" ? <>Your chats are not saved. You can change this in {settings}.</>
-        : !failed && choice === "none" ? "Your chats are not saved, because you have no saved profile yet."
-        : <>We save chats for up to 60 days to improve OBHASH. You can turn this off in {settings}.</>}
-    </p>
-  );
-}
-
-/** Says that AI answers can be wrong, and where to read more or report one. The chat is still there on the way back. */
-function AiNotice({ full, onLeave }: { full: boolean; onLeave?: () => void }) {
   const link = "inline-flex min-h-6 items-center underline underline-offset-2 hover:text-foreground";
+  const settings = <Link href="/settings#assistant-chats" onClick={onLeave} className={link}>Settings</Link>;
   return (
-    <p className={cn("flex flex-wrap items-center gap-x-3 text-xs text-muted-foreground", full ? "mx-auto w-full max-w-3xl justify-center px-4 pb-2" : "px-3")}>
-      <span>AI can be wrong. Check its answers.</span>
+    <div className={cn("mt-1.5 flex flex-wrap items-center gap-x-3 text-[11px] text-muted-foreground", full ? "justify-center" : "px-1")}>
+      <p>
+        AI can be wrong.{" "}
+        {!failed && choice === "off" ? <>Your chats are not saved. Change this in {settings}.</>
+          : !failed && choice === "none" ? "Your chats are not saved, because you have no saved profile yet."
+          : <>Chats are saved for up to 60 days to improve OBHASH. Turn this off in {settings}.</>}
+      </p>
       <Link href="/responsible-ai" onClick={onLeave} className={link}>How we use AI</Link>
       <Link href="/responsible-ai#report" onClick={onLeave} className={link}>Report a bad answer</Link>
-    </p>
+    </div>
   );
 }
 
