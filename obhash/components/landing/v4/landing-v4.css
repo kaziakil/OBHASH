@@ -158,7 +158,7 @@ html:not([data-member]) .lv4 .hdr-if-member,html[data-member] .lv4 .hdr-if-guest
 .lv4 .hero-h-mob{display:none}
 @media (max-width:900px){
 .lv4 .hero-ai,.lv4 .hero-sub,.lv4 .hero-h-desk{display:none !important}
-.lv4 .hero-h-mob{display:block}
+.lv4 .hero-h-mob{display:block;text-wrap:balance}
 .lv4 .hero-steps{display:flex;flex-direction:column;gap:0;margin:0;padding:4px 16px;list-style:none;border-radius:20px;background:#fff;box-shadow:0 0 0 1px #ececec,0 18px 30px -24px rgba(10,60,30,.35)}
 .lv4 .hero-steps li{position:relative;display:flex;align-items:center;gap:14px;padding:12px 0}
 .lv4 .hero-steps li + li{border-top:1px solid #f2f2f2}
