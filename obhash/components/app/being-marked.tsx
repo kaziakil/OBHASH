@@ -7,14 +7,14 @@ import { Button } from "@/components/ui/button";
 import { focusSoon } from "@/lib/focus-soon";
 
 /** Instead of a result, while AI still checks the written answers of a submitted test. The page changes by itself. */
-export function BeingMarked({ eyebrow, again = false }: { eyebrow?: string; /** The first test, checked again for a fair comparison */ again?: boolean }) {
+export function BeingMarked({ eyebrow, again = false }: { eyebrow?: string; /** The learner already has a baseline score, from the older way of scoring */ again?: boolean }) {
   return (
     <div role="status">
       <PageHeader
         eyebrow={eyebrow}
-        title={again ? "Your first test is being checked again" : "Your test is saved"}
+        title={again ? "Your baseline is being checked" : "Your test is saved"}
         intro={again
-          ? "We now check written answers in a better way. Your first test is checked again in the same way as your new one, so that the two can be compared. Its score can change."
+          ? "We now check written answers in a better way, and we are scoring your baseline in that way. Then it can be compared with your re-assessment. The score can differ from the one you saw before."
           : "We are checking your written answers now. You get your score when all of them are checked, never a half-finished one."}
       />
       <p className="max-w-xl border border-primary/40 bg-primary/5 p-4 text-sm">

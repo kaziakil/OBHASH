@@ -2,10 +2,9 @@ import "server-only";
 import { generateText } from "ai";
 import { textForAi } from "@/lib/ai/clean-text";
 import { logAiError } from "@/lib/ai/log";
-import { FLINT, NEMOTRON, pickModel } from "@/lib/ai/rate-limit";
+import { NEMOTRON, pickModel } from "@/lib/ai/rate-limit";
 import { logAiRequest } from "@/lib/ai/request-log";
 import { concernIn } from "@/lib/ai/safety";
-import { answeredBy } from "@/lib/assessment/generate";
 import { fullQuestions } from "@/lib/assessment/server";
 import { forMarking, readMarks, rubricPoints, type ToMark } from "@/lib/assessment/written";
 import type { Prisma } from "@/lib/generated/prisma/client";
@@ -21,7 +20,8 @@ import type { AssessmentAnswers, AssessmentResult, Question } from "@/store/type
 // It is tried right after the test is submitted, and again whenever the learner has a page open (the browser asks
 // /api/assessment/results), so nobody has to do anything when the free models are busy.
 
-const MODELS = [NEMOTRON, FLINT] as const;
+/** Only this one. The other free model (Flint) mostly timed out, also as a fallback, so a test waits for a free slot instead. */
+const MODEL = NEMOTRON;
 /** One run has to end within maxDuration (60 seconds) of the routes that start it */
 const RUN_MS = 50_000;
 const REQUEST_MS = 30_000;
@@ -30,7 +30,7 @@ const RUN_REQUESTS = 2;
 /** Longer than a run, so two runs never mark the same test. After it, another run takes over from one that died. */
 const LEASE_MS = 70_000;
 const RETRY_BUSY_MS = 15_000;
-const RETRY_FAILED_MS = 60_000;
+const RETRY_FAILED_MS = 30_000;
 /** After this many replies without one usable decision, the answers still open are left out of the score. Failed requests don't count. */
 const MAX_UNUSABLE = 6;
 
@@ -51,20 +51,17 @@ const promptFor = (asked: ToMark[]) => asked.map((a, i) =>
   `Question ${i + 1}: ${a.prompt}\nPoints:\n${a.points.map((p, n) => `${n + 1}. ${p}`).join("\n")}\n<answer q="${i + 1}">\n${a.answer}\n</answer>`).join("\n\n");
 
 /** One request for all these answers. "busy": no model was free. "failed": the request did not work. */
-async function askMarks(asked: ToMark[], userId: string, { waitMs, turn }: { waitMs: number; turn: number }): Promise<Record<string, boolean[]> | "busy" | "failed"> {
-  // After an unusable reply the other model gets a turn.
-  const model = await pickModel(turn % 2 ? [...MODELS].reverse() : MODELS, waitMs);
-  if (!model) return "busy";
-  const call = { feature: "test_marking", userId, requestedModel: model, startedAt: Date.now() } as const;
+async function askMarks(asked: ToMark[], userId: string, waitMs: number): Promise<Record<string, boolean[]> | "busy" | "failed"> {
+  if (!(await pickModel([MODEL], waitMs))) return "busy";
+  const call = { feature: "test_marking", userId, requestedModel: MODEL, startedAt: Date.now() } as const;
   try {
-    const { text, usage, finishReason, response, providerMetadata } = await generateText({
-      model, system: SYSTEM, prompt: promptFor(asked),
+    const { text, usage, finishReason, response } = await generateText({
+      model: MODEL, system: SYSTEM, prompt: promptFor(asked),
       reasoning: "none", temperature: 0, maxOutputTokens: 300 + 120 * asked.reduce((n, a) => n + a.points.length, 0),
       maxRetries: 0, abortSignal: AbortSignal.timeout(REQUEST_MS),
-      ...(model === NEMOTRON ? { providerOptions: { gateway: { models: [FLINT] } } } : {}),
     });
     const marks = readMarks(text, asked);
-    logAiRequest({ ...call, status: Object.keys(marks).length ? "ok" : "unusable", usage, finishReason, usedModel: answeredBy(response.modelId, providerMetadata) });
+    logAiRequest({ ...call, status: Object.keys(marks).length ? "ok" : "unusable", usage, finishReason, usedModel: response.modelId });
     return marks;
   } catch (error) {
     logAiError("[assessment] marking", error);
@@ -95,11 +92,12 @@ export async function markSession(id: string, who: Marker): Promise<void> {
   const later = (ms: number) => new Date(Date.now() + ms);
   const waiting = { id, learnerId: who.learnerId, marking: "waiting" };
   try {
+    const s = await db().testSession.findFirst({ where: waiting });
+    if (!s) return;
     const { count } = await db().testSession.updateMany({
-      where: { ...waiting, OR: [{ markAfter: null }, { markAfter: { lt: new Date() } }] }, data: { markAfter: later(LEASE_MS) },
+      where: { ...waiting, markAfter: s.markAfter, OR: [{ markAfter: null }, { markAfter: { lt: new Date() } }] }, data: { markAfter: later(LEASE_MS) },
     });
     if (!count) return;
-    const s = await db().testSession.findUniqueOrThrow({ where: { id } });
     const answers = (s.answers ?? {}) as AssessmentAnswers;
     const questions = new Map((await fullQuestions(s.roleId))[s.form as "A" | "B"].map((q) => [q.id, q]));
     let sheet = s.sheet as unknown as ScoreSheet, tries = s.markTries;
@@ -116,7 +114,7 @@ export async function markSession(id: string, who: Marker): Promise<void> {
       if (none.length) { sheet = addMarks(sheet, Object.fromEntries(none.map((a) => [a.id, a.points.map(() => false)]))); continue; }
 
       const left = end - Date.now() - REQUEST_MS;
-      const marks = left < 0 || sent++ >= RUN_REQUESTS ? "busy" : await askMarks(asked, who.userId, { waitMs: Math.min(left, RETRY_BUSY_MS), turn: tries });
+      const marks = left < 0 || sent++ >= RUN_REQUESTS ? "busy" : await askMarks(asked, who.userId, Math.min(left, RETRY_BUSY_MS));
       if (marks === "busy" || marks === "failed") {
         await db().testSession.updateMany({ where: waiting, data: { sheet: json(sheet), markTries: tries, markAfter: later(marks === "busy" ? RETRY_BUSY_MS : RETRY_FAILED_MS) } });
         return;
@@ -125,8 +123,9 @@ export async function markSession(id: string, who: Marker): Promise<void> {
       if (!Object.keys(marks).length && ++tries >= MAX_UNUSABLE) sheet = leaveOut(sheet, notMarked(sheet));
     }
 
+    const replace = await mayReplace(s);
     const saved = await db().$transaction(async (tx) => {
-      const ok = await saveTestResult(tx, who.userId, s.roleId, resultOf(s, sheet)!); // first: it locks the profile, as deleting one does
+      const ok = await saveTestResult(tx, who.userId, s.roleId, resultOf(s, sheet)!, replace); // first: it locks the profile, as deleting one does
       const done = await tx.testSession.updateMany({ where: waiting, data: { marking: "done", sheet: json(sheet), markTries: tries, markAfter: null } });
       if (!done.count) throw Object.assign(new Error(), { name: "AlreadyMarked" }); // undoes the save
       return ok;
@@ -151,22 +150,51 @@ export function resultOf(s: { form: string; submittedAt: Date | null; answers: u
 export const waitingTests = (learnerId: string) =>
   db().testSession.findMany({ where: { learnerId, marking: "waiting" }, orderBy: { submittedAt: "asc" }, select: { id: true, roleId: true, form: true } });
 
+type Tx = Prisma.TransactionClient;
+
+/**
+ * The learner's saved baseline for a role, or null. `sitting`: the test it came from. `stale`: it was scored in an older
+ * way and can't be marked again, because that test or its questions are gone. Only a stale baseline may be taken again.
+ */
+async function savedBaseline(tx: Tx, learnerId: string, roleId: string) {
+  const where = { learnerId, roleId, form: "A" };
+  const base = await tx.testResult.findFirst({ where, select: { scoringVersion: true, integrity: true, takenAt: true } });
+  if (!base) return null;
+  // A result and its test were always saved together, the test a moment later. Any other sitting is not this baseline.
+  const sitting = await tx.testSession.findFirst({
+    where: { ...where, submittedAt: { gte: base.takenAt, lte: new Date(base.takenAt.getTime() + 60_000) } }, orderBy: { submittedAt: "asc" },
+  });
+  const old = base.scoringVersion < SCORING_VERSION;
+  const ids = sitting?.questionIds ?? [];
+  const kept = old && ids.length ? await tx.assessmentQuestion.count({ where: { roleId, form: "A", id: { in: ids } } }) : 0;
+  return { ...base, sitting, old, stale: old && (!ids.length || kept < ids.length) };
+}
+
+/** Whether a new baseline must be refused: one is saved, and it can still be compared with a re-test */
+export async function hasBaseline(tx: Tx, learnerId: string, roleId: string): Promise<boolean> {
+  const base = await savedBaseline(tx, learnerId, roleId);
+  return !!base && !base.stale;
+}
+
+/** Whether this sitting's result may take the place of a saved baseline: the same test marked again, or the baseline is stale */
+export async function mayReplace(s: { id: string; learnerId: string; roleId: string; form: string }): Promise<boolean> {
+  const base = s.form === "A" ? await savedBaseline(db(), s.learnerId, s.roleId) : null;
+  return !!base && (base.stale || (base.old && base.sitting?.id === s.id));
+}
+
 /**
  * Scores from different versions must not be compared. So before a re-test, a baseline scored in an older way is queued to
- * be marked again from its saved answers. Until then it keeps its old result. False when that can't be done, because its
- * questions or answers are gone: then only a new baseline can be compared with the re-test.
+ * be marked again from its saved answers. Until then it keeps its old result. False when that can't be done: then only a
+ * new baseline can be compared with the re-test.
  */
 export async function markBaselineAgain(learnerId: string, roleId: string): Promise<boolean> {
-  const where = { learnerId, roleId, form: "A" };
-  const base = await db().testResult.findFirst({ where, select: { scoringVersion: true, integrity: true } });
-  if (!base || base.scoringVersion === SCORING_VERSION) return true;
-  const s = await db().testSession.findFirst({ where: { ...where, submittedAt: { not: null } }, orderBy: { submittedAt: "desc" } });
-  if (s?.marking === "waiting") return true;
+  const base = await savedBaseline(db(), learnerId, roleId);
+  if (!base?.old || (await db().testSession.count({ where: { learnerId, roleId, form: "A", marking: "waiting" } }))) return true;
+  const s = base.sitting;
+  if (base.stale || !s?.submittedAt) return false;
   const [{ A: questions }, dates] = await Promise.all([
     fullQuestions(roleId), db().assessmentQuestion.findMany({ where: { roleId, form: "A" }, select: { id: true, createdAt: true } }),
   ]);
-  const ids = new Set(questions.map((q) => q.id));
-  if (!s?.submittedAt || !s.questionIds.length || !s.questionIds.every((id) => ids.has(id))) return false;
   // Questions AI wrote after the learner had submitted don't count. Loaded ones (their ids are not random) were always there.
   const at = s.submittedAt, late = new Set(dates.filter((d) => d.createdAt > at && /^[0-9a-f-]{36}$/.test(d.id)).map((d) => d.id));
   const { sheet } = firstMarks(questions.filter((q) => !late.has(q.id) || s.questionIds.includes(q.id)), s.answers as AssessmentAnswers);

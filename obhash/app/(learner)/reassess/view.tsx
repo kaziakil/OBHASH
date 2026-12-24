@@ -35,7 +35,7 @@ export default function ReassessPage() {
     roleId: targetRoleId, form: "B", enabled: started && signedIn,
     onResult: ({ reply, ...result }) => {
       setFinished(true);
-      if (result.waiting) noteWaiting(targetRoleId!, "B"); else setReassessment(result);
+      if (result.waiting) noteWaiting(targetRoleId!, "B"); else if (result.saved) setReassessment(result);
       void client.invalidateQueries({ queryKey: queryKeys.uplift(targetRoleId ?? "") });
       if (reply) setSafeReply(reply); else router.push("/uplift");
     },

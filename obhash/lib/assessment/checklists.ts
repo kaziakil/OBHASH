@@ -19,12 +19,12 @@ export const CHECKLISTS: Readonly<Record<string, readonly string[]>> = {
   a16: [
     "Says that a join combines information from two or more tables or lists",
     "Says that rows are matched by something both tables share, such as a customer number",
-    "Gives a concrete example",
+    "Gives an example, such as customers and their orders",
   ],
   b16: [
     "Says that grouping puts rows that share something together, such as the same city or month",
     "Says that each group then gets one result, such as a total, a count or an average",
-    "Gives a concrete example",
+    "Gives an example, such as the total sales of one city",
   ],
   a17: [
     "Finds the blank regions and says how to handle them, such as filling, flagging or asking",

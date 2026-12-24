@@ -4,7 +4,7 @@ import { after } from "next/server";
 import { SAFE_REPLY } from "@/lib/ai/safety";
 import { auth } from "@/lib/auth/server";
 import { continueInBackground } from "@/lib/assessment/background";
-import { firstMarks, markBaselineAgain, markSession, resultOf, waitingTests, type Marker } from "@/lib/assessment/mark";
+import { firstMarks, hasBaseline, markBaselineAgain, markSession, mayReplace, resultOf, waitingTests, type Marker } from "@/lib/assessment/mark";
 import { fullQuestions, testInfo } from "@/lib/assessment/server";
 import { DURATION_MINUTES, EXTEND_MINUTES, NO_BASELINE, OLD_BASELINE, type Form, type PrepStatus } from "@/lib/assessment/plan";
 import { reassessLock, startLessons } from "@/lib/path/server";
@@ -121,6 +121,7 @@ export async function openSession(roleId: string, form: Form, req: Request): Pro
     }
     // Its result is on the way. A second try now could replace it.
     if (!open && (await tx.testSession.count({ where: { learnerId: learner, roleId, form, marking: "waiting" } }))) throw new HttpError(409, BEING_MARKED);
+    if (!open && form === "A" && (await hasBaseline(tx, learner, roleId))) throw new HttpError(409, "You already took the baseline for this role, and your result is saved. You can take it once.");
     // Past its deadline it is still returned (expired: true) so the browser submits it.
     if (open) return open;
     // Only when starting: a test already running is never interrupted, also after a reload.
@@ -265,17 +266,23 @@ export async function findOpenTest(authUserId: string): Promise<OpenTest | null>
  * POST /submit: closes the test. Multiple choice is scored at once. When there are written answers, the test waits until AI
  * has checked them, which starts right after the response, and gets its result then.
  */
-export async function submitSession(id: string, integrity: AssessmentResult["integrity"]): Promise<SubmitReply> {
+export async function submitSession(id: string, integrity: AssessmentResult["integrity"], req: Request): Promise<SubmitReply> {
   const who = await learnerId();
   for (let attempt = 0; attempt < 4; attempt++) {
     const s = await ownSession(id, who.learnerId);
     // Sent twice, or again after the first response got lost: it is safely handed in.
     if (s.marking === "waiting") return { waiting: true };
     if (s.submittedAt) throw new HttpError(409, "This test was already submitted.");
+    // Before its time is up, a test ends only when all its questions are written. Otherwise handing in after two easy
+    // questions would give a score made from those two.
+    const form = s.form as Form, r = await roleStatus(s.roleId, req);
+    if (r?.status === "generating" && r.written[form] < r.total[form] && Date.now() < s.deadline.getTime()) {
+      throw new HttpError(409, "Some questions of this test are still being written. You can submit in a few minutes. Your answers are saved.");
+    }
     // Every question of the form counts, not only the ones served: a question never reached scores zero.
-    // (Questions not yet written when the learner submits can't be counted; there is nothing to score them against.)
+    // (Only when time is up or writing failed can one be missing here. There is nothing to score it against, so it is left out.)
     const { sheet, crisis } = firstMarks(await formQuestions(s.roleId, s.form as Form), answersOf(s) as AssessmentAnswers);
-    const submittedAt = new Date();
+    const submittedAt = new Date(), replace = await mayReplace(s);
     const result = resultOf({ ...s, submittedAt, integrity }, sheet);
     // Together: if saving fails, the test stays open and the learner can submit it again.
     const done = await db().$transaction(async (tx) => {
@@ -285,7 +292,7 @@ export async function submitSession(id: string, integrity: AssessmentResult["int
         where: { id: s.id, submittedAt: null, answers: { equals: s.answers as Prisma.InputJsonValue } },
         data: { submittedAt, integrity, sheet: sheet as unknown as Prisma.InputJsonObject, marking: result ? "done" : "waiting" },
       });
-      return count ? { saved: !!result && (await saveTestResult(tx, who.userId, s.roleId, result)) } : null;
+      return count ? { saved: !!result && (await saveTestResult(tx, who.userId, s.roleId, result, replace)) } : null;
     });
     if (!done) continue;
     if (s.form === "B") await markBaselineAgain(who.learnerId, s.roleId).catch(() => false); // for a re-test started before scoring changed

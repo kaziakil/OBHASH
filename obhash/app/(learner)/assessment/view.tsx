@@ -33,7 +33,7 @@ export default function AssessmentPage() {
     roleId: targetRoleId, form: "A", enabled: hydrated && signedIn && !!targetRoleId && !baseline && !waitingTest.loading && !waitingTest.A,
     onResult: ({ reply, ...result }) => {
       setFinished(true);
-      if (result.waiting) noteWaiting(targetRoleId!, "A"); else setBaseline(result);
+      if (result.waiting) noteWaiting(targetRoleId!, "A"); else if (result.saved) setBaseline(result); // not saved: an earlier baseline counts, and stays
       if (reply) setSafeReply(reply); else router.push("/readiness");
     },
   });
@@ -61,7 +61,7 @@ export default function AssessmentPage() {
   }
   // A role without questions must never start a test, even when this address is opened directly.
   if (t.blocked?.status === 404) return <MissingContent roleId={targetRoleId} loading={false} what="the test" />;
-  if (t.blocked?.status === 409) return <><PageHeader title="Baseline test" intro={t.blocked.message} /><Link href="/uplift" className={buttonVariants()}>See your uplift report</Link></>;
+  if (t.blocked?.status === 409) return <><PageHeader title="Baseline test" intro={t.blocked.message} /><Link href="/assessment/check" className={buttonVariants()}>See your tests</Link></>;
   if (t.blocked) return <><PageHeader title="Baseline test" /><p role="alert" className="text-sm text-destructive">{t.blocked.message}</p></>;
   if (t.phase === "starting" || !t.session) return <><PageHeader title="Baseline test" /><div role="status"><p className="text-sm text-muted-foreground">Loading the test…</p></div></>;
 
@@ -164,7 +164,7 @@ export default function AssessmentPage() {
             {writing && <p className="mt-3 text-xs text-muted-foreground">Some questions are still being written. You can answer these meanwhile.</p>}
             <p className="mt-3 text-xs text-muted-foreground">One question at a time: answer or skip to open the next. A tick means answered, a dot means flagged.</p>
           </nav>
-          <Button className="w-full" variant="outline" onClick={() => setConfirm(true)} disabled={scoring}>Submit test</Button>
+          <Button className="w-full" variant="outline" onClick={() => setConfirm(true)} disabled={scoring || (waiting && t.session.status !== "failed")}>Submit test</Button>
           {t.error && !confirm && <p role="alert" className="text-xs text-destructive">{t.error}</p>}
         </aside>
       </div>

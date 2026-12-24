@@ -1,5 +1,6 @@
 // Tests how a test is scored and how the AI's marks for written answers are checked, without AI. Run: npm run check:scoring
 import assert from "node:assert/strict";
+import { readdir, readFile } from "node:fs/promises";
 import { test } from "node:test";
 import { CHECKLISTS } from "../lib/assessment/checklists.ts";
 import { forMarking, readMarks, rubricPoints } from "../lib/assessment/written.ts";
@@ -54,6 +55,16 @@ test("scoring notes become separate points", () => {
   assert.deepEqual(points(""), ["Answers the question correctly"]);
   assert.equal(rubricPoints("a18", "Full marks: ...").length, 2);
   for (const [id, list] of Object.entries(CHECKLISTS)) assert.ok(list.length >= 2 && list.length <= 5, id);
+});
+
+test("the prepared questions keep every checklist point when they are saved as one text", async () => {
+  for (const file of (await readdir("data/questions")).filter((f) => f.endsWith(".json"))) {
+    for (const q of JSON.parse(await readFile(`data/questions/${file}`, "utf8")).questions) {
+      if (!q.checklist) continue;
+      assert.equal(rubricPoints(q.id, q.checklist.join("; ")).length, q.checklist.length, q.id);
+      assert.equal(rubricPoints(q.id, q.checklist.join("\n")).length, q.checklist.length, q.id);
+    }
+  }
 });
 
 test("sentences to the marker are taken out, the rest stays", () => {

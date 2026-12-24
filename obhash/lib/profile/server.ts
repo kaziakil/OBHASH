@@ -252,12 +252,15 @@ export async function deleteProfile(authUserId: string): Promise<void> {
 
 /**
  * Keeps the latest attempt of one test, fully marked. The second of the two tests also makes the uplift report. Returns false, and saves
- * nothing, when the user has no saved profile or their report for this role is already made.
+ * nothing, when the user has no saved profile their report for this role is already made, or a
+ * baseline is saved and `replace` is not set.
  */
-export async function saveTestResult(tx: Prisma.TransactionClient, authUserId: string, roleId: string, r: AssessmentResult): Promise<boolean> {
+export async function saveTestResult(tx: Prisma.TransactionClient, authUserId: string, roleId: string, r: AssessmentResult, replace = false): Promise<boolean> {
   await lockProfile(tx, authUserId); // two saves at once can't make two reports
   const learner = await tx.learnerProfile.findUnique({ where: { authUserId }, select: { id: true } });
   if (!learner || (await hasReport(tx, learner.id, roleId))) return false;
+  // A saved baseline is where the learner started, so another sitting never overwrites it (mayReplace in lib/assessment/mark.ts).
+  if (r.form === "A" && !replace && (await tx.testResult.count({ where: { learnerId: learner.id, roleId, form: "A" } }))) return false;
   const fields = {
     takenAt: new Date(r.takenAt), scorePct: r.scorePct, bySkill: r.bySkill as Prisma.InputJsonObject,
     answers: r.answers as Prisma.InputJsonObject, integrity: r.integrity as Prisma.InputJsonObject,
