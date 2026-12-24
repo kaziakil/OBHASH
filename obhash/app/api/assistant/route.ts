@@ -10,16 +10,16 @@ import { requireLearner } from "@/lib/profile/access";
 import { InvalidToolInputError, NoSuchToolError, convertToModelMessages, createUIMessageStream, createUIMessageStreamResponse, smoothStream, streamText, toUIMessageStream, type StreamTextTransform, type TextStreamPart, type ToolSet } from "ai";
 import { z } from "zod";
 import { isExamRoute, tools, type AssistantMessage } from "@/lib/assistant/tools";
-import { FLINT, NEMOTRON, pickModel } from "@/lib/ai/rate-limit";
+import { NEMOTRON, pickModel } from "@/lib/ai/rate-limit";
 import { jobsOpen } from "@/lib/jobs/open";
 import { SHARING_OPEN } from "@/lib/uplift/shared";
 
 // Streaming replies can take a while; allow up to 30 seconds.
 export const maxDuration = 30;
 
-// Free models share a per-minute limit with the CV reader (lib/ai/rate-limit.ts): Nemotron when it has a free slot,
-// otherwise Flint (slower), otherwise a short wait for a slot.
-const MODELS = [NEMOTRON, FLINT] as const;
+// Free models share a per-minute limit with the CV reader (lib/ai/rate-limit.ts): when it is used up, a short wait for a slot.
+// Only Nemotron: in QA the backup, Flint, mostly ran out of time or tokens, so learners waited half a minute for nothing.
+const MODELS = [NEMOTRON] as const;
 const SLOT_WAIT_MS = 3_000;
 
 // Sent with every message, so every word costs tokens. Keep it tight; the page list lives in the navigate tool's enum.
@@ -366,8 +366,6 @@ export async function POST(req: Request) {
     // The default reasoning pass took ~20s before the first word; short dashboard replies don't need it.
     reasoning: "none",
     maxOutputTokens: 600,
-    // Gateway fallback when Nemotron itself errors; not counted, so the shared count can run a little low.
-    ...(model === NEMOTRON ? { providerOptions: { gateway: { models: [FLINT] } } } : {}),
     // Release text a sentence at a time so the guard sees whole phrases, then scrub it.
     experimental_transform: [smoothStream({ delayInMs: null, chunking: /[^.!?\n]*(?:[.!?]+|\n)\s*/ }), guardIdentity(asksIdentity(userText), ON_TOPIC.test(userText))],
   });
