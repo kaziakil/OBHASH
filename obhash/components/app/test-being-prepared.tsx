@@ -24,7 +24,7 @@ export function QuestionBeingWritten({ number, failed }: { number: number; faile
       <Loader2 className="mt-0.5 size-4 shrink-0 animate-spin text-primary" aria-hidden />
       {failed
         ? <p><strong>Question {number} is taking longer than usual.</strong> We try again every few minutes. Your answers are saved and your clock is paused, so you can leave and come back later today.</p>
-        : <p><strong>Question {number} is being written.</strong> It will appear here in a few seconds. Your clock is paused while you wait.</p>}
+        : <p><strong>Question {number} is being written.</strong> It usually appears here in a few seconds, but can take a few minutes when AI is busy. Your clock is paused while you wait.</p>}
     </div>
   );
 }
