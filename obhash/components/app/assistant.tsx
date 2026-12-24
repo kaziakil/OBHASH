@@ -10,6 +10,7 @@ import { Button } from "@/components/ui/button";
 import { AssistantMarkdown } from "@/components/app/assistant-markdown";
 import { OtherName } from "@/components/app/ui-bits";
 import { today } from "@/lib/portfolio/today";
+import { OTHER_ROLE_ID } from "@/lib/roles/shared";
 import { cn, langOf } from "@/lib/utils";
 import { isExamRoute, pageHref, PAGES, schemas, type AssistantContext, type AssistantMessage, type Page, type ToolName } from "@/lib/assistant/tools";
 import { useAiTextChoice } from "@/lib/profile/ai-text";
@@ -365,7 +366,7 @@ export function Assistant({ className, onClose, variant = "panel" }: { className
   const firstName = store.profile?.name?.split(" ")[0] ?? "";
   const welcome = !store.confirmedSkills.length
     ? { text: "Let's start by finding the skills you already have. Do you have a CV?", choices: ["I have a CV to add", "I don't have a CV", "Use a sample CV to try the app"] }
-    : !store.targetRoleId
+    : !store.targetRoleId || store.targetRoleId === OTHER_ROLE_ID
       ? { text: "Next, let's choose the job you're aiming for.", choices: ["Help me pick a role", "Show me the roles"] }
       : !store.baseline
         ? { text: "Your skills are in. Next is a short test to see where you stand. No AI help is allowed during it.", choices: ["What is the test like?", "How should I prepare?", "Show my skills"] }

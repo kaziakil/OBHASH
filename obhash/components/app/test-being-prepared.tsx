@@ -2,16 +2,30 @@ import Link from "next/link";
 import { Loader2 } from "lucide-react";
 import { buttonVariants } from "@/components/ui/button";
 import { PageHeader } from "@/components/app/ui-bits";
-import { NO_TEST_TEXT, NO_TEST_TITLE } from "@/lib/roles/shared";
+import { NO_TEST_TEXT, NO_TEST_TITLE, OTHER_ROLE_ID } from "@/lib/roles/shared";
 
 /** Shown instead of a test, learning path or interview for a role we have no content for yet. */
 export function TestBeingPrepared({ roleId, roleTitle, eyebrow }: { roleId: string; roleTitle?: string; eyebrow?: string }) {
+  if (roleId === OTHER_ROLE_ID) return <ChooseCloseRole />;
   return (
     <div role="status">
       <PageHeader eyebrow={eyebrow ?? roleTitle} title={NO_TEST_TITLE} intro={NO_TEST_TEXT} />
       <div className="flex flex-wrap gap-3">
         <Link href={`/roles/${roleId}`} className={buttonVariants({ size: "lg" })}>See the skills for this role</Link>
         <Link href="/cv" className={buttonVariants({ size: "lg", variant: "outline" })}>Update your CV</Link>
+      </div>
+    </div>
+  );
+}
+
+/** For "Other": it has no skills, test or lessons, so nothing is being prepared and waiting would never end. */
+export function ChooseCloseRole() {
+  return (
+    <div role="status">
+      <PageHeader title="Choose the role closest to yours" intro="You chose Other, so there are no skills, test or lessons yet. Pick a listed job that is close to the one you want. You can change it at any time, and your progress is kept." />
+      <div className="flex flex-wrap gap-3">
+        <Link href="/roles" className={buttonVariants({ size: "lg" })}>Search roles</Link>
+        <Link href="/pivots" className={buttonVariants({ size: "lg", variant: "outline" })}>See roles near my skills</Link>
       </div>
     </div>
   );

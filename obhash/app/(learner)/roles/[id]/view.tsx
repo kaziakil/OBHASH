@@ -6,8 +6,10 @@ import { useEffect, useState } from "react";
 import { ArrowDown, ArrowUp, Check, ChevronLeft, Minus, Plus, X } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { OnetCredit } from "@/components/app/onet-credit";
+import { ChooseCloseRole } from "@/components/app/test-being-prepared";
 import { PageHeader, Stat } from "@/components/app/ui-bits";
 import { applySkillOrder, moveSkill } from "@/lib/roles/order";
+import { OTHER_ROLE_ID } from "@/lib/roles/shared";
 import { cn } from "@/lib/utils";
 import { useLearnerStore } from "@/store/client/learner-store";
 import { useRole, useSkills } from "@/store/queries";
@@ -25,6 +27,7 @@ export default function RolePage() {
     if (focus) document.getElementById(focus)?.focus();
   }, [focus, skillOrder]);
 
+  if (id === OTHER_ROLE_ID) return <ChooseCloseRole />;
   if (role.isLoading) return <div role="status"><p className="text-sm text-muted-foreground">Loading…</p></div>;
   if (role.isError) {
     return (

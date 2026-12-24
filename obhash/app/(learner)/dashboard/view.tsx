@@ -67,7 +67,7 @@ export default function DashboardPage() {
               </section>
 
               <div className="grid grid-cols-2 gap-3">
-                <Stat label="Readiness" value={retest ?? r.score ?? "Not yet"} note={r.score === null ? (r.role && !r.role.hasTest ? "Test being prepared" : "Take the baseline test") : retest === null ? "From your baseline test" : `It was ${r.score} at your baseline test`} />
+                <Stat label="Readiness" value={retest ?? r.score ?? "Not yet"} note={r.score === null ? (r.role && !r.role.hasTest ? "Choose a close role first" : "Take the baseline test") : retest === null ? "From your baseline test" : `It was ${r.score} at your baseline test`} />
                 <Stat label="Lessons done" value={modules.length ? `${done.length} / ${modules.length}` : "–"} />
                 <Stat label="Time spent" value={`${total.toFixed(1)} h`} />
                 <Stat label="Weeks in plan" value={weeks || "–"} />

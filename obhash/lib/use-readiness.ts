@@ -1,6 +1,7 @@
 "use client";
 
 import { useMemo } from "react";
+import { OTHER_ROLE_ID } from "@/lib/roles/shared";
 import { cvMatch, rankGaps, readiness } from "@/lib/scoring";
 import { useLearnerStore } from "@/store/client/learner-store";
 import { usePathProgress, useRole, useRoleSkills, useSkills } from "@/store/queries";
@@ -42,8 +43,10 @@ export function useNextStep() {
   const { confirmedSkills, targetRoleId, baseline, reassessment } = useLearnerStore();
   const role = useRole(targetRoleId ?? "");
   const { path, done, left } = usePathProgress(targetRoleId ?? "");
-  if (!confirmedSkills.length) return { href: "/cv", label: "Add your CV", hint: "3 minutes" };
+  if (!confirmedSkills.length) return { href: "/cv", label: "Add your skills", hint: "From your CV, or pick them from a list. 3 minutes" };
   if (!targetRoleId) return { href: "/roles", label: "Pick a target role", hint: "See what employers ask for" };
+  // "Other" has no skills, test or lessons, so the way on is always a listed role.
+  if (targetRoleId === OTHER_ROLE_ID) return { href: "/roles", label: "Choose a close role", hint: "You need one for your test and lessons" };
   // A role without a test must never lead to one. Until the role has loaded, point at the role page too.
   if (!role.data?.hasTest) return { href: role.data === null ? "/roles" : `/roles/${targetRoleId}`, label: role.data === null ? "Choose your role again" : "See the skills for your role", hint: role.data === null ? "That role is no longer listed" : "Your test is being prepared" };
   if (!baseline) return { href: "/assessment/check", label: "Take the baseline test", hint: "About 20 minutes, AI off" };
