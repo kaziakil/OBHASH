@@ -34,12 +34,12 @@ export default function DashboardPage() {
   const modules = path?.modules ?? [];
   const goal = profile?.weeklyHours ?? 5;
   const weeks = modules.length ? Math.max(...modules.map((m) => Number(m.week.split("-").pop()))) : 0;
-  // Minutes of finished lessons spread evenly over the weeks of their block
+  // Real study time of each lesson, spread evenly over the weeks of its block
   const hours = Array.from({ length: weeks }, () => 0);
   for (const m of modules) {
-    if (!m.doneAt) continue;
+    if (!m.seconds) continue;
     const [a, b = a] = m.week.split("-").map(Number); // "1" or "2-3"
-    for (let w = a; w <= b; w++) hours[w - 1] += m.minutes / 60 / (b - a + 1);
+    for (let w = a; w <= b; w++) hours[w - 1] += m.seconds / 3600 / (b - a + 1);
   }
   const maxH = Math.max(goal * 1.2, ...hours, 1);
   const recent = [...done].sort((a, b) => b.doneAt!.localeCompare(a.doneAt!)).slice(0, 3);
@@ -71,7 +71,7 @@ export default function DashboardPage() {
               <div className="grid grid-cols-2 gap-3">
                 <Stat label="Readiness" value={retest ?? r.score ?? "Not yet"} note={r.score === null ? (r.role && !r.role.hasTest ? "Choose a close role first" : "Take the baseline test") : retest === null ? "From your baseline test" : comparable ? `It was ${r.score} at your baseline test` : "From your re-assessment"} />
                 <Stat label="Lessons done" value={modules.length ? `${done.length} / ${modules.length}` : "–"} />
-                <Stat label="Time spent" value={`${total.toFixed(1)} h`} />
+                <Stat label="Time spent" value={minutes < 60 ? `${Math.round(minutes)} min` : `${total.toFixed(1)} h`} />
                 <Stat label="Weeks in plan" value={weeks || "–"} />
               </div>
         </aside>
@@ -93,7 +93,7 @@ export default function DashboardPage() {
                       ))}
                     </div>
                   )}
-                  {weeks > 0 && total === 0 && <p className="mt-2 text-xs text-muted-foreground">No study time yet. Your bars fill in as you finish lessons.</p>}
+                  {weeks > 0 && total === 0 && <p className="mt-2 text-xs text-muted-foreground">No study time yet. Your bars fill in while you read lessons.</p>}
                   <div className="mt-1 flex gap-2 text-center text-xs text-muted-foreground" aria-hidden>
                     {hours.map((_, i) => <span key={i} className="flex-1">W{i + 1}</span>)}
                   </div>

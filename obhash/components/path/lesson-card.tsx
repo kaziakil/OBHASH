@@ -3,11 +3,13 @@
 import { useId, useRef, useState } from "react";
 import Link from "next/link";
 import { ChevronDown } from "lucide-react";
+import { LessonCheck } from "@/components/path/lesson-check";
 import { LessonText } from "@/components/path/lesson-text";
 import { Badge } from "@/components/ui/badge";
 import { Button, buttonVariants } from "@/components/ui/button";
 import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
+import { useStudyTime } from "@/lib/use-study-time";
 import { cn } from "@/lib/utils";
 import { useLessonProgress, useReportLesson } from "@/store/queries";
 import type { PathModule } from "@/store/types";
@@ -25,13 +27,24 @@ export function LessonCard({ lesson: m, startOpen }: { lesson: PathModule; start
   const isDone = !!m.doneAt;
   const text = draft ?? m.reflection;
   const unsaved = text.trim() !== m.reflection;
+  useStudyTime(m.id, open);
+  /** The quick check has to come before "done" */
+  const needsCheck = !isDone && !m.passed && !!m.quiz;
+  const goToCheck = () => {
+    setChosen(true);
+    requestAnimationFrame(() => requestAnimationFrame(() => {
+      const h = document.querySelector<HTMLElement>(`[data-lesson-check="${m.id}"]`);
+      h?.scrollIntoView({ block: "start" }); h?.focus({ preventScroll: true });
+    }));
+  };
+  // This lesson closes and the next one opens, so go to its row: the next lesson starts right below it.
+  const toNext = () => requestAnimationFrame(() => { title.current?.scrollIntoView({ block: "start" }); title.current?.focus({ preventScroll: true }); });
   /** Also saves a note that was typed but not saved yet, because the lesson closes. */
   const toggleDone = (fromEnd = false) => {
     setChosen(null);
     save.mutate({ lessonId: m.id, done: !isDone, ...(unsaved && { reflection: text.trim() }) }, { onSuccess: () => {
       setDraft(null);
-      // This lesson closes and the next one opens, so go to its row: the next lesson starts right below it.
-      if (fromEnd) requestAnimationFrame(() => { title.current?.scrollIntoView({ block: "start" }); title.current?.focus({ preventScroll: true }); });
+      if (fromEnd) toNext();
     } });
   };
 
@@ -47,8 +60,8 @@ export function LessonCard({ lesson: m, startOpen }: { lesson: PathModule; start
             </span>
           </button>
         </h3>
-        <Button size="sm" variant={isDone ? "secondary" : "default"} aria-pressed={isDone} disabled={save.isPending} onClick={() => toggleDone()}>
-          {isDone ? "Done" : "Mark done"}<span className="sr-only">: {m.title}</span>
+        <Button size="sm" variant={isDone ? "secondary" : "default"} aria-pressed={needsCheck ? undefined : isDone} disabled={save.isPending} onClick={() => (needsCheck ? goToCheck() : toggleDone())}>
+          {isDone ? "Done" : needsCheck ? "Quick check" : "Mark done"}<span className="sr-only">: {m.title}</span>
         </Button>
       </div>
       {save.isError && <p role="alert" className="px-4 pb-3 text-sm text-destructive">{save.error.message}</p>}
@@ -77,8 +90,9 @@ export function LessonCard({ lesson: m, startOpen }: { lesson: PathModule; start
             {m.reflection && !unsaved ? "Saved" : "Save"}<span className="sr-only"> your note on {m.title}</span>
           </Button>
           {/* Again at the end, so a reader does not have to scroll back up */}
-          {!isDone && <Button size="sm" className="ml-2" disabled={save.isPending} onClick={() => toggleDone(true)}>Mark done<span className="sr-only">: {m.title}</span></Button>}
+          {!isDone && !needsCheck && <Button size="sm" className="ml-2" disabled={save.isPending} onClick={() => toggleDone(true)}>Mark done<span className="sr-only">: {m.title}</span></Button>}
         </div>
+        {needsCheck && <LessonCheck lesson={m} beforeSend={() => { if (unsaved) save.mutate({ lessonId: m.id, reflection: text.trim() }, { onSuccess: () => setDraft(null) }); }} onPassed={() => { setChosen(null); toNext(); }} />}
         <div className="border-t pt-3 text-xs text-muted-foreground" aria-live="polite">
           {m.reported ? <p>Thank you. You reported a problem with this lesson.</p> : (
             <p>Is something wrong or unclear here?{" "}

@@ -6,8 +6,9 @@ import type {
 /**
  * Goes up when tests are scored in a new way. Scores from different versions must not be compared.
  * 1: written answers counted by length. 2: written answers checked against the scoring notes (lib/assessment/mark.ts).
+ * 3: short, partly right answers get the points they cover (MARKING_RULES in lib/assessment/written.ts).
  */
-export const SCORING_VERSION = 2;
+export const SCORING_VERSION = 3;
 
 const WEIGHT = { core: 3, important: 2, useful: 1 } as const;
 

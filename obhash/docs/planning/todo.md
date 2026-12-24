@@ -25,7 +25,7 @@ In this order:
 1. **Release the tested branch** (next section). Until then the live re-test repeats 11 of its 18 baseline questions, and no learning links show.
 2. **Decide about AI capacity.** The free model allows 5 requests a minute for the whole app. That is enough for a demo, not for a class. The second free model (Flint) is no longer used for anything a learner waits for: it gave no usable questions in 17 tries.
 3. **Try it on real devices:** a voice and a video interview with a real microphone and camera, on a computer, an Android phone and an iPhone.
-4. **Compare the AI's marks with a person's** on 30 test answers and 30 interview answers. Marking is strict: short answers that are partly right can get 0.
+4. **Compare the AI's marks with a person's** on 30 test answers and 30 interview answers. On 48 made-up answers (`npm run check:marking`) the AI finds 53 of the 71 points a person would give and gives none wrongly. It still misses a second or third point in one short sentence. The marks for these samples were written by AI, so a person has to check them first.
 5. **Check the prepared questions for guessing:** the right option is the shortest one in 45% of them (chance is 25%).
 6. **Open the public result page** (step 5), after item 4.
 
@@ -33,11 +33,11 @@ In this order:
 
 Needs the owner's yes, because it changes the live database. In this order:
 
-- [ ] Make a Neon backup branch
-- [ ] `npm run db:deploy`: 2 migrations that only add tables and columns (`20261224033944_mark_written_answers`, `20261224040243_question_checks`)
+- [x] Make a Neon backup branch
+- [x] `npm run db:deploy`: 2 migrations that only add tables and columns (`20261224033944_mark_written_answers`, `20261224040243_question_checks`)
 - [ ] Deploy the code
-- [ ] `npm run db:seed -- --confirm-production`: swaps 13 questions of the handwritten test and loads the 307 prepared sets. Used questions are taken out of use, never deleted
-- [ ] Open `/api/jobs/links` once with the cron secret, so that learning links show the same day
+- [x] `npm run db:seed -- --confirm-production`: swaps 13 questions of the handwritten test and loads the 307 prepared sets. Used questions are taken out of use, never deleted
+- [x] Open `/api/jobs/links` once with the cron secret, so that learning links show the same day
 - [ ] Take one test on the live site and wait for its score
 
 ## Manual work: what AI does now, and what is left
@@ -139,7 +139,7 @@ Code: `lib/assessment/generate.ts`. Original plan: [on-demand-questions-plan.md]
 - [x] Keep the clock on the server, show one question at a time, and mix the order of questions and options
 - [x] Save results to the learner's account
 - [x] Have AI check written answers against the scoring notes (`lib/assessment/mark.ts`). Old baselines are marked again before the re-test
-- [ ] Make marking fairer for short answers that are partly right
+- [ ] Make marking fairer for short answers that are partly right. Seen again with the live database: "I would check if the website was broken" got 0 of 3
 - [ ] Decide what happens when someone writes a crisis phrase to drop a hard question from the score
 - [x] Limit retakes on the server: one baseline and one re-test for each role
 - [x] Ask for the baseline before the re-test on the server too
@@ -165,7 +165,7 @@ Live since 24 Dec 2026. Junior Data Analyst has prepared lessons. For other role
 - [x] Save path progress and portfolio to the account
 - [ ] Save settings to the account. Most still stay in one browser
 - [ ] Have AI check its own lessons, as it does for questions, and a person only the ones it doubts
-- [ ] Make "Mark done" mean something: today 9 clicks open the re-test. AI could check a short practice answer first
+- [x] Make "Mark done" mean something: a quick check with 2 or 3 questions ends each lesson, and study time is the time a lesson was really open. AI writes the questions for new lessons and has to answer them itself before they are used
 - [ ] After the re-test, use its results for the path and the next step. Both still use the baseline
 - [ ] Decide what learners without a path should do: 294 of 922 roles have none on purpose
 
@@ -197,6 +197,8 @@ Built, but switched off (`SHARING_OPEN`) until written answers are marked proper
 - [x] Take emails, phone and ID numbers, links, full names and labelled private lines out of chat messages and CV text before the AI gets them (`npm run check:private`). Best effort: private details without a label can stay in
 - [x] Check consent on the server before reading or storing a CV, and ask separately before keeping the file
 - [x] Release the third privacy round: live on 24 Dec 2026
+- [x] Read a CV without line breaks correctly: one job became three (`npm run check:cv-reading`)
+- [ ] The CV model refuses after a few requests a minute, then the free one takes over. Try it with several learners at once
 - [ ] Decide: a refresh loses pasted CV text that was not read yet. Keeping it means storing it before the learner agrees
 - [ ] Record the choice to keep a CV file with a date. Decide what happens to an old file when a new CV is read without the box
 - [ ] Automatic deletion of old data: not now (decided on 23 Dec 2026)

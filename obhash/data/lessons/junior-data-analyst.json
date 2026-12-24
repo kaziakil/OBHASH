@@ -27,7 +27,27 @@
             "Now try `WHERE cost < 50`. It returns rows 1 and 4. Row 2 is missing because its cost is unknown. Mention that when you share the result."
           ],
           "mistake": "Mixing `AND` and `OR` without parentheses. `AND` is worked out first, so `shop = 'Station' OR shop = 'Harbour' AND status = 'done'` also returns the open Station repair. Write `(shop = 'Station' OR shop = 'Harbour') AND status = 'done'` to get only row 5.",
-          "minutes": 12
+          "minutes": 12,
+          "quiz": [
+            {
+              "prompt": "How do you find the rows where cost has no value?",
+              "options": [
+                "`WHERE cost IS NULL`",
+                "`WHERE cost = NULL`",
+                "`WHERE cost = 0`"
+              ],
+              "answerIndex": 0
+            },
+            {
+              "prompt": "A query has no `ORDER BY`. In which order do the rows come back?",
+              "options": [
+                "Always by id",
+                "In any order",
+                "Lowest value first"
+              ],
+              "answerIndex": 1
+            }
+          ]
         },
         {
           "id": "2e8d28b4-f7c7-4d18-a91d-9c4b80ba12d1",
@@ -49,7 +69,27 @@
             "Asha matches two loans: 2 loans, 21 days. Chen matches one: 1 loan, 5 days. Ben matches none, but stays in the list: 0 loans, 0 days."
           ],
           "mistake": "Adding up a column from the 'one' side after a join. Asha appears twice in the joined rows, so `SUM(m.fee)` gives 50, but the real total of the fees is 40. Add up `fee` from `members` alone, before you join.",
-          "minutes": 15
+          "minutes": 15,
+          "quiz": [
+            {
+              "prompt": "You want every member in the list, also those without a loan. What do you write after `FROM members m`?",
+              "options": [
+                "`LEFT JOIN loans l`",
+                "`JOIN loans l`",
+                "`HAVING loans l`"
+              ],
+              "answerIndex": 0
+            },
+            {
+              "prompt": "After that join, how do you get 0 loans for a member who has none?",
+              "options": [
+                "`COUNT(*)`",
+                "`COUNT(l.id)`",
+                "`SUM(m.fee)`"
+              ],
+              "answerIndex": 1
+            }
+          ]
         }
       ],
       "practice": {
@@ -82,7 +122,27 @@
             "Query 3: add `HAVING SUM(d.boxes) >= 40` between `GROUP BY` and `ORDER BY`. Alder and Birch remain.",
             "Sentence: 'Birch shows 45 boxes, but one of its two deliveries has no box count, so the real total may be higher.'"
           ]
-        }
+        },
+        "quiz": [
+          {
+            "prompt": "Which deliveries does query 1 return, in order?",
+            "options": [
+              "3, then 2",
+              "2, then 3",
+              "3, 2 and 6"
+            ],
+            "answerIndex": 0
+          },
+          {
+            "prompt": "Why may the total of 45 boxes for Birch be too low?",
+            "options": [
+              "One of its deliveries was late",
+              "Birch has only two deliveries",
+              "One of its deliveries has no box count"
+            ],
+            "answerIndex": 2
+          }
+        ]
       },
       "links": [
         {
@@ -121,7 +181,27 @@
             "Without the dollar signs, `C3` would be `=B3*E2`. `E2` is empty, which counts as 0 here, so the tax would be 0. No error appears, only a wrong number."
           ],
           "mistake": "Typing the rate inside every formula, such as `=B2*0.1`. When the rate changes, you have to find and edit each formula, and it is easy to miss one. Put the rate in one labelled cell and point to it with `$E$1`.",
-          "minutes": 10
+          "minutes": 10,
+          "quiz": [
+            {
+              "prompt": "`C2` holds `=B2*$E$1`. Why does the lesson put dollar signs in it?",
+              "options": [
+                "So the result is shown as money",
+                "So it still points to E1 when copied",
+                "So nobody can change the formula"
+              ],
+              "answerIndex": 1
+            },
+            {
+              "prompt": "Where should a tax rate go that many formulas use?",
+              "options": [
+                "In one labelled cell",
+                "Inside every formula",
+                "In a note next to the sheet"
+              ],
+              "answerIndex": 0
+            }
+          ]
         },
         {
           "id": "6ea5639d-ba0e-4bdc-8f7b-78ce1e470294",
@@ -144,7 +224,27 @@
             "Check: North is 380 and South is 170. Together that is 550, the same as `=SUM(C2:C6)`."
           ],
           "mistake": "Putting the parts of `SUMIFS` in the wrong order. The column to add comes first in `SUMIFS`, but last in the older `SUMIF`. Say it aloud as you type: 'add this, where this column is that'.",
-          "minutes": 15
+          "minutes": 15,
+          "quiz": [
+            {
+              "prompt": "What comes first inside `SUMIFS`?",
+              "options": [
+                "The value to look for",
+                "The column to add up",
+                "The column to test"
+              ],
+              "answerIndex": 1
+            },
+            {
+              "prompt": "You changed the source data of a PivotTable. What do you do next?",
+              "options": [
+                "Nothing, it updates while you type",
+                "Build it again from the start",
+                "Choose Refresh"
+              ],
+              "answerIndex": 2
+            }
+          ]
         }
       ],
       "practice": {
@@ -179,7 +279,27 @@
             "Check: 122 + 83 = 205, and `=SUM(E2:E7)` is also 205.",
             "Lookup: `=XLOOKUP(H3,A2:A7,D2:D7,\"Not in list\")`. Tea gives 2. Plates gives Not in list. If your app has no `XLOOKUP`, use `=IFERROR(INDEX(D2:D7,MATCH(H3,A2:A7,0)),\"Not in list\")`. The 0 asks for an exact match."
           ]
-        }
+        },
+        "quiz": [
+          {
+            "prompt": "Which items show Reorder?",
+            "options": [
+              "Mugs and Kettle only",
+              "Mugs, Kettle and Lamp",
+              "Paper, Mugs and Lamp"
+            ],
+            "answerIndex": 1
+          },
+          {
+            "prompt": "What is the value of the whole list?",
+            "options": [
+              "205",
+              "122",
+              "83"
+            ],
+            "answerIndex": 0
+          }
+        ]
       },
       "links": [
         {
@@ -218,7 +338,27 @@
             "Nothing has been changed yet, but you know which three questions to send."
           ],
           "mistake": "Filling blanks with 0 to make them go away. Blank means 'not known', and 0 means 'none'. For the values 4, 6 and blank, the average of the known values is 5. With 0 it becomes about 3.3. Leave the cell blank and report how many are missing.",
-          "minutes": 10
+          "minutes": 10,
+          "quiz": [
+            {
+              "prompt": "What is the first thing to do with a file you receive?",
+              "options": [
+                "Fill the blank cells with 0",
+                "Keep the original and work on a copy",
+                "Remove the largest values"
+              ],
+              "answerIndex": 1
+            },
+            {
+              "prompt": "An order has a quantity of -2. What do you do?",
+              "options": [
+                "Delete the row",
+                "Mark it and ask, it may be a return",
+                "Change it to 2"
+              ],
+              "answerIndex": 1
+            }
+          ]
         },
         {
           "id": "9501a50e-b172-4c3b-acca-4192f2e060b5",
@@ -241,7 +381,27 @@
             "Log: '4 rows. 1 kept, 2 changed from kg, 1 without a unit, waiting for an answer.' The parts add up: 1 + 2 + 1 = 4."
           ],
           "mistake": "Using 'replace all' on part of a word. Replacing `S` with `Small` also changes `South` into `Smallouth`. Match the whole cell, or use a mapping table, and look at the list of different values again afterwards.",
-          "minutes": 12
+          "minutes": 12,
+          "quiz": [
+            {
+              "prompt": "Why use a mapping table for names such as `Lrg` and `Large`?",
+              "options": [
+                "It shows every decision in one place",
+                "It makes the file smaller",
+                "It sorts the names for you"
+              ],
+              "answerIndex": 0
+            },
+            {
+              "prompt": "A weight says `950` without a unit. What does the lesson do with it?",
+              "options": [
+                "Writes 950 grams",
+                "Leaves it blank and marks the row",
+                "Multiplies it by 1,000"
+              ],
+              "answerIndex": 1
+            }
+          ]
         }
       ],
       "practice": {
@@ -277,7 +437,27 @@
             "Status: write `Delivered` as delivered. Parcel 5 has no status, so it stays blank.",
             "A good question: 'Parcel 4 has a weight of -3 kg and parcel 7 has 1500 without a unit. What should they be?'"
           ]
-        }
+        },
+        "quiz": [
+          {
+            "prompt": "What is the average weight of the parcels you can trust?",
+            "options": [
+              "1550 g",
+              "2558 g",
+              "2170 g"
+            ],
+            "answerIndex": 2
+          },
+          {
+            "prompt": "Which two parcels have a weight you can't trust?",
+            "options": [
+              "3 and 5",
+              "4 and 7",
+              "4 and 6"
+            ],
+            "answerIndex": 1
+          }
+        ]
       },
       "links": [
         {
@@ -312,7 +492,27 @@
             "Write the numbers at the ends of the bars and remove the grid lines. Use this title: 'Login problems cause almost half of our tickets'. 48 of 100 is 48%, so 'almost half' is fair."
           ],
           "mistake": "Keeping the order the tool gives you, which is often alphabetical. The reader then has to search for the largest bar. Sort by value, and choose another order only when the groups have a natural one.",
-          "minutes": 10
+          "minutes": 10,
+          "quiz": [
+            {
+              "prompt": "What should you write down before you open a chart menu?",
+              "options": [
+                "The colours you want",
+                "The question, in one sentence",
+                "The name of the file"
+              ],
+              "answerIndex": 1
+            },
+            {
+              "prompt": "How do you sort bars for causes such as Login and Refund?",
+              "options": [
+                "From largest to smallest",
+                "By the alphabet",
+                "In the order of the file"
+              ],
+              "answerIndex": 0
+            }
+          ]
         },
         {
           "id": "47a6bc85-fbe9-4b63-a2e0-f1e226c69472",
@@ -335,7 +535,27 @@
             "Draw two bars, 3% and 6%, starting at 0. Colour shop B and leave shop A grey. Title: 'Shop B gets twice as many complaints per order'. Note: 'One month. A: 12 of 400 orders. B: 9 of 150 orders.'"
           ],
           "mistake": "Putting two different scales on one chart, one on the left and one on the right. Where the lines cross depends only on the scales you picked, but readers see a meaning in it. Draw two small charts, one above the other, with the same time axis.",
-          "minutes": 12
+          "minutes": 12,
+          "quiz": [
+            {
+              "prompt": "Shop A has 12 complaints on 400 orders, shop B has 9 on 150. Which shop does worse for its size?",
+              "options": [
+                "Shop B",
+                "Shop A",
+                "They are the same"
+              ],
+              "answerIndex": 0
+            },
+            {
+              "prompt": "Why should colour never carry the message alone?",
+              "options": [
+                "Colours make a file load slowly",
+                "Some readers can't tell certain colours apart",
+                "Colours are only for titles"
+              ],
+              "answerIndex": 1
+            }
+          ]
         }
       ],
       "practice": {
@@ -372,7 +592,27 @@
             "Note: 'Only 20 people started Design, so a few people change this number a lot.'",
             "By count, Spreadsheets and Databases each lost 20 people and Design only 11. That shows where most people left, not which course loses the largest share."
           ]
-        }
+        },
+        "quiz": [
+          {
+            "prompt": "Which course loses the largest share of its learners?",
+            "options": [
+              "Spreadsheets",
+              "Databases",
+              "Design"
+            ],
+            "answerIndex": 2
+          },
+          {
+            "prompt": "What share of the learners in Databases left?",
+            "options": [
+              "20%",
+              "40%",
+              "60%"
+            ],
+            "answerIndex": 1
+          }
+        ]
       },
       "links": [
         {
@@ -406,7 +646,27 @@
             "Test: 250 + 330 = 580, the same as the four rows in the file."
           ],
           "mistake": "Letting the tool add up numbers that are only labels, such as a year or an order number. A 'total year' of 8,120 means nothing. In Power BI, open the menu of that field and choose Don't summarize.",
-          "minutes": 12
+          "minutes": 12,
+          "quiz": [
+            {
+              "prompt": "What do you do in the Power Query Editor?",
+              "options": [
+                "Tidy the columns and rows",
+                "Choose the colours of the page",
+                "Send the report to others"
+              ],
+              "answerIndex": 0
+            },
+            {
+              "prompt": "Power BI adds up the years in your table. What do you choose in the menu of that field?",
+              "options": [
+                "Don't summarize",
+                "Average",
+                "Close & Apply"
+              ],
+              "answerIndex": 0
+            }
+          ]
         },
         {
           "id": "3f246d93-35cc-49e6-87a8-bc15dea5e227",
@@ -429,7 +689,27 @@
             "With `Margin = DIVIDE(SUM(Sales[Profit]), SUM(Sales[Revenue]))`, the report shows 20%, 50% and a total of 22.7%. If you save the margin as a column and let the tool average it, the total shows 35%."
           ],
           "mistake": "Connecting two tables on a column that repeats in both. The tool can no longer tell which row describes the thing, and totals become hard to trust. Before you connect tables, check that the key appears only once in the table that describes things.",
-          "minutes": 15
+          "minutes": 15,
+          "quiz": [
+            {
+              "prompt": "How do you work out a margin for several shops together?",
+              "options": [
+                "Take the average of the shops' margins",
+                "Add up profit and revenue first, then divide",
+                "Use the margin of the largest shop"
+              ],
+              "answerIndex": 1
+            },
+            {
+              "prompt": "In the usual relationship, how often is each `ProductID` found in Products?",
+              "options": [
+                "Twice",
+                "As often as it was sold",
+                "Once"
+              ],
+              "answerIndex": 2
+            }
+          ]
         }
       ],
       "practice": {
@@ -465,7 +745,27 @@
             "The page: a card with the total margin (21%) and one with the total revenue (300). Below them, two bars with the margin of each category. Title: 'Bakery keeps 37.5% of its revenue as profit, Drinks only 10%'.",
             "The average of 37.5% and 10% is 23.75%. The real total is 21%, because Drinks has more of the revenue and so pulls the total towards its own margin."
           ]
-        }
+        },
+        "quiz": [
+          {
+            "prompt": "What is the total margin?",
+            "options": [
+              "21%",
+              "23.75%",
+              "37.5%"
+            ],
+            "answerIndex": 0
+          },
+          {
+            "prompt": "Which table is the 'one' side?",
+            "options": [
+              "Sales",
+              "Products",
+              "Neither of them"
+            ],
+            "answerIndex": 1
+          }
+        ]
       },
       "links": [
         {
@@ -504,7 +804,27 @@
             "A useful summary: 'Both take 5 days on average. Courier A is always within one day of that. Courier B took anything from 1 to 9 days.' For a promise to customers, A is the safer choice in these ten parcels."
           ],
           "mistake": "Averaging averages. If a group of 10 has a mean of 2 and a group of 90 has a mean of 4, the overall mean is not 3. It is (10 x 2 + 90 x 4) / 100 = 3.8. Go back to the sums and counts.",
-          "minutes": 12
+          "minutes": 12,
+          "quiz": [
+            {
+              "prompt": "What is the median of 4, 5, 5, 6 and 30?",
+              "options": [
+                "5",
+                "10",
+                "26"
+              ],
+              "answerIndex": 0
+            },
+            {
+              "prompt": "A rate goes from 10% to 12%. How much did it rise?",
+              "options": [
+                "By 2%",
+                "By 12 percentage points",
+                "By 2 percentage points"
+              ],
+              "answerIndex": 2
+            }
+          ]
         },
         {
           "id": "4e45ec64-641c-45ff-a0d1-090edfc833c1",
@@ -525,7 +845,27 @@
             "Suppose a random sample of 400 also gives 56%. The square root of 400 is 20, so the margin is about 1 / 20 = 5 points. The range is 51% to 61%, all above 50%. Now 'probably more than half' is fair."
           ],
           "mistake": "Ranking tiny groups by percentage. In a team of 4, one person is 25 points. In a team of 100, one person is 1 point. The smallest groups therefore tend to land at the top and at the bottom of such lists. Show the counts, and set a minimum size before you rank.",
-          "minutes": 12
+          "minutes": 12,
+          "quiz": [
+            {
+              "prompt": "What is the rough margin for a random sample of 100 people?",
+              "options": [
+                "About 1 point",
+                "About 50 points",
+                "About 10 points"
+              ],
+              "answerIndex": 2
+            },
+            {
+              "prompt": "56% of 100 people say yes. Why is 'most customers want it' not safe yet?",
+              "options": [
+                "56 is less than 100",
+                "Nobody was asked twice",
+                "The range goes below 50%"
+              ],
+              "answerIndex": 2
+            }
+          ]
         }
       ],
       "practice": {
@@ -560,7 +900,27 @@
             "Survey: 40 / 64 = 62.5%. The square root of 64 is 8, so the margin is about 1 / 8 = 12.5 points. The range is 50% to 75%. It only just reaches 50%, so 'probably more than half' is fair, but not 'certainly'.",
             "Summary: 'Callers usually wait about 5 minutes at Desk A and 9 at Desk B. Desk A had one wait of 30 minutes, which we should look into. Of 64 callers we asked, 62.5% were satisfied, give or take 12.5 points. We have only five calls for each desk, so please treat the comparison as a first look.'"
           ]
-        }
+        },
+        "quiz": [
+          {
+            "prompt": "Which desk has the shorter typical wait?",
+            "options": [
+              "Desk A",
+              "Desk B",
+              "They are the same"
+            ],
+            "answerIndex": 0
+          },
+          {
+            "prompt": "What percentage of the callers were satisfied?",
+            "options": [
+              "40%",
+              "62.5%",
+              "64%"
+            ],
+            "answerIndex": 1
+          }
+        ]
       },
       "links": []
     },
@@ -588,7 +948,27 @@
             "`df[(df[\"hours\"] > 2) & (df[\"paid\"] >= 40)]` keeps one row: room C, 5 hours, 50 paid. Room B is left out, because a missing value never passes a test such as `> 2`."
           ],
           "mistake": "Writing `and` between two tests. pandas stops with an error, because `and` can't compare whole columns. Use `&`, and keep the parentheses: `(df[\"hours\"] > 2) & (df[\"paid\"] >= 40)`.",
-          "minutes": 15
+          "minutes": 15,
+          "quiz": [
+            {
+              "prompt": "What does `df.isna().sum()` show?",
+              "options": [
+                "How many values are missing in each column",
+                "The total of each column",
+                "The number of rows and columns"
+              ],
+              "answerIndex": 0
+            },
+            {
+              "prompt": "How do you join two tests on a DataFrame, so that both must pass?",
+              "options": [
+                "With the word `and`",
+                "With a comma between them",
+                "With `&`, each test in parentheses"
+              ],
+              "answerIndex": 2
+            }
+          ]
         },
         {
           "id": "6c7d4097-b677-4026-b092-de90360199c7",
@@ -613,7 +993,27 @@
             "Check: `len(full) == len(df)` is `True`, so no row was lost or repeated."
           ],
           "mistake": "Using `errors=\"coerce\"` and moving on. A value such as '1 200' silently becomes missing, and the total is too low. First list the bad values: `df[pd.to_numeric(df[\"minutes\"], errors=\"coerce\").isna()]` shows the rows that are empty or can't be read.",
-          "minutes": 15
+          "minutes": 15,
+          "quiz": [
+            {
+              "prompt": "What does `errors=\"coerce\"` do with a value it can't read as a number?",
+              "options": [
+                "Turns it into 0",
+                "Deletes the row",
+                "Turns it into `NaN`"
+              ],
+              "answerIndex": 2
+            },
+            {
+              "prompt": "In `merge`, what does `how=\"left\"` do?",
+              "options": [
+                "Keeps every row of the first table",
+                "Keeps only rows with a match",
+                "Sorts the rows by the first column"
+              ],
+              "answerIndex": 0
+            }
+          ]
         }
       ],
       "practice": {
@@ -647,7 +1047,27 @@
             "`trips.groupby(\"courier\")[\"parcels\"].sum()` gives Kit 36, Lou 17 and Max 0. Max's only trip has no number of parcels, so 0 means 'not known'. `trips.groupby(\"courier\")[\"parcels\"].count()` shows 0 values for Max.",
             "`trips.merge(areas, on=\"courier\", how=\"left\", validate=\"many_to_one\")` has 6 rows. Max has no area."
           ]
-        }
+        },
+        "quiz": [
+          {
+            "prompt": "Whose total number of parcels is misleading?",
+            "options": [
+              "Kit",
+              "Lou",
+              "Max"
+            ],
+            "answerIndex": 2
+          },
+          {
+            "prompt": "How many trips have 10 parcels or more and took more than 60 minutes?",
+            "options": [
+              "Two",
+              "One",
+              "Three"
+            ],
+            "answerIndex": 1
+          }
+        ]
       },
       "links": [
         {
@@ -687,7 +1107,27 @@
             "A fair sentence for now: 'The page is being opened. We don't know yet if it solves problems.'"
           ],
           "mistake": "Answering a different question because its data is easier to get. Views are easy to count, and problems solved are not. If you use a stand-in, say so: 'We measured views, which only shows that people opened the page.'",
-          "minutes": 10
+          "minutes": 10,
+          "quiz": [
+            {
+              "prompt": "'The page had 900 views.' What is this?",
+              "options": [
+                "An explanation",
+                "An observation",
+                "A recommendation"
+              ],
+              "answerIndex": 1
+            },
+            {
+              "prompt": "What should you check first about a claim?",
+              "options": [
+                "Who agrees with it",
+                "What would prove it wrong",
+                "What supports it"
+              ],
+              "answerIndex": 1
+            }
+          ]
         },
         {
           "id": "ec6e0380-4efa-4100-b0e4-5b256a6a9575",
@@ -710,7 +1150,27 @@
             "The better question is now: why did orders from regular customers fall from 80 to 40? A look at the average alone would have missed it."
           ],
           "mistake": "Stopping at the first reason that fits. Several reasons can fit the same numbers. Before you report one, name the strongest other reason and say what speaks against it. If you can't, call your reason 'possible', not 'the cause'.",
-          "minutes": 12
+          "minutes": 12,
+          "quiz": [
+            {
+              "prompt": "An average falls, but no single group falls. What probably happened?",
+              "options": [
+                "The data was deleted",
+                "The size of the groups changed",
+                "Every customer spent less"
+              ],
+              "answerIndex": 1
+            },
+            {
+              "prompt": "Which two reasons are often forgotten?",
+              "options": [
+                "The data is wrong, and the mix changed",
+                "The price rose, and the shop closed",
+                "The weather, and the holidays"
+              ],
+              "answerIndex": 0
+            }
+          ]
         }
       ],
       "practice": {
@@ -747,7 +1207,27 @@
             "More data: the same months of last year, or a test in which some randomly chosen guests are offered the card and others are not.",
             "Reply: 'You are right that card holders visit twice as often. They already did so before the card. Since then, both groups have grown by about 5%, so I can't see a clear effect of the card yet. Three months and 50 card holders are not much, so I am not certain. Before we spend more, I suggest a small test with randomly chosen guests.'"
           ]
-        }
+        },
+        "quiz": [
+          {
+            "prompt": "How often did card holders visit before the card, compared with other guests?",
+            "options": [
+              "Just as often",
+              "Half as often",
+              "Already twice as often"
+            ],
+            "answerIndex": 2
+          },
+          {
+            "prompt": "By about how much did both groups grow?",
+            "options": [
+              "50%",
+              "5%",
+              "100%"
+            ],
+            "answerIndex": 1
+          }
+        ]
       },
       "links": []
     }

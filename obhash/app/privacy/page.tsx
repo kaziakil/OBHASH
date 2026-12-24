@@ -24,7 +24,7 @@ export default function Privacy() {
         <li>Integrity signals during tests that count: how many times you left the test window or pasted text. We do not use your webcam in tests. Older results can still hold a note that says so.</li>
         <li>Dates we need as a record: when you agreed that we may read your CV and which text you agreed to, when you took that back, when you said you are 16 or older, and when you closed your account.</li>
         <li>Your work samples, if you add them to your portfolio: a title, what you did, skills, a date and a link. We do not open or check the link.</li>
-        <li>Your learning progress: which lessons you marked done and when, what you wrote about them, and which lessons you reported. This is saved to your account.</li>
+        <li>Your learning progress: which lessons you finished and when, when you passed their quick checks, how long you had each lesson open, what you wrote about them, and which lessons you reported. This is saved to your account.</li>
         <li>Which test questions you reported and when, and for which roles you were the first to ask for a test and when.</li>
         <li>How much help you used from the coach: for each practice task, the highest kind of help, how many answers you tried and how many messages you sent on the last day you used it. We do not save what you write to the coach, or its replies.</li>
         <li>Your settings. These stay in your browser, except your choice about saving assistant chats, which is saved to your account.</li>

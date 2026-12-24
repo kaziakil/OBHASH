@@ -167,6 +167,12 @@ export interface PathModule {
   checklist: string[];
   /** False until a person has read it */
   reviewed: boolean;
+  /** The quick check, without the answers. Null while it has none: then the learner marks the lesson done without it */
+  quiz: { prompt: string; options: string[] }[] | null;
+  /** Every answer of the quick check was right once */
+  passed: boolean;
+  /** How long the learner had it open, in use */
+  seconds: number;
   /** When the learner marked it done */
   doneAt: string | null;
   reflection: string;

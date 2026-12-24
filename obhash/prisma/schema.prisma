@@ -419,6 +419,8 @@ model Lesson {
   checklist  String[]
   /// [{ level, text }] for practice lessons: the coach's prepared steps (plan 2)
   coachSteps Json?
+  /// The quick check: [{ prompt, options, answerIndex }]. Empty until AI has written it (lib/path/quiz-write.ts). The answers never go to the browser.
+  quiz       Json?
   /// published | hidden | retired
   status     String           @default("published")
   /// Empty means no person has reviewed it
@@ -431,18 +433,29 @@ model Lesson {
 
 /// Where lesson writing stands for a skill. Works like AssessmentPrep
 model LessonPrep {
-  skillId    String    @id
+  skillId      String    @id
   /// generating | ready | failed
-  status     String
-  leaseUntil DateTime?
-  failures   Int       @default(0)
-  updatedAt  DateTime  @updatedAt
+  status       String
+  leaseUntil   DateTime?
+  failures     Int       @default(0)
+  /// The quick checks are written after the lessons: not before this time, and at most 3 times
+  quizAfter    DateTime?
+  quizFailures Int       @default(0)
+  /// Questions that are written but not checked yet, by lesson id
+  quizDraft    Json?
+  updatedAt    DateTime  @updatedAt
 }
 
 model LessonProgress {
   learnerId  String
   lessonId   String
   doneAt     DateTime?
+  /// When every answer of the quick check was right. Kept when the learner marks the lesson as not done.
+  passedAt   DateTime?
+  /// How long the lesson was open on the learner's screen while they used it
+  seconds    Int            @default(0)
+  /// When time was last added, so that no more time is added than has passed
+  timedAt    DateTime?
   reflection String?
   /// Set when the learner reports a problem. One report for each learner
   reportedAt DateTime?

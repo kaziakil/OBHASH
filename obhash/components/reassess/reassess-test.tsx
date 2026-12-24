@@ -63,7 +63,7 @@ export function ReassessTest({ test: t, skillName }: Props) {
       <div className="grid gap-4 md:grid-cols-[1fr_200px]">
         <section className="border bg-card p-4 sm:p-6" aria-labelledby={q && !waiting ? "q-prompt" : undefined}>
           {waiting || !q ? (
-            <QuestionBeingWritten number={index + 1} failed={t.session?.status === "failed"} />
+            <QuestionBeingWritten number={index + 1} waiting={waiting} failed={t.session?.status === "failed"} />
           ) : (<>
           <p className="text-xs uppercase tracking-wide text-muted-foreground">
             {skillName(q.skillId)} · {q.type === "mcq" ? "Multiple choice" : q.type === "short" ? "Short answer" : "Practical"} · {q.points} {q.points === 1 ? "point" : "points"}

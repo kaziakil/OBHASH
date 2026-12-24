@@ -7,6 +7,7 @@ import { CoachChat } from "@/components/coach/coach-chat";
 import { TaskPicker } from "@/components/coach/task-picker";
 import { Button, buttonVariants } from "@/components/ui/button";
 import { PAGE_TITLE_ID, PageHeader } from "@/components/app/ui-bits";
+import { useStudyTime } from "@/lib/use-study-time";
 import { useLearnerStore } from "@/store/client/learner-store";
 import { useCoach, useOpenTest } from "@/store/queries";
 
@@ -52,6 +53,7 @@ function CoachInner() {
 
 function Task({ lessonId, onError }: { lessonId: string; onError: () => void }) {
   const task = useCoach(lessonId);
+  useStudyTime(lessonId, !!task.data);
   if (task.isPending) return <Loading />;
   if (task.data === null) return <TaskPicker missing />;
   if (!task.data) return (

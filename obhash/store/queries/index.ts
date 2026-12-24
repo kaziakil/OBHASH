@@ -8,7 +8,7 @@ import type { NameChoice } from "@/lib/uplift/shared";
 import { buildSkillIndex } from "@/lib/skills/match";
 import {
   getAssessment, prepareAssessment, getCoach, getJobs, getOrders, getPath,
-  getNearRoles, getOpenTest, getRole, getSkills, getTestResults, searchRoles, getUplift, reportLesson, reportTestQuestion, rewriteSummary, saveLessonProgress, shareUplift, stopSharingUplift,
+  answerLessonCheck, getNearRoles, getOpenTest, getRole, getSkills, getTestResults, searchRoles, getUplift, reportLesson, reportTestQuestion, rewriteSummary, saveLessonProgress, shareUplift, stopSharingUplift,
 } from "@/store/api";
 import { useLearnerStore } from "@/store/client/learner-store";
 import { queryKeys } from "@/store/queries/keys";
@@ -78,7 +78,7 @@ export function usePathProgress(roleId: string) {
     return {
       /** Undefined while loading, null when the role has no path */
       path: data, loading: isPending && !isError, done,
-      minutes: done.reduce((n, m) => n + m.minutes, 0),
+      minutes: (data?.modules ?? []).reduce((n, m) => n + m.seconds, 0) / 60,
       left: Math.max(0, (data?.needed ?? 0) - done.length),
     };
   }, [data, isPending, isError]);
@@ -100,6 +100,18 @@ export function useLessonProgress() {
     onSuccess: (_, { lessonId, done, reflection }) => {
       edit(lessonId, { ...(done !== undefined && { doneAt: done ? new Date().toISOString() : null }), ...(reflection !== undefined && { reflection: reflection.trim() }) });
       return refresh(); // the server decides if the re-assessment is open now
+    },
+  });
+}
+/** Answers a lesson's quick check. With every answer right the lesson is done. */
+export function useLessonCheck() {
+  const { edit, refresh } = useEditLesson();
+  return useMutation({
+    mutationFn: answerLessonCheck,
+    onSuccess: ({ passed }, { lessonId }) => {
+      if (!passed) return;
+      edit(lessonId, { passed: true, doneAt: new Date().toISOString() });
+      void refresh(); // the next lesson opens without waiting for this
     },
   });
 }

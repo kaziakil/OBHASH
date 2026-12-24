@@ -1,0 +1,105 @@
+{
+ "about": "Made-up CVs in different layouts, with the jobs and education a person finds in them, to test CV reading (npm run check:cv-reading). No real people.",
+ "cvs": [
+  {
+   "name": "one line, from the live test",
+   "text": "Test Learner. Education: Diploma in Business Studies, Example College, 2024 to 2026. Work: Shop assistant, Example Store, 2025. Counted stock each week in Microsoft Excel and made a simple sales chart. Project: Class survey of 40 students. Collected answers in a spreadsheet, removed double entries and presented the averages to the class. Skills: Microsoft Excel, customer service, teamwork, English and Bangla.",
+   "jobs": [
+    "Shop assistant"
+   ],
+   "education": [
+    "Diploma"
+   ]
+  },
+  {
+   "name": "normal lines",
+   "text": "Example Person\n\nExperience\nWaiter, Example Cafe, 2023 - 2024\nServed guests and handled the till.\nDelivery rider, Example Foods, 2022\n\nEducation\nHSC, Example School, 2022\n\nSkills\nCustomer service, cash handling",
+   "jobs": [
+    "Waiter",
+    "Delivery rider"
+   ],
+   "education": [
+    "HSC"
+   ]
+  },
+  {
+   "name": "no jobs, only projects",
+   "text": "Example Person | Education: B.Sc. in Computer Science, Example University, 2023 - 2027 | Projects: Library app: built with React and SQLite. Weather bot: Python script | Skills: Python, React, SQL",
+   "jobs": [],
+   "education": [
+    "B.Sc"
+   ]
+  },
+  {
+   "name": "bullets",
+   "text": "EXAMPLE PERSON\n• Work experience: Office assistant at Example Ltd (Jan 2024 - Present). Filed papers and answered calls.\n• Education: SSC, Example High School, 2021\n• Languages: Bangla, English",
+   "jobs": [
+    "Office assistant"
+   ],
+   "education": [
+    "SSC"
+   ]
+  },
+  {
+   "name": "project named as job line",
+   "text": "Work Experience\nIntern, Example Media, 2025\nWrote posts for social media\n\nPersonal Projects\nSchool magazine website\nDesigned the pages with HTML and CSS\n\nEducation\nA levels, Example College, 2025",
+   "jobs": [
+    "Intern"
+   ],
+   "education": [
+    "A level"
+   ]
+  },
+  {
+   "name": "two degrees one line",
+   "text": "Education: MBA, Example Business School, 2024; BBA, Example University, 2022. Experience: Sales officer, Example Bank, 2022 to 2024. Opened accounts and called customers. Certifications: Google Analytics",
+   "jobs": [
+    "Sales officer"
+   ],
+   "education": [
+    "MBA",
+    "BBA"
+   ]
+  },
+  {
+   "name": "no headings",
+   "text": "I am a student at Example Polytechnic, doing a diploma in electronics since 2024. Last summer I worked as a helper in Example Repair Shop and fixed phones. I know soldering and Microsoft Word.",
+   "jobs": [
+    "helper"
+   ],
+   "education": [
+    "diploma"
+   ]
+  },
+  {
+   "name": "work after education",
+   "text": "Example Person. Objective: a first job in an office. Education: Higher secondary, Example College, 2023. Internship: Data entry intern, Example NGO, 2024. Typed 200 forms a day. Training: Microsoft Office course, 40 hours.",
+   "jobs": [
+    "Data entry intern"
+   ],
+   "education": [
+    "Higher secondary"
+   ]
+  },
+  {
+   "name": "same job twice in the text",
+   "text": "Experience: Teacher, Example Coaching Centre, 2023 - 2025. Taught maths to class 8. Education: B.A. in English, Example College, 2023. Skills: teaching, Microsoft PowerPoint. References: available.",
+   "jobs": [
+    "Teacher"
+   ],
+   "education": [
+    "B.A"
+   ]
+  },
+  {
+   "name": "word 'project' inside a job",
+   "text": "Work: Site supervisor, Example Builders, 2020 - 2024. Led a project of 12 houses. Education: Diploma in Civil Engineering, Example Institute, 2019. Skills: AutoCAD, reading drawings",
+   "jobs": [
+    "Site supervisor"
+   ],
+   "education": [
+    "Diploma"
+   ]
+  }
+ ]
+}

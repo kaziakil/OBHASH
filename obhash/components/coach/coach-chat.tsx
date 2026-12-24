@@ -117,7 +117,7 @@ export function CoachChat({ task, onFailed }: { task: CoachTask; onFailed: () =>
               </p>
             </div>
           </section>
-          {canExplain && <p className="text-sm">Finished the task? <Link href="/path" className="text-primary underline underline-offset-2">Mark it done on your learning path</Link>.</p>}
+          {canExplain && <p className="text-sm">Finished the task? <Link href="/path" className="text-primary underline underline-offset-2">Finish it on your learning path</Link>.</p>}
         </div>
         <CoachSide usage={usage} links={task.links} />
       </div>

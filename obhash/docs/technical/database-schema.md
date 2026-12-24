@@ -249,6 +249,7 @@ erDiagram
         String practice "optional"
         String_list checklist
         Json coachSteps "optional"
+        Json quiz "optional"
         String status
         DateTime reviewedAt "optional"
         DateTime createdAt
@@ -258,12 +259,18 @@ erDiagram
         String status
         DateTime leaseUntil "optional"
         Int failures
+        DateTime quizAfter "optional"
+        Int quizFailures
+        Json quizDraft "optional"
         DateTime updatedAt
     }
     LessonProgress {
         String learnerId PK, FK
         String lessonId PK, FK
         DateTime doneAt "optional"
+        DateTime passedAt "optional"
+        Int seconds
+        DateTime timedAt "optional"
         String reflection "optional"
         DateTime reportedAt "optional"
         DateTime updatedAt
@@ -347,7 +354,7 @@ erDiagram
 | `AssessmentQuestion`, `AssessmentPrep` | Test questions for each role, and how far the writing is. `npm run db:seed` loads the Junior Data Analyst test, and form A for 307 more roles. AI writes the rest. `checkState` says if AI agreed with the answer without seeing the key. A question with `retiredAt` is never handed out again, but old tests and results still use it |
 | `QuestionReport`, `RoleStart` | Test questions a learner reported, and the roles they were the first to start a test for (daily limit) |
 | `Lesson`, `LessonPrep`, `Resource` | Lessons for each skill, how far the writing is, and links to free resources. An empty `reviewedAt` means no person has reviewed the lesson |
-| `LessonProgress`, `CoachUse` | Which lessons a learner finished or reported, and how much coach help they used on each lesson |
+| `LessonProgress`, `CoachUse` | Which lessons a learner finished or reported, whether the quick check was passed, how long the lesson was open and in use, and how much coach help they used on each lesson |
 | `InterviewQuestion`, `InterviewSession` | Interview questions for each role, and a learner's text, voice and video interviews: points covered and score, not the answers |
 | `PortfolioItem` | Work the learner added to their portfolio |
 | `UpliftReport` | The before and after scores of a learner for one role. An empty `publicId` means it is not shared |

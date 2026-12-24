@@ -74,7 +74,7 @@ export default function PathPage() {
         eyebrow={role.data ? `Built from your top gaps · ${role.data.title}` : "Built from your top gaps"}
         title="Your learning path"
         intro={noGaps ? "You scored 70 or more on every skill for this role, so there are no gaps to close." + (reassessment ? "" : " The re-assessment is open when you are ready.")
-          : modules.length ? "Open a lesson, read it, then mark it done. Start at the top: your biggest gap comes first." : undefined}
+          : modules.length ? "Open a lesson, read it, then answer its quick check. Start at the top: your biggest gap comes first." : undefined}
         actions={reassessment
           ? <Link href="/uplift" className={buttonVariants()}>See my uplift report</Link>
           : unlocked
