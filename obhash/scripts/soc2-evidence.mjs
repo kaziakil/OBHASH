@@ -39,8 +39,10 @@ function run(name, script) {
 
 function audit() {
   const name = "Known security problems in packages";
+  // "npm run" hands down a personal "allow-scripts" setting, and "npm audit" then refuses to start.
+  const env = Object.fromEntries(Object.entries(process.env).filter(([k]) => !/^npm_config_allow[_-]scripts$/i.test(k)));
   let report;
-  try { report = JSON.parse(spawnSync("npm", ["audit", "--package-lock-only", "--json"], { encoding: "utf8", maxBuffer: 1e8 }).stdout); } catch { /* below */ }
+  try { report = JSON.parse(spawnSync("npm", ["audit", "--package-lock-only", "--json"], { encoding: "utf8", maxBuffer: 1e8, env }).stdout); } catch { /* below */ }
   if (!report?.metadata?.vulnerabilities) return add(name, "fail", "the audit service did not answer");
   const n = report.metadata.vulnerabilities;
   const serious = new Map();
