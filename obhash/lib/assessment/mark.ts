@@ -5,6 +5,8 @@ import { logAiError } from "@/lib/ai/log";
 import { NEMOTRON, pickModel } from "@/lib/ai/rate-limit";
 import { logAiRequest } from "@/lib/ai/request-log";
 import { concernIn } from "@/lib/ai/safety";
+import { countedQuestions } from "@/lib/assessment/blind-check";
+import { FORM_SIZE } from "@/lib/assessment/plan";
 import { fullQuestions } from "@/lib/assessment/server";
 import { forMarking, readMarks, rubricPoints, type ToMark } from "@/lib/assessment/written";
 import type { Prisma } from "@/lib/generated/prisma/client";
@@ -198,7 +200,7 @@ export async function markBaselineAgain(learnerId: string, roleId: string): Prom
   ]);
   // Questions AI wrote after the learner had submitted don't count. Loaded ones (their ids are not random) were always there.
   const at = s.submittedAt, late = new Set(dates.filter((d) => d.createdAt > at && /^[0-9a-f-]{36}$/.test(d.id)).map((d) => d.id));
-  const { sheet } = firstMarks(questions.filter((q) => !late.has(q.id) || s.questionIds.includes(q.id)), s.answers as AssessmentAnswers);
+  const { sheet } = firstMarks(countedQuestions(questions.filter((q) => !late.has(q.id) || s.questionIds.includes(q.id)), s.questionIds, FORM_SIZE.A), s.answers as AssessmentAnswers);
   await db().testSession.updateMany({
     where: { id: s.id, OR: [{ marking: null }, { marking: "done" }] },
     data: { marking: "waiting", sheet: json(sheet), integrity: base.integrity as Prisma.InputJsonObject, markAfter: null, markTries: 0 },

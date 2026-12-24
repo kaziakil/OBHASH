@@ -54,15 +54,16 @@ export async function getSkills(): Promise<Skill[]> {
 export async function getAssessment(roleId: string, form: "A" | "B" = "A"): Promise<AssessmentInfo | null> {
   const res = await fetch(`/api/assessment/${encodeURIComponent(roleId)}?form=${form}`);
   if (res.status === 404) return null;
-  if (res.status === 403) throw new Error((await res.json().catch(() => null))?.error ?? "Take the baseline test first.");
+  if (res.status === 403 || res.status === 429) throw new Error((await res.json().catch(() => null))?.error ?? "Take the baseline test first.");
   if (!res.ok) throw new Error("The test is not available right now.");
   const info: AssessmentInfo = await res.json();
   // Nothing written and writing stopped: screens say "being prepared"
   return info.status === "failed" && !info.written[form] ? null : info;
 }
-/** Starts writing the role's questions if it has none; resolves once the first few exist (or another request is writing them) */
-export async function prepareAssessment(roleId: string): Promise<void> {
-  await fetch(`/api/assessment/${encodeURIComponent(roleId)}/prepare`, { method: "POST" }).catch(() => null);
+/** Starts writing the role's questions if it has none; resolves once the first few exist (or another request is writing them). False when the server said no or can't be reached. */
+export async function prepareAssessment(roleId: string): Promise<boolean> {
+  const res = await fetch(`/api/assessment/${encodeURIComponent(roleId)}/prepare`, { method: "POST" }).catch(() => null);
+  return !!res?.ok;
 }
 
 /** A failed test-session request. status is the HTTP status (0 when the network failed). */
@@ -105,6 +106,10 @@ export async function saveTestAnswer(id: string, n: number, answer: string | num
 /** Adds time near the end of the test */
 export async function extendTestSession(id: string): Promise<TestSessionState> {
   return (await testRequest<TestSessionState>(`${sessionUrl(id)}/extend`, { method: "POST" })).body;
+}
+/** Tells us that something is wrong with question n */
+export async function reportTestQuestion(id: string, n: number): Promise<void> {
+  await testRequest(`${sessionUrl(id)}/report`, { method: "POST", body: { n } });
 }
 /** Ends the test. The result comes back at once, or later (getTestResults) when AI has to check written answers */
 export async function submitTestSession(id: string, integrity: AssessmentResult["integrity"]): Promise<SubmitReply> {

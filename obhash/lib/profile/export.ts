@@ -32,6 +32,8 @@ export async function exportAccount(user: SessionUser) {
         coachUses: { omit: { learnerId: true }, orderBy: { updatedAt: "asc" } },
         interviews: { omit: { learnerId: true }, orderBy: { startedAt: "asc" } },
         upliftReports: { omit: { learnerId: true }, orderBy: { createdAt: "asc" } },
+        questionReports: { select: { createdAt: true, question: { select: { roleId: true, prompt: true } } }, orderBy: { createdAt: "asc" } }, // only questions they were shown
+        roleStarts: { omit: { learnerId: true }, orderBy: { startedAt: "asc" } },
         pushDevices: { select: { endpoint: true, createdAt: true }, orderBy: { createdAt: "asc" } }, // the keys are secrets
       },
     }),
@@ -47,7 +49,7 @@ export async function exportAccount(user: SessionUser) {
   const erased = new Set((await db().aiTextErase.findMany({
     where: { requestId: { in: aiLogs.flatMap((l) => (l.textTable ? [l.id] : [])) }, doneAt: { not: null } }, select: { requestId: true },
   })).map((e) => e.requestId));
-  const { skills = [], testResults = [], testSessions = [], reminder = null, pushDevices = [], portfolio = [], lessonProgress = [], coachUses = [], interviews = [], upliftReports = [], ...profile } = row ?? {};
+  const { skills = [], testResults = [], testSessions = [], reminder = null, pushDevices = [], portfolio = [], lessonProgress = [], coachUses = [], interviews = [], upliftReports = [], questionReports = [], roleStarts = [], ...profile } = row ?? {};
   const roles = [...new Set(testResults.map((r) => r.roleId))];
   const forms = new Map(await Promise.all(roles.map(async (id) => [id, await fullQuestions(id)] as const)));
   const results = testResults.map((r) => ({ ...r, answersInWords: inWords(forms.get(r.roleId)?.[r.form as "A" | "B"] ?? [], r.answers as Record<string, string | number>) }));
@@ -66,7 +68,7 @@ export async function exportAccount(user: SessionUser) {
   return {
     signIn: { id: user.id, name: user.name, email: user.email, photo: user.image ?? null, createdAt: user.createdAt },
     profile: row && profile, skills, testResults: results, testSessions: sessions, reminder, reminderDevices: pushDevices,
-    portfolio, lessonProgress, coachUses, interviews, upliftReports, contactMessages, aiRequests, storedCvFiles: files,
+    portfolio, lessonProgress, coachUses, interviews, upliftReports, questionReports, roleStarts, contactMessages, aiRequests, storedCvFiles: files,
   };
 }
 

@@ -23,9 +23,10 @@ const Loading = () => <div role="status"><p className="text-sm text-muted-foregr
 function CoachInner() {
   const lessonId = useSearchParams().get("lesson") ?? "";
   const test = useOpenTest();
+  const locked = !!test.data && !test.data.timeUp;
   const roleId = useLearnerStore((s) => s.targetRoleId);
   // The chat, the lock and another task replace each other while the learner is on the page. Lost focus goes to the new title.
-  const view = test.isPending ? "" : test.data === undefined ? "error" : test.data ? "locked" : `task ${lessonId}`;
+  const view = test.isPending ? "" : test.data === undefined ? "error" : locked ? "locked" : `task ${lessonId}`;
   const before = useRef("");
   useEffect(() => {
     if (before.current && view && before.current !== view && document.activeElement === document.body) document.getElementById(PAGE_TITLE_ID)?.focus();
@@ -39,7 +40,7 @@ function CoachInner() {
       <p role="alert" className="text-sm">We couldn&rsquo;t check if you have a test open. <button type="button" onClick={() => test.refetch()} className="text-primary underline underline-offset-2">Try again</button></p>
     </>
   );
-  if (test.data) return (
+  if (test.data && locked) return (
     <div>
       <div role="status"><PageHeader title="The coach is locked" intro="You have a test open. The coach comes back when you submit it or the time runs out." /></div>
       {test.data.roleId === roleId && <Link href={test.data.form === "A" ? "/assessment" : "/reassess"} className={buttonVariants()}>Go back to your test</Link>}

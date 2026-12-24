@@ -107,9 +107,9 @@ export interface AssessmentInfo {
   written: { A: number; B: number };
 }
 /** A question as the test session shows it: no answer key or rubric */
-export type TestQuestion = Omit<Question, "answerIndex" | "rubric">;
+export type TestQuestion = Omit<Question, "answerIndex" | "rubric"> & { /** The learner reported a problem with it */ reported?: boolean };
 /** A test that can still take answers */
-export type OpenTest = { roleId: string; form: "A" | "B" };
+export type OpenTest = { roleId: string; form: "A" | "B"; /** Its time ran out before it was handed in. Opening it hands it in. */ timeUp?: boolean };
 
 /** A learner's test in progress, kept on the server. Positions are 0-based. */
 export interface TestSessionState {

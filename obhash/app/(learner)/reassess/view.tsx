@@ -152,8 +152,8 @@ export default function ReassessPage() {
       />
       {resume && (
         <div role="status" className="mb-4 flex flex-wrap items-center justify-between gap-3 border border-primary bg-primary/5 p-4 text-sm">
-          <p><strong>Your test is still open and the clock may be running.</strong> Your answers so far are saved.</p>
-          <button type="button" onClick={() => setStarted(true)} className={buttonVariants()}>Continue your test</button>
+          <p>{openTest.data?.timeUp ? <><strong>The time for this test ran out while you were away.</strong> Your saved answers still count. The button below hands them in.</> : <><strong>Your test is still open and the clock may be running.</strong> Your answers so far are saved.</>}</p>
+          <button type="button" onClick={() => setStarted(true)} className={buttonVariants()}>{openTest.data?.timeUp ? "Hand in my answers" : "Continue your test"}</button>
         </div>
       )}
       <div role="status" className="mb-4 border border-primary/40 bg-primary/5 p-3 text-sm">
@@ -184,7 +184,7 @@ export default function ReassessPage() {
         </Table>
       </div>
       <button type="button" onClick={() => setStarted(true)} className={buttonVariants({ size: "lg" })}>
-        {resume ? "Continue your test" : "Start re-assessment"}
+        {resume ? (openTest.data?.timeUp ? "Hand in my answers" : "Continue your test") : "Start re-assessment"}
       </button>
       <p className="mt-2 text-xs text-muted-foreground">{resume ? "" : "Timer starts when you click. "}When {EXTEND_MINUTES} minutes are left you can add {EXTEND_MINUTES} more, as often as you need. You can take this test once. Tab switches and pastes are counted and shown on your report.</p>
     </div>

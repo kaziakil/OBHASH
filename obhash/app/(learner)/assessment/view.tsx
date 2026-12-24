@@ -8,7 +8,7 @@ import { Button, buttonVariants } from "@/components/ui/button";
 import { Dialog, DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogTitle } from "@/components/ui/dialog";
 import { Textarea } from "@/components/ui/textarea";
 import { PageHeader } from "@/components/app/ui-bits";
-import { QuestionTitle, TimeWarning } from "@/components/app/test-a11y";
+import { QuestionTitle, ReportQuestion, TimeWarning } from "@/components/app/test-a11y";
 import { MissingContent, QuestionBeingWritten } from "@/components/app/test-being-prepared";
 import { BeingMarked, TestSafeReply } from "@/components/app/being-marked";
 import { SignInToTest } from "@/components/reassess/reassess-test";
@@ -65,6 +65,7 @@ export default function AssessmentPage() {
   // A role without questions must never start a test, even when this address is opened directly.
   if (t.blocked?.status === 404) return <MissingContent roleId={targetRoleId} loading={false} what="the test" />;
   if (t.blocked?.status === 409) return <><PageHeader title="Baseline test" intro={t.blocked.message} /><Link href="/assessment/check" className={buttonVariants()}>See your tests</Link></>;
+  if (t.blocked?.status === 429) return <><PageHeader title="Baseline test" intro={t.blocked.message} /><Link href="/roles" className={buttonVariants()}>Choose a role</Link></>;
   if (t.blocked) return <><PageHeader title="Baseline test" /><p role="alert" className="text-sm text-destructive">{t.blocked.message}</p></>;
   if (t.phase === "starting" || !t.session) return <><PageHeader title="Baseline test" /><div role="status"><p className="text-sm text-muted-foreground">Loading the test…</p></div></>;
 
@@ -121,7 +122,7 @@ export default function AssessmentPage() {
               {q.type !== "mcq" && <p className="mt-2 text-xs text-muted-foreground">AI checks what your answer covers after you submit. Length does not count. Leave out private details.</p>}
             </div>
           )}
-
+          <ReportQuestion key={q.id} sessionId={t.session.sessionId} n={index} reported={q.reported} />
           </>)}
 
           <div className="mt-6 flex flex-wrap items-center gap-2">

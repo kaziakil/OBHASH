@@ -75,7 +75,7 @@ export default function IntegrityCheckPage() {
         title="Integrity check"
         intro="Your score is only worth something if it is clearly your own work. Here is exactly what we check during the test. Nothing here fails you on its own; it is shown next to your score."
       />
-      <div role="status">{resume && <p className="mb-4 border border-primary bg-primary/5 p-4 text-sm"><strong>Your test is still open and the clock may be running.</strong> Your answers so far are saved.</p>}</div>
+      <div role="status">{resume && <p className="mb-4 border border-primary bg-primary/5 p-4 text-sm">{openTest.data?.timeUp ? <><strong>The time for this test ran out while you were away.</strong> Your saved answers still count. The button below hands them in.</> : <><strong>Your test is still open and the clock may be running.</strong> Your answers so far are saved.</>}</p>}</div>
       <section aria-labelledby="rec" className="border bg-card">
         <h2 id="rec" className="border-b p-4 text-sm font-semibold">What we record</h2>
         <ul>
@@ -95,7 +95,7 @@ export default function IntegrityCheckPage() {
         <strong>Time:</strong> the test has {FORM_SIZE.A} questions, takes about {DURATION_MINUTES} minutes, and the clock starts when you do. When {EXTEND_MINUTES} minutes are left you can add {EXTEND_MINUTES} more, as often as you need.
       </p>
       <div className="mt-4 flex flex-wrap items-center gap-3">
-        <Button size="lg" onClick={start} disabled={starting}>{resume ? "Continue your test" : "I understand, start the test"}</Button>
+        <Button size="lg" onClick={start} disabled={starting}>{resume ? (openTest.data?.timeUp ? "Hand in my answers" : "Continue your test") : "I understand, start the test"}</Button>
         <span className="text-sm text-muted-foreground">After the test you will see every signal we recorded.</span>
       </div>
     </div>

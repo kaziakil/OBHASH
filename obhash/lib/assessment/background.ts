@@ -33,8 +33,8 @@ export function continueInBackground(roleId: string, req: Request, budgetMs = (R
   after(async () => {
     // Someone else holds the lease: they hand over when they finish, so don't start a second chain.
     if (!(await generate(roleId, { budgetMs }))) return;
-    const { status, questions } = await prepState(roleId).catch(() => ({ status: "failed" as const, questions: { A: 0, B: 0 } }));
-    if (status !== "generating" || !nextBatch(questions)) return;
+    const state = await prepState(roleId).catch(() => null);
+    if (!state || !(state.checkDue || (state.status === "generating" && nextBatch(state.questions)))) return;
     // The relay only has to start; it answers at once and does the work in its own after().
     await fetch(`${base}/api/assessment/${encodeURIComponent(roleId)}/continue`, {
       method: "POST",

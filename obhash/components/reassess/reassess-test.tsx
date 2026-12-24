@@ -10,7 +10,7 @@ import {
 } from "@/components/ui/dialog";
 import { PageHeader } from "@/components/app/ui-bits";
 import { QuestionBeingWritten } from "@/components/app/test-being-prepared";
-import { QuestionTitle, TimeWarning } from "@/components/app/test-a11y";
+import { QuestionTitle, ReportQuestion, TimeWarning } from "@/components/app/test-a11y";
 import { cn } from "@/lib/utils";
 import type { useTestSession } from "@/store/queries/test-session";
 
@@ -101,6 +101,7 @@ export function ReassessTest({ test: t, skillName }: Props) {
               <p className="mt-2 text-xs text-muted-foreground">AI checks what your answer covers after you submit. Length does not count. Leave out private details.</p>
             </div>
           )}
+          {t.session && <ReportQuestion key={q.id} sessionId={t.session.sessionId} n={index} reported={q.reported} />}
           </>)}
           <div className="mt-6 flex flex-wrap justify-between gap-2">
             <Button variant="outline" onClick={() => void t.goTo(index - 1)} disabled={index === 0 || t.busy || scoring}>Previous</Button>

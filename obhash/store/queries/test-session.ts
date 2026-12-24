@@ -131,7 +131,7 @@ export function useTestSession({ roleId, form, enabled, onResult }: Options) {
     try {
       const next = await extendTestSession(s.sessionId);
       apply(next);
-      setFrozenMs((f) => (f === null ? null : f + Date.parse(next.deadline) - Date.parse(s.deadline)));
+      setFrozenMs((f) => (f === null ? null : Date.parse(next.deadline) - Date.parse(next.serverNow)));
       return Date.parse(next.deadline) - Date.parse(next.serverNow);
     } catch (e) {
       setError((e as Error).message);

@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import { Button } from "@/components/ui/button";
 import { EXTEND_MINUTES } from "@/lib/assessment/plan";
+import { useReportQuestion } from "@/store/queries";
 
 /** The question text. Takes focus when the learner moves to another question, so a screen reader reads out its number and text. */
 export function QuestionTitle({ id, number, total, moves, questionId, className, children }: { id: string; number: number; total: number; moves: number; questionId: string; className?: string; children: React.ReactNode }) {
@@ -11,6 +12,28 @@ export function QuestionTitle({ id, number, total, moves, questionId, className,
     if (moves > 0) ref.current?.focus();
   }, [moves, questionId]);
   return <h2 ref={ref} tabIndex={-1} className={className}><span className="sr-only">{`Question ${number} of ${total}. `}</span><span id={id}>{children}</span></h2>;
+}
+
+/**
+ * Reports a question without leaving it: no dialog, the button keeps the focus, and the answer and clock are not touched.
+ * It never says if the report was right, because that could help in the test. Give it the question's id as its key.
+ */
+export function ReportQuestion({ sessionId, n, reported }: { sessionId: string; n: number; reported?: boolean }) {
+  const report = useReportQuestion();
+  const done = reported || report.isSuccess;
+  return (
+    <div className="mt-4 flex flex-wrap items-center gap-x-3 gap-y-1 text-xs text-muted-foreground">
+      <button
+        type="button"
+        aria-disabled={done || report.isPending}
+        onClick={() => { if (!done && !report.isPending) report.mutate({ sessionId, n }); }}
+        className="underline underline-offset-2 outline-none focus-visible:ring-3 focus-visible:ring-ring/50 aria-disabled:no-underline"
+      >
+        {done ? "Question reported" : "Report this question"}
+      </button>
+      <span aria-live="polite">{done ? "Thank you. We will check it. Go on with your test." : report.isError ? "We couldn't send this. Try again." : ""}</span>
+    </div>
+  );
 }
 
 /**

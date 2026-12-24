@@ -4,9 +4,11 @@ import { after } from "next/server";
 import { SAFE_REPLY } from "@/lib/ai/safety";
 import { auth } from "@/lib/auth/server";
 import { continueInBackground } from "@/lib/assessment/background";
+import { countedQuestions, nextUp, readyToServe } from "@/lib/assessment/blind-check";
 import { firstMarks, hasBaseline, markBaselineAgain, markSession, mayReplace, resultOf, waitingTests, type Marker } from "@/lib/assessment/mark";
-import { fullQuestions, testInfo } from "@/lib/assessment/server";
-import { DURATION_MINUTES, EXTEND_MINUTES, NO_BASELINE, OLD_BASELINE, type Form, type PrepStatus } from "@/lib/assessment/plan";
+import { mayStartRole, NEW_ROLES_MESSAGE } from "@/lib/assessment/limit";
+import { fullQuestions, testInfo, type StoredQuestion } from "@/lib/assessment/server";
+import { DURATION_MINUTES, EXTEND_MINUTES, FORM_SIZE, NO_BASELINE, OLD_BASELINE, type Form, type PrepStatus } from "@/lib/assessment/plan";
 import { reassessLock, startLessons } from "@/lib/path/server";
 import { db } from "@/lib/prisma";
 import type { Prisma, TestSession } from "@/lib/generated/prisma/client";
@@ -66,39 +68,43 @@ type Answers = Record<string, string | number>;
 const answersOf = (s: TestSession) => (s.answers ?? {}) as Answers;
 const orderOf = (s: TestSession) => (s.optionOrder ?? {}) as Record<string, number[]>;
 
-async function formQuestions(roleId: string, form: Form): Promise<Question[]> {
+async function formQuestions(roleId: string, form: Form): Promise<StoredQuestion[]> {
   return (await fullQuestions(roleId))[form];
 }
 
-/** Writing status for the role; restarts a stalled writer when a request is at hand */
-async function roleStatus(roleId: string, req?: Request): Promise<{ status: PrepStatus; total: Record<Form, number>; written: Record<Form, number> } | null> {
+/** Writing status for the role; restarts a stalled writer when a request is at hand. `starter`: the learner who may be the first to ask for this role. */
+async function roleStatus(roleId: string, req?: Request, starter?: string): Promise<{ status: PrepStatus; total: Record<Form, number>; written: Record<Form, number> } | null> {
   const info = await testInfo(roleId);
   if (!info) return null;
+  if (starter && !info.started && !(await mayStartRole(starter, roleId))) throw new HttpError(429, NEW_ROLES_MESSAGE);
   let status = info.status;
-  if (req && ((status === "generating" && info.leaseFree) || info.retryable)) {
+  if (req && (((status === "generating" || info.checkDue) && info.leaseFree) || info.retryable)) {
     continueInBackground(roleId, req);
     if (info.retryable) status = "generating";
   }
   return { status, total: info.expected, written: info.written };
 }
 
+/** When the time is up. While the learner waits for a question that is still being written, the clock stands still. */
+const deadlineOf = (s: TestSession, now = Date.now()): number => s.deadline.getTime() + (s.waitingSince ? Math.max(0, now - s.waitingSince.getTime()) : 0);
+
 export async function stateOf(s: TestSession, req?: Request): Promise<SessionState> {
   const r = await roleStatus(s.roleId, req);
   const form = s.form as Form;
   const answers = answersOf(s);
-  const now = new Date();
+  const now = new Date(), deadline = deadlineOf(s, now.getTime());
   return {
     sessionId: s.id, roleId: s.roleId, form, total: r?.total[form] ?? s.questionIds.length,
-    deadline: s.deadline.toISOString(), serverNow: now.toISOString(), unlocked: s.unlocked,
+    deadline: new Date(deadline).toISOString(), serverNow: now.toISOString(), unlocked: s.unlocked,
     answered: s.questionIds.flatMap((q, n) => (q in answers ? [n] : [])),
-    expired: !s.submittedAt && now.getTime() > s.deadline.getTime(), status: r?.status ?? "failed",
+    expired: !s.submittedAt && now.getTime() > deadline, status: r?.status ?? "failed",
   };
 }
 
 /** POST /session: resume the open sitting for role+form, or start one */
 export async function openSession(roleId: string, form: Form, req: Request): Promise<SessionState> {
   const { learnerId: learner, ageConfirmed } = await learnerId();
-  const r = await roleStatus(roleId, req);
+  const r = await roleStatus(roleId, req, learner);
   if (!r) throw new HttpError(404, "This role has no test.");
   if (r.status === "failed" && !r.written[form]) throw new HttpError(404, "This test could not be written. Try again later.");
   if (form === "B") {
@@ -139,7 +145,7 @@ function shuffle<T>(a: T[]): T[] {
   return b;
 }
 
-type Served = { n: number; question: Omit<Question, "answerIndex" | "rubric">; answer: string | number | null };
+type Served = { n: number; question: Omit<Question, "answerIndex" | "rubric"> & { reported?: boolean }; answer: string | number | null };
 
 /** The learner-facing question at position n, mcq options in this learner's order */
 function present(s: TestSession, q: Question, n: number): Served {
@@ -164,13 +170,17 @@ export async function questionAt(id: string, n: number, req: Request): Promise<{
     if (n < s.questionIds.length) {
       const q = byId.get(s.questionIds[n]);
       if (!q) throw new HttpError(404, "Question not found.");
-      return { waiting: false, served: present(s, q, n), state: await stateOf(s) };
+      const served = present(s, q, n);
+      served.question.reported = !!(await db().questionReport.findUnique({ where: { learnerId_questionId: { learnerId: learner, questionId: q.id } }, select: { learnerId: true } }));
+      return { waiting: false, served, state: await stateOf(s) };
     }
     // Positions are assigned in order; unlocked never runs ahead of questionIds by more than one.
     if (n > s.questionIds.length) throw new HttpError(403, "Answer the current question first.");
     const used = new Set(s.questionIds);
     const last = n === total - 1;
-    const pool = questions.filter((q) => !used.has(q.id) && (last || q.type !== "practical"));
+    const open = questions.filter((q) => !q.retired && !used.has(q.id));
+    const complete = (r?.written[form] ?? 0) >= total;
+    const pool = readyToServe(nextUp(open, last, complete), Date.now());
     if (!pool.length) {
       const waitingSince = s.waitingSince ?? new Date();
       if (!s.waitingSince) await db().testSession.updateMany({ where: { id: s.id, waitingSince: null }, data: { waitingSince } });
@@ -200,7 +210,7 @@ export async function saveAnswer(id: string, n: number, answer: string | number 
   const { learnerId: learner } = await learnerId();
   for (let attempt = 0; attempt < 4; attempt++) {
     const s = await ownSession(id, learner);
-    if (s.submittedAt || Date.now() > s.deadline.getTime() + GRACE_MS) throw new HttpError(409, "Time is up.");
+    if (s.submittedAt || Date.now() > deadlineOf(s) + GRACE_MS) throw new HttpError(409, "Time is up.");
     if (n >= s.unlocked || n >= s.questionIds.length) throw new HttpError(403, "Answer the current question first.");
     const qid = s.questionIds[n];
     const q = (await formQuestions(s.roleId, s.form as Form)).find((x) => x.id === qid);
@@ -232,7 +242,7 @@ export async function extendSession(id: string): Promise<SessionState> {
   const { learnerId: learner } = await learnerId();
   const s = await ownSession(id, learner);
   const now = Date.now();
-  if (s.submittedAt || now > s.deadline.getTime() + GRACE_MS) throw new HttpError(409, "Time is up.");
+  if (s.submittedAt || now > deadlineOf(s, now) + GRACE_MS) throw new HttpError(409, "Time is up.");
   // While a question is being written the clock is paused, so time left counts from when the wait began.
   const left = s.deadline.getTime() - (s.waitingSince?.getTime() ?? now);
   if (left > EXTEND_MINUTES * 60_000 + GRACE_MS) return stateOf(s);
@@ -246,9 +256,12 @@ export async function extendSession(id: string): Promise<SessionState> {
 const PAUSED_LOCK_MS = 24 * 3_600_000;
 
 /** Whether the learner has a test open that can still take answers. AI help is off until it ends, on every page and device. */
-export const hasOpenTest = async (authUserId: string): Promise<boolean> => !!(await findOpenTest(authUserId));
+export const hasOpenTest = async (authUserId: string): Promise<boolean> => {
+  const open = await findOpenTest(authUserId);
+  return !!open && !open.timeUp;
+};
 
-/** The newest open test, so a page can lead the learner back to it */
+/** The newest open test, so a page can lead the learner back to it. Without one, a test whose time ran out before it was handed in (`timeUp`). */
 export async function findOpenTest(authUserId: string): Promise<OpenTest | null> {
   const now = Date.now();
   const open = await db().testSession.findFirst({
@@ -259,7 +272,11 @@ export async function findOpenTest(authUserId: string): Promise<OpenTest | null>
     },
     select: { roleId: true, form: true },
   });
-  return open && { roleId: open.roleId, form: open.form as Form };
+  if (open) return { roleId: open.roleId, form: open.form as Form };
+  const over = await db().testSession.findFirst({
+    where: { learner: { authUserId }, submittedAt: null, waitingSince: null }, orderBy: { startedAt: "desc" }, select: { roleId: true, form: true },
+  });
+  return over && { roleId: over.roleId, form: over.form as Form, timeUp: true };
 }
 
 /**
@@ -274,14 +291,16 @@ export async function submitSession(id: string, integrity: AssessmentResult["int
     if (s.marking === "waiting") return { waiting: true };
     if (s.submittedAt) throw new HttpError(409, "This test was already submitted.");
     // Before its time is up, a test ends only when all its questions are written. Otherwise handing in after two easy
-    // questions would give a score made from those two.
+    // questions would give a score made from those two. A gap that a removed question left does not matter to someone who
+    // already got all theirs.
     const form = s.form as Form, r = await roleStatus(s.roleId, req);
-    if (r?.status === "generating" && r.written[form] < r.total[form] && Date.now() < s.deadline.getTime()) {
+    if (r?.status === "generating" && r.written[form] < r.total[form] && s.questionIds.length < r.total[form] && Date.now() < deadlineOf(s)) {
       throw new HttpError(409, "Some questions of this test are still being written. You can submit in a few minutes. Your answers are saved.");
     }
     // Every question of the form counts, not only the ones served: a question never reached scores zero.
     // (Only when time is up or writing failed can one be missing here. There is nothing to score it against, so it is left out.)
-    const { sheet, crisis } = firstMarks(await formQuestions(s.roleId, s.form as Form), answersOf(s) as AssessmentAnswers);
+    // A question that failed a later check does not count.
+    const { sheet, crisis } = firstMarks(countedQuestions(await formQuestions(s.roleId, form), s.questionIds, r?.total[form] ?? FORM_SIZE[form]), answersOf(s) as AssessmentAnswers);
     const submittedAt = new Date(), replace = await mayReplace(s);
     const result = resultOf({ ...s, submittedAt, integrity }, sheet);
     // Together: if saving fails, the test stays open and the learner can submit it again.
