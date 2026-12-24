@@ -32,15 +32,15 @@
         "points": 1
       },
       {
-        "id": "a3",
+        "id": "a3-v2",
         "skillId": "sql",
         "type": "mcq",
-        "prompt": "Which join keeps every customer, even those with no orders?",
+        "prompt": "You start with the customers table and join the orders table to it. Which join keeps every customer, even those with no orders?",
         "options": [
           "INNER JOIN",
-          "LEFT JOIN customers to orders",
+          "LEFT JOIN",
           "CROSS JOIN",
-          "RIGHT JOIN orders to customers"
+          "RIGHT JOIN"
         ],
         "answerIndex": 1,
         "points": 1
