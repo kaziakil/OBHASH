@@ -155,10 +155,10 @@ export default function PlansPage() {
         <div className="grid content-start gap-3">
           <h3 className="font-heading font-semibold">Order summary</h3>
           <dl className="text-sm">
-            <div className="flex justify-between border-b py-2"><dt>Readiness pass</dt><dd>{taka(PASS_PRICE)}</dd></div>
-            {applied && <div className="flex justify-between border-b py-2"><dt>Coupon {applied}</dt><dd>−{percent}% (−{taka(PASS_PRICE - discounted)})</dd></div>}
-            <div className="flex justify-between border-b py-2"><dt>Fees</dt><dd>{taka(fee)} (confirmed by the provider)</dd></div>
-            <div className="flex justify-between py-2 font-semibold"><dt>Total</dt><dd>{taka(total)}</dd></div>
+            <div className="flex justify-between gap-4 border-b py-2"><dt>Readiness pass</dt><dd className="text-right">{taka(PASS_PRICE)}</dd></div>
+            {applied && <div className="flex justify-between gap-4 border-b py-2"><dt>Coupon {applied}</dt><dd className="text-right">−{percent}% (−{taka(PASS_PRICE - discounted)})</dd></div>}
+            <div className="flex justify-between gap-4 border-b py-2"><dt>Fees</dt><dd className="text-right">{taka(fee)} (confirmed by the provider)</dd></div>
+            <div className="flex justify-between gap-4 py-2 font-semibold"><dt>Total</dt><dd className="text-right">{taka(total)}</dd></div>
           </dl>
           <form onSubmit={applyCoupon} className="flex items-end gap-2">
             <div className="grid flex-1 gap-1.5">

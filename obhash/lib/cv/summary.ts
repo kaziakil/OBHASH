@@ -6,8 +6,9 @@ import { NEMOTRON, pickModel } from "@/lib/ai/rate-limit";
 import { logAiRequest } from "@/lib/ai/request-log";
 import { concernIn } from "@/lib/ai/safety";
 import { answeredBy } from "@/lib/assessment/generate";
-import { type CvFacts, hasFacts, milder, plainSummary, SHOWN_SCORE, skillNames, summaryProblem, type SummaryProblem, tidy, type Tone, yearsText } from "@/lib/cv/summary-check";
+import { type CvFacts, hasFacts, milder, plainSummary, SHOWN_SCORE, skillNames, summaryProblem, type SummaryProblem, tickedOf, tidy, type Tone, yearsText } from "@/lib/cv/summary-check";
 import { db } from "@/lib/prisma";
+import { shownTitle } from "@/lib/roles/shared";
 import type { Learner } from "@/lib/profile/access";
 import type { ProfileData } from "@/lib/profile/schema";
 import { getSkillList } from "@/lib/skills/server";
@@ -59,8 +60,11 @@ function withoutPlaces(text: string, places: string[]): string {
 const placeNames = (names: string[]) => [...new Set(names.map((n) => n.normalize("NFC").trim()).flatMap((n) => [n, n.replace(/[\s,]+(?:ltd|limited|inc|llc|plc|corp|co|gmbh|pvt)\b.*$/iu, "")]))]
   .filter((n) => n.length >= 3).sort((a, b) => b.length - a.length);
 
-/** The learner's saved facts, without names, contact details, schools and employers. Null without a saved profile. */
-async function readFacts(who: Learner, projectIds: string[]): Promise<CvFacts | null> {
+/** What the learner ticked: ids of projects, and places in the saved lists of jobs and education. Browser tabs from before the lists were sent leave them out: then all count. */
+export type Ticked = { projectIds: string[]; jobs?: number[]; education?: number[] };
+
+/** The learner's saved facts, without names, contact details, schools and employers. Null without a saved profile, "changed" when a tick is for an entry that is not there. */
+async function readFacts(who: Learner, ticked: Ticked): Promise<CvFacts | "changed" | null> {
   const row = await db().learnerProfile.findUnique({
     where: { authUserId: who.userId },
     select: {
@@ -68,16 +72,20 @@ async function readFacts(who: Learner, projectIds: string[]): Promise<CvFacts | 
       skills: { select: { skillId: true }, orderBy: { position: "asc" } },
       testResults: { select: { roleId: true, form: true, bySkill: true } },
       // Through the learner, so another person's ids find nothing.
-      portfolio: { where: { id: { in: projectIds } }, select: { title: true, summary: true }, orderBy: [{ doneOn: "desc" }, { createdAt: "desc" }] },
+      portfolio: { where: { id: { in: ticked.projectIds } }, select: { title: true, summary: true }, orderBy: [{ doneOn: "desc" }, { createdAt: "desc" }] },
     },
   });
   if (!row) return null;
+  const cv = row.cvProfile as ProfileData["cvProfile"];
+  const savedJobs = cv?.experience ?? [], savedEducation = cv?.education ?? [];
+  // The page shows another CV than the saved one, so its other ticks could mean the wrong entries too.
+  if (ticked.jobs?.some((i) => i >= savedJobs.length) || ticked.education?.some((i) => i >= savedEducation.length)) return "changed";
   const [role, list] = await Promise.all([
     row.targetRoleId ? db().role.findUnique({ where: { id: row.targetRoleId }, select: { title: true } }) : null,
     getSkillList(),
   ]);
-  const cv = row.cvProfile as ProfileData["cvProfile"];
-  const places = placeNames([...(cv?.experience ?? []).map((j) => j.company), ...(cv?.education ?? []).map((e) => e.school)]);
+  // Also from entries that are not ticked: a project can name them.
+  const places = placeNames([...savedJobs.map((j) => j.company), ...savedEducation.map((e) => e.school)]);
   // cleanText also takes out each part of the learner's own name. "[name]" and the like must not reach the summary.
   const clean = (text: string, max: number) => (concernIn(text) ? "" : withoutPlaces(cleanText(text, who.names), places)
     .replace(/\[(?:name|email|link|number|private)\]/g, " ").replace(/[<>]/g, " ").replace(/\s+/g, " ").trim().slice(0, max));
@@ -88,11 +96,13 @@ async function readFacts(who: Learner, projectIds: string[]): Promise<CvFacts | 
   const nameOf = new Map(list.map((s) => [s.id, s.name]));
   const shown = (id: string) => (scores[id] ?? 0) >= SHOWN_SCORE;
   const ids = [...new Set([...Object.keys(scores).filter(shown), ...row.skills.map((s) => s.skillId)])];
-  const degrees = (cv?.education ?? []).slice(0, 4).map((e) => clean(e.degree, 150)).filter(Boolean);
+  const degrees = tickedOf(savedEducation, ticked.education).slice(0, 4).map((e) => clean(e.degree, 150)).filter(Boolean);
+  // The level from the profile stands in for missing degrees, never for ones the learner unticked.
+  const useLevel = !degrees.length && !(ticked.education && savedEducation.length);
   return {
-    role: role?.title ?? null,
-    jobs: (cv?.experience ?? []).slice(0, 6).map((j) => ({ title: clean(j.title, 120), years: clean(yearsText(j.start, j.end), 60) })).filter((j) => j.title),
-    education: degrees.length ? degrees : [clean(row.education, 120)].filter(Boolean),
+    role: role ? shownTitle(role.title) : null,
+    jobs: tickedOf(savedJobs, ticked.jobs).slice(0, 6).map((j) => ({ title: clean(j.title, 120), years: clean(yearsText(j.start, j.end), 60) })).filter((j) => j.title),
+    education: useLevel ? [clean(row.education, 120)].filter(Boolean) : degrees,
     skills: ids.flatMap((id) => (nameOf.has(id) ? [{ name: nameOf.get(id)!, ...(shown(id) && { score: scores[id] }) }] : [])).slice(0, 25),
     projects: row.portfolio.filter((p) => !concernIn(`${p.title}\n${p.summary}`)).map((p) => ({ title: clean(p.title, 120), summary: clean(p.summary, 400) })).filter((p) => p.title),
   };
@@ -152,9 +162,10 @@ async function ask(userId: string, facts: CvFacts, names: Map<string, string>, t
 export type SummaryReply = { summary: string; byAi: boolean; /** Today's AI rewrites are used up */ limitReached?: true };
 
 /** A new summary, or why there is none. Callers check for an open test first. */
-export async function writeSummary(who: Learner, tone: Tone, projectIds: string[]): Promise<SummaryReply | "no-profile" | "no-facts"> {
-  const facts = await readFacts(who, projectIds);
+export async function writeSummary(who: Learner, tone: Tone, ticked: Ticked): Promise<SummaryReply | "no-profile" | "no-facts" | "changed"> {
+  const facts = await readFacts(who, ticked);
   if (!facts) return "no-profile";
+  if (facts === "changed") return "changed";
   if (!hasFacts(facts)) return "no-facts";
   const own = { summary: plainSummary(facts, tone), byAi: false };
   if (await usedUp(who.userId)) return { ...own, limitReached: true };

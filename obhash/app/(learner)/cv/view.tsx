@@ -8,6 +8,7 @@ import { Button } from "@/components/ui/button";
 import { CvReader, confidenceLabel, forgetFile, type CvReadResult } from "@/components/app/cv-reader";
 import { SkillSearch } from "@/components/app/skill-search";
 import { PAGE_TITLE_ID, PageHeader } from "@/components/app/ui-bits";
+import { fmtDate } from "@/components/uplift/bits";
 import { focusSoon } from "@/lib/focus-soon";
 import { matchSkills } from "@/lib/skills/match";
 import { cn } from "@/lib/utils";
@@ -27,7 +28,7 @@ export default function CvPage() {
   const index = useSkillIndex();
   const [list, setList] = useState<LearnerSkill[]>(confirmedSkills);
   const [maybe, setMaybe] = useState<CvReadResult["skills"]>([]);
-  const [source, setSource] = useState<string | null>(confirmedSkills.length ? (oldFile ? `your last CV (${oldFile.name}), saved on ${new Date(oldFile.uploadedAt).toLocaleDateString("en-GB")}. A new CV replaces them.` : "your saved profile.") : null);
+  const [source, setSource] = useState<string | null>(confirmedSkills.length ? (oldFile ? `your last CV (${oldFile.name}), saved on ${fmtDate(oldFile.uploadedAt, true)}. A new CV replaces them.` : "your saved profile.") : null);
   const [fromCv, setFromCv] = useState(false);
   const [cvData, setCvData] = useState<CvReadResult["profile"] | null>(null);
   const [newFile, setNewFile] = useState<CvReadResult["file"]>(null);

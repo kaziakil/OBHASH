@@ -7,6 +7,8 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { PAGE_TITLE_ID, PageHeader } from "@/components/app/ui-bits";
+import { fmtDate } from "@/components/uplift/bits";
+import { wholeWords } from "@/lib/cv/summary-check";
 import { deleteCvData } from "@/lib/profile/sync";
 import { focusSoon } from "@/lib/focus-soon";
 import { cn } from "@/lib/utils";
@@ -188,7 +190,7 @@ export default function ProfilePage() {
       {cvProfile ? (
         <Section
           title="From your CV" titleId={CV_TITLE_ID}
-          intro={`Read from your CV on ${new Date(cvProfile.readAt).toLocaleDateString()}.`}
+          intro={`Read from your CV on ${fmtDate(cvProfile.readAt, true)}.`}
           action={<Link href="/cv" className="shrink-0 text-sm text-primary underline underline-offset-2">Update CV</Link>}
         >
           <div className="space-y-6">
@@ -201,14 +203,17 @@ export default function ProfilePage() {
               <p className="flex items-center gap-1 text-sm">Location: {cvProfile.location}<Remove what="location" onClick={() => drop(() => ({ location: undefined }), "Location")} /></p>
             )}
             {cvFile && (
-              <div className="flex items-center gap-3 rounded-[8px] border bg-muted/30 p-3 text-sm">
+              <div className="flex flex-wrap items-center gap-x-3 gap-y-2 rounded-[8px] border bg-muted/30 p-3 text-sm">
                 <FileText className="size-5 shrink-0 text-muted-foreground" />
-                <div className="min-w-0 flex-1">
+                {/* In a narrow window the links go below, so the name keeps its room. */}
+                <div className="min-w-0 flex-1 basis-32">
                   <div className="truncate font-medium">{cvFile.name}</div>
-                  <div className="text-xs text-muted-foreground">{(cvFile.size / 1_000_000).toFixed(1)} MB · uploaded {new Date(cvFile.uploadedAt).toLocaleDateString()}</div>
+                  <div className="text-xs text-muted-foreground">{(cvFile.size / 1_000_000).toFixed(1)} MB · uploaded {fmtDate(cvFile.uploadedAt, true)}</div>
                 </div>
-                <a href={`/api/cv/file?p=${encodeURIComponent(cvFile.pathname)}`} className="inline-flex items-center gap-1.5 text-primary underline underline-offset-2"><Download className="size-4" />Download</a>
-                <button type="button" aria-disabled={fileDelete === "busy"} onClick={() => { if (fileDelete !== "busy") setFileDelete("ask"); }} className="underline underline-offset-2 hover:text-destructive aria-disabled:opacity-50">{fileDelete === "busy" ? "Deleting…" : "Delete file"}</button>
+                <div className="flex flex-wrap items-center gap-x-3 gap-y-2">
+                  <a href={`/api/cv/file?p=${encodeURIComponent(cvFile.pathname)}`} className="inline-flex items-center gap-1.5 text-primary underline underline-offset-2"><Download className="size-4" />Download</a>
+                  <button type="button" aria-disabled={fileDelete === "busy"} onClick={() => { if (fileDelete !== "busy") setFileDelete("ask"); }} className="underline underline-offset-2 hover:text-destructive aria-disabled:opacity-50">{fileDelete === "busy" ? "Deleting…" : "Delete file"}</button>
+                </div>
               </div>
             )}
             {fileDelete === "failed" && <p role="alert" className="text-sm text-destructive">We couldn&apos;t delete your file. Try again.</p>}
@@ -225,7 +230,7 @@ export default function ProfilePage() {
                     <li key={i} className="text-sm">
                       <div className="flex items-start justify-between gap-2 font-medium"><span>{j.title}{j.company && <span className="font-normal text-muted-foreground"> · {j.company}</span>}</span><Remove what={j.title || j.company} onClick={() => drop((p) => ({ experience: without(p.experience, i) }), j.title || j.company)} /></div>
                       {(j.start || j.end) && <div className="text-xs text-muted-foreground">{[j.start, j.end].filter(Boolean).join(" – ")}</div>}
-                      {j.summary && <p className="mt-1 text-muted-foreground">{j.summary}</p>}
+                      {j.summary && <p className="mt-1 text-muted-foreground">{wholeWords(j.summary)}</p>}
                     </li>
                   ))}
                 </ol>

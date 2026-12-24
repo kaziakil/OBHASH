@@ -22,6 +22,17 @@ const MAX_WORDS = 80;
 /** "2021 – 2023", or one of them when they are the same or one is missing */
 export const yearsText = (start: string, end: string) => [...new Set([start.trim(), end.trim()])].filter(Boolean).join(" – ");
 
+/** The entries with these indexes, or all of them when a browser tab from before this existed sends none */
+export const tickedOf = <T>(list: T[], indexes?: number[]): T[] => (indexes ? list.filter((_, i) => indexes.includes(i)) : list);
+
+/** The CV reader keeps this much of a job text (app/api/cv/route.ts) */
+const JOB_TEXT_MAX = 200;
+/** A saved job text for the page. An older reader stopped at exactly the limit, often inside a word: that part goes, and "…" shows that text is missing. */
+export function wholeWords(text: string): string {
+  if (text.length !== JOB_TEXT_MAX || /[.!?।…]["'”’)\]]*$/u.test(text)) return text;
+  return `${text.replace(/\s+\S*$/, "").replace(/[\s,;:(–-]+$/, "")}…`;
+}
+
 /** Something to write about. A target role alone is a wish, not a fact about the learner. */
 export const hasFacts = (f: CvFacts) => f.jobs.length + f.education.length + f.skills.length + f.projects.length > 0;
 

@@ -49,7 +49,7 @@ export function CvPreview({ cv, columns }: { cv: CvContent; columns: boolean }) 
             <div key={i} className="break-inside-avoid">
               <p><span className="font-medium">{j.title}</span>{j.company && `, ${j.company}`}</p>
               {(j.start || j.end) && <p className="text-xs">{yearsText(j.start, j.end)}</p>}
-              {j.summary && <p className="mt-0.5 whitespace-pre-line">{j.summary}</p>}
+              {j.summary.trim() && <p className="mt-0.5 whitespace-pre-line">{j.summary}</p>}
             </div>
           ))}
         </Section>
@@ -75,7 +75,7 @@ export function CvPreview({ cv, columns }: { cv: CvContent; columns: boolean }) 
     </>
   );
   return (
-    <div id="cv-preview" role="region" aria-label="CV preview" className="min-w-0 break-words border bg-white p-6 text-black print:border-0 print:p-0">
+    <div id="cv-preview" role="region" aria-label="CV preview" className="min-w-0 wrap-anywhere border bg-white p-6 text-black print:border-0 print:p-0">
       <h2 className="font-heading text-2xl font-semibold">{cv.name.trim() || "Your name"}</h2>
       {cv.role && <p className="text-sm">Target role: {cv.role}</p>}
       {contact.length > 0 && <p className="mt-1 text-sm">{contact.join(" | ")}</p>}

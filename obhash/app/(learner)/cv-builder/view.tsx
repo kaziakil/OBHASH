@@ -8,7 +8,8 @@ import { Button, buttonVariants } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group";
-import { type CvFacts, hasFacts, MAX_PROJECTS, openingLine, SHOWN_SCORE } from "@/lib/cv/summary-check";
+import { Textarea } from "@/components/ui/textarea";
+import { type CvFacts, hasFacts, MAX_PROJECTS, openingLine, SHOWN_SCORE, tickedOf, wholeWords } from "@/lib/cv/summary-check";
 import { useLearnerStore } from "@/store/client/learner-store";
 import { usePortfolio, useRole, useSkills } from "@/store/queries";
 import { type Contact, type CvContent, CvPreview } from "./cv-preview";
@@ -22,19 +23,24 @@ const contactFields: { key: keyof Contact; label: string; type: string; autoComp
   { key: "link", label: "Link, such as LinkedIn", type: "url", autoComplete: "url" },
 ];
 
-/** A group of entries to tick. The ids of unticked ones are in `off`. */
-function Ticks({ title, items, off, toggle, children }: {
-  title: string; items: { id: string; label: string }[]; off: Set<string>; toggle: (id: string) => void; children?: ReactNode;
+const looksLikeEmail = (s: string) => /^[^\s@]+@[^\s@]+\.[^\s@.]+$/.test(s.trim());
+
+/** A group of entries to tick. The ids of unticked ones are in `off`. `more` comes below a ticked entry. */
+function Ticks({ title, items, off, toggle, more, children }: {
+  title: string; items: { id: string; label: string }[]; off: Set<string>; toggle: (id: string) => void; more?: (index: number, label: string) => ReactNode; children?: ReactNode;
 }) {
   if (!items.length && !children) return null;
   return (
     <fieldset className="grid min-w-0 gap-1">
       <legend className="mb-1 text-sm font-medium">{title}</legend>
-      {items.map((i) => (
-        <label key={i.id} className="flex min-w-0 items-start gap-2 py-0.5 text-sm">
-          <input type="checkbox" className="mt-0.5 size-4 shrink-0 accent-primary" checked={!off.has(i.id)} onChange={() => toggle(i.id)} />
-          <span className="min-w-0 break-words">{i.label}</span>
-        </label>
+      {items.map((i, n) => (
+        <div key={i.id} className="min-w-0">
+          <label className="flex min-w-0 items-start gap-2 py-0.5 text-sm">
+            <input type="checkbox" className="mt-0.5 size-4 shrink-0 accent-primary" checked={!off.has(i.id)} onChange={() => toggle(i.id)} />
+            <span className="min-w-0 break-words">{i.label}</span>
+          </label>
+          {!off.has(i.id) && more?.(n, i.label)}
+        </div>
       ))}
       {children}
     </fieldset>
@@ -50,7 +56,11 @@ export default function CvBuilderPage() {
 
   const [name, setName] = useState(profile?.name ?? "");
   const [contact, setContact] = useState<Contact>({ email: "", phone: "", place: "", link: "" });
+  // Checked when they leave the field, so nothing complains while they type. It never stops the print.
+  const [leftEmail, setLeftEmail] = useState(false);
   const [typed, setTyped] = useState<string | null>(null);
+  /** Job texts the learner changed here, by place in the CV. Not saved. */
+  const [jobTexts, setJobTexts] = useState<Record<number, string>>({});
   const [template, setTemplate] = useState("plain");
   // Everything is the learner's own, so it is in until they untick it.
   const [off, setOff] = useState<Set<string>>(new Set());
@@ -58,19 +68,20 @@ export default function CvBuilderPage() {
 
   const loading = skillList.isPending || portfolio.isPending || (!!targetRoleId && role.isPending);
   const skills = Array.from(mine.have, (id) => ({ id, name: mine.name(id), ...((mine.scores[id] ?? 0) >= SHOWN_SCORE && { score: mine.scores[id] }) }));
-  const jobs = cvProfile?.experience ?? [];
+  const jobs = (cvProfile?.experience ?? []).map((j, i) => ({ ...j, summary: jobTexts[i] ?? wholeWords(j.summary) }));
   const degrees = cvProfile?.education ?? [];
   const certifications = cvProfile?.certifications ?? [];
   const languages = cvProfile?.languages ?? [];
   const items = portfolio.data ?? [];
   const projects = items.filter((p) => !off.has(p.id));
-  const ticked = <T,>(kind: string, list: T[]) => list.filter((_, i) => !off.has(`${kind}:${i}`));
+  const tickedAt = (kind: string, list: unknown[]) => list.flatMap((_, i) => (off.has(`${kind}:${i}`) ? [] : [i]));
+  const ticked = <T,>(kind: string, list: T[]) => tickedOf(list, tickedAt(kind, list));
   const ticks = <T,>(kind: string, list: T[], label: (item: T) => string) => list.map((x, i) => ({ id: `${kind}:${i}`, label: label(x) }));
 
   const facts: CvFacts = {
     role: role.data?.title ?? null, skills,
-    jobs: jobs.map((j) => ({ title: j.title, years: "" })),
-    education: degrees.length ? degrees.map((d) => d.degree).filter(Boolean) : profile?.education ? [profile.education] : [],
+    jobs: ticked("job", jobs).map((j) => ({ title: j.title, years: "" })),
+    education: degrees.length ? ticked("edu", degrees).map((d) => d.degree).filter(Boolean) : profile?.education ? [profile.education] : [],
     projects,
   };
   const summary = typed ?? (loading ? "" : openingLine(facts));
@@ -125,14 +136,16 @@ export default function CvBuilderPage() {
               {contactFields.map((f) => (
                 <div key={f.key} className="grid gap-1.5">
                   <Label htmlFor={`cv-${f.key}`}>{f.label}</Label>
-                  <Input id={`cv-${f.key}`} type={f.type} autoComplete={f.autoComplete} maxLength={200} aria-describedby="cv-contact-note" value={contact[f.key]} onChange={(e) => setContact({ ...contact, [f.key]: e.target.value })} />
+                  <Input id={`cv-${f.key}`} type={f.type} autoComplete={f.autoComplete} maxLength={200} aria-describedby={f.key === "email" ? "cv-email-tip cv-contact-note" : "cv-contact-note"} value={contact[f.key]}
+                    onChange={(e) => setContact({ ...contact, [f.key]: e.target.value })} onBlur={f.key === "email" ? () => setLeftEmail(true) : undefined} />
+                  {f.key === "email" && <p id="cv-email-tip" role="status" className="text-xs empty:hidden">{leftEmail && contact.email.trim() && !looksLikeEmail(contact.email) ? "This does not look like a full email address. Check it before you print." : ""}</p>}
                 </div>
               ))}
             </div>
             <p id="cv-contact-note" className="text-xs text-muted-foreground">Optional. We do not save these details or send them to AI. What you type on this page is gone when you close it.</p>
           </fieldset>
 
-          <SummaryField value={summary} onChange={setTyped} projectIds={projects.slice(0, MAX_PROJECTS).map((p) => p.id)} canRewrite={!loading && hasFacts(facts)} />
+          <SummaryField value={summary} onChange={setTyped} projectIds={projects.slice(0, MAX_PROJECTS).map((p) => p.id)} jobs={tickedAt("job", jobs)} education={tickedAt("edu", degrees)} canRewrite={!loading && hasFacts(facts)} />
 
           <fieldset className="grid min-w-0 gap-2">
             <legend className="mb-1 text-sm font-medium">Skills</legend>
@@ -147,7 +160,15 @@ export default function CvBuilderPage() {
             </p>
           </fieldset>
 
-          <Ticks title="Experience" items={ticks("job", jobs, (j) => [j.title, j.company].filter(Boolean).join(", "))} off={off} toggle={toggle} />
+          <Ticks title="Experience" items={ticks("job", jobs, (j) => [j.title, j.company].filter(Boolean).join(", "))} off={off} toggle={toggle}
+            more={(i, label) => (
+              <div className="mb-2 ml-6 grid min-w-0 gap-1">
+                <Label htmlFor={`cv-job-${i}`} className="text-xs text-muted-foreground">What you did<span className="sr-only"> as {label}</span></Label>
+                <Textarea id={`cv-job-${i}`} rows={2} maxLength={2000} value={jobs[i].summary} onChange={(e) => setJobTexts({ ...jobTexts, [i]: e.target.value })} aria-describedby="cv-jobs-tip" />
+              </div>
+            )}>
+            {jobs.length > 0 && <p id="cv-jobs-tip" className="text-xs text-muted-foreground">You can correct these texts for this CV. We do not save your changes or send them to AI. They are gone when you close this page.</p>}
+          </Ticks>
           <Ticks title="Projects" items={items.map((p) => ({ id: p.id, label: p.title }))} off={off} toggle={toggle}>
             {portfolio.data?.length === 0 && <p className="text-sm text-muted-foreground">No work samples yet. <Link href="/portfolio" className={link}>Add one to your portfolio</Link></p>}
             {portfolio.isError && !portfolio.data && (
@@ -162,7 +183,7 @@ export default function CvBuilderPage() {
           </Ticks>
           <Ticks title="Certifications" items={ticks("cert", certifications, (c) => c)} off={off} toggle={toggle} />
           <Ticks title="Languages" items={ticks("lang", languages, (l) => l)} off={off} toggle={toggle} />
-          {cvProfile && <p className="text-xs text-muted-foreground">Jobs, education, certifications and languages come from the CV we read. Something wrong? <Link href="/profile" className={link}>Remove it on your profile</Link> or <Link href="/cv" className={link}>add a newer CV</Link>.</p>}
+          {cvProfile && <p className="text-xs text-muted-foreground">Jobs, education, certifications and languages come from the CV we read. Is an entry wrong? <Link href="/profile" className={link}>Remove it on your profile</Link> or <Link href="/cv" className={link}>add a newer CV</Link>.</p>}
 
           <fieldset>
             <legend className="mb-1 text-sm font-medium">Template</legend>

@@ -1,5 +1,6 @@
 "use client";
 
+import { useMutation } from "@tanstack/react-query";
 import Link from "next/link";
 import { useState } from "react";
 import { Button } from "@/components/ui/button";
@@ -8,20 +9,23 @@ import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group";
 import { Textarea } from "@/components/ui/textarea";
 import type { Tone } from "@/lib/cv/summary-check";
 import { focusSoon } from "@/lib/focus-soon";
-import { useRewriteSummary } from "@/store/queries";
+import { rewriteSummary } from "@/store/api";
 
 /** The summary, and a new one to compare it with. The text changes only when the learner types or presses "Use this". */
-export function SummaryField({ value, onChange, projectIds, canRewrite }: {
-  value: string; onChange: (text: string) => void; projectIds: string[]; /** Something is saved to write about */ canRewrite: boolean;
+export function SummaryField({ value, onChange, projectIds, jobs, education, canRewrite }: {
+  value: string; onChange: (text: string) => void; projectIds: string[];
+  /** Places of the ticked entries in the saved CV */ jobs: number[]; education: number[]; /** Something is saved to write about */ canRewrite: boolean;
 }) {
   const [tone, setTone] = useState<Tone>("plain");
   const [news, setNews] = useState("");
-  const { mutate, data, error, isPending, reset } = useRewriteSummary();
+  const { mutate, data, error, isPending, reset } = useMutation({
+    mutationFn: (tone: Tone) => rewriteSummary(tone, projectIds, { jobs, education }),
+  });
 
   function rewrite() {
     if (isPending || !canRewrite) return;
     setNews("");
-    mutate({ tone, projectIds }, { onSuccess: () => focusSoon("cv-new") });
+    mutate(tone, { onSuccess: () => focusSoon("cv-new") });
   }
   function choose(text: string | null) {
     if (text !== null) onChange(text);
@@ -46,7 +50,7 @@ export function SummaryField({ value, onChange, projectIds, canRewrite }: {
           ))}
         </RadioGroup>
         <p id="cv-ai-note" className="text-xs text-muted-foreground">
-          We send these saved facts to an AI company: your target role, job titles with dates, education, skills, test scores of 60 or more, and the projects you ticked.
+          We send these saved facts to an AI company: your target role, skills, test scores of 60 or more, and the job titles with dates, education and projects you ticked.
           We leave out your contact details, and your name, schools and employers where we can find them. <Link href="/privacy" className="text-primary underline underline-offset-2">Privacy</Link>
         </p>
         <Button type="button" variant="outline" className="justify-self-start" aria-disabled={isPending || !canRewrite} aria-describedby={canRewrite ? "cv-ai-note" : "cv-ai-need"} onClick={rewrite}>

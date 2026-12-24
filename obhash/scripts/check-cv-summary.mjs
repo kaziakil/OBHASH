@@ -1,6 +1,6 @@
 // Checks lib/cv/summary-check.ts with made-up CV summaries, without AI. Run: npm run check:cv-summary
 import { readFile } from "node:fs/promises";
-import { milder, openingLine, plainSummary, skillNames, summaryProblem, tidy } from "../lib/cv/summary-check.ts";
+import { milder, openingLine, plainSummary, skillNames, summaryProblem, tickedOf, tidy, wholeWords } from "../lib/cv/summary-check.ts";
 
 const { skills } = JSON.parse(await readFile("data/onet-skills.json", "utf8"));
 const names = skillNames(skills);
@@ -70,6 +70,24 @@ if (openingLine({ ...full, role: "sales assistant" }).startsWith("Aspiring")) wr
 
 const mild = milder("Proficient in SQL. A person experienced with Excel. Expert in SQL.");
 if (mild !== "Skilled in SQL. A person skilled in Excel. Expert in SQL.") wrong.push(`Not milder as expected: ${mild}`);
+
+// A job text that an older reader cut at 200 characters ends at a whole word. Everything else stays as it is.
+const cutAt = (end) => "x ".repeat(100).slice(0, 200 - end.length) + end;
+const texts = [
+  [cutAt(" sites with Next.j"), / sites with…$/], [cutAt(" servers, operati"), / servers…$/], [cutAt(" whole words "), / whole words…$/],
+  ["y".repeat(200), /^y{200}…$/],
+  ...[cutAt(" and it ended."), cutAt(" (all of it.)"), cutAt(" কাজ শেষ।"), "Short text without an end mark", "", "z ".repeat(120)].map((t) => [t, t]),
+];
+for (const [text, want] of texts) {
+  const got = wholeWords(text);
+  if (typeof want === "string" ? got !== want : !want.test(got)) wrong.push(`Job text ends in ${JSON.stringify(got.slice(-30))}, expected ${want}`);
+}
+
+// Ticks: none sent means all, an empty list means nothing.
+for (const [at, want] of [[undefined, "a,b,c"], [[], ""], [[2, 0], "a,c"]]) {
+  const got = tickedOf(["a", "b", "c"], at).join();
+  if (got !== want) wrong.push(`Ticks ${JSON.stringify(at)}: expected "${want}", got "${got}"`);
+}
 
 console.log(wrong.length ? wrong.join("\n") : `All ${cases.length} replies handled as expected.`);
 process.exitCode = wrong.length ? 1 : 0;
