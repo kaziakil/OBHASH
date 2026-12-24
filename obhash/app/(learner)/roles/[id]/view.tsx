@@ -86,6 +86,9 @@ export default function RolePage() {
           </Button>
         }
       />
+      {r.hasTest && !r.hasPath && (
+        <p className="mb-6 border border-primary/40 bg-primary/5 p-4 text-sm"><strong>This role has a test and a mock interview, but no lessons.</strong> A wrong lesson on most of its skills could hurt someone, so AI does not write them. You would learn those from a qualified teacher or on a course.</p>
+      )}
       <div className="mb-6 grid grid-cols-1 gap-3 sm:grid-cols-2">
         <Stat label="Skills you have" value={`${matched} / ${rows.length}`} />
         <Stat label="Daily tasks" value={r.tasks?.length ?? 0} />

@@ -49,7 +49,8 @@ export default function ReadinessPage() {
         actions={
           <>
             <Button variant="outline" onClick={() => window.print()} className="print:hidden"><Printer aria-hidden />Print or download</Button>
-            <Link href="/path" className={`${buttonVariants()} print:hidden`}>Open my learning path</Link>
+            {/* A role without lessons has no path to open */}
+            <Link href={r.role?.hasPath === false ? "/interview" : "/path"} className={`${buttonVariants()} print:hidden`}>{r.role?.hasPath === false ? "Practise with a mock interview" : "Open my learning path"}</Link>
           </>
         }
       />

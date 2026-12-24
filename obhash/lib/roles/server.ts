@@ -1,5 +1,6 @@
 import "server-only";
 import { cacheLife } from "next/cache";
+import { opensPath } from "@/lib/path/allowed";
 import { db } from "@/lib/prisma";
 import { hasTest, IMPORTANCE_WEIGHT, MAIN_ROLE_IDS } from "@/lib/roles/shared";
 import { searchRoles } from "@/lib/roles/search";
@@ -39,10 +40,10 @@ export async function findRoles(query: string): Promise<Role[]> {
 }
 
 export async function getRoleDetail(id: string): Promise<RoleDetail | null> {
-  const r = await db().role.findUnique({ where: { id }, include: { skills: { orderBy: { position: "asc" } } } });
+  const r = await db().role.findUnique({ where: { id }, include: { skills: { orderBy: { position: "asc" }, include: { skill: { select: { name: true, kind: true, industry: true } } } } } });
   if (!r) return null;
   const skills: RoleSkill[] = r.skills.map((s) => ({ roleId: r.id, skillId: s.skillId, importance: s.importance as Importance, label: s.label, position: s.position }));
-  return { ...summary(r), onetCode: r.onetId, tasks: r.tasks, skills };
+  return { ...summary(r), onetCode: r.onetId, tasks: r.tasks, skills, hasPath: opensPath(r.skills.map((s) => s.skill)) };
 }
 
 /** The roles whose skills the learner already has most of, counting core skills more. Roles with no shared skill are left out. */
