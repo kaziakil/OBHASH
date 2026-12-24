@@ -127,8 +127,8 @@ export function useReportQuestion() {
   return useMutation({ mutationFn: ({ sessionId, n }: { sessionId: string; n: number }) => reportTestQuestion(sessionId, n) });
 }
 /** Whether a test is open. Never served from an old answer: asked on every visit, on coming back to the tab, and while the page stays open. */
-export function useOpenTest() {
-  return useQuery({ queryKey: queryKeys.openTest, queryFn: getOpenTest, staleTime: 0, gcTime: 0, refetchOnWindowFocus: "always", refetchInterval: 30_000 });
+export function useOpenTest(watch = true) {
+  return useQuery({ queryKey: queryKeys.openTest, queryFn: getOpenTest, staleTime: 0, gcTime: 0, refetchOnWindowFocus: "always", refetchInterval: watch && 30_000 });
 }
 const NONE: TestResults["waiting"] = [];
 /** Saved results and tests that wait for marks. While one waits it is asked again, which also makes the server try again. */

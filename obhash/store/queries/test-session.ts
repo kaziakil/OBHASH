@@ -66,7 +66,7 @@ export function useTestSession({ roleId, form, enabled, onResult }: Options) {
     if (!s || submitted.current) return;
     submitted.current = true;
     setPhase("submitting");
-    setError(null);
+    if (!timeUp) setError(null); // an automatic try keeps the message, or a screen reader reads it again every time
     // Best effort: keep the answer on screen. A "time is up" here is fine, the server scores what it has.
     const n = live.current.index;
     const a = live.current.answers[n];

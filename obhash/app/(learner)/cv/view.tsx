@@ -10,7 +10,9 @@ import { SkillSearch } from "@/components/app/skill-search";
 import { PAGE_TITLE_ID, PageHeader } from "@/components/app/ui-bits";
 import { fmtDate } from "@/components/uplift/bits";
 import { focusSoon } from "@/lib/focus-soon";
+import { withoutCvQuotes } from "@/lib/cv/consent";
 import { matchSkills } from "@/lib/skills/match";
+import { mergeSkills } from "@/lib/skills/merge";
 import { cn } from "@/lib/utils";
 import { useLearnerStore } from "@/store/client/learner-store";
 import { useSkillIndex, useSkills } from "@/store/queries";
@@ -33,6 +35,18 @@ export default function CvPage() {
   const [cvData, setCvData] = useState<CvReadResult["profile"] | null>(null);
   const [newFile, setNewFile] = useState<CvReadResult["file"]>(null);
   const [saved, setSaved] = useState(false);
+  // Next keeps this page alive in the background. What was saved or deleted elsewhere meanwhile has to show up here,
+  // or the next save would bring a deleted CV back, or remove a skill that was added on another page.
+  const [seen, setSeen] = useState({ skills: confirmedSkills, cv: cvProfile });
+  if (seen.skills !== confirmedSkills || seen.cv !== cvProfile) {
+    setSeen({ skills: confirmedSkills, cv: cvProfile });
+    if (seen.skills !== confirmedSkills) setList(mergeSkills(list, seen.skills, confirmedSkills));
+    if (seen.cv && !cvProfile) {
+      setFromCv(false); setCvData(null); setMaybe([]); setNewFile(null);
+      setSource("your saved profile.");
+      if (seen.skills === confirmedSkills) setList(withoutCvQuotes(list));
+    }
+  }
   // Set when the test page sent the learner here, so we can say why.
   const fromTest = useSyncExternalStore(() => () => {}, () => new URLSearchParams(window.location.search).get("from") === "test", () => false);
 
@@ -67,6 +81,7 @@ export default function CvPage() {
     if (fromCv && cvData) setCvProfile(cvData);
     if (fromCv && newFile) setCvFile(newFile); // the server deletes the replaced file once this is saved
     setSaved(true);
+    setFromCv(false); setCvData(null); setNewFile(null); // saved, so a later save must not send them again
     // First time through, the next step is choosing a role; after that, back to the chat.
     router.push(targetRoleId ? "/chat" : "/roles");
   }

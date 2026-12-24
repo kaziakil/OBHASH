@@ -173,6 +173,19 @@ export function startProfileSync(userId: string): () => void {
     return true;
   }
 
+  /** Another tab changed the profile: take it over, or the next change here would send this tab's old copy over it. Not during a test, which must keep its role. */
+  function onOtherTab(e: StorageEvent) {
+    if (e.key !== "obhash-learner" || !e.newValue || !loaded || /^\/(assessment|reassess)(\/|$)/.test(location.pathname)) return;
+    const other = (JSON.parse(e.newValue) as { state?: Partial<State> }).state;
+    if (other?.ownerUserId !== userId || !other.onboarded) return;
+    applying = true;
+    void useLearnerStore.persist.rehydrate();
+    applying = false;
+    const s = useLearnerStore.getState();
+    if (!s.profileUnsaved) lastSaved = JSON.stringify(pick(s));
+  }
+  window.addEventListener("storage", onOtherTab);
+
   // Listening starts before the load, so an edit made while it runs is marked unsaved and kept.
   const unsubscribe = useLearnerStore.subscribe(onChange);
   refresh = reload;
@@ -181,6 +194,7 @@ export function startProfileSync(userId: string): () => void {
     stopped = true;
     if (refresh === reload) refresh = null;
     unsubscribe();
+    window.removeEventListener("storage", onOtherTab);
     useProfileSync.setState({ loadedFor: null, failing: null, closed: false, askConsent: false });
   };
 }

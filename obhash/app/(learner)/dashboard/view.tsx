@@ -43,7 +43,7 @@ export default function DashboardPage() {
     for (let w = a; w <= b; w++) hours[w - 1] += m.seconds / 3600 / (b - a + 1);
   }
   const maxH = Math.max(goal * 1.2, ...hours, 1);
-  const recent = latestReflections(modules);
+  const recent = latestReflections(modules, Object.keys(drafts));
   // The number of lessons still grows, so no total is named yet.
   const writing = !!path?.skills.some((s) => s.state === "writing" || s.state === "tomorrow");
   const total = minutes / 60;

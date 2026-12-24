@@ -13,7 +13,7 @@ import { useOpenTest } from "@/store/queries";
 export default function ChatHome() {
   const step = useNextStep();
   const roleId = useLearnerStore((s) => s.targetRoleId);
-  const open = useOpenTest().data;
+  const open = useOpenTest(false).data;
   const running = !!open && open.roleId === roleId;
   const next = running ? { ...step, href: open.form === "A" ? "/assessment/check" : "/reassess" } : step;
 

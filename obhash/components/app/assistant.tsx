@@ -386,7 +386,7 @@ export function Assistant({ className, onClose, variant = "panel" }: { className
         <span className="flex items-center gap-1">
           <span className="text-[11px] text-muted-foreground">Asks before every action</span>
           {messages.length > 0 && (
-            <button type="button" onClick={() => setClearing(true)} aria-label="New chat" title="New chat" className="p-1 text-muted-foreground hover:text-foreground"><RotateCcw className="size-3.5" /></button>
+            <button type="button" aria-disabled={saving} onClick={() => { if (!saving) setClearing(true); }} aria-label="New chat" title="New chat" className="p-1 text-muted-foreground hover:text-foreground aria-disabled:opacity-50"><RotateCcw className="size-3.5" /></button>
           )}
           {onClose && <button type="button" onClick={onClose} aria-label="Close assistant" className="p-1 text-muted-foreground hover:text-foreground"><X className="size-4" /></button>}
         </span>

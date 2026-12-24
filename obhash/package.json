@@ -23,6 +23,7 @@
     "check:role-results": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON --test scripts/check-role-results.mjs",
     "check:assistant": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON scripts/check-assistant.mjs",
     "check:coach": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON --test scripts/check-coach.mjs",
+    "check:skill-merge": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON --test scripts/check-skill-merge.mjs",
     "check:interview": "node scripts/check-interview.mjs",
     "check:delivery": "node scripts/check-delivery.mjs",
     "check:cv-reading": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON scripts/check-cv-reading.mjs",

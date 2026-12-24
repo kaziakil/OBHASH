@@ -236,21 +236,36 @@ The docs were brought up to date after the second release of 24 Dec 2026. The li
 
 Details and causes are in [the QA plan](qa-test-plan.md#full-live-test-in-chrome-24-dec-2026). L1 is the only blocker.
 
-- [ ] **L1:** open the running test after a reload, also when an old baseline is saved
-- [ ] **L2:** the coach's "Explain it" must not give the solution. Rewrite the saved explanations that solve the task, or do not send them to the AI
-- [ ] **L3, L4:** give the assistant the re-test results and the real lesson rule, and tell it never to guess a score
-- [ ] **L5:** say that the baseline is too old before offering the re-test
-- [ ] **L6, decision:** may the coach show the whole checklist while the AI is busy?
-- [ ] **L7, L18:** test the coach and the marking of Bangla answers with more samples
-- [ ] **L8, L9, L10:** work samples: warn about a newer version, keep a skill that is not in the list, ask before closing with typed text
-- [ ] **L11, L12:** say that results stay saved when changing the role, and keep the old role on `/pivots`
-- [ ] **L13, L14:** write quick checks sooner for new lessons, and review the Customer Support Specialist lessons
-- [ ] **L15, L16, L17:** assistant: confirm "New chat", answer in English only and say so, never end without an answer or an error
-- [ ] **L19, L20:** CV builder: let learners correct a job text, and use only ticked items in the summary
-- [ ] **L21, L22:** payment texts and the film must match what is switched on
-- [ ] **L23, L24:** privacy page: host the team photos ourselves or name Supabase, and say that a name of one word can stay
-- [ ] **L25:** add "and explain it in one sentence" to two test questions
-- [ ] **L26, L27:** add the "Settings" link to the line about saved chats, and give the focus back after Escape in the phone menu
-- [ ] Fix the small ones under "Polish" in the QA plan
+Fixed in code on `develop`, not released:
+
+- [x] **L1:** open the running test after a reload, also when an old baseline is saved
+- [x] **L2:** the coach's "Explain it" uses the example of the lesson, never the solution
+- [x] **L3, L4:** the assistant gets the re-test results and the real lesson rule
+- [x] **L5:** say that the baseline is too old before offering the re-test
+- [x] **L6:** decided: while the AI is busy the coach shows a hint, not the checklist
+- [x] **L8, L9, L10:** work samples: warn about a newer version, keep a skill that is not in the list, ask before closing with typed text
+- [x] **L11, L12:** say that results stay saved when changing the role, and keep the old role on `/pivots`
+- [x] **L13:** write quick checks sooner for new lessons
+- [x] **L15, L16, L17:** assistant: confirm "New chat", answer in English only and say so, keep "Try again" when there is no answer
+- [x] **L19, L20:** CV builder: learners can correct a job text, and the summary uses only ticked items
+- [x] **L21, L22:** payment texts match what is switched on, and a note under the film says what is not open yet
+- [x] **L23, L24:** team photos come through our own site, and the privacy page says that a name of one word can stay
+- [x] **L26, L27:** "Settings" link in the line about saved chats, and focus back after Escape in the phone menu
+- [x] The small ones under "Polish" in the QA plan, without the prepared test questions
+
+Still open:
+
+- [ ] Release `develop`, then run [the commands after the release](qa-test-plan.md#after-the-release)
+- [ ] **L7:** the coach still gives points away in words after a wrong answer. The free model does not follow the rule. Try a better model, or let our code write this reply
+- [ ] **L18:** try the marking of Bangla answers with more samples: `npm run check:interview -- --ai`
+- [ ] **L14:** write the weak Customer Support Specialist lessons again (a command after the release) and read them. A quick check that does not match can still get through
+- [ ] **L25:** the two questions are changed in the file. The command after the release puts them live
+- [ ] Prepared test questions: 765 of 4,944 have answers of very uneven length, so they are easier to guess
+- [ ] Four more questions of the Junior Data Analyst test (`a15`, `b15`, `a16`, `b16`) ask for less than their scoring notes want
+- [ ] `/pricing`: find the cause of the hydration warning in the console
+- [ ] Portfolio: warn before removing a sample that was just changed in another tab
+- [ ] CV builder: let learners leave out the education level when the CV has no degree
+- [ ] The assistant often writes more than 80 words
+- [ ] Test on a phone, signed in: Chrome did not go to phone width for these pages
 
 **Done when:** no doc says "not live" about something that is live, and every step in the QA plan has a result from the live site.

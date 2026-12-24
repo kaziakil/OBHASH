@@ -176,7 +176,7 @@ export function LearnerShell({ children }: { children: React.ReactNode }) {
   const footer = (
     <div className="border-t p-3 text-sm">
       <Link href="/profile" className="font-medium hover:underline">{profile?.name}</Link>
-      <div className="text-xs text-muted-foreground">Plus · full access</div>
+      <div className="text-xs text-muted-foreground">All features open</div>
       <button
         // Full page load to home, so the shell's "not signed in → /sign-in" redirect can't win the race.
         onClick={() => void leaveAccount()}

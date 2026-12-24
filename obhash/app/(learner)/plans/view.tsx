@@ -22,7 +22,7 @@ const fmtDate = (iso: string) => {
 const taka = (n: number) => `৳${n.toLocaleString("en-US")}`;
 
 const COMPARE: [string, string, string, string][] = [
-  ["Price", "Free", `${taka(499)} once`, `${taka(299)} / month or ${taka(1999)} / year`],
+  ["Planned price", "Free", `${taka(499)} once`, `${taka(299)} / month or ${taka(1999)} / year`],
   ["Target roles", "One", "One", "Up to 3"],
   ["Coach, AI replies a day", "20", "20", "20"],
   ["Mock interviews in 24 hours", "2", "2", "2"],
@@ -66,18 +66,18 @@ export default function PlansPage() {
       <PageHeader
         eyebrow="Plans"
         title="Plans"
-        intro="Learning stays free. Pay only for a second test or more target roles."
+        intro="Learning stays free. We do not take real payments yet: the prices are planned, and the plan, checkout and orders on this page are samples."
         actions={<DemoBadge>Sandbox checkout, no real money</DemoBadge>}
       />
 
       {active && (
-        <section className="mb-6 border border-primary/40 bg-primary/5 p-4" aria-label="Your plan">
-          <p className="text-xs font-medium uppercase tracking-wide text-primary">Your plan</p>
+        <section className="mb-6 border border-primary/40 bg-primary/5 p-4" aria-label="Sample plan">
+          <p className="text-xs font-medium uppercase tracking-wide text-primary">Sample plan</p>
           <h2 className="font-heading text-lg font-semibold">{active.item} · full access</h2>
           <p className="text-sm">
-            Every feature is unlocked until <strong>{fmtDate(active.accessTo)}</strong>. Activated with coupon {active.coupon} ({active.couponPercent}% off).
+            Everything is open to everyone for now. In this sample, access runs until <strong>{fmtDate(active.accessTo)}</strong>. Activated with coupon {active.coupon} ({active.couponPercent}% off).
           </p>
-          <a href="#history" className="mt-2 inline-block text-sm text-primary underline underline-offset-4">See purchase history</a>
+          <a href="#history" className="mt-2 inline-block text-sm text-primary underline underline-offset-4">See the sample order</a>
         </section>
       )}
 
@@ -104,7 +104,7 @@ export default function PlansPage() {
             <Feature>Uplift report</Feature>
             <Feature>No subscription</Feature>
           </ul>
-          <Button className="mt-auto" variant="outline" nativeButton={false} render={<a href="#pay" />}>Buy the pass</Button>
+          <Button className="mt-auto" variant="outline" nativeButton={false} render={<a href="#pay" />}>Try the demo checkout</Button>
         </article>
         <article className="flex flex-col gap-3 border-2 border-primary bg-card p-5">
           <h2 className="font-heading font-semibold">Plus</h2>
@@ -115,7 +115,7 @@ export default function PlansPage() {
             <Feature>Re-assessments included</Feature>
             <Feature>Coach and mock interviews, with the same daily limits as Free</Feature>
           </ul>
-          {active && <p className="mt-auto text-sm font-medium text-primary">Your current plan · until {fmtDate(active.accessTo)}</p>}
+          {active && <p className="mt-auto text-sm font-medium text-primary">Sample plan · until {fmtDate(active.accessTo)}</p>}
         </article>
       </div>
 
@@ -140,7 +140,7 @@ export default function PlansPage() {
         <div className="grid content-start gap-4">
           <div>
             <h2 id="pl-pay" className="font-heading text-lg font-semibold">Pay for the readiness pass</h2>
-            <p className="text-sm text-muted-foreground">Prices are in local currency. You already have full access; this form is here to demo a sandbox payment.</p>
+            <p className="text-sm text-muted-foreground">Prices are in local currency. Everything is already open; this form only shows how a payment will work.</p>
           </div>
           <fieldset>
             <legend className="mb-1.5 text-sm font-medium">Payment method</legend>
@@ -175,7 +175,7 @@ export default function PlansPage() {
       </section>
 
       <section id="history" className="mt-8" aria-labelledby="pl-hist">
-        <h2 id="pl-hist" className="mb-2 font-heading text-lg font-semibold">Purchase history</h2>
+        <h2 id="pl-hist" className="mb-2 font-heading text-lg font-semibold">Purchase history (sample)</h2>
         <div className="overflow-x-auto border bg-card">
           <Table>
             <TableHeader>
