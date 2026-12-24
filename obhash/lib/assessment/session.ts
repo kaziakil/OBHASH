@@ -97,7 +97,9 @@ export async function stateOf(s: TestSession, req?: Request): Promise<SessionSta
     sessionId: s.id, roleId: s.roleId, form, total: r?.total[form] ?? s.questionIds.length,
     deadline: new Date(deadline).toISOString(), serverNow: now.toISOString(), unlocked: s.unlocked,
     answered: s.questionIds.flatMap((q, n) => (q in answers ? [n] : [])),
-    expired: !s.submittedAt && now.getTime() > deadline, status: r?.status ?? "failed",
+    expired: !s.submittedAt && now.getTime() > deadline,
+    // Of this form only: the re-test is often still being written while someone takes the baseline.
+    status: !r ? "failed" : r.written[form] >= r.total[form] ? "ready" : r.status,
   };
 }
 
