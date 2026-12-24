@@ -971,7 +971,16 @@ Five testers (AI agents) used http://localhost:3000 with the code of `develop`. 
 | Assistant | Two Flow | Made-up rule for opening the re-test (2 of 2). Old baseline scores told as the present ones (1x). Often longer than 80 words | Changed, see the second try |
 | Coach | Three Flow | Gave points away after a wrong answer (3 of 3). Called a right, partial answer wrong (1x). "Explain it" without the lesson's data (1 of 2) | Changed, see the second try |
 
-Role change, new baseline and lessons: **not finished**, the test was stopped early. Repeat C2.4, E4.5, the reload steps of the baseline, D1.3, D1.4 and D1.9. The test account may still have Customer Support Specialist as its target role.
+Role change, new baseline and lessons: **partly done**, stopped early (1920 px, Customer Support Specialist).
+
+- Pass: role switch with its question and Cancel, and the old results are back after switching back. Open test: flag, reload, `/assessment/check`, "Continue your test", Back and Forward. Submit: saved, result after about 12 seconds.
+- Pass: "Its quick check is being written" shows, and a check appeared by itself.
+- Problem: practical task Q18 seems to have got 0 of 4 for a short but sensible answer (worked out from the skill percentages, cause unknown).
+- Problem: about 7 of 14 choice questions can be guessed, because the wrong options are plainly silly.
+- Problem: stored lessons still have the old text ("space provided", only coworkers). The rewrite commands under "After the release" are for this.
+- Problem: a "Listening before you speak" question does not match its answer, and Conflict resolution checks name "Lesson 1" and "Lesson 3", which the learner can't see.
+- Not tested: a lesson marked done early staying done when its check arrives, Junior Data Analyst lessons and `/reassess` after the switch, the lesson-writing phase, the small portfolio, `/cv` and `/docs` rechecks.
+- Left on the test account: target role Junior Data Analyst again, a Customer Support Specialist baseline (49%) and 4 of its 15 lessons done.
 
 Assistant and coach, second try: **not finished**, the test was stopped early. Repeat D2.3, D2.4, D2.7, B1.6 and B1.13. In a direct try with the real AI, a right but partial chart answer was confirmed.
 

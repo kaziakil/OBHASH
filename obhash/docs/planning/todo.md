@@ -240,6 +240,9 @@ Next session, first:
 
 - [ ] Finish the two Chrome tests that were stopped on 24 Dec 2026: role change with a new baseline and lessons, and assistant and coach
 - [ ] Try the fixes from the two code reviews in Chrome (table in the QA plan)
+- [ ] Find out why a short, sensible answer to practical task Q18 (Customer Support Specialist) seems to get 0 of 4
+- [ ] Customer Support Specialist test: replace the plainly silly wrong options (about 7 of 14 choice questions)
+- [ ] Quick checks: no "Lesson 1" or "Lesson 3" in the text, and the right answer must match the question
 - [ ] Assistant: name the top gaps in the order of `/readiness`, say re-assessment and not baseline, keep to 80 words, and answer the newest question after a failed one
 - [ ] Push `develop`, move it to the live repo, then run the commands under "After the release" in the QA plan
 - [ ] Stop endless marking tries when the AI provider always fails on one answer
