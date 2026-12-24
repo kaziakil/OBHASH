@@ -1,7 +1,9 @@
-// Tests the quick check of a lesson and how study time is counted, without AI. Run: npm run check:lesson-checks
+// Tests the quick check of a lesson, what a lesson may not say, and how study time is counted, without AI. Run: npm run check:lesson-checks
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import { markQuiz, objectsIn, placeRight, quizForLearner, readQuiz, secondsToAdd } from "../lib/path/quiz.ts";
+import { readLessonSet } from "../lib/path/lesson-set.ts";
+import { choicesIn, markQuiz, objectsIn, placeRight, questionList, quizForLearner, readQuiz, secondsToAdd, worthAsking } from "../lib/path/quiz.ts";
+import { copied, pointsAtNothing } from "../lib/path/text-rules.ts";
 
 const good = { prompt: "Which one is right here?", options: ["one", "two", "three"], answerIndex: 1 };
 const second = { ...good, prompt: "And which one is right now?", answerIndex: 0 };
@@ -46,4 +48,47 @@ test("study time is never more than the time that passed", () => {
   assert.equal(secondsToAdd(30, 30_000, 1_790, 10), 10, "a 10-minute lesson gets at most 30 minutes");
   assert.equal(secondsToAdd(30, 30_000, 1_800, 10), 0);
   assert.equal(secondsToAdd(30, -5_000, 0, 10), 0, "a clock that went back");
+});
+test("a text that points at something that is not there", () => {
+  for (const t of [
+    "Write your reply in the space provided.", "Use the box below for your answer.", "Fill in the blanks.", "Name: ____", "Write a reply.\n\nYour reply:",
+    "See the table above.", "Use the following table to find the total.", "Look at the picture below.", "What does the chart above show? Use the chart above.", "Open the attached file.",
+  ]) assert.equal(pointsAtNothing(t), true, t);
+  for (const t of [
+    "Write your reply on paper or in a document.", "Read the customer message below.", "The customer fills in the form.", "Leave some space between the lines.", "Order 6 is far above the rest.",
+    "Put a chart below it with the sales of each shop.", "A coworker writes: 'Please see the attached file.' Reply to them.", 'The email says "Use the box below".', "Check the attachment before you send it.",
+    "Use the table below.\n\nShop | Sales | Cost |\nA | 5 | 2 |\nB | 7 | 3 |", "Clean the table below.\nid,city,sales\n1,Rome,5\n2,Oslo,7",
+  ]) assert.equal(pointsAtNothing(t), false, t);
+});
+test("an option taken word for word from the lesson", () => {
+  const lesson = "Wait until they finish. The habit of waiting builds the muscle you need for customer work. Use `SUM(A1:A3)` for the total.";
+  assert.equal(copied("the habit of waiting builds the muscle you need for customer work", lesson), true);
+  assert.equal(copied("`SUM(A1:A3)`", lesson), false, "a short option can only be said in one way");
+  assert.equal(copied("Waiting trains you to hear the whole problem before you answer", lesson), false);
+  const q = { prompt: "Why do you practise waiting?", options: ["To save time", "The habit of waiting builds the muscle you need for customer work.", "To talk less"], answerIndex: 1 };
+  assert.equal(worthAsking(q, lesson), false);
+  assert.equal(worthAsking({ ...q, answerIndex: 0 }, lesson), true, "only the right option counts");
+  assert.equal(worthAsking({ ...q, answerIndex: 0, prompt: "What does the table above show?" }, lesson), false);
+});
+test("the second AI sees no key and can say that no option answers the question", () => {
+  assert.equal(questionList([good, second]), questionList([{ ...good, answerIndex: 0 }, second]));
+  assert.match(questionList([good]), /^Question 1: Which one is right here\?\n0\. one\n1\. two\n2\. three\n3\. None of these answers the question$/);
+  const reply = '```json\n[{"q":1,"asks":"a result","option":1},{"q":"2","asks","it "breaks"","option":"0"},{"q":3,"asks":"no option"},{"q":4,"asks":"x","option":3}]\n```';
+  assert.deepEqual([...choicesIn(reply)], [[1, 1], [2, 0], [4, 3]]);
+  assert.equal(choicesIn("Sorry, no.").size, 0);
+});
+test("a question does not name the lesson by its number", () => {
+  const prompt = (p) => placeRight({ prompt: p, right: "a", wrong1: "b", wrong2: "c" }, 0).prompt;
+  assert.equal(prompt("What do you do first, according to Lesson 1?"), "What do you do first?");
+  assert.equal(prompt("What do you do in a lesson plan?"), "What do you do in a lesson plan?");
+});
+test("a lesson set with a task that points at nothing is refused", () => {
+  const learn = (title) => ({ title, why: "It helps you every day at work.", body: ["A long enough paragraph about the skill. ".repeat(12)], example: ["A shop gets a call and answers it well."], mistake: "Beginners often answer too fast here.", minutes: 10 });
+  const set = (task) => readLessonSet(JSON.stringify({
+    lessons: [learn("First lesson"), learn("Second lesson")],
+    practice: { title: "Reply to a guest", why: "It helps you every day at work.", task: ["A hotel guest writes that the room is cold and asks what you can do about it tonight.", task], minutes: 20, checklist: ["Says sorry", "Says what happens next", "Is short"],
+      steps: { question: "What does the guest want most?", hint: "Start from what the guest asks for.", explain: "Say sorry, then offer a heater tonight." } },
+  }), "Customer Communication");
+  assert.equal(set("Write your reply on paper.").lessons?.length, 3);
+  assert.match(set("Write your reply in the space provided.").problem, /not there/);
 });

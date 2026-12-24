@@ -3,7 +3,7 @@ import { after } from "next/server";
 import { db } from "@/lib/prisma";
 import { mayTeach, opensPath } from "@/lib/path/allowed";
 import { HIDE_AFTER } from "@/lib/path/links";
-import { markQuiz, quizForLearner, secondsToAdd } from "@/lib/path/quiz";
+import { markQuiz, quizForLearner, secondsToAdd, type CheckComing } from "@/lib/path/quiz";
 import { prepareQuizzes } from "@/lib/path/quiz-write";
 import { prepareLessons, prepStates } from "@/lib/path/write";
 import { rankGaps } from "@/lib/scoring";
@@ -84,7 +84,7 @@ async function readPath(learnerId: string, roleId: string): Promise<{ path: Lear
     reassessed(learnerId, roleId),
   ]);
 
-  const skills: PathSkill[] = [], modules: PathModule[] = [], hidden: string[] = [];
+  const skills: PathSkill[] = [], modules: (PathModule & CheckComing)[] = [], hidden: string[] = [];
   let minutes = 0;
   for (const id of g.skillIds) {
     const mine = lessons.filter((l) => l.skillId === id);
@@ -96,11 +96,11 @@ async function readPath(learnerId: string, roleId: string): Promise<{ path: Lear
       links: links.filter((l) => l.skillId === id).map(({ url, title, source, minutes }) => ({ url, title, source, minutes })),
     });
     for (const l of mine) {
-      const p = l.progress[0];
+      const p = l.progress[0], quiz = quizForLearner(l.quiz);
       modules.push({
         id: l.id, week: weekOf(minutes, l.minutes, g.weeklyHours), gapSkillId: id, title: l.title,
         kind: l.kind === "practice" ? "Practice task" : "Lesson", minutes: l.minutes, why: l.why, body: l.body, practice: l.practice, checklist: l.checklist,
-        reviewed: !!l.reviewedAt, quiz: quizForLearner(l.quiz), passed: !!p?.passedAt, seconds: p?.seconds ?? 0, doneAt: p?.doneAt?.toISOString() ?? null, reflection: p?.reflection ?? "", reported: !!p?.reportedAt,
+        reviewed: !!l.reviewedAt, quiz, checkComing: !quiz && l.status === "published" && states.get(id)!.checksComing, passed: !!p?.passedAt, seconds: p?.seconds ?? 0, doneAt: p?.doneAt?.toISOString() ?? null, reflection: p?.reflection ?? "", reported: !!p?.reportedAt,
       });
       minutes += l.minutes;
     }
@@ -119,7 +119,8 @@ async function readPath(learnerId: string, roleId: string): Promise<{ path: Lear
       const s = states.get(id)!;
       return !s.leased && (s.state === "writing" || s.retryable || (s.state === "none" && g.mayStart));
     }),
-    noQuiz: [...new Set(lessons.filter((l) => l.status === "published" && !l.quiz).map((l) => l.skillId))],
+    // In the order of the path, so the lesson the learner reads first gets its check first
+    noQuiz: g.skillIds.filter((id) => lessons.some((l) => l.skillId === id && l.status === "published" && !l.quiz)),
   };
 }
 
@@ -137,9 +138,9 @@ export async function pathFor(authUserId: string, roleId: string): Promise<Learn
   const learnerId = await learnerIdOf(authUserId);
   const found = learnerId && (await readPath(learnerId, roleId));
   if (!found) return null;
-  // One skill's quick checks at a time, and only when no lessons have to be written: those matter more.
+  // The quick checks wait until no lessons have to be written: those matter more.
   if (found.start.length) after(() => prepareLessons(found.start));
-  else if (found.noQuiz.length) after(() => prepareQuizzes(found.noQuiz[Math.floor(Math.random() * found.noQuiz.length)])); // any of them, so one that fails does not block the others
+  else if (found.noQuiz.length) after(() => prepareQuizzes(found.noQuiz));
   return found.path;
 }
 

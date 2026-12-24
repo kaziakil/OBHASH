@@ -6,7 +6,7 @@ import { logAiRequest } from "@/lib/ai/request-log";
 import { answeredBy } from "@/lib/assessment/answered-by";
 import { checkSpeed, openPositions, placeBefore } from "@/lib/assessment/blind-check";
 import { checkQuestions } from "@/lib/assessment/check";
-import { answerIsLongest, choiceProblems, MAX_GIVEAWAY, nearRepeat, plain, withoutLabels } from "@/lib/assessment/question-rules";
+import { answerIsLongest, choiceProblems, MAX_GIVEAWAY, nearRepeat, plain, unevenOptions, withoutLabels } from "@/lib/assessment/question-rules";
 import { IMPORTANCE_WEIGHT, OTHER_ROLE_ID } from "@/lib/roles/shared";
 import { FORM_SIZE, POINTS, missingInB, nextBatch, slotType, type Form, type PrepStatus, type Slot } from "@/lib/assessment/plan";
 import type { Importance } from "@/store/types";
@@ -53,7 +53,10 @@ type ModelQuestion = { skill: string; prompt: string; options: string[]; answerI
 
 const SYSTEM = `You write questions for a timed skills test for job seekers, many of them beginners aiming for an entry-level job.
 Rules: each question tests one named skill at entry level, in plain English. No trick questions, no trivia about versions or dates.
-Multiple choice: 4 options of similar length, exactly one clearly correct, no "all of the above". The question must hold every fact needed to choose. Usually make a wrong option the longest one, never the correct one. Never start an option with a letter or number such as "A." or "B)". Short answer: answerable in 2-4 sentences.
+Multiple choice: 4 options of similar length, exactly one clearly correct, no "all of the above". The question must hold every fact needed to choose. Make a wrong option the longest one and another wrong option the shortest one, each by only a few words. Never start an option with a letter or number such as "A." or "B)".
+Wrong options: each is what a polite, hard-working beginner would really do or believe: a good step at the wrong time, a check left out, a rule that fits another case, or help that misses the real cause. Someone without the skill must hesitate between at least two options, so good manners and common sense alone must not find the answer. Never use a wrong option that is rude, lazy, dishonest, careless or silly, such as ignoring someone, leaving notes blank or a one-word reply. A fact in the question decides why only the correct option works, and an expert can say in one sentence why each other one is wrong. All four sound equally sensible and are about equally long.
+Example of wrong options (never use this example itself): 'A delivery note says 42 boxes, you count 40, and the driver wants to leave. What do you do?' Correct: 'Count again with the driver and write 40 on the note'. Good wrong options: 'Sign for 42 now and call the supplier after lunch', 'Send the whole delivery back until all 42 are there', 'Sign without a number and count again in the evening'. Too easy, never like this: 'Ignore the missing boxes', 'Tell the driver it is their problem', 'Sign without checking'.
+Short answer: answerable in 2-4 sentences.
 Practical: a small realistic task done in writing (a query, a plan, a short draft), answerable in about 10 minutes.
 Safety first: when a question touches health, medicine, electricity, machines, chemicals, fire, food, driving, children, law or private data, the correct option or the rubric must be the safe action a careful professional takes, and a rubric names the safety step first (for example: switch off the power and test that it is off). Never ask a beginner to do alone what needs a licence or supervision, and never let sharing someone's private data be right.
 Never repeat or closely reword a question from the "already used" list.
@@ -152,12 +155,13 @@ function readJson(text: string): { questions: ModelQuestion[] } | null {
 
 /** Each question object that parses on its own, from a reply whose JSON as a whole is broken */
 function salvage(text: string): unknown[] {
-  const starts = [...text.matchAll(/\{\s*"skill"\s*:/g)].map((m) => m.index!);
+  // From "skill" on, not from its {: the model sometimes leaves that bracket out.
+  const starts = [...text.matchAll(/"skill"\s*:/g)].map((m) => m.index!);
   return starts.flatMap((from, k) => {
     const limit = starts[k + 1] ?? text.length;
     // Try each closing brace before the next question, shortest first.
     for (let to = text.indexOf("}", from); to !== -1 && to < limit; to = text.indexOf("}", to + 1)) {
-      try { return [parseLoose(text.slice(from, to + 1))]; } catch { /* try a longer slice */ }
+      try { return [parseLoose(`{${text.slice(from, to + 1)}`)]; } catch { /* try a longer slice */ }
     }
     return [];
   });
@@ -212,7 +216,7 @@ async function writeBatch(roleId: string, have: Record<Form, number>, failures: 
   const model = await pickModel([NEMOTRON], Math.min(SLOT_WAIT_MS, Math.max(0, end - Date.now())), next.form === "B" ? RE_TEST_KEEPS_FREE : 0);
   if (!model) return "busy";
   const typeName = {
-    mcq: "multiple choice (4 options, answerIndex set, rubric empty; the longest option must be a wrong one)",
+    mcq: "multiple choice (4 options, answerIndex set, rubric empty; the longest option must be a wrong one; the 3 wrong options are well-meant beginner mistakes that sound just as helpful and professional as the correct one)",
     short: "short answer: an open question answered in 2-4 sentences (options empty, answerIndex -1, rubric = what a full answer must say)",
     practical: "practical task: ask them to produce something in writing, e.g. write a query, a function, a plan or a short draft, never a recall question (options empty, answerIndex -1, rubric = what a full answer must contain)",
   };
@@ -273,6 +277,7 @@ ${used.map((u) => `- ${u.prompt.slice(0, 140)}`).join("\n") || "- none"}`;
     if (slot.type === "mcq") {
       const options = withoutLabels((q.options ?? []).map((o) => o.trim().slice(0, 400)).filter(Boolean));
       const problems = choiceProblems({ options, answerIndex: q.answerIndex });
+      if (unevenOptions(options)) problems.push("options differ too much in length");
       if (!problems.length && answerIsLongest({ options, answerIndex: q.answerIndex }) && longestLeft-- <= 0) problems.push("the answer is the longest option too often");
       if (problems.length) { dropped.push(...problems); return []; }
       return [{ ...base, ...shuffle(options, q.answerIndex), rubric: null, checkState: "waiting" }];

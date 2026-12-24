@@ -44,6 +44,13 @@ const POINTS_AT_OPTIONS = /\b(all|none|both|any|neither|either) of (the|these) (
 export const answerIsLongest = ({ options, answerIndex }: Pick<Choice, "options" | "answerIndex">): boolean =>
   options.every((o, i) => i === answerIndex || o.length < (options[answerIndex]?.length ?? 0));
 
+/** One option is so much longer or shorter than another that its length says something. Code and formulas are as long as they are. */
+export function unevenOptions(options: string[]): boolean {
+  if (options.some((o) => CODE.test(o))) return false;
+  const sizes = options.map((o) => o.length), long = Math.max(...sizes), short = Math.min(...sizes);
+  return long > 2 * short && long - short > 25;
+}
+
 /** What is wrong with one question on its own */
 export function choiceProblems({ options, answerIndex }: Omit<Choice, "prompt">): string[] {
   const no: string[] = [];

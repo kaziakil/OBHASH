@@ -47,7 +47,7 @@ Roles with fewer than 8 skills have fewer multiple-choice questions. When a role
 - **Use the role's tasks as the setting.** Python for a Software Engineer is about code that breaks in an app. For a Data Scientist it is about data. Do not reuse a question from another role by changing a few words.
 - Test what someone does at work, not names or trivia.
 - Use short, plain English. Many learners read English as a second language.
-- One option must be clearly right. Wrong options should be mistakes people really make.
+- One option must be clearly right. Wrong options should be mistakes a polite, hard-working beginner really makes, never plainly bad work. If common sense finds the answer, the question tests nothing.
 - The right option must not stand out by its length or place. The checker tests this.
 - `explanation` says why the answer is right, and why the most tempting wrong one is not.
 - Short and practical answers have a checklist of points that can be marked as met or not met.

@@ -29,7 +29,9 @@ const SYSTEM = `You write short self-study lessons for job seekers, many of them
 Plain English, short sentences, no hype. Teach things that stay true: no version numbers, prices, statistics or claims about who uses what.
 Every lesson must be complete on its own. The body explains the idea. The example works through one small case step by step, with made-up values and the result. The mistake is one that beginners make, and how to avoid it.
 Check every calculation, formula and piece of code. Leave out anything you are not sure of.
+Learners aiming for many different jobs share these lessons. Teach the typical way the skill is used at work, and never say which job the reader has. Use a different kind of workplace, such as a shop, a hotel, a delivery company or an office, in each example and in the task.
 The practice task must be possible with only paper or a free tool, using data or a situation written out in full in the task.
+The learner sees only your text. Never mention a space, box or form to write in, an attachment, a picture, or a table that is not written out. Say 'Write your reply on paper or in a document' instead.
 Never include links or web addresses, never name a country, a real company or a real person, and never promise a job or a result.
 Never repeat a title. In text, quote with single quotes ('like this'), never double quotes, so the JSON stays valid.
 Put each paragraph in its own list item. Put every piece of code, formula or symbol inside backticks, also in the middle of a sentence.
@@ -38,10 +40,13 @@ Reply with JSON only, no other text:
 "practice":{"title":"...","why":"...","task":["paragraph","..."],"minutes":20,"checklist":["what a good answer has","...","..."],
 "steps":{"question":"one question that gets the learner thinking about the task, without giving anything away","hint":"a hint that points to the method, not the answer","explain":"a worked explanation of how to do the task"}}}`;
 
+/** After this many failures the quick checks of a skill rest, and its lessons stop saying that a check is coming */
+export const MAX_QUIZ_FAILURES = 3;
+
 export type PrepState = "ready" | "writing" | "failed" | "none";
 
 /** Where lesson writing stands for each skill. "none": nothing written, nobody writing. */
-export async function prepStates(skillIds: string[]): Promise<Map<string, { state: PrepState; leased: boolean; retryable: boolean }>> {
+export async function prepStates(skillIds: string[]): Promise<Map<string, { state: PrepState; leased: boolean; retryable: boolean; checksComing: boolean }>> {
   const [preps, written] = await Promise.all([
     db().lessonPrep.findMany({ where: { skillId: { in: skillIds } } }),
     db().lesson.groupBy({ by: ["skillId"], where: { skillId: { in: skillIds }, status: { not: "retired" } } }),
@@ -54,7 +59,7 @@ export async function prepStates(skillIds: string[]): Promise<Map<string, { stat
     // While a failed skill is tried again it still counts as failed, so the re-assessment doesn't lock again.
     const failed = !!p && (p.status === "failed" || p.failures >= MAX_FAILURES);
     const state: PrepState = has.has(id) || p?.status === "ready" ? "ready" : failed ? "failed" : p ? "writing" : "none";
-    return [id, { state, leased, retryable: failed && !leased && (p.status !== "failed" || p.updatedAt.getTime() < now - RETRY_FAILED_MS) }];
+    return [id, { state, leased, retryable: failed && !leased && (p.status !== "failed" || p.updatedAt.getTime() < now - RETRY_FAILED_MS), checksComing: p?.status === "ready" && p.quizFailures < MAX_QUIZ_FAILURES }];
   }));
 }
 
@@ -83,6 +88,7 @@ async function writeSet(skill: { id: string; name: string; aliases: string[] }):
   // The skill's name only: no learner data and no role, because every learner shares these lessons.
   const prompt = `Skill: ${skill.name}${skill.aliases.length ? `\nAlso called: ${skill.aliases.slice(0, 6).join("; ")}` : ""}
 Write 2 lessons and 1 practice task that teach this skill to a beginner. Lesson 1: the basics someone needs first. Lesson 2: the next step, used in everyday work. The practice task uses both.
+If the skill is about dealing with people or with their requests, customers count as much as coworkers: the example of lesson 1 is a worker with a customer from outside the company, the example of lesson 2 is with a coworker, and the practice task is with a customer again. Say in the body that both happen. For any other skill, choose the examples freely.
 Each lesson: a body of 4 to 7 paragraphs, 200 to 350 words, then the example and the mistake. Checklist: 3 to 5 items.`;
   const call = { feature: "lesson_writing", requestedModel: model, startedAt: Date.now() } as const;
   const { text, usage, finishReason, response, providerMetadata } = await generateText({

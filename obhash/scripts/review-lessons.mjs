@@ -2,6 +2,7 @@
 // Usage: node scripts/review-lessons.mjs                     new, reported and hidden lessons
 //        node scripts/review-lessons.mjs show <lesson id>
 //        node scripts/review-lessons.mjs ok|hide|retire <lesson id>     ok: read by a person and shown (again)
+//        node scripts/review-lessons.mjs recheck <lesson id>            removes only its quick check, so AI writes a new one
 //        node scripts/review-lessons.mjs rewrite <skill id>             retires the skill's lessons, so AI writes new ones
 //        node scripts/review-lessons.mjs link <skill id> <https address> <title> <site name> [minutes]
 import { config } from "dotenv";
@@ -38,6 +39,14 @@ try {
   } else if (CHANGES[command] && id) {
     const { rowCount } = await client.query(CHANGES[command], [id]);
     console.log(rowCount ? `Saved: ${command}.` : "No such lesson.");
+  } else if (command === "recheck" && id) {
+    // Who passed the old check keeps the lesson done. Until the new one is there, others can mark the lesson done without it.
+    await client.query("BEGIN");
+    const { rows } = await client.query(`UPDATE "Lesson" SET "quiz" = NULL WHERE "id" = $1 AND "status" = 'published' RETURNING "skillId"`, [id]);
+    // The skill gets its tries back. A draft may hold the same bad question, so it goes too.
+    if (rows[0]) await client.query(`UPDATE "LessonPrep" SET "quizDraft" = NULL, "quizAfter" = NULL, "quizFailures" = 0, "updatedAt" = now() WHERE "skillId" = $1`, [rows[0].skillId]);
+    await client.query("COMMIT");
+    console.log(rows[0] ? `Quick check removed. A new one is written when a learner with ${rows[0].skillId} on their path next opens the app.` : "No such lesson, or it is not shown to learners.");
   } else if (command === "rewrite" && id) {
     await client.query("BEGIN");
     const { rowCount } = await client.query(`UPDATE "Lesson" SET "status" = 'retired' WHERE "skillId" = $1 AND "status" <> 'retired'`, [id]);

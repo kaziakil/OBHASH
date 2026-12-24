@@ -3,7 +3,7 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
 import { checkPrompt, checkSpeed, countedQuestions, HOLD_MS, MORE_REPORTS, nextUp, openPositions, placeBefore, readyToServe, removedPosition, reportStartsCheck, verdicts } from "../lib/assessment/blind-check.ts";
-import { answerIsLongest, choiceProblems, giveaways, nearIdentical, nearRepeat, plain, withoutLabels } from "../lib/assessment/question-rules.ts";
+import { answerIsLongest, choiceProblems, giveaways, nearIdentical, nearRepeat, plain, unevenOptions, withoutLabels } from "../lib/assessment/question-rules.ts";
 
 const four = ["Check the data", "Send the report", "Call the client", "Close the file"];
 const problems = (options, answerIndex = 0) => choiceProblems({ options, answerIndex });
@@ -59,6 +59,13 @@ test("the longest option", () => {
   const other = (answerIndex) => ({ options: ["a", "b", "c", "the long one"], answerIndex });
   assert.deepEqual(giveaways([long, long, other(1), other(1), other(2)]), []);
   assert.deepEqual(giveaways([long, long, long, other(1), other(2)]), ["option 1 is the answer too often", "the answer is the longest option in 3 of 5 questions"]);
+});
+
+test("options whose length says something", () => {
+  assert.equal(unevenOptions(["Isolates plant impact", "To drain battery packs twice as fast on windy days", "To ensure every sensor displays the same number", "To avoid recording the wind direction"]), true);
+  assert.equal(unevenOptions(["Tell the customer the fee before you switch the plan", "Switch the plan, then name the fee in the email", "Ask billing to drop the fee, then call back", "Send the customer the page with all plan fees"]), false);
+  assert.equal(unevenOptions(["Yes", "No, never", "Only on Monday", "Only at night"]), false, "short ones");
+  assert.equal(unevenOptions(["a = 1", "SELECT city, SUM(sales) FROM orders GROUP BY city", "f(x)", "b"]), false, "code");
 });
 
 test("plain text for comparing", () => {

@@ -10,12 +10,13 @@ import { Button, buttonVariants } from "@/components/ui/button";
 import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
 import { useStudyTime } from "@/lib/use-study-time";
+import type { CheckComing } from "@/lib/path/quiz";
 import { cn } from "@/lib/utils";
 import { useLessonProgress, useReportLesson } from "@/store/queries";
 import type { PathModule } from "@/store/types";
 
 /** One lesson: a row that opens to the full text, with the learner's own progress on it */
-export function LessonCard({ lesson: m, startOpen }: { lesson: PathModule; startOpen: boolean }) {
+export function LessonCard({ lesson: m, startOpen }: { lesson: PathModule & CheckComing; startOpen: boolean }) {
   // Null until the learner opens or closes it, so finishing a lesson opens the next one.
   const [chosen, setChosen] = useState<boolean | null>(null);
   const open = chosen ?? startOpen;
@@ -92,6 +93,7 @@ export function LessonCard({ lesson: m, startOpen }: { lesson: PathModule; start
           {/* Again at the end, so a reader does not have to scroll back up */}
           {!isDone && !needsCheck && <Button size="sm" className="ml-2" disabled={save.isPending} onClick={() => toggleDone(true)}>Mark done<span className="sr-only">: {m.title}</span></Button>}
         </div>
+        {!isDone && !m.quiz && m.checkComing && <p className="max-w-prose text-xs text-muted-foreground">Its quick check is being written. You don&rsquo;t have to wait: you can mark this {m.kind === "Lesson" ? "lesson" : "task"} done without it.</p>}
         {needsCheck && <LessonCheck lesson={m} beforeSend={() => { if (unsaved) save.mutate({ lessonId: m.id, reflection: text.trim() }, { onSuccess: () => setDraft(null) }); }} onPassed={() => { setChosen(null); toNext(); }} />}
         <div className="border-t pt-3 text-xs text-muted-foreground" aria-live="polite">
           {m.reported ? <p>Thank you. You reported a problem with this lesson.</p> : (

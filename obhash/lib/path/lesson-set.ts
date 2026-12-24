@@ -1,5 +1,6 @@
 // Reads and checks the set of lessons a model wrote for one skill. Format checks only: they cannot see a wrong fact.
 import type { CoachStep } from "@/store/types";
+import { pointsAtNothing } from "./text-rules.ts";
 
 export type NewLesson = {
   kind: "learn" | "practice"; title: string; why: string; body: string; minutes: number;
@@ -59,6 +60,7 @@ export function readLessonSet(reply: string, skillName: string): { lessons: NewL
     if (new Set(lessons.map((l) => norm(l.title))).size !== lessons.length) throw new Bad("a title repeats");
     // The skill's own name may look like an address, e.g. "Salesforce.com".
     if (WEB_ADDRESS.test(JSON.stringify(lessons).replaceAll(skillName, ""))) throw new Bad("web address");
+    if (lessons.some((l) => [l.body, l.practice ?? ""].some(pointsAtNothing))) throw new Bad("mentions a space, form, picture or table that is not there");
     return { lessons };
   } catch (e) {
     if (e instanceof Bad) return { problem: e.message };

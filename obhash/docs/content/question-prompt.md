@@ -38,8 +38,10 @@ Difficulty: 1 is basic, 2 is normal daily work, 3 needs judgement between option
 
 - Exactly 4 different options, and exactly one is clearly right. An expert in this job must not be able to defend another option.
 - Put the right option at the answerIndex in the plan. Counting starts at 0, so 0 is the first option and 3 is the last.
-- Wrong options are mistakes people really make in this job. No jokes and no obviously silly options.
-- Keep all 4 options about the same length and style. The right option must be the longest in no more than 4 questions of the whole test.
+- Wrong options are what a polite, hard-working beginner in this job would really do or believe: a good step at the wrong time, a check left out, a rule that fits another case, or help that misses the real cause. Someone without the skill must hesitate between at least two options.
+- No jokes, and no option that is plainly bad work, such as ignoring someone, leaving notes blank, blaming a customer or sending a one-word reply. Good manners and common sense alone must not find the answer.
+- A fact in the question decides why only the right option works.
+- Keep all 4 options about the same length and style: none more than twice as long as another. The right option must be the longest in no more than 4 questions of the whole test.
 - Never use "all of the above", "none of the above" or "both A and B". Do not write letters or numbers in front of options.
 - "explanation": 1 or 2 sentences on why the answer is right and why the most tempting wrong option is not. Do not refer to options by letter or number.
 - "points" is 1.
@@ -103,4 +105,5 @@ Use exactly these fields. "mcq" has options, answerIndex and explanation. "short
 1. There are exactly {{COUNT}} questions, in plan order, and every "form" is "A".
 2. Solve each multiple-choice question again without looking at your key. If your answer is not the option at answerIndex, or two options could be right, rewrite it.
 3. The right option is at the planned answerIndex and does not stand out by length.
-4. The JSON is valid: double quotes, no comments, no comma after the last item, and quotes inside text are escaped.
+4. Read only the options of each question. If you can pick the right one without the question, rewrite the wrong ones.
+5. The JSON is valid: double quotes, no comments, no comma after the last item, and quotes inside text are escaped.
