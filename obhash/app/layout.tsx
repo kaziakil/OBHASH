@@ -1,10 +1,10 @@
 import type { Metadata, Viewport } from "next";
 import { site } from "@/lib/seo";
-import { Analytics } from "@vercel/analytics/next";
 import { Geist, Geist_Mono, IBM_Plex_Sans, Inter, Source_Sans_3 } from "next/font/google";
 import "./globals.css";
 import { cn } from "@/lib/utils";
 import { SkipLink } from "@/components/app/skip-link";
+import { VisitStatistics } from "@/components/app/visit-statistics";
 import Providers from "./providers";
 
 const sourceSans3Heading = Source_Sans_3({subsets:['latin'],variable:'--font-heading'});
@@ -28,7 +28,7 @@ export const metadata: Metadata = {
   title: { default: `${site.name}: from CV to proven job-readiness`, template: `%s · ${site.name}` },
   description: site.description,
   applicationName: site.name,
-  keywords: ["job readiness", "skill gap analysis", "AI career coach", "verified skills", "AI-free assessment", "upskilling", "learning path", "ESCO", "O*NET"],
+  keywords: ["job readiness", "skill gap analysis", "AI career coach", "skill test", "AI-free assessment", "upskilling", "learning path", "ESCO", "O*NET"],
   authors: [{ name: "Team PastForward" }],
   creator: "Team PastForward",
   category: "education",
@@ -50,7 +50,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       <body className="min-h-full flex flex-col">
         <SkipLink />
         <Providers>{children}</Providers>
-        <Analytics />
+        <VisitStatistics />
       </body>
     </html>
   );

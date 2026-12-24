@@ -1,0 +1,755 @@
+{
+  "roleId": "junior-data-analyst",
+  "about": "Written by AI (Claude) on 24 Dec 2026. Queries, formulas and sums were run or worked out again; pandas code was only checked against the pandas documentation. No person has reviewed these lessons.",
+  "skills": [
+    {
+      "skillId": "sql",
+      "lessons": [
+        {
+          "id": "aaeba795-bfe4-4e63-accc-156dda587840",
+          "title": "Read a table: choose columns, keep the right rows, sort them",
+          "why": "Most requests you get start with 'can you pull the rows where...'. A small, correct query answers them.",
+          "body": [
+            "A database table is like a sheet with fixed columns. A query asks for some of its rows. A `SELECT` query like the ones here only reads, so you can try things without changing the data.",
+            "A basic query has four parts, always written in this order: `SELECT` (which columns), `FROM` (which table), `WHERE` (which rows) and `ORDER BY` (how to sort). End the query with `;`.",
+            "In `WHERE`, put text in single quotes, such as `status = 'done'`. Write numbers without quotes, such as `cost >= 50`. Use `AND` when both tests must pass, and `OR` when one is enough.",
+            "A cell with no value is `NULL`, which means 'unknown'. It is not zero and not empty text. A test such as `cost = NULL` never passes. Write `cost IS NULL` or `cost IS NOT NULL`.",
+            "Unknown values also drop out of ordinary tests. If `cost` is `NULL`, the row passes neither `cost < 50` nor `cost >= 50`. So two filters that look like opposites can still miss rows.",
+            "Without `ORDER BY`, the rows can come back in any order. Add `ORDER BY cost DESC` for the highest first, or leave out `DESC` for the lowest first.",
+            "A good habit: run `SELECT COUNT(*) FROM repairs;` before you filter. If the table has 5 rows and your filter returns 0, look at the filter before you report 'none'."
+          ],
+          "example": [
+            "A table called `repairs`:",
+            "`id, shop, status, cost\n1, Mill Road, done, 40\n2, Station, open, NULL\n3, Mill Road, done, 75\n4, Harbour, open, 20\n5, Station, done, 60`",
+            "Question: which finished repairs cost 50 or more, highest first?",
+            "`SELECT id, shop, cost\nFROM repairs\nWHERE status = 'done' AND cost >= 50\nORDER BY cost DESC;`",
+            "Rows 1, 3 and 5 are done. Of those, 3 and 5 cost at least 50. The result is row 3 (75), then row 5 (60).",
+            "Now try `WHERE cost < 50`. It returns rows 1 and 4. Row 2 is missing because its cost is unknown. Mention that when you share the result."
+          ],
+          "mistake": "Mixing `AND` and `OR` without parentheses. `AND` is worked out first, so `shop = 'Station' OR shop = 'Harbour' AND status = 'done'` also returns the open Station repair. Write `(shop = 'Station' OR shop = 'Harbour') AND status = 'done'` to get only row 5.",
+          "minutes": 12
+        },
+        {
+          "id": "2e8d28b4-f7c7-4d18-a91d-9c4b80ba12d1",
+          "title": "Totals per group, and joins that don't lose or repeat rows",
+          "why": "Reports need totals per shop, person or month, and the names are often in another table. Joins are where totals quietly go wrong.",
+          "body": [
+            "`COUNT(*)` counts rows. `SUM(days)` and `AVG(days)` work on one column and skip `NULL`. `COUNT(days)` counts only the rows where `days` has a value.",
+            "`GROUP BY member_id` makes one result row for each member. Each column in `SELECT` should then be in `GROUP BY` or inside a function such as `SUM`. Otherwise the database cannot know which of the many values to show.",
+            "You can also test the totals. Adding `HAVING SUM(days) >= 10` after `GROUP BY` keeps the members whose days add up to 10 or more.",
+            "A join puts columns from two tables side by side. You say which columns must match, such as `ON l.member_id = m.id`. The short names `m` and `l` stand for the tables, so you type less and nobody has to guess where a column comes from.",
+            "A plain `JOIN` drops members without a loan. `LEFT JOIN` starts from the table on the left, keeps all its rows and fills the missing side with `NULL`. Decide which one the question needs. 'Loans per member' for a full list needs `LEFT JOIN`.",
+            "After a `LEFT JOIN`, count a column from the right table, such as `COUNT(l.id)`. `COUNT(*)` gives 1 to a member with no loans, because the kept row is still a row. `COALESCE(SUM(l.days), 0)` shows 0 in place of `NULL`.",
+            "Compare the number of rows before and after a join. If it grew, one side has several matches for the same key."
+          ],
+          "example": [
+            "`members (id, name, fee)\n1, Asha, 10\n2, Ben, 10\n3, Chen, 20`",
+            "`loans (id, member_id, days)\n10, 1, 7\n11, 1, 14\n12, 3, 5`",
+            "`SELECT m.name, COUNT(l.id) AS loans, COALESCE(SUM(l.days), 0) AS days\nFROM members m\nLEFT JOIN loans l ON l.member_id = m.id\nGROUP BY m.id, m.name\nORDER BY days DESC;`",
+            "Asha matches two loans: 2 loans, 21 days. Chen matches one: 1 loan, 5 days. Ben matches none, but stays in the list: 0 loans, 0 days."
+          ],
+          "mistake": "Adding up a column from the 'one' side after a join. Asha appears twice in the joined rows, so `SUM(m.fee)` gives 50, but the real total of the fees is 40. Add up `fee` from `members` alone, before you join.",
+          "minutes": 15
+        }
+      ],
+      "practice": {
+        "id": "2dcdb70b-464e-49df-b45d-44e5cf1bccb6",
+        "title": "Report on deliveries from two small tables",
+        "why": "This is a common first request: one list for each supplier, with nobody missing.",
+        "task": [
+          "Use any free SQL tool, or work it out on paper. This creates the two tables:",
+          "`CREATE TABLE suppliers (id INTEGER, name TEXT);\nINSERT INTO suppliers VALUES (1, 'Alder'), (2, 'Birch'), (3, 'Cedar'), (4, 'Dune');\nCREATE TABLE deliveries (id INTEGER, supplier_id INTEGER, boxes INTEGER, late TEXT);\nINSERT INTO deliveries VALUES (1, 1, 30, 'no'), (2, 1, 20, 'yes'), (3, 2, 45, 'yes'), (4, 2, NULL, 'no'), (5, 4, 15, 'no'), (6, 1, 10, 'yes');`",
+          "1. List the late deliveries of 20 boxes or more, most boxes first.",
+          "2. For every supplier, show the name, the number of deliveries and the total boxes. Suppliers without deliveries must appear with 0. Put the most boxes first.",
+          "3. Change query 2 so that it shows only suppliers with 40 boxes or more in total.",
+          "4. Write one sentence for your manager about a total that may be too low, and why.",
+          "For each query, write down the result you expect before you run it."
+        ],
+        "minutes": 30,
+        "checklist": [
+          "Query 1 returns 2 rows and tests both the late column and the number of boxes",
+          "Query 2 returns 4 rows, one for each supplier, including the one with no deliveries",
+          "The supplier with no deliveries has a count of 0, not 1",
+          "Query 3 tests the total of each group, not single deliveries",
+          "The sentence names the supplier whose delivery has no box count"
+        ],
+        "steps": {
+          "question": "For query 2, how many rows should the result have, and which table tells you that?",
+          "hint": "Start from the table that must stay complete, and choose the join that keeps all of its rows. Then think about which column to count, so that a supplier with no match does not count as 1.",
+          "explain": [
+            "Query 1: `SELECT id, boxes FROM deliveries WHERE late = 'yes' AND boxes >= 20 ORDER BY boxes DESC;` Delivery 3 (45) comes first, then delivery 2 (20). Delivery 6 is late but has only 10 boxes.",
+            "Query 2: `SELECT s.name, COUNT(d.id) AS deliveries, COALESCE(SUM(d.boxes), 0) AS boxes FROM suppliers s LEFT JOIN deliveries d ON d.supplier_id = s.id GROUP BY s.id, s.name ORDER BY boxes DESC;` Result: Alder 3 and 60, Birch 2 and 45, Dune 1 and 15, Cedar 0 and 0.",
+            "Query 3: add `HAVING SUM(d.boxes) >= 40` between `GROUP BY` and `ORDER BY`. Alder and Birch remain.",
+            "Sentence: 'Birch shows 45 boxes, but one of its two deliveries has no box count, so the real total may be higher.'"
+          ]
+        }
+      },
+      "links": [
+        {
+          "url": "https://www.postgresql.org/docs/current/tutorial-agg.html",
+          "title": "Tutorial: Aggregate Functions",
+          "source": "PostgreSQL documentation"
+        },
+        {
+          "url": "https://www.postgresql.org/docs/current/tutorial-join.html",
+          "title": "Tutorial: Joins Between Tables",
+          "source": "PostgreSQL documentation"
+        }
+      ]
+    },
+    {
+      "skillId": "excel",
+      "lessons": [
+        {
+          "id": "4bc564bb-2f49-4194-9b80-a4c2dfb58b9b",
+          "title": "Write a formula once and copy it safely",
+          "why": "A sheet with one correct formula copied down is quick to check. A sheet full of typed numbers is not.",
+          "body": [
+            "A formula starts with `=`. It can use numbers, but it should mostly use cell addresses, such as `=B2*C2`. When the value in `B2` changes, the result changes too.",
+            "When you copy a formula down one row, its addresses move down one row as well. `=B2*C2` becomes `=B3*C3`. This is why you can write one formula and use it for a thousand rows.",
+            "Sometimes an address must stay where it is, for example one cell that holds a tax rate or a target. Put dollar signs in front of the letter and the number: `$E$1`. Copied anywhere, it still points to `E1`.",
+            "Keep such values in cells of their own, with a label beside them. Then everyone can see the rate, and you change it in one place.",
+            "`IF` chooses between two results: `=IF(C2>=50,\"High\",\"Normal\")` shows High when `C2` is 50 or more, and Normal otherwise. Text inside a formula needs double quotes.",
+            "After you copy a formula, check three cells: the first, one in the middle and the last. Select the cell and read the addresses. Then work out one row by hand and compare.",
+            "These formulas are the same in most free spreadsheet apps, so you can practise without buying anything. Some computers are set to use `;` between the parts of a formula in place of a comma."
+          ],
+          "example": [
+            "Cell `E1` holds the rate `10%`. The prices are in column B:",
+            "`B2: 20\nB3: 35\nB4: 50`",
+            "You want the tax for each price in column C. In `C2`, write `=B2*$E$1`. The result is 2.",
+            "Copy it down. `C3` becomes `=B3*$E$1`, which is 3.5. `C4` becomes `=B4*$E$1`, which is 5.",
+            "Without the dollar signs, `C3` would be `=B3*E2`. `E2` is empty, which counts as 0 here, so the tax would be 0. No error appears, only a wrong number."
+          ],
+          "mistake": "Typing the rate inside every formula, such as `=B2*0.1`. When the rate changes, you have to find and edit each formula, and it is easy to miss one. Put the rate in one labelled cell and point to it with `$E$1`.",
+          "minutes": 10
+        },
+        {
+          "id": "6ea5639d-ba0e-4bdc-8f7b-78ce1e470294",
+          "title": "Add up by condition, look up details and cross-check",
+          "why": "'How much did North spend on repairs?' comes up every week. These formulas answer it without sorting or copying rows.",
+          "body": [
+            "`SUMIFS` adds the numbers in rows that pass your tests. The column to add comes first, then pairs: a column to test and the value it must have. `COUNTIFS` counts such rows, so it needs only the pairs.",
+            "Every range in the formula must cover the same rows. If the amounts are `C2:C6`, the shops must be `A2:A6`, not `A2:A5`.",
+            "A test can also compare: `\">=100\"` in double quotes means 100 or more. To use a value from a cell, join the two: `\">=\"&F1`.",
+            "`XLOOKUP` brings a detail from another list. You give it the value to find, the column to search, the column to return and, if you like, a text for 'not found'. It looks for an exact match unless you say otherwise. Some older versions of Excel don't have it.",
+            "A message such as 'not found' is better than hiding the problem. It shows which rows need attention, for example a shop code with a typing error.",
+            "You can build the same totals with a PivotTable from the Insert menu: put Shop in Rows and Amount in Values. Give each column one clear heading, with no blank columns. When the source data changes, right-click the PivotTable and choose Refresh, so you don't report old numbers.",
+            "Use one method to check the other. The totals for all shops should add up to a plain `SUM` of the whole column. If they don't, a row has a shop name you did not expect."
+          ],
+          "example": [
+            "Rows 2 to 6 of a sheet, with Shop in A, Type in B and Amount in C:",
+            "`North, Repair, 120\nSouth, Sale, 80\nNorth, Sale, 200\nNorth, Repair, 60\nSouth, Repair, 90`",
+            "`=SUMIFS(C2:C6,A2:A6,\"North\",B2:B6,\"Repair\")` finds rows 2 and 5: 120 + 60 = 180.",
+            "`=COUNTIFS(A2:A6,\"North\",B2:B6,\"Repair\")` gives 2.",
+            "Check: North is 380 and South is 170. Together that is 550, the same as `=SUM(C2:C6)`."
+          ],
+          "mistake": "Putting the parts of `SUMIFS` in the wrong order. The column to add comes first in `SUMIFS`, but last in the older `SUMIF`. Say it aloud as you type: 'add this, where this column is that'.",
+          "minutes": 15
+        }
+      ],
+      "practice": {
+        "id": "8ea96685-19f1-43b9-9fde-2b10cc68903e",
+        "title": "Build a small stock sheet that checks itself",
+        "why": "A stock list is a typical first sheet: a calculation, a warning, totals and a lookup.",
+        "task": [
+          "Open any free spreadsheet app and type this table, with the headings in row 1 and the data in rows 2 to 7. You can also write the formulas on paper.",
+          "`Item, Category, Quantity, Unit price\nPens, Office, 40, 0.50\nPaper, Office, 12, 4\nMugs, Kitchen, 6, 3\nKettle, Kitchen, 1, 25\nLamp, Office, 3, 18\nTea, Kitchen, 20, 2`",
+          "Put the number 10 in cell `H1`. It is the reorder level.",
+          "1. In column E, work out the stock value of each item (quantity times unit price).",
+          "2. In column F, show Reorder when the quantity is below the level in `H1`, and OK otherwise. Write it once and copy it down.",
+          "3. Work out the total stock value of each category with a formula.",
+          "4. Show that the two totals add up to the value of the whole list.",
+          "5. Write a lookup that returns the unit price for an item name typed in cell `H3`. Test it with Tea and with Plates."
+        ],
+        "minutes": 25,
+        "checklist": [
+          "Columns E and F each use one formula, copied down",
+          "The reorder formula points to H1 with dollar signs and has no typed 10",
+          "The category totals come from a formula with a condition, not from adding cells by hand",
+          "The two category totals equal the sum of column E",
+          "Plates gives a clear message, not a wrong price"
+        ],
+        "steps": {
+          "question": "When you copy the formula in column F down, which address should move and which one should stay?",
+          "hint": "For the warning, use `IF` and lock the address of the level. For the totals, use the function that adds rows which pass a test, and remember that the column to add comes first.",
+          "explain": [
+            "Value, in `E2`: `=C2*D2`, copied down. You get 20, 48, 18, 25, 54 and 40.",
+            "Warning, in `F2`: `=IF(C2<$H$1,\"Reorder\",\"OK\")`. Mugs (6), Kettle (1) and Lamp (3) show Reorder.",
+            "Totals: `=SUMIFS(E2:E7,B2:B7,\"Office\")` is 122 and `=SUMIFS(E2:E7,B2:B7,\"Kitchen\")` is 83.",
+            "Check: 122 + 83 = 205, and `=SUM(E2:E7)` is also 205.",
+            "Lookup: `=XLOOKUP(H3,A2:A7,D2:D7,\"Not in list\")`. Tea gives 2. Plates gives Not in list. If your app has no `XLOOKUP`, use `=IFERROR(INDEX(D2:D7,MATCH(H3,A2:A7,0)),\"Not in list\")`. The 0 asks for an exact match."
+          ]
+        }
+      },
+      "links": [
+        {
+          "url": "https://support.microsoft.com/en-us/office/sumifs-function-c9e748f5-7ea7-455d-9406-611cebce642b",
+          "title": "SUMIFS function",
+          "source": "Microsoft Support"
+        },
+        {
+          "url": "https://support.microsoft.com/en-us/office/create-a-pivottable-to-analyze-worksheet-data-a9a84538-bfe9-40a9-a8e9-f99134456576",
+          "title": "Create a PivotTable to analyze worksheet data",
+          "source": "Microsoft Support"
+        }
+      ]
+    },
+    {
+      "skillId": "data-cleaning",
+      "lessons": [
+        {
+          "id": "fb132daf-5292-4563-abe8-d85b67e788d3",
+          "title": "Inspect a table before you change it",
+          "why": "You can only fix problems you have seen. Ten minutes of checking can save you from sending out a wrong report.",
+          "body": [
+            "Keep the original file as it arrived. Work on a copy with a new name. If a step goes wrong, or someone asks what the data looked like, you can go back.",
+            "First ask what one row stands for: one order, one customer, or one customer in one month? Then count the rows. Write the number down, because you will compare it at the end.",
+            "Next, go through the columns one by one. For each one, ask four things. Is it the right type (number, date or text)? How many cells are blank? What are the smallest and largest values? Which different values appear, and how often?",
+            "Smallest and largest find impossible values fast: an age of 210, a negative quantity, a date in the future. A list of the different values finds spelling variants and codes such as `N/A` or `999` that really mean 'missing'.",
+            "Check for rows that are not data: a repeated heading, a note at the bottom, or a line with totals. A totals line would double your sums.",
+            "Not every strange value is an error. A quantity of -2 may be a return. A very large order may be real. Mark it and ask the person who knows the data. Do not decide alone.",
+            "Write a list of problems as you go: column, problem, how many rows, and what you plan to do. This list becomes your cleaning plan."
+          ],
+          "example": [
+            "Six rows of an export, one row for each order:",
+            "`order, item, quantity\n1, lamp, 4\n2, lamp, 6\n3, desk,\n4, desk, -2\n5, lamp, ten\n6, chair, 500`",
+            "Rows: 6. Quantity should be a number. One cell is blank (order 3) and one is text (order 5). The smallest number is -2 and the largest is 500.",
+            "The list of problems: order 3 has no quantity, so ask for it. Order 4 is negative and may be a return, so ask. Order 5 can become 10, because the word is clear. Order 6 is far above the rest, so check it against the original order.",
+            "Nothing has been changed yet, but you know which three questions to send."
+          ],
+          "mistake": "Filling blanks with 0 to make them go away. Blank means 'not known', and 0 means 'none'. For the values 4, 6 and blank, the average of the known values is 5. With 0 it becomes about 3.3. Leave the cell blank and report how many are missing.",
+          "minutes": 10
+        },
+        {
+          "id": "9501a50e-b172-4c3b-acca-4192f2e060b5",
+          "title": "Fix values with written rules, then prove nothing was lost",
+          "why": "Someone will ask how you got your number. Rules and before-and-after counts let you answer.",
+          "body": [
+            "Clean with rules, not one cell at a time. A rule such as 'weights in kg are multiplied by 1,000' can be repeated next month and checked by someone else. Put the cleaned value in a new column and keep the old one beside it until you are done.",
+            "For names and categories, make a small mapping table with two columns: the value you found and the value you want. `Lrg` becomes `Large`. The table shows every decision in one place. A value that is not in it stands out, so nothing is guessed.",
+            "For numbers, first remove what is not part of the number, such as units, currency signs and spaces. Look at the marks too: `1,250` can mean one thousand two hundred and fifty, or one and a quarter, depending on where the file comes from.",
+            "Dates have the same trap. `03/04` can be 3 April or 4 March. Look for a day above 12 in the same column, or ask the sender. Then store every date as year-month-day, such as `2030-04-03`. Dates written like this also sort correctly as text.",
+            "When the right value is not clear, leave it blank and mark the row. An honest gap is better than an invented value.",
+            "At the end, compare with your first counts. Rows before, minus rows you removed on purpose, should equal rows after. Totals should change only by an amount you can explain.",
+            "Keep a short log: what you changed, how many rows, and why."
+          ],
+          "example": [
+            "A weight column holds `1.2 kg`, `800 g`, `950` and `2 kg`. The report needs grams.",
+            "Rule 1: if the unit is g, keep the number. `800 g` becomes 800.",
+            "Rule 2: if the unit is kg, multiply by 1,000. `1.2 kg` becomes 1200 and `2 kg` becomes 2000.",
+            "Rule 3: if there is no unit, leave the new cell blank and mark the row. `950` is probably grams, but that is a guess until someone confirms it.",
+            "Log: '4 rows. 1 kept, 2 changed from kg, 1 without a unit, waiting for an answer.' The parts add up: 1 + 2 + 1 = 4."
+          ],
+          "mistake": "Using 'replace all' on part of a word. Replacing `S` with `Small` also changes `South` into `Smallouth`. Match the whole cell, or use a mapping table, and look at the list of different values again afterwards.",
+          "minutes": 12
+        }
+      ],
+      "practice": {
+        "id": "756e17db-b002-4cae-9b71-fbc5095bc811",
+        "title": "Clean a parcel list and explain your choices",
+        "why": "Real exports mix units, spellings and odd lines. Your notes matter as much as the clean table.",
+        "task": [
+          "You receive this export. One row should be one parcel. Use a free spreadsheet app or paper.",
+          "`id, size, weight, status\n1, Small, 400 g, delivered\n2, small, 0.6 kg, Delivered\n3, Lrg, 5 kg, in transit\n4, Large, -3 kg, delivered\n5, S, 350 g,\n6, Large, 4500 g, returned\n7, Medium, 1500, delivered\nTotal, , 7 parcels,`",
+          "The report needs sizes written as Small, Medium or Large, and weights in grams.",
+          "1. Write your list of problems before you change anything.",
+          "2. Write the mapping table for the sizes.",
+          "3. Write the cleaned table, with a new column called `weight_g` and a column for notes.",
+          "4. Work out the average weight of the parcels whose weight you trust. Say how many parcels that is.",
+          "5. Write a log of 3 to 5 lines, and one question for the person who sent the file."
+        ],
+        "minutes": 25,
+        "checklist": [
+          "The Total line is left out, and 7 parcels remain",
+          "Every kg value was multiplied by 1,000",
+          "The negative weight and the weight without a unit are marked, not guessed",
+          "The missing status stays blank and is in the log",
+          "The average says how many parcels it is based on"
+        ],
+        "steps": {
+          "question": "Which lines or values here can you fix with a clear rule, and which need an answer from someone else?",
+          "hint": "Go down one column at a time. For weight, sort the values into three kinds: grams, kilograms, and values you can't trust. Only the first two get a number in `weight_g`.",
+          "explain": [
+            "Remove the Total line, because it is not a parcel. 7 rows remain.",
+            "Sizes: `small` and `S` become Small, and `Lrg` becomes Large. `S` is a reasonable reading, but note it in the log so someone can confirm it.",
+            "Weights in grams: parcel 1 is 400, 2 is 600, 3 is 5000, 5 is 350 and 6 is 4500. Parcel 4 is negative, and parcel 7 has no unit. Leave both blank with a note.",
+            "Average: 400 + 600 + 5000 + 350 + 4500 = 10850. Divided by 5 parcels, that is 2170 g. Write 'average 2170 g, based on 5 of 7 parcels'.",
+            "Status: write `Delivered` as delivered. Parcel 5 has no status, so it stays blank.",
+            "A good question: 'Parcel 4 has a weight of -3 kg and parcel 7 has 1500 without a unit. What should they be?'"
+          ]
+        }
+      },
+      "links": [
+        {
+          "url": "https://support.microsoft.com/en-us/office/top-ten-ways-to-clean-your-data-2844b620-677c-47a7-ac3e-c2e157d1db19",
+          "title": "Top ten ways to clean your data",
+          "source": "Microsoft Support"
+        }
+      ]
+    },
+    {
+      "skillId": "data-visualization",
+      "lessons": [
+        {
+          "id": "7a42da53-a5c3-4f4c-8f49-c34cceb399c6",
+          "title": "Start from the question, then choose the chart",
+          "why": "People give a chart a few seconds. The right form lets them see the answer in that time.",
+          "body": [
+            "Before you open a chart menu, write the question in one sentence. 'Which cause brings the most tickets?' is a question. 'Ticket data' is not. If you can't write it, you are not ready to draw.",
+            "Then look at what kind of question it is. Comparing groups, such as shops or products, fits bars. Bars placed sideways leave room for long names.",
+            "Looking at how two numbers go together, such as distance and delivery time, fits a scatter plot: one dot for each delivery. Seeing how values are spread, such as how many deliveries took 1, 2 or 3 days, fits a histogram.",
+            "For something that develops over weeks or months, put time along the bottom, from left to right. Keep the steps even, and leave a visible gap where data is missing.",
+            "Sometimes a chart is not needed. One number can be a sentence. If readers must look up exact values, give them a table.",
+            "Order matters. Sort bars from largest to smallest, unless the groups have an order of their own, such as age bands or days of the week.",
+            "Then remove what does not help: 3D effects, shadows, heavy grid lines and a legend for a single colour. Write the values on the bars if there are only a few.",
+            "Last, test it. Show it to someone for five seconds, take it away and ask what it said. If the answer is not your point, change the chart."
+          ],
+          "example": [
+            "The question: 'What causes most of our support tickets?' The data, for 100 tickets:",
+            "`Delivery: 31\nLogin: 48\nOther: 6\nRefund: 15`",
+            "The groups are causes, so use bars. The names go on the left, and each bar starts at 0.",
+            "Sort them: Login 48, Delivery 31, Refund 15, Other 6. Keep 'Other' last, even if it is not the smallest, because it is a mix.",
+            "Write the numbers at the ends of the bars and remove the grid lines. Use this title: 'Login problems cause almost half of our tickets'. 48 of 100 is 48%, so 'almost half' is fair."
+          ],
+          "mistake": "Keeping the order the tool gives you, which is often alphabetical. The reader then has to search for the largest bar. Sort by value, and choose another order only when the groups have a natural one.",
+          "minutes": 10
+        },
+        {
+          "id": "47a6bc85-fbe9-4b63-a2e0-f1e226c69472",
+          "title": "Make the chart fair and easy to read",
+          "why": "A chart can use correct numbers and still mislead. Your readers will make decisions from it.",
+          "body": [
+            "Put the finding in the title: 'Shop B gets twice as many complaints per order', not 'Complaints by shop'. Under it, say what is measured, for which period and from which source.",
+            "Compare like with like. A big shop has more complaints simply because it has more orders. Divide by the number of orders to get a rate, and give the counts as well, so readers can see how large each group is.",
+            "Readers judge a bar by its length. If the bars for 50 and 52 are cut so that only the part above 48 shows, the second looks twice as long as the first: 4 against 2. Show the whole bar, or use dots if you need to zoom in, and label the scale.",
+            "Use colour for a reason. Make the bar you talk about one strong colour and the others grey. Some readers can't tell certain colours apart, so add a label too, and never let colour carry the message alone.",
+            "Write names directly beside lines or bars where you can. Going back and forth to a legend is slow.",
+            "Say what is missing. If one week has no data or a group has only 8 people, put a short note under the chart.",
+            "Before you share it, read the title and look at the chart again. Does the chart show exactly that, or a little less? If it shows less, change the title."
+          ],
+          "example": [
+            "Two shops and one month:",
+            "`Shop A: 12 complaints, 400 orders\nShop B: 9 complaints, 150 orders`",
+            "A chart of the counts makes shop A look worse: 12 against 9.",
+            "Now the rate. Shop A: 12 / 400 = 3%. Shop B: 9 / 150 = 6%. Per order, shop B has twice as many complaints.",
+            "Draw two bars, 3% and 6%, starting at 0. Colour shop B and leave shop A grey. Title: 'Shop B gets twice as many complaints per order'. Note: 'One month. A: 12 of 400 orders. B: 9 of 150 orders.'"
+          ],
+          "mistake": "Putting two different scales on one chart, one on the left and one on the right. Where the lines cross depends only on the scales you picked, but readers see a meaning in it. Draw two small charts, one above the other, with the same time axis.",
+          "minutes": 12
+        }
+      ],
+      "practice": {
+        "id": "c0f2ad85-d75d-4480-9063-f4be68f54fb3",
+        "title": "Turn a table into one clear chart",
+        "why": "Choosing what to show is the real work. You can do it with a pencil before you open any tool.",
+        "task": [
+          "A training team sends you this table and asks: 'Which course loses the largest share of its learners?'",
+          "`Course, Started, Finished\nSpreadsheets, 80, 60\nDatabases, 50, 30\nWriting, 40, 36\nDesign, 20, 9`",
+          "Work on paper or in a free spreadsheet app.",
+          "1. Work out the number that answers the question, for each course.",
+          "2. Draw one chart that shows it. Choose the type and the order of the courses.",
+          "3. Write a title that says the finding, and a line under it that says what is measured.",
+          "4. Decide which course gets a colour, and why.",
+          "5. Add a note that helps the reader judge the result fairly.",
+          "6. In one sentence, say why a chart of the number of people who left would answer a different question."
+        ],
+        "minutes": 20,
+        "checklist": [
+          "The chart shows a share of the learners who started, not a count",
+          "The bars start at 0 and are sorted by value",
+          "The title says the finding and matches the numbers",
+          "Only one course stands out by colour, and it also has a label",
+          "The note mentions how few people started the Design course"
+        ],
+        "steps": {
+          "question": "The team asks about a 'share'. Which two numbers do you need for each course to work it out?",
+          "hint": "Subtract to find how many left, then divide by the number who started. Choose a chart for comparing groups, and think about which course should come first.",
+          "explain": [
+            "Learners who left, as a share of those who started. Spreadsheets: 20 of 80 = 25%. Databases: 20 of 50 = 40%. Writing: 4 of 40 = 10%. Design: 11 of 20 = 55%.",
+            "Use sideways bars, sorted: Design 55%, Databases 40%, Spreadsheets 25%, Writing 10%. Start at 0 and write the values on the bars.",
+            "Title: 'Design loses more than half of its learners'. Line under it: 'Share of learners who started but did not finish'.",
+            "Colour Design, because the title is about it, and leave the rest grey.",
+            "Note: 'Only 20 people started Design, so a few people change this number a lot.'",
+            "By count, Spreadsheets and Databases each lost 20 people and Design only 11. That shows where most people left, not which course loses the largest share."
+          ]
+        }
+      },
+      "links": [
+        {
+          "url": "https://support.microsoft.com/en-us/office/available-chart-types-in-office-a6187218-807e-4103-9e0a-27cdb19afb90",
+          "title": "Available chart types in Office",
+          "source": "Microsoft Support"
+        }
+      ]
+    },
+    {
+      "skillId": "power-bi",
+      "lessons": [
+        {
+          "id": "3fcc487a-e19f-468a-8479-ff240b89f941",
+          "title": "From a raw table to a first report page",
+          "why": "Report tools do the same three jobs: load data, tidy it and show it. Knowing the order saves you from fixing charts when the data is the problem.",
+          "body": [
+            "Power BI Desktop is a free app for Windows. Tableau does a similar job. Buttons and names differ, but the order of work is the same, and you can plan all of it on paper.",
+            "Job 1 is loading. In Power BI Desktop you choose Get data, pick a file such as an Excel workbook, choose the sheet and press Load.",
+            "Job 2 is tidying. Transform data opens the Power Query Editor. There you remove columns you don't need, filter out rows that are not data, and set the type of each column: number, date or text. Close & Apply takes you back with the changes.",
+            "Job 3 is showing. Your columns are in a list on the right side. Tick a column, or drag it onto the page, and Power BI draws a visual. You can then change its type, for example from a column chart to a table.",
+            "A visual usually needs two things: a category to split by, such as shop, and a number to add up, such as revenue. For a number column, Power BI usually adds the values up. You can change this to an average or a count in the menu of that field.",
+            "Start each page with the question it answers. Put the main number at the top, the chart that explains it below, and the details last.",
+            "Then test the page. Compare one total with the source file. If you add a slicer for the month, pick one month and check that number by hand too. Save the file yourself with File > Save."
+          ],
+          "example": [
+            "A shop owner asks: 'Which shop brings in the most, and is it the same for each product type?' The table has these columns: Date, Shop, Product type, Revenue.",
+            "`1 May, East, Food, 200\n1 May, West, Food, 150\n2 May, East, Gifts, 50\n2 May, West, Gifts, 180`",
+            "The plan for the page: a card with the total revenue at the top (580). Below it, bars with Shop as the category and Revenue as the number: East 250, West 330. Last, a table with Shop, Product type and Revenue.",
+            "The answer: West brings in the most in total, but East is ahead for Food (200 against 150).",
+            "Test: 250 + 330 = 580, the same as the four rows in the file."
+          ],
+          "mistake": "Letting the tool add up numbers that are only labels, such as a year or an order number. A 'total year' of 8,120 means nothing. In Power BI, open the menu of that field and choose Don't summarize.",
+          "minutes": 12
+        },
+        {
+          "id": "3f246d93-35cc-49e6-87a8-bc15dea5e227",
+          "title": "Connect tables and write measures that stay right",
+          "why": "A percentage that is right for each shop can be wrong in the total. Managers look at the total first.",
+          "body": [
+            "Most reports use more than one table. One holds events, such as sales, with many rows. Others describe things, such as products, with one row for each. Keep them apart and connect them with a relationship on a shared column, such as `ProductID`.",
+            "The usual relationship is one-to-many. Each `ProductID` appears once in Products and can appear many times in Sales. In Power BI's Model view, the line shows `1` on one side and `*` on the other.",
+            "Filters travel from the 'one' side to the 'many' side. If someone picks the category Drinks in Products, only the sales of drinks are counted. So take the categories for your charts from Products, and the numbers from Sales.",
+            "A measure is a formula with a name. It is worked out again for each bar, row or filter in the report. In Power BI you write it in a language called DAX, for example `Total revenue = SUM(Sales[Revenue])`.",
+            "For a rate, add up first and divide last: `Margin = DIVIDE(SUM(Sales[Profit]), SUM(Sales[Revenue]))`. Because it is worked out again each time, it is right for one product, for a category and for the total. `DIVIDE` gives a blank, not an error, when the revenue is 0.",
+            "In Tableau you would write this as a calculated field: `SUM([Profit]) / SUM([Revenue])`. The idea is the same.",
+            "Give measures clear names, and check each one by hand for one small group and for the total."
+          ],
+          "example": [
+            "Two shops:",
+            "`Shop, Revenue, Profit\nEast, 1000, 200\nWest, 100, 50`",
+            "East's margin is 200 / 1000 = 20%. West's margin is 50 / 100 = 50%.",
+            "The average of 20% and 50% is 35%. But the business as a whole earned 250 on 1,100, which is about 22.7%. West is small, so it should not count as much as East.",
+            "With `Margin = DIVIDE(SUM(Sales[Profit]), SUM(Sales[Revenue]))`, the report shows 20%, 50% and a total of 22.7%. If you save the margin as a column and let the tool average it, the total shows 35%."
+          ],
+          "mistake": "Connecting two tables on a column that repeats in both. The tool can no longer tell which row describes the thing, and totals become hard to trust. Before you connect tables, check that the key appears only once in the table that describes things.",
+          "minutes": 15
+        }
+      ],
+      "practice": {
+        "id": "33489553-c8c4-450a-9133-51ff7f59b1b7",
+        "title": "Plan a two-table report and work out what it must show",
+        "why": "If you know the right numbers before you build, you can see at once when a report is wrong.",
+        "task": [
+          "You can do this on paper. If you have Power BI Desktop or Tableau, build it afterwards and compare.",
+          "Products:\n`ProductID, Product, Category\n1, Bread, Bakery\n2, Cake, Bakery\n3, Juice, Drinks`",
+          "Sales:\n`SaleID, ProductID, Revenue, Profit\n101, 1, 40, 10\n102, 2, 60, 30\n103, 3, 100, 10\n104, 1, 20, 5\n105, 3, 80, 8`",
+          "The manager asks: 'Which category earns us the most profit for each unit of revenue?'",
+          "1. Say which column connects the tables, and which table is the 'one' side.",
+          "2. Write a formula for total revenue and a formula for the margin (profit divided by revenue).",
+          "3. Work out by hand the revenue, profit and margin for each category and for the total.",
+          "4. Sketch one page: what is at the top, which chart is below it, and what its title says.",
+          "5. Explain in one sentence why the total margin is not the average of the two category margins."
+        ],
+        "minutes": 30,
+        "checklist": [
+          "The tables are connected by ProductID, with Products as the 'one' side",
+          "The margin formula divides a sum by a sum",
+          "There are results for Bakery, Drinks and the total",
+          "The two category revenues add up to the total revenue",
+          "The title of the chart answers the manager's question"
+        ],
+        "steps": {
+          "question": "Which table tells you the category of sale 104, and how do you get there from the Sales table?",
+          "hint": "First write the category next to each of the five sales. Then add up revenue and profit for each category, and only after that divide.",
+          "explain": [
+            "`ProductID` connects the tables. It appears once for each product in Products, so Products is the 'one' side.",
+            "Formulas: `Total revenue = SUM(Sales[Revenue])` and `Margin = DIVIDE(SUM(Sales[Profit]), SUM(Sales[Revenue]))`.",
+            "Bakery has sales 101, 102 and 104: revenue 120, profit 45, margin 37.5%. Drinks has sales 103 and 105: revenue 180, profit 18, margin 10%. Total: revenue 300, profit 63, margin 21%.",
+            "The page: a card with the total margin (21%) and one with the total revenue (300). Below them, two bars with the margin of each category. Title: 'Bakery keeps 37.5% of its revenue as profit, Drinks only 10%'.",
+            "The average of 37.5% and 10% is 23.75%. The real total is 21%, because Drinks has more of the revenue and so pulls the total towards its own margin."
+          ]
+        }
+      },
+      "links": [
+        {
+          "url": "https://learn.microsoft.com/en-us/power-bi/fundamentals/desktop-getting-started",
+          "title": "Get started with Power BI Desktop",
+          "source": "Microsoft Learn"
+        },
+        {
+          "url": "https://learn.microsoft.com/en-us/power-bi/transform-model/desktop-tutorial-create-measures",
+          "title": "Tutorial: Create your own measures in Power BI Desktop",
+          "source": "Microsoft Learn"
+        }
+      ]
+    },
+    {
+      "skillId": "statistics",
+      "lessons": [
+        {
+          "id": "fc9acf4f-9930-4592-813a-a4aedd4f36bc",
+          "title": "Describe a list of numbers: typical value and spread",
+          "why": "'What is normal here?' is behind most business questions. One average can't answer it alone.",
+          "body": [
+            "The mean is the sum divided by how many values there are. The median is the middle value after you sort them. With an even number of values, take the mean of the two middle ones.",
+            "Work out both. If they are close, either describes a typical value well. If they are far apart, a few very high or very low values are pulling the mean, so look at the list before you report anything.",
+            "Next, look at the spread. The range is the largest value minus the smallest. It is easy to explain, but a single odd value changes it.",
+            "The standard deviation says roughly how far values usually lie from the mean. A small one means the values are close together. In a spreadsheet, use `STDEV.S` when your numbers are a sample, which is the usual case, and `STDEV.P` when you have every value there is.",
+            "Two groups can have the same mean and feel very different to a customer. That is why a report should give a typical value and a spread, for example 'usually 5 days, between 4 and 6'.",
+            "Always say how many values you used. A mean of 4 values can change a lot when one more arrives.",
+            "Be careful with changes in percentages. If a rate goes from 10% to 12%, it rose by 2 percentage points. Compared with where it started, it rose by 20%. Both are true, so say which one you mean."
+          ],
+          "example": [
+            "Delivery days for two couriers, five parcels each:",
+            "`Courier A: 4, 5, 5, 5, 6\nCourier B: 1, 2, 5, 8, 9`",
+            "Mean: A is 25 / 5 = 5. B is 25 / 5 = 5. The median is 5 for both.",
+            "Range: A is 6 - 4 = 2. B is 9 - 1 = 8. The standard deviation from `STDEV.S` is about 0.7 for A and 3.5 for B.",
+            "A useful summary: 'Both take 5 days on average. Courier A is always within one day of that. Courier B took anything from 1 to 9 days.' For a promise to customers, A is the safer choice in these ten parcels."
+          ],
+          "mistake": "Averaging averages. If a group of 10 has a mean of 2 and a group of 90 has a mean of 4, the overall mean is not 3. It is (10 x 2 + 90 x 4) / 100 = 3.8. Go back to the sums and counts.",
+          "minutes": 12
+        },
+        {
+          "id": "4e45ec64-641c-45ff-a0d1-090edfc833c1",
+          "title": "From a sample to a careful statement",
+          "why": "You rarely have data about everyone. Saying how sure you are is part of the answer.",
+          "body": [
+            "A population is everyone you want to know about. A sample is the part you have data on. The question is always how well the sample stands for the rest.",
+            "First ask who is missing. A form sent by email misses people who don't read email. A rating asked for after a purchase misses people who gave up before buying. More answers from the same kind of people don't fix this.",
+            "Even a fair, random sample differs a little from the population by chance. For a percentage from a random sample, a quick rule for the margin is 1 divided by the square root of the sample size. For 100 people that is 1 / 10, or about 10 percentage points either way. For 400 it is about 5.",
+            "This rule matches the usual '95%' margin and is on the careful side, above all for percentages near 0 or 100. To halve the margin, you need four times as many people.",
+            "Use the margin before you say 'most' or 'better'. If it reaches below 50%, you can't yet say 'most'.",
+            "Two numbers that rise and fall together may both follow something else. Ice cream sales and sunburn both rise on sunny days. Look for a third cause before you write 'because'.",
+            "Then write it plainly: the result, the size of the sample, how people were chosen, and what you can't say. One honest sentence about limits makes the rest easier to believe."
+          ],
+          "example": [
+            "A random sample of 100 customers is asked whether they would use evening delivery. 56 say yes.",
+            "The margin is about 1 / 10 = 10 points. So the share among all customers is probably between 46% and 66%. That range includes values below 50%, so 'most customers want it' is not safe yet.",
+            "Suppose a random sample of 400 also gives 56%. The square root of 400 is 20, so the margin is about 1 / 20 = 5 points. The range is 51% to 61%, all above 50%. Now 'probably more than half' is fair."
+          ],
+          "mistake": "Ranking tiny groups by percentage. In a team of 4, one person is 25 points. In a team of 100, one person is 1 point. The smallest groups therefore tend to land at the top and at the bottom of such lists. Show the counts, and set a minimum size before you rank.",
+          "minutes": 12
+        }
+      ],
+      "practice": {
+        "id": "076bb0a6-704e-429e-bebf-618091feca83",
+        "title": "Compare two help desks and report it fairly",
+        "why": "You will often get a few numbers and a request to say who is better. The careful answer is the useful one.",
+        "task": [
+          "Two help desks each wrote down the waiting time, in minutes, of five calls:",
+          "`Desk A: 4, 5, 6, 5, 30\nDesk B: 8, 9, 10, 9, 9`",
+          "Later, 64 randomly chosen callers were asked if they were satisfied. 40 said yes.",
+          "Use paper, a calculator or a free spreadsheet app.",
+          "1. Work out the mean, the median and the range for each desk.",
+          "2. Say which desk has the shorter typical wait, and what you would ask about Desk A.",
+          "3. Work out the percentage of satisfied callers and a rough margin.",
+          "4. Can you say that more than half of all callers are satisfied? Explain why.",
+          "5. Write a summary of 3 or 4 sentences for a manager, with one limit of the data."
+        ],
+        "minutes": 25,
+        "checklist": [
+          "The mean, median and range are given for both desks",
+          "The summary says why the mean and the median of Desk A differ",
+          "The satisfaction result has a percentage, a sample size and a margin",
+          "The answer about 'more than half' uses the margin",
+          "The summary names a real limit, such as only five calls for each desk"
+        ],
+        "steps": {
+          "question": "Look at Desk A's five calls. Would one number describe them well? Why, or why not?",
+          "hint": "Sort each list first. Compare the mean with the median and look for a value that pulls them apart. For the survey, the margin needs the square root of the number of people asked.",
+          "explain": [
+            "Desk A: the sum is 50, so the mean is 10. Sorted: 4, 5, 5, 6, 30, so the median is 5. The range is 26. Desk B: the sum is 45, so the mean is 9. The median is 9 and the range is 2.",
+            "The typical wait is shorter at Desk A (5 against 9). One call of 30 minutes lifts its mean above Desk B's. Ask what happened in that call, and whether it happens often.",
+            "Survey: 40 / 64 = 62.5%. The square root of 64 is 8, so the margin is about 1 / 8 = 12.5 points. The range is 50% to 75%. It only just reaches 50%, so 'probably more than half' is fair, but not 'certainly'.",
+            "Summary: 'Callers usually wait about 5 minutes at Desk A and 9 at Desk B. Desk A had one wait of 30 minutes, which we should look into. Of 64 callers we asked, 62.5% were satisfied, give or take 12.5 points. We have only five calls for each desk, so please treat the comparison as a first look.'"
+          ]
+        }
+      },
+      "links": []
+    },
+    {
+      "skillId": "python-pandas",
+      "lessons": [
+        {
+          "id": "47d647b9-df55-4b1d-b1f2-7f61f23601d8",
+          "title": "Load a table, check it and pick rows",
+          "why": "pandas does the same steps on 10 rows or 100,000. The code also records what you did.",
+          "body": [
+            "pandas is a free library for tables in Python. A table is called a DataFrame, and one column of it is called a Series. By habit, people write `import pandas as pd` at the top.",
+            "`pd.read_csv(\"file.csv\")` reads a file into a DataFrame. For practice you can put the data in the code itself, as in the example below.",
+            "Check the table before you use it. `df.shape` gives the number of rows and columns. `df.dtypes` shows the type of each column. `df.isna().sum()` counts the missing values in each column.",
+            "A missing number is shown as `NaN`. When a column of whole numbers has a gap, pandas normally reads it as decimal numbers, so 3 appears as 3.0. That is normal.",
+            "`df[\"paid\"]` gives one column. `df[[\"room\", \"paid\"]]`, with two pairs of brackets, gives a smaller table.",
+            "To keep some rows, put a test inside the brackets: `df[df[\"paid\"] > 25]`. The test gives True or False for each row, and only the True rows stay. For two tests, put each in its own parentheses and join them with `&` (and) or `|` (or).",
+            "Functions such as `mean()` and `sum()` skip missing values. That is handy, but say so in your report, because the mean may be based on fewer rows than the table has.",
+            "Filtering gives you a new table and leaves `df` as it was. Save the result under a new name if you need it later."
+          ],
+          "example": [
+            "`import pandas as pd\nfrom io import StringIO\ntext = \"\"\"room,hours,paid\nA,3,30\nB,,20\nC,5,50\nA,2,20\"\"\"\ndf = pd.read_csv(StringIO(text))`",
+            "`df.shape` is `(4, 3)`: 4 rows and 3 columns. `df[\"hours\"].isna().sum()` is 1, because room B has no hours.",
+            "`df[\"hours\"].mean()` is 10 / 3, about 3.33. It uses 3 rows, not 4.",
+            "`df[(df[\"hours\"] > 2) & (df[\"paid\"] >= 40)]` keeps one row: room C, 5 hours, 50 paid. Room B is left out, because a missing value never passes a test such as `> 2`."
+          ],
+          "mistake": "Writing `and` between two tests. pandas stops with an error, because `and` can't compare whole columns. Use `&`, and keep the parentheses: `(df[\"hours\"] > 2) & (df[\"paid\"] >= 40)`.",
+          "minutes": 15
+        },
+        {
+          "id": "6c7d4097-b677-4026-b092-de90360199c7",
+          "title": "Fix a column, total by group and add details",
+          "why": "Clean, group and join: these three steps cover a large part of everyday reporting.",
+          "body": [
+            "A number column that contains one word is read as text. `pd.to_numeric(df[\"minutes\"], errors=\"coerce\")` turns the values into numbers, and turns what it can't read into `NaN`. Without `errors=\"coerce\"`, it stops with an error at the first bad value.",
+            "Count the missing values before and after this step. The difference is the number of values you lost, and you should look at them.",
+            "`df.groupby(\"room\")[\"paid\"].sum()` splits the rows by room, adds up `paid` in each group and returns one line per room. Replace `sum` with `mean`, `max` or `count` for other questions.",
+            "`count()` counts only values that are present. `size()` counts all rows of the group, also those with gaps.",
+            "Watch out for one case: the sum of a group with only missing values is 0. It looks like 'nothing', but it means 'we don't know'. Compare with `count()` to see the difference.",
+            "`merge` adds columns from another table: `df.merge(rooms, on=\"room\", how=\"left\")`. With `how=\"left\"`, every row of `df` stays, and rooms that are not in the second table get `NaN`. If you leave out `how`, rows without a match disappear.",
+            "Add `validate=\"many_to_one\"` when each room should appear only once in the second table. pandas then stops with an error if one appears twice, so your totals can't grow unnoticed.",
+            "To sort a result, add `.sort_values(ascending=False)`."
+          ],
+          "example": [
+            "Take the table `df` from the lesson before (rooms A, B, C and A, with 30, 20, 50 and 20 paid).",
+            "`df.groupby(\"room\")[\"paid\"].sum()` gives A 50, B 20 and C 50.",
+            "A second table has the floor of two rooms:",
+            "`rooms = pd.DataFrame({\"room\": [\"A\", \"B\"], \"floor\": [\"ground\", \"first\"]})\nfull = df.merge(rooms, on=\"room\", how=\"left\", validate=\"many_to_one\")`",
+            "`full` still has 4 rows. Both A rows have ground, B has first, and C has `NaN` because it is not in `rooms`.",
+            "Check: `len(full) == len(df)` is `True`, so no row was lost or repeated."
+          ],
+          "mistake": "Using `errors=\"coerce\"` and moving on. A value such as '1 200' silently becomes missing, and the total is too low. First list the bad values: `df[pd.to_numeric(df[\"minutes\"], errors=\"coerce\").isna()]` shows the rows that are empty or can't be read.",
+          "minutes": 15
+        }
+      ],
+      "practice": {
+        "id": "4cbda2c0-c3e7-4ba8-805e-5ac29534ee64",
+        "title": "Summarise courier trips from messy text",
+        "why": "It uses the usual steps in the usual order: load, check, fix, group, join.",
+        "task": [
+          "Use any free Python notebook with pandas, or write the code and the results on paper.",
+          "`import pandas as pd\nfrom io import StringIO\ntext = \"\"\"courier,parcels,minutes\nKit,12,60\nLou,8,50\nKit,10,x\nMax,,30\nLou,9,45\nKit,14,70\"\"\"\ntrips = pd.read_csv(StringIO(text))\nareas = pd.DataFrame({\"courier\": [\"Kit\", \"Lou\"], \"area\": [\"East\", \"West\"]})`",
+          "1. Show the number of rows and columns, and the type of each column. Why is `minutes` not a number?",
+          "2. Turn `minutes` into numbers. Count the missing values in `minutes` before and after.",
+          "3. Keep the trips with 10 parcels or more that took more than 60 minutes.",
+          "4. Work out the total parcels of each courier. One of the totals is misleading. Which one, and how can you see it?",
+          "5. Add the area to every trip without losing a trip. Which courier has no area?"
+        ],
+        "minutes": 30,
+        "checklist": [
+          "The type of each column is checked before anything is changed",
+          "The missing minutes are counted before and after the change",
+          "The filter has two tests, each in its own parentheses",
+          "The note explains that one total of 0 means 'not known'",
+          "The joined table still has 6 rows"
+        ],
+        "steps": {
+          "question": "Read the text line by line before you run anything. Which two cells will cause trouble, and in which columns?",
+          "hint": "One cell has a letter where a number should be, and one is empty. Use the conversion that turns unreadable values into missing ones. For the join, choose the option that keeps every row of the left table.",
+          "explain": [
+            "`trips.shape` is `(6, 3)`. `trips.dtypes` shows `minutes` as text, because one value is `x`. `parcels` is a decimal type, because one value is missing.",
+            "`trips[\"minutes\"].isna().sum()` is 0 before. After `trips[\"minutes\"] = pd.to_numeric(trips[\"minutes\"], errors=\"coerce\")` it is 1: the trip with `x`.",
+            "`trips[(trips[\"parcels\"] >= 10) & (trips[\"minutes\"] > 60)]` keeps one trip: Kit, 14 parcels, 70 minutes. The trip of exactly 60 minutes does not pass.",
+            "`trips.groupby(\"courier\")[\"parcels\"].sum()` gives Kit 36, Lou 17 and Max 0. Max's only trip has no number of parcels, so 0 means 'not known'. `trips.groupby(\"courier\")[\"parcels\"].count()` shows 0 values for Max.",
+            "`trips.merge(areas, on=\"courier\", how=\"left\", validate=\"many_to_one\")` has 6 rows. Max has no area."
+          ]
+        }
+      },
+      "links": [
+        {
+          "url": "https://pandas.pydata.org/docs/getting_started/intro_tutorials/03_subset_data.html",
+          "title": "How do I select a subset of a DataFrame?",
+          "source": "pandas documentation"
+        },
+        {
+          "url": "https://pandas.pydata.org/docs/getting_started/intro_tutorials/06_calculate_statistics.html",
+          "title": "How to calculate summary statistics",
+          "source": "pandas documentation"
+        }
+      ]
+    },
+    {
+      "skillId": "critical-thinking",
+      "lessons": [
+        {
+          "id": "57be7ced-7046-4834-a106-280dfd487683",
+          "title": "Turn a claim into something you can check",
+          "why": "People will bring you conclusions, not questions. Your job is to find out what the numbers really support.",
+          "body": [
+            "Start by splitting a statement into three parts. An observation is what was measured. An explanation says why it happened. A recommendation says what to do. 'Visits are down because the site is slow, so buy a faster server' has all three, and each needs its own support.",
+            "Then make the words exact. What does 'active', 'popular' or 'late' mean here? If two people count it differently, they get different numbers and both feel right. Write the definition down.",
+            "Ask 'compared with what?' A number alone says little. Compare it with an earlier period, another group or a target, and say why that comparison is fair.",
+            "Ask 'out of how many?' 30 complaints can be a disaster or a good month. It depends on whether there were 100 orders or 100,000.",
+            "Ask where the number comes from. Who recorded it, why, and what could be left out? A list of returned products says nothing about people who were unhappy but kept the product.",
+            "Next, look for what would prove the claim wrong, and check that first. If you look only for support, you will nearly always find some.",
+            "Last, write down what you know, what you assume and what you still need. A short list like this is often the most helpful thing you can bring to a meeting."
+          ],
+          "example": [
+            "A colleague says: 'People love the new help page. It had 900 views.'",
+            "Observation: 900 views. Explanation: people love it. These are not the same. People may open a help page because something is broken.",
+            "Make it checkable. 'Love it' could mean that readers solve their problem there and don't need to call.",
+            "Data to ask for: how many different people made the 900 views, how many of them contacted support within a day, and the same numbers for the old page.",
+            "What would prove it wrong? If readers of the new page contact support as often as readers of the old one, the page is seen but does not help.",
+            "A fair sentence for now: 'The page is being opened. We don't know yet if it solves problems.'"
+          ],
+          "mistake": "Answering a different question because its data is easier to get. Views are easy to count, and problems solved are not. If you use a stand-in, say so: 'We measured views, which only shows that people opened the page.'",
+          "minutes": 10
+        },
+        {
+          "id": "ec6e0380-4efa-4100-b0e4-5b256a6a9575",
+          "title": "Compare explanations before you pick one",
+          "why": "The first explanation that sounds right often wins. Acting on a wrong one costs time and trust.",
+          "body": [
+            "When a number changes, write down at least three possible reasons before you open the data. Always include 'the data is wrong' and 'the mix changed'. These two are often forgotten.",
+            "'The data is wrong' covers a missing day, a new definition, a file loaded twice or a tracking tool that stopped. It is quick to check, so check it early.",
+            "'The mix changed' means that no group behaves differently, but the size of the groups does. An average can fall even when no single group falls. Split the number by one or two natural groups to see this.",
+            "For each reason, write what you would expect to see if it were true. If a price rise caused fewer orders, products without a price rise should look normal. Reasons that predict the same thing can't be told apart with that data.",
+            "Start with the check that is cheap and rules out the most. You don't need to test everything.",
+            "Two things that happen in the same week may have nothing to do with each other. A fair comparison helps: a similar shop, product or group where the change did not happen.",
+            "Then report how sure you are and why: 'Most likely the mix, because each group is unchanged. I have not checked refunds.' Say what would change your mind. If two reasons are still possible, say that too. Your reader can then decide whether to wait or to act."
+          ],
+          "example": [
+            "The average order fell from 50 to 40 in a month. A manager says: 'Customers are spending less.' Each month has 100 orders.",
+            "`Last month: 80 orders from regular customers, average 55; 20 from new customers, average 30\nThis month: 40 orders from regular customers, average 55; 60 from new customers, average 30`",
+            "Last month: (80 x 55 + 20 x 30) / 100 = 5000 / 100 = 50. This month: (40 x 55 + 60 x 30) / 100 = 4000 / 100 = 40.",
+            "Regular customers still spend 55, and new ones still spend 30. Neither group spends less per order. The mix changed.",
+            "The better question is now: why did orders from regular customers fall from 80 to 40? A look at the average alone would have missed it."
+          ],
+          "mistake": "Stopping at the first reason that fits. Several reasons can fit the same numbers. Before you report one, name the strongest other reason and say what speaks against it. If you can't, call your reason 'possible', not 'the cause'.",
+          "minutes": 12
+        }
+      ],
+      "practice": {
+        "id": "556b12c5-6391-4ddd-8c87-a4c1b02a8f44",
+        "title": "Test a claim about a loyalty card",
+        "why": "'Our members buy more, so the programme works' is a common claim, and it is easy to get wrong.",
+        "task": [
+          "A café started a free loyalty card three months ago. The owner says: 'Card holders visit twice as often as other guests. The card brings people back, so let's spend more on it.'",
+          "The owner gives you average visits per guest in a month:",
+          "`Group, Guests, Before the card, Now\nCard holders, 50, 3.8, 4.0\nOther guests, 200, 1.9, 2.0`",
+          "Both groups were counted in the same way in both periods. 'Before the card' shows the same people, before the card existed.",
+          "1. Split the owner's statement into an observation, an explanation and a recommendation.",
+          "2. Check the observation with the table.",
+          "3. Give two other explanations for the difference between the groups.",
+          "4. Use the 'before' column. What does it tell you about the effect of the card?",
+          "5. Name one more piece of data you would ask for, and why.",
+          "6. Write a reply to the owner of 3 to 5 sentences. Be polite and clear, and say how sure you are."
+        ],
+        "minutes": 25,
+        "checklist": [
+          "The three parts of the statement are separate",
+          "The reply agrees with what is true: card holders do visit twice as often",
+          "The change is compared for both groups, not only for card holders",
+          "At least one other explanation is about who chooses to take a card",
+          "The reply says what is not known and suggests a next step"
+        ],
+        "steps": {
+          "question": "What were the card holders like before the card existed, and why does that matter for the owner's claim?",
+          "hint": "Work out how much each group changed from 'before' to 'now', in visits and in percent. Then ask what you would have expected for card holders without a card.",
+          "explain": [
+            "Observation: card holders visit twice as often (4.0 against 2.0). This is true. Explanation: the card causes it. Recommendation: spend more on it.",
+            "Before the card, the same people already visited 3.8 times against 1.9, which is also twice as often. So the difference was there first. Regular guests are the ones most likely to take a card.",
+            "Change: card holders went up by 0.2 visits (about 5%) and other guests by 0.1 (also about 5%). Both groups grew at about the same rate, so something general, such as the season, may explain it. There is little sign of an effect of the card.",
+            "More data: the same months of last year, or a test in which some randomly chosen guests are offered the card and others are not.",
+            "Reply: 'You are right that card holders visit twice as often. They already did so before the card. Since then, both groups have grown by about 5%, so I can't see a clear effect of the card yet. Three months and 50 card holders are not much, so I am not certain. Before we spend more, I suggest a small test with randomly chosen guests.'"
+          ]
+        }
+      },
+      "links": []
+    }
+  ]
+}

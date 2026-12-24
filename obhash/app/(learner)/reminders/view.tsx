@@ -1,6 +1,7 @@
 "use client";
 
 import { useQuery, useQueryClient } from "@tanstack/react-query";
+import Link from "next/link";
 import { useState } from "react";
 import { PageHeader } from "@/components/app/ui-bits";
 import { Button } from "@/components/ui/button";
@@ -88,6 +89,7 @@ export default function RemindersPage() {
 
   return (
     <div className="w-full">
+      <Link href="/settings" className="mb-3 inline-block text-sm text-muted-foreground hover:text-foreground"><span aria-hidden>← </span>Settings</Link>
       <PageHeader eyebrow="Settings" title="Study reminders" intro={`A browser notification to keep you learning, up to ${MAX_DAYS} days a week.`} />
 
       {!data ? (
@@ -119,7 +121,8 @@ export default function RemindersPage() {
             )}
           </div>
 
-          <fieldset className="border bg-card p-4">
+          {/* Without a way to turn reminders on, there is nothing to choose */}
+          {(on || canTurnOn) && <fieldset className="border bg-card p-4">
             <legend className="px-1 text-sm font-medium">Days and time</legend>
             <div className="flex flex-wrap gap-2">
               {DAYS.map((d, i) => {
@@ -140,7 +143,7 @@ export default function RemindersPage() {
               <p id="rm-time-hint" className="text-xs text-muted-foreground">In your local time. It can arrive up to an hour and a half later.</p>
             </div>
             {changed && <Button className="mt-4" aria-disabled={busy} disabled={!choice.days.length} onClick={() => void act(async () => { await save(); return "Saved."; }, "We couldn't save your changes. Try again.")}>Save changes</Button>}
-          </fieldset>
+          </fieldset>}
 
           {data.schedule && (
             <section className="border bg-card p-4" aria-labelledby="rm-next">

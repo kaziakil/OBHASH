@@ -1,6 +1,6 @@
 # Plan 11: Portfolio
 
-Status: not built. Written 24 Dec 2026. Shared rules, tables and build order: [init.md](init.md).
+Status: built and tested locally on 24 Dec 2026, not live. Step 7 waits for a later release. Shared rules, tables and build order: [init.md](init.md).
 
 ## What is static today
 
@@ -93,12 +93,12 @@ A learner without a saved profile gets 404 "Save your profile first", the same i
 
 ## Build steps
 
-- [ ] **1. Remove the samples.** `getPortfolio()` returns an empty list, the file is deleted, and the page gets an empty state. Check the CV builder with no projects. No database needed
-- [ ] **2. Remove the employer switch** from `/portfolio` and `/settings`, and the same setting from the assistant (`SETTINGS` in `lib/assistant/tools.ts`, and its context)
-- [ ] **3. Add the table, routes and export.** Nothing uses them yet
-- [ ] **4. Move the page to the account:** add, edit, remove, then the one-time import. Update the privacy text in the same release
-- [ ] **5. Move the assistant action** to the API
-- [ ] **6. Add the link field and skill search** to the form
+- [x] **1. Remove the samples.** `getPortfolio()` returns an empty list, the file is deleted, and the page gets an empty state. Check the CV builder with no projects. No database needed
+- [x] **2. Remove the employer switch** from `/portfolio` and `/settings`, and the same setting from the assistant (`SETTINGS` in `lib/assistant/tools.ts`, and its context)
+- [x] **3. Add the table, routes and export.** Nothing uses them yet
+- [x] **4. Move the page to the account:** add, edit, remove, then the one-time import. Update the privacy text in the same release
+- [x] **5. Move the assistant action** to the API
+- [x] **6. Add the link field and skill search** to the form
 - [ ] **7. Clean up:** remove `addedPortfolio` from the browser store in a later release, so learners who return late still get their import
 
 Between steps 1 and 4, added items stay in the browser as they do today.
@@ -123,11 +123,11 @@ File uploads are not in this plan. They need storage limits, file checks and del
 
 ## Done when
 
-- [ ] A new learner sees no items on `/portfolio` and no projects in `/cv-builder`
-- [ ] An item added on one device shows on another
-- [ ] An item added before the release appears once, also after a reload during the import
-- [ ] Learner A gets 404 when they change or delete learner B's item
-- [ ] A link starting with `http:` or `javascript:` is refused by the server
-- [ ] The data download includes the items, and "Delete my CV and data" removes them
-- [ ] An item approved in the assistant shows on the page
-- [ ] No screen shows "Verified" on a portfolio item
+- [x] A new learner sees no items on `/portfolio` and no projects in `/cv-builder`
+- [ ] An item added on one device shows on another (saved on the account and shown after a reload; not tried on a second device)
+- [x] An item added before the release appears once, also after a reload during the import
+- [x] Learner A gets 404 when they change or delete learner B's item
+- [x] A link starting with `http:` or `javascript:` is refused by the server
+- [x] The data download includes the items, and "Delete my CV and data" removes them (the delete was tested in the database, not with the button)
+- [x] An item approved in the assistant shows on the page
+- [x] No screen shows "Verified" on a portfolio item

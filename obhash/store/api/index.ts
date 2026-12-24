@@ -1,20 +1,16 @@
 // The only place that knows where data comes from.
-// Roles and skills come from the API. The rest is still static JSON in store/data, until its stage 2.
+// Almost everything comes from the API. Only the demo learner, orders and the spare skill list are static JSON in store/data.
 // Keep the signatures (async, same return types) so query hooks and screens never change.
 
 import skillsJson from "@/store/data/skills.json";
 import demoLearnerJson from "@/store/data/demo-learner.json";
-import pathJson from "@/store/data/path.json";
-import coachJson from "@/store/data/coach-scripts.json";
-import interviewJson from "@/store/data/interview-scripts.json";
-import upliftJson from "@/store/data/uplift.json";
-import jobsJson from "@/store/data/jobs.json";
 import ordersJson from "@/store/data/orders.json";
-import portfolioJson from "@/store/data/portfolio.json";
-import { hasStaticTest } from "@/lib/roles/shared";
+import type { SummaryReply } from "@/lib/cv/summary";
+import type { Tone } from "@/lib/cv/summary-check";
+import type { NameChoice } from "@/lib/uplift/shared";
 import type {
-  AssessmentInfo, AssessmentResult, CoachScripts, InterviewScript, Job, LearnerProfile, LearnerSkill, LearningPath, Order,
-  PortfolioItem, Role, RoleDetail, Skill, TestQuestionResponse, TestSessionState, Uplift,
+  AssessmentInfo, AssessmentResult, CoachTask, InterviewAnswerResult, InterviewDelivery, InterviewList, InterviewMode, InterviewSession, Job, LearnerProfile, LearnerSkill, LearningPath, Order,
+  OpenTest, Role, RoleDetail, Skill, TestQuestionResponse, TestSessionState, UpliftReport,
 } from "@/store/types";
 
 const skills = skillsJson as Skill[];
@@ -54,7 +50,7 @@ export async function getSkills(): Promise<Skill[]> {
   return clone(skills);
 }
 
-/** Stage 1 sign-in picks this demo learner; Stage 2 reads the signed-in user */
+/** The made-up sample learner. The signed-in learner is in the learner store. */
 export async function getDemoLearner(): Promise<{ profile: LearnerProfile; skills: LearnerSkill[] }> {
   return clone(demoLearner);
 }
@@ -120,37 +116,94 @@ export async function extendTestSession(id: string): Promise<TestSessionState> {
 export async function submitTestSession(id: string, integrity: AssessmentResult["integrity"]): Promise<AssessmentResult & { saved: boolean }> {
   return (await testRequest<AssessmentResult & { saved: boolean }>(`${sessionUrl(id)}/submit`, { method: "POST", body: { integrity } })).body;
 }
+/** The signed-in learner's path for a role, or null when the role has none. Asking also starts lessons that are missing. */
 export async function getPath(roleId: string): Promise<LearningPath | null> {
-  // Learning paths are still written by hand, so only those roles have one.
-  if (!hasStaticTest(roleId)) return null;
-  return clone({ ...(pathJson as LearningPath), roleId });
+  const res = await fetch(`/api/path/${encodeURIComponent(roleId)}`, { cache: "no-store" }).catch(() => null);
+  if (res?.status === 404) return null;
+  if (!res?.ok) throw new Error(await errorIn(res));
+  return res.json();
 }
-/** Whether the learner has a test open now, in any tab or on any device */
-export async function getOpenTest(): Promise<boolean> {
+/** Marks a lesson done or not done, or saves the learner's reflection on it */
+export async function saveLessonProgress(change: { lessonId: string; done?: boolean; reflection?: string }): Promise<void> {
+  const res = await fetch("/api/path/progress", { method: "PUT", headers: { "content-type": "application/json" }, body: JSON.stringify(change) }).catch(() => null);
+  if (!res?.ok) throw new Error(await errorIn(res));
+}
+/** Tells us that something is wrong with a lesson */
+export async function reportLesson(lessonId: string): Promise<void> {
+  const res = await fetch("/api/path/report", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ lessonId }) }).catch(() => null);
+  if (!res?.ok) throw new Error(await errorIn(res));
+}
+async function errorIn(res: Response | null): Promise<string> {
+  if (!res) return "You seem to be offline. Check your connection and try again.";
+  return ((await res.json().catch(() => null)) as { error?: string } | null)?.error ?? "Something went wrong. Try again.";
+}
+/** Asks for a new CV summary, written on the server from the learner's saved facts. Not saved anywhere. */
+export async function rewriteSummary(tone: Tone, projectIds: string[]): Promise<SummaryReply> {
+  const res = await fetch("/api/cv/summary", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ tone, projectIds }) }).catch(() => null);
+  if (!res?.ok) throw new Error(await errorIn(res));
+  return res.json();
+}
+/** The test the learner has open now, in any tab or on any device, or null */
+export async function getOpenTest(): Promise<OpenTest | null> {
   const res = await fetch("/api/assessment/open");
   if (!res.ok) throw new Error("We couldn't check if you have a test open.");
-  return ((await res.json()) as { open: boolean }).open;
+  return ((await res.json()) as { open: OpenTest | null }).open;
 }
-export async function getCoachScripts(): Promise<CoachScripts> {
-  return clone((coachJson as { modules: CoachScripts }).modules);
+/** A practice task with the coach's first question, or null when it is not available */
+export async function getCoach(lessonId: string): Promise<CoachTask | null> {
+  const res = await fetch(`/api/coach?lesson=${encodeURIComponent(lessonId)}`, { cache: "no-store" }).catch(() => null);
+  if (res?.status === 404) return null;
+  if (!res?.ok) throw new Error(await errorIn(res));
+  return res.json();
 }
-export async function getInterview(roleId: string): Promise<InterviewScript | null> {
-  const i = interviewJson as InterviewScript;
-  return i.roleId === roleId ? clone(i) : null;
+/** A failed interview request. status is the HTTP status (0 when the network failed). */
+export class InterviewApiError extends Error {
+  constructor(message: string, readonly status: number) { super(message); }
 }
-export async function getUplift(id: string): Promise<Uplift | null> {
-  const u = upliftJson as Uplift;
-  return u.id === id ? clone(u) : null;
+async function interviewRequest<T>(path: string, body?: unknown): Promise<T> {
+  const res = await fetch(`/api/interview${path}`, {
+    cache: "no-store",
+    ...(body !== undefined && { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify(body) }),
+  }).catch(() => null);
+  if (!res) throw new InterviewApiError("You seem to be offline. Check your connection and try again.", 0);
+  const data = await res.json().catch(() => null);
+  if (!res.ok) throw new InterviewApiError(data?.error ?? "Something went wrong. Try again.", res.status);
+  return data as T;
 }
-export async function getDemoUplift(): Promise<Uplift> {
-  return clone(upliftJson as Uplift);
+/** Starts a practice interview. The first one for a role can take up to a minute, while its questions are written. */
+export const startInterview = (roleId: string, mode: InterviewMode) => interviewRequest<InterviewSession>("", { roleId, mode });
+/** One interview, to go on with it */
+export const getInterviewSession = (id: string) => interviewRequest<InterviewSession>(`/${encodeURIComponent(id)}`);
+/** The last 10 interviews, newest first */
+export const getInterviews = () => interviewRequest<InterviewList>("");
+/** Marks one answer. The server does not save the answer text. */
+export const sendInterviewAnswer = (id: string, n: number, answer: string, delivery?: InterviewDelivery) =>
+  interviewRequest<InterviewAnswerResult>(`/${encodeURIComponent(id)}/answer`, { n, answer, delivery });
+/** The learner's own before-and-after report, or null when there is none for this role */
+export async function getUplift(roleId: string): Promise<UpliftReport | null> {
+  const res = await fetch(`/api/uplift/${encodeURIComponent(roleId)}`, { cache: "no-store" });
+  if (res.status === 404) return null;
+  if (!res.ok) throw new Error("We couldn't load your report.");
+  return res.json();
 }
+/** Shares the learner's report by link, or changes the name on a page that is already shared */
+export async function shareUplift(roleId: string, name: NameChoice): Promise<void> {
+  const res = await fetch(`/api/uplift/${encodeURIComponent(roleId)}/share`, {
+    method: "PUT", headers: { "content-type": "application/json" }, body: JSON.stringify({ name }),
+  });
+  if (!res.ok) throw new Error(((await res.json().catch(() => null)) as { error?: string } | null)?.error ?? "We couldn't save this. Try again.");
+}
+export async function stopSharingUplift(roleId: string): Promise<void> {
+  const res = await fetch(`/api/uplift/${encodeURIComponent(roleId)}/share`, { method: "DELETE" });
+  if (!res.ok) throw new Error("We couldn't turn sharing off, so your link may still work. Try again.");
+}
+/** Current job adverts from the approved source, newest first */
 export async function getJobs(): Promise<Job[]> {
-  return clone(jobsJson as Job[]);
+  const res = await fetch("/api/job-matches");
+  if (!res.ok) throw new Error("Jobs are not available right now.");
+  return res.json();
 }
 export async function getOrders(): Promise<Order[]> {
   return clone(ordersJson as Order[]);
 }
-export async function getPortfolio(): Promise<PortfolioItem[]> {
-  return clone(portfolioJson as PortfolioItem[]);
-}
+export { addPortfolioItem, changePortfolioItem, getPortfolio, importPortfolio, removePortfolioItem } from "@/store/api/portfolio";

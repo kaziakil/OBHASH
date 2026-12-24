@@ -1,14 +1,16 @@
 import { Bar } from "@/components/app/ui-bits";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
 
-export function fmtDate(iso: string) {
-  return new Date(iso).toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric", timeZone: "UTC" });
+/** UTC on the public page, so everyone sees the same date. The learner's own pages pass `local`. */
+export function fmtDate(iso: string, local = false) {
+  return new Date(iso).toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric", ...(!local && { timeZone: "UTC" }) });
 }
 
 export function skillStatus(before: number, after: number) {
   if (before < 70 && after >= 70) return "Gap closed";
   if (after >= 80) return "Strong";
   if (after > before) return "Improving";
+  if (after < before) return "Lower";
   return "No change";
 }
 
@@ -29,8 +31,19 @@ export function SkillTable({ before, after, skillName }: { before: Record<string
         </TableHeader>
         <TableBody>
           {ids.map((id) => {
-            const b = before[id] ?? 0;
-            const a = after[id] ?? 0;
+            // A skill that only one test asked about has no change to show.
+            if (before[id] === undefined || after[id] === undefined) {
+              return (
+                <TableRow key={id}>
+                  <TableCell className="whitespace-normal font-medium">{skillName(id)}</TableCell>
+                  <TableCell className="text-xs">{before[id] ?? "Not tested"}</TableCell>
+                  <TableCell className="text-xs">{after[id] ?? "Not tested"}</TableCell>
+                  <TableCell className="hidden sm:table-cell" colSpan={2}>Only in one test</TableCell>
+                </TableRow>
+              );
+            }
+            const b = before[id];
+            const a = after[id];
             return (
               <TableRow key={id}>
                 <TableCell className="whitespace-normal font-medium">

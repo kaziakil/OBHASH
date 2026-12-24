@@ -4,6 +4,7 @@ import { useEffect } from "react";
 import { authClient } from "@/lib/auth/client";
 import { startProfileSync, useProfileSync } from "@/lib/profile/sync";
 import { useHydrated, useLearnerStore } from "@/store/client/learner-store";
+import { usePortfolioImport } from "@/store/queries";
 
 const MESSAGE = {
   load: "We can't load your saved profile. Trying again…",
@@ -25,6 +26,8 @@ export function SessionSync() {
     if (!hydrated || !userId) return;
     return startProfileSync(userId);
   }, [hydrated, userId]);
+
+  usePortfolioImport(hydrated ? userId : null);
 
   useEffect(() => {
     // A failed check is not a sign-out: clearing the store here would erase the learner's saved progress.

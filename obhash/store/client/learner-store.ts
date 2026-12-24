@@ -7,11 +7,9 @@ import { create } from "zustand";
 import { createJSONStorage, persist } from "zustand/middleware";
 import { withoutCvQuotes } from "@/lib/cv/consent";
 import type { ProfileData, SavedResults } from "@/lib/profile/schema";
-import type { AssessmentResult, AssistLevel, CvFile, CvProfile, LearnerProfile, LearnerSkill, PortfolioItem } from "@/store/types";
+import type { AssessmentResult, CvFile, CvProfile, LearnerProfile, LearnerSkill, OldPortfolioItem } from "@/store/types";
 
 export interface Settings {
-  publicVerification: boolean;
-  employerVisibility: boolean;
   agentAccess: boolean;
 }
 
@@ -19,19 +17,14 @@ export interface Settings {
 export interface RoleProgress {
   baseline: AssessmentResult | null;
   reassessment: AssessmentResult | null;
-  completedModuleIds: string[];
-  reflections: Record<string, string>;
-  coachLevels: Record<string, AssistLevel>;
-  minutesSpent: number;
 }
 
 const emptyProgress = (): RoleProgress => ({
-  baseline: null, reassessment: null, completedModuleIds: [], reflections: {}, coachLevels: {}, minutesSpent: 0,
+  baseline: null, reassessment: null,
 });
 
 const pickProgress = (s: RoleProgress): RoleProgress => ({
-  baseline: s.baseline, reassessment: s.reassessment, completedModuleIds: s.completedModuleIds,
-  reflections: s.reflections, coachLevels: s.coachLevels, minutesSpent: s.minutesSpent,
+  baseline: s.baseline, reassessment: s.reassessment,
 });
 
 interface LearnerState {
@@ -52,6 +45,9 @@ interface LearnerState {
   /** The learner said they are 16 or older. Asked once; the server keeps the date. */
   ageConfirmed: boolean;
   confirmAge: () => void;
+  /** The learner agreed that this browser may send their voice to its maker to turn it into text */
+  speechToMaker: boolean;
+  setSpeechToMaker: (v: boolean) => void;
   cvConsent: boolean;
   /** What the learner's CV says (jobs, education, all skills), kept to personalise advice */
   cvProfile: (CvProfile & { readAt: string }) | null;
@@ -65,20 +61,18 @@ interface LearnerState {
   setSkillOrder: (roleId: string, order: string[] | null) => void;
   baseline: AssessmentResult | null;
   reassessment: AssessmentResult | null;
-  completedModuleIds: string[];
-  reflections: Record<string, string>;
-  /** Highest coach assistance used per module, for the with-AI vs without-AI record */
-  coachLevels: Record<string, AssistLevel>;
-  minutesSpent: number;
+  /** This browser had progress on the old fixed path, which is gone. The path page says so once. */
+  hadOldPath: boolean;
+  dismissOldPath: () => void;
   /**
    * Saved progress for the roles that are not the current target.
-   * The fields above (baseline … minutesSpent) always belong to targetRoleId.
+   * The fields above (baseline and reassessment) always belong to targetRoleId.
    */
   progressByRole: Record<string, RoleProgress>;
-  /** Work samples the learner added by hand (kept across reloads) */
-  addedPortfolio: PortfolioItem[];
-  addPortfolioItem: (item: PortfolioItem) => void;
-  removePortfolioItem: (id: string) => void;
+  /** Work samples from before they were saved to the account. Nothing is added here now: usePortfolioImport moves them once. */
+  addedPortfolio: OldPortfolioItem[];
+  /** Forgets the ones the account has now */
+  dropImported: (ids: string[]) => void;
   /** Keeps skills that our tests don't cover, so the assistant still knows about them */
   addOtherSkills: (names: string[]) => void;
   settings: Settings;
@@ -96,18 +90,15 @@ interface LearnerState {
   addSkill: (skill: LearnerSkill) => void;
   removeSkill: (skillId: string) => void;
   setTargetRole: (roleId: string) => void;
-  setBaseline: (r: AssessmentResult) => void;
+  /** Null forgets a result that never reached the account, so the test can be taken again */
+  setBaseline: (r: AssessmentResult | null) => void;
   setReassessment: (r: AssessmentResult) => void;
-  toggleModule: (moduleId: string, minutes?: number) => void;
-  setReflection: (moduleId: string, text: string) => void;
-  recordCoachLevel: (moduleId: string, level: AssistLevel) => void;
   setSettings: (s: Partial<Settings>) => void;
-  loadDemoProgress: () => void;
   reset: () => void;
 }
 
 const defaultSettings: Settings = {
-  publicVerification: false, employerVisibility: false, agentAccess: false,
+  agentAccess: false,
 };
 
 const initialState = {
@@ -118,6 +109,7 @@ const initialState = {
   onboarded: false,
   profile: null as LearnerState["profile"],
   ageConfirmed: false,
+  speechToMaker: false,
   cvConsent: false,
   cvProfile: null as LearnerState["cvProfile"],
   cvFile: null as CvFile | null,
@@ -126,12 +118,9 @@ const initialState = {
   skillOrder: {} as Record<string, string[]>,
   baseline: null as AssessmentResult | null,
   reassessment: null as AssessmentResult | null,
-  completedModuleIds: [] as string[],
-  reflections: {} as Record<string, string>,
-  coachLevels: {} as Record<string, AssistLevel>,
-  minutesSpent: 0,
+  hadOldPath: false,
   progressByRole: {} as Record<string, RoleProgress>,
-  addedPortfolio: [] as PortfolioItem[],
+  addedPortfolio: [] as OldPortfolioItem[],
   settings: defaultSettings,
 };
 
@@ -144,8 +133,6 @@ function switchRole(s: LearnerState, roleId: string): Partial<LearnerState> {
   delete byRole[roleId];
   return { targetRoleId: roleId, progressByRole: byRole, ...next };
 }
-
-const order: AssistLevel[] = ["question", "hint", "explain"];
 
 export const useLearnerStore = create<LearnerState>()(
   persist(
@@ -180,6 +167,7 @@ export const useLearnerStore = create<LearnerState>()(
       completeOnboarding: (profile, targetRoleId) => set((s) => ({ profile, onboarded: true, ...(targetRoleId ? switchRole(s, targetRoleId) : {}) })),
       updateProfile: (p) => set((s) => ({ profile: s.profile ? { ...s.profile, ...p } : s.profile })),
       confirmAge: () => set({ ageConfirmed: true }),
+      setSpeechToMaker: (v) => set({ speechToMaker: v }),
       setCvConsent: (v) => set({ cvConsent: v }),
       withdrawCv: () => set((s) => ({ cvConsent: false, cvProfile: null, cvFile: null, confirmedSkills: withoutCvQuotes(s.confirmedSkills) })),
       setCvFile: (f) => set({ cvFile: f }),
@@ -194,44 +182,29 @@ export const useLearnerStore = create<LearnerState>()(
         return { skillOrder: next };
       }),
       setTargetRole: (roleId) => set((s) => switchRole(s, roleId)),
-      addPortfolioItem: (item) => set((s) => ({ addedPortfolio: [...s.addedPortfolio, item] })),
       addOtherSkills: (names) => set((s) => {
         const base = s.cvProfile ?? { headline: "", experience: [], education: [], allSkills: [], certifications: [], languages: [], readAt: new Date().toISOString() };
         const have = new Set(base.allSkills.map((x) => x.toLowerCase()));
         return { cvProfile: { ...base, allSkills: [...base.allSkills, ...names.filter((n) => !have.has(n.toLowerCase()))] } };
       }),
-      removePortfolioItem: (id) => set((s) => ({ addedPortfolio: s.addedPortfolio.filter((x) => x.id !== id) })),
+      dismissOldPath: () => set({ hadOldPath: false }),
+      dropImported: (ids) => set((s) => ({ addedPortfolio: s.addedPortfolio.filter((x) => !ids.includes(x.id)) })),
       setBaseline: (r) => set({ baseline: r }),
       setReassessment: (r) => set({ reassessment: r }),
-      toggleModule: (id, minutes = 0) =>
-        set((s) => {
-          const done = s.completedModuleIds.includes(id);
-          return {
-            completedModuleIds: done ? s.completedModuleIds.filter((x) => x !== id) : [...s.completedModuleIds, id],
-            minutesSpent: Math.max(0, s.minutesSpent + (done ? -minutes : minutes)),
-          };
-        }),
-      setReflection: (id, text) => set((s) => ({ reflections: { ...s.reflections, [id]: text } })),
-      recordCoachLevel: (id, level) =>
-        set((s) => {
-          const cur = s.coachLevels[id];
-          return cur && order.indexOf(cur) >= order.indexOf(level) ? s : { coachLevels: { ...s.coachLevels, [id]: level } };
-        }),
       setSettings: (p) => set((s) => ({ settings: { ...s.settings, ...p } })),
-      // Demo helper: lets a judge jump to the learner's state after the learning path.
-      loadDemoProgress: () =>
-        set({ completedModuleIds: ["m1", "m2", "m3", "m4", "m5", "m6", "m7", "m8", "m9", "m10", "m11", "m12"], minutesSpent: 760 }),
       reset: () => set({ ...initialState }),
     }),
     {
       name: "obhash-learner",
       storage: createJSONStorage(() => localStorage),
-      version: 7,
+      version: 9,
       // v3 added onboarding: learners saved before it go through onboarding once.
       // v4 adds progress per role: existing progress stays with the current target role.
       // v5 adds the CV profile and the kept CV file.
       // v6 adds the learner's own skill order per role.
       // v7 drops two settings: reminders are on the account now, and there is no language choice.
+      // v8 drops lesson progress (it is on the account now) and the old "public page" switch, which never shared anything.
+      // v9 drops the coach help used, which is on the account now.
       migrate: (old, version) => {
         const s = { ...(old as LearnerState) };
         if (version < 3) s.onboarded = false;
@@ -240,9 +213,16 @@ export const useLearnerStore = create<LearnerState>()(
         s.cvFile = s.cvFile ?? null;
         s.skillOrder = s.skillOrder ?? {};
         if (s.settings) {
-          const { publicVerification, employerVisibility, agentAccess } = s.settings;
-          s.settings = { publicVerification, employerVisibility, agentAccess };
+          const { agentAccess } = s.settings;
+          s.settings = { agentAccess };
         }
+        if (version < 8) {
+          for (const p of [s, ...Object.values(s.progressByRole)] as (RoleProgress & { completedModuleIds?: string[]; reflections?: unknown; minutesSpent?: unknown })[]) {
+            if (p.completedModuleIds?.length) s.hadOldPath = true;
+            delete p.completedModuleIds; delete p.reflections; delete p.minutesSpent;
+          }
+        }
+        if (version < 9) for (const p of [s, ...Object.values(s.progressByRole)] as (RoleProgress & { coachLevels?: unknown })[]) delete p.coachLevels;
         return s;
       },
     },

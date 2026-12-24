@@ -5,7 +5,7 @@ export const site = {
   url: (process.env.NEXT_PUBLIC_SITE_URL
     ?? (process.env.VERCEL_PROJECT_PRODUCTION_URL ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}` : "http://localhost:3000")).replace(/\/$/, ""),
   image: { url: "/opengraph-image", width: 1200, height: 630, alt: "OBHASH SkillBridge: from CV to proven job-readiness" },
-  description: "From CV to proven job-readiness. Find your skill gaps, learn with an AI coach, and prove readiness with an AI-free verified score.",
+  description: "From CV to proven job-readiness. Find your skill gaps, learn with an AI coach, and show your progress in an AI-free test.",
 };
 
 /** Title, description, canonical URL and Open Graph / Twitter tags for one public page. */

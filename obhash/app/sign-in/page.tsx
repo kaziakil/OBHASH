@@ -47,9 +47,9 @@ export default function SignInPage() {
         <Link href="/" aria-label="OBHASH SkillBridge home"><Image src="/brand/obhash-logo-on-brand.svg" alt="OBHASH SkillBridge" width={140} height={28} priority /></Link>
         <div>
           <h2 className="font-heading text-3xl font-bold sm:text-4xl">AI coaches you. Your score is earned without it.</h2>
-          <p className="mt-3 max-w-md opacity-90">Your readiness report shows what you can do on your own, so employers and institutions can trust it.</p>
+          <p className="mt-3 max-w-md opacity-90">Your readiness report shows what you did in a test without our AI.</p>
           <ul className="mt-6 space-y-2 text-sm">
-            {["Skills matched to international job skill lists (ESCO and O*NET)", "Free learning resources first"].map((t) => (
+            {["Skills matched to international job skill lists (ESCO and O*NET)", "Free lessons for your skill gaps"].map((t) => (
               <li key={t} className="flex items-center gap-2"><Check className="size-4" aria-hidden />{t}</li>
             ))}
           </ul>

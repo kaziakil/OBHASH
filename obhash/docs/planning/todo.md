@@ -11,8 +11,8 @@ Status: checked against the code and the live site on 23 Dec 2026. A tick means 
 | 1. Dynamic target role | Live |
 | 2. Questions for each role and skill | Built: AI writes them when a learner chooses a role. Answers are not double-checked yet |
 | 3. Dynamic test | Mostly built. Written answers are still scored by length. No webcam check |
-| 4. Path, coach and interviews for every role | Not started. Only Junior Data Analyst has them |
-| 5. Results employers can check | Not started. The public page shows a sample |
+| 4. Path, coach and interviews for every role | Built, not live. AI writes lessons and interview questions for other roles, and no person has checked them. Some roles have no path on purpose |
+| 5. Results employers can check | Built, switched off until written answers are marked properly (`SHARING_OPEN` in `lib/uplift/shared.ts`) |
 | 6. Before real learners use it | Started. Reminders are built but not live. No automatic tests yet |
 
 ## Do next
@@ -22,13 +22,13 @@ In this order:
 1. **Score written answers properly** (step 3). A long wrong answer still gets full marks, which makes every score less reliable.
 2. **Check the AI's answer keys** (step 2). A wrong key marks a right answer as wrong.
 3. **Load the 308 finished question sets** (step 2). They are written and pass the checker, but the app does not use them.
-4. **Limit test retakes** (step 3). A learner can take the same re-test again and replace the score.
-5. **Learning path for every role** (step 4). Today a nurse gets a test, then has no path to follow.
-6. **Real public result page** (step 5).
+4. **Release the static features** (steps 4 and 5). Order: `npm run db:deploy`, then `npm run db:seed`, then the code, then `scripts/backfill-uplift.mjs`.
+5. **Review the AI lessons** (step 4). The trial SQL and Power BI lessons from the free model had wrong facts.
+6. **Open the public result page** (step 5), after item 1.
 
-## Static features right now
+## Static features
 
-Each links to its plan. Build order and what to fix first: [static-features/init.md](static-features/init.md).
+1 to 11 are built on `feat/static-features` and tested locally, not live. Each links to its plan. Build order and what to fix first: [static-features/init.md](static-features/init.md).
 
 | # | Static feature |
 |---|---|

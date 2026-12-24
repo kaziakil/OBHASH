@@ -1,151 +1,144 @@
 "use client";
 
-import { itemMotion, motion, Presence } from "@/components/app/motion";
 import Link from "next/link";
 import { useMemo, useState } from "react";
-import { DemoBadge, PageHeader } from "@/components/app/ui-bits";
+import { ExternalLink } from "lucide-react";
+import { itemMotion, motion, Presence } from "@/components/app/motion";
+import { PageHeader } from "@/components/app/ui-bits";
 import { SkillChip } from "@/components/next-v1/skill-chip";
 import { useMySkills } from "@/components/next-v1/use-my-skills";
-import { Button } from "@/components/ui/button";
-import { Input } from "@/components/ui/input";
+import { Button, buttonVariants } from "@/components/ui/button";
 import { Label } from "@/components/ui/label";
-import { useJobs } from "@/store/queries";
+import { useLearnerStore } from "@/store/client/learner-store";
+import { useJobs, useRole } from "@/store/queries";
 
-interface Msg { from: "you" | "bot"; text: string }
+const PAGE = 20;
+/** Skills an advert must share with the target role to count as close to it */
+const CLOSE = 2;
+const day = (iso: string) => new Date(iso).toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric" });
 
 export default function JobsPage() {
   const jobs = useJobs();
   const mine = useMySkills();
+  const role = useRole(useLearnerStore((s) => s.targetRoleId) ?? "").data;
   const [location, setLocation] = useState("all");
-  const [sort, setSort] = useState("match");
+  const [onlyRole, setOnlyRole] = useState(false);
   const [open, setOpen] = useState<string | null>(null);
-  const [chatJob, setChatJob] = useState("");
-  const [question, setQuestion] = useState("");
-  const [chat, setChat] = useState<Msg[]>([]);
+  const [shown, setShown] = useState(PAGE);
 
+  // Best match first, then more skills shared with the target role, then the newest
   const ranked = useMemo(() => {
-    const rows = (jobs.data ?? []).map((j) => {
-      const matched = j.skills.filter((s) => mine.have.has(s));
-      const missing = j.skills.filter((s) => !mine.have.has(s));
-      return { job: j, matched, missing, pct: j.skills.length ? Math.round((matched.length / j.skills.length) * 100) : 0 };
-    });
-    const filtered = rows.filter((r) => location === "all" || r.job.location === location);
-    return filtered.sort((a, b) => (sort === "match" ? b.pct - a.pct : a.job.company.localeCompare(b.job.company)));
-  }, [jobs.data, mine.have, location, sort]);
+    const roleSkills = new Set(role?.skills.map((s) => s.skillId));
+    return (jobs.data ?? []).map((job) => {
+      const matched = job.skills.filter((s) => mine.have.has(s));
+      return {
+        job, matched, missing: job.skills.filter((s) => !mine.have.has(s)),
+        pct: job.skills.length ? Math.round((matched.length / job.skills.length) * 100) : 0,
+        shared: job.skills.filter((s) => roleSkills.has(s)).length,
+      };
+    }).sort((a, b) => b.pct - a.pct || b.shared - a.shared || b.job.postedAt.localeCompare(a.job.postedAt));
+  }, [jobs.data, mine.have, role]);
 
-  const locations = Array.from(new Set((jobs.data ?? []).map((j) => j.location)));
-  const askJobId = chatJob || ranked[0]?.job.id || "";
-
-  function ask(e: React.FormEvent) {
-    e.preventDefault();
-    const q = question.trim();
-    const row = ranked.find((r) => r.job.id === askJobId);
-    if (!q || !row) return;
-    const names = (ids: string[]) => ids.map(mine.name).join(", ");
-    let text: string;
-    if (/before|apply|prepare|do/i.test(q)) {
-      text = row.missing.length
-        ? `You match on ${row.matched.length ? names(row.matched) : "none of the listed skills yet"}. The post also lists ${names(row.missing)}. Work on those in your learning path first, then re-assess.`
-        : `You cover every skill in this post. Update your CV and add a portfolio piece that shows ${names(row.matched.slice(0, 2))}.`;
-    } else if (/match|why|fit/i.test(q)) {
-      text = `${row.pct}% of this job's skills are skills you have or scored 60 or more on. Missing: ${row.missing.length ? names(row.missing) : "nothing"}.`;
-    } else {
-      text = `I can answer about the skills this job asks for (${names(row.job.skills)}) and how you compare. Try asking what to do before applying.`;
-    }
-    setChat((c) => [...c, { from: "you", text: q }, { from: "bot", text }]);
-    setQuestion("");
-  }
+  const locations = useMemo(() => [...new Set((jobs.data ?? []).map((j) => j.location))].sort((a, b) => a.localeCompare(b)), [jobs.data]);
+  const list = ranked.filter((r) => (location === "all" || r.job.location === location) && (!onlyRole || !role || r.shared >= CLOSE));
+  const names = (ids: string[]) => ids.map(mine.name).join(", ");
 
   return (
     <div className="w-full">
-      <PageHeader eyebrow="Jobs" title="Jobs that fit you" intro="Ranked by how many of a job's skills you have or scored 60 or more on." />
+      <PageHeader eyebrow="Jobs" title="Jobs that fit you" intro="Real adverts from another site, best match first. The match compares your skills with the skills we found in each advert." />
 
-      <p className="mb-4 border bg-muted/40 p-3 text-sm">
-        Your matches improve after your verified uplift: every skill you prove in the re-assessment is counted.
-        {!mine.hasAssessment && " Take the baseline assessment to add tested scores."}{" "}
-        <Link href="/uplift" className="text-primary underline underline-offset-4">See uplift</Link>
+      {jobs.isSuccess && ranked.length > 0 && (
+        <>
+          <p className="mb-4 border bg-muted/40 p-3 text-sm">
+            A skill counts when it is on your saved list or you scored 60 or more on it in a test. We do not check employers, so read the advert with care.{" "}
+            {mine.have.size === 0
+              ? <Link href="/cv" className="text-primary underline underline-offset-4">Add your skills to see matches</Link>
+              : !mine.hasAssessment && <Link href="/assessment/check" className="text-primary underline underline-offset-4">Take the first test to add tested skills</Link>}
+          </p>
+          <div className="mb-4 flex flex-wrap items-end gap-x-5 gap-y-3">
+            <div className="grid min-w-0 gap-1.5">
+              <Label htmlFor="jb-loc">Location</Label>
+              <select id="jb-loc" value={location} onChange={(e) => { setLocation(e.target.value); setShown(PAGE); }} className="h-9 w-full min-w-0 max-w-72 border border-input bg-background px-2 text-sm">
+                <option value="all">Any location</option>
+                {locations.map((l) => <option key={l}>{l}</option>)}
+              </select>
+            </div>
+            {role && (
+              <label className="flex min-h-9 items-center gap-2 text-sm">
+                <input type="checkbox" checked={onlyRole} onChange={(e) => { setOnlyRole(e.target.checked); setShown(PAGE); }} className="size-4 shrink-0 accent-primary" />
+                Only jobs that share {CLOSE} or more skills with {role.title}
+              </label>
+            )}
+          </div>
+        </>
+      )}
+
+      <p role="status" className="mb-3 text-sm text-muted-foreground">
+        {jobs.isLoading ? "Loading jobs…" : jobs.isSuccess ? `${list.length || "No"} ${list.length === 1 ? "job" : "jobs"}` : ""}
       </p>
-
-      <div className="mb-4 flex flex-wrap items-end gap-3">
-        <div className="grid gap-1.5">
-          <Label htmlFor="jb-loc">Location</Label>
-          <select id="jb-loc" value={location} onChange={(e) => setLocation(e.target.value)} className="h-9 w-full min-w-0 border border-input bg-background px-2 text-sm">
-            <option value="all">Any location</option>
-            {locations.map((l) => <option key={l}>{l}</option>)}
-          </select>
+      {jobs.isError && (
+        <p role="alert" className="text-sm">We couldn&rsquo;t load jobs. <button type="button" onClick={() => jobs.refetch()} className="text-primary underline underline-offset-2">Try again</button></p>
+      )}
+      {jobs.isSuccess && list.length === 0 && (
+        <div className="border bg-card p-4 text-sm">
+          <h2 className="font-heading font-semibold">No matching jobs right now</h2>
+          {ranked.length > 0 ? (
+            <>
+              <p className="mt-1 text-muted-foreground">No advert fits these filters. There are few adverts for some roles.</p>
+              <Button variant="outline" size="sm" className="mt-3" onClick={() => { setLocation("all"); setOnlyRole(false); }}>Show all jobs</Button>
+            </>
+          ) : (
+            <p className="mt-1 text-muted-foreground">We look for new adverts once a day. Until then, <Link href="/path" className="text-primary underline underline-offset-4">continue your learning path</Link>.</p>
+          )}
         </div>
-        <div className="grid gap-1.5">
-          <Label htmlFor="jb-sort">Sort by</Label>
-          <select id="jb-sort" value={sort} onChange={(e) => setSort(e.target.value)} className="h-9 w-full min-w-0 border border-input bg-background px-2 text-sm">
-            <option value="match">Best match</option>
-            <option value="company">Company name</option>
-          </select>
-        </div>
-        <DemoBadge>Sample listings</DemoBadge>
-      </div>
+      )}
 
-      <div aria-live="polite" aria-atomic="true">{jobs.isLoading && <p className="text-sm text-muted-foreground">Loading jobs</p>}</div>
-      <ul className="grid gap-3">
+      <ul className="grid grid-cols-[minmax(0,1fr)] gap-3">
         <Presence>
-        {ranked.map(({ job, matched, missing, pct }) => (
+        {list.slice(0, shown).map(({ job, matched, missing, pct }) => (
           <motion.li key={job.id} {...itemMotion} className="border bg-card p-4">
             <div className="flex items-start justify-between gap-3">
               <div className="min-w-0">
-                <h2 className="font-heading font-semibold">{job.title}</h2>
-                <p className="text-sm text-muted-foreground">{job.company} · {job.location} · posted {job.posted}</p>
+                <h2 className="font-heading font-semibold wrap-anywhere">{job.title}</h2>
+                <p className="text-sm text-muted-foreground wrap-anywhere">{job.company} · {job.location} · posted <time dateTime={job.postedAt}>{day(job.postedAt)}</time></p>
               </div>
               <div className="shrink-0 text-right">
                 <div className="font-heading text-2xl font-semibold">{pct}%</div>
                 <div className="text-xs text-muted-foreground">match</div>
               </div>
             </div>
-            <div className="mt-3 flex flex-wrap gap-1.5" role="group" aria-label="Skills you have">
-              {matched.map((s) => <SkillChip key={s} tone="have">{mine.name(s)}</SkillChip>)}
+            <p className="mt-2 text-sm">You have {matched.length} of {job.skills.length} skills we found in the advert.</p>
+            {matched.length > 0 && <Skills label="You have" ids={matched} tone="have" name={mine.name} />}
+            {missing.length > 0 && <Skills label="Missing" ids={missing} tone="missing" name={mine.name} />}
+            <div className="mt-3 flex flex-wrap items-center gap-x-4 gap-y-2">
+              <a href={job.url} target="_blank" rel="noopener" className={buttonVariants({ size: "sm" })}>
+                View the advert<span className="sr-only">: {job.title}, on {job.source}, opens in a new tab</span><ExternalLink aria-hidden />
+              </a>
+              <span className="text-sm text-muted-foreground">Source: {job.source}</span>
+              <Button variant="link" size="sm" className="px-0" aria-expanded={open === job.id} onClick={() => setOpen(open === job.id ? null : job.id)}>
+                Why this match<span className="sr-only">: {job.title}</span>
+              </Button>
             </div>
-            {missing.length > 0 && (
-              <div className="mt-1.5 flex flex-wrap gap-1.5" role="group" aria-label="Skills to close">
-                {missing.map((s) => <SkillChip key={s} tone="missing">{mine.name(s)}</SkillChip>)}
-              </div>
-            )}
-            <Button variant="link" size="sm" className="mt-2 px-0" aria-expanded={open === job.id} onClick={() => setOpen(open === job.id ? null : job.id)}>
-              Why this match
-            </Button>
             {open === job.id && (
-              <p className="border-l-2 border-primary pl-3 text-sm text-muted-foreground">
-                This job lists {job.skills.length} skills. You have {matched.length}
-                {matched.length ? ` (${matched.map(mine.name).join(", ")})` : ""}, which gives {pct}%.
-                {missing.length ? ` To close the gap: ${missing.map(mine.name).join(", ")}.` : " Nothing is missing."}
+              <p className="mt-2 border-l-2 border-primary pl-3 text-sm text-muted-foreground">
+                We found {job.skills.length} skills in this advert. You have {matched.length}{matched.length ? ` (${names(matched)})` : ""}, which gives {pct}%.
+                {missing.length ? ` To close the gap: ${names(missing)}.` : " You have all of them."} The advert may ask for more, so read it before you apply.
               </p>
             )}
           </motion.li>
         ))}
         </Presence>
-        {!jobs.isLoading && ranked.length === 0 && <li className="text-sm text-muted-foreground">No jobs for this filter.</li>}
       </ul>
+      {list.length > shown && <Button variant="outline" className="mt-4" onClick={() => setShown(shown + PAGE)}>Show more jobs</Button>}
+    </div>
+  );
+}
 
-      <section className="mt-6 border bg-card p-4" aria-label="Ask about a job">
-        <div className="flex items-center justify-between gap-3">
-          <h2 className="font-heading font-semibold">Ask about this job</h2>
-          <DemoBadge>Demo, scripted answers</DemoBadge>
-        </div>
-        <div className="mt-3 grid grid-cols-[minmax(0,1fr)] gap-1.5">
-          <Label htmlFor="jb-ask-job">Job</Label>
-          <select id="jb-ask-job" value={askJobId} onChange={(e) => setChatJob(e.target.value)} className="h-9 w-full min-w-0 border border-input bg-background px-2 text-sm">
-            {ranked.map((r) => <option key={r.job.id} value={r.job.id}>{r.job.title}, {r.job.company}</option>)}
-          </select>
-        </div>
-        <div className="mt-3 grid gap-2 text-sm" aria-live="polite">
-          {chat.map((m, i) => (
-            <p key={i} className={m.from === "you" ? "font-medium" : "text-muted-foreground"}>
-              <span className="text-xs uppercase tracking-wide">{m.from === "you" ? "You: " : "OBHASH: "}</span>{m.text}
-            </p>
-          ))}
-        </div>
-        <form onSubmit={ask} className="mt-3 flex gap-2">
-          <Input aria-label="Your question" value={question} onChange={(e) => setQuestion(e.target.value)} placeholder="What should I do before applying?" />
-          <Button type="submit" disabled={!question.trim()}>Ask</Button>
-        </form>
-      </section>
+function Skills({ label, ids, tone, name }: { label: string; ids: string[]; tone: "have" | "missing"; name: (id: string) => string }) {
+  return (
+    <div className="mt-2 flex flex-wrap items-center gap-1.5" role="group" aria-label={label}>
+      <span className="text-xs text-muted-foreground" aria-hidden>{label}</span>
+      {ids.map((s) => <SkillChip key={s} tone={tone}>{name(s)}</SkillChip>)}
     </div>
   );
 }

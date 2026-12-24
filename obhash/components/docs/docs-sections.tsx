@@ -6,8 +6,7 @@ import { useState } from "react";
 import { OnetCredit } from "@/components/app/onet-credit";
 import { ArrowRight, Check, X as XIcon, type LucideIcon } from "lucide-react";
 import skills from "@/store/data/skills.json";
-import path from "@/store/data/path.json";
-import jobs from "@/store/data/jobs.json";
+import { SHARING_OPEN } from "@/lib/uplift/shared";
 import uplift from "@/store/data/uplift.json";
 
 export type Group = "Pitch" | "Technical";
@@ -18,13 +17,10 @@ export const live = {
   roles: 922, // data/onet-roles.json, loaded by `npm run db:seed`
   skills: skills.length,
   roleSkills: 7368,
-  // From store/data/assessments.json, which holds the answers and must never reach the browser (scripts/check-answers.mjs)
+  // From data/tests/junior-data-analyst.json, which holds the answers and must never reach the browser (scripts/check-answers.mjs)
   items: 36,
   forms: 2,
-  modules: path.modules.length,
-  jobs: jobs.length,
-  before: uplift.before.score,
-  after: uplift.after.score,
+  // From the sample learner, not a real one
   weeks: uplift.weeksToReady,
 };
 
@@ -100,7 +96,7 @@ function ArchitectureDiagram() {
       <Box x={510} y={30} w={150} h={56} t="Scoring" s="plain rules, no AI" />
       <Box x={510} y={110} w={150} h={56} t="AI services" s="coach, extraction" />
       <Box x={510} y={190} w={150} h={56} t="Taxonomy" s="ESCO, O*NET" />
-      <Box x={510} y={270} w={150} h={46} t="Data" s="JSON → Postgres" />
+      <Box x={510} y={270} w={150} h={46} t="Data" s="Neon Postgres" />
       <Arrow d="M95 86 V136" /><Arrow d="M95 250 V200" /><Arrow d="M170 168 H256" />
       <Arrow d="M420 160 C470 160 460 58 506 58" /><Arrow d="M420 165 C470 165 470 138 506 138" />
       <Arrow d="M420 172 C470 172 470 218 506 218" /><Arrow d="M420 178 C470 178 460 293 506 293" />
@@ -181,8 +177,8 @@ export const sections: Section[] = [
       <Ok>Reads the CV, and the learner confirms each skill.</Ok>
       <Ok>Shows the skills the target role needs, for any of 900+ jobs, from the O*NET database.</Ok>
       <Ok>Runs a baseline test with AI switched off, then gives a 0–100 readiness score and ranked gaps.</Ok>
-      <Ok>Builds a learning path from free resources first, with a coach that asks before it tells.</Ok>
-      <Ok>Runs a second AI-free test on a parallel form and reports the verified uplift, shared only if the learner opts in.</Ok>
+      <Ok>Builds a learning path of free AI-written lessons, with a coach that asks before it tells.</Ok>
+      <Ok>Runs a second AI-free test on a parallel form and reports the uplift, {SHARING_OPEN ? "shared only if the learner opts in" : "visible only to the learner for now"}.</Ok>
     </List>
   </> },
   { id: "why-now", group: "Pitch", label: "Why now", title: "Why now", body: <>
@@ -194,14 +190,14 @@ export const sections: Section[] = [
     </List>
   </> },
   { id: "demo", group: "Pitch", label: "Product demo", title: "Product demo", body: <>
-    <Lead>The full learner journey runs in this build. Try it in about five minutes.</Lead>
+    <Lead>The full learner journey runs in this build.</Lead>
     <Steps cols={3} items={[
-      ["Sign in", "Continue with Google. In this demo it signs you in as a sample learner."],
+      ["Sign in", "Continue with Google, then add a CV or your skills and choose a role."],
+      ["Baseline", "Take form A of the AI-free test."],
       ["Gap report", "See the readiness score and ranked gaps for the chosen role."],
-      ["Learn", "Open a module and talk to the Socratic coach."],
-      ["Re-assess", "Take form B of the AI-free test."],
-      ["Uplift", "See before and after, skill by skill."],
-      ["Verify", "Open the public verification page."],
+      ["Learn", "Finish lessons and practise with the Socratic coach."],
+      ["Re-assess", "After enough lessons, take form B of the AI-free test."],
+      ["Uplift", "See before and after, skill by skill. A shared result looks like the example page."],
     ]} />
   </> },
   { id: "market", group: "Pitch", label: "Market", title: "Market opportunity", body: <>
@@ -214,7 +210,7 @@ export const sections: Section[] = [
     ]} />
   </> },
   { id: "business", group: "Pitch", label: "Business model", title: "Business model", body: <>
-    <Lead>Free for learners. Paid by the people who benefit from verified readiness.</Lead>
+    <Lead>Free for learners. Paid by the people who benefit from job-ready people.</Lead>
     <Table head={["Stream", "Who pays", "Price (proposed)"]} rows={[
       ["Free core", "Nobody", "৳0"],
       ["Readiness pass", "Learner", "৳499 once"],
@@ -235,17 +231,17 @@ export const sections: Section[] = [
   </> },
   { id: "advantage", group: "Pitch", label: "Advantage", title: "Unique advantage", body: <>
     <List>
-      <Ok><strong className="text-neutral-900">The AI lock.</strong> The coach is cut off during tests by app state, not by a prompt, so a score can&apos;t be inflated with AI help.</Ok>
+      <Ok><strong className="text-neutral-900">The AI lock.</strong> The server refuses the assistant, the coach and mock interviews while a test is open. It is not left to a prompt, so our AI can&apos;t help with a score.</Ok>
       <Ok><strong className="text-neutral-900">Before and after, on parallel forms.</strong> Uplift compares two AI-free tests of equal difficulty, so it measures learning, not memory.</Ok>
       <Ok><strong className="text-neutral-900">Explainable scores.</strong> Every gap says why it matters: how important the skill is for the role and the learner&apos;s own result.</Ok>
-      <Ok><strong className="text-neutral-900">Low cost to serve.</strong> Open taxonomies and existing free courses, so there&apos;s no content to host.</Ok>
+      <Ok><strong className="text-neutral-900">Low cost to serve.</strong> Open taxonomies, and lessons that are written once per skill and shared by every learner.</Ok>
     </List>
   </> },
   { id: "gtm", group: "Pitch", label: "Go-to-market", title: "Go-to-market", body: <>
     <Steps items={[
-      ["Learners", "Free gap report and a shareable readiness score bring people in."],
+      ["Learners", "Free gap report and a readiness score bring people in."],
       ["Institution pilot", "Run one or two cohorts through both tests and publish the uplift."],
-      ["Employers", "Use pilot results to sell verified candidates for hard-to-fill entry roles."],
+      ["Employers", "Use pilot results to offer tested candidates for hard-to-fill entry roles."],
       ["Agencies", "Sell demand insights once job-post data is credible at scale."],
     ]} />
   </> },
@@ -255,40 +251,41 @@ export const sections: Section[] = [
     <List>
       <Go>Every learner knows their exact gaps for any role, and the cheapest way to close them.</Go>
       <Go>Institutions are judged on uplift, not enrolment.</Go>
-      <Go>Employers hire on verified skills, and an AI-polished CV stops being an advantage.</Go>
+      <Go>Employers hire on tested skills, and an AI-polished CV stops being an advantage.</Go>
     </List>
   </> },
 
   /* ----- technical ----- */
   { id: "overview", group: "Technical", label: "Product overview", title: "Product overview", body: <>
     <Rows items={[
-      ["What it does", "Turns a CV and a target role into a readiness score, ranked gaps, a free learning path and a verified before/after uplift."],
+      ["What it does", "Turns a CV and a target role into a readiness score, ranked gaps, a free learning path and a before/after uplift."],
       ["Target users", "Graduates and career switchers first. Institutions and employers next."],
-      ["Core use cases", "Find my gaps · Learn with a coach · Prove readiness · Share a verified result"],
+      ["Core use cases", "Find my gaps · Learn with a coach · Prove readiness · Share a result"],
       ["Rule that shapes everything", "AI may coach and explain. It never decides a score."],
     ]} />
   </> },
   { id: "features", group: "Technical", label: "Feature matrix", title: "Feature matrix", body: <>
     <Table head={["Feature", "Status", "Where"]} rows={[
-      ["CV intake and skill confirmation", <Pill key="s" s="Demo" />, "/cv"],
+      ["CV intake and skill confirmation", <Pill key="s" s="Live" />, "/cv"],
       ["Role catalog (900+ jobs)", <Pill key="s" s="Live" />, "/roles"],
       ["Baseline AI-free assessment", <Pill key="s" s="Live" />, "/assessment"],
       ["Readiness score and ranked gaps", <Pill key="s" s="Live" />, "/readiness"],
       ["Learning path", <Pill key="s" s="Live" />, "/path"],
-      ["Socratic coach", <Pill key="s" s="Demo" />, "/coach"],
+      ["Socratic coach", <Pill key="s" s="Live" />, "/coach"],
       ["Re-assessment and uplift", <Pill key="s" s="Live" />, "/reassess, /uplift"],
-      ["Public verification", <Pill key="s" s="Live" />, <A key="l" href="/verify">/verify</A>],
-      ["Mock interview (text and voice)", <Pill key="s" s="Demo" />, "/interview"],
-      ["Job matches, CV builder, portfolio", <Pill key="s" s="Demo" />, "/jobs, /cv-builder"],
+      ["Public result page", <Pill key="s" s={SHARING_OPEN ? "Live" : "Next"} />, <A key="l" href="/verify/example">/verify/example</A>],
+      ["Mock interview, text, voice and video", <Pill key="s" s="Live" />, "/interview, /voice-interview, /video-interview"],
+      ["CV builder", <Pill key="s" s="Live" />, "/cv-builder"],
+      ["Portfolio", <Pill key="s" s="Live" />, "/portfolio"],
       ["Institution and employer dashboards", <Pill key="s" s="Next" />, "—"],
       ["Regional demand insights", <Pill key="s" s="Later" />, "—"],
     ]} />
-    <p className="mt-4 text-xs text-neutral-500"><Pill s="Live" /> works on real rules · <Pill s="Demo" /> scripted, labelled Demo in the app · <Pill s="Next" /> designed, not built · <Pill s="Later" /> planned. Learner pages open after Google sign-in (demo learner for now).</p>
+    <p className="mt-4 text-xs text-neutral-500"><Pill s="Live" /> works on real rules · <Pill s="Demo" /> scripted, labelled Demo in the app · <Pill s="Next" /> designed, not built · <Pill s="Later" /> planned. Learner pages open after Google sign-in.</p>
   </> },
   { id: "architecture", group: "Technical", label: "Architecture", title: "Architecture", body: <>
     <Lead>Screens never touch data directly. Everything goes through one API layer.</Lead>
     <ArchitectureDiagram />
-    <Note><strong>Stage 1 (now):</strong> the API layer is async functions over static JSON. <strong>Stage 2:</strong> the same function names become server routes on Postgres, so screens don&apos;t change.</Note>
+    <Note>The API layer calls server routes on Postgres. Each route checks the sign-in and reads only the learner&apos;s own rows. Plans and orders are still sample data.</Note>
   </> },
   { id: "dataflow", group: "Technical", label: "Data flow", title: "Data flow", body: <>
     <FlowDiagram />
@@ -303,39 +300,51 @@ export const sections: Section[] = [
     <Rows items={[
       ["Frontend", "Next.js 16 (App Router), React 19, TypeScript, Tailwind CSS 4, shadcn/ui on Base UI"],
       ["Motion", "Motion, GSAP ScrollTrigger"],
-      ["State", "TanStack Query for data, Zustand for the learner's own progress"],
-      ["Backend (Stage 2)", "Next.js route handlers, Better Auth (Google), CASL roles"],
-      ["Database (Stage 2)", "Neon Postgres with pgvector"],
-      ["AI (Stage 2)", "Hosted LLM for extraction, coach and interview feedback, retrieval with citations"],
-      ["Infra", "AWS EC2"],
+      ["State", "TanStack Query for data, Zustand for the browser's copy of the profile"],
+      ["Backend", "Next.js route handlers, Neon Auth with Google sign-in"],
+      ["Database", "Neon Postgres with Prisma"],
+      ["AI", "Hosted models for CV reading, lessons, test questions, coach, interview feedback and the assistant"],
+      ["Infra", "Vercel"],
     ]} />
   </> },
   { id: "data-layer", group: "Technical", label: "Data layer", title: "Data layer", body: <>
-    <Stats items={[[live.skills, "skills in the taxonomy"], [live.roles, "roles"], [live.roleSkills, "role–skill links"], [live.jobs, "sample job posts"], [live.modules, "learning modules"]]} />
-    <p className="mt-2 text-xs text-neutral-500">Skill, job and module counts read from <code className="font-mono">store/data</code>; role counts from the O*NET load<LiveTag /></p>
+    <Stats items={[[live.skills, "skills in the taxonomy"], [live.roles, "roles"], [live.roleSkills, "role–skill links"]]} />
+    <p className="mt-2 text-xs text-neutral-500">Skill count read from <code className="font-mono">store/data</code>; role counts from the O*NET load<LiveTag /></p>
     <Table head={["Source", "Used for", "Status"]} rows={[
       ["ESCO", "Skill and occupation labels", "Live (public API)"],
       ["O*NET 31.1 Database", "Occupations, their skills and daily tasks", "Live (our database)"],
       ["Lightcast Open Skills", "Skill taxonomy for matching", "Planned"],
-      ["Sample job listings", "The Jobs page demo", "Sample data now"],
-      ["Open courseware, YouTube", "Free modules, link-checked", "Curated sample now"],
+      ["AI-written lessons", "Lessons and practice tasks for each skill, shared by all learners", "Live, labelled until a person reviews them"],
     ]} />
-    <Note>Privacy: the learner can delete their CV and data at any time. Verification and employer visibility are off until they turn them on.</Note>
+    <Note>Privacy: the learner can delete their CV and data at any time. {SHARING_OPEN ? "The public result page is off until they turn it on." : "Sharing a result by link is not open yet."}</Note>
     <OnetCredit className="mt-4 text-xs leading-5 text-neutral-500" />
   </> },
   { id: "ai-layer", group: "Technical", label: "AI layer", title: "AI layer", body: <>
     <Rows items={[
-      ["CV extraction", "Today: scripted on a sample CV. Next: OCR plus an LLM, with the learner confirming each skill."],
-      ["Coach", "Socratic: it asks first, hints second, answers last. Assistance level is recorded per module."],
-      ["Retrieval", "Next: answers grounded in the module's sources, with citations."],
+      ["CV extraction", "A model lists skills, jobs and education from the CV text. Our code matches the skills to the taxonomy, and the learner confirms them."],
+      ["Coach", "Socratic: it asks first, hints second, answers last. Assistance level is recorded per practice task."],
+      ["Lessons and questions", "Written once per skill or role and shared by all learners. The model gets no learner data."],
+      ["Mock interviews", "A model says which checklist points an answer covers and quotes it. Our code checks the quotes and works out the practice score."],
+      ["Retrieval", "Next: coach answers grounded in trusted sources, with citations."],
       ["Personalisation", "Gaps ranked by importance × the learner's result (or the learner's own skill order) drive the path order."],
       ["Explainability", "Each gap shows its reasons. Each score rebuilds from stored answers and fixed rules."],
-      ["Hard limit", "No model call can change a score, and none run while a test is open."],
+      ["Hard limit", "No model marks a test or sets a readiness score. The assistant, coach and mock interviews are off while a test is open."],
+    ]} />
+  </> },
+  { id: "scoring", group: "Technical", label: "Scoring method", title: "Scoring method", body: <>
+    <Lead>Fixed rules set every test and readiness score. AI never does.</Lead>
+    <Table head={["Score", "How it is worked out"]} rows={[
+      ["Test score", "Points earned out of points possible, for each skill and for the whole test"],
+      ["Multiple choice", "Full points for the right answer, none for a wrong one"],
+      ["Written answers", "Scored by length for now, so a long answer is not proof of a good one"],
+      ["CV match", "The share of the role's skills the learner has. Core skills count 3, important 2, useful 1"],
+      ["Readiness score", "40% CV match and 60% baseline test, from 0 to 100"],
+      ["Mock interviews and coach", "Practice only. They never change a test or readiness score"],
     ]} />
   </> },
   { id: "roadmap", group: "Technical", label: "Roadmap", title: "Product roadmap", body: <>
     <div className="mt-5 grid gap-3 sm:grid-cols-3">
-      {([["Short term", "Now", ["Full learner loop on static data", "Public verification", "Pricing and demo checkout"]], ["Mid term", "Stage 2", ["Postgres, Better Auth, CASL", "Real extraction and coach with citations", "Server-enforced AI lock"]], ["Long term", "Later", ["Institution cohorts and employer view", "Local-language coach and voice", "Regional demand insights"]]] as const).map(([t, s, l]) => (
+      {([["Short term", "Now", ["Full learner loop on saved accounts", "Server-enforced AI lock", "Pricing and demo checkout"]], ["Mid term", "Next", ["Real payments", "Better marking of written answers", "Coach answers with citations"]], ["Long term", "Later", ["Institution cohorts and employer view", "Local-language coach and voice", "Regional demand insights"]]] as const).map(([t, s, l]) => (
         <div key={t} className="rounded-xl border border-neutral-200 p-4">
           <div className="text-xs font-semibold uppercase tracking-wider text-green-700">{s}</div>
           <div className="mt-1 font-semibold text-neutral-900">{t}</div>
@@ -346,37 +355,37 @@ export const sections: Section[] = [
   </> },
   { id: "performance", group: "Technical", label: "Performance", title: "Performance and scalability", body: <>
     <List>
-      <Go>Static pages and JSON today, so every screen is served from the CDN.</Go>
+      <Go>Public pages are static and served from the CDN. Learner data comes from server routes.</Go>
       <Go>Text-first pages that work on mid-range phones and slow connections.</Go>
-      <Go>Query caching means each data file loads once per session.</Go>
+      <Go>Query caching avoids loading the same data twice.</Go>
       <Go>Heavy parts (diagrams, animations) load only on the pages that use them.</Go>
-      <Go>Stage 2: cheap models for routine steps, larger ones only for coach replies.</Go>
+      <Go>Lessons, test questions and interview questions are written once and reused, so more learners need few extra AI calls.</Go>
     </List>
   </> },
   { id: "security", group: "Technical", label: "Security", title: "Security", body: <>
     <Rows items={[
-      ["Authentication", "Today: Continue with Google button that signs in a demo learner. Stage 2: real Google sign-in with Better Auth."],
-      ["Authorisation", "CASL roles (learner, institution admin, employer, admin), checked on the server for every route."],
+      ["Authentication", "Google sign-in through Neon Auth."],
+      ["Authorisation", "Every learner route checks the session on the server and reads only that learner's own rows."],
       ["Test integrity", "Tab switches and pastes are flagged, never auto-failed."],
-      ["Data protection", "Public links are opt-in and can be turned off."],
-      ["Partner access", "Invitation only, expires after 7 days, every role change logged."],
+      ["Data protection", "Learners can download and delete their data. " + (SHARING_OPEN ? "Public links are opt-in and can be turned off." : "Sharing by public link is not open yet.")],
+      ["Partner access", "Planned: by invitation only, with roles for institutions and employers."],
     ]} />
   </> },
   { id: "analytics", group: "Technical", label: "Analytics", title: "Analytics and KPIs", body: <>
     <Table head={["KPI", "Why it matters"]} rows={[
       ["Average readiness uplift (AI-free)", "Direct proof of job-readiness"],
       ["Gaps closed per learner", "Impact of the path"],
-      ["Time to ready (weeks)", `Efficiency. Sample case: ${live.weeks} weeks`],
+      ["Time to ready (weeks)", `Efficiency. Made-up sample learner: ${live.weeks} weeks`],
       ["Share of learners reaching re-assessment", "Engagement and product quality"],
-      ["Coach assistance level per module", "How much help learning took"],
+      ["Coach assistance level per practice task", "How much help learning took"],
     ]} />
   </> },
   { id: "changelog", group: "Technical", label: "Changelog", title: "Changelog", body: <>
     <ol className="mt-5 space-y-4 border-l border-neutral-200 pl-5">
       {([
         ["v1.0", ["New landing page, public pricing, verify lookup, contact, terms and privacy", "This docs page"]],
-        ["v0.4", ["Voice interview, job matches, CV builder, portfolio, reminders, agent access, plans"]],
-        ["v0.3", ["Re-assessment, uplift report, public verification, mock interview, pivots, settings"]],
+        ["v0.4", ["Voice interview, CV builder, portfolio, reminders, agent access, plans"]],
+        ["v0.3", ["Re-assessment, uplift report, sample public result page, mock interview, pivots, settings"]],
         ["v0.2", ["Baseline assessment, readiness score, learning path, coach, dashboard"]],
         ["v0.1", ["Foundation: data, scoring rules, learner shell, ESCO and O*NET data"]],
       ] as const).map(([v, l]) => (

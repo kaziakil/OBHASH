@@ -2,13 +2,17 @@
 
 // Screens read server-side data only through these hooks, never by importing JSON or calling store/api directly.
 import { useEffect, useMemo } from "react";
-import { keepPreviousData, useQuery, useQueryClient } from "@tanstack/react-query";
+import { keepPreviousData, useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
+import type { Tone } from "@/lib/cv/summary-check";
+import type { NameChoice } from "@/lib/uplift/shared";
 import { buildSkillIndex } from "@/lib/skills/match";
 import {
-  getAssessment, prepareAssessment, getCoachScripts, getDemoLearner, getDemoUplift, getInterview, getJobs, getOrders, getPath,
-  getNearRoles, getOpenTest, getPortfolio, getRole, getSkills, searchRoles, getUplift,
+  getAssessment, prepareAssessment, getCoach, getDemoLearner, getJobs, getOrders, getPath,
+  getNearRoles, getOpenTest, getRole, getSkills, searchRoles, getUplift, reportLesson, rewriteSummary, saveLessonProgress, shareUplift, stopSharingUplift,
 } from "@/store/api";
+import { useLearnerStore } from "@/store/client/learner-store";
 import { queryKeys } from "@/store/queries/keys";
+import type { LearningPath, PathModule } from "@/store/types";
 
 /** Roles matching the text, or the main roles when it is empty. Keeps the last result while typing. */
 export function useRoleSearch(query: string) {
@@ -58,24 +62,78 @@ export function useAssessment(roleId: string, form: "A" | "B" = "A") {
     },
   });
 }
-export function usePath(roleId: string) {
-  return useQuery({ queryKey: queryKeys.path(roleId), queryFn: () => getPath(roleId), enabled: Boolean(roleId) });
+/** The learner's own path, or null data when the role has none. `watch` keeps asking while lessons are being written. */
+export function usePath(roleId: string, watch = false) {
+  // The key holds the user and the baseline, so another account or a new result never shows an old path.
+  const userId = useLearnerStore((s) => s.ownerUserId);
+  const baseline = useLearnerStore((s) => s.baseline?.takenAt);
+  return useQuery({
+    queryKey: queryKeys.path(roleId, userId ?? "", baseline), queryFn: () => getPath(roleId), enabled: Boolean(roleId && userId), staleTime: 5_000,
+    refetchInterval: (q) => (watch && q.state.data?.skills.some((s) => s.state === "writing") ? 5_000 : false),
+  });
+}
+/** How far the learner is on their path */
+export function usePathProgress(roleId: string) {
+  const { data, isPending, isError } = usePath(roleId);
+  return useMemo(() => {
+    const done = (data?.modules ?? []).filter((m) => m.doneAt);
+    return {
+      /** Undefined while loading, null when the role has no path */
+      path: data, loading: isPending && !isError, done,
+      minutes: done.reduce((n, m) => n + m.minutes, 0),
+      left: Math.max(0, (data?.needed ?? 0) - done.length),
+    };
+  }, [data, isPending, isError]);
+}
+/** Changes one lesson on every copy of the path in the cache */
+function useEditLesson() {
+  const client = useQueryClient();
+  return {
+    edit: (id: string, change: Partial<PathModule>) => client.setQueriesData<LearningPath | null>({ queryKey: ["path"] },
+      (p) => p && { ...p, modules: p.modules.map((m) => (m.id === id ? { ...m, ...change } : m)) }),
+    refresh: () => client.invalidateQueries({ queryKey: ["path"] }),
+  };
+}
+/** Saves "done" or a reflection to the account */
+export function useLessonProgress() {
+  const { edit, refresh } = useEditLesson();
+  return useMutation({
+    mutationFn: saveLessonProgress,
+    onSuccess: (_, { lessonId, done, reflection }) => {
+      edit(lessonId, { ...(done !== undefined && { doneAt: done ? new Date().toISOString() : null }), ...(reflection !== undefined && { reflection: reflection.trim() }) });
+      return refresh(); // the server decides if the re-assessment is open now
+    },
+  });
+}
+export function useReportLesson() {
+  const { edit } = useEditLesson();
+  return useMutation({ mutationFn: reportLesson, onSuccess: (_, id) => edit(id, { reported: true }) });
+}
+/** A new CV summary to compare with the old one */
+export function useRewriteSummary() {
+  return useMutation({ mutationFn: ({ tone, projectIds }: { tone: Tone; projectIds: string[] }) => rewriteSummary(tone, projectIds) });
 }
 /** Whether a test is open. Never served from an old answer: asked on every visit, on coming back to the tab, and while the page stays open. */
 export function useOpenTest() {
   return useQuery({ queryKey: queryKeys.openTest, queryFn: getOpenTest, staleTime: 0, gcTime: 0, refetchOnWindowFocus: "always", refetchInterval: 30_000 });
 }
-export function useCoachScripts() {
-  return useQuery({ queryKey: queryKeys.coach, queryFn: getCoachScripts });
+/** A practice task for the coach; null when it is not available. Asked again on every visit, because help can be used on another device. */
+export function useCoach(lessonId: string) {
+  return useQuery({ queryKey: queryKeys.coach(lessonId), queryFn: () => getCoach(lessonId), enabled: Boolean(lessonId), staleTime: 0, gcTime: 0, refetchOnWindowFocus: false });
 }
-export function useInterview(roleId: string) {
-  return useQuery({ queryKey: queryKeys.interview(roleId), queryFn: () => getInterview(roleId), enabled: Boolean(roleId) });
+/** The learner's own report for a role; null when there is none */
+export function useUplift(roleId: string) {
+  // The account is in the key, so the next person to sign in on this browser never sees this report.
+  const userId = useLearnerStore((s) => s.ownerUserId);
+  return useQuery({ queryKey: queryKeys.uplift(roleId, userId), queryFn: () => getUplift(roleId), enabled: Boolean(roleId && userId) });
 }
-export function useUplift(id: string) {
-  return useQuery({ queryKey: queryKeys.uplift(id), queryFn: () => getUplift(id), enabled: Boolean(id) });
-}
-export function useDemoUplift() {
-  return useQuery({ queryKey: queryKeys.uplift("demo"), queryFn: getDemoUplift });
+/** Shares the report with this name, or stops sharing it when the name is null. Settles after the report is read again. */
+export function useShareUplift(roleId: string) {
+  const client = useQueryClient();
+  return useMutation({
+    mutationFn: (name: NameChoice | null) => (name ? shareUplift(roleId, name) : stopSharingUplift(roleId)),
+    onSettled: () => client.invalidateQueries({ queryKey: queryKeys.uplift(roleId) }),
+  });
 }
 export function useJobs() {
   return useQuery({ queryKey: queryKeys.jobs, queryFn: getJobs });
@@ -83,9 +141,7 @@ export function useJobs() {
 export function useOrders() {
   return useQuery({ queryKey: queryKeys.orders, queryFn: getOrders });
 }
-export function usePortfolio() {
-  return useQuery({ queryKey: queryKeys.portfolio, queryFn: getPortfolio });
-}
+export { usePortfolio, usePortfolioActions, usePortfolioImport } from "@/store/queries/portfolio";
 
 export { queryKeys };
 
@@ -102,3 +158,4 @@ export function usePrepareAssessment(roleId: string | null | undefined, enabled:
   }, [roleId, enabled, client]);
 }
 export { useTestSession } from "@/store/queries/test-session";
+export { useInterviewRun, useInterviews, type InterviewRun } from "@/store/queries/interview";

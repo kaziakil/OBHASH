@@ -1,6 +1,6 @@
 # Plan 8: Uplift report
 
-Status: **plan, not built** (24 Dec 2026). Build order and shared rules: [init.md](init.md). Sharing the report is [plan 7](07-public-result-page.md).
+Status: **built, tested locally, not live** (24 Dec 2026). The backfill (`scripts/backfill-uplift.mjs`, add `--write` to save) has not run on the real database. Build order and shared rules: [init.md](init.md). Sharing the report is [plan 7](07-public-result-page.md).
 
 **Goal:** the server makes one fixed before-and-after report from the learner's two tests. Nobody sees a sample as if it were their own.
 
@@ -93,12 +93,12 @@ The new route uses `requireLearner()` and finds the report by the signed-in lear
 
 ## Build steps
 
-- [ ] 1. Replace the sample on `/uplift` with the empty state. Safe to release alone
-- [ ] 2. Add the table and `SCORING_VERSION`, and create reports on submit
-- [ ] 3. Refuse a second form B and a late baseline on the server
+- [x] 1. Replace the sample on `/uplift` with the empty state. Safe to release alone
+- [x] 2. Add the table and `SCORING_VERSION`, and create reports on submit
+- [x] 3. Refuse a second form B and a late baseline on the server
 - [ ] 4. Run the backfill: first a dry run that only prints counts, then the real run. It skips learners who already have a report
-- [ ] 5. Add the read route and move `/uplift` to it
-- [ ] 6. Add reports to the data download and update the privacy page
+- [x] 5. Add the read route and move `/uplift` to it
+- [x] 6. Add reports to the data download and update the privacy page
 
 Step 3 needs [plan 6](06-junior-data-analyst-test.md) first. Today the server skips the "baseline first" check for Junior Data Analyst (`openSession()` in `lib/assessment/session.ts`).
 
@@ -120,11 +120,11 @@ Step 3 needs [plan 6](06-junior-data-analyst-test.md) first. Today the server sk
 
 ## Done when
 
-- [ ] A new learner sees no sample numbers on `/uplift`
-- [ ] Submitting form B creates exactly one report, also when the request is sent twice
-- [ ] The report's scores equal the two saved `TestResult` rows
-- [ ] Adding a CV skill afterwards does not change the report
-- [ ] A second form B request gets 409, and so does a direct call to the route
-- [ ] One learner cannot read another learner's report
-- [ ] "Delete my CV and data" removes the report, and the download includes it before that
-- [ ] The backfill can run twice without making a second report
+- [x] A new learner sees no sample numbers on `/uplift`
+- [x] Submitting form B creates exactly one report, also when the request is sent twice
+- [x] The report's scores equal the two saved `TestResult` rows
+- [x] Adding a CV skill afterwards does not change the report
+- [x] A second form B request gets 409, and so does a direct call to the route
+- [x] One learner cannot read another learner's report
+- [ ] (row deletion checked with SQL only, not with the button) "Delete my CV and data" removes the report, and the download includes it before that
+- [x] The backfill can run twice without making a second report

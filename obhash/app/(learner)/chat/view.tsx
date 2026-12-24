@@ -5,15 +5,13 @@ import { ArrowRight, Check } from "lucide-react";
 import { Assistant } from "@/components/app/assistant";
 import { buttonVariants } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
-import { useNextStep } from "@/lib/use-readiness";
-import { useLearnerStore } from "@/store/client/learner-store";
+import { useNextStep, usePhases } from "@/lib/use-readiness";
 
 /** Home: the chat is the main way to use OBHASH. A slim bar on top shows the 3 steps and one button for the current one. */
 export default function ChatHome() {
-  const { confirmedSkills, targetRoleId, baseline, reassessment, completedModuleIds } = useLearnerStore();
   const next = useNextStep();
 
-  const current = !confirmedSkills.length || !targetRoleId || !baseline ? 0 : completedModuleIds.length < 12 || !reassessment ? 1 : 2;
+  const current = usePhases().indexOf("now");
   const steps = ["Know your level", "Learn and practise", "Prove it and apply"];
   // Tests are opened by the learner, never by the assistant, so the bar carries that button.
   const isTest = next.href.startsWith("/assessment") || next.href.startsWith("/reassess");

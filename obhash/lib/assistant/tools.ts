@@ -1,5 +1,6 @@
 import { tool, type InferUITools, type UIDataTypes, type UIMessage } from "ai";
 import { z } from "zod";
+import { jobsOpen } from "@/lib/jobs/open";
 
 /**
  * Pages the assistant may open. It never starts, answers or submits a test: "/assessment" opens only
@@ -19,7 +20,7 @@ export const PAGES = {
   "/uplift": "Uplift report",
   "/portfolio": "Portfolio",
   "/cv-builder": "CV builder",
-  "/jobs": "Job matches",
+  ...(jobsOpen && { "/jobs": "Job matches" }), // hidden until a job source has agreed
   "/pivots": "Explore nearby roles",
   "/plans": "Plans",
   "/settings": "Settings",
@@ -31,7 +32,6 @@ export const PAGES = {
 export const pageHref = (p: Page) => (p === "/assessment" ? "/assessment/check" : p);
 export type Page = keyof typeof PAGES;
 
-export const SETTINGS = ["publicVerification", "employerVisibility"] as const;
 
 export const STATUSES = ["student", "graduate", "working", "switching"] as const;
 export const EDUCATIONS = ["Higher secondary", "Diploma", "Bachelor's degree", "Master's degree"] as const;
@@ -47,7 +47,6 @@ export const schemas = {
   set_target_role: z.object({ role: z.string().min(2).max(80) }),
   set_module_done: z.object({ module_id: z.string(), done: z.boolean() }),
   save_reflection: z.object({ module_id: z.string(), text: z.string().min(1).max(1000) }),
-  update_setting: z.object({ setting: z.enum(SETTINGS), value: z.boolean() }),
   // Names in the learner's words are fine; the browser matches them to tested skills and keeps the rest.
   add_skills: z.object({ skills: z.array(z.string().min(1).max(60)).min(1).max(15) }),
   update_profile: z.object({
@@ -74,7 +73,6 @@ export const tools = {
   set_target_role: tool({ description: "Change the target role to any job. Pass the job title the learner names (e.g. \"Registered Nurse\"). The learner sees the exact matching role and approves. Progress per role is kept.", inputSchema: schemas.set_target_role, outputSchema: out }),
   set_module_done: tool({ description: "Mark a module done or not done (ids from context).", inputSchema: schemas.set_module_done, outputSchema: out }),
   save_reflection: tool({ description: "Save the learner's own reflection for a module.", inputSchema: schemas.save_reflection, outputSchema: out }),
-  update_setting: tool({ description: "Turn a setting on or off. Study reminders are not one of these: open the Reminders page for them.", inputSchema: schemas.update_setting, outputSchema: out }),
   add_skills: tool({ description: "Add skills the learner says they have, in their own words (e.g. Excel, customer service, data entry).", inputSchema: schemas.add_skills, outputSchema: out }),
   update_profile: tool({ description: "Change the learner's name, education, current status or weekly study hours (2, 5, 8 or 12).", inputSchema: schemas.update_profile, outputSchema: out }),
   add_portfolio_item: tool({ description: "Add a work sample the learner describes to their portfolio.", inputSchema: schemas.add_portfolio_item, outputSchema: out }),
@@ -109,5 +107,4 @@ export interface AssistantContext {
   /** Short summary of the learner's CV and profile, when there is one */
   background?: { status: string; education: string; headline: string; jobs: string[]; cvSkills: string[]; weeklyHours?: number };
   modules: { id: string; title: string; done: boolean }[];
-  settings: Record<(typeof SETTINGS)[number], boolean>;
 }

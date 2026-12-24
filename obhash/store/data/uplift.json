@@ -1,38 +1,27 @@
 {
-  "id": "nadia-jda-1",
-  "roleId": "junior-data-analyst",
+  "weeksToReady": 6,
+  "name": "Sample learner",
+  "roleTitle": "Junior Data Analyst",
   "before": {
-    "date": "2026-12-12",
-    "score": 46,
-    "skills": {
-      "sql": 40,
-      "excel": 80,
-      "data-cleaning": 30,
-      "data-visualization": 60,
-      "power-bi": 0,
-      "statistics": 70,
-      "python-pandas": 0,
-      "critical-thinking": 40
-    }
+    "date": "2026-10-05",
+    "scorePct": 46,
+    "bySkill": { "sql": 40, "excel": 80, "data-cleaning": 30, "data-visualization": 60, "power-bi": 0, "statistics": 70, "python-pandas": 0, "critical-thinking": 40 },
+    "integrity": { "tabSwitches": 1, "pastes": 0 }
   },
   "after": {
-    "date": "2027-01-23",
-    "score": 71,
-    "skills": {
-      "sql": 80,
-      "excel": 85,
-      "data-cleaning": 75,
-      "data-visualization": 70,
-      "power-bi": 55,
-      "statistics": 72,
-      "python-pandas": 50,
-      "critical-thinking": 60
-    }
+    "date": "2026-11-16",
+    "scorePct": 71,
+    "bySkill": { "sql": 80, "excel": 85, "data-cleaning": 75, "data-visualization": 70, "power-bi": 55, "statistics": 72, "python-pandas": 50, "critical-thinking": 60 },
+    "integrity": { "tabSwitches": 0, "pastes": 0 }
   },
-  "weeksToReady": 6,
-  "integrity": {
-    "tabSwitches": 1,
-    "pastes": 0
-  },
-  "aiFree": true
+  "skillNames": {
+    "sql": "SQL",
+    "excel": "Excel",
+    "data-cleaning": "Data cleaning",
+    "data-visualization": "Data visualization",
+    "power-bi": "Power BI",
+    "statistics": "Statistics",
+    "python-pandas": "Python (pandas)",
+    "critical-thinking": "Critical thinking"
+  }
 }

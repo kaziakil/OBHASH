@@ -1,0 +1,24 @@
+import { connection } from "next/server";
+import { headers } from "@/lib/assessment/session";
+import { answerInterview, answerSchema, interviewError } from "@/lib/interview/session";
+import { requireLearner } from "@/lib/profile/access";
+import { perMinute, readJson } from "@/lib/request";
+
+export const maxDuration = 45;
+
+const tooMany = perMinute(10);
+
+/** Marks one answer. The answer itself is not saved. */
+export async function POST(req: Request, ctx: RouteContext<"/api/interview/[id]/answer">) {
+  await connection();
+  const who = await requireLearner();
+  if (who instanceof Response) return who;
+  const body = answerSchema.safeParse(await readJson(req, 10_000));
+  if (!body.success) return Response.json({ error: "Invalid request." }, { status: 400, headers });
+  if (tooMany(who.userId)) return Response.json({ error: "Too many tries. Wait a minute and try again." }, { status: 429, headers });
+  try {
+    return Response.json(await answerInterview(who, (await ctx.params).id, body.data), { headers });
+  } catch (e) {
+    return interviewError(e);
+  }
+}

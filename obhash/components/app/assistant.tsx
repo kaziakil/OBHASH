@@ -9,6 +9,7 @@ import { ArrowRight, ArrowUp, Check, RotateCcw, Sparkles, Square, X } from "luci
 import { Button } from "@/components/ui/button";
 import { AssistantMarkdown } from "@/components/app/assistant-markdown";
 import { OtherName } from "@/components/app/ui-bits";
+import { today } from "@/lib/portfolio/today";
 import { cn, langOf } from "@/lib/utils";
 import { isExamRoute, pageHref, PAGES, schemas, type AssistantContext, type AssistantMessage, type Page, type ToolName } from "@/lib/assistant/tools";
 import { useAiTextChoice } from "@/lib/profile/ai-text";
@@ -16,7 +17,7 @@ import { useLearnerStore } from "@/store/client/learner-store";
 import { useNextStep, useReadiness } from "@/lib/use-readiness";
 import { matchSkill, matchSkills } from "@/lib/skills/match";
 import type { Role } from "@/store/types";
-import { useDemoLearner, usePath, useRole, useRoleSearch, useSkillIndex, useSkills } from "@/store/queries";
+import { useDemoLearner, useLessonProgress, usePath, usePortfolioActions, useRole, useRoleSearch, useSkillIndex, useSkills } from "@/store/queries";
 
 // Latest learner context, read when each request is sent. Updated after each render.
 const latest: { context: AssistantContext | null } = { context: null };
@@ -104,12 +105,10 @@ function errorText(message: string): string {
   return "Something went wrong. Try again.";
 }
 
-/** Ids and dates for items made from an approved action (never during render). */
-const newLocalId = () => `local-${Date.now()}`;
-const today = () => new Date().toISOString().slice(0, 10);
+/** The approved action being saved now, if any. Outside React, so closing and opening the panel can't run it twice. */
+const running = new Set<string>();
 
 const STATUS_LABEL = { student: "Student", graduate: "Fresh graduate", working: "Working", switching: "Changing careers" } as const;
-const SETTING_LABEL = { publicVerification: "Public result page", employerVisibility: "Employer visibility" } as const;
 
 /** "panel": the side panel on every page. "full": the big chat on the Home page. */
 export function Assistant({ className, onClose, variant = "panel" }: { className?: string; onClose?: () => void; variant?: "panel" | "full" }) {
@@ -127,7 +126,14 @@ export function Assistant({ className, onClose, variant = "panel" }: { className
   const skillName = (id: string) => skillList.data?.find((s) => s.id === id)?.name ?? id;
   const path = usePath(store.targetRoleId ?? "");
   const modules = path.data?.modules ?? [];
-  const moduleName = (id: string) => modules.find((m) => m.id === id)?.title ?? id;
+  // The assistant gets a short id for each lesson: the full one costs tokens in every message and is easy to copy wrong.
+  const shortId = (id: string) => `m${id.slice(-7)}`;
+  const byShortId = (id: string) => modules.find((m) => shortId(m.id) === id);
+  const lesson = useLessonProgress();
+  const moduleName = (id: string) => byShortId(id)?.title ?? "a lesson";
+
+  const portfolio = usePortfolioActions();
+  const [saving, setSaving] = useState(false);
 
   const next = useNextStep();
   const rd = useReadiness();
@@ -151,8 +157,7 @@ export function Assistant({ className, onClose, variant = "panel" }: { className
       jobs: (store.cvProfile?.experience ?? []).slice(0, 4).map((j) => `${j.title}${j.start || j.end ? ` (${[j.start, j.end].filter(Boolean).join("–")})` : ""}`.slice(0, 160)),
       cvSkills: (store.cvProfile?.allSkills ?? []).slice(0, 25).map((x) => x.slice(0, 40)),
     } : undefined,
-    modules: modules.map((m) => ({ id: m.id, title: m.title, done: store.completedModuleIds.includes(m.id) })),
-    settings: { publicVerification: store.settings.publicVerification, employerVisibility: store.settings.employerVisibility },
+    modules: modules.map((m) => ({ id: shortId(m.id), title: m.title, done: !!m.doneAt })),
   };
 
   useEffect(() => { latest.context = context; });
@@ -196,6 +201,7 @@ export function Assistant({ className, onClose, variant = "panel" }: { className
   }, [messages, status]);
 
   function newChat() {
+    if (running.size) return;
     stop();
     setMessages([]);
     clearError();
@@ -234,12 +240,11 @@ export function Assistant({ className, onClose, variant = "panel" }: { className
       case "tool-add_portfolio_item": return `Add to your portfolio: “${p.input?.title ?? ""}”`;
       case "tool-remove_skill": return `Remove “${matchSkill(skillIndex, p.input?.skill ?? "")?.name ?? p.input?.skill}” from your skills`;
       case "tool-use_sample_cv": return "Fill your skills from the sample CV";
-      case "tool-update_setting": return `${p.input?.value ? "Turn on" : "Turn off"} ${SETTING_LABEL[p.input?.setting as keyof typeof SETTING_LABEL] ?? p.input?.setting}`;
     }
   }
 
   /** Checks the input again, then runs one approved action. Returns the text the model sees. */
-  function run(name: ToolName, input: unknown): string {
+  async function run(name: ToolName, input: unknown): Promise<string> {
     const s = useLearnerStore.getState();
     switch (name) {
       case "navigate": {
@@ -250,15 +255,16 @@ export function Assistant({ className, onClose, variant = "panel" }: { className
       case "set_target_role": throw new Error("A role change is approved on its own card."); // see chooseRole
       case "set_module_done": {
         const { module_id, done } = schemas.set_module_done.parse(input);
-        const m = modules.find((x) => x.id === module_id);
-        if (!m) throw new Error(`No module with id ${module_id} on the current path.`);
-        if (s.completedModuleIds.includes(module_id) !== done) s.toggleModule(module_id, m.minutes);
+        const m = byShortId(module_id);
+        if (!m) throw new Error("That lesson is not on the current path.");
+        if (!!m.doneAt !== done) await lesson.mutateAsync({ lessonId: m.id, done });
         return `“${m.title}” is ${done ? "done" : "not done"}.`;
       }
       case "save_reflection": {
         const { module_id, text } = schemas.save_reflection.parse(input);
-        if (!modules.some((x) => x.id === module_id)) throw new Error(`No module with id ${module_id} on the current path.`);
-        s.setReflection(module_id, text.trim());
+        const m = byShortId(module_id);
+        if (!m) throw new Error("That lesson is not on the current path.");
+        await lesson.mutateAsync({ lessonId: m.id, reflection: text.trim() });
         return "Reflection saved.";
       }
       case "add_skills": {
@@ -282,8 +288,8 @@ export function Assistant({ className, onClose, variant = "panel" }: { className
       }
       case "add_portfolio_item": {
         const p = schemas.add_portfolio_item.parse(input);
-        s.addPortfolioItem({ id: newLocalId(), title: p.title.trim(), summary: p.summary.trim(), verified: false, skills: p.skills, date: today() });
-        return `Added “${p.title.trim()}” to the portfolio (not verified).`;
+        return portfolio.add({ title: p.title, summary: p.summary, skillNames: p.skills.filter((x) => x.trim()), date: today() })
+          .then((item) => `Added “${item.title}” to the portfolio (not verified).`);
       }
       case "remove_skill": {
         const { skill } = schemas.remove_skill.parse(input);
@@ -298,11 +304,6 @@ export function Assistant({ className, onClose, variant = "panel" }: { className
         s.setConfirmedSkills(sample);
         return `Skills from the sample CV: ${sample.map((x) => skillName(x.skillId)).join(", ")}.`;
       }
-      case "update_setting": {
-        const { setting, value } = schemas.update_setting.parse(input);
-        s.setSettings({ [setting]: value });
-        return `${SETTING_LABEL[setting]} is ${value ? "on" : "off"}.`;
-      }
     }
   }
 
@@ -314,7 +315,8 @@ export function Assistant({ className, onClose, variant = "panel" }: { className
     focusTalk();
   }
 
-  function decide(p: ToolPart, approve: boolean) {
+  async function decide(p: ToolPart, approve: boolean) {
+    if (running.size) return;
     const tool = p.type.slice(5) as ToolName;
     if (!approve) {
       addToolOutput({ tool, toolCallId: p.toolCallId, output: DECLINED });
@@ -322,16 +324,22 @@ export function Assistant({ className, onClose, variant = "panel" }: { className
       return;
     }
     try {
-      addToolOutput({ tool, toolCallId: p.toolCallId, output: run(tool, p.input) });
+      running.add(p.toolCallId);
+      setSaving(true);
+      addToolOutput({ tool, toolCallId: p.toolCallId, output: await run(tool, p.input) });
       focusTalk();
     } catch (e) {
       addToolOutput({ tool, toolCallId: p.toolCallId, state: "output-error", errorText: (e as Error).message });
       focusTalk(); // the card is replaced by its error, so its buttons are gone too
+    } finally {
+      running.delete(p.toolCallId);
+      setSaving(false);
     }
   }
 
   /** Sends a message. Any approval card still open is marked skipped first, so the history stays valid. */
   function send(text: string) {
+    if (running.size) return; // its card would be marked as skipped while it is being saved
     if (messages.some((m) => m.parts.some(isPending))) {
       setMessages(messages.map((m) => ({ ...m, parts: m.parts.map((p) => (isPending(p) ? { ...p, state: "output-available", output: SKIPPED } as typeof p : p)) })));
     }
@@ -347,7 +355,7 @@ export function Assistant({ className, onClose, variant = "panel" }: { className
   function submit(e?: React.FormEvent) {
     e?.preventDefault();
     const text = input.trim();
-    if (!text || busy) return;
+    if (!text || busy || running.size) return;
     send(text);
     setInput("");
     if (box.current) box.current.style.height = "auto";
@@ -415,8 +423,9 @@ export function Assistant({ className, onClose, variant = "panel" }: { className
                     <p className="text-xs font-medium uppercase tracking-wide text-primary">Approve this action?</p>
                     {t.type === "tool-set_target_role" ? <RoleChoice query={t.input?.role ?? ""} say={turned && !busy ? say : undefined} onPick={(r) => chooseRole(t, r)} /> : <p className="mt-1 font-medium">{describe(t)}</p>}
                     {t.type === "tool-save_reflection" && <p className="mt-1 border-l-2 pl-2 text-xs text-muted-foreground">{t.input.text}</p>}
+                    {t.type === "tool-add_portfolio_item" && <p className="mt-1 whitespace-pre-line border-l-2 pl-2 text-xs text-muted-foreground">{[t.input.summary, t.input.skills.length ? `Skills: ${t.input.skills.join(", ")}` : ""].filter(Boolean).join("\n")}</p>}
                     <div className="mt-2 flex gap-2">
-                      {t.type !== "tool-set_target_role" && <Button size="sm" onClick={() => decide(t, true)}><Check aria-hidden />Approve</Button>}
+                      {t.type !== "tool-set_target_role" && <Button size="sm" aria-disabled={saving} className="aria-disabled:opacity-50" onClick={() => decide(t, true)}><Check aria-hidden />{saving ? "Saving…" : "Approve"}</Button>}
                       <Button size="sm" variant="outline" onClick={() => decide(t, false)}><X aria-hidden />Decline</Button>
                     </div>
                   </div>

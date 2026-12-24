@@ -106,6 +106,9 @@ export interface AssessmentInfo {
 }
 /** A question as the test session shows it: no answer key or rubric */
 export type TestQuestion = Omit<Question, "answerIndex" | "rubric">;
+/** A test that can still take answers */
+export type OpenTest = { roleId: string; form: "A" | "B" };
+
 /** A learner's test in progress, kept on the server. Positions are 0-based. */
 export interface TestSessionState {
   sessionId: string;
@@ -133,21 +136,57 @@ export interface AssessmentResult {
   integrity: { tabSwitches: number; pastes: number };
 }
 
+/** One lesson or practice task on a learner's path. Lessons are written once per skill and shared. */
 export interface PathModule {
   id: string;
+  /** "1" or "2-3": the weeks it falls in at the learner's weekly hours */
   week: string;
   gapSkillId: string;
   title: string;
-  kind: string;
+  kind: "Lesson" | "Practice task";
   minutes: number;
-  source: string;
-  url: string;
-  free: boolean;
+  why: string;
+  /** Paragraphs with `code` in backticks. Empty for a practice task */
+  body: string;
+  /** The task, for a practice task */
+  practice: string | null;
+  checklist: string[];
+  /** False until a person has read it */
+  reviewed: boolean;
+  /** When the learner marked it done */
+  doneAt: string | null;
+  reflection: string;
+  /** The learner reported a problem with it */
+  reported: boolean;
+}
+export interface PathLink { url: string; title: string; source: string; minutes: number | null }
+export interface PathSkill {
+  id: string;
+  name: string;
+  /** writing: AI is writing its lessons; failed: tried again later; tomorrow: the learner's daily limit is reached */
+  state: "ready" | "writing" | "failed" | "tomorrow";
+  links: PathLink[];
 }
 export interface LearningPath {
   roleId: string;
   weeklyHours: number;
+  /** False until a baseline is saved to the account. Everything below is empty then. */
+  hasBaseline: boolean;
+  /** The gaps this path covers, most urgent first */
+  skills: PathSkill[];
   modules: PathModule[];
+  /** Gaps AI may not write lessons for */
+  noLesson: string[];
+  /** Gaps whose lessons are hidden until a person has checked them */
+  hidden: string[];
+  /** Gaps that come after this path */
+  later: string[];
+  /** How many lessons open the re-assessment */
+  needed: number;
+  /** The re-assessment is open */
+  unlocked: boolean;
+  /** When the oldest shown link was last checked */
+  linksCheckedAt: string | null;
 }
 
 export type AssistLevel = "question" | "hint" | "explain";
@@ -155,27 +194,84 @@ export interface CoachStep {
   level: AssistLevel;
   text: string;
 }
-export type CoachScripts = Record<string, CoachStep[]>;
-
-export interface InterviewScript {
-  roleId: string;
-  questions: string[];
-  feedback: string[];
+/** How much help a learner used on one practice task, and what is left today */
+export interface CoachUsage {
+  highest: AssistLevel;
+  /** Answers long enough to count. "Explain it" opens after one */
+  tries: number;
+  /** AI replies left today. Null when AI replies are switched off */
+  left: number | null;
+}
+export interface CoachTask {
+  id: string;
+  title: string;
+  practice: string;
+  /** The coach's first question */
+  question: string;
+  links: PathLink[];
+  usage: CoachUsage;
 }
 
-export interface UpliftSnapshot {
-  date: string;
-  score: number;
-  skills: Record<string, number>;
-}
-export interface Uplift {
+export type InterviewMode = "text" | "voice" | "video";
+/** How an answer was spoken, measured in the browser. It never changes the score. */
+export interface InterviewDelivery { seconds: number; words: number; fillers: number }
+/** A marked answer as it is saved: which of `points` were met, without the learner's words */
+export interface InterviewTurn { met: boolean[]; points: string[]; delivery?: InterviewDelivery }
+export interface InterviewSession {
   id: string;
   roleId: string;
-  before: UpliftSnapshot;
-  after: UpliftSnapshot;
-  weeksToReady: number;
+  mode: InterviewMode;
+  questions: { n: number; prompt: string }[];
+  /** By question number, starting at "0". No entry: not marked yet */
+  turns: Record<string, InterviewTurn>;
+  /** Percent. Null until all answers are marked */
+  scorePct: number | null;
+}
+/** What the AI found in one answer. `quote`: the learner's own words that cover the point */
+export interface InterviewFeedback {
+  n: number;
+  points: { text: string; met: boolean; quote: string | null }[];
+  tip: string;
+  /** Points met */
+  score: number;
+  scorePct: number | null;
+}
+/** Feedback, or a fixed reply when the answer holds something serious. Then nothing is scored. */
+export type InterviewAnswerResult = InterviewFeedback | { n: number; concern: true; reply: string };
+export interface InterviewListItem {
+  id: string; roleId: string; roleTitle: string; mode: InterviewMode; startedAt: string;
+  /** Answers marked so far, out of `total` */
+  marked: number; total: number; scorePct: number | null;
+}
+/** `nextStartAt`: when the learner can start another one, or null when they can now */
+export interface InterviewList { interviews: InterviewListItem[]; nextStartAt: string | null }
+
+/** One of the two tests in an uplift report */
+export interface UpliftTest {
+  takenAt: string;
+  scorePct: number;
+  bySkill: Record<string, number>;
   integrity: { tabSwitches: number; pastes: number };
-  aiFree: boolean;
+}
+/** The learner's own report for a role, made by the server when the re-test is submitted */
+export interface UpliftReport {
+  roleId: string;
+  before: UpliftTest;
+  after: UpliftTest;
+  /** Skill match when the report was made, 0 to 100 */
+  cvMatchPct: number;
+  scoringVersion: number;
+  createdAt: string;
+  sharing: {
+    /** The id in the public link, or null when the report is not shared */
+    publicId: string | null;
+    /** The name on the public page now */
+    displayName: string | null;
+    /** The name it can show, such as "Nadia R.", or null when the profile has no usable name */
+    nameWithInitial: string | null;
+    /** Why it cannot be shared, or null when it can */
+    problem: string | null;
+  };
 }
 
 export interface Job {
@@ -183,8 +279,13 @@ export interface Job {
   title: string;
   company: string;
   location: string;
+  /** Skills our code found in the advert */
   skills: string[];
-  posted: string;
+  /** The advert on the source's site */
+  url: string;
+  /** The source's name, shown on every job */
+  source: string;
+  postedAt: string;
 }
 export interface Order {
   id: string;
@@ -199,14 +300,23 @@ export interface Order {
   accessFrom: string;
   accessTo: string;
 }
+/** A work sample the learner added. Nothing in it is checked by us. */
 export interface PortfolioItem {
   id: string;
   title: string;
+  /** Skill ids from our list */
   skills: string[];
+  /** Skills the learner named that are not in our list */
+  otherSkills: string[];
+  /** The day the work was done, as YYYY-MM-DD */
   date: string;
   summary: string;
-  verified: boolean;
+  /** Always https */
+  url: string | null;
 }
+
+/** A work sample from an older version, still kept in this browser. Skills are the words the learner typed. */
+export type OldPortfolioItem = Pick<PortfolioItem, "id" | "title" | "skills" | "date" | "summary">;
 
 export interface Gap {
   skillId: string;

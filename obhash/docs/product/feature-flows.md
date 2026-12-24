@@ -197,11 +197,11 @@ Optional topics have a dashed line and don't count. In "Pick one" groups, one is
 2. Edits text, changes links, and presses "Mark as reviewed". The "Checked automatically" note then goes away for learners.
 3. In `/admin/links`, sees links that failed the weekly check and chooses a replacement. One change fixes every role that uses the lesson.
 
-### 5.3 Coach (Demo: scripted replies, Junior Data Analyst only)
+### 5.3 Coach (Built, 24 Dec 2026: AI replies, with prepared steps when AI is busy)
 
 **Learner**
-1. Opens the coach from a practice topic.
-2. The coach asks a question first, then gives a hint, then an explanation.
+1. Opens the coach from a practice task, or chooses a task on the coach page.
+2. The coach asks a question first and reacts to the answer. A hint is always open; the explanation opens after one try.
 3. The page shows how much help was used. This never lowers a score.
 
 The coach is off during any test.
@@ -224,12 +224,12 @@ The coach is off during any test.
 2. Sees how many people finish each project and which points they miss most.
 3. Cannot read submissions or mark them by hand.
 
-### 5.5 Mock interviews (Demo: scripted questions and feedback, Junior Data Analyst only)
+### 5.5 Mock interviews (Text, voice and video: AI questions and feedback for every role except "Other", not live yet)
 
 **Learner**
 1. Chooses text, voice or video.
 2. Answers 5 questions for their role and gets feedback after each.
-3. For video, can watch the recording. It stays in the browser.
+3. For video, can watch and download the recording. It stays in the browser tab. Typing works without a camera.
 4. Sees a summary. It never counts towards the AI-free score.
 
 **Admin**
@@ -314,7 +314,7 @@ We save only the newest message and the reply. We take out the sign-in name, ema
 
 **Admin:** no access. Portfolios are private.
 
-### 7.5 CV builder (Demo: scripted rewrites)
+### 7.5 CV builder (Built, not live yet)
 
 **Learner**
 1. Opens `/cv-builder`, which fills in from their profile, skills and portfolio.
@@ -323,7 +323,7 @@ We save only the newest message and the reply. We take out the sign-in name, ema
 
 **Admin:** no access to CVs. Sees only how many are made.
 
-### 7.6 Job matches (Demo: sample jobs, hidden at release)
+### 7.6 Job matches (Built, switched off until a job source agrees in writing)
 
 **Learner, once there is a real job source**
 1. Opens `/jobs` and sees jobs ranked by skill match, with missing skills listed.

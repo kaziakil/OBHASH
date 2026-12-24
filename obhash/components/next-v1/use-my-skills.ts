@@ -17,7 +17,6 @@ export function useMySkills() {
       have,
       scores,
       name: (id: string) => names.get(id) ?? id,
-      verified: (id: string) => (scores[id] ?? 0) >= 60,
       hasAssessment: Boolean(baseline || reassessment),
     };
   }, [skills.data, confirmedSkills, baseline, reassessment]);

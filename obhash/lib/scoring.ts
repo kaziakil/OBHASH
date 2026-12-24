@@ -3,6 +3,9 @@ import type {
   AssessmentAnswers, AssessmentResult, Gap, LearnerSkill, Question, RoleSkill,
 } from "@/store/types";
 
+/** Goes up when tests are scored in a new way. Scores from different versions must not be compared. */
+export const SCORING_VERSION = 1;
+
 const WEIGHT = { core: 3, important: 2, useful: 1 } as const;
 
 /** Share of the role's skills found on the CV, weighted by importance, 0 to 100 */
@@ -72,7 +75,7 @@ export function rankGaps(
     const score = tested ?? (onCv ? 60 : 0);
     const rank = ((100 - score) / 100) * WEIGHT[r.importance];
     const evidence = tested !== undefined
-      ? `${onCv ? "On CV" : "Not on CV"}; assessment ${tested}%`
+      ? `${onCv ? "On CV" : "Not on CV"}; test score ${tested}%`
       : onCv ? "On CV, not tested" : "Not on CV";
     return {
       gap: {

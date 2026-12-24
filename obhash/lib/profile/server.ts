@@ -5,6 +5,7 @@ import type { ConsentProof } from "@/lib/cv/consent-proof";
 import { db } from "@/lib/prisma";
 import type { AiTextChoice } from "@/lib/profile/ai-text";
 import type { ProfileData, SavedProfile, SavedResults } from "@/lib/profile/schema";
+import { createReport, hasReport } from "@/lib/uplift/server";
 import type { AssessmentResult } from "@/store/types";
 
 /**
@@ -230,7 +231,7 @@ export async function setAiTextChoice(authUserId: string, choice: "on" | "off"):
 }
 
 /**
- * Deletes the profile with its skills, test results and test sessions, erases saved assistant chats, and takes the user
+ * Deletes the profile and everything that belongs to it (each table cascades), erases saved assistant chats, and takes the user
  * out of the basic facts about AI requests. Delete the CV files first: the saved path is lost here.
  */
 export async function deleteProfile(authUserId: string): Promise<void> {
@@ -241,17 +242,22 @@ export async function deleteProfile(authUserId: string): Promise<void> {
   }, ERASE);
 }
 
-/** Keeps the latest attempt of one test. Returns false when the user has no saved profile to attach it to. */
-export async function saveTestResult(authUserId: string, roleId: string, r: AssessmentResult): Promise<boolean> {
-  const learner = await db().learnerProfile.findUnique({ where: { authUserId }, select: { id: true } });
-  if (!learner) return false;
+/**
+ * Keeps the latest attempt of one test. A re-test also makes the learner's uplift report. Returns false, and saves
+ * nothing, when the user has no saved profile or their report for this role is already made.
+ */
+export async function saveTestResult(tx: Prisma.TransactionClient, authUserId: string, roleId: string, r: AssessmentResult): Promise<boolean> {
+  await lockProfile(tx, authUserId); // two saves at once can't make two reports
+  const learner = await tx.learnerProfile.findUnique({ where: { authUserId }, select: { id: true } });
+  if (!learner || (await hasReport(tx, learner.id, roleId))) return false;
   const fields = {
     takenAt: new Date(r.takenAt), scorePct: r.scorePct, bySkill: r.bySkill as Prisma.InputJsonObject,
     answers: r.answers as Prisma.InputJsonObject, integrity: r.integrity as Prisma.InputJsonObject,
   };
-  await db().testResult.upsert({
+  await tx.testResult.upsert({
     where: { learnerId_roleId_form: { learnerId: learner.id, roleId, form: r.form } },
     create: { learnerId: learner.id, roleId, form: r.form, ...fields }, update: fields,
   });
+  if (r.form === "B") await createReport(tx, learner.id, roleId);
   return true;
 }

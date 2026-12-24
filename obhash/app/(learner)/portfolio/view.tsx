@@ -1,42 +1,53 @@
 "use client";
 
-import { itemMotion, motion, Presence } from "@/components/app/motion";
+import Link from "next/link";
 import { useState } from "react";
-import { BadgeCheckIcon } from "lucide-react";
-import { DemoBadge, PAGE_TITLE_ID, PageHeader } from "@/components/app/ui-bits";
+import { ExternalLink } from "lucide-react";
+import { ConfirmDialog } from "@/components/app/confirm-dialog";
+import { itemMotion, motion, Presence } from "@/components/app/motion";
+import { PAGE_TITLE_ID, PageHeader } from "@/components/app/ui-bits";
 import { SkillChip } from "@/components/next-v1/skill-chip";
 import { useMySkills } from "@/components/next-v1/use-my-skills";
-import { Button } from "@/components/ui/button";
-import { ConfirmDialog } from "@/components/app/confirm-dialog";
-import { Dialog, DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogTitle } from "@/components/ui/dialog";
-import { Input } from "@/components/ui/input";
-import { Label } from "@/components/ui/label";
-import { Switch } from "@/components/ui/switch";
-import { Textarea } from "@/components/ui/textarea";
+import { Button, buttonVariants } from "@/components/ui/button";
 import { focusSoon } from "@/lib/focus-soon";
 import { useLearnerStore } from "@/store/client/learner-store";
-import { usePortfolio } from "@/store/queries";
+import { usePortfolio, usePortfolioActions } from "@/store/queries";
+import type { PortfolioItem } from "@/store/types";
+import { SampleDialog } from "./sample-dialog";
+
+const dayText = (date: string) => new Date(`${date}T00:00`).toLocaleDateString("en", { day: "numeric", month: "short", year: "numeric" });
 
 export default function PortfolioPage() {
-  const portfolio = usePortfolio();
+  const { data, isPending, isError, isFetching, error, refetch } = usePortfolio();
+  const { remove } = usePortfolioActions();
   const mine = useMySkills();
-  const { settings, setSettings, addedPortfolio: added, addPortfolioItem, removePortfolioItem } = useLearnerStore();
+  const waiting = useLearnerStore((s) => s.addedPortfolio.length);
   const [open, setOpen] = useState(false);
-  const [removing, setRemoving] = useState<{ id: string; title: string } | null>(null);
-  const [title, setTitle] = useState("");
-  const [summary, setSummary] = useState("");
-  const [skills, setSkills] = useState("");
+  const [editing, setEditing] = useState<PortfolioItem | null>(null);
+  const [asking, setAsking] = useState(false);
+  const [removing, setRemoving] = useState<PortfolioItem | null>(null);
+  const [news, setNews] = useState("");
+  const [failed, setFailed] = useState("");
 
-  const all = [...(portfolio.data ?? []), ...added];
+  const empty = data?.length === 0;
 
-  function add(e: React.FormEvent) {
-    e.preventDefault();
-    if (!title.trim()) return;
-    addPortfolioItem({
-      id: `local-${Date.now()}`, title: title.trim(), summary: summary.trim(), verified: false,
-      skills: skills.split(",").map((s) => s.trim()).filter(Boolean), date: new Date().toISOString().slice(0, 10),
-    });
-    setTitle(""); setSummary(""); setSkills(""); setOpen(false);
+  function edit(item: PortfolioItem | null) {
+    setNews(""); setFailed("");
+    setEditing(item);
+    setOpen(true);
+  }
+
+  async function removeNow(item: PortfolioItem) {
+    setNews(`Removing “${item.title}”…`); setFailed("");
+    focusSoon(PAGE_TITLE_ID);
+    try {
+      await remove(item.id);
+      setNews(`“${item.title}” removed.`);
+    } catch (e) {
+      setNews("");
+      setFailed((e as Error).message);
+      void refetch(); // it may already be gone, removed on another device
+    }
   }
 
   return (
@@ -44,62 +55,72 @@ export default function PortfolioPage() {
       <PageHeader
         eyebrow="Work samples"
         title="Portfolio"
-        intro="Pieces you made in practice tasks. Verified means a practice task backs it."
-        actions={<Button onClick={() => setOpen(true)}>Add a work sample</Button>}
+        intro="Work you have done, in your own words. You can use it in your CV. Only you can see this page."
+        actions={data && !empty ? <><Link href="/cv-builder" className={buttonVariants({ variant: "outline" })}>Use in my CV</Link><Button onClick={() => edit(null)}>Add a work sample</Button></> : undefined}
       />
 
-      <div className="mb-5 flex items-center justify-between gap-4 border bg-card p-4">
-        <div>
-          <Label htmlFor="pf-share" className="text-sm font-medium">Share with employers I approve</Label>
-          <p id="pf-share-hint" className="text-xs text-muted-foreground">Approved employers see these pieces next to your verified scores.</p>
-        </div>
-        <Switch id="pf-share" aria-describedby="pf-share-hint" checked={settings.employerVisibility} onCheckedChange={(v) => setSettings({ employerVisibility: v })} />
-      </div>
+      <p role="status" className="text-sm text-muted-foreground not-empty:mb-4">{isPending ? "Loading your portfolio…" : news}</p>
+      {failed && <p role="alert" className="mb-4 text-sm text-destructive">{failed}</p>}
+      {waiting > 0 && (
+        <p className="mb-4 border bg-card p-3 text-sm">
+          {waiting === 1 ? "1 older work sample is" : `${waiting} older work samples are`} still only in this browser. We are moving {waiting === 1 ? "it" : "them"} to your account. If this message stays, reload the page.
+        </p>
+      )}
 
-      <div aria-live="polite" aria-atomic="true">{portfolio.isLoading && <p className="text-sm text-muted-foreground">Loading</p>}</div>
+      {isError && !data && (
+        <div role="alert" className="border bg-card p-6">
+          <p className="text-sm">{error.message}</p>
+          <Button className="mt-3" variant="outline" aria-disabled={isFetching} onClick={() => void refetch()}>{isFetching ? "Trying again…" : "Try again"}</Button>
+        </div>
+      )}
+
+      {empty && !waiting && (
+        <section aria-labelledby="pf-empty" className="border border-dashed bg-card p-6 sm:p-8">
+          <h2 id="pf-empty" className="font-heading text-lg font-semibold">Add your first work sample</h2>
+          <p className="mt-1 max-w-prose text-sm text-muted-foreground">
+            It can be a class project, something you did at work, or a task you practised with. For example: “I cleaned a sales sheet in Excel and made a chart of monthly totals.”
+          </p>
+          <Button className="mt-4" onClick={() => edit(null)}>Add a work sample</Button>
+        </section>
+      )}
+
       <ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
         <Presence>
-        {all.map((p) => (
-          <motion.li key={p.id} {...itemMotion} className="flex flex-col gap-2 border bg-card p-4">
-            <div className="flex items-start justify-between gap-2">
-              <h2 className="font-heading font-semibold">{p.title}</h2>
-              {p.verified
-                ? <span className="inline-flex shrink-0 items-center gap-1 text-xs font-medium text-primary"><BadgeCheckIcon className="size-4" /> Verified</span>
-                : <span className="shrink-0 text-xs text-muted-foreground">{p.id.startsWith("local-") ? "Added by you" : "Draft"}</span>}
-            </div>
-            <p className="text-sm text-muted-foreground">{p.summary}</p>
-            <div className="flex flex-wrap gap-1.5">{p.skills.map((s) => <SkillChip key={s}>{mine.name(s)}</SkillChip>)}</div>
-            <div className="mt-auto flex items-center justify-between">
-              <p className="text-xs text-muted-foreground">{p.date}</p>
-              {p.id.startsWith("local-") && (
-                <button type="button" onClick={() => setRemoving({ id: p.id, title: p.title })} aria-label={`Remove ${p.title}`} className="text-xs text-muted-foreground underline underline-offset-2 hover:text-destructive">Remove</button>
+          {(data ?? []).map((p) => (
+            <motion.li key={p.id} {...itemMotion} className="flex min-w-0 flex-col gap-2 border bg-card p-4">
+              <h2 className="break-words font-heading font-semibold">{p.title}</h2>
+              <p className="text-xs text-muted-foreground">{dayText(p.date)} · Added by you</p>
+              {p.summary && <p className="whitespace-pre-line break-words text-sm text-muted-foreground">{p.summary}</p>}
+              {p.skills.length + p.otherSkills.length > 0 && (
+                <ul aria-label="Skills" className="flex flex-wrap gap-1.5">
+                  {p.skills.map((id) => <li key={id}><SkillChip>{mine.name(id)}</SkillChip></li>)}
+                  {p.otherSkills.map((name) => <li key={`other-${name}`}><SkillChip>{name}</SkillChip></li>)}
+                </ul>
               )}
-            </div>
-          </motion.li>
-        ))}
+              {p.url && (
+                <a href={p.url} target="_blank" rel="noopener noreferrer nofollow" className="inline-flex min-h-6 items-center gap-1 self-start text-sm text-primary underline underline-offset-2">
+                  <span className="break-all">{new URL(p.url).hostname}</span><ExternalLink className="size-3.5 shrink-0" aria-hidden />
+                  <span className="sr-only">: open “{p.title}” in a new tab</span>
+                </a>
+              )}
+              <div className="mt-auto flex gap-2 pt-2">
+                <Button size="sm" variant="outline" aria-label={`Edit ${p.title}`} onClick={() => edit(p)}>Edit</Button>
+                <Button size="sm" variant="ghost" aria-label={`Remove ${p.title}`} onClick={() => { setRemoving(p); setAsking(true); }}>Remove</Button>
+              </div>
+            </motion.li>
+          ))}
         </Presence>
       </ul>
 
       <ConfirmDialog
-        open={!!removing} onOpenChange={(o) => { if (!o) setRemoving(null); }} title="Remove this work sample?" action="Remove"
-        text={`"${removing?.title ?? ""}" will be deleted from this browser. It cannot be undone.`}
-        onConfirm={() => { if (!removing) return; removePortfolioItem(removing.id); focusSoon(PAGE_TITLE_ID); }}
+        open={asking} onOpenChange={setAsking} title="Remove this work sample?" action="Remove"
+        text={`“${removing?.title ?? ""}” will be deleted from your account. It cannot be undone.`}
+        onConfirm={() => { if (removing) void removeNow(removing); }}
       />
-
-      <Dialog open={open} onOpenChange={setOpen}>
-        <DialogContent>
-          <form onSubmit={add} className="grid gap-4">
-            <DialogHeader>
-              <DialogTitle>Add a work sample</DialogTitle>
-              <DialogDescription>Kept in this browser only. <DemoBadge /></DialogDescription>
-            </DialogHeader>
-            <div className="grid gap-1.5"><Label htmlFor="pf-t">Title</Label><Input id="pf-t" value={title} onChange={(e) => setTitle(e.target.value)} required /></div>
-            <div className="grid gap-1.5"><Label htmlFor="pf-s">What you did</Label><Textarea id="pf-s" rows={3} value={summary} onChange={(e) => setSummary(e.target.value)} /></div>
-            <div className="grid gap-1.5"><Label htmlFor="pf-k">Skills, comma separated</Label><Input id="pf-k" value={skills} onChange={(e) => setSkills(e.target.value)} /></div>
-            <DialogFooter><Button type="submit">Add sample</Button></DialogFooter>
-          </form>
-        </DialogContent>
-      </Dialog>
+      <SampleDialog
+        open={open} item={editing} onClose={() => setOpen(false)}
+        onSaved={(title) => { setOpen(false); setNews(editing ? `“${title}” saved.` : `“${title}” added.`); if (!editing) focusSoon(PAGE_TITLE_ID); }}
+      />
     </div>
   );
 }

@@ -2,13 +2,14 @@
 
 import { useState } from "react";
 import Link from "next/link";
-import { Check, Loader2 } from "lucide-react";
+import { Check } from "lucide-react";
 import { Button, buttonVariants } from "@/components/ui/button";
 import { Textarea } from "@/components/ui/textarea";
 import {
   Dialog, DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogTitle,
 } from "@/components/ui/dialog";
-import { DemoBadge, PageHeader } from "@/components/app/ui-bits";
+import { PageHeader } from "@/components/app/ui-bits";
+import { QuestionBeingWritten } from "@/components/app/test-being-prepared";
 import { QuestionTitle, TimeWarning } from "@/components/app/test-a11y";
 import { cn } from "@/lib/utils";
 import type { useTestSession } from "@/store/queries/test-session";
@@ -17,9 +18,6 @@ interface Props {
   test: ReturnType<typeof useTestSession>;
   skillName: (id: string) => string;
 }
-
-const SAMPLE_TEXT =
-  "First I would check the data for duplicates and missing values, then confirm the definitions with the team, run the query or calculation step by step, compare the result with a second source, and write a short summary that states the number, the assumption behind it and what could change it.";
 
 /** Shown instead of a test to someone who is not signed in: tests are kept on the server per learner. */
 export function SignInToTest({ eyebrow }: { eyebrow?: string }) {
@@ -38,9 +36,7 @@ export function ReassessTest({ test: t, skillName }: Props) {
   const mm = String(Math.floor(remainingMs / 60000)).padStart(2, "0");
   const ss = String(Math.floor((remainingMs % 60000) / 1000)).padStart(2, "0");
   const scoring = t.phase === "submitting" || t.phase === "done";
-  const blank = t.answer === undefined || String(t.answer).trim() === "";
-
-  const fillDemo = () => { if (q) t.setAnswer(q.type === "mcq" ? 0 : SAMPLE_TEXT); };
+  const blank = String(t.answer ?? "").trim() === "";
 
   return (
     <div className="space-y-4">
@@ -67,13 +63,10 @@ export function ReassessTest({ test: t, skillName }: Props) {
       <div className="grid gap-4 md:grid-cols-[1fr_200px]">
         <section className="border bg-card p-4 sm:p-6" aria-labelledby={q && !waiting ? "q-prompt" : undefined}>
           {waiting || !q ? (
-            <div role="status" className="flex items-start gap-3 py-6 text-sm">
-              <Loader2 className="mt-0.5 size-4 shrink-0 animate-spin text-primary" aria-hidden />
-              <p><strong>Question {index + 1} is being written.</strong> It will appear here in a few seconds. Your clock is paused while you wait.</p>
-            </div>
+            <QuestionBeingWritten number={index + 1} failed={t.session?.status === "failed"} />
           ) : (<>
           <p className="text-xs uppercase tracking-wide text-muted-foreground">
-            {skillName(q.skillId)} · {q.type === "mcq" ? "Multiple choice" : q.type === "short" ? "Short answer" : "Practical"} · {q.points} pt
+            {skillName(q.skillId)} · {q.type === "mcq" ? "Multiple choice" : q.type === "short" ? "Short answer" : "Practical"} · {q.points} {q.points === 1 ? "point" : "points"}
           </p>
           {/* +1: the first question takes focus too, because the start button it replaces is gone. */}
           <QuestionTitle id="q-prompt" number={index + 1} total={total} moves={t.moves + 1} questionId={q.id} className="mt-2 scroll-mt-20 font-heading text-lg font-semibold">{q.prompt}</QuestionTitle>
@@ -105,6 +98,7 @@ export function ReassessTest({ test: t, skillName }: Props) {
                 onPaste={t.onPaste}
                 placeholder="Type your answer here"
               />
+              <p className="mt-2 text-xs text-muted-foreground">For now, marked by how much you write, up to a limit. The quality is not judged.</p>
             </div>
           )}
           </>)}
@@ -142,11 +136,6 @@ export function ReassessTest({ test: t, skillName }: Props) {
             </div>
             <p className="mt-2 text-xs text-muted-foreground">A tick means answered.</p>
           </nav>
-          <div className="border border-dashed p-3 text-xs text-muted-foreground">
-            <DemoBadge />
-            <p className="mt-2">For judges: fills this question so you can move fast.</p>
-            <Button variant="outline" size="sm" className="mt-2" onClick={fillDemo} disabled={!q || waiting}>Fill demo answer</Button>
-          </div>
           <Button variant="outline" className="w-full" onClick={() => setConfirmOpen(true)} disabled={scoring}>Submit test</Button>
           {t.error && !confirmOpen && <p role="alert" className="text-xs text-destructive">{t.error}</p>}
         </aside>
@@ -159,7 +148,7 @@ export function ReassessTest({ test: t, skillName }: Props) {
           <DialogHeader>
             <DialogTitle>Submit your re-assessment?</DialogTitle>
             <DialogDescription>
-              You answered {answeredCount} of {total} items. Unanswered ones score zero. You cannot change answers after submitting.
+              You answered {answeredCount} of {total} questions. Unanswered ones score zero. You cannot change answers after submitting.
             </DialogDescription>
           </DialogHeader>
           {t.error && <p role="alert" className="text-sm text-destructive">{t.error}</p>}

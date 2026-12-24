@@ -1,6 +1,16 @@
 # Plan 2: Coach
 
-Status: not built, 24 Dec 2026. Shared rules, table names and build order: [init.md](init.md). It needs the lessons from [plan 1](01-learning-path.md) first.
+Status: built and tested locally on 24 Dec 2026, not live. The 30-answer hand test is still open: only 5 real answers were tried.
+
+Different from the plan below:
+- Only Nemotron writes replies. Flint gave no text in 3 of 3 tests (it thinks first), so a busy or failed Nemotron leads to the prepared step at once.
+- Without AI, an answer gets the checklist to check against, then the question again. The prepared question alone was already on the page.
+- `COACH_AI=off` in the server settings turns AI replies off and leaves the prepared steps on.
+- Prepared replies do not count towards the 20 a day after the limit is reached or when AI is off. A reply that fell back because AI was busy does count.
+- "Try again" after a failed reply is a new message, so it counts again.
+- `/coach` without a lesson lists the learner's practice tasks, or says what to do first.
+
+ Shared rules, table names and build order: [init.md](init.md). It needs the lessons from [plan 1](01-learning-path.md) first.
 
 ## What is static today
 
@@ -138,10 +148,10 @@ The level and the "prepared" mark travel as message metadata, so the page never 
 
 ## Build steps
 
-- [ ] **Prepared coach for every lesson.** Add the table, `GET`, and a `POST` that sends only prepared steps, with the level rule, test lock and safety reply. Already useful, and uses no AI
-- [ ] **AI replies.** Add the prompt, streaming, fallback, daily limit and logging. Keep a server setting that turns AI off and leaves prepared steps on
+- [x] **Prepared coach for every lesson.** Add the table, `GET`, and a `POST` that sends only prepared steps, with the level rule, test lock and safety reply. Already useful, and uses no AI
+- [x] **AI replies.** Add the prompt, streaming, fallback, daily limit and logging. Keep a server setting that turns AI off and leaves prepared steps on
 - [ ] **Test with real answers.** Write 30 answers (right, wrong, empty, off topic, "give me the solution", "ignore your rules") and check the replies by hand
-- [ ] **Clean up.** Remove the static file and demo badges. Update the export, privacy page and assistant page guide
+- [x] **Clean up.** Remove the static file and demo badges. Update the export, privacy page and assistant page guide
 
 ## Limits and risks
 
@@ -163,13 +173,13 @@ The level and the "prepared" mark travel as message metadata, so the page never 
 
 ## Done when
 
-- [ ] Two different answers to the same task get two different, fitting replies.
-- [ ] "Explain it" with no try gives a hint, also when the request is sent without the page.
-- [ ] With a test open in another browser, `POST /api/coach` answers 403.
-- [ ] With both models busy, the learner still gets the prepared step, marked as prepared.
-- [ ] A crisis message gets the helpline reply, also during a test, and no AI request is logged.
-- [ ] Message 21 in a day gets a prepared step and makes no AI request.
-- [ ] The database holds the level and counts, and none of the conversation.
+- [x] Two different answers to the same task get two different, fitting replies.
+- [x] "Explain it" with no try gives a hint, also when the request is sent without the page.
+- [x] With a test open in another browser, `POST /api/coach` answers 403.
+- [x] With both models busy, the learner still gets the prepared step, marked as prepared.
+- [x] A crisis message gets the helpline reply, also during a test, and no AI request is logged.
+- [x] Message 21 in a day gets a prepared step and makes no AI request.
+- [x] The database holds the level and counts, and none of the conversation.
 - [ ] The help level shows on a second device, is in the data export, and is gone after "Delete my CV and data".
-- [ ] Every source shown belongs to the open lesson's skill.
+- [x] Every source shown belongs to the open lesson's skill.
 - [ ] In the 30 test answers, no reply gives the full solution or a made-up link.

@@ -34,7 +34,15 @@ export type AiLogEntry = Facts & (
   | { feature: "cv"; userId: string; text?: never }
   /** Shared by all learners, so it has no user */
   | { feature: "question_writing"; userId?: never; text?: AiText }
+  /** Written once and shared by all learners. The text is saved in its own table, not here */
+  | { feature: "lesson_writing" | "interview_writing"; userId?: never; text?: never }
+  /** What a learner wrote to the coach, in an interview or in their CV is never saved here */
+  | { feature: "coach" | "interview" | "cv_summary"; userId: string; text?: never }
 );
+
+/** Features whose output is shared by all learners, so their rows have no user */
+const SHARED = ["question_writing", "lesson_writing", "interview_writing"] as const;
+const isShared = (e: AiLogEntry): e is Extract<AiLogEntry, { userId?: never }> => (SHARED as readonly string[]).includes(e.feature);
 
 const SAVE_LIMIT_MS = 10_000;
 
@@ -82,8 +90,8 @@ async function write(e: AiLogEntry, facts: ReturnType<typeof factsRow>) {
   try {
     await db().$transaction(async (tx) => {
       let authUserId: string | null = null;
-      let names: string[] | null = e.feature === "question_writing" ? [] : null; // null: save no text
-      if (e.feature !== "question_writing") {
+      let names: string[] | null = isShared(e) ? [] : null; // null: save no text
+      if (!isShared(e)) {
         // The lock makes this save and a switch-off or delete wait for each other. If the save is first, its rows are there
         // for the erase that follows the switch; if it is second, it sees the switch. So those must change the profile
         // BEFORE they erase text or empty authUserId.

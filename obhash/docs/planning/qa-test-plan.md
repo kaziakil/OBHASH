@@ -244,10 +244,18 @@ The header shows "Step X of 3" and a progress bar. Run the three paths below, ea
 |---|---|---|
 | D3.1 | Open `/interview`. | Mode choice (text, voice, video). Sidebar keeps "Mock interview" highlighted on all three routes. |
 | D3.2 | Text: answer a question, "Send answer". | Feedback; next question. "Try again" restarts. |
-| D3.3 | Voice: allow mic, answer. | Speech transcribed; "Send answer" works; "Practice again" restarts. |
-| D3.4 | Voice: deny mic. | Friendly fallback (type instead). Not a dead screen. |
-| D3.5 | Video: allow camera, record, "Get feedback". | Feedback shown. Camera light turns **off** after leaving the page. |
-| D3.6 | Video: deny camera. | Friendly fallback. |
+| D3.3 | Voice: start, "Use my voice", allow mic, answer, "Stop recording", "Send answer". | Before the first recording the page says where speech goes. The level bar is flat in silence and moves with speech (computer only). Words appear as text. Feedback comes, with speaking time, pace and filler words. |
+| D3.3a | Voice: record twice for one answer, then edit the text for 2 minutes. | "Record more" adds words and time. Editing does not change the pace. "Start again" clears both. |
+| D3.3b | Voice: stay silent until the browser stops. | "Recording stopped." with what to do next. The clock has stopped too. |
+| D3.3c | Voice: open in a browser without speech recognition. | "This browser can't turn speech into text, so type your answer." All 5 questions can be typed. |
+| D3.3d | Voice: watch the network tab while recording. | No audio goes to OBHASH, only the text after "Send answer". |
+| D3.4 | Voice: deny mic, or choose "Type instead". | A message says to type. All 5 questions can be finished by typing. |
+| D3.5 | Video: "Turn on camera", allow, record, "Stop recording", "Send answer". | Before the first recording the page asks about turning speech into text. The recording plays and can be downloaded. Feedback is about the words only. Camera light turns **off** after "Turn off camera", after the last answer and after leaving the page. |
+| D3.5a | Video: choose "I'll type what I said", record, type, send. | Recording works, no speech recognition starts, feedback comes. |
+| D3.5b | Video: watch the network tab for a full interview. | No video or audio goes to OBHASH, only the text and the speaking facts. |
+| D3.5c | Video: record for 2 minutes. | It stops by itself. "15 seconds left" is read out by a screen reader. |
+| D3.5d | Video: leave the page and come back, or reload. | Recordings are gone. |
+| D3.6 | Video: deny camera, or never turn it on. | A message says to type. All 5 questions can be finished by typing. |
 | D3.7 | "Back to learning path" | Goes to `/path`. |
 
 ---
@@ -288,7 +296,7 @@ The header shows "Step X of 3" and a progress bar. Run the three paths below, ea
 | E4.1 | `/portfolio`: "Add a work sample", fill, "Add sample". | Sample listed; persists after refresh. Empty fields show errors. |
 | E4.2 | `/cv-builder`: "Rewrite summary". | New summary appears; old one recoverable or confirmed before replacing. |
 | E4.3 | `/cv-builder`: "Download PDF". | PDF downloads and opens; text is correct. |
-| E4.4 | `/jobs`: list loads. | Matches tied to the learner's role and score; link to `/uplift` works. Empty state if no score. |
+| E4.4 | `/jobs` while `JOB_SOURCE` is empty. | "Page not found", and no link to it in the menu. With an approved source: adverts from it, best match first, each with its source and "View the advert". |
 | E4.5 | `/pivots`: compare roles, pick one. | **Flow**: switching role warns about progress before it goes to `/assessment/check`. |
 
 ---

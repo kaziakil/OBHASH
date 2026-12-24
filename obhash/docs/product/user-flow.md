@@ -14,11 +14,11 @@ The flow every screen must support today. Updated 23 Dec 2026. The planned versi
 | 6 | Integrity notice | `/assessment/check` | Reads what is recorded: window changes and pastes. The webcam is not used | `/assessment` |
 | 7 | Baseline (form A) | `/assessment` | Answers 18 questions in 20 minutes with the assistant off, can add 5 minutes near the end, submits | `/readiness` |
 | 8 | Readiness | `/readiness` | Sees score (0.4 × CV + 0.6 × test) and ranked gaps | `/path` |
-| 9 | Learning path | `/path` | Marks modules done, opens practice tasks. Only Junior Data Analyst has a path; other roles see "being prepared" | `/coach?module=…`, `/reassess` |
-| 10 | Coach | `/coach` | Question → hint → explanation, assistance level logged. Replies are scripted | back to `/path` |
+| 9 | Learning path | `/path` | Marks modules done, opens practice tasks. Only Junior Data Analyst has a path; other roles see "being prepared" | `/coach?lesson=…`, `/reassess` |
+| 10 | Coach | `/coach` | Choose a practice task. Question → hint → explanation (after one try); the help used is saved to the account. AI replies, or prepared steps when AI is busy | back to `/path` |
 | 11 | Re-assessment (form B) | `/reassess` | Takes 18 different questions, AI off | `/uplift` |
-| 12 | Uplift report | `/uplift` | Sees before and after. The share link opens a sample | `/verify/[id]` |
-| 13 | Verification page | `/verify/[id]` | Public page without sign-in. Shows the sample learner only | `/` |
+| 12 | Uplift report | `/uplift` | Sees before and after. Sharing by link is built but switched off | `/verify/[id]` |
+| 13 | Verification page | `/verify/[id]` | Public page without sign-in. Shows a result its owner shared. `/verify/example` shows a labelled example | `/` |
 
 ## Gates
 - Any learner route redirects to `/sign-in` when signed out, and to `/onboarding` before onboarding is finished.
@@ -29,7 +29,7 @@ The flow every screen must support today. Updated 23 Dec 2026. The planned versi
 - The coach is never linked from, and never open during, a test.
 
 ## Side routes
-Dashboard `/dashboard` (next-step card on top), mock interview `/interview`, voice interview `/voice-interview`, video interview `/video-interview`, pivots `/pivots`, jobs `/jobs`, CV builder `/cv-builder`, portfolio `/portfolio`, reminders `/reminders`, agent access `/agent-access`, plans `/plans`, profile `/profile`, settings `/settings`. Public: `/docs`, `/docs/architecture`, `/pricing`, `/contact`, `/privacy`, `/terms`, `/accessibility`.
+Dashboard `/dashboard` (next-step card on top), mock interview `/interview`, voice interview `/voice-interview`, video interview `/video-interview`, pivots `/pivots`, jobs `/jobs` (off until a job source agrees), CV builder `/cv-builder`, portfolio `/portfolio`, reminders `/reminders`, agent access `/agent-access`, plans `/plans`, profile `/profile`, settings `/settings`. Public: `/docs`, `/docs/architecture`, `/pricing`, `/contact`, `/privacy`, `/terms`, `/accessibility`.
 
 ## Not built yet
 Partner screens (cohort, insights, employers, API, admin, partner sign-in) are skipped for now.

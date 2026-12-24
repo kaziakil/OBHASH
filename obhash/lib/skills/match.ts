@@ -29,6 +29,70 @@ export function matchSkills(index: SkillIndex, names: string[]): { skill: Skill;
   return [...out.values()];
 }
 
+/* ---------- Skills in a long text, such as a job advert ---------- */
+
+// Skill names that are also ordinary words, or companies an advert mentions for other reasons.
+// They count only as a tag, or as one item in a list next to another skill: "Python, Go and SQL".
+const ORDINARY = new Set((
+  "go r c js ts es6 rest net node office windows shell workspace sheets safari reporting tax google facebook tiktok purchasing productivity payroll statistical hive chef puppet slack zoom "
+  + "maya inventor cms workday firewall access edge communication writing collaboration design mechanical transportation administrative chemistry stats"
+).split(" "));
+// Names that are ordinary words only in small letters ("excel at", "react to").
+const CAPITAL = new Set("excel react swift ruby rust unity spark snowflake bash bootstrap postman outlook cassandra confluence solidity".split(" "));
+/** After these words a capital letter only starts the sentence: "Excel in a fast team". */
+const VERB_NEXT = new Set("in at to as with under quickly by a an the your our".split(" "));
+/** Words that come before a list: "experience with Go, Python and SQL". */
+const LEADS = new Set("with in of using as like including and or know knowing use".split(" "));
+
+const WORD = /\.?[\p{L}\p{N}][\p{L}\p{N}+#]*(?:\.[\p{L}\p{N}][\p{L}\p{N}+#]*)*/gu;
+const wordsOf = (s: string) => (s.match(WORD) ?? []).map((w) => w.toLowerCase());
+const LIST_GAP = /^\s*[,;/|•·\n]\s*$|^\s+&\s+$/; // what stands between two items of a list
+const PART_OF_NAME = /^[\s\-/&'’]*$/; // what may stand between two words of one name
+
+/**
+ * The skills named in a long text, each once, in the order they appear. Whole names only, the longest first:
+ * "Microsoft Power BI" is one skill. `tags` are the advert's own labels, where any skill name counts.
+ */
+export function skillsInText(index: SkillIndex, text: string, tags: string[] = []): Skill[] {
+  const words = [...text.matchAll(WORD)].map((m) => ({ raw: m[0], low: m[0].toLowerCase(), start: m.index, end: m.index + m[0].length }));
+  /** What stands between word i and the next one */
+  const gap = (i: number) => text.slice(words[i].end, words[i + 1]?.start ?? text.length);
+
+  type Hit = { skill: Skill; from: number; to: number; sure: boolean };
+  const hits: Hit[] = [];
+  for (let i = 0; i < words.length; i++) {
+    let run = 1; // how many words from here could be one name, up to 5
+    while (run < 5 && i + run < words.length && PART_OF_NAME.test(gap(i + run - 1)) && !gap(i + run - 1).includes("\n")) run++;
+    for (; run > 0; run--) {
+      const part = words.slice(i, i + run).map((w) => w.low);
+      const skill = matchSkill(index, part.join(""));
+      // Two words must be two words in the name too, so "in design" is not "InDesign".
+      if (!skill || (run > 1 && ![skill.name, skill.id, ...(skill.aliases ?? [])].some((n) => wordsOf(n).join(" ") === part.join(" ")))) continue;
+      const { raw, low } = words[i];
+      const sure = run > 1 || (!ORDINARY.has(low) && (!CAPITAL.has(low) || (raw !== low && !VERB_NEXT.has(words[i + 1]?.low))));
+      hits.push({ skill, from: i, to: i + run - 1, sure });
+      i += run - 1;
+      break;
+    }
+  }
+
+  // An ordinary word counts when it is a whole list item beside a sure skill. Each one found can confirm the next.
+  const joined = (a?: Hit, b?: Hit) => {
+    if (!a || !b) return false;
+    if (b.from === a.to + 1) return LIST_GAP.test(gap(a.to));
+    const w = words[a.to + 1].low; // "R and SQL", "R, and SQL"
+    return b.from === a.to + 2 && (w === "and" || w === "or") && /^,?\s+$/.test(gap(a.to)) && /^\s+$/.test(gap(a.to + 1));
+  };
+  const starts = (h: Hit) => h.from === 0 || !/^\s+$/.test(gap(h.from - 1)) || gap(h.from - 1).includes("\n") || LEADS.has(words[h.from - 1].low);
+  const ends = (h: Hit) => h.to === words.length - 1 || /^\s*[,;.:/|•·)\n]/.test(gap(h.to)) || ["and", "or"].includes(words[h.to + 1]?.low);
+  const confirm = (k: number, beside: Hit | undefined, linked: boolean) => { if (!hits[k].sure && beside?.sure && linked && starts(hits[k]) && ends(hits[k])) hits[k].sure = true; };
+  for (let k = 0; k < hits.length; k++) confirm(k, hits[k - 1], joined(hits[k - 1], hits[k]));
+  for (let k = hits.length - 1; k >= 0; k--) confirm(k, hits[k + 1], joined(hits[k], hits[k + 1]));
+
+  const found = [...hits.filter((h) => h.sure).map((h) => h.skill), ...matchSkills(index, tags).map((t) => t.skill)];
+  return [...new Map(found.map((s) => [s.id, s])).values()];
+}
+
 /* ---------- Search and "closest to this text" ---------- */
 
 const SMALL = new Set("a an and at by for from in into is of on or other others such that the their them to use used using with work working years year skills experience".split(" "));
