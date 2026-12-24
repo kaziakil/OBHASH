@@ -162,7 +162,7 @@ export function Assistant({ className, onClose, variant = "panel" }: { className
 
   useEffect(() => { latest.context = context; });
 
-  const { messages, setMessages, sendMessage, addToolOutput, status, stop, error, clearError } = useChat({ chat: getChat() });
+  const { messages, setMessages, sendMessage, addToolOutput, status, stop, error, clearError, regenerate } = useChat({ chat: getChat() });
   const [input, setInput] = useState("");
   const list = useRef<HTMLDivElement>(null);
   const talk = useRef<HTMLDivElement>(null);
@@ -445,6 +445,8 @@ export function Assistant({ className, onClose, variant = "panel" }: { className
         {error && (
           <div role="alert" className="border border-destructive/40 p-2 text-xs text-destructive">
             {errorText(error.message)}
+            {/* Not after an action: sending the question again could offer the same action twice. */}
+            {!last?.parts.some((p) => p.type.startsWith("tool-")) && <button type="button" onClick={() => { focusTalk(); void regenerate(); }} className="ml-2 underline">Try again</button>}
             <button type="button" onClick={clearError} className="ml-2 underline">Dismiss</button>
           </div>
         )}
