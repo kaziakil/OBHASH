@@ -18,11 +18,17 @@ export function retestText({ baselineScore, retest }: Tests): string {
   return `Re-assessment result: ${retest.score}% (baseline ${baselineScore}%, ${change > 0 ? `up ${change}` : change < 0 ? `down ${-change}` : "no change"}${change ? (Math.abs(change) === 1 ? " point" : " points") : ""}). Skills that went up: ${rows(1)}. Went down: ${rows(-1)}. Same: ${rows(0)}.`;
 }
 
+/** A gap with the score of today. After the re-assessment the baseline score alone was told as the present one. */
+export function gapText(g: { skill: string; score: number }, retest: AssistantContext["retest"]): string {
+  const now = retest?.skills.find((s) => s.skill === g.skill)?.after;
+  return typeof now === "number" ? `${g.skill} (now ${now}, at the baseline ${g.score})` : `${g.skill} (${g.score})`;
+}
+
 /** Which test the learner can take now, for <test>. It starts with "ready" only when Home shows "Start the test". */
 export function testText(c: Pick<AssistantContext, "targetRole" | "roleHasTest" | "baselineScore" | "reassessed" | "cvSkills" | "nextStep" | "lessons">): string {
   const next = c.nextStep;
   const checking = "is handed in and its written answers are being checked, so there is no score yet";
-  if (c.reassessed) return "both tests are done. The re-assessment can be taken once for each role, so there is no test to take";
+  if (c.reassessed) return "both tests are done. The re-assessment can be taken once for each role, so there is no test to take now, and no button for it. For their information: a re-assessment opens after 60% of the lessons on the path are done, any of them";
   if (c.baselineScore === null) {
     if (/readiness report/i.test(next)) return `the baseline test ${checking}`;
     if (c.cvSkills > 0 && c.targetRole && c.roleHasTest) return "ready: the baseline test";

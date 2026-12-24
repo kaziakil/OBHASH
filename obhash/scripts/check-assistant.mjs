@@ -1,5 +1,5 @@
 // Checks lib/assistant/context.ts: what the assistant is told about tests, and the chat checks. Run: npm run check:assistant
-import { notEnglish, retestText, testText, unanswered, withoutIds } from "../lib/assistant/context.ts";
+import { gapText, notEnglish, retestText, testText, unanswered, withoutIds } from "../lib/assistant/context.ts";
 
 const wrong = [];
 let checks = 0;
@@ -15,6 +15,9 @@ const retest = (comparable) => ({ score: 80, comparable, skills: [
 check("re-test", retestText({ baselineScore: 32, retest: retest(true) }), "Re-assessment result: 80% (baseline 32%, up 48 points). Skills that went up: Excel 40% to 100%. Went down: Statistics 100% to 50%. Same: Python 0%.");
 check("two ways of scoring", retestText({ baselineScore: 9, retest: retest(false) }), /^Re-assessment result: 80%\. By skill: Excel 100%, Statistics 50%, Python 0%, SQL 70%\. .*never compare/);
 check("two ways of scoring: no baseline numbers", / to |40%/.test(retestText({ baselineScore: 9, retest: retest(false) })), false);
+check("a gap after the re-test", gapText({ skill: "Excel", score: 40 }, retest(true)), "Excel (now 100, at the baseline 40)");
+check("a gap before the re-test", gapText({ skill: "Excel", score: 40 }), "Excel (40)");
+check("both done: the rule", testText({ targetRole: "A", roleHasTest: true, baselineScore: 32, reassessed: true, cvSkills: 5, nextStep: "See your uplift report" }), /no test to take now.*60% of the lessons/);
 check("no re-test", retestText({ baselineScore: 9 }), "");
 
 const learner = { targetRole: "Junior Data Analyst", roleHasTest: true, baselineScore: 32, reassessed: false, cvSkills: 5, nextStep: "Continue your learning path (/path)", lessons: { done: 3, needed: 9, open: false } };

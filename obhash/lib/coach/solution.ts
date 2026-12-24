@@ -27,6 +27,25 @@ const numbersIn = (s: string) => [...digits(s).matchAll(NUMBER)].map((m) => roun
 /** Also as a share: 0.55 and 55% are the same */
 const holds = (set: Set<number>, n: number) => set.has(n) || (n < 1 && set.has(round(n * 100))) || (n < 100 && set.has(round(n / 100)));
 
+/**
+ * Takes out sentences with a number that is neither in the task nor from the learner: the model worked it out for them.
+ * Up to 10 is left alone, as in "check 3 things". Null when no question or advice is left.
+ */
+export function withoutResults(reply: string, known: readonly string[]): string | null {
+  const seen = known.join("\n");
+  const open = new Set([...numbersIn(seen), ...numbersIn(seen.replaceAll(",", " "))]);
+  const mine = (s: string) => numbersIn(s).some((n) => n > 10 && !holds(open, n));
+  if (!mine(reply)) return reply;
+  const left = reply.split(/(?<=[.!?\u0964]["'\u201d\u2019)]*)(\s+)/).reduce((out, part, i, all) => (i % 2 || mine(part) ? out : out + (out && all[i - 1]) + part), "").trim();
+  return left.length >= 25 && left.includes("?") ? left : null;
+}
+
+/** Whether an explanation really uses the lesson's example: at least two of its numbers, or all when it has fewer */
+export function usesExample(reply: string, example: string): boolean {
+  const theirs = new Set(numbersIn(example)), said = new Set(numbersIn(reply));
+  return [...theirs].filter((n) => said.has(n)).length >= Math.min(2, theirs.size);
+}
+
 // ---- Code ----
 const codeIn = (s: string) => [...s.matchAll(/`([^`]+)`/g)].map((m) => m[1]);
 const plain = (s: string) => s.normalize("NFKC").toLowerCase().replace(/[\u201c\u201d\u2018\u2019']/g, '"').replace(/\s+/g, "").replace(/^=/, "");

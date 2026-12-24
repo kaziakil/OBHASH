@@ -6,7 +6,7 @@ import { NEMOTRON, pickModel } from "@/lib/ai/rate-limit";
 import { logAiRequest } from "@/lib/ai/request-log";
 import { cleanReply, coachPrompt, preparedReply, tryFirst, type NoReply } from "@/lib/coach/prompt";
 import { giveBack, type CoachLesson, type Turn } from "@/lib/coach/server";
-import { fullSentences, leakedSolution } from "@/lib/coach/solution";
+import { fullSentences, leakedSolution, usesExample, withoutResults } from "@/lib/coach/solution";
 import type { CoachMessage, CoachMessageInfo } from "@/lib/coach/message";
 
 // Only Nemotron. Flint thinks before it writes: in our tests it gave no text within 15 seconds, so when Nemotron is busy
@@ -16,6 +16,8 @@ const SLOT_WAIT_MS = 3_000;
 /** Without any text by then, or without the whole reply, the learner gets the prepared step */
 const FIRST_TEXT_MS = 10_000;
 const WHOLE_REPLY_MS = 20_000;
+/** Judging an answer needs the last question and the answer. With older ones the model repeats itself, and calls a corrected answer wrong. */
+const JUDGED = 3;
 
 type Send = (text: string) => void;
 
@@ -67,7 +69,7 @@ export function coachReply(lesson: CoachLesson, turn: Turn, messages: ModelMessa
         const result = streamText({
           model, system: coachPrompt(lesson, level),
           // An explanation from the lesson's example leaves the chat out too: it holds the task's data (see coachPrompt).
-          messages: level === "explain" && lesson.example ? messages.slice(-1) : messages,
+          messages: level === "explain" && lesson.example ? messages.slice(-1) : level === "question" ? messages.slice(-JUDGED) : messages,
           abortSignal: AbortSignal.any([signal, late.signal]),
           temperature: 0.4, reasoning: "none", maxOutputTokens: 400, maxRetries: 0,
           // The default handler would log the whole error, with the messages in it.
@@ -90,12 +92,15 @@ export function coachReply(lesson: CoachLesson, turn: Turn, messages: ModelMessa
       if (tooLate) error ??= Object.assign(new Error(), { name: "Timeout" });
       const left = signal.aborted && !facts.finishReason;
       if (error && !left) logAiError("[coach]", error);
-      const text = cleanReply(facts.finishReason === "length" ? fullSentences(raw) : raw.trim());
+      const said = cleanReply(facts.finishReason === "length" ? fullSentences(raw) : raw.trim());
       // The learner's own words count as known: saying their right result back to them gives nothing away.
       const known = [lesson.title, lesson.practice, lesson.steps.question, lesson.steps.hint, lesson.example?.text ?? "", ...messages.flatMap((m) => (m.role === "user" && typeof m.content === "string" ? [m.content] : []))];
-      const leaked = !error && !!text && leakedSolution(text, lesson.solution, known) !== null;
-      logAiRequest({ ...call, ...facts, ...(left ? {} : { error }), status: left ? "aborted" : error ? "error" : text && !leaked ? "ok" : "unusable" });
-      return leaked ? "refused" : error || !text ? "busy" : { text };
+      const text = level === "explain" ? said : withoutResults(said, known);
+      // An explanation without the example's data is only general talk: the example itself helps more.
+      const general = level === "explain" && !!lesson.example && !usesExample(said, lesson.example.text);
+      const refused = !error && !!said && (!text || general || leakedSolution(text, lesson.solution, known) !== null);
+      logAiRequest({ ...call, ...facts, ...(left ? {} : { error }), status: left ? "aborted" : error ? "error" : text && !refused ? "ok" : "unusable" });
+      return refused ? "refused" : error || !text ? "busy" : { text };
     }
   });
 }

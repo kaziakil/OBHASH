@@ -5,7 +5,7 @@ import { registerHooks } from "node:module";
 import { test } from "node:test";
 import { simulateReadableStream } from "ai";
 import { MockLanguageModelV4 } from "ai/test";
-import { exampleIn, fullSentences, leakedSolution } from "../lib/coach/solution.ts";
+import { exampleIn, fullSentences, leakedSolution, usesExample, withoutResults } from "../lib/coach/solution.ts";
 
 // The server files run as they are, only with these parts replaced.
 const fake = globalThis.coachFake = { model: null, count: 0, dbDown: false, logs: [] };
@@ -27,7 +27,7 @@ registerHooks({
     return next(name.startsWith("@/") ? new URL(`../${name.slice(2)}.ts`, import.meta.url).href : name, context);
   },
 });
-const { coachPrompt, preparedReply } = await import("../lib/coach/prompt.ts");
+const { cleanReply, coachPrompt, preparedReply } = await import("../lib/coach/prompt.ts");
 const { coachReply } = await import("../lib/coach/reply.ts");
 
 const text = (v) => (Array.isArray(v) ? v.join("\n\n") : v);
@@ -129,6 +129,27 @@ test("a reply with the solution never leaves the server, and it counts", async (
   const got = await run(says("Kind no. Design loses 55% of its learners."));
   assert.ok(!got.text.includes("55") && got.text.includes(hint));
   assert.deepEqual([got.prepared, got.left, got.count, got.logs], [true, 15, 5, "unusable"]);
+});
+test("an explanation without the example's data is replaced by the example", async () => {
+  const { text: example } = tasks["data-visualization"].example;
+  const got = await run(says("A share compares a part with the whole. Bars start at zero."), { level: "explain" });
+  assert.ok(got.prepared && got.text.includes(example));
+  assert.ok(usesExample(example, example) && !usesExample("Only words.", example) && usesExample("Only words.", "No numbers here."));
+});
+test("sentences with numbers the model worked out are taken out", () => {
+  const t = tasks["data-visualization"];
+  const cut = (reply, ...said) => withoutResults(reply, known(t, ...said));
+  assert.equal(cut("Not quite. Writing started with 40, so 36 finished. The share is 90%. Which course has the smallest share?"), "Not quite. Writing started with 40, so 36 finished. Which course has the smallest share?"); // 36 is in the table
+  assert.equal(cut("Yes, 55% is right for Design. Which course comes next?", "I got 55% for design"), "Yes, 55% is right for Design. Which course comes next?");
+  assert.equal(cut("Not quite. The share is 90%."), null);
+  assert.equal(cut("Check 3 things.\n\nWhat does the team ask?"), "Check 3 things.\n\nWhat does the team ask?");
+});
+test("the hint is not in the prompt that judges an answer", () => {
+  for (const t of Object.values(tasks)) assert.ok(!coachPrompt(t, "question").includes(t.steps.hint) && coachPrompt(t, "hint").includes(t.steps.hint));
+});
+test("the off-topic line goes away under a normal reply, and stays alone", () => {
+  assert.equal(cleanReply("Look at the units.\n\nI can only help with this practice task."), "Look at the units.");
+  assert.equal(cleanReply("I can only help with this practice task."), "I can only help with this practice task.");
 });
 test("a cut reply loses its last half sentence", async () => {
   assert.equal((await run(says("Look at the units. End with one question for", "length"))).text, "Look at the units.");
