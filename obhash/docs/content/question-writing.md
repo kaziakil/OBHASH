@@ -2,7 +2,21 @@
 
 Questions are written by an AI outside the app, such as Gemini or Claude Code, checked, then loaded into the database.
 
-**Update, 22 Dec 2026:** the app now also writes questions itself when a learner chooses a role (`lib/assessment/generate.ts`). The files described here are not loaded into the database yet. See step 2 of [todo.md](../planning/todo.md).
+**Update, 24 Dec 2026:** `npm run db:seed:questions` (also part of `db:seed`) loads these files as form A, the baseline test. AI writes form B, and the whole test for roles without a file (`lib/assessment/generate.ts`). Nobody has to write or load questions by hand. Junior Data Analyst uses its own handwritten test instead of its file.
+
+## From a file to a test
+
+The app uses 18 questions a form, with its own points. A file has 20, so `scripts/question-set.mjs` picks 18 by rule:
+
+- The role's 2 least important skills keep 1 multiple-choice question each: the one closest to normal work (difficulty 2). The other 6 skills keep both.
+- The 3 short answers and the practical task all stay. Their checklist becomes the scoring notes (`rubric`).
+- Points follow the app: 1 for multiple choice, 2 for a short answer, 4 for the practical task. The points in the files are not used.
+
+`npm run check:question-sets` tests this rule on every file. The load never replaces questions that a learner's test or result points at: it skips those roles and names them.
+
+## Second check by AI
+
+`npm run check:answer-keys` lets AI answer the multiple-choice questions without seeing our key. Where it disagrees, a second model answers too. Answers and disagreements are saved in `data/answer-check/`. A stopped run carries on where it was.
 
 ```
 data/onet-roles.json  ->  data/question-prompts/<role id>.md  ->  data/questions/<role id>.json  ->  checks  ->  database
