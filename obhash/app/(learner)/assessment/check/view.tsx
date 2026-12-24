@@ -10,7 +10,8 @@ import { PageHeader } from "@/components/app/ui-bits";
 import { ChooseRoleAgain, TestBeingPrepared } from "@/components/app/test-being-prepared";
 import { useHydrated, useLearnerStore } from "@/store/client/learner-store";
 import { DURATION_MINUTES, EXTEND_MINUTES, FORM_SIZE } from "@/lib/assessment/plan";
-import { useOpenTest, useRole } from "@/store/queries";
+import { BeingMarked } from "@/components/app/being-marked";
+import { useOpenTest, useRole, useWaitingTests } from "@/store/queries";
 
 const signals = [
   { icon: Lock, label: "AI coach and hints", tag: "Locked" },
@@ -24,6 +25,7 @@ export default function IntegrityCheckPage() {
   const { targetRoleId, confirmedSkills, baseline, reassessment } = useLearnerStore();
   const role = useRole(targetRoleId ?? "");
   const openTest = useOpenTest();
+  const waiting = useWaitingTests(targetRoleId);
   const resume = openTest.data?.form === "A" && openTest.data.roleId === targetRoleId;
   const [starting, setStarting] = useState(false);
 
@@ -45,6 +47,7 @@ export default function IntegrityCheckPage() {
   if (role.isLoading) return <div role="status"><p className="text-sm text-muted-foreground">Loading…</p></div>;
   if (role.isError) return <p role="alert" className="text-sm">We couldn&rsquo;t load your role. <button type="button" onClick={() => role.refetch()} className="text-primary underline underline-offset-2">Try again</button></p>;
   if (role.data === null) return <ChooseRoleAgain />;
+  if (waiting.A || waiting.B) return <BeingMarked eyebrow={role.data?.title} again={!waiting.B && !!baseline} />;
   // The menu always leads here, so show both tests once the first one is done.
   if (baseline) {
     return (
@@ -72,7 +75,7 @@ export default function IntegrityCheckPage() {
         title="Integrity check"
         intro="Your score is only worth something if it is clearly your own work. Here is exactly what we check during the test. Nothing here fails you on its own; it is shown next to your score."
       />
-      <div role="status">{resume && <p className="mb-4 border border-primary bg-primary/5 p-4 text-sm"><strong>Your test is still open and the clock may be running.</strong> Your answers so far are saved.</p>}</div>
+      <div role="status">{resume && <p className="mb-4 border border-primary bg-primary/5 p-4 text-sm">{openTest.data?.timeUp ? <><strong>The time for this test ran out while you were away.</strong> Your saved answers still count. The button below hands them in.</> : <><strong>Your test is still open and the clock may be running.</strong> Your answers so far are saved.</>}</p>}</div>
       <section aria-labelledby="rec" className="border bg-card">
         <h2 id="rec" className="border-b p-4 text-sm font-semibold">What we record</h2>
         <ul>
@@ -92,7 +95,7 @@ export default function IntegrityCheckPage() {
         <strong>Time:</strong> the test has {FORM_SIZE.A} questions, takes about {DURATION_MINUTES} minutes, and the clock starts when you do. When {EXTEND_MINUTES} minutes are left you can add {EXTEND_MINUTES} more, as often as you need.
       </p>
       <div className="mt-4 flex flex-wrap items-center gap-3">
-        <Button size="lg" onClick={start} disabled={starting}>{resume ? "Continue your test" : "I understand, start the test"}</Button>
+        <Button size="lg" onClick={start} disabled={starting}>{resume ? (openTest.data?.timeUp ? "Hand in my answers" : "Continue your test") : "I understand, start the test"}</Button>
         <span className="text-sm text-muted-foreground">After the test you will see every signal we recorded.</span>
       </div>
     </div>

@@ -3,7 +3,7 @@ import { z } from "zod";
 import { errorResponse, fail, headers, submitSession } from "@/lib/assessment/session";
 import { readJson } from "@/lib/request";
 
-// Ends the sitting: scores the questions the learner was served, with the answers stored on the server, and saves the result.
+// Ends the sitting: scores the answers stored on the server and saves the result, or answers "waiting" while AI checks written answers.
 // Pages opened before the webcam value was dropped still send it; it is left out here.
 export const maxDuration = 60; // lessons are written after the response (lib/path/write.ts)
 
@@ -17,7 +17,7 @@ export async function POST(req: Request, ctx: RouteContext<"/api/assessment/sess
   const parsed = bodySchema.safeParse(await readJson(req));
   if (!parsed.success) return fail(400, "Invalid request.");
   try {
-    return Response.json(await submitSession(id, parsed.data.integrity), { headers });
+    return Response.json(await submitSession(id, parsed.data.integrity, req), { headers });
   } catch (e) {
     return errorResponse(e, "submit");
   }

@@ -34,7 +34,7 @@ export function nearRepeat(a: string, b: string): boolean {
   const [x, y] = [a, b].map((s) => new Set(gist(s).split(" ")));
   if (Math.min(x.size, y.size) < 6) return false; // too short to say
   const both = [...x].filter((w) => y.has(w)).length;
-  return both / (x.size + y.size - both) >= 0.75;
+  return both / (x.size + y.size - both) >= 0.6;
 }
 
 /** "All of the above" and its relatives. They point at other options, and the order is mixed for every learner. */

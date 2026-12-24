@@ -10,10 +10,11 @@ import { Textarea } from "@/components/ui/textarea";
 import { PageHeader } from "@/components/app/ui-bits";
 import { QuestionTitle, ReportQuestion, TimeWarning } from "@/components/app/test-a11y";
 import { MissingContent, QuestionBeingWritten } from "@/components/app/test-being-prepared";
+import { BeingMarked, TestSafeReply } from "@/components/app/being-marked";
 import { SignInToTest } from "@/components/reassess/reassess-test";
 import { cn } from "@/lib/utils";
 import { useHydrated, useLearnerStore } from "@/store/client/learner-store";
-import { useRole, useSkills, useTestSession } from "@/store/queries";
+import { useNoteWaiting, useRole, useSkills, useTestSession, useWaitingTests } from "@/store/queries";
 
 const typeLabel = { mcq: "Multiple choice", short: "Short answer", practical: "Practical task" } as const;
 
@@ -24,11 +25,18 @@ export default function AssessmentPage() {
   const noSkills = !confirmedSkills.length && !baseline;
   const role = useRole(targetRoleId ?? "");
   const skills = useSkills();
+  const waitingTest = useWaitingTests(targetRoleId);
+  const noteWaiting = useNoteWaiting();
   const [finished, setFinished] = useState(false);
+  const [safeReply, setSafeReply] = useState("");
   const [confirm, setConfirm] = useState(false);
   const t = useTestSession({
-    roleId: targetRoleId, form: "A", enabled: hydrated && signedIn && !!targetRoleId && !baseline && !noSkills,
-    onResult: (result, timeUp) => { setFinished(true); setBaseline(result); router.push(timeUp ? "/readiness?ended=time" : "/readiness"); },
+    roleId: targetRoleId, form: "A", enabled: hydrated && signedIn && !!targetRoleId && !baseline && !noSkills && !waitingTest.loading && !waitingTest.A,
+    onResult: ({ reply, ...result }, timeUp) => {
+      setFinished(true);
+      if (result.waiting) noteWaiting(targetRoleId!, "A"); else if (result.saved) setBaseline(result); // not saved: an earlier baseline counts, and stays
+      if (reply) setSafeReply(reply); else router.push(timeUp ? "/readiness?ended=time" : "/readiness");
+    },
   });
 
   useEffect(() => {
@@ -40,6 +48,8 @@ export default function AssessmentPage() {
   if (!hydrated || !targetRoleId || (signedIn && noSkills)) return null;
   if (!signedIn || t.blocked?.status === 401) return <SignInToTest eyebrow="Baseline test" />;
 
+  if (safeReply) return <TestSafeReply text={safeReply} onContinue={() => router.push("/readiness")} />;
+  if (waitingTest.A && !finished) return <BeingMarked eyebrow="Baseline test" />;
   if (baseline && !finished) {
     return (
       <div className="mx-auto max-w-xl border bg-card p-6">
@@ -54,7 +64,7 @@ export default function AssessmentPage() {
   }
   // A role without questions must never start a test, even when this address is opened directly.
   if (t.blocked?.status === 404) return <MissingContent roleId={targetRoleId} loading={false} what="the test" />;
-  if (t.blocked?.status === 409) return <><PageHeader title="Baseline test" intro={t.blocked.message} /><Link href="/uplift" className={buttonVariants()}>See your uplift report</Link></>;
+  if (t.blocked?.status === 409) return <><PageHeader title="Baseline test" intro={t.blocked.message} /><Link href="/assessment/check" className={buttonVariants()}>See your tests</Link></>;
   if (t.blocked?.status === 429) return <><PageHeader title="Baseline test" intro={t.blocked.message} /><Link href="/roles" className={buttonVariants()}>Choose a role</Link></>;
   if (t.blocked) return <><PageHeader title="Baseline test" /><p role="alert" className="text-sm text-destructive">{t.blocked.message}</p></>;
   if (t.phase === "starting" || !t.session) return <><PageHeader title="Baseline test" /><div role="status"><p className="text-sm text-muted-foreground">Loading the test…</p></div></>;
@@ -109,7 +119,7 @@ export default function AssessmentPage() {
             <div className="mt-4">
               <label htmlFor="ans" className="sr-only">Your answer</label>
               <Textarea id="ans" aria-describedby="qtitle" key={index} rows={q.type === "practical" ? 10 : 5} value={String(t.answer ?? "")} onChange={(e) => t.setAnswer(e.target.value)} onPaste={t.onPaste} placeholder="Type your answer here" />
-              {q.type !== "mcq" && <p className="mt-2 text-xs text-muted-foreground">For now, marked by how much you write, up to a limit. The quality is not judged.</p>}
+              {q.type !== "mcq" && <p className="mt-2 text-xs text-muted-foreground">AI checks what your answer covers after you submit. Length does not count. Leave out private details.</p>}
             </div>
           )}
           <ReportQuestion key={q.id} sessionId={t.session.sessionId} n={index} reported={q.reported} />
@@ -158,7 +168,7 @@ export default function AssessmentPage() {
             {writing && <p className="mt-3 text-xs text-muted-foreground">Some questions are still being written. You can answer these meanwhile.</p>}
             <p className="mt-3 text-xs text-muted-foreground">One question at a time: answer or skip to open the next. A tick means answered, a dot means flagged.</p>
           </nav>
-          <Button className="w-full" variant="outline" onClick={() => setConfirm(true)} disabled={scoring}>Submit test</Button>
+          <Button className="w-full" variant="outline" onClick={() => setConfirm(true)} disabled={scoring || (waiting && t.session.status !== "failed")}>Submit test</Button>
           {t.error && !confirm && <p role="alert" className="text-xs text-destructive">{t.error}</p>}
         </aside>
       </div>

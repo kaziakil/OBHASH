@@ -1,10 +1,13 @@
-// Pure functions: the same code can run on the server in Stage 2.
+// Pure functions, used by the server and the browser. Try the test scoring with `npm run check:scoring`.
 import type {
-  AssessmentAnswers, AssessmentResult, Gap, LearnerSkill, Question, RoleSkill,
+  AssessmentAnswers, Gap, LearnerSkill, Question, RoleSkill,
 } from "@/store/types";
 
-/** Goes up when tests are scored in a new way. Scores from different versions must not be compared. */
-export const SCORING_VERSION = 1;
+/**
+ * Goes up when tests are scored in a new way. Scores from different versions must not be compared.
+ * 1: written answers counted by length. 2: written answers checked against the scoring notes (lib/assessment/mark.ts).
+ */
+export const SCORING_VERSION = 2;
 
 const WEIGHT = { core: 3, important: 2, useful: 1 } as const;
 
@@ -17,36 +20,55 @@ export function cvMatch(roleSkills: RoleSkill[], cvSkills: LearnerSkill[]): numb
   return Math.round((got / total) * 100);
 }
 
-/** Open answers: demo rubric. Counts length and key ideas; Stage 2 uses LLM scoring against the stored rubric. */
-function openScore(q: Question, answer: string | number | undefined): number {
-  const text = String(answer ?? "").trim();
-  if (!text) return 0;
-  const words = text.split(/\s+/).length;
-  const need = q.type === "practical" ? 25 : 14;
-  return Math.min(1, words / need) * q.points;
+/**
+ * One question of a submitted test. `share`: the part of its points earned, 0 to 1, or null while a written answer waits
+ * to be marked. `met`: which points of the scoring notes a marked answer covers. `out`: left out of the score.
+ */
+export type SheetRow = { skillId: string; points: number; share: number | null; met?: boolean[]; out?: true };
+/** By question id. It is fixed when the test is submitted, so questions written or changed later never count. */
+export type ScoreSheet = Record<string, SheetRow>;
+
+/** Marks what needs no judgement: multiple choice, and written answers that are empty. `out`: ids to leave out of the score. */
+export function startSheet(questions: Question[], answers: AssessmentAnswers, out: ReadonlySet<string> = new Set()): ScoreSheet {
+  return Object.fromEntries(questions.map((q): [string, SheetRow] => {
+    const row = { skillId: q.skillId, points: q.points }, a = answers[q.id];
+    if (out.has(q.id)) return [q.id, { ...row, share: 0, out: true }];
+    if (q.type === "mcq") return [q.id, { ...row, share: a === q.answerIndex ? 1 : 0 }];
+    return [q.id, { ...row, share: String(a ?? "").trim() ? null : 0 }];
+  }));
 }
 
-export function scoreAssessment(
-  form: "A" | "B",
-  questions: Question[],
-  answers: AssessmentAnswers,
-  integrity: AssessmentResult["integrity"],
-): AssessmentResult {
-  const got: Record<string, number> = {};
-  const max: Record<string, number> = {};
-  for (const q of questions) {
-    const a = answers[q.id];
-    const pts = q.type === "mcq" ? (a === q.answerIndex ? q.points : 0) : openScore(q, a);
-    got[q.skillId] = (got[q.skillId] ?? 0) + pts;
-    max[q.skillId] = (max[q.skillId] ?? 0) + q.points;
+/** Adds marks for written answers. A question's points are shared equally between the points of its scoring notes. */
+export function addMarks(sheet: ScoreSheet, marks: Record<string, boolean[]>): ScoreSheet {
+  const next = { ...sheet };
+  for (const [id, met] of Object.entries(marks)) {
+    if (next[id]?.share === null && met.length) next[id] = { ...next[id], met, share: met.filter(Boolean).length / met.length };
   }
-  const bySkill: Record<string, number> = {};
+  return next;
+}
+
+/** Leaves these questions out of the score: they add nothing to the points earned or to the points possible */
+export const leaveOut = (sheet: ScoreSheet, ids: string[]): ScoreSheet =>
+  ({ ...sheet, ...Object.fromEntries(ids.filter((id) => sheet[id]).map((id) => [id, { ...sheet[id], share: 0, out: true as const }])) });
+
+/** Ids of the written answers that are not marked yet */
+export const notMarked = (sheet: ScoreSheet): string[] => Object.keys(sheet).filter((id) => sheet[id].share === null);
+
+/** The percent for the test and for each skill, or null while an answer still waits to be marked */
+export function scoreSheet(sheet: ScoreSheet): { scorePct: number; bySkill: Record<string, number> } | null {
+  if (notMarked(sheet).length) return null;
+  const got: Record<string, number> = {}, max: Record<string, number> = {};
   let g = 0, m = 0;
-  for (const id of Object.keys(max)) {
-    bySkill[id] = Math.round((got[id] / max[id]) * 100);
-    g += got[id]; m += max[id];
+  for (const { skillId, points, share, out } of Object.values(sheet)) {
+    if (out) continue;
+    got[skillId] = (got[skillId] ?? 0) + share! * points;
+    max[skillId] = (max[skillId] ?? 0) + points;
+    g += share! * points; m += points;
   }
-  return { form, takenAt: new Date().toISOString(), answers, scorePct: m ? Math.round((g / m) * 100) : 0, bySkill, integrity };
+  return {
+    scorePct: m ? Math.round((g / m) * 100) : 0,
+    bySkill: Object.fromEntries(Object.keys(max).map((id) => [id, Math.round((got[id] / max[id]) * 100)])),
+  };
 }
 
 /** 0.4 x CV match + 0.6 x assessment */

@@ -8,11 +8,11 @@ import type { NameChoice } from "@/lib/uplift/shared";
 import { buildSkillIndex } from "@/lib/skills/match";
 import {
   getAssessment, prepareAssessment, getCoach, getJobs, getOrders, getPath,
-  getNearRoles, getOpenTest, getRole, getSkills, searchRoles, getUplift, reportLesson, reportTestQuestion, rewriteSummary, saveLessonProgress, shareUplift, stopSharingUplift,
+  getNearRoles, getOpenTest, getRole, getSkills, getTestResults, searchRoles, getUplift, reportLesson, reportTestQuestion, rewriteSummary, saveLessonProgress, shareUplift, stopSharingUplift,
 } from "@/store/api";
 import { useLearnerStore } from "@/store/client/learner-store";
 import { queryKeys } from "@/store/queries/keys";
-import type { LearningPath, PathModule } from "@/store/types";
+import type { LearningPath, PathModule, TestResults } from "@/store/types";
 
 /** Roles matching the text, or the main roles when it is empty. Keeps the last result while typing. */
 export function useRoleSearch(query: string) {
@@ -118,6 +118,42 @@ export function useRewriteSummary() {
 /** Whether a test is open. Never served from an old answer: asked on every visit, on coming back to the tab, and while the page stays open. */
 export function useOpenTest() {
   return useQuery({ queryKey: queryKeys.openTest, queryFn: getOpenTest, staleTime: 0, gcTime: 0, refetchOnWindowFocus: "always", refetchInterval: 30_000 });
+}
+const NONE: TestResults["waiting"] = [];
+/** Saved results and tests that wait for marks. While one waits it is asked again, which also makes the server try again. */
+function useTestResults(enabled = true) {
+  const userId = useLearnerStore((s) => s.ownerUserId);
+  return useQuery({
+    queryKey: queryKeys.testResults(userId), queryFn: getTestResults, enabled: enabled && !!userId, staleTime: 60_000,
+    // Often at first, as marking mostly takes seconds. Then less: the AI is busy.
+    refetchInterval: (q) => (q.state.data?.waiting.length ? (q.state.dataUpdateCount < 20 ? 4_000 : 20_000) : false),
+  });
+}
+/** Puts a result in the learner's browser copy as soon as its test is marked. Used once, by the learner shell. */
+export function useResultSync(enabled: boolean) {
+  const client = useQueryClient();
+  const { data } = useTestResults(enabled);
+  const loadResults = useLearnerStore((s) => s.loadResults);
+  useEffect(() => {
+    if (!data) return;
+    loadResults(data.results);
+    void client.invalidateQueries({ queryKey: ["uplift"] });
+    void client.invalidateQueries({ queryKey: ["path"] });
+  }, [data, loadResults, client]);
+}
+/** Whether the baseline (A) or re-assessment (B) of this role is handed in but not marked yet */
+export function useWaitingTests(roleId: string | null) {
+  const { data, isLoading } = useTestResults();
+  const waiting = (data?.waiting ?? NONE).filter((t) => t.roleId === roleId);
+  return { A: waiting.some((t) => t.form === "A"), B: waiting.some((t) => t.form === "B"), loading: isLoading };
+}
+/** Notes that a test was just handed in, so the next page knows it before it asks the server */
+export function useNoteWaiting() {
+  const client = useQueryClient();
+  const userId = useLearnerStore((s) => s.ownerUserId);
+  return (roleId: string, form: "A" | "B") => client.setQueryData<TestResults>(queryKeys.testResults(userId), (d) => ({
+    results: d?.results ?? {}, waiting: [...(d?.waiting ?? []).filter((t) => t.roleId !== roleId || t.form !== form), { roleId, form }],
+  }));
 }
 /** A practice task for the coach; null when it is not available. Asked again on every visit, because help can be used on another device. */
 export function useCoach(lessonId: string) {

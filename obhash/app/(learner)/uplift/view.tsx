@@ -4,6 +4,7 @@ import Link from "next/link";
 import { useMemo } from "react";
 import { PageHeader, Stat } from "@/components/app/ui-bits";
 import { ShareResult } from "@/components/uplift/share-result";
+import { BeingMarked } from "@/components/app/being-marked";
 import { AiFreeBadge, fmtDate, SkillTable } from "@/components/uplift/bits";
 import { Button, buttonVariants } from "@/components/ui/button";
 import { readiness } from "@/lib/scoring";
@@ -11,7 +12,7 @@ import { bothTestsDone, SHARING_OPEN } from "@/lib/uplift/shared";
 import { useNextStep } from "@/lib/use-readiness";
 import { cn } from "@/lib/utils";
 import { useHydrated, useLearnerStore } from "@/store/client/learner-store";
-import { useRole, useSkills, useUplift } from "@/store/queries";
+import { useRole, useSkills, useUplift, useWaitingTests } from "@/store/queries";
 import type { UpliftReport } from "@/store/types";
 
 const DAY_MS = 86_400_000;
@@ -41,8 +42,19 @@ export default function UpliftPage() {
 
 /** What is still missing, with one button to the next step. Never shows sample numbers. */
 function NoReport() {
-  const { baseline, reassessment } = useLearnerStore();
+  const { baseline, reassessment, targetRoleId } = useLearnerStore();
   const next = useNextStep();
+  const waiting = useWaitingTests(targetRoleId);
+  if (waiting.B || (waiting.A && reassessment)) return <BeingMarked eyebrow="Uplift report" again={!waiting.B} />;
+
+  if (bothTestsDone(baseline, reassessment) && (baseline?.scoringVersion ?? 1) !== (reassessment?.scoringVersion ?? 1)) {
+    return (
+      <div>
+        <PageHeader title="Your two tests can't be compared" intro="We changed how written answers are scored between your two tests, and we could not score your first test again. A before and after from two ways of scoring would not be fair, so we don't make one." />
+        <Link href="/assessment/check" className={buttonVariants()}>See both scores</Link>
+      </div>
+    );
+  }
 
   if (bothTestsDone(baseline, reassessment)) {
     return (
@@ -109,7 +121,9 @@ function Report({ report }: { report: UpliftReport }) {
           <div className="pb-2 font-heading text-xl font-semibold">{change === 0 ? "No change" : `${change > 0 ? "+" : ""}${change} ${Math.abs(change) === 1 ? "point" : "points"}`}</div>
         </div>
         {change < 0 && <p className="mt-3 text-sm">Your score was lower this time. The table below shows which skills went down, so you know what to practise again.</p>}
-        <p className="mt-3 text-xs text-muted-foreground">Written answers are scored by length for now, not by quality.</p>
+        <p className="mt-3 text-xs text-muted-foreground">{report.scoringVersion > 1
+            ? "For written answers, AI finds which points of a fixed list you covered, and our code works out the score. Both tests were scored in this same way. If your first test is older, we scored it again, so its score can differ from the one you saw then."
+            : "In these older tests, written answers were scored by length, not by quality."}</p>
       </section>
 
       <div className="grid gap-3 sm:grid-cols-3">

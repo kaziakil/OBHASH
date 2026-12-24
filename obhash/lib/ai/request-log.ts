@@ -36,8 +36,8 @@ export type AiLogEntry = Facts & (
   | { feature: "question_writing"; userId?: never; text?: AiText }
   /** Written once and shared by all learners. The text is saved in its own table, not here */
   | { feature: "lesson_writing" | "interview_writing" | "question_check"; userId?: never; text?: never }
-  /** What a learner wrote to the coach, in an interview or in their CV is never saved here */
-  | { feature: "coach" | "interview" | "cv_summary"; userId: string; text?: never }
+  /** What a learner wrote to the coach, in an interview, in a test or in their CV is never saved here */
+  | { feature: "coach" | "interview" | "cv_summary" | "test_marking"; userId: string; text?: never }
 );
 
 /** Features whose output is shared by all learners, so their rows have no user */

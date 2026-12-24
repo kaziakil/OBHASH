@@ -17,7 +17,7 @@ import { jobsOpen } from "@/lib/jobs/open";
 import { usePhases, type PhaseState } from "@/lib/use-readiness";
 import { cn } from "@/lib/utils";
 import { useHydrated, useLearnerStore } from "@/store/client/learner-store";
-import { usePrepareAssessment, useRole } from "@/store/queries";
+import { usePrepareAssessment, useResultSync, useRole } from "@/store/queries";
 
 type Item = { href: string; label: string; done?: boolean };
 type Group = { title: string; state?: PhaseState; items: Item[] };
@@ -62,6 +62,7 @@ export function LearnerShell({ children }: { children: React.ReactNode }) {
 
   // Gate on the Neon session, not only the store, so a fresh Google login isn't bounced to /sign-in.
   const auth = useAuthGate();
+  useResultSync(auth.ready && !auth.closed && auth.signedIn && onboarded);
   useEffect(() => {
     if (!auth.ready || auth.closed) return;
     if (!auth.signedIn) router.replace("/sign-in");

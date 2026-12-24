@@ -3,7 +3,7 @@
 // --confirm-production.
 import { config } from "dotenv";
 import pg from "pg";
-import { cvMatch, SCORING_VERSION } from "../lib/scoring.ts";
+import { cvMatch } from "../lib/scoring.ts";
 
 config({ path: [".env.local", ".env"], quiet: true });
 const write = process.argv.includes("--write");
@@ -27,16 +27,17 @@ await client.connect();
 try {
   const { rows: pairs } = await client.query(`
     SELECT a."learnerId", a."roleId", ${test("a")} AS before, ${test("b")} AS after, a."takenAt" <= b."takenAt" AS ordered,
+      a."scoringVersion" = b."scoringVersion" AS comparable, b."scoringVersion" AS version,
       (SELECT count(*)::int FROM "TestSession" s WHERE s."learnerId" = a."learnerId" AND s."roleId" = a."roleId" AND s."form" = 'B' AND s."submittedAt" IS NOT NULL) AS retests
     FROM "TestResult" a JOIN "TestResult" b ON b."learnerId" = a."learnerId" AND b."roleId" = a."roleId" AND b."form" = 'B'
     WHERE a."form" = 'A' AND NOT EXISTS (SELECT 1 FROM "UpliftReport" u WHERE u."learnerId" = a."learnerId" AND u."roleId" = a."roleId")`);
   const { rows: [{ n: lost }] } = await client.query(`
     SELECT count(DISTINCT (s."learnerId", s."roleId"))::int AS n FROM "TestSession" s WHERE s."form" = 'B' AND s."submittedAt" IS NOT NULL
       AND NOT EXISTS (SELECT 1 FROM "TestResult" r WHERE r."learnerId" = s."learnerId" AND r."roleId" = s."roleId" AND r."form" = 'B')`);
-  const todo = pairs.filter((p) => p.ordered);
+  const todo = pairs.filter((p) => p.ordered && p.comparable);
   console.log(`${hostname}: ${todo.length} reports to make.`);
   console.log(`  ${todo.filter((p) => p.retests > 1).length} of them took the re-test more than once. They get a report, but should not share it.`);
-  console.log(`Skipped: ${pairs.length - todo.length} with a baseline newer than the re-test.`);
+  console.log(`Skipped: ${pairs.length - todo.length} with a baseline newer than the re-test, or two tests scored in different ways.`);
   console.log(`Submitted re-tests with no saved result: ${lost}.`);
   if (!write) console.log("Nothing was saved. Add --write to make the reports.");
 
@@ -47,7 +48,7 @@ try {
     const { rowCount } = await client.query(
       `INSERT INTO "UpliftReport" ("id", "learnerId", "roleId", "before", "after", "cvMatchPct", "scoringVersion")
        VALUES (gen_random_uuid()::text, $1, $2, $3, $4, $5, $6) ON CONFLICT ("learnerId", "roleId") DO NOTHING`,
-      [p.learnerId, p.roleId, copyOf(p.before), copyOf(p.after), cvMatch(roleSkills, skills), SCORING_VERSION],
+      [p.learnerId, p.roleId, copyOf(p.before), copyOf(p.after), cvMatch(roleSkills, skills), p.version],
     );
     made += rowCount;
   }

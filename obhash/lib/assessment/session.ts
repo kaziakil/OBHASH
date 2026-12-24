@@ -1,21 +1,23 @@
 import "server-only";
 import { randomInt } from "node:crypto";
+import { after } from "next/server";
+import { SAFE_REPLY } from "@/lib/ai/safety";
 import { auth } from "@/lib/auth/server";
 import { continueInBackground } from "@/lib/assessment/background";
 import { countedQuestions, nextUp, readyToServe } from "@/lib/assessment/blind-check";
+import { firstMarks, hasBaseline, markBaselineAgain, markSession, mayReplace, resultOf, waitingTests, type Marker } from "@/lib/assessment/mark";
 import { mayStartRole, NEW_ROLES_MESSAGE } from "@/lib/assessment/limit";
 import { fullQuestions, testInfo, type StoredQuestion } from "@/lib/assessment/server";
-import { DURATION_MINUTES, EXTEND_MINUTES, NO_BASELINE, type Form, type PrepStatus } from "@/lib/assessment/plan";
+import { DURATION_MINUTES, EXTEND_MINUTES, FORM_SIZE, NO_BASELINE, OLD_BASELINE, type Form, type PrepStatus } from "@/lib/assessment/plan";
 import { reassessLock, startLessons } from "@/lib/path/server";
 import { db } from "@/lib/prisma";
 import type { Prisma, TestSession } from "@/lib/generated/prisma/client";
-import { saveTestResult } from "@/lib/profile/server";
-import { scoreAssessment } from "@/lib/scoring";
+import { lockProfile, readResults, saveTestResult } from "@/lib/profile/server";
 import { testsFinished } from "@/lib/uplift/server";
-import type { AssessmentAnswers, AssessmentResult, OpenTest, Question } from "@/store/types";
+import type { AssessmentAnswers, AssessmentResult, OpenTest, Question, SubmitReply, TestResults } from "@/store/types";
 
 // A test sitting run by the server: it keeps the clock, hands out one question at a time in a per-learner
-// shuffled order (with shuffled options), stores the answers and scores on submit.
+// shuffled order (with shuffled options), stores the answers and scores on submit. AI checks written answers after that (mark.ts).
 
 export const headers = { "cache-control": "private, no-store" };
 /** Answers that arrive a little after the deadline (network delay) still count */
@@ -37,14 +39,14 @@ export function errorResponse(e: unknown, what: string): Response {
   return fail(503, "The test is not available right now.");
 }
 
-/** The signed-in learner's profile id, or throws 401 */
-export async function learnerId(): Promise<{ userId: string; learnerId: string; ageConfirmed: boolean }> {
+/** The signed-in learner's profile id and names, or throws 401 */
+export async function learnerId(): Promise<Marker & { ageConfirmed: boolean }> {
   const user = (await auth.getSession()).data?.user;
   if (!user) throw new HttpError(401, "Sign in first.");
-  const p = await db().learnerProfile.findUnique({ where: { authUserId: user.id }, select: { id: true, deletionRequestedAt: true, ageConfirmedAt: true } });
+  const p = await db().learnerProfile.findUnique({ where: { authUserId: user.id }, select: { id: true, name: true, deletionRequestedAt: true, ageConfirmedAt: true } });
   if (!p) throw new HttpError(403, "Save your profile first.");
   if (p.deletionRequestedAt) throw new HttpError(403, "This account is closed.");
-  return { userId: user.id, learnerId: p.id, ageConfirmed: !!p.ageConfirmedAt };
+  return { userId: user.id, learnerId: p.id, names: [...new Set([user.name, p.name].filter((n) => !!n) as string[])], ageConfirmed: !!p.ageConfirmedAt };
 }
 
 /** A session of this learner, or 404 (also for someone else's) */
@@ -59,6 +61,8 @@ export type SessionState = {
   sessionId: string; roleId: string; form: Form; total: number; deadline: string; serverNow: string;
   unlocked: number; answered: number[]; expired: boolean; status: PrepStatus;
 };
+
+const BEING_MARKED = "You handed in this test. Your written answers are being checked, and your result comes by itself.";
 
 type Answers = Record<string, string | number>;
 const answersOf = (s: TestSession) => (s.answers ?? {}) as Answers;
@@ -81,16 +85,19 @@ async function roleStatus(roleId: string, req?: Request, starter?: string): Prom
   return { status, total: info.expected, written: info.written };
 }
 
+/** When the time is up. While the learner waits for a question that is still being written, the clock stands still. */
+const deadlineOf = (s: TestSession, now = Date.now()): number => s.deadline.getTime() + (s.waitingSince ? Math.max(0, now - s.waitingSince.getTime()) : 0);
+
 export async function stateOf(s: TestSession, req?: Request): Promise<SessionState> {
   const r = await roleStatus(s.roleId, req);
   const form = s.form as Form;
   const answers = answersOf(s);
-  const now = new Date();
+  const now = new Date(), deadline = deadlineOf(s, now.getTime());
   return {
     sessionId: s.id, roleId: s.roleId, form, total: r?.total[form] ?? s.questionIds.length,
-    deadline: s.deadline.toISOString(), serverNow: now.toISOString(), unlocked: s.unlocked,
+    deadline: new Date(deadline).toISOString(), serverNow: now.toISOString(), unlocked: s.unlocked,
     answered: s.questionIds.flatMap((q, n) => (q in answers ? [n] : [])),
-    expired: !s.submittedAt && now.getTime() > s.deadline.getTime(), status: r?.status ?? "failed",
+    expired: !s.submittedAt && now.getTime() > deadline, status: r?.status ?? "failed",
   };
 }
 
@@ -105,6 +112,10 @@ export async function openSession(roleId: string, form: Form, req: Request): Pro
     if (!base) throw new HttpError(403, NO_BASELINE);
     const locked = await reassessLock(learner, roleId);
     if (locked) throw new HttpError(403, locked);
+    // Marked again now, so that both tests are ready to compare when this one ends. A test already started goes on.
+    if (!(await markBaselineAgain(learner, roleId)) && !(await db().testSession.count({ where: { learnerId: learner, roleId, form } }))) {
+      throw new HttpError(403, OLD_BASELINE);
+    }
   }
   // Locked per learner+role+form, so two requests at once (a page mounting twice) can't both create a session.
   const session = await db().$transaction(async (tx) => {
@@ -114,6 +125,9 @@ export async function openSession(roleId: string, form: Form, req: Request): Pro
     if (await testsFinished(tx, learner, roleId)) {
       throw new HttpError(409, form === "B" ? "You already took the re-assessment for this role. You can take it once." : "You finished both tests for this role, so you can't take the baseline again.");
     }
+    // Its result is on the way. A second try now could replace it.
+    if (!open && (await tx.testSession.count({ where: { learnerId: learner, roleId, form, marking: "waiting" } }))) throw new HttpError(409, BEING_MARKED);
+    if (!open && form === "A" && (await hasBaseline(tx, learner, roleId))) throw new HttpError(409, "You already took the baseline for this role, and your result is saved. You can take it once.");
     // Past its deadline it is still returned (expired: true) so the browser submits it.
     if (open) return open;
     // Only when starting: a test already running is never interrupted, also after a reload.
@@ -196,7 +210,7 @@ export async function saveAnswer(id: string, n: number, answer: string | number 
   const { learnerId: learner } = await learnerId();
   for (let attempt = 0; attempt < 4; attempt++) {
     const s = await ownSession(id, learner);
-    if (s.submittedAt || Date.now() > s.deadline.getTime() + GRACE_MS) throw new HttpError(409, "Time is up.");
+    if (s.submittedAt || Date.now() > deadlineOf(s) + GRACE_MS) throw new HttpError(409, "Time is up.");
     if (n >= s.unlocked || n >= s.questionIds.length) throw new HttpError(403, "Answer the current question first.");
     const qid = s.questionIds[n];
     const q = (await formQuestions(s.roleId, s.form as Form)).find((x) => x.id === qid);
@@ -228,7 +242,7 @@ export async function extendSession(id: string): Promise<SessionState> {
   const { learnerId: learner } = await learnerId();
   const s = await ownSession(id, learner);
   const now = Date.now();
-  if (s.submittedAt || now > s.deadline.getTime() + GRACE_MS) throw new HttpError(409, "Time is up.");
+  if (s.submittedAt || now > deadlineOf(s, now) + GRACE_MS) throw new HttpError(409, "Time is up.");
   // While a question is being written the clock is paused, so time left counts from when the wait began.
   const left = s.deadline.getTime() - (s.waitingSince?.getTime() ?? now);
   if (left > EXTEND_MINUTES * 60_000 + GRACE_MS) return stateOf(s);
@@ -242,9 +256,12 @@ export async function extendSession(id: string): Promise<SessionState> {
 const PAUSED_LOCK_MS = 24 * 3_600_000;
 
 /** Whether the learner has a test open that can still take answers. AI help is off until it ends, on every page and device. */
-export const hasOpenTest = async (authUserId: string): Promise<boolean> => !!(await findOpenTest(authUserId));
+export const hasOpenTest = async (authUserId: string): Promise<boolean> => {
+  const open = await findOpenTest(authUserId);
+  return !!open && !open.timeUp;
+};
 
-/** The newest open test, so a page can lead the learner back to it */
+/** The newest open test, so a page can lead the learner back to it. Without one, a test whose time ran out before it was handed in (`timeUp`). */
 export async function findOpenTest(authUserId: string): Promise<OpenTest | null> {
   const now = Date.now();
   const open = await db().testSession.findFirst({
@@ -255,28 +272,66 @@ export async function findOpenTest(authUserId: string): Promise<OpenTest | null>
     },
     select: { roleId: true, form: true },
   });
-  return open && { roleId: open.roleId, form: open.form as Form };
+  if (open) return { roleId: open.roleId, form: open.form as Form };
+  const over = await db().testSession.findFirst({
+    where: { learner: { authUserId }, submittedAt: null, waitingSince: null }, orderBy: { startedAt: "desc" }, select: { roleId: true, form: true },
+  });
+  return over && { roleId: over.roleId, form: over.form as Form, timeUp: true };
 }
 
-/** POST /submit: scores the questions this learner was served and saves the result */
-export async function submitSession(id: string, integrity: AssessmentResult["integrity"]): Promise<AssessmentResult & { saved: boolean }> {
-  const { learnerId: learner, userId } = await learnerId();
-  const s = await ownSession(id, learner);
-  if (s.submittedAt) throw new HttpError(409, "This test was already submitted.");
-  const form = s.form as Form;
-  const [questions, info] = await Promise.all([formQuestions(s.roleId, form), testInfo(s.roleId)]);
-  // Every question of the form counts, not only the ones served: a question never reached scores zero.
-  // (Questions not yet written when the learner submits can't be counted; there is nothing to score them against.)
-  // A question that failed a later check does not count.
-  const counted = countedQuestions(questions, s.questionIds, info?.expected[form] ?? questions.length);
-  const result = scoreAssessment(form, counted, answersOf(s) as AssessmentAnswers, integrity);
-  // Together: if saving fails, the test stays open and the learner can submit it again.
-  const saved = await db().$transaction(async (tx) => {
-    const ok = await saveTestResult(tx, userId, s.roleId, result); // first: it locks the profile, as deleting one does
-    const { count } = await tx.testSession.updateMany({ where: { id: s.id, submittedAt: null }, data: { submittedAt: new Date() } });
-    if (!count) throw new HttpError(409, "This test was already submitted.");
-    return ok;
-  });
-  if (saved && s.form === "A") startLessons(learner, s.roleId);
-  return { ...result, saved };
+/**
+ * POST /submit: closes the test. Multiple choice is scored at once. When there are written answers, the test waits until AI
+ * has checked them, which starts right after the response, and gets its result then.
+ */
+export async function submitSession(id: string, integrity: AssessmentResult["integrity"], req: Request): Promise<SubmitReply> {
+  const who = await learnerId();
+  for (let attempt = 0; attempt < 4; attempt++) {
+    const s = await ownSession(id, who.learnerId);
+    // Sent twice, or again after the first response got lost: it is safely handed in.
+    if (s.marking === "waiting") return { waiting: true };
+    if (s.submittedAt) throw new HttpError(409, "This test was already submitted.");
+    // Before its time is up, a test ends only when all its questions are written. Otherwise handing in after two easy
+    // questions would give a score made from those two. A gap that a removed question left does not matter to someone who
+    // already got all theirs.
+    const form = s.form as Form, r = await roleStatus(s.roleId, req);
+    if (r?.status === "generating" && r.written[form] < r.total[form] && s.questionIds.length < r.total[form] && Date.now() < deadlineOf(s)) {
+      throw new HttpError(409, "Some questions of this test are still being written. You can submit in a few minutes. Your answers are saved.");
+    }
+    // Every question of the form counts, not only the ones served: a question never reached scores zero.
+    // (Only when time is up or writing failed can one be missing here. There is nothing to score it against, so it is left out.)
+    // A question that failed a later check does not count.
+    const { sheet, crisis } = firstMarks(countedQuestions(await formQuestions(s.roleId, form), s.questionIds, r?.total[form] ?? FORM_SIZE[form]), answersOf(s) as AssessmentAnswers);
+    const submittedAt = new Date(), replace = await mayReplace(s);
+    const result = resultOf({ ...s, submittedAt, integrity }, sheet);
+    // Together: if saving fails, the test stays open and the learner can submit it again.
+    const done = await db().$transaction(async (tx) => {
+      await lockProfile(tx, who.userId); // first, as deleting one does
+      // Only with the answers that were scored above, so an answer saved meanwhile is not lost.
+      const { count } = await tx.testSession.updateMany({
+        where: { id: s.id, submittedAt: null, answers: { equals: s.answers as Prisma.InputJsonValue } },
+        data: { submittedAt, integrity, sheet: sheet as unknown as Prisma.InputJsonObject, marking: result ? "done" : "waiting" },
+      });
+      return count ? { saved: !!result && (await saveTestResult(tx, who.userId, s.roleId, result, replace)) } : null;
+    });
+    if (!done) continue;
+    if (s.form === "B") await markBaselineAgain(who.learnerId, s.roleId).catch(() => false); // for a re-test started before scoring changed
+    after(() => markWaiting(who));
+    const reply = crisis ? { reply: SAFE_REPLY.crisis } : {};
+    if (!result) return { waiting: true, ...reply };
+    if (done.saved && s.form === "A") startLessons(who.learnerId, s.roleId);
+    return { ...result, ...done, ...reply };
+  }
+  throw new HttpError(409, "Your last answer was still being saved. Try again.");
+}
+
+/** Marks everything of this learner that waits */
+const markWaiting = async (who: Marker) => { await Promise.all((await waitingTests(who.learnerId)).map((t) => markSession(t.id, who))); };
+
+/** GET /results: the saved results, and which tests still wait for marks. Asking also tries to mark those again. */
+export async function testResults(): Promise<TestResults> {
+  const who = await learnerId();
+  // First the waiting ones: a test marked between these two reads is then still named as waiting, and asked for again.
+  const waiting = await waitingTests(who.learnerId);
+  if (waiting.length) after(() => markWaiting(who));
+  return { waiting: waiting.map((t) => ({ roleId: t.roleId, form: t.form as Form })), results: await readResults(who.learnerId) };
 }

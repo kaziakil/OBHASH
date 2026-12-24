@@ -5,8 +5,8 @@ export const bothTestsDone = (baseline: AssessmentResult | null, reassessment: A
   !!baseline && !!reassessment && Date.parse(baseline.takenAt) <= Date.parse(reassessment.takenAt);
 
 /**
- * Whether learners may share a result by link. Keep it false until written answers are scored on quality, not length
- * (docs/planning/static-features/07-public-result-page.md). While it is false, no link can be made and none opens.
+ * Whether learners may share a result by link. Written answers are scored on quality since SCORING_VERSION 2, but
+ * opening it is the owner's decision (docs/planning/static-features/07-public-result-page.md). While it is false, no link can be made and none opens.
  * The privacy page, settings, assistant, docs, pricing and /verify change their text with it.
  */
 export const SHARING_OPEN: boolean = false;
