@@ -8,7 +8,7 @@ import type { SummaryReply } from "@/lib/cv/summary";
 import type { Tone } from "@/lib/cv/summary-check";
 import type { NameChoice } from "@/lib/uplift/shared";
 import type {
-  AssessmentInfo, AssessmentResult, CoachTask, InterviewAnswerResult, InterviewDelivery, InterviewList, InterviewMode, InterviewSession, Job, LearnerProfile, LearnerSkill, LearningPath, Order,
+  AssessmentInfo, AssessmentResult, CoachTask, InterviewAnswerResult, InterviewDelivery, InterviewList, InterviewMode, InterviewSession, Job, LearningPath, Order,
   OpenTest, Role, RoleDetail, Skill, TestQuestionResponse, TestSessionState, UpliftReport,
 } from "@/store/types";
 
