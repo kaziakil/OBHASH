@@ -21,7 +21,7 @@ The report is at `/accessibility/report`. The answers are in `app/accessibility/
 | ☐ | Attach proof: who tested with NVDA and VoiceOver | Team | Open. The team confirmed the tests on 22 Dec 2026 without a written record. The report says exactly that |
 | – | Attach proof: the outside review | Team | Not planned, self-assessed |
 | – | Have someone who did not write it read it | Expert | Not planned, self-assessed |
-| ☑ | Publish it and link it from `/accessibility` | Build | Linked under "Known limits". It is live after the next deploy |
+| ☑ | Publish it and link it from `/accessibility` | Build | Linked under "Known limits". Live since 24 Dec 2026 |
 | ☑ | Set a date to update it | Team | After each big release, as the page says |
 
 ## Answers

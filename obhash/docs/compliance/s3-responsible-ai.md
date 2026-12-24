@@ -1,6 +1,6 @@
 # S3: Responsible AI page
 
-**Status:** 🟡 Live since 24 Dec 2026 at `/responsible-ai`. The coach lock still has to be tried in a real test. Updated 24 Dec 2026.
+**Status:** 🟡 Live since 24 Dec 2026 at `/responsible-ai`. The coach lock was tried in a real test the same day. Updated 24 Dec 2026.
 
 **Why it helps us:** our main promise is a score earned without AI, so we should explain where AI is used and where it is not.
 
@@ -29,7 +29,7 @@
 
 **Finished when** the page is live and every sentence is true.
 
-**Still open:** the coach lock has not been tried with a real running test, only with a simulated answer from the server.
+**Coach lock:** tried with a real running test on the live site on 24 Dec 2026. Coach, assistant and CV rewrite were locked.
 
 ## Sources
 

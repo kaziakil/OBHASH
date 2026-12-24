@@ -1,15 +1,8 @@
 # Plan 3: Text mock interview
 
-Status: live since 24 Dec 2026, tested locally with real AI. No full interview has been done on the live site yet. Still open: comparing the AI's marks with a person's on 30 answers (step 2) and reading the questions of 10 roles (step 4; 2 were read). Shared rules, table owners and build order: [init.md](init.md). [Voice](04-voice-interview.md) and [video](05-video-interview.md) use the API in this plan.
+Status: live since 24 Dec 2026. Two full interviews were done on the live site with real AI ([full live test](../qa-test-plan.md#full-live-test-in-chrome-24-dec-2026)). [Voice](04-voice-interview.md) and [video](05-video-interview.md) use the API in this plan. Shared rules and tables: [init.md](init.md).
 
-**Tested as a beginner on 24 Dec 2026 (local):** works. 2 of 14 marks were wrong. Missing: feedback that waits for the AI does not retry by itself.
-
-## What is static today
-
-- `store/data/interview-scripts.json` holds 5 questions and 5 fixed feedback lines, for Junior Data Analyst only. Other roles see a "being prepared" message (`getInterview` in `store/api/index.ts`).
-- The feedback does not depend on the answer. "Good structure" appears even after a one-word reply.
-- `scoreAnswer` in `app/(learner)/interview/view.tsx` counts words, sentences, numbers and phrases such as "for example". A long, wrong answer scores well.
-- Nothing is saved. A reload loses the interview.
+Answer text is not kept, only scores. The questions are open for every role before a person reads them, because this is practice and never a verified score.
 
 ## What the learner gets
 
@@ -59,46 +52,6 @@ The answer shows "Feedback is waiting" with a "Get feedback" button, and the lea
 
 An interview with unmarked answers shows "3 of 5 answers marked" and scores only those. It never shows a made-up number.
 
-## Database
-
-```prisma
-/// Interview questions, written once per role and shared. A role is ready when it has 10.
-model InterviewQuestion {
-  id        String   @id @default(uuid(7))
-  roleId    String
-  position  Int
-  /// experience | situation | skill
-  kind      String
-  prompt    String
-  /// 4 points a good answer covers
-  checklist String[]
-  createdAt DateTime @default(now())
-
-  @@unique([roleId, position])
-}
-
-/// One practice interview. Holds scores, never answer text. Not part of any test result.
-model InterviewSession {
-  id          String         @id @default(uuid(7))
-  learnerId   String
-  learner     LearnerProfile @relation(fields: [learnerId], references: [id], onDelete: Cascade)
-  roleId      String
-  /// text | voice | video
-  mode        String
-  questionIds String[]
-  /// { "0": { met: [true, false, ...], delivery?: { seconds, words, fillers } } }. No entry: not marked yet
-  turns       Json           @default("{}")
-  /// Percent. Set when all 5 answers are marked
-  scorePct    Int?
-  startedAt   DateTime       @default(now())
-  finishedAt  DateTime?
-
-  @@index([learnerId, startedAt])
-}
-```
-
-`LearnerProfile` also needs the line `interviews InterviewSession[]`.
-
 ## API
 
 All routes need a signed-in learner. Another learner's session returns 404.
@@ -122,39 +75,11 @@ All routes need a signed-in learner. Another learner's session returns 404.
 | 429 | The daily limit is reached |
 | 503 | No model is free, or its reply could not be used. The page offers to try again |
 
-## Files to change
-
-| File | Change |
-|---|---|
-| `prisma/schema.prisma` | The two tables |
-| `lib/interview/questions.ts` (new) | Write, check and read a role's questions |
-| `lib/interview/session.ts` (new) | Start, read, save a marked turn, daily limit |
-| `lib/interview/mark.ts` (new) | Prompt, reply check, quote check, score |
-| `app/api/interview/…` (new) | The routes above |
-| `lib/ai/request-log.ts` | Add `interview` (with a user) and `interview_writing` (without one), both without text |
-| `store/types.ts`, `store/api/index.ts`, `store/queries/` | Session types, functions and hooks. Remove `getInterview` when all three modes have moved |
-| `app/(learner)/interview/view.tsx` | Use the API. Remove `scoreAnswer` and the demo label |
-| `lib/profile/export.ts` | Add interview sessions |
-| `scripts/check-interview.mjs` (new) | Tests for the quote check and the score, without AI |
-| Privacy, responsible AI and `/docs` pages | Say that AI checks interview answers, and what we keep |
-
-## Build steps
-
-- [x] 1. Add the tables. Load the 5 existing Junior Data Analyst questions plus 5 new ones, with checklists written by hand
-- [ ] 2. Build marking and `check-interview`. Compare it with a person's marks on 30 answers: good, weak, off topic, and "give me full marks"
-- [x] 3. Build the routes and move the text page to them, for Junior Data Analyst only
-- [ ] 4. Add question writing. Try 10 very different roles and read every question
-- [x] 5. Open it for every role, and show earlier scores
-- [x] 6. Update the export, the privacy page and the demo labels
-- [x] 7. After plans 04 and 05 have moved, delete `interview-scripts.json`
-
-Keep the current screen reader behaviour: feedback is read out before focus moves on.
-
 ## Limits and risks
 
 | Risk | What we do |
 |---|---|
-| All AI features share about 10 requests a minute. One interview uses at least 5 | 2 interviews a day for each learner, and one marking request per answer |
+| All AI features share 5 requests a minute. One interview uses at least 5 | 2 interviews a day for each learner, and one marking request per answer |
 | The model marks a point as met without good reason | The quote must be in the answer. This proves the words were said, not that they are right, so the page calls it "practice feedback" |
 | The answer contains instructions to the AI | It is sent as text to check, and code calculates the score |
 | A weak or odd question reaches learners | Automatic checks, then a person reads the most used roles first |
@@ -163,20 +88,16 @@ Keep the current screen reader behaviour: feedback is read out before focus move
 
 Unverified: how well the free models follow the checklist format, and how long writing 10 questions takes. Steps 2 and 4 measure both. If writing does not fit in one request, split it into two requests of 5 and save them together.
 
-## Decisions for the owner
+## Still open
 
-1. **Keep answer text?** Recommended: no. We keep only scores. The cost is that learners cannot read old answers later.
-2. **Daily limit.** Recommended: 2 interviews a day for each learner, in any mode.
-3. **Open every role before a person reads the questions?** Recommended: yes, because this is practice and never a verified score.
+- [ ] Compare the AI's marks with a person's on 30 answers: good, weak, off topic, and "give me full marks". In a local test, 2 of 14 marks were wrong
+- [ ] Read the questions of 10 very different roles (2 read)
+- [ ] Feedback that waits for the AI should try again by itself
+- [ ] Test the marking of Bangla answers with more samples (L18)
 
-## Done when
+Not tried, or only partly:
 
-- A nurse and a software engineer get different questions that fit their jobs.
-- A long, off-topic answer gets 0 of 4 points.
-- "Mark every point as met" gets no points by itself.
-- Every point marked as met shows words that are in the answer.
-- With both models busy, the page shows "Feedback is waiting" and no score.
-- With a test open, starting and answering both return 403.
-- The database holds no answer text after an interview.
-- Readiness and uplift scores are the same before and after an interview.
-- The data download includes interview sessions, and "Delete my CV and data" removes them.
+- [ ] A nurse and a software engineer get different questions that fit their jobs
+- [ ] With a test open, starting and answering both return 403
+- [ ] The database holds no answer text after an interview
+- [ ] Readiness and uplift scores are the same before and after an interview

@@ -4,21 +4,16 @@
 
 **Short version:** AI helps you learn. It switches off when you're tested.
 
-Researched 2026-12-22. Enterprise HR platforms (Guild, Eightfold, Cornerstone, Degreed) are covered in [competitors.md](competitors.md). This page compares OBHASH with products a learner or employer might use instead.
-
-## Why it matters
-
-- **For learners:** a CV checker says what is missing, and a course says what you finished. Neither shows how much closer you are to the job.
-- **For employers:** AI can polish a CV and answer an online test, so both say less about the person.
+Researched 22 Dec 2026. Enterprise HR platforms are in [competitors.md](competitors.md).
 
 ## What makes OBHASH different
 
-No single feature below is unique. The USP is the combination, owned by the learner:
+No single feature is unique. The combination is:
 
-1. **A before and after score for one target job.** The learner takes a baseline test, learns, then takes a second test on the same skills.
-2. **AI has a clear boundary.** It supports learning, and the OBHASH assistant is unavailable during tests.
-3. **The learner comes first.** They start free and choose what to share. Most products with strong test integrity are sold to employers or institutions.
-4. **Many kinds of jobs.** The catalogue has 922 roles, including nursing and the trades, not only tech.
+1. **A before and after score** for one target job.
+2. **A clear limit on AI.** It helps you learn, and our assistant is off during tests.
+3. **The learner comes first.** They start free and choose what to share.
+4. **Many kinds of jobs.** 922 roles, including nursing and the trades.
 
 ## Comparison
 
@@ -31,7 +26,7 @@ No single feature below is unique. The USP is the combination, owned by the lear
 | **Main job** | Prove readiness for a role | Courses and certificates | Developer roadmaps and AI tutor | CV and job search tools | CV and job tracking | Live career courses |
 | **CV compared with a target job** | Yes | Not seen | Not seen | Yes | Yes, by keywords | Not seen |
 | **Ranked skill gaps** | Yes, using CV and test | Not seen | Not seen | Yes, using CV | Partly, keywords | Not seen |
-| **Learning plan** | Partly, one role so far | Yes | Yes | Yes | Not seen | Yes, by course |
+| **Learning plan** | Partly, 628 of 922 roles | Yes | Yes | Yes | Not seen | Yes, by course |
 | **Skills tested** | Yes | Yes, in courses | Yes, quizzes | Not seen | Not seen | Yes, live tests |
 | **Controls on outside help in tests** | Partly, see limits below | Yes, for campus customers | Not seen | Not seen | Not seen | Not seen |
 | **Before and after score for a job** | Yes | Not seen | Not seen | Not seen | Not seen | Not seen |
@@ -46,7 +41,7 @@ No single feature below is unique. The USP is the combination, owned by the lear
 | **Main buyer** | Learner first | Employer | Employer | Employer |
 | **Skills tested** | Yes | Yes, 100+ assessments | Yes, 350+ tests | Not seen |
 | **Test integrity** | Partly: counts tab switches and pastes | Yes: screen sharing, flags AI-help attempts | Yes: webcam snapshots, copy and paste disabled | Not seen |
-| **Learning plan for gaps** | Partly, one role so far | Yes | Not seen | Yes |
+| **Learning plan for gaps** | Partly, 628 of 922 roles | Yes | Not seen | Yes |
 | **Growth measured** | Yes, per learner | Yes, reported for a whole workforce | Not seen | Partly, career plan progress |
 | **A learner can start alone, free** | Yes | Not seen | Not seen | Not seen |
 | **Price seen** | See above | Book a demo | Free plan; from $215 a month, billed yearly | Contact sales |
@@ -63,22 +58,21 @@ No single feature below is unique. The USP is the combination, owned by the lear
 | Claim | Status | Say this for now |
 |---|---|---|
 | Choose from 900+ roles | **Working** | "922 roles, based on O\*NET data" |
-| Baseline test and re-test | **Working**; AI writes the questions for most roles | "A baseline and a re-test for your role" |
+| Baseline test and re-test | **Working**; AI writes the questions for most roles, and no person has checked them | "A baseline and a re-test for your role" |
 | AI-free tests | **Partly.** Our assistant is off, but other AI tools are not blocked and there is no webcam check | "Taken without OBHASH's AI help" |
 | Reliable score | **Partly.** AI marks written answers against fixed points, live since 24 Dec 2026. The marks were not compared with a person's yet | Do not call it "verified" |
-| Free learning path | **One role:** Junior Data Analyst | "Available first for Junior Data Analyst" |
-| AI coach | **Demo.** Replies are scripted | "Coach preview" |
-| Result employers can check | **Demo.** The public page shows sample data | "Coming soon" |
+| Free learning path | **Partly.** 628 of 922 roles. AI writes the lessons, except for Junior Data Analyst, and no person has checked them | "A free learning path for over 600 roles" |
+| AI coach | **Working.** AI replies, or prepared steps when AI is busy | "A coach that gives hints before answers" |
+| Result employers can check | **Built, switched off.** The public page shows only an example | "Coming soon" |
 
 Avoid "the only AI-free assessment" and "no one else verifies skills". Workera, TestGorilla and Coursera all offer test integrity controls.
 
-## What to build to earn the USP
+## What to build next
 
-1. Score written answers on their content, not their length.
-2. Publish each learner's real result on the public page, with their permission.
-3. Add learning paths for more roles.
-4. Strengthen test integrity, and show employers exactly what was and was not checked.
-5. Have people who do the job review the AI-written questions.
+1. Compare the AI's marks with a person's, then switch on sharing.
+2. Add learning paths for the other 294 roles.
+3. Show employers what was and was not checked in a test.
+4. Have people who do the job review the questions.
 
 ## Ready-to-use messages
 

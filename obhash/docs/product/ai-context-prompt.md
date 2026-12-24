@@ -11,11 +11,11 @@ Main flow:
 3. `/chat`: signed-in home, a chat with the assistant
 4. `/assessment/check`, then `/assessment`: AI-free baseline test
 5. `/readiness`: readiness score and ranked skill gaps
-6. `/path` and `/coach`: learning modules and practice
+6. `/path` and `/coach`: lessons with a quick check, and practice
 7. `/reassess`: second AI-free test
-8. `/uplift`: before and after report, shareable at `/verify/[id]`
+8. `/uplift`: before and after report. Sharing at `/verify/[id]` is built but switched off
 
-A learner can choose any of 922 roles from O*NET. AI writes the test questions for a role when someone first chooses it. Only `junior-data-analyst` has a handwritten test, a learning path and coach scripts.
+A learner can choose any of 922 roles from O*NET. 308 roles have a baseline test prepared ahead of time. AI writes the baseline for the other roles when someone first chooses them, and the re-test. 628 roles have a learning path. Only `junior-data-analyst` has a handwritten test and handwritten lessons.
 
 # Stack
 
@@ -39,19 +39,23 @@ app/
   page.tsx                    landing page
   sign-in/, onboarding/       entry flow
   (learner)/                  signed-in pages, wrapped by LearnerShell
-  verify/, docs/, pricing/, contact/, privacy/, terms/, accessibility/   public pages
+  verify/, docs/, pricing/, contact/, privacy/, terms/, accessibility/, responsible-ai/, security/   public pages
   manifest.ts                 lets people add OBHASH to a home screen
   api/
     auth/[...path]/route.ts   Neon Auth handler
     assistant/route.ts        streaming assistant chat
     cv/route.ts               CV text in, structured profile and skills out
     cv/file/route.ts          upload, download and delete the original CV file
+    cv/consent/, cv/summary/  consent record, AI summary for the CV builder
     profile/, account/        saved profile, export, close account, saved-chats switch
     roles/, skills/           role search, role details, skill list
     assessment/               question writing, test sessions, answers, scoring
+    path/, coach/, interview/ lessons and progress, coach replies, mock interviews
+    uplift/, portfolio/       uplift report and its sharing, work samples
+    job-matches/              job matches, off while JOB_SOURCE is empty
     reminders/                study reminder settings and test notification
     contact/route.ts          contact form
-    jobs/                     scheduled jobs: ai-logs (daily), import-jobs (daily, off while JOB_SOURCE is empty), reminders (hourly)
+    jobs/                     scheduled jobs: ai-logs, questions and links (daily), import-jobs (daily, off while JOB_SOURCE is empty), reminders (hourly)
 components/
   ui/                         shadcn primitives
   app/                        learner shell, assistant, CV reader, shared app UI
@@ -63,7 +67,9 @@ lib/
   prisma.ts                   database client
   profile/                    saves, loads, exports and deletes the learner's data
   roles/, skills/             role search and skill matching
-  assessment/                 writes questions, runs and scores tests on the server
+  assessment/                 writes and checks questions, runs and scores tests on the server
+  path/, coach/, interview/   lessons and progress, coach, mock interviews
+  uplift/, portfolio/, jobs/  uplift report, work samples, job adverts
   ai/, bigquery/              AI rate limit, request log, daily copy to BigQuery
   reminders/                  schedule, push notifications, browser side
   cron.ts                     checks that a job was started by Vercel
@@ -90,8 +96,8 @@ Each learner route has a small `page.tsx` that exports `instant = false` and ren
 
 # Data flow
 
-- **In the database:** profiles, skills, target role, CV details, test sessions, test results, reminders, roles, skill list, test questions, contact messages and AI request logs. The schema is `prisma/schema.prisma`, explained in `docs/technical/database-schema.md`.
-- **App data:** `store/queries` hooks → `store/api` → our API, or `store/data/*.json` for orders and the sample uplift report. Screens never import the JSON or call `store/api` directly.
+- **In the database:** profiles, skills, target role, CV details, test sessions, test results, lessons and progress, coach use, interviews, portfolio, uplift reports, reminders, roles, skill list, test questions, contact messages and AI request logs. The schema is `prisma/schema.prisma`, explained in `docs/technical/database-schema.md`.
+- **App data:** `store/queries` hooks → `store/api` → our API, or `store/data/*.json` for orders and a short skill list. `/docs` also reads an example uplift report from there. Screens never import the JSON or call `store/api` directly.
 - **Learner state:** the Zustand store in the browser. `lib/profile/sync.ts` saves the profile part to the account. Learning progress, reflections and portfolio items are saved to the account through their own routes. Most settings stay in one browser. Progress is kept separately for each role.
 - **Tests:** they run on the server. It keeps the clock, sends one question at a time, never sends the answer key, and scores the test.
 - **Scores:** readiness is 40% CV skill match and 60% baseline test (`lib/scoring.ts`).
@@ -107,7 +113,7 @@ Each learner route has a small `page.tsx` that exports `instant = false` and ren
 # AI
 
 - Assistant and question writing: `nvidia/nemotron-3.5-lightning-free`, with `recursive/flint-v1.1` as the fallback. CV reading: `inference-net/schematron-v2-turbo`, then Nemotron. The free models share a limit of requests a minute, kept in the database (`lib/ai/rate-limit.ts`).
-- **Question writing:** 18 questions for the baseline and 18 for the re-test, written in the background and shared by everyone with that role. Nobody checks the answer keys yet.
+- **Question writing:** 18 questions for the baseline and 18 for the re-test, written in the background and shared by everyone with that role. AI answers each question again without seeing the key (`lib/assessment/blind-check.ts`), and learners can report a question. No person checks the answer keys yet.
 - **Logging:** basic facts about each AI request go to Neon. The newest assistant message and reply are saved for up to 60 days, unless the learner turns this off. Then the basic facts are kept without the account ID.
 - **Assistant:** the browser sends the messages and a summary of the learner. Tools have no server `execute`: the browser shows an Approve or Decline card and acts only after approval. Server code also hides model and vendor names from replies.
 - **CV reading:** text is extracted in the browser and sent after consent. The server checks its own record of the consent first (`lib/cv/require-consent.ts`): the saved profile, or during sign-up a signed cookie (`lib/cv/consent-proof.ts`). The model returns data through one tool call, which the server cleans. The original file is kept only if the learner ticks a separate box. The learner reviews the skills before they are saved.

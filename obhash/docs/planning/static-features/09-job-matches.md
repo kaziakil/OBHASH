@@ -1,30 +1,19 @@
 # Plan 9: Job matches
 
-Status: the code is live since 24 Dec 2026, but **switched off** until a source agrees in writing: `/jobs` shows "not found". Tested only locally, with made-up adverts. Shared rules and build order: [init.md](init.md).
+Status: the code is live since 24 Dec 2026, but **switched off** until a source agrees in writing. `/jobs` shows "not found". Tested only locally, with made-up adverts. Shared rules and tables: [init.md](init.md).
 
-**Tested on 24 Dec 2026 (local):** properly off.
-
-**In short:** hide `/jobs` now. Bring it back when one job source has agreed in writing. A daily job then saves its adverts, our own code finds the skills in them, and each learner sees them ranked.
+**In short:** a daily job saves the adverts of one source, our own code finds the skills in them, and each learner sees them ranked.
 
 ## How to switch it on
 
 1. Get the source's written yes, and record it and its rules in this file.
 2. Run its adapter against the real source once and check the result. `lib/jobs/sources/remotive.ts` was written from Remotive's public page and has never called Remotive.
-3. Check `skillsInText()` by hand on 50 real adverts (step 3 below).
+3. Check `skillsInText()` by hand on 50 real adverts (step 2 below).
 4. Set `JOB_SOURCE=remotive` on Vercel and redeploy. `lib/jobs/open.ts` lists the names it accepts.
-5. Update `/docs` and `/responsible-ai` ("Job matches: fixed rules put these in order"), and [feature-flows.md](../../product/feature-flows.md).
+5. Update `/docs` and `/responsible-ai` ("Job matches: fixed rules put these in order"), and [user-flow.md](../../product/user-flow.md).
 
 The switch opens the menu link, the page, the assistant's link and the import together, so the week of watching the import first needs a preview deployment with its own database.
 To switch it off, empty `JOB_SOURCE` and redeploy. Saved adverts are then hidden but stay in the table: delete them with `DELETE FROM "Job"` if the source asks.
-
-## What was static
-
-- `store/data/jobs.json` holds made-up jobs at made-up companies. `getJobs()` in `store/api/index.ts` returns them to everyone.
-- "Posted 2 days ago" is fixed text, so it never gets older.
-- `app/(learner)/jobs/view.tsx` ranks the jobs in the browser by the share of skills the learner has. This part is real.
-- There is no link to an advert, so a learner cannot apply.
-- "Ask about this job" is scripted. It looks for words such as "apply" or "why" and fills in a sentence.
-- `/docs` counts these jobs as "sample job posts" (`components/docs/docs-sections.tsx`).
 
 ## What the learner gets
 
@@ -71,41 +60,13 @@ So add `skillsInText()` to the same file:
 
 ### Ranking
 
-- Match = skills the learner has / skills found in the advert, as today. `useMySkills()` keeps deciding what counts as having a skill.
+- Match = skills the learner has / skills found in the advert. `useMySkills()` decides what counts as having a skill.
 - On equal matches: more skills shared with the target role first, then the newest.
 - The page says "3 of 5 skills we found in the advert", because the advert may ask for more.
 
 ### "Ask about this job"
 
 Remove the box. "Why this match" already gives the same facts, and a real chat would use the few free AI requests the assistant needs.
-
-## Database
-
-```prisma
-/// A job advert from an outside source. Written only by the import job. Holds no learner data.
-model Job {
-  id          String   @id @default(uuid(7))
-  /// Adapter name, such as "remotive"
-  source      String
-  /// The advert's ID at the source
-  sourceId    String
-  title       String
-  company     String
-  location    String
-  /// The advert on the source's site
-  url         String
-  /// Skill ids found by our code. Not a foreign key, like LearnerSkill.skillId
-  skillIds    String[]
-  postedAt    DateTime
-  lastSeenAt  DateTime
-  /// Good runs in a row that did not include it. Deleted at 3
-  missedRuns  Int      @default(0)
-  createdAt   DateTime @default(now())
-
-  @@unique([source, sourceId])
-  @@index([postedAt])
-}
-```
 
 ## API
 
@@ -115,32 +76,6 @@ model Job {
 | `GET /api/job-matches` | Signed-in learner | Returns up to 200 current jobs with their skills. The browser ranks them, so no learner data is sent |
 
 `app/api/jobs/` already holds the background jobs, so the learner route has another name.
-
-## Files to change
-
-| File | Change |
-|---|---|
-| `components/app/learner-shell.tsx` | Take "Job matches" out of the menu, then put it back |
-| `lib/assistant/tools.ts`, `app/api/assistant/route.ts` | Same for the assistant's page list and page guide |
-| `app/(learner)/jobs/page.tsx` | Return "not found" while there is no source |
-| `components/docs/docs-sections.tsx` | Remove the sample job count and the `jobs.json` import |
-| `prisma/schema.prisma` | Add `Job` |
-| `lib/jobs/import.ts`, `lib/jobs/sources/<name>.ts` | New: the import and one adapter |
-| `lib/skills/match.ts` | Add `skillsInText()` |
-| `app/api/jobs/import-jobs/route.ts`, `app/api/job-matches/route.ts` | New routes |
-| `vercel.json` | One daily cron |
-| `store/api/index.ts`, `store/types.ts` | `getJobs()` calls the API. `Job` gets `url`, `source` and a real date |
-| `app/(learner)/jobs/view.tsx` | Advert link, source name, real dates, empty state. Remove the chat box and `DemoBadge` |
-| `store/data/jobs.json` | Delete |
-
-## Build steps
-
-- [x] **1. Hide it.** Remove `/jobs` from the menu, the assistant and `/docs`, close the page and delete `jobs.json`. This can ship today
-- [ ] **2. Get permission.** Write to the source. Save the answer and its rules in this file. Stop here without a yes
-- [ ] **3. Test the skill finder.** `skillsInText()` is added, with a script of short made-up lines (`npm run check:advert-skills`). Still to do: run it on 50 real adverts. Check by hand that at least 9 of 10 skills found are right
-- [ ] **4. Import.** Built: table, adapter, route and cron, all off. The page stays hidden. Watch it for a week
-- [ ] **5. Open the page.** The page is built. The switch puts `/jobs` back in the menu and the assistant
-- [ ] **6. Update the docs:** `/docs`, [feature-flows.md](../../product/feature-flows.md), the QA plan and [todo.md](../todo.md)
 
 ## Limits and risks
 
@@ -152,20 +87,10 @@ model Job {
 | Suspicious adverts | Use sources that check their adverts, and link only to the source's domain. We do not check employers ourselves |
 | The import breaks without anyone noticing | Log the counts, as the reminders job does. Hide jobs not seen for 7 days |
 
-## Decisions for the owner
+## Still open
 
-1. **Hide `/jobs` until a real source exists?** Recommended: yes. The docs already say this.
-2. **Which source first?** Recommended: Remotive, if it agrees in writing.
-3. **Should the page need sign-in?** Recommended: yes, since matching needs the learner's skills. If the source refuses, show a public list without matching, or choose another source.
-4. **Remove "Ask about this job"?** Recommended: yes.
-
-## Done when
-
-- [x] No made-up job or company appears anywhere in the app or on `/docs`
-- [ ] The source's written permission is recorded here
-- [x] Every job names its source and opens the original advert
-- [x] Running the import twice adds nothing new, and a failed fetch deletes nothing
-- [x] The import route answers 401 without the secret
-- [x] An advert with HTML or a script in its title shows as plain text
-- [x] A learner with 3 of an advert's 5 found skills sees 60% and the 2 missing skills
-- [x] A job removed at the source is gone from `/jobs` after 3 daily runs
+- [ ] **1. Get permission.** Write to the source (Remotive first). Record the answer and its rules in this file. Stop here without a yes
+- [ ] **2. Test the skill finder** on 50 real adverts. At least 9 of 10 skills found must be right. `npm run check:advert-skills` covers only short made-up lines
+- [ ] **3. Switch on the import,** and watch it for a week with the page hidden
+- [ ] **4. Open the page.** The switch puts `/jobs` back in the menu and the assistant
+- [ ] **5. Update the docs:** `/docs`, [user-flow.md](../../product/user-flow.md), the QA plan and [todo.md](../todo.md)

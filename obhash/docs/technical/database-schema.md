@@ -2,7 +2,7 @@
 
 The Neon Postgres tables that OBHASH uses, as of 24 Dec 2026. The source is `prisma/schema.prisma`: if they differ, trust that file. Neon Auth keeps users and sessions in its own `neon_auth` schema, and Prisma never manages those tables.
 
-All 13 migrations are on production. The last two, `20261223150000_study_reminders` and `20261223191303_static_features`, were run on 24 Dec 2026.
+There are 16 migrations. The first 13 are confirmed on production. The last three, `20261224033944_mark_written_answers`, `20261224040243_question_checks` and `20261224070000_lesson_checks`, came later on 24 Dec 2026: check them with `npx prisma migrate status`.
 
 ## Diagram
 
@@ -368,17 +368,65 @@ erDiagram
 - `authUserId` is the Neon Auth user ID. It has no foreign key, so Prisma leaves the auth tables alone.
 - `targetRoleId` and `LearnerSkill.skillId` have no foreign key either, so loading roles and skills again never touches learner data.
 - Deleting a profile also deletes its skills, tests, results, reminders, devices, portfolio, lesson progress, coach use, interviews and uplift reports.
-- Skill gaps are not stored.
+- Skill gaps are not stored. They are worked out from the role's skills, the learner's skills and the latest result (`lib/scoring.ts`).
 - `cvConsentAt` and `cvConsentVersion` come from the server's own record of the consent. During sign-up that is a signed cookie, copied at the first save. An empty version means there was no proof, so the learner is asked again.
 - `cvFile` is filled only if the learner chose to keep the file. Older profiles can have one without that choice.
 - `TestSession.marking` is `waiting` while AI still has to check written answers. The `TestResult` is made when all are checked, so a half-marked score is never saved. `sheet` holds the points of each question.
 - `TestResult.scoringVersion` says how it was scored. Results with different versions are never compared: an older baseline is marked again when the re-test starts (`lib/assessment/mark.ts`).
 - `TestResult.integrity` holds `{ tabSwitches, pastes }`. Older rows also hold an unused `webcam` value.
-- `AiRequestLog.authUserId` is empty when saving chats is switched off, without a saved profile, for question writing, and after "Delete my CV and data". They are worked out from the role's skills, the learner's skills and the latest result (`lib/scoring.ts`).
+- `AiRequestLog.authUserId` is empty when saving chats is switched off, without a saved profile, for shared work (writing questions, lessons and interviews, and checking questions), and after "Delete my CV and data".
 
 ## Not in the database
 
 - **In the browser only:** most settings.
-- **Static JSON in `store/data/`:** orders and the example uplift report.
+- **Static JSON in `store/data/`:** orders, the example uplift report on `/docs`, and a short skill list.
 - **Seed files:** the Junior Data Analyst test (`data/tests/`) and lessons (`data/lessons/`). The app reads them from the database.
 - **Vercel Blob:** the original CV files.
+
+## Protecting production
+
+`.env` points at the live Neon database, so a careless local command can change live data. `prisma migrate dev` may even offer to reset it.
+
+1. Develop against a local Postgres 18. Put its address in `.env.local`, which is read before `.env`.
+2. Create migrations locally with `npm run db:migrate`. The live database only ever gets `npm run db:deploy`.
+3. The seed scripts stop when the host is not local, unless you add `--confirm-production`.
+4. Never touch the `neon_auth` schema.
+5. Create a Neon backup branch before each live migration. The free plan keeps only 6 hours of history.
+
+**Rolling back:** redeploy the previous version. New tables can stay, because old code ignores them.
+
+## Where the role data comes from
+
+O*NET 31.1, as JSON files from `https://www.onetcenter.org/dl_files/database/db_31_1_json/`. The server is slow, and large files can time out.
+
+| Command | Makes |
+|---|---|
+| `node scripts/onet-skills.mjs [folder]` | `data/onet-skills.json` |
+| `node scripts/onet-roles.mjs <folder>` | `data/onet-roles.json`: 922 roles, each with 5 to 8 skills and its main tasks |
+| `npm run db:seed` | Loads both files into the database. It never writes to learner tables |
+
+Good to know:
+
+- Knowledge and skills are kept when their importance is 3.5 or more and O*NET has not marked them as unreliable.
+- Software has no importance score in O*NET. It is kept when it is "in demand" or "hot". Never invent a score for it.
+- O*NET describes US jobs. Use it as a guide to skills, not to local demand or pay.
+
+### Licence
+
+O*NET data is CC BY 4.0. We may use and change it, but must credit it, link the licence and say that we changed it. `components/app/onet-credit.tsx` holds the required text. Show it wherever role data is shown.
+
+## Google sign-in
+
+Status: live. Neon Auth is managed Better Auth, marked Beta in the Neon docs. The code is in `lib/auth/`, `app/api/auth/[...path]/route.ts` and `app/sign-in/page.tsx`. It uses the package `@neon/auth`.
+
+| Setting | Value |
+|---|---|
+| `NEON_AUTH_BASE_URL` | The Auth URL from the Neon console (project `obhash`, branch `production`) |
+| `NEON_AUTH_COOKIE_SECRET` | 32 or more characters, made with `openssl rand -base64 32` |
+
+### Still to confirm in the Neon console
+
+- [ ] **Our own Google client** instead of Neon's shared keys, which are for development only. Its redirect address is `{NEON_AUTH_BASE_URL}/callback/google`
+- [ ] **Trusted domains:** the live domain is listed
+- [ ] **Google only:** other ways to sign in are off
+- [ ] **Localhost:** "Allow Localhost" is on only if local sign-in needs it

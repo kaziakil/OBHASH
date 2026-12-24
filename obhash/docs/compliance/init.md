@@ -10,7 +10,7 @@ The S numbers are the order to work in. The exception is S8, which goes with the
 |---|---|---|---|---|---|
 | [S1: WCAG 2.1 AA](s1-wcag-2.1.md) | 🟡 Partly | All 20 problems fixed in the code. 4 final checks open | Scan the live site again | Build, Team | "Designed for WCAG 2.1 AA" |
 | [S2: GDPR](s2-gdpr.md) | 🟡 Partly | 1 of 20 done, 16 partly, 3 open | Choose AI models that don't train on our data | Team, Build, Expert | "Working towards GDPR" |
-| [S3: Responsible AI page](s3-responsible-ai.md) | 🟡 Partly | All 8 points written. Live since 24 Dec 2026 | Try the coach lock during a real test | Build, Team | A "How we use AI" link. No claim of outside review |
+| [S3: Responsible AI page](s3-responsible-ai.md) | 🟡 Partly | All 8 points written. Live since 24 Dec 2026 | Update it when a model or the scoring changes | Build, Team | A "How we use AI" link. No claim of outside review |
 | [S4: Security page](s4-security-page.md) | 🟡 Partly | 6 of 9 steps. Live since 24 Dec 2026 | Send a test report. Name a backup person | Team, Build | Nothing until a test report is answered |
 | [S5: OWASP ASVS level 1](s5-owasp-asvs.md) | ❌ Missing | 0 of 17 areas checked | Check the first area | Build | Nothing yet |
 | [S6: WCAG 2.2 AA](s6-wcag-2.2.md) | ✅ Done | 6 of 6 checks passed our own test | Check again when a page gets a new sticky bar, pop-up, form or small button | Build | "Designed for WCAG 2.2 AA" |

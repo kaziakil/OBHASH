@@ -32,7 +32,7 @@ data/onet-roles.json  ->  data/question-prompts/<role id>.md  ->  data/questions
 
 ## What each role needs
 
-For now, 20 questions: test A (the first test). Test B (the re-test) adds 20 more later, and a role needs it before learners can take a re-test. `software-engineer.json` already has both. In each test:
+For now, 20 questions: test A (the first test). Test B (the re-test) is not needed in these files, because AI writes it in the app. `software-engineer.json` already has both. In each test:
 
 | Type | Number | Points each |
 |---|---|---|

@@ -1,19 +1,12 @@
-main competition url: https://cloudcampbd.com/ai-builders-congress
-our project name: Obhash
-our project domain: LearnSphere AI
-our project challenge: skillbridge
+# Competition brief
 
-# Event basics (source: competition page, fetched 2026-12-12)
+From the [competition page](https://cloudcampbd.com/ai-builders-congress), read 12 Dec 2026. Our project: OBHASH. Domain: LearnSphere AI. Challenge: SkillBridge.
+
+## Event
 - International AI Builders Congress 2026, hosted by CloudCamp Bangladesh
 - Congress day: Dec 26, 2026, Daffodil International University, Dhaka (7:00 AM registration; 9:00–11:00 AM pre-judging round)
 - 11 domains, 55 challenges (5 per domain)
-
-## Phases
-| # | Phase | Dates | Status |
-|---|-------|-------|--------|
-| 1 | Idea to Unicorn: preliminary submission | Jul 1 – Nov 21, 2026 | Completed |
-| 2 | Zero to Launch: preliminary submission | Nov 20 – Nov 30, 2026 | Completed |
-| 3 | Congress Day | Dec 26, 2026 | Upcoming |
+- Both preliminary submissions are finished; Congress Day is the last phase
 
 ## Our track: LearnSphere AI
 "Adaptive, inclusive, scalable learning and career systems aligned to real employment outcomes."
@@ -68,14 +61,3 @@ Challenges in this domain: AI Teacher, Career Navigator, **SkillBridge (ours)**,
 - Real-World Impact: 0–5 weak/unclear; 6–10 localized benefit; 11–15 national relevance, measurable outcomes; 16–20 high social return with documented ethical safeguards
 - Scalability: 0–3 demo-only; 4–7 early scaling strategy; 8–10 clear deployment pathway and global collaboration readiness
 - Presentation: 0–3 unclear; 4–7 clear, moderate structure; 8–10 compelling, data-driven, investor-ready
-
-## Tracking checklist (self-score 0 to max; update as we build)
-| Criterion | Max | Current | Notes / evidence to show |
-|-----------|-----|---------|--------------------------|
-| Innovation | 20 | | |
-| Technical Execution | 20 | | |
-| Business Model | 20 | | |
-| Real-World Impact | 20 | | |
-| Scalability | 10 | | |
-| Presentation | 10 | | |
-| **Total** | **100** | | |

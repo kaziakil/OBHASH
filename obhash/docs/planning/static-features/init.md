@@ -1,8 +1,8 @@
 # Static features: plans to make them real
 
-Status: plans 1 to 11 are live since 24 Dec 2026, with migration `20261223191303_static_features`. Two are switched off on purpose: sharing a result (plan 7) and job matches (plan 9). Each plan's status line says what is still open. All were tested as a beginner on 24 Dec 2026: [test report](../test-report-2026-12-24.md).
+Status: plans 1 to 11 are live since 24 Dec 2026, with migration `20261223191303_static_features`. Two are switched off on purpose: sharing a result (plan 7) and job matches (plan 9). Each plan ends with what is still open. All were tested as a beginner on 24 Dec 2026, and most of them on the live site the same day ([full live test](../qa-test-plan.md#full-live-test-in-chrome-24-dec-2026)).
 
-One file for each static feature in [todo.md](../todo.md). This page holds the build order and the rules they share.
+One file for each static feature. Open tasks are in [todo.md](../todo.md). This page holds the build order and the rules they share.
 
 ## Plans, in build order
 
@@ -10,7 +10,7 @@ One file for each static feature in [todo.md](../todo.md). This page holds the b
 |---|---|---|
 | 1 | [Junior Data Analyst test questions](06-junior-data-analyst-test.md) | Nothing |
 | 2 | [Sample uplift report](08-uplift-report.md) | 1 |
-| 3 | [Public result page](07-public-result-page.md) | 2, and AI marking of written answers ([todo.md](../todo.md), step 3) |
+| 3 | [Public result page](07-public-result-page.md) | 2, and AI marking of written answers (live, not yet compared with a person's marks) |
 | 4 | [Portfolio sample items](11-portfolio.md) | Nothing |
 | 5 | [CV builder](10-cv-builder.md) | 4 |
 | 6 | [Learning path](01-learning-path.md) | 1 |
@@ -22,17 +22,7 @@ One file for each static feature in [todo.md](../todo.md). This page holds the b
 
 **Ignored for now** (owner, 24 Dec 2026): [Plans, checkout and purchase history](12-plans-and-checkout.md) and [Agent access](13-agent-access.md). Their plans are kept, but nothing is scheduled.
 
-## Fix these first
-
-Each one is small, needs no database change, and corrects something the app gets wrong today.
-
-- [x] The share link on `/uplift` always opens the sample learner's result, even from a learner's own report ([plan 7](07-public-result-page.md), step 1)
-- [x] Every learner's CV and portfolio includes 3 sample projects, two marked "Verified" ([plan 11](11-portfolio.md), step 1)
-- [x] The video interview page says audio never leaves the browser. In some browsers it does ([plan 5](05-video-interview.md), step 1)
-- [x] `/path` says its links are checked, but nothing checks them ([plan 1](01-learning-path.md), step 1)
-- [x] `/jobs` shows made-up jobs ([plan 9](09-job-matches.md), step 1)
-
-## Tables each plan adds
+## Which plan owns which table
 
 A plan may use another plan's table, but only its owner defines it.
 
@@ -52,7 +42,7 @@ A plan may use another plan's table, but only its owner defines it.
 
 - **Data flow:** screen, then hook in `store/queries`, then function in `store/api`, then route in `app/api`. Keep the function names in `store/api/index.ts`, so screens change little.
 - **Access:** every route calls `requireLearner()` and checks input with zod. The one exception is `/api/mcp` in plan 13, which makes the same checks from a key. A learner reaches only their own rows. Learner tables link to `LearnerProfile` with `onDelete: Cascade`.
-- **AI models:** free models only, chosen with `pickModel()`. Each is limited to 5 requests a minute for the whole app, so 10 in total. Every AI feature needs a daily limit per learner and a useful fallback when no model is free.
+- **AI models:** free models only, chosen with `pickModel()`. The main one is limited to 5 requests a minute for the whole app, and learners never wait for the second one (Flint). Every AI feature needs a daily limit per learner and a useful fallback when no model is free.
 - **AI input:** send learner text only through `textForAi()`, and check it with `concernIn()` first. Refuse AI help while `hasOpenTest()` is true.
 - **AI output:** code checks the reply and calculates every score. AI never sets a score.
 - **AI logs:** add the feature to `AiLogEntry` in `lib/ai/request-log.ts`. Save basic facts only, not the text.

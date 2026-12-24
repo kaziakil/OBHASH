@@ -1,14 +1,12 @@
 # S9: SOC 2
 
-**Status:** 🟡 Partly. The rules are written and the automatic checks are built. The steps only a person can do are open. Updated 23 Dec 2026.
+**Status:** 🟡 Partly. Rules are written and checks are built, but the GitHub checks are off (see CC4). Updated 24 Dec 2026.
 
-**What this is:** our own control programme, built on the SOC 2 criteria. We have no outside auditor, so our own assessment is final. We follow the standard to protect people's data, not to get a report.
+**What this is:** our own security controls, based on the SOC 2 criteria, with no outside auditor. **Never say** we have a SOC 2 report, are certified or are compliant. Only an independent CPA firm can write that report.
 
-**What we can say:** "We run our own security controls, based on the SOC 2 criteria." Never say that we have a SOC 2 report, are certified or are compliant. Only an independent CPA firm can write a SOC 2 report.
+**Our period:** starts 23 Dec 2026, first review 23 Mar 2027, ends 22 Jun 2027. It is a Type 2 period: the controls must also work over time. Until it ends, say only that it is running.
 
-**Type 2** means that the controls also worked over a period, usually 3 to 12 months. **Our period starts on 23 Dec 2026.** The first review is on 23 Mar 2027 and the period ends on 22 Jun 2027. Until then we can only say that it is running.
-
-**The repository is public.** Never write secrets, personal data, access lists or the details of an open weakness here. Those go in the project owner's private notes.
+**The repository is public.** Never write secrets, personal data, access lists or details of an open weakness here. Those go in the project owner's private notes.
 
 ## Scope
 
@@ -31,7 +29,7 @@ The OBHASH web app, its database, sign-in, file storage, AI requests, daily jobs
 | CC1 Control environment | The project owner is responsible for security. Roles and rules are written down | 🟡 Backup roles are empty | This file, S2 record 2 |
 | CC2 Communication | Rules are in the repository. People can report a problem | 🟡 | This file, the contact page, [S4](s4-security-page.md) |
 | CC3 Risk assessment | Risks are listed and reviewed every 3 months | 🟡 First review done | "Risks" below, S2 record 3 |
-| CC4 Monitoring | Automatic checks on every change and every Monday | 🟡 Built. Starts when it is on GitHub, and the Monday run when it is on `main` | `.github/workflows/checks.yml`, [evidence](evidence) |
+| CC4 Monitoring | Automatic checks on every change and every Monday | 🟡 Built, but off: the folder was renamed to `_.github` on 24 Dec 2026, and GitHub only reads `.github`. The Monday run also needs it on `main` | `_.github/workflows/checks.yml`, [evidence](evidence) |
 | CC5 Control activities | This table is compared with the real system every 3 months | 🟡 First check done | This file |
 | CC6 Access: people | Two-step sign-in, access lists, least access | ❌ | Needs a person, see "Open" |
 | CC6 Access: learners | Every private route takes the user from the session. Each person reaches only their own data. Closed accounts and people without a confirmed age are refused where it matters | ✅ | Route review of 23 Dec 2026 |
@@ -43,7 +41,7 @@ The OBHASH web app, its database, sign-in, file storage, AI requests, daily jobs
 | CC7 Logs | Errors are logged by type, without CV, chat or profile text | ✅ | Log review of 23 Dec 2026 |
 | CC7 Alerts | Someone is told when a job fails or errors rise | ❌ | None yet |
 | CC7 Incidents | Written plan | 🟡 Never practised | Policy 3, S2 record 2 |
-| CC7 Weak packages | Checked on every run. Update proposals every week | 🟡 Built. Starts when it is on GitHub | `.github/dependabot.yml` |
+| CC7 Weak packages | Checked on every run. Update proposals every week | 🟡 Built, but off for the same reason as CC4 | `_.github/dependabot.yml` |
 | CC8 Changes | Type check, lint and our own tests run on every change | 🟡 GitHub does not yet block a change that fails | Policy 2 |
 | CC9 Suppliers | List of suppliers and what they handle | 🟡 No contracts recorded | S2 record 1 and G13 |
 | CC9 Recovery | Backups and a restore test | ❌ Never tested | Policy 4 |
@@ -52,67 +50,65 @@ The OBHASH web app, its database, sign-in, file storage, AI requests, daily jobs
 
 ## Policies
 
-They apply to everyone who works on OBHASH, from 23 Dec 2026. The project owner approves exceptions and writes down the reason and an end date.
+For everyone who works on OBHASH, from 23 Dec 2026. The project owner approves exceptions, with a reason and an end date.
 
 ### 1. Access
 
-1. Give the least access that the work needs. One account per person, never shared.
-2. Two-step sign-in is required for GitHub, Vercel, Neon, Google and the domain account.
-3. Secrets live only in Vercel and in a local `.env`. Never put them in code, chat, screenshots or logs.
-4. Change a secret when it may have leaked, and when someone who knew it leaves.
-5. Look at real learner data only to fix a fault or answer a request. Never copy it to another place.
-6. Review all access every 3 months. Remove what nobody needs.
+1. Give the least access needed. One account per person, never shared.
+2. Two-step sign-in for GitHub, Vercel, Neon, Google and the domain account.
+3. Secrets live only in Vercel and a local `.env`. Change one when it may have leaked or someone who knew it leaves.
+4. Look at learner data only to fix a fault or answer a request. Never copy it elsewhere.
+5. Review all access every 3 months.
 
 ### 2. Code changes
 
-1. Work on a branch. The checks must pass before it goes to `main`.
-2. A second person reviews changes to sign-in, access checks, personal data, secrets or the database. If there is no second person, the author waits, reads the whole change again and says so in the pull request.
+1. Work on a branch. Checks must pass before `main`.
+2. A second person reviews changes to sign-in, access checks, personal data, secrets or the database. If there is nobody, the author waits, rereads the whole change and says so in the pull request.
 3. Database changes are migration files. Make a Neon backup branch first. `prisma.config.ts` stops risky commands on a database that is not local.
 4. Never test with real learner data.
-5. If a release breaks something, go back to the last good one in Vercel first, then fix it.
-6. Weak packages: fix critical ones in 7 days and high ones in 30. If one cannot be fixed or does not affect us, accept it with a reason and an end date in `scripts/soc2-evidence.mjs`. After that date the check fails again.
+5. If a release breaks something, go back to the last good one in Vercel, then fix it.
+6. Fix critical weak packages in 7 days and high ones in 30. Accept one only with a reason and an end date in `scripts/soc2-evidence.mjs`.
 
 ### 3. Incidents
 
-An incident is anything that harms, or could harm, our data or service. For personal data, also follow the breach plan in [S2](s2-gdpr.md), record 2, with its 72-hour rule.
+An incident harms, or could harm, our data or service. For personal data, also follow the breach plan in [S2](s2-gdpr.md), record 2, with its 72-hour rule.
 
 | Level | Example | Start work |
 |---|---|---|
 | High | Data leaked, a secret is public, someone is in our accounts | At once |
-| Medium | A weakness that nobody has used yet, a daily job that keeps failing | Within 2 working days |
+| Medium | An unused weakness, a daily job that keeps failing | Within 2 working days |
 | Low | A small fault with no risk to data | In normal work |
 
 1. Write down the time and what was seen. Tell the project owner.
-2. Stop the harm: change secrets, close the route or go back to an older release.
+2. Stop the harm: change secrets, close the route or go back a release.
 3. Save the logs before they expire.
 4. Fix it, check the fix, and tell the people affected where the breach plan says so.
 5. Within 2 weeks, write what happened, why, and what we changed.
 
 ### 4. Backups and restore
 
-1. The database is backed up by Neon. The free plan keeps only 6 hours of history, so make a backup branch before every migration and at least once a month.
-2. Code is in GitHub. CV files have no backup: a learner can upload the file again.
-3. Test a restore every 6 months, into a new branch and never over the live database. Write down the date, how long it took and whether the data was complete.
-4. Backups can hold deleted data for a time. Delete old backup branches after 30 days. After a restore, delete again what people had asked us to delete.
+1. Neon keeps only 6 hours of history on the free plan. Make a backup branch before every migration and at least once a month.
+2. Code is in GitHub. CV files have no backup; a learner can upload again.
+3. Test a restore every 6 months, into a new branch and never over the live database. Write down the date, the time it took and whether the data was complete.
+4. Delete old backup branches after 30 days. After a restore, delete again what people had asked us to delete.
 
 ### 5. Suppliers
 
-1. The list is in [S2](s2-gdpr.md), record 1. Add a supplier there before it gets any data.
-2. Before we start: what data does it get, where is it kept, is there a data agreement, does it have a security report, and can we delete our data?
-3. Review the list once a year and when a supplier has a breach.
+1. Add a supplier to [S2](s2-gdpr.md), record 1, before it gets any data.
+2. First check what data it gets, where it is kept, whether there is a data agreement and security report, and whether we can delete our data.
+3. Review the list every year and when a supplier has a breach.
 
 ### 6. Joiners and leavers
 
-**Joining:** read this file and the breach plan, turn on two-step sign-in, get only the access needed, and write it on the access list.
-
-**Leaving or changing work:** on the same day, remove access to GitHub, Vercel, Neon, Google and the domain account. Change the secrets the person knew. Delete local copies of `.env` and data. Write down the date.
+- **Joining:** read this file and the breach plan, turn on two-step sign-in, and go on the access list.
+- **Leaving:** the same day, remove all access, change the secrets the person knew, delete local copies of `.env` and data, and write down the date.
 
 ## Calendar for the period
 
 | When | What | Record |
 |---|---|---|
 | Every change, and every Monday | Automatic checks | GitHub keeps each record for 90 days |
-| 1st of each month | Run `npm run evidence:soc2` and commit the file. Read the week's update proposals and failed runs. Make a backup branch. Check that both daily jobs ran | [evidence](evidence) |
+| 1st of each month | Run `npm run evidence:soc2` and commit the file. Read the week's update proposals and failed runs. Make a backup branch. Check that the scheduled jobs in `vercel.json` ran | [evidence](evidence) |
 | 23 Mar 2027 | Access review, risk review, compare the controls with the real system, review accepted packages | Date, role and result in the log below |
 | By 23 Mar 2027 | First restore test and first breach practice | Log below |
 | 22 Jun 2027 | Second review and end of the period. Decide what worked, what did not, and start the next period | Log below |
@@ -147,7 +143,9 @@ Reviewed on 23 Dec 2026. Details of a weakness are not written here.
 | Scripts written inside pages are allowed by our content policy | Medium | Accepted for now, because the pages are built ahead of time. Review with [S5](s5-owasp-asvs.md) |
 | Weak packages in developer tools | Low | Two are accepted until 23 Mar 2027, with reasons in each record |
 
-## Open: only a person can do these
+## Open
+
+Only a person can do these:
 
 - [ ] Turn on two-step sign-in for GitHub, Vercel, Neon, Google and the domain account
 - [ ] Write the access lists for those accounts, in private notes, and remove access nobody needs
@@ -160,23 +158,11 @@ Reviewed on 23 Dec 2026. Details of a weakness are not written here.
 - [ ] Name a backup for the project owner and fill the roles in the breach plan
 - [ ] Put the monthly and 3-month dates in a calendar
 
-## Checklist
+Also open, with the build team:
 
-| Done | Step | Who |
-|---|---|---|
-| ☑ | Decide the type: Type 2, checked by ourselves | Team |
-| ☑ | Choose what it covers: security, confidentiality and privacy | Build |
-| ☑ | Make one role responsible: the project owner | Build |
-| ☐ | Finish the security check in [S5](s5-owasp-asvs.md). A first review is done and its fixes are in. The full list is not | Build |
-| ☑ | Write our security rules | Build |
-| ☐ | List who can reach each account, remove access nobody needs, turn on two-step sign-in | Team |
-| ☐ | Collect the security reports and contracts of our suppliers | Team |
-| ☐ | Practise the breach plan and a restore | Team, Build |
-| ☐ | Keep proof that the rules are followed. The tool and first record exist. It needs the whole period | Team, Build |
-| ☑ | Compare our rules with the SOC 2 criteria | Build |
-| ☐ | Fix the gaps in "Controls" | Team, Build |
-| ☐ | Finish the period on 22 Jun 2027 and write our own result | Team |
-| – | Outside audit and report. Not planned. If a customer asks for one, only a CPA firm can do it | Team |
+- [ ] Finish the security check in [S5](s5-owasp-asvs.md)
+- [ ] Fix the gaps in "Controls"
+- [ ] Keep records for the whole period, and write our own result on 22 Jun 2027
 
 **Finished when** the period is over, every control is ✅ or has an accepted reason, and the records cover the whole period.
 
