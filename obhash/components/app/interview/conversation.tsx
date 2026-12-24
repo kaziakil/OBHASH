@@ -17,6 +17,8 @@ import type { InterviewDelivery } from "@/store/types";
 
 export const ANSWER_ID = "answer";
 const QUESTION_ID = "question-now";
+/** The heading in summary.tsx */
+const SUMMARY_ID = "sum-h";
 
 /** The answer being written. The voice and video interviews fill it from speech. */
 export interface AnswerDraft {
@@ -50,9 +52,9 @@ export function InterviewConversation({ run, draft, placeholder, children, under
   const summary = useFocusOnChange<HTMLHeadingElement>(String(finished));
   const tooLong = draft.text.trim().length > MAX_ANSWER;
   const blocked = !draft.text.trim() || tooLong || Boolean(draft.locked) || Boolean(current?.busy);
-  // The start button is gone, so focus moves to the first question or answer box.
-  const first = useRef(focusQuestion);
-  useEffect(() => { if (first.current) focusSoon(QUESTION_ID); else input.current?.focus(); }, []);
+  // The start button is gone, so focus moves to the first question or answer box, or to the summary of a finished interview.
+  const first = useRef(finished ? SUMMARY_ID : focusQuestion ? QUESTION_ID : ANSWER_ID);
+  useEffect(() => focusSoon(first.current), []);
 
   async function submit() {
     if (!current || blocked) return;
