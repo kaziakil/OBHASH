@@ -24,15 +24,21 @@ function RoleCard({ role, rank, isTarget }: { role: Role; rank: number; isTarget
     <li className="flex flex-col border bg-card p-4">
       <div className="text-xs uppercase tracking-wide text-muted-foreground">#{rank}{isTarget ? " · current target" : ""}</div>
       <h2 className="font-heading text-lg font-semibold">{role.title}</h2>
-      {roleSkills.isLoading ? <p className="text-sm text-muted-foreground">Loading skills…</p> : <p className="text-sm text-muted-foreground">{missing.length} missing, {shared.length} shared</p>}
-      <h3 className="mt-3 text-xs font-medium uppercase tracking-wide">Shared</h3>
-      <ul className="mt-1 flex flex-wrap gap-1.5">
-        {shared.length ? shared.map((r) => <li key={r.skillId} className="bg-primary/10 px-2 py-0.5 text-xs text-primary">{label(r)}</li>) : <li className="text-xs text-muted-foreground">None yet</li>}
-      </ul>
-      <h3 className="mt-3 text-xs font-medium uppercase tracking-wide">Missing</h3>
-      <ul className="mt-1 flex flex-wrap gap-1.5">
-        {missing.length ? missing.map((r) => <li key={r.skillId} className="bg-muted px-2 py-0.5 text-xs">{label(r)}</li>) : <li className="text-xs text-muted-foreground">Nothing missing</li>}
-      </ul>
+      {roleSkills.isPending ? <p className="text-sm text-muted-foreground">Loading skills…</p> : !roleSkills.data ? (
+        <p role="alert" className="text-sm">We couldn&rsquo;t load the skills. <button type="button" onClick={() => roleSkills.refetch()} className="text-primary underline underline-offset-2">Try again</button></p>
+      ) : (
+        <>
+          <p className="text-sm text-muted-foreground">{missing.length} missing, {shared.length} shared</p>
+          <h3 className="mt-3 text-xs font-medium uppercase tracking-wide">Shared</h3>
+          <ul className="mt-1 flex flex-wrap gap-1.5">
+            {shared.length ? shared.map((r) => <li key={r.skillId} className="bg-primary/10 px-2 py-0.5 text-xs text-primary">{label(r)}</li>) : <li className="text-xs text-muted-foreground">None yet</li>}
+          </ul>
+          <h3 className="mt-3 text-xs font-medium uppercase tracking-wide">Missing</h3>
+          <ul className="mt-1 flex flex-wrap gap-1.5">
+            {missing.length ? missing.map((r) => <li key={r.skillId} className="bg-muted px-2 py-0.5 text-xs">{label(r)}</li>) : <li className="text-xs text-muted-foreground">Nothing missing</li>}
+          </ul>
+        </>
+      )}
       <div className="mt-4 flex flex-wrap gap-2">
         <Button variant={isTarget ? "outline" : "default"} onClick={() => { setTargetRole(role.id); router.push(role.hasTest ? "/assessment/check" : `/roles/${role.id}`); }}>
           {isTarget ? "Keep as target" : "Set as target"}

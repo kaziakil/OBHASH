@@ -126,7 +126,8 @@ async function readPath(learnerId: string, roleId: string): Promise<{ path: Lear
 /** Whether the learner has started or finished this role's re-assessment. New lessons must never lock them out of it. */
 async function reassessed(learnerId: string, roleId: string): Promise<boolean> {
   const where = { learnerId, roleId, form: "B" };
-  return !!(await db().testSession.findFirst({ where, select: { id: true } })) || !!(await db().testResult.findFirst({ where, select: { id: true } }));
+  const [session, result] = await Promise.all([db().testSession.findFirst({ where, select: { id: true } }), db().testResult.findFirst({ where, select: { id: true } })]);
+  return !!session || !!result;
 }
 
 const learnerIdOf = async (authUserId: string) => (await db().learnerProfile.findUnique({ where: { authUserId }, select: { id: true } }))?.id ?? null;

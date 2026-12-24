@@ -45,8 +45,9 @@ const nextConfig: NextConfig = {
   // The approved job source, for the server and the browser. Empty keeps job matches off (lib/jobs/open.ts).
   env: { ACTIVE_JOB_SOURCE: jobSource },
   // While they are off, /jobs answers with a real 404. The learner layout streams, so notFound() in the page is too late for the status.
+  // The destination is an address that does not exist: Vercel serves "/404" itself as a normal page, with status 200.
   async rewrites() {
-    return { beforeFiles: jobSource ? [] : [{ source: "/jobs", destination: "/404" }], afterFiles: [], fallback: [] };
+    return { beforeFiles: jobSource ? [] : [{ source: "/jobs", destination: "/jobs/closed" }], afterFiles: [], fallback: [] };
   },
   async headers() {
     // Later entries win when both set the same header.
