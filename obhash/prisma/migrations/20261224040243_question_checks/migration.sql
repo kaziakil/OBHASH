@@ -1,5 +1,6 @@
 -- AlterTable
-ALTER TABLE "AssessmentPrep" ADD COLUMN     "checkAfter" TIMESTAMP(3);
+ALTER TABLE "AssessmentPrep" ADD COLUMN     "checkAfter" TIMESTAMP(3),
+ADD COLUMN     "slowCheckAfter" TIMESTAMP(3);
 
 -- AlterTable
 ALTER TABLE "AssessmentQuestion" ADD COLUMN     "checkState" TEXT,
@@ -41,7 +42,7 @@ ALTER TABLE "QuestionReport" ADD CONSTRAINT "QuestionReport_questionId_fkey" FOR
 -- AddForeignKey
 ALTER TABLE "RoleStart" ADD CONSTRAINT "RoleStart_learnerId_fkey" FOREIGN KEY ("learnerId") REFERENCES "LearnerProfile"("id") ON DELETE CASCADE ON UPDATE CASCADE;
 
--- Multiple-choice questions that AI wrote before there was a second check are checked from now on too.
--- Only questions written in the app have a UUID as their id; the ones loaded by a script have their own ids.
+-- Questions that AI wrote before there was a check are checked from now on too. Only questions written in the app have a
+-- UUID as their id; the ones loaded by a script have their own ids.
 UPDATE "AssessmentQuestion" SET "checkState" = 'waiting'
-WHERE "type" = 'mcq' AND "id" ~ '^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$';
+WHERE "id" ~ '^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$';

@@ -47,6 +47,8 @@ export interface RoleSkill {
 /** One role with its skills */
 export interface RoleDetail extends Role {
   skills: RoleSkill[];
+  /** False when too few of its skills are safe for AI to teach, so the role has no lessons */
+  hasPath: boolean;
 }
 
 export type Confidence = "high" | "check";

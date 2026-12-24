@@ -6,7 +6,7 @@ import { testInfo } from "@/lib/assessment/server";
 import { errorResponse, fail, headers, learnerId } from "@/lib/assessment/session";
 import { perMinute } from "@/lib/request";
 
-// Called from the dashboard after onboarding, for the learner's target role. Writes the first few questions now
+// Called from the learner's pages once they have chosen a target role. Writes the first few questions now
 // (if the role has none yet) and leaves the rest to the server in the background, so it carries on when the tab closes.
 export const maxDuration = 60; // RUN_SECONDS + 10; Next needs a plain number here
 

@@ -1,7 +1,8 @@
 import Link from "next/link";
 import type { LearningPath, PathModule } from "@/store/types";
 
-const list = (names: string[]) => names.join(", ");
+// Many skill names hold commas themselves, so a comma can't separate them.
+const list = (names: string[]) => names.join("; ");
 
 /** Where lesson writing stands. Shown until every skill on the path has lessons. */
 export function WritingStatus({ path }: { path: LearningPath }) {
@@ -30,7 +31,7 @@ export function NotOnPath({ path }: { path: LearningPath }) {
   return (
     <section aria-labelledby="not-on-path" className="mt-6 border bg-card p-4 text-sm">
       <h2 id="not-on-path" className="font-heading text-base font-semibold">Gaps not on this path</h2>
-      {path.noLesson.length > 0 && <p className="mt-2"><strong className="font-medium">Lesson not ready yet:</strong> {list(path.noLesson)}. A mistake in some lessons could hurt someone, so AI does not write those.</p>}
+      {path.noLesson.length > 0 && <p className="mt-2"><strong className="font-medium">No lessons here:</strong> {list(path.noLesson)}. A wrong lesson on these could hurt someone, so AI does not write them. Learn them from a qualified teacher or on a course.</p>}
       {path.hidden.length > 0 && <p className="mt-2"><strong className="font-medium">Being checked:</strong> {list(path.hidden)}. Learners reported a problem, so a person has to look at these lessons first.</p>}
       {path.later.length > 0 && <p className="mt-2"><strong className="font-medium">After this path:</strong> {list(path.later)}.</p>}
     </section>

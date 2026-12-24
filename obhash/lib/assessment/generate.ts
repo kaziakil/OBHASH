@@ -1,14 +1,14 @@
 import "server-only";
 import { generateText } from "ai";
 import { db } from "@/lib/prisma";
-import { FLINT, NEMOTRON, pickModel } from "@/lib/ai/rate-limit";
+import { NEMOTRON, pickModel } from "@/lib/ai/rate-limit";
 import { logAiRequest } from "@/lib/ai/request-log";
 import { answeredBy } from "@/lib/assessment/answered-by";
-import { checkSpeed, openPositions } from "@/lib/assessment/blind-check";
+import { checkSpeed, openPositions, placeBefore } from "@/lib/assessment/blind-check";
 import { checkQuestions } from "@/lib/assessment/check";
-import { answerIsLongest, choiceProblems, MAX_GIVEAWAY, plain } from "@/lib/assessment/question-rules";
+import { answerIsLongest, choiceProblems, MAX_GIVEAWAY, nearRepeat, plain, withoutLabels } from "@/lib/assessment/question-rules";
 import { IMPORTANCE_WEIGHT, OTHER_ROLE_ID } from "@/lib/roles/shared";
-import { FORM_SIZE, POINTS, nextBatch, slotType, type Form, type PrepStatus } from "@/lib/assessment/plan";
+import { FORM_SIZE, POINTS, missingInB, nextBatch, slotType, type Form, type PrepStatus, type Slot } from "@/lib/assessment/plan";
 import type { Importance } from "@/store/types";
 
 // Writes a role's test with AI, a batch at a time, and saves it for every learner aiming for that role.
@@ -25,11 +25,8 @@ const MAX_FAILURES = 5;
 const RETRY_FAILED_MS = 10 * 60_000;
 /** Questions in one request, except the first batch of a test, which is smaller */
 const MAX_BATCH = 5;
-/**
- * Flint always thinks first, so it is too slow for more. After a failure batches are this small, and the models take
- * turns. Flint is not the gateway's fallback here: when Nemotron is only busy, waiting a few seconds is much faster.
- */
-const FLINT_BATCH = 2;
+/** After a failure: less to get wrong */
+const SMALL_BATCH = 2;
 const WRITE_MS = 45_000;
 /** All model slots are taken: how long to wait before asking again */
 const BUSY_MS = 8_000;
@@ -38,10 +35,8 @@ const SLOW_CHECK_MS = 35_000;
 /** The same for writing one more batch */
 const NEXT_BATCH_MS = 12_000;
 
-// Each question gets a random workplace and angle, so the model can't fall back on the same stock question every time.
-const SETTINGS = ["a small online shop", "a hospital", "a school", "a bank branch", "a delivery company", "a mobile phone company",
-  "a garment factory", "a travel agency", "a restaurant chain", "a government office", "a software startup", "a news website",
-  "a pharmacy", "a hotel", "a charity", "a university", "a farm supply store", "a ride-sharing app", "an electronics store", "a gym"];
+// Each question gets one of the role's own daily tasks and an angle, so the model can't fall back on the same stock
+// question every time. Made-up workplaces are not used: they put nurses in shops and patients in the news.
 const ANGLES = ["spotting a mistake", "choosing the best next step", "explaining something to a beginner", "comparing two options",
   "handling an unexpected problem", "checking work for quality", "planning a small task", "reading and using given information"];
 
@@ -56,8 +51,9 @@ type ModelQuestion = { skill: string; prompt: string; options: string[]; answerI
 
 const SYSTEM = `You write questions for a timed skills test for job seekers, many of them beginners aiming for an entry-level job.
 Rules: each question tests one named skill at entry level, in plain English. No trick questions, no trivia about versions or dates.
-Multiple choice: 4 options of similar length, exactly one clearly correct, no "all of the above". The question must hold every fact needed to choose. Usually make a wrong option the longest one, never the correct one. Short answer: answerable in 2-4 sentences.
+Multiple choice: 4 options of similar length, exactly one clearly correct, no "all of the above". The question must hold every fact needed to choose. Usually make a wrong option the longest one, never the correct one. Never start an option with a letter or number such as "A." or "B)". Short answer: answerable in 2-4 sentences.
 Practical: a small realistic task done in writing (a query, a plan, a short draft), answerable in about 10 minutes.
+Safety first: when a question touches health, medicine, electricity, machines, chemicals, fire, food, driving, children, law or private data, the correct option or the rubric must be the safe action a careful professional takes, and a rubric names the safety step first (for example: switch off the power and test that it is off). Never ask a beginner to do alone what needs a licence or supervision, and never let sharing someone's private data be right.
 Never repeat or closely reword a question from the "already used" list.
 Inside any text (prompts, options, rubrics), quote speech with single quotes ('like this'), never double quotes, so the JSON stays valid.`;
 
@@ -112,7 +108,7 @@ async function roleForPrompt(roleId: string) {
   const skills = role.skills.slice(0, 8).map((s) => ({ id: s.skillId, label: s.label, importance: s.importance as Importance }));
   const rotation = [...skills].sort((a, b) => IMPORTANCE_WEIGHT[b.importance] - IMPORTANCE_WEIGHT[a.importance])
     .flatMap((s) => (s.importance === "core" ? [s, s] : [s]));
-  return { title: role.title, tasks: role.tasks.slice(0, 6), skills, rotation };
+  return { title: role.title, tasks: role.tasks.slice(0, 6), allTasks: role.tasks, skills, rotation };
 }
 
 /**
@@ -180,34 +176,49 @@ async function writeBatch(roleId: string, have: Record<Form, number>, failures: 
 
   const used = await db().assessmentQuestion.findMany({
     where: { roleId }, orderBy: { position: "asc" },
-    select: { prompt: true, form: true, position: true, type: true, options: true, answerIndex: true, retiredAt: true },
+    select: { prompt: true, form: true, position: true, skillId: true, type: true, options: true, answerIndex: true, retiredAt: true },
   });
-  const current = used.filter((u) => u.form === next.form && !u.retiredAt);
+  const active = (form: Form) => used.filter((u) => u.form === form && !u.retiredAt) as ((typeof used)[number] & Slot)[];
+  const current = active(next.form);
   // A gap left by a rejected question goes along with the next batch, so it does not cost requests of its own.
   const following = have[next.form] ? nextBatch({ ...have, [next.form]: next.to }) : null;
   const to = following?.form === next.form ? following.to : next.to;
-  const positions = openPositions(current.map((u) => u.position), to, failures ? FLINT_BATCH : have[next.form] ? MAX_BATCH : next.to);
+  const positions = openPositions(current.map((u) => u.position), to, failures ? SMALL_BATCH : have[next.form] ? MAX_BATCH : next.to);
 
-  // Form B uses the same rotation as A, so both forms cover the same skills in the same amounts. Only when a place
-  // keeps failing does it move on to the next skill, so that one hard skill can't stop the whole test.
+  // Only when a place keeps failing does it move on to the next skill, so that one hard skill can't stop the whole test.
   const shift = Math.max(0, failures - 1);
-  const slots = positions.map((position) => {
-    const skill = role.rotation[(position + shift) % role.rotation.length];
-    return { position, skill, type: slotType(next.form, position) };
+  // Form B gets what it still lacks compared with form A, so both cover the same skills in the same amounts, also when
+  // form A was loaded from a file with a mix of its own.
+  const missing = next.form === "B" ? missingInB(active("A"), current) : [];
+  let hasPractical = current.some((u) => u.type === "practical");
+  const slots = positions.map((position, k) => {
+    // In form A a new question takes over the skill and type of the one that was removed from its place.
+    const old = next.form === "A" ? used.findLast((u) => u.form === "A" && u.retiredAt && placeBefore(u.position) === position) : undefined;
+    const want = (missing[k] ?? old) as Slot | undefined;
+    let type = want?.type ?? slotType(next.form, position);
+    // Older tests can have their practical task in another place. There is only ever one.
+    if (type === "practical" && hasPractical) type = "mcq";
+    if (type === "practical") hasPractical = true;
+    const skill = (want && !shift && (role.skills.find((s) => s.id === want.skillId) ?? { id: want.skillId, label: want.skillId }))
+      || role.rotation[(position + shift) % role.rotation.length];
+    return { position, skill, type };
   });
-  const settings = draw(SETTINGS, slots.length), angles = draw(ANGLES, slots.length);
+  const tasks = draw(role.allTasks, slots.length), angles = draw(ANGLES, slots.length);
 
-  const model = await pickModel(!failures || slots.length > FLINT_BATCH ? [NEMOTRON] : failures % 2 ? [FLINT, NEMOTRON] : [NEMOTRON, FLINT], Math.min(SLOT_WAIT_MS, Math.max(0, end - Date.now())));
+  // Only Nemotron. Flint thinks for more than a minute first and gave nothing usable in 17 of 17 batches, also as the
+  // gateway's fallback. Waiting for Nemotron is much faster.
+  const model = await pickModel([NEMOTRON], Math.min(SLOT_WAIT_MS, Math.max(0, end - Date.now())));
   if (!model) return "busy";
   const typeName = {
-    mcq: "multiple choice (4 options, answerIndex set, rubric empty)",
+    mcq: "multiple choice (4 options, answerIndex set, rubric empty; the longest option must be a wrong one)",
     short: "short answer: an open question answered in 2-4 sentences (options empty, answerIndex -1, rubric = what a full answer must say)",
     practical: "practical task: ask them to produce something in writing, e.g. write a query, a function, a plan or a short draft, never a recall question (options empty, answerIndex -1, rubric = what a full answer must contain)",
   };
   const prompt = `Role: ${role.title}
 Daily tasks: ${role.tasks.join("; ") || "not listed"}
 Write exactly ${slots.length} questions, in this order:
-${slots.map((s, i) => `${i + 1}. Skill "${s.skill.label}" - ${typeName[s.type]}. Set it in ${settings[i]}; focus on ${angles[i]}.`).join("\n")}
+${slots.map((s, i) => `${i + 1}. Skill "${s.skill.label}" - ${typeName[s.type]}. ${tasks[i] ? `If it fits the skill, use this daily task: "${tasks[i]}" ` : ""}Focus on ${angles[i]}.`).join("\n")}
+Every question happens in the normal workplace of this role and is something this role really does.
 Each question must test only its own skill (a "Git" question is about Git, not SQL). Set "skill" to that skill's name exactly as written above.
 Each question must test a different sub-topic or situation from every question in the "already used" list${next.form === "B" ? " (this is a second, parallel test: same skills and difficulty, new situations)" : ""}.
 Already used (do not repeat):
@@ -222,7 +233,7 @@ ${used.map((u) => `- ${u.prompt.slice(0, 140)}`).join("\n") || "- none"}`;
     reasoning: "none",
     // Same role, same skills, many batches: without some randomness the model writes the same questions again.
     temperature: 0.9,
-    maxOutputTokens: 400 * slots.length + (model === FLINT ? 1000 : 300),
+    maxOutputTokens: 400 * slots.length + 300,
     maxRetries: 0, // a retry would be a request the shared limit does not know about
     abortSignal: AbortSignal.timeout(Math.min(WRITE_MS, Math.max(0, end - Date.now()) + 10_000)),
   }).catch((error: unknown) => {
@@ -254,18 +265,18 @@ ${used.map((u) => `- ${u.prompt.slice(0, 140)}`).join("\n") || "- none"}`;
   const rows = answers.flatMap(({ q, slot: s }): Row[] => {
     const slot = s!;
     const text = q?.prompt?.trim().slice(0, 1200);
-    if (!q || !text || text.length < 10 || seen.has(plain(text))) { dropped.push("empty or a repeat"); return []; }
+    if (!q || !text || text.length < 10 || seen.has(plain(text)) || [...seen].some((s) => nearRepeat(s, text))) { dropped.push("empty or a repeat"); return []; }
     seen.add(plain(text));
     const base = { roleId, form: next.form, position: slot.position, batch: next.batch, skillId: slot.skill.id, type: slot.type, prompt: text, points: POINTS[slot.type], writtenBy: (usedModel ?? model).slice(0, 100), checkState: null };
     if (slot.type === "mcq") {
-      const options = (q.options ?? []).map((o) => o.trim().slice(0, 400)).filter(Boolean);
+      const options = withoutLabels((q.options ?? []).map((o) => o.trim().slice(0, 400)).filter(Boolean));
       const problems = choiceProblems({ options, answerIndex: q.answerIndex });
       if (!problems.length && answerIsLongest({ options, answerIndex: q.answerIndex }) && longestLeft-- <= 0) problems.push("the answer is the longest option too often");
       if (problems.length) { dropped.push(...problems); return []; }
       return [{ ...base, ...shuffle(options, q.answerIndex), rubric: null, checkState: "waiting" }];
     }
     const rubric = q.rubric?.trim().slice(0, 1000);
-    return rubric ? [{ ...base, options: [], answerIndex: null, rubric }] : [];
+    return rubric ? [{ ...base, options: [], answerIndex: null, rubric, checkState: "waiting" }] : [];
   });
   logAiRequest({
     ...call, status: rows.length ? "ok" : "unusable", usage, finishReason,

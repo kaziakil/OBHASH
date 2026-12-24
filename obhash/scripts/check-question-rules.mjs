@@ -2,8 +2,8 @@
 // (the AI check of the answers and what follows from it), without AI or a database. Run: npm run check:question-rules
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import { checkPrompt, checkSpeed, countedQuestions, HOLD_MS, MORE_REPORTS, openPositions, readyToServe, reportStartsCheck, verdicts } from "../lib/assessment/blind-check.ts";
-import { answerIsLongest, choiceProblems, giveaways, nearIdentical, plain } from "../lib/assessment/question-rules.ts";
+import { checkPrompt, checkSpeed, countedQuestions, HOLD_MS, MORE_REPORTS, nextUp, openPositions, placeBefore, readyToServe, removedPosition, reportStartsCheck, verdicts } from "../lib/assessment/blind-check.ts";
+import { answerIsLongest, choiceProblems, giveaways, nearIdentical, nearRepeat, plain, withoutLabels } from "../lib/assessment/question-rules.ts";
 
 const four = ["Check the data", "Send the report", "Call the client", "Close the file"];
 const problems = (options, answerIndex = 0) => choiceProblems({ options, answerIndex });
@@ -31,6 +31,20 @@ test("options that say the same thing", () => {
   assert.equal(nearIdentical(["Raise the price by 5", "Raise the price by 10", "Call", "Close"]), false);
   assert.equal(nearIdentical(["Save, then send", "Send, then save", "Call", "Close"]), false);
   assert.equal(nearIdentical(["SELECT a", "SELECT a;", "f(a)", "f[a]"]), false);
+});
+
+test("options with their own labels", () => {
+  assert.deepEqual(withoutLabels(["A. One", "B. Two", "C. Three", "D. Four"]), ["One", "Two", "Three", "Four"]);
+  assert.deepEqual(withoutLabels(["(a) One", "(b) Two", "(c) Three", "(d) Four"]), ["One", "Two", "Three", "Four"]);
+  assert.deepEqual(problems(["B) Two", "A) One", "Call", "Close"]), ["options must not carry their own labels"]);
+  assert.deepEqual(problems(["A. Smith", "Two", "Call", "Close"]), []);
+});
+
+test("questions that nearly repeat", () => {
+  const q = "A shop owner asks you for the total sales of each city last month. Which query gives the right numbers?";
+  assert.equal(nearRepeat(q, q.replace("shop owner", "manager")), true);
+  assert.equal(nearRepeat(q, "A shop owner asks why two reports show different totals. What do you check first?"), false);
+  assert.equal(nearRepeat("What is SQL?", "What is SQL?!"), false, "too short to say; plain() finds exact repeats");
 });
 
 test("the place of the answer", () => {
@@ -61,6 +75,7 @@ test("the checking AI does not get the key", () => {
 });
 
 test("verdicts", () => {
+  assert.deepEqual(verdicts([mcq(0), task], '{"answers":[{"n":1,"answer":"A","ambiguous":false,"unsafe":true},{"n":2,"why","answer":"","ambiguous":true,"unsafe":true}]}'), ["unsafe", "unsafe"]);
   const reply = (...answers) => JSON.stringify({ answers });
   const all = [mcq(0), mcq(1), mcq(2)];
   assert.deepEqual(verdicts(all, reply({ n: 1, answer: "A" }, { n: 2, answer: "C" }, { n: 3, answer: "C", ambiguous: true })), ["agreed", "disputed", "ambiguous"]);
@@ -106,12 +121,30 @@ test("open positions", () => {
   assert.deepEqual(openPositions([-1, -2, 0, 1], 2, 5), []);
 });
 
+test("the place of a removed question", () => {
+  const first = removedPosition(4, []), second = removedPosition(4, [first]);
+  assert.notEqual(first, second);
+  for (const p of [first, second, removedPosition(4, [first, second])]) { assert.ok(p < 0); assert.equal(placeBefore(p), 4); }
+  assert.equal(placeBefore(removedPosition(0, [])), 0);
+  assert.notEqual(placeBefore(3), 3, "a question in use was not removed");
+});
+
+test("what comes next in a test", () => {
+  const mcqs = { type: "mcq" }, plan = { type: "practical" };
+  assert.deepEqual(nextUp([mcqs, plan], false, true), [mcqs]);
+  assert.deepEqual(nextUp([mcqs, plan], true, true), [plan]);
+  assert.deepEqual(nextUp([mcqs], true, true), [mcqs]);
+  assert.deepEqual(nextUp([plan], false, false), [], "others are still being written");
+  assert.deepEqual(nextUp([plan, plan], false, true), [plan, plan], "two practical tasks can't block the test");
+});
+
 test("which questions count for the score", () => {
-  const q = (id, retired = false, points = 1) => ({ id, retired, points });
+  const q = (id, retired = false, points = 1, checkState = retired ? "disputed" : null) => ({ id, retired, points, checkState });
   const ids = (...args) => countedQuestions(...args).map((x) => x.id);
   assert.deepEqual(ids([q("a"), q("b"), q("c", false, 4)], ["a"], 3), ["a", "c", "b"], "unreached ones count");
   assert.deepEqual(ids([q("a"), q("b", true), q("new")], ["a", "b"], 2), ["a"], "the replacement is not an extra zero");
   assert.deepEqual(ids([q("a"), q("b", true), q("new"), q("c")], ["a", "b"], 3).length, 2);
   assert.deepEqual(ids([q("a", true)], ["a"], 1), ["a"], "never an empty test");
   assert.deepEqual(ids([q("a"), q("b", true)], ["a"], 2), ["a"], "a removed one that was not shown is no zero");
+  assert.deepEqual(ids([q("old", true, 1, null), q("new")], ["old"], 1), ["old"], "a swapped one counts for whoever had it");
 });

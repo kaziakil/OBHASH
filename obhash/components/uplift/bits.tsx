@@ -8,7 +8,7 @@ export function fmtDate(iso: string, local = false) {
 
 export function skillStatus(before: number, after: number) {
   if (before < 70 && after >= 70) return "Gap closed";
-  if (after >= 80) return "Strong";
+  if (after >= 80) return after < before ? "Strong, but lower" : "Strong";
   if (after > before) return "Improving";
   if (after < before) return "Lower";
   return "No change";
@@ -49,7 +49,7 @@ export function SkillTable({ before, after, skillName }: { before: Record<string
                 <TableCell className="whitespace-normal font-medium">
                   {skillName(id)}
                   {/* Small screens have no room for the last two columns. */}
-                  <div className="text-xs font-normal text-muted-foreground sm:hidden">{a - b >= 0 ? "+" : ""}{a - b}, {skillStatus(b, a).toLowerCase()}</div>
+                  <div className="text-xs font-normal text-muted-foreground sm:hidden">{a > b ? "+" : ""}{a - b}, {skillStatus(b, a).toLowerCase()}</div>
                 </TableCell>
                 <TableCell className="min-w-24">
                   <div className="text-xs tabular-nums">{b}</div>
@@ -59,7 +59,7 @@ export function SkillTable({ before, after, skillName }: { before: Record<string
                   <div className="text-xs tabular-nums">{a}</div>
                   <Bar value={a} label={`${skillName(id)}, after`} className="h-1.5" />
                 </TableCell>
-                <TableCell className="hidden tabular-nums sm:table-cell">{a - b >= 0 ? "+" : ""}{a - b}</TableCell>
+                <TableCell className="hidden tabular-nums sm:table-cell">{a > b ? "+" : ""}{a - b}</TableCell>
                 <TableCell className="hidden sm:table-cell">{skillStatus(b, a)}</TableCell>
               </TableRow>
             );

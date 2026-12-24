@@ -2,7 +2,7 @@ import "server-only";
 import { randomInt } from "node:crypto";
 import { auth } from "@/lib/auth/server";
 import { continueInBackground } from "@/lib/assessment/background";
-import { countedQuestions, readyToServe } from "@/lib/assessment/blind-check";
+import { countedQuestions, nextUp, readyToServe } from "@/lib/assessment/blind-check";
 import { mayStartRole, NEW_ROLES_MESSAGE } from "@/lib/assessment/limit";
 import { fullQuestions, testInfo, type StoredQuestion } from "@/lib/assessment/server";
 import { DURATION_MINUTES, EXTEND_MINUTES, NO_BASELINE, type Form, type PrepStatus } from "@/lib/assessment/plan";
@@ -165,9 +165,8 @@ export async function questionAt(id: string, n: number, req: Request): Promise<{
     const used = new Set(s.questionIds);
     const last = n === total - 1;
     const open = questions.filter((q) => !q.retired && !used.has(q.id));
-    // The practical task comes last. It is only not the last one left when a removed question got a replacement.
-    const practical = open.filter((q) => q.type === "practical");
-    const pool = readyToServe(last && practical.length ? practical : open.filter((q) => last || q.type !== "practical"), Date.now());
+    const complete = (r?.written[form] ?? 0) >= total;
+    const pool = readyToServe(nextUp(open, last, complete), Date.now());
     if (!pool.length) {
       const waitingSince = s.waitingSince ?? new Date();
       if (!s.waitingSince) await db().testSession.updateMany({ where: { id: s.id, waitingSince: null }, data: { waitingSince } });

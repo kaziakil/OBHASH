@@ -60,13 +60,18 @@ export function checkReply(reply: string, answer: string, checklist: readonly st
     const quote = p.met ? foundQuote(answer, p.quote) : null;
     return { text, met: quote !== null, quote };
   });
-  return { points, tip: tipFrom(raw.tip, points) };
+  // The tip was written with the model's own decisions in mind. If one was turned down here, it can praise a missed point.
+  const overruled = points.some((p, i) => !p.met && (numbered ? items.find((x) => x.n === i + 1)! : items[i]).met);
+  return { points, tip: tipFrom(overruled ? null : raw.tip, points) };
 }
+
+// The learner never sees the numbers of the points, or the word "checklist".
+const ABOUT_MARKING = /\bpoints?\s*#?\d|\bchecklist\b/i;
 
 /** The model's tip, or one made from the first missed point when it is missing or odd */
 function tipFrom(raw: unknown, points: CheckedPoint[]): string {
   const tip = typeof raw === "string" ? raw.replace(/\s+/g, " ").trim() : "";
-  if (tip.length >= 10 && tip.length <= MAX_TIP && !/https?:|www\.|[<>{}]/i.test(tip)) return tip;
+  if (tip.length >= 10 && tip.length <= MAX_TIP && !/https?:|www\.|[<>{}]/i.test(tip) && !ABOUT_MARKING.test(tip)) return tip;
   const missed = points.find((p) => !p.met);
   return missed ? `Next time, cover this point too: ${missed.text}` : "You covered every point. Now practice saying it in fewer words.";
 }

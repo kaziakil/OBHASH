@@ -4,10 +4,10 @@ import { db } from "@/lib/prisma";
 import { FLINT, NEMOTRON, pickModel } from "@/lib/ai/rate-limit";
 import { logAiRequest } from "@/lib/ai/request-log";
 import { answeredBy } from "@/lib/assessment/answered-by";
-import { CHECK_SYSTEM, checkPrompt, checkSpeed, isFlint, PENDING, verdicts, type CheckSpeed, type Verdict } from "@/lib/assessment/blind-check";
+import { CHECK_SYSTEM, checkPrompt, checkSpeed, isFlint, PENDING, removedPosition, verdicts, type CheckSpeed, type Verdict } from "@/lib/assessment/blind-check";
 
-// AI answers each multiple-choice question again without the key. A question it answers differently, or calls ambiguous,
-// is taken out of use, and the writer (lib/assessment/generate.ts) fills the gap. Nothing is ever deleted: an open test
+// AI answers each multiple-choice question again without the key, and looks at each written task. A question it answers
+// differently, or calls ambiguous or unsafe, is taken out of use, and the writer (lib/assessment/generate.ts) fills the gap. Nothing is ever deleted: an open test
 // or a saved result can already point at the question. Runs under the role's writing lease.
 //
 // There are two checks, because the models differ. Nemotron answers 10 questions in 5 seconds, but it also writes the
@@ -61,17 +61,16 @@ export async function checkQuestions(roleId: string, speed: CheckSpeed): Promise
 
   const checked = { checkedAt: new Date(), checkedBy: by.slice(0, 100) };
   const agreed = batch.filter((_, i) => list[i] === "agreed");
-  const failed = batch.flatMap((q, i) => (list[i] === "disputed" || list[i] === "ambiguous" ? [{ q, state: list[i] }] : []));
-  // The writer's own model agreeing with itself is not the last word.
-  const sameModel = agreed.filter((q) => q.checkState === "waiting" && isFlint(q.writtenBy) === isFlint(by)).map((q) => q.id);
+  const failed = batch.flatMap((q, i) => (list[i] !== "agreed" && list[i] !== "missing" ? [{ q, state: list[i] }] : []));
+  // The writer's own model agreeing with itself is not the last word on an answer key.
+  const sameModel = agreed.filter((q) => q.type === "mcq" && q.checkState === "waiting" && isFlint(q.writtenBy) === isFlint(by)).map((q) => q.id);
   await db().$transaction(async (tx) => {
     await tx.$executeRaw`SELECT pg_advisory_xact_lock(hashtext(${"assessment:" + roleId}))`;
     await tx.assessmentQuestion.updateMany({ where: { id: { in: agreed.map((q) => q.id) } }, data: { ...checked, checkState: "agreed" } });
     if (sameModel.length) await tx.assessmentQuestion.updateMany({ where: { id: { in: sameModel } }, data: { checkState: "once" } });
     for (const { q, state } of failed) {
-      // A free place below 0, so that a new question can take the old one.
-      const { _min } = await tx.assessmentQuestion.aggregate({ where: { roleId, form: q.form }, _min: { position: true } });
-      await tx.assessmentQuestion.update({ where: { id: q.id }, data: { ...checked, checkState: state, retiredAt: new Date(), position: Math.min(0, _min.position ?? 0) - 1 } });
+      const taken = await tx.assessmentQuestion.findMany({ where: { roleId, form: q.form, position: { lt: 0 } }, select: { position: true } });
+      await tx.assessmentQuestion.update({ where: { id: q.id }, data: { ...checked, checkState: state, retiredAt: new Date(), position: removedPosition(q.position, taken.map((t) => t.position)) } });
     }
     // "generating" lets the writer fill the gaps, also in a test that was complete.
     await tx.assessmentPrep.updateMany({
@@ -81,7 +80,7 @@ export async function checkQuestions(roleId: string, speed: CheckSpeed): Promise
   });
   // Counts only: the questions and their keys stay out of the server log.
   const count = (v: Verdict) => list.filter((x) => x === v).length;
-  console.log("[question-check]", JSON.stringify({ speed, asked: batch.length, agreed: agreed.length, disputed: count("disputed"), ambiguous: count("ambiguous") }));
+  console.log("[question-check]", JSON.stringify({ speed, asked: batch.length, agreed: agreed.length, disputed: count("disputed"), ambiguous: count("ambiguous"), unsafe: count("unsafe") }));
   const isNew = (q: { checkState: string | null }) => q.checkState === "waiting";
   return { agreed: agreed.filter(isNew).length, removed: failed.filter((f) => isNew(f.q)).length };
 }

@@ -11,7 +11,7 @@ import { readiness } from "@/lib/scoring";
 import { cn } from "@/lib/utils";
 import { useHydrated, useLearnerStore } from "@/store/client/learner-store";
 import { Roadmap } from "@/components/app/roadmap";
-import { useLessonProgress, usePathProgress, usePrepareAssessment, useSkills } from "@/store/queries";
+import { useLessonProgress, usePathProgress, useSkills } from "@/store/queries";
 
 export default function DashboardPage() {
   const hydrated = useHydrated();
@@ -26,8 +26,6 @@ export default function DashboardPage() {
   const skills = useSkills();
   const skillNames = Object.fromEntries((skills.data ?? []).map((s) => [s.id, s.name]));
   const [drafts, setDrafts] = useState<Record<string, string>>({});
-  // Right after onboarding: get the role's first questions written, so the test is ready when they open it.
-  usePrepareAssessment(targetRoleId, hydrated && !baseline && !!r.role?.hasTest);
 
   if (!hydrated) return null;
 
@@ -69,7 +67,7 @@ export default function DashboardPage() {
               </section>
 
               <div className="grid grid-cols-2 gap-3">
-                <Stat label="Readiness" value={retest ?? r.score ?? "Not yet"} note={r.score === null ? (r.role && !r.role.hasTest ? "Test being prepared" : "Take the baseline test") : retest === null ? "From your baseline test" : `It was ${r.score} at your baseline test`} />
+                <Stat label="Readiness" value={retest ?? r.score ?? "Not yet"} note={r.score === null ? (r.role && !r.role.hasTest ? "Choose a close role first" : "Take the baseline test") : retest === null ? "From your baseline test" : `It was ${r.score} at your baseline test`} />
                 <Stat label="Lessons done" value={modules.length ? `${done.length} / ${modules.length}` : "–"} />
                 <Stat label="Time spent" value={`${total.toFixed(1)} h`} />
                 <Stat label="Weeks in plan" value={weeks || "–"} />

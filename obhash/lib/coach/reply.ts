@@ -52,7 +52,7 @@ export function coachReply(lesson: CoachLesson, turn: Turn, messages: ModelMessa
     const outcome = model ? await fromAi(model) : "nothing";
     if (outcome === "nothing" && !signal.aborted) {
       info({ kind: "coach", level, usage, prepared: true });
-      const text = preparedReply(lesson, level);
+      const text = preparedReply(lesson, level, useAi);
       send(early ? tryFirst(text) : text);
     } else if (outcome === "stopped") fail();
 

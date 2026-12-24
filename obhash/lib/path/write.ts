@@ -1,7 +1,7 @@
 import "server-only";
 import { generateText } from "ai";
 import { answeredBy } from "@/lib/assessment/generate";
-import { FLINT, NEMOTRON, pickModel } from "@/lib/ai/rate-limit";
+import { NEMOTRON, pickModel } from "@/lib/ai/rate-limit";
 import { logAiRequest } from "@/lib/ai/request-log";
 import { Prisma } from "@/lib/generated/prisma/client";
 import { db } from "@/lib/prisma";
@@ -11,7 +11,9 @@ import { readLessonSet } from "@/lib/path/lesson-set";
 // Writes the lessons for a skill with AI, once, for every learner who needs that skill. Like lib/assessment/generate.ts:
 // one server holds a short lease on the LessonPrep row. If it dies, the lease runs out and the next visit takes over.
 
-const MODELS = [NEMOTRON, FLINT] as const;
+// Only Nemotron, as in lib/coach/reply.ts. Flint thinks until its time or tokens run out and returned no lesson in any
+// QA try, and each of those counted as a failure. A busy Nemotron is tried again while the learner's page is open.
+const MODELS = [NEMOTRON] as const;
 // Waiting for a model and writing together stay below the 60 seconds a function may run, and below the lease.
 const SLOT_WAIT_MS = 10_000;
 const CALL_MS = 40_000;
@@ -86,7 +88,6 @@ Each lesson: a body of 4 to 7 paragraphs, 200 to 350 words, then the example and
   const { text, usage, finishReason, response, providerMetadata } = await generateText({
     model, system: SYSTEM, prompt, reasoning: "none", temperature: 0.4, maxOutputTokens: 4000, maxRetries: 0,
     abortSignal: AbortSignal.timeout(CALL_MS),
-    ...(model === NEMOTRON ? { providerOptions: { gateway: { models: [FLINT] } } } : {}),
   }).catch((error: unknown) => {
     logAiRequest({ ...call, status: "error", error });
     throw error;
@@ -113,10 +114,11 @@ async function prepareSkill(skillId: string): Promise<void> {
     outcome = await writeSet(skill);
   } catch (e) {
     const err = e as { name?: string; statusCode?: number; code?: string };
+    if (err.statusCode === 429) outcome = "busy";
     console.error("[lessons] writing failed:", err.name, err.statusCode ?? err.code ?? "");
   }
   if (outcome === "saved") return;
-  // No free model is not the skill's fault, so it does not count as a failure.
+  // No free model, or one over its limit, is not the skill's fault, so it does not count as a failure.
   const prep = await db().lessonPrep.update({ where: { skillId }, data: { leaseUntil: null, ...(outcome === "unusable" && { failures: { increment: 1 } }) } });
   if (prep.failures >= MAX_FAILURES) await db().lessonPrep.update({ where: { skillId }, data: { status: "failed" } });
 }

@@ -11,7 +11,9 @@ export type TestPhase = "starting" | "running" | "submitting" | "done" | "blocke
 
 const POLL_MS = 3000;
 const TYPING_SAVE_MS = 1500;
+const CHOICE_SAVE_MS = 300;
 const countsKey = (id: string) => `obhash-test-integrity-${id}`;
+const flagsKey = (id: string) => `obhash-test-flags-${id}`;
 
 const isFilled = (a: Answer | undefined) => typeof a === "number" || (typeof a === "string" && a.trim() !== "");
 
@@ -20,8 +22,8 @@ interface Options {
   form: "A" | "B";
   /** False until the learner is signed in and wants to start */
   enabled: boolean;
-  /** Called once with the scored result */
-  onResult: (result: AssessmentResult & { saved: boolean }) => void;
+  /** Called once with the scored result. `timeUp` when the clock handed the test in, not the learner. */
+  onResult: (result: AssessmentResult & { saved: boolean }, timeUp: boolean) => void;
 }
 
 export function useTestSession({ roleId, form, enabled, onResult }: Options) {
@@ -55,7 +57,7 @@ export function useTestSession({ roleId, form, enabled, onResult }: Options) {
     setSession(s);
   }, []);
 
-  const submit = useCallback(async () => {
+  const submit = useCallback(async (timeUp = false) => {
     const s = live.current.session;
     if (!s || submitted.current) return;
     submitted.current = true;
@@ -68,8 +70,9 @@ export function useTestSession({ roleId, form, enabled, onResult }: Options) {
     try {
       const result = await submitTestSession(s.sessionId, live.current.counts);
       sessionStorage.removeItem(countsKey(s.sessionId));
+      sessionStorage.removeItem(flagsKey(s.sessionId));
       setPhase("done");
-      onResultRef.current(result);
+      onResultRef.current(result, timeUp);
     } catch (e) {
       submitted.current = false;
       setPhase("running");
@@ -89,7 +92,7 @@ export function useTestSession({ roleId, form, enabled, onResult }: Options) {
       saved.current[n] = value;
       return true;
     } catch (e) {
-      if (e instanceof TestApiError && e.status === 409) { void submit(); return false; }
+      if (e instanceof TestApiError && e.status === 409) { void submit(true); return false; }
       setError((e as Error).message);
       return false;
     }
@@ -144,9 +147,11 @@ export function useTestSession({ roleId, form, enabled, onResult }: Options) {
       try {
         const c = JSON.parse(sessionStorage.getItem(countsKey(s.sessionId)) ?? "null");
         if (c) { setCounts(c); live.current.counts = c; }
-      } catch { /* counts start at zero */ }
+        const f = JSON.parse(sessionStorage.getItem(flagsKey(s.sessionId)) ?? "null");
+        if (f) setFlagged(f);
+      } catch { /* counts start at zero, with no flags */ }
       setPhase("running");
-      if (s.expired) { void submit(); return; }
+      if (s.expired) { void submit(true); return; }
       const answered = new Set(s.answered);
       let first = -1;
       for (let i = 0; i < s.unlocked; i++) if (!answered.has(i)) { first = i; break; }
@@ -184,7 +189,7 @@ export function useTestSession({ roleId, form, enabled, onResult }: Options) {
 
   useEffect(() => {
     // eslint-disable-next-line react-hooks/set-state-in-effect -- time is up: hand the test in
-    if (phase === "running" && session && !waiting && liveMs === 0) void submit();
+    if (phase === "running" && session && !waiting && liveMs === 0) void submit(true);
   }, [phase, session, waiting, liveMs, submit]);
 
   // Integrity: leaving the tab or window counts once per absence
@@ -206,12 +211,15 @@ export function useTestSession({ roleId, form, enabled, onResult }: Options) {
   useEffect(() => {
     if (session && !submitted.current) sessionStorage.setItem(countsKey(session.sessionId), JSON.stringify(counts));
   }, [counts, session]);
+  useEffect(() => {
+    if (session && phase === "running") sessionStorage.setItem(flagsKey(session.sessionId), JSON.stringify(flagged));
+  }, [flagged, session, phase]);
 
-  // Save text answers a moment after typing stops
+  // Save an answer a moment after it is chosen or typing stops, so a refresh doesn't lose it
   const current = answers[index];
   useEffect(() => {
-    if (typeof current !== "string") return;
-    const t = setTimeout(() => void save(index), TYPING_SAVE_MS);
+    if (current === undefined) return;
+    const t = setTimeout(() => void save(index), typeof current === "string" ? TYPING_SAVE_MS : CHOICE_SAVE_MS);
     return () => clearTimeout(t);
   }, [current, index, save]);
 

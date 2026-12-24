@@ -28,7 +28,7 @@ const statuses: { id: LearnerProfile["status"]; label: string }[] = [
   { id: "switching", label: "Changing careers" },
 ];
 const hours = [2, 5, 8, 12];
-const educations = ["Higher secondary", "Diploma", "Bachelor's degree", "Master's degree"];
+const educations = ["Secondary school", "Higher secondary", "Diploma", "Bachelor's degree", "Master's degree"];
 const selectCls = "h-11 w-full border border-input bg-background px-3 text-sm outline-none focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/50";
 
 // The draft is kept in this tab's sessionStorage, so a refresh or Back never loses answers.

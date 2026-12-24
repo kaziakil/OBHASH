@@ -177,8 +177,8 @@ model AssessmentQuestion {
   /// The model that wrote it. Empty for questions a script loaded
   writtenBy   String?
   /// Whether AI that does not see the key agrees with it (lib/assessment/check.ts):
-  /// waiting | once (the writer's own model agrees, another still has to) | agreed | reported (check it again) | disputed | ambiguous.
-  /// Empty: needs no check (written tasks, loaded sets)
+  /// waiting | once (the writer's own model agrees, another still has to) | agreed | reported (check it again) | disputed | ambiguous | unsafe.
+  /// Empty: needs no check (loaded sets)
   checkState  String?
   checkedAt   DateTime?
   checkedBy   String?

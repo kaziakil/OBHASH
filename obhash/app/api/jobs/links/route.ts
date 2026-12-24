@@ -2,7 +2,7 @@ import { fromCron } from "@/lib/cron";
 import { checkLinks } from "@/lib/path/links";
 import { reply } from "@/lib/path/respond";
 
-// Checks the learning links once a week (vercel.json)
+// Runs every day (vercel.json): checks new learning links, and each of the others once a week
 
 export const maxDuration = 60; // RUN_MS in lib/path/links.ts stays below this
 

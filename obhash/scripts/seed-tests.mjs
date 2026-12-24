@@ -1,12 +1,14 @@
 // Loads the handwritten test (data/tests/junior-data-analyst.json) into AssessmentQuestion, and marks the role's test
-// as ready so AI never writes questions for it. Safe to run again: it only adds missing questions. It stops, and saves
-// nothing, when a saved question differs from the file: old results point at questions by id, so a changed question
-// needs a new id. A question that the AI check took out after a report (retiredAt) and the one written in its place are
-// left as they are. A database that is not local needs --confirm-production.
+// as ready so AI never writes questions for it. Safe to run again: it only adds what is missing.
+// Old results point at questions by id, so a changed question needs a new id: this then takes the old one out of use
+// (retiredAt) and puts the new one in its place. Tests and results that hold the old one can still read it. It stops,
+// and saves nothing, when a question changed but kept its id. A question that the AI check took out after a report, and
+// the one written in its place, are left as they are. A database that is not local needs --confirm-production.
 import { readFile } from "node:fs/promises";
 import { isDeepStrictEqual } from "node:util";
 import { config } from "dotenv";
 import pg from "pg";
+import { removedPosition } from "../lib/assessment/blind-check.ts";
 
 config({ path: [".env.local", ".env"], quiet: true });
 const url = process.env.DATABASE_URL_UNPOOLED;
@@ -33,42 +35,46 @@ try {
   // The same lock the AI writer takes (lib/assessment/generate.ts), so it can't start on this role meanwhile
   await client.query("SELECT pg_advisory_xact_lock(hashtext($1))", [`assessment:${roleId}`]);
 
-  const retired = new Set((await client.query(`SELECT "id" FROM "AssessmentQuestion" WHERE "roleId" = $1 AND "retiredAt" IS NOT NULL`, [roleId])).rows.map((r) => r.id));
-  const read = async () => (await client.query(
-    `SELECT ${quoted} FROM "AssessmentQuestion" WHERE ("roleId" = $1 OR "id" = ANY($2)) AND "retiredAt" IS NULL`, [roleId, wanted.map((q) => q.id)],
-  )).rows;
-  const byId = new Map(wanted.map((q) => [q.id, q]));
+  const read = async () => (await client.query(`SELECT ${quoted}, "retiredAt" FROM "AssessmentQuestion" WHERE "roleId" = $1 OR "id" = ANY($2)`, [roleId, wanted.map((q) => q.id)])).rows;
   const saved = await read();
-  const replaced = (r) => wanted.some((q) => retired.has(q.id) && q.form === r.form && q.position === r.position);
-  const extra = saved.filter((r) => !byId.has(r.id) && !replaced(r)).map((r) => r.id);
-  if (extra.length) throw new Error(`Stopped: ${roleId} has questions that are not in the file: ${extra.join(", ")}`);
-  const changed = saved.filter((r) => !isDeepStrictEqual({ ...r }, byId.get(r.id))).map((r) => r.id);
+  const active = saved.filter((r) => !r.retiredAt), have = new Set(saved.map((r) => r.id));
+  const byId = new Map(wanted.map((q) => [q.id, q]));
+  const changed = active.filter(({ retiredAt, ...r }) => { void retiredAt; return byId.has(r.id) && !isDeepStrictEqual(r, byId.get(r.id)); }).map((r) => r.id);
   if (changed.length) throw new Error(`Stopped: these saved questions differ from the file: ${changed.join(", ")}. Give a changed question a new id.`);
 
-  const have = new Set([...retired, ...saved.map((r) => r.id)]);
   const missing = wanted.filter((q) => !have.has(q.id));
+  const at = (r) => `${r.form} ${r.position}`;
+  // Not in the file any more, or written by AI in a place that has a new question in the file
+  const inFile = new Map(wanted.map((q) => [at(q), q]));
+  const old = active.filter((r) => !byId.has(r.id) && !(inFile.has(at(r)) && have.has(inFile.get(at(r)).id)));
+  const taken = { A: [], B: [] };
+  for (const r of saved) if (r.position < 0) taken[r.form].push(r.position);
+  for (const r of old) {
+    const position = removedPosition(r.position, taken[r.form]);
+    taken[r.form].push(position);
+    await client.query(`UPDATE "AssessmentQuestion" SET "retiredAt" = now(), "position" = $2 WHERE "id" = $1`, [r.id, position]);
+  }
   for (const q of missing) {
     await client.query(
       `INSERT INTO "AssessmentQuestion" (${quoted}) VALUES (${columns.map((_, i) => `$${i + 1}`).join(", ")})`,
       columns.map((c) => q[c]),
     );
   }
-  await client.query(
-    `INSERT INTO "AssessmentPrep" ("roleId", "status", "updatedAt") VALUES ($1, 'ready', now())
-     ON CONFLICT ("roleId") DO UPDATE SET "status" = 'ready', "leaseUntil" = NULL, "failures" = 0, "updatedAt" = now()
-     WHERE "AssessmentPrep"."status" <> 'ready' AND NOT $2::boolean`,
-    [roleId, retired.size > 0],
-  );
-
-  const now = await read();
+  const now = (await read()).filter((r) => !r.retiredAt);
   const count = (form) => now.filter((r) => r.form === form).length;
-  const { rows: [prep] } = await client.query(`SELECT "status" FROM "AssessmentPrep" WHERE "roleId" = $1`, [roleId]);
-  // With a question taken out, the app itself fills the gap.
-  if (!retired.size && (count("A") !== FORM_SIZE || count("B") !== FORM_SIZE || prep?.status !== "ready")) {
-    throw new Error(`Stopped: expected ${FORM_SIZE} + ${FORM_SIZE} questions and a ready test, found ${count("A")} + ${count("B")} and ${prep?.status}.`);
+  const full = count("A") === FORM_SIZE && count("B") === FORM_SIZE;
+  // After a report the check may just have taken a question out: then the app itself fills the gap.
+  if (!full && !saved.some((r) => r.retiredAt)) throw new Error(`Stopped: expected ${FORM_SIZE} + ${FORM_SIZE} questions, found ${count("A")} + ${count("B")}.`);
+  if (full) {
+    await client.query(
+      `INSERT INTO "AssessmentPrep" ("roleId", "status", "updatedAt") VALUES ($1, 'ready', now())
+       ON CONFLICT ("roleId") DO UPDATE SET "status" = 'ready', "leaseUntil" = NULL, "failures" = 0, "updatedAt" = now()
+       WHERE "AssessmentPrep"."status" <> 'ready'`,
+      [roleId],
+    );
   }
   await client.query("COMMIT");
-  console.log(`${missing.length} test questions added to ${hostname}: ${roleId} has ${count("A")} + ${count("B")}, ready.`);
+  console.log(`${missing.length} test questions added to ${hostname}, ${old.length} old ones taken out of use: ${roleId} has ${count("A")} + ${count("B")}${full ? ", ready" : ""}.`);
 } catch (e) {
   await client.query("ROLLBACK");
   throw e;

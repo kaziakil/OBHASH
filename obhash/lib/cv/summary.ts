@@ -2,7 +2,7 @@ import "server-only";
 import { generateText } from "ai";
 import { cleanText } from "@/lib/ai/clean-text";
 import { logAiError } from "@/lib/ai/log";
-import { FLINT, NEMOTRON, pickModel } from "@/lib/ai/rate-limit";
+import { NEMOTRON, pickModel } from "@/lib/ai/rate-limit";
 import { logAiRequest } from "@/lib/ai/request-log";
 import { concernIn } from "@/lib/ai/safety";
 import { answeredBy } from "@/lib/assessment/generate";
@@ -15,7 +15,8 @@ import { getSkillList } from "@/lib/skills/server";
 // Writes a CV summary from what the learner has saved. The browser never sends facts, so nobody can slip in false ones.
 // Code checks each reply (summary-check.ts). Without a usable reply, code writes the summary itself.
 
-const MODELS = [NEMOTRON, FLINT] as const;
+// Only Nemotron: in QA the backup, Flint, mostly ran out of time or tokens, so learners waited half a minute for nothing.
+const MODELS = [NEMOTRON] as const;
 // Two tries with their waits stay below the 60 seconds a function may run.
 const SLOT_WAIT_MS = 4_000;
 const CALL_MS = 22_000;
@@ -135,7 +136,6 @@ async function ask(userId: string, facts: CvFacts, names: Map<string, string>, t
     const { text, usage, finishReason, response, providerMetadata } = await generateText({
       model, system: SYSTEM, prompt: `<facts>\n${factLines(facts)}\n</facts>\n${TONE[tone]}${last ? `\n${FIX[last]}` : ""}`,
       reasoning: "none", temperature: 0.3, maxOutputTokens: 900, maxRetries: 0, abortSignal: AbortSignal.timeout(CALL_MS),
-      ...(model === NEMOTRON ? { providerOptions: { gateway: { models: [FLINT] } } } : {}),
     });
     const summary = milder(tidy(text));
     const problem = summaryProblem(summary, facts, names);

@@ -4,7 +4,7 @@ import { TRY_FIRST } from "@/lib/coach/level";
 import type { AssistLevel } from "@/store/types";
 
 const HOW: Record<AssistLevel, string> = {
-  question: "say what is right in their answer, using their own words. If something is missing or wrong, ask one question that makes them think about it, without naming the missing part: no function, keyword or method they have not written themselves. If every checklist point is there, say the answer is complete and ask nothing.",
+  question: "first decide whether their answer is right. A part they have not done yet is missing, not wrong. If something they wrote is wrong, start with \"Not quite.\" and say which part of their own words to look at again, but not the right answer. Otherwise say what is right, using their own words. If something is missing or wrong, ask one question that makes them think about it, without naming the missing part: no function, keyword or method they have not written themselves. If every checklist point is there, say the answer is complete and ask nothing.",
   hint: "give one small next step or a comparison. Do not give the answer or a finished example.",
   explain: "explain the idea step by step, with a small example that uses DIFFERENT data from the task. Then ask them to finish the task themselves.",
 };
@@ -41,10 +41,10 @@ ${l.checklist.map((c) => `- ${c}`).join("\n")}
 <sources>${l.links.map((s) => s.title).join("; ") || "none"}</sources>`;
 }
 
-/** What the learner gets without AI. An answer can't be read then, so they check it against the list themselves. */
-export function preparedReply(l: CoachLesson, level: AssistLevel): string {
+/** What the learner gets without AI. An answer can't be read then, so they check it against the list themselves. `busy`: AI may work again soon. */
+export function preparedReply(l: CoachLesson, level: AssistLevel, busy: boolean): string {
   if (level !== "question") return l.steps[level];
-  return `I can't read your answer right now, so check it yourself. Does it have all of this?\n\n${l.checklist.map((c) => `- ${c}`).join("\n")}\n\nThen think about this question again: ${l.steps.question}`;
+  return `${busy ? "The AI is busy, so I can't read your answer right now. Wait a minute and send it again, or check it yourself." : "I can't read your answer without AI, so check it yourself."} Does it have all of this?\n\n${l.checklist.map((c) => `- ${c}`).join("\n")}\n\nThen think about this question again: ${l.steps.question}`;
 }
 
 /** Put before a hint when they asked for the explanation too early */

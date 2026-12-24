@@ -7,7 +7,7 @@ import type { Tone } from "@/lib/cv/summary-check";
 import type { NameChoice } from "@/lib/uplift/shared";
 import { buildSkillIndex } from "@/lib/skills/match";
 import {
-  getAssessment, prepareAssessment, getCoach, getDemoLearner, getJobs, getOrders, getPath,
+  getAssessment, prepareAssessment, getCoach, getJobs, getOrders, getPath,
   getNearRoles, getOpenTest, getRole, getSkills, searchRoles, getUplift, reportLesson, reportTestQuestion, rewriteSummary, saveLessonProgress, shareUplift, stopSharingUplift,
 } from "@/store/api";
 import { useLearnerStore } from "@/store/client/learner-store";
@@ -47,10 +47,6 @@ export function useSkillIndex() {
   return useMemo(() => buildSkillIndex(data ?? []), [data]);
 }
 
-export function useDemoLearner() {
-  return useQuery({ queryKey: queryKeys.demoLearner, queryFn: getDemoLearner });
-}
-
 export function useAssessment(roleId: string, form: "A" | "B" = "A") {
   return useQuery({
     queryKey: queryKeys.assessment(roleId, form), queryFn: () => getAssessment(roleId, form), enabled: Boolean(roleId),
@@ -58,7 +54,9 @@ export function useAssessment(roleId: string, form: "A" | "B" = "A") {
     // (The role stays "generating" while the other form is written; that is no reason to keep asking.)
     refetchInterval: (q) => {
       const d = q.state.data;
-      return d?.status === "generating" && d.written[form] < d.expected[form] ? 4000 : false;
+      if (!d || d.written[form] >= d.expected[form]) return false;
+      // A failed test is tried again by a later check, so a page that says "we'll try again" has to keep asking.
+      return d.status === "generating" ? 4000 : d.status === "failed" ? 30_000 : false;
     },
   });
 }
@@ -149,7 +147,7 @@ export { usePortfolio, usePortfolioActions, usePortfolioImport } from "@/store/q
 
 export { queryKeys };
 
-// Roles already asked to prepare in this tab, so revisiting the dashboard doesn't ask again.
+// Roles already asked to prepare in this tab, so moving between pages doesn't ask again.
 const preparing = new Set<string>();
 
 /** Starts writing the target role's test in the background (first questions now, the rest on the server). */

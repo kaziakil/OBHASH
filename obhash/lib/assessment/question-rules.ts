@@ -21,6 +21,22 @@ export function nearIdentical(options: string[]): boolean {
   return new Set(words).size !== words.length;
 }
 
+const LABEL = /^\(?([A-Da-d]|[1-4])[.):]\s+/;
+
+/** Takes "A.", "B)" and so on off the options, when all four are labelled in order. The order is mixed for every learner. */
+export function withoutLabels(options: string[]): string[] {
+  const labels = options.map((o) => LABEL.exec(o)?.[1].toLowerCase()).join("");
+  return labels === "abcd" || labels === "1234" ? options.map((o) => o.replace(LABEL, "")) : options;
+}
+
+/** Two questions that share nearly all their words, so the second one tests nothing new */
+export function nearRepeat(a: string, b: string): boolean {
+  const [x, y] = [a, b].map((s) => new Set(gist(s).split(" ")));
+  if (Math.min(x.size, y.size) < 6) return false; // too short to say
+  const both = [...x].filter((w) => y.has(w)).length;
+  return both / (x.size + y.size - both) >= 0.75;
+}
+
 /** "All of the above" and its relatives. They point at other options, and the order is mixed for every learner. */
 const POINTS_AT_OPTIONS = /\b(all|none|both|any|neither|either) of (the|these) (above|below|options|answers|choices)\b|^(all|none|both|any) of (these|them)\s*\.?$|\b(both|neither) (option |answer )?\(?[a-d]\)? (and|or|nor) (option |answer )?\(?[a-d]\)?(?![\w'])/i;
 
@@ -34,6 +50,7 @@ export function choiceProblems({ options, answerIndex }: Omit<Choice, "prompt">)
   if (options.length !== 4 || (new Set(options.map(plain)).size !== 4 && new Set(options.map((o) => o.trim())).size !== 4)) no.push("needs 4 different options");
   else if (nearIdentical(options)) no.push("two options say the same thing");
   if (!Number.isInteger(answerIndex) || answerIndex < 0 || answerIndex > 3) no.push("answerIndex must be 0 to 3");
+  if (options.filter((o) => LABEL.test(o)).length > 1) no.push("options must not carry their own labels");
   if (options.some((o) => POINTS_AT_OPTIONS.test(o))) no.push("no 'all of the above'");
   return no;
 }

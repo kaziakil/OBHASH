@@ -140,7 +140,7 @@ export async function answerInterview(who: Learner, id: string, { n, answer, del
   const question = await db().interviewQuestion.findUnique({ where: { id: s.questionIds[n] } });
   if (!question) throw new HttpError(404, "Question not found.");
   const marked = await markAnswer(question, answer, who);
-  if (!marked) throw new HttpError(503, "The AI is busy, so this answer has no feedback yet.");
+  if (!marked) throw new HttpError(503, "The AI is busy, so this answer has no feedback yet. Wait a minute, then try again.");
 
   const met = marked.points.map((p) => p.met);
   for (let attempt = 0; attempt < 4; attempt++) {

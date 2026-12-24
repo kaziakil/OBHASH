@@ -10,7 +10,7 @@ for (const dir of ["app", "components", "lib", "store"]) {
     const path = `${dir}/${f}`;
     if (!/\.tsx?$/.test(f) || path.startsWith("lib/generated/")) continue;
     const code = await readFile(path, "utf8");
-    if (/(from|import\(|require\()\s*["'][^"']*(data\/tests\/|data\/questions\/)/.test(code)) wrong.push(`${path} imports test answers`);
+    if (/(from|import\(|require\()\s*["'][^"']*(data\/tests\/|data\/questions\/|data\/answer-check\/)/.test(code)) wrong.push(`${path} imports test answers`);
   }
 }
 

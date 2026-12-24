@@ -338,7 +338,7 @@ erDiagram
 | `TestSession`, `TestResult` | Tests in progress or submitted, and the latest result for each role and form |
 | `Reminder`, `PushDevice` | Study reminder settings, and the browsers that get them. No `Reminder` row means reminders are off |
 | `Role`, `RoleSkill`, `Skill` | 922 roles and the skill list from O*NET, written only by `npm run db:seed` |
-| `AssessmentQuestion`, `AssessmentPrep` | Test questions for each role, and how far the writing is. AI writes them, except the Junior Data Analyst test, which `npm run db:seed` loads. `checkState` says if AI agreed with the answer without seeing the key. A question with `retiredAt` is never handed out again, but old tests and results still use it |
+| `AssessmentQuestion`, `AssessmentPrep` | Test questions for each role, and how far the writing is. `npm run db:seed` loads the Junior Data Analyst test, and form A for 307 more roles. AI writes the rest. `checkState` says if AI agreed with the answer without seeing the key. A question with `retiredAt` is never handed out again, but old tests and results still use it |
 | `QuestionReport`, `RoleStart` | Test questions a learner reported, and the roles they were the first to start a test for (daily limit) |
 | `Lesson`, `LessonPrep`, `Resource` | Lessons for each skill, how far the writing is, and links to free resources. An empty `reviewedAt` means no person has reviewed the lesson |
 | `LessonProgress`, `CoachUse` | Which lessons a learner finished or reported, and how much coach help they used on each lesson |

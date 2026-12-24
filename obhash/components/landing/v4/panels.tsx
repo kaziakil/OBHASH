@@ -45,7 +45,7 @@ function Gap() {
         </div>
       </div>
       <div className="wrap say-wrap" style={{ paddingTop: 140, paddingBottom: 150, display: "flex", flexDirection: "column", gap: 100 }}>
-        <Say>Turn one CV into a clear plan, with every gap ranked by <span className="gt">what employers actually ask for.</span></Say>
+        <Say>Turn one CV into a clear plan, with every gap ranked by <span className="gt">what matters most for that job.</span></Say>
         <StackCards items={[
           { label: "Read your CV", text: "Upload a PDF or Word file, or paste the text. Every skill we find points back to the CV line it came from.", visual: <Mock alt="Example: three lines from a sample CV, each linked to the skill it shows, such as Excel or Statistics."><CvVisual /></Mock> },
           { label: "Skills for 900+ jobs", text: "Search any job and see the skills it needs, grouped as core, important and useful, from the O*NET database.", visual: <Mock alt="Example: skills for a Junior Data Analyst. SQL and Excel are core, Power BI and Statistics important, Python useful. SQL and Power BI are missing from the CV. Sample from O*NET 31.1."><DemandVisual /></Mock> },

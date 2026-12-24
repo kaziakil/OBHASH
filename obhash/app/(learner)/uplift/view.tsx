@@ -9,12 +9,13 @@ import { Button, buttonVariants } from "@/components/ui/button";
 import { readiness } from "@/lib/scoring";
 import { bothTestsDone, SHARING_OPEN } from "@/lib/uplift/shared";
 import { useNextStep } from "@/lib/use-readiness";
+import { cn } from "@/lib/utils";
 import { useHydrated, useLearnerStore } from "@/store/client/learner-store";
 import { useRole, useSkills, useUplift } from "@/store/queries";
 import type { UpliftReport } from "@/store/types";
 
 const DAY_MS = 86_400_000;
-const signed = (n: number) => `${n >= 0 ? "+" : ""}${n}`;
+const startOfDay = (iso: string) => new Date(iso).setHours(0, 0, 0, 0);
 
 export default function UpliftPage() {
   const hydrated = useHydrated();
@@ -83,7 +84,9 @@ function Report({ report }: { report: UpliftReport }) {
 
   const gaps = Object.keys(before.bySkill).filter((id) => before.bySkill[id] < 70 && after.bySkill[id] !== undefined);
   const closed = gaps.filter((id) => after.bySkill[id] >= 70).length;
-  const days = Math.round((Date.parse(after.takenAt) - Date.parse(before.takenAt)) / DAY_MS);
+  // Counted by calendar day, so it agrees with the two dates in the header.
+  const days = Math.round((startOfDay(after.takenAt) - startOfDay(before.takenAt)) / DAY_MS);
+  const change = after.scorePct - before.scorePct;
   const ready = { before: readiness(cvMatchPct, before.scorePct), after: readiness(cvMatchPct, after.scorePct) };
 
   return (
@@ -102,9 +105,10 @@ function Report({ report }: { report: UpliftReport }) {
         <div className="flex flex-wrap items-end gap-4 sm:gap-8">
           <div><div className="text-xs uppercase tracking-wide text-muted-foreground">Before</div><div className="font-heading text-5xl font-semibold sm:text-6xl">{before.scorePct}%</div></div>
           <span aria-hidden className="pb-2 text-3xl text-muted-foreground">&rarr;</span>
-          <div><div className="text-xs uppercase tracking-wide text-primary">After</div><div className="font-heading text-5xl font-semibold text-primary sm:text-6xl">{after.scorePct}%</div></div>
-          <div className="pb-2 font-heading text-xl font-semibold">{signed(after.scorePct - before.scorePct)} points</div>
+          <div><div className={cn("text-xs uppercase tracking-wide", change > 0 ? "text-primary" : "text-muted-foreground")}>After</div><div className={cn("font-heading text-5xl font-semibold sm:text-6xl", change > 0 && "text-primary")}>{after.scorePct}%</div></div>
+          <div className="pb-2 font-heading text-xl font-semibold">{change === 0 ? "No change" : `${change > 0 ? "+" : ""}${change} ${Math.abs(change) === 1 ? "point" : "points"}`}</div>
         </div>
+        {change < 0 && <p className="mt-3 text-sm">Your score was lower this time. The table below shows which skills went down, so you know what to practise again.</p>}
         <p className="mt-3 text-xs text-muted-foreground">Written answers are scored by length for now, not by quality.</p>
       </section>
 
@@ -136,7 +140,7 @@ function Report({ report }: { report: UpliftReport }) {
 
       <div className="grid gap-3 sm:grid-cols-2 print:hidden">
         <div className="border bg-card p-4"><h2 className="font-medium">Practice for interviews</h2><p className="mt-1 text-sm text-muted-foreground">Rehearse interview questions for your role.</p><Link href="/interview" className={buttonVariants({ variant: "outline", size: "sm", className: "mt-3" })}>Start a mock interview</Link></div>
-        <div className="border bg-card p-4"><h2 className="font-medium">Keep closing gaps</h2><p className="mt-1 text-sm text-muted-foreground">Go back to your path for the skills still under 70.</p><Link href="/path" className={buttonVariants({ variant: "outline", size: "sm", className: "mt-3" })}>Open your path</Link></div>
+        <div className="border bg-card p-4"><h2 className="font-medium">Keep closing gaps</h2><p className="mt-1 text-sm text-muted-foreground">Your path has lessons for the gaps from your first test.</p><Link href="/path" className={buttonVariants({ variant: "outline", size: "sm", className: "mt-3" })}>Open your path</Link></div>
       </div>
     </div>
   );
