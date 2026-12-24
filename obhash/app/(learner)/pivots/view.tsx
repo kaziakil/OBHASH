@@ -4,23 +4,21 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useMemo } from "react";
 import { PageHeader } from "@/components/app/ui-bits";
+import { useMySkills } from "@/components/next-v1/use-my-skills";
 import { Button, buttonVariants } from "@/components/ui/button";
 import { useLearnerStore } from "@/store/client/learner-store";
-import { useNearRoles, useRole, useRoleSkills, useSkills } from "@/store/queries";
+import { useNearRoles, useRole, useRoleSkills } from "@/store/queries";
 import type { Role } from "@/store/types";
 
 function RoleCard({ role, rank, isTarget }: { role: Role; rank: number; isTarget: boolean }) {
   const router = useRouter();
   const setTargetRole = useLearnerStore((s) => s.setTargetRole);
-  const confirmed = useLearnerStore((s) => s.confirmedSkills);
+  const { have, name } = useMySkills();
   const roleSkills = useRoleSkills(role.id);
-  const skills = useSkills();
-  const names = useMemo(() => new Map((skills.data ?? []).map((s) => [s.id, s.name])), [skills.data]);
-  const have = new Set(confirmed.map((s) => s.skillId));
   const rows = roleSkills.data ?? [];
   const shared = rows.filter((r) => have.has(r.skillId));
   const missing = rows.filter((r) => !have.has(r.skillId));
-  const label = (r: (typeof rows)[number]) => r.label || names.get(r.skillId) || r.skillId;
+  const label = (r: (typeof rows)[number]) => r.label || name(r.skillId);
 
   return (
     <li className="flex flex-col border bg-card p-4">
@@ -46,9 +44,10 @@ function RoleCard({ role, rank, isTarget }: { role: Role; rank: number; isTarget
 }
 
 export default function PivotsPage() {
-  const { targetRoleId, confirmedSkills } = useLearnerStore();
+  const targetRoleId = useLearnerStore((s) => s.targetRoleId);
+  const { have, hasAssessment } = useMySkills();
   const target = useRole(targetRoleId ?? "");
-  const skillIds = useMemo(() => confirmedSkills.map((s) => s.skillId), [confirmedSkills]);
+  const skillIds = useMemo(() => [...have], [have]);
   const near = useNearRoles(skillIds);
 
   return (
@@ -56,7 +55,7 @@ export default function PivotsPage() {
       <PageHeader
         eyebrow="Explore roles"
         title="Roles closest to your skills"
-        intro={`Ranked by how much of each role's skills you already have. ${targetRoleId ? `Your current target is ${target.data?.title ?? "loading"}.` : "You have not picked a target yet."}`}
+        intro={`Ranked by how much of each role's skills you already have. ${targetRoleId ? `Your current target is ${target.data?.title ?? "loading"}.` : "You have not picked a target yet."}${hasAssessment ? " If you change it, your results stay saved and come back when you switch back." : ""}`}
       />
       {!skillIds.length ? (
         <p className="text-sm">Add your skills first, and we will find the roles closest to them. <Link href="/cv" className="text-primary underline underline-offset-2">Add your CV</Link></p>

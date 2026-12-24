@@ -12,6 +12,7 @@ import { focusSoon } from "@/lib/focus-soon";
 import { cn } from "@/lib/utils";
 import { radioKeys } from "@/lib/radio-keys";
 import { ConfirmDialog } from "@/components/app/confirm-dialog";
+import { useMySkills } from "@/components/next-v1/use-my-skills";
 import { matchSkill, matchSkills } from "@/lib/skills/match";
 import { applySkillOrder } from "@/lib/roles/order";
 import { useRole, useRoleSkills, useSkillIndex, useSkills } from "@/store/queries";
@@ -76,7 +77,7 @@ const Remove = ({ what, onClick }: { what: string; onClick: () => void }) => (
 const CV_TITLE_ID = "from-cv";
 
 export default function ProfilePage() {
-  const { profile, updateProfile, cvProfile, cvFile, cvConsent, confirmedSkills, targetRoleId, skillOrder } = useLearnerStore();
+  const { profile, profileUnsaved, updateProfile, cvProfile, cvFile, cvConsent, confirmedSkills, targetRoleId, skillOrder } = useLearnerStore();
   const [confirmCv, setConfirmCv] = useState(false);
   const [cvDelete, setCvDelete] = useState<"" | "busy" | "failed">("");
   const deleteCv = async () => {
@@ -108,18 +109,21 @@ export default function ProfilePage() {
   const without = <T,>(list: T[], i: number) => list.filter((_, j) => j !== i);
   const skills = useSkills();
   const index = useSkillIndex();
+  const mine = useMySkills();
   const role = useRole(targetRoleId ?? "");
   const roleSkills = useRoleSkills(targetRoleId ?? "");
   const [name, setName] = useState(profile?.name ?? "");
-  const [status, setStatus] = useState<LearnerProfile["status"]>(profile?.status ?? "student");
-  const [education, setEducation] = useState(profile?.education ?? "Bachelor's degree");
-  const [weeklyHours, setWeeklyHours] = useState(profile?.weeklyHours ?? 5);
-  const [saved, setSaved] = useState(false);
+  const [changed, setChanged] = useState(false);
 
-  function save(e: React.FormEvent) {
-    e.preventDefault();
-    updateProfile({ name: name.trim() || profile?.name || "Learner", status, education, weeklyHours });
-    setSaved(true);
+  /** Every change is kept at once, so leaving the page never loses one. The profile sync sends it to the account. */
+  function change(p: Parameters<typeof updateProfile>[0]) {
+    updateProfile(p);
+    setChanged(true);
+  }
+  function saveName() {
+    const next = name.trim();
+    if (!next) setName(profile?.name ?? "");
+    else if (next !== profile?.name) change({ name: next });
   }
 
   const all = skills.data ?? [];
@@ -155,7 +159,7 @@ export default function ProfilePage() {
           <ul className="divide-y text-sm">
             {needed.map((r) => {
               const s = all.find((x) => x.id === r.skillId);
-              const have = confirmed.has(r.skillId);
+              const have = mine.have.has(r.skillId);
               const cv = s ? inCv(s) : false;
               return (
                 <li key={r.skillId} className="flex items-center justify-between gap-3 py-2.5">
@@ -166,7 +170,7 @@ export default function ProfilePage() {
                     {r.label || skillName(r.skillId)}
                   </span>
                   <span className="text-xs text-muted-foreground">
-                    {have ? "In your skills" : cv ? "In your CV, not added yet" : "Not yet"} · {r.importance[0].toUpperCase() + r.importance.slice(1)}
+                    {confirmed.has(r.skillId) ? "In your skills" : have ? `Scored ${mine.scores[r.skillId]}% in your test` : cv ? "In your CV, not added yet" : "Not yet"} · {r.importance[0].toUpperCase() + r.importance.slice(1)}
                   </span>
                 </li>
               );
@@ -174,7 +178,7 @@ export default function ProfilePage() {
           </ul>
           {needed.some((r) => !confirmed.has(r.skillId)) && (
             <p className="mt-3 text-xs text-muted-foreground">
-              Skills marked &quot;Not yet&quot; are what your learning path covers. <Link href="/cv" className="text-primary underline underline-offset-2">Edit your skills</Link>
+              Your learning path follows your test scores, not this list. <Link href="/cv" className="text-primary underline underline-offset-2">Edit your skills</Link>
             </p>
           )}
         </Section>
@@ -289,15 +293,15 @@ export default function ProfilePage() {
       )}
 
       <Section title="About you" intro="This shapes your learning path and how much it plans for each week.">
-        <form onSubmit={save} onChange={() => setSaved(false)} className="space-y-6">
+        <form onSubmit={(e) => { e.preventDefault(); saveName(); }} className="space-y-6">
           <div className="grid gap-4 sm:grid-cols-2">
             <div className="space-y-2">
               <Label htmlFor="name">Name</Label>
-              <Input id="name" value={name} onChange={(e) => setName(e.target.value)} autoComplete="name" required />
+              <Input id="name" value={name} maxLength={120} onChange={(e) => setName(e.target.value)} onBlur={saveName} autoComplete="name" required />
             </div>
             <div className="space-y-2">
               <Label htmlFor="edu">Highest education</Label>
-              <select id="edu" className={selectCls} value={education} onChange={(e) => setEducation(e.target.value)}>
+              <select id="edu" className={selectCls} value={profile?.education} onChange={(e) => change({ education: e.target.value })}>
                 {educations.map((x) => <option key={x}>{x}</option>)}
               </select>
             </div>
@@ -305,20 +309,17 @@ export default function ProfilePage() {
           <div className="space-y-2" role="radiogroup" onKeyDown={radioKeys} aria-labelledby="status-l">
             <div id="status-l" className="text-sm font-medium">Where are you now?</div>
             <div className="grid gap-2 sm:grid-cols-4">
-              {statuses.map((s) => <Choice key={s.id} checked={status === s.id} onClick={() => { setStatus(s.id); setSaved(false); }}>{s.label}</Choice>)}
+              {statuses.map((s) => <Choice key={s.id} checked={profile?.status === s.id} onClick={() => change({ status: s.id })}>{s.label}</Choice>)}
             </div>
           </div>
           <div className="space-y-2" role="radiogroup" onKeyDown={radioKeys} aria-labelledby="hours-l">
             <div id="hours-l" className="text-sm font-medium">Time you can give each week</div>
             <div className="grid grid-cols-2 gap-2 sm:grid-cols-4">
-              {hours.map((h) => <Choice key={h} checked={weeklyHours === h} onClick={() => { setWeeklyHours(h); setSaved(false); }}>{h} hours</Choice>)}
+              {hours.map((h) => <Choice key={h} checked={profile?.weeklyHours === h} onClick={() => change({ weeklyHours: h })}>{h} hours</Choice>)}
             </div>
           </div>
-          <div className="flex flex-wrap items-center gap-3">
-            <Button type="submit" size="lg" className="h-11 px-6">Save changes</Button>
-            {/* Always on the page, so screen readers notice when the text appears. */}
-            <div aria-live="polite" aria-atomic="true" className="text-sm text-muted-foreground">{saved && <p>Saved</p>}</div>
-          </div>
+          {/* Always on the page, so screen readers notice when the text changes. */}
+          <p aria-live="polite" aria-atomic="true" className="text-sm text-muted-foreground">{!changed ? "Changes are saved as you make them." : profileUnsaved ? "Saving…" : "Saved"}</p>
         </form>
       </Section>
     </div>
