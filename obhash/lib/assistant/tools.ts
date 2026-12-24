@@ -70,7 +70,7 @@ const out = z.string();
 export const tools = {
   navigate: tool({ description: "Open an app page.", inputSchema: schemas.navigate, outputSchema: out }),
   set_target_role: tool({ description: "Change the target role to any job. Pass the job title the learner names (e.g. \"Registered Nurse\"). The learner sees the exact matching role and approves. Progress per role is kept.", inputSchema: schemas.set_target_role, outputSchema: out }),
-  set_module_done: tool({ description: "Mark a module done or not done (ids from context).", inputSchema: schemas.set_module_done, outputSchema: out }),
+  set_module_done: tool({ description: "Mark a module done or not done (ids from context). Mark done only a module that says (no check).", inputSchema: schemas.set_module_done, outputSchema: out }),
   save_reflection: tool({ description: "Save the learner's own reflection for a module.", inputSchema: schemas.save_reflection, outputSchema: out }),
   add_skills: tool({ description: "Add skills the learner says they have, in their own words (e.g. Excel, customer service, data entry).", inputSchema: schemas.add_skills, outputSchema: out }),
   update_profile: tool({ description: "Change the learner's name, education, current status or weekly study hours (2, 5, 8 or 12).", inputSchema: schemas.update_profile, outputSchema: out }),
@@ -95,7 +95,13 @@ export interface AssistantContext {
   cvMatch?: number;
   /** Top gaps as shown on the readiness report, most important first */
   gaps: { skill: string; score: number }[];
+  /** How many gaps the report has; `gaps` holds only the first ones */
+  gapsTotal?: number;
   reassessed: boolean;
+  /** The marked re-assessment, skill by skill (null: not in that test). Not comparable: the baseline was scored in another way */
+  retest?: { score: number; comparable: boolean; skills: { skill: string; before: number | null; after: number | null }[] };
+  /** What opens the re-assessment: `needed` lessons done, whichever they are */
+  lessons?: { done: number; needed: number; open: boolean };
   /** Skills confirmed from the CV; 0 means no CV yet */
   cvSkills: number;
   /** Names of the confirmed skills */
@@ -104,5 +110,6 @@ export interface AssistantContext {
   nextStep: string;
   /** Short summary of the learner's CV and profile, when there is one */
   background?: { status: string; education: string; headline: string; jobs: string[]; cvSkills: string[]; weeklyHours?: number };
-  modules: { id: string; title: string; done: boolean }[];
+  /** `check`: it has a quick check, and passing that is the only way to finish it */
+  modules: { id: string; title: string; done: boolean; check?: boolean }[];
 }

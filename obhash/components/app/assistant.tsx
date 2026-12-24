@@ -8,14 +8,17 @@ import { useCallback, useEffect, useId, useRef, useState } from "react";
 import { ArrowRight, ArrowUp, Check, RotateCcw, Sparkles, Square, X } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { AssistantMarkdown } from "@/components/app/assistant-markdown";
+import { ConfirmDialog } from "@/components/app/confirm-dialog";
 import { OtherName } from "@/components/app/ui-bits";
 import { today } from "@/lib/portfolio/today";
 import { OTHER_ROLE_ID } from "@/lib/roles/shared";
 import { cn, langOf } from "@/lib/utils";
+import { unanswered } from "@/lib/assistant/context";
 import { isExamRoute, pageHref, PAGES, schemas, type AssistantContext, type AssistantMessage, type Page, type ToolName } from "@/lib/assistant/tools";
 import { useAiTextChoice } from "@/lib/profile/ai-text";
 import { useLearnerStore } from "@/store/client/learner-store";
 import { useNextStep, useReadiness } from "@/lib/use-readiness";
+import { bothTestsDone } from "@/lib/uplift/shared";
 import { matchSkill, matchSkills } from "@/lib/skills/match";
 import type { Role } from "@/store/types";
 import { useLessonProgress, usePath, usePortfolioActions, useRole, useRoleSearch, useSkillIndex, useSkills } from "@/store/queries";
@@ -135,6 +138,7 @@ export function Assistant({ className, onClose, variant = "panel" }: { className
   const portfolio = usePortfolioActions();
   const [saving, setSaving] = useState(false);
 
+  const { baseline, reassessment } = store;
   const next = useNextStep();
   const rd = useReadiness();
   const context: AssistantContext = {
@@ -145,7 +149,16 @@ export function Assistant({ className, onClose, variant = "panel" }: { className
     readiness: rd.score,
     cvMatch: Math.round(rd.cv),
     gaps: rd.gaps.slice(0, 5).map((g) => ({ skill: rd.skillName(g.skillId), score: g.score })),
-    reassessed: !!store.reassessment,
+    gapsTotal: rd.gaps.length,
+    reassessed: !!reassessment,
+    retest: reassessment ? {
+      score: reassessment.scorePct,
+      comparable: bothTestsDone(baseline, reassessment) && (baseline?.scoringVersion ?? 1) === (reassessment.scoringVersion ?? 1),
+      skills: [...new Set([...Object.keys(baseline?.bySkill ?? {}), ...Object.keys(reassessment.bySkill)])].slice(0, 30)
+        .map((id) => ({ skill: rd.skillName(id).slice(0, 60), before: baseline?.bySkill[id] ?? null, after: reassessment.bySkill[id] ?? null })),
+    } : undefined,
+    // While lessons are being written, the number needed is still too low to name
+    lessons: path.data?.hasBaseline && (path.data.unlocked || !path.data.skills.some((s) => s.state === "writing" || s.state === "tomorrow")) ? { done: modules.filter((m) => m.doneAt).length, needed: path.data.needed, open: path.data.unlocked } : undefined,
     cvSkills: store.confirmedSkills.length,
     skills: store.confirmedSkills.slice(0, 60).map((s) => skillName(s.skillId).slice(0, 60)),
     nextStep: `${next.label} (${next.href})`,
@@ -157,7 +170,7 @@ export function Assistant({ className, onClose, variant = "panel" }: { className
       jobs: (store.cvProfile?.experience ?? []).slice(0, 4).map((j) => `${j.title}${j.start || j.end ? ` (${[j.start, j.end].filter(Boolean).join("–")})` : ""}`.slice(0, 160)),
       cvSkills: (store.cvProfile?.allSkills ?? []).slice(0, 25).map((x) => x.slice(0, 40)),
     } : undefined,
-    modules: modules.map((m) => ({ id: shortId(m.id), title: m.title, done: !!m.doneAt })),
+    modules: modules.map((m) => ({ id: shortId(m.id), title: m.title, done: !!m.doneAt, check: !!m.quiz && !m.passed })),
   };
 
   useEffect(() => { latest.context = context; });
@@ -195,18 +208,19 @@ export function Assistant({ className, onClose, variant = "panel" }: { className
     return () => clearTimeout(t);
   }, [said]);
 
-  // Save finished turns only, so a reload never restores a half-streamed reply.
+  // Saved when a question is sent and when its turn ends, so a reload keeps the question but never a half-streamed reply.
   useEffect(() => {
-    if (status === "ready" || status === "error") sessionStorage.setItem(SAVE_KEY, JSON.stringify(messages.slice(-40)));
+    if (status !== "streaming") sessionStorage.setItem(SAVE_KEY, JSON.stringify(messages.slice(-40)));
   }, [messages, status]);
 
+  const [clearing, setClearing] = useState(false); // asks before the chat is erased
   function newChat() {
     if (running.size) return;
     stop();
     setMessages([]);
     clearError();
     sessionStorage.removeItem(SAVE_KEY);
-    focusTalk();
+    requestAnimationFrame(focusTalk); // after the dialog is gone, which moves focus too
   }
 
   useEffect(() => { list.current?.scrollTo({ top: list.current.scrollHeight, behavior: "smooth" }); }, [messages, status]);
@@ -372,13 +386,14 @@ export function Assistant({ className, onClose, variant = "panel" }: { className
         <span className="flex items-center gap-1">
           <span className="text-[11px] text-muted-foreground">Asks before every action</span>
           {messages.length > 0 && (
-            <button type="button" onClick={newChat} aria-label="New chat" title="New chat" className="p-1 text-muted-foreground hover:text-foreground"><RotateCcw className="size-3.5" /></button>
+            <button type="button" onClick={() => setClearing(true)} aria-label="New chat" title="New chat" className="p-1 text-muted-foreground hover:text-foreground"><RotateCcw className="size-3.5" /></button>
           )}
           {onClose && <button type="button" onClick={onClose} aria-label="Close assistant" className="p-1 text-muted-foreground hover:text-foreground"><X className="size-4" /></button>}
         </span>
       </header>
 
-      <div ref={list} className={cn("min-h-0 flex-1 overflow-y-auto", full ? "px-4 py-6 text-[15px]" : "p-3 text-sm")}>
+      {/* relative: hidden text for screen readers is placed absolutely, and would make the whole page scroll. */}
+      <div ref={list} className={cn("relative min-h-0 flex-1 overflow-y-auto", full ? "px-4 py-6 text-[15px]" : "p-3 text-sm")}>
        <div ref={talk} tabIndex={-1} role="group" aria-label="Conversation" className={cn("space-y-3 outline-none", col)}>
         {messages.length === 0 && (
           <div className={cn("space-y-3", full && "pt-[8vh]")}>
@@ -415,6 +430,7 @@ export function Assistant({ className, onClose, variant = "panel" }: { className
                   <div key={i} className="max-w-[90%] rounded-[16px] border border-primary/40 bg-primary/5 p-3">
                     <p className="text-xs font-medium uppercase tracking-wide text-primary">Approve this action?</p>
                     {t.type === "tool-set_target_role" ? <RoleChoice query={t.input?.role ?? ""} say={turned && !busy ? say : undefined} onPick={(r) => chooseRole(t, r)} /> : <p className="mt-1 font-medium">{describe(t)}</p>}
+                    {t.type === "tool-set_target_role" && store.baseline && <p className="mt-1 text-xs text-muted-foreground">Your results, lessons and report for the present role stay saved. They come back when you switch back.</p>}
                     {t.type === "tool-save_reflection" && <p className="mt-1 border-l-2 pl-2 text-xs text-muted-foreground">{t.input.text}</p>}
                     {t.type === "tool-add_portfolio_item" && <p className="mt-1 whitespace-pre-line border-l-2 pl-2 text-xs text-muted-foreground">{[t.input.summary, t.input.skills.length ? `Skills: ${t.input.skills.join(", ")}` : ""].filter(Boolean).join("\n")}</p>}
                     <div className="mt-2 flex gap-2">
@@ -435,6 +451,12 @@ export function Assistant({ className, onClose, variant = "panel" }: { className
           </div>
         ))}
         {thinking ? <ThinkingLine /> : null}
+        {!busy && !error && unanswered(messages) && (
+          <p role="status" className="text-xs text-muted-foreground">
+            This question has no answer yet.
+            <button type="button" onClick={() => { focusTalk(); void regenerate(); }} className="ml-2 min-h-6 underline hover:text-foreground">Try again</button>
+          </p>
+        )}
         {error && (
           <div role="alert" className="border border-destructive/40 p-2 text-xs text-destructive">
             {errorText(error.message)}
@@ -478,6 +500,7 @@ export function Assistant({ className, onClose, variant = "panel" }: { className
         </div>
         <ChatNotice full={full} onLeave={onClose} />
       </form>
+      <ConfirmDialog open={clearing} onOpenChange={setClearing} title="Start a new chat?" text="This clears the chat on this screen. You can't get it back here." action="Clear chat" onConfirm={newChat} />
     </section>
   );
 }
@@ -493,8 +516,7 @@ function ChatNotice({ full, onLeave }: { full: boolean; onLeave?: () => void }) 
         AI can be wrong.{" "}
         {!failed && choice === "off" ? <>Your chats are not saved. Change this in {settings}.</>
           : !failed && choice === "none" ? "Your chats are not saved, because you have no saved profile yet."
-          : <>Chats are saved for up to 60 days to improve OBHASH.</>}
-          {/* Turn this off in {settings}. */}
+          : <>Chats are saved for up to 60 days to improve OBHASH. You can turn this off in {settings}.</>}
       </p>
       <Link href="/responsible-ai" onClick={onLeave} className={link}>How we use AI</Link>
       <Link href="/responsible-ai#report" onClick={onLeave} className={link}>Report a bad answer</Link>
