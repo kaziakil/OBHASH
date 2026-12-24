@@ -23,11 +23,12 @@ export const toTheMarker = (text: string): boolean => TO_THE_MARKER.some((re) =>
 const escape = (s: string) => s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
 
 /** The part of the answer the quote was taken from, ignoring capitals and extra spaces. Null when it is not there, is too short or speaks to the marker. */
-export function foundQuote(answer: string, quote: unknown): string | null {
+export function foundQuote(answer: string, quote: unknown, minWords = MIN_QUOTE_WORDS): string | null {
   if (typeof quote !== "string") return null;
   // Models like to add quotation marks or a full stop around the words.
   const words = quote.normalize("NFC").replace(/^[\s"'“”‘’.,;:…]+|[\s"'“”‘’.,;:!?…]+$/g, "").split(/\s+/).filter(Boolean);
-  if (words.filter((w) => /[\p{L}\p{N}]/u.test(w)).length < MIN_QUOTE_WORDS) return null;
+  // At least 4 letters, so "a" or "it" never counts.
+  if (words.filter((w) => /[\p{L}\p{N}]/u.test(w)).length < minWords || (quote.match(/[\p{L}\p{N}]/gu)?.length ?? 0) < 4) return null;
   const pattern = words.map((w) => escape(w).replace(/['’]/g, "['’]").replace(/["“”]/g, "[\"“”]")).join("\\s+");
   const found = new RegExp(`(?<![\\p{L}\\p{M}\\p{N}])${pattern}(?![\\p{L}\\p{M}\\p{N}])`, "iu").exec(answer.normalize("NFC"))?.[0];
   if (!found || toTheMarker(found)) return null;
@@ -61,7 +62,7 @@ export function checkReply(reply: string, answer: string, checklist: readonly st
 }
 
 /** The same for only the list of points. Also used to mark written test answers (lib/assessment/written.ts). */
-export function checkPoints(list: unknown, answer: string, checklist: readonly string[]): CheckedPoint[] | null {
+export function checkPoints(list: unknown, answer: string, checklist: readonly string[], minWords = MIN_QUOTE_WORDS): CheckedPoint[] | null {
   if (!Array.isArray(list) || list.length < checklist.length) return null;
   if (!list.every((p) => p && typeof p === "object" && typeof (p as { met?: unknown }).met === "boolean")) return null;
   const items = list as { n?: unknown; met: boolean; quote?: unknown }[];
@@ -71,7 +72,7 @@ export function checkPoints(list: unknown, answer: string, checklist: readonly s
   if (items.length > checklist.length && !numbered) return null;
   return checklist.map((text, i) => {
     const p = numbered ? items.find((x) => x.n === i + 1)! : items[i];
-    const quote = p.met ? foundQuote(answer, p.quote) : null;
+    const quote = p.met ? foundQuote(answer, p.quote, minWords) : null;
     return { text, met: quote !== null, quote };
   });
 }
