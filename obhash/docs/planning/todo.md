@@ -2,27 +2,27 @@
 
 Status: updated on 24 Dec 2026 after a full local test as a beginner. A tick means the code is there. It does not mean it is tested with real learners.
 
-**Waiting for release (in `develop-static`, not live):** AI marking of written answers, AI checks of its own questions, the prepared question sets for 307 roles, and about 25 fixes. How to release: [below](#release-the-tested-branch). Results: [test-report-2026-12-24.md](test-report-2026-12-24.md).
+**Second release, 24 Dec 2026, 13:25 (Bangladesh time):** AI marking of written answers, AI checks of its own questions, the prepared question sets for 307 roles, a quick check at the end of each lesson, better CV reading, and about 25 fixes. The live code was compared with `develop` and matches. Nobody has taken a test on the live site since. What is left: [below](#release-the-tested-branch). Local results: [test-report-2026-12-24.md](test-report-2026-12-24.md).
 
-**Released on 24 Dec 2026:** the static features (plans 1 to 11), spelling correction and local words in role search, study reminders, the hidden language options, the assistant guardrails and the third privacy round. They were tested locally, and only a few pages were checked on the live site. Reminders also need the VAPID keys on Vercel, which nobody has confirmed.
+**First release, 24 Dec 2026:** the static features (plans 1 to 11), spelling correction and local words in role search, study reminders, the hidden language options, the assistant guardrails and the third privacy round. They were tested locally, and only a few pages were checked on the live site. The VAPID keys that reminders need are on Vercel since the second release. No real reminder has been sent yet.
 
 The third privacy round removes private details before AI gets a text, checks consent on the server, asks separately before keeping a CV file, and drops the webcam value. See [s2-gdpr.md](../compliance/s2-gdpr.md).
 
 | Part | Status |
 |---|---|
 | 1. Dynamic target role | Live |
-| 2. Questions for each role and skill | Built: 307 roles have a prepared baseline, AI writes the rest. A second AI pass checks the answers. Not live yet |
-| 3. Dynamic test | Mostly built. AI marking of written answers is not live yet: the live site still scores by length. No webcam check |
+| 2. Questions for each role and skill | Live: 307 roles have a prepared baseline, AI writes the rest. A second AI pass checks the answers |
+| 3. Dynamic test | Mostly live. AI marking of written answers is released but not tried on the live site. No webcam check |
 | 4. Path, coach and interviews for every role | Live. AI writes lessons and interview questions for other roles, and no person has checked them. Some roles have no path on purpose |
-| 5. Results employers can check | Live but switched off (`SHARING_OPEN` in `lib/uplift/shared.ts`). Can open once AI marking is live and compared with a person's marks |
+| 5. Results employers can check | Live but switched off (`SHARING_OPEN` in `lib/uplift/shared.ts`). Can open once the AI's marks are compared with a person's |
 | 6. Before real learners use it | Started. Reminders are released but not tested on real devices. No automatic tests yet |
-| 7. Update and test the compliance and QA docs | Not started. Several still say "not live" about things released on 24 Dec 2026 |
+| 7. Update and test the compliance and QA docs | Started. The docs now say what is live. The checks on the live site are not done |
 
 ## Do next
 
 In this order:
 
-1. **Release the tested branch** (next section). Until then the live re-test repeats 11 of its 18 baseline questions, and no learning links show.
+1. **Take one test on the live site** and wait for its score. It is the last step of the release (next section).
 2. **Decide about AI capacity.** The free model allows 5 requests a minute for the whole app. That is enough for a demo, not for a class. The second free model (Flint) is no longer used for anything a learner waits for: it gave no usable questions in 17 tries.
 3. **Try it on real devices:** a voice and a video interview with a real microphone and camera, on a computer, an Android phone and an iPhone.
 4. **Compare the AI's marks with a person's** on 30 test answers and 30 interview answers. On 48 made-up answers (`npm run check:marking`) the AI finds 53 of the 71 points a person would give and gives none wrongly. It still misses a second or third point in one short sentence. The marks for these samples were written by AI, so a person has to check them first.
@@ -31,11 +31,12 @@ In this order:
 
 ## Release the tested branch
 
-Needs the owner's yes, because it changes the live database. In this order:
+Done on 24 Dec 2026, except the last step:
 
 - [x] Make a Neon backup branch
-- [x] `npm run db:deploy`: 2 migrations that only add tables and columns (`20261224033944_mark_written_answers`, `20261224040243_question_checks`)
-- [ ] Deploy the code
+- [x] `npm run db:deploy`: 3 migrations that only add tables and columns (`20261224033944_mark_written_answers`, `20261224040243_question_checks`, `20261224070000_lesson_checks`)
+- [x] Add `VAPID_PUBLIC_KEY`, `VAPID_PRIVATE_KEY`, `COACH_AI` and `ASSESSMENT_JOB_SECRET` to Vercel (production)
+- [x] Deploy the code. The live site builds from `main` in `mahmudunnabikajal/obhash`, not from `kaziakil/OBHASH`, so new code has to reach that repository first
 - [x] `npm run db:seed -- --confirm-production`: swaps 13 questions of the handwritten test and loads the 307 prepared sets. Used questions are taken out of use, never deleted
 - [x] Open `/api/jobs/links` once with the cron secret, so that learning links show the same day
 - [ ] Take one test on the live site and wait for its score
@@ -189,7 +190,7 @@ Built, but switched off (`SHARING_OPEN`) until written answers are marked proper
 - [x] Release AI request logging: live since 23 Dec 2026
 - [ ] Test erasing from the real BigQuery, and check that the daily job starts by itself. See [ai-logging-plan.md](../technical/ai-logging-plan.md)
 - [x] Study reminders by browser notification: built on 23 Dec 2026
-- [ ] Finish releasing reminders. The tables and code are live. Check that `VAPID_PUBLIC_KEY` and `VAPID_PRIVATE_KEY` are on Vercel, then send a test on a computer, an Android phone and an iPhone
+- [ ] Finish releasing reminders. The tables, the code and the VAPID keys are live. Send a test on a computer, an Android phone and an iPhone. Keep the keys: changing them stops reminders until each learner turns them on again
 - [x] Assistant off on every page and device while a test is open, checked on the server
 - [x] Fixed reply with a helpline directory for messages about self-harm or abuse, and a refusal for harmful requests (`npm run check:safety`)
 - [ ] Have someone with safeguarding experience review the reply and the word lists, above all the Bangla ones
@@ -207,12 +208,12 @@ Built, but switched off (`SHARING_OPEN`) until written answers are marked proper
 
 ## 7. Update and test the compliance and QA docs
 
-The release of 24 Dec 2026 made parts of these docs out of date.
+The docs were brought up to date after the second release of 24 Dec 2026. The live checks below are still to do.
 
 ### Compliance docs
 
-- [ ] Change "not live" to live in [compliance/init.md](../compliance/init.md), [s3-responsible-ai.md](../compliance/s3-responsible-ai.md), [s4-security-page.md](../compliance/s4-security-page.md), [s7-accessibility-report.md](../compliance/s7-accessibility-report.md) and the docs index, [init.md](../init.md). `/responsible-ai`, `/security`, `/accessibility` and `security.txt` all open on the live site
-- [ ] Update [s2-gdpr.md](../compliance/s2-gdpr.md): the third privacy round and reminders are live. Add the new learner data: lesson progress, coach use, interviews, portfolio and uplift reports
+- [x] Change "not live" to live in [compliance/init.md](../compliance/init.md), [s3-responsible-ai.md](../compliance/s3-responsible-ai.md), [s4-security-page.md](../compliance/s4-security-page.md), [s7-accessibility-report.md](../compliance/s7-accessibility-report.md) and the docs index, [init.md](../init.md). `/responsible-ai`, `/security`, `/accessibility` and `security.txt` all open on the live site
+- [x] Update [s2-gdpr.md](../compliance/s2-gdpr.md): the third privacy round and reminders are live, and the new learner data is in the records
 - [ ] Test the coach lock during a real test on the live site (S3)
 - [ ] Send a test security report through the live site, and name a backup person (S4)
 - [ ] Scan the live site for accessibility problems, including the new pages, and test them with a screen reader (S1, S7)
@@ -221,7 +222,7 @@ The release of 24 Dec 2026 made parts of these docs out of date.
 
 ### QA plan
 
-- [ ] Update [qa-test-plan.md](qa-test-plan.md): it says the third privacy round is not live, and its results for the path, coach, interviews, portfolio and CV builder describe the old static versions
+- [x] Update [qa-test-plan.md](qa-test-plan.md): the third privacy round is live, and the old results for the path, coach, interviews, portfolio and CV builder are marked as out of date
 - [ ] Add steps for the new behaviour: one re-test for each role, 2 interviews in 24 hours, reporting a lesson, and a role whose lessons AI still has to write
 - [ ] Run D1 to E4 again on the live site: learning path, coach, interviews, re-test, uplift report, portfolio, CV builder and jobs
 - [ ] Run C1.4 to C1.7 and F2.23 to F2.28 (privacy) and F3.4 to F3.9 (reminders)

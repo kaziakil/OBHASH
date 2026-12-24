@@ -95,8 +95,8 @@ No new routes. One answer changes: `POST /api/assessment/junior-data-analyst/ses
 
 Not fixed here:
 
-- AI marks written answers with the checklists in `lib/assessment/checklists.ts`, and each test can be taken once (in `develop-static`, not live).
-- The re-test repeated 11 baseline questions, a3 had two right answers, and the scoring note of b17 belonged to another question. All 13 have new ids. The live site has the old ones until the release.
+- AI marks written answers with the checklists in `lib/assessment/checklists.ts`, and each test can be taken once (live since 24 Dec 2026).
+- The re-test repeated 11 baseline questions, a3 had two right answers, and the scoring note of b17 belonged to another question. All 13 have new ids. The live site has the new ones since 24 Dec 2026.
 - One question per form tests `business-communication`, which is not on this role's skill list. It counts in the total score, but never shows as a skill gap.
 
 ## Decisions for the owner

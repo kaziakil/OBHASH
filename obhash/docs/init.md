@@ -17,10 +17,10 @@ Every markdown file in the project (`obhash/`), except the installed skills in `
 |---|---|---|
 | [todo.md](planning/todo.md) | What is done, what is left and what comes next | Active, start here |
 | [dynamic-target-role-plan.md](planning/dynamic-target-role-plan.md) | Letting learners choose any O*NET role | Done, live |
-| [recall-plan.md](planning/recall-plan.md) | Measuring and improving role search | Active, latest work not live |
+| [recall-plan.md](planning/recall-plan.md) | Measuring and improving role search | Active, live since 24 Dec 2026 |
 | [on-demand-questions-plan.md](planning/on-demand-questions-plan.md) | AI writes test questions when a role is chosen | Partly built |
 | [qa-test-plan.md](planning/qa-test-plan.md) | Manual browser tests and their results | Active |
-| [static-features/](planning/static-features/init.md) | 13 plans, one for each static feature, with the build order | Plans, not built. 2 are ignored for now |
+| [static-features/](planning/static-features/init.md) | 13 plans, one for each static feature, with the build order | 1 to 11 live, 2 of them switched off. 12 and 13 are ignored for now |
 | [implementation-plan.md](planning/implementation-plan.md) | Stage 1 plan for the static screens | Done, kept as history |
 
 ## product/
@@ -57,11 +57,11 @@ Every markdown file in the project (`obhash/`), except the installed skills in `
 | [init.md](compliance/init.md) | Tracker: status and next step of every standard | Active, start here |
 | [s1-wcag-2.1.md](compliance/s1-wcag-2.1.md) | S1: WCAG 2.1 AA. Accessibility: what is done, what is left, and status of each item | Code done, final checks open |
 | [s2-gdpr.md](compliance/s2-gdpr.md) | S2: GDPR. Privacy: decisions, what is left, status of each item, and the records | Active, no legal review |
-| [s3-responsible-ai.md](compliance/s3-responsible-ai.md) | S3: page that explains where we use AI | Built, not live |
-| [s4-security-page.md](compliance/s4-security-page.md) | S4: how people report a security problem | Built, not live |
+| [s3-responsible-ai.md](compliance/s3-responsible-ai.md) | S3: page that explains where we use AI | Live, one check open |
+| [s4-security-page.md](compliance/s4-security-page.md) | S4: how people report a security problem | Live, 3 steps open |
 | [s5-owasp-asvs.md](compliance/s5-owasp-asvs.md) | S5: security self-check | Not started |
 | [s6-wcag-2.2.md](compliance/s6-wcag-2.2.md) | S6: the 6 extra accessibility checks | Done, self-tested |
-| [s7-accessibility-report.md](compliance/s7-accessibility-report.md) | S7: self-assessed accessibility report | Built, not live |
+| [s7-accessibility-report.md](compliance/s7-accessibility-report.md) | S7: self-assessed accessibility report | Live, proof still missing |
 | [s8-eu-ai-act.md](compliance/s8-eu-ai-act.md) | S8: questions for a lawyer | To check |
 | [s9-soc-2.md](compliance/s9-soc-2.md) | S9: our own security controls, policies and records | Period running until 22 Jun 2027 |
 

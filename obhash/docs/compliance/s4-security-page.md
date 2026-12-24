@@ -1,6 +1,6 @@
 # S4: Security page and security.txt
 
-**Status:** 🟡 Built, not live yet. The page, the contact topic and `security.txt` are in the code. A test report, a backup person and a renewal reminder are still open. Updated 23 Dec 2026.
+**Status:** 🟡 Live since 24 Dec 2026: the page and `security.txt` both open on the live site. A test report, a backup person and a renewal reminder are still open. Updated 24 Dec 2026.
 
 **Why it helps us:** people who find a security problem need to know where to report it.
 
@@ -27,7 +27,7 @@ We checked this ourselves. We have no lawyer or outside auditor, so nobody outsi
 ## Good to know
 
 - **Nothing tells us when a report arrives.** Messages are saved in the database with no email alert. To reply within 3 working days, the project owner has to look for the topic `security` every working day.
-- **The live address must start with `https://`.** The links in `security.txt` use `NEXT_PUBLIC_SITE_URL`, or the Vercel production address if that is not set. After the release, open the live file and check them.
+- **The live address must start with `https://`.** The links in `security.txt` use `NEXT_PUBLIC_SITE_URL`, or the Vercel production address if that is not set. Checked in the live file on 24 Dec 2026: all three links start with `https://obhash.mahmudunnabikajal.com`.
 - **To renew:** check that the contact form works and `/security` is still true. Then move `EXPIRES` in `lib/security-txt.ts`, to less than a year ahead, and release.
 
 ## Sources

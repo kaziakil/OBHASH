@@ -1,6 +1,6 @@
 # S7: Accessibility report (VPAT)
 
-**Status:** 🟡 Published in the code, self-assessed. Two kinds of proof are missing: a written screen reader record and an outside reader. Updated 24 Dec 2026.
+**Status:** 🟡 Live since 24 Dec 2026, self-assessed. Two kinds of proof are missing: a written screen reader record and an outside reader. Updated 24 Dec 2026.
 
 **Why it helps us:** universities and large buyers often ask for an Accessibility Conformance Report, which is a filled-in VPAT.
 
@@ -12,7 +12,7 @@ The report is at `/accessibility/report`. The answers are in `app/accessibility/
 
 | Done | Step | Who | Evidence or what is left |
 |---|---|---|---|
-| ☐ | Finish the open items in [s1-wcag-2.1.md](s1-wcag-2.1.md) | Build, Team | Open: scan the live site after the deploy, test with a screen reader, and write down the team's proof. The report says so |
+| ☐ | Finish the open items in [s1-wcag-2.1.md](s1-wcag-2.1.md) | Build, Team | Open: scan the live site, test with a screen reader, and write down the team's proof. The report says so |
 | ☑ | Decide whether to report on WCAG 2.1 or 2.2 | Team | WCAG 2.2, levels A and AA. [S6](s6-wcag-2.2.md) is done |
 | ☑ | Use the newest WCAG edition of the VPAT template | Build | The page follows the structure of VPAT 2.5, WCAG edition. We did not download or fill in the official form |
 | ☑ | Fill in the product name, version, date, contact and how we tested | Build | At the top of the page. The contact is the `/contact` page |

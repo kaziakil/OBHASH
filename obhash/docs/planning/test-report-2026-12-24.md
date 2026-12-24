@@ -7,7 +7,7 @@ We tested the features that used to be static, the way a new learner would use t
 - The whole journey works locally: sign-in, skills, role, baseline, path, coach, interviews, re-test, uplift report, portfolio and CV.
 - About 25 problems were fixed.
 - AI now does most of the manual work with questions: it writes them, checks them and marks the answers.
-- **Nothing in this report is live yet.** The steps are in [todo.md](todo.md#release-the-tested-branch).
+- **Update: all of this went live later the same day.** The tests below were done before that, and none was repeated on the live site. What is left: [todo.md](todo.md#release-the-tested-branch).
 
 ## Results
 

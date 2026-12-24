@@ -92,7 +92,7 @@ Each learner route has a small `page.tsx` that exports `instant = false` and ren
 
 - **In the database:** profiles, skills, target role, CV details, test sessions, test results, reminders, roles, skill list, test questions, contact messages and AI request logs. The schema is `prisma/schema.prisma`, explained in `docs/technical/database-schema.md`.
 - **App data:** `store/queries` hooks → `store/api` → our API, or `store/data/*.json` for orders and the sample uplift report. Screens never import the JSON or call `store/api` directly.
-- **Learner state:** the Zustand store in the browser. `lib/profile/sync.ts` saves the profile part to the account. Learning progress, reflections, added portfolio items and most settings stay in one browser. Progress is kept separately for each role.
+- **Learner state:** the Zustand store in the browser. `lib/profile/sync.ts` saves the profile part to the account. Learning progress, reflections and portfolio items are saved to the account through their own routes. Most settings stay in one browser. Progress is kept separately for each role.
 - **Tests:** they run on the server. It keeps the clock, sends one question at a time, never sends the answer key, and scores the test.
 - **Scores:** readiness is 40% CV skill match and 60% baseline test (`lib/scoring.ts`).
 - **Production:** `.env` points at the production database. Develop against a local Postgres set in `.env.local`. Production only gets `npm run db:deploy`.
@@ -119,10 +119,10 @@ Each learner route has a small `page.tsx` that exports `instant = false` and ren
 
 # What is real and what is demo
 
-- **Real:** Google sign-in, saved profiles, role search, assistant chat, CV reading, CV file storage, tests and saved results, data export, account closing, contact form. Study reminders are built, but not live yet. Job matches (`/jobs`) are built, but off until a job source agrees in writing.
-- **Demo or scripted:** checkout on `/plans`, agent access, the sample uplift report, and the public result page.
-- **Simplified:** AI finds which points a written answer covers and code works out the score (on the live site they are still scored by length). Each test can be taken once.
-- **One role only:** the learning path and coach exist only for Junior Data Analyst. Other roles see "being prepared".
+- **Real:** Google sign-in, saved profiles, role search, assistant chat, CV reading, CV file storage, tests and saved results, data export, account closing, contact form. Study reminders are live, but no real one has been sent yet. The learning path, coach, mock interviews, portfolio, CV builder and uplift report are real too. Job matches (`/jobs`) are built, but off until a job source agrees in writing.
+- **Demo or scripted:** checkout on `/plans`, and agent access. The public result page is built, but switched off.
+- **Simplified:** AI finds which points a written answer covers and code works out the score. Each test can be taken once.
+- **Not every role:** Junior Data Analyst has handwritten lessons. AI writes them for other roles, and 294 of 922 roles have no path.
 - **Not planned:** real payments (for now) and languages other than English.
 
 Label demo features with `DemoBadge`. Never describe a demo feature as working.
@@ -137,7 +137,7 @@ Label demo features with `DemoBadge`. Never describe a demo feature as working.
 6. Design for affordable, low-bandwidth use, but do not name a target country in public text.
 7. Run `npx tsc --noEmit`, `npm run lint` and `npm run build` before calling work finished.
 
-Environment variables: `NEXT_PUBLIC_SITE_URL`, `NEON_AUTH_BASE_URL` (a URL), `NEON_AUTH_COOKIE_SECRET` (a random secret), `AI_GATEWAY_API_KEY`, `BLOB_STORE_ID`, `BLOB_READ_WRITE_TOKEN`, `DATABASE_URL`, `DATABASE_URL_UNPOOLED`, `CRON_SECRET`, `VAPID_PUBLIC_KEY`, `VAPID_PRIVATE_KEY`, `AI_LOG_TEXT`, `COACH_AI` (optional; `off` leaves only the coach's prepared steps), and the BigQuery and Google Cloud settings listed in `.env.example`.
+Environment variables: `NEXT_PUBLIC_SITE_URL`, `NEON_AUTH_BASE_URL` (a URL), `NEON_AUTH_COOKIE_SECRET` (a random secret), `AI_GATEWAY_API_KEY`, `BLOB_STORE_ID`, `BLOB_READ_WRITE_TOKEN`, `DATABASE_URL`, `DATABASE_URL_UNPOOLED`, `CRON_SECRET`, `VAPID_PUBLIC_KEY`, `VAPID_PRIVATE_KEY`, `AI_LOG_TEXT`, `COACH_AI` (optional; `off` leaves only the coach's prepared steps), `ASSESSMENT_JOB_SECRET` (optional; signs the calls that keep question writing going, otherwise `NEON_AUTH_COOKIE_SECRET` is used), `JOB_SOURCE` (empty keeps job matches off), and the BigQuery and Google Cloud settings listed in `.env.example`.
 
 # How to respond
 

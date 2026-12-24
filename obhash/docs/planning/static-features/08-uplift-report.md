@@ -108,7 +108,7 @@ Step 3 needs [plan 6](06-junior-data-analyst-test.md) first. Today the server sk
 
 | Risk | What we do |
 |---|---|
-| Written answers are scored by word count, so a long wrong answer gets full marks | Fixed with AI marking (in `develop-static`, not live). The report waits until both tests are marked in the same way |
+| Written answers are scored by word count, so a long wrong answer gets full marks | Fixed with AI marking (live since 24 Dec 2026). The report waits until both tests are marked in the same way |
 | Old re-tests may have been repeated. Only the last score is kept | The backfill counts submitted form B sessions, and prints how many learners have more than one. The owner decides if they get a report |
 | Some old results may exist only in a browser | They are not imported, because the server cannot check them |
 | The two dates are close together | Say "days between tests". Drop the label "Time to ready": it is only the time between two tests |

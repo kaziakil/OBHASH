@@ -1,10 +1,10 @@
 # S3: Responsible AI page
 
-**Status:** 🟡 Built, not live yet. The page is `/responsible-ai`. Updated 23 Dec 2026.
+**Status:** 🟡 Live since 24 Dec 2026 at `/responsible-ai`. The coach lock still has to be tried in a real test. Updated 24 Dec 2026.
 
 **Why it helps us:** our main promise is a score earned without AI, so we should explain where AI is used and where it is not.
 
-**What we can say once it is live:** a "How we use AI" link. We make no claim of outside review, certification or compliance: we checked this page ourselves.
+**What we can say:** a "How we use AI" link. We make no claim of outside review, certification or compliance: we checked this page ourselves.
 
 ## Checklist
 
@@ -23,7 +23,7 @@
 
 - [x] Link the page from the assistant, the privacy page and the terms.
 - [x] Link it from the footer and the sitemap.
-- [ ] Deploy it.
+- [x] Deploy it. The live page opens, checked on 24 Dec 2026.
 - [x] Check every sentence against the code before it goes live. Self-review, 23 Dec 2026. Nobody outside the team has reviewed it.
 - [ ] Update it when a model or the scoring changes. This never ends: check the page again at each change.
 

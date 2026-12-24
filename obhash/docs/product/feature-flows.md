@@ -2,14 +2,14 @@
 
 How each OBHASH feature works, step by step, for the learner who uses it and the admin who looks after it.
 
-Written 17 Dec 2026. It describes the app **after** the work in [database-implementation-plan.md](../technical/database-implementation-plan.md) and [role-content-plan.md](../content/role-content-plan.md). Until then, [user-flow.md](user-flow.md) describes the current version. The labels were updated on 23 Dec 2026.
+Written 17 Dec 2026. It describes the app **after** the work in [database-implementation-plan.md](../technical/database-implementation-plan.md) and [role-content-plan.md](../content/role-content-plan.md). Until then, [user-flow.md](user-flow.md) describes the current version. The labels were updated on 24 Dec 2026.
 
 **Status labels**
 
 | Label | Meaning |
 |---|---|
-| Live | Works today. Profile, skills, tests and results are saved to the account. Learning progress stays in the browser |
-| Built | Works on `develop`, not on the live site yet |
+| Live | Works today. Profile, skills, tests, results and learning progress are saved to the account |
+| Built | The code is released, but the feature is switched off |
 | Demo | The page exists, with sample data or scripted replies |
 | Planned | Not built yet |
 
@@ -117,7 +117,7 @@ The learner can replace or delete the CV at any time. The old file is deleted on
 2. Links a name to an existing skill, for example "MS Excel" to "Microsoft Excel", or puts it on the list of skills to build.
 3. Can see how often CV reading fails, but never the CV.
 
-### 3.4 Target role (Live for all 922 roles. Lessons Planned)
+### 3.4 Target role (Live for all 922 roles. 628 of them have a learning path)
 
 **Learner**
 1. Opens `/roles` and searches by any job title, for example "digital marketing specialist".
@@ -142,7 +142,7 @@ O*NET's own values are read-only. They change only through an O*NET update (sect
 2. Presses "I understand, start the test". AI help is now off everywhere.
 3. Answers 18 questions in 20 minutes. AI writes them the first time someone chooses the role, and the learner can start once the first few are ready. They can skip, flag and go back. A reload keeps the answers and the same end time. When 5 minutes are left they can add 5 more, as often as they need (WCAG 2.2.1); this is not shown on the result.
 4. Submits, or the test submits itself when time runs out.
-5. Sees the result. Written answers are checked by AI first, mostly in under a minute (on the live site they are still scored by length).
+5. Sees the result. Written answers are checked by AI first, mostly in under a minute.
 6. Planned: "Report this question" on the results page.
 
 There is one baseline per role.
@@ -167,7 +167,7 @@ There is one baseline per role.
 
 ## 5. Learn and practise
 
-### 5.1 Roadmap (Live as a simple list for Junior Data Analyst only. The version below is Planned)
+### 5.1 Roadmap (Live as a simple list for 628 of 922 roles. The version below is Planned)
 
 **Learner**
 1. Opens `/path` and sees five stages: Foundations, Core skills, Job tools, Real projects, Prove it.
@@ -183,7 +183,9 @@ Optional topics have a dashed line and don't count. In "Pick one" groups, one is
 3. The page stops mistakes before publishing: loops, empty stages, or shares that don't add up to 100.
 4. Presses "Publish", which changes the role to `TAILORED`.
 
-### 5.2 Lessons and quick checks (Planned)
+### 5.2 Lessons and quick checks (Live in a simpler form. The version below is Planned)
+
+**Today:** a lesson is done when its 2 or 3 questions are all answered right, with as many tries as needed. Learners can write a reflection and report a lesson. There are no admin screens.
 
 **Learner**
 1. Reads why the lesson matters and a short text, then opens a linked free resource.
@@ -197,7 +199,7 @@ Optional topics have a dashed line and don't count. In "Pick one" groups, one is
 2. Edits text, changes links, and presses "Mark as reviewed". The "Checked automatically" note then goes away for learners.
 3. In `/admin/links`, sees links that failed the weekly check and chooses a replacement. One change fixes every role that uses the lesson.
 
-### 5.3 Coach (Built, 24 Dec 2026: AI replies, with prepared steps when AI is busy)
+### 5.3 Coach (Live since 24 Dec 2026: AI replies, with prepared steps when AI is busy)
 
 **Learner**
 1. Opens the coach from a practice task, or chooses a task on the coach page.
@@ -224,7 +226,7 @@ The coach is off during any test.
 2. Sees how many people finish each project and which points they miss most.
 3. Cannot read submissions or mark them by hand.
 
-### 5.5 Mock interviews (Text, voice and video: AI questions and feedback for every role except "Other", not live yet)
+### 5.5 Mock interviews (Text, voice and video: AI questions and feedback for every role except "Other". Live)
 
 **Learner**
 1. Chooses text, voice or video.
@@ -251,7 +253,7 @@ Today a learner can repeat the re-test with the same questions, and the new scor
 1. Sees a warning if a skill has too few questions left for a fair re-test, and adds it to the build list.
 2. Cannot unlock the test early or give an extra attempt. If a fault broke a test, presses "Cancel this attempt". A reason is required, it is logged, and the learner can then start again.
 
-### 6.2 Uplift report (Live, but the share link opens a sample)
+### 6.2 Uplift report (Live, sharing switched off)
 
 **Learner**
 1. Opens `/uplift` and sees before and after scores for each skill, gaps closed and time taken.
@@ -263,7 +265,7 @@ Today a learner can repeat the re-test with the same questions, and the new scor
 1. Sees how many reports exist and how many are public.
 2. Cannot edit a report. If a removed question changes a score, the report shows "Corrected on (date)".
 
-### 6.3 Public verification page (Demo)
+### 6.3 Public verification page (Built, switched off until the AI's marks are compared with a person's)
 
 **Anyone with the link, such as an employer**
 1. Opens `/verify/[id]` without signing in, or enters an ID at `/verify`.
@@ -284,7 +286,7 @@ Today a learner can repeat the re-test with the same questions, and the new scor
 3. It is hidden and blocked during tests. The server checks for an open test itself, so a faked page name does not help.
 4. A line above the text box says whether chats are saved. They are by default, for up to 60 days, to improve OBHASH. A link goes to the switch in `/settings`.
 
-If a message clearly says that the learner may hurt themselves or is being hurt, the assistant gives a fixed reply with a helpline directory. No AI sees that message, and it is not saved. (Built 23 Dec 2026, not live yet.)
+If a message clearly says that the learner may hurt themselves or is being hurt, the assistant gives a fixed reply with a helpline directory. No AI sees that message, and it is not saved. (Live since 24 Dec 2026.)
 
 We save only the newest message and the reply. We take out the sign-in name, emails, phone numbers and links where we can find them. Live since 23 Dec 2026: see [ai-logging-plan.md](../technical/ai-logging-plan.md).
 
@@ -306,7 +308,7 @@ We save only the newest message and the reply. We take out the sign-in name, ema
 
 **Admin:** nothing to manage. It uses skill data and O*NET's related occupations.
 
-### 7.4 Portfolio (Demo items, plus items the learner adds)
+### 7.4 Portfolio (Live)
 
 **Learner**
 1. Adds a finished project, which is marked "Verified", or their own work, which is not.
@@ -314,7 +316,7 @@ We save only the newest message and the reply. We take out the sign-in name, ema
 
 **Admin:** no access. Portfolios are private.
 
-### 7.5 CV builder (Built, not live yet)
+### 7.5 CV builder (Live)
 
 **Learner**
 1. Opens `/cv-builder`, which fills in from their profile, skills and portfolio.
@@ -333,7 +335,7 @@ We save only the newest message and the reply. We take out the sign-in name, ema
 1. Sees when jobs were last updated and any import errors.
 2. Removes expired or suspicious adverts.
 
-### 7.7 Reminders (Built, not live yet)
+### 7.7 Reminders (Live, but no real one sent yet)
 
 **Learner**
 1. Chooses up to 3 days and a time in `/reminders`, never at night, and allows notifications in the browser.

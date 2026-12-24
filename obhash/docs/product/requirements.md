@@ -238,11 +238,11 @@ Each rubric item, mapped to what earns it in this build. **Feature** = comes fro
 
 ### Stage 1: static frontend (build first)
 
-**Status (23 Dec 2026):** Stage 1 is done, and Stage 2 has started.
+**Status (24 Dec 2026):** Stage 1 is done, and Stage 2 has started.
 
-- **Really working:** sign-in and saved profiles (FR-01), CV reading from PDF, Word and text (FR-02), 922 O*NET roles (FR-03), a baseline and re-test for each role, run on the server (FR-04, FR-09), the gap report (FR-05), and reminders (FR-19, built but not live).
-- **Partly:** the learning path (FR-06) exists for Junior Data Analyst only. Integrity checks (FR-22) count window changes and pastes, without a webcam check, and no webcam value is saved. The result page (part of FR-09) shows a sample.
-- **Demo:** coach (FR-07), interviews (FR-11, FR-16), plans (FR-17), agent access (FR-20), and job matches (FR-23). The CV builder (FR-24) is built, but not live yet.
+- **Really working:** sign-in and saved profiles (FR-01), CV reading from PDF, Word and text (FR-02), 922 O*NET roles (FR-03), a baseline and re-test for each role, run on the server (FR-04, FR-09), the gap report (FR-05), the coach (FR-07), mock interviews (FR-11, FR-16), the CV builder (FR-24), and reminders (FR-19, live but no real one sent yet).
+- **Partly:** the learning path (FR-06) exists for 628 of 922 roles, and no person has checked the lessons AI wrote. Integrity checks (FR-22) count window changes and pastes, without a webcam check, and no webcam value is saved. The public result page (part of FR-09) and job matches (FR-23) are built, but switched off.
+- **Demo:** plans (FR-17) and agent access (FR-20).
 - **Not built:** partner and admin screens (FR-13 to FR-15, FR-18, FR-25, FR-26).
 - **Not planned:** real payments for now, and languages other than English.
 

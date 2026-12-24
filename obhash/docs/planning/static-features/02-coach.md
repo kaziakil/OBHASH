@@ -7,7 +7,7 @@ Status: live since 24 Dec 2026, tested locally with real AI but not yet on the l
 Different from the plan below:
 - Only Nemotron writes replies. Flint gave no text in 3 of 3 tests (it thinks first), so a busy or failed Nemotron leads to the prepared step at once.
 - Without AI, an answer gets the checklist to check against, then the question again. The prepared question alone was already on the page.
-- `COACH_AI=off` in the server settings turns AI replies off and leaves the prepared steps on.
+- `COACH_AI=off` in the server settings turns AI replies off and leaves the prepared steps on. It is `on` on Vercel. Redeploy after a change.
 - Prepared replies do not count towards the 20 a day after the limit is reached or when AI is off. A reply that fell back because AI was busy does count.
 - "Try again" after a failed reply is a new message, so it counts again.
 - `/coach` without a lesson lists the learner's practice tasks, or says what to do first.

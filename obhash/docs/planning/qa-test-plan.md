@@ -223,7 +223,7 @@ The header shows "Step X of 3" and a progress bar. Run the three paths below, ea
 |---|---|---|
 | D1.1 | Open with no target role. | "Pick a target role first" with a link to `/roles`. |
 | D1.2 | Open with a role and baseline. | Modules ordered by gap. Each has a resource and a practice task. |
-| D1.3 | Mark a module done. | Tick shows; progress updates; persists after refresh. |
+| D1.3 | Finish a lesson by answering its quick check. | It is done when all 2 or 3 answers are right, with as many tries as needed. Tick shows; progress updates; persists after refresh. |
 | D1.4 | Un-mark it. | Allowed, progress goes back. |
 | D1.5 | Open a practice task → coach. | Opens `/coach?module=…` for that module. |
 | D1.6 | "Take the re-assessment" button. | **Flow**: only shown or enabled when it makes sense, with a note on what's needed first. |
@@ -363,9 +363,9 @@ The header shows "Step X of 3" and a progress bar. Run the three paths below, ea
 | F3.8 | Wait for a real reminder, then press it. Do this on a computer, an Android phone and an iPhone with OBHASH on the Home Screen. | It arrives within an hour and a half of the chosen time, shows no score or job name, and opens the right page. |
 | F3.9 | Look for a language choice in `/settings`, `/profile` and `/voice-interview`. | There is none. The app is in English only. |
 
-**C1.5 to C1.7 and F2.23 to F2.28 have no results here yet.** They belong to the third privacy round of 23 Dec 2026, which is not live.
+**C1.5 to C1.7 and F2.23 to F2.28 have no results here yet.** They belong to the third privacy round, which is live since 24 Dec 2026, so they can be run now.
 
-**F3.4 to F3.9 have no results on the live site yet.** On 23 Dec 2026 the settings, scheduling and sending passed on a local copy with a made-up sign-in and a fake push service. No real notification has been sent.
+**F3.4 to F3.9 have no results on the live site yet.** On 23 Dec 2026 the settings, scheduling and sending passed on a local copy with a made-up sign-in and a fake push service. The keys for sending are on the live site since 24 Dec 2026, so these can be run now. No real notification has been sent.
 
 ### F4. AI request logging, after going live
 
@@ -419,6 +419,8 @@ For the owner, on the live site with a spare account and made-up text. Do F4.1 t
 ## Run status (Chrome, desktop 1440 × 900)
 
 The steps for AI request logging (B2.9, F2.16 to F2.22, F4 and G4) are new and have no results here yet. What was tested during the build is in [ai-logging-plan.md](../technical/ai-logging-plan.md).
+
+**The results below for D1 to D3, E1, E2 and E4 are out of date.** They describe the static versions from before 24 Dec 2026. The new versions were only tested locally ([test report](test-report-2026-12-24.md)) and need a run on the live site.
 
 Run from a cleared localStorage/sessionStorage. The browser started signed in with old demo data, which broke A2.3, so it was cleared and re-run.
 Test files used: generated sample CV PDF, wrong-type zip, 5 MB PDF, and pasted CV text. They are in the scratchpad `qa/` folder.
