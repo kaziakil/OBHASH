@@ -2,7 +2,7 @@
 
 The Neon Postgres tables that OBHASH uses, as of 25 Dec 2026. The source is `prisma/schema.prisma`: if they differ, trust that file. Neon Auth keeps users and sessions in its own `neon_auth` schema, and Prisma never manages those tables.
 
-There are 19 migrations, all on production since 25 Dec 2026. The last one, `20261225070000_role_meaning`, needs the `pgvector` extension, also on a local Postgres.
+There are 20 migrations. The first 19 are on production since 25 Dec 2026. `20261225120000_email_log` is not yet: run `npm run db:deploy` after a backup. `20261225070000_role_meaning` needs the `pgvector` extension, also on a local Postgres.
 
 ## Diagram
 
@@ -189,6 +189,19 @@ erDiagram
         DateTime createdAt
         DateTime handledAt "optional"
     }
+    EmailLog {
+        String id PK
+        String kind
+        String subject
+        Int recipients
+        String status
+        Int tries
+        String providerId "optional"
+        Int statusCode "optional"
+        String errorType "optional"
+        String environment
+        DateTime createdAt
+    }
     AiRequestLog {
         String id PK
         String authUserId "optional"
@@ -365,6 +378,7 @@ erDiagram
 | `UpliftReport` | The before and after scores of a learner for one role. An empty `publicId` means it is not shared |
 | `Job` | Job adverts from an outside source. Empty while `JOB_SOURCE` is not set |
 | `ContactMessage` | Messages from the contact form |
+| `EmailLog` | Each email the app tried to send, and if it was accepted. No text or addresses. Sign-in emails are sent by Neon Auth and are not here |
 | `AiRequest` | Counts requests for the shared AI rate limit. No personal data |
 | `AiRequestLog`, `AiRequestText`, `AiTextBatch`, `AiTextErase` | AI request logging and the daily copy to BigQuery. See [ai-logging-plan.md](ai-logging-plan.md) |
 

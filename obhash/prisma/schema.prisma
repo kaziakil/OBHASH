@@ -120,10 +120,10 @@ model Skill {
 /// The roles a learner can aim for (O*NET occupations). Written only by `npm run db:seed`.
 /// LearnerProfile.targetRoleId is not a foreign key, so reloading roles never touches learner data.
 model Role {
-  id          String      @id
+  id          String       @id
   title       String
   description String
-  onetId      String      @unique
+  onetId      String       @unique
   onetTitle   String
   /// Other job titles for the same work, searched along with the title
   otherTitles String[]
@@ -319,6 +319,31 @@ model ContactMessage {
 
   @@index([createdAt])
   @@index([email, createdAt])
+}
+
+/// One email the app tried to send, never its text or the addresses. Written only by lib/email-log.ts.
+/// Sign-in emails are not here: Neon Auth sends those itself.
+model EmailLog {
+  id          String   @id @default(uuid(7))
+  /// contact_alert
+  kind        String
+  subject     String
+  /// How many addresses it went to
+  recipients  Int
+  /// sent (the email company accepted it, which does not prove that it arrived) | failed
+  status      String
+  /// How often we asked the email company: 2 when the first try failed
+  tries       Int
+  /// The id at Resend, to look the email up there
+  providerId  String?
+  statusCode  Int?
+  /// The error's type, never its message
+  errorType   String?
+  /// production | preview | development
+  environment String
+  createdAt   DateTime @default(now())
+
+  @@index([createdAt])
 }
 
 /// Basic facts about one AI call, never what was asked or answered. Written only by lib/ai/request-log.ts.

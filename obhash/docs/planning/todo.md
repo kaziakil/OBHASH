@@ -34,9 +34,9 @@ Open tasks only. The link has the details. When a task is done, tick it in its m
 
 **Chrome**
 
-- [ ] Everything built on 25 Dec 2026. [QA plan](qa-test-plan.md#built-on-25-dec-2026)
-- [ ] Fixes from the two code reviews. [QA plan](qa-test-plan.md#found-by-two-code-reviews-afterwards-and-fixed-in-code)
-- [ ] The rest of Part X: offline, time running out. [QA plan](qa-test-plan.md#part-x-edge-cases-for-the-dynamic-features)
+- [ ] Built on 25 Dec 2026: the rows not marked "Passed". Most need a test, an interview, AI or a spare account. [QA plan](qa-test-plan.md#built-on-25-dec-2026)
+- [ ] Fixes from the two code reviews: the rows not marked "Passed". Most need AI or a spare account. [QA plan](qa-test-plan.md#found-by-two-code-reviews-afterwards-and-fixed-in-code)
+- [ ] The rest of Part X: a test and an interview offline, time running out. [QA plan](qa-test-plan.md#part-x-edge-cases-for-the-dynamic-features)
 - [ ] Webcam check: built, but switched off. Try it in Chrome, approve the privacy text, then set `WEBCAM_CHECK_OPEN` to true. [QA plan](qa-test-plan.md#webcam-check-switched-off)
 
 **Spare or second account**

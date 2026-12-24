@@ -3,7 +3,7 @@ import assert from "node:assert/strict";
 import { registerHooks } from "node:module";
 import { test } from "node:test";
 import { latestReflections } from "../app/(learner)/dashboard/reflections.ts";
-import { stepAfterRetest } from "../lib/path/next-step.ts";
+import { planWeeks, stepAfterRetest } from "../lib/path/next-step.ts";
 import { provenSkills, resultsByRole } from "../lib/roles/results.ts";
 import { searchRoles } from "../lib/roles/search.ts";
 import { shownTitle } from "../lib/roles/shared.ts";
@@ -122,4 +122,11 @@ test("without open lessons the next step after the re-assessment is the report",
   for (const path of [null, undefined, { modules: [], skills: [] }, { modules: [{ doneAt: "x" }], skills: [{ state: "failed" }] }]) assert.equal(stepAfterRetest(path).href, "/uplift");
   assert.equal(stepAfterRetest({ modules: [{ doneAt: "x" }], skills: [{ state: "writing" }] }).href, "/path");
   assert.equal(stepAfterRetest({ modules: [{ doneAt: null }], skills: [] }).hint, "1 lesson left for the gaps you still have");
+});
+
+test("the plan counts only weeks of gaps that are still open", () => {
+  const modules = [{ gapSkillId: "statistics", week: "1" }, { gapSkillId: "sql", week: "2-3" }];
+  assert.equal(planWeeks(modules, undefined), 3);
+  assert.equal(planWeeks(modules, { statistics: 50, sql: 100 }), 1);
+  assert.equal(planWeeks([], undefined), 1);
 });

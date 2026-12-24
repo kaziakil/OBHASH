@@ -105,13 +105,14 @@ const outcome = (t: ToolPart) => t.state === "output-error" ? `: ${t.errorText}`
 const plainText = (s: string) => s.replace(/\[([^\]]+)\]\([^)]*\)/g, "$1").replace(/^\s*(?:[-*•]|#{1,6}|>)\s+/gm, "").replace(/^[|\s:-]+$/gm, "").replace(/\*|`|~~|__/g, "").replace(/\|/g, " ").trim();
 
 /** Our own errors arrive as JSON with a plain sentence for the learner. Anything else stays generic. */
-function errorText(message: string): string {
+function errorText({ name, message }: Error): string {
   if (message.includes("AI_GATEWAY_API_KEY")) return "The assistant isn't set up yet (no AI Gateway key).";
   try {
     const { error } = JSON.parse(message) as { error?: unknown };
     if (typeof error === "string") return error;
   } catch { /* not one of ours */ }
-  return "Something went wrong. Try again.";
+  // What fetch throws in every browser when the connection fails
+  return name === "TypeError" ? "We couldn't reach the assistant. Check your connection." : "Something went wrong.";
 }
 
 /** The approved action being saved now, if any. Outside React, so closing and opening the panel can't run it twice. */
@@ -467,7 +468,7 @@ export function Assistant({ className, onClose, variant = "panel" }: { className
         )}
         {error && (
           <div role="alert" className="border border-destructive/40 p-2 text-xs text-destructive">
-            {errorText(error.message)}
+            {errorText(error)}
             {/* Not after an action: sending the question again could offer the same action twice. */}
             {!last?.parts.some((p) => p.type.startsWith("tool-")) && <button type="button" onClick={() => { focusTalk(); void regenerate(); }} className="ml-2 underline">Try again</button>}
             <button type="button" onClick={clearError} className="ml-2 underline">Dismiss</button>

@@ -7,6 +7,7 @@ import { LessonCard } from "@/components/path/lesson-card";
 import { NotOnPath, weeksOf, WritingStatus } from "@/components/path/path-status";
 import { Button, buttonVariants } from "@/components/ui/button";
 import { PageHeader, Stat } from "@/components/app/ui-bits";
+import { planWeeks } from "@/lib/path/next-step";
 import { GAP_UNDER } from "@/lib/scoring";
 import { useHydrated, useLearnerStore } from "@/store/client/learner-store";
 import { usePath, useRole, useWaitingTests } from "@/store/queries";
@@ -70,7 +71,7 @@ export default function PathPage() {
   // Closed in the re-assessment: only its finished lessons are still here.
   const closed = (id: string) => (reassessment?.bySkill[id] ?? 0) >= GAP_UNDER;
   const noneLeft = !!reassessment && path.skills.every((s) => closed(s.id)) && !path.noLesson.length && !path.hidden.length;
-  const weeks = Math.max(1, ...modules.filter((m) => !closed(m.gapSkillId)).map((m) => Number(m.week.split("-").pop())));
+  const weeks = planWeeks(modules, reassessment?.bySkill);
   const noGaps = !path.skills.length && !path.noLesson.length && !path.hidden.length;
   const waiting = path.skills.some((s) => s.state === "writing" || s.state === "tomorrow");
 
@@ -81,7 +82,7 @@ export default function PathPage() {
         title="Your learning path"
         intro={noneLeft && !noGaps ? "Your newest scores are 70 or more on every skill for this role, so there are no gaps left. Your finished lessons stay here."
           : noGaps ? "You scored 70 or more on every skill for this role, so there are no gaps to close." + (reassessment || retake ? "" : " The re-assessment is open when you are ready.")
-          : modules.length ? "Open a lesson and read it. If it has a quick check, answer it at the end. Start at the top: your biggest gap comes first." : undefined}
+          : modules.length ? "Open a lesson and read it. If it has a quick check, answer it at the end. Start at the top: the most urgent gap comes first." : undefined}
         actions={reassessment
           ? <Link href="/uplift" className={buttonVariants()}>See my uplift report</Link>
           : retake

@@ -7,6 +7,7 @@ import { Button, buttonVariants } from "@/components/ui/button";
 import { Textarea } from "@/components/ui/textarea";
 import { PageHeader, Stat } from "@/components/app/ui-bits";
 import { useNextStep, usePhases, useReadiness } from "@/lib/use-readiness";
+import { planWeeks } from "@/lib/path/next-step";
 import { readiness } from "@/lib/scoring";
 import { cn } from "@/lib/utils";
 import { useHydrated, useLearnerStore } from "@/store/client/learner-store";
@@ -75,7 +76,7 @@ export default function DashboardPage() {
                 <Stat label="Readiness" value={retest ?? r.score ?? "Not yet"} note={r.score === null ? (r.role && !r.role.hasTest ? "Choose a close role first" : "Take the baseline test") : retest === null ? "From your baseline test" : comparable ? `It was ${r.score} at your baseline test` : "From your re-assessment"} />
                 <Stat label="Lessons done" value={writing ? done.length : modules.length ? `${done.length} / ${modules.length}` : "–"} note={writing ? "More lessons are being written" : undefined} />
                 <Stat label="Time spent" value={minutes < 60 ? `${Math.round(minutes)} min` : `${total.toFixed(1)} h`} />
-                <Stat label="Weeks in plan" value={(!writing && weeks) || "–"} />
+                <Stat label="Weeks in plan" value={!writing && weeks ? planWeeks(modules, reassessment?.bySkill) : "–"} />
               </div>
         </aside>
         <div className="min-w-0 space-y-6 lg:col-start-1 lg:row-start-2">

@@ -379,7 +379,7 @@ Steps that call an address in the Console need a signed-in spare account. Steps 
 | X1.1 | H | Sign out in one tab. In another tab that is still open, use the coach, save a note, add a work sample and start an interview. | Each says "Sign in first." or leads to sign-in. Nothing is saved, and the typed text is not lost without a word. |
 | X1.2 | H | "Close my account" in one browser. In another, use the path, coach, interview and portfolio. | "This account is closed." everywhere. |
 | X1.3 | H | Take the id of a work sample, interview or test from account A. In the Console of account B, call its address. | "Not found" (404), the same as for an id that does not exist. |
-| X1.4 | H | Turn the network off (DevTools → Offline). Finish a lesson, send a coach message, send an interview answer, save a sample. Go online and try again. | A clear error each time, the text is still there, and the second try works once, without a double entry. |
+| X1.4 | H | Turn the network off (DevTools → Offline). Finish a lesson, send a coach message, send an interview answer, save a sample. Go online and try again. | A clear error each time, the text is still there, and the second try works once, without a double entry. **Partly passed on 25 Dec 2026,** with requests blocked in the page, not with DevTools: portfolio (with the second try), quick check, coach and assistant (first try only). Found and fixed: the assistant did not say that the connection failed. Open: interview. |
 | X1.5 | M | Double-click every "Send", "Start", "Save" and "Submit", and "Remove" in the question dialog. | One result, not two, and no error. The second click presses nothing on the page behind the dialog. |
 | X1.6 | M | Use Bangla text, emoji, a very long word and `<b>test</b>` in notes, samples, coach messages and answers. | Shown as plain text. Nothing breaks out of its box at 320 px. |
 | X1.7 | M | Switch the target role in one tab while the path or uplift report is open in another. Reload that one. | It shows the new role. The old role's progress is back when you switch back. |
@@ -685,7 +685,7 @@ Five AI agents tested `develop` with a separate account. Public pages, portfolio
 
 ### Found by two code reviews afterwards, and fixed in code
 
-**Not tried in Chrome yet.**
+**Tried in Chrome on 25 Dec 2026 where a row says "Passed". The others are still open.**
 
 | Do | Expect |
 |---|---|
@@ -696,18 +696,18 @@ Five AI agents tested `develop` with a separate account. Public pages, portfolio
 | Two tabs: change the role in one, then the weekly hours in the other | Both changes stay |
 | `/cv-builder`: correct job 2, untick job 3, remove job 1 on `/profile`, return | Text and tick are still on the same jobs |
 | `/cv-builder`, CV without degrees: untick the education level | No education in the preview or a new summary |
-| Portfolio in two tabs: edit a sample in one, remove it in the other | It asks "Remove the newer version?" |
-| Load `/pricing` directly 5 times | No hydration warning, and the switch slides |
-| `/plans` | Plan, order and checkout are marked as samples, prices as planned |
+| Portfolio in two tabs: edit a sample in one, remove it in the other | It asks "Remove the newer version?" **Passed** |
+| Load `/pricing` directly 5 times | No hydration warning, and the switch slides. **Passed** |
+| `/plans` | Plan, order and checkout are marked as samples, prices as planned. **Passed** |
 | Dashboard: write a note on an older lesson | The note stays after saving |
 
 ### Built on 25 Dec 2026
 
-**Checked by scripts only. Not tried in Chrome, with the real database or with AI yet.**
+**Tried in Chrome on 25 Dec 2026 where a row says "Passed". The others are checked by scripts only.**
 
 | Do | Expect |
 |---|---|
-| Edit the CV builder, refresh, sign out and in | The edit survives the refresh and is gone after signing out |
+| Edit the CV builder, refresh, sign out and in | The edit survives the refresh (**passed**) and is gone after signing out (open) |
 | Change the role on one device, the weekly hours on another | Both changes stay |
 | Test: go offline, answer a question, press Submit | It says the answer is not saved. The test is not handed in |
 | Test: go back to an old answer while the next question is being written | The clock stands still and the answer can't be changed |
@@ -717,9 +717,9 @@ Five AI agents tested `develop` with a separate account. Public pages, portfolio
 | End the session in another tab | The chat and the sign-up draft are gone |
 | Sign-up: read a CV with "keep my file", then "Try another CV" | The first file is deleted from storage |
 | Three accounts on one Wi-Fi read a CV in the same minute | Nobody is blocked by the others |
-| After the re-test, open `/path` and the dashboard | Gaps and next step use the newest scores |
-| Search "driver" and "engineer" on the role page | Common jobs come first, not "Engineering Teachers" |
-| Force a crash on a page | Our own error page with "Try again" |
+| After the re-test, open `/path` and the dashboard | Gaps and next step use the newest scores. **Passed.** Found and fixed: the dashboard counted the weeks of closed gaps (3 weeks, `/path` said 1) |
+| Search "driver" and "engineer" on the role page | Common jobs come first, not "Engineering Teachers". **Passed** |
+| Force a crash on a page | Our own error page with "Try again". **Passed** on a signed-in page. `app/error.tsx` is open |
 
 ### Webcam check (switched off)
 
@@ -745,7 +745,7 @@ Keep `@mediapipe/tasks-vision` at 0.10.35: 1.5.0 sends usage numbers to Google.
 - **Bangla interview answers:** tried on very few. `npm run check:interview -- --ai` runs 8 more, and shares the 5 requests a minute with learners.
 - **Quick checks:** a question that does not match its right answer can still get through.
 - **Prepared questions:** 765 of 4,944 choice questions got new answer options on 25 Dec 2026, because the length gave the answer away. A person has not read them all.
-- **`/pricing`:** the hydration warning came from the order of styles on the Monthly/Yearly switch. Fixed in `ea7f4e6`, not checked in Chrome.
+- **`/pricing`:** the hydration warning came from the order of styles on the Monthly/Yearly switch. Fixed in `ea7f4e6`. No warning in 5 loads in Chrome on 25 Dec 2026.
 - **"The AI is busy" in the coach:** did not come up in Chrome.
 
 ### Role search by meaning (switched off)
