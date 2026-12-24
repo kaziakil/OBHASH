@@ -218,7 +218,7 @@ The docs were brought up to date after the second release of 24 Dec 2026. The li
 - [ ] Send a test security report through the live site, and name a backup person (S4)
 - [ ] Scan the live site for accessibility problems, including the new pages, and test them with a screen reader (S1, S7)
 - [ ] On the live site with a spare account, check that the data download includes the new data and that "Delete my CV and data" removes it (S2)
-- [ ] Run `npm run evidence:soc2` again. The last evidence file is from before the release
+- [x] Run `npm run evidence:soc2` again: [all required checks passed](../compliance/evidence/2026-12-24-0946.md) on 24 Dec 2026
 
 ### QA plan
 
