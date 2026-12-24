@@ -14,8 +14,8 @@ We tested the features that used to be static, the way a new learner would use t
 | Feature | Result | Still missing |
 |---|---|---|
 | Baseline test | Works. Prepared questions open at once | On a role without them, a full baseline takes 6 to 8 minutes to write. The first question comes after 5 to 9 seconds |
-| AI marking | Works. A re-test was marked in about 1.5 minutes, after one AI timeout it recovered from by itself | Strict: short answers that are partly right can get 0. Marks can differ a little between runs |
-| Learning path | Works | "Mark done" checks nothing. 294 of 922 roles have no path |
+| AI marking | Works. A re-test was marked in about 1.5 minutes, after one AI timeout it recovered from by itself | Misses some points in short answers, see the third round. Marks can differ a little between runs |
+| Learning path | Works. Each lesson ends with a quick check | 294 of 922 roles have no path |
 | Coach | Works | Needs another try with wrong answers after the prompt change |
 | Text interview | Works. 2 of 14 marks were wrong | Feedback that waits for the AI does not retry by itself |
 | Voice and video interview | The typed route works | Not tested with a real microphone or camera |
@@ -25,6 +25,36 @@ We tested the features that used to be static, the way a new learner would use t
 | Export, close and delete account | Works. Nothing was left in the 11 learner tables checked | Stored CV files were not tested |
 | Public result page, job matches | Off, as decided | See [todo.md](todo.md) |
 | Phone width (390 px) | 20 pages checked, none scrolls sideways | Progress, a running test and real phones |
+
+## Second round: local app with the live database
+
+A new account went through the whole flow on localhost:3000. The live database had the 2 migrations and the new questions by then.
+
+| Step | Result |
+|---|---|
+| Onboarding with a pasted CV | Works. AI read 1 job as 3 and found no education entry in a CV written on one line |
+| Baseline | 39%. The score came within 26 seconds. A test tab that was closed and reopened went on where it was |
+| AI marking | The good answer got full marks and the off-topic one 0. **Two short, partly right answers also got 0** |
+| Learning path | 9 lessons marked done in 20 seconds count as 2.4 hours of study |
+| Re-test | 93%, with 18 new questions |
+| Uplift report | 39% to 93%, readiness 31 to 63 |
+| CV builder and AI summary | Work. The wrong jobs from the CV show up in the CV |
+| Coach, interview, assistant, portfolio | Work, tried on an older account. The coach gives part of the answer away and names a "checklist" the learner cannot see |
+
+Fixed in this round:
+
+- A question that was only loading said that it "is being written". This took about a second for every question on the live database.
+- Quotes from the CV could start in the middle of a word. Not tried again with a real CV.
+
+## Third round: the three things that were still wrong
+
+Built and tried on a local database, not on the live one.
+
+- **Marking of short answers.** The AI used one sentence for only one point. With new rules it finds 53 of 71 points on 48 made-up answers, and gives none wrongly. The old rules found 39 of 64 on most of the same answers. 32 of the 48 answers were used to tune the rules. On the 16 that were not, it finds only about 11 to 12 of 22. Five other ways were tried: a second look, piece by piece (two ways) and one check for each point gave 3 to 13 points wrongly, and letting the model think first took too long.
+- **Scores from before and after this change are never compared.** The scoring version is now 3, so an older baseline is marked again before a re-test.
+- **CV reading.** The CV is split at its headings first, and projects are no longer jobs. In the last run 7 of 10 made-up CVs were read, all correctly. The other 3 were refused because the model was busy, and each was right in an earlier run.
+- **Quick check.** A lesson is done when its 2 or 3 questions are answered right, with as many tries as needed. The 24 starter lessons have 48 questions written by AI and not reviewed by a person. For other lessons the free AI writes them. In a try on 2 lessons, all 6 questions it kept were right, and a wrong one was thrown out.
+- **Study time** is the time a lesson is open and in use, at most 3 times its planned minutes.
 
 ## What was built to cut manual work
 
