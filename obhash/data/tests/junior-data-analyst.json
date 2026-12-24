@@ -200,19 +200,19 @@
         "points": 1
       },
       {
-        "id": "a15",
+        "id": "a15-v2",
         "skillId": "critical-thinking",
         "type": "short",
-        "prompt": "Weekly sign-ups dropped 30% last week. List three things you would check before telling your manager why.",
-        "rubric": "Full marks: names 3 plausible causes (data issue, seasonality or holiday, product or campaign change) and says what to look at for each.",
+        "prompt": "Weekly sign-ups dropped 30% last week. List three things you would check before telling your manager why. For at least one of them, say what you would look at or compare.",
+        "rubric": "Names one thing to check that could explain the drop, such as wrong or missing data, a holiday or season, or a change to the product, price or a campaign; Names a second thing to check that is clearly different from the first; Names a third thing to check that is clearly different from the first two; Says what to look at or compare to check at least one of them",
         "points": 3
       },
       {
-        "id": "a16",
+        "id": "a16-v2",
         "skillId": "business-communication",
         "type": "short",
-        "prompt": "Explain in 3 to 4 sentences, to a non-technical manager, what a 'join' does in a database.",
-        "rubric": "Full marks: plain words, one concrete example, no jargon; partial: correct but uses jargon.",
+        "prompt": "Explain in 3 to 4 sentences, to a non-technical manager, what a 'join' does in a database. Say how the rows are matched, and give an example.",
+        "rubric": "Says that a join combines information from two or more tables or lists; Says that rows are matched by something both tables share, such as a customer number; Gives an example, such as customers and their orders",
         "points": 3
       },
       {
@@ -430,19 +430,19 @@
         "points": 1
       },
       {
-        "id": "b15",
+        "id": "b15-v2",
         "skillId": "critical-thinking",
         "type": "short",
-        "prompt": "Monthly revenue fell 25%. List three things you would check first.",
-        "rubric": "Full marks: names 3 plausible causes (data issue, seasonality or holiday, product or campaign change) and says what to look at for each.",
+        "prompt": "Monthly revenue fell 25%. List three things you would check first. For at least one of them, say what you would look at or compare.",
+        "rubric": "Names one thing to check that could explain the drop, such as wrong or missing data, a holiday or season, or a change to the product, price or a campaign; Names a second thing to check that is clearly different from the first; Names a third thing to check that is clearly different from the first two; Says what to look at or compare to check at least one of them",
         "points": 3
       },
       {
-        "id": "b16",
+        "id": "b16-v2",
         "skillId": "business-communication",
         "type": "short",
-        "prompt": "Explain to a manager, in 3 to 4 sentences, what 'grouping' does in a report.",
-        "rubric": "Full marks: plain words, one concrete example, no jargon; partial: correct but uses jargon.",
+        "prompt": "Explain to a manager, in 3 to 4 sentences, what 'grouping' does in a report. Say what you get for each group, and give an example.",
+        "rubric": "Says that grouping puts rows that share something together, such as the same city or month; Says that each group then gets one result, such as a total, a count or an average; Gives an example, such as the total sales of one city",
         "points": 3
       },
       {

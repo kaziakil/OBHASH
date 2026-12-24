@@ -57,6 +57,14 @@ test("scoring notes become separate points", () => {
   for (const [id, list] of Object.entries(CHECKLISTS)) assert.ok(list.length >= 2 && list.length <= 5, id);
 });
 
+test("a reworded question keeps the points of the old one", async () => {
+  const { forms } = JSON.parse(await readFile("data/tests/junior-data-analyst.json", "utf8"));
+  for (const id of ["a15", "b15", "a16", "b16", "a18", "b18"]) {
+    const now = [...forms.A, ...forms.B].find((q) => q.id === `${id}-v2`);
+    assert.deepEqual(rubricPoints(now.id, now.rubric), [...CHECKLISTS[id]], id); // the old id stays for tests and results that hold it
+  }
+});
+
 test("the prepared questions keep every checklist point when they are saved as one text", async () => {
   for (const file of (await readdir("data/questions")).filter((f) => f.endsWith(".json"))) {
     for (const q of JSON.parse(await readFile(`data/questions/${file}`, "utf8")).questions) {

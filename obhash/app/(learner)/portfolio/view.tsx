@@ -10,6 +10,7 @@ import { SkillChip } from "@/components/next-v1/skill-chip";
 import { useMySkills } from "@/components/next-v1/use-my-skills";
 import { Button, buttonVariants } from "@/components/ui/button";
 import { focusSoon } from "@/lib/focus-soon";
+import { NewerVersionError } from "@/store/api";
 import { useLearnerStore } from "@/store/client/learner-store";
 import { usePortfolio, usePortfolioActions } from "@/store/queries";
 import type { PortfolioItem } from "@/store/types";
@@ -26,6 +27,8 @@ export default function PortfolioPage() {
   const [editing, setEditing] = useState<PortfolioItem | null>(null);
   const [asking, setAsking] = useState(false);
   const [removing, setRemoving] = useState<PortfolioItem | null>(null);
+  /** `removing` is a newer version than the one the learner first chose to remove */
+  const [newer, setNewer] = useState(false);
   const [news, setNews] = useState("");
   const [failed, setFailed] = useState("");
 
@@ -43,15 +46,21 @@ export default function PortfolioPage() {
     if (editing && !data?.some((p) => p.id === editing.id)) focusSoon(PAGE_TITLE_ID);
   }
 
+  function ask(item: PortfolioItem, isNewer = false) {
+    setRemoving(item); setNewer(isNewer); setAsking(true);
+  }
+
   async function removeNow(item: PortfolioItem) {
     setNews(`Removing “${item.title}”…`); setFailed("");
     focusSoon(PAGE_TITLE_ID);
     try {
-      await remove(item.id);
+      await remove(item.id, item.updatedAt);
       setNews(`“${item.title}” removed.`);
     } catch (e) {
       setNews("");
       setFailed((e as Error).message);
+      // Asks again about the version that is there now. Not over a dialog the learner opened meanwhile: the message is enough then.
+      if (e instanceof NewerVersionError && !document.querySelector("[role=dialog][data-open]")) ask(e.item, true);
     }
   }
 
@@ -110,7 +119,7 @@ export default function PortfolioPage() {
               )}
               <div className="mt-auto flex gap-2 pt-2">
                 <Button size="sm" variant="outline" aria-label={`Edit ${p.title}`} onClick={() => edit(p)}>Edit</Button>
-                <Button size="sm" variant="ghost" aria-label={`Remove ${p.title}`} onClick={() => { setRemoving(p); setAsking(true); }}>Remove</Button>
+                <Button size="sm" variant="ghost" aria-label={`Remove ${p.title}`} onClick={() => ask(p)}>Remove</Button>
               </div>
             </motion.li>
           ))}
@@ -118,8 +127,8 @@ export default function PortfolioPage() {
       </ul>
 
       <ConfirmDialog
-        open={asking} onOpenChange={setAsking} title="Remove this work sample?" action="Remove"
-        text={`“${removing?.title ?? ""}” will be deleted from your account. It cannot be undone.`}
+        open={asking} onOpenChange={setAsking} title={newer ? "Remove the newer version?" : "Remove this work sample?"} action="Remove"
+        text={`${newer ? "This work sample was changed in another tab or on another device. To read the newer version first, press Cancel. " : ""}“${removing?.title ?? ""}” will be deleted from your account. It cannot be undone.`}
         onConfirm={() => { if (removing) void removeNow(removing); }}
       />
       <SampleDialog

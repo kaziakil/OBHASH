@@ -1,7 +1,7 @@
 // Checks the rules for a work sample in lib/portfolio/schema.ts. Run: npm run check:portfolio
 import assert from "node:assert/strict";
 import test from "node:test";
-import { changeSchema, itemSchema, oldItemSchema } from "../lib/portfolio/schema.ts";
+import { changeSchema, itemSchema, oldItemSchema, removeSchema } from "../lib/portfolio/schema.ts";
 
 const good = { title: "Sales sheet", date: "2024-05-01" };
 /** The first message for a field, or null */
@@ -34,6 +34,12 @@ test("a change may say which version it started from", () => {
   assert.equal(changeSchema.parse({ ...good, updatedAt: "2026-12-24T10:00:00.123Z" }).updatedAt, "2026-12-24T10:00:00.123Z");
   assert.ok(!changeSchema.safeParse({ ...good, updatedAt: "yesterday" }).success);
   assert.ok(!changeSchema.safeParse({ ...good, skillNames: Array(9).fill("a") }).success); // the shared rules still count
+});
+
+test("removing may say which version the learner saw", () => {
+  for (const nothing of [null, {}]) assert.equal(removeSchema.parse(nothing)?.updatedAt, undefined); // older open tabs
+  assert.equal(removeSchema.parse({ updatedAt: "2026-12-24T10:00:00.123Z" }).updatedAt, "2026-12-24T10:00:00.123Z");
+  assert.ok(!removeSchema.safeParse({ updatedAt: "yesterday" }).success); // never taken as "no version"
 });
 
 test("items from an older version never fail on their date", () => {

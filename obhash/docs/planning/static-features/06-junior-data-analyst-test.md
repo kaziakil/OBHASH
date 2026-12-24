@@ -29,7 +29,7 @@ How each field is stored:
 
 | Column | Value |
 |---|---|
-| `id` | The id in the file: `a1` to `a17` and `a18-v2`, `b1` to `b17` and `b18-v2`. A changed question gets a new id, and the old row is retired |
+| `id` | The id in the file: `a1` to `a18` and `b1` to `b18`, some with `-v2` at the end. A changed question gets a new id, and the old row is retired |
 | `roleId` | `junior-data-analyst` |
 | `form`, `position` | A or B, and the place in the file, from 0 |
 | `batch` | 0 |

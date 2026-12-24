@@ -14,6 +14,8 @@ export const NO_PROFILE = "Save your profile first.";
 export const NO_ITEM = "This work sample is not there any more.";
 export const NEWER = "This work sample was changed in another tab or on another device. What you typed here is not saved yet.";
 
+export const NEWER_KEPT = "This work sample was changed in another tab or on another device, so we did not remove it.";
+
 /** Sign-in check and error answers shared by the portfolio routes */
 export async function handle(work: (userId: string) => Promise<Response>): Promise<Response> {
   if (!process.env.DATABASE_URL) return reply({ error: "The database is not set up." }, 503);
@@ -104,8 +106,13 @@ export async function changeItem(authUserId: string, id: string, d: ItemData, st
   });
 }
 
-export async function removeItem(authUserId: string, id: string): Promise<boolean> {
-  return (await db().portfolioItem.deleteMany({ where: { id, learner: { authUserId } } })).count > 0;
+/** Null when the learner has no item with this id. With `startedFrom`, only that version is removed: a newer one stays and comes back as `newer`. */
+export async function removeItem(authUserId: string, id: string, startedFrom?: string): Promise<{ removed: true } | { newer: PortfolioItem } | null> {
+  const mine = { id, learner: { authUserId } };
+  const { count } = await db().portfolioItem.deleteMany({ where: { ...mine, ...(startedFrom && { updatedAt: new Date(startedFrom) }) } });
+  if (count) return { removed: true };
+  const now = await db().portfolioItem.findFirst({ where: mine, select: FIELDS });
+  return now && { newer: toItem(now) };
 }
 
 /**

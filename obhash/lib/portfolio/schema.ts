@@ -42,9 +42,12 @@ export const itemSchema = z.object({
 export type ItemInput = z.input<typeof itemSchema>;
 export type ItemData = z.output<typeof itemSchema>;
 
+const seenVersion = z.iso.datetime("Reload the page and try again.").optional();
 /** A change also says which version the learner started from. Older open tabs don't send it. */
-export const changeSchema = itemSchema.safeExtend({ updatedAt: z.iso.datetime("Reload the page and try again.").optional() });
+export const changeSchema = itemSchema.safeExtend({ updatedAt: seenVersion });
 export type ChangeInput = z.input<typeof changeSchema>;
+/** Removing says so too. Older open tabs send nothing at all. */
+export const removeSchema = z.object({ updatedAt: seenVersion }).nullish();
 
 /* ---------- Items an older version kept in the browser ---------- */
 

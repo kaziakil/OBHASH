@@ -3,7 +3,7 @@ import type { OldPortfolioItem, PortfolioItem } from "@/store/types";
 
 // The learner's work samples, saved on their account. Errors carry a sentence the learner can read.
 
-/** The sample has a newer version than the one the learner started from. Nothing was saved. */
+/** The sample has a newer version than the one the learner started from. Nothing was saved or removed. */
 export class NewerVersionError extends Error {
   constructor(message: string, readonly item: PortfolioItem) { super(message); }
 }
@@ -25,6 +25,7 @@ const itemUrl = (id: string) => `/api/portfolio/${encodeURIComponent(id)}`;
 export const getPortfolio = async () => (await request<{ items: PortfolioItem[] }>("/api/portfolio")).items;
 export const addPortfolioItem = async (d: ItemInput) => (await request<{ item: PortfolioItem }>("/api/portfolio", "POST", d)).item;
 export const changePortfolioItem = async (id: string, d: ChangeInput) => (await request<{ item: PortfolioItem }>(itemUrl(id), "PUT", d)).item;
-export const removePortfolioItem = async (id: string) => { await request(itemUrl(id), "DELETE"); };
+/** `updatedAt`: the version the learner saw. A newer one is not removed. */
+export const removePortfolioItem = async (id: string, updatedAt: string) => { await request(itemUrl(id), "DELETE", { updatedAt }); };
 /** Saves items kept in this browser and returns the ids that are now on the account */
 export const importPortfolio = async (items: OldPortfolioItem[]) => (await request<{ saved: string[] }>("/api/portfolio/import", "POST", { items })).saved;

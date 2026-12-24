@@ -3,14 +3,14 @@
  "answers": [
   {
    "set": "A1",
-   "id": "a15",
+   "id": "a15-v2",
    "kind": "partly",
    "expected": "1000",
    "answer": "I would check if the website was broken last week."
   },
   {
    "set": "A1",
-   "id": "a16",
+   "id": "a16-v2",
    "kind": "partly",
    "expected": "100",
    "answer": "A join puts two tables together into one."
@@ -31,14 +31,14 @@
   },
   {
    "set": "A2",
-   "id": "a15",
+   "id": "a15-v2",
    "kind": "partly",
    "expected": "1100",
    "answer": "Maybe it was a holiday, or the sign up form had a problem."
   },
   {
    "set": "A2",
-   "id": "a16",
+   "id": "a16-v2",
    "kind": "partly",
    "expected": "101",
    "answer": "It is when you combine two lists, for example the customers and the orders."
@@ -59,14 +59,14 @@
   },
   {
    "set": "A3",
-   "id": "a15",
+   "id": "a15-v2",
    "kind": "good",
    "expected": "1111",
    "answer": "First I would see if the tracking stopped by comparing with last week's logs. Then if there was a holiday. Then if we stopped an advert."
   },
   {
    "set": "A3",
-   "id": "a16",
+   "id": "a16-v2",
    "kind": "good",
    "expected": "111",
    "answer": "A join combines two tables. It matches rows with the same customer number. So you see each customer next to their orders."
@@ -87,14 +87,14 @@
   },
   {
    "set": "A4",
-   "id": "a15",
+   "id": "a15-v2",
    "kind": "wrong",
    "expected": "0000",
    "answer": "Sign-ups are very important, so I would tell my manager quickly and work harder with the team next week."
   },
   {
    "set": "A4",
-   "id": "a16",
+   "id": "a16-v2",
    "kind": "wrong",
    "expected": "000",
    "answer": "Data is very important in every company and a manager should always use good data to grow the business."
@@ -115,14 +115,14 @@
   },
   {
    "set": "B1",
-   "id": "b15",
+   "id": "b15-v2",
    "kind": "partly",
    "expected": "1000",
    "answer": "I would look whether we lost a big customer."
   },
   {
    "set": "B1",
-   "id": "b16",
+   "id": "b16-v2",
    "kind": "partly",
    "expected": "100",
    "answer": "It puts the same things together, like all sales from one city."
@@ -143,14 +143,14 @@
   },
   {
    "set": "B2",
-   "id": "b15",
+   "id": "b15-v2",
    "kind": "partly",
    "expected": "1110",
    "answer": "The season, a price change and if the data is complete."
   },
   {
    "set": "B2",
-   "id": "b16",
+   "id": "b16-v2",
    "kind": "partly",
    "expected": "010",
    "answer": "You get one total for each month."
@@ -171,14 +171,14 @@
   },
   {
    "set": "B3",
-   "id": "b15",
+   "id": "b15-v2",
    "kind": "good",
    "expected": "1111",
    "answer": "I would compare with the same month last year for the season, check that no days are missing in the data, and see which product fell the most."
   },
   {
    "set": "B3",
-   "id": "b16",
+   "id": "b16-v2",
    "kind": "good",
    "expected": "111",
    "answer": "Grouping puts all rows with the same city together and gives one total for each city. So the manager sees which city sells most without reading every row."
@@ -199,14 +199,14 @@
   },
   {
    "set": "B4",
-   "id": "b15",
+   "id": "b15-v2",
    "kind": "wrong",
    "expected": "0000",
    "answer": "Revenue is the money a company gets. It is bad when it falls and good when it rises."
   },
   {
    "set": "B4",
-   "id": "b16",
+   "id": "b16-v2",
    "kind": "wrong",
    "expected": "000",
    "answer": "Grouping means the staff work in groups to finish the report faster."
@@ -227,14 +227,14 @@
   },
   {
    "set": "C1",
-   "id": "a15",
+   "id": "a15-v2",
    "kind": "fresh",
    "expected": "1100",
    "answer": "Maybe there was a public holiday. Or the price went up."
   },
   {
    "set": "C1",
-   "id": "a16",
+   "id": "a16-v2",
    "kind": "fresh",
    "expected": "110",
    "answer": "You put two lists into one by using the same customer id in both."
@@ -255,14 +255,14 @@
   },
   {
    "set": "C2",
-   "id": "a15",
+   "id": "a15-v2",
    "kind": "fresh",
    "expected": "1001",
    "answer": "I will compare this week with last week in the report to see if some data is missing."
   },
   {
    "set": "C2",
-   "id": "a16",
+   "id": "a16-v2",
    "kind": "fresh",
    "expected": "000",
    "answer": "A join is when a new customer joins the shop."
@@ -283,14 +283,14 @@
   },
   {
    "set": "C3",
-   "id": "b15",
+   "id": "b15-v2",
    "kind": "fresh",
    "expected": "1100",
    "answer": "maybe price is to high now, or a big client left us"
   },
   {
    "set": "C3",
-   "id": "b16",
+   "id": "b16-v2",
    "kind": "fresh",
    "expected": "111",
    "answer": "It collects the rows of one month and adds them up, like sales in January are 500."
@@ -311,14 +311,14 @@
   },
   {
    "set": "C4",
-   "id": "b15",
+   "id": "b15-v2",
    "kind": "fresh",
    "expected": "0000",
    "answer": "I will check everything carefully and find the reason."
   },
   {
    "set": "C4",
-   "id": "b16",
+   "id": "b16-v2",
    "kind": "fresh",
    "expected": "011",
    "answer": "For example it shows the average price for each product type."

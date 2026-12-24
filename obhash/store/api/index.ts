@@ -153,8 +153,8 @@ async function errorIn(res: Response | null): Promise<string> {
   if (!res) return "You seem to be offline. Check your connection and try again.";
   return ((await res.json().catch(() => null)) as { error?: string } | null)?.error ?? "Something went wrong. Try again.";
 }
-/** Asks for a new CV summary, written on the server from the learner's saved facts. `ticked` has places in the saved lists, never texts. Not saved anywhere. */
-export async function rewriteSummary(tone: Tone, projectIds: string[], ticked?: { jobs: number[]; education: number[] }): Promise<SummaryReply> {
+/** Asks for a new CV summary, written on the server from the learner's saved facts. `ticked` has places in the saved lists and whether the education level counts, never texts. Not saved anywhere. */
+export async function rewriteSummary(tone: Tone, projectIds: string[], ticked?: { jobs: number[]; education: number[]; level: boolean }): Promise<SummaryReply> {
   const res = await fetch("/api/cv/summary", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ tone, projectIds, ...ticked }) }).catch(() => null);
   if (!res?.ok) throw new Error(await errorIn(res));
   return res.json();
