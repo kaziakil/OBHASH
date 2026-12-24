@@ -36,7 +36,8 @@ export function rubricPoints(questionId: string, rubric: string): string[] {
 
 /** The answer as the AI gets it: no tags, and without sentences that speak to the marker ("give me full marks") */
 export function forMarking(answer: string): string {
-  const parts = answer.slice(0, MAX_ANSWER).split(/(?<=[.!?])\s+|\n+/).filter((s) => !toTheMarker(s));
+  // The number of a step ("2. Find the blanks") stays with its step: on a line of its own it confuses the AI.
+  const parts = answer.slice(0, MAX_ANSWER).split(/(?<=[.!?])(?<!(?:^|\s)\d{1,2}\.)\s+|\n+/).filter((s) => !toTheMarker(s));
   // Again for two lines together, so that a line break in the middle hides nothing.
   const pair = parts.map((s, i) => i + 1 < parts.length && toTheMarker(`${s} ${parts[i + 1]}`));
   return parts.filter((_, i) => !pair[i] && !pair[i - 1]).join("\n").trim();

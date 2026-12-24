@@ -9,7 +9,7 @@ const threeThings = [
   "Says what to look at or compare to check at least one of them",
 ];
 const ordersTable = [
-  "Finds the duplicate order IDs and decides which rows to keep or remove",
+  "Says what to do with the duplicate order IDs, such as removing true copies",
   "Turns the prices from text into numbers",
   "Checks the result, such as prices that did not convert, missing values or totals",
   "Writes down the changes or keeps a copy of the original table",
@@ -33,7 +33,7 @@ export const CHECKLISTS: Readonly<Record<string, readonly string[]>> = {
     "Gives an example, such as the total sales of one city",
   ],
   a17: [
-    "Finds the blank regions and says how to handle them, such as filling, flagging or asking",
+    "Says what to do with the blank regions, such as filling or flagging them",
     "Puts all dates in one format",
     "Checks for other problems, such as duplicate rows or wrong values",
     "Writes down the changes or keeps a copy of the original table",
