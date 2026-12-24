@@ -83,6 +83,15 @@ export default function CvBuilderPage() {
     languages: ticked("lang", languages),
   };
 
+  function print() {
+    if (loading) return;
+    // Browsers name the PDF after the page title, and an employer sees that name.
+    const title = document.title;
+    window.addEventListener("afterprint", () => { document.title = title; }, { once: true });
+    document.title = `${name.trim()} CV`.trim();
+    window.print();
+  }
+
   return (
     <div className="w-full">
       {/* Print only the preview: hide everything else on the page */}
@@ -92,7 +101,7 @@ export default function CvBuilderPage() {
           eyebrow="From your profile"
           title="CV builder"
           intro="A CV from your own jobs, education, skills and projects. Untick what you want to leave out, then print it or save it as a PDF."
-          actions={<Button aria-disabled={loading} onClick={() => { if (!loading) window.print(); }}>Print or save as PDF</Button>}
+          actions={<Button aria-disabled={loading} onClick={print}>Print or save as PDF</Button>}
         />
         <p role="status" className="text-sm text-muted-foreground not-empty:mb-4">{loading ? "Loading your details…" : ""}</p>
         {!cvProfile && (
