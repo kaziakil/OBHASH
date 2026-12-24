@@ -54,7 +54,9 @@ export function useAssessment(roleId: string, form: "A" | "B" = "A") {
     // (The role stays "generating" while the other form is written; that is no reason to keep asking.)
     refetchInterval: (q) => {
       const d = q.state.data;
-      return d?.status === "generating" && d.written[form] < d.expected[form] ? 4000 : false;
+      if (!d || d.written[form] >= d.expected[form]) return false;
+      // A failed test is tried again by a later check, so a page that says "we'll try again" has to keep asking.
+      return d.status === "generating" ? 4000 : d.status === "failed" ? 30_000 : false;
     },
   });
 }
