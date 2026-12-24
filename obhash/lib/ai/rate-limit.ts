@@ -16,8 +16,8 @@ const WINDOW_MS = 60_000;
 type Slot = { ok: true } | { ok: false; retryInMs: number };
 
 /** Takes one request slot for the model, or says how long until one frees up. */
-async function take(model: string): Promise<Slot> {
-  const limit = LIMITS[model] ?? 5;
+async function take(model: string, keepFree: number): Promise<Slot> {
+  const limit = (LIMITS[model] ?? 5) - keepFree;
   return db().$transaction(async (tx) => {
     // Held until the transaction ends; hashtext turns the model name into the lock's number.
     await tx.$executeRaw`SELECT pg_advisory_xact_lock(hashtext(${"ai:" + model}))`;
@@ -39,14 +39,15 @@ async function take(model: string): Promise<Slot> {
  * The first of `models` (in order of preference) with a free slot, taking that slot. When all are full, waits for the
  * earliest slot if it frees up within `waitMs`; otherwise returns null. If the database can't be reached, the first
  * model is returned unchecked, so a database problem never blocks AI features.
+ * `keepFree`: slots to leave for others. Work that no learner is waiting for sets it, so it never holds up someone who is.
  */
-export async function pickModel(models: readonly string[], waitMs = 0): Promise<string | null> {
+export async function pickModel(models: readonly string[], waitMs = 0, keepFree = 0): Promise<string | null> {
   const deadline = Date.now() + waitMs;
   try {
     for (;;) {
       let soonest: { model: string; inMs: number } | null = null;
       for (const model of models) {
-        const slot = await take(model);
+        const slot = await take(model, keepFree);
         if (slot.ok) return model;
         if (!soonest || slot.retryInMs < soonest.inMs) soonest = { model, inMs: slot.retryInMs };
       }

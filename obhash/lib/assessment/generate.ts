@@ -21,6 +21,8 @@ export { answeredBy };
 
 const LEASE_MS = 75_000;
 const SLOT_WAIT_MS = 20_000;
+/** The re-test opens days later, so writing it leaves these requests a minute to learners who wait for a score or a reply */
+const RE_TEST_KEEPS_FREE = 2;
 const MAX_FAILURES = 5;
 const RETRY_FAILED_MS = 10 * 60_000;
 /** Questions in one request, except the first batch of a test, which is smaller */
@@ -207,7 +209,7 @@ async function writeBatch(roleId: string, have: Record<Form, number>, failures: 
 
   // Only Nemotron. Flint thinks for more than a minute first and gave nothing usable in 17 of 17 batches, also as the
   // gateway's fallback. Waiting for Nemotron is much faster.
-  const model = await pickModel([NEMOTRON], Math.min(SLOT_WAIT_MS, Math.max(0, end - Date.now())));
+  const model = await pickModel([NEMOTRON], Math.min(SLOT_WAIT_MS, Math.max(0, end - Date.now())), next.form === "B" ? RE_TEST_KEEPS_FREE : 0);
   if (!model) return "busy";
   const typeName = {
     mcq: "multiple choice (4 options, answerIndex set, rubric empty; the longest option must be a wrong one)",
