@@ -16,6 +16,7 @@ const schema = z.object({
   tone: z.enum(["plain", "confident"]), projectIds: z.array(z.string().min(1).max(80)).max(MAX_PROJECTS),
   // As many as a profile can hold (lib/profile/schema.ts). Optional: a page opened before this existed leaves them out.
   jobs: places(60), education: places(40),
+  /** false: the learner unticked the education level from the profile */ level: z.boolean().optional(),
 });
 const reply = (body: unknown, status = 200) => Response.json(body, { status, headers: { "cache-control": "private, no-store" } });
 

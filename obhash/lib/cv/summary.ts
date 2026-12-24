@@ -60,8 +60,8 @@ function withoutPlaces(text: string, places: string[]): string {
 const placeNames = (names: string[]) => [...new Set(names.map((n) => n.normalize("NFC").trim()).flatMap((n) => [n, n.replace(/[\s,]+(?:ltd|limited|inc|llc|plc|corp|co|gmbh|pvt)\b.*$/iu, "")]))]
   .filter((n) => n.length >= 3).sort((a, b) => b.length - a.length);
 
-/** What the learner ticked: ids of projects, and places in the saved lists of jobs and education. Browser tabs from before the lists were sent leave them out: then all count. */
-export type Ticked = { projectIds: string[]; jobs?: number[]; education?: number[] };
+/** What the learner ticked: ids of projects, places in the saved lists of jobs and education, and the education level from the profile. Browser tabs from before the lists were sent leave them out: then all count. */
+export type Ticked = { projectIds: string[]; jobs?: number[]; education?: number[]; level?: boolean };
 
 /** The learner's saved facts, without names, contact details, schools and employers. Null without a saved profile, "changed" when a tick is for an entry that is not there. */
 async function readFacts(who: Learner, ticked: Ticked): Promise<CvFacts | "changed" | null> {
@@ -97,8 +97,8 @@ async function readFacts(who: Learner, ticked: Ticked): Promise<CvFacts | "chang
   const shown = (id: string) => (scores[id] ?? 0) >= SHOWN_SCORE;
   const ids = [...new Set([...Object.keys(scores).filter(shown), ...row.skills.map((s) => s.skillId)])];
   const degrees = tickedOf(savedEducation, ticked.education).slice(0, 4).map((e) => clean(e.degree, 150)).filter(Boolean);
-  // The level from the profile stands in for missing degrees, never for ones the learner unticked.
-  const useLevel = !degrees.length && !(ticked.education && savedEducation.length);
+  // The level from the profile stands in for missing degrees, never for ones the learner unticked. It has a tick of its own.
+  const useLevel = ticked.level !== false && !degrees.length && !(ticked.education && savedEducation.length);
   return {
     role: role ? shownTitle(role.title) : null,
     jobs: tickedOf(savedJobs, ticked.jobs).slice(0, 6).map((j) => ({ title: clean(j.title, 120), years: clean(yearsText(j.start, j.end), 60) })).filter((j) => j.title),

@@ -1,5 +1,6 @@
 // Checks lib/cv/summary-check.ts with made-up CV summaries, without AI. Run: npm run check:cv-summary
 import { readFile } from "node:fs/promises";
+import { entryKeys } from "../lib/cv/entry-keys.ts";
 import { milder, openingLine, plainSummary, skillNames, summaryProblem, tickedOf, tidy, wholeWords } from "../lib/cv/summary-check.ts";
 
 const { skills } = JSON.parse(await readFile("data/onet-skills.json", "utf8"));
@@ -68,6 +69,10 @@ for (const f of [full, start, { ...full, role: null }, { ...start, role: "Sales 
 if (openingLine(nothing) !== "") wrong.push("Nothing to say must give an empty text");
 if (openingLine({ ...full, role: "sales assistant" }).startsWith("Aspiring")) wrong.push("A role the learner has worked in is not aspiring");
 
+// An unticked education level is not in the facts, so the text written by code must not name it.
+const noLevel = plainSummary({ ...start, education: [] }, "plain");
+if (/education|higher secondary/i.test(noLevel) || !/Education: Higher secondary\./.test(plainSummary(start, "plain"))) wrong.push(`Education level not as ticked: ${noLevel}`);
+
 const mild = milder("Proficient in SQL. A person experienced with Excel. Expert in SQL.");
 if (mild !== "Skilled in SQL. A person skilled in Excel. Expert in SQL.") wrong.push(`Not milder as expected: ${mild}`);
 
@@ -88,6 +93,12 @@ for (const [at, want] of [[undefined, "a,b,c"], [[], ""], [[2, 0], "a,c"]]) {
   const got = tickedOf(["a", "b", "c"], at).join();
   if (got !== want) wrong.push(`Ticks ${JSON.stringify(at)}: expected "${want}", got "${got}"`);
 }
+
+// A tick or a corrected text stays with its entry when another one is removed or moved. The same entry twice has two keys.
+const [a, b] = [{ title: "Cashier", company: "A" }, { title: "Cashier", company: "B" }];
+const before = entryKeys("job", [a, b, b]), after = entryKeys("job", [b, b]);
+if (new Set(before).size !== 3 || after.join() !== before.slice(1).join()) wrong.push("Keys do not follow the entries");
+if (entryKeys("edu", [a])[0] === before[0]) wrong.push("Two lists share a key");
 
 console.log(wrong.length ? wrong.join("\n") : `All ${cases.length} replies handled as expected.`);
 process.exitCode = wrong.length ? 1 : 0;

@@ -12,14 +12,14 @@ import { focusSoon } from "@/lib/focus-soon";
 import { rewriteSummary } from "@/store/api";
 
 /** The summary, and a new one to compare it with. The text changes only when the learner types or presses "Use this". */
-export function SummaryField({ value, onChange, projectIds, jobs, education, canRewrite }: {
+export function SummaryField({ value, onChange, projectIds, jobs, education, level, canRewrite }: {
   value: string; onChange: (text: string) => void; projectIds: string[];
-  /** Places of the ticked entries in the saved CV */ jobs: number[]; education: number[]; /** Something is saved to write about */ canRewrite: boolean;
+  /** Places of the ticked entries in the saved CV */ jobs: number[]; education: number[]; /** The education level from the profile is ticked */ level: boolean; /** Something is saved to write about */ canRewrite: boolean;
 }) {
   const [tone, setTone] = useState<Tone>("plain");
   const [news, setNews] = useState("");
   const { mutate, data, error, isPending, reset } = useMutation({
-    mutationFn: (tone: Tone) => rewriteSummary(tone, projectIds, { jobs, education }),
+    mutationFn: (tone: Tone) => rewriteSummary(tone, projectIds, { jobs, education, level }),
   });
 
   function rewrite() {

@@ -9,6 +9,7 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group";
 import { Textarea } from "@/components/ui/textarea";
+import { entryKeys } from "@/lib/cv/entry-keys";
 import { type CvFacts, hasFacts, MAX_PROJECTS, openingLine, SHOWN_SCORE, tickedOf, wholeWords } from "@/lib/cv/summary-check";
 import { useLearnerStore } from "@/store/client/learner-store";
 import { usePortfolio, useRole, useSkills } from "@/store/queries";
@@ -59,8 +60,8 @@ export default function CvBuilderPage() {
   // Checked when they leave the field, so nothing complains while they type. It never stops the print.
   const [leftEmail, setLeftEmail] = useState(false);
   const [typed, setTyped] = useState<string | null>(null);
-  /** Job texts the learner changed here, by place in the CV. Not saved. */
-  const [jobTexts, setJobTexts] = useState<Record<number, string>>({});
+  /** Job texts the learner changed here, by the key of the saved job. Not saved. */
+  const [jobTexts, setJobTexts] = useState<Record<string, string>>({});
   const [template, setTemplate] = useState("plain");
   // Everything is the learner's own, so it is in until they untick it.
   const [off, setOff] = useState<Set<string>>(new Set());
@@ -68,20 +69,30 @@ export default function CvBuilderPage() {
 
   const loading = skillList.isPending || portfolio.isPending || (!!targetRoleId && role.isPending);
   const skills = Array.from(mine.have, (id) => ({ id, name: mine.name(id), ...((mine.scores[id] ?? 0) >= SHOWN_SCORE && { score: mine.scores[id] }) }));
-  const jobs = (cvProfile?.experience ?? []).map((j, i) => ({ ...j, summary: jobTexts[i] ?? wholeWords(j.summary) }));
+  const savedJobs = cvProfile?.experience ?? [];
+  // From the saved job, so correcting its text here does not change its key.
+  const jobKeys = entryKeys("job", savedJobs);
+  const jobs = savedJobs.map((j, i) => ({ ...j, summary: jobTexts[jobKeys[i]] ?? wholeWords(j.summary) }));
   const degrees = cvProfile?.education ?? [];
   const certifications = cvProfile?.certifications ?? [];
   const languages = cvProfile?.languages ?? [];
   const items = portfolio.data ?? [];
   const projects = items.filter((p) => !off.has(p.id));
-  const tickedAt = (kind: string, list: unknown[]) => list.flatMap((_, i) => (off.has(`${kind}:${i}`) ? [] : [i]));
-  const ticked = <T,>(kind: string, list: T[]) => tickedOf(list, tickedAt(kind, list));
-  const ticks = <T,>(kind: string, list: T[], label: (item: T) => string) => list.map((x, i) => ({ id: `${kind}:${i}`, label: label(x) }));
+  const keys = { job: jobKeys, edu: entryKeys("edu", degrees), cert: entryKeys("cert", certifications), lang: entryKeys("lang", languages) };
+  type Kind = keyof typeof keys;
+  /** Places of the ticked entries in the saved list */
+  const tickedAt = (kind: Kind) => keys[kind].flatMap((k, i) => (off.has(k) ? [] : [i]));
+  const ticked = <T,>(kind: Kind, list: T[]) => tickedOf(list, tickedAt(kind));
+  const ticks = <T,>(kind: Kind, list: T[], label: (item: T) => string) => list.map((x, i) => ({ id: keys[kind][i], label: label(x) }));
+
+  // Stands in when the CV has no degrees. Ticked like everything else.
+  const level = degrees.length ? "" : profile?.education ?? "";
+  const levelOn = !off.has("level");
 
   const facts: CvFacts = {
     role: role.data?.title ?? null, skills,
     jobs: ticked("job", jobs).map((j) => ({ title: j.title, years: "" })),
-    education: degrees.length ? ticked("edu", degrees).map((d) => d.degree).filter(Boolean) : profile?.education ? [profile.education] : [],
+    education: degrees.length ? ticked("edu", degrees).map((d) => d.degree).filter(Boolean) : level && levelOn ? [level] : [],
     projects,
   };
   const summary = typed ?? (loading ? "" : openingLine(facts));
@@ -89,7 +100,7 @@ export default function CvBuilderPage() {
     name, contact, summary, projects, skills,
     role: facts.role,
     jobs: ticked("job", jobs),
-    education: degrees.length ? ticked("edu", degrees) : profile?.education ? [{ degree: profile.education, school: "", year: "" }] : [],
+    education: degrees.length ? ticked("edu", degrees) : level && levelOn ? [{ degree: level, school: "", year: "" }] : [],
     certifications: ticked("cert", certifications),
     languages: ticked("lang", languages),
   };
@@ -145,7 +156,7 @@ export default function CvBuilderPage() {
             <p id="cv-contact-note" className="text-xs text-muted-foreground">Optional. We do not save these details or send them to AI. What you type on this page is gone when you close it.</p>
           </fieldset>
 
-          <SummaryField value={summary} onChange={setTyped} projectIds={projects.slice(0, MAX_PROJECTS).map((p) => p.id)} jobs={tickedAt("job", jobs)} education={tickedAt("edu", degrees)} canRewrite={!loading && hasFacts(facts)} />
+          <SummaryField value={summary} onChange={setTyped} projectIds={projects.slice(0, MAX_PROJECTS).map((p) => p.id)} jobs={tickedAt("job")} education={tickedAt("edu")} level={levelOn} canRewrite={!loading && hasFacts(facts)} />
 
           <fieldset className="grid min-w-0 gap-2">
             <legend className="mb-1 text-sm font-medium">Skills</legend>
@@ -164,7 +175,7 @@ export default function CvBuilderPage() {
             more={(i, label) => (
               <div className="mb-2 ml-6 grid min-w-0 gap-1">
                 <Label htmlFor={`cv-job-${i}`} className="text-xs text-muted-foreground">What you did<span className="sr-only"> as {label}</span></Label>
-                <Textarea id={`cv-job-${i}`} rows={2} maxLength={2000} value={jobs[i].summary} onChange={(e) => setJobTexts({ ...jobTexts, [i]: e.target.value })} aria-describedby="cv-jobs-tip" />
+                <Textarea id={`cv-job-${i}`} rows={2} maxLength={2000} value={jobs[i].summary} onChange={(e) => setJobTexts({ ...jobTexts, [jobKeys[i]]: e.target.value })} aria-describedby="cv-jobs-tip" />
               </div>
             )}>
             {jobs.length > 0 && <p id="cv-jobs-tip" className="text-xs text-muted-foreground">You can correct these texts for this CV. We do not save your changes or send them to AI. They are gone when you close this page.</p>}
@@ -178,8 +189,8 @@ export default function CvBuilderPage() {
               </div>
             )}
           </Ticks>
-          <Ticks title="Education" items={ticks("edu", degrees, (e) => [e.degree, e.school].filter(Boolean).join(", "))} off={off} toggle={toggle}>
-            {!degrees.length && profile?.education && <p className="text-sm">{profile.education} <Link href="/profile" className={link}>Change</Link></p>}
+          <Ticks title="Education" items={level ? [{ id: "level", label: level }] : ticks("edu", degrees, (e) => [e.degree, e.school].filter(Boolean).join(", "))} off={off} toggle={toggle}>
+            {level && <p className="text-xs text-muted-foreground">From your profile. <Link href="/profile" className={link}>Change my education level</Link></p>}
           </Ticks>
           <Ticks title="Certifications" items={ticks("cert", certifications, (c) => c)} off={off} toggle={toggle} />
           <Ticks title="Languages" items={ticks("lang", languages, (l) => l)} off={off} toggle={toggle} />
