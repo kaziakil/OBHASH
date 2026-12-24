@@ -79,24 +79,29 @@ export function InterviewStart({ run, roleId, mode, children }: {
             <Button size="sm" variant="outline" className="mt-2" onClick={() => list.refetch()}>Try again</Button>
           </div>
         ) : earlier.length ? (
-          <ul className="mt-2 divide-y border">{earlier.map((i) => <Earlier key={i.id} item={i} elsewhere={i.roleId === roleId && i.mode !== mode} />)}</ul>
+          <ul className="mt-2 divide-y border">{earlier.map((i) => (
+            <Earlier key={i.id} item={i} elsewhere={i.roleId === roleId && i.mode !== mode} onOpen={i !== open && i.roleId === roleId && (i.mode === mode || i.marked === i.total) ? () => run.resume(i.id) : undefined} busy={busy} />
+          ))}</ul>
         ) : !list.isPending && <p className="mt-2 text-sm text-muted-foreground">None yet. Your scores will be listed here.</p>}
       </section>
     </div>
   );
 }
 
-/** `elsewhere`: it is for this role, and its own page can continue it */
-function Earlier({ item, elsewhere }: { item: InterviewListItem; elsewhere: boolean }) {
+/** `elsewhere`: it is for this role, and its own page can continue it. `onOpen`: it can be opened here, to go on or to read its points */
+function Earlier({ item, elsewhere, onOpen, busy }: { item: InterviewListItem; elsewhere: boolean; onOpen?: () => void; busy: boolean }) {
+  const done = item.marked === item.total;
+  const name = `${MODE_NAME[item.mode].toLowerCase()} interview from ${when(item.startedAt, true)}`;
   return (
     <li className="flex flex-wrap items-center justify-between gap-x-4 gap-y-1 bg-card p-3 text-sm">
       <span className="min-w-0">
         <span className="font-medium">{item.roleTitle}</span>
-        <span className="block text-xs text-muted-foreground">{MODE_NAME[item.mode]}, {when(item.startedAt)}</span>
+        <span className="block text-xs text-muted-foreground">{MODE_NAME[item.mode]}, {when(item.startedAt, true)}</span>
       </span>
       <span>
         {item.scorePct === null ? `${item.marked} of ${item.total} answers marked` : `${item.scorePct}%`}
-        {elsewhere && item.marked < item.total && <Link href={MODE_PAGE[item.mode]} className="ml-3 underline underline-offset-4">Continue in {MODE_NAME[item.mode].toLowerCase()}</Link>}
+        {onOpen && <Button size="sm" variant="outline" className="ml-3" disabled={busy} focusableWhenDisabled onClick={onOpen}>{done ? "See points" : "Continue"}<span className="sr-only"> of the {name}</span></Button>}
+        {elsewhere && !done && <Link href={MODE_PAGE[item.mode]} className="ml-3 underline underline-offset-4">Continue in {MODE_NAME[item.mode].toLowerCase()}</Link>}
       </span>
     </li>
   );

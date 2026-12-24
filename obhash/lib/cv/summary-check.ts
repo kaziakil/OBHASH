@@ -99,7 +99,7 @@ function numbersIn(text: string): Set<string> {
 
 /** Words that say more than a saved skill does. Allowed only when the learner's own facts use the same word. */
 const STRONG = /\b(ai|expert|expertise|certifi\w+|licen[cs]ed|accredited|proven|guarantee\w*|award\w*|senior|lead|leads|led|leading|leader|managed|manager|fluent\w*|native|mastered|mastery|masterful|proficien\w+|advanced|extensive\w*|seasoned|veteran|highly|exceptional\w*|outstanding|best|top|world.class|specialist|specialised|specialized|experienced|successful\w*|qualified|professional\w*)\b/g;
-/** Never on a CV made here: written test answers are still scored by length */
+/** Never on a CV made here: our tests are taken without a person watching, and AI checks the written answers */
 const NEVER = /\bverif\w+|\bvalidated\b|\bas an? (language model|assistant)\b/;
 /** Kinds of degree, and what in the facts can support each */
 const DEGREES: [claim: RegExp, support: RegExp][] = [

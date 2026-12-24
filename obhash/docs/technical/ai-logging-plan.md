@@ -67,6 +67,7 @@ flowchart LR
 | Assistant | Yes | Newest message and the reply, unless switched off |
 | CV reading | Yes, one row per model tried | Never |
 | Question writing | Yes, no user | Yes. It includes answer keys |
+| Question check | Yes, no user | Never |
 
 Never save the assistant's system prompt, learner summary or older messages: they hold CV details. Before saving, remove emails, phones, links and the sign-in name. Since the third privacy round (built 23 Dec 2026, not live yet), ID numbers and labelled private lines go too, and most of this is already removed before the AI gets the text. This is best effort, and a reply can still repeat CV details.
 

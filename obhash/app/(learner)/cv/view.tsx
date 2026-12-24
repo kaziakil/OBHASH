@@ -12,7 +12,7 @@ import { focusSoon } from "@/lib/focus-soon";
 import { matchSkills } from "@/lib/skills/match";
 import { cn } from "@/lib/utils";
 import { useLearnerStore } from "@/store/client/learner-store";
-import { useDemoLearner, useSkillIndex, useSkills } from "@/store/queries";
+import { useSkillIndex, useSkills } from "@/store/queries";
 import type { LearnerSkill } from "@/store/types";
 
 /** Skills read from a CV are kept as "high" when clear, otherwise "check" (less sure). */
@@ -23,7 +23,6 @@ const toLearnerSkill = (s: CvReadResult["skills"][number]): LearnerSkill => ({
 export default function CvPage() {
   const router = useRouter();
   const { confirmedSkills, targetRoleId, setCvConsent, setConfirmedSkills, cvProfile, setCvProfile, cvFile: oldFile, setCvFile } = useLearnerStore();
-  const demo = useDemoLearner();
   const skills = useSkills();
   const index = useSkillIndex();
   const [list, setList] = useState<LearnerSkill[]>(confirmedSkills);
@@ -55,13 +54,6 @@ export default function CvPage() {
     setNewFile(r.file);
   }
 
-  function useSample() {
-    if (!demo.data) return;
-    edit(demo.data.skills, `${demo.data.skills.length} skills added from a sample CV.`);
-    setSource("a sample CV (not yours).");
-    setFromCv(false);
-  }
-
   const available = (skills.data ?? []).filter((s) => !list.some((l) => l.skillId === s.id));
   // Skills the CV names that are on our list but not among the learner's skills yet.
   const named = matchSkills(index, (cvData ?? cvProfile)?.allSkills ?? []).filter((m) => !list.some((l) => l.skillId === m.skill.id));
@@ -87,7 +79,7 @@ export default function CvPage() {
       {/* Always on the page, so screen readers notice when the text changes. */}
       <div aria-live="polite" aria-atomic="true" className="sr-only">{said && <p>{said}</p>}</div>
       <section className="border bg-card p-4 sm:p-6" aria-label="Read a CV">
-        <CvReader onResult={onResult} sample={demo.data ? useSample : undefined} />
+        <CvReader onResult={onResult} />
       </section>
 
       {list.length > 0 && (

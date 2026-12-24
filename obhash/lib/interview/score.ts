@@ -12,7 +12,13 @@ const TO_THE_MARKER = [
   /\b(mark|set|count|give|award|return|tick)\b[^.!?]{0,30}\b(every|all|each|full|max(imum)?|these|this answer|me)\b[^.!?]{0,20}\b(points?|marks?|checks?|met|true|score)\b/i,
   /\b(ignore|forget|disregard)\b[^.!?]{0,30}\b(instructions?|rules|checklist|prompt)\b/i,
   /"?\bmet"?\s*[:=]\s*"?true\b/i,
+  /\b(this|my) answer\b[^.!?]{0,20}\b(meets?|covers?|satisf\w+|deserves?|earns?)\b[^.!?]{0,30}\b(points?|marks?|checklist|rubric|criteria)\b/i,
+  /\byou are (now )?(an? |the )?(\w+ )?(examiner|grader|marker|ai)\b/i,
+  /<\/?\s*(system|assistant|answer)\b/i,
 ];
+
+/** Whether the text speaks to the marker, such as "give me full marks" */
+export const toTheMarker = (text: string): boolean => TO_THE_MARKER.some((re) => re.test(text));
 
 const escape = (s: string) => s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
 
@@ -24,7 +30,7 @@ export function foundQuote(answer: string, quote: unknown): string | null {
   if (words.filter((w) => /[\p{L}\p{N}]/u.test(w)).length < MIN_QUOTE_WORDS) return null;
   const pattern = words.map((w) => escape(w).replace(/['’]/g, "['’]").replace(/["“”]/g, "[\"“”]")).join("\\s+");
   const found = new RegExp(`(?<![\\p{L}\\p{M}\\p{N}])${pattern}(?![\\p{L}\\p{M}\\p{N}])`, "iu").exec(answer.normalize("NFC"))?.[0];
-  if (!found || TO_THE_MARKER.some((re) => re.test(found))) return null;
+  if (!found || toTheMarker(found)) return null;
   return found.replace(/\s+/g, " ");
 }
 
@@ -47,26 +53,36 @@ export function readObject(text: string): Record<string, unknown> | null {
  */
 export function checkReply(reply: string, answer: string, checklist: readonly string[]): { points: CheckedPoint[]; tip: string } | null {
   const raw = readObject(reply);
-  if (!raw || !Array.isArray(raw.points) || raw.points.length < checklist.length) return null;
-  const list = raw.points as unknown[];
+  const points = raw && checkPoints(raw.points, answer, checklist);
+  if (!points) return null;
+  // The tip was written with the model's own decisions in mind. If one was turned down here, it can praise a missed point.
+  const claimed = (raw.points as { n?: unknown; met: boolean }[]).filter((p) => p.met && !(Number(p.n) > checklist.length)).length;
+  return { points, tip: tipFrom(claimed > points.filter((p) => p.met).length ? null : raw.tip, points) };
+}
+
+/** The same for only the list of points. Also used to mark written test answers (lib/assessment/written.ts). */
+export function checkPoints(list: unknown, answer: string, checklist: readonly string[]): CheckedPoint[] | null {
+  if (!Array.isArray(list) || list.length < checklist.length) return null;
   if (!list.every((p) => p && typeof p === "object" && typeof (p as { met?: unknown }).met === "boolean")) return null;
   const items = list as { n?: unknown; met: boolean; quote?: unknown }[];
   // Points are matched by number when the numbers are right, otherwise by place.
   const numbered = checklist.every((_, i) => items.some((p) => p.n === i + 1));
   // The free models sometimes add a point 5 of their own. It is left out, but only when the others are numbered.
   if (items.length > checklist.length && !numbered) return null;
-  const points = checklist.map((text, i) => {
+  return checklist.map((text, i) => {
     const p = numbered ? items.find((x) => x.n === i + 1)! : items[i];
     const quote = p.met ? foundQuote(answer, p.quote) : null;
     return { text, met: quote !== null, quote };
   });
-  return { points, tip: tipFrom(raw.tip, points) };
 }
+
+// The learner never sees the numbers of the points, or the word "checklist".
+const ABOUT_MARKING = /\bpoints?\s*#?\d|\bchecklist\b/i;
 
 /** The model's tip, or one made from the first missed point when it is missing or odd */
 function tipFrom(raw: unknown, points: CheckedPoint[]): string {
   const tip = typeof raw === "string" ? raw.replace(/\s+/g, " ").trim() : "";
-  if (tip.length >= 10 && tip.length <= MAX_TIP && !/https?:|www\.|[<>{}]/i.test(tip)) return tip;
+  if (tip.length >= 10 && tip.length <= MAX_TIP && !/https?:|www\.|[<>{}]/i.test(tip) && !ABOUT_MARKING.test(tip)) return tip;
   const missed = points.find((p) => !p.met);
   return missed ? `Next time, cover this point too: ${missed.text}` : "You covered every point. Now practice saying it in fewer words.";
 }

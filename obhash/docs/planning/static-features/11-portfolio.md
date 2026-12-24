@@ -2,6 +2,8 @@
 
 Status: live since 24 Dec 2026, tested locally. Step 7 waits for a later release. Shared rules, tables and build order: [init.md](init.md).
 
+**Tested as a beginner on 24 Dec 2026 (local):** works. AI could draft samples from finished lessons.
+
 ## What is static today
 
 - `/portfolio` shows 3 sample items from `store/data/portfolio.json` to every learner, mixed with their own. Two of them say "Verified", and nothing checked them.

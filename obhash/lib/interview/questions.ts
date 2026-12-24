@@ -2,7 +2,7 @@ import "server-only";
 import { randomInt } from "node:crypto";
 import { generateText } from "ai";
 import { logAiError } from "@/lib/ai/log";
-import { FLINT, NEMOTRON, pickModel } from "@/lib/ai/rate-limit";
+import { NEMOTRON, pickModel } from "@/lib/ai/rate-limit";
 import { logAiRequest } from "@/lib/ai/request-log";
 import { answeredBy } from "@/lib/assessment/generate";
 import type { InterviewQuestion } from "@/lib/generated/prisma/client";
@@ -14,7 +14,8 @@ import { db } from "@/lib/prisma";
 // Writes a role's interview questions once, with AI, and shares them with every learner. The prompt holds only the
 // role, never anything about a learner. A role is ready when it has 10 rows: a set is saved whole or not at all.
 
-const MODELS = [NEMOTRON, FLINT] as const;
+// Only Nemotron: Flint thinks first and used up the whole 50 seconds without writing a question, so there was no second try.
+const MODELS = [NEMOTRON] as const;
 const SLOT_WAIT_MS = 10_000;
 /** For all tries together. Below the route's maxDuration, with time left to save */
 const WRITE_LIMIT_MS = 50_000;
@@ -86,7 +87,6 @@ Daily tasks: ${role.tasks.slice(0, 8).join("; ") || "not listed"}
 Skills: ${role.skills.map((s) => s.label).join("; ") || "not listed"}
 Write 3 experience, 4 situation and 3 skill questions. Each one is about a different task or skill.`,
       reasoning: "none", temperature: 0.7, maxOutputTokens: 3_000, maxRetries: 0, abortSignal: AbortSignal.timeout(Math.max(1_000, deadline - Date.now())),
-      ...(model === NEMOTRON ? { providerOptions: { gateway: { models: [FLINT] } } } : {}),
     });
     const set = readSet(text);
     logAiRequest({ ...call, status: set ? "ok" : "unusable", usage, finishReason, usedModel: answeredBy(response.modelId, providerMetadata) });

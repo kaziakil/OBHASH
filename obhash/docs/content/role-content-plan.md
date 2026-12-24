@@ -347,7 +347,7 @@ model Question {
 | Static file | Replaced by | Phase |
 |---|---|---|
 | `roles.json`, `skills.json`, `role-skills.json` | `Role`, `Skill`, `RoleSkill` | 3 |
-| `demo-learner.json` | `LearnerProfile` of the signed-in user | 4 |
+| `demo-learner.json` (deleted 24 Dec 2026) | `LearnerProfile` of the signed-in user | 4 |
 | `path.json`, `coach-scripts.json` | `Roadmap` and `Lesson` tables | 5 |
 | `assessments.json` | `Question` and `AssessmentAttempt` | 6 |
 | `uplift.json` | `UpliftReport` | 6 |

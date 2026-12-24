@@ -1,20 +1,27 @@
 "use client";
 
 import Link from "next/link";
+import { useSearchParams } from "next/navigation";
 import { Printer } from "lucide-react";
 import { Button, buttonVariants } from "@/components/ui/button";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
 import { Bar, PageHeader, ScoreRing } from "@/components/app/ui-bits";
+import { BeingMarked } from "@/components/app/being-marked";
 import { TestBeingPrepared } from "@/components/app/test-being-prepared";
+import { FORM_SIZE } from "@/lib/assessment/plan";
 import { useReadiness } from "@/lib/use-readiness";
 import { useHydrated, useLearnerStore } from "@/store/client/learner-store";
+import { useWaitingTests } from "@/store/queries";
 
 export default function ReadinessPage() {
   const hydrated = useHydrated();
   const baseline = useLearnerStore((s) => s.baseline);
   const r = useReadiness();
+  const timeUp = useSearchParams().get("ended") === "time";
+  const waiting = useWaitingTests(useLearnerStore((s) => s.targetRoleId));
 
   if (!hydrated) return null;
+  if (waiting.A) return <BeingMarked eyebrow={r.role ? `Readiness · ${r.role.title}` : undefined} again={!!baseline} />;
   if (!baseline && r.role && !r.role.hasTest) return <TestBeingPrepared roleId={r.role.id} roleTitle={r.role.title} eyebrow={`Readiness · ${r.role.title}`} />;
   if (!baseline || r.score === null) {
     return (
@@ -28,6 +35,8 @@ export default function ReadinessPage() {
 
   const strengths = Object.entries(baseline.bySkill).filter(([, v]) => v >= 70).map(([id, v]) => `${r.skillName(id)} (${v}%)`);
   const date = new Date(baseline.takenAt).toLocaleDateString("en-GB", { day: "numeric", month: "short" });
+  const answered = Object.values(baseline.answers).filter((a) => String(a).trim()).length;
+  const times = (n: number) => `${n} ${n === 1 ? "time" : "times"}`;
   // A plain label with a dot, so it does not read as a button.
   const Prio = ({ p }: { p: string }) => (
     <span className="inline-flex shrink-0 items-center gap-1.5 whitespace-nowrap text-xs font-medium">
@@ -44,10 +53,16 @@ export default function ReadinessPage() {
         actions={
           <>
             <Button variant="outline" onClick={() => window.print()} className="print:hidden"><Printer aria-hidden />Print or download</Button>
-            <Link href="/path" className={`${buttonVariants()} print:hidden`}>Open my learning path</Link>
+            {/* A role without lessons has no path to open */}
+            <Link href={r.role?.hasPath === false ? "/interview" : "/path"} className={`${buttonVariants()} print:hidden`}>{r.role?.hasPath === false ? "Practise with a mock interview" : "Open my learning path"}</Link>
           </>
         }
       />
+      {timeUp && (
+        <p role="status" className="mb-4 border border-primary bg-primary/5 p-4 text-sm print:hidden">
+          <strong>Your time ran out, so we handed in your test for you.</strong> You had answered {answered} of {FORM_SIZE.A} questions. The rest scored zero.
+        </p>
+      )}
       <div className="grid gap-4 md:grid-cols-[220px_1fr]">
         <section className="flex flex-col items-center gap-2 border bg-card p-6 text-center" aria-label="Readiness score">
           <p className="text-xs uppercase tracking-wide text-muted-foreground">Readiness score</p>
@@ -67,7 +82,10 @@ export default function ReadinessPage() {
             </div>
           </div>
           <p className="mt-4 text-sm text-muted-foreground">
-            0.4 x {r.cv} + 0.6 x {r.assessment} = {r.score}. Multiple-choice answers are marked automatically; written answers are marked by length for now, not by quality.
+            0.4 x {r.cv} + 0.6 x {r.assessment} = {r.score}. Multiple-choice answers are compared with the right answer. {(baseline.scoringVersion ?? 1) > 1 ? "For written answers, AI finds which points of a fixed list you covered, and our code works out the score." : "In this older test, written answers were scored by length, not by quality."}
+          </p>
+          <p className="mt-2 text-sm text-muted-foreground">
+            During the test you left the window {times(baseline.integrity.tabSwitches)} and pasted text {times(baseline.integrity.pastes)}. This does not change your score.
           </p>
         </section>
       </div>

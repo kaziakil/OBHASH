@@ -47,6 +47,8 @@ export interface RoleSkill {
 /** One role with its skills */
 export interface RoleDetail extends Role {
   skills: RoleSkill[];
+  /** False when too few of its skills are safe for AI to teach, so the role has no lessons */
+  hasPath: boolean;
 }
 
 export type Confidence = "high" | "check";
@@ -105,9 +107,9 @@ export interface AssessmentInfo {
   written: { A: number; B: number };
 }
 /** A question as the test session shows it: no answer key or rubric */
-export type TestQuestion = Omit<Question, "answerIndex" | "rubric">;
+export type TestQuestion = Omit<Question, "answerIndex" | "rubric"> & { /** The learner reported a problem with it */ reported?: boolean };
 /** A test that can still take answers */
-export type OpenTest = { roleId: string; form: "A" | "B" };
+export type OpenTest = { roleId: string; form: "A" | "B"; /** Its time ran out before it was handed in. Opening it hands it in. */ timeUp?: boolean };
 
 /** A learner's test in progress, kept on the server. Positions are 0-based. */
 export interface TestSessionState {
@@ -134,6 +136,18 @@ export interface AssessmentResult {
   scorePct: number;
   bySkill: Record<string, number>;
   integrity: { tabSwitches: number; pastes: number };
+  /** SCORING_VERSION when it was scored. Missing means 1. Never compare results from different versions */
+  scoringVersion?: number;
+}
+/**
+ * What handing in a test returns: the result, or `waiting` while AI still has to check written answers.
+ * `reply`: fixed help text, when an answer says that the learner may be in danger.
+ */
+export type SubmitReply = { reply?: string } & ({ waiting: true } | (AssessmentResult & { waiting?: false; saved: boolean }));
+/** The learner's results by role, and the submitted tests that still wait for marks */
+export interface TestResults {
+  waiting: { roleId: string; form: "A" | "B" }[];
+  results: Record<string, { baseline: AssessmentResult | null; reassessment: AssessmentResult | null }>;
 }
 
 /** One lesson or practice task on a learner's path. Lessons are written once per skill and shared. */

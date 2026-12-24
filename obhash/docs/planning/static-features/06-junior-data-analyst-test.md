@@ -95,7 +95,8 @@ No new routes. One answer changes: `POST /api/assessment/junior-data-analyst/ses
 
 Not fixed here:
 
-- Written answers are still scored by length, and the re-test can be repeated. Both are in step 3 of [todo.md](../todo.md).
+- AI marks written answers with the checklists in `lib/assessment/checklists.ts`, and each test can be taken once (in `develop-static`, not live).
+- The re-test repeated 11 baseline questions, a3 had two right answers, and the scoring note of b17 belonged to another question. All 13 have new ids. The live site has the old ones until the release.
 - One question per form tests `business-communication`, which is not on this role's skill list. It counts in the total score, but never shows as a skill gap.
 
 ## Decisions for the owner

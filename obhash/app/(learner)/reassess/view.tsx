@@ -5,14 +5,15 @@ import { useRouter } from "next/navigation";
 import { useQueryClient } from "@tanstack/react-query";
 import { useMemo, useState } from "react";
 import { PageHeader, Stat } from "@/components/app/ui-bits";
-import { EXTEND_MINUTES, NO_BASELINE } from "@/lib/assessment/plan";
+import { EXTEND_MINUTES, NO_BASELINE, OLD_BASELINE } from "@/lib/assessment/plan";
+import { BeingMarked, TestSafeReply } from "@/components/app/being-marked";
 import { MissingContent } from "@/components/app/test-being-prepared";
 import { ReassessTest, SignInToTest } from "@/components/reassess/reassess-test";
 import { buttonVariants } from "@/components/ui/button";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
 import { bothTestsDone } from "@/lib/uplift/shared";
 import { useHydrated, useLearnerStore } from "@/store/client/learner-store";
-import { useAssessment, useOpenTest, usePathProgress, useRole, useSkills, useTestSession } from "@/store/queries";
+import { useAssessment, useNoteWaiting, useOpenTest, usePathProgress, useRole, useSkills, useTestSession, useWaitingTests } from "@/store/queries";
 import { queryKeys } from "@/store/queries/keys";
 
 export default function ReassessPage() {
@@ -27,13 +28,16 @@ export default function ReassessPage() {
   const openTest = useOpenTest();
   const [started, setStarted] = useState(false);
   const [finished, setFinished] = useState(false);
+  const [safeReply, setSafeReply] = useState("");
+  const waitingTest = useWaitingTests(targetRoleId);
+  const noteWaiting = useNoteWaiting();
   const test = useTestSession({
     roleId: targetRoleId, form: "B", enabled: started && signedIn,
-    onResult: (result) => {
+    onResult: ({ reply, ...result }) => {
       setFinished(true);
-      setReassessment(result);
+      if (result.waiting) noteWaiting(targetRoleId!, "B"); else if (result.saved) setReassessment(result);
       void client.invalidateQueries({ queryKey: queryKeys.uplift(targetRoleId ?? "") });
-      router.push("/uplift");
+      if (reply) setSafeReply(reply); else router.push("/uplift");
     },
   });
 
@@ -44,6 +48,9 @@ export default function ReassessPage() {
 
   if (!hydrated) return null;
   if (!signedIn || test.blocked?.status === 401) return <SignInToTest eyebrow="Re-assessment" />;
+  if (safeReply) return <TestSafeReply text={safeReply} onContinue={() => router.push("/uplift")} />;
+  if (waitingTest.B && !finished) return <BeingMarked eyebrow="Re-assessment" />;
+  if (!baseline && waitingTest.A) return <BeingMarked eyebrow="Baseline test" />;
   // One re-test per role: the server answers 409 to a second one. While this page is leaving for the report, keep the test on screen.
   if ((bothTestsDone(baseline, reassessment) && !finished) || test.blocked?.status === 409) {
     return (
@@ -60,6 +67,14 @@ export default function ReassessPage() {
     return (
       <div>
         <PageHeader eyebrow="Re-assessment" title="Take the baseline again" intro="Your baseline result is only in this browser, not in your account. Take the baseline once more, then you can start the re-assessment." />
+        <Link href="/assessment/check" onClick={() => setBaseline(null)} className={buttonVariants()}>Go to the baseline test</Link>
+      </div>
+    );
+  }
+  if (baseline && targetRoleId && notYet === OLD_BASELINE) {
+    return (
+      <div>
+        <PageHeader eyebrow="Re-assessment" title="Take the baseline again" intro={notYet} />
         <Link href="/assessment/check" onClick={() => setBaseline(null)} className={buttonVariants()}>Go to the baseline test</Link>
       </div>
     );
@@ -106,7 +121,7 @@ export default function ReassessPage() {
   if (!started && assessment.data.status === "generating" && assessment.data.written.B === 0) {
     return (
       <div role="status">
-        <PageHeader eyebrow={`${role.data?.title ?? "Role"} · form B`} title="Your re-assessment is being written" intro={`${assessment.data.written.B} of ${assessment.data.expected.B} questions are ready. This page updates by itself.`} />
+        <PageHeader eyebrow={role.data?.title ?? "Role"} title="Your re-assessment is being written" intro={`${assessment.data.written.B} of ${assessment.data.expected.B} questions are ready. This page updates by itself.`} />
       </div>
     );
   }
@@ -114,7 +129,7 @@ export default function ReassessPage() {
   if (started) {
     return (
       <div>
-        <PageHeader eyebrow={`${role.data?.title ?? "Role"} · form B`} title="Re-assessment" />
+        <PageHeader eyebrow={role.data?.title ?? "Role"} title="Re-assessment" />
         {test.blocked && <p role="alert" className="mb-3 border border-destructive p-3 text-sm text-destructive">{test.blocked.message}</p>}
         {test.phase === "starting" || !test.session
           ? <p className="text-sm text-muted-foreground">Loading the test…</p>
@@ -131,21 +146,21 @@ export default function ReassessPage() {
   return (
     <div>
       <PageHeader
-        eyebrow={`${role.data?.title ?? "Role"} · form B`}
+        eyebrow={role.data?.title ?? "Role"}
         title="Re-assessment"
         intro="New questions on the same skills as your baseline test. The coach is locked while you take it."
       />
       {resume && (
         <div role="status" className="mb-4 flex flex-wrap items-center justify-between gap-3 border border-primary bg-primary/5 p-4 text-sm">
-          <p><strong>Your test is still open and the clock may be running.</strong> Your answers so far are saved.</p>
-          <button type="button" onClick={() => setStarted(true)} className={buttonVariants()}>Continue your test</button>
+          <p>{openTest.data?.timeUp ? <><strong>The time for this test ran out while you were away.</strong> Your saved answers still count. The button below hands them in.</> : <><strong>Your test is still open and the clock may be running.</strong> Your answers so far are saved.</>}</p>
+          <button type="button" onClick={() => setStarted(true)} className={buttonVariants()}>{openTest.data?.timeUp ? "Hand in my answers" : "Continue your test"}</button>
         </div>
       )}
       <div role="status" className="mb-4 border border-primary/40 bg-primary/5 p-3 text-sm">
         <strong>AI off.</strong> The coach and all AI help are locked until you submit. Your uplift is computed only from AI-free work.
       </div>
       <div className="mb-4 grid gap-3 sm:grid-cols-3">
-        <Stat label="Baseline score" value={`${baseline.scorePct}%`} note="Form A, AI-free" />
+        <Stat label="Baseline score" value={`${baseline.scorePct}%`} note="Your first test, AI-free" />
         <Stat label="Path progress" value={path?.modules.length ? `${done.length} of ${path.modules.length}` : "–"} note={path?.modules.length ? "lessons done" : "no lessons for this role"} />
         <Stat label="This test" value={`${assessment.data.durationMinutes} min`} note={`${assessment.data.expected.B} new questions, same skills`} />
       </div>
@@ -169,9 +184,9 @@ export default function ReassessPage() {
         </Table>
       </div>
       <button type="button" onClick={() => setStarted(true)} className={buttonVariants({ size: "lg" })}>
-        {resume ? "Continue your test" : "Start re-assessment"}
+        {resume ? (openTest.data?.timeUp ? "Hand in my answers" : "Continue your test") : "Start re-assessment"}
       </button>
-      <p className="mt-2 text-xs text-muted-foreground">Timer starts when you click. When {EXTEND_MINUTES} minutes are left you can add {EXTEND_MINUTES} more, as often as you need. You can take this test once. Tab switches and pastes are counted and shown on your report.</p>
+      <p className="mt-2 text-xs text-muted-foreground">{resume ? "" : "Timer starts when you click. "}When {EXTEND_MINUTES} minutes are left you can add {EXTEND_MINUTES} more, as often as you need. You can take this test once. Tab switches and pastes are counted and shown on your report.</p>
     </div>
   );
 }

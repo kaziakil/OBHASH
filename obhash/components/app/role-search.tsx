@@ -54,7 +54,7 @@ export function RoleSearch({ id = "role-search", label = "Search roles", labelHi
                 <p className="border-b p-3 text-sm">We couldn&rsquo;t load roles. Choose Other and pick a role later, or close this list to try again.</p>
               )}
               <Combobox.Empty>
-                <p className="p-3 text-sm text-muted-foreground empty:hidden">{waiting ? "Searching…" : `No job found for “${text.trim()}”. Try a shorter word, e.g. “nurse”.`}</p>
+                <p className="p-3 text-sm text-muted-foreground empty:hidden">{waiting ? "Searching…" : `No job found for “${text.trim()}”. Try a shorter word, or type “other” if your job isn’t listed.`}</p>
               </Combobox.Empty>
               <Combobox.List className="max-h-[min(20rem,var(--available-height))] overflow-y-auto overscroll-contain outline-none data-empty:hidden">
                 {(r: Role) => (

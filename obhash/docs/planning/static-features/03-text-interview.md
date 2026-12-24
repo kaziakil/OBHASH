@@ -2,6 +2,8 @@
 
 Status: live since 24 Dec 2026, tested locally with real AI. No full interview has been done on the live site yet. Still open: comparing the AI's marks with a person's on 30 answers (step 2) and reading the questions of 10 roles (step 4; 2 were read). Shared rules, table owners and build order: [init.md](init.md). [Voice](04-voice-interview.md) and [video](05-video-interview.md) use the API in this plan.
 
+**Tested as a beginner on 24 Dec 2026 (local):** works. 2 of 14 marks were wrong. Missing: feedback that waits for the AI does not retry by itself.
+
 ## What is static today
 
 - `store/data/interview-scripts.json` holds 5 questions and 5 fixed feedback lines, for Junior Data Analyst only. Other roles see a "being prepared" message (`getInterview` in `store/api/index.ts`).

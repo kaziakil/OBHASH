@@ -10,7 +10,7 @@ import {
 } from "@/components/ui/dialog";
 import { PageHeader } from "@/components/app/ui-bits";
 import { QuestionBeingWritten } from "@/components/app/test-being-prepared";
-import { QuestionTitle, TimeWarning } from "@/components/app/test-a11y";
+import { QuestionTitle, ReportQuestion, TimeWarning } from "@/components/app/test-a11y";
 import { cn } from "@/lib/utils";
 import type { useTestSession } from "@/store/queries/test-session";
 
@@ -98,9 +98,10 @@ export function ReassessTest({ test: t, skillName }: Props) {
                 onPaste={t.onPaste}
                 placeholder="Type your answer here"
               />
-              <p className="mt-2 text-xs text-muted-foreground">For now, marked by how much you write, up to a limit. The quality is not judged.</p>
+              <p className="mt-2 text-xs text-muted-foreground">AI checks what your answer covers after you submit. Length does not count. Leave out private details.</p>
             </div>
           )}
+          {t.session && <ReportQuestion key={q.id} sessionId={t.session.sessionId} n={index} reported={q.reported} />}
           </>)}
           <div className="mt-6 flex flex-wrap justify-between gap-2">
             <Button variant="outline" onClick={() => void t.goTo(index - 1)} disabled={index === 0 || t.busy || scoring}>Previous</Button>
@@ -136,7 +137,7 @@ export function ReassessTest({ test: t, skillName }: Props) {
             </div>
             <p className="mt-2 text-xs text-muted-foreground">A tick means answered.</p>
           </nav>
-          <Button variant="outline" className="w-full" onClick={() => setConfirmOpen(true)} disabled={scoring}>Submit test</Button>
+          <Button variant="outline" className="w-full" onClick={() => setConfirmOpen(true)} disabled={scoring || (waiting && t.session?.status !== "failed")}>Submit test</Button>
           {t.error && !confirmOpen && <p role="alert" className="text-xs text-destructive">{t.error}</p>}
         </aside>
       </div>

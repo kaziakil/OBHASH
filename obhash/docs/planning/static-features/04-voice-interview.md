@@ -2,6 +2,8 @@
 
 Status: live since 24 Dec 2026, tested only locally with a stubbed speech recogniser and a stubbed microphone. **A real microphone was not tested.** Still open: step 6, with real speech in Chrome, Edge, Safari and Firefox and on phones. The level bar is hidden on phones until it is known that it does not disturb the speech recognition. On-device recognition is used only when the browser says it is ready; we do not start a language download. Order, table owners and shared rules: [init.md](init.md). It uses [plan 3, text mock interview](03-text-interview.md), because all three modes use the same questions, feedback and saved session.
 
+**Tested as a beginner on 24 Dec 2026 (local):** the typed route works. Still needs a real microphone.
+
 ## What is static today
 
 The page is `/voice-interview`, in `app/(learner)/voice-interview/view.tsx`.

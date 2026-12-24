@@ -3,18 +3,17 @@
 // Keep the signatures (async, same return types) so query hooks and screens never change.
 
 import skillsJson from "@/store/data/skills.json";
-import demoLearnerJson from "@/store/data/demo-learner.json";
 import ordersJson from "@/store/data/orders.json";
 import type { SummaryReply } from "@/lib/cv/summary";
 import type { Tone } from "@/lib/cv/summary-check";
 import type { NameChoice } from "@/lib/uplift/shared";
 import type {
-  AssessmentInfo, AssessmentResult, CoachTask, InterviewAnswerResult, InterviewDelivery, InterviewList, InterviewMode, InterviewSession, Job, LearnerProfile, LearnerSkill, LearningPath, Order,
+  AssessmentInfo, AssessmentResult, CoachTask, InterviewAnswerResult, InterviewDelivery, InterviewList, InterviewMode, InterviewSession, Job, LearningPath, Order,
   OpenTest, Role, RoleDetail, Skill, TestQuestionResponse, TestSessionState, UpliftReport,
+SubmitReply, TestResults,
 } from "@/store/types";
 
 const skills = skillsJson as Skill[];
-const demoLearner = demoLearnerJson as { profile: LearnerProfile; skills: LearnerSkill[] };
 
 // Return copies so callers can't mutate the shared static data.
 const clone = <T>(value: T): T => structuredClone(value);
@@ -50,25 +49,21 @@ export async function getSkills(): Promise<Skill[]> {
   return clone(skills);
 }
 
-/** The made-up sample learner. The signed-in learner is in the learner store. */
-export async function getDemoLearner(): Promise<{ profile: LearnerProfile; skills: LearnerSkill[] }> {
-  return clone(demoLearner);
-}
-
 // Only roles with a test (lib/roles/shared.ts) get one. Every other role gets null and screens say "Your test is being prepared",
 // never another role's questions.
 export async function getAssessment(roleId: string, form: "A" | "B" = "A"): Promise<AssessmentInfo | null> {
   const res = await fetch(`/api/assessment/${encodeURIComponent(roleId)}?form=${form}`);
   if (res.status === 404) return null;
-  if (res.status === 403) throw new Error((await res.json().catch(() => null))?.error ?? "Take the baseline test first.");
+  if (res.status === 403 || res.status === 429) throw new Error((await res.json().catch(() => null))?.error ?? "Take the baseline test first.");
   if (!res.ok) throw new Error("The test is not available right now.");
   const info: AssessmentInfo = await res.json();
   // Nothing written and writing stopped: screens say "being prepared"
   return info.status === "failed" && !info.written[form] ? null : info;
 }
-/** Starts writing the role's questions if it has none; resolves once the first few exist (or another request is writing them) */
-export async function prepareAssessment(roleId: string): Promise<void> {
-  await fetch(`/api/assessment/${encodeURIComponent(roleId)}/prepare`, { method: "POST" }).catch(() => null);
+/** Starts writing the role's questions if it has none; resolves once the first few exist (or another request is writing them). False when the server said no or can't be reached. */
+export async function prepareAssessment(roleId: string): Promise<boolean> {
+  const res = await fetch(`/api/assessment/${encodeURIComponent(roleId)}/prepare`, { method: "POST" }).catch(() => null);
+  return !!res?.ok;
 }
 
 /** A failed test-session request. status is the HTTP status (0 when the network failed). */
@@ -112,9 +107,19 @@ export async function saveTestAnswer(id: string, n: number, answer: string | num
 export async function extendTestSession(id: string): Promise<TestSessionState> {
   return (await testRequest<TestSessionState>(`${sessionUrl(id)}/extend`, { method: "POST" })).body;
 }
-/** Ends the test; the server scores it and saves the result when it can */
-export async function submitTestSession(id: string, integrity: AssessmentResult["integrity"]): Promise<AssessmentResult & { saved: boolean }> {
-  return (await testRequest<AssessmentResult & { saved: boolean }>(`${sessionUrl(id)}/submit`, { method: "POST", body: { integrity } })).body;
+/** Tells us that something is wrong with question n */
+export async function reportTestQuestion(id: string, n: number): Promise<void> {
+  await testRequest(`${sessionUrl(id)}/report`, { method: "POST", body: { n } });
+}
+/** Ends the test. The result comes back at once, or later (getTestResults) when AI has to check written answers */
+export async function submitTestSession(id: string, integrity: AssessmentResult["integrity"]): Promise<SubmitReply> {
+  return (await testRequest<SubmitReply>(`${sessionUrl(id)}/submit`, { method: "POST", body: { integrity } })).body;
+}
+/** The learner's saved results, and the submitted tests that still wait for marks. Asking also tries to mark those again. */
+export async function getTestResults(): Promise<TestResults> {
+  const res = await fetch("/api/assessment/results", { cache: "no-store" });
+  if (!res.ok) throw new Error("We couldn't load your test results.");
+  return res.json();
 }
 /** The signed-in learner's path for a role, or null when the role has none. Asking also starts lessons that are missing. */
 export async function getPath(roleId: string): Promise<LearningPath | null> {

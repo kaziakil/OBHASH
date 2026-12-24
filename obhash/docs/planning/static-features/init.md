@@ -1,6 +1,6 @@
 # Static features: plans to make them real
 
-Status: plans 1 to 11 are live since 24 Dec 2026, with migration `20261223191303_static_features`. Two are switched off on purpose: sharing a result (plan 7) and job matches (plan 9). Each plan's status line says what is still open.
+Status: plans 1 to 11 are live since 24 Dec 2026, with migration `20261223191303_static_features`. Two are switched off on purpose: sharing a result (plan 7) and job matches (plan 9). Each plan's status line says what is still open. All were tested as a beginner on 24 Dec 2026: [test report](../test-report-2026-12-24.md).
 
 One file for each static feature in [todo.md](../todo.md). This page holds the build order and the rules they share.
 

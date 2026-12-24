@@ -19,11 +19,14 @@ export function matchSkill(index: SkillIndex, text: string): Skill | null {
   return index.get(norm(text)) ?? null;
 }
 
+/** How well someone knows a skill, written with its name: "basic SQL", "Advanced Excel", "Python (beginner)". */
+const LEVEL = /^(basics?( of)?|beginner|intermediate|advanced|good|strong)\s+|\s*\((basics?|beginner|intermediate|advanced|good|strong)\)$/gi;
+
 /** The skills behind a list of names, each once, with the first name it was found under. */
 export function matchSkills(index: SkillIndex, names: string[]): { skill: Skill; name: string }[] {
   const out = new Map<string, { skill: Skill; name: string }>();
   for (const name of names) {
-    const skill = matchSkill(index, name);
+    const skill = matchSkill(index, name) ?? matchSkill(index, name.replace(LEVEL, ""));
     if (skill && !out.has(skill.id)) out.set(skill.id, { skill, name });
   }
   return [...out.values()];

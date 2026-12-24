@@ -49,6 +49,8 @@ model LearnerProfile {
   coachUses            CoachUse[]
   interviews           InterviewSession[]
   upliftReports        UpliftReport[]
+  questionReports      QuestionReport[]
+  roleStarts           RoleStart[]
 }
 
 /// A learner's study reminders. No row means reminders are off.
@@ -156,7 +158,7 @@ model AiRequest {
 /// AI-written test questions, made once per role and shared by every learner aiming for it (lib/assessment/generate.ts).
 /// Answer keys and rubrics stay on the server: the browser only gets prompts and options.
 model AssessmentQuestion {
-  id          String   @id @default(uuid(7))
+  id          String           @id @default(uuid(7))
   roleId      String
   /// A = baseline, B = re-assessment
   form        String
@@ -171,40 +173,81 @@ model AssessmentQuestion {
   answerIndex Int?
   rubric      String?
   points      Int
-  createdAt   DateTime @default(now())
+  createdAt   DateTime         @default(now())
+  /// The model that wrote it. Empty for questions a script loaded
+  writtenBy   String?
+  /// Whether AI that does not see the key agrees with it (lib/assessment/check.ts):
+  /// waiting | once (the writer's own model agrees, another still has to) | agreed | reported (check it again) | disputed | ambiguous | unsafe.
+  /// Empty: needs no check (loaded sets)
+  checkState  String?
+  checkedAt   DateTime?
+  checkedBy   String?
+  /// Set when the check failed. It is never handed out again, but tests and results that already hold it can still read it.
+  /// Its position is then below 0, so a new question can take its place.
+  retiredAt   DateTime?
+  reports     QuestionReport[]
 
   @@unique([roleId, form, position])
+  @@index([checkState])
+}
+
+/// A learner's "Report this question", one for each learner and question. It starts a new AI check.
+model QuestionReport {
+  learnerId  String
+  questionId String
+  createdAt  DateTime           @default(now())
+  learner    LearnerProfile     @relation(fields: [learnerId], references: [id], onDelete: Cascade)
+  question   AssessmentQuestion @relation(fields: [questionId], references: [id], onDelete: Cascade)
+
+  @@id([learnerId, questionId])
+  @@index([questionId])
+}
+
+/// A role whose test this learner was the first to ask for, for the daily limit (lib/assessment/limit.ts)
+model RoleStart {
+  learnerId String
+  roleId    String
+  startedAt DateTime       @default(now())
+  learner   LearnerProfile @relation(fields: [learnerId], references: [id], onDelete: Cascade)
+
+  @@id([learnerId, roleId])
 }
 
 /// Where question writing stands for a role. One row per role; whoever holds the lease writes the next batch.
 model AssessmentPrep {
-  roleId     String    @id
+  roleId         String    @id
   /// generating | ready | failed
-  status     String
+  status         String
   /// Another server may take over after this time, if the writer died mid-way
-  leaseUntil DateTime?
+  leaseUntil     DateTime?
   /// Batches that failed in a row; writing stops at 5 (MAX_FAILURES)
-  failures   Int       @default(0)
-  updatedAt  DateTime  @updatedAt
+  failures       Int       @default(0)
+  /// After the quick check could not be done: when to try again
+  checkAfter     DateTime?
+  /// The same for the slow check by another model
+  slowCheckAfter DateTime?
+  updatedAt      DateTime  @updatedAt
 }
 
 /// A learner's latest scored test per role and form (A = baseline, B = re-assessment), so results follow them to any device.
 /// Written only by the scoring route, from the server's own scoring, never from numbers the browser sends.
 model TestResult {
-  id        String         @id @default(uuid(7))
-  learnerId String
-  learner   LearnerProfile @relation(fields: [learnerId], references: [id], onDelete: Cascade)
-  roleId    String
-  form      String
-  takenAt   DateTime
-  scorePct  Int
+  id             String         @id @default(uuid(7))
+  learnerId      String
+  learner        LearnerProfile @relation(fields: [learnerId], references: [id], onDelete: Cascade)
+  roleId         String
+  form           String
+  takenAt        DateTime
+  scorePct       Int
   /// { "skill id": percent }
-  bySkill   Json
+  bySkill        Json
   /// What the learner answered: { "question id": answer }
-  answers   Json
+  answers        Json
   /// { tabSwitches, pastes }. Older rows also hold an unused webcam value
-  integrity Json
-  createdAt DateTime       @default(now())
+  integrity      Json
+  /// SCORING_VERSION in lib/scoring.ts when it was scored
+  scoringVersion Int            @default(1)
+  createdAt      DateTime       @default(now())
 
   @@unique([learnerId, roleId, form])
 }
@@ -230,6 +273,17 @@ model TestSession {
   /// Set while the learner waits for an unwritten question; the wait is added to the deadline
   waitingSince DateTime?
   submittedAt  DateTime?
+  /// waiting: submitted, and AI still has to mark written answers (lib/assessment/mark.ts). There is no TestResult yet,
+  /// or only an older one. done: scored. Empty: still open, or scored before this existed
+  marking      String?
+  /// The points of each question (ScoreSheet in lib/scoring.ts), fixed when the test is submitted
+  sheet        Json?
+  /// { tabSwitches, pastes } from the browser, kept until the result is saved
+  integrity    Json?
+  /// Marking is not tried before this: another server is on it, or the last try failed
+  markAfter    DateTime?
+  /// AI replies that could not be used
+  markTries    Int            @default(0)
 
   @@index([learnerId, roleId, form])
 }
@@ -258,7 +312,7 @@ model AiRequestLog {
   id             String         @id @default(uuid(7))
   /// Neon Auth user id, only when they have a saved profile. Emptied when the learner deletes their data.
   authUserId     String?
-  /// assistant | cv | question_writing | lesson_writing | coach | interview | interview_writing | cv_summary
+  /// assistant | cv | question_writing | question_check | lesson_writing | coach | interview | interview_writing | cv_summary | test_marking
   feature        String
   requestedModel String
   /// The model that answered, which can be a fallback
@@ -465,7 +519,7 @@ model InterviewSession {
   @@index([learnerId, startedAt])
 }
 
-/// A learner's before and after for one role, fixed when the re-test is submitted.
+/// A learner's before and after for one role, fixed when the re-test is scored. Both tests have the same scoring version.
 /// Written only by the server, from its own scoring.
 model UpliftReport {
   id             String         @id @default(uuid(7))

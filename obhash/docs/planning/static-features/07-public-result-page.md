@@ -1,6 +1,6 @@
 # Plan 7: Public result page
 
-Status: **the code is live since 24 Dec 2026, but sharing is switched off**: written answers are still scored by length, so `SHARING_OPEN` in `lib/uplift/shared.ts` is false. The server then makes no link and opens none. Set it to true when AI marking is live. Needs [plan 8](08-uplift-report.md) first. Build order and shared rules: [init.md](init.md).
+Status: **the code is live since 24 Dec 2026, but sharing is switched off**: the live site still scores written answers by length, so `SHARING_OPEN` in `lib/uplift/shared.ts` is false. The server then makes no link and opens none. AI marking is built but not live. Set it to true once that is live and its marks were compared with a person's. Needs [plan 8](08-uplift-report.md) first. Build order and shared rules: [init.md](init.md).
 
 **Goal:** a learner can share a link, and an employer who opens it sees that learner's real result.
 

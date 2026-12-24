@@ -12,7 +12,7 @@ export const LOCAL_WORDS: Readonly<Record<string, LocalWords>> = {
   // Tailors, Dressmakers, and Custom Sewers
   "onet-51-6052-00": { names: "darji, dorji, tailor master, tailoring, দর্জি", about: "sew stitch make clothes dresses blouse panjabi" },
   // Sewing Machine Operators
-  "onet-51-6031-00": { names: "garments worker, garment worker, garments job, sewing operator, গার্মেন্টস কর্মী, পোশাক শ্রমিক", about: "sew stitch make clothes garments factory" },
+  "onet-51-6031-00": { names: "garments worker, garment worker, garments job, rmg worker, sewing operator, গার্মেন্টস কর্মী, পোশাক শ্রমিক", about: "sew stitch make clothes garments factory" },
   // Textile Cutting Machine Setters, Operators, and Tenders
   "onet-51-6062-00": { names: "cutting master, কাটিং মাস্টার", about: "cut cloth fabric garments" },
   // Inspectors, Testers, Sorters, Samplers, and Weighers
@@ -22,7 +22,7 @@ export const LOCAL_WORDS: Readonly<Record<string, LocalWords>> = {
   // Helpers--Production Workers
   "onet-51-9198-00": { names: "factory worker, karkhana worker, কারখানার শ্রমিক", about: "factory" },
   // Wholesale and Retail Buyers, Except Farm Products
-  "onet-13-1022-00": { names: "merchandiser, garments merchandiser, buying house, মার্চেন্ডাইজার", about: "buy goods products for shops buyers" },
+  "onet-13-1022-00": { names: "merchandiser, garments merchandiser, rmg merchandiser, buying house, মার্চেন্ডাইজার", about: "buy goods products for shops buyers" },
   // Taxi Drivers
   "onet-53-3054-00": { names: "cng driver, cng chalok, auto driver, uber driver, pathao driver, ট্যাক্সি চালক, সিএনজি চালক", about: "drive taxi car passengers people" },
   // Shuttle Drivers and Chauffeurs
@@ -330,7 +330,7 @@ export const LOCAL_WORDS: Readonly<Record<string, LocalWords>> = {
   // Human Resources Specialists
   "onet-13-1071-00": { names: "hr, hr officer, hr executive, recruiter, এইচআর", about: "hire find staff people for company" },
   // Retail Salespersons
-  "onet-41-2031-00": { names: "dokandar, dokan kormochari, shop assistant, showroom sales, salesman, shop keeper, দোকানদার, দোকান কর্মচারী, সেলসম্যান", about: "sell help customers shop store clothes" },
+  "onet-41-2031-00": { names: "dokandar, dokan kormochari, shop assistant, showroom sales, salesman, shop keeper, shopkeeper, দোকানদার, দোকান কর্মচারী, সেলসম্যান", about: "sell help customers shop store clothes" },
   // First-Line Supervisors of Retail Sales Workers
   "onet-41-1011-00": { names: "dokandar, shop owner, shop manager, mudi dokandar, দোকানদার", about: "run manage a shop store" },
   // Cashiers

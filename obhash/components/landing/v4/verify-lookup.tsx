@@ -12,7 +12,7 @@ export function VerifyLookup() {
   const router = useRouter();
   const [value, setValue] = useState("");
   const open = (raw: string) => {
-    const id = raw.trim().replace(/\/+$/, "").split("/").pop() ?? "";
+    const id = raw.trim().split(/[?#]/)[0].replace(/\/+$/, "").split("/").pop() ?? "";
     if (id) router.push(`/verify/${encodeURIComponent(id)}`);
   };
   return (
@@ -31,7 +31,7 @@ export function VerifyLookup() {
           <li key={t} style={{ display: "flex", gap: 10, alignItems: "flex-start" }}><Ic d={P.check} size={18} stroke="#15803d" sw={2.6} style={{ marginTop: 5, flex: "none" }} />{t}</li>
         ))}
       </ul>
-      <p>A result is only public if its owner shared the link. If a link does not open, ask the person to share it again.</p>
+      <p>A result is only public if its owner shared the link.{SHARING_OPEN && " If a link does not open, ask the person to share it again."}</p>
     </SimplePage>
   );
 }

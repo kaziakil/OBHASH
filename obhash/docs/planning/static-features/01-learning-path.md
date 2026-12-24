@@ -2,6 +2,8 @@
 
 Status: live since 24 Dec 2026. Junior Data Analyst has 24 lessons for 8 skills, loaded from `data/lessons/junior-data-analyst.json` by `npm run db:seed`. **No person has reviewed them.** For other roles the free model writes the lessons. Its two trial skills had factual mistakes, so every lesson shows "Written by AI, not reviewed yet". Resource links stay hidden until the weekly link check has run. Add more links with `scripts/review-lessons.mjs link`.
 
+**Tested as a beginner on 24 Dec 2026 (local):** works. Fixed: links stayed hidden until Sunday, the path did not say when the re-test opens. Missing: "Mark done" checks nothing, and no person or second AI has checked the lessons of other roles.
+
 **Junior Data Analyst has a starter set** (24 Dec 2026): 24 lessons for its 8 skills in `data/lessons/junior-data-analyst.json`, loaded by `npm run db:seed` or `npm run db:seed:lessons`, so the free model never writes these skills. Claude wrote them. SQL, spreadsheet formulas and sums were run again. The pandas code was only compared with the pandas documentation. No person has reviewed them, so they keep the label. Ten official links come with them, chosen by AI and opened once. The other roles still depend on the free model.
 
 Different from the plan: work skills without an industry are held back too (first aid and cranes are among them), so AI may write 905 skills, 628 roles get a path and 296 have every skill allowed. The daily limit is two newly tested roles for each learner.

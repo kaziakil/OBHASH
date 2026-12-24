@@ -32,15 +32,15 @@
         "points": 1
       },
       {
-        "id": "a3",
+        "id": "a3-v2",
         "skillId": "sql",
         "type": "mcq",
-        "prompt": "Which join keeps every customer, even those with no orders?",
+        "prompt": "You start with the customers table and join the orders table to it. Which join keeps every customer, even those with no orders?",
         "options": [
           "INNER JOIN",
-          "LEFT JOIN customers to orders",
+          "LEFT JOIN",
           "CROSS JOIN",
-          "RIGHT JOIN orders to customers"
+          "RIGHT JOIN"
         ],
         "answerIndex": 1,
         "points": 1
@@ -276,157 +276,157 @@
         "points": 1
       },
       {
-        "id": "b4",
+        "id": "b4-v2",
         "skillId": "excel",
         "type": "mcq",
-        "prompt": "Which function looks up a value in the first column and returns a value from another column?",
+        "prompt": "Which formula adds up only the sales in B2:B50 where the city in A2:A50 is Khulna?",
         "options": [
-          "COUNTIF",
-          "VLOOKUP",
-          "CONCAT",
-          "ROUND"
+          "=SUM(B2:B50, \"Khulna\")",
+          "=COUNTIF(A2:A50, \"Khulna\")",
+          "=SUMIF(A2:A50, \"Khulna\", B2:B50)",
+          "=IF(A2=\"Khulna\", SUM(B2:B50), 0)"
         ],
-        "answerIndex": 1,
+        "answerIndex": 2,
         "points": 1
       },
       {
-        "id": "b5",
+        "id": "b5-v2",
         "skillId": "excel",
         "type": "mcq",
-        "prompt": "A PivotTable is best used to:",
+        "prompt": "You copy the formula =B2*$E$1 from row 2 down to row 3. What does it become?",
         "options": [
-          "Format cells",
-          "Summarise rows by categories",
-          "Remove duplicates only",
-          "Protect a sheet"
+          "=B3*$E$1",
+          "=B3*$E$2",
+          "=B2*$E$1",
+          "=B2*$E$2"
         ],
-        "answerIndex": 1,
+        "answerIndex": 0,
         "points": 1
       },
       {
-        "id": "b6",
+        "id": "b6-v2",
         "skillId": "data-cleaning",
         "type": "mcq",
-        "prompt": "A column has 'Dhaka', 'dhaka ' and 'DHAKA'. What is the safest first step?",
+        "prompt": "A price column holds '1200', 'BDT 1,200' and '1200.00'. What should you do before adding it up?",
         "options": [
-          "Delete the column",
-          "Trim spaces and standardise case",
-          "Ignore it",
-          "Sort it"
+          "Delete every row that contains letters",
+          "Sort the column from low to high",
+          "Add it up as it is",
+          "Remove the text and commas, then store the values as numbers"
         ],
-        "answerIndex": 1,
+        "answerIndex": 3,
         "points": 1
       },
       {
-        "id": "b7",
+        "id": "b7-v2",
         "skillId": "data-cleaning",
         "type": "mcq",
-        "prompt": "Duplicate rows in a sales export should be:",
+        "prompt": "Some rows in a customer list have no phone number. What is the best way to handle them?",
         "options": [
-          "Always deleted",
-          "Checked against a key, then removed if truly duplicates",
-          "Left as is",
-          "Summed together"
+          "Type in a made-up number so the column is full",
+          "Mark them as missing and check whether the report needs phone numbers",
+          "Delete all of those customers",
+          "Copy the number from the row above"
         ],
         "answerIndex": 1,
         "points": 1
       },
       {
-        "id": "b8",
+        "id": "b8-v2",
         "skillId": "data-visualization",
         "type": "mcq",
-        "prompt": "To show change over time, the clearest chart is usually a:",
+        "prompt": "You want to compare last month's sales in six shops. Which chart is usually the clearest?",
         "options": [
-          "Pie chart",
+          "Bar chart",
           "Line chart",
           "Scatter plot",
-          "Radar chart"
+          "Gauge chart"
         ],
-        "answerIndex": 1,
+        "answerIndex": 0,
         "points": 1
       },
       {
-        "id": "b9",
+        "id": "b9-v2",
         "skillId": "data-visualization",
         "type": "mcq",
-        "prompt": "A bar chart with a y-axis starting at 90 instead of 0 mainly:",
+        "prompt": "A pie chart has 14 thin slices and nobody can read it. What is the best fix?",
         "options": [
-          "Saves space",
-          "Exaggerates small differences",
-          "Is required",
-          "Has no effect"
+          "Make it a 3D pie chart",
+          "Give every slice a brighter colour",
+          "Remove the labels",
+          "Use a sorted bar chart instead"
+        ],
+        "answerIndex": 3,
+        "points": 1
+      },
+      {
+        "id": "b10-v2",
+        "skillId": "statistics",
+        "type": "mcq",
+        "prompt": "Nine delivery times are close to 30 minutes and one is 300 minutes. What does the 300 do to the average (mean)?",
+        "options": [
+          "Nothing, one value cannot change it",
+          "It pulls the average down",
+          "It pulls the average up, so it no longer shows a typical delivery",
+          "It makes the average equal to the middle value"
+        ],
+        "answerIndex": 2,
+        "points": 1
+      },
+      {
+        "id": "b11-v2",
+        "skillId": "statistics",
+        "type": "mcq",
+        "prompt": "Shops that sell more ice cream also sell more cold drinks. What can you safely say?",
+        "options": [
+          "Selling ice cream causes people to buy cold drinks",
+          "The two rise together, but something else, such as hot weather, may explain both",
+          "There is no link between them at all",
+          "Cold drinks cause ice cream sales"
         ],
         "answerIndex": 1,
         "points": 1
       },
       {
-        "id": "b10",
-        "skillId": "statistics",
-        "type": "mcq",
-        "prompt": "The median is preferred over the mean when:",
-        "options": [
-          "Data has extreme outliers",
-          "Data is small",
-          "Data is text",
-          "Data is sorted"
-        ],
-        "answerIndex": 0,
-        "points": 1
-      },
-      {
-        "id": "b11",
-        "skillId": "statistics",
-        "type": "mcq",
-        "prompt": "A correlation of 0.8 between two measures means:",
-        "options": [
-          "One causes the other",
-          "They tend to move together",
-          "They are unrelated",
-          "One is 80% of the other"
-        ],
-        "answerIndex": 1,
-        "points": 1
-      },
-      {
-        "id": "b12",
+        "id": "b12-v2",
         "skillId": "power-bi",
         "type": "mcq",
-        "prompt": "In a dashboard, a slicer is used to:",
+        "prompt": "In a Power BI or Tableau report, sales are in one table and product names are in another. What must you do to show sales by product name?",
         "options": [
-          "Add a title",
-          "Filter all visuals interactively",
-          "Export data",
-          "Change fonts"
+          "Connect the two tables using the product ID they share",
+          "Copy the names into the report title",
+          "Put both tables on separate pages",
+          "Change the chart colours for each product"
         ],
-        "answerIndex": 1,
+        "answerIndex": 0,
         "points": 1
       },
       {
-        "id": "b13",
+        "id": "b13-v2",
         "skillId": "critical-thinking",
         "type": "mcq",
-        "prompt": "Sales rose 20% after a new ad. What should you check first?",
+        "prompt": "Customers in a new loyalty programme spend more than other customers. What should you ask before saying that the programme works?",
         "options": [
-          "Whether other things changed in the same period",
-          "Nothing, the ad worked",
-          "The ad colour",
-          "The sales team size"
+          "What colour the loyalty card is",
+          "How many people work on the programme",
+          "Whether these customers already spent more before they joined",
+          "Nothing, the numbers prove it works"
         ],
-        "answerIndex": 0,
+        "answerIndex": 2,
         "points": 1
       },
       {
-        "id": "b14",
+        "id": "b14-v2",
         "skillId": "python-pandas",
         "type": "mcq",
-        "prompt": "In pandas, which call shows the first rows of a DataFrame?",
+        "prompt": "In pandas, which code keeps only the rows of df where the column 'city' is 'Sylhet'?",
         "options": [
-          "df.head()",
-          "df.top()",
-          "df.first_rows()",
-          "df.start()"
+          "df.keep('Sylhet')",
+          "df[df['city'] == 'Sylhet']",
+          "df['Sylhet']",
+          "df.city = 'Sylhet'"
         ],
-        "answerIndex": 0,
+        "answerIndex": 1,
         "points": 1
       },
       {
@@ -446,11 +446,11 @@
         "points": 3
       },
       {
-        "id": "b17",
+        "id": "b17-v2",
         "skillId": "data-cleaning",
         "type": "practical",
         "prompt": "Practical task: an orders table has duplicate order IDs and prices stored as text. Describe your steps, in order, to prepare it for analysis.",
-        "rubric": "Full marks: finds blanks and decides fill or flag, standardises dates, checks duplicates, documents changes.",
+        "rubric": "Full marks: finds duplicate order IDs and checks whether they are true copies before removing them, turns the text prices into numbers (removes symbols or commas), checks the result (row count or total), documents changes.",
         "points": 5
       },
       {

@@ -29,7 +29,7 @@ const MAX_TEXT = 20_000;
 const MAX_BODY = 150_000; // JSON can write one character as six
 
 
-const EDUCATION = ["Higher secondary", "Diploma", "Bachelor's degree", "Master's degree"] as const;
+const EDUCATION = ["Secondary school", "Higher secondary", "Diploma", "Bachelor's degree", "Master's degree"] as const;
 const STATUS = ["student", "graduate", "working", "switching"] as const;
 
 // What the model is asked for. Kept loose (plain strings) because models drift from exact values; the result is
@@ -62,7 +62,9 @@ export interface CvResult {
 
 
 const EMPTY = /^(n\/a|none|unknown|not (found|mentioned|stated)|-)$/i;
-const txt = (v: unknown, max: number) => { const t = typeof v === "string" ? v.replace(/\s+/g, " ").trim().slice(0, max) : ""; return EMPTY.test(t) ? "" : t; };
+/** Text longer than `max` ends at a whole word, without a comma left hanging: it is shown on the profile and in the CV */
+const cut = (t: string, max: number) => (t.length <= max ? t : t.slice(0, max).replace(/\s+\S*$/, "").replace(/[\s,;:(-]+$/, ""));
+const txt = (v: unknown, max: number) => { const t = typeof v === "string" ? cut(v.replace(/\s+/g, " ").trim(), max) : ""; return EMPTY.test(t) ? "" : t; };
 // Contact details are never kept, even if the model copies them into a field.
 const YEARS = /^\d{4}\s*-\s*\d{4}$/; // "2018 - 2024" looks like a phone number but is not
 const CONTACT = /[\w.+-]+@[\w-]+\.[\w.]+|\+?\d[\d\s()-]{7,}\d|https?:\/\/\S+/g;
@@ -116,6 +118,7 @@ function educationLevel(v: string): (typeof EDUCATION)[number] | null {
   if (/\b(bachelor|b\.?\s?sc|b\.?\s?a|bba|b\.?\s?s|b\.?\s?com|b\.?\s?tech|b\.?\s?e|honou?rs|undergraduate)\b/i.test(v)) return "Bachelor's degree";
   if (/\bdiploma\b/i.test(v)) return "Diploma";
   if (/\b(hsc|higher secondary|a[\s-]?levels?|intermediate)\b/i.test(v)) return "Higher secondary";
+  if (/\b(ssc|secondary|o[\s-]?levels?|dakhil|matric(ulation)?)\b/i.test(v)) return "Secondary school";
   return null;
 }
 
@@ -131,7 +134,7 @@ function clean(raw: ModelAnswer, ids: ReadonlyMap<string, string>): CvResult {
     headline: safe(raw.headline, 100),
     experience: (raw.experience ?? []).map((j) => ({ title: safe(j.title, 80), company: safe(j.company, 80), start: safe(j.start, 20), end: safe(j.end, 20), summary: safe(j.summary, 200) }))
       .filter((j) => j.title || j.company).slice(0, 12),
-    education: (raw.educationHistory ?? []).map((e) => ({ degree: safe(e.degree, 100), school: safe(e.school, 100), year: safe(e.year, 20) }))
+    education: (raw.educationHistory ?? []).map((e) => ({ degree: safe(e.degree, 100), school: safe(e.school, 100), year: safe(e.year, 40) }))
       .filter((e) => e.degree || e.school).slice(0, 8),
     allSkills: uniq((raw.allSkills ?? []).flatMap((x) => String(x).replace(/^[^:]{1,30}:\s*/, "").split(/\s*[,;|]\s*/)), 60, 40),
     certifications: uniq(raw.certifications, 15, 100),
@@ -182,7 +185,8 @@ function addListedSkills(r: CvResult, text: string, list: Skill[]): CvResult {
   // Job skills whose words are in the CV but the model did not pick. Also unticked: the learner decides.
   const picked = new Set(skills.map((s) => s.id));
   const maybe = closestSkills(list.filter((s) => s.kind === "work"), text, 12, 0.5)
-    .filter((s) => !picked.has(s.id)).slice(0, 6)
+    // One line must support it: words from all over the CV made "2023 to present" proof of presenting to the public.
+    .filter((s) => !picked.has(s.id) && shareOfWords(s.name, quote(s.name)) >= 0.5).slice(0, 6)
     .map((s) => ({ id: s.id, evidence: safe(quote(s.name), 160), confidence: "low" as const }))
     .filter((s) => s.evidence);
   return { ...r, skills: [...checked, ...maybe] };

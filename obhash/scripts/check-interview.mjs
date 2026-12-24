@@ -43,8 +43,10 @@ check("met is not true or false", checkReply(reply([{ met: "yes" }, no, no, no])
 check("not JSON", checkReply("Great answer!", answer, list), null);
 check("own tip kept", checkReply(reply([no, no, no, no]), answer, list)?.tip, "Say what changed for the manager.");
 check("no tip", checkReply(reply([yes, no, no, no], ""), answer, list)?.tip, "Next time, cover this point too: Two");
+check("a tip that names a point's number", checkReply(reply([yes, no, no, no], "Great for point 4. To meet point 2, say more."), answer, list)?.tip, "Next time, cover this point too: Two");
+check("a tip that praises a turned down point", checkReply(reply([yes, no, { met: true, quote: "I made this up" }, no], "You told the manager, which is great."), answer, list)?.tip, "Next time, cover this point too: Two");
 check("percent", percentMet([[true, true, false, false], [true, true, true, true]]), 75);
 check("percent of nothing", percentMet([]), null);
 
 if (wrong.length) { console.error(`${wrong.length} wrong:\n\n${wrong.join("\n\n")}`); process.exit(1); }
-console.log(`OK: ${quotes.length} quotes and 14 replies and scores`);
+console.log(`OK: ${quotes.length} quotes and 16 replies and scores`);

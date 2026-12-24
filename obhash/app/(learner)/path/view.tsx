@@ -87,6 +87,9 @@ export default function PathPage() {
           {waiting && " It opens after all your lessons are written."}
         </p>
       )}
+      {unlocked && !reassessment && done < modules.length && (
+        <p className="-mt-3 mb-4 text-sm text-muted-foreground">The re-assessment is open. You can take it only once, so finish your other {modules.length - done === 1 ? "lesson" : `${modules.length - done} lessons`} first if you have time.</p>
+      )}
       {hadOldPath && (
         <div className="mb-4 flex flex-wrap items-center justify-between gap-3 border bg-card p-4 text-sm">
           <p>Your learning path is new. The old modules are gone, so this one starts from zero. Your test results are safe.</p>

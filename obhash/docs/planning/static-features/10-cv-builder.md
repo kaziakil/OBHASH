@@ -2,6 +2,8 @@
 
 Status: live since 24 Dec 2026, tested locally. Still open: step 5's 20 made-up profiles, and a real print in Chrome, Firefox and Safari. Written 24 Dec 2026. Shared rules, tables and build order: [init.md](init.md). Needs [plan 11](11-portfolio.md) first.
 
+**Tested as a beginner on 24 Dec 2026 (local):** works. Missing: edits are not saved, and AI writes only the summary.
+
 ## What is static today
 
 Everything is in `app/(learner)/cv-builder/view.tsx`.
@@ -28,7 +30,7 @@ These parts are already real: the live preview, the two templates, the skill lis
 
 - **Experience, education, certifications and languages** come from `cvProfile`. The learner can untick entries. Without a CV, the section is hidden and a link leads to `/cv`.
 - **Projects** come from the learner's own `PortfolioItem` rows. Nothing is ticked on their behalf beyond their own items.
-- **Skills** show the score only when one exists: "SQL (OBHASH test: 80)". The word "verified" goes, because written answers are still scored by length ([todo.md](../todo.md), step 3).
+- **Skills** show the score only when one exists: "SQL (OBHASH test: 80)". The word "verified" goes, because we cannot check who took a test or what help they had.
 - Contact details are typed by the learner for this CV only. We keep them out of the database and never send them to AI.
 
 ### Rewriting the summary

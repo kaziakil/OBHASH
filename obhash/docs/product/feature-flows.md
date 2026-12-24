@@ -142,7 +142,7 @@ O*NET's own values are read-only. They change only through an O*NET update (sect
 2. Presses "I understand, start the test". AI help is now off everywhere.
 3. Answers 18 questions in 20 minutes. AI writes them the first time someone chooses the role, and the learner can start once the first few are ready. They can skip, flag and go back. A reload keeps the answers and the same end time. When 5 minutes are left they can add 5 more, as often as they need (WCAG 2.2.1); this is not shown on the result.
 4. Submits, or the test submits itself when time runs out.
-5. Sees the result. Written answers are scored by length for now, not quality.
+5. Sees the result. Written answers are checked by AI first, mostly in under a minute (on the live site they are still scored by length).
 6. Planned: "Report this question" on the results page.
 
 There is one baseline per role.

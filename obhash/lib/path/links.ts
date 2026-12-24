@@ -10,6 +10,8 @@ export const HIDE_AFTER = 2;
 const TIMEOUT_MS = 8_000;
 const RUN_MS = 45_000;
 const AT_ONCE = 5;
+/** A little under 7 days, so a daily run never skips to the eighth day */
+const WEEK_MS = 6.5 * 24 * 3_600_000;
 
 /** Opens a page and follows up to 3 redirects by hand, so a page can't send us to a site that is not trusted. */
 async function works(address: string): Promise<boolean> {
@@ -27,10 +29,11 @@ async function works(address: string): Promise<boolean> {
   return false;
 }
 
-/** Checks the links that were checked longest ago first. What doesn't fit in this run is first in the next one. */
+/** Checks new links and those not checked for a week, longest ago first. What doesn't fit in this run is first in the next one. */
 export async function checkLinks(): Promise<{ ok: number; failed: number; left: number }> {
   const stopAt = Date.now() + RUN_MS;
-  const all = await db().resource.findMany({ orderBy: { checkedAt: { sort: "asc", nulls: "first" } }, select: { id: true, url: true } });
+  const due = new Date(Date.now() - WEEK_MS);
+  const all = await db().resource.findMany({ where: { OR: [{ checkedAt: null }, { checkedAt: { lt: due } }] }, orderBy: { checkedAt: { sort: "asc", nulls: "first" } }, select: { id: true, url: true } });
   const report = { ok: 0, failed: 0, left: all.length };
   while (report.left && Date.now() < stopAt) {
     const batch = all.slice(all.length - report.left, all.length - report.left + AT_ONCE);

@@ -6,8 +6,10 @@ import { useEffect, useState } from "react";
 import { ArrowDown, ArrowUp, Check, ChevronLeft, Minus, Plus, X } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { OnetCredit } from "@/components/app/onet-credit";
+import { ChooseCloseRole } from "@/components/app/test-being-prepared";
 import { PageHeader, Stat } from "@/components/app/ui-bits";
 import { applySkillOrder, moveSkill } from "@/lib/roles/order";
+import { OTHER_ROLE_ID } from "@/lib/roles/shared";
 import { cn } from "@/lib/utils";
 import { useLearnerStore } from "@/store/client/learner-store";
 import { useRole, useSkills } from "@/store/queries";
@@ -25,6 +27,7 @@ export default function RolePage() {
     if (focus) document.getElementById(focus)?.focus();
   }, [focus, skillOrder]);
 
+  if (id === OTHER_ROLE_ID) return <ChooseCloseRole />;
   if (role.isLoading) return <div role="status"><p className="text-sm text-muted-foreground">Loading…</p></div>;
   if (role.isError) {
     return (
@@ -83,6 +86,9 @@ export default function RolePage() {
           </Button>
         }
       />
+      {r.hasTest && !r.hasPath && (
+        <p className="mb-6 border border-primary/40 bg-primary/5 p-4 text-sm"><strong>This role has a test and a mock interview, but no lessons.</strong> A wrong lesson on most of its skills could hurt someone, so AI does not write them. You would learn those from a qualified teacher or on a course.</p>
+      )}
       <div className="mb-6 grid grid-cols-1 gap-3 sm:grid-cols-2">
         <Stat label="Skills you have" value={`${matched} / ${rows.length}`} />
         <Stat label="Daily tasks" value={r.tasks?.length ?? 0} />

@@ -10,6 +10,7 @@ import { Button } from "@/components/ui/button";
 import { AssistantMarkdown } from "@/components/app/assistant-markdown";
 import { OtherName } from "@/components/app/ui-bits";
 import { today } from "@/lib/portfolio/today";
+import { OTHER_ROLE_ID } from "@/lib/roles/shared";
 import { cn, langOf } from "@/lib/utils";
 import { isExamRoute, pageHref, PAGES, schemas, type AssistantContext, type AssistantMessage, type Page, type ToolName } from "@/lib/assistant/tools";
 import { useAiTextChoice } from "@/lib/profile/ai-text";
@@ -17,7 +18,7 @@ import { useLearnerStore } from "@/store/client/learner-store";
 import { useNextStep, useReadiness } from "@/lib/use-readiness";
 import { matchSkill, matchSkills } from "@/lib/skills/match";
 import type { Role } from "@/store/types";
-import { useDemoLearner, useLessonProgress, usePath, usePortfolioActions, useRole, useRoleSearch, useSkillIndex, useSkills } from "@/store/queries";
+import { useLessonProgress, usePath, usePortfolioActions, useRole, useRoleSearch, useSkillIndex, useSkills } from "@/store/queries";
 
 // Latest learner context, read when each request is sent. Updated after each render.
 const latest: { context: AssistantContext | null } = { context: null };
@@ -120,7 +121,6 @@ export function Assistant({ className, onClose, variant = "panel" }: { className
   const pathname = usePathname();
   const store = useLearnerStore();
   const targetRole = useRole(store.targetRoleId ?? "");
-  const demo = useDemoLearner();
   const skillList = useSkills();
   const skillIndex = useSkillIndex();
   const skillName = (id: string) => skillList.data?.find((s) => s.id === id)?.name ?? id;
@@ -162,7 +162,7 @@ export function Assistant({ className, onClose, variant = "panel" }: { className
 
   useEffect(() => { latest.context = context; });
 
-  const { messages, setMessages, sendMessage, addToolOutput, status, stop, error, clearError } = useChat({ chat: getChat() });
+  const { messages, setMessages, sendMessage, addToolOutput, status, stop, error, clearError, regenerate } = useChat({ chat: getChat() });
   const [input, setInput] = useState("");
   const list = useRef<HTMLDivElement>(null);
   const talk = useRef<HTMLDivElement>(null);
@@ -239,7 +239,6 @@ export function Assistant({ className, onClose, variant = "panel" }: { className
       case "tool-update_profile": return `Update your profile: ${[p.input?.name && `name “${p.input.name}”`, p.input?.education, p.input?.status && STATUS_LABEL[p.input.status], p.input?.weekly_hours && `${p.input.weekly_hours} h a week`].filter(Boolean).join(", ") || "no changes"}`;
       case "tool-add_portfolio_item": return `Add to your portfolio: “${p.input?.title ?? ""}”`;
       case "tool-remove_skill": return `Remove “${matchSkill(skillIndex, p.input?.skill ?? "")?.name ?? p.input?.skill}” from your skills`;
-      case "tool-use_sample_cv": return "Fill your skills from the sample CV";
     }
   }
 
@@ -297,12 +296,6 @@ export function Assistant({ className, onClose, variant = "panel" }: { className
         if (!id || !s.confirmedSkills.some((x) => x.skillId === id)) throw new Error(`"${skill}" is not one of the learner's skills.`);
         s.removeSkill(id);
         return `Removed ${skillName(id)}.`;
-      }
-      case "use_sample_cv": {
-        const sample = demo.data?.skills;
-        if (!sample?.length) throw new Error("The sample CV isn't loaded yet. Try again in a moment.");
-        s.setConfirmedSkills(sample);
-        return `Skills from the sample CV: ${sample.map((x) => skillName(x.skillId)).join(", ")}.`;
       }
     }
   }
@@ -364,8 +357,8 @@ export function Assistant({ className, onClose, variant = "panel" }: { className
   // A local welcome (no AI call): greets the learner and offers choices that fit where they are.
   const firstName = store.profile?.name?.split(" ")[0] ?? "";
   const welcome = !store.confirmedSkills.length
-    ? { text: "Let's start by finding the skills you already have. Do you have a CV?", choices: ["I have a CV to add", "I don't have a CV", "Use a sample CV to try the app"] }
-    : !store.targetRoleId
+    ? { text: "Let's start by finding the skills you already have. Do you have a CV?", choices: ["I have a CV to add", "I don't have a CV"] }
+    : !store.targetRoleId || store.targetRoleId === OTHER_ROLE_ID
       ? { text: "Next, let's choose the job you're aiming for.", choices: ["Help me pick a role", "Show me the roles"] }
       : !store.baseline
         ? { text: "Your skills are in. Next is a short test to see where you stand. No AI help is allowed during it.", choices: ["What is the test like?", "How should I prepare?", "Show my skills"] }
@@ -445,6 +438,8 @@ export function Assistant({ className, onClose, variant = "panel" }: { className
         {error && (
           <div role="alert" className="border border-destructive/40 p-2 text-xs text-destructive">
             {errorText(error.message)}
+            {/* Not after an action: sending the question again could offer the same action twice. */}
+            {!last?.parts.some((p) => p.type.startsWith("tool-")) && <button type="button" onClick={() => { focusTalk(); void regenerate(); }} className="ml-2 underline">Try again</button>}
             <button type="button" onClick={clearError} className="ml-2 underline">Dismiss</button>
           </div>
         )}

@@ -1,5 +1,5 @@
 import "server-only";
-import { Prisma } from "@/lib/generated/prisma/client";
+import { Prisma, type TestResult } from "@/lib/generated/prisma/client";
 import { ADDED_BY_YOU, CV_CONSENT_ACCEPTED, OWN_EVIDENCE, withoutCvQuotes } from "@/lib/cv/consent";
 import type { ConsentProof } from "@/lib/cv/consent-proof";
 import { db } from "@/lib/prisma";
@@ -17,7 +17,7 @@ const profileVersion = (r: { createdAt: Date; cvConsentAt: Date | null; cvConsen
 const VERSION_FIELDS = { createdAt: true, cvConsentAt: true, cvConsentWithdrawnAt: true } as const;
 
 /** Held until the transaction ends, so a save and a consent change can't slip in between each other's check and write */
-const lockProfile = (tx: Prisma.TransactionClient, authUserId: string) =>
+export const lockProfile = (tx: Prisma.TransactionClient, authUserId: string) =>
   tx.$executeRaw`SELECT 1 FROM "LearnerProfile" WHERE "authUserId" = ${authUserId} FOR UPDATE`;
 
 /** The browser's copy is based on a profile that was deleted, or on CV consent that has changed since */
@@ -27,25 +27,33 @@ export class AgeNotConfirmed extends Error {}
 
 const json = (v: object | null) => (v === null ? Prisma.DbNull : (v as Prisma.InputJsonObject));
 
+/** Saved results as the browser keeps them, by role */
+function byRole(rows: TestResult[]): SavedResults {
+  const results: SavedResults = {};
+  for (const t of rows) {
+    const form = t.form === "B" ? "B" : "A";
+    const r: AssessmentResult = {
+      form, takenAt: t.takenAt.toISOString(), scorePct: t.scorePct,
+      bySkill: t.bySkill as AssessmentResult["bySkill"], answers: t.answers as AssessmentResult["answers"],
+      integrity: t.integrity as AssessmentResult["integrity"], scoringVersion: t.scoringVersion,
+    };
+    const slot = (results[t.roleId] ??= { baseline: null, reassessment: null });
+    if (form === "A") slot.baseline = r; else slot.reassessment = r;
+  }
+  return results;
+}
+
+/** Only the test results, for a page that waits for one to be marked */
+export const readResults = async (learnerId: string): Promise<SavedResults> => byRole(await db().testResult.findMany({ where: { learnerId } }));
+
 export async function readProfile(authUserId: string): Promise<SavedProfile | null> {
   const row = await db().learnerProfile.findUnique({
     where: { authUserId },
     include: { skills: { orderBy: { position: "asc" } }, testResults: true },
   });
   if (!row) return null;
-  const results: SavedResults = {};
-  for (const t of row.testResults) {
-    const form = t.form === "B" ? "B" : "A";
-    const r: AssessmentResult = {
-      form, takenAt: t.takenAt.toISOString(), scorePct: t.scorePct,
-      bySkill: t.bySkill as AssessmentResult["bySkill"], answers: t.answers as AssessmentResult["answers"],
-      integrity: t.integrity as AssessmentResult["integrity"],
-    };
-    const slot = (results[t.roleId] ??= { baseline: null, reassessment: null });
-    if (form === "A") slot.baseline = r; else slot.reassessment = r;
-  }
   return {
-    results,
+    results: byRole(row.testResults),
     version: profileVersion(row),
     askConsent: row.cvConsent && !CV_CONSENT_ACCEPTED.includes(row.cvConsentVersion ?? ""),
     profile: {
@@ -243,21 +251,25 @@ export async function deleteProfile(authUserId: string): Promise<void> {
 }
 
 /**
- * Keeps the latest attempt of one test. A re-test also makes the learner's uplift report. Returns false, and saves
- * nothing, when the user has no saved profile or their report for this role is already made.
+ * Keeps the latest attempt of one test, fully marked. The second of the two tests also makes the uplift report. Returns false, and saves
+ * nothing, when the user has no saved profile their report for this role is already made, or a
+ * baseline is saved and `replace` is not set.
  */
-export async function saveTestResult(tx: Prisma.TransactionClient, authUserId: string, roleId: string, r: AssessmentResult): Promise<boolean> {
+export async function saveTestResult(tx: Prisma.TransactionClient, authUserId: string, roleId: string, r: AssessmentResult, replace = false): Promise<boolean> {
   await lockProfile(tx, authUserId); // two saves at once can't make two reports
   const learner = await tx.learnerProfile.findUnique({ where: { authUserId }, select: { id: true } });
   if (!learner || (await hasReport(tx, learner.id, roleId))) return false;
+  // A saved baseline is where the learner started, so another sitting never overwrites it (mayReplace in lib/assessment/mark.ts).
+  if (r.form === "A" && !replace && (await tx.testResult.count({ where: { learnerId: learner.id, roleId, form: "A" } }))) return false;
   const fields = {
     takenAt: new Date(r.takenAt), scorePct: r.scorePct, bySkill: r.bySkill as Prisma.InputJsonObject,
     answers: r.answers as Prisma.InputJsonObject, integrity: r.integrity as Prisma.InputJsonObject,
+    scoringVersion: r.scoringVersion ?? 1,
   };
   await tx.testResult.upsert({
     where: { learnerId_roleId_form: { learnerId: learner.id, roleId, form: r.form } },
     create: { learnerId: learner.id, roleId, form: r.form, ...fields }, update: fields,
   });
-  if (r.form === "B") await createReport(tx, learner.id, roleId);
+  await createReport(tx, learner.id, roleId); // also after a baseline: it can be marked again while the re-test is already done
   return true;
 }
