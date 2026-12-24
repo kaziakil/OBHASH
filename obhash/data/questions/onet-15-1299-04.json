@@ -197,10 +197,10 @@
    "difficulty": 2,
    "prompt": "Which tool best shows which services a server offers to the network?",
    "options": [
-    "A spreadsheet that holds the list of the server users",
-    "A text editor to open the log of the web service",
+    "A packet sniffer",
+    "A log viewer",
     "A port scanner",
-    "A screen recorder that captures the server console"
+    "A hash cracker"
    ],
    "answerIndex": 2,
    "explanation": "A port scanner shows which ports respond and so which services are exposed. The others do not probe the network.",

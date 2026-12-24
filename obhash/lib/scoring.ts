@@ -52,6 +52,9 @@ export function addMarks(sheet: ScoreSheet, marks: Record<string, boolean[]>): S
 export const leaveOut = (sheet: ScoreSheet, ids: string[]): ScoreSheet =>
   ({ ...sheet, ...Object.fromEntries(ids.filter((id) => sheet[id]).map((id) => [id, { ...sheet[id], share: 0, out: true as const }])) });
 
+/** How many answers were left out of the score */
+export const countLeftOut = (sheet: ScoreSheet): number => Object.values(sheet).filter((row) => row.out).length;
+
 /** Ids of the written answers that are not marked yet */
 export const notMarked = (sheet: ScoreSheet): string[] => Object.keys(sheet).filter((id) => sheet[id].share === null);
 
@@ -75,6 +78,14 @@ export function scoreSheet(sheet: ScoreSheet): { scorePct: number; bySkill: Reco
 /** 0.4 x CV match + 0.6 x assessment */
 export function readiness(cv: number, assessment: number): number {
   return Math.round(0.4 * cv + 0.6 * assessment);
+}
+
+/** A skill with a score under this is a gap */
+export const GAP_UNDER = 70;
+
+/** The newest score for each skill, from a role's tests. A skill the newer test did not ask about keeps its older score. */
+export function newestScores(results: { takenAt: Date | string; bySkill: Record<string, number> }[]): Record<string, number> {
+  return Object.assign({}, ...results.toSorted((a, b) => +new Date(a.takenAt) - +new Date(b.takenAt)).map((r) => r.bySkill));
 }
 
 /**
@@ -108,6 +119,6 @@ export function rankGaps(
       },
       rank, score, position: r.position, mine: own?.get(r.skillId) ?? Infinity,
     };
-  }).filter((x) => x.score < 70).sort((a, b) => (own ? a.mine - b.mine || a.position - b.position : b.rank - a.rank || a.position - b.position));
+  }).filter((x) => x.score < GAP_UNDER).sort((a, b) => (own ? a.mine - b.mine || a.position - b.position : b.rank - a.rank || a.position - b.position));
   return rows.map((x, i) => ({ ...x.gap, priority: i < 2 ? "Start here" : i < 5 ? "Next" : "Later" }));
 }

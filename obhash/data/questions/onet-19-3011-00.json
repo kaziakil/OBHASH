@@ -44,10 +44,10 @@
    "difficulty": 1,
    "prompt": "You are forecasting quarterly retail sales for next year. Your historical data always spikes in the fourth quarter. What should your forecast account for?",
    "options": [
-    "Seasonal variation",
-    "Removing every fourth-quarter data point as an outlier",
-    "Using only the single highest month from last year",
-    "Assuming sales stay flat across all four calendar quarters"
+    "The seasonal pattern that repeats every year",
+    "The average of all four quarters",
+    "The fourth-quarter level in every quarter",
+    "The first three quarters, without the spike"
    ],
    "answerIndex": 0,
    "explanation": "Recurring year-end spikes reflect seasonality and must be modeled rather than deleted. Dropping peak quarters biases the forecast downward.",
@@ -248,9 +248,9 @@
    "difficulty": 1,
    "prompt": "A report states: 'Although nominal exports rose, real export volume declined due to sharply higher unit prices.' What happened to actual goods shipped?",
    "options": [
-    "More goods were shipped than the previous year",
-    "Exports stayed completely flat in both volume and value",
-    "Prices fell faster than total export revenue",
+    "More goods were shipped",
+    "The same amount was shipped",
+    "Goods were shipped at lower prices",
     "Fewer goods were shipped"
    ],
    "answerIndex": 3,

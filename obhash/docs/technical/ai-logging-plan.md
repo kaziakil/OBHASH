@@ -48,7 +48,7 @@ Never save the assistant's system prompt, learner summary or older messages: the
 
 `AiRequest` exists for the rate limit, so don't reuse that name.
 
-- **`AiRequestLog`:** `id` (uuid, the request ID), `authUserId?`, `feature` (`assistant`, `cv`, `cv_summary`, `coach`, `interview`, `test_marking`, `question_writing`, `question_check`, `lesson_writing`, `interview_writing`), `requestedModel`, `usedModel?`, `inputTokens?`, `outputTokens?`, `durationMs`, `status` (`ok`, `error`, `aborted`, `unusable`), `finishReason?`, `errorType?`, `statusCode?`, `environment`, `textTable?`, `createdAt`. Index `createdAt`, alone and with `feature` and `authUserId`.
+- **`AiRequestLog`:** `id` (uuid, the request ID), `authUserId?`, `feature` (`assistant`, `cv`, `cv_summary`, `coach`, `interview`, `test_marking`, `question_writing`, `question_check`, `lesson_writing`, `interview_writing`, `role_search`), `requestedModel`, `usedModel?`, `inputTokens?`, `outputTokens?`, `durationMs`, `status` (`ok`, `error`, `aborted`, `unusable`), `finishReason?`, `errorType?`, `statusCode?`, `environment`, `textTable?`, `createdAt`. Index `createdAt`, alone and with `feature` and `authUserId`.
   Since the third privacy round, switching off saved chats empties `authUserId` in the learner's rows, and new rows are saved without it.
 - **`AiRequestText`** (waiting text): `requestId`, `input`, `output`, `batchId?`, `createdAt`.
 - **`AiTextBatch`** (one per copy): `id`, `tableName`, `status`, `leaseUntil`, `rows`, `createdAt`, `finishedAt`.

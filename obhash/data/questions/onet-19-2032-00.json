@@ -10,10 +10,10 @@
    "difficulty": 2,
    "prompt": "When researching why a steel bracket failed early under repeated loads, what should you examine first?",
    "options": [
-    "The brand logo printed on the cardboard shipping box",
-    "The color of the office walls where designers work",
-    "Fracture surface",
-    "The total weight of the paper invoice inside the file"
+    "The hardness of a new, unused bracket",
+    "The paint layer on the unbroken side",
+    "The fracture surface of the broken part",
+    "The strength listed in the supplier brochure"
    ],
    "answerIndex": 2,
    "explanation": "Fracture features reveal whether failure came from fatigue, overload, or defects.",
@@ -27,10 +27,10 @@
    "difficulty": 3,
    "prompt": "You compare two heat treatments to increase alloy hardness. What keeps your research comparison scientifically valid?",
    "options": [
-    "Testing one metal outdoors in rain and one in a lab",
-    "Using different sample thicknesses for every single bar",
-    "Identical test conditions",
-    "Guessing hardness values by tapping each bar gently"
+    "A different hardness scale for each treatment",
+    "A thicker sample for the hotter treatment",
+    "The same test conditions for both sets",
+    "A different alloy grade for each treatment"
    ],
    "answerIndex": 2,
    "explanation": "Controlled testing ensures observed differences come only from heat treatment.",
@@ -44,10 +44,10 @@
    "difficulty": 1,
    "prompt": "A metal beam sample is pulled from both ends until it breaks during mechanical testing. What property are you measuring?",
    "options": [
-    "Thermal conductivity inside a cold water bath",
-    "Tensile strength",
-    "Electrical resistance across a rubber insulation pad",
-    "Surface glossiness measured under bright white light"
+    "Its shear strength",
+    "Its tensile strength",
+    "Its surface hardness",
+    "Its impact strength"
    ],
    "answerIndex": 1,
    "explanation": "Pulling samples apart quantifies strength and elongation under tension.",
@@ -61,10 +61,10 @@
    "difficulty": 2,
    "prompt": "During a shear test on a riveted joint, which type of force is applied to the material?",
    "options": [
-    "Uniform hydrostatic pressure from every direction",
-    "Gentle magnetic attraction pulling only one corner",
-    "Sliding parallel force",
-    "Slow evaporative cooling from ambient room air"
+    "A pulling force along the rivet's length",
+    "A pushing force that squeezes the plates",
+    "A sliding force parallel to the joint",
+    "A twisting force around the rivet's centre"
    ],
    "answerIndex": 2,
    "explanation": "Shear forces act parallel to the contact plane to slide layers apart.",
@@ -78,9 +78,9 @@
    "difficulty": 2,
    "prompt": "You need to develop a lighter housing material for a portable tool without sacrificing impact toughness. Which candidate fits?",
    "options": [
-    "Pure unalloyed lead cast into a thick solid block",
-    "Brittle unglazed ceramic poured into thin sheets",
-    "Soft modeling clay shaped by hand at room temperature",
+    "Solid cast iron",
+    "Hardened tool steel",
+    "Unreinforced glass",
     "Reinforced polymer"
    ],
    "answerIndex": 3,
@@ -95,10 +95,10 @@
    "difficulty": 3,
    "prompt": "When creating a new corrosion-resistant coating for marine hardware, what test simulates harsh field exposure?",
    "options": [
-    "Storing coated bolts inside a dry climate-controlled drawer",
-    "Shining a desk flashlight across the top for five minutes",
-    "Measuring the exact weight of the empty paint bucket",
-    "Salt spray test"
+    "A tensile test on a coated bar",
+    "A gloss test on the dry coating",
+    "A hardness test on the bare metal",
+    "A salt spray test in a chamber"
    ],
    "answerIndex": 3,
    "explanation": "Salt spray exposure accelerates corrosion to screen coating durability.",
@@ -129,10 +129,10 @@
    "difficulty": 2,
    "prompt": "You want to compare average yield strength across three metal alloys in Excel using a quick visual. Which chart fits best?",
    "options": [
-    "Bar chart",
-    "Pie chart dividing total strength into colored slices",
-    "Radar chart linking random sample serial numbers",
-    "Area chart stacked with unrelated batch timestamps"
+    "A bar chart",
+    "A pie chart",
+    "A scatter chart",
+    "A stacked area chart"
    ],
    "answerIndex": 0,
    "explanation": "Bar charts allow clean visual comparison across discrete categories.",
@@ -146,10 +146,10 @@
    "difficulty": 2,
    "prompt": "When presenting mechanical failure findings in PowerPoint to product managers, what visual carries the most weight?",
    "options": [
-    "Labeled defect photo",
-    "Fifty lines of raw tensile machine text coordinates",
-    "Tiny gray footnotes copied from an old textbook",
-    "Random animated transitions flying across every corner"
+    "A labeled photo of the defect itself",
+    "A full table of the test machine data",
+    "A photo of the undamaged product",
+    "A formula for the stress in the part"
    ],
    "answerIndex": 0,
    "explanation": "Clear, annotated photos show stakeholders exactly where and why parts failed.",
@@ -163,10 +163,10 @@
    "difficulty": 3,
    "prompt": "Your PowerPoint deck compares three composite materials on cost, weight, and strength. What layout is easiest to scan?",
    "options": [
-    "Three separate paragraphs of dense prose on one slide",
-    "Comparison table",
-    "Overlapping screenshots of raw spreadsheet formulas",
-    "Unlabeled scatter plots with no legend or units"
+    "One pie chart for each material",
+    "One table comparing all three side by side",
+    "One slide of notes for each material",
+    "One line chart joining the three materials"
    ],
    "answerIndex": 1,
    "explanation": "Structured tables let decision-makers weigh trade-offs side by side.",
@@ -180,10 +180,10 @@
    "difficulty": 1,
    "prompt": "In engineering, what is the difference between elastic deformation and plastic deformation in a metal?",
    "options": [
-    "Elastic deformation only happens at freezing temperatures",
-    "Plastic deformation always bounces right back cleanly",
-    "Elastic deformation breaks the sample immediately",
-    "Plastic is permanent"
+    "Elastic change stays, and plastic change recovers",
+    "Elastic change needs heat, and plastic change needs cold",
+    "Elastic change needs more load than plastic change",
+    "Plastic change is permanent, and elastic is not"
    ],
    "answerIndex": 3,
    "explanation": "Elastic strain recovers when load stops, while plastic strain remains.",
@@ -214,10 +214,10 @@
    "difficulty": 2,
    "prompt": "In solid-state chemistry, how does alloying iron with small amounts of carbon change its properties?",
    "options": [
-    "Increases strength",
-    "Turns the metal into a transparent liquid gas",
-    "Makes the iron dissolve quickly inside plain water",
-    "Removes all magnetic behavior permanently at room temp"
+    "It makes the iron stronger and harder",
+    "It makes the iron softer and easier to bend",
+    "It makes the iron fully rustproof",
+    "It makes the iron melt at a higher temperature"
    ],
    "answerIndex": 0,
    "explanation": "Carbon atoms disrupt crystal slip planes, hardening steel.",
@@ -231,10 +231,10 @@
    "difficulty": 3,
    "prompt": "Why do crystalline metals generally conduct electricity better than most covalent ceramic materials?",
    "options": [
-    "Ceramics contain zero atoms of any chemical element",
-    "Free mobile electrons",
-    "Metals are always completely hollow inside each grain",
-    "Ceramics push all electricity directly into the floor"
+    "Metals have heavier atoms",
+    "Metals have free electrons",
+    "Metals have stronger covalent bonds",
+    "Metals have more protons to carry charge"
    ],
    "answerIndex": 1,
    "explanation": "Delocalized electrons in metallic bonds carry electrical current easily.",
@@ -248,10 +248,10 @@
    "difficulty": 1,
    "prompt": "A newly molded batch of plastic clips suddenly snaps during assembly even though the resin grade did not change. What is a smart first check?",
    "options": [
-    "Order double the number of cardboard shipping cartons",
-    "Molding temperature",
-    "Paint the outside of the clips a brighter blue color",
-    "Stop testing all future production batches permanently"
+    "Change to a stronger resin grade",
+    "Check the molding temperature and moisture",
+    "Lower the force used in assembly",
+    "Redesign the clip with thicker walls"
    ],
    "answerIndex": 1,
    "explanation": "Processing swings like heat or moisture often cause unexpected brittleness.",
@@ -265,10 +265,10 @@
    "difficulty": 2,
    "prompt": "Two different testing labs report noticeably different hardness values for the same alloy batch. What should you check first?",
    "options": [
-    "Test calibration",
-    "Which lab has a nicer lunchroom for employees",
-    "The alphabetical order of the technician last names",
-    "Whether both labs printed reports on white paper"
+    "Both labs' calibration and test method",
+    "The average of the two labs' results",
+    "The hardness value in the alloy catalog",
+    "The lab with the higher hardness value"
    ],
    "answerIndex": 0,
    "explanation": "Verifying calibration and test method standards resolves inter-lab gaps.",

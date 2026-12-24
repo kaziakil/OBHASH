@@ -10,10 +10,10 @@
    "difficulty": 2,
    "prompt": "A laser power meter shows output dropping steadily over a 2-hour stability run while ambient temperature rises. What does this suggest?",
    "options": [
-    "Thermal drift in setup",
-    "The spreadsheet formula automatically divided the latest readings by two",
-    "The clean-room ceiling lights stopped working during the second hour",
-    "The optical fiber turned into a solid copper wire under normal room light"
+    "Thermal drift in the setup",
+    "Normal shot noise in the meter",
+    "A wrong wavelength setting",
+    "A steady room light offset"
    ],
    "answerIndex": 0,
    "explanation": "Rising temperature often causes alignment or laser cavity drift that lowers output.",
@@ -27,9 +27,9 @@
    "difficulty": 3,
    "prompt": "When plotting optical loss versus wavelength, one data point spikes far above the smooth curve. What should you do first?",
    "options": [
-    "Delete the point silently so the final graph looks smooth for the client",
-    "Multiply every other data point by ten so the spike looks much smaller",
-    "Close the data file without saving and guess the missing value later",
+    "Remove that point as an error",
+    "Smooth the curve with an average",
+    "Report the spike as a real loss peak",
     "Recheck that reading and setup"
    ],
    "answerIndex": 3,
@@ -44,10 +44,10 @@
    "difficulty": 1,
    "prompt": "You finish aligning a microscope and capturing baseline images for a wafer batch. What must go in the log?",
    "options": [
-    "Only a short sticky note saying the image looked pretty sharp today",
+    "Best image and a grade",
     "Settings, IDs, and date",
-    "The name of the lunch spot where the lab team ate after the shift",
-    "Just the serial number of the office chair standing near the bench"
+    "Team names and hours",
+    "Next batch and due date"
    ],
    "answerIndex": 1,
    "explanation": "Complete parameters and IDs allow others to reproduce and trace the results.",
@@ -61,10 +61,10 @@
    "difficulty": 2,
    "prompt": "During a photonic test run, you notice a minor fiber connector swap was needed to continue. How should you document it?",
    "options": [
-    "Leave it out of the report so nobody asks why the connector changed",
-    "Record the swap in test log",
-    "Cross out the whole page and copy only the final number onto scrap paper",
-    "Blame the swap on a different department without noting the connector ID"
+    "Tell the team, but leave the log as it is",
+    "Record the swap in the test log",
+    "Record it only if the results change",
+    "Add it to the monthly parts order"
    ],
    "answerIndex": 1,
    "explanation": "Documenting equipment changes preserves test integrity and traceability.",
@@ -95,9 +95,9 @@
    "difficulty": 3,
    "prompt": "You drop a delicate lens wipe onto the clean-room floor while cleaning an optic. What should you do?",
    "options": [
-    "Blow dust off the wipe with your mouth and keep cleaning the mirror",
-    "Shake it out in the air near the laser table and reuse the dry corner",
-    "Rub it quickly on your sleeve before touching the coated lens surface",
+    "Turn it over and use the clean side",
+    "Blow it clean with dry air and reuse it",
+    "Wet it with solvent and carry on",
     "Discard it and use a fresh wipe"
    ],
    "answerIndex": 3,
@@ -147,9 +147,9 @@
    "prompt": "Why are optical breadboards mounted on vibration-isolated legs in photonics labs?",
    "options": [
     "To keep beams steadily aligned",
-    "To raise the table higher so operators do not need to bend over slightly",
-    "To conduct static electricity from the floor directly into the laser head",
-    "To help the aluminum table top cool down faster after morning use"
+    "To keep laser power at maximum",
+    "To keep dust off the lenses",
+    "To keep the table from rusting"
    ],
    "answerIndex": 0,
    "explanation": "Tiny floor vibrations shift mirrors and lenses enough to ruin precise beam alignment.",
@@ -163,9 +163,9 @@
    "difficulty": 3,
    "prompt": "Before inspecting a laser beam path near a mirror, what widely accepted safety step comes first?",
    "options": [
-    "Look directly into the mirror edge with bare eyes to check brightness",
-    "Remove all beam blocks around the table so the room looks wider",
-    "Turn the laser power to maximum so the dot shows clearly on the wall",
+    "Use clear plastic safety glasses",
+    "Use a white card to find the beam",
+    "Use full power to see the beam",
     "Use proper laser eye protection"
    ],
    "answerIndex": 3,
@@ -197,10 +197,10 @@
    "difficulty": 2,
    "prompt": "A photodetector outputs a tiny current that needs to be read by a digital oscilloscope. What commonly helps?",
    "options": [
-    "A thick wool blanket wrapped tightly around the coax cable jacket",
+    "A step-down transformer",
     "A transimpedance amplifier",
-    "A wooden spacer placed underneath the oscilloscope rubber feet",
-    "A second computer mouse plugged into the spare USB port on the back"
+    "A longer signal cable",
+    "A digital-to-analog converter"
    ],
    "answerIndex": 1,
    "explanation": "A transimpedance amplifier converts weak photodiode current into a readable voltage.",
@@ -231,10 +231,10 @@
    "difficulty": 3,
    "prompt": "A setup note reads: 'Place a beam dump behind the final optic.' What is the purpose?",
    "options": [
-    "Reflect the laser beam straight back toward the operator standing nearby",
+    "Send the beam back to the laser",
     "Safely absorb stray laser light",
-    "Hold spare screws and Allen keys neatly at the end of the table",
-    "Cool the surrounding room air during long overnight test runs"
+    "Focus the beam to a small spot",
+    "Measure the power of the beam"
    ],
    "answerIndex": 1,
    "explanation": "A beam dump stops unwanted light from bouncing unpredictably around the lab.",
@@ -248,10 +248,10 @@
    "difficulty": 1,
    "prompt": "Before measuring low-level light with a spectrometer, why do you take a dark spectrum with the light blocked?",
    "options": [
-    "To warm up the computer monitor pixels before plotting any graphs",
-    "To confirm the optical table legs are bolted firmly to the tile floor",
+    "To set the wavelength scale",
+    "To find the sample's peak",
     "To subtract background noise",
-    "To verify that the sample holder matches the color of the lab wall"
+    "To raise the lamp brightness"
    ],
    "answerIndex": 2,
    "explanation": "A dark baseline removes electronic offset and stray ambient light from measurements.",

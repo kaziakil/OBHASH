@@ -38,7 +38,7 @@ export function toRows({ roleId, questions }, skillIds) {
     id: q.id, roleId, form, position, batch: 0, skillId: q.skillId, type: q.type, prompt: q.prompt,
     options: q.options ?? [], answerIndex: q.answerIndex ?? null,
     // The same shape as the scoring notes AI writes: the points a full answer makes, in one text
-    rubric: q.checklist?.join("; ") ?? null, points: POINTS[q.type],
+    rubric: q.checklist?.join("; ") ?? null, points: POINTS[q.type], difficulty: q.difficulty,
   })));
 }
 

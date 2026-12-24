@@ -10,7 +10,9 @@ import { cvForAi } from "@/lib/ai/clean-text";
 import { withoutPrivate } from "@/lib/ai/private-text";
 import { correctHistory, withLines } from "@/lib/cv/sections";
 import { requireCvConsent } from "@/lib/cv/require-consent";
+import { signedOutLimit } from "@/lib/cv/signed-out-limit";
 import { requireLearner, type Learner } from "@/lib/profile/access";
+import { perMinute } from "@/lib/request";
 import type { CvProfile, Skill } from "@/store/types";
 
 
@@ -202,17 +204,8 @@ async function skillList(): Promise<Skill[]> {
   });
 }
 
-/* light per-client rate limit, same idea as the assistant */
-const hits = new Map<string, number[]>();
-function limited(key: string) {
-  const now = Date.now();
-  const recent = (hits.get(key) ?? []).filter((t) => now - t < 60_000);
-  recent.push(now);
-  hits.set(key, recent);
-  if (hits.size > 5_000) hits.clear();
-  return recent.length > 5;
-}
-
+const tooMany = perMinute(5); // per account
+const TRY_LATER = "Too many tries. Wait a minute and try again.";
 const fail = (error: string, status: number) => Response.json({ error }, { status });
 const TOO_LONG = "That CV is too long. Paste the main parts (skills, experience, education).";
 const bodySchema = z.object({ text: z.string().min(40).max(MAX_TEXT), consent: z.literal(true), ageConfirmed: z.boolean().optional() });
@@ -282,8 +275,7 @@ async function readCv(cv: string, list: Skill[], { userId, names }: Learner): Pr
 export async function POST(req: Request) {
   if (!process.env.AI_GATEWAY_API_KEY && !process.env.VERCEL_OIDC_TOKEN) return fail("CV reading is not set up yet.", 503);
 
-  const ip = req.headers.get("x-forwarded-for")?.split(",")[0]?.trim() || req.headers.get("x-real-ip") || "local";
-  if (limited(ip)) return fail("Too many tries. Wait a minute and try again.", 429);
+  if (signedOutLimit(req)) return fail(TRY_LATER, 429);
 
   let body: unknown;
   const raw = await req.text().catch(() => "");
@@ -297,6 +289,7 @@ export async function POST(req: Request) {
 
   const who = await requireLearner(parsed.data.ageConfirmed);
   if (who instanceof Response) return who;
+  if (tooMany(who.userId)) return fail(TRY_LATER, 429);
   const refused = await requireCvConsent(who.userId);
   if (refused) return refused;
 

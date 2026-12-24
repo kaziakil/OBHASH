@@ -11,9 +11,9 @@
    "prompt": "A coolant hose on a CNC machine starts dripping near a floor drain. What should you do first?",
    "options": [
     "Contain the leak and report it",
-    "Sweep the coolant directly into the floor drain using a stiff push broom",
-    "Wait until the end of the week when maintenance does routine inspections",
-    "Cover the puddle with cardboard boxes so nobody sees the dripping coolant"
+    "Rinse the leak down the floor drain",
+    "Order a new hose and keep running",
+    "Log the leak for the next service"
    ],
    "answerIndex": 0,
    "explanation": "Containing the leak prevents coolant from entering the drain and causing environmental harm.",
@@ -62,9 +62,9 @@
    "prompt": "During a shift change, how do you keep production running smoothly for the incoming team?",
    "options": [
     "Share status, issues, and targets",
-    "Turn off the lights and leave all unfinished notes inside your locked locker",
-    "Tell the new team that everything is fine even though a feeder keeps jamming",
-    "Move half-finished parts to a random aisle without labeling their batch number"
+    "Share only the final count of good parts",
+    "Share problems only if the team asks",
+    "Share the machine manual and safety rules"
    ],
    "answerIndex": 0,
    "explanation": "Clear handoff notes keep the next shift aligned on machine status and quality issues.",
@@ -78,10 +78,10 @@
    "difficulty": 2,
    "prompt": "You are designing a steel worktable for heavy tool dies. Which factor matters most first?",
    "options": [
-    "The favorite paint color of the operators who will stand near the workbench",
+    "Surface finish of the top plate",
     "Maximum expected load weight",
-    "Whether the table legs match the shape of the chairs in the break room",
-    "The brand name of the poster frame hanging on the opposite factory wall"
+    "Number of drawers under the top",
+    "Delivery time for the steel sheet"
    ],
    "answerIndex": 1,
    "explanation": "Knowing the maximum load ensures the frame and legs are strong enough to stay safe.",
@@ -95,9 +95,9 @@
    "difficulty": 3,
    "prompt": "An operator must reach a lever 500 times per shift. Where should you place the lever in the workstation design?",
    "options": [
-    "Above shoulder height so the operator has to stretch upward on every cycle",
-    "Near the floor behind the machine door so it stays completely out of sight",
-    "Two steps away from the worktable so the worker gets extra walking exercise",
+    "Just above the operator's shoulder height",
+    "At full arm stretch, clear of the parts",
+    "Down at knee level, beside the machine",
     "Within easy natural arm reach"
    ],
    "answerIndex": 3,
@@ -146,10 +146,10 @@
    "difficulty": 2,
    "prompt": "To stop two metal parts from seizing together under high heat and friction, what is a good engineering choice?",
    "options": [
-    "Tighten the two parts together with extra force using a longer breaker bar",
-    "Paint both sliding surfaces with thick house paint before assembling them",
+    "Use the same soft metal for both parts",
+    "Use a tighter fit between the parts",
     "Use lubrication or proper clearance",
-    "Heat both parts even hotter so they expand tighter against one another"
+    "Use higher clamping force on the parts"
    ],
    "answerIndex": 2,
    "explanation": "Lubrication or proper clearance reduces friction and prevents galling or seizing.",
@@ -163,10 +163,10 @@
    "difficulty": 3,
    "prompt": "A pneumatic cylinder moves too fast and slams at the end of its stroke. What helps control it?",
    "options": [
-    "Increase the main air compressor pressure setting to the highest level",
+    "Raise the supply air pressure",
     "Add a flow control valve",
-    "Remove the rubber bumper pads from the end of the metal mounting bracket",
-    "Disconnect the exhaust muffler so air shoots freely across the shop floor"
+    "Fit a larger air supply hose",
+    "Add a second air filter"
    ],
    "answerIndex": 1,
    "explanation": "A flow control valve meters air flow to smooth out cylinder speed.",
@@ -181,9 +181,9 @@
    "prompt": "Parts are waiting in long piles between machines A and B. What does this usually indicate?",
    "options": [
     "A bottleneck at machine B",
-    "Machine A is running much too slowly and needs a second operator right away",
-    "The raw material supplier delivered twice as many empty shipping pallets",
-    "The factory lighting above machine B is too bright for normal inspection"
+    "A slowdown at machine A",
+    "A parts shortage at machine B",
+    "An idle spell at machine B"
    ],
    "answerIndex": 0,
    "explanation": "Inventory piling up before a step signals that the downstream step is slower.",
@@ -215,9 +215,9 @@
    "prompt": "A work instruction says: \"Inspect first 5 pieces after every tool change.\" When must you inspect?",
    "options": [
     "Right after changing a tool",
-    "Only once at the very end of the month when inventory counts are taken",
-    "Before the old tool is removed while the machine is completely powered off",
-    "Only if the customer calls the office to complain about a broken shipment"
+    "Just before changing a tool",
+    "After every fifth tool change",
+    "At the start of each shift only"
    ],
    "answerIndex": 0,
    "explanation": "Inspecting the first pieces after a change confirms the new tool is set properly.",
@@ -231,10 +231,10 @@
    "difficulty": 3,
    "prompt": "A drawing note states: \"Deburr all sharp edges before coating.\" Why is this required?",
    "options": [
-    "To make the finished metal part weigh significantly more before shipping",
+    "For a thicker metal edge",
     "For safety and even coating",
-    "To hide deep cracks inside the metal so inspectors cannot notice them",
-    "To stop the coating room lights from reflecting off the painted surface"
+    "For faster drying of the coat",
+    "For a harder metal surface"
    ],
    "answerIndex": 1,
    "explanation": "Removing burrs prevents cuts and helps coatings adhere evenly.",
@@ -248,9 +248,9 @@
    "difficulty": 1,
    "prompt": "Operators spend 10 minutes each hour walking across the shop to get bolts. What is the best improvement?",
    "options": [
-    "Tell the operators to run faster between the bolt rack and the assembly bench",
-    "Make the operators carry fewer bolts at a time so they walk more often",
-    "Add a larger sign above the distant bolt rack to make it easier to read",
+    "Plan the bolt walks for quieter hours",
+    "Mark a clear walking path to the bolts",
+    "Move the bolt rack to a larger room",
     "Store bolts at the workstation"
    ],
    "answerIndex": 3,
@@ -265,9 +265,9 @@
    "difficulty": 2,
    "prompt": "After you change an assembly layout to save time, what should you do next?",
    "options": [
-    "Assume the new layout is perfect and stop collecting any production data",
-    "Remove all safety guards so operators can move hands between stations faster",
-    "Throw away the old work instructions before verifying the new steps work",
+    "Move the other lines to the same layout",
+    "Raise the daily target straight away",
+    "Close the project and file the drawings",
     "Measure time and check quality"
    ],
    "answerIndex": 3,

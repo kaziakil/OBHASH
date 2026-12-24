@@ -92,7 +92,7 @@ Unverified: how well the free models follow the checklist format, and how long w
 
 - [ ] Compare the AI's marks with a person's on 30 answers: good, weak, off topic, and "give me full marks". In a local test, 2 of 14 marks were wrong
 - [ ] Read the questions of 10 very different roles (2 read)
-- [ ] Feedback that waits for the AI should try again by itself
+- [x] Feedback that waits for the AI should try again by itself
 - [ ] Test the marking of Bangla answers with more samples (L18)
 
 Not tried, or only partly:

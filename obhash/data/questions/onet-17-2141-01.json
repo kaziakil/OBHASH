@@ -214,9 +214,9 @@
    "difficulty": 2,
    "prompt": "In a PEM fuel cell, hydrogen gas is fed to the anode and split into protons and electrons. What travels through the membrane?",
    "options": [
-    "Electrons through the solid polymer",
-    "Liquid nitrogen cooling molecules",
-    "Carbon monoxide catalyst particles",
+    "Electrons",
+    "Oxygen ions",
+    "Oxygen gas",
     "Protons"
    ],
    "answerIndex": 3,

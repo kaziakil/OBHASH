@@ -37,19 +37,38 @@ export function searchRoles(roles: Searchable[], query: string, limit = 20): Hit
   return fixed ? find(roles, fixed, limit) : [];
 }
 
+const isUniversityTeacher = (title: string) => title.endsWith(", Postsecondary");
+
 /**
  * Equal matches are sorted by title length, shortest first. "Except ..." only narrows a title, so it does not count.
  * University teachers come last: there is one for each subject, and they would hide the school teachers.
  */
-const sortLength = (title: string) => norm(title.split(", Except ")[0]).length + (title.endsWith(", Postsecondary") ? 1000 : 0);
+const sortLength = (title: string) => norm(title.split(", Except ")[0]).length + (isUniversityTeacher(title) ? 1000 : 0);
+
+/** One word, with or without the "s" at the end */
+const singular = (word: string) => word.replace(/s$/, "");
+const hasWord = (text: string, word: string) => text.split(" ").some((w) => singular(w) === singular(word));
+
+/**
+ * One broad word, such as "driver", is in many titles, and title length says nothing about which job people mean.
+ * Jobs with local names come first, then the jobs with the most other titles that use the word: those are the common ones.
+ * University teachers stay last, as above.
+ */
+const commonness = (r: Searchable, word: string) => isUniversityTeacher(r.title) ? -1 : (localWords.has(r.id) ? 1000 : 0) + r.otherTitles.filter((t) => hasWord(norm(t), word)).length;
 
 function find(roles: Searchable[], q: string, limit: number): Hit[] {
   const tokens = q.split(" ");
-  const scored: { hit: Hit; tier: number; len: number; title: string }[] = [];
+  const scored: { hit: Hit; tier: number; common: number; len: number; title: string }[] = [];
   for (const r of roles) {
     const title = norm(r.title);
     let tier = level(title, q, tokens);
     let matchedTitle: string | undefined;
+    let common = 0;
+    // The whole word comes before words that only start with it: "engineer" is not "engineering"
+    if (tier !== 0 && tokens.length === 1 && hasWord(title, q)) {
+      tier = 0.5;
+      common = commonness(r, q);
+    }
     if (tier < 0) {
       let best = -1;
       for (const other of r.otherTitles) {
@@ -71,10 +90,10 @@ function find(roles: Searchable[], q: string, limit: number): Hit[] {
         if (tokens.every((t) => about.some((w) => w.startsWith(t)))) tier = 8;
       }
     }
-    if (tier >= 0) scored.push({ hit: { id: r.id, matchedTitle }, tier, len: sortLength(r.title), title: r.title });
+    if (tier >= 0) scored.push({ hit: { id: r.id, matchedTitle }, tier, common, len: sortLength(r.title), title: r.title });
   }
   return scored
-    .sort((a, b) => a.tier - b.tier || a.len - b.len || a.title.localeCompare(b.title))
+    .sort((a, b) => a.tier - b.tier || b.common - a.common || a.len - b.len || a.title.localeCompare(b.title))
     .slice(0, limit)
     .map((s) => s.hit);
 }

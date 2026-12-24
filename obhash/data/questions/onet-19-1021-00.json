@@ -10,10 +10,10 @@
    "difficulty": 2,
    "prompt": "You finish a study on enzyme kinetics and need to write a journal article. Where should you place the raw equipment calibration steps?",
    "options": [
-    "In the title section for immediate reader visibility",
-    "In the abstract alongside the final hypothesis summary",
-    "In Methods",
-    "In the conclusion to summarize future work plans"
+    "In the Results section",
+    "In the Abstract",
+    "In the Methods section",
+    "In the Discussion section"
    ],
    "answerIndex": 2,
    "explanation": "Methods documents technical procedures so other scientists can replicate your work.",
@@ -27,10 +27,10 @@
    "difficulty": 3,
    "prompt": "You are preparing a poster presentation summarizing a protein folding experiment. Which element helps passersby understand the main finding fastest?",
    "options": [
-    "A clear visual",
-    "Dense paragraphs of raw spreadsheet values covering half the poster",
-    "A complete list of every chemical vendor used in the lab",
-    "Tiny font sizes so every single trial note fits comfortably"
+    "A clear visual of the main result",
+    "A detailed table of all the raw data",
+    "A full description of the methods",
+    "A long introduction with references"
    ],
    "answerIndex": 0,
    "explanation": "Visuals and concise summaries communicate core findings quickly at conferences.",
@@ -44,10 +44,10 @@
    "difficulty": 1,
    "prompt": "An undergraduate student asks why a control group is needed in a membrane transport lab. What is the best teaching response?",
    "options": [
-    "It guarantees that the experimental group will produce positive results",
-    "It replaces the need for repeating the experiment multiple times",
-    "It isolates variables",
-    "It allows students to skip writing a hypothesis beforehand"
+    "It makes up for a small sample size",
+    "It proves that the hypothesis is right",
+    "It isolates the effect of the tested variable",
+    "It removes the need to repeat the test"
    ],
    "answerIndex": 2,
    "explanation": "A control provides a baseline to show that only the tested factor caused the change.",
@@ -61,10 +61,10 @@
    "difficulty": 2,
    "prompt": "During office hours, a graduate student struggles to design a fluorescence assay. How should you guide them?",
    "options": [
-    "Ask leading questions",
-    "Hand them the finished protocol from another student without explanation",
-    "Tell them to switch their thesis topic to something easier immediately",
-    "Refuse to discuss experimental design outside of scheduled lecture hours"
+    "Ask questions that lead them to a design",
+    "Give them a finished protocol to follow exactly",
+    "Design the assay yourself and explain it later",
+    "Tell them to return once the design is complete"
    ],
    "answerIndex": 0,
    "explanation": "Socratic questioning builds independent research and troubleshooting skills.",
@@ -78,10 +78,10 @@
    "difficulty": 2,
    "prompt": "You need to determine the three-dimensional atomic structure of a newly discovered bacterial protein. Which method is most suitable?",
    "options": [
-    "Standard light microscopy using a basic classroom glass slide",
+    "SDS gel electrophoresis",
     "X-ray crystallography",
-    "Simple paper chromatography with water and a pencil line",
-    "Measuring the liquid pH with a colorimetric indicator strip"
+    "Western blotting",
+    "UV-visible spectroscopy"
    ],
    "answerIndex": 1,
    "explanation": "X-ray crystallography resolves atomic-level structures of crystallized proteins.",
@@ -95,9 +95,9 @@
    "difficulty": 3,
    "prompt": "You are investigating how ion channels change voltage across a cell membrane over milliseconds. What process are you studying?",
    "options": [
-    "Passive evaporation of water from the outside of the flask",
-    "Mechanical grinding of dry tissue into a fine powder",
-    "Long-term fossilization of organic matter inside sedimentary rock",
+    "Membrane protein synthesis",
+    "Osmotic water movement",
+    "Enzyme-driven metabolism",
     "Electrochemical signaling"
    ],
    "answerIndex": 3,
@@ -129,10 +129,10 @@
    "difficulty": 2,
    "prompt": "In Excel, you want to plot absorbance values against time to view a reaction curve. Which chart type fits best?",
    "options": [
-    "Pie chart showing slices of the total experiment duration",
+    "Pie chart",
     "Scatter plot",
-    "3D exploded bar chart with rotated category axis labels",
-    "Radar chart connecting unrelated sample identification codes"
+    "Histogram",
+    "Stacked column chart"
    ],
    "answerIndex": 1,
    "explanation": "Scatter plots accurately display continuous numerical relationships between two variables.",
@@ -146,10 +146,10 @@
    "difficulty": 2,
    "prompt": "You are building a PowerPoint slide to show a five-step biochemical pathway to students. How should you lay out the slide?",
    "options": [
-    "Full paragraphs copied directly from a published textbook chapter",
-    "One simple diagram",
-    "Five different flashing animations running on an infinite loop",
-    "Overlapping screenshots of raw data tables in eight-point font"
+    "Five bullet points that name only the enzymes",
+    "One simple diagram with labeled arrows",
+    "A full paragraph for each of the five steps",
+    "A table of reaction rates for each step"
    ],
    "answerIndex": 1,
    "explanation": "Clean diagrams prevent cognitive overload and clarify sequence.",
@@ -163,10 +163,10 @@
    "difficulty": 3,
    "prompt": "Your PowerPoint presentation contains several complex microscope images of cell nuclei. What should you add for accessibility and clarity?",
    "options": [
-    "Low-contrast yellow text placed directly over bright white backgrounds",
-    "Unlabeled decorative borders wrapping around every slide corner",
-    "Descriptive alt text",
-    "Background music playing loudly throughout the entire talk"
+    "A zoom animation on each image",
+    "The image file names as captions",
+    "Descriptive alt text and clear labels",
+    "A smaller size to fit more images"
    ],
    "answerIndex": 2,
    "explanation": "Alt text and clear labels make visual data understandable for all audiences.",
@@ -180,10 +180,10 @@
    "difficulty": 1,
    "prompt": "A cell is placed in a solution with a much higher solute concentration than its interior. What happens to the cell?",
    "options": [
-    "It immediately divides into four identical daughter cells",
-    "It absorbs water until the membrane bursts open quickly",
-    "It stops carrying out all basic molecular interactions permanently",
-    "It shrinks"
+    "It swells as water enters it",
+    "It keeps the same size as before",
+    "It takes in solute until it bursts",
+    "It shrinks as water leaves"
    ],
    "answerIndex": 3,
    "explanation": "Water moves out by osmosis toward the higher solute concentration, shrinking the cell.",
@@ -198,9 +198,9 @@
    "prompt": "Which macromolecule category includes enzymes that speed up metabolic reactions inside living organisms?",
    "options": [
     "Proteins",
-    "Simple inorganic salts dissolved in pure distilled water",
-    "Mineral crystals formed strictly outside of biological systems",
-    "Atmospheric noble gases that do not form chemical bonds"
+    "Lipids",
+    "Carbohydrates",
+    "Vitamins"
    ],
    "answerIndex": 0,
    "explanation": "Most biological enzymes are proteins folded into specific catalytic shapes.",
@@ -214,10 +214,10 @@
    "difficulty": 2,
    "prompt": "You adjust a buffer solution from pH 7 to pH 5. How does the hydrogen ion concentration change?",
    "options": [
-    "It decreases by a factor of two hundred overall",
-    "It stays completely identical because pH only measures volume",
-    "It increases",
-    "It drops to zero until more salt is added to the water"
+    "It falls to one hundredth",
+    "It stays the same in a buffer",
+    "It increases one hundred times",
+    "It falls by exactly two units"
    ],
    "answerIndex": 2,
    "explanation": "Lower pH values indicate higher acidity and greater hydrogen ion concentration.",
@@ -231,10 +231,10 @@
    "difficulty": 3,
    "prompt": "Two atoms share a pair of electrons equally to hold a molecule together. What type of bond is this?",
    "options": [
-    "Weak temporary friction between two solid glass plates",
-    "Repulsive magnetic force pushing both nuclei far apart",
-    "Physical mixing of two insoluble liquids inside a tube",
-    "Nonpolar covalent"
+    "A polar covalent bond",
+    "An ionic bond",
+    "A dipole-dipole attraction",
+    "A nonpolar covalent bond"
    ],
    "answerIndex": 3,
    "explanation": "Equal electron sharing forms a nonpolar covalent bond.",
@@ -248,10 +248,10 @@
    "difficulty": 1,
    "prompt": "Your experimental results contradict your initial hypothesis after three careful repeats. What is the proper scientific action?",
    "options": [
-    "Report the findings",
-    "Delete the trials that disagree with your original prediction",
-    "Alter the raw numbers slightly so the graph looks cleaner",
-    "Stop writing the paper and discard all lab notebooks immediately"
+    "Report the findings as they are",
+    "Repeat the test until the results agree",
+    "Present the new idea as the original one",
+    "Leave out the trials that do not fit"
    ],
    "answerIndex": 0,
    "explanation": "Scientific integrity requires reporting actual data objectively.",
@@ -265,10 +265,10 @@
    "difficulty": 2,
    "prompt": "Before submitting a manuscript on a new biochemical assay, why is peer review valuable?",
    "options": [
-    "It guarantees immediate funding for the next five years",
-    "It catches flaws",
-    "It replaces the need for keeping any original raw data files",
-    "It automatically patents every chemical mentioned in the abstract"
+    "It proves that the results are correct",
+    "It finds flaws before the work is published",
+    "It gives the lab legal rights to the assay",
+    "It repeats the experiments in another lab"
    ],
    "answerIndex": 1,
    "explanation": "Independent reviewers identify gaps in logic, controls, or methods before publication.",

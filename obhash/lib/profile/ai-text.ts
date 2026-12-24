@@ -20,7 +20,8 @@ export function useAiTextChoice() {
   const client = useQueryClient();
   const userId = useLearnerStore((s) => s.ownerUserId);
   // In the key, so the choice is read again once a new profile is saved: chats are saved from then on.
-  const version = useLearnerStore((s) => s.savedVersion);
+  // Only the date it was made: the rest of the version changes with every save.
+  const version = useLearnerStore((s) => s.savedVersion?.split(".")[0] ?? null);
   const mine = ["ai-text", userId];
   // Always read again on return to the page: it can be changed on another device.
   const { data, isError, isFetching, refetch } = useQuery({

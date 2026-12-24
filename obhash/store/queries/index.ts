@@ -62,11 +62,11 @@ export function useAssessment(roleId: string, form: "A" | "B" = "A") {
 }
 /** The learner's own path, or null data when the role has none. `watch` keeps asking while lessons are being written. */
 export function usePath(roleId: string, watch = false) {
-  // The key holds the user and the baseline, so another account or a new result never shows an old path.
+  // The key holds the user and both results, so another account or a new result never shows an old path.
   const userId = useLearnerStore((s) => s.ownerUserId);
-  const baseline = useLearnerStore((s) => s.baseline?.takenAt);
+  const results = useLearnerStore((s) => [s.baseline?.takenAt, s.reassessment?.takenAt].filter(Boolean).join(" "));
   return useQuery({
-    queryKey: queryKeys.path(roleId, userId ?? "", baseline), queryFn: () => getPath(roleId), enabled: Boolean(roleId && userId), staleTime: 5_000,
+    queryKey: queryKeys.path(roleId, userId ?? "", results), queryFn: () => getPath(roleId), enabled: Boolean(roleId && userId), staleTime: 5_000,
     // Asked again while lessons, and then their quick checks, are being written
     refetchInterval: (q) => (!watch ? false : q.state.data?.skills.some((s) => s.state === "writing") ? 5_000 : q.state.data?.modules.some((m) => m.checkComing && !m.doneAt) ? 10_000 : false),
   });
@@ -160,6 +160,12 @@ export function useWaitingTests(roleId: string | null) {
   const waiting = (data?.waiting ?? NONE).filter((t) => t.roleId === roleId);
   return { A: waiting.some((t) => t.form === "A"), B: waiting.some((t) => t.form === "B"), loading: isLoading, /** The baseline has to be taken again */ retake: old && !!roleId && !!data?.retake?.includes(roleId),
     /** The baseline was scored in an older way. Without `known`, nobody can say yet if it has to be taken again */ old, known: !!data };
+}
+/** How many answers were left out of the score of the baseline (A) and the re-assessment (B) of this role */
+export function useLeftOut(roleId: string | null) {
+  const { data } = useTestResults();
+  const n = roleId ? data?.leftOut?.[roleId] : undefined;
+  return { A: n?.A ?? 0, B: n?.B ?? 0 };
 }
 /** Notes that a test was just handed in, so the next page knows it before it asks the server */
 export function useNoteWaiting() {

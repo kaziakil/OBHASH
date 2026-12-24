@@ -11,9 +11,9 @@
    "prompt": "A concrete walkway is 20 m long, 2 m wide, and 0.1 m thick. What volume of concrete is needed?",
    "options": [
     "4 cubic meters",
-    "40 cubic meters based on doubling the length",
-    "22 cubic meters adding length and width together",
-    "0.4 cubic meters dividing the area by thickness"
+    "40 cubic meters",
+    "22 cubic meters",
+    "0.4 cubic meters"
    ],
    "answerIndex": 0,
    "explanation": "Volume equals length x width x thickness (20 x 2 x 0.1).",
@@ -27,9 +27,9 @@
    "difficulty": 3,
    "prompt": "A crew places 12 cubic meters of gravel per hour. How many hours are needed to place 60 cubic meters?",
    "options": [
-    "6 hours including an extra buffer hour",
-    "4 hours assuming a slightly faster crew",
-    "12 hours matching the hourly placement rate",
+    "6 hours",
+    "4 hours",
+    "12 hours",
     "5 hours"
    ],
    "answerIndex": 3,
@@ -61,10 +61,10 @@
    "difficulty": 2,
    "prompt": "Before excavating a trench, you check the utility plan and find a dashed line labeled G. What does this indicate?",
    "options": [
-    "Ground surface elevation line for grading",
-    "Gravel bedding layer under the pipe",
+    "Ground level line",
+    "Gravel bed edge",
     "Buried gas line",
-    "Guardrail location along the trench edge"
+    "Guardrail line"
    ],
    "answerIndex": 2,
    "explanation": "The label G on utility plans marks an underground gas line.",
@@ -78,10 +78,10 @@
    "difficulty": 2,
    "prompt": "When drafting a cross-section of a retaining wall, which feature shows the hidden footing below ground?",
    "options": [
-    "Thick solid line across the entire ground plane",
+    "Thick solid line",
     "Dashed line",
-    "Diagonal hatch marks extending upward into the air",
-    "Dotted centerline running vertically down the wall"
+    "Long break line",
+    "Dimension line"
    ],
    "answerIndex": 1,
    "explanation": "Dashed lines represent hidden edges or elements below grade.",
@@ -95,9 +95,9 @@
    "difficulty": 3,
    "prompt": "Which view on a civil drawing set shows the vertical elevation changes along the centerline of a proposed road?",
    "options": [
-    "Plan view looking straight down from above",
-    "Detail view enlarged at a specific corner",
-    "Legend view listing all drawing line symbols",
+    "Plan view",
+    "Cross-section view",
+    "Detail view",
     "Profile view"
    ],
    "answerIndex": 3,
@@ -147,9 +147,9 @@
    "prompt": "In AutoCAD, which command creates a copy of a line parallel to the original at a set distance?",
    "options": [
     "OFFSET",
-    "MIRROR to flip the line across an axis",
-    "ROTATE to turn the line around a base point",
-    "EXTEND to lengthen the line to another edge"
+    "MIRROR",
+    "ROTATE",
+    "EXTEND"
    ],
    "answerIndex": 0,
    "explanation": "OFFSET draws parallel copies at a specified distance.",
@@ -163,9 +163,9 @@
    "difficulty": 3,
    "prompt": "Which AutoCAD tool ensures your cursor snaps exactly to the endpoint of an existing line?",
    "options": [
-    "ORTHO to lock cursor movement to right angles",
-    "GRID to display background reference dots on screen",
-    "ZOOM to magnify the drawing area on the screen",
+    "ORTHO",
+    "GRID",
+    "ZOOM",
     "OSNAP"
    ],
    "answerIndex": 3,
@@ -178,15 +178,15 @@
    "form": "A",
    "type": "mcq",
    "difficulty": 1,
-   "prompt": "Why are expansion joints cut into large concrete sidewalks?",
+   "prompt": "Why are contraction (control) joints cut into large concrete sidewalks?",
    "options": [
-    "Increase the compressive strength of the concrete",
-    "Prevent water from pooling on the flat surface",
-    "Reduce the total volume of concrete required",
+    "Strengthen the concrete",
+    "Drain surface water",
+    "Speed up curing",
     "Control cracking"
    ],
    "answerIndex": 3,
-   "explanation": "Expansion joints give concrete space to expand and contract without random cracking.",
+   "explanation": "Concrete shrinks as it dries. The cut joints make it crack along straight lines there, not at random.",
    "points": 1
   },
   {
@@ -198,9 +198,9 @@
    "prompt": "Which soil property matters most when checking if soil will support a heavy foundation?",
    "options": [
     "Bearing capacity",
-    "Soil color and visual appearance on site",
-    "Organic leaf content at the ground surface",
-    "Exact moisture weight after a light rain"
+    "Surface texture",
+    "Soil fertility",
+    "Soil acidity"
    ],
    "answerIndex": 0,
    "explanation": "Bearing capacity is the maximum load soil can safely carry.",
@@ -214,10 +214,10 @@
    "difficulty": 2,
    "prompt": "A circular culvert pipe has a radius of 1 m. Using 3.14 for pi, what is its cross-sectional area?",
    "options": [
-    "6.28 square meters multiplying radius by two",
+    "6.28 square meters",
     "3.14 square meters",
-    "1.57 square meters dividing pi by two meters",
-    "9.42 square meters multiplying pi by three meters"
+    "1.57 square meters",
+    "12.56 square meters"
    ],
    "answerIndex": 1,
    "explanation": "Area of a circle is pi x radius x radius (3.14 x 1 x 1).",
@@ -265,10 +265,10 @@
    "difficulty": 2,
    "prompt": "Field measurements show a lot is 1 m narrower than the blueprint. What is the best action?",
    "options": [
-    "Shift the building footprint toward the neighbor",
-    "Report to the engineer",
-    "Shrink every room width slightly without approval",
-    "Continue staking using the old blueprint numbers"
+    "Move the building 1 m to one side",
+    "Report it to the engineer",
+    "Take 1 m off the widest room",
+    "Keep to the blueprint numbers"
    ],
    "answerIndex": 1,
    "explanation": "Always flag dimensional discrepancies to the engineer before proceeding.",

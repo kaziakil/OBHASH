@@ -16,6 +16,7 @@ import { useLearnerStore } from "@/store/client/learner-store";
 const goHome = () => {
   localStorage.removeItem("obhash-reminders"); // left by an older version
   sessionStorage.removeItem("obhash-assistant"); // assistant chat
+  sessionStorage.removeItem("obhash-cv-draft"); // CV builder edits
   window.location.assign("/");
 };
 

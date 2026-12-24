@@ -2,7 +2,7 @@ import { AsyncResource } from "node:async_hooks";
 import { textForAi } from "@/lib/ai/clean-text";
 import { logAiError } from "@/lib/ai/log";
 import { logAiRequest, type AiLogEntry } from "@/lib/ai/request-log";
-import { concernIn, HIDDEN_MESSAGE, SAFE_REPLY } from "@/lib/ai/safety";
+import { HIDDEN_MESSAGE, SAFE_REPLY } from "@/lib/ai/safety";
 import { answeredBy } from "@/lib/assessment/generate";
 import { DURATION_MINUTES, EXTEND_MINUTES, FORM_SIZE } from "@/lib/assessment/plan";
 import { hasOpenTest } from "@/lib/assessment/session";
@@ -10,6 +10,7 @@ import { requireLearner } from "@/lib/profile/access";
 import { InvalidToolInputError, NoSuchToolError, convertToModelMessages, createUIMessageStream, createUIMessageStreamResponse, smoothStream, streamText, toUIMessageStream, type StreamTextTransform, type TextStreamPart, type ToolSet } from "ai";
 import { z } from "zod";
 import { gapText, notEnglish, retestText, testText, withoutIds } from "@/lib/assistant/context";
+import { concernInLong, MAX_MESSAGES, MAX_TEXT, recentHistory, textOf } from "@/lib/assistant/history";
 import { isExamRoute, tools, type AssistantMessage } from "@/lib/assistant/tools";
 import { NEMOTRON, pickModel } from "@/lib/ai/rate-limit";
 import { jobsOpen } from "@/lib/jobs/open";
@@ -62,7 +63,7 @@ const PAGE_GUIDE: Record<string, string> = {
   "/pivots": "Explore roles: the roles closest to the learner's skills, with the shared and missing skills. Buttons: 'Set as target', 'See this role'.",
   ...(jobsOpen && { "/jobs": "Job matches: adverts from another site, ranked by the skills you have, with the missing skills for each. 'View the advert' opens the original advert, where the learner applies." }),
   "/reminders": "Study reminders, sent as browser notifications: turn them on or off, choose up to 3 days and a time, press 'Save changes', or 'Send me a test reminder'. Only the learner can turn them on, because the browser asks for permission.",
-  "/settings": "Settings: profile, a link to study reminders, saved assistant chats on or off, agent access, download or delete your data, close your account.",
+  "/settings": "Settings: profile, a link to study reminders, saved assistant chats on or off, download or delete your data, close your account.",
 };
 // Always sent (short): lets the assistant introduce OBHASH and say why it is worth using.
 const ABOUT = `OBHASH SkillBridge turns your CV into a clear plan for one job: it finds the skills you have, ranks the gaps by how important each skill is for that job, gives a free learning path with a coach that hints before it explains, then checks you with a short AI-free test. Why it matters: AI helps you learn, but it switches off for tests, so your test score shows what you did without our AI. Do not call a score or result "verified": AI helps to check written answers and can make mistakes, and we cannot see other tools. Written test answers are checked after submitting, against a fixed list of points; length does not count, and our code works out the score. Free to start; a CV and about 30 minutes is enough.
@@ -74,8 +75,6 @@ const ROLES = `The learner can choose from about 900 jobs (nurse, electrician, a
 /* ---------- input checks: the browser is not trusted ---------- */
 
 const MAX_BODY_BYTES = 64_000;
-const MAX_MESSAGES = 12; // recent turns are enough; older ones cost tokens on every request
-const MAX_TEXT = 2_000;
 
 /** Longer text is cut, not refused: many skill names are over 60 characters, and a refused request leaves the learner without any answer */
 const clean = (max: number) => z.string().max(2_000).transform((s) => s.replace(/[\u0000-\u001f\u007f]/g, " ").trim().slice(0, max));
@@ -114,7 +113,7 @@ const messageSchema = z.object({
   role: z.enum(["user", "assistant"]), // a "system" message from the browser is refused
   parts: z.array(partSchema).max(40),
 }).passthrough();
-const bodySchema = z.object({ messages: z.array(messageSchema).min(1).max(200), context: contextSchema });
+const bodySchema = z.object({ messages: z.array(z.unknown()).min(1).transform((m) => m.slice(-MAX_MESSAGES)).pipe(z.array(messageSchema)), context: contextSchema });
 
 /** Only the newest message, read before any other check: someone in danger must get the helplines whatever else is wrong with the request */
 const newestSchema = z.object({ messages: z.array(z.unknown()).min(1).transform((m) => m.at(-1)).pipe(messageSchema) });
@@ -282,20 +281,19 @@ const say = (text: string) => createUIMessageStreamResponse({
     },
   }),
 });
-const textOf = (m: z.infer<typeof messageSchema> | undefined) => (m?.parts ?? []).map((p) => (p.type === "text" && typeof p.text === "string" ? p.text : "")).join(" ");
 
 const fail = (error: string, status: number) => Response.json({ error }, { status });
 
 export async function POST(req: Request) {
   const raw = await req.text();
-  if (raw.length > MAX_BODY_BYTES) return fail("Request too large.", 413);
-
   let json: unknown;
   try { json = JSON.parse(raw); } catch { return fail("Invalid request.", 400); }
   // First of all: this reply holds no help with a test and no data, and the message is neither sent to an AI nor saved.
   const newest = newestSchema.safeParse(json).data?.messages;
-  const concern = newest?.role === "user" ? concernIn(textOf(newest)) : null;
+  const concern = newest?.role === "user" ? concernInLong(textOf(newest)) : null;
   if (concern) return say(SAFE_REPLY[concern]);
+  // Only after that, so someone who needs help gets it however much they wrote.
+  if (raw.length > MAX_BODY_BYTES) return fail("This chat is too long to send. Start a new chat.", 413);
 
   if (!process.env.AI_GATEWAY_API_KEY && !process.env.VERCEL_OIDC_TOKEN) {
     return fail("The assistant is not configured. Set AI_GATEWAY_API_KEY.", 503);
@@ -306,9 +304,10 @@ export async function POST(req: Request) {
     return fail("Invalid request.", 400);
   }
   const { context } = parsed.data;
-  const messages = parsed.data.messages.slice(-MAX_MESSAGES);
-
-  if (messages.some(tooLong)) return fail(`Messages are limited to ${MAX_TEXT} characters.`, 413);
+  // Earlier messages about self-harm and the like are still in the learner's tab. They don't go to the AI either.
+  const messages = recentHistory(parsed.data.messages);
+  const sent = messages[messages.length - 1];
+  if (sent.role === "user" && tooLong(sent)) return fail(`Messages are limited to ${MAX_TEXT} characters.`, 413);
 
   const who = await requireLearner(req.headers.get("x-age-confirmed") === "yes");
   if (who instanceof Response) return who;
@@ -324,12 +323,6 @@ export async function POST(req: Request) {
     }
   }
   if (testOpen) return fail("The assistant is off while you have a test open. Finish and submit your test first.", 423);
-
-  // Earlier messages of that kind are still in the learner's tab. They don't go to the AI either.
-  for (const m of messages) {
-    const c = m.role === "user" ? concernIn(textOf(m)) : null;
-    if (c) m.parts = [{ type: "text", text: HIDDEN_MESSAGE[c] }];
-  }
 
   const afterCrisis = textOf(messages.filter((m) => m.role === "user").at(-2)) === HIDDEN_MESSAGE.crisis;
 

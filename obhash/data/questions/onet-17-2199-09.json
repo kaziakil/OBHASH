@@ -10,10 +10,10 @@
    "difficulty": 2,
    "prompt": "A junior engineer asks how to prepare a silicon wafer before coating a nanoscale film. What guidance should you give first?",
    "options": [
-    "Skip cleaning steps so the coating layer sticks more roughly",
-    "Clean the substrate",
-    "Heat the wafer with a handheld butane torch on an open bench",
-    "Touch the active center with bare fingers to check surface smoothness"
+    "Set the film thickness",
+    "Clean the wafer surface well",
+    "Measure the film stress",
+    "Load the wafer into the coater"
    ],
    "answerIndex": 1,
    "explanation": "Contaminants at the nanoscale ruin film uniformity and device performance.",
@@ -27,10 +27,10 @@
    "difficulty": 3,
    "prompt": "When mentoring a researcher on electron microscopy, what is the best way to explain why high vacuum is needed?",
    "options": [
-    "Keep the metal housing from expanding in warm laboratory air",
-    "Prevent electron scattering",
-    "Make the sample glow brightly under ordinary white ceiling light",
-    "Reduce the weight of the glass lens inside the desktop monitor"
+    "To stop the sample from getting too hot",
+    "To stop air from scattering the electrons",
+    "To make the electrons move at higher speed",
+    "To keep outside light away from the detector"
    ],
    "answerIndex": 1,
    "explanation": "Air molecules scatter electrons and degrade imaging resolution.",
@@ -44,10 +44,10 @@
    "difficulty": 1,
    "prompt": "While supervising lab technicians running a thin-film deposition tool, you notice someone skipping a logged pre-run leak check. What should you do?",
    "options": [
-    "Pause and reinforce procedure",
-    "Ignore it as long as the previous batch looked fine visually",
-    "Delete the blank leak-check row from the official run spreadsheet",
-    "Wait until the next annual audit to mention the skipped step"
+    "Pause the run and go over the leak check procedure",
+    "Let the run finish and then do the leak check",
+    "Do the check yourself and say nothing",
+    "Note it and raise it at the next meeting"
    ],
    "answerIndex": 0,
    "explanation": "Correcting skipped checks immediately protects equipment, samples, and safety.",
@@ -62,9 +62,9 @@
    "prompt": "Two technicians on your team disagree about how to calibrate a nanoparticle analyzer. How should you resolve it as supervisor?",
    "options": [
     "Follow the documented protocol",
-    "Flip a coin so neither technician feels personally overruled today",
-    "Let each technician use their own unwritten method on every shift",
-    "Cancel the calibration permanently to avoid further team friction"
+    "Use the senior technician's method",
+    "Let each one use their own method",
+    "Use the average of both methods"
    ],
    "answerIndex": 0,
    "explanation": "A single documented standard keeps measurements consistent across operators.",
@@ -78,10 +78,10 @@
    "difficulty": 2,
    "prompt": "You are evaluating an emerging nanomaterial for a drug-delivery project. What is the most important early engineering question?",
    "options": [
-    "Whether the raw powder matches the company logo color palette",
-    "How many social media posts mention the material this week",
-    "Whether the supplier office is located near a popular restaurant",
-    "Biocompatibility and stability"
+    "Is it smaller than older ones?",
+    "Does it have a patent from another company?",
+    "Can it be made at full scale right away?",
+    "Is it biocompatible and stable in use?"
    ],
    "answerIndex": 3,
    "explanation": "Materials for biological use must stay stable and avoid toxic reactions.",
@@ -95,10 +95,10 @@
    "difficulty": 3,
    "prompt": "When researching a new nanosensor technology for industrial use, which criterion best predicts whether it can move past the lab?",
    "options": [
-    "Scalable manufacturing",
-    "How impressive the microscope image looks on a presentation slide",
-    "Whether a single prototype worked once under ideal conditions",
-    "The total number of pages in the earliest theoretical patent"
+    "It can be made reliably at large scale",
+    "It gives the best result in one test",
+    "It is smaller than older sensors",
+    "It has been cited in many research papers"
    ],
    "answerIndex": 0,
    "explanation": "A lab concept becomes practical only if it can be fabricated reliably at scale.",
@@ -112,10 +112,10 @@
    "difficulty": 1,
    "prompt": "In cleanroom fabrication, what does an ISO classification number primarily indicate?",
    "options": [
-    "Airborne particle limits",
-    "The maximum electrical voltage allowed at each bench outlet",
-    "The target ambient temperature in degrees Celsius during summer",
-    "The minimum number of engineers required to run one machine"
+    "The limit on particles in the air",
+    "The number of air changes per hour",
+    "The range of the air temperature",
+    "The size of the room in meters"
    ],
    "answerIndex": 0,
    "explanation": "Cleanroom classes set strict limits on airborne particle counts per volume.",
@@ -129,10 +129,10 @@
    "difficulty": 2,
    "prompt": "Why is photolithography used in nanosystems manufacturing?",
    "options": [
-    "To weigh raw chemical powders on an analytical balance scale",
-    "To transport finished wafers between different buildings by truck",
-    "To pattern nanoscale features",
-    "To polish stainless steel vacuum chambers to a mirror finish"
+    "To measure the height of features on a surface",
+    "To deposit a thin, even metal film on a surface",
+    "To pattern nanoscale features on a surface",
+    "To remove nanoscale dust from a surface"
    ],
    "answerIndex": 2,
    "explanation": "Photolithography transfers intricate circuit or structure patterns onto substrates.",
@@ -146,10 +146,10 @@
    "difficulty": 2,
    "prompt": "As structures shrink to the nanoscale, why does surface-area-to-volume ratio matter so much?",
    "options": [
-    "Gravity becomes the strongest force acting between individual atoms",
-    "Surface effects dominate",
-    "Electrical resistance always drops to zero in every solid material",
-    "The material loses all chemical reactivity with surrounding gases"
+    "Gravity effects start to dominate",
+    "Surface effects start to dominate",
+    "Bulk effects start to dominate",
+    "Magnetic effects start to dominate"
    ],
    "answerIndex": 1,
    "explanation": "High surface-area-to-volume ratio amplifies chemical reactivity and surface forces.",
@@ -163,10 +163,10 @@
    "difficulty": 3,
    "prompt": "In optical physics, why can visible light microscopes not clearly resolve individual 10 nm nanoparticles?",
    "options": [
-    "Visible light moves too slowly through ordinary laboratory glass",
-    "Nanoparticles absorb all photons and reflect nothing in any direction",
-    "Standard glass lenses melt immediately when aimed at small samples",
-    "Diffraction limit"
+    "The slow speed of light in glass lenses",
+    "The low brightness of laboratory lamps",
+    "The high energy of visible light photons",
+    "The diffraction limit of visible light"
    ],
    "answerIndex": 3,
    "explanation": "The wavelength of visible light is much larger than 10 nm structures.",
@@ -180,10 +180,10 @@
    "difficulty": 1,
    "prompt": "A datasheet states: \"Process stability requires holding temperature within 2 C of 85 C.\" What is the acceptable temperature range?",
    "options": [
-    "85 C to 89 C by adding the tolerance only to the upper side",
-    "81 C to 85 C by subtracting twice the stated tolerance value",
+    "85 C to 87 C",
+    "81 C to 89 C",
     "83 C to 87 C",
-    "84 C to 86 C by cutting the stated tolerance figure in half"
+    "84 C to 86 C"
    ],
    "answerIndex": 2,
    "explanation": "Within 2 C of 85 C means subtracting 2 C and adding 2 C.",
@@ -197,10 +197,10 @@
    "difficulty": 2,
    "prompt": "A standard operating procedure says: \"Abort the etch if chamber pressure exceeds 12 mTorr for more than 10 seconds.\" Pressure holds at 14 mTorr for 12 seconds. What applies?",
    "options": [
-    "Continue running because the pressure stayed below 20 mTorr total",
-    "Abort the etch",
-    "Lower the timer back to zero and wait another full minute",
-    "Record the value in the logbook and ignore the pressure spike"
+    "Continue the etch",
+    "Abort the etch now",
+    "Restart the 10-second timer",
+    "Wait 10 more seconds"
    ],
    "answerIndex": 1,
    "explanation": "Both the pressure threshold and duration limit have been exceeded.",
@@ -214,10 +214,10 @@
    "difficulty": 2,
    "prompt": "When operating an atomic force microscope (AFM) on a soft biological sample, which mode helps avoid damaging the surface?",
    "options": [
-    "Pressing the sharp cantilever tip hard into the sample continuously",
-    "Turning off the vertical feedback loop during the entire scan",
+    "Contact mode",
+    "Lithography mode",
     "Tapping mode",
-    "Increasing scan speed to maximum while ignoring tip deflection"
+    "Constant height mode"
    ],
    "answerIndex": 2,
    "explanation": "Tapping mode reduces lateral shear forces that tear soft samples.",
@@ -231,10 +231,10 @@
    "difficulty": 3,
    "prompt": "Before unloading samples from a high-vacuum deposition chamber, what step must you verify first?",
    "options": [
-    "Open the main steel door forcefully while the pump is still running",
-    "Switch off the building lighting so the wafer stays completely dark",
-    "Spray water directly onto the internal heating coils to cool faster",
-    "Chamber is vented"
+    "Chamber is at its base pressure",
+    "Chamber process gas is flowing",
+    "Chamber vent valve is locked shut",
+    "Chamber is vented to room pressure"
    ],
    "answerIndex": 3,
    "explanation": "Venting equalizes pressure so the chamber opens safely without damage.",
@@ -265,10 +265,10 @@
    "difficulty": 2,
    "prompt": "Who should be able to understand the executive summary of a monthly nanotechnology lab report?",
    "options": [
-    "Only the single operator who programmed the deposition chamber",
-    "No one outside the original equipment manufacturer's repair team",
-    "Non-technical stakeholders",
-    "Only readers who memorize every internal machine error code"
+    "Only the engineers who ran the tests",
+    "Only managers with a physics degree",
+    "Stakeholders without technical training",
+    "Only staff who read the full data"
    ],
    "answerIndex": 2,
    "explanation": "Executive summaries translate technical outcomes into clear status and decisions.",

@@ -181,7 +181,7 @@ Run each path from a clean state.
 |---|---|---|
 | C3.1 | Open with no skills. | Redirects to `/cv` and says why. |
 | C3.2 | Open with skills but no role. | Redirects to `/roles` and says why. |
-| C3.3 | Open with both. | Lists what is counted. No webcam option until face counting is built ([todo.md](todo.md)). |
+| C3.3 | Open with both. | Lists what is counted. No webcam option while the [webcam check](#webcam-check-switched-off) is switched off. |
 | C3.6 | Look for the test length. | Questions and minutes (about 20) are stated before the start. |
 
 ### C4. Baseline test `/assessment`
@@ -357,7 +357,7 @@ E3.1 and E3.4 can only be run once sharing is switched on.
 | E4.7 | Edit a sample, then remove it. | The change is saved. Removing asks first and says that it cannot be undone. |
 | E4.8 | Sign out and in, or use a second device. | The samples are there. |
 | E4.9 | Ask the assistant to add a work sample. | It asks before it adds it. Then the sample is on `/portfolio`. |
-| E4.10 | `/cv-builder` on an account with a read CV. | Your jobs, education, certifications and languages are there. An account without a CV sees "Have a CV already?". No job text ends inside a word: a cut one ends in "…". Edit a job text: the preview follows, and unticking and ticking the job keeps the edit. After a reload the edit is gone. |
+| E4.10 | `/cv-builder` on an account with a read CV. | Your jobs, education, certifications and languages are there. An account without a CV sees "Have a CV already?". No job text ends inside a word: a cut one ends in "…". Edit a job text: the preview follows, and unticking and ticking the job keeps the edit. After a reload the edit is still there. It is gone after sign-out. |
 | E4.11 | Add a work sample, then open `/cv-builder`. | It is offered as a project. An account without samples has no projects. |
 | E4.12 | Look at the skills. | Only skills you confirmed, or scored high enough on in a test. A low score is not shown. |
 | E4.13 | Type contact details, close the page and open it again. | They are gone, as the page says. |
@@ -560,6 +560,7 @@ Use a spare Google account, never a real learner's.
 | F2.22 | "Close my account", sign in, then "Reopen". | While closed: no assistant, but Download and Delete work. Afterwards the switch is as you left it. |
 | F2.23 | Make AI requests, turn the switch off, export. Send a message, export again. | `requests` in `aiRequests` is empty both times. In Neon, old and new `AiRequestLog` rows have no `authUserId`. |
 | F2.24 | New account: say 16 or older, "I agree", "Read my CV". Look at the cookies for `/api/cv`. Finish onboarding. | `obhash-cv-consent` is HttpOnly and ends in 24 hours. It is gone after the first save. In Neon, `cvConsentAt` is when you pressed the button and `cvConsentVersion` is `2026-12-23-b`. |
+| F2.24b | Tick the box to keep the file, upload a CV, save. Look at the cookies for `/api`, before and after saving. | `obhash-cv-keep` is HttpOnly, ends in 24 hours and is gone after the save. In Neon, `cvFileKeptAt` is when you uploaded and `cvFileKeptVersion` is `2026-12-23`. |
 | F2.25 | New account after the age question, before agreeing. Console: `fetch("/api/cv", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ text: "x".repeat(50), consent: true, ageConfirmed: true }) })`. Again after "Delete CV data". | 403 "Tick the box to agree first, then try again." both times. |
 | F2.26 | Console: `fetch("/api/cv/consent", { method: "PUT", headers: { "x-age-confirmed": "yes", "x-consent-version": "old" } })`. | 409 "Our text about your CV has changed. Reload this page to read it, then try again." No consent recorded. |
 | F2.27 | Account that agreed to version `2026-12-23`. | No "Can we keep using your CV?". "Read my CV" works. |
@@ -669,7 +670,7 @@ Five AI agents tested `develop` with a separate account. Public pages, portfolio
 **Role change, new baseline and lessons** (Customer Support Specialist, stopped early)
 
 - Task Q18 seems to have got 0 of 4 for a short but sensible answer. Cause unknown.
-- About 7 of 14 choice questions can be guessed: the wrong options are plainly silly.
+- About 7 of 14 choice questions can be guessed: the wrong options are plainly silly. Rewritten on 25 Dec 2026 in the file, not live yet.
 - Stored lessons still have the old text ("space provided", only coworkers).
 - A "Listening before you speak" question does not match its answer. Conflict resolution checks name "Lesson 1" and "Lesson 3", which the learner can't see.
 - Not tested: a lesson marked done early staying done when its check arrives, Junior Data Analyst lessons and `/reassess` after the switch, and the lesson-writing phase.
@@ -700,7 +701,42 @@ Five AI agents tested `develop` with a separate account. Public pages, portfolio
 | `/plans` | Plan, order and checkout are marked as samples, prices as planned |
 | Dashboard: write a note on an older lesson | The note stays after saving |
 
-Still open: a written answer on which the AI provider always fails is retried without an end (rare). Two devices can still overwrite each other's profile.
+### Built on 25 Dec 2026
+
+**Checked by scripts only. Not tried in Chrome, with the real database or with AI yet.**
+
+| Do | Expect |
+|---|---|
+| Edit the CV builder, refresh, sign out and in | The edit survives the refresh and is gone after signing out |
+| Change the role on one device, the weekly hours on another | Both changes stay |
+| Test: go offline, answer a question, press Submit | It says the answer is not saved. The test is not handed in |
+| Test: go back to an old answer while the next question is being written | The clock stands still and the answer can't be changed |
+| A written answer on which the AI keeps failing | After 7 failures, at least 30 minutes, it is left out of the score. `/readiness` and `/uplift` say so |
+| Interview: hand in while the AI is busy | Up to 3 new tries by itself, then a button |
+| Assistant: send over 2,000 characters, then a normal message | The next message works, also in a very long chat |
+| End the session in another tab | The chat and the sign-up draft are gone |
+| Sign-up: read a CV with "keep my file", then "Try another CV" | The first file is deleted from storage |
+| Three accounts on one Wi-Fi read a CV in the same minute | Nobody is blocked by the others |
+| After the re-test, open `/path` and the dashboard | Gaps and next step use the newest scores |
+| Search "driver" and "engineer" on the role page | Common jobs come first, not "Engineering Teachers" |
+| Force a crash on a page | Our own error page with "Try again" |
+
+### Webcam check (switched off)
+
+Set `WEBCAM_CHECK_OPEN` in `lib/assessment/webcam.ts` to true on your own computer, then:
+
+| Do | Expect |
+|---|---|
+| Tick the box: allow, block, no camera, camera used by another app | A clear message. The test starts normally each time |
+| Choose "Allow this time", start the test | No second question. Tab switches stay 0 |
+| No face, then two faces, for 10 seconds | A message after about 8 seconds. It goes away with one face |
+| Turn off, submit, time up, back button, menu link, hidden tab | The camera light goes off. It comes back only when the tab is visible again |
+| Network and console | Only our own server, and nothing about faces in the submit. No model loads before the test. No CSP errors |
+| Keyboard and screen reader | Focus is right after "Turn off". Each message is read once |
+| Start a second test | The box is not ticked |
+| A slow phone, Firefox, Safari | Typing stays smooth |
+
+Keep `@mediapipe/tasks-vision` at 0.10.35: 1.5.0 sends usage numbers to Google.
 
 ### Known limits
 
@@ -708,18 +744,33 @@ Still open: a written answer on which the AI provider always fails is retried wi
 - **Coach:** the free model can still give a point away in words, or a result that is also in the task. Our code catches numbers and code of the solution.
 - **Bangla interview answers:** tried on very few. `npm run check:interview -- --ai` runs 8 more, and shares the 5 requests a minute with learners.
 - **Quick checks:** a question that does not match its right answer can still get through.
-- **Prepared questions:** 765 of 4,944 choice questions have answers of very uneven length. An AI pass is about 177 requests, an hour at 3 a minute. A person must look at the changes.
-- **`/pricing`:** a hydration warning about the Monthly/Yearly switch, cause unknown. The switch works.
+- **Prepared questions:** 765 of 4,944 choice questions got new answer options on 25 Dec 2026, because the length gave the answer away. A person has not read them all.
+- **`/pricing`:** the hydration warning came from the order of styles on the Monthly/Yearly switch. Fixed in `ea7f4e6`, not checked in Chrome.
 - **"The AI is busy" in the coach:** did not come up in Chrome.
+
+### Role search by meaning (switched off)
+
+When no job title matches the typed words, AI looks for the closest jobs. No such model is free: `openai/text-embedding-3-small` costs $0.02 per million tokens, and all 922 roles are about 175,000 tokens. Without it, 11 of the 70 hardest test searches find nothing. How well it works, also in Bangla, is not tested.
+
+1. `npm run eval:search -- --meaning`, then again with `--blind`: shows what it finds, and costs under a cent. Set `MIN_ALIKE` in `lib/roles/meaning-text.ts` from the scores.
+2. `node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON scripts/seed-role-meaning.mjs --confirm-production`
+3. Approve the text on `/privacy`, set `MEANING_SEARCH_OPEN` to true and release.
+4. In Chrome, search for a job in other words. "These may be close" is shown above the list.
 
 ### After the release
 
-For the owner, from `obhash/`, after the new code is live. Make a Neon backup branch first.
+For the owner, from `obhash/`. Make a Neon backup branch first.
+
+**Before the new code goes live:** nothing. The three new migrations were run on production on 25 Dec 2026.
+
+**After it is live:**
 
 1. `node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON scripts/seed-tests.mjs --confirm-production`: puts the six reworded questions live (L25, and a15, b15, a16, b16). Run it while nobody has a Junior Data Analyst test open. The old ones are retired, and saved results stay.
 2. `node scripts/review-lessons.mjs rewrite conflict-resolution --confirm-production`: AI rewrites these lessons with customers and coworkers (L14).
 3. `node scripts/review-lessons.mjs rewrite ticketing-tools --confirm-production`: the same for ticketing.
 4. `node scripts/review-lessons.mjs rewrite customer-communication --confirm-production`: the same for the lessons with "space provided" and the quick check that does not match.
 5. Only that quick check, instead of number 4: `node scripts/review-lessons.mjs recheck 01a2a79e-7468-74d6-acb0-91671d2cb538 --confirm-production`
+6. `node scripts/seed-links.mjs --confirm-production`: loads the 84 learning links.
+7. `npm run db:seed:questions -- --confirm-production`: loads the new questions and the difficulty of every question. It skips a role that a learner already took, and names it. If Customer Support is skipped, decide first what to do with those tests.
 
 Finished lessons stay done. Then repeat D1.9, X6.15 and the photos on `/docs#team` on the live site.

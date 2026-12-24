@@ -5,7 +5,7 @@ import { Check, FileText, Loader2, Upload, X } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
 import { CV_ACCEPT, CvReadError, MAX_CV_BYTES, extractCvText, stripContacts } from "@/lib/cv/extract-text";
-import { CV_CONSENT_LABEL, CV_CONSENT_NOTE, CV_KEEP_LABEL, CV_KEEP_NOTE, CV_SENSITIVE_NOTE } from "@/lib/cv/consent";
+import { CV_CONSENT_LABEL, CV_CONSENT_NOTE, CV_KEEP_LABEL, CV_KEEP_NOTE, CV_KEEP_VERSION, CV_SENSITIVE_NOTE } from "@/lib/cv/consent";
 import { giveCvConsent } from "@/lib/profile/sync";
 import { useLearnerStore } from "@/store/client/learner-store";
 import type { CvResult } from "@/app/api/cv/route";
@@ -189,7 +189,7 @@ export function CvReader({
 /** Uploads the original file to private storage. Never throws: null when it can't be kept. */
 async function keepFile(file: File): Promise<CvFile | null> {
   try {
-    const res = await fetch("/api/cv/file", { method: "POST", headers: { "x-cv-consent": "yes", "x-age-confirmed": useLearnerStore.getState().ageConfirmed ? "yes" : "no" }, body: file });
+    const res = await fetch("/api/cv/file", { method: "POST", headers: { "x-cv-consent": "yes", "x-keep-version": CV_KEEP_VERSION, "x-age-confirmed": useLearnerStore.getState().ageConfirmed ? "yes" : "no" }, body: file });
     if (!res.ok) return null;
     const d = await res.json();
     return { pathname: d.pathname, name: file.name.slice(0, 120), size: d.size, type: d.type, uploadedAt: d.uploadedAt };
@@ -198,9 +198,9 @@ async function keepFile(file: File): Promise<CvFile | null> {
   }
 }
 
-/** Removes a file that was replaced or never saved. Fire and forget: "Delete CV data" removes any that are left. */
+/** Removes a file that was replaced or never saved; the server keeps it if the saved profile uses it. Fire and forget: "Delete CV data" removes any that are left. */
 export function forgetFile(f: CvFile | null) {
-  if (f) fetch(`/api/cv/file?p=${encodeURIComponent(f.pathname)}`, { method: "DELETE" }).catch(() => {});
+  if (f) fetch(`/api/cv/file?p=${encodeURIComponent(f.pathname)}&unsaved=1`, { method: "DELETE", keepalive: true }).catch(() => {});
 }
 
 /** Onboarding step: read the CV, then review every skill before anything is saved. */
@@ -257,7 +257,7 @@ export function CvStep({ onDone, onSkip, result, setResult }: { onDone: (r: CvRe
           ))}
         </ul>
         <div className="flex flex-col-reverse gap-3 sm:flex-row">
-          <Button type="button" variant="outline" size="lg" className="h-11" onClick={() => setResult(null)}>Try another CV</Button>
+          <Button type="button" variant="outline" size="lg" className="h-11" onClick={() => { forgetFile(result.file); setResult(null); }}>Try another CV</Button>
           <Button type="button" size="lg" className="h-11 sm:px-8" disabled={!kept && result.skills.length > 0} onClick={() => onDone(result)}>
             {result.skills.length ? <>Keep {kept} skill{kept === 1 ? "" : "s"} and continue</> : "Continue"}
           </Button>

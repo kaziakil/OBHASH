@@ -10,10 +10,10 @@
    "difficulty": 2,
    "prompt": "While analyzing geophysical sensor data for subtle gravity anomalies, what must you remove before interpreting subsurface structure?",
    "options": [
-    "The first ten lines of the computer operating manual",
-    "Known background trends",
-    "All measurements taken during even-numbered days",
-    "The unit labels printed inside the data file header"
+    "The strongest readings in the survey",
+    "The known background trends and drift",
+    "The readings from the edges of the grid",
+    "The small changes between stations"
    ],
    "answerIndex": 1,
    "explanation": "Filtering out drift and background trends isolates real physical anomalies.",
@@ -27,10 +27,10 @@
    "difficulty": 3,
    "prompt": "You examine spatial magnetic field readings collected across a survey grid and notice one single extreme spike. What should you do first?",
    "options": [
-    "Delete the entire survey dataset and start next year",
-    "Smooth the whole map until all real peaks vanish",
-    "Check instrument logs",
-    "Publish the spike immediately as a major new discovery"
+    "Replace it with the average of its neighbors",
+    "Report it as a buried metal object",
+    "Check the instrument logs for a fault",
+    "Repeat the whole survey from the start"
    ],
    "answerIndex": 2,
    "explanation": "Verifying hardware glitches or local interference prevents false conclusions.",
@@ -44,10 +44,10 @@
    "difficulty": 1,
    "prompt": "When writing a physics paper for a peer-reviewed journal, why present key derivations concisely or move long algebra to an appendix?",
    "options": [
-    "Hides whether the final equation is actually dimensionally right",
-    "Improves readability",
-    "Allows you to skip citing the foundational theory papers",
-    "Reduces the accuracy of the reported final results"
+    "It avoids questions from reviewers",
+    "It makes the main argument easier to follow",
+    "It removes the need for citations",
+    "It proves the result is correct"
    ],
    "answerIndex": 1,
    "explanation": "Concise presentation keeps the main scientific argument easy to follow.",
@@ -61,10 +61,10 @@
    "difficulty": 2,
    "prompt": "During a conference presentation on particle detector results, what helps the audience trust your measurement?",
    "options": [
-    "Using bright flashing transitions between every slide",
-    "Omitting axis units so the graph looks cleaner",
-    "Reading raw terminal logs aloud for twenty minutes",
-    "Clear error bars"
+    "A curve smoothed to hide the scatter",
+    "A list of every detector part used",
+    "A result with many decimal places",
+    "Clear error bars on the data"
    ],
    "answerIndex": 3,
    "explanation": "Visible uncertainties demonstrate rigor and experimental honesty.",
@@ -95,10 +95,10 @@
    "difficulty": 3,
    "prompt": "In an experiment measuring voltage across a resistor, you collect 20 repeated readings with slight random scatter. What reports the central value best?",
    "options": [
-    "The single highest reading recorded during the afternoon",
-    "Mean with uncertainty",
-    "The difference between the first and last timestamp",
-    "The alphabetical order of the cable colors used"
+    "The highest reading with its time",
+    "The mean with its uncertainty",
+    "The last reading with its units",
+    "The range with its two end values"
    ],
    "answerIndex": 1,
    "explanation": "A mean paired with standard deviation or standard error quantifies reliability.",
@@ -113,9 +113,9 @@
    "prompt": "In Python, you need to numerically solve a system of linear equations representing coupled oscillators. Which module is standard?",
    "options": [
     "numpy.linalg",
-    "turtle for drawing simple vector lines on a screen",
-    "random for generating uniform coin flip integers",
-    "json for formatting plain text configuration files"
+    "matplotlib.pyplot",
+    "numpy.random",
+    "numpy.fft"
    ],
    "answerIndex": 0,
    "explanation": "numpy.linalg provides fast, reliable linear algebra solvers.",
@@ -129,10 +129,10 @@
    "difficulty": 2,
    "prompt": "You write a Python simulation running thousands of Monte Carlo trials to estimate uncertainty propagation. Why set a fixed random seed?",
    "options": [
-    "Makes the simulation run ten times faster on CPU",
-    "Removes all statistical error from the final average",
-    "Ensures reproducibility",
-    "Guarantees the result matches any textbook formula"
+    "To make the simulation run faster",
+    "To remove the statistical error",
+    "To get the same random draws each run",
+    "To use fewer trials for the same accuracy"
    ],
    "answerIndex": 2,
    "explanation": "A fixed seed lets anyone regenerate the exact same sequence of random draws.",
@@ -147,9 +147,9 @@
    "prompt": "In MATLAB, which command computes eigenvalues and eigenvectors of a square matrix representing a physical system?",
    "options": [
     "eig",
-    "mean to calculate the average of a single row vector",
-    "plot to draw a two-dimensional curve on a figure",
-    "title to add descriptive text above a chart window"
+    "det",
+    "inv",
+    "rank"
    ],
    "answerIndex": 0,
    "explanation": "eig solves the standard eigenvalue problem for matrices.",
@@ -163,10 +163,10 @@
    "difficulty": 3,
    "prompt": "When optimizing a slow MATLAB simulation loop over a million data points, what coding change usually speeds it up most?",
    "options": [
-    "Add extra print statements inside every loop iteration",
-    "Change the variable names to longer descriptive words",
-    "Vectorize operations",
-    "Save the entire workspace to disk after every step"
+    "Shorten the variable names",
+    "Grow the array inside the loop",
+    "Use vectorized array operations",
+    "Save results after each step"
    ],
    "answerIndex": 2,
    "explanation": "Vectorization replaces slow interpreted loops with fast array operations.",
@@ -180,9 +180,9 @@
    "difficulty": 1,
    "prompt": "According to Newton's second law, if you double the net force on an object of fixed mass, how does its acceleration change?",
    "options": [
-    "It drops to half of the original value immediately",
-    "It stays completely unchanged regardless of force",
-    "It increases by a factor of four automatically",
+    "It halves",
+    "It stays the same",
+    "It quadruples",
     "It doubles"
    ],
    "answerIndex": 3,
@@ -197,10 +197,10 @@
    "difficulty": 2,
    "prompt": "What physical quantity is conserved in an isolated system when no external net force acts on colliding objects?",
    "options": [
-    "Total surface color of the two colliding spheres",
-    "Temperature of the surrounding room air outside",
-    "Physical volume of the empty laboratory chamber",
-    "Total momentum"
+    "Total kinetic energy",
+    "Velocity of each object",
+    "Momentum of each object",
+    "Total linear momentum"
    ],
    "answerIndex": 3,
    "explanation": "Linear momentum is conserved when external net forces are absent.",
@@ -214,10 +214,10 @@
    "difficulty": 2,
    "prompt": "Two vectors are perpendicular to each other in three-dimensional space. What is their dot product?",
    "options": [
-    "One divided by the length of the first vector",
-    "Equal to the sum of both vector magnitudes",
+    "One",
+    "Minus one",
     "Zero",
-    "Negative infinity regardless of vector length"
+    "Infinity"
    ],
    "answerIndex": 2,
    "explanation": "The dot product depends on cos(90 degrees), which equals zero.",
@@ -231,10 +231,10 @@
    "difficulty": 3,
    "prompt": "What is the derivative of a particle's position function with respect to time?",
    "options": [
-    "Total distance traveled since the start of the year",
+    "Total distance traveled",
     "Instantaneous velocity",
-    "Average temperature along the entire curved path",
-    "Constant mass of the moving object inside space"
+    "Instantaneous acceleration",
+    "Average speed overall"
    ],
    "answerIndex": 1,
    "explanation": "Velocity measures the rate of change of position over time.",
@@ -248,10 +248,10 @@
    "difficulty": 1,
    "prompt": "Before trusting a surprising experimental physics result, what quick sanity check catches formula mistakes immediately?",
    "options": [
-    "Dimensional analysis",
-    "Changing the font size inside the lab spreadsheet",
-    "Running the simulation on a different color monitor",
-    "Rounding every measured constant to the nearest hundred"
+    "Checking that the units match",
+    "Averaging more repeated readings",
+    "Running the same formula again",
+    "Adding more decimal places to it"
    ],
    "answerIndex": 0,
    "explanation": "Checking that both sides share the same physical units detects algebraic errors.",

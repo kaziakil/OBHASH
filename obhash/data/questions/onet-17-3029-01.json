@@ -10,10 +10,10 @@
    "difficulty": 2,
    "prompt": "On an ultrasonic A-scan screen, a strong echo appears halfway between the initial pulse and the back-wall echo. What does it likely mean?",
    "options": [
-    "The part is completely solid with no reflections anywhere inside the metal",
+    "A thicker back wall",
     "An internal flaw",
-    "The display battery is running low and dimming the right half of the screen",
-    "The couplant gel on the outside surface has warmed up to room temperature"
+    "A lack of couplant",
+    "A sound, clear part"
    ],
    "answerIndex": 1,
    "explanation": "An echo before the back wall usually indicates an internal discontinuity.",
@@ -28,9 +28,9 @@
    "prompt": "During a radiographic weld inspection, a dark, round, sharply defined spot shows inside the weld bead. What is a common cause?",
    "options": [
     "Gas porosity",
-    "Normal base metal thickness showing cleanly on the exposed film",
-    "An extra layer of protective paint sprayed onto the outside of the pipe",
-    "A slight scratch on the wooden desk used to review the inspection folder"
+    "Tungsten inclusion",
+    "Extra weld metal",
+    "Long narrow crack"
    ],
    "answerIndex": 0,
    "explanation": "Porosity absorbs less radiation, leaving dark round spots on radiographs.",
@@ -45,9 +45,9 @@
    "prompt": "Why do inspectors apply couplant gel before placing an ultrasonic transducer on a steel plate?",
    "options": [
     "To transmit sound into the metal",
-    "To keep the transducer handle from sliding out of the inspector's glove",
-    "To clean thick rust flakes off the bottom side of the steel plate",
-    "To cool down the electronic cable running back to the flaw detector"
+    "To make small flaws show in color",
+    "To protect the plate from rust",
+    "To slow the sound in the metal"
    ],
    "answerIndex": 0,
    "explanation": "Air blocks ultrasonic waves, so couplant bridges the gap into the material.",
@@ -62,9 +62,9 @@
    "prompt": "In magnetic particle testing, why do inspectors apply magnetization in two directions roughly 90 degrees apart?",
    "options": [
     "To find cracks in any orientation",
-    "Because testing only one direction turns the steel part permanently soft",
-    "So the fluorescent powder glows twice as bright under the black light",
-    "To shorten the time required to wipe the oil off the weld surface afterward"
+    "To remove magnetism left in the part",
+    "To make the particles stick for longer",
+    "To measure how deep each crack is"
    ],
    "answerIndex": 0,
    "explanation": "Defects show best when they cut across the magnetic field lines.",
@@ -79,9 +79,9 @@
    "prompt": "Before measuring steel pipe wall thickness ultrasonically, what must you verify about the instrument setting?",
    "options": [
     "Correct material sound velocity",
-    "The serial number stamped onto the steel pipe's shipping crate",
-    "The color of the safety helmet worn by the crane operator outside",
-    "Whether the break room thermostat is set to cool or heat mode"
+    "Correct magnetic field strength",
+    "Correct penetrant dwell time",
+    "Correct film exposure time"
    ],
    "answerIndex": 0,
    "explanation": "Sound travels at different speeds in different materials, directly affecting thickness math.",
@@ -95,9 +95,9 @@
    "difficulty": 3,
    "prompt": "When checking surface temperature on an insulated tank during thermal testing, why might readings differ from bare metal?",
    "options": [
-    "Insulated tanks always weigh less than bare metal tanks of equal size",
-    "Infrared cameras only measure temperatures on sunny outdoor afternoons",
-    "Bare metal reflects gravity waves that distort the digital battery meter",
+    "Different sound velocity",
+    "Different magnetic strength",
+    "Different electrical charge",
     "Different surface emissivity"
    ],
    "answerIndex": 3,
@@ -146,10 +146,10 @@
    "difficulty": 2,
    "prompt": "Why does dye penetrant testing work well on non-porous aluminum parts but poorly on rough porous coatings?",
    "options": [
-    "Aluminum parts are magnetic and pull the red dye straight into cracks",
-    "Non-porous surfaces absorb twice as much developer powder during drying",
+    "Porous surfaces repel all dye",
+    "Porous surfaces are magnetic",
     "Porous surfaces trap false dye",
-    "Rough coatings completely block visible room light from hitting the part"
+    "Porous surfaces have no cracks"
    ],
    "answerIndex": 2,
    "explanation": "Porous surfaces hold background dye everywhere, masking real flaws.",
@@ -163,10 +163,10 @@
    "difficulty": 3,
    "prompt": "What does the acoustic impedance mismatch between steel and air cause during ultrasonic testing?",
    "options": [
-    "The sound wave speeds up dramatically and vanishes out the back wall",
-    "The transducer cable turns hot enough to melt the outer rubber jacket",
+    "Full sound transmission",
+    "Faster sound travel in steel",
     "Strong sound reflection",
-    "The screen freezes until the inspector presses the reset button twice"
+    "Higher probe frequency"
    ],
    "answerIndex": 2,
    "explanation": "A large impedance mismatch reflects nearly all ultrasound at a crack or air gap.",
@@ -180,10 +180,10 @@
    "difficulty": 1,
    "prompt": "A pipe has a nominal wall of 10.0 mm and ultrasonic testing measures 8.5 mm. How much wall was lost?",
    "options": [
-    "2.5 mm because ultrasound always adds one extra millimeter of surface error",
-    "18.5 mm since you must add nominal and measured thickness together",
+    "2.5 mm",
+    "18.5 mm",
     "1.5 mm",
-    "0.5 mm because half of the loss is always ignored in field reports"
+    "0.5 mm"
    ],
    "answerIndex": 2,
    "explanation": "Subtracting 8.5 mm from 10.0 mm equals 1.5 mm of wall loss.",
@@ -197,10 +197,10 @@
    "difficulty": 2,
    "prompt": "An inspection grid covers 6 rows by 5 columns on a tank wall. How many test points are there?",
    "options": [
-    "11 test points because adding rows and columns gives the total grid",
+    "11 test points",
     "30 test points",
-    "25 test points since the first row is normally skipped during inspection",
-    "36 test points because tank grids always add one extra row automatically"
+    "22 test points",
+    "36 test points"
    ],
    "answerIndex": 1,
    "explanation": "Multiplying 6 rows times 5 columns equals 30 test points.",
@@ -231,10 +231,10 @@
    "difficulty": 3,
    "prompt": "During liquid penetrant inspection, why is proper dwell time important before wiping off excess penetrant?",
    "options": [
-    "So the painted surface has extra time to change color under bright light",
-    "Because excess penetrant evaporates instantly if left on for less than an hour",
-    "Allows dye to enter tight flaws",
-    "To make the developer powder stick thicker on the outside edge of the plate"
+    "It allows the part to cool down",
+    "It allows the developer to dry",
+    "It allows dye to enter tight flaws",
+    "It allows dye to harden on the surface"
    ],
    "answerIndex": 2,
    "explanation": "Adequate dwell time lets capillary action pull penetrant into open cracks.",
@@ -248,9 +248,9 @@
    "difficulty": 1,
    "prompt": "When writing an ultrasonic inspection report for a weld, what should always accompany a flaw indication?",
    "options": [
-    "A casual note saying the weld looks slightly suspicious near the middle",
-    "Only the initials of the welder without any measurement numbers",
-    "A blank diagram with no reference point or probe orientation listed",
+    "Welder, shift, and weather",
+    "Probe brand, cable, and gel",
+    "Weld color, shine, and finish",
     "Location, size, and depth"
    ],
    "answerIndex": 3,
@@ -265,10 +265,10 @@
    "difficulty": 2,
    "prompt": "Why should you record the exact probe frequency and calibration block ID in every NDT report?",
    "options": [
-    "Because longer reports always earn faster approval from the front office",
+    "For a stronger echo signal",
     "For traceability and repeatability",
-    "So the software automatically changes the screen background color to blue",
-    "To remind the next shift which parking spot to use outside the lab"
+    "For a shorter inspection time",
+    "For proof that the weld is sound"
    ],
    "answerIndex": 1,
    "explanation": "Recording equipment setup ensures another inspector can repeat and verify the test.",

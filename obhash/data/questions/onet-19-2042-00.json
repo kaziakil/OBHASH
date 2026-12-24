@@ -10,10 +10,10 @@
    "difficulty": 2,
    "prompt": "When starting research on an unfamiliar sedimentary basin, why review peer-reviewed geological literature first?",
    "options": [
-    "To avoid collecting any real field samples ever",
-    "Builds on prior work",
-    "To copy another author's map word for word",
-    "To skip checking rock types on the ground"
+    "To replace the need for new field work",
+    "To build on what is already known about the area",
+    "To confirm the result you hope to find",
+    "To choose one paper and follow its map"
    ],
    "answerIndex": 1,
    "explanation": "Prior studies reveal known stratigraphy, methods, and unresolved questions.",
@@ -27,10 +27,10 @@
    "difficulty": 3,
    "prompt": "You find two recent journal articles with conflicting age dates for the same volcanic ash layer. What should you do?",
    "options": [
-    "Pick whichever paper has more colorful cover art",
-    "Compare their methods",
-    "Ignore both dates and guess a round number",
-    "Only trust the shorter article without checking data"
+    "Use the average of the two dates",
+    "Compare how each date was measured",
+    "Use the date from the newer article",
+    "Use the date with more decimal places"
    ],
    "answerIndex": 1,
    "explanation": "Methodological differences like sample prep or calibration often explain discrepancies.",
@@ -44,10 +44,10 @@
    "difficulty": 1,
    "prompt": "You finish a field mapping study of a fault zone and write a technical report. What belongs in the executive summary?",
    "options": [
-    "Complete raw GPS coordinate tables spanning fifty pages",
-    "Personal notes about camping food and weather",
-    "Key findings and risks",
-    "An alphabetical list of every hammer brand used"
+    "The full list of field measurements",
+    "The step-by-step mapping method",
+    "The main findings and the risks they point to",
+    "The history of earlier maps of the area"
    ],
    "answerIndex": 2,
    "explanation": "Decision-makers need core conclusions and implications immediately up front.",
@@ -78,10 +78,10 @@
    "difficulty": 2,
    "prompt": "When sharing landslide hazard research with local homeowners, what communication approach works best?",
    "options": [
-    "Dense stratigraphic jargon with zero definitions",
-    "Unedited raw computer code from the slope model",
-    "Fifty-page technical appendices printed in small text",
-    "Plain language maps"
+    "Scientific papers with the full data",
+    "Technical maps with standard rock codes",
+    "Short notices that a study was finished",
+    "Simple maps in plain language"
    ],
    "answerIndex": 3,
    "explanation": "Accessible language and clear visuals help communities act safely.",
@@ -95,10 +95,10 @@
    "difficulty": 3,
    "prompt": "A city planner asks whether a published rock-fall study means their road is completely safe. How should you reply?",
    "options": [
-    "Promise zero rock-falls will ever occur again",
-    "Tell them geology maps never contain uncertainty",
-    "Explain limits and risk",
-    "Refuse to discuss anything outside academic journals"
+    "Say yes, because the study was peer reviewed",
+    "Say no, because any road near rock is unsafe",
+    "Explain the study's limits and the remaining risk",
+    "Say yes, if no rock has fallen there this year"
    ],
    "answerIndex": 2,
    "explanation": "Communicating probabilities and limitations supports sound planning.",
@@ -112,10 +112,10 @@
    "difficulty": 1,
    "prompt": "In Excel, you have 250 rock core assay measurements and want to quickly find the average gold grade per drill hole. Which tool helps?",
    "options": [
-    "Manually averaging rows with a desk calculator",
-    "Changing font colors for each drill hole name",
-    "PivotTable",
-    "Deleting rows until only one hole remains"
+    "Goal Seek",
+    "Text to Columns",
+    "A PivotTable",
+    "Data validation"
    ],
    "answerIndex": 2,
    "explanation": "PivotTables group and summarize large geochemical datasets rapidly.",
@@ -129,10 +129,10 @@
    "difficulty": 2,
    "prompt": "You want to plot rock porosity versus permeability on an Excel chart to inspect their relationship. Which chart type fits best?",
    "options": [
-    "Pie chart dividing total porosity into colored slices",
-    "Radar chart linking random sample ID numbers",
-    "Stacked bar chart of unrelated sample dates",
-    "Scatter plot"
+    "A pie chart",
+    "A histogram",
+    "A stacked bar chart",
+    "A scatter plot"
    ],
    "answerIndex": 3,
    "explanation": "Scatter plots reveal correlations and outliers between two numeric variables.",
@@ -163,10 +163,10 @@
    "difficulty": 3,
    "prompt": "Your PowerPoint presentation contains complex geochemical plots for an exploration team. What should the slide title state?",
    "options": [
-    "Main takeaway",
-    "Just the generic single word 'Data' alone",
-    "The exact file name saved on your laptop",
-    "The date you installed the charting software"
+    "The main point that the plot shows",
+    "The names of the two plotted axes",
+    "The name of the lab that ran the tests",
+    "The type of chart on the slide"
    ],
    "answerIndex": 0,
    "explanation": "Action titles focus the audience immediately on what the plot proves.",
@@ -180,10 +180,10 @@
    "difficulty": 1,
    "prompt": "On a topographic map, closely spaced contour lines across a hillside indicate what physical feature?",
    "options": [
-    "A completely flat valley floor with calm water",
-    "A deep underground cave filled with gas",
-    "An official boundary line between two counties",
-    "Steep slope"
+    "A flat plain",
+    "A gentle slope",
+    "A round hilltop",
+    "A steep slope"
    ],
    "answerIndex": 3,
    "explanation": "Rapidly changing elevation packs contour lines tightly together.",
@@ -215,9 +215,9 @@
    "prompt": "A tilted sedimentary rock bed dips 30 degrees downward from horizontal. If you measure 100 meters along the bed, what is the vertical drop?",
    "options": [
     "50 meters",
-    "100 meters by ignoring the tilt angle completely",
-    "86.6 meters by using cosine instead of sine",
-    "30 meters by copying the degree number directly"
+    "57.7 meters",
+    "86.6 meters",
+    "30 meters"
    ],
    "answerIndex": 0,
    "explanation": "Vertical drop equals distance times sin(30 degrees), which is 50 meters.",
@@ -231,10 +231,10 @@
    "difficulty": 3,
    "prompt": "A geological map has a scale of 1 to 50,000. How many actual meters on the ground does 2 centimeters on the map represent?",
    "options": [
-    "100 meters by dropping one zero too many",
-    "500 meters by using only one centimeter distance",
+    "100 meters",
+    "2,500 meters",
     "1,000 meters",
-    "10,000 meters by multiplying by five hundred"
+    "10,000 meters"
    ],
    "answerIndex": 2,
    "explanation": "Two cm times 50,000 equals 100,000 cm, or 1,000 meters.",
@@ -248,10 +248,10 @@
    "difficulty": 1,
    "prompt": "You read a geotechnical report noting soils are 'moderately weathered and fractured.' What does this imply for slope stability?",
    "options": [
-    "The rock is completely unbreakable solid granite",
-    "Reduced rock strength",
-    "Water cannot penetrate anywhere into the ground",
-    "The slope needs zero inspection after heavy rain"
+    "The slope is as strong as fresh rock",
+    "The slope is weaker and may fail more easily",
+    "The slope is stable, as cracks let water drain",
+    "The slope has already failed and is now safe"
    ],
    "answerIndex": 1,
    "explanation": "Weathering and fractures weaken rock and allow water infiltration.",

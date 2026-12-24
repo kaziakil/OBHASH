@@ -10,10 +10,10 @@
    "difficulty": 2,
    "prompt": "You are formulating a new coating formula to dry faster without cracking. Which approach tests one change cleanly?",
    "options": [
-    "Vary one factor",
-    "Change resin, solvent, and catalyst amounts at the exact same time",
-    "Skip baseline drying tests and ship the first batch directly",
-    "Mix leftover waste liquids until the texture looks thick"
+    "Vary one factor and keep the rest fixed",
+    "Vary the resin and solvent together",
+    "Vary one factor on a different surface each time",
+    "Vary all factors a little in each trial"
    ],
    "answerIndex": 0,
    "explanation": "Changing one variable at a time isolates what actually improves performance.",
@@ -27,10 +27,10 @@
    "difficulty": 3,
    "prompt": "A production batch reacts too slowly at room temperature. What addition speeds up the reaction without being consumed?",
    "options": [
-    "Extra inert packaging foam around the outside tank",
-    "Cold tap water poured directly into the heated jacket",
-    "A darker color dye added strictly for appearance",
-    "Suitable catalyst"
+    "An extra amount of one reactant",
+    "A suitable inhibitor for the reaction",
+    "A larger volume of solvent",
+    "A suitable catalyst for the reaction"
    ],
    "answerIndex": 3,
    "explanation": "Catalysts lower activation energy and speed up reactions without being used up.",
@@ -44,10 +44,10 @@
    "difficulty": 1,
    "prompt": "You need to identify unknown organic functional groups inside a liquid sample quickly. Which instrument fits best?",
    "options": [
-    "Standard kitchen scale measuring total bottle weight",
-    "Simple plastic ruler checking liquid depth in a beaker",
-    "Infrared spectrometer",
-    "Glass mercury thermometer checking room air temperature"
+    "A pH meter with a glass probe",
+    "A melting point apparatus",
+    "An infrared (IR) spectrometer",
+    "A digital density meter"
    ],
    "answerIndex": 2,
    "explanation": "Infrared spectroscopy detects characteristic bond vibrations of functional groups.",
@@ -61,10 +61,10 @@
    "difficulty": 2,
    "prompt": "When analyzing an unknown white powder by titration, why add an indicator dye before dripping in titrant?",
    "options": [
-    "To freeze the liquid solid inside the glass flask",
-    "Signals endpoint",
-    "To neutralize the glass wall of the stirring rod",
-    "To increase the boiling point of the sample dramatically"
+    "It speeds up the reaction in the flask",
+    "It signals the endpoint by changing color",
+    "It keeps the pH steady while you add titrant",
+    "It helps the powder dissolve in water"
    ],
    "answerIndex": 1,
    "explanation": "Indicators change color near the equivalence point so you know when to stop.",
@@ -78,10 +78,10 @@
    "difficulty": 2,
    "prompt": "During quality testing of a finished detergent batch, one sample shows an off-spec pH. What should you do first?",
    "options": [
-    "Approve the entire batch quickly to meet shipping targets",
-    "Dilute the label text so buyers miss the number",
-    "Pour the sample back into the clean storage drum",
-    "Hold and retest"
+    "Add acid or base to the batch to correct it",
+    "Release the batch if other samples passed",
+    "Discard the whole batch straight away",
+    "Hold the batch and retest it for pH first"
    ],
    "answerIndex": 3,
    "explanation": "Quarantining and retesting confirms whether the issue is real before release.",
@@ -95,10 +95,10 @@
    "difficulty": 3,
    "prompt": "You test raw solvent purity before starting synthesis. Why compare the measured boiling point against a reference standard?",
    "options": [
-    "To make the glass thermometer appear much brighter",
-    "Detects impurities",
-    "To shorten the cleaning schedule for the lab floor",
-    "To replace the need for wearing safety goggles"
+    "To find how fast the solvent will react",
+    "To detect impurities in the solvent",
+    "To measure how much solvent is left",
+    "To choose the best reaction temperature"
    ],
    "answerIndex": 1,
    "explanation": "Impurities typically alter boiling point range compared to pure solvent.",
@@ -146,10 +146,10 @@
    "difficulty": 2,
    "prompt": "When presenting a new polymer formulation in PowerPoint to factory engineers, what should the key slide highlight?",
    "options": [
-    "Performance gains",
-    "Ten paragraphs copied verbatim from raw lab notebooks",
-    "Tiny screenshots of unreadable spreadsheet error logs",
-    "Decorative clip art unrelated to chemical processing"
+    "The gains in performance and output",
+    "The full list of raw test readings",
+    "The history of polymer research",
+    "The names of all lab methods we used"
    ],
    "answerIndex": 0,
    "explanation": "Engineers focus on measurable improvements and practical production impact.",
@@ -163,10 +163,10 @@
    "difficulty": 3,
    "prompt": "Your PowerPoint safety slide covers handling a flammable solvent. How should key precautions be displayed?",
    "options": [
-    "One dense block of small yellow text on white",
-    "Hidden inside a quiet audio clip with no captions",
-    "Replaced with random cartoon jokes about lab fires",
-    "Short clear bullets"
+    "As one full paragraph from the data sheet",
+    "As small footnotes under a large photo",
+    "As spoken remarks that are not on the slide",
+    "As short, clear bullet points in large text"
    ],
    "answerIndex": 3,
    "explanation": "Concise, high-contrast bullets make safety steps easy to remember.",
@@ -180,10 +180,10 @@
    "difficulty": 1,
    "prompt": "What happens to the rate of most chemical reactions when you increase the temperature of the reactants?",
    "options": [
-    "It increases",
-    "It drops immediately to zero until cooled down",
-    "It stays completely fixed regardless of heat energy",
-    "It converts all liquid reactants into solid ice"
+    "It increases, as molecules collide harder",
+    "It decreases, as molecules spread out",
+    "It stays the same unless a catalyst is added",
+    "It increases only if a gas is present"
    ],
    "answerIndex": 0,
    "explanation": "Higher temperature gives molecules more energy for effective collisions.",
@@ -197,10 +197,10 @@
    "difficulty": 2,
    "prompt": "In an acid-base neutralization reaction, what are the two typical products formed?",
    "options": [
-    "Pure metallic iron and solid carbon dioxide blocks",
-    "Insoluble mineral oil and heavy plastic beads",
+    "Salt and hydrogen gas",
+    "Oxygen and water",
     "Salt and water",
-    "Oxygen gas and bright yellow sulfur crystals"
+    "Carbon dioxide and salt"
    ],
    "answerIndex": 2,
    "explanation": "Acids and bases react to yield a salt and water.",
@@ -214,10 +214,10 @@
    "difficulty": 2,
    "prompt": "You need 500 mL of a 1 molar solution starting from a 5 molar stock solution. How much stock is required?",
    "options": [
-    "50 mL by dividing the final volume by ten",
+    "50 mL",
     "100 mL",
-    "250 mL by splitting the total volume in half",
-    "1000 mL by doubling the required final volume"
+    "250 mL",
+    "400 mL"
    ],
    "answerIndex": 1,
    "explanation": "Using C1V1 equals C2V2 gives 5 times V1 equals 500, so V1 is 100 mL.",
@@ -231,10 +231,10 @@
    "difficulty": 3,
    "prompt": "A synthesis yields 18 grams of product when the theoretical maximum yield is 24 grams. What is the percent yield?",
    "options": [
-    "25 percent by subtracting the actual from maximum",
-    "50 percent by dividing the actual yield in half",
+    "25 percent",
+    "60 percent",
     "75 percent",
-    "133 percent by reversing the numerator and bottom"
+    "133 percent"
    ],
    "answerIndex": 2,
    "explanation": "18 divided by 24 equals 0.75, or 75 percent.",
@@ -248,10 +248,10 @@
    "difficulty": 1,
    "prompt": "Before scaling up a laboratory synthesis to a larger reactor, why run a small intermediate pilot batch?",
    "options": [
-    "To eliminate the need for any written safety rules",
-    "To double the amount of raw material wasted",
-    "To avoid checking the purity of the final product",
-    "Finds scale issues"
+    "To make enough product for the first customers",
+    "To prove the lab reaction needs no more checks",
+    "To raise the maximum yield in theory",
+    "To find scale problems such as poor heat control"
    ],
    "answerIndex": 3,
    "explanation": "Pilot batches reveal heat transfer, mixing, and safety issues early.",
@@ -265,10 +265,10 @@
    "difficulty": 2,
    "prompt": "Why must every chemical sample container in the lab be clearly labeled immediately after filling?",
    "options": [
-    "Prevents mix-ups",
-    "To make the glass shelves look more decorative",
-    "To speed up the evaporation rate of the liquid",
-    "To allow scientists to skip keeping lab notebooks"
+    "To prevent mix-ups and unsafe handling",
+    "To keep the sample from reacting with air",
+    "To replace the entry in the lab notebook",
+    "To show that the sample is pure"
    ],
    "answerIndex": 0,
    "explanation": "Clear labels prevent dangerous handling errors and sample confusion.",

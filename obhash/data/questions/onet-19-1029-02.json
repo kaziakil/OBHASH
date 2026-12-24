@@ -10,10 +10,10 @@
    "difficulty": 2,
    "prompt": "You notice a mistake in a handwritten lab notebook entry describing a cell culture passage. How should you correct it?",
    "options": [
-    "Apply white correction fluid over the entire page completely",
-    "Tear the sheet out and rewrite the notes from memory",
-    "Erase the original pencil mark until the paper is blank",
-    "Single line strikeout"
+    "Cover it with correction fluid and rewrite it",
+    "Copy the page out again and remove the old one",
+    "Erase it fully and write in the right value",
+    "Strike it out with a single line, then initial it"
    ],
    "answerIndex": 3,
    "explanation": "A single line strikeout with initials and date preserves an auditable record.",
@@ -27,10 +27,10 @@
    "difficulty": 3,
    "prompt": "You complete a Western blot run and save the raw digital scan files. What metadata must accompany the files?",
    "options": [
-    "Date, sample IDs, antibodies",
-    "Only the brand name of the computer monitor used",
-    "The personal email address of the lab supplier representative",
-    "A short note about the room weather that morning"
+    "Date, sample IDs, and antibodies",
+    "File size, format, and image colors",
+    "Lab name, room, and scanner brand",
+    "Figure title, journal, and page number"
    ],
    "answerIndex": 0,
    "explanation": "Complete metadata ensures results remain traceable and reproducible.",
@@ -44,10 +44,10 @@
    "difficulty": 1,
    "prompt": "When designing a gene knockdown experiment in cultured cells, what control helps prove the effect is specific?",
    "options": [
-    "Using twice as much growth media in the empty dish",
-    "Skipping the treatment group entirely to save time",
-    "Running the experiment inside a completely dark room",
-    "Non-targeting control"
+    "A positive transfection control",
+    "A higher dose of the reagent",
+    "An untreated dish of cells",
+    "A non-targeting control sequence"
    ],
    "answerIndex": 3,
    "explanation": "A non-targeting control shows whether the transfection itself caused changes.",
@@ -78,10 +78,10 @@
    "difficulty": 2,
    "prompt": "When drafting the specific aims section of a grant proposal, what makes it strongest?",
    "options": [
-    "Dense pages of raw unprocessed spreadsheet tables",
-    "Vague promises to cure every disease within one year",
-    "A full list of every reagent vendor catalog number",
-    "Clear testable objectives"
+    "Broad goals that cover many topics",
+    "A detailed list of lab methods",
+    "A long review of past studies",
+    "Clear, testable objectives"
    ],
    "answerIndex": 3,
    "explanation": "Reviewers look for focused, achievable aims with clear logical flow.",
@@ -95,10 +95,10 @@
    "difficulty": 3,
    "prompt": "A grant reviewer checks your proposal budget justification. What do they expect to see?",
    "options": [
-    "The highest possible prices copied from random websites",
-    "Clear link to tasks",
-    "Personal travel plans unrelated to the proposed study",
-    "Estimates rounded without explaining how they were calculated"
+    "A total cost without a breakdown",
+    "A clear link between costs and tasks",
+    "The lowest price found for each item",
+    "An extra sum set aside for any new ideas"
    ],
    "answerIndex": 1,
    "explanation": "Each budgeted item should directly support the planned experimental work.",
@@ -112,10 +112,10 @@
    "difficulty": 1,
    "prompt": "During mitosis, which structure pulls sister chromatids apart toward opposite poles of the cell?",
    "options": [
-    "Cell wall cellulose rings forming around the exterior",
-    "Ribosomes translating messenger RNA into short chains",
+    "Actin filaments",
+    "Nuclear envelope",
     "Spindle fibers",
-    "Lysosomes digesting worn-out cytoplasmic organelles"
+    "Centromeres"
    ],
    "answerIndex": 2,
    "explanation": "Microtubule spindle fibers attach to kinetochores and separate chromatids.",
@@ -129,10 +129,10 @@
    "difficulty": 2,
    "prompt": "What is the primary role of mitochondria inside most eukaryotic cells?",
    "options": [
-    "ATP production",
-    "Storing chromosomal DNA copies for cell division",
-    "Synthesizing lipids for the outer plasma membrane",
-    "Filtering heavy metals directly from the bloodstream"
+    "Making ATP for energy",
+    "Making proteins from RNA",
+    "Storing the cell's DNA",
+    "Breaking down waste"
    ],
    "answerIndex": 0,
    "explanation": "Mitochondria generate most of the cell's usable chemical energy as ATP.",
@@ -146,10 +146,10 @@
    "difficulty": 2,
    "prompt": "You prepare a buffer solution and need to adjust its pH slightly downward toward acidity. Which reagent type do you add?",
    "options": [
-    "Concentrated strong base poured in all at once",
-    "Pure insoluble mineral oil floating on top",
-    "Solid sodium chloride crystals until saturated",
-    "Dilute acid"
+    "A dilute base",
+    "A neutral salt",
+    "Distilled water",
+    "A dilute acid"
    ],
    "answerIndex": 3,
    "explanation": "Adding small amounts of dilute acid lowers pH gradually and safely.",
@@ -163,10 +163,10 @@
    "difficulty": 3,
    "prompt": "Which chemical bond links amino acids together to form a polypeptide chain?",
    "options": [
-    "Ionic attraction between two dissolved metal salts",
+    "Hydrogen bond",
     "Peptide bond",
-    "Hydrogen bond between two floating water molecules",
-    "Metallic bond sharing electrons across a solid lattice"
+    "Disulfide bond",
+    "Ionic bond"
    ],
    "answerIndex": 1,
    "explanation": "Peptide bonds join the carboxyl and amino groups of adjacent amino acids.",
@@ -180,10 +180,10 @@
    "difficulty": 1,
    "prompt": "After analyzing your microscopy data, you find an unexpected outlier cell image. What is the proper scientific practice?",
    "options": [
-    "Delete the file silently before your advisor sees it",
-    "Copy an adjacent normal cell image into that folder",
-    "Investigate and document",
-    "Stop recording results for the rest of the week"
+    "Exclude it because it changes the average",
+    "Leave it out unless it appears again",
+    "Investigate it and document it",
+    "Retake the image and save only the new one"
    ],
    "answerIndex": 2,
    "explanation": "Transparently checking and documenting outliers prevents data bias.",
@@ -197,10 +197,10 @@
    "difficulty": 2,
    "prompt": "Why is repeating a molecular assay on independent biological replicates important?",
    "options": [
-    "Guarantees every single number will be identical",
-    "Replaces the need for any proper experimental controls",
-    "Confirms reproducibility",
-    "Allows researchers to skip statistical analysis completely"
+    "It removes the need for a control group",
+    "It measures the error of the machine alone",
+    "It confirms the result is reproducible",
+    "It makes up for a poorly chosen method"
    ],
    "answerIndex": 2,
    "explanation": "Biological replicates show whether findings hold across independent samples.",
@@ -214,10 +214,10 @@
    "difficulty": 2,
    "prompt": "When submitting a multi-lab project funding application, why include a realistic timeline or milestone chart?",
    "options": [
-    "Proves the team will never face any technical delays",
-    "Replaces the need for describing any lab methods",
-    "Shows project feasibility",
-    "Automatically doubles the total grant award amount"
+    "It proves that no delays will occur",
+    "It explains how costs were worked out",
+    "It shows the project is feasible",
+    "It sets out who owns the results"
    ],
    "answerIndex": 2,
    "explanation": "A milestone chart demonstrates careful planning and resource management.",
@@ -231,10 +231,10 @@
    "difficulty": 3,
    "prompt": "A grant application asks for preliminary data. What purpose does this section serve?",
    "options": [
-    "Lists every textbook chapter read during college",
-    "Supports feasibility",
-    "Replaces the main hypothesis with a finished paper",
-    "Details personal hobbies of the lead investigator"
+    "It reviews what other teams have published",
+    "It shows the project is feasible",
+    "It gives the final results early",
+    "It justifies the cost of each item"
    ],
    "answerIndex": 1,
    "explanation": "Preliminary data shows the team can execute the proposed approach.",
@@ -248,10 +248,10 @@
    "difficulty": 1,
    "prompt": "You inspect a stained tissue slide under a fluorescence microscope and notice bright background haze. What is a likely cause?",
    "options": [
-    "Non-specific binding",
-    "The slide glass was made from pure crystal quartz",
-    "The computer keyboard was unplugged from the tower",
-    "The room ceiling tiles were painted off-white"
+    "Non-specific binding of the stain",
+    "Too little stain on the tissue",
+    "Washing the slide too many times after staining",
+    "Stain that faded before the slide was viewed"
    ],
    "answerIndex": 0,
    "explanation": "Incomplete washing or poor blocking often leads to background fluorescence.",
@@ -265,10 +265,10 @@
    "difficulty": 2,
    "prompt": "When analyzing PCR amplification curves, what does a signal appearing in the no-template control indicate?",
    "options": [
-    "Possible contamination",
-    "The target DNA was missing from the experimental tube",
-    "The machine finished running ten minutes too early",
-    "The reagents were stored slightly below room temperature"
+    "Possible contamination of the reagents",
+    "Too little template in the samples",
+    "A reaction that worked as planned",
+    "Primers that failed to bind"
    ],
    "answerIndex": 0,
    "explanation": "A signal in a blank control suggests reagent or handling contamination.",

@@ -10,10 +10,10 @@
    "difficulty": 2,
    "prompt": "You are estimating the deer population across a large forest using transects. What must you record consistently along each line?",
    "options": [
-    "The brand name of the hiking boots worn by each observer",
-    "Sighting distance",
-    "The personal favorite bird species of the team leader",
-    "A complete list of every fallen leaf found on the trail"
+    "The weight of each deer, judged by eye",
+    "The sighting distance for each deer",
+    "The age of each old track on the trail",
+    "The deer total for the whole forest"
    ],
    "answerIndex": 1,
    "explanation": "Recording sighting distances consistently allows accurate density estimation.",
@@ -27,10 +27,10 @@
    "difficulty": 3,
    "prompt": "To monitor seasonal wetland health, you measure water dissolved oxygen and turbidity. Why repeat measurements at the same GPS points?",
    "options": [
-    "To ensure the batteries in the meter drain completely",
-    "Consistent comparisons",
-    "To avoid walking through unfamiliar sections of the park",
-    "To guarantee the numbers never change from year to year"
+    "To find the cleanest spot in the wetland",
+    "To make consistent comparisons over time",
+    "To avoid having to calibrate the meter again",
+    "To cover as much of the wetland as possible"
    ],
    "answerIndex": 1,
    "explanation": "Fixed sampling sites allow reliable tracking of environmental change over time.",
@@ -44,10 +44,10 @@
    "difficulty": 1,
    "prompt": "You finish a five-year bird migration study and need to submit a technical report to park managers. What should appear right at the front?",
    "options": [
-    "A raw dump of every single GPS coordinate collected",
-    "Ten pages of personal travel stories from field camp",
-    "An alphabetical glossary of every common English word",
-    "Executive summary"
+    "A full account of the methods",
+    "A table of all the raw counts",
+    "A list of the works cited",
+    "An executive summary of the findings"
    ],
    "answerIndex": 3,
    "explanation": "Managers rely on an executive summary for quick, actionable takeaways.",
@@ -62,9 +62,9 @@
    "prompt": "You are presenting habitat loss findings to a local community group. Which visual helps them understand spatial change best?",
    "options": [
     "Side-by-side maps",
-    "A spreadsheet containing ten thousand latitude numbers",
-    "Dense legal paragraphs printed in tiny nine-point font",
-    "A single bar chart showing only the current year total"
+    "A table of the area lost",
+    "A map of today's habitat",
+    "A line chart of area by year"
    ],
    "answerIndex": 0,
    "explanation": "Side-by-side maps clearly illustrate changes in land cover over time.",
@@ -78,10 +78,10 @@
    "difficulty": 2,
    "prompt": "A landowner asks how to support declining native pollinators on a working farm. What is your best practical advice?",
    "options": [
-    "Plant native strips",
-    "Remove every flowering plant around the edge of the field",
-    "Mow all grassy borders down to bare dirt every single week",
-    "Replace all local wildflowers with artificial plastic grass"
+    "Plant strips of native flowers",
+    "Mow the field edges every week",
+    "Bring in more hives of honey bees",
+    "Clear the weeds and leave bare soil"
    ],
    "answerIndex": 0,
    "explanation": "Native flowering strips provide essential forage and nesting habitat.",
@@ -93,12 +93,12 @@
    "form": "A",
    "type": "mcq",
    "difficulty": 3,
-   "prompt": "Managers notice a sudden drop in fish populations downstream of a new culvert. What management fix should you recommend?",
+   "prompt": "Fish numbers drop after a new culvert is built, and a survey shows that fish cannot swim through it. What management fix should you recommend?",
    "options": [
-    "Stock twice as many fish directly below the blockage",
-    "Close the upstream forest to all scientific researchers",
-    "Improve fish passage",
-    "Paint the outside of the culvert a brighter shade of blue"
+    "Stock more fish below the culvert",
+    "Narrow the culvert to speed up the flow",
+    "Improve fish passage at the culvert",
+    "Feed the fish below the culvert"
    ],
    "answerIndex": 2,
    "explanation": "Restoring fish passage reconnects breeding and feeding habitats.",
@@ -112,9 +112,9 @@
    "difficulty": 1,
    "prompt": "In Excel, you have animal sighting logs across five regions and want total counts per region quickly. Which tool is best?",
    "options": [
-    "Manually typing sums for each row using a desk calculator",
-    "Changing the font color of each region name individually",
-    "Deleting rows until only one region remains on the screen",
+    "Data Validation",
+    "Conditional Formatting",
+    "Freeze Panes",
     "PivotTable"
    ],
    "answerIndex": 3,
@@ -129,10 +129,10 @@
    "difficulty": 2,
    "prompt": "You want to share an Excel wildlife inventory sheet with field techs who only need to enter species names without breaking formulas. What should you do?",
    "options": [
-    "Save the file as a static black-and-white printed picture",
-    "Delete every formula before emailing the workbook out",
-    "Protect formula cells",
-    "Ask them to memorize the cell references in their heads"
+    "Mark the formula cells in a bright color",
+    "Send the sheet to them as a PDF file",
+    "Lock and protect the formula cells",
+    "Replace the formulas with fixed values"
    ],
    "answerIndex": 2,
    "explanation": "Sheet protection preserves calculations while allowing safe data entry.",
@@ -146,10 +146,10 @@
    "difficulty": 2,
    "prompt": "Your PowerPoint deck on a rare amphibian survey includes a photo of a tiny frog. How should you display it?",
    "options": [
-    "Shrunk into the bottom corner behind three overlapping boxes",
-    "Stretched disproportionately until the animal looks flat",
-    "Large clear image",
-    "Covered with five lines of bold red warning text"
+    "As a small image beside a full text list",
+    "As a faint background behind the text",
+    "As one large, clear image with little text",
+    "As one of twelve photos in a grid"
    ],
    "answerIndex": 2,
    "explanation": "Clear, uncluttered visuals let viewers accurately observe species features.",
@@ -163,10 +163,10 @@
    "difficulty": 3,
    "prompt": "When delivering a conservation proposal via PowerPoint to donors, what makes the final slide most effective?",
    "options": [
-    "A blank black screen with no contact details at all",
+    "A full budget table",
     "Clear next steps",
-    "A dense bibliography of forty unrelated older articles",
-    "Copying the entire first slide word for word without edits"
+    "A list of references",
+    "A summary of methods"
    ],
    "answerIndex": 1,
    "explanation": "Ending with a clear call to action helps stakeholders support the plan.",
@@ -180,10 +180,10 @@
    "difficulty": 1,
    "prompt": "A species occupies a specific role in its ecosystem, including what it eats and where it nests. What is this called?",
    "options": [
-    "Physical territory measured strictly in square meters",
-    "Ecological niche",
-    "Annual migration distance flown during autumn months",
-    "Average body weight of an adult male in the spring"
+    "Its carrying capacity",
+    "Its ecological niche",
+    "Its trophic level",
+    "Its habitat range"
    ],
    "answerIndex": 1,
    "explanation": "An ecological niche encompasses a species' functional role and resource use.",
@@ -197,10 +197,10 @@
    "difficulty": 2,
    "prompt": "Why does genetic diversity help a wild population survive sudden environmental changes?",
    "options": [
-    "Guarantees every individual is an exact identical clone",
-    "Prevents predators from seeing the animals in daylight",
-    "Eliminates the need for any food or clean water sources",
-    "Increases adaptability"
+    "It makes all the animals equally strong",
+    "It lets each animal change its own genes",
+    "It stops new mutations from appearing",
+    "It increases the population's adaptability"
    ],
    "answerIndex": 3,
    "explanation": "Genetic variation provides traits that allow some individuals to survive new stresses.",
@@ -214,10 +214,10 @@
    "difficulty": 2,
    "prompt": "Which geographic factor most directly drives different vegetation zones as you climb a tall mountain?",
    "options": [
-    "Elevation change",
-    "Longitude lines passing through the nearest ocean basin",
-    "Distance to the closest major commercial highway ramp",
-    "The color of the compass needle used by the field team"
+    "Change in elevation",
+    "Change in longitude",
+    "Distance from rivers",
+    "Depth of the bedrock"
    ],
    "answerIndex": 0,
    "explanation": "Increasing elevation lowers temperature and alters precipitation, shaping plant zones.",
@@ -231,10 +231,10 @@
    "difficulty": 3,
    "prompt": "When creating a GIS habitat map, why must all data layers share the same coordinate reference system?",
    "options": [
-    "To make the computer screen appear brighter outdoors",
-    "To reduce the number of species living inside the forest",
-    "Proper alignment",
-    "To automatically write the final scientific journal article"
+    "So that the files take up less space",
+    "So that they all show the same date",
+    "So that they line up properly",
+    "So that every layer has equal detail"
    ],
    "answerIndex": 2,
    "explanation": "Matching coordinate systems ensures spatial features overlay accurately.",
@@ -248,10 +248,10 @@
    "difficulty": 1,
    "prompt": "A restored wetland still fails to attract target waterfowl after two years. What is the best problem-solving first step?",
    "options": [
-    "Abandon the project immediately and sell the land",
-    "Assume the birds forgot how to fly to that continent",
-    "Double the number of wooden signs placed by the trail",
-    "Check key stressors"
+    "Release captive birds to start a flock",
+    "Enlarge the wetland with a second pond",
+    "Wait two more years before any checks",
+    "Check key stressors such as water and food"
    ],
    "answerIndex": 3,
    "explanation": "Identifying limiting factors like water depth or food guides targeted fixes.",
@@ -266,9 +266,9 @@
    "prompt": "You must allocate a limited conservation budget between two threatened habitats. Which criterion helps prioritize objectively?",
    "options": [
     "Ecological value",
-    "Choosing whichever site is closest to the main office",
-    "Picking the location with the nicest paved parking lot",
-    "Flipping a coin to avoid reviewing any field data"
+    "Public popularity",
+    "Distance from the office",
+    "Past funding level"
    ],
    "answerIndex": 0,
    "explanation": "Objective criteria like biodiversity and urgency maximize conservation impact.",

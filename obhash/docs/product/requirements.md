@@ -43,7 +43,7 @@ The challenge is SkillBridge: show a real rise in job-readiness. We prove it wit
 | FR-10 | `/docs` page | Matches what is really built | Live |
 | FR-11 | Text interview | 5 questions with feedback. Practice only, never part of the score | Live |
 | FR-12 | Nearby roles | Show shared and missing skills | Live |
-| FR-22 | Test integrity | Count window changes and pastes. Flag, never fail | Live. The optional webcam check is not built: it may only count faces, in the browser, and upload nothing |
+| FR-22 | Test integrity | Count window changes and pastes. Flag, never fail | Live. The optional webcam check is built but switched off. It only counts faces, in the browser, and uploads nothing |
 
 ## 3. More features
 

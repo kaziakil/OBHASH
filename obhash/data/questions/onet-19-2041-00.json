@@ -10,10 +10,10 @@
    "difficulty": 2,
    "prompt": "A neighborhood group asks whether nearby brownfield soil is safe for a community garden. How should you respond?",
    "options": [
-    "Send them fifty pages of raw laboratory spreadsheet logs",
-    "Plain language facts",
-    "Promise zero risk without looking at any test results",
-    "Use dense chemical acronyms with no clear explanations"
+    "Send them the full lab report and let them judge it",
+    "Explain the test facts and any risks in plain words",
+    "Say it is safe, since plants are growing there",
+    "Say that no brownfield can ever be a garden"
    ],
    "answerIndex": 1,
    "explanation": "Accessible, honest communication helps residents make informed decisions.",
@@ -27,10 +27,10 @@
    "difficulty": 3,
    "prompt": "During a public town hall about local water quality, a resident asks a tough question you cannot answer yet. What is best?",
    "options": [
-    "Guess a reassuring number so the crowd stays quiet",
-    "Ignore the question and skip straight to the next slide",
-    "Promise follow-up",
-    "Blame another agency loudly in front of the cameras"
+    "Give your best guess and present it as fact",
+    "Say the question is outside today's topic",
+    "Say you do not know yet and promise to follow up",
+    "Give a long answer about a related topic"
    ],
    "answerIndex": 2,
    "explanation": "Admitting limits and following up builds lasting public trust.",
@@ -44,10 +44,10 @@
    "difficulty": 1,
    "prompt": "You monitor air quality around a busy industrial plant to check particulate dust. Why place sensors both upwind and downwind?",
    "options": [
-    "Isolates plant impact",
-    "To drain battery packs twice as fast on windy days",
-    "To ensure every sensor displays the exact same number",
-    "To avoid recording wind direction or weather notes"
+    "To separate the plant's dust from background dust",
+    "To have a spare reading if one sensor fails",
+    "To average both readings into one plant figure",
+    "To measure how fast the wind carries dust"
    ],
    "answerIndex": 0,
    "explanation": "Comparing upwind baseline against downwind levels shows local emissions.",
@@ -61,10 +61,10 @@
    "difficulty": 2,
    "prompt": "While inspecting a construction site near a river, you notice muddy water bypassing a torn silt fence. What should you do?",
    "options": [
-    "Walk past quietly because rain stopped ten minutes ago",
-    "Kick dirt over the tear so inspectors miss it later",
-    "Document and report",
-    "Remove the remaining fence posts to speed up drainage"
+    "Wait for the next planned visit to see if it settles",
+    "Tell a worker on site and leave it out of your notes",
+    "Document the damage and report it now",
+    "Note it as minor, since the rest of the fence stands"
    ],
    "answerIndex": 2,
    "explanation": "Prompt documentation and notification prevent ongoing sediment pollution.",
@@ -78,10 +78,10 @@
    "difficulty": 2,
    "prompt": "A small manufacturing plant wants to cut its hazardous waste output affordably. What is your best initial advice?",
    "options": [
-    "Dump excess solvents behind the rear parking lot",
-    "Stop labeling waste drums to reduce paper costs",
-    "Store all incompatible chemicals inside one single bin",
-    "Audit waste sources"
+    "Buy a waste treatment unit for the site",
+    "Mix the waste streams to save on drums",
+    "Find a cheaper company to haul the waste",
+    "Audit where the waste comes from"
    ],
    "answerIndex": 3,
    "explanation": "Identifying where waste originates reveals practical reduction and reuse wins.",
@@ -95,10 +95,10 @@
    "difficulty": 3,
    "prompt": "A city manager asks how to reduce stormwater flooding in a paved downtown district. What practical solution fits?",
    "options": [
-    "Pave over every remaining park and grassy median",
-    "Remove all storm drains along the busiest avenues",
-    "Green infrastructure",
-    "Paint existing concrete curbs a much darker shade"
+    "Raise the curbs to keep water on the street",
+    "Pave the open lots so that the water drains off faster",
+    "Add rain gardens and paving that lets water through",
+    "Seal the storm drains to keep the river out"
    ],
    "answerIndex": 2,
    "explanation": "Permeable pavements and rain gardens absorb and slow urban runoff.",
@@ -112,10 +112,10 @@
    "difficulty": 1,
    "prompt": "In Excel, you have daily river turbidity measurements from four sites and want monthly averages per site. Which tool works best?",
    "options": [
-    "Manually averaging cells on a separate paper notepad",
-    "PivotTable",
-    "Sorting alphabetically and deleting every other row",
-    "Changing cell background colors to bright yellow"
+    "A filter on the site column",
+    "A PivotTable by site and month",
+    "A sort by date, then by site",
+    "A line chart of the daily values"
    ],
    "answerIndex": 1,
    "explanation": "PivotTables aggregate multi-site time series data accurately and quickly.",
@@ -129,9 +129,9 @@
    "difficulty": 2,
    "prompt": "You track compliance samples in Excel and want any reading exceeding a permit alert threshold highlighted automatically. What helps?",
    "options": [
-    "Spell check run across the sample location names",
-    "Wrapping text inside every blank header cell",
-    "Freezing only the bottom total row on screen",
+    "Data validation",
+    "Freeze panes",
+    "Sort and filter",
     "Conditional formatting"
    ],
    "answerIndex": 3,
@@ -146,10 +146,10 @@
    "difficulty": 2,
    "prompt": "When presenting annual recycling progress in PowerPoint to city council members, what makes the slide most persuasive?",
    "options": [
-    "Clear trend chart",
-    "Screenshots of ten unedited raw spreadsheet tabs",
-    "Dense paragraphs copied from an old statute book",
-    "Decorative bouncing icons around every border edge"
+    "A clear chart of the yearly trend",
+    "A table of the weight for every week",
+    "A photo of the recycling trucks",
+    "A list of the recycling rules"
    ],
    "answerIndex": 0,
    "explanation": "Simple visual trends help busy leaders grasp progress quickly.",
@@ -163,10 +163,10 @@
    "difficulty": 3,
    "prompt": "Your PowerPoint slide explains how wetlands filter agricultural runoff. Which visual communicates this process best?",
    "options": [
-    "Simple flow diagram",
-    "A blank white screen with zero labels or text",
-    "Forty lines of microscopic chemical reaction formulas",
-    "Unrelated stock photos of empty office buildings"
+    "A simple flow diagram",
+    "A pie chart of land use",
+    "A table of water test results",
+    "A photo of a wetland at sunrise"
    ],
    "answerIndex": 0,
    "explanation": "Diagrams clarify natural processes faster than dense text.",
@@ -180,10 +180,10 @@
    "difficulty": 1,
    "prompt": "In ecology, what happens when excess fertilizer runoff causes a sudden algae bloom in a lake?",
    "options": [
-    "Fish populations triple in size overnight instantly",
-    "Oxygen depletion",
-    "Water clarity becomes crystal clear all summer long",
-    "All native aquatic plants turn into solid stone"
+    "Oxygen rises and stays high at all depths",
+    "Oxygen runs low as the dead algae decay",
+    "Water clears as the algae take up dirt",
+    "Fish grow in number from the extra food"
    ],
    "answerIndex": 1,
    "explanation": "Decomposing algae consumes dissolved oxygen, harming fish and wildlife.",
@@ -197,10 +197,10 @@
    "difficulty": 2,
    "prompt": "Why is biodiversity inside a stream ecosystem a useful indicator of overall water quality?",
    "options": [
-    "Biodiversity stays identical in heavily polluted drains",
-    "Sensitive species respond",
-    "Only non-native weeds react to clean fresh water",
-    "Healthy streams contain zero microscopic organisms"
+    "All stream species react to pollution alike",
+    "Sensitive species drop out when water is polluted",
+    "More species always means more nutrients",
+    "Clean streams hold only one or two species"
    ],
    "answerIndex": 1,
    "explanation": "Changes in sensitive organisms reveal chronic pollution missed by single tests.",
@@ -214,10 +214,10 @@
    "difficulty": 2,
    "prompt": "A homeowner calls worried about an unusual odor coming from a nearby storm drain. How should you handle the call?",
    "options": [
-    "Tell them it is probably nothing and hang up quickly",
-    "Transfer them randomly until they stop calling back",
-    "Advise them to climb straight down into the drain",
-    "Listen and log"
+    "Tell them drains often smell and close the call",
+    "Ask them to call back if it lasts a week",
+    "Ask them to open the drain and look inside",
+    "Listen and log the details for follow-up"
    ],
    "answerIndex": 3,
    "explanation": "Calm, thorough intake ensures environmental concerns get investigated promptly.",
@@ -231,10 +231,10 @@
    "difficulty": 3,
    "prompt": "When delivering bad news about elevated bacteria closing a local beach, what tone works best?",
    "options": [
-    "Defensive anger blaming local swimmers for the issue",
-    "Sarcastic jokes about staying indoors all summer",
-    "Vague hints without stating whether swimming is safe",
-    "Calm and clear"
+    "Light and cheerful, so nobody worries",
+    "Technical and full of exact lab terms",
+    "Soft and vague about the closure",
+    "Calm and clear about the closure"
    ],
    "answerIndex": 3,
    "explanation": "Clear, empathetic messaging protects public health while keeping trust.",
@@ -248,10 +248,10 @@
    "difficulty": 1,
    "prompt": "Fish kills appear suddenly in a creek downstream of two different factories. What is your best first investigative step?",
    "options": [
-    "Shut down the nearest bakery with zero water testing",
-    "Assume hot weather caused it without checking water",
-    "Sample above and below",
-    "Clean up the fish silently and file no written report"
+    "Sample the creek only where the dead fish were found",
+    "Ask each factory if it caused the problem",
+    "Sample the water above and below each factory",
+    "Test the larger factory's outlet first and wait"
    ],
    "answerIndex": 2,
    "explanation": "Bracket sampling pinpoints which stretch introduced the stressor.",
@@ -265,10 +265,10 @@
    "difficulty": 2,
    "prompt": "When a proposed cleanup remedy works in the lab but proves too costly for a small town, what should you do?",
    "options": [
-    "Evaluate alternatives",
-    "Force the town to abandon the project entirely",
-    "Hide the cost figures inside a tiny footnote box",
-    "Skip cleanup and declare the site safe immediately"
+    "Evaluate cheaper alternatives",
+    "Use the same remedy on half of the site",
+    "Wait until the town can afford it",
+    "Lower the cleanup target to fit the budget"
    ],
    "answerIndex": 0,
    "explanation": "Balancing effectiveness with feasibility delivers real environmental protection.",

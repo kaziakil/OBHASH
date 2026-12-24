@@ -61,10 +61,10 @@
    "difficulty": 2,
    "prompt": "Validation data shows cycle times average 10.2 seconds with a standard deviation of 0.05 seconds, well inside the 9.5–11.0 second window. What does this indicate?",
    "options": [
-    "A process drifting rapidly toward the upper limit",
-    "Insufficient data because the mean is not exactly 10.25",
-    "A stable, capable process",
-    "High variation requiring immediate equipment replacement"
+    "An unstable process that needs a machine repair",
+    "A shifted process that will soon pass 11.0 seconds",
+    "A stable, capable process that is well within its limits",
+    "A steady process that is too slow for the window"
    ],
    "answerIndex": 2,
    "explanation": "Tight deviation centered within specification limits shows strong process capability.",
@@ -79,9 +79,9 @@
    "prompt": "You are writing a validation plan for a new assembly line. What must every test case include to be executable?",
    "options": [
     "Clear pass or fail criteria",
-    "Only a general statement that the part looks good",
-    "The name of the vendor who sold the software",
-    "A blank results field with no instructions for the tester"
+    "The expected production volume",
+    "A list of the past line defects",
+    "The results of the last test run"
    ],
    "answerIndex": 0,
    "explanation": "Objective pass or fail criteria remove guesswork during test execution.",
@@ -180,10 +180,10 @@
    "difficulty": 1,
    "prompt": "In equipment qualification, what does Operational Qualification (OQ) prove?",
    "options": [
-    "Equipment is unpacked and wired to the right outlets",
-    "Full-scale commercial production runs consistently over days",
-    "Operators have completed their annual safety refresher training",
-    "Equipment runs within limits"
+    "The equipment was installed to the approved drawings",
+    "The process makes good product over many batches",
+    "The equipment design meets the user's needs",
+    "The equipment runs correctly across its operating limits"
    ],
    "answerIndex": 3,
    "explanation": "OQ tests that equipment functions as intended across its operating range.",

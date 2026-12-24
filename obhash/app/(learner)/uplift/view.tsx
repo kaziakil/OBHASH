@@ -12,7 +12,7 @@ import { bothTestsDone, SHARING_OPEN } from "@/lib/uplift/shared";
 import { useNextStep } from "@/lib/use-readiness";
 import { cn } from "@/lib/utils";
 import { useHydrated, useLearnerStore } from "@/store/client/learner-store";
-import { useRole, useSkills, useUplift, useWaitingTests } from "@/store/queries";
+import { useLeftOut, useRole, useSkills, useUplift, useWaitingTests } from "@/store/queries";
 import type { UpliftReport } from "@/store/types";
 
 const DAY_MS = 86_400_000;
@@ -88,6 +88,7 @@ function NoReport() {
 function Report({ report }: { report: UpliftReport }) {
   const { roleId, before, after, cvMatchPct } = report;
   const role = useRole(roleId);
+  const leftOut = useLeftOut(roleId);
   const skills = useSkills();
   const skillName = useMemo(() => {
     const m = new Map((skills.data ?? []).map((s) => [s.id, s.name]));
@@ -145,6 +146,11 @@ function Report({ report }: { report: UpliftReport }) {
           <div><dt className="text-muted-foreground">Pastes</dt><dd className="font-medium">Before: {before.integrity.pastes}. After: {after.integrity.pastes}.</dd></div>
         </dl>
         <p className="mt-2 text-xs text-muted-foreground">These counts do not change your score.</p>
+        {leftOut.A + leftOut.B > 0 && (
+          <p className="mt-3 text-sm">
+            Some written answers were not scored. Before: {leftOut.A}. After: {leftOut.B}. They count neither for you nor against you.
+          </p>
+        )}
       </section>
 
       {/* A result that is already shared can always be stopped. */}
@@ -154,7 +160,7 @@ function Report({ report }: { report: UpliftReport }) {
 
       <div className="grid gap-3 sm:grid-cols-2 print:hidden">
         <div className="border bg-card p-4"><h2 className="font-medium">Practice for interviews</h2><p className="mt-1 text-sm text-muted-foreground">Rehearse interview questions for your role.</p><Link href="/interview" className={buttonVariants({ variant: "outline", size: "sm", className: "mt-3" })}>Start a mock interview</Link></div>
-        <div className="border bg-card p-4"><h2 className="font-medium">Keep closing gaps</h2><p className="mt-1 text-sm text-muted-foreground">Your path has lessons for the gaps from your first test.</p><Link href="/path" className={buttonVariants({ variant: "outline", size: "sm", className: "mt-3" })}>Open your path</Link></div>
+        <div className="border bg-card p-4"><h2 className="font-medium">Keep closing gaps</h2><p className="mt-1 text-sm text-muted-foreground">Your path has lessons for the gaps you still have.</p><Link href="/path" className={buttonVariants({ variant: "outline", size: "sm", className: "mt-3" })}>Open your path</Link></div>
       </div>
     </div>
   );

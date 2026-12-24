@@ -10,10 +10,10 @@
    "difficulty": 2,
    "prompt": "When evaluating two proposed public policies to cut city transport emissions, what should you compare objectively?",
    "options": [
-    "Which policy title sounds catchier on a billboard",
-    "Cost and impact",
-    "Which proposal fits on a single colorful flyer",
-    "Which department head typed their memo the fastest"
+    "The news coverage each one gets",
+    "The cost and impact of each one",
+    "The length of time each took to write",
+    "The number of cities using each one"
    ],
    "answerIndex": 1,
    "explanation": "Consistent criteria like cost-effectiveness and emissions impact enable fair choice.",
@@ -27,10 +27,10 @@
    "difficulty": 3,
    "prompt": "After a municipal rebate program for solar panels runs for two years, why evaluate actual uptake data?",
    "options": [
-    "To prove the program should never be reviewed again",
-    "To hide which neighborhoods missed out on rebates",
-    "To replace future energy bills with paper receipts",
-    "Verify real results"
+    "To decide who should have to repay the rebate",
+    "To set the first budget for the program",
+    "To show that every home now has solar panels",
+    "To see if the program gave real results"
    ],
    "answerIndex": 3,
    "explanation": "Post-implementation evaluation shows whether a policy meets its intended goals.",
@@ -44,10 +44,10 @@
    "difficulty": 1,
    "prompt": "You are developing a sustainability plan for a city aiming to cut building energy use over ten years. What step comes first?",
    "options": [
-    "Buying decorative green banners for every lamp post",
-    "Banning all computer use inside public office buildings",
-    "Promising immediate zero emissions with no action plan",
-    "Baseline energy audit"
+    "Setting the yearly reduction targets",
+    "Replacing the oldest heating systems",
+    "Asking for bids on solar panels",
+    "Measuring current energy use in a baseline audit"
    ],
    "answerIndex": 3,
    "explanation": "You cannot set realistic reduction targets without knowing starting usage.",
@@ -61,10 +61,10 @@
    "difficulty": 2,
    "prompt": "When designing a renewable energy transition plan, why include input from local utilities and low-income residents?",
    "options": [
-    "Improves equity",
-    "Makes the final planning meeting last five extra hours",
-    "Replaces the need for reading technical grid data",
-    "Guarantees zero disagreement on every single detail"
+    "It makes the plan fairer",
+    "It moves the legal duty to residents",
+    "It takes the place of a cost study",
+    "It makes sure that nobody objects"
    ],
    "answerIndex": 0,
    "explanation": "Stakeholder engagement prevents unintended burdens and builds durable support.",
@@ -78,10 +78,10 @@
    "difficulty": 2,
    "prompt": "A policymaker asks for a one-page brief summarizing a complex 100-page climate study. What belongs at the top?",
    "options": [
-    "The entire appendix table copied in microscopic font",
-    "Key recommendations",
-    "Three paragraphs detailing your personal morning routine",
-    "Every raw equation used to run the climate model"
+    "The study's methods and data sources",
+    "The key findings and recommendations",
+    "The history of climate research",
+    "The list of authors and reviewers"
    ],
    "answerIndex": 1,
    "explanation": "Busy decision-makers need actionable takeaways up front.",
@@ -95,10 +95,10 @@
    "difficulty": 3,
    "prompt": "When preparing a technical report on clean energy policy options, why explicitly note assumptions and data limits?",
    "options": [
-    "To make the report twice as hard to read quickly",
-    "Builds credibility",
-    "To hide weak evidence from senior review teams",
-    "To avoid updating the brief when new data arrives"
+    "It shows that the results are certain",
+    "It builds trust and shows how sure the findings are",
+    "It removes the need for a sources list",
+    "It moves the blame for errors to readers"
    ],
    "answerIndex": 1,
    "explanation": "Transparency helps policymakers weigh risks and uncertainty fairly.",
@@ -129,10 +129,10 @@
    "difficulty": 2,
    "prompt": "You model three carbon-reduction scenarios in Excel and want changing one growth rate cell to update every projection. What helps?",
    "options": [
-    "Hardcoding every single projected number manually",
-    "Saving three static image screenshots of the screen",
-    "Cell references",
-    "Deleting all formula headers to keep sheets simple"
+    "Typing the rate into each formula",
+    "Copying the results as values",
+    "Using formulas that refer to that cell",
+    "Making a separate sheet for each rate"
    ],
    "answerIndex": 2,
    "explanation": "Dynamic references make policy models transparent and easy to test.",
@@ -146,10 +146,10 @@
    "difficulty": 2,
    "prompt": "When presenting renewable energy policy trade-offs in PowerPoint to legislators, what visual works best?",
    "options": [
-    "Clear comparison chart",
-    "Fifty bullets packed tightly onto one single slide",
-    "Unedited terminal outputs from statistical software",
-    "Spinning decorative clip art covering the legend box"
+    "A clear chart comparing the options",
+    "A full table of the model's raw output",
+    "A photo of a wind farm at work",
+    "A page of text on each policy"
    ],
    "answerIndex": 0,
    "explanation": "Clean visuals help non-technical officials compare options rapidly.",
@@ -163,10 +163,10 @@
    "difficulty": 3,
    "prompt": "Your PowerPoint slide outlines a phased five-year policy rollout. Which layout communicates sequence most clearly?",
    "options": [
-    "Dense legal prose pasted across the entire width",
-    "A pie chart dividing total months randomly by color",
-    "Tiny unaligned boxes scattered across four corners",
-    "Simple timeline"
+    "A pie chart with one slice per phase",
+    "A table sorted by the cost of each task",
+    "A bulleted list in order of importance",
+    "A simple timeline with the phases in order"
    ],
    "answerIndex": 3,
    "explanation": "Timelines show milestones, dependencies, and pacing at a glance.",
@@ -180,10 +180,10 @@
    "difficulty": 1,
    "prompt": "What is the main difference between climate mitigation policies and climate adaptation policies?",
    "options": [
-    "Mitigation only applies to small rural farming towns",
-    "Adaptation means stopping all weather events forever",
-    "Mitigation and adaptation describe identical tax forms",
-    "Cut vs adjust"
+    "Mitigation prepares for impacts; adaptation cuts emissions",
+    "Mitigation is for cities; adaptation is for farms and villages",
+    "Mitigation is voluntary; adaptation is required by law",
+    "Mitigation cuts emissions; adaptation adjusts to impacts"
    ],
    "answerIndex": 3,
    "explanation": "Mitigation reduces emissions, while adaptation prepares for unavoidable impacts.",
@@ -197,10 +197,10 @@
    "difficulty": 2,
    "prompt": "Why do policymakers often weigh regulatory standards against market-based incentives like rebates?",
    "options": [
-    "Regulations never affect private businesses at all",
-    "Incentives automatically eliminate every government cost",
-    "Different trade-offs",
-    "Both options always produce identical emissions paths"
+    "Standards cost nothing, but incentives cost money",
+    "Incentives are binding, but standards are optional",
+    "Each has different strengths and costs",
+    "The law allows only one of them at a time"
    ],
    "answerIndex": 2,
    "explanation": "Understanding strengths and limits helps match the policy tool to the goal.",
@@ -214,10 +214,10 @@
    "difficulty": 2,
    "prompt": "A policy brief states that a proposed grid upgrade is 'cost-neutral over ten years.' What does this phrase mean?",
    "options": [
-    "Savings offset costs",
-    "The upgrade requires zero upfront planning or labor",
-    "It will never produce any measurable electricity gains",
-    "It only operates during sunny summer afternoons"
+    "The savings over ten years will cover the costs",
+    "The upgrade will cost nothing to start",
+    "The cost will be the same every year",
+    "The upgrade will make a large profit"
    ],
    "answerIndex": 0,
    "explanation": "Cost-neutral means long-term savings balance out implementation costs.",
@@ -231,10 +231,10 @@
    "difficulty": 3,
    "prompt": "You read a draft regulation noting that energy targets apply 'phased across sectors.' What does this mean?",
    "options": [
-    "Every industry stops using power on day one",
-    "Only a single company ever follows the rules",
-    "Gradual rollout",
-    "Targets are cancelled after the very first year"
+    "All sectors start on the same date",
+    "Each sector may choose to opt out",
+    "Sectors start in stages over time",
+    "One target is split equally by sector"
    ],
    "answerIndex": 2,
    "explanation": "Phased schedules spread compliance steps over time to ease transition.",
@@ -248,10 +248,10 @@
    "difficulty": 1,
    "prompt": "When researching historical climate trends for a policy memo, why cite peer-reviewed or official long-term datasets?",
    "options": [
-    "Because social media posts are always more accurate",
-    "Ensures reliability",
-    "To avoid checking the actual dates of the records",
-    "To make the memo feel more like a casual blog post"
+    "They always support the policy you prefer",
+    "They are checked and more reliable",
+    "They contain no uncertainty at all",
+    "They are free of any copyright limits"
    ],
    "answerIndex": 1,
    "explanation": "Authoritative data strengthens policy arguments against scrutiny.",
@@ -265,10 +265,10 @@
    "difficulty": 2,
    "prompt": "A regional climate report projects higher summer peak electricity demand by 2040. What policy implication matters most?",
    "options": [
-    "Grid resilience",
-    "Closing all local power stations before next summer",
-    "Removing air conditioning from public safety centers",
-    "Ignoring future growth when planning transmission lines"
+    "Planning a stronger grid with enough peak capacity",
+    "Planning the grid around today's average demand",
+    "Planning more power plant repairs in summer",
+    "Planning for winter peaks before summer ones"
    ],
    "answerIndex": 0,
    "explanation": "Rising peaks require proactive planning for storage, efficiency, and capacity.",

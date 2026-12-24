@@ -1,6 +1,8 @@
 "use client";
 
 import { useEffect } from "react";
+import "@/app/(learner)/cv-builder/draft"; // clears the CV builder edits on sign-out, on any page
+import { claimTab } from "@/lib/assistant/tab-data";
 import { authClient } from "@/lib/auth/client";
 import { startProfileSync, useProfileSync } from "@/lib/profile/sync";
 import { useHydrated, useLearnerStore } from "@/store/client/learner-store";
@@ -34,6 +36,14 @@ export function SessionSync() {
     if (!hydrated || isPending || error) return;
     if (!userId && signedIn) signOut();
   }, [hydrated, isPending, error, userId, signedIn, signOut]);
+
+  useEffect(() => {
+    // Only a finished check counts here too: a learner part-way through onboarding must keep their answers.
+    if (isPending || error) return;
+    // On the way back from Google the sign-in is not complete until this leaves the address.
+    if (!userId && new URLSearchParams(window.location.search).has("neon_auth_session_verifier")) return;
+    if (claimTab(userId)) window.location.reload();
+  }, [isPending, error, userId]);
 
   // Nothing is wrong any more, so this one goes away by itself.
   useEffect(() => {

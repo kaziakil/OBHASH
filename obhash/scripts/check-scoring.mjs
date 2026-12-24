@@ -4,7 +4,7 @@ import { readdir, readFile } from "node:fs/promises";
 import { test } from "node:test";
 import { CHECKLISTS } from "../lib/assessment/checklists.ts";
 import { forMarking, readMarks, rubricPoints } from "../lib/assessment/written.ts";
-import { addMarks, leaveOut, notMarked, scoreSheet, startSheet } from "../lib/scoring.ts";
+import { addMarks, leaveOut, newestScores, notMarked, rankGaps, readiness, scoreSheet, startSheet } from "../lib/scoring.ts";
 
 const questions = [
   { id: "m1", skillId: "sql", type: "mcq", prompt: "?", options: ["a", "b"], answerIndex: 1, points: 1 },
@@ -42,6 +42,18 @@ test("marks can't change a multiple-choice answer, an answer already marked or a
   assert.deepEqual(notMarked(sheet), ["p1"]);
   assert.equal("nope" in sheet, false);
 });
+
+test("the newest score of each skill decides the gaps", () => {
+  const role = ["sql", "excel", "talk"].map((skillId, position) => ({ skillId, position, importance: "core" }));
+  const a = { takenAt: "2026-12-01T00:00:00Z", bySkill: { sql: 30, excel: 90, talk: 40 } }, b = { takenAt: "2026-12-20T00:00:00Z", bySkill: { sql: 80, excel: 50 } };
+  const gaps = (...results) => rankGaps(role, [], newestScores(results), (id) => id).map((g) => g.skillId);
+  assert.deepEqual(gaps(a), ["sql", "talk"]);
+  assert.deepEqual(gaps(b, a), ["talk", "excel"], "sql is closed, excel is new, talk was not asked again");
+  assert.deepEqual(a.bySkill, { sql: 30, excel: 90, talk: 40 }, "the baseline itself is not changed");
+  assert.equal(newestScores([a, { ...b, bySkill: { sql: 69 } }]).sql, 69);
+  assert.deepEqual(gaps(a, { ...b, bySkill: { sql: 70 } }), ["talk"], "70 is not a gap");
+});
+test("readiness is 40% CV and 60% test", () => assert.equal(readiness(50, 100), 80));
 
 test("scoring notes become separate points", () => {
   const points = (r) => rubricPoints("x", r);

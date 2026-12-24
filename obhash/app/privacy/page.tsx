@@ -2,13 +2,15 @@ import type { Metadata } from "next";
 import { pageMeta } from "@/lib/seo";
 import Link from "next/link";
 import { SimplePage } from "@/components/landing/v4/simple-page";
+import { WEBCAM_CHECK_OPEN } from "@/lib/assessment/webcam";
+import { MEANING_SEARCH_OPEN } from "@/lib/roles/meaning-text";
 import { SHARING_OPEN } from "@/lib/uplift/shared";
 
 export const metadata: Metadata = pageMeta("Privacy", "What OBHASH SkillBridge collects, why, who can see your results, your rights, and how to download or delete your data.", "/privacy");
 
 export default function Privacy() {
   return (
-    <SimplePage eyebrow="Privacy" title="Your data stays yours" intro="What we collect, why we need it, and who can see it. Written in plain words." updated="24 December 2026">
+    <SimplePage eyebrow="Privacy" title="Your data stays yours" intro="What we collect, why we need it, and who can see it. Written in plain words." updated="25 December 2026">
       <h2>Who runs OBHASH</h2>
       <p>Team PastForward runs OBHASH and is responsible for your data. You can reach us on the <Link href="/contact">contact page</Link>.</p>
       <h2>Minimum age</h2>
@@ -21,8 +23,8 @@ export default function Privacy() {
         <li>Your skills, and the lines from your CV that show them. If you put the skills of a role in your own order, we save that order too.</li>
         <li>Your test answers, scores and test times.</li>
         <li>Your mock interviews: the role, if you used text, voice or video, the questions, your score and the dates, but not your answers.</li>
-        <li>Integrity signals during tests that count: how many times you left the test window or pasted text. We do not use your webcam in tests. Older results can still hold a note that says so.</li>
-        <li>Dates we need as a record: when you agreed that we may read your CV and which text you agreed to, when you took that back, when you said you are 16 or older, and when you closed your account.</li>
+        <li>Integrity signals during tests that count: how many times you left the test window or pasted text. {WEBCAM_CHECK_OPEN ? "You can also turn on a webcam check before a test. It is off unless you turn it on. Your browser then counts the faces in view, to remind you if you are out of view or not alone. No picture, count or message from it is recorded, saved or sent to us, and it never changes your score. Older results can still hold a note that says the webcam was not used." : "We do not use your webcam in tests. Older results can still hold a note that says so."}</li>
+        <li>Dates we need as a record: when you agreed that we may read your CV and which text you agreed to, when you took that back, when you said you are 16 or older, when you chose to keep your CV file and which text you agreed to, and when you closed your account.</li>
         <li>Your work samples, if you add them to your portfolio: a title, what you did, skills, a date and a link. We do not open or check the link.</li>
         <li>Your learning progress: which lessons you finished and when, when you passed their quick checks, how long you had each lesson open, what you wrote about them, and which lessons you reported. This is saved to your account.</li>
         <li>Which test questions you reported and when, and for which roles you were the first to ask for a test and when.</li>
@@ -70,7 +72,8 @@ export default function Privacy() {
         <li><strong>AI companies, for the coach,</strong> receive your last few messages in that chat, with the practice task. We first remove your name as explained above, email addresses, phone and ID numbers, links, and private details with a label, where we can find them.</li>
         <li><strong>AI companies, for mock interviews,</strong> receive the text of each answer you send, with its question. They do not receive your voice or video from us. We first remove your name as explained above, email addresses, phone and ID numbers, links, and private details with a label, where we can find them.</li>
         <li><strong>AI companies, for tests,</strong> receive the text of your written answers, with their questions, after you submit a test. When you take the re-assessment, this can include the answers of an older first test, so that both are scored in the same way. They do not receive your multiple-choice answers or your score. We first remove your name as explained above, email addresses, phone and ID numbers, links, and private details with a label, where we can find them. An answer that clearly says that you may hurt yourself, or that someone is hurting you, is not sent.</li>
-        <li><strong>AI companies, for the CV builder,</strong> receive some of your saved facts when you ask for a new summary: your target role, job titles with dates, education, skills, test scores of 60 or more, and the titles and texts of the projects you ticked. We leave out your contact details, and take out your name, schools, employers, email addresses, phone and ID numbers and links where we can find them. The contact details you type in the CV builder stay in the open page: we do not save them. We do not save the summary either.</li>
+        <li><strong>AI companies, for the CV builder,</strong> receive some of your saved facts when you ask for a new summary: your target role, job titles with dates, education, skills, test scores of 60 or more, and the titles and texts of the projects you ticked. We leave out your contact details, and take out your name, schools, employers, email addresses, phone and ID numbers and links where we can find them. The contact details you type in the CV builder stay in the open page: we do not save them. We do not save the summary to your account either. Your browser keeps it for the open tab.</li>
+        {MEANING_SEARCH_OPEN && <li><strong>An AI company, for the job search,</strong> receives the words you type when no job title matches them. We first remove email addresses, phone and ID numbers and links where we can find them. We do not send who you are, and we do not save the words.</li>}
         <li><strong>Your browser&rsquo;s notification service</strong> delivers study reminders if you turn them on. It belongs to the maker of your browser, such as Google, Apple, Mozilla or Microsoft. The text is encrypted, so they cannot read it, but they can see when we send one.</li>
         <li><strong>Your browser&rsquo;s speech service</strong> turns your voice into text if you speak your interview answers. Some browsers send the audio to their maker to do this. The voice and video interviews ask you first, unless your browser does it on your device. In a video interview you can say no and still record.</li>
       </ul>
@@ -104,8 +107,9 @@ export default function Privacy() {
       <ul>
         <li><strong>Sign-in cookies</strong> keep you signed in. You cannot sign in without them.</li>
         <li><strong>A CV consent cookie</strong> (<code>obhash-cv-consent</code>) is set if you agree that we may read your CV before you have a saved profile. It holds the date and which text you agreed to, with a signature so that nobody can change it. Our server uses it to check that you agreed, and copies it when your profile is first saved. It is then removed. If you do not finish signing up, it ends after 24 hours.</li>
+        <li><strong>A CV file cookie</strong> (<code>obhash-cv-keep</code>) is set if you choose to keep your CV file. It holds the date and which text you agreed to, with a signature. It is removed when your profile is saved with that file, or after 24 hours.</li>
         <li><strong>Browser storage</strong> keeps a copy of your profile, CV details, skills and results, and your settings. Signing out, closing your account or deleting your data clears it.</li>
-        <li><strong>Storage for one tab</strong> keeps your assistant chat, your unfinished sign-up answers, and the window and paste counts of an open test. Closing the tab normally clears it. Signing out, closing your account or deleting your data also clears the chat.</li>
+        <li><strong>Storage for one tab</strong> keeps your assistant chat, your changes in the CV builder (not your contact details), your unfinished sign-up answers, and the window and paste counts of an open test. Closing the tab normally clears it. Signing out, closing your account or deleting your data also clears the chat and the CV builder changes.</li>
         <li><strong>The bot check</strong> on the contact form may use its own cookies.</li>
         <li><strong>Visit statistics</strong> use Vercel Web Analytics. Vercel says it does not use third-party cookies for this.</li>
       </ul>

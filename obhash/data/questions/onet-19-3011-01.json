@@ -62,9 +62,9 @@
    "prompt": "A subsidy pays farmers to preserve forest strips along rivers. Some farmers already planned to keep those trees without any payment. What problem is this?",
    "options": [
     "Lack of additionality",
-    "Excessive transaction cost in local timber markets",
-    "Overestimation of future river flood peaks",
-    "Incorrect conversion of hectares into square meters"
+    "Leakage to other areas",
+    "High transaction costs",
+    "Lack of clear property rights"
    ],
    "answerIndex": 0,
    "explanation": "Additionality requires that payments create conservation that would not have happened otherwise. Paying for already-planned preservation reduces impact per dollar.",
@@ -197,10 +197,10 @@
    "difficulty": 2,
    "prompt": "In a written report on wetland valuation, your willingness-to-pay estimate rests on a small survey sample. How should you address this?",
    "options": [
-    "Leave out the sample size so readers focus on the total dollar figure",
-    "Move the entire valuation estimate into a hidden spreadsheet tab",
-    "Claim the estimate is exact across the entire country",
-    "State sample limit and uncertainty"
+    "Report the estimate and leave the sample size out",
+    "Round the estimate so that it looks less exact",
+    "Multiply the sample to match the full population",
+    "State the small sample and the uncertainty"
    ],
    "answerIndex": 3,
    "explanation": "Transparently noting sample limits builds credibility and helps readers interpret uncertainty fairly. Hiding limitations invites criticism and poor decisions.",
@@ -214,10 +214,10 @@
    "difficulty": 2,
    "prompt": "You collect household water-use data across a city to evaluate a conservation tariff. How should you select the sample?",
    "options": [
-    "Stratified random sample",
-    "Survey only residents who attend a town hall meeting",
-    "Pick households located near the utility headquarters",
-    "Include only homes with swimming pools and large lawns"
+    "A random sample from each type of household",
+    "The first households that reply to an email",
+    "The households that use the most water",
+    "The households near the utility's main office"
    ],
    "answerIndex": 0,
    "explanation": "Stratified random sampling ensures key subgroups are represented fairly. Convenience samples such as town hall attendees bias results.",

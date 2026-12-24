@@ -11,9 +11,9 @@
    "prompt": "You draw the mask layout of a MEMS accelerometer beam. What must the graphical layout clearly distinguish?",
    "options": [
     "Each process layer",
-    "Only the outer cardboard shipping box dimensions",
-    "The room lighting color used inside the assembly lab",
-    "The final customer retail price printed on the label"
+    "Each package pin type",
+    "Each test voltage",
+    "Each wafer batch"
    ],
    "answerIndex": 0,
    "explanation": "Separate layout layers map directly to distinct etching and deposition masks.",
@@ -27,10 +27,10 @@
    "difficulty": 3,
    "prompt": "When preparing a microsystem schematic for fabrication, why include clear scale bars and critical widths?",
    "options": [
-    "Make the printed page look taller on the office wall",
-    "Prevent feature loss",
-    "Reduce the number of electrical pins on the package",
-    "Hide the actual beam thickness from the foundry team"
+    "To show the order of the process steps",
+    "To keep small features from being lost",
+    "To list the materials to be used",
+    "To let the foundry choose the beam widths"
    ],
    "answerIndex": 1,
    "explanation": "Critical dimensions prevent tiny features from being under- or over-etched.",
@@ -95,10 +95,10 @@
    "difficulty": 3,
    "prompt": "When documenting a MEMS fabrication process flow, why record exact layer order and thickness?",
    "options": [
-    "Make the document longer for management review meetings",
-    "Ensure repeatable builds",
-    "Avoid labeling materials such as silicon or gold",
-    "Let operators randomly swap etching steps each shift"
+    "To skip checks on later builds",
+    "To make every build come out the same way",
+    "To predict the date of delivery",
+    "To show which operator did the work"
    ],
    "answerIndex": 1,
    "explanation": "Process order and thickness directly govern device geometry and yield.",
@@ -112,10 +112,10 @@
    "difficulty": 1,
    "prompt": "In a microsystem readout circuit, why use a differential amplifier for a tiny capacitive sensor signal?",
    "options": [
-    "Double the DC power consumption of the battery pack",
-    "Remove all silicon substrates from the sensor package",
-    "Reject common-mode noise",
-    "Convert mechanical pressure directly into optical light"
+    "To lower the sensor's supply voltage",
+    "To raise the sensor's capacitance",
+    "To reject common-mode noise",
+    "To convert the signal to digital"
    ],
    "answerIndex": 2,
    "explanation": "Differential amplification cancels noise shared across both sensor lines.",
@@ -129,10 +129,10 @@
    "difficulty": 2,
    "prompt": "What role does an analog-to-digital converter play inside an integrated MEMS sensor module?",
    "options": [
-    "Convert signal to digital",
-    "Supply high voltage to etch silicon inside the package",
-    "Provide mechanical stiffness to the suspended proof mass",
-    "Act as a physical seal against moisture and dust"
+    "It turns the analog signal into digital data",
+    "It turns digital data into an analog signal",
+    "It makes the weak analog signal much stronger",
+    "It removes high-frequency noise from the signal"
    ],
    "answerIndex": 0,
    "explanation": "An ADC turns tiny analog sensor voltages into digital values for processors.",
@@ -146,10 +146,10 @@
    "difficulty": 2,
    "prompt": "In MEMS manufacturing, why is cleanroom particle control essential?",
    "options": [
-    "Make the workspace look brighter for visitor tours",
-    "Eliminate all electrical resistance in metal traces",
-    "Speed up the manual packing of finished boxes",
-    "Prevent device defects"
+    "To protect workers from silicon dust",
+    "To keep the metal from rusting",
+    "To keep wafers at one temperature",
+    "To prevent defects in the devices"
    ],
    "answerIndex": 3,
    "explanation": "Microscopic dust particles can bridge lines or jam tiny moving structures.",
@@ -163,10 +163,10 @@
    "difficulty": 3,
    "prompt": "Why do engineers use sacrificial layer etching when building free-standing MEMS beams?",
    "options": [
-    "Permanently glue the entire beam flat to the substrate",
-    "Increase the electrical resistance of the gold bond pads",
-    "Release moving parts",
-    "Turn the silicon wafer into a flexible plastic film"
+    "To bond the beam to the base",
+    "To make the beam thicker",
+    "To free the moving parts",
+    "To smooth the beam edge"
    ],
    "answerIndex": 2,
    "explanation": "Etching away the sacrificial layer frees the suspended microstructure to move.",
@@ -180,10 +180,10 @@
    "difficulty": 1,
    "prompt": "A datasheet states: \"Operating temperature is minus 40 to plus 85 C; drift is under 0.5 percent across range.\" What happens at 80 C?",
    "options": [
-    "The sensor immediately fails and stops outputting data",
-    "Drift jumps above 50 percent because it nears 85 C",
-    "The datasheet forbids operating the device above 25 C",
-    "Stays within spec"
+    "The sensor is over its safe limit",
+    "The sensor drifts by 5 percent",
+    "The sensor works, but drift has no limit",
+    "The sensor stays within its spec"
    ],
    "answerIndex": 3,
    "explanation": "80 C is inside the stated operating range where drift stays under 0.5 percent.",
@@ -197,10 +197,10 @@
    "difficulty": 2,
    "prompt": "A test note reads: \"Failure occurred only after thermal cycling; no cracked beams were seen under SEM.\" What should you suspect?",
    "options": [
-    "A broken optical camera lens on the lab microscope",
-    "Bond or package issue",
-    "Instant melting of the silicon wafer at room temperature",
-    "A spelling error in the original CAD drawing title"
+    "A crack in the moving beams",
+    "A fault in the bonds or the package",
+    "An etching error in the beams",
+    "A fault in the test software"
    ],
    "answerIndex": 1,
    "explanation": "No beam cracks after thermal cycling points to package, solder, or wire-bond stress.",
@@ -214,9 +214,9 @@
    "difficulty": 2,
    "prompt": "Out of 200 tested MEMS chips, 16 fail a leak test. What is the failure rate?",
    "options": [
-    "16 percent by counting failed units directly as percent",
-    "92 percent by using the passing chip count instead",
-    "2 percent by dividing 16 by 800 instead of 200",
+    "16 percent",
+    "92 percent",
+    "32 percent",
     "8 percent"
    ],
    "answerIndex": 3,
@@ -232,9 +232,9 @@
    "prompt": "Eight out of 40 failed chips show stiction in humid air, and the rest show open circuits. What share of failures is stiction?",
    "options": [
     "20 percent",
-    "80 percent by taking the open-circuit share instead",
-    "8 percent by using the raw count of stiction chips",
-    "40 percent by copying the total failed sample size"
+    "80 percent",
+    "8 percent",
+    "25 percent"
    ],
    "answerIndex": 0,
    "explanation": "Stiction is 8 divided by 40, which equals 20 percent of failures.",
@@ -265,10 +265,10 @@
    "difficulty": 2,
    "prompt": "Before running an accelerated lifetime test on a batch of micro-actuators, what should your protocol establish first?",
    "options": [
-    "Destroy half the batch first to make room on the tray",
-    "Skip calibration so all readings remain unreferenced",
-    "Baseline performance data",
-    "Change test temperature randomly every ten minutes"
+    "The maximum stress of the oven",
+    "The repair steps for failed units",
+    "The baseline performance of each unit",
+    "The lifetime figure to print on the datasheet"
    ],
    "answerIndex": 2,
    "explanation": "Baseline measurements let you quantify degradation accurately after stress testing.",

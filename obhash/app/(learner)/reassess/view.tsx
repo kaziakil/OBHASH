@@ -7,6 +7,7 @@ import { useEffect, useMemo, useReducer, useRef, useState } from "react";
 import { PAGE_TITLE_ID, PageHeader, Stat } from "@/components/app/ui-bits";
 import { EXTEND_MINUTES, NO_BASELINE, OLD_BASELINE } from "@/lib/assessment/plan";
 import { BeingMarked, TestSafeReply } from "@/components/app/being-marked";
+import { WebcamOptIn } from "@/components/app/webcam-check";
 import { MissingContent } from "@/components/app/test-being-prepared";
 import { ReassessTest, SignInToTest } from "@/components/reassess/reassess-test";
 import { buttonVariants } from "@/components/ui/button";
@@ -201,6 +202,7 @@ function Reassess({ visit, startOver }: { visit: number; startOver: (visit: numb
           </TableBody>
         </Table>
       </div>
+      {!(resume && openTest.data?.timeUp) && <WebcamOptIn />}
       <button type="button" onClick={() => setStarted(true)} className={buttonVariants({ size: "lg" })}>
         {resume ? (openTest.data?.timeUp ? "Hand in my answers" : "Continue your test") : "Start re-assessment"}
       </button>

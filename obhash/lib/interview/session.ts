@@ -40,10 +40,15 @@ class DailyLimitError extends HttpError {
   constructor(readonly nextStartAt: string) { super(429, `You can start ${DAILY_INTERVIEWS} interviews in 24 hours. You have started both.`); }
 }
 
+/** No model was free, or its reply could not be used. The AI limit counts the last minute, so the page waits that long. */
+class BusyError extends HttpError {
+  constructor() { super(503, "The AI is busy, so this answer has no feedback yet. Wait a minute, then try again."); }
+}
+
 /** Turns what was thrown into a response. Unknown errors are logged by type only, because they can quote saved values. */
 export function interviewError(e: unknown): Response {
   if (e instanceof HttpError) {
-    return Response.json({ error: e.message, ...(e instanceof DailyLimitError && { nextStartAt: e.nextStartAt }) }, { status: e.status, headers });
+    return Response.json({ error: e.message, ...(e instanceof DailyLimitError && { nextStartAt: e.nextStartAt }) }, { status: e.status, headers: e instanceof BusyError ? { ...headers, "retry-after": "60" } : headers });
   }
   console.error("[interview]", (e as Error)?.name, (e as { code?: string })?.code ?? "");
   return Response.json({ error: "Interviews are not available right now. Try again." }, { status: 503, headers });
@@ -136,7 +141,7 @@ export async function answerInterview(who: Learner, id: string, { n, answer, del
   const question = await db().interviewQuestion.findUnique({ where: { id: s.questionIds[n] } });
   if (!question) throw new HttpError(404, "Question not found.");
   const marked = await markAnswer(question, answer, who);
-  if (!marked) throw new HttpError(503, "The AI is busy, so this answer has no feedback yet. Wait a minute, then try again.");
+  if (!marked) throw new BusyError();
 
   const met = marked.points.map((p) => p.met);
   for (let attempt = 0; attempt < 4; attempt++) {

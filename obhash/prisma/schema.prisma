@@ -33,6 +33,9 @@ model LearnerProfile {
   cvConsentAt          DateTime?
   cvConsentVersion     String?
   cvConsentWithdrawnAt DateTime?
+  /// When the learner last chose to keep a CV file, and which wording was shown. Empty for files kept before this was recorded.
+  cvFileKeptAt         DateTime?
+  cvFileKeptVersion    String?
   /// When the learner's "I am 16 or older" first reached the server
   ageConfirmedAt       DateTime?
   /// When the learner switched off saving assistant chats. Empty means chats are saved (lib/ai/request-log.ts).
@@ -128,6 +131,17 @@ model Role {
   tasks       String[]
   onetVersion String
   skills      RoleSkill[]
+  meaning     RoleMeaning?
+}
+
+/// What a role means, as numbers, for the search by meaning. Written only by scripts/seed-role-meaning.mjs. Needs pgvector.
+model RoleMeaning {
+  roleId   String                      @id
+  model    String
+  /// Of the text that was sent, to see when it has changed
+  textHash String
+  vector   Unsupported("vector(1536)")
+  role     Role                        @relation(fields: [roleId], references: [id], onDelete: Cascade)
 }
 
 model RoleSkill {
@@ -173,6 +187,8 @@ model AssessmentQuestion {
   answerIndex Int?
   rubric      String?
   points      Int
+  /// 1 = basic, 2 = normal work, 3 = needs judgement. Empty for questions saved before this was recorded
+  difficulty  Int?
   createdAt   DateTime         @default(now())
   /// The model that wrote it. Empty for questions a script loaded
   writtenBy   String?
@@ -312,7 +328,7 @@ model AiRequestLog {
   id             String         @id @default(uuid(7))
   /// Neon Auth user id, only when they have a saved profile. Emptied when the learner deletes their data.
   authUserId     String?
-  /// assistant | cv | question_writing | question_check | lesson_writing | coach | interview | interview_writing | cv_summary | test_marking
+  /// assistant | cv | question_writing | question_check | lesson_writing | coach | interview | interview_writing | cv_summary | test_marking | role_search
   feature        String
   requestedModel String
   /// The model that answered, which can be a fallback

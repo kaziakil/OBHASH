@@ -20,7 +20,7 @@ export async function POST(req: Request, ctx: RouteContext<"/api/interview/[id]/
   // Before every other check, also during a test: someone in danger must always get this. Never sent to an AI company, scored or saved.
   const concern = concernIn(body.data.answer);
   if (concern) return Response.json({ n: body.data.n, concern: true, reply: SAFE_REPLY[concern] } satisfies InterviewAnswerResult, { headers });
-  if (tooMany(who.userId)) return Response.json({ error: "Too many tries. Wait a minute and try again." }, { status: 429, headers });
+  if (tooMany(who.userId)) return Response.json({ error: "Too many tries. Wait a minute and try again." }, { status: 429, headers: { ...headers, "retry-after": "60" } });
   try {
     return Response.json(await answerInterview(who, (await ctx.params).id, body.data), { headers });
   } catch (e) {

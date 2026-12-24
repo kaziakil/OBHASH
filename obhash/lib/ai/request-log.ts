@@ -34,14 +34,14 @@ export type AiLogEntry = Facts & (
   | { feature: "cv"; userId: string; text?: never }
   /** Shared by all learners, so it has no user */
   | { feature: "question_writing"; userId?: never; text?: AiText }
-  /** Written once and shared by all learners. The text is saved in its own table, not here */
-  | { feature: "lesson_writing" | "interview_writing" | "question_check"; userId?: never; text?: never }
+  /** Written once and shared by all learners: the text is saved in its own table, not here. Or a role search, by anyone: never saved */
+  | { feature: "lesson_writing" | "interview_writing" | "question_check" | "role_search"; userId?: never; text?: never }
   /** What a learner wrote to the coach, in an interview, in a test or in their CV is never saved here */
   | { feature: "coach" | "interview" | "cv_summary" | "test_marking"; userId: string; text?: never }
 );
 
-/** Features whose output is shared by all learners, so their rows have no user */
-const SHARED = ["question_writing", "question_check", "lesson_writing", "interview_writing"] as const;
+/** Features shared by all learners or open to anyone, so their rows have no user */
+const SHARED = ["question_writing", "question_check", "lesson_writing", "interview_writing", "role_search"] as const;
 const isShared = (e: AiLogEntry): e is Extract<AiLogEntry, { userId?: never }> => (SHARED as readonly string[]).includes(e.feature);
 
 const SAVE_LIMIT_MS = 10_000;

@@ -10,10 +10,10 @@
    "difficulty": 2,
    "prompt": "You draw a shaft assembly for a robotic arm in CAD. What must the detail drawing show so a machinist can make it accurately?",
    "options": [
-    "Only the isometric shaded render with no numeric text",
-    "Dimensions and tolerances",
-    "The marketing brochure description of the finished robot",
-    "The electrical wiring diagram for the main control cabinet"
+    "The part weight and the assembly order",
+    "The dimensions and the tolerances",
+    "The arm speed and payload",
+    "The motor torque and the arm reach"
    ],
    "answerIndex": 1,
    "explanation": "Machinists need explicit dimensions and tolerances to manufacture parts within fit limits.",
@@ -27,10 +27,10 @@
    "difficulty": 3,
    "prompt": "When creating an exploded assembly drawing of a gearbox, what is its main purpose?",
    "options": [
-    "Measure the exact voltage drop across the drive motor",
-    "Replace all tolerance callouts on individual machined shafts",
-    "Show part order",
-    "Display the CNC G-code needed to mill the outer housing"
+    "To show the exact size of each machined part",
+    "To show the gear ratio and the output shaft speeds",
+    "To show how the parts fit together in order",
+    "To show the gearbox at its true full size"
    ],
    "answerIndex": 2,
    "explanation": "Exploded views make assembly sequence and part relationships clear.",
@@ -44,10 +44,10 @@
    "difficulty": 1,
    "prompt": "You design a conveyor gate driven by a pneumatic cylinder and an optical sensor. What controls the cylinder stroke safely?",
    "options": [
-    "Closed-loop feedback",
-    "Running the air compressor directly into the optical sensor",
-    "Removing all limit switches to simplify the wiring harness",
-    "Guessing gate position using a fixed wall clock timer"
+    "Closed-loop feedback from the gate sensor",
+    "A higher air pressure in the cylinder",
+    "A manual valve beside the conveyor",
+    "A fixed timer set to the usual stroke"
    ],
    "answerIndex": 0,
    "explanation": "Sensor feedback confirms gate position before actuating or stopping the cylinder.",
@@ -61,10 +61,10 @@
    "difficulty": 2,
    "prompt": "A precision linear stage vibrates during fast stops. Which electromechanical design change helps damp the motion?",
    "options": [
-    "Increase motor acceleration gain as high as possible",
-    "Loosen the mounting bolts so the rail can slide freely",
-    "Tune PID damping",
-    "Remove the encoder and run the motor completely open-loop"
+    "Raise the stop deceleration",
+    "Raise the integral gain",
+    "Tune the PID damping",
+    "Use a longer encoder cable"
    ],
    "answerIndex": 2,
    "explanation": "Proper damping control reduces overshoot and settling vibration.",
@@ -78,10 +78,10 @@
    "difficulty": 2,
    "prompt": "You design an automated bottling line where filling must wait until a bottle is seated. Which device handles this sequence best?",
    "options": [
-    "PLC controller",
-    "A single manual toggle switch wired to the main breaker",
-    "A passive mechanical spring with no electrical sensors",
-    "A standard desktop office spreadsheet running on Wi-Fi"
+    "A PLC controller",
+    "A pressure switch",
+    "A timer relay",
+    "A soft-start drive"
    ],
    "answerIndex": 0,
    "explanation": "PLCs reliably read sensors and drive timed industrial sequences.",
@@ -95,10 +95,10 @@
    "difficulty": 3,
    "prompt": "In an industrial pick-and-place cell, why add a light curtain around the robot workspace?",
    "options": [
-    "Speed up the robot arm when a worker walks inside",
-    "Measure the exact weight of each cardboard shipping box",
-    "Illuminate the conveyor belt for better video recording",
-    "Stop motion on entry"
+    "To guide the robot to each box",
+    "To count the boxes leaving the work cell",
+    "To warn people with a bright light",
+    "To stop the robot when a person enters"
    ],
    "answerIndex": 3,
    "explanation": "Light curtains trigger a safety stop when someone enters the hazard zone.",
@@ -146,10 +146,10 @@
    "difficulty": 2,
    "prompt": "In AutoCAD, you prepare a machined bracket drawing for the shop floor. Which feature creates scaled front, top, and side views?",
    "options": [
-    "Drawing three different copies manually at tiny sizes",
-    "Stretching the model space geometry until it fits paper",
+    "Dimension styles",
+    "Layer filters",
     "Layout viewports",
-    "Placing all views on top of each other on one layer"
+    "External references"
    ],
    "answerIndex": 2,
    "explanation": "Layout viewports display model geometry cleanly at exact drawing scales.",
@@ -164,9 +164,9 @@
    "prompt": "You update a repeating motor-mount drawing in AutoCAD and need every title block date updated together. Which tool helps?",
    "options": [
     "Attributed blocks",
-    "Plain single-line text copied onto every single sheet",
-    "Raster image screenshots pasted inside each corner",
-    "Hatch patterns scaled down to look like numbers"
+    "Associative hatches",
+    "Layer properties",
+    "Multileader styles"
    ],
    "answerIndex": 0,
    "explanation": "Attributed blocks let you update shared title-block data consistently.",
@@ -180,10 +180,10 @@
    "difficulty": 1,
    "prompt": "In a mechatronic system, what is the primary job of an encoder mounted on a servo motor?",
    "options": [
-    "Supply high-current AC power to turn the gearbox",
-    "Store hydraulic fluid under pressure for emergency braking",
-    "Cool the motor windings by forcing ambient air through",
-    "Report shaft position"
+    "To supply power to the motor",
+    "To hold the shaft when off",
+    "To limit the motor current",
+    "To report the position of the shaft"
    ],
    "answerIndex": 3,
    "explanation": "Encoders feed shaft position and speed back to the controller.",
@@ -197,10 +197,10 @@
    "difficulty": 2,
    "prompt": "Why do designers place a flyback diode across an inductive DC relay coil?",
    "options": [
-    "Double the steady DC voltage applied to the relay coil",
-    "Make the relay switch ten times slower on purpose",
-    "Convert the DC coil input into three-phase AC power",
-    "Block voltage spikes"
+    "To limit the steady current through the coil",
+    "To make the relay contacts close much faster",
+    "To turn the AC supply into DC for the coil",
+    "To limit the voltage spike at switch-off"
    ],
    "answerIndex": 3,
    "explanation": "A flyback diode suppresses reverse voltage spikes when the coil turns off.",
@@ -248,10 +248,10 @@
    "difficulty": 1,
    "prompt": "When testing an integrated servo press, you measure both position accuracy and applied force. What confirms the system meets spec?",
    "options": [
-    "Listening for whether the press sounds quieter than yesterday",
-    "Passing defined test limits",
-    "Running one unloaded cycle with the safety door open",
-    "Checking that the cabinet paint has no minor scratches"
+    "The average of both results looks normal",
+    "Both results fall within the set limits",
+    "The position is exact and the force is close",
+    "Both results match the last press"
    ],
    "answerIndex": 1,
    "explanation": "Acceptance requires measured values falling inside specified accuracy and force tolerances.",

@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import { InterviewConversation } from "@/components/app/interview/conversation";
+import { RetryNews } from "@/components/app/interview/retry-news";
 import { InterviewStart } from "@/components/app/interview/start";
 import { InterviewModes } from "@/components/app/interview-modes";
 import { PageHeader } from "@/components/app/ui-bits";
@@ -28,5 +29,10 @@ export default function InterviewPage() {
 
 function Conversation({ run }: { run: InterviewRun }) {
   const [text, setText] = useState("");
-  return <InterviewConversation run={run} draft={{ text, setText, clear: () => setText("") }} placeholder="Answer as you would in the interview. Aim for 3 to 5 sentences." />;
+  return (
+    <>
+      <InterviewConversation run={run} draft={{ text, setText, clear: () => setText("") }} placeholder="Answer as you would in the interview. Aim for 3 to 5 sentences." />
+      <RetryNews news={run.news} />
+    </>
+  );
 }

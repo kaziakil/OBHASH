@@ -3,6 +3,8 @@ import { cacheLife } from "next/cache";
 import { opensPath } from "@/lib/path/allowed";
 import { db } from "@/lib/prisma";
 import { hasTest, IMPORTANCE_WEIGHT, MAIN_ROLE_IDS, shownTitle } from "@/lib/roles/shared";
+import { rolesByMeaning } from "@/lib/roles/meaning";
+import { MEANING_SEARCH_OPEN } from "@/lib/roles/meaning-text";
 import { searchRoles } from "@/lib/roles/search";
 import type { Importance, Role, RoleDetail, RoleSkill } from "@/store/types";
 
@@ -33,9 +35,14 @@ export async function findRoles(query: string): Promise<Role[]> {
   const { roles } = await catalogue();
   const byId = new Map(roles.map((r) => [r.id, r]));
   if (!query.trim()) return MAIN_ROLE_IDS.flatMap((id) => byId.get(id) ?? []).map((r) => summary(r));
-  return searchRoles(roles, query).flatMap((h) => {
+  const found = searchRoles(roles, query).flatMap((h) => {
     const r = byId.get(h.id);
     return r ? [summary(r, h.matchedTitle)] : [];
+  });
+  if (found.length || !MEANING_SEARCH_OPEN) return found;
+  return (await rolesByMeaning(query)).flatMap((id) => {
+    const r = byId.get(id);
+    return r ? [{ ...summary(r), byMeaning: true }] : [];
   });
 }
 

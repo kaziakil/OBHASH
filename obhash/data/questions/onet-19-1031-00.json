@@ -10,10 +10,10 @@
    "difficulty": 2,
    "prompt": "A farm faces severe topsoil erosion after heavy rains on sloped fields. Which conservation practice addresses this directly?",
    "options": [
-    "Removing all ground cover plants right before rainy season",
-    "Plowing straight down the steepest slope each autumn",
-    "Paving the entire upper hillside with smooth asphalt",
-    "Contour plowing"
+    "Plowing straight up and down the slope",
+    "Leaving the soil bare until the rains end",
+    "Adding more fertilizer before each storm",
+    "Plowing along the contour of the slope"
    ],
    "answerIndex": 3,
    "explanation": "Contour plowing slows runoff and keeps soil on the slope.",
@@ -27,10 +27,10 @@
    "difficulty": 3,
    "prompt": "Local groundwater shows rising nitrate levels near intensive crop fields. What science-based adjustment helps reduce leaching?",
    "options": [
-    "Applying double the annual fertilizer in a single winter day",
-    "Split fertilizer timing",
-    "Draining every nearby wetland buffer strip immediately",
-    "Replacing deep-rooted cover crops with bare compacted dirt"
+    "Applying all the fertilizer before planting",
+    "Splitting fertilizer into timed doses",
+    "Watering more often to dilute the nitrate",
+    "Leaving fields bare between the main crops"
    ],
    "answerIndex": 1,
    "explanation": "Matching nutrient application to crop demand reduces excess runoff.",
@@ -44,10 +44,10 @@
    "difficulty": 1,
    "prompt": "You are designing a five-year habitat restoration plan for a degraded forest. What should you define first?",
    "options": [
-    "Clear baseline goals",
-    "The exact graphic design of the final brochure cover",
-    "A permanent ban on monitoring tree survival rates",
-    "The lunch menu for the opening ceremony event"
+    "Clear goals based on the forest's current state",
+    "The list of tree seedlings to order",
+    "The number of volunteers needed each year",
+    "The dates for the yearly progress reports"
    ],
    "answerIndex": 0,
    "explanation": "Measurable goals anchored to baseline conditions guide restoration success.",
@@ -61,10 +61,10 @@
    "difficulty": 2,
    "prompt": "When planning crop rotation to improve soil health on degraded farmland, what is a key benefit of including legumes?",
    "options": [
-    "Fixes soil nitrogen",
-    "Permanently turns clay soil into pure quartz sand",
-    "Eliminates all rainfall needs for the entire decade",
-    "Stops soil microbes from breaking down organic matter"
+    "They add nitrogen to the soil",
+    "They lock phosphorus away from weeds",
+    "They draw surplus salt out of the soil",
+    "They add sand that improves drainage"
    ],
    "answerIndex": 0,
    "explanation": "Leguminous plants partner with bacteria to replenish soil nitrogen.",
@@ -78,10 +78,10 @@
    "difficulty": 2,
    "prompt": "You inspect an active streambank stabilization project after heavy construction. What indicates erosion controls are working?",
    "options": [
-    "Muddy runoff pouring freely into the open channel",
-    "Deep gullies forming along the newly graded bank",
-    "Uprooted saplings lying dry beside the parking area",
-    "Intact silt fences"
+    "Small channels forming in the graded bank",
+    "Sediment building up in the stream below",
+    "Silt fences pushed over by trapped soil",
+    "Silt fences intact and runoff clear"
    ],
    "answerIndex": 3,
    "explanation": "Intact barriers and clear runoff show sediment controls perform properly.",
@@ -95,10 +95,10 @@
    "difficulty": 3,
    "prompt": "During post-construction monitoring of a restored wetland, you find non-native reeds taking over. What should you do?",
    "options": [
-    "Document and treat",
-    "Ignore them because they look green from the road",
-    "Add extra fertilizer to help the reeds grow faster",
-    "Stop all future monitoring visits to that wetland"
+    "Record the spread and begin targeted control",
+    "Wait a full season to see if the reeds fade",
+    "Mow the reeds at once and leave the cuttings there",
+    "Plant more native seed among the dense reeds"
    ],
    "answerIndex": 0,
    "explanation": "Early documentation and targeted control protect native restoration.",
@@ -112,10 +112,10 @@
    "difficulty": 1,
    "prompt": "In Excel, you have forest plot measurements and need to compute total basal area per acre across 200 rows. What should you use?",
    "options": [
-    "Typing every multiplication on paper with a pencil",
-    "Copying one random answer down the entire spreadsheet",
-    "Formula column",
-    "Deleting rows until only ten plots remain visible"
+    "A SUM of all the raw tree diameters",
+    "A filter that hides the smaller trees",
+    "A formula column filled down every row",
+    "A chart of tree diameter against plot number"
    ],
    "answerIndex": 2,
    "explanation": "Spreadsheet formulas automate consistent calculations across large datasets.",
@@ -129,10 +129,10 @@
    "difficulty": 2,
    "prompt": "You want to share a soil sampling Excel tracker with field teams so they can pick soil types from a fixed list. Which feature helps?",
    "options": [
-    "Merging every row into one giant single text cell",
-    "Changing sheet zoom to fifty percent before saving",
-    "Data validation",
-    "Removing all column headers from the top row"
+    "Conditional formatting with color rules",
+    "Find and Replace for misspelled names",
+    "Data validation with a drop-down list",
+    "A filter on the soil type column"
    ],
    "answerIndex": 2,
    "explanation": "Drop-down validation prevents spelling variations and entry errors.",
@@ -146,10 +146,10 @@
    "difficulty": 2,
    "prompt": "In ArcGIS, you want to see which sensitive habitats fall within 100 meters of a proposed road. Which tool works best?",
    "options": [
-    "Spell check run inside the map title text box",
-    "Buffer analysis",
-    "Changing the background basemap color to bright pink",
-    "Deleting the road layer completely before printing"
+    "Clip the habitats to the county",
+    "Buffer the road, then overlay habitats",
+    "Dissolve the habitat boundaries",
+    "Measure the total road length"
    ],
    "answerIndex": 1,
    "explanation": "Buffering creates zones around features to evaluate spatial overlap.",
@@ -163,10 +163,10 @@
    "difficulty": 3,
    "prompt": "When exporting a conservation map from ArcGIS for a public meeting, what essential element helps readers judge distance?",
    "options": [
-    "A paragraph explaining how the printer ink works",
-    "A hidden password protecting the legend box",
-    "Scale bar",
-    "Random decorative clip art placed in each corner"
+    "A north arrow",
+    "A map legend",
+    "A scale bar",
+    "A title block"
    ],
    "answerIndex": 2,
    "explanation": "A scale bar lets viewers accurately interpret real-world distances.",
@@ -180,10 +180,10 @@
    "difficulty": 1,
    "prompt": "Why do healthy wetlands act like natural sponges during intense storms?",
    "options": [
-    "Convert liquid rain directly into solid bedrock",
-    "Force floodwaters downstream ten times faster",
-    "Block every native plant root from reaching moisture",
-    "Absorb and slow water"
+    "They drain storm water quickly to rivers",
+    "They seal the ground so rain runs off",
+    "They turn most storm rain into vapor",
+    "They soak up water and slow its flow"
    ],
    "answerIndex": 3,
    "explanation": "Wetland soils and vegetation store runoff and reduce peak flooding.",
@@ -197,10 +197,10 @@
    "difficulty": 2,
    "prompt": "What is the main ecological function of a wildlife corridor linking two forest fragments?",
    "options": [
-    "Blocks migrating birds from crossing the landscape",
-    "Enables animal movement",
-    "Stops rain from soaking into the surrounding soil",
-    "Increases edge disturbance along the entire boundary"
+    "It keeps people away from rare species",
+    "It lets animals move between habitats",
+    "It fences predators out of both forests",
+    "It provides timber between the forests"
    ],
    "answerIndex": 1,
    "explanation": "Corridors reconnect isolated habitats to support movement and genetics.",
@@ -214,10 +214,10 @@
    "difficulty": 2,
    "prompt": "A rectangular restoration plot measures 40 meters by 25 meters. What is its total area in square meters?",
    "options": [
-    "65 obtained by adding the two side lengths together",
-    "15 obtained by subtracting the shorter side length",
+    "65",
+    "500",
     "1000",
-    "130 obtained by calculating the outside perimeter"
+    "130"
    ],
    "answerIndex": 2,
    "explanation": "Area equals length times width, so 40 times 25 equals 1000.",
@@ -231,9 +231,9 @@
    "difficulty": 3,
    "prompt": "You need to seed a 2-hectare field at a rate of 15 kilograms of native grass seed per hectare. How much total seed do you need?",
    "options": [
-    "7.5 kg by dividing the field size by the rate",
-    "17 kg by adding the two numbers together directly",
-    "300 kg by multiplying the rate by twenty hectares",
+    "7.5 kg",
+    "17 kg",
+    "300 kg",
     "30 kg"
    ],
    "answerIndex": 3,
@@ -248,10 +248,10 @@
    "difficulty": 1,
    "prompt": "You review a technical land management standard that requires leaving a vegetated strip along streams before logging. What is the intent?",
    "options": [
-    "Increase the speed of timber trucks driving across streams",
-    "Protect water quality",
-    "Remove every shade tree leaning over the water",
-    "Ensure sediment slides smoothly into the river channel"
+    "To give trucks a clear route",
+    "To filter runoff and protect the water",
+    "To save the best timber for later",
+    "To mark the edge of the property"
    ],
    "answerIndex": 1,
    "explanation": "Vegetated buffers filter runoff and shade aquatic habitats.",
@@ -265,10 +265,10 @@
    "difficulty": 2,
    "prompt": "A project manual states that soil compaction should be avoided when the ground is saturated. What should you verify before authorizing heavy machinery?",
    "options": [
-    "Soil moisture status",
-    "The paint color of the excavator doors and boom",
-    "Whether the driver brought an extra paper map",
-    "The alphabetical order of nearby county names"
+    "The soil's moisture level",
+    "The soil's nutrient content",
+    "The machine's fuel efficiency",
+    "The soil's depth to bedrock"
    ],
    "answerIndex": 0,
    "explanation": "Checking soil moisture prevents permanent structural damage to soil.",

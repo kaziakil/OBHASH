@@ -27,6 +27,8 @@ export interface Role {
   hasTest: boolean;
   /** When a search matched another job title for the role, the one that matched */
   matchedTitle?: string;
+  /** The words matched no job, so this one was found by meaning: a guess */
+  byMeaning?: boolean;
   /** O*NET code, e.g. "29-1141.00". Only on a single role. */
   onetCode?: string;
   /** Daily tasks. Only on a single role. */
@@ -124,6 +126,8 @@ export interface TestSessionState {
   answered: number[];
   expired: boolean;
   status: "generating" | "ready" | "failed";
+  /** The next question is still being written: the clock stands still and answers can't be changed */
+  paused?: boolean;
 }
 export type TestQuestionResponse =
   | (TestSessionState & { waiting?: false; n: number; question: TestQuestion; answer?: string | number })
@@ -149,6 +153,8 @@ export interface TestResults {
   waiting: { roleId: string; form: "A" | "B" }[];
   /** Roles whose baseline has to be taken again before the re-test, because it was scored in an older way */
   retake?: string[];
+  /** How many answers were left out of the score of a saved result. Only roles that have any */
+  leftOut?: Record<string, { A?: number; B?: number }>;
   results: Record<string, { baseline: AssessmentResult | null; reassessment: AssessmentResult | null }>;
 }
 

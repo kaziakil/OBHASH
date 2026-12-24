@@ -26,7 +26,7 @@ We checked this ourselves. We have no lawyer or outside auditor, so nobody outsi
 
 ## Good to know
 
-- **Nothing tells us when a report arrives.** Messages are saved in the database with no email alert. To reply within 3 working days, the project owner has to look for the topic `security` every working day.
+- **The email alert is built, but off.** Set `RESEND_API_KEY`, `ALERT_EMAIL_TO` and `ALERT_EMAIL_FROM` on Vercel, release, then send a test report. A test email from a computer arrived on 25 Dec 2026. The email holds only the topic, and at most 5 are sent an hour for reports (1 for other messages). An alert can get lost, so still look in the database once a week. Until then, nothing tells us when a report arrives. To reply within 3 working days, the project owner has to look for the topic `security` every working day.
 - **The live address must start with `https://`.** The links in `security.txt` use `NEXT_PUBLIC_SITE_URL`, or the Vercel production address if that is not set. Checked in the live file on 24 Dec 2026: all three links start with `https://obhash.mahmudunnabikajal.com`.
 - **To renew:** check that the contact form works and `/security` is still true. Then move `EXPIRES` in `lib/security-txt.ts`, to less than a year ahead, and release.
 

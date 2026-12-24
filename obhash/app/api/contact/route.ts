@@ -1,4 +1,6 @@
 import { checkBotId } from "botid/server";
+import { after } from "next/server";
+import { alertTeam } from "@/lib/contact/alert";
 import { contactSchema } from "@/lib/contact/schema";
 import { db } from "@/lib/prisma";
 
@@ -43,6 +45,7 @@ export async function POST(req: Request) {
     ]);
     if (mine >= PER_EMAIL || all >= OVERALL) return reply({ error: "Too many messages right now. Try again in an hour." }, 429);
     await db().contactMessage.create({ data: message });
+    after(() => alertTeam(message.topic));
     return reply({ ok: true });
   } catch (e) {
     // Prisma errors can quote the values being saved, so only the error's type is logged.

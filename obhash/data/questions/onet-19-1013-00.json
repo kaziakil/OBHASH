@@ -10,10 +10,10 @@
    "difficulty": 2,
    "prompt": "When preparing a soil test report for farmers, how should you present fertilizer recommendations?",
    "options": [
-    "A dense stack of unedited instrument output files with no units listed",
-    "Only chemical formulas without saying which field or crop they fit",
-    "Clear rates tied to crop needs",
-    "A brief note telling the farmer to apply as much as feels right"
+    "One standard rate for all the fields",
+    "The highest rate the soil can hold",
+    "Clear rates tied to each crop's needs",
+    "The raw lab reading for each nutrient"
    ],
    "answerIndex": 2,
    "explanation": "Actionable recommendations link test results directly to practical field needs.",
@@ -27,10 +27,10 @@
    "difficulty": 3,
    "prompt": "During a research presentation on drought-tolerant crops, why include a control plot comparison?",
    "options": [
-    "To fill extra empty space on the slide before the coffee break",
-    "Because control plots never need soil moisture or rainfall tracking",
-    "To make the presenter sound more formal in front of local growers",
-    "To prove the treatment's effect"
+    "To have a spare plot if the main one fails",
+    "To make the total sample size larger",
+    "To show growers the best possible yield",
+    "To show the treatment's real effect"
    ],
    "answerIndex": 3,
    "explanation": "Comparing against a standard baseline shows whether the new method helped.",
@@ -44,10 +44,10 @@
    "difficulty": 1,
    "prompt": "A sloped farm field loses topsoil during heavy rain. What sustainable method reduces erosion best?",
    "options": [
-    "Contour farming or cover crops",
-    "Plowing straight up and down the steepest hill right before rainstorms",
-    "Leaving the soil completely bare and finely tilled all winter long",
-    "Removing every grass buffer strip along the edge of the nearby stream"
+    "Contour farming or planting cover crops",
+    "Plowing in rows straight down the slope",
+    "Tilling deeply before the rainy season",
+    "Adding more fertilizer to the topsoil"
    ],
    "answerIndex": 0,
    "explanation": "Contouring and cover crops slow runoff and hold soil in place.",
@@ -61,10 +61,10 @@
    "difficulty": 2,
    "prompt": "To cut synthetic nitrogen use in a corn field while protecting soil health, what practice helps?",
    "options": [
-    "Burning all crop residue off the surface immediately after harvest",
-    "Driving heavy tractors across wet soil ten times each spring",
+    "Rotating with wheat or barley",
+    "Tilling the soil more deeply",
     "Rotating with legume crops",
-    "Planting the exact same crop continuously without testing soil nutrients"
+    "Planting the corn rows closer together"
    ],
    "answerIndex": 2,
    "explanation": "Legumes host bacteria that fix atmospheric nitrogen naturally.",
@@ -95,10 +95,10 @@
    "difficulty": 3,
    "prompt": "When advising a grower on acidic soil where crops struggle to take up nutrients, what should you recommend?",
    "options": [
-    "Test pH and apply lime as needed",
-    "Double the amount of water pumped onto the field during warm weeks",
-    "Apply random bags of salt along the fence line before planting seed",
-    "Stop testing soil pH because acidity never changes plant growth"
+    "Test the pH and apply lime as needed",
+    "Add more ammonium fertilizer each season",
+    "Water more often to wash the acid away",
+    "Apply sulfur to bring the soil into balance"
    ],
    "answerIndex": 0,
    "explanation": "Correcting soil pH helps crops absorb existing nutrients efficiently.",
@@ -146,10 +146,10 @@
    "difficulty": 2,
    "prompt": "Why are soil microbes essential for healthy plant growth in natural ecosystems?",
    "options": [
-    "They turn rocky subsoil into solid plastic sheets beneath the grass",
-    "They replace sunlight so green leaves stop needing photosynthesis",
-    "They seal off every soil pore so rainwater cannot soak underground",
-    "They cycle nutrients for roots"
+    "They make sugars that feed the leaves",
+    "They capture sunlight for the roots",
+    "They turn clay into sand for better drainage",
+    "They cycle nutrients that roots can use"
    ],
    "answerIndex": 3,
    "explanation": "Microbes decompose organic matter and release plant-available nutrients.",
@@ -163,10 +163,10 @@
    "difficulty": 3,
    "prompt": "What do plant stomata on the underside of leaves mainly control?",
    "options": [
-    "The color of the tree bark along the outside of the main trunk",
+    "Mineral uptake from the soil",
     "Gas exchange and water loss",
-    "How deep the taproot can push downward through dense solid rock",
-    "The exact weight of mineral grains sitting inside the topsoil layer"
+    "Sugar transport to the roots",
+    "Light capture for food"
    ],
    "answerIndex": 1,
    "explanation": "Stomata open and close to balance carbon dioxide uptake with transpiration.",
@@ -180,10 +180,10 @@
    "difficulty": 1,
    "prompt": "A soil moisture logger in the field stops uploading wireless data to your laptop. What is a quick first check?",
    "options": [
-    "The font color used inside the spreadsheet report on your desk",
-    "Whether the tractor tires have enough air pressure for road travel",
-    "The expiration date printed on the sample paper bags in the shed",
-    "Battery and signal connection"
+    "The soil type at the sensor's depth",
+    "The sensor's calibration in the lab",
+    "The spreadsheet formulas on the laptop",
+    "The battery and signal connection"
    ],
    "answerIndex": 3,
    "explanation": "Dead batteries or weak links commonly interrupt remote field sensors.",
@@ -197,10 +197,10 @@
    "difficulty": 2,
    "prompt": "When using a GPS app to mark soil sampling points, why save backup copies of the coordinate file?",
    "options": [
-    "Because duplicate files make the soil nutrients change faster overnight",
-    "Prevents losing field locations",
-    "So the phone screen stays brighter during cloudy afternoon storms",
-    "To increase the physical depth of each hand-augered soil core sample"
+    "To make each GPS point more accurate",
+    "To avoid losing the exact field locations",
+    "To let the app work without satellites",
+    "To get fresh readings at each point"
    ],
    "answerIndex": 1,
    "explanation": "Backups ensure you can always return to the exact same sampling spots.",
@@ -214,10 +214,10 @@
    "difficulty": 2,
    "prompt": "A lab soil report notes: 'Sample collected wet; dry gently before sieving.' What must staff do?",
    "options": [
-    "Bake the soil at extreme heat until the organic matter burns away",
-    "Add extra water to turn the soil into thin soup before testing",
-    "Air-dry gently before sieving",
-    "Sieve the sticky wet mud directly through the finest mesh screen"
+    "Oven-dry it on high heat, then sieve",
+    "Keep it sealed and wet until testing",
+    "Air-dry it gently before sieving",
+    "Sieve it while wet, then air-dry it"
    ],
    "answerIndex": 2,
    "explanation": "Gentle drying preserves soil chemistry and prevents clogging sieves.",
@@ -265,10 +265,10 @@
    "difficulty": 2,
    "prompt": "Why should researchers test reduced-tillage practices across more than one growing season?",
    "options": [
-    "Because soil never changes texture or moisture between winter and summer",
-    "So the tractor engine can sit parked unused for an entire decade",
-    "To make the spreadsheet columns look wider on the printed poster",
-    "Weather varies year to year"
+    "Because one season gives too few plants to count",
+    "Because soil tests are only accurate once a year",
+    "Because each season needs a different tillage tool",
+    "Because the weather varies from year to year"
    ],
    "answerIndex": 3,
    "explanation": "Multi-year data accounts for weather swings and shows true long-term benefits.",

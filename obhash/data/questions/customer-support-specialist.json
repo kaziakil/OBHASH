@@ -3,14 +3,14 @@
     {
       "answerIndex": 2,
       "difficulty": 2,
-      "explanation": "Customers must know all charges and agree to them before you change their account. Making the switch first can cause a billing dispute later.",
+      "explanation": "Customers must know all charges and agree to them before you change their account. Saying that the terms are in an email is not enough, because the customer may agree without knowing about the fee.",
       "form": "A",
       "id": "customer-support-specialist-01",
       "options": [
-        "Complete the switch right away and mention the fee at the end.",
-        "Ask the billing team to remove the fee before you tell the customer.",
+        "Make the switch, then point out the fee on the bill.",
+        "Ask billing to waive the fee first, then call the customer with the result.",
         "Explain the change fee first and ask the customer to confirm.",
-        "Send the customer to the website to read the fee terms alone."
+        "Confirm the lower monthly price and say the terms are in the welcome email."
       ],
       "points": 1,
       "prompt": "A customer calls to switch to a lower-priced service plan. You see that the new plan includes a one-time change fee. What should you do before making the switch?",
@@ -20,14 +20,14 @@
     {
       "answerIndex": 0,
       "difficulty": 3,
-      "explanation": "Keeping a promised update builds trust, even when the review is not finished. Waiting until you have the final answer leaves the customer wondering and likely to call back.",
+      "explanation": "Keeping a promised update builds trust, even when the review is not finished. Waiting for the full answer breaks your promise, and saying the adjustment should be approved promises a result you do not know yet.",
       "form": "A",
       "id": "customer-support-specialist-02",
       "options": [
         "Call Sam today to explain the delay and set a new callback time.",
-        "Wait two days so you can call Sam with the final answer only.",
-        "Ask the review team to call Sam directly when they finish the check.",
-        "Close the reminder now and email Sam once the adjustment is approved."
+        "Wait until the review is done so you can call Sam with a full answer.",
+        "Ask the review team to call Sam, as they know more.",
+        "Call Sam today and say the adjustment should be approved in two days."
       ],
       "points": 1,
       "prompt": "You promised to call Sam back today with an update on a billing review. The review team needs two more days to finish. What is the best action?",
@@ -37,13 +37,13 @@
     {
       "answerIndex": 3,
       "difficulty": 1,
-      "explanation": "Letting the customer finish and naming their frustration shows you care and helps calm the call. Interrupting for an order number too soon can make an upset caller feel ignored.",
+      "explanation": "Letting the customer finish and naming their frustration shows you care and helps calm the call. Asking for the order number is a useful next step, but doing it too soon can make an upset caller feel ignored.",
       "form": "A",
       "id": "customer-support-specialist-03",
       "options": [
-        "Interrupt politely to ask for the order number so you can search faster.",
-        "Remind the customer that shipping delays happen often during busy weeks.",
-        "Offer a discount right away so you can end the call more quickly.",
+        "Ask for the order number politely so you can start tracing the delay.",
+        "Explain what usually causes delays so the customer knows what happened.",
+        "Offer a discount on the next order to make up for it.",
         "Listen until they finish speaking and acknowledge their frustration."
       ],
       "points": 1,
@@ -54,14 +54,14 @@
     {
       "answerIndex": 1,
       "difficulty": 2,
-      "explanation": "Summarizing the issue in your own words confirms accuracy and shows active listening. Promising a refund before checking the account can create a second problem if the charge was valid.",
+      "explanation": "Summarizing the issue in your own words confirms accuracy and shows active listening. Saying you understand does not show what you understood, and promising a refund before checking can create a second problem if a charge was valid.",
       "form": "A",
       "id": "customer-support-specialist-04",
       "options": [
-        "I understand your frustration, and our billing team has been slow lately.",
+        "I understand your frustration, and I will look into this for you now.",
         "Let me summarize the two charges to make sure I understood you.",
-        "Please calm down and repeat only the exact dates of those two charges.",
-        "Do not worry, I promise to refund both charges once I open your file."
+        "Could you send me both charges by email so that I have them in writing?",
+        "I am sorry about that, and I will refund both charges."
       ],
       "points": 1,
       "prompt": "A customer gives a long, hurried explanation of two billing errors on their account. You want to show you understood before checking the system. What should you say?",
@@ -71,14 +71,14 @@
     {
       "answerIndex": 1,
       "difficulty": 2,
-      "explanation": "Accurate ticket notes help the next agent see what was requested and what actions were taken. Short notes like 'issue resolved' leave future agents guessing when the customer contacts support again.",
+      "explanation": "Accurate ticket notes help the next agent see what was requested and what actions were taken. A note that only says the issue was resolved leaves future agents guessing when the customer contacts support again.",
       "form": "A",
       "id": "customer-support-specialist-05",
       "options": [
-        "Write 'issue resolved' in the notes so you can take the next caller quickly.",
+        "Write that the customer's issue was resolved and no follow-up is needed.",
         "Log the customer request, the address update, and the refund amount.",
-        "Leave the ticket notes blank because the billing system tracks refunds.",
-        "Paste the customer's full payment card number into the notes for proof."
+        "Log the refund only, as the account shows the address.",
+        "Log that the customer was happy with the call and thanked you for the help."
       ],
       "points": 1,
       "prompt": "You finish a call after fixing a customer's address and issuing a partial refund. How should you update the support ticket before closing it?",
@@ -88,13 +88,13 @@
     {
       "answerIndex": 3,
       "difficulty": 3,
-      "explanation": "Merging keeps the full history in one place and prevents two agents from giving conflicting replies. Closing the older ticket splits the record, while closing the new one with no reply leaves the customer ignored.",
+      "explanation": "Merging keeps the full history in one place and prevents two agents from giving conflicting replies. Solving the older ticket splits the record, and closing the new one as a duplicate can leave its message unanswered.",
       "form": "A",
       "id": "customer-support-specialist-06",
       "options": [
-        "Mark the older ticket solved and continue all work in the newer ticket.",
-        "Keep both tickets open separately so each message stays tracked alone.",
-        "Close the new ticket as a duplicate without sending a reply to the user.",
+        "Mark the older ticket solved and carry on in the newer one.",
+        "Reply in both tickets so that each message gets its own answer.",
+        "Close the new ticket as a duplicate, since the first is still open.",
         "Merge the new ticket into the original one and reply from there."
       ],
       "points": 1,
@@ -105,14 +105,14 @@
     {
       "answerIndex": 0,
       "difficulty": 1,
-      "explanation": "Customers understand messages faster when the main answer is stated early in plain language. Using internal billing codes confuses readers who do not know company terms.",
+      "explanation": "Customers understand messages faster when the main answer is stated early in plain language. Starting with the policy or a long apology hides the reason, and billing codes confuse readers who do not know them.",
       "form": "A",
       "id": "customer-support-specialist-07",
       "options": [
         "State the reason clearly in plain words near the start of the email.",
-        "Use internal billing codes so the customer sees the exact system names.",
-        "Write one long paragraph covering every policy term before giving the answer.",
-        "Send a one-word reply saying 'valid' to keep the message very short."
+        "Start with the billing policy, then give the reason.",
+        "Open with a long apology for the charge before you give the reason.",
+        "Give the charge's exact name and code as shown in the billing system."
       ],
       "points": 1,
       "prompt": "You are writing an email to explain why a service charge appeared on a customer's bill. Which opening style is best?",
@@ -122,14 +122,14 @@
     {
       "answerIndex": 2,
       "difficulty": 2,
-      "explanation": "Clear dates, amounts, and next steps prevent follow-up confusion and billing surprises. Including internal ticket notes can expose private staff comments or confuse the customer.",
+      "explanation": "Clear dates, amounts, and next steps prevent follow-up confusion and billing surprises. A friendly closing is nice, but it does not tell the customer when the service ends or what they will pay.",
       "form": "A",
       "id": "customer-support-specialist-08",
       "options": [
-        "That you used formal legal phrases instead of everyday words.",
-        "That you copied every internal note from the customer's ticket.",
+        "That the message thanks the customer and invites them to come back.",
+        "That the message lists every contact the customer had with support.",
         "That the end date, final amount, and next steps are clear.",
-        "That the email includes links to three new services to buy."
+        "That the message explains the full cancellation policy in detail."
       ],
       "points": 1,
       "prompt": "Before sending an email confirming a service cancellation and final bill, what is most important to check in your message?",
@@ -139,14 +139,14 @@
     {
       "answerIndex": 0,
       "difficulty": 2,
-      "explanation": "Calmly explaining the reason and focusing on what you can offer reduces conflict while following policy. Blaming the customer for not reading the contract usually makes them angrier.",
+      "explanation": "Calmly explaining the reason and focusing on what you can offer reduces conflict while following policy. Pointing to the terms the customer accepted sounds like blame, and a one-time exception breaks the policy.",
       "form": "A",
       "id": "customer-support-specialist-09",
       "options": [
         "Explain the policy calmly and share any partial option available.",
-        "Repeat the exact policy rule until the customer gives up and hangs up.",
-        "Remind the customer they agreed to the contract terms when joining.",
-        "Approve the full refund right away to avoid an argument on the phone."
+        "Agree that the policy is unfair, but say it is fixed.",
+        "Point out the refund terms the customer accepted when they joined.",
+        "Approve the full refund this once to keep the customer's goodwill."
       ],
       "points": 1,
       "prompt": "A customer asks for a full refund on a service they used for three months, which policy does not allow. How should you respond?",
@@ -156,14 +156,14 @@
     {
       "answerIndex": 2,
       "difficulty": 3,
-      "explanation": "Offering an immediate fix respects Lee's time while still honoring the request for a manager if needed. Refusing to escalate often makes an upset customer push harder.",
+      "explanation": "Offering an immediate fix respects Lee's time while still honoring the request for a manager if needed. Transferring at once makes Lee wait for something you can fix, and refusing a manager often makes an upset customer push harder.",
       "form": "A",
       "id": "customer-support-specialist-10",
       "options": [
-        "Transfer Lee to a manager right away without mentioning you can help.",
-        "Tell Lee a manager is not needed because you can solve this yourself.",
+        "Transfer Lee to a manager at once, as Lee asked.",
+        "Explain that a manager would only do the same refund you can do now.",
         "Apologize, offer to fix it now, and transfer if Lee still wants one.",
-        "Process the refund silently first, then ask if Lee still wants a manager."
+        "Process the refund first, then tell Lee a manager is no longer needed."
       ],
       "points": 1,
       "prompt": "Lee was billed twice by mistake and demands a manager right away. You can fix the refund yourself in two minutes. What is the best response?",
@@ -173,14 +173,14 @@
     {
       "answerIndex": 1,
       "difficulty": 1,
-      "explanation": "Checking the official guide ensures the customer gets accurate terms and prevents costly promises. Guessing can give wrong coverage details that lead to a complaint later.",
+      "explanation": "Checking the official guide ensures the customer gets accurate terms and prevents costly promises. Saying what most plans cover is still a guess, even when you add that you are not sure.",
       "form": "A",
       "id": "customer-support-specialist-11",
       "options": [
-        "Guess the most likely answer so the call moves faster.",
+        "Say what most plans cover, and add that you are not fully sure.",
         "Check the official policy guide before giving an answer.",
-        "Tell the customer it is covered and correct it later.",
-        "Ask the customer to read the product terms instead."
+        "Say it is probably covered and suggest that they make a claim.",
+        "Send a link to the full plan terms so they can check for themselves."
       ],
       "points": 1,
       "prompt": "A customer asks whether their service plan covers accidental damage. You are not completely sure of the answer. What should you do?",
@@ -190,13 +190,13 @@
     {
       "answerIndex": 3,
       "difficulty": 2,
-      "explanation": "Matching the plan to the customer's stated team size and billing need gives helpful, accurate guidance. Pushing the largest plan without checking their needs can lead to early cancellations.",
+      "explanation": "Matching the plan to the customer's stated team size and billing need gives helpful, accurate guidance. The cheapest plan may not have the shared billing they asked for, and the largest one makes them pay for more than they need.",
       "form": "A",
       "id": "customer-support-specialist-12",
       "options": [
-        "Offer the largest enterprise plan without asking about their budget.",
-        "Read every line of the full price list from top to bottom.",
-        "Tell them all plans work the same way and pick the cheapest one.",
+        "Suggest the largest plan so the team can grow.",
+        "Go through the features of every plan so they can choose for themselves.",
+        "Suggest the cheapest plan, since a team of four is still quite small.",
         "Match their team size and billing need to the right plan tier."
       ],
       "points": 1,
@@ -207,13 +207,13 @@
     {
       "answerIndex": 3,
       "difficulty": 2,
-      "explanation": "Giving the account ID, actions already taken, and remaining issue lets the finance team act without repeating work. Leaving out key details slows down the fix and forces delays.",
+      "explanation": "Giving the account ID, actions already taken, and remaining issue lets the finance team act without repeating work. Forwarding an email makes them search for the facts and does not show what you already tried.",
       "form": "A",
       "id": "customer-support-specialist-13",
       "options": [
-        "Send a short chat message saying 'please check this account' with no ID.",
-        "Wait until your next shift so you do not bother your coworkers.",
-        "Ask the customer to call back tomorrow and explain everything again.",
+        "Forward the customer's last email and ask for help.",
+        "Keep the case until your next shift, as you know its history best.",
+        "Tell finance the customer is upset and ask them to treat it as urgent.",
         "Include the account ID, steps taken, and what still needs review."
       ],
       "points": 1,
@@ -224,14 +224,14 @@
     {
       "answerIndex": 1,
       "difficulty": 3,
-      "explanation": "Fixing the affected accounts protects customers right away, and a kind private heads-up helps your teammate stop repeating the error. Saying nothing allows more wrong dates to go out.",
+      "explanation": "Fixing the affected accounts protects customers right away, and a kind private heads-up helps your teammate stop repeating the error. Fixing them without telling the teammate allows more wrong dates to go out.",
       "form": "A",
       "id": "customer-support-specialist-14",
       "options": [
-        "Fix the three accounts quietly and say nothing so you do not embarrass them.",
+        "Fix the three accounts yourself and let the teammate focus on the queue.",
         "Fix the accounts and kindly share the right date rule with the teammate.",
-        "Post the teammate's mistake in the public team channel so everyone sees.",
-        "Leave the accounts as they are and let your manager find them later."
+        "Post the right date rule in the team channel and leave the accounts for later.",
+        "Tell your manager and wait to hear who should fix them."
       ],
       "points": 1,
       "prompt": "Three customers today mention getting wrong cancellation dates from a new support teammate. You are both busy on the queue. What is the best action?",
@@ -241,14 +241,14 @@
     {
       "answerIndex": 2,
       "difficulty": 1,
-      "explanation": "A polite, direct message respects the customer's time and gives the new date they need. Blaming partners sounds defensive and does not help the customer.",
+      "explanation": "A polite, direct message respects the customer's time and gives the new date they need. Saying 'very soon' sounds kind but gives no date, and pointing at a partner sounds defensive.",
       "form": "A",
       "id": "customer-support-specialist-15",
       "options": [
-        "Casual, using slang and jokes to make the delay feel small.",
-        "Defensive, blaming the partner so your company looks faultless.",
+        "Very apologetic, saying sorry several times before the new date.",
+        "Open and detailed, explaining which partner caused the delay.",
         "Polite and direct, giving the updated refund date clearly.",
-        "Technical, pasting internal payment gateway error details."
+        "Warm and reassuring, saying the refund will arrive very soon."
       ],
       "points": 1,
       "prompt": "You need to tell a customer that a promised refund was delayed during payment processing. Which tone is best for a business message?",
@@ -258,14 +258,14 @@
     {
       "answerIndex": 0,
       "difficulty": 2,
-      "explanation": "Giving the account number, exact adjustment amount, and reason lets the billing team act without back-and-forth emails. Pasting raw chat history forces coworkers to search for the key facts.",
+      "explanation": "Giving the account number, exact adjustment amount, and reason lets the billing team act without back-and-forth emails. Forwarding the full chat forces coworkers to search for the key facts.",
       "form": "A",
       "id": "customer-support-specialist-16",
       "options": [
         "State the account number, exact amount, and reason clearly.",
-        "Ask them to call you back whenever they have free time.",
-        "Paste the customer's entire chat history without a summary.",
-        "Use an urgent tag on every request so yours is opened first."
+        "Name the customer and ask billing to call you.",
+        "Forward the full customer chat so billing has all the context.",
+        "Mark it urgent and ask billing to correct the latest invoice."
       ],
       "points": 1,
       "prompt": "You send an email to the billing department asking them to adjust an invoice for a customer. What should your subject line and message do?",

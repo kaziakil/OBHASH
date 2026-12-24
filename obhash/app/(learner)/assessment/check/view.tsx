@@ -11,6 +11,7 @@ import { ChooseRoleAgain, TestBeingPrepared } from "@/components/app/test-being-
 import { useHydrated, useLearnerStore } from "@/store/client/learner-store";
 import { DURATION_MINUTES, EXTEND_MINUTES, FORM_SIZE } from "@/lib/assessment/plan";
 import { BeingMarked } from "@/components/app/being-marked";
+import { WebcamOptIn } from "@/components/app/webcam-check";
 import { TestCheckFailed } from "@/components/reassess/reassess-test";
 import { useOpenTest, useRole, useWaitingTests } from "@/store/queries";
 
@@ -94,6 +95,7 @@ export default function IntegrityCheckPage() {
           Flags never fail you automatically.
         </p>
       </section>
+      {!(resume && openTest.data?.timeUp) && <WebcamOptIn />}
 
       <p className="mt-6 text-sm">
         <strong>Time:</strong> the test has {FORM_SIZE.A} questions, takes about {DURATION_MINUTES} minutes, and the clock starts when you do. When {EXTEND_MINUTES} minutes are left you can add {EXTEND_MINUTES} more, as often as you need.

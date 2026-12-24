@@ -10,10 +10,10 @@
    "difficulty": 2,
    "prompt": "During a design review, you notice a robotic arm bracket specifies standard aluminum instead of the required hardened alloy. What is the best action?",
    "options": [
-    "Approve the drawing anyway to avoid delaying the production schedule",
-    "Flag the material mismatch",
-    "Assume the machine shop will guess the stronger alloy automatically",
-    "Double the bolt size without recalculating the total arm weight"
+    "Approve it and note the change for later",
+    "Flag the mismatch and ask for a correction",
+    "Make the bracket thicker to add strength",
+    "Change the requirement to match the drawing"
    ],
    "answerIndex": 1,
    "explanation": "Catching material specification errors early prevents structural failure during operation.",
@@ -27,10 +27,10 @@
    "difficulty": 3,
    "prompt": "A cost estimate for a custom gripper omits machining tolerances on the mating fingers. Why does this create a quality risk?",
    "options": [
-    "The drawing file will become incompatible with standard email servers",
-    "The robot controller will erase its stored movement programs",
-    "The purchasing team will receive extra raw material for free",
-    "Parts may not fit"
+    "The gripper motor may be too weak to lift",
+    "The price may leave out the delivery cost",
+    "The wrong metal may be ordered",
+    "The mating parts may not fit together"
    ],
    "answerIndex": 3,
    "explanation": "Missing tolerances allow dimensional variation that prevents reliable assembly and gripping.",
@@ -44,10 +44,10 @@
    "difficulty": 1,
    "prompt": "Force sensor logs from a pick-and-place robot show sharp spikes only when stopping at the drop bin. What does this indicate?",
    "options": [
-    "Excessive deceleration",
-    "The robot camera lens is covered by a thin layer of dust",
-    "The factory network switch has run out of Ethernet ports",
-    "The power cord to the teaching pendant is slightly too long"
+    "The arm is slowing down too sharply at the bin",
+    "The gripper is holding too heavy a part",
+    "The force sensor has lost its zero point",
+    "The arm is moving too slowly at pickup"
    ],
    "answerIndex": 0,
    "explanation": "Sudden deceleration creates high inertial forces that appear as spikes in sensor data.",
@@ -61,10 +61,10 @@
    "difficulty": 2,
    "prompt": "In an endurance test, positioning repeatability drifts from 0.05 mm to 0.4 mm after 10,000 cycles. What is the most likely interpretation?",
    "options": [
-    "Mechanical wear or backlash",
-    "The mathematical definition of repeatability changed mid-test",
-    "The shop floor lights became noticeably dimmer over the weekend",
-    "The simulation software automatically lowered its display resolution"
+    "Wear or backlash in the joints",
+    "A wrong position taught at the start",
+    "A program running at a lower speed",
+    "A normal change in room temperature"
    ],
    "answerIndex": 0,
    "explanation": "Gradual loss of repeatability over many cycles typically signals wear or loosening joints.",
@@ -78,10 +78,10 @@
    "difficulty": 2,
    "prompt": "A mobile robot must stop immediately if a bumper switch closes while moving forward. Which programming structure handles this safest?",
    "options": [
-    "A long delay statement placed after every motor speed command",
-    "A comment line reminding operators to watch the robot closely",
-    "A variable that records the bumper press only when the job ends",
-    "Event-driven interrupt"
+    "A timed delay in the main loop",
+    "A log of every press",
+    "A check at the end of each job",
+    "An event-driven interrupt"
    ],
    "answerIndex": 3,
    "explanation": "Interrupts or real-time safety loops respond immediately instead of waiting for a cycle.",
@@ -95,10 +95,10 @@
    "difficulty": 3,
    "prompt": "When debugging a robot arm program that stops at a singularity, what joint condition causes the controller to fault?",
    "options": [
-    "Aligned joint axes",
-    "The battery inside the handheld teaching pendant reaches full charge",
-    "The conveyor belt speed matches the programmed part spacing",
-    "The gripper fingers are made from anodized blue aluminum stock"
+    "Two joint axes line up with each other",
+    "A joint motor has become too hot",
+    "All of the joints move at the same speed",
+    "A joint has reached its end stop"
    ],
    "answerIndex": 0,
    "explanation": "At a singularity, aligned axes lose a degree of freedom and demand infinite joint velocity.",
@@ -112,10 +112,10 @@
    "difficulty": 1,
    "prompt": "In Autodesk AutoCAD, you need to ensure multiple mounting holes on a robot base plate stay evenly spaced in a circle. Which command works best?",
    "options": [
-    "Copy and paste each hole manually by eyeballing the screen grid",
+    "Rectangular array",
     "Polar array",
-    "Explode the entire base plate into individual unconnected line segments",
-    "Mirror the plate vertically without placing any center reference lines"
+    "Center mark",
+    "Mirror copy"
    ],
    "answerIndex": 1,
    "explanation": "Polar array places identical features at exact angular intervals around a center point.",
@@ -129,10 +129,10 @@
    "difficulty": 2,
    "prompt": "When sharing an AutoCAD assembly drawing with a fabricator, which step ensures they build parts to the correct scale?",
    "options": [
-    "Change the background screen color from dark gray to pure white",
-    "Turn off all dimension layers so the drawing looks less cluttered",
-    "Ask the fabricator to measure pixels directly from a screenshot",
-    "Add explicit dimensions"
+    "Zoom the view to fit the whole page",
+    "Note the plot scale in the file name",
+    "Send a high-quality image of the sheet",
+    "Add clear dimensions to every part"
    ],
    "answerIndex": 3,
    "explanation": "Explicit dimensions prevent scaling errors from printing or file conversion.",
@@ -146,10 +146,10 @@
    "difficulty": 2,
    "prompt": "You are processing LiDAR scan data in Python and need to remove distance points that are farther than 5 meters. What approach is cleanest?",
    "options": [
-    "Opening the text file in a word processor and deleting lines by hand",
+    "Sorting the array",
     "Boolean array masking",
-    "Multiplying every distance measurement in the list by five",
-    "Converting all distance floats into unformatted alphabetic strings"
+    "Rounding the values",
+    "Reshaping the array"
    ],
    "answerIndex": 1,
    "explanation": "Boolean masking filters numeric arrays concisely and runs fast on large scan datasets.",
@@ -164,9 +164,9 @@
    "prompt": "A Python script communicates with a robot sensor over serial port, but occasionally times out. What parameter should you configure on the serial connection?",
    "options": [
     "A read timeout",
-    "Setting the loop to run faster without checking for incoming bytes",
-    "Disabling all error messages so the terminal stays completely blank",
-    "Increasing the font size of the Python editor window during debugging"
+    "A higher baud rate",
+    "A parity check bit",
+    "A second stop bit"
    ],
    "answerIndex": 0,
    "explanation": "A read timeout prevents the script from hanging indefinitely when a sensor drops a packet.",
@@ -180,10 +180,10 @@
    "difficulty": 1,
    "prompt": "Which type of actuator provides high holding torque and precise angular positioning without needing a complex pneumatic supply line?",
    "options": [
-    "An unvalved air cylinder connected directly to a shop fan",
-    "Electric servo motor",
-    "A passive coil spring that pushes in only one direction",
-    "A manual hand winch bolted to the side of the robot frame"
+    "A double-acting air cylinder",
+    "An electric servo motor",
+    "A spring-return solenoid",
+    "A plain DC fan motor"
    ],
    "answerIndex": 1,
    "explanation": "Servo motors combine closed-loop feedback with high torque and accurate positioning.",
@@ -197,10 +197,10 @@
    "difficulty": 2,
    "prompt": "A collaborative robot operates near human workers on an assembly line. Which safety feature is standard practice?",
    "options": [
-    "Removing all emergency stop buttons to save panel wiring space",
-    "Increasing maximum joint speed to finish tasks before people notice",
-    "Force limiting",
-    "Painting the entire robot frame matte black to reduce visibility"
+    "A stop button kept in the control room",
+    "Floor markings in place of sensors",
+    "Limits on the robot's contact force",
+    "Training in place of a risk check"
    ],
    "answerIndex": 2,
    "explanation": "Force-limiting controls and sensors reduce injury risk during unintended contact.",
@@ -214,10 +214,10 @@
    "difficulty": 2,
    "prompt": "When designing a robotic end-effector for fragile glass panels, which gripping principle minimizes concentrated stress?",
    "options": [
-    "Sharp serrated steel jaws clamping tightly along a single edge",
-    "A heavy electromagnetic clamp designed for scrap steel plates",
-    "High-impact pneumatic hammers pressing from both sides at once",
-    "Vacuum suction cups"
+    "Narrow steel finger grips",
+    "Sharp-edged clamps",
+    "Three-jaw chuck grips",
+    "Wide vacuum suction cups"
    ],
    "answerIndex": 3,
    "explanation": "Distributing force across wider compliant suction cups lowers local stress on glass.",
@@ -231,10 +231,10 @@
    "difficulty": 3,
    "prompt": "In robot chassis design, keeping the center of gravity low and centered between the wheels primarily improves what property?",
    "options": [
-    "The maximum wireless transmission range of the onboard radio",
-    "The brightness of the front optical navigation headlights",
-    "Tipping stability",
-    "The total number of lines of code stored on the microcontroller"
+    "Accuracy of the wheel sensors",
+    "Battery life on long routes",
+    "Stability against tipping",
+    "Top speed on flat ground"
    ],
    "answerIndex": 2,
    "explanation": "A low, centered center of gravity keeps the robot from tipping during acceleration or turns.",
@@ -248,10 +248,10 @@
    "difficulty": 1,
    "prompt": "Your robot's vision system misidentifies shiny metal parts only during the afternoon. What is the best first investigation step?",
    "options": [
-    "Replace the main robotic arm gearbox and servo amplifiers today",
-    "Reinstall the operating system on the office engineering laptop",
-    "Check ambient lighting",
-    "Double the payload rating of the pneumatic gripper immediately"
+    "Retrain the model on more part types",
+    "Replace the camera with a better one",
+    "Check how the light changes in the afternoon",
+    "Slow the robot arm during the day"
    ],
    "answerIndex": 2,
    "explanation": "Glare from afternoon sunlight commonly alters reflections on shiny metal surfaces.",
@@ -265,10 +265,10 @@
    "difficulty": 2,
    "prompt": "A test run fails on a real robot even though the 3D simulation passed completely. What is the most critical gap to inspect first?",
    "options": [
-    "Whether the simulation window used dark mode or light mode themes",
-    "The total file size of the project slide deck prepared last month",
-    "Unmodeled real-world physics",
-    "The brand of office chairs used by the software testing team"
+    "Extra detail needed in the 3D part graphics",
+    "More test runs needed in the same simulation",
+    "Real-world physics missing in the model",
+    "Faster computer needed for the simulation"
    ],
    "answerIndex": 2,
    "explanation": "Simulations often simplify friction, backlash, cable drag, and sensor noise.",

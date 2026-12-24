@@ -265,10 +265,10 @@
    "difficulty": 2,
    "prompt": "A new workstation meets safety rules, yet workers still report wrist pain after two weeks. What should you do?",
    "options": [
-    "Ignore the complaints since rules were met",
-    "Re-evaluate task repetition, tool angle, and rest breaks",
-    "Tell workers to type faster to finish early",
-    "Replace the desk nameplate"
+    "Confirm that the safety rules are met, then close the case",
+    "Re-check task repetition, tool angle and rest breaks",
+    "Give workers wrist supports and keep the task the same",
+    "Wait for workers to get used to the new station"
    ],
    "answerIndex": 1,
    "explanation": "Pain signals a mismatch between task demands and human capability.",

@@ -10,10 +10,10 @@
    "difficulty": 2,
    "prompt": "You are drafting a project schedule for a native tree planting restoration. Why sequence invasive weed removal before planting seedlings?",
    "options": [
-    "So crews can drive heavy bulldozers across wet soil",
-    "To double the total cost of the planting budget",
-    "So birds leave the valley before spring arrives",
-    "Reduces competition"
+    "So the weeds can feed the soil as they regrow",
+    "So the seedlings need no care after planting",
+    "So the site can skip its soil test",
+    "So the seedlings face less competition"
    ],
    "answerIndex": 3,
    "explanation": "Removing invasives first gives young native seedlings light, water, and nutrients.",
@@ -27,10 +27,10 @@
    "difficulty": 3,
    "prompt": "When preparing a multi-year budget for a wetland restoration project, why include a contingency line item?",
    "options": [
-    "To hide exact seedling quantities from the project donor",
-    "Covers unforeseen costs",
-    "To pay for unrelated office furniture upgrades later",
-    "To skip monitoring the site after the first year"
+    "To cover the planned cost of the seedlings",
+    "To cover costs nobody could foresee",
+    "To cover the yearly pay of regular staff",
+    "To cover extra work the donor did not approve"
    ],
    "answerIndex": 1,
    "explanation": "Weather, soil surprises, and plant losses commonly require buffer funds.",
@@ -61,10 +61,10 @@
    "difficulty": 2,
    "prompt": "A developer wants to preserve habitat value on a small urban parcel during construction. What should you recommend?",
    "options": [
-    "Remove all mature trees before starting foundation work",
-    "Replace topsoil with crushed gravel across the yard",
-    "Protect core zones",
-    "Connect storm drains directly into the nearest pond"
+    "Clear the whole site now and replant it later",
+    "Store building materials under the mature trees",
+    "Fence off and protect the best habitat areas first",
+    "Spread the building work evenly over the parcel"
    ],
    "answerIndex": 2,
    "explanation": "Fencing intact habitat patches prevents soil compaction and root loss.",
@@ -95,10 +95,10 @@
    "difficulty": 3,
    "prompt": "While inspecting a stream restoration site after heavy rain, what indicates rock structures are failing?",
    "options": [
-    "Clear water flowing smoothly over submerged stones",
-    "Undermining and scouring",
-    "Native grasses anchoring the upper bank slope",
-    "Small fish sheltering calmly behind downstream boulders"
+    "Fine silt settling in calm pools",
+    "Water cutting under the rocks",
+    "Water flowing over the top of the rocks",
+    "Leaves and twigs caught between the rocks"
    ],
    "answerIndex": 1,
    "explanation": "Scour around anchors signals water is cutting beneath the structure.",
@@ -146,10 +146,10 @@
    "difficulty": 2,
    "prompt": "When presenting a proposed river restoration plan in PowerPoint to local residents, which visual clarifies changes fastest?",
    "options": [
-    "Ten dense paragraphs copied from the engineering report",
-    "Tiny raw budget spreadsheets covering four full slides",
-    "Before-and-after maps",
-    "Random animated clip art spinning along the edges"
+    "A table of water flow figures",
+    "A detailed engineering cross-section",
+    "Before-and-after maps of the river",
+    "A chart of the project's budget"
    ],
    "answerIndex": 2,
    "explanation": "Visual comparisons help non-technical audiences grasp site improvements quickly.",
@@ -163,10 +163,10 @@
    "difficulty": 3,
    "prompt": "Your PowerPoint briefing summarizes three habitat restoration phases for project funders. How should you structure that slide?",
    "options": [
-    "One giant bullet spanning fifteen lines of tiny text",
-    "Unlabeled photographs stacked randomly in the corners",
-    "A pie chart dividing total budget by font color",
-    "Simple phased timeline"
+    "As three pie charts of the site area",
+    "As one paragraph covering all the work",
+    "As a list of the species at the site",
+    "As a simple timeline showing each phase"
    ],
    "answerIndex": 3,
    "explanation": "Timelines clearly show sequence, milestones, and expected progress.",
@@ -180,10 +180,10 @@
    "difficulty": 1,
    "prompt": "In restoration ecology, why are locally sourced native seeds generally preferred over exotic ornamental varieties?",
    "options": [
-    "Adapted to local climate",
-    "They never require any sunlight or soil moisture",
-    "They grow twice as fast inside paved parking lots",
-    "They prevent all native wildlife from nesting nearby"
+    "They are adapted to the local climate",
+    "They need no weeding once they are sown",
+    "They grow faster than any other plant",
+    "They are safe from all local insects"
    ],
    "answerIndex": 0,
    "explanation": "Local ecotypes tolerate regional conditions and support native food webs.",
@@ -197,10 +197,10 @@
    "difficulty": 2,
    "prompt": "What is the primary ecological role of pioneer plants colonizing bare soil after a disturbance?",
    "options": [
-    "Block rainwater permanently from entering the ground",
-    "Eliminate all soil microbes within one single week",
-    "Stabilize soil",
-    "Consume all oxygen stored inside the lower roots"
+    "To form the final, long-lasting forest",
+    "To keep all other species from growing",
+    "To hold the soil in place and make it richer",
+    "To use up the nutrients left in the soil"
    ],
    "answerIndex": 2,
    "explanation": "Pioneer roots reduce erosion and build organic matter for later species.",
@@ -214,10 +214,10 @@
    "difficulty": 2,
    "prompt": "When selecting a site for a new riparian buffer map, which geographic feature most strongly dictates runoff flow paths?",
    "options": [
-    "Slope and elevation",
-    "The alphabetical order of nearby street names",
-    "Distance to the closest downtown coffee shop",
-    "The color of roof shingles on neighboring houses"
+    "The slope and elevation of the land",
+    "The borders between land parcels",
+    "The distance to the nearest road",
+    "The latitude of the river"
    ],
    "answerIndex": 0,
    "explanation": "Topography determines how surface water collects and moves downslope.",
@@ -231,10 +231,10 @@
    "difficulty": 3,
    "prompt": "Why do restoration planners check historical aerial photographs of a degraded wetland before finalizing a design?",
    "options": [
-    "To count how many cars parked there last Tuesday",
-    "Shows past hydrology",
-    "To avoid visiting the physical site on foot",
-    "To determine the exact brand of camera used"
+    "To measure the wetland's water quality today",
+    "To see where water used to flow",
+    "To find out which chemicals were in the soil",
+    "To replace the survey of the site as it is now"
    ],
    "answerIndex": 1,
    "explanation": "Historical imagery reveals original stream channels and natural plant patterns.",
@@ -248,10 +248,10 @@
    "difficulty": 1,
    "prompt": "A completed prairie restoration shows high weed growth in the wet corner only. What is the best next step?",
    "options": [
-    "Apply the exact same seed mix across dry hills",
-    "Abandon the whole restoration project right away",
-    "Stop mowing and stop inspecting the entire site",
-    "Check drainage changes"
+    "Reseed the whole prairie with the same mix",
+    "Spray the entire site with weed killer",
+    "Water the dry areas to match the wet corner",
+    "Check the corner for changes in drainage"
    ],
    "answerIndex": 3,
    "explanation": "Localized issues usually stem from site-specific moisture or soil conditions.",
@@ -265,10 +265,10 @@
    "difficulty": 2,
    "prompt": "Before approving a contractor's substitute plant list, what critical question should you ask?",
    "options": [
-    "Do they match site?",
-    "Are the Latin names longer than the old list",
-    "Were the pots painted a matching bright green",
-    "Do the tags fit inside a standard folder"
+    "Do the plants suit the soil and water at this site?",
+    "Do the plants cost less than the old ones?",
+    "Are the plants in stock right now?",
+    "Are the plants all the same height?"
    ],
    "answerIndex": 0,
    "explanation": "Substitutions must meet the same soil, moisture, and ecological roles.",

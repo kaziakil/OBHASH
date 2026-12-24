@@ -5,9 +5,10 @@ import { SAFE_REPLY } from "@/lib/ai/safety";
 import { auth } from "@/lib/auth/server";
 import { continueInBackground } from "@/lib/assessment/background";
 import { countedQuestions, nextUp, readyToServe } from "@/lib/assessment/blind-check";
-import { firstMarks, hasBaseline, markBaselineAgain, markSession, mayReplace, resultOf, staleBaselines, waitingTests, type Marker } from "@/lib/assessment/mark";
+import { firstMarks, hasBaseline, leftOutAnswers, markBaselineAgain, markSession, mayReplace, resultOf, staleBaselines, waitingTests, type Marker } from "@/lib/assessment/mark";
 import { mayStartRole, NEW_ROLES_MESSAGE } from "@/lib/assessment/limit";
 import { fullQuestions, testInfo, type StoredQuestion } from "@/lib/assessment/server";
+import { deadlineAt, GRACE_MS, maySave, PAUSED, SAVE_CLASH, TIME_UP } from "@/lib/assessment/session-rules";
 import { DURATION_MINUTES, EXTEND_MINUTES, FORM_SIZE, NO_BASELINE, OLD_BASELINE, type Form, type PrepStatus } from "@/lib/assessment/plan";
 import { reassessLock, startLessons } from "@/lib/path/server";
 import { db } from "@/lib/prisma";
@@ -20,8 +21,6 @@ import type { AssessmentAnswers, AssessmentResult, OpenTest, Question, SubmitRep
 // shuffled order (with shuffled options), stores the answers and scores on submit. AI checks written answers after that (mark.ts).
 
 export const headers = { "cache-control": "private, no-store" };
-/** Answers that arrive a little after the deadline (network delay) still count */
-const GRACE_MS = 5_000;
 
 export class HttpError extends Error {
   constructor(public status: number, message: string) { super(message); }
@@ -60,6 +59,8 @@ export async function ownSession(id: string, learner: string): Promise<TestSessi
 export type SessionState = {
   sessionId: string; roleId: string; form: Form; total: number; deadline: string; serverNow: string;
   unlocked: number; answered: number[]; expired: boolean; status: PrepStatus;
+  /** The next question is still being written: the clock stands still and answers can't be changed */
+  paused: boolean;
 };
 
 const BEING_MARKED = "You handed in this test. Your written answers are being checked, and your result comes by itself.";
@@ -85,8 +86,7 @@ async function roleStatus(roleId: string, req?: Request, starter?: string): Prom
   return { status, total: info.expected, written: info.written };
 }
 
-/** When the time is up. While the learner waits for a question that is still being written, the clock stands still. */
-const deadlineOf = (s: TestSession, now = Date.now()): number => s.deadline.getTime() + (s.waitingSince ? Math.max(0, now - s.waitingSince.getTime()) : 0);
+const deadlineOf = (s: TestSession, now = Date.now()): number => deadlineAt(s, now);
 
 export async function stateOf(s: TestSession, req?: Request): Promise<SessionState> {
   const r = await roleStatus(s.roleId, req);
@@ -100,6 +100,7 @@ export async function stateOf(s: TestSession, req?: Request): Promise<SessionSta
     expired: !s.submittedAt && now.getTime() > deadline,
     // Of this form only: the re-test is often still being written while someone takes the baseline.
     status: !r ? "failed" : r.written[form] >= r.total[form] ? "ready" : r.status,
+    paused: !!s.waitingSince,
   };
 }
 
@@ -207,12 +208,14 @@ export async function questionAt(id: string, n: number, req: Request): Promise<{
   throw new HttpError(409, "Try again.");
 }
 
-/** PUT /answer: stores (or clears, for null) the answer at n and unlocks the next question */
+/** PUT /answer: stores (or clears, for null) the answer at n and unlocks the next question. Refused while the clock is paused. */
 export async function saveAnswer(id: string, n: number, answer: string | number | null): Promise<SessionState> {
   const { learnerId: learner } = await learnerId();
   for (let attempt = 0; attempt < 4; attempt++) {
     const s = await ownSession(id, learner);
-    if (s.submittedAt || Date.now() > deadlineOf(s) + GRACE_MS) throw new HttpError(409, "Time is up.");
+    const may = maySave(s, Date.now());
+    if (may === "over") throw new HttpError(TIME_UP, "Time is up.");
+    if (may === "paused") throw new HttpError(PAUSED, "The clock is paused, so answers can't be changed now.");
     if (n >= s.unlocked || n >= s.questionIds.length) throw new HttpError(403, "Answer the current question first.");
     const qid = s.questionIds[n];
     const q = (await formQuestions(s.roleId, s.form as Form)).find((x) => x.id === qid);
@@ -229,14 +232,16 @@ export async function saveAnswer(id: string, n: number, answer: string | number 
     }
     const total = (await testInfo(s.roleId))?.expected[s.form as Form] ?? s.questionIds.length;
     const unlocked = Math.min(Math.max(s.unlocked, n + 2), total);
-    // Conditional on the stored answers being unchanged, so concurrent saves don't overwrite each other.
+    // Conditional on the stored answers being unchanged, so concurrent saves don't overwrite each other,
+    // and on the clock still running (or paused) as it was checked above.
     const { count } = await db().testSession.updateMany({
-      where: { id: s.id, submittedAt: null, unlocked: s.unlocked, answers: { equals: s.answers as Prisma.InputJsonValue } },
+      where: { id: s.id, submittedAt: null, unlocked: s.unlocked, waitingSince: s.waitingSince, answers: { equals: s.answers as Prisma.InputJsonValue } },
       data: { answers: answers as Prisma.InputJsonObject, unlocked },
     });
     if (count) return stateOf({ ...s, answers, unlocked });
   }
-  throw new HttpError(409, "Try again.");
+  // Never TIME_UP: the browser hands in the test on that.
+  throw new HttpError(SAVE_CLASH, "Your answer is not saved yet. Try again.");
 }
 
 /** POST /extend: adds time near the end of a running test. There is no limit on how often, and it is not shown on the result. */
@@ -335,6 +340,7 @@ export async function testResults(): Promise<TestResults> {
   // First the waiting ones: a test marked between these two reads is then still named as waiting, and asked for again.
   const waiting = await waitingTests(who.learnerId);
   if (waiting.length) after(() => markWaiting(who));
-  const results = await readResults(who.learnerId), retake = await staleBaselines(who.learnerId, results);
-  return { waiting: waiting.map((t) => ({ roleId: t.roleId, form: t.form as Form })), results, retake };
+  const results = await readResults(who.learnerId);
+  const [retake, leftOut] = await Promise.all([staleBaselines(who.learnerId, results), leftOutAnswers(who.learnerId, results)]);
+  return { waiting: waiting.map((t) => ({ roleId: t.roleId, form: t.form as Form })), results, retake, leftOut };
 }

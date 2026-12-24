@@ -10,10 +10,10 @@
    "difficulty": 2,
    "prompt": "While monitoring a lab procedure using volatile toxic solvents, you notice the fume hood sash is raised above the safe operating line. What should you do?",
    "options": [
-    "Continue working quickly to finish the sample before lunch",
-    "Turn off the exhaust fan so the room stays quiet",
-    "Move the open bottle onto a regular wooden desk",
-    "Lower the sash"
+    "Finish the current step, then report the sash",
+    "Raise the fan speed and keep working",
+    "Turn off the fan and air out the room",
+    "Lower the sash to the marked safe line"
    ],
    "answerIndex": 3,
    "explanation": "Keeping the sash at the marked line maintains proper airflow and containment.",
@@ -27,10 +27,10 @@
    "difficulty": 3,
    "prompt": "During a routine compliance check, you see an outdated standard operating procedure printed beside a shared centrifuge. What is the correct action?",
    "options": [
-    "Leave both copies stacked together on the machine lid",
-    "Cross out the date with a pencil and reuse it",
-    "Replace with current",
-    "Ignore the version number as long as the motor spins"
+    "Write the new changes on the old copy",
+    "Keep both versions beside the machine",
+    "Replace it with the current version",
+    "Remove it and rely on staff experience"
    ],
    "answerIndex": 2,
    "explanation": "Using only current approved documents ensures consistent safety and quality.",
@@ -44,10 +44,10 @@
    "difficulty": 1,
    "prompt": "You are evaluating how a new candidate drug affects a cultured parasite compared to untreated cells. Which metric helps measure effectiveness?",
    "options": [
-    "Growth inhibition",
-    "The color of the plastic tray holding the samples",
-    "The total number of chairs placed around the bench",
-    "The time of day the incubator was first purchased"
+    "Inhibition of parasite growth against controls",
+    "Number of parasites before treatment",
+    "Amount of drug left in the bottle",
+    "Growth of the untreated cells alone"
    ],
    "answerIndex": 0,
    "explanation": "Comparing growth inhibition between treated and control groups quantifies drug impact.",
@@ -61,10 +61,10 @@
    "difficulty": 2,
    "prompt": "When researching a newly identified infectious agent, why determine its primary mode of transmission early?",
    "options": [
-    "To skip wearing gloves during routine sample transfers",
-    "To make the lab notebook look longer and more detailed",
-    "To avoid labeling waste containers before disposal",
-    "Guides containment"
+    "To decide the dose of a treatment",
+    "To choose a name for the agent",
+    "To skip later tests on the agent",
+    "To guide how it is contained"
    ],
    "answerIndex": 3,
    "explanation": "Knowing how a pathogen spreads shapes safe handling and prevention strategies.",
@@ -78,10 +78,10 @@
    "difficulty": 2,
    "prompt": "Before launching a clinical-adjacent biomarker study on human tissue samples, what must be secured first?",
    "options": [
-    "A brand-new coffee machine for the research office",
-    "Printed posters announcing final results before testing",
-    "Ethical approval",
-    "Unverified verbal permission from a friend outside the lab"
+    "A signed contract with a journal",
+    "Enough funding for a second study",
+    "Approval from an ethics board",
+    "Verbal consent from the lab staff"
    ],
    "answerIndex": 2,
    "explanation": "Independent ethics review protects participants and ensures responsible research.",
@@ -95,10 +95,10 @@
    "difficulty": 3,
    "prompt": "You plan a lab study testing the cellular toxicity of three chemical concentrations. Why include a vehicle-only control?",
    "options": [
-    "To double the total number of treated dishes needed",
-    "Isolates solvent effect",
-    "To avoid measuring cell viability at the end",
-    "To guarantee all three chemicals produce identical curves"
+    "To show the effect of the highest dose",
+    "To show any effect of the solvent alone",
+    "To find the right time to measure the cells",
+    "To check that the cells came from one donor"
    ],
    "answerIndex": 1,
    "explanation": "A vehicle control separates the chemical's effect from the dissolving liquid.",
@@ -129,10 +129,10 @@
    "difficulty": 2,
    "prompt": "You want to ensure team members only enter 'Control' or 'Treated' in a sample group column in Excel. Which feature helps?",
    "options": [
-    "Merging every row into one giant single text cell",
-    "Changing sheet font color to bright yellow ink",
+    "Conditional formatting",
+    "Text filter",
     "Data validation",
-    "Hiding the entire worksheet behind a blank chart"
+    "Flash Fill"
    ],
    "answerIndex": 2,
    "explanation": "Drop-down validation keeps labels consistent and prevents typing errors.",
@@ -146,10 +146,10 @@
    "difficulty": 2,
    "prompt": "In Python, you need to load a CSV file of assay results and compute mean fluorescence per treatment group. Which library is standard?",
    "options": [
-    "turtle for drawing simple shapes on a canvas",
+    "matplotlib",
     "pandas",
-    "random for simulating basic coin flip probabilities",
-    "winsound for playing alert tones through speakers"
+    "requests",
+    "pytest"
    ],
    "answerIndex": 1,
    "explanation": "pandas simplifies tabular loading, grouping, and summary statistics.",
@@ -163,10 +163,10 @@
    "difficulty": 3,
    "prompt": "You write a Python script to process sensitive lab data and want to handle missing file paths cleanly without crashing. What construct helps?",
    "options": [
-    "Hardcoding your own personal desktop folder forever",
+    "for and in",
     "try and except",
-    "Deleting every line of code that prints warnings",
-    "Using an infinite loop until the file appears"
+    "def and yield",
+    "with and as"
    ],
    "answerIndex": 1,
    "explanation": "try and except catches runtime errors gracefully and keeps logs clear.",
@@ -181,9 +181,9 @@
    "prompt": "Which cellular organelle contains enzymes that break down worn-out cell components and foreign particles?",
    "options": [
     "Lysosome",
-    "Ribosome translating messenger RNA into proteins",
-    "Mitochondrion generating usable cellular ATP energy",
-    "Cell wall providing rigid outer structural support"
+    "Ribosome",
+    "Mitochondrion",
+    "Golgi apparatus"
    ],
    "answerIndex": 0,
    "explanation": "Lysosomes perform intracellular digestion and recycling.",
@@ -197,10 +197,10 @@
    "difficulty": 2,
    "prompt": "What is the primary function of white blood cells in the human immune system?",
    "options": [
-    "Carry oxygen gas from the lungs to muscle tissue",
-    "Defend against pathogens",
-    "Form solid bone mineral crystals around the joints",
-    "Store excess dietary fat directly inside the liver"
+    "Carry oxygen to the body's tissues",
+    "Defend the body against germs",
+    "Form clots to stop a wound bleeding",
+    "Carry hormones to the organs"
    ],
    "answerIndex": 1,
    "explanation": "White blood cells recognize and fight infections and foreign invaders.",
@@ -214,10 +214,10 @@
    "difficulty": 2,
    "prompt": "In medical research, why are randomized controlled trials often considered strong evidence for evaluating a new therapy?",
    "options": [
-    "They never require any written participant consent forms",
-    "They cost less than simple observational case notes",
-    "They eliminate the need for statistical analysis completely",
-    "Reduces bias"
+    "They always include more patients than other studies",
+    "They let patients choose the treatment",
+    "They show results without a control group",
+    "They reduce bias by assigning groups at random"
    ],
    "answerIndex": 3,
    "explanation": "Randomization balances unknown factors across groups to reduce confounding.",
@@ -231,10 +231,10 @@
    "difficulty": 3,
    "prompt": "Which term describes a study where neither the participants nor the researchers know who receives the active treatment?",
    "options": [
-    "Open-label trial conducted with clear visible name tags",
-    "Uncontrolled observation of a single clinic patient",
+    "Single-blind",
+    "Open-label",
     "Double-blind",
-    "Retrospective chart review written from personal memory"
+    "Observational"
    ],
    "answerIndex": 2,
    "explanation": "Double-blinding minimizes both participant and observer bias.",
@@ -248,10 +248,10 @@
    "difficulty": 1,
    "prompt": "You are drafting a brief internal memo summarizing unexpected contamination in a cell line. What belongs in the opening sentence?",
    "options": [
-    "Three paragraphs recounting last month's lab picnic event",
-    "A complete alphabetical list of every vendor website",
-    "Technical specifications of the building air conditioning",
-    "Main issue"
+    "The history of the cell line",
+    "The names of everyone who used it",
+    "The full list of tests performed",
+    "The contamination that was found"
    ],
    "answerIndex": 3,
    "explanation": "Leading with the core problem helps readers act quickly.",
@@ -265,10 +265,10 @@
    "difficulty": 2,
    "prompt": "When writing a methods section for a medical science journal, why include exact reagent names and equipment models?",
    "options": [
-    "Supports replication",
-    "To increase the word count above ten thousand words",
-    "To hide which experimental steps actually failed",
-    "To avoid citing any previous scientific literature"
+    "So others can repeat the study exactly",
+    "So the suppliers receive credit",
+    "So the results need no statistics",
+    "So the paper can skip the protocol"
    ],
    "answerIndex": 0,
    "explanation": "Clear details let other researchers reproduce and verify the work.",

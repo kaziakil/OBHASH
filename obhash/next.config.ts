@@ -6,7 +6,7 @@ const isDev = process.env.NODE_ENV === "development";
 // 'unsafe-inline' stays for scripts because pages are prerendered: a nonce would make every page dynamic.
 const csp = [
   "default-src 'self'",
-  // wasm: pdf.js decoders. unsafe-eval and the analytics debug script are for `next dev` only.
+  // wasm: pdf.js decoders, and the optional webcam check in tests. unsafe-eval and the analytics debug script are for `next dev` only.
   `script-src 'self' 'unsafe-inline' 'wasm-unsafe-eval'${isDev ? " 'unsafe-eval' https://va.vercel-scripts.com" : ""}`,
   "style-src 'self' 'unsafe-inline'",
   // Google profile photos. The team photos on /docs come through our own server (images below).
@@ -28,7 +28,7 @@ const securityHeaders = [
   { key: "X-Frame-Options", value: "DENY" },
   { key: "X-Content-Type-Options", value: "nosniff" },
   { key: "Referrer-Policy", value: "strict-origin-when-cross-origin" },
-  // Camera and microphone are used by the mock interviews.
+  // Camera and microphone are used by the mock interviews, and the camera by the optional webcam check in tests.
   { key: "Permissions-Policy", value: "camera=(self), microphone=(self), geolocation=(), payment=(), usb=()" },
 ];
 

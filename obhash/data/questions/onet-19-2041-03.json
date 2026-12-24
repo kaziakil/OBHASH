@@ -10,10 +10,10 @@
    "difficulty": 2,
    "prompt": "When researching the environmental footprint of a manufactured product, what does a 'cradle-to-grave' life cycle assessment cover?",
    "options": [
-    "Only the single hour spent inside the factory",
-    "Strictly the retail marketing campaign on social media",
-    "Just the cardboard box sitting outside the store",
-    "Raw extraction to disposal"
+    "From raw materials to the factory gate",
+    "From the factory gate to the customer",
+    "From first use to the final repair",
+    "From raw materials to final disposal"
    ],
    "answerIndex": 3,
    "explanation": "A full LCA captures impacts from raw materials through end-of-life.",
@@ -27,10 +27,10 @@
    "difficulty": 3,
    "prompt": "You compare emissions across two factory processes producing the same plastic part. Why normalize results per unit produced?",
    "options": [
-    "To hide which machine uses the most electricity",
-    "To double the reported factory output on paper",
-    "Fair comparison",
-    "To avoid measuring actual energy bills each month"
+    "To show the total emissions of the whole plant",
+    "To cancel out errors in the energy meters",
+    "To compare the two processes fairly",
+    "To give both processes the same final result"
    ],
    "answerIndex": 2,
    "explanation": "Functional units ensure valid comparisons across different production scales.",
@@ -44,10 +44,10 @@
    "difficulty": 1,
    "prompt": "A logistics company asks for a practical sustainable practice to cut fleet fuel use without replacing trucks yet. What fits?",
    "options": [
-    "Idling every delivery engine overnight in the yard",
-    "Route optimization",
-    "Driving at maximum highway speed on local roads",
-    "Removing air filters to reduce maintenance schedules"
+    "Sending each order out on its own trip",
+    "Planning better delivery routes for the trucks",
+    "Driving faster to finish each trip sooner",
+    "Keeping engines warm between the stops"
    ],
    "answerIndex": 1,
    "explanation": "Better routing reduces empty miles, fuel consumption, and emissions.",
@@ -61,10 +61,10 @@
    "difficulty": 2,
    "prompt": "An office building wants to lower its operational waste sustainably. Which strategy ranks highest on the waste hierarchy?",
    "options": [
-    "Shipping trash to a distant landfill every morning",
-    "Burning mixed paper waste inside an open drum",
-    "Buying extra single-use plastic cups in bulk packs",
-    "Source reduction"
+    "Recycling more of the paper and plastic",
+    "Composting the food waste on site",
+    "Burning the waste to recover energy",
+    "Creating less waste to begin with"
    ],
    "answerIndex": 3,
    "explanation": "Preventing waste at the source saves more resources than recycling or disposal.",
@@ -78,10 +78,10 @@
    "difficulty": 2,
    "prompt": "In industrial ecology, what does the concept of 'industrial symbiosis' describe?",
    "options": [
-    "Two factories building identical brick parking lots",
-    "Closing every manufacturing site inside a city",
-    "Sharing waste as input",
-    "Dumping untreated rinse water into a shared river"
+    "Several factories sharing one brand name",
+    "One factory recycling its own scrap",
+    "One factory using another's waste as input",
+    "Several factories sending waste to one landfill"
    ],
    "answerIndex": 2,
    "explanation": "One facility's byproduct becomes another facility's raw material.",
@@ -113,9 +113,9 @@
    "prompt": "A plant reduces annual electricity use from 500,000 kWh to 425,000 kWh. What is the percentage reduction?",
    "options": [
     "15 percent",
-    "75 percent by subtracting both values directly",
-    "85 percent by dividing new use by old use",
-    "7.5 percent by cutting the difference in half"
+    "17.6 percent",
+    "75 percent",
+    "85 percent"
    ],
    "answerIndex": 0,
    "explanation": "A drop of 75,000 divided by 500,000 equals 0.15, or 15 percent.",
@@ -130,9 +130,9 @@
    "prompt": "If one solar array offsets 1.2 metric tons of CO2 per month, how many tons does it offset in a full year?",
    "options": [
     "14.4 tons",
-    "12.0 tons by dropping the decimal fraction",
-    "13.2 tons by adding eleven months together",
-    "24.0 tons by doubling the monthly total"
+    "12.0 tons",
+    "13.2 tons",
+    "10.0 tons"
    ],
    "answerIndex": 0,
    "explanation": "Multiplying 1.2 tons by 12 months yields 14.4 metric tons.",
@@ -163,10 +163,10 @@
    "difficulty": 3,
    "prompt": "When substituting a hazardous solvent with a greener alternative in cleaning parts, what engineering check matters most?",
    "options": [
-    "Whether the new bottle has a shinier label",
-    "Performance and safety",
-    "If the supplier office sits closer to downtown",
-    "Whether the liquid smells faintly like citrus fruit"
+    "If it has the same color and smell as the old one",
+    "If it cleans well and is safe to use",
+    "If it is labeled 'natural' by the supplier",
+    "If it evaporates faster than the old one"
    ],
    "answerIndex": 1,
    "explanation": "Green substitutes must clean effectively without introducing new hazards.",
@@ -178,12 +178,12 @@
    "form": "A",
    "type": "mcq",
    "difficulty": 1,
-   "prompt": "You read an industrial sustainability report noting 'Scope 2 emissions dropped 20 percent.' What do Scope 2 emissions cover?",
+   "prompt": "You read an industrial sustainability report noting 'Scope 2 emissions dropped 20 percent.' What do Scope 2 emissions mainly cover?",
    "options": [
-    "Direct tailpipe exhaust from company delivery vans",
-    "Purchased electricity",
-    "Raw iron ore mined overseas by a vendor",
-    "Employee personal lunches bought off campus"
+    "Fuel burned in company vehicles",
+    "Electricity the company buys and uses",
+    "Goods the company's suppliers make",
+    "Flights taken for company business"
    ],
    "answerIndex": 1,
    "explanation": "Scope 2 reflects indirect emissions from bought electricity, steam, or heat.",
@@ -197,10 +197,10 @@
    "difficulty": 2,
    "prompt": "A technical paper states a closed-loop water system achieved '80 percent recovery.' What does that mean?",
    "options": [
-    "Discharges 80 percent straight into the local sewer",
-    "Loses 80 percent to evaporation before morning",
-    "Uses 80 percent more fresh water than before",
-    "Reuses 80 percent"
+    "80 percent of the water is sent to the sewer",
+    "80 percent of the water is lost as steam",
+    "80 percent more fresh water is used",
+    "80 percent of the water is reused"
    ],
    "answerIndex": 3,
    "explanation": "Recovery measures the share of process water captured and recycled.",
@@ -231,10 +231,10 @@
    "difficulty": 3,
    "prompt": "When evaluating a corporate tree-planting initiative, why distinguish between trees planted and trees surviving long term?",
    "options": [
-    "Measures real impact",
-    "Survival never matters for carbon storage claims",
-    "Dead seedlings absorb twice as much carbon gas",
-    "Only planting day photos count in sustainability reports"
+    "Only surviving trees give lasting benefits",
+    "Only planted trees need to be paid for",
+    "Young trees store more carbon than old ones do",
+    "Planting numbers are harder to count than survival"
    ],
    "answerIndex": 0,
    "explanation": "Long-term survival determines actual ecological and carbon benefits.",
@@ -265,10 +265,10 @@
    "difficulty": 2,
    "prompt": "When reading a new journal study claiming a bioplastic composts rapidly, what detail should you check first?",
    "options": [
-    "Testing conditions",
-    "The font style used for the author names",
-    "How many color photographs appear on page one",
-    "Whether the title contains four short words"
+    "The conditions used in the test",
+    "The number of studies it cites",
+    "The price of the bioplastic per ton",
+    "The color and strength of the bioplastic"
    ],
    "answerIndex": 0,
    "explanation": "Industrial composting conditions differ sharply from home or ocean environments.",

@@ -130,9 +130,9 @@
    "prompt": "A money transfer runs two UPDATE statements: take from one account, add to another. The server crashed between them and money disappeared. What prevents this?",
    "options": [
     "Add an index on the account id",
-    "Run the second update twice",
+    "Run each update in its own transaction",
     "Run both updates in one transaction",
-    "Send the two updates through two separate database connections"
+    "Run the add step before the take step"
    ],
    "answerIndex": 2,
    "explanation": "A transaction saves both changes or neither of them.",

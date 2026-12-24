@@ -10,10 +10,10 @@
    "difficulty": 2,
    "prompt": "You are writing a command-line tool that parses massive FASTA sequence files. Which design choice prevents the program from running out of memory?",
    "options": [
-    "Load the entire multi-gigabyte file into a single text string",
-    "Copy the file five times before starting to read headers",
-    "Convert every sequence into a high-resolution image file",
-    "Stream line by line"
+    "Load all the records into a dictionary first",
+    "Read the whole file into one list",
+    "Store every sequence in a single string",
+    "Read the file line by line as a stream"
    ],
    "answerIndex": 3,
    "explanation": "Streaming processes data incrementally with a small, constant memory footprint.",
@@ -27,10 +27,10 @@
    "difficulty": 3,
    "prompt": "A lab asks you to build a script that cleans raw genomic data files automatically. What makes the tool easiest for other researchers to reuse?",
    "options": [
-    "Clear documentation",
-    "Hardcoding your own laptop file paths throughout the script",
-    "Naming every variable with a single random letter like x",
-    "Removing all error messages so it fails completely silently"
+    "Clear documentation with examples",
+    "File paths fixed to your own folders",
+    "Settings written directly into the code",
+    "A separate version for each researcher"
    ],
    "answerIndex": 0,
    "explanation": "Good documentation and flexible parameters enable reproducible sharing.",
@@ -44,10 +44,10 @@
    "difficulty": 1,
    "prompt": "A biology team wants to adopt a new sequence alignment tool that claims to run ten times faster. What should you advise first?",
    "options": [
-    "Replace their entire working pipeline overnight without testing",
-    "Buy the most expensive cloud servers available immediately",
-    "Benchmark locally",
-    "Ignore accuracy metrics as long as the run finishes quickly"
+    "Switch now and compare the results later",
+    "Trust the speed figures in its paper",
+    "Benchmark it locally on your own data first",
+    "Buy faster servers to get the full speed"
    ],
    "answerIndex": 2,
    "explanation": "Benchmarking on real lab data verifies both speed and accuracy before adoption.",
@@ -61,10 +61,10 @@
    "difficulty": 2,
    "prompt": "Researchers are choosing between storing genomic metadata in spreadsheets versus a relational database. When should you recommend a database?",
    "options": [
-    "When only one person tracks ten rows of notes once a year",
-    "When they want to print the entire dataset on one page",
-    "When they have no need to search or link related records",
-    "Large multi-user data"
+    "When one person keeps a short list of samples",
+    "When the data is saved once and never searched",
+    "When a small table is needed for a single report",
+    "When many users share large, linked data"
    ],
    "answerIndex": 3,
    "explanation": "Databases handle large volumes, complex queries, and concurrent users reliably.",
@@ -78,10 +78,10 @@
    "difficulty": 2,
    "prompt": "You examine raw RNA-seq read counts from an experiment and notice one sample has zero mapped reads. What should you do before differential expression analysis?",
    "options": [
-    "Replace all the zeros with random positive numbers quickly",
-    "Average that sample into every other replicate silently",
-    "Investigate and exclude",
-    "Proceed with analysis without checking quality control logs"
+    "Fill the zeros with the group average",
+    "Keep it and let normalization correct it",
+    "Investigate the cause and exclude it",
+    "Add one to every count and carry on"
    ],
    "answerIndex": 2,
    "explanation": "A zero-read sample reflects a technical failure and would distort results.",
@@ -95,10 +95,10 @@
    "difficulty": 3,
    "prompt": "When analyzing microarray expression data, why is normalization performed across samples before comparing genes?",
    "options": [
-    "Forces every gene in the genome to have identical values",
-    "Removes technical bias",
-    "Deletes the biological differences between control and disease",
-    "Compresses the text file so it fits on a flash drive"
+    "To remove genes with low expression",
+    "To remove technical bias between samples",
+    "To make every gene equally expressed",
+    "To turn the values into p-values for testing"
    ],
    "answerIndex": 1,
    "explanation": "Normalization adjusts for non-biological variation such as dye or loading differences.",
@@ -112,10 +112,10 @@
    "difficulty": 1,
    "prompt": "In Python, which data structure provides the fastest average lookup time for checking if a gene ID exists in a large list?",
    "options": [
-    "Standard list searched from start to finish on every query",
-    "Nested tuple recreated inside a loop for every single ID",
-    "Set",
-    "Plain string concatenated with spaces between each gene name"
+    "A list",
+    "A tuple",
+    "A set",
+    "A deque"
    ],
    "answerIndex": 2,
    "explanation": "Sets use hash tables for constant-time membership checks.",
@@ -129,9 +129,9 @@
    "difficulty": 2,
    "prompt": "You are writing a Python script to process CSV gene expression tables. Which library is most widely used for dataframe manipulation?",
    "options": [
-    "turtle for drawing simple geometric shapes on a screen",
-    "random for generating coin flip outcomes in simple games",
-    "winsound for playing audio alert beeps through speakers",
+    "matplotlib",
+    "csv",
+    "Biopython",
     "pandas"
    ],
    "answerIndex": 3,
@@ -147,9 +147,9 @@
    "prompt": "In R, you want to run a t-test comparing expression levels of one gene between control and treated groups. Which function is standard?",
    "options": [
     "t.test",
-    "print to display text strings on the console window",
-    "setwd to change the current working directory folder",
-    "install.packages to download new libraries from the web"
+    "cor.test",
+    "chisq.test",
+    "shapiro.test"
    ],
    "answerIndex": 0,
    "explanation": "t.test performs Student's and Welch's t-tests in base R.",
@@ -163,10 +163,10 @@
    "difficulty": 3,
    "prompt": "You need to create a publication-quality scatter plot of gene expression changes in R. Which package is standard?",
    "options": [
-    "utils for basic file compression and archive extraction",
+    "data.table",
     "ggplot2",
-    "parallel for launching background system processor jobs",
-    "compiler for turning R functions into bytecode objects"
+    "Biostrings",
+    "tidyr"
    ],
    "answerIndex": 1,
    "explanation": "ggplot2 supports layered, customizable graphics ideal for publications.",
@@ -180,10 +180,10 @@
    "difficulty": 1,
    "prompt": "In molecular biology, what does a messenger RNA molecule carry from DNA to the ribosome?",
    "options": [
-    "Structural bone minerals to strengthen the outer cell wall",
-    "Long-term energy reserves stored as solid fat droplets",
-    "Protein coding instructions",
-    "Defensive antibodies that patrol the bloodstream directly"
+    "The amino acids for building a protein",
+    "The energy needed to build a protein chain",
+    "The instructions for making a protein",
+    "The enzymes that join amino acids"
    ],
    "answerIndex": 2,
    "explanation": "mRNA transfers genetic information used to synthesize proteins.",
@@ -197,10 +197,10 @@
    "difficulty": 2,
    "prompt": "What is a single nucleotide polymorphism in genomic sequencing?",
    "options": [
-    "A complete missing chromosome inside a dividing cell",
-    "One-base variation",
-    "An error caused strictly by unplugging the lab sequencer",
-    "A large protein enzyme attached to the outer cell membrane"
+    "An extra copy of a whole gene",
+    "A variation in one DNA base",
+    "A change in one amino acid",
+    "A repeat of a short sequence"
    ],
    "answerIndex": 1,
    "explanation": "A SNP is a difference in a single DNA nucleotide position across individuals.",
@@ -214,10 +214,10 @@
    "difficulty": 2,
    "prompt": "When running a heavy genomic assembly job on a Linux cluster, why is monitoring RAM usage important?",
    "options": [
-    "Makes the monitor display brighter colors during processing",
-    "Prevents job crashes",
-    "Reduces the physical size of the hard drive inside the rack",
-    "Automatically improves the quality of the biological sample"
+    "It makes the assembly more accurate",
+    "It helps prevent job crashes",
+    "It frees space on the shared disk",
+    "It speeds up the file transfer"
    ],
    "answerIndex": 1,
    "explanation": "Exceeding available memory causes processes to stall or be terminated.",
@@ -231,10 +231,10 @@
    "difficulty": 3,
    "prompt": "Why should bioinformatics code repositories use version control such as Git?",
    "options": [
-    "Guarantees the code contains zero logical mistakes forever",
-    "Replaces the need for running any unit tests on scripts",
-    "Prevents anyone else on the team from reading the code",
-    "Tracks changes safely"
+    "It finds errors in the code before it runs",
+    "It replaces the need for testing each change",
+    "It stops two people editing the same script",
+    "It tracks changes and lets you undo them"
    ],
    "answerIndex": 3,
    "explanation": "Git records history, enables collaboration, and allows reverting broken edits.",
@@ -248,10 +248,10 @@
    "difficulty": 1,
    "prompt": "You are presenting computational gene-enrichment results to wet-lab biologists. What should you emphasize most?",
    "options": [
-    "Biological meaning",
-    "Fifty lines of raw compiler flags from the Linux terminal",
-    "The exact memory address of every temporary variable used",
-    "Unlabeled p-value matrices with no pathway names attached"
+    "The biological meaning of the results",
+    "The settings used in the software",
+    "The full list of all genes tested",
+    "The code behind the analysis"
    ],
    "answerIndex": 0,
    "explanation": "Translating statistical output into biological context drives experimental insight.",
@@ -265,10 +265,10 @@
    "difficulty": 2,
    "prompt": "When documenting a bioinformatics workflow for a paper, why include software version numbers?",
    "options": [
-    "Ensures reproducibility",
-    "Proves you own the newest computer hardware on the market",
-    "Hides which reference genome was actually used in the run",
-    "Shortens the abstract below the journal word limit easily"
+    "To let others reproduce the results",
+    "To show that the latest tools were used",
+    "To prove that the results are correct",
+    "To let readers skip the methods section"
    ],
    "answerIndex": 0,
    "explanation": "Exact versions allow others to reproduce the same computational results.",

@@ -197,10 +197,10 @@
    "difficulty": 2,
    "prompt": "Each survey record needs to be traceable. Which information must be recorded with every measurement?",
    "options": [
-    "The weather forecast for the next week",
-    "The date, the instrument, the operator and the point name",
-    "The colour of the equipment case",
-    "The cost of the day's work"
+    "The date, project name, client and report number",
+    "The date, instrument, operator and point name",
+    "The point name, average value and map sheet",
+    "The operator, work hours and site access"
    ],
    "answerIndex": 1,
    "explanation": "A traceable record shows when, how and by whom a measurement was made.",

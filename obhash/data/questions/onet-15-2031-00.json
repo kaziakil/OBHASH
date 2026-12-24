@@ -248,10 +248,10 @@
    "difficulty": 1,
    "prompt": "A manager wants a forecast of demand for a new product with no history. Which method fits best?",
    "options": [
-    "Use data from similar products and expert judgement, and state the uncertainty",
-    "Use last year's sales of the oldest product",
-    "Use a straight line through zero",
-    "Refuse to forecast until there is a year of data"
+    "Use similar products and expert judgement, and state the uncertainty",
+    "Use last year's sales of the best-selling product as the forecast",
+    "Use a moving average of the new product's own past sales",
+    "Use the average growth of all current products, and give one exact figure"
    ],
    "answerIndex": 0,
    "explanation": "With no history, comparable products and expert input give a reasonable estimate. Uncertainty should be shown.",

@@ -3,6 +3,7 @@
 import { useEffect, useEffectEvent, useRef, useState } from "react";
 import { CameraIcon, CameraOffIcon, CircleIcon, SquareIcon } from "lucide-react";
 import { InterviewConversation } from "@/components/app/interview/conversation";
+import { RetryNews } from "@/components/app/interview/retry-news";
 import { SpeechChoice, SpeechWhere } from "@/components/app/interview/speech-notice";
 import { InterviewStart } from "@/components/app/interview/start";
 import { clock, TakePlayer } from "@/components/app/interview/take";
@@ -63,14 +64,17 @@ function Conversation({ run }: { run: InterviewRun }) {
 
   const answered = run.items.some((i) => i.given);
   return (
-    <InterviewConversation
-      run={run} focusQuestion={Boolean(recorder.stream) || !answered}
-      draft={{ text: speech.text, setText: speech.setText, clear: speech.reset, locked: recorder.active || speech.active, delivery: speech.delivery }}
-      placeholder={recording && !typing && speech.active ? "Your words appear here." : "Type what you said, or answer here without the camera."}
-      underAnswer={(n) => recorder.takes[n] && <TakePlayer take={recorder.takes[n]} n={n} note="The feedback is about your words, not your video. This recording is gone when you reload or leave." />}
-    >
-      {run.current && <CameraPanel key={run.current.n} n={run.current.n} busy={run.current.busy} recorder={recorder} speech={speech} typing={typing} onTyping={setTyping} />}
-    </InterviewConversation>
+    <>
+      <InterviewConversation
+        run={run} focusQuestion={Boolean(recorder.stream) || !answered}
+        draft={{ text: speech.text, setText: speech.setText, clear: speech.reset, locked: recorder.active || speech.active, delivery: speech.delivery }}
+        placeholder={recording && !typing && speech.active ? "Your words appear here." : "Type what you said, or answer here without the camera."}
+        underAnswer={(n) => recorder.takes[n] && <TakePlayer take={recorder.takes[n]} n={n} note="The feedback is about your words, not your video. This recording is gone when you reload or leave." />}
+      >
+        {run.current && <CameraPanel key={run.current.n} n={run.current.n} busy={run.current.busy} recorder={recorder} speech={speech} typing={typing} onTyping={setTyping} />}
+      </InterviewConversation>
+      <RetryNews news={run.news} quiet={recorder.active || speech.active} />
+    </>
   );
 }
 

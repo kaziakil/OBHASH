@@ -10,10 +10,10 @@
    "difficulty": 2,
    "prompt": "A CNC mill suddenly starts cutting parts 0.3 mm oversized on the X-axis. What should you check first?",
    "options": [
-    "Tool wear and offset",
-    "Order a brand-new CNC mill from the supplier",
-    "Slow down the plant HVAC system immediately",
-    "Switch the raw material supplier without testing"
+    "The tool wear and the tool offset",
+    "The hardness of the raw material batch",
+    "The coolant level and flow rate",
+    "The spindle motor and drive belt"
    ],
    "answerIndex": 0,
    "explanation": "Tool wear or incorrect offsets are the most common causes of sudden dimensional drift.",
@@ -44,10 +44,10 @@
    "difficulty": 1,
    "prompt": "Scrap data shows 80% of defects come from 2 of 10 injection molding machines. Which tool visualizes this clearly?",
    "options": [
-    "Scatter plot comparing employee start dates to scrap",
-    "Pareto chart",
-    "Pie chart of office supply expenses for the month",
-    "Gantt chart of next year's preventive maintenance schedule"
+    "A scatter diagram",
+    "A Pareto chart",
+    "A histogram",
+    "A control chart"
    ],
    "answerIndex": 1,
    "explanation": "A Pareto chart ranks the vital few causes driving the majority of defects.",
@@ -76,12 +76,12 @@
    "form": "A",
    "type": "mcq",
    "difficulty": 2,
-   "prompt": "A press keeps jamming with thin sheet metal. Which action permanently resolves the root cause?",
+   "prompt": "A press keeps jamming with thin sheet metal, and the sheets enter it at a slight angle. Which action permanently resolves the root cause?",
    "options": [
-    "Have an operator push jammed sheets with a stick",
-    "Tape over the jam sensor so the press stops alarming",
-    "Run the press twice as slowly forever without checking guides",
-    "Fix feed guide alignment"
+    "Clear each jam faster with a tool",
+    "Reset the jam sensor after each stop",
+    "Lower the press speed on thin sheets",
+    "Correct the alignment of the feed guides"
    ],
    "answerIndex": 3,
    "explanation": "Correcting guide alignment eliminates the physical cause of the jam.",
@@ -95,10 +95,10 @@
    "difficulty": 3,
    "prompt": "To stop recurring wrong-part assembly errors, what lean tool is most effective?",
    "options": [
-    "Sending a weekly reminder email telling staff to be careful",
-    "Adding a second supervisor just to watch the same station",
+    "Kanban stock replenishment",
+    "Value stream mapping study",
     "Poka-yoke error-proofing",
-    "Increasing the daily defect allowance on the scorecard"
+    "Takt time line balancing"
    ],
    "answerIndex": 2,
    "explanation": "Poka-yoke makes it physically impossible to assemble the wrong part.",
@@ -112,10 +112,10 @@
    "difficulty": 1,
    "prompt": "In Excel, you want to find total scrap cost per defect code across 2,000 rows. Which tool is fastest?",
    "options": [
-    "Manually filtering and copying each defect code to a new tab",
-    "Using VLOOKUP on every single row by hand",
-    "PivotTable",
-    "Applying Bold formatting to the highest cost rows"
+    "A data filter",
+    "A VLOOKUP",
+    "A PivotTable",
+    "A sorted list"
    ],
    "answerIndex": 2,
    "explanation": "PivotTables instantly group and sum large datasets by category.",
@@ -146,10 +146,10 @@
    "difficulty": 2,
    "prompt": "In AutoCAD, why should you draw dimensions, centerlines, and part outlines on separate layers?",
    "options": [
-    "AutoCAD refuses to save files with only one layer",
-    "Easier toggling and control",
-    "Layers automatically make the physical steel part stronger",
-    "Single-layer drawings cannot be printed on paper"
+    "To let each type have its own drawing scale",
+    "To show, hide and style each type separately",
+    "To lock the dimension values to the part sizes",
+    "To keep the file size small when plotting"
    ],
    "answerIndex": 1,
    "explanation": "Separate layers let you turn visibility on or off and control line styles cleanly.",
@@ -163,9 +163,9 @@
    "difficulty": 3,
    "prompt": "You change a bolt hole pattern in a fixture drawing and need all copies updated. Which AutoCAD feature helps?",
    "options": [
-    "Explode to break the pattern into loose lines",
-    "Hatch to fill the entire drawing with solid gray",
-    "Lineweight to make every line thicker on screen",
+    "Layers",
+    "Groups",
+    "Viewports",
     "Blocks"
    ],
    "answerIndex": 3,
@@ -214,10 +214,10 @@
    "difficulty": 2,
    "prompt": "When designing a jig for drilling holes, what is its primary function?",
    "options": [
-    "Guide the cutting tool",
-    "Store finished parts overnight next to the machine",
-    "Weigh incoming steel plates before unloading",
-    "Measure room humidity near the CNC machine"
+    "To guide the cutting tool",
+    "To hold the drill bit in the spindle",
+    "To measure the finished holes",
+    "To cool the cutting tool"
    ],
    "answerIndex": 0,
    "explanation": "A jig locates the workpiece and guides the tool to ensure accurate hole placement.",
@@ -231,10 +231,10 @@
    "difficulty": 3,
    "prompt": "A plastic part warps after injection molding. What engineering factor is most likely responsible?",
    "options": [
-    "The color of the shipping label on the box",
-    "The brand of barcode scanner used in shipping",
-    "The lighting brightness above the assembly bench",
-    "Uneven cooling rate"
+    "Low clamp force on the mold",
+    "High moisture in the resin",
+    "A worn nozzle on the machine",
+    "Uneven cooling across the part"
    ],
    "answerIndex": 3,
    "explanation": "Uneven cooling creates internal stresses that cause part warpage.",

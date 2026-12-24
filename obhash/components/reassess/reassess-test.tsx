@@ -11,6 +11,8 @@ import {
 } from "@/components/ui/dialog";
 import { PageHeader } from "@/components/app/ui-bits";
 import { QuestionBeingWritten } from "@/components/app/test-being-prepared";
+import { WebcamNote } from "@/components/app/webcam-check";
+import { PAUSE_NOTE_ID, PauseNote } from "@/components/reassess/pause-note";
 import { QuestionTitle, ReportQuestion, TimeWarning } from "@/components/app/test-a11y";
 import { cn } from "@/lib/utils";
 import { queryKeys } from "@/store/queries/keys";
@@ -46,7 +48,7 @@ export function TestCheckFailed({ eyebrow }: { eyebrow?: string }) {
 
 export function ReassessTest({ test: t, skillName }: Props) {
   const [confirmOpen, setConfirmOpen] = useState(false);
-  const { index, total, waiting, question: q, remainingMs } = t;
+  const { index, total, waiting, paused, question: q, remainingMs } = t;
   const answeredCount = Array.from({ length: total }, (_, i) => i).filter((i) => t.isAnswered(i)).length;
   const mm = String(Math.floor(remainingMs / 60000)).padStart(2, "0");
   const ss = String(Math.floor((remainingMs % 60000) / 1000)).padStart(2, "0");
@@ -58,6 +60,7 @@ export function ReassessTest({ test: t, skillName }: Props) {
       <div role="status" className="border border-primary/40 bg-primary/5 p-3 text-sm">
         <strong>AI off.</strong> The coach and all AI help are locked until you submit. Your uplift is computed only from AI-free work.
       </div>
+      <WebcamNote active={t.phase === "running"} />
 
       <div className="sticky top-0 z-10 flex flex-wrap items-center justify-between gap-2 border bg-card p-3">
         <div className="text-sm">
@@ -68,15 +71,16 @@ export function ReassessTest({ test: t, skillName }: Props) {
           <span
             className={cn("font-heading text-lg font-semibold tabular-nums", remainingMs < 120_000 && "text-destructive")}
             role="timer"
-            aria-label={`Time left ${mm} minutes ${ss} seconds${waiting ? ", paused" : ""}`}
+            aria-label={`Time left ${mm} minutes ${ss} seconds${paused ? ", paused" : ""}`}
           >
-            {mm}:{ss}{waiting && <span className="ml-1 text-xs font-medium text-muted-foreground">Paused</span>}
+            {mm}:{ss}{paused && <span className="ml-1 text-xs font-medium text-muted-foreground">Paused</span>}
           </span>
         </div>
       </div>
 
       <div className="grid gap-4 md:grid-cols-[1fr_200px]">
         <section className="border bg-card p-4 sm:p-6" aria-labelledby={q && !waiting ? "q-prompt" : undefined}>
+          <PauseNote paused={t.paused} waiting={waiting} writing={t.unlocked} ready={t.ready} />
           {waiting || !q ? (
             <QuestionBeingWritten number={index + 1} waiting={waiting} failed={t.session?.status === "failed"} />
           ) : (<>
@@ -86,15 +90,16 @@ export function ReassessTest({ test: t, skillName }: Props) {
           {/* +1: the first question takes focus too, because the start button it replaces is gone. */}
           <QuestionTitle id="q-prompt" number={index + 1} total={total} moves={t.moves + 1} questionId={q.id} className="mt-2 scroll-mt-20 font-heading text-lg font-semibold">{q.prompt}</QuestionTitle>
           {q.type === "mcq" ? (
-            <fieldset className="mt-4 space-y-2" aria-describedby="q-prompt">
+            <fieldset className="mt-4 space-y-2" aria-describedby={paused ? `q-prompt ${PAUSE_NOTE_ID}` : "q-prompt"}>
               <legend className="sr-only">Choose one answer</legend>
               {q.options?.map((opt, i) => (
-                <label key={i} className={cn("flex cursor-pointer items-start gap-3 border p-3 text-sm has-[:focus-visible]:ring-3 has-[:focus-visible]:ring-ring/50", t.answer === i && "border-primary bg-primary/5")}>
+                <label key={i} className={cn("flex items-start gap-3 border p-3 text-sm has-[:focus-visible]:ring-3 has-[:focus-visible]:ring-ring/50", paused ? "cursor-not-allowed" : "cursor-pointer", t.answer === i && "border-primary bg-primary/5")}>
                   <input
                     type="radio"
                     name={`q-${index}`}
                     className="mt-0.5 accent-[var(--primary)]"
                     checked={t.answer === i}
+                    aria-disabled={paused}
                     onChange={() => t.setAnswer(i)}
                   />
                   <span>{opt}</span>
@@ -106,7 +111,8 @@ export function ReassessTest({ test: t, skillName }: Props) {
               <label htmlFor={`ans-${index}`} className="sr-only">Your answer</label>
               <Textarea
                 id={`ans-${index}`}
-                aria-describedby="q-prompt"
+                readOnly={paused}
+                aria-describedby={paused ? `q-prompt ${PAUSE_NOTE_ID}` : "q-prompt"}
                 rows={q.type === "practical" ? 9 : 5}
                 value={String(t.answer ?? "")}
                 onChange={(e) => t.setAnswer(e.target.value)}
@@ -126,7 +132,7 @@ export function ReassessTest({ test: t, skillName }: Props) {
               </Button>
             )}
             {index < total - 1 ? (
-              <Button onClick={() => void t.next()} disabled={waiting || t.busy || scoring}>{blank ? "Skip" : "Next"}</Button>
+              <Button onClick={() => void t.next()} disabled={waiting || t.busy || scoring}>{blank && !paused ? "Skip" : "Next"}</Button>
             ) : (
               <Button onClick={() => setConfirmOpen(true)} disabled={waiting || scoring}>Review and submit</Button>
             )}
@@ -158,7 +164,7 @@ export function ReassessTest({ test: t, skillName }: Props) {
             </div>
             <p className="mt-2 text-xs text-muted-foreground">A tick means answered, a dot means flagged.</p>
           </nav>
-          <Button variant="outline" className="w-full" onClick={() => setConfirmOpen(true)} disabled={scoring || (waiting && t.session?.status !== "failed")}>Submit test</Button>
+          <Button variant="outline" className="w-full" onClick={() => setConfirmOpen(true)} disabled={scoring || (paused && t.session?.status !== "failed")}>Submit test</Button>
           {t.error && !confirmOpen && <p role="alert" className="text-xs text-destructive">{t.error}</p>}
         </aside>
       </div>

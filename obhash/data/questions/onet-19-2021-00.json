@@ -10,10 +10,10 @@
    "difficulty": 2,
    "prompt": "When building a numerical weather prediction model, why divide the atmosphere into a three-dimensional grid of cells?",
    "options": [
-    "To make satellite photographs appear slightly more colorful",
-    "Solve equations numerically",
-    "To avoid using any real thermometer measurements",
-    "To permanently freeze air movement between adjacent cells"
+    "To remove the need for starting weather data",
+    "To solve the air flow equations numerically",
+    "To keep the air in each cell from moving out",
+    "To make every forecast exact at each point"
    ],
    "answerIndex": 1,
    "explanation": "Discretization allows computers to approximate fluid equations step by step.",
@@ -27,10 +27,10 @@
    "difficulty": 3,
    "prompt": "Forecast models often run an ensemble of slightly different starting conditions. What is the main advantage of ensemble forecasting?",
    "options": [
-    "Guarantees the exact rainfall amount three months ahead",
-    "Replaces the need for all ground weather stations",
-    "Shows forecast uncertainty",
-    "Reduces computer runtime to under one single second"
+    "It removes the errors in the starting data",
+    "It proves which single model run is correct",
+    "It shows how uncertain the forecast is",
+    "It needs less computer time than one run"
    ],
    "answerIndex": 2,
    "explanation": "Ensembles show the range of plausible outcomes and confidence levels.",
@@ -44,10 +44,10 @@
    "difficulty": 1,
    "prompt": "On a surface weather map, closely spaced isobars (lines of equal pressure) typically indicate what condition?",
    "options": [
-    "Completely calm air with zero movement across the region",
-    "Clear sunny skies lasting for the entire next month",
-    "Heavy snow occurring regardless of air temperature",
-    "Stronger winds"
+    "Light winds across the area",
+    "Air pressure that is constant",
+    "The calm centre of a high",
+    "Stronger winds across the area"
    ],
    "answerIndex": 3,
    "explanation": "Steep pressure gradients drive faster horizontal wind speeds.",
@@ -61,10 +61,10 @@
    "difficulty": 2,
    "prompt": "When interpreting Doppler radar reflectivity data, what does a bright red echo band usually signal?",
    "options": [
-    "Heavy precipitation",
-    "Dry desert dust drifting slowly above the office",
-    "A calm cloudless morning with light morning dew",
-    "Exact air pressure measured at sea level height"
+    "Heavy rain or hail",
+    "Light drizzle or mist",
+    "Very warm air near ground",
+    "Clear air with no rain"
    ],
    "answerIndex": 0,
    "explanation": "Strong radar returns correspond to dense rain, hail, or heavy moisture.",
@@ -129,10 +129,10 @@
    "difficulty": 2,
    "prompt": "A storm cell moves eastward at 30 kilometers per hour. How far will it travel in 2.5 hours at constant speed?",
    "options": [
-    "32.5 km by adding the speed and time together",
+    "60 km",
     "75 km",
-    "60 km by ignoring the extra half hour of motion",
-    "12 km by dividing the speed by the travel time"
+    "32.5 km",
+    "12 km"
    ],
    "answerIndex": 1,
    "explanation": "Distance equals speed times time, so 30 times 2.5 equals 75 km.",
@@ -146,10 +146,10 @@
    "difficulty": 2,
    "prompt": "What physical force caused by Earth's rotation deflects moving air currents to the right in the Northern Hemisphere?",
    "options": [
-    "Magnetic pull from iron ore inside mountain peaks",
-    "Direct tidal friction from passing highway traffic",
-    "Static electricity stored inside thin cirrus clouds",
-    "Coriolis force"
+    "Centripetal force",
+    "Pressure gradient force",
+    "Surface friction",
+    "The Coriolis force"
    ],
    "answerIndex": 3,
    "explanation": "The Coriolis effect shapes large-scale wind circulation and storm spin.",
@@ -197,10 +197,10 @@
    "difficulty": 2,
    "prompt": "A climate summary states that a drought anomaly is 'two standard deviations below the historical mean.' What does this convey?",
    "options": [
-    "Unusually dry",
-    "Slightly wetter than a normal average summer",
-    "Identical to the exact historical average rainfall",
-    "Impossible to compare with any earlier years"
+    "It was unusually dry for that place",
+    "It was slightly drier than usual",
+    "It was within the normal yearly range",
+    "It had two dry years in a row"
    ],
    "answerIndex": 0,
    "explanation": "Being two standard deviations below indicates a rare, severe deficit.",
@@ -214,10 +214,10 @@
    "difficulty": 2,
    "prompt": "When analyzing environmental air quality data collected near an urban highway, why check wind direction alongside pollutant levels?",
    "options": [
-    "To change the color of the air monitoring station",
-    "To avoid logging the exact time of each sample",
-    "To prove traffic never affects local air quality",
-    "Traces pollution source"
+    "To work out how much each car emits",
+    "To correct the sensor for engine heat",
+    "To replace the pollutant readings on calm days",
+    "To trace where the pollution comes from"
    ],
    "answerIndex": 3,
    "explanation": "Wind direction helps distinguish local emissions from upwind sources.",
@@ -231,10 +231,10 @@
    "difficulty": 3,
    "prompt": "You inspect an automated solar radiation dataset and find nighttime readings showing impossible large positive values. What is the first step?",
    "options": [
-    "Average those values into the midday peak readings",
-    "Flag sensor error",
-    "Delete all daytime records from the entire month",
-    "Publish the raw file without any quality checks"
+    "Average them with the daytime values",
+    "Flag them as a likely sensor error",
+    "Replace them with the noon value",
+    "Keep them, as the sensor is automatic"
    ],
    "answerIndex": 1,
    "explanation": "Quality control flags implausible values caused by instrument faults.",
@@ -248,10 +248,10 @@
    "difficulty": 1,
    "prompt": "When issuing a severe thunderstorm warning to the public, what communication style works best?",
    "options": [
-    "Clear and actionable",
-    "Dense paragraphs explaining upper-air equations",
-    "Technical acronyms with no plain-language meaning",
-    "Unformatted raw model grid files attached alone"
+    "Clear, with actions to take",
+    "Detailed, with the radar science first",
+    "Cautious, with no place or time named",
+    "Complete, with all model results listed"
    ],
    "answerIndex": 0,
    "explanation": "Plain, urgent guidance helps people take protective steps quickly.",

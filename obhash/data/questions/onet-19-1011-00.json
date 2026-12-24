@@ -10,9 +10,9 @@
    "difficulty": 2,
    "prompt": "When testing a new feed ration on a herd, why should you keep a control group on the standard diet?",
    "options": [
-    "To use up old bags of feed sitting at the back of the storage barn",
-    "Because animals in the control group never need fresh water or bedding",
-    "To make the daily barn chores take twice as long for the farm crew",
+    "For a larger herd",
+    "For a lower feed cost",
+    "For a quicker result",
     "For a fair comparison"
    ],
    "answerIndex": 3,
@@ -27,10 +27,10 @@
    "difficulty": 3,
    "prompt": "During a livestock housing study, you measure air flow and ammonia levels near floor level. Why?",
    "options": [
-    "Ceiling sensors are too expensive to hang from standard metal barn rafters",
-    "Ammonia always settles completely inside the outdoor water trough",
+    "Ammonia forms only at that height",
+    "Fans push no air above that height",
     "Animals breathe air at that height",
-    "Floor level air stays warm even when the barn fans run at full speed"
+    "Sensors work only at that height"
    ],
    "answerIndex": 2,
    "explanation": "Measuring at animal height reflects the actual air quality livestock experience.",
@@ -61,10 +61,10 @@
    "difficulty": 2,
    "prompt": "Before presenting research findings to farm managers, how should you structure the main takeaway?",
    "options": [
-    "A long list of raw lab serial numbers read aloud for thirty minutes",
+    "Full method with every raw number",
     "Clear recommendation with key data",
-    "Only Latin species names without mentioning cost, growth, or health effects",
-    "A blank slide deck with no charts or summary tables prepared ahead"
+    "Long background with past studies",
+    "Firm opinion without any figures"
    ],
    "answerIndex": 1,
    "explanation": "Decision makers need concise conclusions backed by relevant numbers.",
@@ -79,9 +79,9 @@
    "prompt": "A dairy farm wants to reduce calf illness in group pens. Which management change helps most?",
    "options": [
     "Better sanitation and dry bedding",
-    "Mixing newborn calves immediately with older sick animals in one pen",
-    "Skipping regular cleaning of milk buckets to save warm water each morning",
-    "Shutting off all barn ventilation flaps during damp, humid weather"
+    "Larger groups with calves of mixed ages",
+    "Closed vents to keep the pens warm",
+    "Shared milk buckets rinsed once a day"
    ],
    "answerIndex": 0,
    "explanation": "Clean, dry housing and proper sanitation sharply lower pathogen exposure.",
@@ -95,10 +95,10 @@
    "difficulty": 3,
    "prompt": "When designing a rotational grazing plan, why do you move livestock before grass is grazed too short?",
    "options": [
-    "Because animals stop drinking water whenever the grass stays tall and green",
-    "Protects pasture regrowth and soil",
-    "To make the fence posts rust slower along the outer field boundary",
-    "So weeds have more bare dirt available to spread across the pasture"
+    "To make the animals eat less grass",
+    "To protect pasture regrowth and soil",
+    "To let the grass go to seed each time",
+    "To keep the soil bare between moves"
    ],
    "answerIndex": 1,
    "explanation": "Leaving adequate stubble keeps roots healthy and speeds pasture recovery.",
@@ -112,10 +112,10 @@
    "difficulty": 1,
    "prompt": "In animal nutrition, why do ruminants such as cattle digest fibrous hay better than pigs?",
    "options": [
-    "Cattle chew their food with sharp front teeth that crush grain instantly",
-    "Pigs cannot absorb any water from grass or forage during digestion",
+    "Longer single-chambered stomach",
+    "Stronger acid in a simple stomach",
     "Specialized multi-chambered stomach",
-    "Cattle never produce stomach acids when eating dried pasture grass"
+    "Faster passage of feed through the gut"
    ],
    "answerIndex": 2,
    "explanation": "Rumen microbes break down plant fiber that simple-stomached animals cannot.",
@@ -129,10 +129,10 @@
    "difficulty": 2,
    "prompt": "Why is colostrum vital for newborn livestock during their first hours of life?",
    "options": [
-    "It replaces the need for clean dry bedding during the first winter month",
-    "Transfers protective antibodies",
-    "It turns a newborn calf into a fully grown ruminant within one day",
-    "It prevents the animal from ever needing minerals or salt blocks later"
+    "It starts rumen digestion",
+    "It transfers protective antibodies",
+    "It replaces all later vaccines",
+    "It supplies fiber for the gut"
    ],
    "answerIndex": 1,
    "explanation": "Colostrum delivers maternal antibodies that jump-start passive immunity.",
@@ -147,9 +147,9 @@
    "prompt": "A steer gains 28 kg over 20 days. What is its average daily weight gain?",
    "options": [
     "1.4 kg per day",
-    "2.8 kg per day because weight gain is divided by ten days per week",
-    "0.7 kg per day since half of every gain is usually ignored in trials",
-    "4.8 kg per day because you add weight and days together first"
+    "2.8 kg per day",
+    "0.7 kg per day",
+    "4.8 kg per day"
    ],
    "answerIndex": 0,
    "explanation": "Dividing 28 kg by 20 days equals 1.4 kg per day.",
@@ -163,9 +163,9 @@
    "difficulty": 3,
    "prompt": "A flock of 50 hens eats 6 kg of feed per day. How much does each hen average?",
    "options": [
-    "1.2 kg per day because dividing six by fifty shifts the decimal right",
-    "0.60 kg per day since only ten hens normally eat at one single time",
-    "8.3 kg per day because you divide fifty hens by six kilograms",
+    "1.20 kg per day",
+    "0.60 kg per day",
+    "8.33 kg per day",
     "0.12 kg per day"
    ],
    "answerIndex": 3,
@@ -180,10 +180,10 @@
    "difficulty": 1,
    "prompt": "A trial protocol reads: 'Weigh animals at the same time each morning before feeding.' Why?",
    "options": [
-    "So the barn scale battery lasts twice as long before needing recharging",
-    "Because animals are too heavy to walk onto the scale after drinking water",
-    "Reduces gut-fill variation",
-    "To finish all barn work before the sun rises over the feed silo"
+    "It raises the animals' daily weight gain",
+    "It shows the weight of feed eaten that day",
+    "It reduces gut-fill variation",
+    "It gives the highest weight of the day"
    ],
    "answerIndex": 2,
    "explanation": "Consistent pre-feed weighing removes big swings caused by recent meals.",
@@ -197,10 +197,10 @@
    "difficulty": 2,
    "prompt": "A biosecurity sign states: 'Disinfect boots and change coveralls before entering the nursery barn.' Why?",
    "options": [
-    "To keep the concrete hallway floor shiny for visiting farm inspectors",
-    "Prevents spreading disease",
-    "Because nursery heaters only work when clean boots touch the floor mat",
-    "To stop the animals from recognizing the color of your regular work jacket"
+    "It protects staff from slipping",
+    "It prevents spreading disease",
+    "It keeps the barn air warmer",
+    "It treats animals already sick"
    ],
    "answerIndex": 1,
    "explanation": "Sanitation steps block pathogens from moving between animal groups.",
@@ -215,12 +215,12 @@
    "prompt": "A producer asks how to cut feed waste from overflowing trough feeders. What is good advice?",
    "options": [
     "Adjust feeder gaps and fill height",
-    "Fill troughs even higher so the animals can walk across the top layer",
-    "Remove the feed dividers completely so grain spills freely onto the dirt",
-    "Feed double the daily ration once a week instead of steady daily meals"
+    "Fill troughs higher but less often",
+    "Widen feeder gaps for easier access",
+    "Cut the daily ration by half"
    ],
    "answerIndex": 0,
-   "explanation": "Proper feeder adjustment reduces billing out and spoilage without starving animals.",
+   "explanation": "Proper feeder adjustment reduces spilling and spoilage without starving animals.",
    "points": 1
   },
   {
@@ -231,10 +231,10 @@
    "difficulty": 3,
    "prompt": "When advising a ranch manager on a new manure handling routine, what operational factor should you check first?",
    "options": [
-    "The favorite paint color of the tractor cab parked near the gate",
-    "Whether the neighboring town prefers digital or printed holiday cards",
+    "Breed, age, and vaccine dates",
+    "Milk price, trends, and exports",
     "Labor, storage, and land access",
-    "The brand name of the coffee mugs kept inside the farm office"
+    "Feed brand, bag size, and protein"
    ],
    "answerIndex": 2,
    "explanation": "Recommendations only work when they fit the farm's actual capacity and resources.",
@@ -249,9 +249,9 @@
    "prompt": "A packing plant reports uneven carcass weights from a finishing barn. What process improvement should you suggest?",
    "options": [
     "Group animals by weight and diet",
-    "Turn off the barn lights permanently so the animals sleep all afternoon",
-    "Ship every animal on the same day regardless of age or body size",
-    "Stop weighing feed ingredients before mixing each daily batch"
+    "Give all animals the same ration",
+    "Ship all animals on the same date",
+    "Mix light and heavy animals in pens"
    ],
    "answerIndex": 0,
    "explanation": "Sorting and targeted feeding produce more uniform market weights.",
@@ -265,10 +265,10 @@
    "difficulty": 2,
    "prompt": "A poultry farm sees rising cracked-egg rates on its collection belt. What practical fix can you recommend?",
    "options": [
-    "Increase belt speed sharply so eggs bounce faster into the crate",
-    "Stop collecting eggs for three days so the belts stay completely empty",
-    "Raise the barn temperature until the birds stop laying eggs altogether",
-    "Inspect belts, timing, and padding"
+    "Collect the eggs less often each day",
+    "Run the belt faster to clear the eggs",
+    "Wash the eggs before they leave the belt",
+    "Inspect the belts, timing, and padding for faults"
    ],
    "answerIndex": 3,
    "explanation": "Checking belt wear, speed, and cushioning reduces physical impact damage.",

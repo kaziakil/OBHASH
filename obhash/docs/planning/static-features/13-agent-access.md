@@ -7,7 +7,7 @@
 ## What is static today
 
 - [The page](../../../app/(learner)/agent-access/view.tsx) shows a made-up address, token and access log. Nothing reaches a server.
-- Its switches do nothing, and neither does "Agent access" in `/settings`.
+- Its switches do nothing. The "Agent access" switch in `/settings` is hidden (25 Dec 2026).
 - The page says "Every call is logged", but there are no calls.
 - No page links to it ([accessibility report](../../compliance/s7-accessibility-report.md)).
 

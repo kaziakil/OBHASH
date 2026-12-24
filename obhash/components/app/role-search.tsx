@@ -53,6 +53,7 @@ export function RoleSearch({ id = "role-search", label = "Search roles", labelHi
               {failed && (
                 <p className="border-b p-3 text-sm">We couldn&rsquo;t load roles. Choose Other and pick a role later, or close this list to try again.</p>
               )}
+              {!waiting && roles[0]?.byMeaning && <p className="border-b px-3 py-2 text-xs text-muted-foreground">No job has these words. These may be close.</p>}
               <Combobox.Empty>
                 <p className="p-3 text-sm text-muted-foreground empty:hidden">{waiting ? "Searching…" : `No job found for “${text.trim()}”. Try a shorter word, or type “other” if your job isn’t listed.`}</p>
               </Combobox.Empty>

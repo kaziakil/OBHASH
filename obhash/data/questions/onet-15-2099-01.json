@@ -180,10 +180,10 @@
    "difficulty": 1,
    "prompt": "A method paper says, 'Samples with a score below 20 were removed unless they were from the control group.' A control sample has score 15. What happens to it?",
    "options": [
-    "It is removed",
-    "It is removed only if it is repeated",
-    "It is kept",
-    "It is moved to the treated group"
+    "It is removed, as its score is below 20",
+    "It is tested again, as 15 is near the limit",
+    "It is kept, as it is a control sample",
+    "It is removed, as controls need 20"
    ],
    "answerIndex": 2,
    "explanation": "The control group is the exception to the removal rule, so the sample stays.",

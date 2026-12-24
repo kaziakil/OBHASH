@@ -6,7 +6,7 @@ Status: live since 24 Dec 2026 and tested on the live site ([full live test](../
 - The free model writes the lessons for other roles. Some had factual mistakes or were weak (L14 in the live test).
 - **No person has reviewed any lesson**, so every lesson shows "Written by AI, not reviewed yet".
 - Each lesson ends with a quick check of 2 or 3 questions.
-- There are 10 links, all for Junior Data Analyst. Add more with `scripts/review-lessons.mjs link`.
+- There are 10 links live. 84 links for 69 skills are ready in `data/lessons/shared-links.json`, loaded with `scripts/seed-links.mjs`.
 
 Shared rules and tables: [init.md](init.md). The larger design is [role-content-plan.md](../../content/role-content-plan.md).
 
@@ -80,7 +80,7 @@ This is a first rule, not a safety review.
 
 ### Links
 
-Lessons are complete without links. Links come later, from a list a person makes: the Microsoft Learn catalog, MDN, freeCodeCamp, Khan Academy and official tool documentation. Read each site's terms first, and store only the title and address. A link belongs to a skill.
+Lessons are complete without links. Links come later, from a list a person makes: the Microsoft Learn catalog, MDN, freeCodeCamp, Khan Academy and official tool documentation, OpenStax and BCcampus (`opentextbc.ca`). Read each site's terms first, and store only the title and address. A link belongs to a skill.
 
 ### Unlocking the re-assessment
 
@@ -125,8 +125,10 @@ Lessons are complete without links. Links come later, from a list a person makes
 - [ ] A person reads the list of allowed skills
 - [ ] A person or a second AI checks the lessons of other roles
 - [ ] Someone reviews reported lessons. Until then, a hidden lesson stays hidden
-- [ ] Use the re-test results for the path and the next step
-- [ ] Add links for more skills
+- [x] Use the re-test results for the path and the next step
+- [x] Add links for more skills (47 added on 25 Dec 2026)
+- [ ] A person reads the 47 new links. The weakest: transportation, food production, service orientation, teaching methods, communications and media
+- [ ] Load the links after the release. Still without one: operations monitoring, engineering, AutoCAD, design, Photoshop and others
 
 In the code, but not tried:
 

@@ -1,13 +1,13 @@
 // Checks how question files become tests, without a database or AI: which 18 questions are used (scripts/question-set.mjs),
 // and that form B, which AI writes later, ends up with the same skills and types (missingInB in lib/assessment/plan.ts).
 // Run: npm run check:question-sets
-import { FORM_SIZE, POINTS, isLoaded, missingInB, nextBatch, slotType } from "../lib/assessment/plan.ts";
+import { FORM_SIZE, POINTS, isLoaded, missingInB, nextBatch, slotDifficulty, slotType } from "../lib/assessment/plan.ts";
 import { pickForm, readSets, toRows } from "./question-set.mjs";
 
 const wrong = [];
 const expect = (ok, what) => { if (!ok) wrong.push(what); };
 const count = (list, key) => list.reduce((n, x) => ({ ...n, [key(x)]: (n[key(x)] ?? 0) + 1 }), {});
-const mix = (rows) => rows.map((r) => `${r.skillId} ${r.type}`).sort().join();
+const mix = (rows) => rows.map((r) => `${r.skillId} ${r.type} ${r.difficulty}`).sort().join();
 
 // ---- The rule, on a made-up file ----
 const skillIds = Array.from({ length: 8 }, (_, i) => `s${i}`);
@@ -31,6 +31,18 @@ for (const [what, bad] of [["a missing short answer", made.filter((q) => q.id !=
   expect(stopped, `${what} must stop the load`);
 }
 
+expect(rows.every((r) => [1, 2, 3].includes(r.difficulty)), "every row keeps its difficulty");
+
+// ---- Difficulty: form B copies form A ----
+const s = (difficulty, skillId = "x") => ({ skillId, type: "mcq", difficulty });
+const left = (a, b) => missingInB(a, b).map((x) => `${x.skillId}${x.difficulty}`).join();
+expect(left([s(1), s(2)], [s(2)]) === "x1", "the difficulty that form B lacks is asked for, not the first in the list");
+expect(left([s(1), s(2)], [s(null)]) === "x2", "an older form B question without a difficulty still counts");
+expect(left([s(null), s(null)], [s(null)]) === "xnull", "older forms without difficulties still pair by skill and type");
+expect(left([s(1), s(3, "y")], [s(3), s(1, "y")]) === "", "a difference in difficulty alone never adds a question");
+const own = Array.from({ length: FORM_SIZE.A }, (_, i) => slotDifficulty(slotType("A", i), i));
+expect(own[0] === 1 && own[17] === 3 && [1, 2, 3].every((d) => own.filter((x) => x === d).length >= 3), "a test written by AI starts basic and has every difficulty");
+
 // ---- Every real file ----
 const { sets } = await readSets();
 for (const { roleId, file, skills, rows } of sets) {
@@ -47,7 +59,7 @@ for (const { roleId, file, skills, rows } of sets) {
   no(rows.every((r) => isLoaded(roleId, r.id)), "ids must start with the role id, so the app knows the form was loaded");
   no(rows.every((r) => r.type === "mcq" ? r.options.length === 4 && r.options[r.answerIndex] : r.rubric && r.rubric.length <= 1000), "an answer key or rubric is missing");
   const b = rows.filter((r) => r.form === "B");
-  if (b.length) no(mix(b) === mix(rows.filter((r) => r.form === "A")), "forms A and B differ in skills or types");
+  if (b.length) no(mix(b) === mix(rows.filter((r) => r.form === "A")), "forms A and B differ in skills, types or difficulty");
 }
 expect(!isLoaded("data-scientist", "0198f3a2-7c1e-7b7a-9d35-1f0f6f2f9a11"), "an AI-written question must not count as loaded");
 
@@ -59,12 +71,11 @@ for (const drop of [() => false, (n) => n % 4 === 1, (n) => n % 3 === 0]) {
   for (let next; (next = nextBatch({ A: a.length, B: b.length })) && written < 200;) {
     b.push(...missingInB(a, b).slice(0, next.to - next.from).filter(() => !drop(written++)));
   }
-  expect(b.length === FORM_SIZE.B && mix(b) === mix(a), "form B must match form A in skills and types, also after dropped questions");
+  expect(b.length === FORM_SIZE.B && mix(b) === mix(a), "form B must match form A in skills, types and difficulty, also after dropped questions");
 }
 
 const all = sets.flatMap((s) => s.rows);
 console.log(`${sets.length} roles, ${all.length} questions. Types: ${JSON.stringify(count(all, (r) => r.type))}.`);
-const level = new Map(sets.flatMap((s) => s.file.questions.map((q) => [q.id, q.difficulty])));
-console.log(`Difficulty of the multiple-choice questions used: ${JSON.stringify(count(all.filter((r) => r.type === "mcq"), (r) => level.get(r.id)))}.`);
+console.log(`Difficulty of the multiple-choice questions used: ${JSON.stringify(count(all.filter((r) => r.type === "mcq"), (r) => r.difficulty))}.`);
 console.log(wrong.length ? wrong.join("\n") : "Every file gives a full test.");
 process.exitCode = wrong.length ? 1 : 0;

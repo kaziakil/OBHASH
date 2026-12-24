@@ -10,10 +10,10 @@
    "difficulty": 2,
    "prompt": "While inspecting a food mixing room before startup, you find dried batter residue under a mixer blade. What should you do?",
    "options": [
-    "Start the mixer quickly so the fresh dough pulls the old batter off",
-    "Spray water over the residue and leave it dripping into the floor drain",
-    "Cover the dried spot with a clean paper towel and begin the run",
-    "Clean and sanitize before startup"
+    "Wipe it with a dry cloth, then start on time",
+    "Rinse it with hot water and start the first batch",
+    "Start up, then clean it in the end-of-shift wash",
+    "Clean and sanitize the blade before startup"
    ],
    "answerIndex": 3,
    "explanation": "Old residue can harbor bacteria and cause cross-contamination.",
@@ -27,10 +27,10 @@
    "difficulty": 3,
    "prompt": "During a sanitation walk-through, why should overhead condensation pipes above open food lines be flagged?",
    "options": [
-    "Water drops make the stainless steel conveyor belt look dull and streaky",
-    "Condensation reduces the brightness of the overhead LED strip lights",
-    "Pipes need to be painted brighter colors before the next visitor tour",
-    "Drips can contaminate food"
+    "The drips show that the pipe pressure is too high",
+    "The damp air will make the food cook too slowly",
+    "The wet pipes will chill the food below its limit",
+    "The drips can fall in and contaminate the food"
    ],
    "answerIndex": 3,
    "explanation": "Condensation can carry microbes or debris directly into exposed product.",
@@ -44,10 +44,10 @@
    "difficulty": 1,
    "prompt": "When checking a delivery of fresh tomatoes for processing, what shows good raw-ingredient quality?",
    "options": [
-    "Firm texture and even color",
-    "Deep soft bruises that ooze liquid inside the bottom of the crate",
-    "Strong sour odor coming from the corners of the cardboard box",
-    "Visible white mold patches growing around the stem ends"
+    "Firm texture, even color, and unbroken skin",
+    "Very soft texture and a deep red color",
+    "Cold skin with beads of water on it",
+    "Large size with a few small splits"
    ],
    "answerIndex": 0,
    "explanation": "Firmness and color indicate proper maturity and stability for processing.",
@@ -61,10 +61,10 @@
    "difficulty": 2,
    "prompt": "Why do food technologists measure water activity in dried snacks during shelf-life checks?",
    "options": [
-    "To calculate the exact shipping weight written on the pallet sticker",
-    "To predict microbial growth risk",
-    "To decide which font size looks best on the nutrition label box",
-    "To measure how loudly the snack crunches inside the break room"
+    "To find the total percentage of water by weight",
+    "To predict the risk of microbial growth",
+    "To work out the calories in each serving",
+    "To check that the salt level matches the label"
    ],
    "answerIndex": 1,
    "explanation": "Lower water activity limits bacterial and mold growth, extending shelf life.",
@@ -78,10 +78,10 @@
    "difficulty": 2,
    "prompt": "A food lab wants to reduce salt in a soup without losing flavor. What is a good research approach?",
    "options": [
-    "Remove all salt overnight and skip tasting before shipping to stores",
-    "Double the amount of white sugar so the soup tastes like dessert",
-    "Add twice as much water to hide the missing salt taste from buyers",
-    "Test herbs, acids, and umami"
+    "Cut out all the salt at once and wait for complaints",
+    "Replace table salt with the same weight of sea salt",
+    "Simmer the soup for longer with the same salt",
+    "Test herbs, acids, and umami in small batches"
    ],
    "answerIndex": 3,
    "explanation": "Flavor enhancers like herbs, acid, or umami help maintain taste with less sodium.",
@@ -95,10 +95,10 @@
    "difficulty": 3,
    "prompt": "Before scaling up a new baked snack formula from lab bench to factory line, what should you test first?",
    "options": [
-    "A small pilot production run",
-    "Order a full year of raw ingredients before checking oven times",
-    "Skip packaging tests and seal the hot snack straight into thin bags",
-    "Change the recipe ingredients randomly on the day of full launch"
+    "A small pilot run on the factory line",
+    "A full-size run in the final packaging",
+    "A cheaper mix of the main ingredients",
+    "A second bench batch in the same lab"
    ],
    "answerIndex": 0,
    "explanation": "Pilot runs catch mixing, baking, and texture issues before costly full production.",
@@ -163,10 +163,10 @@
    "difficulty": 3,
    "prompt": "In PowerPoint, why should you keep bullet points short during a food safety training deck?",
    "options": [
-    "Long paragraphs make the projector bulb last twice as long each year",
-    "Short bullets automatically translate the slide into other languages",
-    "Audience stays focused on speaker",
-    "Slides with fewer words take up more hard drive space on the laptop"
+    "So the slides can replace the printed handout",
+    "So trainees can copy down every word",
+    "So the audience stays focused on the speaker",
+    "So the speaker can read each slide aloud"
    ],
    "answerIndex": 2,
    "explanation": "Concise points reinforce spoken explanation instead of forcing people to read.",
@@ -180,10 +180,10 @@
    "difficulty": 1,
    "prompt": "Why are allergen-containing products typically scheduled last on a shared production line before a full washdown?",
    "options": [
-    "Because allergen ingredients always cook faster at the end of a shift",
-    "So operators can skip cleaning the line when the factory lights turn off",
-    "To make the packaging cardboard boxes stack taller on the wooden pallet",
-    "To prevent cross-contact"
+    "To keep the allergen products fresher for shipping",
+    "To let the crew use a quick rinse afterwards",
+    "To give the allergen ingredients more time to mix",
+    "To prevent cross-contact with other products"
    ],
    "answerIndex": 3,
    "explanation": "Running allergens last followed by thorough cleaning reduces cross-contact risk.",
@@ -197,10 +197,10 @@
    "difficulty": 2,
    "prompt": "In heat processing of canned low-acid foods, why must time and temperature targets be strictly verified?",
    "options": [
-    "To keep the outside paper label shiny during long truck journeys",
-    "So the metal lid pops open by itself inside the warehouse pallet",
-    "To eliminate harmful spores",
-    "To reduce the total water inside the recipe before sealing the can"
+    "To remove all the air before sealing",
+    "To make the food acidic enough to keep",
+    "To eliminate harmful heat-resistant spores",
+    "To keep the color and texture fresh"
    ],
    "answerIndex": 2,
    "explanation": "Adequate thermal processing destroys dangerous heat-resistant pathogens.",
@@ -214,10 +214,10 @@
    "difficulty": 2,
    "prompt": "During raw-milk receiving, why do operators keep milk chilled until pasteurization begins?",
    "options": [
-    "To freeze the milk solid so it can be sliced into blocks for tanks",
+    "To kill the bacteria already in it",
     "To slow bacterial growth",
-    "Because chilled milk weighs half as much on the truck weighbridge",
-    "To turn the cream yellow before pumping it into the holding silo"
+    "To stop the cream from separating",
+    "To shorten the heating time later"
    ],
    "answerIndex": 1,
    "explanation": "Cold storage slows microbial multiplication prior to heat treatment.",
@@ -248,10 +248,10 @@
    "difficulty": 1,
    "prompt": "A batch sheet says: 'Hold dough 45 minutes at warm room temp before dividing.' Why must operators follow this?",
    "options": [
-    "So operators have forty-five minutes to wash their personal cars outside",
-    "Because the dividing knife refuses to cut dough unless it sits untouched",
+    "For a cooler dough that is easier to cut",
+    "For a dry skin that helps it hold its shape",
     "For proper fermentation and texture",
-    "To dry the outside skin hard enough to crack during baking"
+    "For the salt to dissolve before baking"
    ],
    "answerIndex": 2,
    "explanation": "Controlled proofing time develops gas structure and dough quality.",
@@ -265,10 +265,10 @@
    "difficulty": 2,
    "prompt": "A label specification reads: 'Store in a cool, dry place away from sunlight.' What must warehouse staff do?",
    "options": [
-    "Stack pallets directly beside the open loading dock in the rain",
-    "Keep out of heat and dampness",
-    "Store boxes directly under a sunny skylight near the boiler wall",
-    "Spray mist over the cardboard cases to keep the outer paper soft"
+    "Keep the goods frozen until they ship",
+    "Keep the goods away from heat and dampness",
+    "Keep the goods by an open door for fresh air",
+    "Keep the goods in a warm room to stay dry"
    ],
    "answerIndex": 1,
    "explanation": "Cool, dry storage protects product stability and packaging integrity.",

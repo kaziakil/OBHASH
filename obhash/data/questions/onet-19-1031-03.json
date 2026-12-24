@@ -10,10 +10,10 @@
    "difficulty": 2,
    "prompt": "During a routine check, you notice a captive turtle in the nature center refusing food for two days and staying submerged. What should you do?",
    "options": [
-    "Force-feed the turtle immediately with a metal spoon",
-    "Log and evaluate",
-    "Release it into the nearest busy roadside ditch today",
-    "Ignore the behavior because turtles never get sick"
+    "Offer new foods and check again next week",
+    "Record the signs and have it evaluated",
+    "Move it to a dry tank so that it can rest",
+    "Raise the water temperature by ten degrees"
    ],
    "answerIndex": 1,
    "explanation": "Documenting abnormal behavior promptly supports proper veterinary care.",
@@ -27,10 +27,10 @@
    "difficulty": 3,
    "prompt": "While monitoring a wild deer herd near a popular trail, you spot a fawn lying alone quietly. What is the standard guidance?",
    "options": [
-    "Leave it undisturbed",
-    "Pick it up and carry it back to the visitor desk",
-    "Feed it cow milk from a plastic bottle right away",
-    "Chase it into the trees so hikers cannot see it"
+    "Leave it alone and keep your distance",
+    "Move it to a quieter spot nearby",
+    "Stay beside it until its mother returns",
+    "Take it to the visitor center for a check"
    ],
    "answerIndex": 0,
    "explanation": "Does frequently leave fawns hidden safely while foraging nearby.",
@@ -44,10 +44,10 @@
    "difficulty": 1,
    "prompt": "When caring for a non-releasable program owl, why must its enclosure be cleaned on a regular schedule?",
    "options": [
-    "To make the bird forget how to fly inside the cage",
-    "Prevents disease",
-    "To replace the need for offering fresh drinking water",
-    "To change the species of the owl over several months"
+    "To help the owl accept visitors",
+    "To prevent disease and parasites",
+    "To stop the owl from molting",
+    "To prepare the owl for release"
    ],
    "answerIndex": 1,
    "explanation": "Clean habitats reduce pathogens, parasites, and animal stress.",
@@ -61,10 +61,10 @@
    "difficulty": 2,
    "prompt": "You are preparing daily meals for educational reptiles housed in the park center. What practice keeps food safe and nutritious?",
    "options": [
-    "Feed whatever leftover snacks visitors drop near the desk",
-    "Skip temperature checks on stored perishable prey items",
-    "Use the same unwashed cutting board for every enclosure",
-    "Follow diet plan"
+    "Give every species the same balanced mix",
+    "Thaw frozen prey on the counter overnight",
+    "Keep uneaten food in the tank until evening",
+    "Follow each species' diet plan"
    ],
    "answerIndex": 3,
    "explanation": "Consistent, species-appropriate diets maintain long-term animal health.",
@@ -78,10 +78,10 @@
    "difficulty": 2,
    "prompt": "A visitor asks why they cannot feed bread to ducks at the park pond. What is the best public explanation?",
    "options": [
-    "Because the ducks prefer expensive restaurant pastries instead",
-    "Because feeding ducks breaks the park parking meter rules",
-    "Harms duck health",
-    "Because ducks only eat dry leaves during the summer"
+    "It makes the ducks fly south too early",
+    "It is safe only when the bread is fresh",
+    "It harms the ducks' health over time",
+    "It attracts larger birds that hunt ducks"
    ],
    "answerIndex": 2,
    "explanation": "Explaining nutritional harm and water pollution encourages voluntary compliance.",
@@ -95,10 +95,10 @@
    "difficulty": 3,
    "prompt": "During a guided hike, a guest asks how to identify poison ivy safely without touching it. What should you share?",
    "options": [
-    "Clear visual traits",
-    "Tell them to rub a leaf lightly on their wrist to check",
-    "Hand them a loose vine to pass around the entire group",
-    "Say all green plants in the park are completely harmless"
+    "The leaf pattern and other visible traits",
+    "The smell of a freshly crushed leaf",
+    "The rule that all vines are poisonous",
+    "The itchy rash it leaves after a light touch"
    ],
    "answerIndex": 0,
    "explanation": "Describing leaf patterns helps visitors stay safe while learning.",
@@ -112,10 +112,10 @@
    "difficulty": 1,
    "prompt": "A frustrated visitor complains that a favorite trail is closed for nesting season. How should you respond?",
    "options": [
-    "Argue loudly until the visitor walks back to their car",
-    "Tell them to hike around the closure sign quietly",
-    "Empathize and explain",
-    "Ignore them and lock the nature center door early"
+    "Let them use the trail if they stay very quiet",
+    "Say that the rule is not your decision",
+    "Say you understand and explain the closure",
+    "Refer them to the park's complaint form"
    ],
    "answerIndex": 2,
    "explanation": "Acknowledging frustration while explaining the reason builds goodwill.",
@@ -129,10 +129,10 @@
    "difficulty": 2,
    "prompt": "A family asks for recommendations on an easy, shaded trail suitable for young children and strollers. What is good service?",
    "options": [
-    "Point vaguely toward the steepest rocky ridge in the park",
-    "Hand them a complex topographic map without any words",
-    "Tell them to read the entire bulletin board by themselves",
-    "Suggest fitting route"
+    "Recommend the trail most visitors like best",
+    "Give them a full map and let them choose",
+    "Suggest the shortest trail, even if it is steep",
+    "Suggest a smooth, shaded, easy trail"
    ],
    "answerIndex": 3,
    "explanation": "Tailoring recommendations to visitor needs improves safety and enjoyment.",
@@ -146,10 +146,10 @@
    "difficulty": 2,
    "prompt": "Why do many deciduous trees drop their leaves each autumn in temperate forests?",
    "options": [
-    "To make the forest floor brighter for parked cars",
-    "Conserve water",
-    "To attract heavy snow directly onto lower branches",
-    "To turn permanently into evergreen pine trees overnight"
+    "To make room for new fruit",
+    "To save water through the cold season",
+    "To take in more winter sunlight",
+    "To feed animals over winter"
    ],
    "answerIndex": 1,
    "explanation": "Shedding leaves reduces water loss during cold, dry winters.",
@@ -163,10 +163,10 @@
    "difficulty": 3,
    "prompt": "In a food chain, what term describes organisms like hawks that hunt other animals for energy?",
    "options": [
-    "Producers making sugar strictly from bright sunlight",
-    "Decomposers breaking down fallen rotting oak logs",
+    "Producers",
+    "Decomposers",
     "Predators",
-    "Pollinators carrying nectar between spring wildflowers"
+    "Herbivores"
    ],
    "answerIndex": 2,
    "explanation": "Predators obtain energy by capturing and consuming other animals.",
@@ -180,10 +180,10 @@
    "difficulty": 1,
    "prompt": "When leading a noisy school group on a wildlife field trip, how do you keep everyone engaged and able to hear?",
    "options": [
-    "Shout continuously while walking backward up a steep hill",
-    "Whisper instructions only to the two students in front",
-    "Read silently from a heavy textbook for twenty minutes",
-    "Pause and gather"
+    "Speak louder while the group keeps walking",
+    "Ask the teachers to repeat what you say",
+    "Save all the explanations for the end",
+    "Stop and gather them before you speak"
    ],
    "answerIndex": 3,
    "explanation": "Stopping to face the group ensures safety and clear communication.",
@@ -197,10 +197,10 @@
    "difficulty": 2,
    "prompt": "During a public talk on park history, you realize you do not know the answer to a guest's specific date question. What should you say?",
    "options": [
-    "Admit and follow up",
-    "Invent a random year so you appear to know everything",
-    "Scold the guest for asking an off-topic question",
-    "End the program immediately and walk away silently"
+    "Say you do not know and offer to follow up",
+    "Give a likely date so that the talk flows",
+    "Say that the date is not important to the story",
+    "Say the records for that period are lost"
    ],
    "answerIndex": 0,
    "explanation": "Honesty preserves your credibility and builds trust with the public.",
@@ -214,10 +214,10 @@
    "difficulty": 2,
    "prompt": "You are planning a free family bird-watching event at the park next month. What logistics check is essential first?",
    "options": [
-    "Buying matching silk jackets for every single attendee",
-    "Closing the park permanently for the entire week prior",
-    "Advertising only after the event has already finished",
-    "Site and capacity"
+    "The prizes and gifts for the families",
+    "The number of posters to be printed",
+    "The list of bird species seen there last year",
+    "The site, its safety and group capacity"
    ],
    "answerIndex": 3,
    "explanation": "Confirming location, safety, and group size keeps events running smoothly.",
@@ -231,10 +231,10 @@
    "difficulty": 3,
    "prompt": "To promote a special autumn nature walk effectively, what details must every flyer include?",
    "options": [
-    "A complete list of every scientific name in the park",
-    "Personal phone numbers of all volunteer helpers",
-    "Date, time, location",
-    "Five paragraphs summarizing global forest economics"
+    "The guide's name, training and experience",
+    "The trail's history, plants and wildlife",
+    "The date, start time and meeting place",
+    "The park's rules, history and staff list"
    ],
    "answerIndex": 2,
    "explanation": "Clear logistical details make it easy for visitors to attend.",
@@ -248,10 +248,10 @@
    "difficulty": 1,
    "prompt": "You are training seasonal interns to run the visitor center desk. What helps them answer policy questions accurately?",
    "options": [
-    "Leaving them alone on day one with zero orientation",
-    "Scenario role-play",
-    "Giving them outdated pamphlets from ten years ago",
-    "Telling them to guess rules whenever a guest looks upset"
+    "Learning the whole policy manual by heart",
+    "Practicing common visitor questions in role-play",
+    "Watching the desk quietly for one day",
+    "Answering from memory and checking later"
    ],
    "answerIndex": 1,
    "explanation": "Practicing common questions prepares staff for real visitor interactions.",
@@ -265,10 +265,10 @@
    "difficulty": 2,
    "prompt": "After watching a new naturalist lead their first field trip, how should you deliver coaching feedback?",
    "options": [
-    "Balanced and specific",
-    "List only mistakes in front of the departing school bus",
-    "Wait until the end of the season to say anything at all",
-    "Say 'good job' without mentioning any actual details"
+    "Balanced, with specific examples",
+    "Positive only, to build confidence",
+    "Focused on every mistake they made",
+    "General, so they do not feel judged"
    ],
    "answerIndex": 0,
    "explanation": "Highlighting strengths alongside concrete tips encourages growth.",

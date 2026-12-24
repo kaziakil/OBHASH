@@ -1,12 +1,15 @@
 import { del, get, put } from "@vercel/blob";
 import { auth } from "@/lib/auth/server";
-import { dropConsentProof } from "@/lib/cv/consent-proof";
+import { CV_KEEP_VERSION } from "@/lib/cv/consent";
+import { dropConsentProof, dropFileProof, keepFileProof } from "@/lib/cv/consent-proof";
 import { cvFolder, ownsCvPath } from "@/lib/cv/file-owner";
 import { requireCvConsent } from "@/lib/cv/require-consent";
 import { attachment, personFileName } from "@/lib/file-name";
 import { MAX_CV_FILES, cvFolderFull, deleteCvFiles, storageConfigured as configured } from "@/lib/cv/storage";
+import { signedOutLimit } from "@/lib/cv/signed-out-limit";
 import { requireLearner } from "@/lib/profile/access";
 import { savedCvPath, withdrawCv } from "@/lib/profile/server";
+import { perMinute } from "@/lib/request";
 
 // Keeps the learner's original CV file in a private Vercel Blob store, so it can be downloaded again
 // from the profile. Files are never public: they are read back only through this route, by the account that owns them.
@@ -29,17 +32,8 @@ function sniff(b: Uint8Array): { ext: string; type: string } | null {
 // Only our own CV paths, with a random suffix from put(); no "..", no other folders.
 const validPath = (p: string | null): p is string => !!p && /^cvs\/[a-z0-9-]{8,64}\/cv-[A-Za-z0-9]+\.(pdf|docx|txt)$/.test(p);
 
-/* light per-client rate limit */
-const hits = new Map<string, number[]>();
-function limited(key: string) {
-  const now = Date.now();
-  const recent = (hits.get(key) ?? []).filter((t) => now - t < 60_000);
-  recent.push(now);
-  hits.set(key, recent);
-  if (hits.size > 5_000) hits.clear();
-  return recent.length > 10;
-}
-const ipOf = (req: Request) => req.headers.get("x-forwarded-for")?.split(",")[0]?.trim() || req.headers.get("x-real-ip") || "local";
+const tooMany = perMinute(10); // uploads per account
+const TRY_LATER = "Too many uploads. Wait a minute and try again.";
 
 /** The signed-in user's id, always from the session and never from the request */
 const sessionUser = async () => (await auth.getSession()).data?.user?.id ?? null;
@@ -60,14 +54,17 @@ async function ownFile(req: Request): Promise<string | Response> {
   }
 }
 
-/** Upload: raw file bytes as the body, with the header x-cv-consent: yes, sent when the learner ticked "keep my file". */
+/** Upload: raw file bytes as the body, with the header x-cv-consent: yes, sent when the learner ticked "keep my file", and x-keep-version, the wording they saw. */
 export async function POST(req: Request) {
   if (!configured()) return fail("File storage is not set up.", 503);
-  if (limited(ipOf(req))) return fail("Too many uploads. Wait a minute and try again.", 429);
+  if (signedOutLimit(req)) return fail(TRY_LATER, 429);
   if (req.headers.get("x-cv-consent") !== "yes") return fail("Consent is needed to keep your CV.", 400);
+  // A page opened before this was sent showed the first wording, which is still the current one.
+  if ((req.headers.get("x-keep-version") ?? CV_KEEP_VERSION) !== CV_KEEP_VERSION) return fail("Our text about keeping your CV has changed. Reload this page to read it, then try again.", 409);
   const who = await requireLearner(req.headers.get("x-age-confirmed") === "yes");
   if (who instanceof Response) return who;
   const { userId } = who;
+  if (tooMany(userId)) return fail(TRY_LATER, 429);
   const refused = await requireCvConsent(userId);
   if (refused) return refused;
   const declared = Number(req.headers.get("content-length") ?? 0);
@@ -86,6 +83,8 @@ export async function POST(req: Request) {
       addRandomSuffix: true,
       contentType: kind.type,
     });
+    // Without the record the file is still kept: the learner asked for that.
+    await keepFileProof(userId, blob.pathname, CV_KEEP_VERSION).catch((e) => console.error("[cv-file] choice not recorded:", (e as Error).name));
     return Response.json({ pathname: blob.pathname, size: bytes.length, type: kind.ext, uploadedAt: new Date().toISOString() });
   } catch (e) {
     console.error("[cv-file] upload failed:", (e as Error).name);
@@ -113,7 +112,8 @@ export async function GET(req: Request) {
 }
 
 /**
- * With ?p=, deletes one kept file (when a new CV replaces it). Without it ("Delete CV data"), deletes every CV file
+ * With ?p=, deletes one kept file. Adding &unsaved=1 (a file replaced before it was saved) refuses the file that the
+ * saved profile uses, for example when it was saved in another tab. Without ?p= ("Delete CV data"), deletes every CV file
  * of the account and what we read from them, and withdraws consent. Owner only.
  */
 export async function DELETE(req: Request) {
@@ -122,6 +122,11 @@ export async function DELETE(req: Request) {
   const pathname = await ownFile(req);
   if (typeof pathname !== "string") return pathname;
   try {
+    if (new URL(req.url).searchParams.has("unsaved") && process.env.DATABASE_URL) {
+      const userId = await sessionUser();
+      if (!userId) return fail("Sign in first.", 401);
+      if ((await savedCvPath(userId)) === pathname) return fail("Your profile uses this file.", 409);
+    }
     await del(pathname);
   } catch (e) {
     console.error("[cv-file] delete failed:", (e as Error).name);
@@ -138,6 +143,7 @@ async function deleteAll(): Promise<Response> {
     await deleteCvFiles(userId, await savedCvPath(userId));
     const withdrawn = await withdrawCv(userId);
     await dropConsentProof();
+    await dropFileProof();
     return Response.json(withdrawn);
   } catch (e) {
     console.error("[cv-file] delete all failed:", (e as Error).name);

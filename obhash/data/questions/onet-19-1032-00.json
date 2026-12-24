@@ -10,10 +10,10 @@
    "difficulty": 2,
    "prompt": "When building a 20-year forest management plan for a mixed hardwood stand, what step comes first?",
    "options": [
-    "Immediately clear-cutting every tree before visiting the site",
-    "Selling timber rights before mapping the property boundary",
-    "Removing all young saplings to make walking much easier",
-    "Forest inventory"
+    "Choose which trees to harvest first",
+    "Set the yearly timber income target",
+    "Order seedlings for replanting the stand",
+    "Take an inventory of the current forest"
    ],
    "answerIndex": 3,
    "explanation": "Knowing current species, ages, and volumes anchors realistic planning.",
@@ -27,10 +27,10 @@
    "difficulty": 3,
    "prompt": "A landowner wants both sustainable timber income and steady wildlife habitat over time. What approach balances both?",
    "options": [
-    "Uneven-aged management",
-    "Removing every single standing tree in one single week",
-    "Banning all light from ever reaching the forest floor",
-    "Planting one sterile grass crop across the entire ridge"
+    "Uneven-aged management of the stand",
+    "Clear-cutting the stand every forty years",
+    "Even-aged management of a single species",
+    "Full protection with no harvest at all"
    ],
    "answerIndex": 0,
    "explanation": "Maintaining multiple age classes provides continuous cover and periodic harvest.",
@@ -44,10 +44,10 @@
    "difficulty": 1,
    "prompt": "During timber harvesting near a steep hillside stream, what method minimizes soil erosion and sediment runoff?",
    "options": [
-    "Dragging heavy logs straight down the active stream bed",
-    "Forested buffer strips",
-    "Clearing all vegetation right up to the water edge",
-    "Grading new dirt roads straight through wet springs"
+    "Skid trails running straight downhill",
+    "Forested buffer strips along the stream",
+    "Log crossings through the stream bed",
+    "Harvesting right after heavy rain"
    ],
    "answerIndex": 1,
    "explanation": "Buffers filter runoff and keep stream banks stable.",
@@ -61,10 +61,10 @@
    "difficulty": 2,
    "prompt": "To reduce waste when felling large commercial trees, what practice helps maximize usable lumber?",
    "options": [
-    "Dropping heavy trunks across steep boulders so they shatter",
-    "Directional felling",
-    "Cutting stumps at chest height to leave wood behind",
-    "Ignoring rotten forks until logs arrive at the distant mill"
+    "Felling every tree straight downhill",
+    "Directional felling onto clear ground",
+    "Cutting the stump high to protect the saw",
+    "Cutting all logs to one short length"
    ],
    "answerIndex": 1,
    "explanation": "Aiming the fall avoids breakage and protects nearby young trees.",
@@ -78,10 +78,10 @@
    "difficulty": 2,
    "prompt": "Before negotiating a timber sale agreement with a logging buyer, what gives the landowner the strongest position?",
    "options": [
-    "Guessing the value by looking at one roadside tree",
-    "Signing the very first verbal offer without reading terms",
-    "Volume appraisal",
-    "Giving away the timber free to avoid counting logs"
+    "The highest price a neighbor was paid",
+    "A quick estimate made by the buyer",
+    "An independent volume appraisal",
+    "A verbal offer from one local mill"
    ],
    "answerIndex": 2,
    "explanation": "Independent volume and quality estimates support fair pricing.",
@@ -95,10 +95,10 @@
    "difficulty": 3,
    "prompt": "When drafting a forest lease or timber sale contract, why specify exact boundary lines and cleanup duties?",
    "options": [
-    "To make the legal document much heavier to carry around",
-    "Prevents disputes",
-    "To guarantee buyers never visit the woods beforehand",
-    "To replace the need for any written payment schedule"
+    "To let the buyer cut extra trees later",
+    "To prevent disputes and set clear duties",
+    "To avoid paying taxes on the timber sale",
+    "To replace a visit to mark the property line"
    ],
    "answerIndex": 1,
    "explanation": "Clear terms protect landowner assets and set enforceable expectations.",
@@ -112,10 +112,10 @@
    "difficulty": 1,
    "prompt": "In Excel, you have a timber cruise tally sheet with tree diameters and want total count by species. Which feature is fastest?",
    "options": [
-    "Manually adding rows on a pocket calculator by hand",
-    "Changing the font color of each tree species name",
-    "PivotTable",
-    "Sorting the file alphabetically and deleting half the rows"
+    "SUM of the diameters",
+    "VLOOKUP by tree number",
+    "PivotTable by species",
+    "Filter by diameter"
    ],
    "answerIndex": 2,
    "explanation": "PivotTables group and summarize large inventory sheets quickly.",
@@ -129,10 +129,10 @@
    "difficulty": 2,
    "prompt": "You need to estimate log volume in Excel across 300 entries using a standard formula referencing diameter and height. What should you do?",
    "options": [
-    "Type every single answer manually into each blank cell",
-    "Merge the diameter and height columns into one text box",
-    "Use spell check to verify all numeric volume numbers",
-    "Copy relative formula"
+    "Enter the formula once and paste its value",
+    "Type the formula again in every row",
+    "Use average height and diameter for all rows",
+    "Copy one relative formula down the column"
    ],
    "answerIndex": 3,
    "explanation": "Copying formulas automates calculations accurately and updates if inputs change.",
@@ -146,10 +146,10 @@
    "difficulty": 2,
    "prompt": "When presenting a long-term harvest plan in PowerPoint to community stakeholders, what visual makes the timeline clearest?",
    "options": [
-    "Simple phased map",
-    "Ten dense paragraphs copied from the forestry contract",
-    "Tiny unlabeled raw spreadsheets spanning four full slides",
-    "Random flashing transitions between every bullet point"
+    "A simple map showing each harvest phase",
+    "A table of all the tree measurements",
+    "A photo of the forest as it looks now",
+    "A pie chart of the species mix"
    ],
    "answerIndex": 0,
    "explanation": "Phased maps show where and when activities occur over time.",
@@ -163,10 +163,10 @@
    "difficulty": 3,
    "prompt": "You are building a PowerPoint slide to explain selective thinning versus clear-cutting. What layout works best?",
    "options": [
-    "A single dark slide containing zero images or labels",
-    "A fifty-line paragraph printed in bright yellow font",
-    "Unedited audio files playing loudly without captions",
-    "Side-by-side comparison"
+    "A full slide of text for each method",
+    "A bullet list of thinning benefits",
+    "A detailed table of harvest costs",
+    "A side-by-side comparison"
    ],
    "answerIndex": 3,
    "explanation": "Side-by-side visuals let audiences compare impacts quickly.",
@@ -181,9 +181,9 @@
    "prompt": "What biological process allows forest trees to convert sunlight, water, and carbon dioxide into wood and growth?",
    "options": [
     "Photosynthesis",
-    "Respiration breaking down dead logs inside dark caves",
-    "Erosion washing loose mineral soil down a mountain",
-    "Evaporation turning pure rain into dry atmospheric vapor"
+    "Cellular respiration",
+    "Transpiration",
+    "Nitrogen fixation"
    ],
    "answerIndex": 0,
    "explanation": "Photosynthesis drives biomass production in green plants.",
@@ -197,10 +197,10 @@
    "difficulty": 2,
    "prompt": "Why do mature forest stands sometimes benefit from carefully planned thinning?",
    "options": [
-    "Removes all oxygen production from the local valley",
-    "Stops young seedlings from receiving any sunlight",
-    "Prevents every single bird species from nesting nearby",
-    "Reduces competition"
+    "It makes all the trees the same height",
+    "It stops seedlings from getting light",
+    "It removes the need for any later harvesting",
+    "It reduces competition among the trees"
    ],
    "answerIndex": 3,
    "explanation": "Thinning frees water, nutrients, and light for remaining crop trees.",
@@ -214,10 +214,10 @@
    "difficulty": 2,
    "prompt": "A rectangular forest tract measures 500 meters by 200 meters. What is its area in hectares (1 hectare equals 10,000 square meters)?",
    "options": [
-    "100 hectares by multiplying both sides and adding zeros",
-    "1 hectare by dividing only the shorter side by two hundred",
+    "100 hectares",
+    "1 hectare",
     "10 hectares",
-    "700 hectares by adding the length and width directly"
+    "1,000 hectares"
    ],
    "answerIndex": 2,
    "explanation": "500 times 200 equals 100,000 square meters, or 10 hectares.",
@@ -231,10 +231,10 @@
    "difficulty": 3,
    "prompt": "A timber sale cruises 400 usable logs averaging 2 cubic meters each. What is the total estimated timber volume?",
    "options": [
-    "200 cubic meters by dividing total logs by two",
+    "200 cubic meters",
     "800 cubic meters",
-    "402 cubic meters by adding both numbers together",
-    "1,600 cubic meters by multiplying everything by four"
+    "402 cubic meters",
+    "1,600 cubic meters"
    ],
    "answerIndex": 1,
    "explanation": "400 logs times 2 cubic meters equals 800 cubic meters.",
@@ -248,10 +248,10 @@
    "difficulty": 1,
    "prompt": "You read a harvesting permit stating that operations must stop during heavy wet weather to prevent rutting. What is the intent?",
    "options": [
-    "Keep logging trucks freshly washed throughout winter",
-    "Guarantee buyers can cut twice as many trees next week",
-    "Protect forest soils",
-    "Reduce the total height of surrounding pine trees"
+    "To keep the timber from getting wet",
+    "To give workers extra rest days",
+    "To protect forest soil from damage by machines",
+    "To reduce noise for nearby homes"
    ],
    "answerIndex": 2,
    "explanation": "Operating on saturated soils causes compaction and long-term erosion.",
@@ -265,10 +265,10 @@
    "difficulty": 2,
    "prompt": "A forestry manual recommends leaving 'snags' (standing dead trees) during harvest. Why do guidelines require this?",
    "options": [
-    "Wildlife habitat",
-    "They produce fresh green apples every single autumn",
-    "They block tractors from driving on paved highways",
-    "They automatically extinguish lightning fires in summer"
+    "To give wildlife a home",
+    "To mark the harvest border",
+    "To supply firewood for later",
+    "To support the trees nearby"
    ],
    "answerIndex": 0,
    "explanation": "Standing dead trees provide nesting cavities and food for wildlife.",

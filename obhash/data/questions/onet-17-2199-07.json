@@ -10,10 +10,10 @@
    "difficulty": 2,
    "prompt": "A laser diode assembly shows a 15% drop in output power over 500 hours of continuous testing. What should you analyze first?",
    "options": [
-    "Only the final power measurement taken at the 500-hour mark",
+    "The final power reading",
     "The power versus time trend",
-    "The supplier invoice date for the housing enclosure",
-    "The color temperature of the laboratory room lighting"
+    "The beam width at hour zero",
+    "The average power over the test"
    ],
    "answerIndex": 1,
    "explanation": "Tracking the degradation curve reveals whether the loss is sudden or gradual.",
@@ -27,10 +27,10 @@
    "difficulty": 3,
    "prompt": "Optical throughput across 20 prototype waveguides ranges from 60% to 92%. What metric best summarizes typical performance when two units are cracked?",
    "options": [
-    "The arithmetic mean including both of the cracked units",
-    "The single highest throughput recorded from the batch",
-    "The difference between the highest and lowest numbers",
-    "The median value"
+    "The mean",
+    "The maximum",
+    "The range",
+    "The median"
    ],
    "answerIndex": 3,
    "explanation": "The median resists distortion from extreme outliers like damaged prototypes.",
@@ -44,10 +44,10 @@
    "difficulty": 1,
    "prompt": "You are designing a driver circuit for a high-speed photodiode receiver. Which factor is most critical to prevent signal distortion?",
    "options": [
-    "Maximizing the physical length of the unshielded copper traces",
-    "Removing all decoupling capacitors from the power supply rails",
-    "Matching impedance",
-    "Using the largest possible power resistor in the feedback loop"
+    "A longer trace to the amplifier",
+    "A lower amplifier bandwidth",
+    "Impedance matching along the signal path",
+    "A larger feedback resistor"
    ],
    "answerIndex": 2,
    "explanation": "Impedance matching prevents signal reflections that distort fast optical pulses.",
@@ -61,10 +61,10 @@
    "difficulty": 2,
    "prompt": "A new imaging system needs a microcontroller to read an analog light sensor continuously. Which built-in peripheral handles this conversion?",
    "options": [
-    "Pulse-width modulation output timer used for dimming LEDs",
-    "Serial peripheral interface exclusively for external memory chips",
+    "Pulse-width modulation timer",
+    "Serial peripheral interface",
     "Analog-to-digital converter",
-    "Digital-to-analog converter designed to drive external speakers"
+    "Digital-to-analog converter"
    ],
    "answerIndex": 2,
    "explanation": "An ADC converts continuous analog sensor voltages into digital readings.",
@@ -78,10 +78,10 @@
    "difficulty": 2,
    "prompt": "While testing an integrated fiber-optic transceiver, bit errors spike only when the enclosure warms up. What test best isolates the cause?",
    "options": [
-    "Dropping the packaged device from a fixed height onto concrete",
-    "Thermal cycling test",
-    "Measuring optical loss once while the device is powered off",
-    "Increasing the ambient room brightness with an overhead lamp"
+    "A vibration and shock test",
+    "A thermal cycling test",
+    "An optical loss test when cold",
+    "A humidity soak test"
    ],
    "answerIndex": 1,
    "explanation": "Thermal cycling reveals temperature-dependent misalignment or component drift.",
@@ -95,10 +95,10 @@
    "difficulty": 3,
    "prompt": "You need to verify that an optical beam splitter maintains its 50:50 ratio across the operating band. What should you measure?",
    "options": [
-    "Output power at a single arbitrary wavelength in the middle",
-    "Total electrical resistance between the two glass output ports",
-    "Physical weight of the optical mount before and after alignment",
-    "Split ratio across wavelengths"
+    "The split ratio at the center wavelength",
+    "The total output power across the whole band",
+    "The input power at both ends of the operating band",
+    "The split ratio at wavelengths across the band"
    ],
    "answerIndex": 3,
    "explanation": "Wavelength-dependent coating behavior requires testing across the full operating band.",
@@ -113,9 +113,9 @@
    "prompt": "You have a Python list of 10,000 wavelength readings in meters and need to convert them to nanometers quickly. Which library is best?",
    "options": [
     "NumPy",
-    "A nested pure Python loop writing each number to a text file",
-    "The built-in random module to sample a subset of values",
-    "A graphical user interface toolkit built for desktop menus"
+    "math",
+    "Pillow",
+    "json"
    ],
    "answerIndex": 0,
    "explanation": "NumPy performs vectorized array math much faster than standard Python loops.",
@@ -129,10 +129,10 @@
    "difficulty": 2,
    "prompt": "A Python script reads optical sensor logs, but one corrupted line crashes the entire run. What construct lets the script log the bad line and continue?",
    "options": [
-    "A global variable that deletes the log file when an error occurs",
+    "A with statement",
     "A try-except block",
-    "A while loop that restarts the entire program from the first line",
-    "Removing all file-reading statements and typing values manually"
+    "A function decorator",
+    "An assert statement"
    ],
    "answerIndex": 1,
    "explanation": "A try-except block catches parsing errors on individual lines without stopping execution.",
@@ -147,9 +147,9 @@
    "prompt": "In MATLAB, you need to compare the frequency spectrum of a noisy photodetector time-domain signal. Which built-in function applies directly?",
    "options": [
     "fft",
-    "rand to generate a fresh set of random baseline readings",
-    "polyval to fit a straight line across the raw time points",
-    "strcat to join all voltage measurements into a text string"
+    "std",
+    "conv",
+    "diff"
    ],
    "answerIndex": 0,
    "explanation": "The fft function computes the discrete Fourier transform to reveal frequency components.",
@@ -163,10 +163,10 @@
    "difficulty": 3,
    "prompt": "You store beam intensity data in a 2D MATLAB matrix where rows are X positions and columns are Y positions. Which command plots it as a heat map?",
    "options": [
-    "plot3 with only a single column of data provided as input",
-    "fprintf to display every matrix entry in the command window",
+    "histogram",
+    "semilogy",
     "imagesc",
-    "disp followed by the transpose of the original matrix"
+    "errorbar"
    ],
    "answerIndex": 2,
    "explanation": "imagesc displays 2D matrix values as a color-scaled intensity map.",
@@ -180,10 +180,10 @@
    "difficulty": 1,
    "prompt": "When coupling light from a free-space laser into a single-mode optical fiber, what mechanical feature is most essential on the alignment stage?",
    "options": [
-    "A coarse hand crank designed for moving heavy optical tables",
-    "Rubber feet that allow the stage to slide freely during setup",
-    "Magnetic latches that snap the fiber tip roughly near the beam",
-    "Sub-micron positioning"
+    "A travel range of over 30 centimeters",
+    "A motor that moves at very high speed",
+    "A load limit of at least 50 kilograms",
+    "Positioning steps below one micron"
    ],
    "answerIndex": 3,
    "explanation": "Single-mode fiber cores are only a few micrometers wide and need fine alignment.",
@@ -197,10 +197,10 @@
    "difficulty": 2,
    "prompt": "A high-power laser prototype produces significant waste heat during continuous operation. Which engineering principle guides the heatsink design?",
    "options": [
-    "Wrapping the laser housing in thick insulating foam sheets",
-    "Reducing the total surface area exposed to moving cooling air",
-    "Sealing the assembly inside an airtight plastic storage box",
-    "Maximizing thermal conduction"
+    "Maximize the thermal resistance to the air",
+    "Minimize the fin area to keep the heatsink light",
+    "Minimize the contact area under the laser",
+    "Maximize heat conduction away from the laser"
    ],
    "answerIndex": 3,
    "explanation": "High thermal conductivity and surface area move heat away from the diode efficiently.",
@@ -215,9 +215,9 @@
    "prompt": "A light beam travels through an optical medium where its speed is 2.0 x 10^8 m/s. Given vacuum speed 3.0 x 10^8 m/s, what is the refractive index?",
    "options": [
     "1.5",
-    "0.67 calculated by dividing medium speed by vacuum speed",
-    "5.0 obtained by adding both speed values together directly",
-    "1.0 assuming light never slows down inside transparent glass"
+    "0.67",
+    "6.0",
+    "1.0"
    ],
    "answerIndex": 0,
    "explanation": "Refractive index equals the speed of light in vacuum divided by its speed in the medium.",
@@ -232,9 +232,9 @@
    "prompt": "An optical amplifier increases a signal's power from 1 mW to 10 mW. What is the gain in decibels (dB)?",
    "options": [
     "10 dB",
-    "1 dB by taking the ratio without applying the logarithm",
-    "100 dB by multiplying the power ratio by a factor of ten",
-    "3 dB because every tenfold increase doubles the signal strength"
+    "1 dB",
+    "100 dB",
+    "20 dB"
    ],
    "answerIndex": 0,
    "explanation": "Gain in dB is 10 times the base-10 logarithm of the power ratio.",
@@ -248,10 +248,10 @@
    "difficulty": 1,
    "prompt": "Two identical photonic prototypes show completely different coupling losses on the same test bench. What is the best first check before redesigning?",
    "options": [
-    "Order a completely new batch of custom optical chips immediately",
-    "Verify fiber cleanliness",
-    "Rewrite all data acquisition software from scratch overnight",
-    "Replace the main building power distribution panel next week"
+    "Replace the chip with higher loss",
+    "Check that the fiber ends on both are clean",
+    "Average the loss of the two units",
+    "Raise the laser power on both units"
    ],
    "answerIndex": 1,
    "explanation": "Contaminated or scratched fiber end-faces are a common cause of sudden coupling loss.",
@@ -265,10 +265,10 @@
    "difficulty": 2,
    "prompt": "A project manager asks to double the sensor resolution while halving both size and cost within one month. What should you do first?",
    "options": [
-    "Promise to meet every requirement without running any calculations",
-    "Start ordering parts randomly to keep the assembly team busy",
-    "Analyze performance trade-offs",
-    "Remove all optical lenses from the design to lower the bill"
+    "Accept all three goals and order the parts",
+    "Build the smallest version and then test it",
+    "Analyze the trade-offs between the goals",
+    "Cut the cost first and then check resolution"
    ],
    "answerIndex": 2,
    "explanation": "Identifying physical and engineering trade-offs sets realistic expectations before committing.",

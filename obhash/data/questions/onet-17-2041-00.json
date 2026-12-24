@@ -180,13 +180,13 @@
    "difficulty": 1,
    "prompt": "A heat exchanger must cool a hot fluid. Which change increases the heat transferred, if everything else stays the same?",
    "options": [
-    "A thicker layer of dirt on the tubes",
+    "A thicker tube wall or a slower coolant flow",
     "A larger surface area or a higher coolant flow",
-    "A lower hot fluid temperature",
-    "A smaller exchanger"
+    "A lower hot fluid temperature or a thicker tube wall",
+    "A warmer coolant supply or a smaller surface area"
    ],
    "answerIndex": 1,
-   "explanation": "More area or better flow increases heat transfer. Fouling and smaller sizes reduce it.",
+   "explanation": "More area or better flow increases heat transfer. Thicker walls, warmer coolant, slower flow and smaller sizes reduce it.",
    "points": 1
   },
   {

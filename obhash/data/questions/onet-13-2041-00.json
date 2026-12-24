@@ -95,10 +95,10 @@
    "difficulty": 3,
    "prompt": "A borrower's documents show a different company address from the one on the application. What should you do before submitting the file?",
    "options": [
-    "Submit the file and mention it only if the committee asks",
-    "Use the address on the application and ignore the documents",
-    "Reject the application without asking",
-    "Ask the borrower to explain it and record the answer, or correct the file if it was a mistake"
+    "Submit the file with the application address, and ask the borrower later",
+    "Change the application to match the documents, then tell the borrower",
+    "Decline the application, and note the mismatch as the reason",
+    "Ask the borrower to explain it, then record the answer or correct the file"
    ],
    "answerIndex": 3,
    "explanation": "A mismatch could be a simple error or a warning sign. Clarify it and document it, instead of hiding it or rejecting without evidence.",

@@ -129,13 +129,13 @@
    "difficulty": 2,
    "prompt": "Your document list in Excel has a column of types and you want a table with the number of documents per type. Which feature does this quickly?",
    "options": [
-    "A merge of all the cells in the column",
-    "A password on the sheet to prevent errors",
-    "A pivot table",
-    "A hidden column with the types written again"
+    "A filter on the type column",
+    "A sort on the type column",
+    "A pivot table on the type column",
+    "A drop-down list in the type column"
    ],
    "answerIndex": 2,
-   "explanation": "A pivot table summarises how many rows fall in each type in a few clicks. Merging cells or hiding columns does not count anything.",
+   "explanation": "A pivot table counts how many rows fall in each type in a few clicks. A filter, a sort or a drop-down list does not build a table of counts.",
    "points": 1
   },
   {
@@ -265,13 +265,13 @@
    "difficulty": 2,
    "prompt": "A procedure says, 'Archive a record once it has been closed for 90 days, unless a hold is active.' A record closed 120 days ago has an active hold. What do you do?",
    "options": [
-    "Do not archive it",
-    "Archive it, because it has been closed for more than 90 days",
-    "Delete it, because it is older than 90 days",
-    "Archive it and remove the hold afterwards"
+    "Do not archive it while the hold is active",
+    "Archive it now, as 120 days is past the 90-day limit",
+    "Archive it now and add a note about the active hold",
+    "Remove the hold and then archive it"
    ],
    "answerIndex": 0,
-   "explanation": "The hold is the exception, so the record must not be archived even after 90 days. Archiving or deleting would break the policy.",
+   "explanation": "The hold is the exception, so the record must not be archived even after 90 days. Archiving it, or removing the hold to do so, would break the policy.",
    "points": 1
   },
   {

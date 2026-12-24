@@ -10,10 +10,10 @@
    "difficulty": 2,
    "prompt": "During a ship compliance audit, you find an expired lifeboat davit inspection certificate. What must you do?",
    "options": [
-    "Wait until the next dry-docking in two years to fix it",
-    "Paint over the davit and sign the certificate yourself",
-    "Flag it as non-compliant",
-    "Ignore it because the lifeboats look clean on deck"
+    "Log it as a minor note and check at the next dry dock",
+    "Test it yourself and extend the old certificate",
+    "Flag it as non-compliant and get it inspected",
+    "Accept it if the davit looks sound and moves well"
    ],
    "answerIndex": 2,
    "explanation": "Valid inspection certificates are mandatory for maritime safety compliance.",
@@ -45,9 +45,9 @@
    "prompt": "When designing a vessel hull, which parameter describes the distance from waterline to keel?",
    "options": [
     "Draft",
-    "Beam measured across the widest part of the deck",
-    "Freeboard measured from waterline to main deck",
-    "Air draft measured to the top of the mast"
+    "Beam",
+    "Depth",
+    "Camber"
    ],
    "answerIndex": 0,
    "explanation": "Draft is the vertical depth of the hull below the waterline.",
@@ -61,10 +61,10 @@
    "difficulty": 2,
    "prompt": "For a ship superstructure, why do naval architects prefer lightweight aluminum in upper decks?",
    "options": [
-    "Make the hull cheaper to weld at any shipyard",
-    "Lower center of gravity",
-    "Increase the weight of the vessel above the waterline",
-    "Reduce the vessel's overall fuel tank capacity"
+    "To give the hull more buoyancy",
+    "To lower the ship's center of gravity",
+    "To make the decks fire-resistant",
+    "To reduce the ship's freeboard"
    ],
    "answerIndex": 1,
    "explanation": "Less weight high up lowers the center of gravity and improves stability.",
@@ -78,10 +78,10 @@
    "difficulty": 2,
    "prompt": "A ship's main propulsion bearing shows rising vibration and temperature. What does this evaluation indicate?",
    "options": [
-    "Normal break-in period requiring faster engine speed",
-    "A faulty navigation radar screen on the bridge",
-    "The hull antifouling paint is too thick",
-    "Impending bearing failure"
+    "The engine is reaching its normal running heat",
+    "The sensors are reacting to normal sea motion",
+    "The bearing is carrying less load than usual",
+    "The bearing is starting to fail"
    ],
    "answerIndex": 3,
    "explanation": "Rising heat and vibration are classic early signs of mechanical bearing wear.",
@@ -95,10 +95,10 @@
    "difficulty": 3,
    "prompt": "When evaluating a marine pump's performance curve, what happens as head (pressure) increases?",
    "options": [
-    "Flow rate increases exponentially with no limit",
-    "Flow rate decreases",
-    "Motor power always drops straight to zero",
-    "Pump suction depth doubles automatically"
+    "The flow rate increases",
+    "The flow rate decreases",
+    "The flow rate stays the same",
+    "The pump speed increases"
    ],
    "answerIndex": 1,
    "explanation": "For centrifugal pumps, higher discharge head reduces flow capacity.",
@@ -147,9 +147,9 @@
    "prompt": "In AutoCAD, you need to mirror a symmetrical port-side hull frame to create the starboard side. Which command do you use?",
    "options": [
     "MIRROR",
-    "ARRAY to scatter random copies along the axis",
-    "ROTATE to turn the frame upside down on screen",
-    "SCALE to double the size of the single frame"
+    "ARRAY",
+    "ROTATE",
+    "OFFSET"
    ],
    "answerIndex": 0,
    "explanation": "MIRROR creates an exact reflected copy across the centerline.",
@@ -231,10 +231,10 @@
    "difficulty": 3,
    "prompt": "In a marine diesel engine, what does a turbocharger do?",
    "options": [
-    "Cools the ship's main seawater condenser unit",
-    "Filters heavy fuel oil before the storage tank",
-    "Drives the anchor windlass on the bow deck",
-    "Boosts intake air"
+    "It cools the air after it is compressed",
+    "It filters the intake air",
+    "It pumps more fuel into the cylinders",
+    "It pushes more air into the cylinders"
    ],
    "answerIndex": 3,
    "explanation": "More compressed air allows more fuel to burn efficiently for higher power.",
@@ -248,10 +248,10 @@
    "difficulty": 1,
    "prompt": "A vessel gains 200 tons of deck cargo high above the waterline, and its GM drops dangerously low. What solves this?",
    "options": [
-    "Pump out all bottom ballast tanks immediately",
-    "Add low ballast water",
-    "Move even more cargo onto the upper weather deck",
-    "Increase engine speed to push through large waves"
+    "Pump out the low ballast to cut the weight",
+    "Add ballast water low in the hull",
+    "Move fuel to the higher tanks",
+    "Shift the deck cargo evenly to both sides"
    ],
    "answerIndex": 1,
    "explanation": "Adding weight low in the hull lowers the center of gravity and restores GM.",

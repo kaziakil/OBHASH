@@ -11,6 +11,8 @@ import { PAGE_TITLE_ID, PageHeader } from "@/components/app/ui-bits";
 import { QuestionTitle, ReportQuestion, TimeWarning } from "@/components/app/test-a11y";
 import { MissingContent, QuestionBeingWritten } from "@/components/app/test-being-prepared";
 import { BeingMarked, TestSafeReply } from "@/components/app/being-marked";
+import { WebcamNote } from "@/components/app/webcam-check";
+import { PAUSE_NOTE_ID, PauseNote } from "@/components/reassess/pause-note";
 import { SignInToTest, TestCheckFailed } from "@/components/reassess/reassess-test";
 import { focusSoon } from "@/lib/focus-soon";
 import { cn } from "@/lib/utils";
@@ -92,7 +94,7 @@ function Assessment({ visit, startOver }: { visit: number; startOver: (visit: nu
   if (t.blocked) return <><PageHeader title="Baseline test" /><p role="alert" className="text-sm text-destructive">{t.blocked.message} {(t.blocked.status === 0 || t.blocked.status >= 500) && <button type="button" onClick={() => { startOver(visit); focusSoon(PAGE_TITLE_ID); }} className="text-primary underline underline-offset-2">Try again</button>}</p></>;
   if (t.phase === "starting" || !t.session) return <><PageHeader title="Baseline test" /><div role="status"><p className="text-sm text-muted-foreground">Loading the test…</p></div></>;
 
-  const { index, total, waiting, question: q, remainingMs } = t;
+  const { index, total, waiting, paused, question: q, remainingMs } = t;
   const skillName = (id: string) => skills.data?.find((s) => s.id === id)?.name ?? id;
   const unanswered = Array.from({ length: total }, (_, i) => i).filter((i) => !t.isAnswered(i)).length;
   const last = index >= total - 1;
@@ -109,8 +111,8 @@ function Assessment({ visit, startOver }: { visit: number; startOver: (visit: nu
         eyebrow={`Baseline test · form A${role.data ? ` · ${role.data.title}` : ""}`}
         title="Baseline test"
         actions={
-          <div className={cn("flex items-center gap-2 border px-3 py-2 font-heading text-xl font-semibold tabular-nums", low && "border-destructive text-destructive")} role="timer" aria-label={`Time left ${mm} minutes ${ss} seconds${waiting ? ", paused" : ""}`}>
-            <Clock className="size-4" aria-hidden />{mm}:{ss}{waiting && <span className="text-xs font-medium text-muted-foreground">Paused</span>}
+          <div className={cn("flex items-center gap-2 border px-3 py-2 font-heading text-xl font-semibold tabular-nums", low && "border-destructive text-destructive")} role="timer" aria-label={`Time left ${mm} minutes ${ss} seconds${paused ? ", paused" : ""}`}>
+            <Clock className="size-4" aria-hidden />{mm}:{ss}{paused && <span className="text-xs font-medium text-muted-foreground">Paused</span>}
           </div>
         }
       />
@@ -118,9 +120,11 @@ function Assessment({ visit, startOver }: { visit: number; startOver: (visit: nu
         <ShieldOff className="mt-0.5 size-4 shrink-0 text-primary" aria-hidden />
         <p><strong>AI is off for this test.</strong> This score shows what you can do on your own. The coach comes back as soon as you submit.</p>
       </div>
+      <WebcamNote active={t.phase === "running"} />
 
       <div className="grid gap-4 lg:grid-cols-[1fr_260px]">
         <section className="border bg-card p-4 sm:p-6" aria-labelledby={q && !waiting ? "qtitle" : undefined}>
+          <PauseNote paused={t.paused} waiting={waiting} writing={t.unlocked} ready={t.ready} />
           {waiting || !q ? (
             <QuestionBeingWritten number={index + 1} waiting={waiting} failed={t.session?.status === "failed"} />
           ) : (<>
@@ -130,11 +134,11 @@ function Assessment({ visit, startOver }: { visit: number; startOver: (visit: nu
           <QuestionTitle id="qtitle" number={index + 1} total={total} moves={t.moves} questionId={q.id} className="mt-2 text-base font-medium leading-relaxed">{q.prompt}</QuestionTitle>
 
           {q.type === "mcq" && q.options ? (
-            <fieldset className="mt-4 grid gap-2" aria-describedby="qtitle">
+            <fieldset className="mt-4 grid gap-2" aria-describedby={paused ? `qtitle ${PAUSE_NOTE_ID}` : "qtitle"}>
               <legend className="sr-only">Answer options</legend>
               {q.options.map((o, i) => (
-                <label key={i} className={cn("flex cursor-pointer items-start gap-3 border p-3 text-sm has-[:focus-visible]:ring-3 has-[:focus-visible]:ring-ring/50", t.answer === i && "border-primary bg-primary/5")}>
-                  <input type="radio" name={`q-${index}`} checked={t.answer === i} onChange={() => t.setAnswer(i)} className="mt-1 accent-primary" />
+                <label key={i} className={cn("flex items-start gap-3 border p-3 text-sm has-[:focus-visible]:ring-3 has-[:focus-visible]:ring-ring/50", paused ? "cursor-not-allowed" : "cursor-pointer", t.answer === i && "border-primary bg-primary/5")}>
+                  <input type="radio" name={`q-${index}`} checked={t.answer === i} aria-disabled={paused} onChange={() => t.setAnswer(i)} className="mt-1 accent-primary" />
                   <span>{o}</span>
                 </label>
               ))}
@@ -142,7 +146,7 @@ function Assessment({ visit, startOver }: { visit: number; startOver: (visit: nu
           ) : (
             <div className="mt-4">
               <label htmlFor="ans" className="sr-only">Your answer</label>
-              <Textarea id="ans" aria-describedby="qtitle" key={index} rows={q.type === "practical" ? 10 : 5} value={String(t.answer ?? "")} onChange={(e) => t.setAnswer(e.target.value)} onPaste={t.onPaste} placeholder="Type your answer here" />
+              <Textarea id="ans" readOnly={paused} aria-describedby={paused ? `qtitle ${PAUSE_NOTE_ID}` : "qtitle"} key={index} rows={q.type === "practical" ? 10 : 5} value={String(t.answer ?? "")} onChange={(e) => t.setAnswer(e.target.value)} onPaste={t.onPaste} placeholder="Type your answer here" />
               {q.type !== "mcq" && <p className="mt-2 text-xs text-muted-foreground">AI checks what your answer covers after you submit. Length does not count. Leave out private details.</p>}
             </div>
           )}
@@ -157,7 +161,7 @@ function Assessment({ visit, startOver }: { visit: number; startOver: (visit: nu
               </Button>
             )}
             {!last ? (
-              <Button className="ml-auto" onClick={() => void t.next()} disabled={waiting || t.busy || scoring}>{String(t.answer ?? "").trim() === "" ? "Skip to next question" : "Next question"}</Button>
+              <Button className="ml-auto" onClick={() => void t.next()} disabled={waiting || t.busy || scoring}>{!paused && String(t.answer ?? "").trim() === "" ? "Skip to next question" : "Next question"}</Button>
             ) : (
               <Button className="ml-auto" onClick={() => setConfirm(true)} disabled={waiting || scoring}>Submit test</Button>
             )}
@@ -189,10 +193,10 @@ function Assessment({ visit, startOver }: { visit: number; startOver: (visit: nu
                 </li>
               ))}
             </ol>
-            {writing && <p className="mt-3 text-xs text-muted-foreground">Some questions are still being written. You can answer these meanwhile.</p>}
+            {writing && <p className="mt-3 text-xs text-muted-foreground">Some questions are still being written.{!paused && " You can answer these meanwhile."}</p>}
             <p className="mt-3 text-xs text-muted-foreground">One question at a time: answer or skip to open the next. A tick means answered, a dot means flagged.</p>
           </nav>
-          <Button className="w-full" variant="outline" onClick={() => setConfirm(true)} disabled={scoring || (waiting && t.session.status !== "failed")}>Submit test</Button>
+          <Button className="w-full" variant="outline" onClick={() => setConfirm(true)} disabled={scoring || (paused && t.session.status !== "failed")}>Submit test</Button>
           {t.error && !confirm && <p role="alert" className="text-xs text-destructive">{t.error}</p>}
         </aside>
       </div>
@@ -204,7 +208,7 @@ function Assessment({ visit, startOver }: { visit: number; startOver: (visit: nu
           <DialogHeader>
             <DialogTitle>Submit your test?</DialogTitle>
             <DialogDescription>
-              {unanswered > 0 ? `You have ${unanswered} unanswered ${unanswered === 1 ? "question" : "questions"}, including any you haven't reached. They will score zero${waiting ? ", except the ones that are not written yet" : ""}.` : "All questions are answered."}{flagged > 0 && ` You flagged ${flagged} ${flagged === 1 ? "question" : "questions"} for review.`} You cannot change answers after submitting.
+              {unanswered > 0 ? `You have ${unanswered} unanswered ${unanswered === 1 ? "question" : "questions"}, including any you haven't reached. They will score zero${paused ? ", except the ones that are not written yet" : ""}.` : "All questions are answered."}{flagged > 0 && ` You flagged ${flagged} ${flagged === 1 ? "question" : "questions"} for review.`} You cannot change answers after submitting.
             </DialogDescription>
           </DialogHeader>
           {t.error && <p role="alert" className="text-sm text-destructive">{t.error}</p>}

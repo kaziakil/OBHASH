@@ -174,7 +174,7 @@ export async function getCoach(lessonId: string): Promise<CoachTask | null> {
 }
 /** A failed interview request. status is the HTTP status (0 when the network failed). */
 export class InterviewApiError extends Error {
-  constructor(message: string, readonly status: number) { super(message); }
+  constructor(message: string, readonly status: number, readonly retryAfterSeconds?: number) { super(message); }
 }
 async function interviewRequest<T>(path: string, body?: unknown): Promise<T> {
   const res = await fetch(`/api/interview${path}`, {
@@ -183,7 +183,7 @@ async function interviewRequest<T>(path: string, body?: unknown): Promise<T> {
   }).catch(() => null);
   if (!res) throw new InterviewApiError("You seem to be offline. Check your connection and try again.", 0);
   const data = await res.json().catch(() => null);
-  if (!res.ok) throw new InterviewApiError(data?.error ?? "Something went wrong. Try again.", res.status);
+  if (!res.ok) throw new InterviewApiError(data?.error ?? "Something went wrong. Try again.", res.status, Number(res.headers.get("retry-after")) || undefined);
   return data as T;
 }
 /** Starts a practice interview. The first one for a role can take up to a minute, while its questions are written. */

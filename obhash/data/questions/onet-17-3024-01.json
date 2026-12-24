@@ -11,9 +11,9 @@
    "prompt": "When mounting a robotic arm to its steel baseplate, why should you tighten bolts in a criss-cross pattern?",
    "options": [
     "Even clamping force",
-    "Faster assembly time with fewer tool turns",
-    "Allows using shorter bolts than specified",
-    "Eliminates the need for locking washers completely"
+    "Stronger bolt material",
+    "Lower torque setting",
+    "Easier bolt removal"
    ],
    "answerIndex": 0,
    "explanation": "A criss-cross pattern seats the base evenly and prevents warping.",
@@ -61,10 +61,10 @@
    "difficulty": 2,
    "prompt": "Which tool is best for removing a multi-pin through-hole component from a robot controller PCB?",
    "options": [
-    "Diagonal wire cutters applied to the board",
+    "Crimping pliers",
     "Desoldering pump",
-    "Standard flathead screwdriver used as a pry",
-    "Heavy ball-peen hammer to tap the pins out"
+    "Wire stripping tool",
+    "Continuity tester"
    ],
    "answerIndex": 1,
    "explanation": "A desoldering pump clears molten solder safely without lifting pads.",
@@ -163,10 +163,10 @@
    "difficulty": 3,
    "prompt": "Which PowerPoint layout best compares before-and-after cycle times side by side?",
    "options": [
-    "Blank slide with randomly placed text boxes",
-    "Title Slide containing only the presentation date",
+    "Title Only",
+    "Title Slide",
     "Two Content",
-    "Section Header with no space for data"
+    "Blank"
    ],
    "answerIndex": 2,
    "explanation": "Two Content aligns comparisons cleanly side by side.",
@@ -197,10 +197,10 @@
    "difficulty": 2,
    "prompt": "A robot uses a 24 V DC digital input module. What happens if you connect a 120 V AC sensor output to it?",
    "options": [
-    "Faster response speed from the connected sensor",
-    "Input module damage",
-    "Automatic conversion to a safe DC signal",
-    "No effect on either the sensor or module"
+    "Slower response from the sensor",
+    "Damage to the input module",
+    "Automatic conversion to 24 V DC",
+    "Reversed on and off signals"
    ],
    "answerIndex": 1,
    "explanation": "Applying 120 V AC to a 24 V DC input destroys the module.",
@@ -232,9 +232,9 @@
    "prompt": "Which coordinate frame moves relative to the robot's gripper or end-of-arm tool?",
    "options": [
     "Tool frame",
-    "World frame fixed to the factory floor",
-    "Base frame fixed at the robot mounting plate",
-    "User frame fixed to a nearby conveyor"
+    "World frame",
+    "Base frame",
+    "User frame"
    ],
    "answerIndex": 0,
    "explanation": "Tool frame tracks orientation and motion relative to the gripper.",
@@ -265,10 +265,10 @@
    "difficulty": 2,
    "prompt": "During troubleshooting, you change three parameters at once and the fault disappears. What is the downside?",
    "options": [
-    "The robot will automatically run twice as fast",
-    "Warranty coverage permanently doubles in length",
-    "Power consumption drops to zero immediately",
-    "Unknown root cause"
+    "The fault history is erased",
+    "The changes cannot be undone",
+    "The robot must be recalibrated",
+    "The real cause stays unknown"
    ],
    "answerIndex": 3,
    "explanation": "Changing one variable at a time isolates the true cause.",

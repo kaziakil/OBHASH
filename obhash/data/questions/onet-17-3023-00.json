@@ -8,12 +8,12 @@
    "form": "A",
    "type": "mcq",
    "difficulty": 2,
-   "prompt": "A control panel design specifies 120 V AC wiring, but the component list shows a 24 V DC relay. What is this?",
+   "prompt": "A control panel design has only a 120 V AC supply, but the component list shows a relay with a 24 V DC coil. What is this?",
    "options": [
-    "Normal safety margin for industrial control panels",
-    "Acceptable substitution if the wire gauge matches",
-    "Voltage mismatch",
-    "Standard backup configuration for power outages"
+    "A normal safety margin",
+    "An acceptable substitute",
+    "A voltage mismatch",
+    "A wire size error"
    ],
    "answerIndex": 2,
    "explanation": "Coil voltage must match the circuit supply voltage.",
@@ -27,9 +27,9 @@
    "difficulty": 3,
    "prompt": "When reviewing a wiring layout, you notice high-voltage power cables share a tight conduit with low-voltage signal wires. What risk does this create?",
    "options": [
-    "Improved power efficiency for the connected sensors",
-    "Faster data transmission along the signal cable",
-    "Reduced heat buildup inside the metal conduit",
+    "Reversed signal polarity",
+    "Lower supply voltage",
+    "Motor phase imbalance",
     "Signal interference"
    ],
    "answerIndex": 3,
@@ -44,9 +44,9 @@
    "difficulty": 1,
    "prompt": "On an electrical schematic, what does a zigzag line symbol represent?",
    "options": [
-    "Capacitor used to store electrical charge",
-    "Inductor coil used to create magnetic fields",
-    "Diode that allows current one way only",
+    "Fuse",
+    "Inductor",
+    "Diode",
     "Resistor"
    ],
    "answerIndex": 3,
@@ -61,9 +61,9 @@
    "difficulty": 2,
    "prompt": "Before installing a new motor, which document shows the exact terminal numbers for power and ground connections?",
    "options": [
-    "Bill of materials listing total screw counts",
-    "Site map showing the outer property boundary",
-    "Project schedule showing crew start dates",
+    "Bill of materials",
+    "Floor layout plan",
+    "Single-line diagram",
     "Wiring diagram"
    ],
    "answerIndex": 3,
@@ -95,10 +95,10 @@
    "difficulty": 3,
    "prompt": "A technician measures 0 ohms across a removed fuse. What does this reading indicate?",
    "options": [
-    "Good fuse",
-    "Blown fuse with an open internal element",
-    "Overloaded circuit drawing too much current",
-    "Short circuit inside the connected power supply"
+    "The fuse is good",
+    "The fuse is blown",
+    "The fuse rating is too low",
+    "The fuse is close to failing"
    ],
    "answerIndex": 0,
    "explanation": "Near-zero resistance means the fuse element is intact.",
@@ -146,10 +146,10 @@
    "difficulty": 2,
    "prompt": "A 12 V DC battery powers a 4 ohm resistor. What current flows through the resistor?",
    "options": [
-    "48 A multiplying voltage by resistance value",
+    "48 A",
     "3 A",
-    "0.33 A dividing resistance by voltage value",
-    "8 A subtracting resistance from voltage value"
+    "0.33 A",
+    "8 A"
    ],
    "answerIndex": 1,
    "explanation": "By Ohm's law, I = V / R = 12 / 4 = 3 A.",
@@ -163,10 +163,10 @@
    "difficulty": 3,
    "prompt": "What happens to total resistance when two identical resistors are connected in parallel?",
    "options": [
-    "Doubles compared to a single resistor alone",
-    "Halves",
-    "Stays exactly the same as one resistor",
-    "Drops immediately to zero ohms across terminals"
+    "It doubles",
+    "It halves",
+    "It stays the same",
+    "It falls to a quarter"
    ],
    "answerIndex": 1,
    "explanation": "Parallel paths reduce total resistance by half for two equal resistors.",
@@ -181,9 +181,9 @@
    "prompt": "Which electronic component allows current to flow easily in only one direction?",
    "options": [
     "Diode",
-    "Resistor used to limit electrical current flow",
-    "Capacitor used to smooth out voltage ripples",
-    "Transformer used to step AC voltage levels"
+    "Resistor",
+    "Capacitor",
+    "Fuse"
    ],
    "answerIndex": 0,
    "explanation": "A diode conducts current forward and blocks reverse flow.",
@@ -197,10 +197,10 @@
    "difficulty": 2,
    "prompt": "Which logic gate outputs HIGH (1) only when both of its inputs are HIGH (1)?",
    "options": [
-    "OR gate that outputs HIGH on either input",
+    "OR gate",
     "AND gate",
-    "NOT gate that simply inverts a single input",
-    "XOR gate that outputs HIGH when inputs differ"
+    "NOR gate",
+    "XOR gate"
    ],
    "answerIndex": 1,
    "explanation": "An AND gate requires all inputs to be HIGH.",
@@ -248,10 +248,10 @@
    "difficulty": 1,
    "prompt": "When stripping insulation from a stranded copper wire, what should you avoid?",
    "options": [
-    "Using a calibrated wire stripper tool sized properly",
-    "Twisting the stripped strands gently before insertion",
+    "Matching the tool to the wire size",
+    "Twisting the loose strands together",
     "Nicking the copper strands",
-    "Checking that the bare length fits the terminal"
+    "Checking the bare length first"
    ],
    "answerIndex": 2,
    "explanation": "Nicked strands weaken the wire and reduce current capacity.",

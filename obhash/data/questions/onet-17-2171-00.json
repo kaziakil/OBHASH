@@ -10,13 +10,13 @@
    "difficulty": 2,
    "prompt": "A mature oil well shows declining flow due to near-wellbore scale buildup. Which operational method should you specify first to restore flow?",
    "options": [
-    "Drilling a brand new sidetrack well into an adjacent block",
-    "Acidizing treatment",
-    "Replacing the entire surface production manifold and separator train",
-    "Converting the active producer into a permanent water injection well"
+    "A gas lift installation",
+    "An acidizing treatment",
+    "A water shut-off job",
+    "A sand control job"
    ],
    "answerIndex": 1,
-   "explanation": "Acidizing dissolves scale near the wellbore at much lower cost than drilling or major equipment changes.",
+   "explanation": "Acidizing dissolves scale near the wellbore. Gas lift, water shut-off and sand control solve other problems and leave the scale in place.",
    "points": 1
   },
   {
@@ -27,10 +27,10 @@
    "difficulty": 3,
    "prompt": "During drilling, mud weight is slightly too low and formation gas starts entering the wellbore. What method should you direct?",
    "options": [
-    "Pull the drill string completely out of the open hole",
-    "Switch immediately from water-based mud to dry air drilling",
-    "Increase mud weight",
-    "Shut down the mud pumps and wait for pressure to drop"
+    "Pull the pipe out and then check the flow",
+    "Keep the mud weight and increase the drilling speed",
+    "Control the influx and increase the mud weight",
+    "Stop the pumps and wait for the gas to clear itself"
    ],
    "answerIndex": 2,
    "explanation": "Raising mud weight restores hydrostatic overbalance and keeps formation gas from entering the well.",
@@ -44,10 +44,10 @@
    "difficulty": 1,
    "prompt": "Two neighboring wells share a single separator that is running above its liquid capacity. How should you direct daily production?",
    "options": [
-    "Run both wells wide open and bypass the separator to a pit",
-    "Choke back the weaker well",
-    "Shut down the entire field until a new plant is built",
-    "Increase gas lift injection rates on both wells simultaneously"
+    "Open both wells and let the separator catch up",
+    "Choke back the weaker well to fit the separator's limit",
+    "Raise the gas lift rate on the weaker well",
+    "Choke back the better well and open the weaker one"
    ],
    "answerIndex": 1,
    "explanation": "Choking back the lower-value or weaker well brings flow inside separator limits without shutting in the whole field.",
@@ -61,10 +61,10 @@
    "difficulty": 2,
    "prompt": "A waterflood block shows early water breakthrough in one producing well. Which management action addresses the sweep imbalance?",
    "options": [
-    "Double the injection pressure at the same offending injector",
-    "Reduce nearby injection rate",
-    "Drill an extra producer directly beside the flooded well",
-    "Stop all water injection across the entire oil field"
+    "Raise the rate at the nearby injector",
+    "Cut the rate at the nearby injector",
+    "Raise the rate at the flooded producer",
+    "Cut the rate at all injectors equally"
    ],
    "answerIndex": 1,
    "explanation": "Reducing injection at the offending injector slows channeling and improves overall sweep efficiency.",
@@ -78,10 +78,10 @@
    "difficulty": 2,
    "prompt": "Over 30 days, a well produces less oil while its water cut jumps from 20 percent to 60 percent. What does this trend signal?",
    "options": [
-    "Water breakthrough",
-    "A sudden drop in reservoir rock porosity across the whole field",
-    "An increase in surface pipeline diameter reducing friction loss",
-    "A calibration gain showing the well is producing cleaner crude"
+    "Water breaking through to the well",
+    "Gas coning down into the well",
+    "Scale blocking the flow into the well",
+    "Normal decline with a steady water cut"
    ],
    "answerIndex": 0,
    "explanation": "A sharp rise in water cut with falling oil output indicates water breakthrough.",
@@ -95,10 +95,10 @@
    "difficulty": 3,
    "prompt": "A gas lift well delivers stable oil flow, but gas injection per barrel has doubled this month. What is your best check?",
    "options": [
-    "Replace the main export pipeline to reduce backpressure",
-    "Order a new 3D seismic survey over the entire license area",
-    "Double the surface separator operating temperature immediately",
-    "Test the gas lift valves"
+    "Raise the injection pressure and watch the oil",
+    "Check the stored oil for water",
+    "Check the well's pump for worn parts",
+    "Test the gas lift valves for leaks"
    ],
    "answerIndex": 3,
    "explanation": "Rising gas injection per barrel commonly points to leaking or poorly set gas lift valves.",
@@ -129,10 +129,10 @@
    "difficulty": 2,
    "prompt": "Your Excel sheet holds daily pressure and rate columns for a month. Which chart best reveals whether rate drops as pressure falls?",
    "options": [
-    "Stacked pie chart showing each day as a slice",
-    "Radar chart with days evenly spaced around a circle",
-    "Treemap grouping days by the first digit of rate",
-    "Scatter plot"
+    "Line chart of rate against date",
+    "Column chart of pressure by day",
+    "Histogram of the daily pressure readings",
+    "Scatter plot of rate against pressure"
    ],
    "answerIndex": 3,
    "explanation": "A scatter plot shows the direct relationship between two numeric variables.",
@@ -146,10 +146,10 @@
    "difficulty": 2,
    "prompt": "In AutoCAD, you draw a surface piping layout with existing pipes, new pipes, and valve tags. How should you keep them easy to toggle?",
    "options": [
-    "Draw every pipe, tag, and border on layer 0 in one color",
-    "Explode all blocks so every line can be edited individually",
-    "Save a separate drawing file for every single pipe segment",
-    "Put each on its own layer"
+    "Put all of them on one locked layer",
+    "Give each type its own line color",
+    "Give each type its own hatch",
+    "Put each type on its own layer"
    ],
    "answerIndex": 3,
    "explanation": "Separate layers let you turn categories on or off and control styles cleanly.",
@@ -164,9 +164,9 @@
    "prompt": "You need to place 20 identical wellhead valve symbols across an AutoCAD facility plan. Which feature saves time and keeps updates linked?",
    "options": [
     "Blocks",
-    "Manual line-by-line redrawing at each valve location",
-    "Copying exploded geometry onto the paper space layout",
-    "Drawing each valve as a separate hatched boundary polyline"
+    "Copies",
+    "Layers",
+    "Groups"
    ],
    "answerIndex": 0,
    "explanation": "Blocks let you reuse one symbol definition and update every instance at once.",
@@ -180,10 +180,10 @@
    "difficulty": 1,
    "prompt": "Why is hydraulic fracturing performed in a low-permeability shale reservoir?",
    "options": [
-    "To create flow paths",
-    "To permanently seal off the producing zone from the wellbore",
-    "To increase the density of the crude oil in place",
-    "To lower the vertical depth of the target rock formation"
+    "To open paths for oil and gas to flow",
+    "To seal off water from the layers above",
+    "To make the oil thinner so it flows easily",
+    "To support the wellbore walls with cement"
    ],
    "answerIndex": 0,
    "explanation": "Fracturing opens conductive pathways so hydrocarbons can flow into the well.",
@@ -214,9 +214,9 @@
    "difficulty": 2,
    "prompt": "A well has 400 barrels of total liquid per day and a 25 percent water cut. How many barrels of oil does it produce daily?",
    "options": [
-    "100 barrels because 25 percent of 400 is the oil volume",
-    "375 barrels because water cut subtracts a fixed 25 barrels",
-    "500 barrels because water cut adds volume to the oil rate",
+    "100 barrels",
+    "375 barrels",
+    "500 barrels",
     "300 barrels"
    ],
    "answerIndex": 3,
@@ -232,9 +232,9 @@
    "prompt": "A rectangular drainage area measures 500 m by 400 m. What is the area in square meters?",
    "options": [
     "200000 m2",
-    "1800 m2 by adding the perimeter of the four sides",
-    "900 m2 by adding the length and the width together",
-    "20000 m2 by dropping one zero during the multiplication"
+    "1800 m2",
+    "100000 m2",
+    "20000 m2"
    ],
    "answerIndex": 0,
    "explanation": "Area is length times width: 500 x 400 = 200000 m2.",
@@ -248,10 +248,10 @@
    "difficulty": 1,
    "prompt": "A well program note states: \"Do not exceed 2500 psi during squeeze cementing; stop and bleed off if pressure spikes.\" What must the crew do at 2600 psi?",
    "options": [
-    "Continue pumping faster until the full cement volume is placed",
-    "Increase the limit to 3000 psi without contacting the engineer",
-    "Stop and bleed off",
-    "Close the bleed valve and leave the well shut in overnight"
+    "Slow the pumps and watch the pressure",
+    "Hold at 2600 psi and call the engineer",
+    "Stop pumping and bleed off the pressure",
+    "Finish the stage and then bleed off the pressure"
    ],
    "answerIndex": 2,
    "explanation": "The instruction explicitly requires stopping and bleeding off if pressure exceeds the limit.",
@@ -265,10 +265,10 @@
    "difficulty": 2,
    "prompt": "A report says: \"Production fell 8 percent after the compressor trip, but recovered within 12 hours of restart.\" How did output behave after restart?",
    "options": [
-    "It remained permanently 8 percent lower for the entire year",
-    "It doubled to 16 percent above baseline immediately after restart",
-    "It recovered in 12 hours",
-    "It dropped to zero and required a full well workover"
+    "It stayed 8 percent below the old level",
+    "It rose to 8 percent above normal",
+    "It got back to normal within 12 hours",
+    "It fell for 12 hours and then leveled off"
    ],
    "answerIndex": 2,
    "explanation": "The text directly states that production recovered within 12 hours of restart.",

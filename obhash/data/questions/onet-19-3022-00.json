@@ -263,12 +263,12 @@
    "form": "A",
    "type": "mcq",
    "difficulty": 2,
-   "prompt": "A survey codebook states: 'Code 99 indicates Refused and must be excluded from mean calculations.' What happens if an analyst averages the column including 99?",
+   "prompt": "A survey asks for answers from 1 to 5. Its codebook states: 'Code 99 indicates Refused and must be excluded from mean calculations.' What happens if an analyst averages the column including 99?",
    "options": [
-    "The software automatically skips 99",
-    "Average is skewed upward",
-    "The missing-value code cancels out random errors",
-    "The average stays accurate as long as n exceeds 100"
+    "The average stays right, as 99 is only a label",
+    "The average comes out too high",
+    "The average comes out too low",
+    "The average is right if few people refused"
    ],
    "answerIndex": 1,
    "explanation": "Numeric missing codes like 99 act as extreme values inside an average and pull the mean far upward. They must be recoded as missing before calculation.",

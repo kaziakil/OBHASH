@@ -10,10 +10,10 @@
    "difficulty": 2,
    "prompt": "You finish investigating a foodborne illness outbreak and must write a technical report for health officials. What belongs in the opening?",
    "options": [
-    "Complete raw line-list spreadsheet of every interview call",
-    "Personal travel notes from driving to the restaurant",
-    "Executive summary",
-    "Alphabetical glossary of basic medical dictionary words"
+    "The full list of interviewed patients",
+    "A detailed description of the laboratory methods",
+    "A short summary of findings and actions",
+    "The complete list of references cited"
    ],
    "answerIndex": 2,
    "explanation": "Decision-makers need concise key findings and actions up front.",
@@ -27,10 +27,10 @@
    "difficulty": 3,
    "prompt": "When presenting disease trend data to the general public, why avoid unexplained technical jargon?",
    "options": [
-    "Makes the slide deck look twice as complicated",
-    "Allows you to skip showing any actual case numbers",
-    "Ensures clear understanding",
-    "Replaces the need for verifying data accuracy beforehand"
+    "So people do not question the numbers",
+    "So the talk can leave out the uncertainty",
+    "So people understand and can act",
+    "So the data need no further checking"
    ],
    "answerIndex": 2,
    "explanation": "Plain language helps communities take informed protective actions.",
@@ -44,10 +44,10 @@
    "difficulty": 1,
    "prompt": "During a regional flu surge, you must brief a government health agency daily. What makes updates most actionable?",
    "options": [
-    "Sending random unformatted text notes at midnight",
-    "Hiding case trends until the entire season finishes",
-    "Consistent key metrics",
-    "Changing definitions of a case every single afternoon"
+    "A new set of charts each day",
+    "Every raw case record received",
+    "The same key measures reported each day",
+    "Only the numbers that have risen"
    ],
    "answerIndex": 2,
    "explanation": "Standardized metrics let agencies track changes and allocate resources.",
@@ -61,10 +61,10 @@
    "difficulty": 2,
    "prompt": "When communicating an uncertain emerging outbreak risk to officials, how should you frame the message?",
    "options": [
-    "Promise zero risk to keep everyone calm permanently",
-    "State what is known",
-    "Wait until every mystery is solved before speaking",
-    "Present unverified rumors as confirmed scientific facts"
+    "Say the risk is low to prevent panic",
+    "State what is known and what is not",
+    "Wait until the laboratory confirms every case",
+    "Stress the worst case to get fast action"
    ],
    "answerIndex": 1,
    "explanation": "Transparently separating facts from uncertainty maintains public trust.",
@@ -78,10 +78,10 @@
    "difficulty": 2,
    "prompt": "You direct a county disease surveillance program and notice reporting delays from clinics. What is your best first step?",
    "options": [
-    "Shut down all reporting from those clinics immediately",
-    "Delete overdue clinic records from the main database",
-    "Stop monitoring disease trends for the rest of the year",
-    "Assess workflow bottlenecks"
+    "Send the clinics a formal warning letter",
+    "Fill the gaps with last month's figures",
+    "Move to a new reporting system right away",
+    "Find out what slows the clinics down"
    ],
    "answerIndex": 3,
    "explanation": "Identifying reporting barriers enables practical fixes without losing data.",
@@ -95,10 +95,10 @@
    "difficulty": 3,
    "prompt": "When overseeing a multi-team public health program, why set clear evaluation indicators at the start?",
    "options": [
-    "Tracks program impact",
-    "Eliminates the need for collecting any health data",
-    "Guarantees full funding forever without any reviews",
-    "Prevents staff from adjusting plans when trends shift"
+    "To measure whether the program works",
+    "To keep the plan fixed until the end",
+    "To rank the teams against each other",
+    "To decide the results before data arrive"
    ],
    "answerIndex": 0,
    "explanation": "Measurable indicators show whether interventions actually reduce disease.",
@@ -112,10 +112,10 @@
    "difficulty": 1,
    "prompt": "In Excel, you have a line list of 800 patients with illness onset dates and want daily case counts. Which tool works fastest?",
    "options": [
-    "Manually tallying marks on a paper napkin at your desk",
-    "PivotTable",
-    "Changing the font color of each patient row individually",
-    "Deleting duplicate dates until only one row stays"
+    "VLOOKUP on patient ID",
+    "PivotTable by onset date",
+    "Sort by onset date",
+    "Conditional formatting by date"
    ],
    "answerIndex": 1,
    "explanation": "PivotTables rapidly aggregate onset dates into epidemic curve tables.",
@@ -129,10 +129,10 @@
    "difficulty": 2,
    "prompt": "You track weekly vaccination coverage across clinics in Excel and want any clinic below target highlighted automatically. What helps?",
    "options": [
-    "Spell check run across the clinic street addresses",
-    "Switching page setup from portrait to landscape mode",
-    "Freezing the bottom summary row in place forever",
-    "Conditional formatting"
+    "Data validation with a minimum value",
+    "Sorting by clinic name and week",
+    "A PivotTable of weekly averages",
+    "Conditional formatting by target"
    ],
    "answerIndex": 3,
    "explanation": "Conditional formatting visually flags underperforming sites instantly.",
@@ -146,10 +146,10 @@
    "difficulty": 2,
    "prompt": "When displaying an epidemic curve on a PowerPoint slide, what must both axes clearly show?",
    "options": [
-    "Counts and time",
-    "Only decorative icons representing hospital buildings",
-    "Unlabeled gridlines stretched across the whole slide",
-    "The exact name of the computer software used to plot"
+    "Case counts and time of onset",
+    "Case counts and patient age",
+    "Death rates and time of year",
+    "Attack rates and location"
    ],
    "answerIndex": 0,
    "explanation": "Clear axis labels let viewers read outbreak timing and scale immediately.",
@@ -163,10 +163,10 @@
    "difficulty": 3,
    "prompt": "Your PowerPoint briefing for busy hospital executives has three main recommendations. How should you format that slide?",
    "options": [
-    "One giant paragraph spanning fifteen lines of tiny text",
-    "Screenshots of raw email threads stacked together",
-    "A rotating 3D pie chart with no title or legend",
-    "Three concise bullets"
+    "Three full paragraphs with sources",
+    "Three charts without any text",
+    "One table with all supporting data",
+    "Three short bullet points"
    ],
    "answerIndex": 3,
    "explanation": "Short, scannable bullets focus leadership on required decisions.",
@@ -181,9 +181,9 @@
    "prompt": "In a town of 10,000 people, 200 test positive for a seasonal virus during one month. What is the percentage?",
    "options": [
     "2 percent",
-    "20 percent by moving the decimal one spot right",
-    "0.2 percent by dividing twice by one hundred",
-    "200 percent by counting raw cases as the percentage"
+    "20 percent",
+    "0.2 percent",
+    "0.02 percent"
    ],
    "answerIndex": 0,
    "explanation": "200 divided by 10,000 equals 0.02, or 2 percent.",
@@ -197,10 +197,10 @@
    "difficulty": 2,
    "prompt": "An outbreak has 30 sick people among 150 who ate a dish, and 5 sick among 150 who did not. What is the attack rate for those who ate it?",
    "options": [
-    "5 percent by using the non-exposed group total",
+    "3.3 percent",
     "20 percent",
-    "35 percent by adding both sick groups together",
-    "10 percent by dividing by three hundred total people"
+    "11.7 percent",
+    "10 percent"
    ],
    "answerIndex": 1,
    "explanation": "30 divided by 150 equals 0.20, or 20 percent.",
@@ -214,10 +214,10 @@
    "difficulty": 2,
    "prompt": "In epidemiology, what is the difference between a disease vector and a reservoir?",
    "options": [
-    "Vectors only exist inside sterile laboratory incubators",
-    "Reservoirs never allow any pathogen to survive inside",
-    "Vectors are always non-living metal surgical tools",
-    "Vectors transmit agents"
+    "Vectors harbor it long term, while reservoirs spread it",
+    "Vectors are germs, while reservoirs are patients",
+    "Vectors are always insects, while reservoirs are water",
+    "Vectors spread it, while reservoirs harbor it long term"
    ],
    "answerIndex": 3,
    "explanation": "Reservoirs harbor the pathogen, while vectors carry it to new hosts.",
@@ -231,10 +231,10 @@
    "difficulty": 3,
    "prompt": "What does the incubation period of an infectious disease refer to?",
    "options": [
-    "Total duration of recovery after leaving the hospital",
-    "Number of people who catch the disease from one case",
-    "Time before symptoms",
-    "Distance a respiratory droplet travels across a room"
+    "Time from first symptoms to recovery",
+    "Time when a person can infect others",
+    "Time from exposure to first symptoms",
+    "Time from diagnosis to first treatment"
    ],
    "answerIndex": 2,
    "explanation": "The incubation period spans exposure to the onset of clinical signs.",
@@ -248,10 +248,10 @@
    "difficulty": 1,
    "prompt": "Cases of a stomach illness cluster around one community event, yet lab results are pending. What is the best problem-solving step?",
    "options": [
-    "Wait passively for weeks without asking any questions",
-    "Interview for exposures",
-    "Blame the local water supply immediately with zero data",
-    "Delete the event guest list to protect convenience"
+    "Wait for the lab to name the germ",
+    "Interview guests about what they ate and did",
+    "Tell guests the water was the cause",
+    "Test only the guests who saw a doctor"
    ],
    "answerIndex": 1,
    "explanation": "Gathering exposure histories narrows down likely sources quickly.",
@@ -265,10 +265,10 @@
    "difficulty": 2,
    "prompt": "When comparing two counties' death rates, why adjust for age differences when one county is much older?",
    "options": [
-    "Avoids confounding bias",
-    "To double the reported numbers for smaller towns",
-    "To hide the true population count from the public",
-    "To avoid using any basic arithmetic during analysis"
+    "To avoid bias caused by age",
+    "To make both counties the same size",
+    "To remove older people from the data",
+    "To correct for missing records"
    ],
    "answerIndex": 0,
    "explanation": "Age standardization ensures fair comparisons across different populations.",

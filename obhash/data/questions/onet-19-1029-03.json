@@ -10,10 +10,10 @@
    "difficulty": 2,
    "prompt": "A technician on your team repeatedly skips logging reagent lot numbers in shared records. What is your best first step?",
    "options": [
-    "Publicly criticize them during the next department meeting",
-    "Private coaching",
-    "Rewrite all their past notebooks yourself without telling them",
-    "Immediately terminate their lab access without discussion"
+    "Remind the whole team by email",
+    "Talk with them privately about it",
+    "Fill in the missing numbers yourself",
+    "Report them to the department head"
    ],
    "answerIndex": 1,
    "explanation": "Direct, respectful feedback clarifies expectations and solves root issues.",
@@ -27,10 +27,10 @@
    "difficulty": 3,
    "prompt": "You supervise two junior researchers who disagree on the order of shared equipment use. How should you resolve it?",
    "options": [
-    "Set shared schedule",
-    "Tell them to stop speaking to each other permanently",
-    "Remove the equipment from the lab floor completely",
-    "Let whoever arrives first lock the door all week"
+    "Set a shared booking schedule",
+    "Let the more senior one go first",
+    "Ask them to settle it by themselves",
+    "Decide each day who seems busier"
    ],
    "answerIndex": 0,
    "explanation": "A transparent booking schedule ensures fair access and prevents conflict.",
@@ -44,10 +44,10 @@
    "difficulty": 1,
    "prompt": "You are studying a rare inherited trait in a plant population over three generations. What cross helps determine if an allele is dominant?",
    "options": [
-    "Growing all seeds together inside one dark cabinet",
-    "Mixing pollen randomly from five unrelated species",
-    "Controlled test cross",
-    "Measuring only the final height of mature leaves"
+    "A random cross between many plants",
+    "A graft of one plant onto another",
+    "A controlled test cross with known parents",
+    "A cross with a different species"
    ],
    "answerIndex": 2,
    "explanation": "Controlled crosses reveal inheritance patterns and dominance clearly.",
@@ -61,10 +61,10 @@
    "difficulty": 2,
    "prompt": "You analyze RNA expression across liver and brain cells from the same organism. Why do the cells differ despite identical DNA?",
    "options": [
-    "One tissue contains completely different chemical elements",
-    "Differential gene expression",
-    "Brain cells permanently lose all their nuclear chromosomes",
-    "Liver cells cannot perform basic protein translation"
+    "They carry different mutations",
+    "They express different genes",
+    "They lose the genes they do not use",
+    "They use different genetic codes"
    ],
    "answerIndex": 1,
    "explanation": "Cells regulate which genes are turned on or off to specialize.",
@@ -78,10 +78,10 @@
    "difficulty": 2,
    "prompt": "Before starting a large whole-genome sequencing project, what helps ensure the sample size is adequate?",
    "options": [
-    "Guessing a round number based on available shelf space",
-    "Using as few samples as possible without checking variance",
-    "Copying the exact sample count from an unrelated fish study",
-    "Power analysis"
+    "A count of the samples in storage",
+    "A check of DNA quality in each sample",
+    "A budget split evenly between samples",
+    "A power analysis before sampling"
    ],
    "answerIndex": 3,
    "explanation": "Power analysis estimates the sample size needed to detect real effects.",
@@ -95,10 +95,10 @@
    "difficulty": 3,
    "prompt": "When planning a collaborative genetics study across two labs, what should be agreed upon before collecting samples?",
    "options": [
-    "Which color paint to use on the hallway walls",
-    "Standardized protocols",
-    "Personal vacation schedules for the following decade",
-    "A promise to ignore any unexpected negative results"
+    "Separate methods that suit each lab",
+    "Standardized protocols for both labs",
+    "The result that both labs expect to get",
+    "The final figures for the paper"
    ],
    "answerIndex": 1,
    "explanation": "Consistent protocols minimize batch effects between collaborating sites.",
@@ -112,9 +112,9 @@
    "difficulty": 1,
    "prompt": "In DNA replication, which enzyme synthesizes the new complementary strand using the template?",
    "options": [
-    "Amylase breaking down stored dietary starch molecules",
-    "Catalase converting hydrogen peroxide into pure water",
-    "Pepsin digesting folded proteins inside acidic fluid",
+    "DNA helicase",
+    "DNA ligase",
+    "RNA polymerase",
     "DNA polymerase"
    ],
    "answerIndex": 3,
@@ -129,10 +129,10 @@
    "difficulty": 2,
    "prompt": "What is a frame-shift mutation in a coding gene sequence?",
    "options": [
-    "A silent single base swap keeping the same amino acid",
-    "A temporary drop in cell temperature during storage",
-    "Insertion or deletion",
-    "An extra copy of the entire chromosome inside gametes"
+    "A swap of one base for another",
+    "A swap that creates a stop codon",
+    "An insertion or deletion not in threes",
+    "A loss of a whole chromosome"
    ],
    "answerIndex": 2,
    "explanation": "Inserting or deleting bases not divisible by three shifts the reading frame.",
@@ -146,10 +146,10 @@
    "difficulty": 2,
    "prompt": "You are training a new graduate student to use a thermal cycler safely and accurately. What teaching method works best?",
    "options": [
-    "Hand them the thick manual and leave the room immediately",
-    "Tell them to press random buttons until it starts",
-    "Demonstrate then observe",
-    "Record a fast video with no audio or labels"
+    "Give them the manual to study alone",
+    "Let them practice alone, then correct",
+    "Demonstrate it, then watch them do it",
+    "Run it for them until they feel ready"
    ],
    "answerIndex": 2,
    "explanation": "Guided demonstration followed by supervised practice builds competence.",
@@ -163,10 +163,10 @@
    "difficulty": 3,
    "prompt": "During a workshop for non-specialists, how should you explain complex genetic inheritance charts?",
    "options": [
-    "Reading raw nucleotide text strings aloud for twenty minutes",
-    "Using dense unexplained jargon on every single bullet line",
-    "Simple labeled diagrams",
-    "Showing unedited spreadsheets filled with p-value matrices"
+    "With full statistical tables",
+    "With exact technical terms only",
+    "With simple labeled diagrams",
+    "With charts from research papers"
    ],
    "answerIndex": 2,
    "explanation": "Clear visual symbols help learners grasp inheritance patterns quickly.",
@@ -180,10 +180,10 @@
    "difficulty": 1,
    "prompt": "When preparing a slide deck on genomic findings for a professional meeting, what belongs on the results slides?",
    "options": [
-    "Complete raw sequence text spanning fifty slides",
-    "Every failed pilot test without any explanatory context",
-    "Tiny footnotes containing the entire experimental hypothesis",
-    "Key annotated charts"
+    "Full tables of raw sequence data",
+    "Detailed steps of the lab method",
+    "Background on earlier studies",
+    "Key charts with short notes"
    ],
    "answerIndex": 3,
    "explanation": "Annotated visuals let peers evaluate your evidence rapidly.",
@@ -197,10 +197,10 @@
    "difficulty": 2,
    "prompt": "In a scientific manuscript, where do you discuss alternative explanations and study limitations?",
    "options": [
-    "Title page right underneath the author names",
-    "Materials list beside each chemical supplier code",
-    "Abstract header next to the journal submission date",
-    "Discussion section"
+    "In the Results section",
+    "In the Methods section",
+    "In the Abstract",
+    "In the Discussion section"
    ],
    "answerIndex": 3,
    "explanation": "The discussion interprets results objectively and notes limitations.",
@@ -214,10 +214,10 @@
    "difficulty": 2,
    "prompt": "A funding application for a rare disease study requires a data management plan. What should it address?",
    "options": [
-    "Personal passwords written in plain text on paper",
-    "Storage and sharing",
-    "Marketing slogans for future commercial advertisements",
-    "Exact furniture layout of the main office space"
+    "How the results will be interpreted",
+    "How the data will be stored and shared",
+    "How the samples will be sequenced",
+    "How the staff costs will be paid"
    ],
    "answerIndex": 1,
    "explanation": "Reviewers expect clear plans for data security, backup, and access.",
@@ -231,10 +231,10 @@
    "difficulty": 3,
    "prompt": "Why is it important to state the broader impact of your genetic research in a grant proposal?",
    "options": [
-    "Shows wider value",
-    "Allows you to skip describing the technical methods",
-    "Guarantees approval regardless of experimental design",
-    "Replaces the need for keeping any project budget"
+    "It shows the wider value of the work",
+    "It shows that the methods are sound",
+    "It shows that the team is experienced",
+    "It shows how the money will be spent"
    ],
    "answerIndex": 0,
    "explanation": "Broad impact explains how the work benefits science or society.",
@@ -248,10 +248,10 @@
    "difficulty": 1,
    "prompt": "Your sequencing analysis shows an unexpected variant present in both affected and healthy control groups. What is the best interpretation?",
    "options": [
-    "Likely benign variant",
-    "Proof that the disease is caused by that single base",
-    "Evidence that the control group labels are meaningless",
-    "Reason to immediately publish a major breakthrough claim"
+    "The variant is likely benign",
+    "The variant likely causes the disease",
+    "The variant likely prevents the disease",
+    "The controls were likely mislabeled"
    ],
    "answerIndex": 0,
    "explanation": "Variants shared widely with healthy controls are usually not disease-causing.",
@@ -265,10 +265,10 @@
    "difficulty": 2,
    "prompt": "When interpreting statistical results from a genome-wide association study, why apply multiple testing correction?",
    "options": [
-    "Reduces false positives",
-    "Makes small sample sizes appear ten times larger",
-    "Deletes all real biological signals from the dataset",
-    "Converts categorical traits into continuous percentages"
+    "To reduce false positives",
+    "To reduce false negatives",
+    "To increase the sample size",
+    "To fill in missing genotypes"
    ],
    "answerIndex": 0,
    "explanation": "Testing millions of markers inflates false discoveries without correction.",

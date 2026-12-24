@@ -8,7 +8,7 @@ import { checkSpeed, openPositions, placeBefore } from "@/lib/assessment/blind-c
 import { checkQuestions } from "@/lib/assessment/check";
 import { answerIsLongest, choiceProblems, MAX_GIVEAWAY, nearRepeat, plain, unevenOptions, withoutLabels } from "@/lib/assessment/question-rules";
 import { IMPORTANCE_WEIGHT, OTHER_ROLE_ID } from "@/lib/roles/shared";
-import { FORM_SIZE, POINTS, missingInB, nextBatch, slotType, type Form, type PrepStatus, type Slot } from "@/lib/assessment/plan";
+import { FORM_SIZE, POINTS, missingInB, nextBatch, slotDifficulty, slotType, type Difficulty, type Form, type PrepStatus, type Slot } from "@/lib/assessment/plan";
 import type { Importance } from "@/store/types";
 
 // Writes a role's test with AI, a batch at a time, and saves it for every learner aiming for that role.
@@ -41,6 +41,13 @@ const NEXT_BATCH_MS = 12_000;
 // question every time. Made-up workplaces are not used: they put nurses in shops and patients in the news.
 const ANGLES = ["spotting a mistake", "choosing the best next step", "explaining something to a beginner", "comparing two options",
   "handling an unexpected problem", "checking work for quality", "planning a small task", "reading and using given information"];
+
+/** How the model is told what a difficulty means */
+const LEVELS: Record<Difficulty, string> = {
+  1: "1 of 3, basic: one common fact or first step of the job",
+  2: "2 of 3, normal daily work",
+  3: "3 of 3, needs judgement: all options look reasonable, and a fact in the question decides",
+};
 
 /** Random picks without repeats inside one batch */
 function draw<T>(list: readonly T[], n: number): T[] {
@@ -182,7 +189,7 @@ async function writeBatch(roleId: string, have: Record<Form, number>, failures: 
 
   const used = await db().assessmentQuestion.findMany({
     where: { roleId }, orderBy: { position: "asc" },
-    select: { prompt: true, form: true, position: true, skillId: true, type: true, options: true, answerIndex: true, retiredAt: true },
+    select: { prompt: true, form: true, position: true, skillId: true, type: true, options: true, answerIndex: true, retiredAt: true, difficulty: true },
   });
   const active = (form: Form) => used.filter((u) => u.form === form && !u.retiredAt) as ((typeof used)[number] & Slot)[];
   const current = active(next.form);
@@ -193,12 +200,12 @@ async function writeBatch(roleId: string, have: Record<Form, number>, failures: 
 
   // Only when a place keeps failing does it move on to the next skill, so that one hard skill can't stop the whole test.
   const shift = Math.max(0, failures - 1);
-  // Form B gets what it still lacks compared with form A, so both cover the same skills in the same amounts, also when
-  // form A was loaded from a file with a mix of its own.
+  // Form B gets what it still lacks compared with form A, so both cover the same skills in the same amounts and are
+  // equally hard, also when form A was loaded from a file with a mix of its own.
   const missing = next.form === "B" ? missingInB(active("A"), current) : [];
   let hasPractical = current.some((u) => u.type === "practical");
   const slots = positions.map((position, k) => {
-    // In form A a new question takes over the skill and type of the one that was removed from its place.
+    // In form A a new question takes over the skill, type and difficulty of the one that was removed from its place.
     const old = next.form === "A" ? used.findLast((u) => u.form === "A" && u.retiredAt && placeBefore(u.position) === position) : undefined;
     const want = (missing[k] ?? old) as Slot | undefined;
     let type = want?.type ?? slotType(next.form, position);
@@ -207,7 +214,9 @@ async function writeBatch(roleId: string, have: Record<Form, number>, failures: 
     if (type === "practical") hasPractical = true;
     const skill = (want && !shift && (role.skills.find((s) => s.id === want.skillId) ?? { id: want.skillId, label: want.skillId }))
       || role.rotation[(position + shift) % role.rotation.length];
-    return { position, skill, type };
+    // An older question of form A has no difficulty to copy: then none is asked for or saved.
+    const difficulty = want ? want.difficulty ?? null : slotDifficulty(type, position);
+    return { position, skill, type, difficulty };
   });
   const tasks = draw(role.allTasks, slots.length), angles = draw(ANGLES, slots.length);
 
@@ -223,7 +232,7 @@ async function writeBatch(roleId: string, have: Record<Form, number>, failures: 
   const prompt = `Role: ${role.title}
 Daily tasks: ${role.tasks.join("; ") || "not listed"}
 Write exactly ${slots.length} questions, in this order:
-${slots.map((s, i) => `${i + 1}. Skill "${s.skill.label}" - ${typeName[s.type]}. ${tasks[i] ? `If it fits the skill, use this daily task: "${tasks[i]}" ` : ""}Focus on ${angles[i]}.`).join("\n")}
+${slots.map((s, i) => `${i + 1}. Skill "${s.skill.label}" - ${typeName[s.type]}. ${s.difficulty ? `Difficulty: ${LEVELS[s.difficulty]}. ` : ""}${tasks[i] ? `If it fits the skill, use this daily task: "${tasks[i]}" ` : ""}Focus on ${angles[i]}.`).join("\n")}
 Every question happens in the normal workplace of this role and is something this role really does.
 Each question must test only its own skill (a "Git" question is about Git, not SQL). Set "skill" to that skill's name exactly as written above.
 Each question must test a different sub-topic or situation from every question in the "already used" list${next.form === "B" ? " (this is a second, parallel test: same skills and difficulty, new situations)" : ""}.
@@ -266,14 +275,14 @@ ${used.map((u) => `- ${u.prompt.slice(0, 140)}`).join("\n") || "- none"}`;
   const choices = Array.from({ length: FORM_SIZE[next.form] }, (_, i) => slotType(next.form, i)).filter((t) => t === "mcq").length;
   let longestLeft = Math.floor(choices * MAX_GIVEAWAY) - current.filter((u) => u.type === "mcq" && answerIsLongest({ options: u.options, answerIndex: u.answerIndex ?? -1 })).length;
   const dropped: string[] = [];
-  type Row = { roleId: string; form: string; position: number; batch: number; skillId: string; type: string; prompt: string; points: number; options: string[]; answerIndex: number | null; rubric: string | null; writtenBy: string; checkState: string | null };
+  type Row = { roleId: string; form: string; position: number; batch: number; skillId: string; type: string; prompt: string; points: number; difficulty: number | null; options: string[]; answerIndex: number | null; rubric: string | null; writtenBy: string; checkState: string | null };
   const usedModel = answeredBy(response.modelId, providerMetadata);
   const rows = answers.flatMap(({ q, slot: s }): Row[] => {
     const slot = s!;
     const text = q?.prompt?.trim().slice(0, 1200);
     if (!q || !text || text.length < 10 || seen.has(plain(text)) || [...seen].some((s) => nearRepeat(s, text))) { dropped.push("empty or a repeat"); return []; }
     seen.add(plain(text));
-    const base = { roleId, form: next.form, position: slot.position, batch: next.batch, skillId: slot.skill.id, type: slot.type, prompt: text, points: POINTS[slot.type], writtenBy: (usedModel ?? model).slice(0, 100), checkState: null };
+    const base = { roleId, form: next.form, position: slot.position, batch: next.batch, skillId: slot.skill.id, type: slot.type, prompt: text, points: POINTS[slot.type], difficulty: slot.difficulty, writtenBy: (usedModel ?? model).slice(0, 100), checkState: null };
     if (slot.type === "mcq") {
       const options = withoutLabels((q.options ?? []).map((o) => o.trim().slice(0, 400)).filter(Boolean));
       const problems = choiceProblems({ options, answerIndex: q.answerIndex });

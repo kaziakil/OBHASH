@@ -39,7 +39,7 @@ export function SummaryField({ value, onChange, projectIds, jobs, education, lev
       <div className="grid gap-1.5">
         <Label htmlFor="cv-sum">Summary</Label>
         <Textarea id="cv-sum" rows={4} maxLength={1200} value={value} onChange={(e) => onChange(e.target.value)} aria-describedby="cv-sum-tip" />
-        <p id="cv-sum-tip" className="text-xs text-muted-foreground">2 or 3 sentences about what you can do. You can edit this text.</p>
+        <p id="cv-sum-tip" className="text-xs text-muted-foreground">2 or 3 sentences about what you can do. You can edit this text. Your changes stay in this browser tab until you close it, sign out or delete your data.</p>
       </div>
 
       <div role="group" aria-labelledby="cv-rewrite" className="grid gap-3 border bg-card p-3">

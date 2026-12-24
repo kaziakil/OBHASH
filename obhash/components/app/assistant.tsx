@@ -14,6 +14,8 @@ import { today } from "@/lib/portfolio/today";
 import { OTHER_ROLE_ID } from "@/lib/roles/shared";
 import { cn, langOf } from "@/lib/utils";
 import { unanswered } from "@/lib/assistant/context";
+import { concernInLong, MAX_TEXT, recentHistory } from "@/lib/assistant/history";
+import { CHAT_KEY as SAVE_KEY, CLEARED_EVENT } from "@/lib/assistant/tab-data";
 import { isExamRoute, pageHref, PAGES, schemas, type AssistantContext, type AssistantMessage, type Page, type ToolName } from "@/lib/assistant/tools";
 import { useAiTextChoice } from "@/lib/profile/ai-text";
 import { useLearnerStore } from "@/store/client/learner-store";
@@ -28,22 +30,25 @@ const latest: { context: AssistantContext | null } = { context: null };
 
 // One conversation per browser tab: kept outside React so it survives page changes,
 // and saved in sessionStorage so it survives a reload. Closing the tab ends it.
-const SAVE_KEY = "obhash-assistant";
 function loadSaved(): AssistantMessage[] {
   if (typeof window === "undefined") return [];
   try { return JSON.parse(sessionStorage.getItem(SAVE_KEY) ?? "[]"); } catch { return []; }
 }
 let chat: Chat<AssistantMessage> | null = null;
 function getChat() {
-  chat ??= new Chat<AssistantMessage>({
+  if (chat) return chat;
+  const made = new Chat<AssistantMessage>({
     messages: loadSaved(),
     transport: new DefaultChatTransport({
       api: "/api/assistant",
-      prepareSendMessagesRequest: ({ messages }) => ({ body: { messages, context: latest.context }, headers: { "x-age-confirmed": useLearnerStore.getState().ageConfirmed ? "yes" : "no" } }),
+      prepareSendMessagesRequest: ({ messages }) => ({ body: { messages: recentHistory(messages), context: latest.context }, headers: { "x-age-confirmed": useLearnerStore.getState().ageConfirmed ? "yes" : "no" } }),
     }),
     // After every pending tool call has an approved or declined result, continue the turn.
     sendAutomaticallyWhen: lastAssistantMessageIsCompleteWithToolCalls,
   });
+  chat = made;
+  // Nobody is signed in any more, or someone else is: the next person must not see this chat.
+  if (typeof window !== "undefined") window.addEventListener(CLEARED_EVENT, () => { void made.stop(); made.messages = []; made.clearError(); });
   return chat;
 }
 
@@ -183,6 +188,9 @@ export function Assistant({ className, onClose, variant = "panel" }: { className
   // The button just pressed goes away: keep focus in the conversation, not the text box, which would open a phone's keyboard.
   const focusTalk = () => talk.current?.focus({ preventScroll: true });
   const inputId = useId();
+  const length = input.trim().length;
+  // A long message about self-harm is still sent: it gets the helplines, not a request to write less.
+  const tooLong = length > MAX_TEXT && !concernInLong(input);
   // Grow the input with its text, up to its max height, then scroll inside it.
   const grow = (el: HTMLTextAreaElement) => { el.style.height = "auto"; el.style.height = `${el.scrollHeight}px`; };
   const busy = status === "submitted" || status === "streaming";
@@ -362,7 +370,7 @@ export function Assistant({ className, onClose, variant = "panel" }: { className
   function submit(e?: React.FormEvent) {
     e?.preventDefault();
     const text = input.trim();
-    if (!text || busy || running.size) return;
+    if (!text || tooLong || busy || running.size) return;
     send(text);
     setInput("");
     if (box.current) box.current.style.height = "auto";
@@ -486,6 +494,7 @@ export function Assistant({ className, onClose, variant = "panel" }: { className
             onChange={(e) => { setInput(e.target.value); grow(e.target); }}
             onKeyDown={(e) => { if (e.key === "Enter" && !e.shiftKey) { e.preventDefault(); submit(); } }}
             placeholder={full ? "Ask anything about your journey, or tell me what to do…" : "Ask or tell me what to do…"}
+            aria-invalid={tooLong || undefined} aria-describedby={tooLong ? `${inputId}-long` : undefined}
             className={cn("flex-1 resize-none self-center bg-transparent outline-none placeholder:text-muted-foreground", full ? "max-h-48 py-2 text-base" : "max-h-32 py-1 text-sm")}
           />
           {busy ? (
@@ -493,11 +502,18 @@ export function Assistant({ className, onClose, variant = "panel" }: { className
               <Square className="size-3.5 fill-current" aria-hidden />
             </button>
           ) : (
-            <button type="submit" disabled={!input.trim()} aria-label="Send" className={cn("flex shrink-0 items-center justify-center rounded-full bg-primary text-primary-foreground hover:bg-[color-mix(in_oklab,var(--primary),black_15%)] disabled:bg-muted disabled:text-muted-foreground", full ? "size-10" : "size-8")}>
+            <button type="submit" disabled={!length || tooLong} aria-label="Send" className={cn("flex shrink-0 items-center justify-center rounded-full bg-primary text-primary-foreground hover:bg-[color-mix(in_oklab,var(--primary),black_15%)] disabled:bg-muted disabled:text-muted-foreground", full ? "size-10" : "size-8")}>
               <ArrowUp className="size-4" strokeWidth={2.5} aria-hidden />
             </button>
           )}
         </div>
+        {tooLong && (
+          <div className="mt-1.5 flex flex-wrap gap-x-2 px-1 text-xs text-destructive">
+            <p id={`${inputId}-long`} role="alert">Your message is too long. Shorten it to {MAX_TEXT.toLocaleString("en")} characters to send it.</p>
+            {/* Outside the alert, which would be read out again at every key press. */}
+            <span>{length.toLocaleString("en")} now</span>
+          </div>
+        )}
         <ChatNotice full={full} onLeave={onClose} />
       </form>
       <ConfirmDialog open={clearing} onOpenChange={setClearing} title="Start a new chat?" text="This clears the chat on this screen. You can't get it back here." action="Clear chat" onConfirm={newChat} />

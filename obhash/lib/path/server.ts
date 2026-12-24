@@ -6,7 +6,7 @@ import { HIDE_AFTER } from "@/lib/path/links";
 import { markQuiz, quizForLearner, secondsToAdd, type CheckComing } from "@/lib/path/quiz";
 import { prepareQuizzes } from "@/lib/path/quiz-write";
 import { prepareLessons, prepStates } from "@/lib/path/write";
-import { rankGaps } from "@/lib/scoring";
+import { newestScores, rankGaps } from "@/lib/scoring";
 import type { Importance, LearnerSkill, LearningPath, PathModule, PathSkill } from "@/store/types";
 
 // A learner's path is worked out each time from their gaps; only lessons and progress are stored.
@@ -21,26 +21,35 @@ const DAY_MS = 24 * 3_600_000;
 /** Reports from this many learners hide a lesson until a person looks at it */
 const HIDE_AT_REPORTS = 3;
 
-/** The learner's gaps for a role, split by whether AI may teach them. Null when the role has no path. */
+/**
+ * The learner's gaps for a role, split by whether AI may teach them. Null when the role has no path.
+ * They come from the baseline until the re-assessment has a result, and from the newest score of each skill after that.
+ */
 async function gapsFor(learnerId: string, roleId: string) {
   const [learner, roleSkills] = await Promise.all([
     db().learnerProfile.findUniqueOrThrow({
       where: { id: learnerId },
-      select: { weeklyHours: true, skillOrder: true, skills: true, testResults: { where: { form: "A" }, select: { roleId: true, takenAt: true, bySkill: true } } },
+      select: { weeklyHours: true, skillOrder: true, skills: true, testResults: { select: { roleId: true, form: true, takenAt: true, bySkill: true } } },
     }),
     db().roleSkill.findMany({ where: { roleId }, orderBy: { position: "asc" }, include: { skill: { select: { name: true, kind: true, industry: true } } } }),
   ]);
   if (!opensPath(roleSkills.map((r) => r.skill))) return null;
   const weeklyHours = learner.weeklyHours || 5;
-  const baseline = learner.testResults.find((t) => t.roleId === roleId);
+  const baselines = learner.testResults.filter((t) => t.form === "A");
+  const baseline = baselines.find((t) => t.roleId === roleId);
   if (!baseline) return { weeklyHours, baseline: null };
 
   const order = (learner.skillOrder as Record<string, string[]> | null)?.[roleId];
   const names = new Map(roleSkills.map((r) => [r.skillId, r.label]));
   const name = (id: string) => names.get(id) ?? id;
   const allowed = new Set(roleSkills.filter((r) => mayTeach(r.skill)).map((r) => r.skillId));
-  const gaps = rankGaps(roleSkills.map((r) => ({ ...r, importance: r.importance as Importance })), learner.skills as LearnerSkill[], baseline.bySkill as Record<string, number>, name, order).map((g) => g.skillId);
+  const gapsWith = (scores: Record<string, number>) => rankGaps(roleSkills.map((r) => ({ ...r, importance: r.importance as Importance })), learner.skills as LearnerSkill[], scores, name, order).map((g) => g.skillId);
+  const before = baseline.bySkill as Record<string, number>;
+  const mine = learner.testResults.filter((t) => t.roleId === roleId).map((t) => ({ takenAt: t.takenAt, bySkill: t.bySkill as Record<string, number> }));
+  const gaps = gapsWith(newestScores(mine));
   const teachable = gaps.filter((id) => allowed.has(id));
+  // Gaps the re-assessment closed. The path keeps only the lessons the learner finished for them.
+  const closed = mine.length > 1 ? gapsWith(before).filter((id) => allowed.has(id) && !gaps.includes(id)) : [];
 
   // A skill the learner has started stays on the path when they change their skill order.
   const started = new Set((await db().lesson.findMany({
@@ -48,10 +57,11 @@ async function gapsFor(learnerId: string, roleId: string) {
   })).map((l) => l.skillId));
   const picked = new Set([...teachable.filter((id) => started.has(id)), ...teachable.filter((id) => !started.has(id))].slice(0, PATH_SKILLS));
 
-  const today = learner.testResults.filter((t) => t.roleId !== roleId && t.takenAt < baseline.takenAt && t.takenAt.getTime() > Date.now() - DAY_MS);
+  const today = baselines.filter((t) => t.roleId !== roleId && t.takenAt < baseline.takenAt && t.takenAt.getTime() > Date.now() - DAY_MS);
   return {
     weeklyHours, baseline, name,
     skillIds: teachable.filter((id) => picked.has(id)),
+    closed,
     noLesson: gaps.filter((id) => !allowed.has(id)),
     later: teachable.filter((id) => !picked.has(id)),
     mayStart: today.length < NEW_ROLES_A_DAY,
@@ -76,7 +86,10 @@ async function readPath(learnerId: string, roleId: string): Promise<{ path: Lear
     prepStates(g.skillIds),
     db().lesson.findMany({
       // A finished lesson stays counted after it is hidden or replaced.
-      where: { skillId: { in: g.skillIds }, OR: [{ status: "published" }, { progress: { some: { learnerId, doneAt: { not: null } } } }] },
+      where: { OR: [
+        { skillId: { in: g.skillIds }, status: "published" },
+        { skillId: { in: [...g.skillIds, ...g.closed] }, progress: { some: { learnerId, doneAt: { not: null } } } },
+      ] },
       orderBy: [{ position: "asc" }, { createdAt: "asc" }], omit: { coachSteps: true },
       include: { progress: { where: { learnerId } } },
     }),
@@ -86,9 +99,11 @@ async function readPath(learnerId: string, roleId: string): Promise<{ path: Lear
 
   const skills: PathSkill[] = [], modules: (PathModule & CheckComing)[] = [], hidden: string[] = [];
   let minutes = 0;
-  for (const id of g.skillIds) {
+  for (const id of [...g.skillIds, ...g.closed]) {
     const mine = lessons.filter((l) => l.skillId === id);
-    const state = states.get(id)!.state;
+    const isClosed = g.closed.includes(id);
+    if (isClosed && !mine.length) continue;
+    const state = isClosed ? "ready" : states.get(id)!.state;
     // Its lessons were hidden, and none are left to show.
     if (state === "ready" && !mine.length) { hidden.push(g.name(id)); continue; }
     skills.push({
@@ -100,7 +115,7 @@ async function readPath(learnerId: string, roleId: string): Promise<{ path: Lear
       modules.push({
         id: l.id, week: weekOf(minutes, l.minutes, g.weeklyHours), gapSkillId: id, title: l.title,
         kind: l.kind === "practice" ? "Practice task" : "Lesson", minutes: l.minutes, why: l.why, body: l.body, practice: l.practice, checklist: l.checklist,
-        reviewed: !!l.reviewedAt, quiz, checkComing: !quiz && l.status === "published" && states.get(id)!.checksComing, passed: !!p?.passedAt, seconds: p?.seconds ?? 0, doneAt: p?.doneAt?.toISOString() ?? null, reflection: p?.reflection ?? "", reported: !!p?.reportedAt,
+        reviewed: !!l.reviewedAt, quiz, checkComing: !quiz && l.status === "published" && !!states.get(id)?.checksComing, passed: !!p?.passedAt, seconds: p?.seconds ?? 0, doneAt: p?.doneAt?.toISOString() ?? null, reflection: p?.reflection ?? "", reported: !!p?.reportedAt,
       });
       minutes += l.minutes;
     }

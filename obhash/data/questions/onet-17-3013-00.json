@@ -10,10 +10,10 @@
    "difficulty": 2,
    "prompt": "In technical visualization, what is the main advantage of an exploded assembly view?",
    "options": [
-    "Show how parts fit together",
-    "Replace all dimensioned detail drawings used by the machine shop",
-    "Hide internal fasteners so the drawing looks simpler for marketing",
-    "Display the exact chemical composition of each cast aluminum bracket"
+    "It shows how the parts fit together",
+    "It shows the tolerance of each part",
+    "It shows the inside of a solid part",
+    "It shows the true size of each face"
    ],
    "answerIndex": 0,
    "explanation": "Exploded views separate parts along their assembly axes to clarify order and fit.",
@@ -27,10 +27,10 @@
    "difficulty": 3,
    "prompt": "When presenting a 3D CAD concept to a non-technical client, which view type is easiest to understand quickly?",
    "options": [
-    "A flat wireframe orthographic sheet packed with hidden dashed lines",
-    "A raw spreadsheet listing only X, Y, and Z coordinate vertices",
-    "Isometric or shaded 3D view",
-    "A detailed section cut showing only thread pitch tolerances"
+    "Orthographic three-view sheet",
+    "Wireframe view with hidden lines",
+    "Shaded isometric 3D view",
+    "Dimensioned section view"
    ],
    "answerIndex": 2,
    "explanation": "Shaded isometric views look natural and communicate shape immediately.",
@@ -44,9 +44,9 @@
    "difficulty": 1,
    "prompt": "On a standard orthographic mechanical drawing, how are front, top, and right-side views arranged in third-angle projection?",
    "options": [
-    "Top below the front view and right-side view placed on the left",
-    "All three views stacked directly on top of each other inside one box",
-    "Randomly placed wherever blank space remains near the title block",
+    "Top below, right on left",
+    "Top above, right on left",
+    "Top below, right on right",
     "Top above, right on right"
    ],
    "answerIndex": 3,
@@ -61,10 +61,10 @@
    "difficulty": 2,
    "prompt": "What does a cutting-plane line with arrows indicate on a mechanical part drawing?",
    "options": [
-    "The final saw path the factory must cut to scrap the part",
-    "Section view cut and direction",
-    "Where the part should be painted with a contrasting safety color",
-    "The axis around which the drawing sheet should be folded for mailing"
+    "The edge to be machined and its finish",
+    "The section cut and viewing direction",
+    "The center of a hole and its diameter",
+    "The line of symmetry and the matching half"
    ],
    "answerIndex": 1,
    "explanation": "Cutting-plane arrows show where the part is sliced and which way you look.",
@@ -78,9 +78,9 @@
    "difficulty": 2,
    "prompt": "A rectangular plate has a nominal width of 100.0 mm with a tolerance of plus or minus 0.2 mm. What is the maximum allowed width?",
    "options": [
-    "99.8 mm which subtracts the tolerance instead of adding it",
-    "100.4 mm which doubles the allowed positive deviation limit",
-    "102.0 mm which shifts the decimal point one full place right",
+    "99.8 mm",
+    "100.4 mm",
+    "102.0 mm",
     "100.2 mm"
    ],
    "answerIndex": 3,
@@ -95,9 +95,9 @@
    "difficulty": 3,
    "prompt": "You need to confirm total length for a bracket made of three end-to-end segments: 45 mm, 62 mm, and 38 mm. What is the total?",
    "options": [
-    "135 mm which drops ten millimeters during manual addition",
-    "155 mm which adds an extra ten millimeters to the sum",
-    "140 mm which rounds the last segment down incorrectly",
+    "135 mm",
+    "155 mm",
+    "140 mm",
     "145 mm"
    ],
    "answerIndex": 3,
@@ -129,10 +129,10 @@
    "difficulty": 2,
    "prompt": "You want to look up a part description in column B using its part number entered in cell F2. Which Excel function fits best?",
    "options": [
-    "SUMIF which only adds numeric values that meet a criterion",
-    "CONCAT which joins two text strings into a single label",
-    "XLOOKUP or VLOOKUP",
-    "ROUND which trims decimal places from numeric dimensions"
+    "SUMIF",
+    "CONCAT",
+    "XLOOKUP",
+    "COUNTIF"
    ],
    "answerIndex": 2,
    "explanation": "Lookup functions match a key value and return its corresponding field.",
@@ -146,9 +146,9 @@
    "difficulty": 2,
    "prompt": "In Autodesk AutoCAD, which command smoothly rounds off a sharp 90-degree corner between two intersecting lines?",
    "options": [
-    "CHAMFER which creates a flat angled bevel instead of a rounded arc",
-    "OFFSET which duplicates a parallel line at a set distance away",
-    "EXPLODE which breaks a polyline back into separate loose segments",
+    "CHAMFER",
+    "OFFSET",
+    "EXPLODE",
     "FILLET"
    ],
    "answerIndex": 3,
@@ -164,9 +164,9 @@
    "prompt": "You need to create a solid cylinder in AutoCAD 3D from a drawn 2D circle. Which command turns that circle into a 3D shape?",
    "options": [
     "EXTRUDE",
-    "TRIM which cuts away parts of 2D lines that overlap others",
-    "MIRROR which flips a 2D drawing across a chosen axis line",
-    "SCALE which enlarges or shrinks the flat 2D circle diameter"
+    "MIRROR",
+    "OFFSET",
+    "SCALE"
    ],
    "answerIndex": 0,
    "explanation": "EXTRUDE gives a 2D profile height or depth to form a 3D solid.",
@@ -180,10 +180,10 @@
    "difficulty": 1,
    "prompt": "When designing a bolted joint, why should hole diameter be slightly larger than the bolt shank diameter?",
    "options": [
-    "So the bolt can wobble freely during high-speed machine vibration",
-    "To reduce the weight of the steel plate by more than half",
-    "Allow clearance for assembly",
-    "Because threaded bolts always expand wider when tightened down"
+    "Let the bolt move when the joint is loaded",
+    "Let the bolt cut threads into the plate",
+    "Allow clearance for easy assembly",
+    "Allow the joint to work without a nut"
    ],
    "answerIndex": 2,
    "explanation": "Clearance holes accommodate bolt fit and minor manufacturing variation.",
@@ -197,10 +197,10 @@
    "difficulty": 2,
    "prompt": "On a mechanical part drawing, why are redundant dimensions generally avoided?",
    "options": [
-    "Prevent tolerance conflicts",
-    "They increase the file size of the PDF past printing limits",
-    "Machinists are only allowed to read three numbers per drawing",
-    "Deleting extra dimensions makes the part stronger in service"
+    "To prevent tolerance conflicts",
+    "To keep the drawing to scale",
+    "To let the shop choose the sizes",
+    "To leave room for the title block"
    ],
    "answerIndex": 0,
    "explanation": "Over-dimensioning can create conflicting tolerances that confuse manufacturing.",
@@ -214,10 +214,10 @@
    "difficulty": 2,
    "prompt": "What does the mechanical term concentricity describe between two cylindrical features?",
    "options": [
-    "Both cylinders are made from the exact same grade of stainless steel",
-    "Shared center axis",
-    "One cylinder is painted bright blue while the other remains bare",
-    "The two cylinders have identical outside surface roughness ratings"
+    "An equal outer diameter",
+    "A shared center axis",
+    "An equal length",
+    "An equal surface finish"
    ],
    "answerIndex": 1,
    "explanation": "Concentricity controls how closely two circular features share a single axis.",
@@ -231,10 +231,10 @@
    "difficulty": 3,
    "prompt": "Which material property measures how well a metal resists being scratched or permanently indented?",
    "options": [
-    "Thermal conductivity which measures heat transfer speed through metal",
+    "Ductility",
     "Hardness",
-    "Density which compares mass to volume for a given solid part",
-    "Electrical resistance which opposes current flow in a conductor"
+    "Elasticity",
+    "Density"
    ],
    "answerIndex": 1,
    "explanation": "Hardness indicates resistance to localized plastic deformation or scratching.",
@@ -248,10 +248,10 @@
    "difficulty": 1,
    "prompt": "When compiling a manufacturing drawing package, what should each unique part receive?",
    "options": [
-    "Unique part number",
-    "A temporary nickname chosen by whoever finished the drawing last",
-    "The same generic label as every other bracket in the assembly",
-    "A blank cell in the Bill of Materials until shipping day"
+    "Its own part number",
+    "The number of the main assembly",
+    "The part number of a similar part",
+    "Its own drawing scale"
    ],
    "answerIndex": 0,
    "explanation": "Unique part numbers prevent mix-ups during procurement, machining, and assembly.",
@@ -265,10 +265,10 @@
    "difficulty": 2,
    "prompt": "A revision changes a hole diameter from 8 mm to 10 mm on a bracket drawing. What must also be updated in the documentation?",
    "options": [
-    "Delete the previous revision history so no one sees the change",
-    "Revision block and BOM notes",
-    "Leave the assembly drawing unchanged with the old 8 mm callout",
-    "Remove the title block date to keep the PDF permanently current"
+    "Title block scale and sheet size",
+    "Revision block and related BOM notes",
+    "Projection symbol and units note",
+    "Material note and surface finish"
    ],
    "answerIndex": 1,
    "explanation": "Keeping the revision history and related notes synced prevents manufacturing errors.",

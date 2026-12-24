@@ -10,10 +10,10 @@
    "difficulty": 2,
    "prompt": "When inspecting raw CCD telescope images, why do astronomers subtract dark frames and apply flat-field corrections?",
    "options": [
-    "To artificially increase the brightness of distant galaxies",
-    "To change the color of the night sky from black to blue",
-    "To delete every faint star located near the frame edge",
-    "Remove instrument artifacts"
+    "To make faint galaxies look brighter",
+    "To combine many exposures into one picture",
+    "To measure the distance to each star",
+    "To remove errors made by the instrument"
    ],
    "answerIndex": 3,
    "explanation": "Dark and flat frames correct for sensor noise and uneven illumination.",
@@ -27,10 +27,10 @@
    "difficulty": 3,
    "prompt": "You analyze light curve data of a nearby star and detect regular, brief dips in brightness. What phenomenon could this indicate?",
    "options": [
-    "A sudden permanent failure of the telescope mirror",
-    "A small dust cloud drifting inside the office hallway",
-    "Transiting exoplanet",
-    "Normal rounding errors created by spreadsheet software"
+    "A star slowly running out of fuel",
+    "A supernova in a distant galaxy",
+    "A planet passing in front of it",
+    "A comet moving near the Earth"
    ],
    "answerIndex": 2,
    "explanation": "Periodic dips in starlight often signal an orbiting planet crossing in front.",
@@ -44,10 +44,10 @@
    "difficulty": 1,
    "prompt": "When preparing a conference talk on a new galaxy survey, what should appear on the very first content slide?",
    "options": [
-    "Fifty lines of raw telescope coordinate logs in tiny text",
-    "Every individual python package version installed locally",
-    "A complete list of every hotel near the observatory",
-    "Research question"
+    "The list of all coauthors",
+    "The full data reduction steps",
+    "The table of final results",
+    "The question the survey tries to answer"
    ],
    "answerIndex": 3,
    "explanation": "Framing the core question early gives the audience context for results.",
@@ -61,10 +61,10 @@
    "difficulty": 2,
    "prompt": "In an astronomy journal paper, where should you report uncertainty bars and measurement errors alongside calculated stellar distances?",
    "options": [
-    "Results and figures",
-    "Hidden strictly inside an unrelated email to the editor",
-    "Only in the personal acknowledgments at the very end",
-    "Omitted whenever the numbers look slightly messy"
+    "In the results and figures",
+    "In the title and the introduction",
+    "In the acknowledgments section",
+    "In the list of cited references"
    ],
    "answerIndex": 0,
    "explanation": "Reporting uncertainties lets readers judge the strength of your findings.",
@@ -78,10 +78,10 @@
    "difficulty": 2,
    "prompt": "As principal investigator leading a multi-institution observing run, what is your key responsibility before the night begins?",
    "options": [
-    "Leave the entire team with zero written observing plan",
-    "Cancel all target priority lists without warning anyone",
-    "Ignore weather forecasts until the telescope dome opens",
-    "Assign clear roles"
+    "Reduce all the data from earlier nights",
+    "Write the first draft of the final paper",
+    "Let each team choose its own targets",
+    "Assign each team member a clear role"
    ],
    "answerIndex": 3,
    "explanation": "Clear role assignments and backup target lists maximize limited observing time.",
@@ -95,10 +95,10 @@
    "difficulty": 3,
    "prompt": "While directing a scientific data team, two researchers disagree on which calibration pipeline to adopt. How should you resolve it?",
    "options": [
-    "Choose whichever researcher spoke loudest in the meeting",
-    "Benchmark both",
-    "Delete both pipelines and start writing from scratch",
-    "Flip a coin without reviewing any real output images"
+    "Use the one that the senior person prefers",
+    "Test both on the same reference data",
+    "Let each of them use their own pipeline",
+    "Pick the one that runs fastest"
    ],
    "answerIndex": 1,
    "explanation": "Objective testing on known reference data resolves technical disagreements fairly.",
@@ -112,9 +112,9 @@
    "difficulty": 1,
    "prompt": "In Python, which library is most widely used by astronomers to handle FITS files, coordinates, and physical units?",
    "options": [
-    "pygame for rendering simple arcade video games",
-    "tkinter for drawing basic desktop button windows",
-    "sqlite3 for managing local contact address books",
+    "scipy",
+    "matplotlib",
+    "seaborn",
     "astropy"
    ],
    "answerIndex": 3,
@@ -129,10 +129,10 @@
    "difficulty": 2,
    "prompt": "You need to perform fast element-wise math on a two-dimensional array representing a telescope image in Python. Which library fits best?",
    "options": [
-    "turtle for drawing geometric shapes step by step",
-    "csv for reading simple comma-separated address lists",
+    "csv",
+    "Matplotlib",
     "NumPy",
-    "random for picking single numbers from a short hat"
+    "Requests"
    ],
    "answerIndex": 2,
    "explanation": "NumPy enables vectorized numerical operations on large multi-dimensional arrays.",
@@ -146,10 +146,10 @@
    "difficulty": 2,
    "prompt": "In MATLAB, which command computes the Fast Fourier Transform to search for periodic signals in a time series?",
    "options": [
-    "plot3 for drawing static three-dimensional curves",
+    "diff",
     "fft",
-    "disp for printing plain text labels on the console",
-    "clear for deleting all saved workspace variables"
+    "conv",
+    "sort"
    ],
    "answerIndex": 1,
    "explanation": "fft transforms time-domain data into frequency components.",
@@ -163,10 +163,10 @@
    "difficulty": 3,
    "prompt": "You want to quickly inspect the distribution of measured star magnitudes inside MATLAB. Which plotting function works well?",
    "options": [
-    "xlabel to add a text caption below the horizontal axis",
+    "plot3",
     "histogram",
-    "legend to list curve names inside a corner box",
-    "save to write workspace arrays into a binary file"
+    "polarplot",
+    "surf"
    ],
    "answerIndex": 1,
    "explanation": "histogram visualizes frequency distributions of numerical arrays.",
@@ -180,10 +180,10 @@
    "difficulty": 1,
    "prompt": "What physical process powers the core of a main-sequence star like the Sun?",
    "options": [
-    "Chemical combustion of solid carbon coal deposits",
-    "Gravitational friction between orbiting rocky moons",
+    "Chemical burning",
+    "Nuclear fission",
     "Nuclear fusion",
-    "Electrical discharge flashing between nearby clouds"
+    "Radioactive decay"
    ],
    "answerIndex": 2,
    "explanation": "Nuclear fusion converts hydrogen into helium, releasing vast energy.",
@@ -197,10 +197,10 @@
    "difficulty": 2,
    "prompt": "As a distant galaxy moves rapidly away from Earth, how does its emitted light spectrum shift?",
    "options": [
-    "Toward longer wavelengths",
-    "Toward much shorter high-energy gamma wavelengths",
-    "Toward pure white with zero dark absorption lines",
-    "It stops traveling forward through empty space completely"
+    "It shifts toward longer wavelengths",
+    "It shifts toward shorter wavelengths",
+    "It keeps the same wavelengths",
+    "It spreads evenly both ways"
    ],
    "answerIndex": 0,
    "explanation": "Cosmic expansion stretches light toward the red end of the spectrum.",
@@ -215,9 +215,9 @@
    "prompt": "If a star's parallax angle is cut in half, what happens to its calculated distance from Earth?",
    "options": [
     "It doubles",
-    "It drops to exactly half of the original distance",
-    "It stays completely unchanged regardless of the angle",
-    "It increases by a factor of one hundred immediately"
+    "It halves",
+    "It stays the same",
+    "It quadruples"
    ],
    "answerIndex": 0,
    "explanation": "Distance is inversely proportional to parallax angle.",
@@ -231,10 +231,10 @@
    "difficulty": 3,
    "prompt": "You need to convert a right ascension coordinate measured in hours into degrees. How many degrees correspond to 1 hour?",
    "options": [
-    "30 degrees by doubling a full hour on a clock face",
+    "30 degrees",
     "15 degrees",
-    "60 degrees by matching minutes inside one hour",
-    "1 degree because sky maps never rotate with Earth"
+    "60 degrees",
+    "24 degrees"
    ],
    "answerIndex": 1,
    "explanation": "A full 360-degree circle divided by 24 hours equals 15 degrees per hour.",
@@ -248,10 +248,10 @@
    "difficulty": 1,
    "prompt": "You read a telescope proposal review stating the target has 'insufficient signal-to-noise ratio.' What does this imply?",
    "options": [
-    "The telescope mirror is too large to fit the dome",
-    "The target star is moving straight toward the office",
-    "Too faint or noisy",
-    "The proposal text used the wrong margin width setting"
+    "The target is too bright for the camera",
+    "The target is too close to the horizon",
+    "The target is too faint against the noise",
+    "The target is moving too fast to track"
    ],
    "answerIndex": 2,
    "explanation": "Low signal-to-noise means the faint signal cannot be reliably separated from noise.",
@@ -265,10 +265,10 @@
    "difficulty": 2,
    "prompt": "A paper abstract mentions using 'spectroscopy' to study an exoplanet atmosphere. What information does spectroscopy reveal?",
    "options": [
-    "Chemical composition",
-    "Exact price of the rocket used to launch the craft",
-    "Total number of scientists working inside the building",
-    "Color of the painted exterior panels on the satellite"
+    "Which gases it contains",
+    "How many moons it has",
+    "How old the planet is",
+    "How far away the star is"
    ],
    "answerIndex": 0,
    "explanation": "Spectral absorption lines identify elements and molecules present.",

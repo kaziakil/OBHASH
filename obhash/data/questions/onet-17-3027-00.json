@@ -10,9 +10,9 @@
    "difficulty": 2,
    "prompt": "When bolting a flanged pipe together, what tightening pattern prevents uneven gasket pressure?",
    "options": [
-    "Tighten one bolt all the way down first, then move clockwise around the circle",
-    "Leave half the bolts finger-tight until the pipe starts leaking during testing",
-    "Use an impact wrench on the top two bolts only to save assembly time",
+    "Clockwise, one full turn each",
+    "Top bolts first, then bottom",
+    "One side first, then the other",
     "Crisscross or star pattern"
    ],
    "answerIndex": 3,
@@ -27,10 +27,10 @@
    "difficulty": 3,
    "prompt": "Before pressing a metal bearing into a housing, what should you check?",
    "options": [
-    "The paint color on the outside wall of the assembly building",
-    "Whether the shipping box has a barcode printed on the bottom flap",
+    "Running speed and noise level",
+    "Oil temperature and pressure",
     "Cleanliness and fit dimensions",
-    "The weight of the wooden pallet sitting near the loading dock door"
+    "Vibration and heat under load"
    ],
    "answerIndex": 2,
    "explanation": "Clean surfaces and proper tolerances prevent scoring and binding during pressing.",
@@ -44,10 +44,10 @@
    "difficulty": 1,
    "prompt": "On a mechanical drawing, what does a hidden line (short dashes) represent?",
    "options": [
-    "Features blocked from view",
-    "The outer edge of the sheet where the paper should be trimmed with scissors",
-    "A bolt hole that must be filled with welding rod before final painting",
-    "The suggested walking path around the machine during maintenance checks"
+    "Edges or features blocked from view",
+    "Center of a round hole or shaft",
+    "Path where a section is cut",
+    "Limits of a part's movement"
    ],
    "answerIndex": 0,
    "explanation": "Dashed hidden lines show internal edges or features not directly visible.",
@@ -61,10 +61,10 @@
    "difficulty": 2,
    "prompt": "A specification calls for a hole diameter of 10.0 mm plus or minus 0.1 mm. Which size passes?",
    "options": [
-    "10.25 mm diameter because extra clearance always makes bolts slide easier",
-    "9.75 mm diameter since smaller holes hold metal shafts more tightly",
+    "10.15 mm diameter",
+    "9.85 mm diameter",
     "10.05 mm diameter",
-    "10.50 mm diameter because the tolerance allows half a millimeter extra"
+    "10.20 mm diameter"
    ],
    "answerIndex": 2,
    "explanation": "The acceptable range is 9.9 mm to 10.1 mm, so 10.05 mm passes.",
@@ -78,9 +78,9 @@
    "difficulty": 2,
    "prompt": "You are estimating materials for 20 metal brackets. Each bracket needs 0.5 meters of steel bar. What is the minimum base length needed?",
    "options": [
-    "5 meters because two brackets always share the exact same single cut",
-    "20 meters since every bracket requires one full meter of extra steel",
-    "2 meters because the steel bar can be stretched thinner on the press",
+    "5 meters before waste",
+    "20 meters before waste",
+    "40 meters before waste",
     "10 meters before waste"
    ],
    "answerIndex": 3,
@@ -95,9 +95,9 @@
    "difficulty": 3,
    "prompt": "When estimating machining time for a new batch of parts, what should you remember to include?",
    "options": [
-    "Only the number of minutes the shop radio stays on during the shift",
-    "The time it takes to drive from your house to the factory parking lot",
-    "The estimated cost of repainting the break room walls next summer",
+    "Delivery and invoice time",
+    "Design and drawing time",
+    "Sales and quoting time",
     "Setup and tool change time"
    ],
    "answerIndex": 3,
@@ -129,10 +129,10 @@
    "difficulty": 2,
    "prompt": "In Excel, you want to highlight all test readings above 100 in red automatically. Which feature helps?",
    "options": [
-    "Spell check because it flags numbers that look too large for the column",
+    "Data validation",
     "Conditional formatting",
-    "Print area because it hides all numbers that are less than one hundred",
-    "Freeze panes because it locks the red background color onto the first row"
+    "Number formatting",
+    "Sort and filter"
    ],
    "answerIndex": 1,
    "explanation": "Conditional formatting changes cell appearance automatically based on value rules.",
@@ -147,9 +147,9 @@
    "prompt": "In SolidWorks, what is the first step to create a simple 3D block?",
    "options": [
     "Create a 2D sketch on a plane",
-    "Export the blank empty workspace directly as a finished PDF drawing file",
-    "Delete the origin point so the software does not constrain the geometry",
-    "Click print preview to verify the paper size before drawing any lines"
+    "Add a fillet to the block edges",
+    "Insert the block into an assembly",
+    "Make a drawing with three views"
    ],
    "answerIndex": 0,
    "explanation": "Every solid base feature starts from a 2D sketch on a plane or face.",
@@ -163,10 +163,10 @@
    "difficulty": 3,
    "prompt": "In SolidWorks, why should you fully define a 2D sketch with dimensions and relations?",
    "options": [
-    "To make the computer graphics card render brighter colors on the screen",
-    "Because blue lines cannot be saved onto a USB flash drive or network folder",
+    "So the file opens faster",
+    "So the part gets a material",
     "So geometry stays predictable",
-    "To reduce the total weight of the physical steel part after machining"
+    "So the sketch turns into 3D"
    ],
    "answerIndex": 2,
    "explanation": "Fully defined sketches prevent unintended shifts when you update dimensions.",
@@ -181,9 +181,9 @@
    "prompt": "A steel shaft bends slightly under load in a prototype test. What simple change increases stiffness most?",
    "options": [
     "Increase shaft diameter",
-    "Paint the shaft with a thicker layer of gloss enamel before retesting",
-    "Wrap the center of the shaft tightly with standard black electrical tape",
-    "Polish the outside surface until it looks like a bright mirror finish"
+    "Increase shaft surface hardness",
+    "Increase shaft length slightly",
+    "Increase shaft turning speed"
    ],
    "answerIndex": 0,
    "explanation": "Increasing diameter greatly raises a shaft's moment of inertia and stiffness.",
@@ -197,10 +197,10 @@
    "difficulty": 2,
    "prompt": "Why should you chamfer or fillet a sharp inside corner on a loaded machined bracket?",
    "options": [
-    "To make the bracket heavier so it does not vibrate on the workbench",
-    "Reduce stress concentration",
-    "To hide the tool marks left behind by a worn-out cutting insert",
-    "To make the part harder to measure with a standard pair of calipers"
+    "To increase surface hardness",
+    "To reduce stress concentration",
+    "To raise the metal's melting point",
+    "To make the bracket more flexible"
    ],
    "answerIndex": 1,
    "explanation": "Rounded fillets spread mechanical stress and help prevent fatigue cracks.",
@@ -214,10 +214,10 @@
    "difficulty": 2,
    "prompt": "A drawing note reads: \"Break all sharp edges.\" What does this mean for the machinist?",
    "options": [
-    "Bend the metal part in half until it snaps cleanly along the center line",
+    "Cut a deep groove at each edge",
     "Lightly remove sharp burrs",
-    "Drill a new hole through every corner so cables can pass through easily",
-    "Strike each edge with a hammer to flatten the entire sheet metal flange"
+    "Snap off the outer corners",
+    "Polish every flat face smooth"
    ],
    "answerIndex": 1,
    "explanation": "Breaking edges means removing sharp burrs for safe handling and proper fit.",
@@ -248,10 +248,10 @@
    "difficulty": 1,
    "prompt": "When testing a rebuilt gearbox, you hear a loud rhythmic knocking noise. What should you do?",
    "options": [
-    "Stop test and inspect gears",
-    "Run the gearbox at double speed to see if the knocking sound goes away",
-    "Turn up the music in the shop so the knocking noise is less distracting",
-    "Pour extra water inside the oil fill plug to cool down the knocking gears"
+    "Stop the test and inspect the gears",
+    "Finish the test and note the noise",
+    "Lower the load and keep the test going",
+    "Add more oil while the gearbox runs"
    ],
    "answerIndex": 0,
    "explanation": "Stopping the test prevents severe gear damage while you diagnose the fault.",
@@ -265,9 +265,9 @@
    "difficulty": 2,
    "prompt": "After assembling a hydraulic test rig, what should you check before running full pressure?",
    "options": [
-    "Whether the floor paint matches the color of the hydraulic hose covers",
-    "The serial number of the office printer used to print the test sheet",
-    "If the shipping crate outside is already stacked neatly on the trailer",
+    "Top speed of the cylinder at full load",
+    "Oil temperature after an hour of use",
+    "Holding force at the highest pressure",
     "Leaks and fittings at low pressure"
    ],
    "answerIndex": 3,

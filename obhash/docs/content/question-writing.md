@@ -9,6 +9,7 @@ Questions are written by an AI outside the app, such as Gemini or Claude Code, c
 The app uses 18 questions a form, with its own points. A file has 20, so `scripts/question-set.mjs` picks 18 by rule:
 
 - The role's 2 least important skills keep 1 multiple-choice question each: the one closest to normal work (difficulty 2). The other 6 skills keep both.
+- Each question keeps its difficulty. The re-test is written with the same mix, so both tests are equally hard.
 - The 3 short answers and the practical task all stay. Their checklist becomes the scoring notes (`rubric`).
 - Points follow the app: 1 for multiple choice, 2 for a short answer, 4 for the practical task. The points in the files are not used.
 
@@ -55,3 +56,21 @@ Roles with fewer than 8 skills have fewer multiple-choice questions. When a role
 - Do not depend on one country's laws, prices or brands.
 - For health, safety, legal and electrical roles, use only widely accepted practice. Leave out doses, limits and rules that differ by place. A person who does that job should check these sets, and `reviewed` stays `false` until they do.
 - Write everything yourself. Do not copy from exams, courses or roadmap.sh.
+
+## To check by a person
+
+On 25 Dec 2026 an AI rewrote the answer options of 765 questions, because the length gave the answer away. Read a sample. These ones need someone who knows the job:
+
+| Question | Doubt |
+|---|---|
+| `onet-17-2171-00-02` | Gas enters a well: our answer is to control it and raise the mud weight. In practice the well is shut in first |
+| `onet-17-2131-00-04` | The question only suggests that Adhesive A gives off fewer VOCs |
+| `onet-17-2199-07-15` | Dirty fiber ends are likely, but nothing in the question points to them |
+| `onet-17-3024-00-12` | We changed the question, so that an inspection is right and the motor need not stop at once |
+| `onet-17-3028-00-14` | Runout only comes close to concentricity |
+| `onet-17-3029-01-06` | Insulation also changes the real temperature, not only the reading |
+| `onet-19-1022-00-05` | One strain can sometimes show two colony shapes, without contamination |
+| `onet-19-1029-01-05` | Leaving the sample out is right only after a technical failure |
+| `onet-19-1029-03-15` | A variant that healthy people share is likely harmless, not surely |
+| `onet-19-1031-02-10` | The review that is needed depends on the law of the place |
+| `onet-19-2032-00-05` and `onet-19-2041-01-04` | Is our answer the only good one? |

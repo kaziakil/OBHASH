@@ -10,10 +10,10 @@
    "difficulty": 2,
    "prompt": "During a rooftop solar site audit, a tree casts shade on the south side at 3 PM. What should you record?",
    "options": [
-    "Shade angle and time",
-    "Take one photo of the roof from the street and move on",
-    "Record only the peak summer noon sun angle across the site",
-    "Note the tree height without checking where its shadow falls"
+    "Shade angle and time of day",
+    "Tree species and trunk width",
+    "Noon sun angle and roof age",
+    "Roof area and panel count"
    ],
    "answerIndex": 0,
    "explanation": "Logging the shade angle and time helps model exact daily energy losses.",
@@ -61,10 +61,10 @@
    "difficulty": 2,
    "prompt": "A solar project schedule shows the roof repair will finish two weeks late. How should you update the work plan?",
    "options": [
-    "Shift racking and panel dates",
-    "Keep the original panel install date and hope the crew finishes early",
-    "Cancel the electrical inspection to make up the two lost weeks",
-    "Install the inverters on the unsealed roof while repairs continue"
+    "Shift the racking and panel dates",
+    "Shift only the final inspection date",
+    "Keep the dates and add more installers",
+    "Move the panel work before the roof"
    ],
    "answerIndex": 0,
    "explanation": "Racking and panels depend on a completed roof, so downstream tasks must shift.",
@@ -78,10 +78,10 @@
    "difficulty": 2,
    "prompt": "A client wants a small off-grid solar system for a remote cabin. Which component stores power for night use?",
    "options": [
-    "Battery bank",
-    "A standard grid-tie string inverter connected to no external storage",
-    "An automatic transfer switch linked only to a backup wind gauge",
-    "A rooftop weather station that logs ambient temperature every hour"
+    "The battery bank",
+    "The inverter",
+    "The solar array",
+    "The main fuse"
    ],
    "answerIndex": 0,
    "explanation": "Off-grid systems need batteries to hold daytime solar energy for nighttime loads.",
@@ -95,10 +95,10 @@
    "difficulty": 3,
    "prompt": "You are designing a solar thermal water heating system for a hotel. What is the primary purpose of the collector?",
    "options": [
-    "Convert sunlight directly into high-voltage alternating current",
-    "Store hot water inside an insulated underground concrete tank",
-    "Pump cold city water straight through the building's sprinkler pipes",
-    "Absorb heat into fluid"
+    "Turn sunlight into electric power",
+    "Store hot water for use at night",
+    "Pump cold water around the building",
+    "Absorb solar heat into a fluid"
    ],
    "answerIndex": 3,
    "explanation": "Solar thermal collectors capture sunlight as heat and transfer it to a circulating fluid.",
@@ -129,10 +129,10 @@
    "difficulty": 2,
    "prompt": "You want Excel to flag any solar string producing less than 80% of its target in column D. What tool should you use?",
    "options": [
-    "Sort the entire worksheet alphabetically by the string name column",
+    "Data validation",
     "Conditional formatting",
-    "Hide every row that contains a number below the target threshold",
-    "Merge all cells in column D into a single summary header block"
+    "Freeze panes",
+    "Text to Columns"
    ],
    "answerIndex": 1,
    "explanation": "Conditional formatting automatically highlights cells that meet a set rule.",
@@ -147,9 +147,9 @@
    "prompt": "In Autodesk AutoCAD, you want to keep solar panels, wiring, and roof outlines easy to toggle on and off. What should you use?",
    "options": [
     "Separate layers",
-    "Draw every panel, wire, and wall on Layer 0 in one color",
-    "Explode every panel block into individual lines before saving",
-    "Paste the electrical wiring layout as a flat screenshot image"
+    "Separate line types",
+    "Separate colors",
+    "Separate text styles"
    ],
    "answerIndex": 0,
    "explanation": "Using separate layers lets drafters control visibility and editing cleanly.",
@@ -163,10 +163,10 @@
    "difficulty": 3,
    "prompt": "You need to place 40 identical solar panel symbols in a neat rooftop grid in AutoCAD. Which command saves the most time?",
    "options": [
-    "Draw each individual panel rectangle one at a time using LINE",
-    "Copy and rotate each panel manually with approximate eye alignment",
+    "OFFSET",
+    "MIRROR",
     "ARRAY",
-    "Use STRETCH repeatedly until the outline resembles a solar panel"
+    "STRETCH"
    ],
    "answerIndex": 2,
    "explanation": "ARRAY creates evenly spaced rows and columns of identical objects instantly.",
@@ -180,10 +180,10 @@
    "difficulty": 1,
    "prompt": "A roof array has high wind uplift risk in coastal areas. Which engineering factor is most critical for the mounting design?",
    "options": [
-    "Choose darker colored panel frames to blend with the shingles",
-    "Increase the DC cable gauge size to reduce voltage drop",
+    "Panel tilt for the best summer output",
+    "Cable size and voltage drop",
     "Structural load and anchoring",
-    "Add extra monitoring sensors inside the main utility meter box"
+    "Inverter rating and cooling"
    ],
    "answerIndex": 2,
    "explanation": "Proper anchoring prevents wind forces from lifting the array off the roof.",
@@ -197,10 +197,10 @@
    "difficulty": 2,
    "prompt": "Why are multiple solar panels often wired in series into a string?",
    "options": [
-    "Lower the total voltage so it stays near a single panel level",
-    "Raise system voltage",
-    "Bypass the inverter and feed DC power straight to wall outlets",
-    "Ensure one shaded panel never affects current in the other panels"
+    "Raise the string current",
+    "Raise the total string voltage",
+    "Stop losses from shade",
+    "Give each panel its own circuit"
    ],
    "answerIndex": 1,
    "explanation": "Series wiring adds the voltages of the panels while keeping current the same.",
@@ -214,13 +214,13 @@
    "difficulty": 2,
    "prompt": "A project brief states the inverter must operate in ambient temperatures from minus 10 C to 45 C. The site reaches 50 C in summer. What does this mean?",
    "options": [
-    "The inverter will double its efficiency during peak summer heat",
-    "The solar panels must be wired in reverse polarity for summer",
-    "Output may derate or shut down",
-    "No ventilation or shade is needed around the inverter cabinet"
+    "Output will rise with the extra heat",
+    "Output will stay at the full rated level",
+    "Output may drop or the unit may shut down",
+    "Output will only be affected in winter"
    ],
    "answerIndex": 2,
-   "explanation": "Operating above the rated temperature limit can trigger derating or protective shutdown.",
+   "explanation": "Operating above the rated temperature limit can make the inverter reduce its output (derating) or shut down to protect itself.",
    "points": 1
   },
   {
@@ -231,9 +231,9 @@
    "difficulty": 3,
    "prompt": "A site audit report notes the main roof beam spacing is wider than allowed by the racking manual. What action follows?",
    "options": [
-    "Install the racking anyway using shorter self-tapping wood screws",
-    "Reduce the number of electrical conduits attached to the wall",
-    "Ignore the manual because the panels weigh less than heavy snow",
+    "Fit longer screws at each roof beam",
+    "Use the widest spacing in the manual",
+    "Tighten the rail bolts past the listed torque",
     "Check with a structural engineer"
    ],
    "answerIndex": 3,
@@ -248,10 +248,10 @@
    "difficulty": 1,
    "prompt": "A junior installer asks why DC disconnects must be clearly labeled near the inverter. What should you explain?",
    "options": [
-    "Labels help the utility meter spin faster during sunny afternoons",
-    "They are required solely to improve the building's resale appearance",
-    "Clear labels allow technicians to bypass grounding during maintenance",
-    "Safe emergency shutdown"
+    "For correct energy metering",
+    "For better inverter cooling",
+    "For higher system voltage",
+    "For safe emergency shutdown"
    ],
    "answerIndex": 3,
    "explanation": "Clear labeling lets workers and responders quickly isolate DC power in an emergency.",
@@ -265,10 +265,10 @@
    "difficulty": 2,
    "prompt": "A technician reports that one inverter string shows zero current while voltage looks normal. What is the best guidance?",
    "options": [
-    "Replace every solar panel on that roof face right away",
-    "Turn off the main building breaker and leave the string uninspected",
-    "Check fuses and connections",
-    "Reprogram the monitoring dashboard to hide the zero current alert"
+    "Clean the panels on that string",
+    "Wait for stronger sunlight and read again",
+    "Check the fuses and connections",
+    "Replace the inverter under warranty"
    ],
    "answerIndex": 2,
    "explanation": "Normal voltage with zero current usually points to an open circuit, blown fuse, or loose connector.",

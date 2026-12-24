@@ -6,6 +6,7 @@ import { NEMOTRON, pickModel } from "@/lib/ai/rate-limit";
 import { logAiRequest } from "@/lib/ai/request-log";
 import { concernIn } from "@/lib/ai/safety";
 import { countedQuestions } from "@/lib/assessment/blind-check";
+import { afterFailure, askNext, failures, notTheAnswer, TOGETHER_TRIES } from "@/lib/assessment/marking-rules";
 import { FORM_SIZE } from "@/lib/assessment/plan";
 import { fullQuestions } from "@/lib/assessment/server";
 import { forMarking, MARKING_RULES, markingPrompt, markingTokens, readMarks, rubricPoints, type ToMark } from "@/lib/assessment/written";
@@ -14,7 +15,7 @@ import { startLessons } from "@/lib/path/server";
 import type { SavedResults } from "@/lib/profile/schema";
 import { db } from "@/lib/prisma";
 import { saveTestResult } from "@/lib/profile/server";
-import { addMarks, leaveOut, notMarked, SCORING_VERSION, scoreSheet, startSheet, type ScoreSheet } from "@/lib/scoring";
+import { addMarks, countLeftOut, leaveOut, notMarked, SCORING_VERSION, scoreSheet, startSheet, type ScoreSheet } from "@/lib/scoring";
 import type { AssessmentAnswers, AssessmentResult, Question } from "@/store/types";
 
 // Marks the written answers of a submitted test. The AI only says which points of the scoring notes an answer covers and
@@ -33,14 +34,13 @@ const RUN_REQUESTS = 2;
 /** Longer than a run, so two runs never mark the same test. After it, another run takes over from one that died. */
 const LEASE_MS = 70_000;
 const RETRY_BUSY_MS = 15_000;
-const RETRY_FAILED_MS = 30_000;
-/** After this many replies without one usable decision, the answers still open are left out of the score. Failed requests don't count. */
+/** After this many replies without one usable decision, the answers still open are left out of the score. Failed requests are counted for each answer (marking-rules.ts). */
 const MAX_UNUSABLE = 6;
 
 /** names: taken out of the answers before an AI sees them */
 export type Marker = { userId: string; learnerId: string; names: string[] };
 
-/** One request for all these answers. "busy": no model was free. "failed": the request did not work. */
+/** One request for all these answers. "busy": no model was free, or it was not the answers' fault. "failed": the request did not work. */
 async function askMarks(asked: ToMark[], userId: string, waitMs: number): Promise<Record<string, boolean[]> | "busy" | "failed"> {
   if (!(await pickModel([MODEL], waitMs))) return "busy";
   const call = { feature: "test_marking", userId, requestedModel: MODEL, startedAt: Date.now() } as const;
@@ -56,7 +56,7 @@ async function askMarks(asked: ToMark[], userId: string, waitMs: number): Promis
   } catch (error) {
     logAiError("[assessment] marking", error);
     logAiRequest({ ...call, status: "error", error });
-    return "failed";
+    return notTheAnswer(error) ? "busy" : "failed";
   }
 }
 
@@ -95,7 +95,8 @@ export async function markSession(id: string, who: Marker): Promise<void> {
     // A question that was deleted meanwhile has no scoring notes left to mark against.
     sheet = leaveOut(sheet, notMarked(sheet).filter((q) => !questions.has(q)));
     for (let sent = 0; notMarked(sheet).length; ) {
-      const asked = notMarked(sheet).map((q): ToMark => ({
+      const ids = askNext(sheet, notMarked(sheet)), alone = ids.some((q) => failures(sheet, q) >= TOGETHER_TRIES);
+      const asked = ids.map((q): ToMark => ({
         id: q, prompt: questions.get(q)!.prompt, points: rubricPoints(q, questions.get(q)!.rubric ?? ""),
         answer: forMarking(textForAi(String(answers[q]), who.names)),
       }));
@@ -105,12 +106,22 @@ export async function markSession(id: string, who: Marker): Promise<void> {
 
       const left = end - Date.now() - REQUEST_MS;
       const marks = left < 0 || sent++ >= RUN_REQUESTS ? "busy" : await askMarks(asked, who.userId, Math.min(left, RETRY_BUSY_MS));
-      if (marks === "busy" || marks === "failed") {
-        await db().testSession.updateMany({ where: waiting, data: { sheet: json(sheet), markTries: tries, markAfter: later(marks === "busy" ? RETRY_BUSY_MS : RETRY_FAILED_MS) } });
+      const unusable = typeof marks === "object" && !Object.keys(marks).length;
+      let pauseMs = marks === "busy" ? RETRY_BUSY_MS : 0;
+      // Once answers are asked about one at a time, an unusable reply is also that answer's own failure.
+      if (marks === "failed" || (alone && unusable)) {
+        const after = afterFailure(sheet, ids);
+        // Left out, never a zero: nobody has judged this answer.
+        sheet = leaveOut(after.sheet, after.giveUp);
+        if (!after.giveUp.length) pauseMs = after.pauseMs;
+      }
+      if (pauseMs) {
+        await db().testSession.updateMany({ where: waiting, data: { sheet: json(sheet), markTries: tries, markAfter: later(pauseMs) } });
         return;
       }
+      if (typeof marks === "string") continue;
       sheet = addMarks(sheet, marks);
-      if (!Object.keys(marks).length && ++tries >= MAX_UNUSABLE) sheet = leaveOut(sheet, notMarked(sheet));
+      if (unusable && !alone && ++tries >= MAX_UNUSABLE) sheet = leaveOut(sheet, notMarked(sheet));
     }
 
     const replace = await mayReplace(s);
@@ -139,6 +150,20 @@ export function resultOf(s: { form: string; submittedAt: Date | null; answers: u
 /** The learner's submitted tests that still wait for marks */
 export const waitingTests = (learnerId: string) =>
   db().testSession.findMany({ where: { learnerId, marking: "waiting" }, orderBy: { submittedAt: "asc" }, select: { id: true, roleId: true, form: true } });
+
+/** For each saved result that has any: how many answers were left out of its score. The learner is told, as nobody judged those. */
+export async function leftOutAnswers(learnerId: string, results: SavedResults): Promise<Record<string, { A?: number; B?: number }>> {
+  const found: Record<string, { A?: number; B?: number }> = {};
+  const sittings = await db().testSession.findMany({ where: { learnerId, marking: "done" }, select: { roleId: true, form: true, submittedAt: true, sheet: true } });
+  for (const { roleId, form, submittedAt, sheet } of sittings) {
+    const result = results[roleId]?.[form === "A" ? "baseline" : "reassessment"];
+    // An older sitting whose result was replaced says nothing about the saved one.
+    if (!sheet || !submittedAt || !result || Math.abs(submittedAt.getTime() - Date.parse(result.takenAt)) > 60_000) continue;
+    const count = countLeftOut(sheet as unknown as ScoreSheet);
+    if (count) found[roleId] = { ...found[roleId], [form]: count };
+  }
+  return found;
+}
 
 type Tx = Prisma.TransactionClient;
 

@@ -10,10 +10,10 @@
    "difficulty": 2,
    "prompt": "A rancher wants to restore degraded grassland while maintaining seasonal cattle income. What should guide the conservation plan first?",
    "options": [
-    "A standard template copied from an unrelated coastal wetland",
-    "Selling all grazing land to a commercial housing developer",
-    "Removing every native grass species before the spring rain",
-    "Landowner goals"
+    "The number of cattle the neighbors keep",
+    "The plan used on a nearby ranch",
+    "The seed mix with the lowest price",
+    "The landowner's own goals for the land"
    ],
    "answerIndex": 3,
    "explanation": "Aligning restoration with landowner goals keeps the plan practical and sustainable.",
@@ -27,10 +27,10 @@
    "difficulty": 3,
    "prompt": "After a severe drought, you plan a multi-year rangeland recovery program. Which indicator best shows soil health is improving?",
    "options": [
-    "Higher vehicle traffic crossing the unpaved pasture roads",
-    "Increasing ground cover",
-    "Fewer deep-rooted native plants surviving each summer season",
-    "More bare compacted dirt patches around every water trough"
+    "More cattle grazing on each hectare",
+    "More plant cover on the ground",
+    "More annual weeds after each rain",
+    "More runoff into the stock ponds"
    ],
    "answerIndex": 1,
    "explanation": "Growing vegetative cover protects topsoil and improves water infiltration.",
@@ -44,10 +44,10 @@
    "difficulty": 1,
    "prompt": "You are studying rotational grazing to see how it affects pasture regrowth. Which measurement gives the most direct feedback?",
    "options": [
-    "The brand name of the pickup truck used for inspections",
-    "Residual forage height",
-    "The average air temperature inside the main ranch office",
-    "The total number of fence posts painted white last year"
+    "Daily weight gain of the cattle",
+    "Height of the forage left after grazing",
+    "Number of paddocks in the rotation",
+    "Total rainfall during the season"
    ],
    "answerIndex": 1,
    "explanation": "Measuring leftover plant height indicates whether grasses can recover quickly.",
@@ -61,10 +61,10 @@
    "difficulty": 2,
    "prompt": "When researching livestock numbers for a dry summer pasture, why track grazing patterns around water points?",
    "options": [
-    "To make sure cattle stand in one small area all season",
-    "Spot uneven use",
-    "To ignore all forage located more than fifty meters away",
-    "To replace the need for monitoring actual rainfall amounts"
+    "To check whether the water is safe to drink",
+    "To spot uneven use of the pasture",
+    "To estimate the rainfall for the season",
+    "To measure how much each animal drinks"
    ],
    "answerIndex": 1,
    "explanation": "Animals often overgraze near water, hiding underused forage farther away.",
@@ -78,10 +78,10 @@
    "difficulty": 2,
    "prompt": "You must develop a long-term plan to maintain vegetation for wildlife and hiking on non-grazed rangeland. What is the priority?",
    "options": [
-    "Grade the entire trail network down to flat bare gravel",
-    "Remove all native shrubs to improve long-distance views",
-    "Apply heavy nitrogen fertilizer across every rocky ridge",
-    "Control invasive weeds"
+    "Open more trails in the quietest areas",
+    "Clear native shrubs to widen the views",
+    "Fertilize the whole area every spring",
+    "Control the spread of invasive weeds"
    ],
    "answerIndex": 3,
    "explanation": "Managing invasive species protects native biodiversity and soil stability.",
@@ -95,10 +95,10 @@
    "difficulty": 3,
    "prompt": "A renewable resource management plan balances timber, forage, and watershed protection. Why build in periodic reviews?",
    "options": [
-    "Adapt to conditions",
-    "To ensure the plan never changes even during multi-year droughts",
-    "To avoid speaking with landowners or local community partners",
-    "To double the paperwork required for every field inspection"
+    "To adjust the plan as conditions change",
+    "To restart the plan with new goals each year",
+    "To show that the first plan was correct",
+    "To raise the timber harvest at each review"
    ],
    "answerIndex": 0,
    "explanation": "Regular reviews allow managers to adjust practices as climate and ecosystems shift.",
@@ -112,10 +112,10 @@
    "difficulty": 1,
    "prompt": "In rangeland ecology, why are deep-rooted perennial grasses valuable during dry spells?",
    "options": [
-    "They require daily artificial watering from metal pipes",
-    "Access deeper moisture",
-    "They completely block rainwater from entering the topsoil",
-    "They prevent all soil microbes from surviving underground"
+    "They store water in their leaves",
+    "They reach moisture deep in the soil",
+    "They finish growing in a single season",
+    "They need no water once established"
    ],
    "answerIndex": 1,
    "explanation": "Deep roots reach subsurface water and stabilize soil against erosion.",
@@ -129,10 +129,10 @@
    "difficulty": 2,
    "prompt": "What happens to a grassland ecosystem when heavy grazing prevents dominant grasses from setting seed for years?",
    "options": [
-    "Native grasses decline",
-    "Soil organic matter doubles every single winter season",
-    "Total annual rainfall increases dramatically over the valley",
-    "All invasive weeds die off naturally without any control"
+    "Native grasses weaken and decline",
+    "Native grasses grow back more thickly",
+    "Shrubs and weeds lose ground to grass",
+    "Soil holds more water after each rain"
    ],
    "answerIndex": 0,
    "explanation": "Without seed production or rest, preferred native plants lose vigor and fade.",
@@ -146,10 +146,10 @@
    "difficulty": 2,
    "prompt": "Before issuing a grazing permit on public land, what should a range manager confirm?",
    "options": [
-    "Whether the applicant owns a bright red barn on the road",
-    "The personal hobbies of the applicant's extended family",
-    "Regulatory compliance",
-    "How many miles the applicant drove to reach the office"
+    "That the applicant has grazed there before",
+    "That the fee is the highest on offer",
+    "That the grazing plan meets legal requirements",
+    "That nearby ranchers have no objection"
    ],
    "answerIndex": 2,
    "explanation": "Verifying compliance with environmental and permit rules prevents legal disputes.",
@@ -163,10 +163,10 @@
    "difficulty": 3,
    "prompt": "A proposed range project crosses a protected seasonal stream corridor. Which official requirement applies?",
    "options": [
-    "Skipping all site visits to save travel fuel this month",
-    "Moving the stream channel with a bulldozer before asking",
-    "Environmental review",
-    "Ignoring local water rules because the stream is narrow"
+    "A livestock health certificate",
+    "A signed letter from neighbors",
+    "An environmental review",
+    "A yearly grazing fee receipt"
    ],
    "answerIndex": 2,
    "explanation": "Environmental assessments ensure management actions meet protection standards.",
@@ -180,13 +180,13 @@
    "difficulty": 1,
    "prompt": "You read a land management directive stating that grazing must be deferred until forage reaches the 'boot stage.' What does this mean?",
    "options": [
-    "Allow animals onto the pasture during the winter freeze",
-    "Remove every fence surrounding the dry southern valley",
-    "Wait for growth",
-    "Replace all native grasses with fast-growing annual crops"
+    "Graze as soon as the first green shoots show",
+    "Wait until the ground is dry enough for boots",
+    "Wait until seed heads are about to emerge",
+    "Wait until the seeds have ripened and dropped"
    ],
    "answerIndex": 2,
-   "explanation": "Deferring grazing until plants mature preserves root reserves and vigor.",
+   "explanation": "At boot stage the seed head is still inside the top leaf sheath, about to emerge. Waiting until then protects root reserves and vigor.",
    "points": 1
   },
   {
@@ -197,10 +197,10 @@
    "difficulty": 2,
    "prompt": "A field manual notes that 'animal unit month' estimates forage consumed by a standard cow-calf pair over one month. Why is this metric useful?",
    "options": [
-    "Measures the exact monetary value of a ranch house",
-    "Predicts the exact date of the first autumn frost",
-    "Tracks the total hours a tractor runs during harvest",
-    "Standardizes stocking"
+    "It shows how fast calves gain weight",
+    "It sets the market price of each animal",
+    "It counts the animals born each month",
+    "It gives a standard unit for stocking"
    ],
    "answerIndex": 3,
    "explanation": "Consistent units let managers balance livestock demand against forage supply.",
@@ -214,10 +214,10 @@
    "difficulty": 2,
    "prompt": "Two neighboring landowners disagree over where shared water access should be placed along a dry ridge. What is your best first step?",
    "options": [
-    "Choose the side of whichever landowner shouted the loudest",
-    "Cancel all water infrastructure projects across the county",
-    "Listen to both",
-    "Decide immediately without visiting the ridge or reviewing maps"
+    "Suggest splitting the distance evenly",
+    "Ask the older landowner to decide",
+    "Listen to both owners' needs and reasons",
+    "Send both of them a copy of the water rules"
    ],
    "answerIndex": 2,
    "explanation": "Active listening uncovers shared interests and builds trust for compromise.",
@@ -231,10 +231,10 @@
    "difficulty": 3,
    "prompt": "During a contentious meeting between ranchers and conservationists, how can you keep mediation constructive?",
    "options": [
-    "Focus on goals",
-    "Encourage personal insults so everyone vents their anger",
-    "End the meeting after five minutes without taking notes",
-    "Force one group to leave the room before voting starts"
+    "Focus the talk on shared goals",
+    "Let the larger group speak first",
+    "Avoid the topics they disagree on",
+    "Ask for an early vote on the main dispute"
    ],
    "answerIndex": 0,
    "explanation": "Centering on shared outcomes like healthy land reduces personal conflict.",
@@ -248,10 +248,10 @@
    "difficulty": 1,
    "prompt": "A landowner asks how to stabilize steep gully banks without spending heavily on concrete. What is practical advice?",
    "options": [
-    "Clear all remaining roots and grass from the gully edge",
-    "Plow straight down the middle of the channel every spring",
-    "Direct all roof runoff straight into the eroded slope",
-    "Establish vegetation"
+    "Fill the gully with loose soil",
+    "Dig the channel deeper and straighter",
+    "Clear the brush from the banks",
+    "Plant native grasses and brush on the banks"
    ],
    "answerIndex": 3,
    "explanation": "Native roots and brush slow water and bind soil affordably.",
@@ -265,10 +265,10 @@
    "difficulty": 2,
    "prompt": "A grazing lessee asks why resting a pasture every third year matters. What is the clearest explanation?",
    "options": [
-    "Plants rebuild roots",
-    "It gives the fence posts extra time to dry out in summer",
-    "It forces wildlife to leave the entire valley permanently",
-    "It guarantees twice as much rainfall during the next year"
+    "It lets the plants rebuild roots",
+    "It lets the soil dry out completely",
+    "It gives time to repair the fences",
+    "It makes the cattle hungrier for grass"
    ],
    "answerIndex": 0,
    "explanation": "Periodic rest restores plant vigor and long-term forage productivity.",

@@ -7,6 +7,7 @@ import { LessonCard } from "@/components/path/lesson-card";
 import { NotOnPath, weeksOf, WritingStatus } from "@/components/path/path-status";
 import { Button, buttonVariants } from "@/components/ui/button";
 import { PageHeader, Stat } from "@/components/app/ui-bits";
+import { GAP_UNDER } from "@/lib/scoring";
 import { useHydrated, useLearnerStore } from "@/store/client/learner-store";
 import { usePath, useRole, useWaitingTests } from "@/store/queries";
 
@@ -66,16 +67,20 @@ export default function PathPage() {
   const done = modules.filter((m) => m.doneAt).length;
   const left = Math.max(0, needed - done);
   const firstOpen = modules.find((m) => !m.doneAt)?.id;
-  const weeks = Math.max(1, ...modules.map((m) => Number(m.week.split("-").pop())));
+  // Closed in the re-assessment: only its finished lessons are still here.
+  const closed = (id: string) => (reassessment?.bySkill[id] ?? 0) >= GAP_UNDER;
+  const noneLeft = !!reassessment && path.skills.every((s) => closed(s.id)) && !path.noLesson.length && !path.hidden.length;
+  const weeks = Math.max(1, ...modules.filter((m) => !closed(m.gapSkillId)).map((m) => Number(m.week.split("-").pop())));
   const noGaps = !path.skills.length && !path.noLesson.length && !path.hidden.length;
   const waiting = path.skills.some((s) => s.state === "writing" || s.state === "tomorrow");
 
   return (
     <div>
       <PageHeader
-        eyebrow={role.data ? `Built from your top gaps · ${role.data.title}` : "Built from your top gaps"}
+        eyebrow={[reassessment ? "The gaps you still have" : "Built from your top gaps", role.data?.title].filter(Boolean).join(" · ")}
         title="Your learning path"
-        intro={noGaps ? "You scored 70 or more on every skill for this role, so there are no gaps to close." + (reassessment || retake ? "" : " The re-assessment is open when you are ready.")
+        intro={noneLeft && !noGaps ? "Your newest scores are 70 or more on every skill for this role, so there are no gaps left. Your finished lessons stay here."
+          : noGaps ? "You scored 70 or more on every skill for this role, so there are no gaps to close." + (reassessment || retake ? "" : " The re-assessment is open when you are ready.")
           : modules.length ? "Open a lesson and read it. If it has a quick check, answer it at the end. Start at the top: your biggest gap comes first." : undefined}
         actions={reassessment
           ? <Link href="/uplift" className={buttonVariants()}>See my uplift report</Link>
@@ -119,7 +124,7 @@ export default function PathPage() {
           return (
             <section key={s.id} aria-labelledby={`skill-${s.id}`} className="border bg-card">
               <header className="flex flex-wrap items-center justify-between gap-2 border-b bg-muted/40 px-4 py-3">
-                <h2 id={`skill-${s.id}`} className="font-heading text-base font-semibold">{weeksOf(items)} · {s.name}</h2>
+                <h2 id={`skill-${s.id}`} className="font-heading text-base font-semibold">{closed(s.id) ? "Gap closed" : weeksOf(items)} · {s.name}</h2>
                 <span className="text-xs text-muted-foreground">{items.filter((m) => m.doneAt).length} of {items.length} done</span>
               </header>
               <ul>{items.map((m) => <LessonCard key={m.id} lesson={m} startOpen={m.id === firstOpen} />)}</ul>

@@ -10,10 +10,10 @@
    "difficulty": 2,
    "prompt": "During a simulated flight test of an aircraft actuator, what should you verify first?",
    "options": [
-    "Response matches command input",
-    "Check the color of the paint on the outer fuselage skin panel",
-    "Record the lunch schedule of the ground crew near the hangar",
-    "Disconnect the safety interlock switch before applying hydraulic power"
+    "Response matches the command input",
+    "Response stays the same for every command",
+    "Response is as fast as it can be",
+    "Response continues after the command stops"
    ],
    "answerIndex": 0,
    "explanation": "Testing confirms the actuator moves accurately and safely when commanded.",
@@ -27,10 +27,10 @@
    "difficulty": 3,
    "prompt": "When testing an avionics power unit under simulated temperature extremes, why is monitoring voltage ripple important?",
    "options": [
-    "Ripple makes the cockpit display screen brighter during night flights",
-    "Higher ripple automatically reduces the total weight of the wiring",
-    "Ensure clean stable power",
-    "Voltage readings are only needed after the plane is retired from service"
+    "To measure the battery charge level",
+    "To measure the chamber temperature",
+    "To make sure the power is clean and stable",
+    "To make sure the cable length is correct"
    ],
    "answerIndex": 2,
    "explanation": "Excessive ripple can cause malfunctions or resets in sensitive avionics.",
@@ -45,9 +45,9 @@
    "prompt": "You are estimating lab hours for testing a new landing gear sensor suite. Which item must be included in the estimate?",
    "options": [
     "Setup, test, and calibration time",
-    "Only the five minutes spent pushing the start button on the rig",
-    "Guess half the time used last year without checking sensor count",
-    "Skip teardown and data analysis because those happen after delivery"
+    "Running time on the test rig only",
+    "Delivery time for the aircraft",
+    "Training time for the pilots"
    ],
    "answerIndex": 0,
    "explanation": "Accurate resource estimates cover prep, calibration, execution, teardown, and reporting.",
@@ -61,10 +61,10 @@
    "difficulty": 2,
    "prompt": "A project needs specialized vibration testing equipment currently booked by another team. How should this affect your resource plan?",
    "options": [
-    "Promise the original deadline anyway and wait silently until launch day",
-    "Adjust schedule or find alternate",
-    "Cancel the vibration test completely without informing the lead engineer",
-    "Order a second identical machine without getting budget approval first"
+    "Keep the dates and ask again on the test day",
+    "Adjust the schedule or find other equipment",
+    "Keep the dates and leave out the vibration test",
+    "Order a new machine and tell the manager later"
    ],
    "answerIndex": 1,
    "explanation": "Accounting for equipment bottlenecks keeps the test schedule realistic.",
@@ -78,10 +78,10 @@
    "difficulty": 2,
    "prompt": "During a routine pre-test aircraft inspection, you spot hydraulic fluid weeping around a fitting. What is your immediate action?",
    "options": [
-    "Wipe the fluid away with a rag and run the high-pressure test",
-    "Tighten the fitting blindly while the system stays pressurized",
-    "Ignore it unless a large puddle forms across the hangar floor",
-    "Log defect and halt test"
+    "Wipe the fitting and watch it during the test",
+    "Tighten the fitting and carry on with the test",
+    "Note the leak and repair it after the test",
+    "Log the defect and halt the test"
    ],
    "answerIndex": 3,
    "explanation": "Leaks under pressure pose safety and failure risks and must be logged and resolved first.",
@@ -95,9 +95,9 @@
    "difficulty": 3,
    "prompt": "When inspecting an aircraft electrical harness, what indicates potential insulation damage?",
    "options": [
-    "Clean tie-wraps spaced evenly along the mounting tray rails",
-    "Clear heat-shrink labels matching the reference wiring diagram",
-    "A slightly dusty outer protective braid near the floor access panel",
+    "Evenly spaced cable ties",
+    "Dust on the outer braid",
+    "Printed wire number labels",
     "Chafing, cracks, or burn marks"
    ],
    "answerIndex": 3,
@@ -112,10 +112,10 @@
    "difficulty": 1,
    "prompt": "In a mechanical linkage assembly, what is the purpose of a safety wire on critical fasteners?",
    "options": [
-    "Conduct low-voltage radio signals between the wing and tail",
-    "Increase the maximum torque the bolt head can withstand by double",
+    "Raise the strength of the bolt",
+    "Carry current across the joint",
     "Prevent loosening from vibration",
-    "Mark the fastener so mechanics know it should be left loose"
+    "Seal the threads against leaks"
    ],
    "answerIndex": 2,
    "explanation": "Safety wire mechanically locks fasteners against backing out under vibration.",
@@ -129,10 +129,10 @@
    "difficulty": 2,
    "prompt": "What causes metal fatigue failure in aircraft structural parts over many flight cycles?",
    "options": [
-    "One single static weight test well below the yield strength limit",
-    "Keeping the aluminum alloy stored indoors in dry climate control",
+    "One steady load below the limit",
+    "Regular cleaning and inspection",
     "Repeated cyclic stress",
-    "Painting the outer skin surface with an approved protective primer"
+    "Dry storage between flights"
    ],
    "answerIndex": 2,
    "explanation": "Repeated loading and unloading initiates and grows microscopic cracks over time.",
@@ -146,10 +146,10 @@
    "difficulty": 2,
    "prompt": "Why are avionics bays typically equipped with forced-air cooling?",
    "options": [
-    "Add extra weight near the nose to keep the landing gear grounded",
-    "Blow dust deeper into the connector pins to hold them tight",
-    "Increase ambient cabin humidity for the flight deck displays",
-    "Remove heat from electronics"
+    "To keep moisture in the bay",
+    "To supply air to the cabin",
+    "To stop radio interference",
+    "To remove heat from the electronics"
    ],
    "answerIndex": 3,
    "explanation": "Electronic systems generate heat that reduces reliability if not removed.",
@@ -163,10 +163,10 @@
    "difficulty": 3,
    "prompt": "In aerospace operations, what does a built-in test (BIT) function do on an onboard subsystem?",
    "options": [
-    "Automatically fly the aircraft to the nearest alternate runway",
-    "Self-check and report faults",
-    "Replace worn mechanical bearings without ground maintenance crew",
-    "Erase previous flight data logs before technicians can review them"
+    "Repairs faults during the flight",
+    "Checks itself and reports faults",
+    "Records the voices in the cockpit",
+    "Updates its own software after landing"
    ],
    "answerIndex": 1,
    "explanation": "BIT diagnostics quickly identify faults and isolate failing units.",
@@ -180,10 +180,10 @@
    "difficulty": 1,
    "prompt": "During a wind-tunnel test, sensor data suddenly spikes far outside expected physical limits while the model looks steady. What is your best first thought?",
    "options": [
-    "Check sensor and wiring",
-    "Immediately scrap the entire wing design and start over from scratch",
-    "Assume the airflow briefly broke all known laws of physics",
-    "Delete the spike from the report without investigating its cause"
+    "Check the sensor and its wiring",
+    "Redesign the model for higher loads",
+    "Accept the spike as a real result",
+    "Delete the spike and carry on"
    ],
    "answerIndex": 0,
    "explanation": "Unrealistic spikes with steady visuals often point to sensor drift or loose wiring.",
@@ -197,10 +197,10 @@
    "difficulty": 2,
    "prompt": "A test run passes on the first try, yet a colleague notes the test checklist missed one required pressure step. What should you do?",
    "options": [
-    "Sign off the test anyway because the first run looked good",
-    "Change the written specification to remove the missed step",
-    "Add step and retest",
-    "Blame the previous shift technician and close the test log"
+    "Sign off and note the missed step",
+    "Sign off and add the step next time",
+    "Add the step and retest",
+    "Ask the colleague to sign as well"
    ],
    "answerIndex": 2,
    "explanation": "Incomplete test procedures cannot certify compliance; the missing step must be run.",
@@ -214,10 +214,10 @@
    "difficulty": 2,
    "prompt": "Before finalizing an operational test plan, why do technologists confer with design engineers?",
    "options": [
-    "Ask which software theme color looks nicest on the monitor",
-    "Confirm limits and pass criteria",
-    "Delegate all physical wrench turning work back to the designer",
-    "Avoid reading any technical drawings before arriving at the hangar"
+    "To hand over the running of the test",
+    "To confirm the limits and pass criteria",
+    "To get the results approved in advance",
+    "To agree which failures to leave out"
    ],
    "answerIndex": 1,
    "explanation": "Conferring ensures tests match real design margins and exact acceptance criteria.",
@@ -232,9 +232,9 @@
    "prompt": "During a briefing, a pilot reports an intermittent warning light during climbs. What detail helps engineers reproduce the issue?",
    "options": [
     "Altitude, speed, and duration",
-    "Only the pilot's favorite airport code for cross-country flights",
-    "The exact day of the week the warning bulb was last purchased",
-    "A rough guess that the light probably meant nothing serious"
+    "Pilot's name, rank, and total hours",
+    "Airport, gate, and boarding time",
+    "Aircraft age, owner, and base"
    ],
    "answerIndex": 0,
    "explanation": "Specific flight conditions let teams replicate and diagnose intermittent faults.",
@@ -248,10 +248,10 @@
    "difficulty": 1,
    "prompt": "When logging automated test data on a lab computer system, why should raw files be backed up before analysis?",
    "options": [
-    "Deleting raw data makes the hard drive spin at double speed",
-    "Protect original data integrity",
-    "Analysis scripts only run if the original file is permanently overwritten",
-    "Raw files take up less room after they are erased from storage"
+    "To make the analysis run faster",
+    "To protect the original test data",
+    "To remove errors from the readings",
+    "To free space on the lab computer"
    ],
    "answerIndex": 1,
    "explanation": "Working on copies ensures original test records remain unaltered and auditable.",
@@ -265,10 +265,10 @@
    "difficulty": 2,
    "prompt": "A lab computer prompts for an operating system update right in the middle of a live endurance test run. What should you do?",
    "options": [
-    "Click restart immediately to keep the firewall icon green",
-    "Unplug the network cable and power down the data logger",
-    "Close the test monitoring software while leaving the rig running",
-    "Defer update until test ends"
+    "Update now and restart the test log after",
+    "Pause the logger while the update installs",
+    "Update now and leave the test rig running",
+    "Defer the update until the test ends"
    ],
    "answerIndex": 3,
    "explanation": "Interrupting an active test can corrupt data and create unsafe operating conditions.",

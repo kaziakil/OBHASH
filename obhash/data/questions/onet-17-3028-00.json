@@ -10,10 +10,10 @@
    "difficulty": 2,
    "prompt": "A digital caliper's jaws no longer close flat to zero because of a tiny burr on the edge. What should you do?",
    "options": [
-    "Force the jaws together tightly with pliers until the gap disappears completely",
-    "Drop the caliper into a bucket of soapy water and let it air dry overnight",
-    "Set the offset to zero in your head and keep measuring parts without fixing it",
-    "Stone off burr carefully"
+    "Close the jaws harder to flatten the burr",
+    "Zero the display with the burr in place",
+    "Subtract the gap from each reading",
+    "Stone off the burr carefully"
    ],
    "answerIndex": 3,
    "explanation": "Carefully removing the burr restores flat contact and accurate zeroing.",
@@ -27,10 +27,10 @@
    "difficulty": 3,
    "prompt": "You are repairing a dial indicator whose plunger sticks slightly halfway through its travel. What is a safe first step?",
    "options": [
-    "Pour heavy wheel bearing grease over the glass dial face and outer bezel",
-    "Bend the plunger rod slightly sideways until it slides past the tight spot",
+    "Put thick grease on the spindle",
+    "Fit a stronger return spring",
     "Inspect and clean the spindle",
-    "Tap the back of the indicator firmly against the steel workbench edge"
+    "Push the plunger through harder"
    ],
    "answerIndex": 2,
    "explanation": "Dirt or light residue on the spindle is a common cause of sticking plungers.",
@@ -44,10 +44,10 @@
    "difficulty": 1,
    "prompt": "Why should precision test blocks and micrometers be stored in a clean, dry, temperature-stable case?",
    "options": [
-    "So they look impressive when visitors walk past the open storage cabinet",
-    "To prevent rust and drift",
-    "Because dry cardboard boxes weigh less than wooden cases during shipping",
-    "To stop overhead LED lights from fading the stamped serial numbers"
+    "To avoid yearly calibration",
+    "To prevent rust and size drift",
+    "To make the steel harder",
+    "To keep them magnetized"
    ],
    "answerIndex": 1,
    "explanation": "Moisture causes corrosion and temperature swings cause thermal expansion errors.",
@@ -61,10 +61,10 @@
    "difficulty": 2,
    "prompt": "Before connecting a precision multimeter to verify a high-resistance circuit, what should you inspect?",
    "options": [
-    "The serial number printed on the bottom of the plastic carrying toolbox",
-    "Whether the shop floor sweeping broom is stored behind the workbench door",
+    "Screen contrast and key sounds",
+    "Carry case and user manual",
     "Test leads and calibration sticker",
-    "The expiration date printed on the break room water cooler jug"
+    "Purchase date and warranty card"
    ],
    "answerIndex": 2,
    "explanation": "Damaged leads or overdue calibration can make measurements unsafe or unreliable.",
@@ -78,9 +78,9 @@
    "difficulty": 2,
    "prompt": "When checking a machined shaft for out-of-roundness with a micrometer, how should you measure it?",
    "options": [
-    "Once at the very end tip while holding the shaft loosely in one hand",
-    "With the shaft still spinning slowly inside the lathe chuck during cutting",
-    "Using a flexible plastic sewing tape wrapped tightly around the center",
+    "Twice at the same marked point",
+    "Once at the middle of the shaft",
+    "Along one straight line end to end",
     "Across multiple angles and spots"
    ],
    "answerIndex": 3,
@@ -95,10 +95,10 @@
    "difficulty": 3,
    "prompt": "During incoming inspection of precision gauge pins, you find light pitting and corrosion on one pin. What should you do?",
    "options": [
-    "Buff it heavily on a coarse bench grinder until the pits disappear completely",
-    "Dip it in bright yellow paint so operators remember to avoid the rough spot",
+    "Polish it and return it to the set",
+    "Oil it and use it for rough work",
     "Tag it out of service",
-    "Mix it back into the pass drawer because the other pins still look shiny"
+    "Mark it and keep using it"
    ],
    "answerIndex": 2,
    "explanation": "Pitted pins lose dimensional accuracy and must be quarantined from use.",
@@ -180,10 +180,10 @@
    "difficulty": 1,
    "prompt": "When calibrating a pressure gauge with a deadweight tester, you compare readings going up and going down. What does a gap indicate?",
    "options": [
-    "Normal battery drain inside the mechanical analog pointer needle spring",
+    "Zero offset error",
     "Hysteresis error",
-    "A loose cardboard shipping label stuck inside the wooden tester box",
-    "An error in the color of the hydraulic oil sitting inside the reservoir"
+    "Parallax error",
+    "Rounding error"
    ],
    "answerIndex": 1,
    "explanation": "Different readings on rising versus falling pressure reveal hysteresis.",
@@ -198,9 +198,9 @@
    "prompt": "Before running an automated electrical calibration check, what helps reduce measurement noise?",
    "options": [
     "Proper grounding and stable warm-up",
-    "Turning on every nearby arc welder to keep the power line heavily loaded",
-    "Leaving the test leads coiled tightly around a running electric motor",
-    "Opening the window directly next to the bench during a windy rainstorm"
+    "Longer test leads and a quick start",
+    "Higher test voltage and fewer readings",
+    "Unshielded leads near the power cables"
    ],
    "answerIndex": 0,
    "explanation": "Grounding and warm-up stabilize electronics and reduce interference.",
@@ -215,9 +215,9 @@
    "prompt": "A calibration specification calls for checking an instrument at 0%, 25%, 50%, 75%, and 100% of range. Why?",
    "options": [
     "To verify full-range linearity",
-    "Because checking only the middle point takes far too long for most staff",
-    "So the printed certificate fills up an entire page with extra numbers",
-    "To wear down the internal battery faster before returning it to the user"
+    "To check repeats at one point",
+    "To shorten the test time",
+    "To extend the range limit"
    ],
    "answerIndex": 0,
    "explanation": "Multi-point checks confirm accuracy across the entire operating span.",
@@ -232,9 +232,9 @@
    "prompt": "A drawing states: 'Verify concentricity of inner bore to outer diameter.' What instrument setup fits best?",
    "options": [
     "V-block and dial indicator",
-    "A standard wooden ruler held across the open mouth of the bore",
-    "A spring-loaded kitchen scale resting flat on top of the workbench",
-    "A handheld infrared thermometer aimed at the center of the steel part"
+    "Surface plate and feeler gauge",
+    "Steel rule and center punch",
+    "Thread gauge and depth gauge"
    ],
    "answerIndex": 0,
    "explanation": "Rotating the part in a V-block against an indicator measures runout and concentricity.",
@@ -248,10 +248,10 @@
    "difficulty": 1,
    "prompt": "During a lab walkthrough, you see a reference temperature bath with water below the minimum fill line. What should you do?",
    "options": [
-    "Ignore the low level until the heater element burns out completely",
-    "Turn the bath temperature setting up higher so the water boils faster",
-    "Top up per procedure and log",
-    "Unplug the unit quietly and move it behind the storage cabinet door"
+    "Raise the heat setting to make up for it",
+    "Finish the day's work, then top up",
+    "Top up per procedure and log it",
+    "Add hot tap water and carry on"
    ],
    "answerIndex": 2,
    "explanation": "Low bath levels cause uneven temperature control and can damage the heater.",
@@ -265,9 +265,9 @@
    "difficulty": 2,
    "prompt": "If an environmental sensor shows your calibration room drifted far warmer than standard, what should you pause?",
    "options": [
-    "Writing down the names of tools waiting on the incoming receiving cart",
-    "Checking whether the lab printer has enough blank copy paper in the tray",
-    "Sweeping loose packing peanuts from underneath the delivery dock table",
+    "Routine filing of past certificates",
+    "Labeling of newly received tools",
+    "Logging of the room temperature",
     "Sensitive dimensional calibrations"
    ],
    "answerIndex": 3,

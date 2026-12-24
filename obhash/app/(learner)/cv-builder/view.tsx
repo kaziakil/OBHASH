@@ -9,11 +9,11 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group";
 import { Textarea } from "@/components/ui/textarea";
-import { entryKeys } from "@/lib/cv/entry-keys";
 import { type CvFacts, hasFacts, MAX_PROJECTS, openingLine, SHOWN_SCORE, tickedOf, wholeWords } from "@/lib/cv/summary-check";
 import { useLearnerStore } from "@/store/client/learner-store";
 import { usePortfolio, useRole, useSkills } from "@/store/queries";
 import { type Contact, type CvContent, CvPreview } from "./cv-preview";
+import { changeCvDraft, cvKeys, useCvDraft } from "./draft";
 import { SummaryField } from "./summary-field";
 
 const link = "text-primary underline underline-offset-2";
@@ -59,26 +59,24 @@ export default function CvBuilderPage() {
   const [contact, setContact] = useState<Contact>({ email: "", phone: "", place: "", link: "" });
   // Checked when they leave the field, so nothing complains while they type. It never stops the print.
   const [leftEmail, setLeftEmail] = useState(false);
-  const [typed, setTyped] = useState<string | null>(null);
-  /** Job texts the learner changed here, by the key of the saved job. Not saved. */
-  const [jobTexts, setJobTexts] = useState<Record<string, string>>({});
-  const [template, setTemplate] = useState("plain");
+  // Kept for this tab, unlike the name and contact details above.
+  const { summary: typed, jobTexts, template, off: offIds } = useCvDraft();
   // Everything is the learner's own, so it is in until they untick it.
-  const [off, setOff] = useState<Set<string>>(new Set());
-  const toggle = (id: string) => setOff((was) => { const next = new Set(was); if (!next.delete(id)) next.add(id); return next; });
+  const off = new Set(offIds);
+  const toggle = (id: string) => changeCvDraft((was) => ({ off: was.off.includes(id) ? was.off.filter((x) => x !== id) : [...was.off, id] }));
 
   const loading = skillList.isPending || portfolio.isPending || (!!targetRoleId && role.isPending);
   const skills = Array.from(mine.have, (id) => ({ id, name: mine.name(id), ...((mine.scores[id] ?? 0) >= SHOWN_SCORE && { score: mine.scores[id] }) }));
   const savedJobs = cvProfile?.experience ?? [];
   // From the saved job, so correcting its text here does not change its key.
-  const jobKeys = entryKeys("job", savedJobs);
+  const keys = cvKeys(cvProfile);
+  const jobKeys = keys.job;
   const jobs = savedJobs.map((j, i) => ({ ...j, summary: jobTexts[jobKeys[i]] ?? wholeWords(j.summary) }));
   const degrees = cvProfile?.education ?? [];
   const certifications = cvProfile?.certifications ?? [];
   const languages = cvProfile?.languages ?? [];
   const items = portfolio.data ?? [];
   const projects = items.filter((p) => !off.has(p.id));
-  const keys = { job: jobKeys, edu: entryKeys("edu", degrees), cert: entryKeys("cert", certifications), lang: entryKeys("lang", languages) };
   type Kind = keyof typeof keys;
   /** Places of the ticked entries in the saved list */
   const tickedAt = (kind: Kind) => keys[kind].flatMap((k, i) => (off.has(k) ? [] : [i]));
@@ -153,10 +151,10 @@ export default function CvBuilderPage() {
                 </div>
               ))}
             </div>
-            <p id="cv-contact-note" className="text-xs text-muted-foreground">Optional. We do not save these details or send them to AI. What you type on this page is gone when you close it.</p>
+            <p id="cv-contact-note" className="text-xs text-muted-foreground">Contact details are optional. We do not save what you type in these boxes or send it to AI. It is gone when you reload or close this page.</p>
           </fieldset>
 
-          <SummaryField value={summary} onChange={setTyped} projectIds={projects.slice(0, MAX_PROJECTS).map((p) => p.id)} jobs={tickedAt("job")} education={tickedAt("edu")} level={levelOn} canRewrite={!loading && hasFacts(facts)} />
+          <SummaryField value={summary} onChange={(text) => changeCvDraft(() => ({ summary: text }))} projectIds={projects.slice(0, MAX_PROJECTS).map((p) => p.id)} jobs={tickedAt("job")} education={tickedAt("edu")} level={levelOn} canRewrite={!loading && hasFacts(facts)} />
 
           <fieldset className="grid min-w-0 gap-2">
             <legend className="mb-1 text-sm font-medium">Skills</legend>
@@ -175,10 +173,10 @@ export default function CvBuilderPage() {
             more={(i, label) => (
               <div className="mb-2 ml-6 grid min-w-0 gap-1">
                 <Label htmlFor={`cv-job-${i}`} className="text-xs text-muted-foreground">What you did<span className="sr-only"> as {label}</span></Label>
-                <Textarea id={`cv-job-${i}`} rows={2} maxLength={2000} value={jobs[i].summary} onChange={(e) => setJobTexts({ ...jobTexts, [jobKeys[i]]: e.target.value })} aria-describedby="cv-jobs-tip" />
+                <Textarea id={`cv-job-${i}`} rows={2} maxLength={2000} value={jobs[i].summary} onChange={(e) => { const text = e.target.value; changeCvDraft((was) => ({ jobTexts: { ...was.jobTexts, [jobKeys[i]]: text } })); }} aria-describedby="cv-jobs-tip" />
               </div>
             )}>
-            {jobs.length > 0 && <p id="cv-jobs-tip" className="text-xs text-muted-foreground">You can correct these texts for this CV. We do not save your changes or send them to AI. They are gone when you close this page.</p>}
+            {jobs.length > 0 && <p id="cv-jobs-tip" className="text-xs text-muted-foreground">You can correct these texts for this CV. We do not save your changes to your account or send them to AI. They stay in this browser tab until you close it, sign out or delete your data.</p>}
           </Ticks>
           <Ticks title="Projects" items={items.map((p) => ({ id: p.id, label: p.title }))} off={off} toggle={toggle}>
             {portfolio.data?.length === 0 && <p className="text-sm text-muted-foreground">No work samples yet. <Link href="/portfolio" className={link}>Add one to your portfolio</Link></p>}
@@ -198,7 +196,7 @@ export default function CvBuilderPage() {
 
           <fieldset>
             <legend className="mb-1 text-sm font-medium">Template</legend>
-            <RadioGroup value={template} onValueChange={(v) => setTemplate(String(v))} aria-label="Template" className="grid-cols-2">
+            <RadioGroup value={template} onValueChange={(v) => changeCvDraft(() => ({ template: String(v) }))} aria-label="Template" className="grid-cols-2">
               {[["plain", "One column"], ["two", "Two columns"]].map(([v, l]) => (
                 <label key={v} className="flex items-center gap-2 border p-2 text-sm">
                   <RadioGroupItem value={v} /> {l}

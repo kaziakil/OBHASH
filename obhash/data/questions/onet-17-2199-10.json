@@ -10,10 +10,10 @@
    "difficulty": 2,
    "prompt": "A wind farm layout shows turbines placed closely behind one another along the prevailing wind direction. What design change improves output?",
    "options": [
-    "Increase downstream spacing",
-    "Turn all rear turbines backward so their blades face the wind",
-    "Paint the rotor blades a darker color to absorb more sunlight",
-    "Lower the hub height of the rear turbines closer to the ground"
+    "Increase the downstream spacing",
+    "Lower the downstream hub heights",
+    "Line the rows up with the wind",
+    "Shorten the downstream blades"
    ],
    "answerIndex": 0,
    "explanation": "Greater spacing reduces wake turbulence and velocity deficits for downstream turbines.",
@@ -27,10 +27,10 @@
    "difficulty": 3,
    "prompt": "During operations analysis, one turbine shows consistently lower output despite normal wind speeds and no fault codes. What change should you check first?",
    "options": [
-    "Replace the entire concrete foundation pad beneath the tower",
-    "Dismantle the main step-up substation transformer at the site",
-    "Check yaw alignment",
-    "Remove the lightning protection rods from all three rotor blades"
+    "Check the foundation depth",
+    "Check the substation transformer",
+    "Check the yaw alignment",
+    "Check the cable trench depth"
    ],
    "answerIndex": 2,
    "explanation": "Yaw misalignment reduces the effective swept area facing the incoming wind.",
@@ -44,10 +44,10 @@
    "difficulty": 1,
    "prompt": "A junior analyst asks why hub height is adjusted before estimating wind turbine energy yield. How should you guide them?",
    "options": [
-    "Taller towers always guarantee zero electrical losses in the cables",
-    "Air density increases rapidly as you move far above the ground",
-    "Wind speed rises with height",
-    "Turbine blades spin backward when installed on shorter towers"
+    "Air density usually rises with height",
+    "Air temperature usually rises with height",
+    "Wind speed usually rises with height above ground",
+    "Cable loss usually falls with height"
    ],
    "answerIndex": 2,
    "explanation": "Higher elevations usually experience stronger wind and less ground friction.",
@@ -61,10 +61,10 @@
    "difficulty": 2,
    "prompt": "When mentoring a team member on laying out site access roads, what practical factor should you highlight first?",
    "options": [
-    "Making every road exactly as narrow as a standard passenger car",
-    "Placing the steepest possible hills directly in front of each tower",
-    "Routing roads through unprotected wetland areas to shorten distance",
-    "Crane turning radii"
+    "Normal passenger car widths",
+    "Shortest distance on the map",
+    "Parking space for site visitors",
+    "Crane turning radius"
    ],
    "answerIndex": 3,
    "explanation": "Heavy cranes and long blade trailers need wide, graded roads and turns.",
@@ -78,10 +78,10 @@
    "difficulty": 2,
    "prompt": "You are researching floating offshore wind turbines for deep-water sites. What is the main advantage over fixed-bottom foundations?",
    "options": [
-    "They require no subsea power cables to reach the onshore grid",
-    "They eliminate the need for any corrosion protection on steel",
-    "They can operate without wind by running entirely on seawater",
-    "Access deeper waters"
+    "They need no power cable to shore",
+    "They need no anchors or mooring lines",
+    "They can be used in deeper water",
+    "They can be left without corrosion care"
    ],
    "answerIndex": 3,
    "explanation": "Fixed-bottom monopiles become impractical and costly in very deep water.",
@@ -95,10 +95,10 @@
    "difficulty": 3,
    "prompt": "When evaluating a new blade coating designed to reduce leading-edge erosion, which evidence is most reliable?",
    "options": [
-    "A single promotional brochure graphic with no test conditions",
-    "Field durability tests",
-    "The coating manufacturer's year of founding and office location",
-    "The visual glossiness of the liquid paint inside the shipping drum"
+    "Sales figures from the coating maker",
+    "Durability tests on blades in the field",
+    "Gloss readings on freshly coated blades",
+    "Color checks after the coating dries"
    ],
    "answerIndex": 1,
    "explanation": "Real-world durability testing reflects rain, hail, and dust impact over time.",
@@ -129,10 +129,10 @@
    "difficulty": 2,
    "prompt": "You are building a wind farm bill of materials in Excel and want the total cable cost to update automatically when unit price changes. What should you use?",
    "options": [
-    "Typing the final calculated dollar number manually in bold text",
-    "Adding a screenshot of a calculator app next to the table",
-    "Merging all quantity and price cells into one single text box",
-    "Cell reference formula"
+    "A total typed in as a number",
+    "A formula with the price typed in",
+    "A total pasted in as a value",
+    "A formula with cell references"
    ],
    "answerIndex": 3,
    "explanation": "Cell references recalculate automatically whenever an input value changes.",
@@ -164,9 +164,9 @@
    "prompt": "A Python script plots wind speed versus power output for a turbine. Which plot type best reveals the power curve shape?",
    "options": [
     "Scatter plot",
-    "A pie chart dividing total energy into unlabeled colored slices",
-    "A single horizontal progress bar showing the maximum speed",
-    "A text table listing every timestamp alphabetically by month"
+    "Pie chart",
+    "Histogram of wind speed",
+    "Box plot of power output"
    ],
    "answerIndex": 0,
    "explanation": "A scatter plot reveals the relationship between wind speed and generated power.",
@@ -180,10 +180,10 @@
    "difficulty": 1,
    "prompt": "A wind farm's underground collection cables are laid out in parallel trenches. What electrical factor limits how closely they can be bundled?",
    "options": [
-    "The color of the plastic outer jacket around each cable",
+    "Grid frequency",
     "Heat dissipation",
-    "The height of the tallest wind turbine blade on the site",
-    "The direction in which the construction crane cab is facing"
+    "Wind loading",
+    "Rotor speed"
    ],
    "answerIndex": 1,
    "explanation": "Tightly bundled cables trap heat and reduce safe current-carrying capacity.",
@@ -197,10 +197,10 @@
    "difficulty": 2,
    "prompt": "Why are wind farm access roads and underground cable routes often designed together along the same corridor?",
    "options": [
-    "Cables can only carry alternating current when buried under asphalt",
-    "Turbine towers require roads to act as their primary lightning ground",
-    "Wind speeds increase noticeably directly above buried power cables",
-    "Lower cost and disturbance"
+    "Lower cable voltage and higher turbine output",
+    "Stronger road surface and better drainage",
+    "Better lightning protection for the towers",
+    "Lower cost and less land disturbance"
    ],
    "answerIndex": 3,
    "explanation": "Co-locating roads and trenches reduces grading, land disturbance, and installation cost.",
@@ -215,9 +215,9 @@
    "prompt": "If the wind speed passing through a turbine doubles, by what factor does the theoretical available wind power increase?",
    "options": [
     "8 times",
-    "2 times by assuming power grows linearly with wind speed",
-    "4 times by squaring wind speed without the third velocity term",
-    "16 times by raising the wind speed ratio to the fourth power"
+    "2 times",
+    "4 times",
+    "16 times"
    ],
    "answerIndex": 0,
    "explanation": "Available wind power is proportional to the cube of wind speed.",
@@ -248,10 +248,10 @@
    "difficulty": 1,
    "prompt": "Two proposed wind farm layouts have similar estimated annual energy, but Layout B requires 30% longer underground cable runs. What should you inspect?",
    "options": [
-    "Whether Layout B has a catchier name on the project cover slide",
-    "Losses and trenching cost",
-    "Only the wind speed at the single highest turbine location",
-    "The brand of coffee served in the engineering design office"
+    "Hub height and average wind speed",
+    "Energy losses and trenching cost",
+    "Blade noise and shadow on homes",
+    "Rotor size and wake losses"
    ],
    "answerIndex": 1,
    "explanation": "Longer cable runs increase both electrical losses and civil installation costs.",
@@ -265,10 +265,10 @@
    "difficulty": 2,
    "prompt": "Before finalizing a wind farm layout near a ridge, you only have one short season of wind measurements. What is the main risk?",
    "options": [
-    "The turbine blades will spin in the opposite direction next year",
-    "The underground cables will lose all insulation during winter",
-    "Seasonal wind bias",
-    "The steel towers will shrink noticeably during colder months"
+    "Wake losses between the turbines",
+    "Rounding errors in the wind data",
+    "Seasonal bias in the wind data",
+    "Voltage drop in the long cables"
    ],
    "answerIndex": 2,
    "explanation": "Wind patterns shift across seasons, so short data can misstate annual yield.",

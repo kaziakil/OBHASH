@@ -11,7 +11,7 @@ import { TestBeingPrepared } from "@/components/app/test-being-prepared";
 import { FORM_SIZE } from "@/lib/assessment/plan";
 import { useReadiness } from "@/lib/use-readiness";
 import { useHydrated, useLearnerStore } from "@/store/client/learner-store";
-import { useRoleSkills, useWaitingTests } from "@/store/queries";
+import { useLeftOut, useRoleSkills, useWaitingTests } from "@/store/queries";
 
 export default function ReadinessPage() {
   const hydrated = useHydrated();
@@ -20,6 +20,7 @@ export default function ReadinessPage() {
   const timeUp = useSearchParams().get("ended") === "time";
   const targetRoleId = useLearnerStore((s) => s.targetRoleId);
   const waiting = useWaitingTests(targetRoleId);
+  const leftOut = useLeftOut(targetRoleId).A;
   const roleSkills = useRoleSkills(targetRoleId ?? "").data;
 
   if (!hydrated) return null;
@@ -91,6 +92,11 @@ export default function ReadinessPage() {
           <p className="mt-2 text-sm text-muted-foreground">
             During the test you left the window {times(baseline.integrity.tabSwitches)} and pasted text {times(baseline.integrity.pastes)}. This does not change your score.
           </p>
+          {leftOut > 0 && (
+            <p className="mt-2 text-sm text-muted-foreground">
+              {leftOut === 1 ? "1 written answer was not scored. It counts" : `${leftOut} written answers were not scored. They count`} neither for you nor against you.
+            </p>
+          )}
         </section>
       </div>
 

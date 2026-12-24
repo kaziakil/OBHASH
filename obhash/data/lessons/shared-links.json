@@ -1,0 +1,509 @@
+{
+  "about": "Free pages for skills that many roles share. Loaded by scripts/seed-links.mjs. Each address was opened on 25 Dec 2026.",
+  "links": [
+    {
+      "skillId": "onet-customer-and-personal-service",
+      "url": "https://openstax.org/books/principles-marketing/pages/11-in-the-spotlight",
+      "title": "Services and service quality",
+      "source": "OpenStax"
+    },
+    {
+      "skillId": "onet-reading-comprehension",
+      "url": "https://openstax.org/books/college-success/pages/5-introduction",
+      "title": "Reading and note-taking",
+      "source": "OpenStax"
+    },
+    {
+      "skillId": "sw-microsoft-powerpoint",
+      "url": "https://support.microsoft.com/en-us/powerpoint/training/create-a-presentation-in-powerpoint",
+      "title": "Create a presentation in PowerPoint",
+      "source": "Microsoft Support"
+    },
+    {
+      "skillId": "sw-microsoft-powerpoint",
+      "url": "https://openstax.org/books/workplace-software-skills/pages/6-chapter-scenario",
+      "title": "Design slides in PowerPoint and Google Slides",
+      "source": "OpenStax"
+    },
+    {
+      "skillId": "onet-computers-and-electronics",
+      "url": "https://openstax.org/books/workplace-software-skills/pages/1-chapter-scenario",
+      "title": "Computers, networks and online safety",
+      "source": "OpenStax"
+    },
+    {
+      "skillId": "onet-computers-and-electronics",
+      "url": "https://openstax.org/books/introduction-computer-science/pages/1-introduction",
+      "title": "Introduction to Computer Science",
+      "source": "OpenStax"
+    },
+    {
+      "skillId": "onet-mathematics",
+      "url": "https://openstax.org/books/prealgebra-2e/pages/1-introduction",
+      "title": "Prealgebra, from whole numbers up",
+      "source": "OpenStax"
+    },
+    {
+      "skillId": "onet-administration-and-management",
+      "url": "https://openstax.org/books/principles-management/pages/1-introduction",
+      "title": "What managers do",
+      "source": "OpenStax"
+    },
+    {
+      "skillId": "onet-administration-and-management",
+      "url": "https://openstax.org/books/principles-management/pages/17-introduction",
+      "title": "Planning and controlling work",
+      "source": "OpenStax"
+    },
+    {
+      "skillId": "onet-education-and-training",
+      "url": "https://openstax.org/books/psychology-2e/pages/6-introduction",
+      "title": "How people learn",
+      "source": "OpenStax"
+    },
+    {
+      "skillId": "onet-instructing",
+      "url": "https://openstax.org/books/psychology-2e/pages/6-introduction",
+      "title": "How people learn",
+      "source": "OpenStax"
+    },
+    {
+      "skillId": "onet-production-and-processing",
+      "url": "https://openstax.org/books/introduction-business/pages/10-introduction",
+      "title": "Production and operations management",
+      "source": "OpenStax"
+    },
+    {
+      "skillId": "onet-speaking",
+      "url": "https://openstax.org/books/workplace-software-skills/pages/7-chapter-scenario",
+      "title": "Prepare and give a presentation",
+      "source": "OpenStax"
+    },
+    {
+      "skillId": "onet-speaking",
+      "url": "https://openstax.org/books/writing-guide/pages/19-introduction",
+      "title": "Writing to speak, and public speaking",
+      "source": "OpenStax"
+    },
+    {
+      "skillId": "onet-biology",
+      "url": "https://openstax.org/books/concepts-biology/pages/1-introduction",
+      "title": "Concepts of Biology",
+      "source": "OpenStax"
+    },
+    {
+      "skillId": "critical-thinking",
+      "url": "https://openstax.org/books/college-success/pages/7-introduction",
+      "title": "Thinking and problem-solving",
+      "source": "OpenStax"
+    },
+    {
+      "skillId": "critical-thinking",
+      "url": "https://openstax.org/books/introduction-philosophy/pages/5-introduction",
+      "title": "Logic, arguments and fallacies",
+      "source": "OpenStax"
+    },
+    {
+      "skillId": "onet-social-perceptiveness",
+      "url": "https://openstax.org/books/organizational-behavior/pages/3-introduction",
+      "title": "How we see and judge other people",
+      "source": "OpenStax"
+    },
+    {
+      "skillId": "onet-administrative",
+      "url": "https://openstax.org/books/workplace-software-skills/pages/2-chapter-scenario",
+      "title": "Files, calendars and office software",
+      "source": "OpenStax"
+    },
+    {
+      "skillId": "onet-administrative",
+      "url": "https://openstax.org/books/workplace-software-skills/pages/3-chapter-scenario",
+      "title": "Documents in Word and Google Docs",
+      "source": "OpenStax"
+    },
+    {
+      "skillId": "onet-psychology",
+      "url": "https://openstax.org/books/psychology-2e/pages/1-introduction",
+      "title": "Introduction to psychology",
+      "source": "OpenStax"
+    },
+    {
+      "skillId": "onet-sales-and-marketing",
+      "url": "https://openstax.org/books/principles-marketing/pages/1-in-the-spotlight",
+      "title": "Marketing and customer value",
+      "source": "OpenStax"
+    },
+    {
+      "skillId": "onet-complex-problem-solving",
+      "url": "https://openstax.org/books/college-success/pages/7-introduction",
+      "title": "Thinking and problem-solving",
+      "source": "OpenStax"
+    },
+    {
+      "skillId": "onet-judgment-and-decision-making",
+      "url": "https://openstax.org/books/principles-management/pages/2-introduction",
+      "title": "How managers make decisions",
+      "source": "OpenStax"
+    },
+    {
+      "skillId": "onet-economics-and-accounting",
+      "url": "https://openstax.org/books/principles-economics-3e/pages/1-introduction",
+      "title": "What economics is and why it matters",
+      "source": "OpenStax"
+    },
+    {
+      "skillId": "onet-economics-and-accounting",
+      "url": "https://openstax.org/books/principles-financial-accounting/pages/1-why-it-matters",
+      "title": "Accounting in business",
+      "source": "OpenStax"
+    },
+    {
+      "skillId": "written-communication",
+      "url": "https://owl.purdue.edu/owl/general_writing/index.html",
+      "title": "General writing guides",
+      "source": "Purdue Online Writing Lab"
+    },
+    {
+      "skillId": "written-communication",
+      "url": "https://owl.purdue.edu/owl/subject_specific_writing/professional_technical_writing/index.html",
+      "title": "Professional and technical writing",
+      "source": "Purdue Online Writing Lab"
+    },
+    {
+      "skillId": "onet-physics",
+      "url": "https://openstax.org/books/physics/pages/1-introduction",
+      "title": "What physics is, and its units",
+      "source": "OpenStax"
+    },
+    {
+      "skillId": "onet-science",
+      "url": "https://openstax.org/books/concepts-biology/pages/1-2-the-process-of-science",
+      "title": "The process of science",
+      "source": "OpenStax"
+    },
+    {
+      "skillId": "onet-personnel-and-human-resources",
+      "url": "https://openstax.org/books/principles-management/pages/11-introduction",
+      "title": "Human resource management",
+      "source": "OpenStax"
+    },
+    {
+      "skillId": "onet-negotiation",
+      "url": "https://openstax.org/books/organizational-behavior/pages/14-introduction",
+      "title": "Conflict and negotiation",
+      "source": "OpenStax"
+    },
+    {
+      "skillId": "onet-time-management",
+      "url": "https://openstax.org/books/college-success/pages/3-introduction",
+      "title": "Managing your time and priorities",
+      "source": "OpenStax"
+    },
+    {
+      "skillId": "onet-coordination",
+      "url": "https://openstax.org/books/principles-management/pages/15-introduction",
+      "title": "How teams work",
+      "source": "OpenStax"
+    },
+    {
+      "skillId": "onet-programming",
+      "url": "https://openstax.org/books/introduction-python-programming/pages/1-introduction",
+      "title": "Introduction to Python Programming",
+      "source": "OpenStax"
+    },
+    {
+      "skillId": "onet-sociology-and-anthropology",
+      "url": "https://openstax.org/books/introduction-sociology-3e/pages/1-introduction",
+      "title": "Introduction to sociology",
+      "source": "OpenStax"
+    },
+    {
+      "skillId": "statistics",
+      "url": "https://openstax.org/books/introductory-statistics-2e/pages/1-1-definitions-of-statistics-probability-and-key-terms",
+      "title": "Key terms in statistics",
+      "source": "OpenStax"
+    },
+    {
+      "skillId": "empathy",
+      "url": "https://opentextbc.ca/peersupport/chapter/empathy/",
+      "title": "What empathy is",
+      "source": "BCcampus Open Publishing"
+    },
+    {
+      "skillId": "empathy",
+      "url": "https://opentextbc.ca/peersupport/chapter/listening-to-understand/",
+      "title": "Listening to understand people",
+      "source": "BCcampus Open Publishing"
+    },
+    {
+      "skillId": "work-4-a-2-a-1-c-4",
+      "url": "https://opentextbc.ca/teachinginadigitalage/chapter/5-8-assessment-of-learning/",
+      "title": "Ways to assess what students learned",
+      "source": "BCcampus Open Publishing"
+    },
+    {
+      "skillId": "onet-transportation",
+      "url": "https://openstax.org/books/principles-marketing/pages/17-6-logistics-and-its-functions",
+      "title": "How goods are moved and stored",
+      "source": "OpenStax"
+    },
+    {
+      "skillId": "work-4-a-3-b-6-l-9",
+      "url": "https://opentextbc.ca/teachinginadigitalage/chapter/6-5-the-addie-model/",
+      "title": "Plan and build a course in five steps",
+      "source": "BCcampus Open Publishing"
+    },
+    {
+      "skillId": "work-4-a-3-b-6-c-4",
+      "url": "https://opentextbc.ca/technicalwritingh5p/chapter/lab-reports/",
+      "title": "Write a lab report",
+      "source": "BCcampus Open Publishing"
+    },
+    {
+      "skillId": "work-4-a-3-b-6-c-4",
+      "url": "https://opentextbc.ca/technicalwritingh5p/chapter/long-reports-recommendation-reports-and-feasibility-studies/",
+      "title": "Write a long technical report",
+      "source": "BCcampus Open Publishing"
+    },
+    {
+      "skillId": "work-4-a-4-b-3-b-5",
+      "url": "https://opentextbc.ca/peersupport/chapter/the-facilitation-process/",
+      "title": "Lead a group session",
+      "source": "BCcampus Open Publishing"
+    },
+    {
+      "skillId": "onet-communications-and-media",
+      "url": "https://openstax.org/books/writing-guide/pages/18-introduction",
+      "title": "Combine text, images and sound",
+      "source": "OpenStax"
+    },
+    {
+      "skillId": "onet-service-orientation",
+      "url": "https://opentextbc.ca/introtourism2e/chapter/exceeding-expectations/",
+      "title": "Putting customers first",
+      "source": "BCcampus Open Publishing"
+    },
+    {
+      "skillId": "onet-food-production",
+      "url": "https://opentextbc.ca/foodsafety/chapter/storage-temperatures-and-procedures/",
+      "title": "Store food safely",
+      "source": "BCcampus Open Publishing"
+    },
+    {
+      "skillId": "work-4-a-4-b-4-a-13",
+      "url": "https://openstax.org/books/organizational-behavior/pages/12-introduction",
+      "title": "Leading people at work",
+      "source": "OpenStax"
+    },
+    {
+      "skillId": "work-4-a-3-b-1-f-6",
+      "url": "https://openstax.org/books/workplace-software-skills/pages/13-4-maintaining-records-in-a-database",
+      "title": "Add and update records in a database",
+      "source": "OpenStax"
+    },
+    {
+      "skillId": "work-4-a-4-b-3-b-6",
+      "url": "https://opentextbc.ca/teachinginadigitalage/chapter/section-4-1-five-perspectives-on-teaching/",
+      "title": "Five ways to look at teaching",
+      "source": "BCcampus Open Publishing"
+    },
+    {
+      "skillId": "work-4-a-2-b-2-t-5",
+      "url": "https://opentextbc.ca/graphicdesign/chapter/2-5-concept-development/",
+      "title": "Develop a design concept",
+      "source": "BCcampus Open Publishing"
+    },
+    {
+      "skillId": "work-4-a-2-a-4-k-4",
+      "url": "https://openstax.org/books/principles-finance/pages/5-why-it-matters",
+      "title": "Read financial statements",
+      "source": "OpenStax"
+    },
+    {
+      "skillId": "work-4-a-2-a-4-k-4",
+      "url": "https://openstax.org/books/principles-finance/pages/6-why-it-matters",
+      "title": "Measure financial health with ratios",
+      "source": "OpenStax"
+    },
+    {
+      "skillId": "work-4-a-3-b-1-b-1",
+      "url": "https://openstax.org/books/foundations-information-systems/pages/5-introduction",
+      "title": "Keep information systems secure",
+      "source": "OpenStax"
+    },
+    {
+      "skillId": "work-4-a-3-b-1-b-1",
+      "url": "https://learn.microsoft.com/en-us/training/modules/describe-basic-cybersecurity-threats-attacks-mitigations/",
+      "title": "Common cyber threats and how to reduce them",
+      "source": "Microsoft Learn"
+    },
+    {
+      "skillId": "work-4-a-2-a-2-a-6",
+      "url": "https://openstax.org/books/principles-data-science/pages/2-4-data-cleaning-and-preprocessing",
+      "title": "Find and fix problems in data",
+      "source": "OpenStax"
+    },
+    {
+      "skillId": "work-4-a-4-b-2-a-3",
+      "url": "https://opentextbc.ca/peersupport/chapter/encouragement-and-self-determination/",
+      "title": "Give encouragement that builds confidence",
+      "source": "BCcampus Open Publishing"
+    },
+    {
+      "skillId": "work-4-a-3-b-6-j-3",
+      "url": "https://openstax.org/books/principles-financial-accounting/pages/3-why-it-matters",
+      "title": "Record business transactions",
+      "source": "OpenStax"
+    },
+    {
+      "skillId": "work-4-a-2-a-1-d-4",
+      "url": "https://openstax.org/books/organizational-behavior/pages/8-1-performance-appraisal-systems",
+      "title": "How performance reviews work",
+      "source": "OpenStax"
+    },
+    {
+      "skillId": "onet-telecommunications",
+      "url": "https://learn.microsoft.com/en-us/training/modules/network-fundamentals/",
+      "title": "Computer networking basics",
+      "source": "Microsoft Learn"
+    },
+    {
+      "skillId": "work-4-a-2-b-3-a-10",
+      "url": "https://openstax.org/books/writing-guide/pages/13-introduction",
+      "title": "Find sources and keep research notes",
+      "source": "OpenStax"
+    },
+    {
+      "skillId": "work-4-a-3-a-1-c-2",
+      "url": "https://opentextbc.ca/foodsafety/chapter/workplace-sanitation/",
+      "title": "Clean and sanitize a food work area",
+      "source": "BCcampus Open Publishing"
+    },
+    {
+      "skillId": "work-4-a-3-a-1-h-3",
+      "url": "https://opentextbc.ca/foodsafety/chapter/workplace-sanitation/",
+      "title": "Dishwashing and kitchen cleaning",
+      "source": "BCcampus Open Publishing"
+    },
+    {
+      "skillId": "work-4-a-2-b-1-i-1",
+      "url": "https://openstax.org/books/principles-management/pages/10-introduction",
+      "title": "How organizations are set up and change",
+      "source": "OpenStax"
+    },
+    {
+      "skillId": "work-4-a-3-b-6-h-14",
+      "url": "https://openstax.org/books/workplace-software-skills/pages/13-4-maintaining-records-in-a-database",
+      "title": "Add and update records in a database",
+      "source": "OpenStax"
+    },
+    {
+      "skillId": "work-4-a-1-a-1-l-3",
+      "url": "https://openstax.org/books/principles-data-science/pages/2-2-survey-design-and-implementation",
+      "title": "Design and run a survey",
+      "source": "OpenStax"
+    },
+    {
+      "skillId": "work-4-a-1-a-1-l-3",
+      "url": "https://openstax.org/books/writing-guide/pages/13-2-the-research-process-how-to-create-sources",
+      "title": "Collect information yourself",
+      "source": "OpenStax"
+    },
+    {
+      "skillId": "work-4-a-2-a-1-c-3",
+      "url": "https://opentextbc.ca/teachinginadigitalage/chapter/5-8-assessment-of-learning/",
+      "title": "Choose a type of test or assessment",
+      "source": "BCcampus Open Publishing"
+    },
+    {
+      "skillId": "work-4-a-3-b-1-e-1",
+      "url": "https://openstax.org/books/workplace-software-skills/pages/1-chapter-scenario",
+      "title": "Computers, networks and online safety",
+      "source": "OpenStax"
+    },
+    {
+      "skillId": "work-4-a-2-b-2-r-2",
+      "url": "https://opentextbc.ca/studentsuccess/chapter/planning-the-presentation/",
+      "title": "Plan what goes in a presentation",
+      "source": "BCcampus Open Publishing"
+    },
+    {
+      "skillId": "onet-history-and-archeology",
+      "url": "https://openstax.org/books/world-history-volume-1/pages/1-introduction",
+      "title": "How historians study the past",
+      "source": "OpenStax"
+    },
+    {
+      "skillId": "work-4-a-2-b-4-a-2",
+      "url": "https://openstax.org/books/principles-management/pages/9-introduction",
+      "title": "Strategy and planning",
+      "source": "OpenStax"
+    },
+    {
+      "skillId": "work-4-a-3-b-6-a-2",
+      "url": "https://openstax.org/books/principles-managerial-accounting/pages/7-why-it-matters",
+      "title": "Prepare a budget",
+      "source": "OpenStax"
+    },
+    {
+      "skillId": "onet-persuasion",
+      "url": "https://opentextbc.ca/technicalwritingh5p/chapter/writing-to-persuade/",
+      "title": "Write to persuade",
+      "source": "BCcampus Open Publishing"
+    },
+    {
+      "skillId": "work-4-a-2-b-2-f-4",
+      "url": "https://openstax.org/books/workplace-software-skills/pages/13-chapter-scenario",
+      "title": "Databases and Microsoft Access",
+      "source": "OpenStax"
+    },
+    {
+      "skillId": "work-4-a-2-b-2-f-4",
+      "url": "https://support.microsoft.com/en-us/access/database-basics",
+      "title": "What a database is and its parts",
+      "source": "Microsoft Support"
+    },
+    {
+      "skillId": "sw-microsoft-teams",
+      "url": "https://support.microsoft.com/en-us/teams/meetings/join-a-meeting-in-microsoft-teams",
+      "title": "Join a meeting in Teams",
+      "source": "Microsoft Support"
+    },
+    {
+      "skillId": "work-4-a-4-a-7-b-7",
+      "url": "https://openstax.org/books/organizational-behavior/pages/14-introduction",
+      "title": "Conflict and negotiation",
+      "source": "OpenStax"
+    },
+    {
+      "skillId": "work-4-a-4-b-4-h-5",
+      "url": "https://openstax.org/books/principles-managerial-accounting/pages/7-why-it-matters",
+      "title": "Prepare and use a budget",
+      "source": "OpenStax"
+    },
+    {
+      "skillId": "onet-management-of-personnel-resources",
+      "url": "https://openstax.org/books/principles-management/pages/14-introduction",
+      "title": "What motivates people at work",
+      "source": "OpenStax"
+    },
+    {
+      "skillId": "onet-philosophy-and-theology",
+      "url": "https://openstax.org/books/introduction-philosophy/pages/1-introduction",
+      "title": "What philosophy is",
+      "source": "OpenStax"
+    },
+    {
+      "skillId": "sw-javascript",
+      "url": "https://developer.mozilla.org/en-US/docs/Learn_web_development/Getting_started/Your_first_website/Adding_interactivity",
+      "title": "First steps in JavaScript",
+      "source": "MDN"
+    },
+    {
+      "skillId": "sw-javascript",
+      "url": "https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/Scripting",
+      "title": "JavaScript basics, step by step",
+      "source": "MDN"
+    }
+  ]
+}

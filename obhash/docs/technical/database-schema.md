@@ -1,8 +1,8 @@
 # Database schema
 
-The Neon Postgres tables that OBHASH uses, as of 24 Dec 2026. The source is `prisma/schema.prisma`: if they differ, trust that file. Neon Auth keeps users and sessions in its own `neon_auth` schema, and Prisma never manages those tables.
+The Neon Postgres tables that OBHASH uses, as of 25 Dec 2026. The source is `prisma/schema.prisma`: if they differ, trust that file. Neon Auth keeps users and sessions in its own `neon_auth` schema, and Prisma never manages those tables.
 
-There are 16 migrations. The first 13 are confirmed on production. The last three, `20261224033944_mark_written_answers`, `20261224040243_question_checks` and `20261224070000_lesson_checks`, came later on 24 Dec 2026: check them with `npx prisma migrate status`.
+There are 19 migrations, all on production since 25 Dec 2026. The last one, `20261225070000_role_meaning`, needs the `pgvector` extension, also on a local Postgres.
 
 ## Diagram
 
@@ -13,6 +13,7 @@ erDiagram
     LearnerProfile ||--o{ LearnerSkill : has
     Role ||--o{ RoleSkill : has
     Skill ||--o{ RoleSkill : has
+    Role ||--o| RoleMeaning : means
     LearnerProfile ||--o{ TestResult : has
     LearnerProfile ||--o{ TestSession : has
     AiRequestLog ||--o| AiRequestText : has
@@ -43,6 +44,8 @@ erDiagram
         DateTime cvConsentAt "optional"
         String cvConsentVersion "optional"
         DateTime cvConsentWithdrawnAt "optional"
+        DateTime cvFileKeptAt "optional"
+        String cvFileKeptVersion "optional"
         DateTime ageConfirmedAt "optional"
         DateTime aiTextOptOutAt "optional"
         DateTime createdAt
@@ -118,6 +121,7 @@ erDiagram
         Int answerIndex "optional"
         String rubric "optional"
         Int points
+        Int difficulty "optional"
         DateTime createdAt
         String writtenBy "optional"
         String checkState "optional"
@@ -350,6 +354,7 @@ erDiagram
 | `LearnerProfile`, `LearnerSkill` | The learner's profile, CV details, consent dates, target role and confirmed skills |
 | `TestSession`, `TestResult` | Tests in progress or submitted, and the latest result for each role and form |
 | `Reminder`, `PushDevice` | Study reminder settings, and the browsers that get them. No `Reminder` row means reminders are off |
+| `RoleMeaning` | Each role's text as numbers, for the search by meaning (off). Empty until `scripts/seed-role-meaning.mjs` runs |
 | `Role`, `RoleSkill`, `Skill` | 922 roles and the skill list from O*NET, written only by `npm run db:seed` |
 | `AssessmentQuestion`, `AssessmentPrep` | Test questions for each role, and how far the writing is. `npm run db:seed` loads the Junior Data Analyst test, and form A for 307 more roles. AI writes the rest. `checkState` says if AI agreed with the answer without seeing the key. A question with `retiredAt` is never handed out again, but old tests and results still use it |
 | `QuestionReport`, `RoleStart` | Test questions a learner reported, and the roles they were the first to start a test for (daily limit) |
@@ -378,7 +383,7 @@ erDiagram
 
 ## Not in the database
 
-- **In the browser only:** most settings.
+- **In the browser only:** the "Agent access" switch on its demo page, which does nothing yet.
 - **Static JSON in `store/data/`:** orders, the example uplift report on `/docs`, and a short skill list.
 - **Seed files:** the Junior Data Analyst test (`data/tests/`) and lessons (`data/lessons/`). The app reads them from the database.
 - **Vercel Blob:** the original CV files.

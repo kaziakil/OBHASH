@@ -10,10 +10,10 @@
    "difficulty": 2,
    "prompt": "When studying how a watershed responds to an intense storm, what does a steep rising limb on a stream hydrograph indicate?",
    "options": [
-    "Rapid runoff",
-    "Slow deep groundwater seeping over six months",
-    "Complete evaporation before rain hits the ground",
-    "A permanent blockage turning the stream dry"
+    "Rain is running off into the stream quickly",
+    "Rain is soaking deep into the soil",
+    "The stream is returning to normal flow",
+    "The stream is fed mostly by groundwater"
    ],
    "answerIndex": 0,
    "explanation": "Fast runoff from saturated or paved ground makes discharge spike quickly.",
@@ -44,10 +44,10 @@
    "difficulty": 1,
    "prompt": "When planning a year-long groundwater quality study, why include both wet-season and dry-season sampling rounds?",
    "options": [
-    "To double the amount of driving required each year",
-    "To skip calibrating meters during dry summer months",
-    "Captures seasonal swings",
-    "To ensure every sample returns identical numbers"
+    "To let one season's data replace the other's",
+    "To give the lab an even amount of work",
+    "To capture changes between seasons",
+    "To keep the results the same all year"
    ],
    "answerIndex": 2,
    "explanation": "Recharge and dilution shift groundwater levels and chemistry seasonally.",
@@ -61,10 +61,10 @@
    "difficulty": 2,
    "prompt": "Before installing observation wells across a valley floor, what helps pick representative locations?",
    "options": [
-    "Choosing spots closest to the coffee shop parking lot",
-    "Placing all five wells within two meters of each other",
-    "Hydrogeologic map",
-    "Picking random points without looking at terrain"
+    "A list of the plots with willing owners",
+    "A map of the roads that a drill rig can use",
+    "A map of the area's rock layers and groundwater",
+    "A list of the spots with the softest soil"
    ],
    "answerIndex": 2,
    "explanation": "Geology and flow directions ensure wells monitor the intended aquifer.",
@@ -78,10 +78,10 @@
    "difficulty": 2,
    "prompt": "While recording manual stream discharge measurements in a field log, you discover a typo in an earlier entry. How should you fix it?",
    "options": [
-    "Apply correction fluid over the original written number",
-    "Tear the entire page out of the bound logbook",
-    "Erase the entry so no trace remains visible",
-    "Strikeout and initial"
+    "Write the new number over the old one",
+    "Erase it and write the right number",
+    "Copy the page again and remove the old one",
+    "Strike it out once, then date and initial it"
    ],
    "answerIndex": 3,
    "explanation": "A single-line strikeout with date and initials maintains an audit trail.",
@@ -95,10 +95,10 @@
    "difficulty": 3,
    "prompt": "When logging automated pressure transducer data downloaded from a river gauge, what metadata must accompany the file?",
    "options": [
-    "Only the first name of the person driving the truck",
-    "Site ID and datum",
-    "The exact weight of the laptop computer used",
-    "A guess at the weather from three weeks prior"
+    "The file size and the download speed",
+    "The site ID and the elevation datum",
+    "The highest and lowest reading in the file",
+    "The name of the software used to open it"
    ],
    "answerIndex": 1,
    "explanation": "Clear site IDs, timestamps, and elevation datums keep records usable.",
@@ -129,10 +129,10 @@
    "difficulty": 2,
    "prompt": "You want to visualize monthly rainfall bars alongside a river discharge line in Excel. Which chart type works best?",
    "options": [
-    "Pie chart dividing total rain into colored slices",
-    "Radar chart linking random station ID codes",
-    "3D exploded bar chart with rotated text labels",
-    "Combo chart"
+    "A stacked bar chart",
+    "A scatter chart",
+    "A stacked area chart",
+    "A combo chart"
    ],
    "answerIndex": 3,
    "explanation": "Combo charts show two different scales or related time series clearly.",
@@ -146,10 +146,10 @@
    "difficulty": 2,
    "prompt": "In Python, which library is most widely used to load time-indexed hydrologic CSV logs and resample hourly data to daily means?",
    "options": [
-    "turtle for drawing simple geometric lines onscreen",
-    "random for generating coin flip trial outcomes",
+    "matplotlib",
+    "requests",
     "pandas",
-    "winsound for playing audio tones on laptops"
+    "scikit-learn"
    ],
    "answerIndex": 2,
    "explanation": "pandas handles datetime indexing, missing values, and resampling smoothly.",
@@ -163,10 +163,10 @@
    "difficulty": 3,
    "prompt": "You write a Python script that reads stream gauge files from ten stations and crashes when one file is missing. What helps?",
    "options": [
-    "Hardcoding your own laptop desktop path forever",
-    "Deleting all warning messages from the script",
-    "Putting an infinite loop around the read line",
-    "try and except"
+    "A longer wait before each file is read",
+    "A print line before each file is read",
+    "A second loop that reads each file twice",
+    "A try and except around each file read"
    ],
    "answerIndex": 3,
    "explanation": "try and except handles missing files gracefully without stopping the batch.",
@@ -197,10 +197,10 @@
    "difficulty": 2,
    "prompt": "If a watershed of 10 square kilometers receives 20 millimeters of rain and 25 percent becomes runoff, how much runoff depth occurs?",
    "options": [
-    "2.5 mm by cutting the rainfall rate in half",
-    "15 mm by subtracting five from the total",
+    "2.5 mm",
+    "15 mm",
     "5 mm",
-    "20 mm by assuming no water infiltrates soil"
+    "20 mm"
    ],
    "answerIndex": 2,
    "explanation": "25 percent of 20 mm equals 5 mm of direct runoff.",
@@ -214,9 +214,9 @@
    "difficulty": 2,
    "prompt": "According to Darcy's law for groundwater flow, what happens to flow rate if the hydraulic gradient doubles while other factors stay fixed?",
    "options": [
-    "It drops to half of the starting value",
-    "It stays fixed regardless of pressure slope",
-    "It falls immediately to zero across the aquifer",
+    "It halves",
+    "It stays the same",
+    "It quadruples",
     "It doubles"
    ],
    "answerIndex": 3,
@@ -231,10 +231,10 @@
    "difficulty": 3,
    "prompt": "Why does increasing urban pavement generally increase peak flood discharge in a nearby creek?",
    "options": [
-    "Reduces infiltration",
-    "Increases evaporation from cold underground rock",
-    "Stops raindrops from falling onto city streets",
-    "Widens the natural channel automatically each year"
+    "Less rain soaks into the ground",
+    "More rain falls on the paved area",
+    "More water evaporates from the creek",
+    "Less water reaches the storm drains"
    ],
    "answerIndex": 0,
    "explanation": "Impervious surfaces prevent soil absorption and speed stormwater into streams.",
@@ -248,10 +248,10 @@
    "difficulty": 1,
    "prompt": "A river gauge suddenly displays a perfectly flat constant water level for 48 hours during a major rainstorm. What is the best first check?",
    "options": [
-    "Assume the rain avoided only that exact sensor",
-    "Check sensor or blockage",
-    "Publish the flat line as proof of drought",
-    "Delete all historical records from the previous month"
+    "Check the rain forecast for the next 48 hours",
+    "Check the sensor for a fault or blockage",
+    "Check if the storm was smaller than forecast",
+    "Check the monthly average for the site"
    ],
    "answerIndex": 1,
    "explanation": "Frozen floats, debris, or power faults commonly produce flatlined gauge data.",
@@ -265,10 +265,10 @@
    "difficulty": 2,
    "prompt": "Two hydrologists compute different groundwater flow directions from the same wells. What datum error commonly causes this?",
    "options": [
-    "Different brands of rubber boots worn in field",
-    "Unaligned well elevations",
-    "Using blue ink instead of black inside notebooks",
-    "Measuring air temperature at slightly different hours"
+    "Well depths measured in the wrong season",
+    "Well elevations tied to different height datums",
+    "Well pipes made with different diameters",
+    "Well water sampled at different temperatures"
    ],
    "answerIndex": 1,
    "explanation": "Hydraulic head must share a common vertical reference datum.",

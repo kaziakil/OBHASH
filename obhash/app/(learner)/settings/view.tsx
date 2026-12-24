@@ -10,11 +10,6 @@ import { useAiTextChoice } from "@/lib/profile/ai-text";
 import { SHARING_OPEN } from "@/lib/uplift/shared";
 import { useLearnerStore } from "@/store/client/learner-store";
 
-type ToggleKey = "agentAccess";
-const TOGGLES: { key: ToggleKey; label: string; hint: string }[] = [
-  { key: "agentAccess", label: "Agent access", hint: "Let an AI assistant you choose read your readiness data." },
-];
-
 /** Saved on the account, not in this browser: the switch shows what the server has. */
 function AssistantChats() {
   const { choice, failed, loading, retry, change } = useAiTextChoice();
@@ -73,8 +68,7 @@ function AssistantChats() {
 }
 
 export default function SettingsPage() {
-  const store = useLearnerStore();
-  const { profile, settings, setSettings } = store;
+  const profile = useLearnerStore((s) => s.profile);
 
   return (
     <div className="space-y-6">
@@ -94,15 +88,6 @@ export default function SettingsPage() {
             <p className="text-xs text-muted-foreground">{SHARING_OPEN ? "Off until you share a result. You turn it on and off on your uplift report." : "Sharing a result by link is not open yet, so nobody can open yours."}</p>
             <Link href="/uplift" className="mt-1 inline-block text-sm text-primary underline">Open your uplift report</Link>
           </li>
-          {TOGGLES.map((t) => (
-            <li key={t.key} className="flex items-start justify-between gap-4 py-3">
-              <div>
-                <label htmlFor={t.key} className="text-sm font-medium">{t.label}</label>
-                <p id={`${t.key}-hint`} className="text-xs text-muted-foreground">{t.hint}</p>
-              </div>
-              <Switch id={t.key} aria-describedby={`${t.key}-hint`} checked={settings[t.key]} onCheckedChange={(v) => setSettings({ [t.key]: v })} />
-            </li>
-          ))}
         </ul>
       </section>
 
@@ -116,7 +101,7 @@ export default function SettingsPage() {
 
       <section className="border bg-card p-4" aria-labelledby="data-h">
         <h2 id="data-h" className="font-heading text-lg font-semibold">Your data</h2>
-        <p className="mt-1 text-sm text-muted-foreground">Your profile, CV details, skills, test results, learning progress, mock interview scores, work samples, reminders and your choice about assistant chats are saved to your account. The other settings are stored in this browser.</p>
+        <p className="mt-1 text-sm text-muted-foreground">Your profile, CV details, skills, test results, learning progress, mock interview scores, work samples, reminders and your choice about assistant chats are saved to your account.</p>
         <div className="mt-3 flex flex-wrap gap-2">
           <ExportData label="Export my data (JSON)" />
           <DeleteData />

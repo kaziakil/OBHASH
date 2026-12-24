@@ -265,8 +265,8 @@
    "difficulty": 2,
    "prompt": "The client's brief says, 'The garden must have at least 30% planting by area, and any lawn must be under 20%.' Your plan has 35% planting and 25% lawn. What is the result?",
    "options": [
-    "It meets both rules",
-    "It meets neither rule",
+    "It meets the planting rule and the lawn rule",
+    "It breaks the planting rule and the lawn rule",
     "It meets the lawn rule but not the planting rule",
     "It meets the planting rule but not the lawn rule"
    ],

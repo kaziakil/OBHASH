@@ -5,11 +5,10 @@ Open tasks only. The link has the details. When a task is done, tick it in its m
 ## Do next
 
 1. Release `develop`
-2. Try the newest fixes in Chrome
+2. Try the newest fixes in Chrome, best before the release. [QA plan](qa-test-plan.md#built-on-25-dec-2026)
 3. Decide about AI capacity
 4. Try reminders on real devices
-5. Fix the prepared questions that are easy to guess
-6. Do the [AI tasks at the bottom](#needs-real-ai-calls-do-last), then switch on result sharing
+5. Do the [AI tasks at the bottom](#needs-real-ai-calls-do-last), then switch on result sharing
 
 ## Release
 
@@ -17,39 +16,15 @@ Open tasks only. The link has the details. When a task is done, tick it in its m
 - [ ] Make a Neon backup, then run the commands after the release. [QA plan](qa-test-plan.md#after-the-release)
 - [ ] Read the rewritten Customer Support lessons, and repeat D1.9, X6.15 and the `/docs#team` photos live. [QA plan](qa-test-plan.md#after-the-release)
 - [ ] Switch on result sharing, once the AI's marks are compared with a person's. [Plan 7](static-features/07-public-result-page.md)
-
-## Fix and build
-
-- [ ] Stop endless marking tries when the AI always fails on one answer. [QA plan](qa-test-plan.md#found-by-two-code-reviews-afterwards-and-fixed-in-code)
-- [ ] Keep two devices from overwriting each other's profile. [QA plan](qa-test-plan.md#found-by-two-code-reviews-afterwards-and-fixed-in-code)
-- [ ] Assistant: one message over 2,000 characters also blocks the next ones, and a very long chat stops working. [Code](../../app/api/assistant/route.ts)
-- [ ] Test: a clash while saving an answer ("Try again") hands in the whole test early. [Code](../../store/queries/test-session.ts)
-- [ ] Test: earlier answers can still be changed while the clock is paused for a new question. [Code](../../lib/assessment/session.ts)
-- [ ] CV reading and upload limits count per network, so a class on one Wi-Fi blocks each other. [Code](../../app/api/cv/route.ts)
-- [ ] CV builder: edits are lost after a refresh or leaving the page. [Code](../../app/%28learner%29/cv-builder/view.tsx)
-- [ ] Interview: feedback that waits for the AI should try again by itself. [Plan 3](static-features/03-text-interview.md)
-- [ ] Clear the assistant chat and onboarding draft when a session ends without the Sign out button. [Code](../../components/auth/session-sync.tsx)
-- [ ] Onboarding: "Try another CV" can leave the first CV file in storage. [Code](../../components/app/cv-reader.tsx)
-- [ ] Add an error page, so a crash does not show the plain default one. [Code](../../app/not-found.tsx)
-- [ ] `/pricing`: find the cause of the hydration warning in the console. The page works. [QA plan](qa-test-plan.md#known-limits)
-- [ ] Replace the silly wrong options in the Customer Support test. [QA plan](qa-test-plan.md#test-of-the-fixes-in-chrome-24-dec-2026-local-site)
-- [ ] Rewrite the 765 prepared questions that can be guessed from option length. [QA plan](qa-test-plan.md#known-limits)
-- [ ] Give each question a difficulty, so both tests are equally hard. [Code](../../lib/assessment/generate.ts)
-- [ ] Build the optional webcam check: count faces in the browser, upload nothing. [Requirements, FR-22](../product/requirements.md)
-- [ ] Use the re-test results for the path and the next step. [Plan 1](static-features/01-learning-path.md)
-- [ ] Add learning links for more skills (only 10 links now). [Plan 1](static-features/01-learning-path.md)
-- [ ] Save settings to the account, not only in the browser. [Database schema](../technical/database-schema.md)
-- [ ] Record the choice to keep a CV file, with a date. [S2](../compliance/s2-gdpr.md#still-to-do)
-- [ ] Role search: better order for "driver" and "engineer". [Code](../../lib/roles/search.ts)
-- [ ] Role search by meaning, with `pgvector`. Check cost and privacy first. [Code](../../lib/roles/search.ts)
-- [ ] Portfolio: remove `addedPortfolio` in a later release. [Plan 11](static-features/11-portfolio.md)
-- [ ] Add automatic tests for test sessions and sharing. [Code](../../lib/assessment/session.ts)
-- [ ] Email alert for contact messages and security reports. [S4](../compliance/s4-security-page.md#good-to-know)
+- [ ] Email alert for contact messages: built, and a test email arrived. Add the three settings on Vercel, release, then send a test report. [S4](../compliance/s4-security-page.md#good-to-know)
 
 ## Check by a person
 
 - [ ] Read the 24 Junior Data Analyst lessons, their 48 quick-check questions and the list of allowed skills. [Plan 1](static-features/01-learning-path.md)
+- [ ] Read the 47 new learning links, found by AI, and the terms of `opentextbc.ca`. [Plan 1](static-features/01-learning-path.md#links)
 - [ ] Read the interview questions of 10 roles (2 done). [Plan 3](static-features/03-text-interview.md)
+- [ ] Read the 16 rewritten Customer Support questions, above all 10 and 11. [Questions](../../data/questions/customer-support-specialist.json)
+- [ ] Read a sample of the 765 questions with new answer options, and the doubtful ones. [Question writing](../content/question-writing.md#to-check-by-a-person)
 - [ ] Health, safety, legal and electrical questions: ask someone who does the job. [Question writing](../content/question-writing.md)
 - [ ] Role search: have a Bangla speaker review the test answers and local words. [Code](../../lib/roles/local-words.ts)
 - [ ] Self-harm reply and word lists: ask someone with safeguarding experience. [Code](../../lib/ai/safety.ts)
@@ -59,8 +34,10 @@ Open tasks only. The link has the details. When a task is done, tick it in its m
 
 **Chrome**
 
+- [ ] Everything built on 25 Dec 2026. [QA plan](qa-test-plan.md#built-on-25-dec-2026)
 - [ ] Fixes from the two code reviews. [QA plan](qa-test-plan.md#found-by-two-code-reviews-afterwards-and-fixed-in-code)
 - [ ] The rest of Part X: offline, time running out. [QA plan](qa-test-plan.md#part-x-edge-cases-for-the-dynamic-features)
+- [ ] Webcam check: built, but switched off. Try it in Chrome, approve the privacy text, then set `WEBCAM_CHECK_OPEN` to true. [QA plan](qa-test-plan.md#webcam-check-switched-off)
 
 **Spare or second account**
 
@@ -100,11 +77,15 @@ Open tasks only. The link has the details. When a task is done, tick it in its m
 
 ## Decide
 
+- [ ] New gaps after the re-test make AI write more lessons, which uses the free limit: OK? [Plan 1](static-features/01-learning-path.md)
+- [ ] An answer is left out of the score after 7 failed AI tries: right number? [Code](../../lib/assessment/marking-rules.ts)
+- [ ] A "Start again" button in the CV builder? [Plan 10](static-features/10-cv-builder.md)
 - [ ] AI capacity: 5 requests a minute for the whole app is not enough for a class. A baseline for a new role also takes 6 to 8 minutes to write. [Code](../../lib/ai/rate-limit.ts)
 - [ ] What the 294 roles without a learning path should offer. [Plan 1](static-features/01-learning-path.md)
 - [ ] What to do when a crisis phrase is used to drop a hard question. [Code](../../lib/assessment/mark.ts)
 - [ ] Keep pasted CV text after a refresh, before the learner agrees? [S2](../compliance/s2-gdpr.md)
 - [ ] What happens to an old CV file when a new CV is read without the box ticked. [S2](../compliance/s2-gdpr.md)
+- [ ] Role search by meaning: built, but switched off. Decide: it needs a paid model, and sends typed searches to an AI company. [QA plan](qa-test-plan.md#role-search-by-meaning-switched-off)
 
 ## Not now
 
@@ -114,6 +95,7 @@ Open tasks only. The link has the details. When a task is done, tick it in its m
 - [Hard delete and automatic deletion](../compliance/s2-gdpr.md#deleting-an-account)
 - AI drafts of portfolio samples from finished lessons. [Plan 11](static-features/11-portfolio.md)
 - [Partner pages and admin console](../product/requirements.md)
+- Portfolio: remove `addedPortfolio`, not before spring 2027. It still moves old items from learners' browsers to their accounts. [Plan 11](static-features/11-portfolio.md)
 
 ## Needs real AI calls (do last)
 

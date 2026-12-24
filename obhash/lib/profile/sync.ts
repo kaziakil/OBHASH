@@ -1,4 +1,5 @@
 import { create } from "zustand";
+import { consentPart, mergeProfile } from "@/lib/profile/merge";
 import type { ProfileData, SavedProfile } from "@/lib/profile/schema";
 import { CV_CONSENT_VERSION, withoutCvQuotes } from "@/lib/cv/consent";
 import { useLearnerStore } from "@/store/client/learner-store";
@@ -19,7 +20,7 @@ function pick(s: State): ProfileData | null {
   };
 }
 
-/** Which user's profile has been loaded, and whether loading or saving is failing right now. "stale": this page was out of date and has been refreshed. `askConsent`: the CV consent has to be asked again. `closed`: the account is closed, so nothing is loaded or saved. */
+/** Which user's profile has been loaded, and whether loading or saving is failing right now. "stale": this page was out of date, and a change made on it was dropped. `askConsent`: the CV consent has to be asked again. `closed`: the account is closed, so nothing is loaded or saved. */
 export const useProfileSync = create<{ loadedFor: string | null; failing: "load" | "save" | "stale" | null; closed: boolean; askConsent: boolean }>(() => ({ loadedFor: null, failing: null, closed: false, askConsent: false }));
 
 const wait = (ms: number) => new Promise((r) => setTimeout(r, ms));
@@ -34,8 +35,8 @@ function inTurn<T>(work: () => Promise<T>): Promise<T> {
   return run;
 }
 
-/** Loads the saved profile again, dropping an outdated copy. Set while the sync runs. */
-let refresh: ((notice?: boolean) => Promise<void>) | null = null;
+/** Loads the saved profile again and brings an outdated copy up to date. Set while the sync runs. */
+let refresh: (() => Promise<void>) | null = null;
 
 /**
  * Loads the user's profile, then saves every later change. Returns a function that stops it.
@@ -46,9 +47,16 @@ export function startProfileSync(userId: string): () => void {
   let loaded = false;
   let applying = false; // true while the loaded profile is being put in the store, which is not a learner's change
   let saving = false;
-  let dropLocal = false;
   const now = useLearnerStore.getState();
   let lastSaved = now.ownerUserId === userId && !now.profileUnsaved ? JSON.stringify(pick(now)) : null;
+  /** What the last saved versions held, to tell this page's changes from another device's. Only in memory. */
+  const copies = new Map<string, string>();
+  function remember(version: string | null | undefined, body: string | null) {
+    if (!version || !body || copies.has(version)) return; // what a version holds never changes
+    copies.set(version, body);
+    if (copies.size > 20) copies.delete(copies.keys().next().value!);
+  }
+  remember(now.savedVersion, lastSaved);
 
   async function save() {
     if (saving || !loaded) return;
@@ -79,6 +87,7 @@ export function startProfileSync(userId: string): () => void {
     if (stopped) return "done";
     if (res?.ok) {
       lastSaved = body;
+      remember(answer?.version, body);
       if (answer?.version) useLearnerStore.setState({ savedVersion: answer.version });
       useProfileSync.setState({ failing: null });
       return "again"; // something may have changed while this was being saved
@@ -88,7 +97,7 @@ export function startProfileSync(userId: string): () => void {
       useProfileSync.setState({ failing: null, closed: true });
       return "done";
     }
-    // The data was deleted, or CV consent changed, on another device. This copy must not bring it back: take the saved one.
+    // The profile was changed or deleted on another device since this copy was loaded.
     if (answer?.stale) return "stale";
     // For a missing age the question is on screen, and answering it saves again.
     if (!answer?.age) useProfileSync.setState({ failing: "save" });
@@ -99,11 +108,9 @@ export function startProfileSync(userId: string): () => void {
     return "wait";
   }
 
-  /** For an outdated copy: what is here is dropped, never sent again. */
-  async function reload(notice = true) {
-    loaded = false;
-    dropLocal = true;
-    await load(notice);
+  async function reload() {
+    loaded = false; // nothing is saved until this copy is up to date
+    await load();
   }
 
   function onChange(s: State) {
@@ -115,12 +122,12 @@ export function startProfileSync(userId: string): () => void {
     queueMicrotask(save);
   }
 
-  async function load(refreshed = false) {
-    for (let tries = 0; !stopped && !(await inTurn(() => loadOnce(refreshed))); tries++) await wait(backoff(tries));
+  async function load() {
+    for (let tries = 0; !stopped && !(await inTurn(loadOnce)); tries++) await wait(backoff(tries));
   }
 
   /** One try at loading. False when it failed. */
-  async function loadOnce(refreshed: boolean): Promise<boolean> {
+  async function loadOnce(): Promise<boolean> {
     const res = await fetch("/api/profile", { cache: "no-store", signal: AbortSignal.timeout(TIMEOUT_MS) }).catch(() => null);
     const body = res?.ok ? ((await res.json().catch(() => null)) as { profile: SavedProfile | null; closed?: boolean; cvFile?: ProfileData["cvFile"] } | null) : null;
     if (stopped) return true;
@@ -137,24 +144,32 @@ export function startProfileSync(userId: string): () => void {
       return true; // `loaded` stays false, so nothing is saved
     }
     const s = useLearnerStore.getState();
-    // A change made here that never reached the database is newer than the saved copy: keep it and send it.
-    // Unless it is based on a profile that was deleted, or on CV consent that has changed since.
-    // A copy from before versions existed counts as outdated when it has CV consent and the account does not.
-    const outdated = s.savedVersion === null ? s.cvConsent && body.profile?.cvConsent === false : s.savedVersion !== (body.profile?.version ?? null);
-    const keepLocal = s.ownerUserId === userId && s.profileUnsaved && !outdated && !dropLocal && pick(s) !== null;
+    const { results, version = null, askConsent = false, ...saved } = body.profile ?? { results: null };
+    const profile = body.profile ? (saved as ProfileData) : null;
+    const local = s.ownerUserId === userId ? pick(s) : null;
+    const unsaved = local && s.profileUnsaved ? local : null;
+    const savedCopy = profile && pick({ ...s, ...profile, onboarded: true });
+    const upToDate = s.savedVersion === version;
+    // A change made here that never reached the database is kept and sent, but only in fields that nobody changed since.
+    // After the profile was made again, or CV consent changed, nothing is kept: it could bring deleted CV data back.
+    const copy = s.savedVersion !== null && consentPart(s.savedVersion) === consentPart(version) ? copies.get(s.savedVersion) : undefined;
+    const base = upToDate ? savedCopy : copy ? (JSON.parse(copy) as ProfileData) : null;
+    const merged = unsaved && savedCopy ? mergeProfile(base, unsaved, savedCopy) : null;
+    // Never saved to an account without a profile: it is a new profile, still to be sent.
+    const isNew = !!unsaved && !profile && upToDate;
+    const lost = merged ? merged.lost : !!unsaved && !isNew;
     applying = true;
     // This copy was saved before, and the account has no profile now: it was deleted in another browser.
     // Clear the copy here too, or it would be saved back.
-    if (!body.profile && s.ownerUserId === userId && (!s.profileUnsaved || outdated) && pick(s) !== null) s.reset();
-    const { results, version = null, askConsent = false, ...saved } = body.profile ?? { results: null };
-    const profile = body.profile ? (saved as ProfileData) : null;
-    s.loadProfile(userId, keepLocal ? null : profile);
-    useLearnerStore.setState({ savedVersion: version, profileUnsaved: keepLocal });
+    if (local && !profile && !isNew) s.reset();
+    s.loadProfile(userId, merged?.data ?? profile);
+    useLearnerStore.setState({ savedVersion: version, profileUnsaved: isNew || !!merged?.kept });
     // Kept local changes don't undo an age confirmed on another device.
     if (body.profile?.ageConfirmed) useLearnerStore.getState().confirmAge();
+    lastSaved = !profile ? null : JSON.stringify(merged?.kept ? savedCopy : pick(useLearnerStore.getState()));
+    remember(version, lastSaved);
     // Results are never edited here, so the saved ones always apply.
     if (results) useLearnerStore.getState().loadResults(results);
-    lastSaved = body.profile && !keepLocal ? JSON.stringify(pick(useLearnerStore.getState())) : null;
     // Data from before profiles were saved to accounts has no owner. Let it fill what the account is missing,
     // but bring no CV back to an account that has no CV consent: it may have been withdrawn.
     const old = s.ownerUserId === null ? pick(s) : null;
@@ -166,9 +181,8 @@ export function startProfileSync(userId: string): () => void {
       });
     }
     applying = false;
-    dropLocal = false;
     loaded = true;
-    useProfileSync.setState({ loadedFor: userId, failing: refreshed ? "stale" : null, askConsent });
+    useProfileSync.setState({ loadedFor: userId, failing: lost ? "stale" : null, askConsent });
     onChange(useLearnerStore.getState());
     return true;
   }
@@ -182,7 +196,7 @@ export function startProfileSync(userId: string): () => void {
     void useLearnerStore.persist.rehydrate();
     applying = false;
     const s = useLearnerStore.getState();
-    if (!s.profileUnsaved) lastSaved = JSON.stringify(pick(s));
+    if (!s.profileUnsaved) remember(s.savedVersion, (lastSaved = JSON.stringify(pick(s))));
   }
   window.addEventListener("storage", onOtherTab);
 
@@ -220,13 +234,13 @@ export async function deleteCvData(): Promise<boolean> {
     const res = await fetch("/api/cv/file", { method: "DELETE" }).catch(() => null);
     if (!res?.ok) return null;
     const { version = null, was = null } = (await res.json().catch(() => ({}))) as { version?: string | null; was?: string | null };
-    const { savedVersion, profileUnsaved } = useLearnerStore.getState();
+    const { savedVersion } = useLearnerStore.getState();
     // Already outdated before this: it keeps its old version, so the rest of it can't be saved over newer data.
-    const outdated = savedVersion !== null && savedVersion !== was;
+    const outdated = savedVersion !== was;
     if (!outdated) useLearnerStore.setState({ savedVersion: version });
     useLearnerStore.getState().withdrawCv();
     useProfileSync.setState({ askConsent: false });
-    return { reloaded: outdated ? refresh?.(profileUnsaved) : undefined };
+    return { reloaded: outdated ? refresh?.() : undefined };
   });
   await done?.reloaded;
   return !!done;
@@ -237,7 +251,24 @@ export async function deleteCvData(): Promise<boolean> {
  * "old-text": our wording changed since this page was opened, so it has to be reloaded first.
  */
 export async function giveCvConsent(): Promise<boolean | "old-text"> {
-  const done = await inTurn(async (): Promise<{ ok: boolean | "old-text"; reloaded?: Promise<void> }> => {
+  const { savedVersion: before } = useLearnerStore.getState();
+  const done = await sendCvConsent();
+  await done.reloaded;
+  if (!done.reloaded) return done.ok;
+  // Only something else was changed on another device, and this page has it now: the learner's answer still counts.
+  const { savedVersion } = useLearnerStore.getState();
+  if (savedVersion !== null && consentPart(savedVersion) === consentPart(before)) {
+    const again = await sendCvConsent();
+    await again.reloaded;
+    if (!again.reloaded) return again.ok;
+  }
+  useProfileSync.setState({ failing: "stale" });
+  return false;
+}
+
+/** One try. `reloaded`: this page was out of date, and is being refreshed. */
+function sendCvConsent() {
+  return inTurn(async (): Promise<{ ok: boolean | "old-text"; reloaded?: Promise<void> }> => {
     const { ageConfirmed, savedVersion } = useLearnerStore.getState();
     const headers = { "x-age-confirmed": ageConfirmed ? "yes" : "no", "x-consent-version": CV_CONSENT_VERSION, ...(savedVersion && { "x-profile-version": savedVersion }) };
     const res = await fetch("/api/cv/consent", { method: "PUT", headers, signal: AbortSignal.timeout(TIMEOUT_MS) }).catch(() => null);
@@ -250,6 +281,4 @@ export async function giveCvConsent(): Promise<boolean | "old-text"> {
     useProfileSync.setState({ askConsent: false });
     return { ok: true };
   });
-  await done.reloaded;
-  return done.ok;
 }

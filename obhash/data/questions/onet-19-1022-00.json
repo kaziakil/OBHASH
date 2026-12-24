@@ -10,10 +10,10 @@
    "difficulty": 2,
    "prompt": "You need to grow a strict anaerobe bacterial strain in the lab. Which environment must you provide?",
    "options": [
-    "Open bench exposed directly to circulating room air",
-    "Bright direct sunlight on an uncovered dry glass plate",
-    "High-oxygen incubator running at freezing temperatures",
-    "Oxygen-free chamber"
+    "A shaking incubator",
+    "A carbon dioxide incubator",
+    "A laminar flow cabinet",
+    "An oxygen-free chamber"
    ],
    "answerIndex": 3,
    "explanation": "Strict anaerobes cannot tolerate oxygen and require anoxic conditions.",
@@ -27,10 +27,10 @@
    "difficulty": 3,
    "prompt": "Before inoculating a fresh nutrient broth tube, what is the purpose of flaming the metal inoculation loop?",
    "options": [
-    "Warm the broth so it boils immediately upon contact",
-    "Change the color of the agar media inside the dish",
-    "Sterilize the loop",
-    "Add extra iron nutrients directly into the bacterial colony"
+    "To warm the broth slightly",
+    "To dry the loop before use",
+    "To sterilize the loop",
+    "To fix the cells to the loop"
    ],
    "answerIndex": 2,
    "explanation": "Flaming kills contaminating microbes to maintain a pure culture.",
@@ -44,10 +44,10 @@
    "difficulty": 1,
    "prompt": "You receive a cloudy river water sample to test for coliform bacteria. What should you do before pipetting if particles have settled?",
    "options": [
-    "Pour the entire sample through a solid rubber stopper",
-    "Mix gently",
-    "Leave it untouched in a warm oven for three days",
-    "Freeze it solid and chip off a small dry corner"
+    "Filter the particles out first",
+    "Mix the sample gently until it is even",
+    "Pipette only from the clear top layer",
+    "Let it settle longer before testing"
    ],
    "answerIndex": 1,
    "explanation": "Gentle mixing ensures microorganisms are evenly distributed for a representative sample.",
@@ -61,10 +61,10 @@
    "difficulty": 2,
    "prompt": "A community health department sends a food sample for microbial testing. Why is proper labeling on the container essential?",
    "options": [
-    "Makes the bacteria grow twice as fast inside the bag",
-    "Prevents mix-ups",
-    "Eliminates the need for keeping any temperature logs",
-    "Automatically neutralizes any dangerous pathogens present"
+    "It keeps the sample sterile",
+    "It prevents sample mix-ups",
+    "It proves that the food is safe",
+    "It replaces the cold storage log"
    ],
    "answerIndex": 1,
    "explanation": "Accurate labels ensure traceability and prevent cross-sample confusion.",
@@ -78,10 +78,10 @@
    "difficulty": 2,
    "prompt": "You inspect an agar plate and see two distinctly different colony shapes growing where only one strain was streaked. What does this suggest?",
    "options": [
-    "Possible contamination",
-    "The incubator clock ran slightly faster than normal",
-    "The glass lid absorbed all oxygen inside the dish",
-    "The microscope lens needs to be replaced with plastic"
+    "Possible contamination of the plate",
+    "An incubator set a little too cool",
+    "Growth that was left a day too long",
+    "An agar plate with too few nutrients"
    ],
    "answerIndex": 0,
    "explanation": "Unexpected colony morphology usually indicates a mixed or contaminated culture.",
@@ -95,10 +95,10 @@
    "difficulty": 3,
    "prompt": "When examining a stained bacterial smear under a microscope, which basic shape identifies a bacillus?",
    "options": [
-    "Perfect flat square with four sharp right angles",
+    "Round shape",
     "Rod shape",
-    "Tightly coiled spring with long branching root tips",
-    "Thin hair-like strand stretching across the whole slide"
+    "Spiral shape",
+    "Comma shape"
    ],
    "answerIndex": 1,
    "explanation": "Bacilli are rod-shaped bacteria, distinct from spherical cocci.",
@@ -130,9 +130,9 @@
    "prompt": "You track weekly microbial counts in Excel and want to highlight any value above a target alert line automatically. Which feature helps?",
    "options": [
     "Conditional formatting",
-    "Spell check run across the sample identification codes",
-    "Page orientation switched from portrait to landscape",
-    "Merging every row into one giant single spreadsheet cell"
+    "Freeze panes",
+    "Find and replace",
+    "A PivotTable summary"
    ],
    "answerIndex": 0,
    "explanation": "Conditional formatting visually flags cells based on rules you define.",
@@ -146,10 +146,10 @@
    "difficulty": 2,
    "prompt": "You are presenting monthly water quality findings to non-scientist city officials in PowerPoint. How should you design the trend slide?",
    "options": [
-    "Wall of raw plate-count tables copied from ten spreadsheets",
-    "Detailed chemical equations explaining agar polymerization",
-    "Simple clear chart",
-    "Complex 3D pie chart containing forty tiny unlabeled slices"
+    "A table of every plate count",
+    "A pie chart for each month",
+    "A simple, clear line chart",
+    "A list of the test methods used"
    ],
    "answerIndex": 2,
    "explanation": "Non-technical audiences grasp trends fastest from clean, uncluttered charts.",
@@ -163,10 +163,10 @@
    "difficulty": 3,
    "prompt": "During a PowerPoint talk on lab safety, you want the audience to see each step of a spill cleanup one by one. What feature works best?",
    "options": [
-    "Random flashing transitions between every single slide",
-    "Hiding the main instructions behind decorative clip art",
-    "Sequential animation",
-    "Setting all slides to advance automatically every two seconds"
+    "A slide transition with sound",
+    "A numbered list shown all at once",
+    "Sequential animation of each step",
+    "A photo of the finished cleanup"
    ],
    "answerIndex": 2,
    "explanation": "Sequential reveals keep the audience focused on one step at a time.",
@@ -180,10 +180,10 @@
    "difficulty": 1,
    "prompt": "A bacterium moves toward a higher concentration of sugar nutrients in its environment. What is this behavior called?",
    "options": [
-    "Photosynthesis using sunlight to make solid starch",
+    "Active transport",
     "Chemotaxis",
-    "Mitosis dividing a nucleus into two exact halves",
-    "Passive osmosis pushing pure water through a filter"
+    "Phototaxis",
+    "Endocytosis"
    ],
    "answerIndex": 1,
    "explanation": "Chemotaxis is directed movement toward or away from chemical stimuli.",
@@ -197,10 +197,10 @@
    "difficulty": 2,
    "prompt": "Why do Gram-positive bacteria retain a purple color during a standard Gram stain?",
    "options": [
-    "Thick peptidoglycan wall",
-    "Absence of any outer boundary surrounding the cytoplasm",
-    "Presence of a heavy metallic shell around the nucleus",
-    "High concentration of green chlorophyll inside vacuoles"
+    "A thick peptidoglycan wall",
+    "A second outer membrane",
+    "A thin layer of peptidoglycan",
+    "A cell wall made of chitin"
    ],
    "answerIndex": 0,
    "explanation": "Their thick peptidoglycan layer traps the crystal violet-iodine complex.",
@@ -214,10 +214,10 @@
    "difficulty": 2,
    "prompt": "You are preparing a serial dilution of a bacterial culture in sterile saline. What is the main goal of diluting?",
    "options": [
-    "Countable colonies",
-    "To kill every single organism inside the original tube",
-    "To increase the total number of cells in the flask",
-    "To convert bacteria into completely harmless salt crystals"
+    "To get colonies that can be counted",
+    "To make the cells grow faster",
+    "To remove the unwanted species",
+    "To stop the cells from dividing any further"
    ],
    "answerIndex": 0,
    "explanation": "Diluting lowers cell density so individual colonies can be counted accurately.",
@@ -231,10 +231,10 @@
    "difficulty": 3,
    "prompt": "What does the term pH neutral indicate about a liquid growth medium?",
    "options": [
-    "Extremely acidic solution that dissolves metal tools",
-    "Highly alkaline solution that turns litmus dark blue",
-    "Completely dry powder containing zero liquid water",
-    "pH 7"
+    "It has a pH of 0",
+    "It contains no salts",
+    "It has no microbes",
+    "It has a pH of 7"
    ],
    "answerIndex": 3,
    "explanation": "A pH of 7 represents neutral acidity and alkalinity.",
@@ -248,10 +248,10 @@
    "difficulty": 1,
    "prompt": "Why should a microbiologist always include a negative control plate during contamination testing?",
    "options": [
-    "To force the target bacteria to grow twice as large",
-    "To save money by skipping the incubator entirely",
-    "To replace the need for writing down sample dates",
-    "Check sterility"
+    "To show that the target microbe can grow",
+    "To count the microbes in the sample",
+    "To give a spare plate for the sample",
+    "To check that the media are sterile"
    ],
    "answerIndex": 3,
    "explanation": "A negative control confirms that media and handling did not introduce contamination.",
@@ -265,10 +265,10 @@
    "difficulty": 2,
    "prompt": "When documenting laboratory observations in a logbook, when should entries be recorded?",
    "options": [
-    "At the end of the month strictly from personal memory",
-    "Only after the final report has been sent to the public",
-    "Never, because digital photos always replace written notes",
-    "Immediately"
+    "At the end of the day, from memory",
+    "Once the results have been confirmed",
+    "After the supervisor has approved them",
+    "Immediately, while the work is being done"
    ],
    "answerIndex": 3,
    "explanation": "Immediate recording preserves accuracy and prevents memory errors.",

@@ -2,11 +2,12 @@
 
 import { useMemo } from "react";
 import { OTHER_ROLE_ID } from "@/lib/roles/shared";
+import { stepAfterRetest } from "@/lib/path/next-step";
 import { cvMatch, rankGaps, readiness } from "@/lib/scoring";
 import { useLearnerStore } from "@/store/client/learner-store";
 import { usePathProgress, useRole, useRoleSkills, useSkills, useWaitingTests } from "@/store/queries";
 
-/** Readiness numbers for the signed-in learner, computed in the browser from baseline and CV */
+/** Readiness numbers for the signed-in learner, computed in the browser from baseline and CV. The gaps are the baseline's too: the path has the ones that are left. */
 export function useReadiness() {
   const { confirmedSkills, targetRoleId, baseline, skillOrder } = useLearnerStore();
   const role = useRole(targetRoleId ?? "");
@@ -63,5 +64,5 @@ export function useNextStep() {
   // Still loading, or it could not be loaded: the path page says which. A role without a path (null) goes on to the re-assessment.
   if (!reassessment && path !== null && !path?.unlocked) return { href: "/path", label: "Open your learning path", hint: "Lessons for your gaps" };
   if (!reassessment) return { href: "/reassess", label: "Take the re-assessment", hint: "Prove your progress, AI off" };
-  return { href: "/uplift", label: "See your uplift report", hint: "Your test scores, before and after" };
+  return stepAfterRetest(path);
 }

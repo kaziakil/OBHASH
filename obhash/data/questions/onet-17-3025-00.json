@@ -10,10 +10,10 @@
    "difficulty": 2,
    "prompt": "You are shipping glass bottles of groundwater samples to a lab. How should you pack them to prevent breakage during transport?",
    "options": [
-    "Stack the bare bottles tightly inside a cardboard box so they cannot roll around",
-    "Fill the box with loose office paper only after placing the bottles side by side",
+    "Stack the bottles tightly so they cannot move",
+    "Lay the bottles flat with ice between them",
     "Wrap each bottle in cushioning material",
-    "Seal the bottles directly inside a thin plastic mailer without any padding"
+    "Put all the bottles together in one strong bag"
    ],
    "answerIndex": 2,
    "explanation": "Individual cushioning prevents glass bottles from hitting each other and breaking during transit.",
@@ -28,9 +28,9 @@
    "prompt": "A cooled water sample must stay cold during overnight shipping. Where should you place the chain-of-custody form?",
    "options": [
     "In a sealed bag taped inside the lid",
-    "Submerged directly next to the melting ice packs inside the bottom of the cooler",
-    "Folded loosely between the wet sample bottles where it can get soaked by condensation",
-    "Kept in your truck until the laboratory calls to confirm they received the box"
+    "In a paper envelope under the ice packs",
+    "Loose between the sample bottles",
+    "In your truck until the lab calls you"
    ],
    "answerIndex": 0,
    "explanation": "A sealed plastic bag inside the lid keeps the document dry and immediately visible to lab staff.",
@@ -44,10 +44,10 @@
    "difficulty": 1,
    "prompt": "During a small chemical spill on a concrete floor, what should you do first after alerting nearby staff?",
    "options": [
-    "Wash the entire chemical puddle straight down the nearest floor drain with hot water",
-    "Sweep up the wet chemical using a dry wooden push broom and regular dustpan",
-    "Wear proper PPE and contain the spill",
-    "Leave the spill uncovered while you go eat lunch and return later to clean it"
+    "Rinse the spill into the floor drain",
+    "Mop up the spill at once before it spreads",
+    "Put on proper PPE and contain the spill",
+    "Pour a strong cleaner over the spill"
    ],
    "answerIndex": 2,
    "explanation": "Personal protective equipment and containment stop the hazard from spreading or harming you.",
@@ -61,9 +61,9 @@
    "difficulty": 2,
    "prompt": "You finish cleaning up oily rags used to wipe up a solvent spill. Where should these rags be placed?",
    "options": [
-    "Inside the regular office trash bin lined with a thin disposable plastic bag",
-    "Stacked loosely on top of the outdoor dumpster to dry out in the afternoon sun",
-    "Thrown in the cardboard recycling bin after letting them sit overnight in the sink",
+    "In the general waste once they are dry",
+    "In an open bin so the fumes can escape",
+    "In a cardboard box beside the waste store",
     "In a labeled hazardous waste container"
    ],
    "answerIndex": 3,
@@ -78,10 +78,10 @@
    "difficulty": 2,
    "prompt": "A factory plans to add a new wash bay that discharges water outdoors. What should you check first?",
    "options": [
-    "Only the paint color of the new wash bay walls and the height of the overhead door",
-    "Whether the workers prefer morning shifts or afternoon shifts in the new building",
+    "Hardness of the incoming tap water",
+    "Size of the site's fresh water tank",
     "Local surface water runoff paths",
-    "The brand name of the soap dispenser mounted inside the employee restroom nearby"
+    "Water pressure at the spray nozzles"
    ],
    "answerIndex": 2,
    "explanation": "Checking runoff paths helps you see whether contaminated water could reach nearby drains or streams.",
@@ -96,9 +96,9 @@
    "prompt": "A construction site near a wetland will clear vegetation for a staging area. What is the main risk to evaluate?",
    "options": [
     "Sediment runoff into the wetland",
-    "Slightly longer walking distances for the delivery drivers from the parking lot",
-    "Whether the site office air conditioner will need a larger replacement filter",
-    "The color of the safety vests worn by the crew during morning briefings"
+    "Stronger shade over the wetland",
+    "Lower water use near the wetland",
+    "More salt rising in the wetland"
    ],
    "answerIndex": 0,
    "explanation": "Clearing vegetation exposes soil that can wash into the wetland during rainstorms.",
@@ -112,10 +112,10 @@
    "difficulty": 1,
    "prompt": "You need to stop a leaking drum of liquid waste quickly in the field. Which tool is best?",
    "options": [
-    "A piece of standard masking tape wrapped tightly around the outside of the drum",
+    "Absorbent pads laid around the drum",
     "Compatible spill plug or patch kit",
-    "A dry cotton shop towel stuffed loosely inside the opening where liquid leaks",
-    "A wooden pencil pushed firmly into the hole until it snaps off inside the drum"
+    "Hand pump and an open steel bucket",
+    "Warning tape and a hazard label"
    ],
    "answerIndex": 1,
    "explanation": "A chemical-compatible plug or patch kit is engineered to seal leaks safely.",
@@ -129,9 +129,9 @@
    "difficulty": 2,
    "prompt": "A portable pump used for soil vapor sampling keeps losing suction. What should you check first?",
    "options": [
-    "The serial number sticker printed on the bottom corner of the carrying case",
-    "The weather forecast for next month to see if humidity will drop significantly",
-    "Whether the office printer down the hall has enough black toner for reports",
+    "Settings of the data logger",
+    "Date of the last lab report",
+    "Labels on the sample containers",
     "Tubing for cracks or loose fittings"
    ],
    "answerIndex": 3,
@@ -147,9 +147,9 @@
    "prompt": "A sample log shows 4 water bottles of 250 mL each were collected at one site. What is the total volume?",
    "options": [
     "1000 mL total",
-    "1250 mL total because each bottle holds an extra quarter volume at the top",
-    "500 mL total since only half of each bottle is usually counted in field reports",
-    "250 mL total because all four bottles represent the same single location"
+    "750 mL total",
+    "500 mL total",
+    "250 mL total"
    ],
    "answerIndex": 0,
    "explanation": "Multiplying 4 bottles times 250 mL equals 1000 mL.",
@@ -163,10 +163,10 @@
    "difficulty": 3,
    "prompt": "A tank holds 800 liters of wastewater and you pump out 250 liters for testing. How much remains?",
    "options": [
-    "650 liters because the pump always leaves one hundred liters inside the hose",
+    "650 liters",
     "550 liters",
-    "1050 liters since pumping adds air pressure that increases liquid volume",
-    "450 liters because you must subtract an extra hundred liters for evaporation"
+    "1050 liters",
+    "450 liters"
    ],
    "answerIndex": 1,
    "explanation": "Subtracting 250 liters from 800 liters leaves 550 liters.",
@@ -180,9 +180,9 @@
    "difficulty": 1,
    "prompt": "A lab note says: \"Keep samples dark and cold until extraction.\" What must you do?",
    "options": [
-    "Leave the sample bottles on a sunny windowsill so they stay easy to see",
-    "Store the samples inside a warm storage closet near the building boiler room",
-    "Shake the sample bottles every hour while keeping them under bright shop lights",
+    "Store samples in a dark cabinet at room temperature",
+    "Store samples in a clear glass fridge under a light",
+    "Store samples in the cold only after extraction",
     "Store samples in a cold, dark cooler"
    ],
    "answerIndex": 3,
@@ -197,10 +197,10 @@
    "difficulty": 2,
    "prompt": "A work order says: \"Do not enter the trench until gas monitor reads normal.\" What must happen first?",
    "options": [
-    "Enter the trench quickly to check if you can smell any unusual chemical odors",
-    "Test air with a gas monitor",
-    "Turn off the gas monitor to save battery power before climbing down the ladder",
-    "Wait five minutes by the truck and then climb down without taking any reading"
+    "Put on a dust mask and gloves",
+    "Test the air with a gas monitor",
+    "Run a fan in the trench for an hour",
+    "Have a coworker watch from the top"
    ],
    "answerIndex": 1,
    "explanation": "You must verify safe air with a working gas monitor before entering a trench.",
@@ -215,9 +215,9 @@
    "prompt": "While checking a riverbank, you notice dead fish and an oily sheen on the water. What should you do?",
    "options": [
     "Report the finding and collect data",
-    "Ignore the sheen because it might wash downstream before the next morning shift",
-    "Jump into the river without protective gear to scoop up the dead fish by hand",
-    "Pour dish soap into the water to break up the oily sheen so it disappears faster"
+    "Remove the fish and then take photos",
+    "Wait a day to see if the sheen clears",
+    "Rinse the bank and note the time"
    ],
    "answerIndex": 0,
    "explanation": "Documenting and reporting the hazard lets trained staff investigate and contain the issue.",
@@ -231,10 +231,10 @@
    "difficulty": 3,
    "prompt": "A handheld gas detector starts beeping an alarm inside a storage room. What is your immediate action?",
    "options": [
-    "Silence the alarm button and stay inside the room to finish organizing the shelves",
-    "Remove the battery from the detector so the loud beeping does not distract staff",
+    "Stay and find the source of the gas",
+    "Reset the alarm and take a second reading",
     "Leave the area and alert others",
-    "Open the chemical drums inside the room to see which one smells the strongest"
+    "Switch on the room fan and keep working"
    ],
    "answerIndex": 2,
    "explanation": "Leaving immediately and warning others protects everyone from a potentially hazardous atmosphere.",
@@ -248,10 +248,10 @@
    "difficulty": 1,
    "prompt": "Before using a turbidity meter in the field, how do you verify it is working properly?",
    "options": [
-    "Tap the side of the plastic screen gently until the numbers stop moving around",
-    "Submerge the entire electronic display unit underwater to rinse off any dust",
-    "Guess whether the water looks clear enough and type an estimated number in the log",
-    "Check it with a calibration standard"
+    "Rinse it with clean river water",
+    "Compare it with last week's reading",
+    "Charge it and check the display",
+    "Check it with a known calibration standard"
    ],
    "answerIndex": 3,
    "explanation": "Testing with a known calibration standard confirms the meter gives accurate readings.",

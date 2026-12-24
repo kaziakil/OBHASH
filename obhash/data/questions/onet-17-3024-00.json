@@ -10,10 +10,10 @@
    "difficulty": 2,
    "prompt": "Which instrument lets you view how a sensor's voltage signal changes shape over time?",
    "options": [
-    "Clamp meter used to measure steady AC current",
-    "Feeler gauge used to check mechanical gaps",
+    "Clamp meter",
+    "Continuity tester",
     "Oscilloscope",
-    "Torque wrench used to tighten mounting bolts"
+    "Tachometer"
    ],
    "answerIndex": 2,
    "explanation": "An oscilloscope plots voltage amplitude versus time.",
@@ -61,9 +61,9 @@
    "difficulty": 2,
    "prompt": "When writing a simple control script, what is the purpose of a loop?",
    "options": [
-    "Permanently stop the machine from running",
-    "Delete stored calibration data from memory",
-    "Convert hardware wiring into a schematic diagram",
+    "Store a value",
+    "Choose between two paths",
+    "Add a comment",
     "Repeat instructions"
    ],
    "answerIndex": 3,
@@ -146,10 +146,10 @@
    "difficulty": 2,
    "prompt": "Which mechanical component converts rotary motor motion into smooth linear motion?",
    "options": [
-    "Ball screw",
-    "Flexible shaft coupling used to align shafts",
-    "Spur gear pair used to change rotary speed",
-    "Timing belt used to link two parallel pulleys"
+    "Ball screw and nut",
+    "Shaft coupling",
+    "Spur gear pair",
+    "Worm gear set"
    ],
    "answerIndex": 0,
    "explanation": "A ball screw drives a nut linearly as the screw rotates.",
@@ -195,12 +195,12 @@
    "form": "A",
    "type": "mcq",
    "difficulty": 2,
-   "prompt": "A conveyor motor's vibration reading suddenly spikes above its baseline trend. What is the best response?",
+   "prompt": "A conveyor motor's vibration has risen above its baseline trend this week but is still below the stop limit. What is the best response?",
    "options": [
-    "Ignore it until the motor stops turning",
-    "Turn off the vibration alarm permanently",
-    "Schedule inspection",
-    "Increase conveyor speed to clear the vibration"
+    "Raise the alarm limit above the spike",
+    "Reset the baseline to the new reading",
+    "Schedule a motor inspection",
+    "Wait for the next yearly service"
    ],
    "answerIndex": 2,
    "explanation": "Rising vibration indicates bearing wear or misalignment before failure.",
@@ -231,9 +231,9 @@
    "difficulty": 3,
    "prompt": "Which factor is most important when selecting a stepper motor for a positioning stage?",
    "options": [
-    "Paint finish color on the motor housing",
-    "Weight of the shipping box used by vendors",
-    "Length of the printed instruction manual booklet",
+    "Lead wire length",
+    "Noise level at rest",
+    "Storage temperature",
     "Holding torque"
    ],
    "answerIndex": 3,

@@ -38,21 +38,32 @@ export function slotType(form: Form, position: number): "mcq" | "short" | "pract
 
 export const POINTS = { mcq: 1, short: 2, practical: 4 } as const;
 
-/** What a question tests and how it is asked */
-export type Slot = { skillId: string; type: "mcq" | "short" | "practical" };
+/** 1 = basic, 2 = normal work, 3 = needs judgement (docs/content/question-writing.md) */
+export type Difficulty = 1 | 2 | 3;
+
+/** What a question tests and how it is asked. `difficulty` is empty for questions saved before it was recorded. */
+export type Slot = { skillId: string; type: "mcq" | "short" | "practical"; difficulty?: Difficulty | null };
+
+/** The difficulty of a question that has nothing to copy it from: about the same mix as the prepared tests, starting with a basic one */
+export function slotDifficulty(type: Slot["type"], position: number): Difficulty {
+  if (type !== "mcq") return type === "practical" ? 3 : 2;
+  return ([1, 2, 3, 2, 2, 2] as const)[position % 6];
+}
 
 /**
- * For a role whose form A was loaded ready-made (scripts/seed-questions.mjs): what form A has and form B still lacks, in
- * form A's order. Going by what is missing, not by position, keeps both forms equal when a batch drops a bad question.
+ * What form A has and form B still lacks, in form A's order. Going by what is missing, not by position, keeps both forms
+ * equal when a batch drops a bad question. Questions of the same difficulty are paired first; what is left is paired by
+ * skill and type alone, because older questions have no difficulty.
  */
 export function missingInB(a: Slot[], b: Slot[]): Slot[] {
-  const key = (s: Slot) => `${s.skillId} ${s.type}`;
-  const have = b.map(key);
-  return a.filter((s) => {
-    const i = have.indexOf(key(s));
-    if (i !== -1) have.splice(i, 1);
+  const same = (x: Slot, y: Slot) => x.skillId === y.skillId && x.type === y.type;
+  const pair = (from: Slot[], left: Slot[], match: (x: Slot, y: Slot) => boolean) => from.filter((s) => {
+    const i = left.findIndex((o) => match(s, o));
+    if (i !== -1) left.splice(i, 1);
     return i === -1;
   });
+  const left = [...b];
+  return pair(pair(a, left, (x, y) => same(x, y) && (x.difficulty ?? 0) === (y.difficulty ?? 0)), left, same);
 }
 
 /** Questions loaded from a file have ids that start with the role; AI-written ones have random ids */

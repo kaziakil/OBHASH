@@ -10,9 +10,9 @@
    "difficulty": 2,
    "prompt": "A supplier delivers a new batch of aluminum alloy plates. Which test checks their resistance to sudden impact?",
    "options": [
-    "Salt spray cabinet test for surface rusting",
-    "Electrical conductivity meter test at room temp",
-    "Optical gloss test on the painted outer coating",
+    "Brinell hardness test",
+    "Tensile pull test",
+    "Bend fatigue test",
     "Charpy impact test"
    ],
    "answerIndex": 3,
@@ -61,10 +61,10 @@
    "difficulty": 2,
    "prompt": "Two adhesives meet bond strength specs, but Adhesive B emits high VOCs during curing. How should you evaluate them?",
    "options": [
-    "Pick Adhesive B solely because it dries 5 seconds faster",
-    "Ignore VOCs because they disappear after the box is sealed",
-    "Favor lower-VOC Adhesive A",
-    "Test neither adhesive and switch to masking tape"
+    "Favor Adhesive B, as it meets the strength spec",
+    "Favor Adhesive B, as VOCs end once it has cured",
+    "Favor Adhesive A, as it gives off fewer VOCs",
+    "Rate them as equal, as both meet the spec"
    ],
    "answerIndex": 2,
    "explanation": "Evaluating health and environmental impact is part of responsible material selection.",
@@ -95,10 +95,10 @@
    "difficulty": 3,
    "prompt": "Injection molding cycle time is too long because thick walls cool slowly. What design change improves efficiency?",
    "options": [
-    "Double the mold clamping pressure indefinitely",
-    "Switch the shipping pallet from wood to plastic",
-    "Turn off the cooling water lines inside the mold",
-    "Reduce wall thickness"
+    "Raise the mold temperature",
+    "Increase the holding pressure",
+    "Use a larger shot of plastic",
+    "Make the part walls thinner and even"
    ],
    "answerIndex": 3,
    "explanation": "Thinner, uniform walls cool faster and reduce cycle time and warpage.",
@@ -129,10 +129,10 @@
    "difficulty": 2,
    "prompt": "You want to visualize how elongation % (Y-axis) varies with carbon content % (X-axis) in Excel. Which chart is best?",
    "options": [
-    "Pie chart showing each sample as a slice",
+    "Line with markers",
     "Scatter plot",
-    "Stacked bar chart of sample serial numbers",
-    "Word cloud of the supplier test report comments"
+    "Stacked column",
+    "Clustered bar"
    ],
    "answerIndex": 1,
    "explanation": "A scatter plot shows the relationship between two continuous numeric variables.",
@@ -163,10 +163,10 @@
    "difficulty": 3,
    "prompt": "To show how a failure progressed from micro-crack to fracture in PowerPoint, what works best?",
    "options": [
-    "A long paragraph of unformatted text filling the slide",
-    "Labeled sequential images",
-    "Three spinning 3D animations on unrelated bullet points",
-    "A single blank slide with only the word 'Fracture'"
+    "One image of the final fracture",
+    "Labeled images in time order",
+    "A table of the crack sizes",
+    "A bullet list of each crack stage"
    ],
    "answerIndex": 1,
    "explanation": "Visual progression lets stakeholders see the failure mechanism immediately.",
@@ -214,9 +214,9 @@
    "difficulty": 2,
    "prompt": "A sample has a cross-sectional area of 50 mm² and breaks under a 25,000 N load. What is its ultimate tensile strength?",
    "options": [
-    "250 MPa by dividing the load in half",
-    "1,250 MPa by multiplying load and area",
-    "50 MPa by dropping a zero from the force",
+    "250 MPa",
+    "1,250 MPa",
+    "50 MPa",
     "500 MPa"
    ],
    "answerIndex": 3,

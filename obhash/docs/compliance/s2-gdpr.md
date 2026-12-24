@@ -32,12 +32,11 @@ Until then, we erase everything by hand on request, normally within one month.
 - [ ] Test study reminders on real devices (F3.4 to F3.9 in the QA plan).
 - [ ] Finish the manual tests with a real account, and test erasing chats from the real BigQuery: [qa-test-plan.md](../planning/qa-test-plan.md) (G2, G3, G6, G7, G8).
 - [ ] Get a legal review of the privacy page, legal basis, consent text, ages 16 and 17, risk assessment, analytics and AI request logging. Ask about an EU representative before we offer OBHASH in the EU (G1 to G5, G9, G18 to G20).
-- [ ] Name a backup for privacy requests, a score reviewer and the breach roles. Add an email alert for contact messages (G9, G10, G17).
+- [ ] Name a backup for privacy requests, a score reviewer and the breach roles. Switch on the email alert for contact messages (G9, G10, G17).
 - [ ] Compare the AI's marks for written answers with a person's (G9).
 - [ ] Build the hard delete and the time limits, once the owner agrees to delete data (G8, G11).
 - [ ] Finish the review of fields and the export, and fill in the facts marked "Not confirmed" (G6, G12, G15).
 - [ ] Delete old test sessions and the webcam value in older results (G12).
-- [ ] Record the choice to keep a CV file, with a date (G2, G12).
 - [ ] Do an access review, a backup test and a security test (G16).
 - [ ] Compare the cookie list with a live browser (G20).
 - [ ] Add the registered name and address (G5, G15).
@@ -49,7 +48,7 @@ Until then, we erase everything by hand on request, normally within one month.
 | # | What we need | Article | Status | What works | What is left | Who |
 |---|---|---|---|---|---|---|
 | G1 | A legal basis for each use | 6 | 🟡 | First draft in the records and on the privacy page | Legal check, above all of chats saved by default | Expert |
-| G2 | Clear consent, easy to withdraw | 7 | 🟡 | Consent is dated, versioned and checked on the server. Keeping the file is a separate box, not ticked. "Delete CV data" withdraws consent | Record a date for the file box. Someone who never finishes sign-up has no lasting record. Check the text | Build, Expert |
+| G2 | Clear consent, easy to withdraw | 7 | 🟡 | Consent is dated, versioned and checked on the server. Keeping the file is a separate box, not ticked, recorded with date and version. "Delete CV data" withdraws consent | Someone who never finishes sign-up has no lasting record. Check the text | Build, Expert |
 | G3 | Rules for minors | 8 | 🟡 | The server refuses profile saving, tests, the assistant and CV use until the person says they are 16 or older | It is only their word. Check the rules for ages 16 and 17 | Expert |
 | G4 | Care for sensitive data | 9 | 🟡 | We ask people to leave it out, and a filter removes labelled lines before AI gets the text | Details without a label can still reach an AI company. Check the rule and filter | Expert |
 | G5 | A complete privacy notice | 13, 14 | 🟡 | Covers legal basis, rights, time limits, transfers, complaints and AI training | Add the registered name and address, name the AI companies, legal review | Team, Expert |
@@ -57,7 +56,7 @@ Until then, we erase everything by hand on request, normally within one month.
 | G7 | Correct their data | 16 | ✅ | Profile, skills and every CV detail can be changed or removed. Anything else by hand on request | – | Build |
 | G8 | Delete everything | 17 | 🟡 | Accounts can be closed. CV and data can be deleted, which also erases chats from BigQuery. That takes a day or more, and Google can recover them for up to 14 days | Sign-in account and contact messages are deleted by hand. "Delete CV data" does not erase chats. An uploaded CV that was never saved stays until the person deletes their data | Build |
 | G9 | Safeguards for automated scoring | 22 | 🟡 | A way to question a score. AI marks written answers against a fixed list | Name a reviewer, compare marks with a person's before employers see scores, legal check | Build, Team, Expert |
-| G10 | A contact, with answers in one month | 12 | 🟡 | The project owner, with written steps | A backup person and an email alert | Build, Team |
+| G10 | A contact, with answers in one month | 12 | 🟡 | The project owner, with written steps | A backup person, and the email alert switched on | Build, Team |
 | G11 | No data kept too long | 5 | 🟡 | Limits are set. The BigQuery table deletes chats after 60 days, though none has expired yet | The 24-month and 12-month limits are not automatic, by the owner's decision | Build |
 | G12 | Collect only what we need | 5, 25 | 🟡 | Every field reviewed. Names, contact details, ID numbers and labelled private lines are removed where found. No location, no webcam value, CV file only if asked | An employer can still be in the headline. Delete old test sessions and webcam values. Decide on the Google photo and language field | Build, Team |
 | G13 | Contracts with companies that handle our data | 28 | ❌ | – | All three AI models failed our no-training test (record 1). Choose other models, then accept agreements with Neon, Vercel, Google Cloud and each AI provider | Team, Build |
@@ -164,7 +163,7 @@ A breach is any loss, leak, change or lockout of personal data, such as a leaked
 | Message writer | Writes to the people affected | Not named |
 | Backup lead | Leads when the project owner is away | Not named |
 
-One person can have more than one role. Security reports arrive through the contact form ("Report a security problem", see [s4-security-page.md](s4-security-page.md)). There is no alert, so the project owner checks every working day.
+One person can have more than one role. Security reports arrive through the contact form ("Report a security problem", see [s4-security-page.md](s4-security-page.md)). The email alert is built but [not switched on](s4-security-page.md#good-to-know), so the project owner checks every working day.
 
 | When | What to do |
 |---|---|
@@ -218,7 +217,7 @@ Found on 22 and 23 Dec 2026. The numbers stay the same, because this file refers
 14. **Erasing from BigQuery takes time:** at the earliest the day after the copy, then recoverable for up to 14 days (7 with normal tools, 7 through Google support). If the daily job stops, erasing waits, and text can stay in Neon for more than 60 days.
 15. **The notice does not know our main switch.** With `AI_LOG_TEXT` off nothing is saved, but the pages still say chats are saved.
 16. **Erasing from the real BigQuery is not tested,** only with a fake one. Copying works live (23 Dec 2026). The daily job's own start at 20:00 UTC has not been seen.
-17. **The choice to keep a file is not recorded** with a date or version. The server relies on what the page sends.
+17. **The choice to keep a file has no date for older files.** Since 25 Dec 2026 the date and version are saved with the profile.
 18. **An old file can stay after a new CV is read** without the box ticked. "Delete file" on the profile removes it.
 
 ### 4. Rule for sensitive details in CVs
@@ -262,6 +261,7 @@ From our code and installed packages. Not yet compared with a live browser.
 | `__Secure-neon-auth.local.session_data` | Neon Auth, in our app | Signed copy of the session details, to ask Neon less often | 5 minutes by default, then renewed |
 | `__Secure-neon-auth.session_challenge` | Neon Auth | Completes the Google sign-in | Not confirmed |
 | `obhash-cv-consent` | Our server, before a profile is saved | Proof of CV consent: version, time and signature. Not readable by the page, sent only to `/api` | Up to 24 hours. Removed at the first profile save, "Delete CV data" or "Delete my CV and data", not by signing out |
+| `obhash-cv-keep` | Our server, when a CV file is uploaded | Proof of the choice to keep the file: version, time and signature. Not readable by the page, sent only to `/api` | Up to 24 hours. Removed at the next profile save with that file, "Delete CV data" or "Delete my CV and data" |
 | Starting with `KP_` | BotID | Its server code reads them. Whether the basic check sets them is not confirmed | Not confirmed |
 | None expected | Vercel Web Analytics | Vercel says it uses no third-party cookies and a hash of the request | Session dropped after 24 hours, says Vercel |
 
@@ -273,8 +273,10 @@ Google sets its own cookies on its sign-in pages.
 |---|---|---|---|
 | `obhash-learner` | localStorage | Copy of the profile, CV details, skills, results, progress, samples, settings and a version mark | Signing out, closing the account or deleting data |
 | `better-auth.message` | localStorage | Tells other tabs about a session change. Use in our app not confirmed | Nothing in our code |
-| `obhash-assistant` | sessionStorage | The last 40 assistant messages | A new chat, signing out, closing the account or deleting data |
-| `obhash-onboarding-2` | sessionStorage | Unfinished sign-up answers, with CV details | Finishing onboarding, not signing out |
+| `obhash-assistant` | sessionStorage | The last 40 assistant messages | A new chat, the end of the session, closing the account or deleting data |
+| `obhash-onboarding-2` | sessionStorage | Unfinished sign-up answers, with CV details | Finishing onboarding, or the end of the session |
+| `obhash-cv-draft` | sessionStorage | Unsaved CV builder changes, without contact details | The end of the session, closing the account or deleting data |
+| `obhash-tab-owner` | sessionStorage | Which account the data in this tab belongs to | The end of the session, or replaced when another account signs in |
 | `obhash-test-integrity-` and the session id | sessionStorage | Window and paste counts | Submitting the test |
 
 localStorage stays until cleared. sessionStorage normally ends with the tab. `obhash-webcam` and `obhash-webcam-ok` are no longer written; an old tab can hold them, always `0`.
@@ -283,7 +285,7 @@ localStorage stays until cleared. sessionStorage normally ends with the tab. `ob
 
 ### 7. Privacy request steps
 
-**Contact:** the project owner; no backup yet. Requests arrive as contact messages with no alert, so check at least once a week.
+**Contact:** the project owner; no backup yet. Requests arrive as contact messages and the email alert is not on yet, so check at least once a week.
 
 1. **Log it:** the date, what the person wants, and the due date one month later.
 2. **Check who it is:** prefer the account's email address. Ask for more only if there is real doubt, and not for an ID document by default.

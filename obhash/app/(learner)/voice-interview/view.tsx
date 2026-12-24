@@ -3,6 +3,7 @@
 import { useState } from "react";
 import { MicIcon, SquareIcon } from "lucide-react";
 import { ANSWER_ID, InterviewConversation } from "@/components/app/interview/conversation";
+import { RetryNews } from "@/components/app/interview/retry-news";
 import { SpeechChoice, SpeechWhere } from "@/components/app/interview/speech-notice";
 import { InterviewStart } from "@/components/app/interview/start";
 import { InterviewModes } from "@/components/app/interview-modes";
@@ -48,13 +49,16 @@ function Conversation({ run }: { run: InterviewRun }) {
   const [typing, setTyping] = useState(false);
   const canSpeak = !typing && (speech.support === "device" || speech.support === "browser");
   return (
-    <InterviewConversation
-      run={run} focusQuestion={!typing && speech.support !== "none"}
-      draft={{ text: speech.text, setText: speech.setText, clear: speech.reset, locked: speech.active, delivery: speech.delivery }}
-      placeholder={canSpeak && !speech.needsConsent ? "Your words appear here. You can also type." : "Type your answer. Aim for 3 to 5 sentences."}
-    >
-      <Recorder speech={speech} busy={Boolean(run.current?.busy)} typing={typing} onTyping={setTyping} />
-    </InterviewConversation>
+    <>
+      <InterviewConversation
+        run={run} focusQuestion={!typing && speech.support !== "none"}
+        draft={{ text: speech.text, setText: speech.setText, clear: speech.reset, locked: speech.active, delivery: speech.delivery }}
+        placeholder={canSpeak && !speech.needsConsent ? "Your words appear here. You can also type." : "Type your answer. Aim for 3 to 5 sentences."}
+      >
+        <Recorder speech={speech} busy={Boolean(run.current?.busy)} typing={typing} onTyping={setTyping} />
+      </InterviewConversation>
+      <RetryNews news={run.news} quiet={speech.active} />
+    </>
   );
 }
 

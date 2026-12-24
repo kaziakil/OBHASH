@@ -1,5 +1,6 @@
 import "server-only";
 import { db } from "@/lib/prisma";
+import { MEANING_MODEL } from "@/lib/roles/meaning-text";
 
 // The free AI Gateway models allow a few requests a minute for the whole account, shared by every server instance,
 // the CV reader and the assistant. Each request is logged in Postgres (AiRequest) and checked against a rolling
@@ -9,8 +10,8 @@ import { db } from "@/lib/prisma";
 export const NEMOTRON = "nvidia/nemotron-3.5-lightning-free";
 export const FLINT = "recursive/flint-v1.1";
 
-/** Requests per rolling minute. Nemotron's is from the gateway's 429 message; Flint's is assumed the same. */
-const LIMITS: Record<string, number> = { [NEMOTRON]: 5, [FLINT]: 5 };
+/** Requests per rolling minute. Nemotron's is from the gateway's 429 message; Flint's is assumed the same. The paid search model's is our own, against misuse. */
+const LIMITS: Record<string, number> = { [NEMOTRON]: 5, [FLINT]: 5, [MEANING_MODEL]: 60 };
 const WINDOW_MS = 60_000;
 
 type Slot = { ok: true } | { ok: false; retryInMs: number };
