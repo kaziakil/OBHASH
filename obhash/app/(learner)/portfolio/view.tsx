@@ -37,6 +37,12 @@ export default function PortfolioPage() {
     setOpen(true);
   }
 
+  function close() {
+    setOpen(false);
+    // Its Edit button is gone when the sample was removed on another device, so focus needs another place.
+    if (editing && !data?.some((p) => p.id === editing.id)) focusSoon(PAGE_TITLE_ID);
+  }
+
   async function removeNow(item: PortfolioItem) {
     setNews(`Removing “${item.title}”…`); setFailed("");
     focusSoon(PAGE_TITLE_ID);
@@ -46,7 +52,6 @@ export default function PortfolioPage() {
     } catch (e) {
       setNews("");
       setFailed((e as Error).message);
-      void refetch(); // it may already be gone, removed on another device
     }
   }
 
@@ -59,7 +64,7 @@ export default function PortfolioPage() {
         actions={data && !empty ? <><Link href="/cv-builder" className={buttonVariants({ variant: "outline" })}>Use in my CV</Link><Button onClick={() => edit(null)}>Add a work sample</Button></> : undefined}
       />
 
-      <p role="status" className="text-sm text-muted-foreground not-empty:mb-4">{isPending ? "Loading your portfolio…" : news}</p>
+      <p role="status" className="text-sm wrap-anywhere text-muted-foreground not-empty:mb-4">{isPending ? "Loading your portfolio…" : news}</p>
       {failed && <p role="alert" className="mb-4 text-sm text-destructive">{failed}</p>}
       {waiting > 0 && (
         <p className="mb-4 border bg-card p-3 text-sm">
@@ -88,13 +93,13 @@ export default function PortfolioPage() {
         <Presence>
           {(data ?? []).map((p) => (
             <motion.li key={p.id} {...itemMotion} className="flex min-w-0 flex-col gap-2 border bg-card p-4">
-              <h2 className="break-words font-heading font-semibold">{p.title}</h2>
+              <h2 className="wrap-anywhere font-heading font-semibold">{p.title}</h2>
               <p className="text-xs text-muted-foreground">{dayText(p.date)} · Added by you</p>
               {p.summary && <p className="whitespace-pre-line break-words text-sm text-muted-foreground">{p.summary}</p>}
               {p.skills.length + p.otherSkills.length > 0 && (
                 <ul aria-label="Skills" className="flex flex-wrap gap-1.5">
-                  {p.skills.map((id) => <li key={id}><SkillChip>{mine.name(id)}</SkillChip></li>)}
-                  {p.otherSkills.map((name) => <li key={`other-${name}`}><SkillChip>{name}</SkillChip></li>)}
+                  {p.skills.map((id) => <li key={id} className="min-w-0 max-w-full"><SkillChip>{mine.name(id)}</SkillChip></li>)}
+                  {p.otherSkills.map((name) => <li key={`other-${name}`} className="min-w-0 max-w-full"><SkillChip>{name}</SkillChip></li>)}
                 </ul>
               )}
               {p.url && (
@@ -118,7 +123,7 @@ export default function PortfolioPage() {
         onConfirm={() => { if (removing) void removeNow(removing); }}
       />
       <SampleDialog
-        open={open} item={editing} onClose={() => setOpen(false)}
+        open={open} item={editing} onClose={close}
         onSaved={(title) => { setOpen(false); setNews(editing ? `“${title}” saved.` : `“${title}” added.`); if (!editing) focusSoon(PAGE_TITLE_ID); }}
       />
     </div>

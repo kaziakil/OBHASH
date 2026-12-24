@@ -14,13 +14,15 @@ export function usePortfolio() {
   return useQuery({ queryKey: [...queryKeys.portfolio, userId], queryFn: getPortfolio, enabled: !!userId });
 }
 
-/** Add, change and remove. Each one fails with a sentence to show, and refreshes the list when it worked. */
+/** Add, change and remove. Each one fails with a sentence to show, and refreshes the list either way. */
 export function usePortfolioActions() {
   const client = useQueryClient();
   return useMemo(() => {
     const then = <A extends unknown[], R>(work: (...args: A) => Promise<R>) => async (...args: A) => {
-      const result = await work(...args);
-      await client.invalidateQueries({ queryKey: queryKeys.portfolio });
+      const refresh = () => client.invalidateQueries({ queryKey: queryKeys.portfolio });
+      // After a failure too: the item may be changed or gone, from another tab or device.
+      const result = await work(...args).catch((e: unknown) => { void refresh(); throw e; });
+      await refresh();
       return result;
     };
     return { add: then(addPortfolioItem), change: then(changePortfolioItem), remove: then(removePortfolioItem) };

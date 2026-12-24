@@ -12,6 +12,7 @@ import type { PortfolioItem } from "@/store/types";
 export const reply = (body: unknown, status = 200) => Response.json(body, { status, headers: { "cache-control": "private, no-store" } });
 export const NO_PROFILE = "Save your profile first.";
 export const NO_ITEM = "This work sample is not there any more.";
+export const NEWER = "This work sample was changed in another tab or on another device. What you typed here is not saved yet.";
 
 /** Sign-in check and error answers shared by the portfolio routes */
 export async function handle(work: (userId: string) => Promise<Response>): Promise<Response> {
@@ -30,9 +31,10 @@ export async function handle(work: (userId: string) => Promise<Response>): Promi
 /** Another site can make a visitor's browser post a form, but not JSON. */
 export const isJson = (req: Request) => !!req.headers.get("content-type")?.toLowerCase().startsWith("application/json");
 
-const FIELDS = { id: true, title: true, summary: true, skillIds: true, otherSkills: true, url: true, doneOn: true } as const;
-const toItem = ({ skillIds, doneOn, ...r }: Prisma.PortfolioItemGetPayload<{ select: typeof FIELDS }>): PortfolioItem =>
-  ({ ...r, skills: skillIds, date: doneOn.toISOString().slice(0, 10) });
+const FIELDS = { id: true, title: true, summary: true, skillIds: true, otherSkills: true, url: true, doneOn: true, updatedAt: true } as const;
+type Row = Prisma.PortfolioItemGetPayload<{ select: typeof FIELDS }>;
+const toItem = ({ skillIds, doneOn, updatedAt, ...r }: Row): PortfolioItem =>
+  ({ ...r, skills: skillIds, date: doneOn.toISOString().slice(0, 10), updatedAt: updatedAt.toISOString() });
 
 const skillIndex = async () => {
   const list = await getSkillList();
@@ -78,10 +80,28 @@ export async function addItem(authUserId: string, d: ItemData): Promise<Portfoli
   });
 }
 
-/** Null when the learner has no item with this id */
-export async function changeItem(authUserId: string, id: string, d: ItemData): Promise<PortfolioItem | null> {
-  const [row] = await db().portfolioItem.updateManyAndReturn({ where: { id, learner: { authUserId } }, data: await toRow(d), select: FIELDS });
-  return row ? toItem(row) : null;
+const sameWork = (a: Omit<Row, "id" | "updatedAt">, b: typeof a) =>
+  a.title === b.title && a.summary === b.summary && a.url === b.url && +a.doneOn === +b.doneOn
+  && a.skillIds.join() === b.skillIds.join() && a.otherSkills.join("\n") === b.otherSkills.join("\n");
+
+/**
+ * Null when the learner has no item with this id. With `startedFrom`, only that version is changed:
+ * a newer one stays as it is and comes back as `newer`. The lock lets one change through at a time.
+ */
+export async function changeItem(authUserId: string, id: string, d: ItemData, startedFrom?: string): Promise<{ item: PortfolioItem } | { newer: PortfolioItem } | null> {
+  const data = await toRow(d);
+  return db().$transaction(async (tx) => {
+    const learnerId = await lockLearner(tx, authUserId);
+    if (!learnerId) return null;
+    const [row] = await tx.portfolioItem.updateManyAndReturn({
+      where: { id, learnerId, ...(startedFrom && { updatedAt: new Date(startedFrom) }) }, data, select: FIELDS,
+    });
+    if (row) return { item: toItem(row) };
+    const now = await tx.portfolioItem.findFirst({ where: { id, learnerId }, select: FIELDS });
+    if (!now) return null;
+    // The same text again is a repeat of a save whose answer got lost, not a conflict.
+    return sameWork(now, data) ? { item: toItem(now) } : { newer: toItem(now) };
+  });
 }
 
 export async function removeItem(authUserId: string, id: string): Promise<boolean> {
