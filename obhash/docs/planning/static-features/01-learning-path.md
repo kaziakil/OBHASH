@@ -1,6 +1,6 @@
 # Plan 1: Learning path
 
-Status: built and tested locally, not live, 24 Dec 2026. **Not done: step 3.** Only two skills were written with AI (SQL, Power BI or Tableau), and both have factual mistakes: one says the table name comes right after SELECT, one says Power BI saves by itself. Decide on Decisions 1 and 3 before opening this to learners. Add more links with `scripts/review-lessons.mjs link`.
+Status: live since 24 Dec 2026. Junior Data Analyst has 24 lessons for 8 skills, loaded from `data/lessons/junior-data-analyst.json` by `npm run db:seed`. **No person has reviewed them.** For other roles the free model writes the lessons. Its two trial skills had factual mistakes, so every lesson shows "Written by AI, not reviewed yet". Resource links stay hidden until the weekly link check has run. Add more links with `scripts/review-lessons.mjs link`.
 
 **Junior Data Analyst has a starter set** (24 Dec 2026): 24 lessons for its 8 skills in `data/lessons/junior-data-analyst.json`, loaded by `npm run db:seed` or `npm run db:seed:lessons`, so the free model never writes these skills. Claude wrote them. SQL, spreadsheet formulas and sums were run again. The pandas code was only compared with the pandas documentation. No person has reviewed them, so they keep the label. Ten official links come with them, chosen by AI and opened once. The other roles still depend on the free model.
 

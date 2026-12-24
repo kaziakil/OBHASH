@@ -1,6 +1,6 @@
 # Plan 10: CV builder
 
-Status: built and tested locally on 24 Dec 2026, not live. Still open: step 5's 20 made-up profiles, and a real print in Chrome, Firefox and Safari. Written 24 Dec 2026. Shared rules, tables and build order: [init.md](init.md). Needs [plan 11](11-portfolio.md) first.
+Status: live since 24 Dec 2026, tested locally. Still open: step 5's 20 made-up profiles, and a real print in Chrome, Firefox and Safari. Written 24 Dec 2026. Shared rules, tables and build order: [init.md](init.md). Needs [plan 11](11-portfolio.md) first.
 
 ## What is static today
 

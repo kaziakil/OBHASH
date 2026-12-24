@@ -1,6 +1,6 @@
 # Plan 11: Portfolio
 
-Status: built and tested locally on 24 Dec 2026, not live. Step 7 waits for a later release. Shared rules, tables and build order: [init.md](init.md).
+Status: live since 24 Dec 2026, tested locally. Step 7 waits for a later release. Shared rules, tables and build order: [init.md](init.md).
 
 ## What is static today
 

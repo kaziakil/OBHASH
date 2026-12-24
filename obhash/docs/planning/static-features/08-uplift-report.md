@@ -1,6 +1,6 @@
 # Plan 8: Uplift report
 
-Status: **built, tested locally, not live** (24 Dec 2026). The backfill (`scripts/backfill-uplift.mjs`, add `--write` to save) has not run on the real database. Build order and shared rules: [init.md](init.md). Sharing the report is [plan 7](07-public-result-page.md).
+Status: **live since 24 Dec 2026.** The backfill (`scripts/backfill-uplift.mjs`) ran on the live database the same day and made 1 report. Build order and shared rules: [init.md](init.md). Sharing the report is [plan 7](07-public-result-page.md).
 
 **Goal:** the server makes one fixed before-and-after report from the learner's two tests. Nobody sees a sample as if it were their own.
 
@@ -96,7 +96,7 @@ The new route uses `requireLearner()` and finds the report by the signed-in lear
 - [x] 1. Replace the sample on `/uplift` with the empty state. Safe to release alone
 - [x] 2. Add the table and `SCORING_VERSION`, and create reports on submit
 - [x] 3. Refuse a second form B and a late baseline on the server
-- [ ] 4. Run the backfill: first a dry run that only prints counts, then the real run. It skips learners who already have a report
+- [x] 4. Run the backfill: first a dry run that only prints counts, then the real run. It skips learners who already have a report
 - [x] 5. Add the read route and move `/uplift` to it
 - [x] 6. Add reports to the data download and update the privacy page
 

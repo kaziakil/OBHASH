@@ -1,6 +1,6 @@
 # Plan 3: Text mock interview
 
-Status: built and tested locally, not live, 24 Dec 2026. Still open: comparing the AI's marks with a person's on 30 answers (step 2) and reading the questions of 10 roles (step 4; 2 were read). Shared rules, table owners and build order: [init.md](init.md). [Voice](04-voice-interview.md) and [video](05-video-interview.md) use the API in this plan.
+Status: live since 24 Dec 2026, tested locally with real AI. No full interview has been done on the live site yet. Still open: comparing the AI's marks with a person's on 30 answers (step 2) and reading the questions of 10 roles (step 4; 2 were read). Shared rules, table owners and build order: [init.md](init.md). [Voice](04-voice-interview.md) and [video](05-video-interview.md) use the API in this plan.
 
 ## What is static today
 

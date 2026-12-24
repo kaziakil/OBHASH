@@ -1,6 +1,6 @@
 # Plan 2: Coach
 
-Status: built and tested locally on 24 Dec 2026, not live. The 30-answer hand test is still open: only 5 real answers were tried.
+Status: live since 24 Dec 2026, tested locally with real AI but not yet on the live site. The 30-answer hand test is still open: only 5 real answers were tried.
 
 Different from the plan below:
 - Only Nemotron writes replies. Flint gave no text in 3 of 3 tests (it thinks first), so a busy or failed Nemotron leads to the prepared step at once.

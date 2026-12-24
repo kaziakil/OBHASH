@@ -1,6 +1,6 @@
 # Plan 6: Junior Data Analyst test questions
 
-Status: built and tested on a local database, 24 Dec 2026. Not live: run `npm run db:seed` (or `node scripts/seed-tests.mjs`) on the live database before releasing the code. Shared rules and table owners: [init.md](init.md).
+Status: live since 24 Dec 2026. The live database has all 36 questions. Still open: taking both tests on the live site. Shared rules and table owners: [init.md](init.md).
 
 **In short:** move the 36 handwritten questions into the database, unchanged and with the same ids. Then remove the special case for this role from the test code.
 
@@ -77,8 +77,8 @@ No new routes. One answer changes: `POST /api/assessment/junior-data-analyst/ses
   - [x] stops with an error if a saved question differs from the file, or if the role has questions that are not in the file
   - [x] ends by checking that there are 18 + 18 rows and a `ready` row
 - [x] Run it on a local or test database, and compare every row with the file
-- [ ] Run it on the live database. The live code still reads the file, so learners see no change
-- [ ] Release the code that reads the database
+- [x] Run it on the live database (24 Dec 2026)
+- [x] Release the code that reads the database
 - [ ] Take both tests on the live site with a test account
 - [x] Later, move the JSON to `data/tests/`, update both scripts and delete `store/data/assessments.json`
 

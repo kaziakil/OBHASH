@@ -1,8 +1,8 @@
 # Database schema
 
-The Neon Postgres tables that OBHASH uses, as of 23 Dec 2026. The source is `prisma/schema.prisma`: if they differ, trust that file. Neon Auth keeps users and sessions in its own `neon_auth` schema, and Prisma never manages those tables.
+The Neon Postgres tables that OBHASH uses, as of 24 Dec 2026. The source is `prisma/schema.prisma`: if they differ, trust that file. Neon Auth keeps users and sessions in its own `neon_auth` schema, and Prisma never manages those tables.
 
-`Reminder` and `PushDevice` are on `develop`. Their migration has not been run on production yet.
+All 13 migrations are on production. The last two, `20261223150000_study_reminders` and `20261223191303_static_features`, were run on 24 Dec 2026.
 
 ## Diagram
 
@@ -16,6 +16,12 @@ erDiagram
     LearnerProfile ||--o{ TestResult : has
     LearnerProfile ||--o{ TestSession : has
     AiRequestLog ||--o| AiRequestText : has
+    LearnerProfile ||--o{ PortfolioItem : has
+    LearnerProfile ||--o{ LessonProgress : has
+    LearnerProfile ||--o{ CoachUse : has
+    LearnerProfile ||--o{ InterviewSession : has
+    LearnerProfile ||--o{ UpliftReport : has
+    Lesson ||--o{ LessonProgress : has
 
     LearnerProfile {
         String id PK
@@ -192,6 +198,116 @@ erDiagram
         DateTime requestedAt
         DateTime doneAt "optional"
     }
+    PortfolioItem {
+        String id PK
+        String learnerId FK
+        String title
+        String summary
+        String_list skillIds
+        String_list otherSkills
+        String url "optional"
+        DateTime doneOn
+        String importKey "optional"
+        DateTime createdAt
+        DateTime updatedAt
+    }
+    Lesson {
+        String id PK
+        String skillId
+        Int position
+        String kind
+        String title
+        String why
+        String body
+        Int minutes
+        String practice "optional"
+        String_list checklist
+        Json coachSteps "optional"
+        String status
+        DateTime reviewedAt "optional"
+        DateTime createdAt
+    }
+    LessonPrep {
+        String skillId PK
+        String status
+        DateTime leaseUntil "optional"
+        Int failures
+        DateTime updatedAt
+    }
+    LessonProgress {
+        String learnerId PK, FK
+        String lessonId PK, FK
+        DateTime doneAt "optional"
+        String reflection "optional"
+        DateTime reportedAt "optional"
+        DateTime updatedAt
+    }
+    Resource {
+        String id PK
+        String skillId
+        String url
+        String title
+        String source
+        Int minutes "optional"
+        DateTime checkedAt "optional"
+        Int failures
+    }
+    CoachUse {
+        String learnerId PK, FK
+        String lessonId PK
+        String highestLevel
+        Int tries
+        DateTime day
+        Int messagesToday
+        DateTime updatedAt
+    }
+    InterviewQuestion {
+        String id PK
+        String roleId
+        Int position
+        String kind
+        String prompt
+        String_list checklist
+        DateTime createdAt
+    }
+    InterviewSession {
+        String id PK
+        String learnerId FK
+        String roleId
+        String mode
+        String_list questionIds
+        Json turns
+        Int scorePct "optional"
+        DateTime startedAt
+        DateTime finishedAt "optional"
+    }
+    UpliftReport {
+        String id PK
+        String learnerId FK
+        String roleId
+        Json before
+        Json after
+        Int cvMatchPct
+        Int scoringVersion
+        String publicId UK "optional"
+        DateTime sharedAt "optional"
+        String displayName "optional"
+        DateTime createdAt
+    }
+    Job {
+        String id PK
+        String source
+        String sourceId
+        String title
+        String company
+        String location
+        String url
+        String_list skillIds
+        DateTime postedAt
+        DateTime lastSeenAt
+        Int missedRuns
+        DateTime createdAt
+    }
 ```
 
 ## What the tables hold
@@ -202,7 +318,13 @@ erDiagram
 | `TestSession`, `TestResult` | Tests in progress or submitted, and the latest result for each role and form |
 | `Reminder`, `PushDevice` | Study reminder settings, and the browsers that get them. No `Reminder` row means reminders are off |
 | `Role`, `RoleSkill`, `Skill` | 922 roles and the skill list from O*NET, written only by `npm run db:seed` |
-| `AssessmentQuestion`, `AssessmentPrep` | Test questions that AI wrote for each role, and how far the writing is |
+| `AssessmentQuestion`, `AssessmentPrep` | Test questions for each role, and how far the writing is. AI writes them, except the Junior Data Analyst test, which `npm run db:seed` loads |
+| `Lesson`, `LessonPrep`, `Resource` | Lessons for each skill, how far the writing is, and links to free resources. An empty `reviewedAt` means no person has reviewed the lesson |
+| `LessonProgress`, `CoachUse` | Which lessons a learner finished or reported, and how much coach help they used on each lesson |
+| `InterviewQuestion`, `InterviewSession` | Interview questions for each role, and a learner's text, voice and video interviews: points covered and score, not the answers |
+| `PortfolioItem` | Work the learner added to their portfolio |
+| `UpliftReport` | The before and after scores of a learner for one role. An empty `publicId` means it is not shared |
+| `Job` | Job adverts from an outside source. Empty while `JOB_SOURCE` is not set |
 | `ContactMessage` | Messages from the contact form |
 | `AiRequest` | Counts requests for the shared AI rate limit. No personal data |
 | `AiRequestLog`, `AiRequestText`, `AiTextBatch`, `AiTextErase` | AI request logging and the daily copy to BigQuery. See [ai-logging-plan.md](ai-logging-plan.md) |
@@ -211,7 +333,7 @@ erDiagram
 
 - `authUserId` is the Neon Auth user ID. It has no foreign key, so Prisma leaves the auth tables alone.
 - `targetRoleId` and `LearnerSkill.skillId` have no foreign key either, so loading roles and skills again never touches learner data.
-- Deleting a profile also deletes its skills, tests, results, reminders and devices.
+- Deleting a profile also deletes its skills, tests, results, reminders, devices, portfolio, lesson progress, coach use, interviews and uplift reports.
 - Skill gaps are not stored.
 - `cvConsentAt` and `cvConsentVersion` come from the server's own record of the consent. During sign-up that is a signed cookie, copied at the first save. An empty version means there was no proof, so the learner is asked again.
 - `cvFile` is filled only if the learner chose to keep the file. Older profiles can have one without that choice.
@@ -221,6 +343,6 @@ erDiagram
 ## Not in the database
 
 - **In the browser only:** most settings.
-- **Static JSON in `store/data/`:** orders and the example uplift report. The Junior Data Analyst test is in `data/tests/`.
+- **Static JSON in `store/data/`:** orders and the example uplift report.
+- **Seed files:** the Junior Data Analyst test (`data/tests/`) and lessons (`data/lessons/`). The app reads them from the database.
 - **Vercel Blob:** the original CV files.
-- **Planned:** tables for learning paths, lessons and progress are in [role-content-plan.md](../content/role-content-plan.md).

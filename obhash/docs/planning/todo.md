@@ -1,19 +1,20 @@
 # Todo
 
-Status: checked against the code and the live site on 23 Dec 2026. A tick means the code is there. It does not mean it is tested with real learners.
+Status: updated after the release of 24 Dec 2026. A tick means the code is there. It does not mean it is tested with real learners.
 
-**On `develop`, not live yet:** spelling correction and local words in role search, study reminders, the hidden language options, and the assistant guardrails.
+**Released on 24 Dec 2026:** the static features (plans 1 to 11), spelling correction and local words in role search, study reminders, the hidden language options, the assistant guardrails and the third privacy round. They were tested locally, and only a few pages were checked on the live site. Reminders also need the VAPID keys on Vercel, which nobody has confirmed.
 
-**Built and tested locally, not live yet:** the third privacy round. It removes private details before AI gets a text, checks consent on the server, asks separately before keeping a CV file, and drops the webcam value. See [s2-gdpr.md](../compliance/s2-gdpr.md).
+The third privacy round removes private details before AI gets a text, checks consent on the server, asks separately before keeping a CV file, and drops the webcam value. See [s2-gdpr.md](../compliance/s2-gdpr.md).
 
 | Part | Status |
 |---|---|
 | 1. Dynamic target role | Live |
 | 2. Questions for each role and skill | Built: AI writes them when a learner chooses a role. Answers are not double-checked yet |
 | 3. Dynamic test | Mostly built. Written answers are still scored by length. No webcam check |
-| 4. Path, coach and interviews for every role | Built, not live. AI writes lessons and interview questions for other roles, and no person has checked them. Some roles have no path on purpose |
-| 5. Results employers can check | Built, switched off until written answers are marked properly (`SHARING_OPEN` in `lib/uplift/shared.ts`) |
-| 6. Before real learners use it | Started. Reminders are built but not live. No automatic tests yet |
+| 4. Path, coach and interviews for every role | Live. AI writes lessons and interview questions for other roles, and no person has checked them. Some roles have no path on purpose |
+| 5. Results employers can check | Live but switched off until written answers are marked properly (`SHARING_OPEN` in `lib/uplift/shared.ts`) |
+| 6. Before real learners use it | Started. Reminders are released but not tested on real devices. No automatic tests yet |
+| 7. Update and test the compliance and QA docs | Not started. Several still say "not live" about things released on 24 Dec 2026 |
 
 ## Do next
 
@@ -22,13 +23,13 @@ In this order:
 1. **Score written answers properly** (step 3). A long wrong answer still gets full marks, which makes every score less reliable.
 2. **Check the AI's answer keys** (step 2). A wrong key marks a right answer as wrong.
 3. **Load the 308 finished question sets** (step 2). They are written and pass the checker, but the app does not use them.
-4. **Release the static features** (steps 4 and 5). Order: `npm run db:deploy`, then `npm run db:seed`, then the code, then `scripts/backfill-uplift.mjs`.
+4. **Try the released features on the live site:** one text, one voice and one video interview with a real microphone and camera, the coach, and a phone.
 5. **Review the AI lessons** (step 4). The trial SQL and Power BI lessons from the free model had wrong facts.
 6. **Open the public result page** (step 5), after item 1.
 
 ## Static features
 
-1 to 11 are built on `feat/static-features` and tested locally, not live. Each links to its plan. Build order and what to fix first: [static-features/init.md](static-features/init.md).
+1 to 11 are live since 24 Dec 2026. Sharing a result (7) and job matches (9) are switched off. Each links to its plan. Build order and what to fix first: [static-features/init.md](static-features/init.md).
 
 | # | Static feature |
 |---|---|
@@ -58,13 +59,13 @@ Full plan: [dynamic-target-role-plan.md](dynamic-target-role-plan.md).
 - [x] Add an "Other" role for people whose job is not listed
 - [x] Hide the webcam option (see step 3)
 - [x] Release: live on 23 Dec 2026. The live search finds nursing roles
-- [ ] Release the better role search (spelling correction and local words). See [recall-plan.md](recall-plan.md)
+- [x] Release the better role search (spelling correction and local words): live on 24 Dec 2026. See [recall-plan.md](recall-plan.md)
 
 **Done when:** a nurse can find and choose a nursing role on the live site, and sees the skills that role needs.
 
 ## 2. Questions that depend on role and skill
 
-When a learner chooses a role, AI writes its questions in the background from the role's skills and O*NET tasks. They are saved and shared by everyone who chooses that role. Junior Data Analyst still uses its handwritten test.
+When a learner chooses a role, AI writes its questions in the background from the role's skills and O*NET tasks. They are saved and shared by everyone who chooses that role. Junior Data Analyst uses its handwritten test, now also in the database.
 
 Code: `lib/assessment/generate.ts`. Original plan: [on-demand-questions-plan.md](on-demand-questions-plan.md).
 
@@ -106,8 +107,8 @@ Code: `lib/assessment/generate.ts`. Original plan: [on-demand-questions-plan.md]
 - [x] Keep the clock on the server, show one question at a time, and mix the order of questions and options
 - [x] Save results to the learner's account
 - [ ] Have AI check written answers against the scoring notes. Today `openScore` in `lib/scoring.ts` only counts words
-- [ ] Limit retakes on the server. Today the re-test can be taken again with the same questions, and the new score replaces the old one. The baseline is blocked only by the page
-- [ ] Ask for the baseline before the Junior Data Analyst re-test on the server too. Today only the page checks
+- [x] Limit retakes on the server: one re-test for each role, and no new baseline after it
+- [x] Ask for the baseline before the re-test on the server too
 - [ ] Give each question a difficulty, so both tests are equally hard
 
 ### Webcam
@@ -121,42 +122,68 @@ Code: `lib/assessment/generate.ts`. Original plan: [on-demand-questions-plan.md]
 
 ## 4. Path, coach and interviews for every role
 
-Only Junior Data Analyst has these, from fixed files in `store/data/`. Other roles see a "being prepared" message. Full plan: [role-content-plan.md](../content/role-content-plan.md).
+Live since 24 Dec 2026. Junior Data Analyst has prepared lessons. For other roles AI writes them when a learner needs them. Full plan: [role-content-plan.md](../content/role-content-plan.md).
 
-- [ ] Build a learning path from the learner's biggest gaps, with free resources
-- [ ] Check that every link works before showing it
-- [ ] Make the coach reply to what the learner writes. Today it follows a script
-- [ ] Write interview questions for each role
-- [ ] Save path progress, portfolio and settings to the account. Today they stay in one browser
+- [x] Build a learning path from the learner's biggest gaps, with free resources
+- [x] Check that every link works before showing it (weekly job)
+- [x] Make the coach reply to what the learner writes
+- [x] Write interview questions for each role, by AI when a learner starts
+- [x] Save path progress and portfolio to the account
+- [ ] Save settings to the account. Most still stay in one browser
+- [ ] Have a person review the AI lessons and interview questions
 
 **Done when:** a nurse can go from baseline to path to re-test without a "being prepared" page.
 
 ## 5. Results employers can check
 
-The public page only shows the sample learner, Nadia R.
+Built, but switched off (`SHARING_OPEN`) until written answers are marked properly. The public page only shows an example.
 
-- [ ] Give each real result its own public link
-- [ ] Share only when the learner turns it on, and stop when they turn it off
-- [ ] Show the score change, the dates and the test conditions
+- [x] Give each real result its own public link
+- [x] Share only when the learner turns it on, and stop when they turn it off
+- [x] Show the score change, the dates and the test conditions
+- [ ] Switch sharing on
 
 **Done when:** an employer can open a learner's link and see their real result.
 
 ## 6. Before real learners use it
 
 - [ ] Add automatic tests for scoring, test sessions and sharing. The project has none
-- [ ] Run [qa-test-plan.md](qa-test-plan.md) on the live site
 - [x] Release AI request logging: live since 23 Dec 2026
 - [ ] Test erasing from the real BigQuery, and check that the daily job starts by itself. See [ai-logging-plan.md](../technical/ai-logging-plan.md)
 - [x] Study reminders by browser notification: built on 23 Dec 2026
-- [ ] Release reminders: add `VAPID_PUBLIC_KEY` and `VAPID_PRIVATE_KEY` on Vercel, run `npm run db:deploy`, deploy, then send a test on a computer, an Android phone and an iPhone
+- [ ] Finish releasing reminders. The tables and code are live. Check that `VAPID_PUBLIC_KEY` and `VAPID_PRIVATE_KEY` are on Vercel, then send a test on a computer, an Android phone and an iPhone
 - [x] Assistant off on every page and device while a test is open, checked on the server
 - [x] Fixed reply with a helpline directory for messages about self-harm or abuse, and a refusal for harmful requests (`npm run check:safety`)
 - [ ] Have someone with safeguarding experience review the reply and the word lists, above all the Bangla ones
 - [ ] Test the assistant with trick messages against the real AI: off topic, asking for its instructions, commands hidden in a CV
 - [x] Take emails, phone and ID numbers, links, full names and labelled private lines out of chat messages and CV text before the AI gets them (`npm run check:private`). Best effort: private details without a label can stay in
 - [x] Check consent on the server before reading or storing a CV, and ask separately before keeping the file
-- [ ] Release the third privacy round, then run C1.4 to C1.7 and F2.23 to F2.28 in the QA plan
+- [x] Release the third privacy round: live on 24 Dec 2026
 - [ ] Record the choice to keep a CV file with a date. Decide what happens to an old file when a new CV is read without the box
 - [ ] Automatic deletion of old data: not now (decided on 23 Dec 2026)
 - [x] Local language: not planned (decided on 23 Dec 2026). The choices are hidden and the app is in English
 - [x] Payments: decided on 23 Dec 2026 not to take real payments for now. Checkout stays a labelled demo
+
+## 7. Update and test the compliance and QA docs
+
+The release of 24 Dec 2026 made parts of these docs out of date.
+
+### Compliance docs
+
+- [ ] Change "not live" to live in [compliance/init.md](../compliance/init.md), [s3-responsible-ai.md](../compliance/s3-responsible-ai.md), [s4-security-page.md](../compliance/s4-security-page.md), [s7-accessibility-report.md](../compliance/s7-accessibility-report.md) and the docs index, [init.md](../init.md). `/responsible-ai`, `/security`, `/accessibility` and `security.txt` all open on the live site
+- [ ] Update [s2-gdpr.md](../compliance/s2-gdpr.md): the third privacy round and reminders are live. Add the new learner data: lesson progress, coach use, interviews, portfolio and uplift reports
+- [ ] Test the coach lock during a real test on the live site (S3)
+- [ ] Send a test security report through the live site, and name a backup person (S4)
+- [ ] Scan the live site for accessibility problems, including the new pages, and test them with a screen reader (S1, S7)
+- [ ] On the live site with a spare account, check that the data download includes the new data and that "Delete my CV and data" removes it (S2)
+- [ ] Run `npm run evidence:soc2` again. The last evidence file is from before the release
+
+### QA plan
+
+- [ ] Update [qa-test-plan.md](qa-test-plan.md): it says the third privacy round is not live, and its results for the path, coach, interviews, portfolio and CV builder describe the old static versions
+- [ ] Add steps for the new behaviour: one re-test for each role, 2 interviews in 24 hours, reporting a lesson, and a role whose lessons AI still has to write
+- [ ] Run D1 to E4 again on the live site: learning path, coach, interviews, re-test, uplift report, portfolio, CV builder and jobs
+- [ ] Run C1.4 to C1.7 and F2.23 to F2.28 (privacy) and F3.4 to F3.9 (reminders)
+- [ ] Run the whole plan once on the live site, also on a phone
+
+**Done when:** no doc says "not live" about something that is live, and every step in the QA plan has a result from the live site.

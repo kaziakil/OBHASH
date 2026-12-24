@@ -2,8 +2,8 @@
 
 Status, 23 Dec 2026: **partly built, in a simpler form.** Written 17 Dec 2026; the text below is the original plan. The tables that really exist are in [database-schema.md](database-schema.md).
 
-- **Built:** profiles and skills, the O*NET skill list (2,319 skills), 922 roles with their tasks and other titles, role search, AI-written questions, test sessions and results, contact messages, AI request logs, and study reminders (not live yet).
-- **Not built:** learning paths, lessons, saved progress and the admin area.
+- **Built:** profiles and skills, the O*NET skill list (2,319 skills), 922 roles with their tasks and other titles, role search, AI-written questions, test sessions and results, contact messages, AI request logs, study reminders, lessons and progress, coach use, interviews, portfolio, uplift reports and job adverts.
+- **Not built:** the admin area.
 
 Read with [role-content-plan.md](../content/role-content-plan.md), which covers roadmaps, questions and progress for each role.
 

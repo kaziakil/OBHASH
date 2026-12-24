@@ -1,6 +1,6 @@
 # Plan 7: Public result page
 
-Status: **built and tested locally, not live. Sharing is switched off** (24 Dec 2026): written answers are still scored by length, so `SHARING_OPEN` in `lib/uplift/shared.ts` is false. The server then makes no link and opens none. Set it to true when AI marking is live. Needs [plan 8](08-uplift-report.md) first. Build order and shared rules: [init.md](init.md).
+Status: **the code is live since 24 Dec 2026, but sharing is switched off**: written answers are still scored by length, so `SHARING_OPEN` in `lib/uplift/shared.ts` is false. The server then makes no link and opens none. Set it to true when AI marking is live. Needs [plan 8](08-uplift-report.md) first. Build order and shared rules: [init.md](init.md).
 
 **Goal:** a learner can share a link, and an employer who opens it sees that learner's real result.
 
@@ -127,5 +127,5 @@ Keep one, because the landing page needs something to show. It moves to `/verify
 - [x] After turning it off, a reload shows "Result not found". After turning it on again, the old link still fails
 - [x] Closing the account hides the page, and deleting the data removes it
 - [x] The page source holds no email, account id, learner id, answer or CV text
-- [ ] The response headers say `no-store` and `noindex` (true on the dev server; check on a preview deployment)
+- [x] The response headers say `no-store` and `noindex` (checked on the live site, 24 Dec 2026)
 - [x] The example cannot be mistaken for a real person, and no other page uses `nadia-jda-1`
