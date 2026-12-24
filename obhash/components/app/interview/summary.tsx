@@ -24,7 +24,7 @@ export function InterviewSummary({ run, headingRef, onAgain, children }: {
           note={possible ? `${points} of ${possible} points covered` : "Get feedback on an answer to see a score"} />
         <Stat label="Answers marked" value={`${run.marked} of ${total}`} note={waiting ? "Only marked answers are scored" : "All answers are marked"} />
       </div>
-      {waiting > 0 && <p className="text-sm">Feedback is waiting for {waiting} {waiting === 1 ? "answer" : "answers"}. Press “Get feedback” under {waiting === 1 ? "it" : "each one"} to try again.</p>}
+      {waiting > 0 && <p className="text-sm">Feedback is waiting for {waiting} {waiting === 1 ? "answer" : "answers"}. Press “Get feedback” under {waiting === 1 ? "it" : "each one"} to try again. Do this before you leave, because {waiting === 1 ? "the answer is" : "the answers are"} only in this open page.</p>}
       {children}
       <p className="text-xs text-muted-foreground">Practice only. It does not count toward your AI-free score.</p>
       <div className="flex flex-wrap gap-2">
