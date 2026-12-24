@@ -16,7 +16,8 @@ import { isExamRoute } from "@/lib/assistant/tools";
 import { jobsOpen } from "@/lib/jobs/open";
 import { usePhases, type PhaseState } from "@/lib/use-readiness";
 import { cn } from "@/lib/utils";
-import { useLearnerStore } from "@/store/client/learner-store";
+import { useHydrated, useLearnerStore } from "@/store/client/learner-store";
+import { usePrepareAssessment, useRole } from "@/store/queries";
 
 type Item = { href: string; label: string; done?: boolean };
 type Group = { title: string; state?: PhaseState; items: Item[] };
@@ -27,6 +28,10 @@ export function LearnerShell({ children }: { children: React.ReactNode }) {
   const { onboarded: done, profile, confirmedSkills, targetRoleId, baseline, reassessment } = useLearnerStore();
   // Onboarding counts only once the basic profile is really there.
   const onboarded = done && !!profile?.name;
+  // On whichever page the learner lands after choosing a role: get its first questions written, so the test is ready when they open it.
+  const hydrated = useHydrated();
+  const role = useRole(targetRoleId ?? "");
+  usePrepareAssessment(targetRoleId, hydrated && onboarded && !baseline && !!role.data?.hasTest);
   const [open, setOpen] = useState(false);
   const [chatOpen, setChatOpen] = useState(false);
   const chatPanel = useRef<HTMLDivElement>(null);

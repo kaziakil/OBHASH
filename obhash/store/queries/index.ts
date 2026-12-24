@@ -145,7 +145,7 @@ export { usePortfolio, usePortfolioActions, usePortfolioImport } from "@/store/q
 
 export { queryKeys };
 
-// Roles already asked to prepare in this tab, so revisiting the dashboard doesn't ask again.
+// Roles already asked to prepare in this tab, so moving between pages doesn't ask again.
 const preparing = new Set<string>();
 
 /** Starts writing the target role's test in the background (first questions now, the rest on the server). */
