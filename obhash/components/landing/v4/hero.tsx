@@ -16,11 +16,11 @@ export { Logo };
 
 type CubeDef = { cls: string; style: React.CSSProperties; icon: React.ReactNode; inner?: number; speed: number };
 const cubes: CubeDef[] = [
-  { cls: "c1", speed: 0.5, style: { left: "52%", top: 110, ["--face" as string]: "linear-gradient(145deg,#dcfce7,#86efac)", ["--side" as string]: "#4ade80", transform: "rotateX(42deg) rotateY(-10deg) rotateZ(-36deg)" }, icon: <Ic d={P.doc} size={30} stroke="#15803d" sw={2.2} /> },
-  { cls: "c2", speed: 0.9, style: { left: "62%", top: 300, width: 128, height: 128, ["--face" as string]: "linear-gradient(145deg,#fef3c7,#fcd34d)", ["--side" as string]: "#d97706", transform: "rotateX(50deg) rotateY(14deg) rotateZ(-22deg)" }, inner: 62, icon: <Ic d={P.chat} size={26} stroke="#92400e" sw={2.2} /> },
-  { cls: "c3", speed: 0.3, style: { left: "38%", top: 330, width: 168, height: 168, ["--face" as string]: "linear-gradient(145deg,#4ade80,#15803d)", ["--side" as string]: "#14532d", transform: "rotateX(38deg) rotateY(-18deg) rotateZ(-48deg)" }, inner: 78, icon: <Ic d={P.bars} size={32} stroke="#15803d" sw={2.2} /> },
-  { cls: "c4", speed: 1.1, style: { left: "37%", top: 610, width: 132, height: 132, ["--face" as string]: "linear-gradient(145deg,#fff,#dcfce7)", ["--side" as string]: "#86efac", transform: "rotateX(46deg) rotateY(8deg) rotateZ(-30deg)" }, inner: 62, icon: <Ic d={P.lock} size={26} stroke="#15803d" sw={2.2} /> },
-  { cls: "c5", speed: 0.7, style: { left: "50%", top: 560, width: 146, height: 146, ["--face" as string]: "linear-gradient(145deg,#404040,#0a0a0a)", ["--side" as string]: "#000", transform: "rotateX(40deg) rotateY(-12deg) rotateZ(-40deg)" }, inner: 68, icon: <Ic d={P.check} size={30} stroke="#15803d" sw={2.8} /> },
+  { cls: "c1", speed: 0.5, style: { left: "52%", top: "13%", ["--face" as string]: "linear-gradient(145deg,#dcfce7,#86efac)", ["--side" as string]: "#4ade80", transform: "rotateX(42deg) rotateY(-10deg) rotateZ(-36deg)" }, icon: <Ic d={P.doc} size={30} stroke="#15803d" sw={2.2} /> },
+  { cls: "c2", speed: 0.9, style: { left: "62%", top: "35%", width: 128, height: 128, ["--face" as string]: "linear-gradient(145deg,#fef3c7,#fcd34d)", ["--side" as string]: "#d97706", transform: "rotateX(50deg) rotateY(14deg) rotateZ(-22deg)" }, inner: 62, icon: <Ic d={P.chat} size={26} stroke="#92400e" sw={2.2} /> },
+  { cls: "c3", speed: 0.3, style: { left: "38%", top: "38.5%", width: 168, height: 168, ["--face" as string]: "linear-gradient(145deg,#4ade80,#15803d)", ["--side" as string]: "#14532d", transform: "rotateX(38deg) rotateY(-18deg) rotateZ(-48deg)" }, inner: 78, icon: <Ic d={P.bars} size={32} stroke="#15803d" sw={2.2} /> },
+  { cls: "c4", speed: 1.1, style: { left: "37%", top: "71%", width: 132, height: 132, ["--face" as string]: "linear-gradient(145deg,#fff,#dcfce7)", ["--side" as string]: "#86efac", transform: "rotateX(46deg) rotateY(8deg) rotateZ(-30deg)" }, inner: 62, icon: <Ic d={P.lock} size={26} stroke="#15803d" sw={2.2} /> },
+  { cls: "c5", speed: 0.7, style: { left: "50%", top: "65.5%", width: 146, height: 146, ["--face" as string]: "linear-gradient(145deg,#404040,#0a0a0a)", ["--side" as string]: "#000", transform: "rotateX(40deg) rotateY(-12deg) rotateZ(-40deg)" }, inner: 68, icon: <Ic d={P.check} size={30} stroke="#15803d" sw={2.8} /> },
 ];
 
 export function Header() {
@@ -76,7 +76,7 @@ const heroSteps = [
 
 export function Hero() {
   return (
-    <section data-hero style={{ position: "relative", background: "linear-gradient(180deg,#fff 0%,#f6f7f6 100%)", overflow: "hidden", marginTop: -76 }}>
+    <section data-hero className="hero" style={{ position: "relative", background: "linear-gradient(180deg,#fff 0%,#f6f7f6 100%)", overflow: "hidden" }}>
       <div className="hero-art" aria-hidden="true" style={{ position: "absolute", inset: 0, pointerEvents: "none" }}>
         <div className="pillar" data-pillar />
         <div className="scene" data-scene>
@@ -88,9 +88,8 @@ export function Hero() {
           ))}
         </div>
       </div>
-      <div style={{ height: 76 }} />
-      <div className="wrap hero-g" style={{ maxWidth: 1600, display: "grid", gridTemplateColumns: "minmax(0,1.35fr) minmax(0,.8fr) minmax(0,.8fr)", minHeight: 780, position: "relative", zIndex: 2 }}>
-        <div className="hero-h" style={{ display: "flex", flexDirection: "column", justifyContent: "flex-end", paddingBottom: 120 }}>
+      <div className="wrap hero-g" style={{ maxWidth: 1600, display: "grid", gridTemplateColumns: "minmax(0,1.35fr) minmax(0,.8fr) minmax(0,.8fr)", position: "relative", zIndex: 2 }}>
+        <div className="hero-h" style={{ display: "flex", flexDirection: "column", justifyContent: "flex-end", paddingBottom: "clamp(40px,13svh,140px)" }}>
           <h1 style={{ fontSize: "clamp(44px,3.5vw,72px)", lineHeight: 1.06 }}>
             {/* Desktop and mobile headlines differ; CSS shows one, and display:none also hides the other from screen readers. */}
             <span className="hero-h-desk">
@@ -107,7 +106,7 @@ export function Hero() {
           </h1>
         </div>
         <div />
-        <motion.div className="hero-side" style={{ display: "flex", flexDirection: "column", justifyContent: "space-between", padding: "80px 0 120px" }} initial={{ y: 24 }} animate={{ y: 0 }} transition={{ duration: 0.8, delay: 0.7, ease }}>
+        <motion.div className="hero-side" style={{ display: "flex", flexDirection: "column", justifyContent: "space-between", padding: "clamp(32px,9svh,100px) 0 clamp(40px,13svh,140px)" }} initial={{ y: 24 }} animate={{ y: 0 }} transition={{ duration: 0.8, delay: 0.7, ease }}>
           <p className="hero-sub" style={{ margin: 0, fontSize: "clamp(22px,1.5vw,30px)", lineHeight: 1.35, letterSpacing: "-.02em" }}>Upload your CV, close your skill gaps for free, then prove it.</p>
           {/* Phones only: the desktop cubes are hidden there, so the three steps are spelled out instead. */}
           <ol className="hero-steps" aria-label="How it works">
