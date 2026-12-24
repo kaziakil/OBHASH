@@ -81,7 +81,7 @@ export function ContactPage() {
         <aside style={{ display: "flex", flexDirection: "column", gap: 24, fontSize: 16 }}>
           <div><h2 style={{ fontSize: 20, margin: "0 0 6px" }}>Checking a result?</h2><p style={{ margin: 0 }}>If someone sent you a result link, open it on the <Link href="/verify">shared result page</Link>.</p></div>
           <div><h2 style={{ fontSize: 20, margin: "0 0 6px" }}>How scores work</h2><p style={{ margin: 0 }}>Read the <Link href="/responsible-ai#scoring">scoring method</Link> before you write.</p></div>
-          <div><h2 style={{ fontSize: 20, margin: "0 0 6px" }}>Plans and payments</h2><p style={{ margin: 0 }}>Prices are on the <Link href="/pricing">pricing page</Link>.</p></div>
+          <div><h2 style={{ fontSize: 20, margin: "0 0 6px" }}>Plans and payments</h2><p style={{ margin: 0 }}>The planned prices are on the <Link href="/pricing">pricing page</Link>. We do not take real payments yet.</p></div>
         </aside>
       </div>
     </SimplePage>

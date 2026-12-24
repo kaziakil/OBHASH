@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState, type CSSProperties, type ReactNode, useSyncExternalStore } from "react";
-import { AnimatePresence, motion, useMotionValueEvent, useScroll, useSpring, useTransform, type MotionValue } from "motion/react";
+import { AnimatePresence, motion, useMotionValueEvent, useReducedMotion, useScroll, useSpring, useTransform, type MotionValue } from "motion/react";
 
 export function Ic({ d, size = 14, stroke = "currentColor", sw = 2.4, fill = "none", style }: { d: string | string[]; size?: number; stroke?: string; sw?: number; fill?: string; style?: CSSProperties }) {
   const ds = Array.isArray(d) ? d : [d];
@@ -60,6 +60,19 @@ export function Say({ children }: { children: ReactNode }) {
   );
 }
 
+/**
+ * Opens and closes to the height of its content. Not `height: "auto"`: Motion measures that, and then puts the page back
+ * where it was. That stopped "Discover features" halfway, and lost the place on the page after Back.
+ */
+function Fold({ duration, children }: { duration: number; children: ReactNode }) {
+  const reduce = useReducedMotion();
+  return (
+    <motion.div initial={{ gridTemplateRows: "0fr" }} animate={{ gridTemplateRows: "1fr" }} exit={{ gridTemplateRows: "0fr" }} transition={{ duration: reduce ? 0 : duration, ease: [0.22, 1, 0.36, 1] }} style={{ display: "grid" }}>
+      <div style={{ overflow: "hidden", minHeight: 0 }}>{children}</div>
+    </motion.div>
+  );
+}
+
 export function Faq({ items }: { items: [string, string][] }) {
   const [open, setOpen] = useState<number | null>(0);
   return (
@@ -69,9 +82,7 @@ export function Faq({ items }: { items: [string, string][] }) {
           <button type="button" aria-expanded={open === i} onClick={() => setOpen(open === i ? null : i)}>{q}</button>
           <AnimatePresence initial={false}>
             {open === i && (
-              <motion.div initial={{ height: 0 }} animate={{ height: "auto" }} exit={{ height: 0 }} transition={{ duration: 0.3, ease: [0.22, 1, 0.36, 1] }} style={{ overflow: "hidden" }}>
-                <p>{a}</p>
-              </motion.div>
+              <Fold duration={0.3}><p>{a}</p></Fold>
             )}
           </AnimatePresence>
         </motion.div>
@@ -144,12 +155,12 @@ export function Reel({ items }: { items: { label: string; text: string; link?: R
                 </button>
                 <AnimatePresence initial={false}>
                   {open === i && (
-                    <motion.div initial={{ height: 0 }} animate={{ height: "auto" }} exit={{ height: 0 }} transition={{ duration: 0.4, ease: [0.22, 1, 0.36, 1] }} style={{ overflow: "hidden" }}>
+                    <Fold duration={0.4}>
                       <div className="reel-body" style={{ padding: "16px 0 14px 48px", display: "flex", flexDirection: "column", gap: 14 }}>
                         <p style={{ margin: 0, fontSize: 18, lineHeight: 1.6, color: "#a3a3a3", maxWidth: 520 }}>{it.text}</p>
                         {it.link}
                       </div>
-                    </motion.div>
+                    </Fold>
                   )}
                 </AnimatePresence>
               </div>

@@ -50,7 +50,7 @@ function Gap() {
           { label: "Read your CV", text: "Upload a PDF or Word file, or paste the text. Every skill we find points back to the CV line it came from.", visual: <Mock alt="Example: three lines from a sample CV, each linked to the skill it shows, such as Excel or Statistics."><CvVisual /></Mock> },
           { label: "Skills for 900+ jobs", text: "Search any job and see the skills it needs, grouped as core, important and useful, from the O*NET database.", visual: <Mock alt="Example: skills for a Junior Data Analyst. SQL and Excel are core, Power BI and Statistics important, Python useful. SQL and Power BI are missing from the CV. Sample from O*NET 31.1."><DemandVisual /></Mock> },
           { label: "Baseline test", text: "A short test sets your starting score for each skill, before any coaching.",
-            link: <Link href="/sign-in" style={{ fontSize: 16, fontWeight: 500 }}>Get your gap report →</Link>, visual: <Mock alt="Example: a 20-minute AI-free test with a score of 48 out of 100. Excel 66, Statistics 52, SQL 35, Power BI 30."><BaselineVisual /></Mock> },
+            link: <Link href="/sign-in" style={{ fontSize: 16, fontWeight: 500 }}>Get your gap report →</Link>, visual: <Mock alt="Example: a 20-minute AI-free test with a score of 48 out of 100. Excel 52, Statistics 43, SQL 35, Power BI 30."><BaselineVisual /></Mock> },
         ]} />
       </div>
     </section>
@@ -125,7 +125,7 @@ function Prove() {
           <div className="ui" style={{ left: 40, top: 50, width: 220 }}>
             <div style={{ ...flex, gap: 10 }}><span className="av" style={{ background: "#0a0a0a", color: "#4ade80" }}>SL</span><div><div style={{ fontWeight: 600 }}>Sample learner</div><div className="t">Junior Data Analyst</div></div></div>
             <div style={{ display: "flex", justifyContent: "space-between", alignItems: "flex-end" }}><div><div className="t">Before</div><div style={{ fontSize: 36, fontWeight: 600, letterSpacing: "-.03em", lineHeight: 1 }}>48</div></div><svg width="80" height="34" viewBox="0 0 80 34" aria-hidden="true"><path data-draw d="M2 30L18 26L34 28L50 16L66 12L78 4" fill="none" stroke={G} strokeWidth="2.5" strokeLinecap="round" /></svg></div>
-            <span className="t">2 Nov · AI-free</span>
+            <span className="t">5 Oct · AI-free</span>
           </div>
           <div className="ui" style={{ left: 220, top: 150, width: 480, padding: 0, overflow: "hidden", background: "#fff" }}>
             
@@ -187,7 +187,7 @@ export function Panels() {
 }
 
 type Lg = [string, string, string, string?];
-const top: Lg[] = [["O*NET", "#15803d", "#fff"], ["ESCO", "#fef3c7", "#78350f"], ["Lightcast", "#0a0a0a", "#fff"], ["Open courseware", "#4ade80", "#0a0a0a"], ["ESCO skills", "#dcfce7", "#14532d"]];
+const top: Lg[] = [["O*NET", "#15803d", "#fff"], ["ESCO", "#fef3c7", "#78350f"], ["Open courseware", "#0a0a0a", "#4ade80"], ["ESCO skills", "#dcfce7", "#14532d"]];
 const bot: Lg[] = [["bKash", "#0a0a0a", "#4ade80"], ["Nagad", "#166534", "#fff"], ["Rocket", "#dcfce7", "#14532d"], ["UddoktaPay", "#fafafa", "#0a0a0a", "inset 0 0 0 1px #e5e5e5"], ["Card", "#fde68a", "#78350f"], ["Internet banking", "#15803d", "#fff"]];
 
 function Row({ items, rev }: { items: Lg[]; rev?: boolean }) {
@@ -207,10 +207,10 @@ const feats: [string | string[], string][] = [
 
 const faqs: [string, string][] = [
   ["What do I need to start?", "One CV, as a PDF or Word file (or pasted text), and about 30 minutes. No card needed."],
-  ["Is it really free?", "Learning is free. You pay only for a re-assessment (৳499 once) or for Plus (৳299 a month)."],
+  ["Is it really free?", "Learning is free. We plan to charge only for a re-assessment (৳499 once) and for Plus (৳299 a month). We do not take real payments yet."],
   ["How do you know the score is AI-free?", "OBHASH's AI is locked during any test that counts, and the report shows the tab switches and pastes your browser counted. We cannot see other tools or devices."],
   ["Who can see my results?", `Other learners and employers cannot see them. ${SHARING_OPEN ? "Sharing is your choice and is off until you turn it on." : "Sharing a result by link is not open yet."}`],
-  ["Can I pay with bKash or Nagad?", "Yes, and with Rocket, a card or internet banking. The pass unlocks only after the payment is verified."],
+  ["Can I pay with bKash or Nagad?", "Not yet. We do not take real payments today, and the checkout in the app is a demo. We plan to accept bKash, Nagad, Rocket, cards and internet banking."],
 ];
 
 const fl = { color: "#d4d4d4", textDecoration: "none" } as const;
@@ -221,10 +221,11 @@ export function Part2({ paused, onToggle }: { paused: boolean; onToggle: () => v
     <>
       <section className="sec-pad" style={{ padding: "100px 0 140px", borderTop: "1px solid #ededed" }}>
         <div style={{ display: "flex", flexDirection: "column", gap: 72 }}>
-          <h2 data-reveal className="partners-h" style={{ fontSize: "clamp(40px,3.2vw,64px)", lineHeight: 1.12, textAlign: "center", maxWidth: 680, margin: "0 auto", padding: "0 24px" }}>Open skills data plus the payments people already use.</h2>
-          <div style={{ display: "flex", flexDirection: "column", gap: 8 }} role="img" aria-label="Data sources and payment partners: O*NET, ESCO, Lightcast Open Skills, open courseware, bKash, Nagad, Rocket, UddoktaPay, card and internet banking">
+          <h2 data-reveal className="partners-h" style={{ fontSize: "clamp(40px,3.2vw,64px)", lineHeight: 1.12, textAlign: "center", maxWidth: 680, margin: "0 auto", padding: "0 24px" }}>Open skills data today, local payments later.</h2>
+          <div style={{ display: "flex", flexDirection: "column", gap: 8 }} role="img" aria-label="Data sources in use: O*NET, ESCO and open courseware. Planned ways to pay, not open yet: bKash, Nagad, Rocket, UddoktaPay, card and internet banking">
             <Row items={top} /><Row items={bot} rev />
           </div>
+          <p style={{ margin: "-48px 0 0", padding: "0 24px", fontSize: 16, lineHeight: 1.5, textAlign: "center", color: "#525252" }}>The ways to pay are planned. We do not take real payments yet.</p>
           <div className="wrap" style={{ display: "flex", flexDirection: "column", gap: 40, alignItems: "center" }}>
             <p className="inl" data-reveal>
               {feats.map(([d, t]) => <span key={t}><Ic d={d} size={20} stroke="#15803d" sw={2} />{t}</span>)}
@@ -436,7 +437,7 @@ function DemandVisual() {
 }
 
 function BaselineVisual() {
-  const rows: [string, number][] = [["Excel", 66], ["Statistics", 52], ["SQL", 35], ["Power BI", 30]];
+  const rows: [string, number][] = [["Excel", 52], ["Statistics", 43], ["SQL", 35], ["Power BI", 30]];
   return (
     <>
       <LBar title="Baseline test" meta="AI-free · 20 min" />

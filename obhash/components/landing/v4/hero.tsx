@@ -2,7 +2,7 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { motion } from "motion/react";
 import { HeaderAuth } from "@/components/landing/v4/header-auth";
 import { Ic, P } from "./bits";
@@ -26,9 +26,10 @@ const cubes: CubeDef[] = [
 export function Header() {
   const [stuck, setStuck] = useState(false);
   const [menu, setMenu] = useState(false);
+  const burger = useRef<HTMLButtonElement>(null);
   useEffect(() => {
     if (!menu) return;
-    const k = (e: KeyboardEvent) => { if (e.key === "Escape") setMenu(false); };
+    const k = (e: KeyboardEvent) => { if (e.key === "Escape") { setMenu(false); burger.current?.focus(); } }; // The focused link is about to go away.
     window.addEventListener("keydown", k);
     return () => window.removeEventListener("keydown", k);
   }, [menu]);
@@ -48,7 +49,7 @@ export function Header() {
         </nav>
         <div className="hdr-act" style={{ display: "flex", gap: 14, alignItems: "center" }}>
           <HeaderAuth />
-          <button type="button" className="hdr-burger" aria-label={menu ? "Close menu" : "Open menu"} aria-expanded={menu} aria-controls="mobile-nav" onClick={() => setMenu((m) => !m)}>
+          <button ref={burger} type="button" className="hdr-burger" aria-label={menu ? "Close menu" : "Open menu"} aria-expanded={menu} aria-controls="mobile-nav" onClick={() => setMenu((m) => !m)}>
             <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden="true">
               {menu ? <path d="M6 6l12 12M18 6L6 18" /> : <path d="M4 7h16M4 12h16M4 17h16" />}
             </svg>
@@ -94,10 +95,11 @@ export function Hero() {
             {/* Desktop and mobile headlines differ; CSS shows one, and display:none also hides the other from screen readers. */}
             <span className="hero-h-desk">
             <span className="sr-only">Find the missing skills for the job you want.</span>
+            {/* "0%", not 0: with two units Motion measures the page and resets its scroll position (see Fold in bits.tsx). */}
             {words.map((w, i) => [
               w === "for" ? <br key="br" /> : null,
               <span key={i} aria-hidden="true" style={{ display: "inline-block", overflow: "hidden", verticalAlign: "top", paddingBottom: "0.08em" }}>
-                <motion.span style={{ display: "inline-block" }} initial={{ y: "105%" }} animate={{ y: 0 }} transition={{ duration: 0.8, delay: 0.25 + i * 0.07, ease }}>{w}&nbsp;</motion.span>
+                <motion.span style={{ display: "inline-block" }} initial={{ y: "105%" }} animate={{ y: "0%" }} transition={{ duration: 0.8, delay: 0.25 + i * 0.07, ease }}>{w}&nbsp;</motion.span>
               </span>,
             ])}
             </span>

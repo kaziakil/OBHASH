@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { pageMeta } from "@/lib/seo";
 import Link from "next/link";
 import { SimplePage } from "@/components/landing/v4/simple-page";
+import { SHARING_OPEN } from "@/lib/uplift/shared";
 import { filmTranscript } from "./film-transcript";
 
 export const metadata: Metadata = pageMeta("Accessibility", "How accessible OBHASH SkillBridge is today, what we have not tested, and an audio-described version of our film with a transcript.", "/accessibility");
@@ -44,6 +45,7 @@ export default function Accessibility() {
         <track kind="captions" src="/promo/obhash-promo-described.en.vtt" srcLang="en" label="English" />
         Your browser cannot play this video. The full transcript is below.
       </video>
+      {!SHARING_OPEN && <p style={{ marginTop: 14 }}><strong>Please note:</strong> The film shows a public result page that &ldquo;anyone can check&rdquo;. Sharing a result with others is not open yet. The people and scores are examples. OBHASH also cannot see who took a test, or whether they used other tools.</p>}
       <h3>Transcript</h3>
       {filmTranscript.map(([who, text]) => <p key={text}><strong>{who}:</strong> {text}</p>)}
     </SimplePage>

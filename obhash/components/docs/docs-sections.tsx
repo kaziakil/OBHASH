@@ -1,22 +1,18 @@
-/* eslint-disable @next/next/no-img-element */
 "use client";
 
+import Image from "next/image";
 import Link from "next/link";
 import { useState } from "react";
 import { OnetCredit } from "@/components/app/onet-credit";
 import { ArrowRight, Check, X as XIcon, type LucideIcon } from "lucide-react";
-import skills from "@/store/data/skills.json";
 import { SHARING_OPEN } from "@/lib/uplift/shared";
 import uplift from "@/store/data/uplift.json";
 
 export type Group = "Pitch" | "Technical";
 export type Section = { id: string; group: Group; label: string; title: string; body: React.ReactNode };
 
-/* ---------- live figures, read from the same JSON the app runs on ---------- */
-export const live = {
-  roles: 922, // data/onet-roles.json, loaded by `npm run db:seed`
-  skills: skills.length,
-  roleSkills: 7368,
+/* ---------- figures ---------- */
+const live = {
   // From data/tests/junior-data-analyst.json, which holds the answers and must never reach the browser (scripts/check-answers.mjs)
   items: 36,
   forms: 2,
@@ -70,15 +66,16 @@ const Pill = ({ s }: { s: "Live" | "Demo" | "Next" | "Later" }) => {
   const c = { Live: "bg-green-50 text-green-700", Demo: "bg-amber-50 text-amber-700", Next: "bg-blue-50 text-blue-700", Later: "bg-neutral-100 text-neutral-600" }[s];
   return <span className={`whitespace-nowrap rounded px-1.5 py-0.5 text-[11px] font-semibold ${c}`}>{s}</span>;
 };
-export const LiveTag = () => <span className="ml-2 inline-flex items-center gap-1 rounded bg-green-50 px-1.5 py-0.5 align-middle text-[11px] font-semibold text-green-700"><span className="size-1.5 rounded-full bg-green-500" />from app data</span>;
 
 /* ---------- diagrams (inline SVG) ---------- */
-function Box({ x, y, w, h, t, s, dark }: { x: number; y: number; w: number; h: number; t: string; s?: string; dark?: boolean }) {
+function Box({ x, y, w, h, t, s, dark }: { x: number; y: number; w: number; h: number; t: string; s?: string | string[]; dark?: boolean }) {
+  const lines = s ? [s].flat() : []; // SVG text does not wrap, so a long label comes as two lines
+  const top = y + h / 2 - 7 * (lines.length - 1);
   return (
     <g>
       <rect x={x} y={y} width={w} height={h} rx={10} fill={dark ? "#0a0a0a" : "#fff"} stroke={dark ? "#0a0a0a" : "#d4d4d4"} />
-      <text x={x + w / 2} y={y + (s ? h / 2 - 3 : h / 2 + 5)} textAnchor="middle" fontSize={14} fontWeight={600} fill={dark ? "#fff" : "#0a0a0a"}>{t}</text>
-      {s && <text x={x + w / 2} y={y + h / 2 + 15} textAnchor="middle" fontSize={11} fill={dark ? "#a3a3a3" : "#737373"}>{s}</text>}
+      <text x={x + w / 2} y={lines.length ? top - 3 : y + h / 2 + 5} textAnchor="middle" fontSize={14} fontWeight={600} fill={dark ? "#fff" : "#0a0a0a"}>{t}</text>
+      {lines.map((l, i) => <text key={l} x={x + w / 2} y={top + 15 + i * 14} textAnchor="middle" fontSize={11} fill={dark ? "#a3a3a3" : "#737373"}>{l}</text>)}
     </g>
   );
 }
@@ -95,8 +92,8 @@ function ArchitectureDiagram() {
       <Box x={260} y={140} w={160} h={56} t="API layer" s="store/api functions" dark />
       <Box x={510} y={30} w={150} h={56} t="Scoring" s="plain rules, no AI" />
       <Box x={510} y={110} w={150} h={56} t="AI services" s="coach, extraction" />
-      <Box x={510} y={190} w={150} h={56} t="Taxonomy" s="ESCO, O*NET" />
-      <Box x={510} y={270} w={150} h={46} t="Data" s="Neon Postgres" />
+      <Box x={510} y={190} w={150} h={56} t="Skill list" s="O*NET, some ESCO" />
+      <Box x={510} y={270} w={150} h={46} t="Data" s="Postgres, Blob, BigQuery" />
       <Arrow d="M95 86 V136" /><Arrow d="M95 250 V200" /><Arrow d="M170 168 H256" />
       <Arrow d="M420 160 C470 160 460 58 506 58" /><Arrow d="M420 165 C470 165 470 138 506 138" />
       <Arrow d="M420 172 C470 172 470 218 506 218" /><Arrow d="M420 178 C470 178 460 293 506 293" />
@@ -105,19 +102,20 @@ function ArchitectureDiagram() {
   );
 }
 function FlowDiagram() {
-  const n: [string, string][] = [["Input", "CV, chosen role"], ["Processing", "skill extraction, ESCO / O*NET match"], ["Assessment", "AI-free test, fixed checklist"], ["AI", "coach, interview, path"], ["Output", "readiness, gaps, uplift"]];
+  const n: [string, string[]][] = [["Input", ["CV or skills,", "chosen role"]], ["Processing", ["skills matched", "to our skill list"]], ["Assessment", ["test without AI help,", "fixed checklist"]], ["AI", ["lessons, coach,", "mock interviews"]], ["Output", ["readiness, gaps,", "uplift"]]];
   return (
     <svg viewBox="0 0 680 210" className="mt-5 w-full rounded-xl border border-neutral-200 bg-neutral-50" role="img" aria-label="Data flow: input, processing, assessment, AI, output, with a feedback loop">
       <Defs />
-      {n.map(([t, s], i) => <Box key={t} x={14 + i * 134} y={50} w={116} h={66} t={t} s={s.length > 20 ? s.slice(0, 19) + "…" : s} dark={i === 2} />)}
+      {n.map(([t, s], i) => <Box key={t} x={14 + i * 134} y={42} w={116} h={82} t={t} s={s} dark={i === 2} />)}
       {n.slice(1).map((_, i) => <Arrow key={i} d={`M${130 + i * 134} 83 H${144 + i * 134}`} />)}
-      <Arrow d="M604 116 V160 H340 H80 V120" />
+      <Arrow d="M604 124 V160 H340 H80 V128" />
       <text x={340} y={180} textAnchor="middle" fontSize={12} fill="#15803d">Feedback: re-assessment results re-rank gaps and the learning path</text>
     </svg>
   );
 }
 
 /* ---------- team ---------- */
+// Shown with next/image only: a plain img would tell Supabase the visitor's IP address (see /privacy and next.config.ts).
 const AV = "https://tsqgdkytytvunvyguinh.supabase.co/storage/v1/object/public/avatars/";
 const av = (id: string, ts: string) => `${AV}${id}/profiles-${id}-${ts}.jpg`;
 export const team = [
@@ -135,7 +133,7 @@ function Avatar({ name, photo, pos = "object-center" }: { name: string; photo?: 
   return (
     <div className="mx-auto size-24 overflow-hidden rounded-full bg-green-50 ring-4 ring-white outline outline-1 outline-neutral-200">
       {photo && !bad
-        ? <img src={photo} alt={name} width={96} height={96} loading="lazy" onError={() => setBad(true)} className={`size-full object-cover ${pos}`} />
+        ? <Image src={photo} alt={name} width={96} height={96} onError={() => setBad(true)} className={`size-full object-cover ${pos}`} />
         : <div className="grid size-full place-items-center text-2xl font-semibold text-green-700">{initials}</div>}
     </div>
   );
@@ -176,7 +174,7 @@ export const sections: Section[] = [
     <List>
       <Ok>Reads the CV, and the learner confirms each skill.</Ok>
       <Ok>Shows the skills the target role needs, for any of 900+ jobs, from the O*NET database.</Ok>
-      <Ok>Runs a baseline test with AI switched off, then gives a 0–100 readiness score and ranked gaps.</Ok>
+      <Ok>Runs a baseline test with our AI help switched off, then gives a 0–100 readiness score and ranked gaps.</Ok>
       <Ok>Builds a learning path of free AI-written lessons, with a coach that asks before it tells.</Ok>
       <Ok>Runs a second AI-free test on a parallel form and reports the uplift, {SHARING_OPEN ? "shared only if the learner opts in" : "visible only to the learner for now"}.</Ok>
     </List>
@@ -232,7 +230,7 @@ export const sections: Section[] = [
   { id: "advantage", group: "Pitch", label: "Advantage", title: "Unique advantage", body: <>
     <List>
       <Ok><strong className="text-neutral-900">The AI lock.</strong> The server refuses the assistant, the coach and mock interviews while a test is open. It is not left to a prompt, so our AI can&apos;t help with a score.</Ok>
-      <Ok><strong className="text-neutral-900">Before and after, on parallel forms.</strong> Uplift compares two AI-free tests of equal difficulty, so it measures learning, not memory.</Ok>
+      <Ok><strong className="text-neutral-900">Before and after, on parallel forms.</strong> Uplift compares two AI-free tests with different questions, but the same length and question types, so it measures learning, not memory.</Ok>
       <Ok><strong className="text-neutral-900">Explainable scores.</strong> Every gap says why it matters: how important the skill is for the role and the learner&apos;s own result.</Ok>
       <Ok><strong className="text-neutral-900">Low cost to serve.</strong> Open taxonomies, and lessons that are written once per skill and shared by every learner.</Ok>
     </List>
@@ -260,8 +258,8 @@ export const sections: Section[] = [
     <Rows items={[
       ["What it does", "Turns a CV and a target role into a readiness score, ranked gaps, a free learning path and a before/after uplift."],
       ["Target users", "Graduates and career switchers first. Institutions and employers next."],
-      ["Core use cases", "Find my gaps · Learn with a coach · Prove readiness · Share a result"],
-      ["Rule that shapes everything", "AI may coach and explain. It never decides a score."],
+      ["Core use cases", "Find my gaps · Learn with a coach · Prove readiness" + (SHARING_OPEN ? " · Share a result" : "")],
+      ["Rule that shapes everything", "AI may coach, explain and check a written answer against a fixed list. It never sets a score."],
     ]} />
   </> },
   { id: "features", group: "Technical", label: "Feature matrix", title: "Feature matrix", body: <>
@@ -271,29 +269,33 @@ export const sections: Section[] = [
       ["Baseline AI-free assessment", <Pill key="s" s="Live" />, "/assessment"],
       ["Readiness score and ranked gaps", <Pill key="s" s="Live" />, "/readiness"],
       ["Learning path", <Pill key="s" s="Live" />, "/path"],
+      ["Assistant", <Pill key="s" s="Live" />, "/chat, and a button on learner pages"],
       ["Socratic coach", <Pill key="s" s="Live" />, "/coach"],
       ["Re-assessment and uplift", <Pill key="s" s="Live" />, "/reassess, /uplift"],
       ["Public result page", <Pill key="s" s={SHARING_OPEN ? "Live" : "Next"} />, <A key="l" href="/verify/example">/verify/example</A>],
       ["Mock interview, text, voice and video", <Pill key="s" s="Live" />, "/interview, /voice-interview, /video-interview"],
       ["CV builder", <Pill key="s" s="Live" />, "/cv-builder"],
       ["Portfolio", <Pill key="s" s="Live" />, "/portfolio"],
+      ["Study reminders", <Pill key="s" s="Live" />, "/reminders"],
+      ["Plans and checkout", <Pill key="s" s="Demo" />, "/plans"],
+      ["Agent access", <Pill key="s" s="Demo" />, "/agent-access"],
       ["Institution and employer dashboards", <Pill key="s" s="Next" />, "—"],
       ["Regional demand insights", <Pill key="s" s="Later" />, "—"],
     ]} />
-    <p className="mt-4 text-xs text-neutral-500"><Pill s="Live" /> works on real rules · <Pill s="Demo" /> scripted, labelled Demo in the app · <Pill s="Next" /> designed, not built · <Pill s="Later" /> planned. Learner pages open after Google sign-in.</p>
+    <p className="mt-4 text-xs text-neutral-500"><Pill s="Live" /> works on real rules · <Pill s="Demo" /> sample data, labelled in the app · <Pill s="Next" /> not open yet · <Pill s="Later" /> planned. Learner pages open after Google sign-in.</p>
   </> },
   { id: "architecture", group: "Technical", label: "Architecture", title: "Architecture", body: <>
     <Lead>Screens never touch data directly. Everything goes through one API layer.</Lead>
     <ArchitectureDiagram />
-    <Note>The API layer calls server routes on Postgres. Each route checks the sign-in and reads only the learner&apos;s own rows. Plans and orders are still sample data.</Note>
+    <Note>The API layer calls server routes. Each learner route checks the sign-in and reads only the learner&apos;s own rows in Postgres. CV files that learners ask us to keep are in private Vercel Blob storage. Saved assistant chats move to Google BigQuery about once a day. Plans and orders are still sample data.</Note>
   </> },
   { id: "dataflow", group: "Technical", label: "Data flow", title: "Data flow", body: <>
     <FlowDiagram />
     <Steps items={[
       ["Input", "CV text and the chosen role. The learner confirms every extracted skill."],
-      ["Processing", "Skills are matched to ESCO and O*NET labels and grouped as core, important and useful."],
+      ["Processing", "Our code matches the skills to our skill list, which is built on O*NET. The skills of a role are grouped as core, important and useful."],
       ["Assessment", "A test without AI help. AI finds which checklist points a written answer covers; code sets the score."],
-      ["AI + output", "The coach, interview and path use the gaps. Scores come only from tests."],
+      ["AI + output", "Fixed rules turn the gaps into a learning path. AI writes the lessons and runs the coach and mock interviews. None of these change the readiness score."],
     ]} />
   </> },
   { id: "stack", group: "Technical", label: "Tech stack", title: "Technology stack", body: <>
@@ -303,18 +305,24 @@ export const sections: Section[] = [
       ["State", "TanStack Query for data, Zustand for the browser's copy of the profile"],
       ["Backend", "Next.js route handlers, Neon Auth with Google sign-in"],
       ["Database", "Neon Postgres with Prisma"],
+      ["Other storage", "Vercel Blob for CV files that learners ask us to keep, Google BigQuery for saved assistant chats"],
       ["AI", "Hosted models for CV reading, lessons, test questions, coach, interview feedback and the assistant"],
       ["Infra", "Vercel"],
     ]} />
   </> },
   { id: "data-layer", group: "Technical", label: "Data layer", title: "Data layer", body: <>
-    <Stats items={[[live.skills, "skills in the taxonomy"], [live.roles, "roles"], [live.roleSkills, "role–skill links"]]} />
-    <p className="mt-2 text-xs text-neutral-500">Skill count read from <code className="font-mono">store/data</code>; role counts from the O*NET load<LiveTag /></p>
+    <Stats items={[["2,300+", "skills in our list"], ["900+", "roles"], ["7,000+", "links between roles and skills"]]} />
+    <p className="mt-2 text-xs text-neutral-500">Rounded down from the O*NET data that we load into our database.</p>
     <Table head={["Source", "Used for", "Status"]} rows={[
-      ["ESCO", "Skill and occupation labels", "Live (public API)"],
+      ["ESCO", "Standard names for a few of our skills", "Live (fixed text in our skill list)"],
       ["O*NET 31.1 Database", "Occupations, their skills and daily tasks", "Live (our database)"],
       ["Lightcast Open Skills", "Skill taxonomy for matching", "Planned"],
       ["AI-written lessons", "Lessons and practice tasks for each skill, shared by all learners", "Live, labelled until a person reviews them"],
+    ]} />
+    <Table head={["Learner data", "Where it is kept"]} rows={[
+      ["Profile, skills, test results, progress", "Neon Postgres"],
+      ["CV file, only if the learner asks us to keep it", "Private Vercel Blob storage"],
+      ["Saved assistant chats, unless the learner turns this off", <>Neon Postgres first, then Google BigQuery for up to 60 days. More on the <A key="p" href="/privacy">privacy page</A></>],
     ]} />
     <Note>Privacy: the learner can delete their CV and data at any time. {SHARING_OPEN ? "The public result page is off until they turn it on." : "Sharing a result by link is not open yet."}</Note>
     <OnetCredit className="mt-4 text-xs leading-5 text-neutral-500" />
@@ -328,11 +336,11 @@ export const sections: Section[] = [
       ["Retrieval", "Next: coach answers grounded in trusted sources, with citations."],
       ["Personalisation", "Gaps ranked by importance × the learner's result (or the learner's own skill order) drive the path order."],
       ["Explainability", "Each gap shows its reasons. Each score rebuilds from stored answers and fixed rules."],
-      ["Hard limit", "No model marks a test or sets a readiness score. The assistant, coach and mock interviews are off while a test is open."],
+      ["Hard limit", "No model sets a test score or a readiness score. For written answers, AI finds which checklist points are covered, and our code works out the score. The assistant, coach and mock interviews are off while a test is open."],
     ]} />
   </> },
   { id: "scoring", group: "Technical", label: "Scoring method", title: "Scoring method", body: <>
-    <Lead>Fixed rules set every test and readiness score. AI never does.</Lead>
+    <Lead>Our code works out every test and readiness score. AI never sets one.</Lead>
     <Table head={["Score", "How it is worked out"]} rows={[
       ["Test score", "Points earned out of points possible, for each skill and for the whole test"],
       ["Multiple choice", "Full points for the right answer, none for a wrong one"],
@@ -383,11 +391,11 @@ export const sections: Section[] = [
   { id: "changelog", group: "Technical", label: "Changelog", title: "Changelog", body: <>
     <ol className="mt-5 space-y-4 border-l border-neutral-200 pl-5">
       {([
-        ["v1.0", ["New landing page, public pricing, verify lookup, contact, terms and privacy", "This docs page"]],
-        ["v0.4", ["Voice interview, CV builder, portfolio, reminders, agent access, plans"]],
-        ["v0.3", ["Re-assessment, uplift report, sample public result page, mock interview, pivots, settings"]],
-        ["v0.2", ["Baseline assessment, readiness score, learning path, coach, dashboard"]],
-        ["v0.1", ["Foundation: data, scoring rules, learner shell, ESCO and O*NET data"]],
+        ["Latest", ["New landing page, public pricing, verify lookup, contact, terms and privacy", "This docs page"]],
+        ["Round 4", ["Voice interview, CV builder, portfolio, reminders, and demo pages for agent access and plans"]],
+        ["Round 3", ["Re-assessment, uplift report, sample public result page, mock interview, pivots, settings"]],
+        ["Round 2", ["Baseline assessment, readiness score, learning path, coach, dashboard"]],
+        ["Round 1", ["Foundation: data, scoring rules, learner shell, O*NET data and some ESCO names"]],
       ] as const).map(([v, l]) => (
         <li key={v} className="relative">
           <span className="absolute -left-[25px] top-1.5 size-2.5 rounded-full bg-green-600 ring-4 ring-white" />

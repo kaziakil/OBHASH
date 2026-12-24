@@ -1,5 +1,6 @@
 import "server-only";
 import { db } from "@/lib/prisma";
+import { shownTitle } from "@/lib/roles/shared";
 import { publicResult, SHARING_OPEN, type PublicResult } from "@/lib/uplift/shared";
 import type { UpliftTest } from "@/store/types";
 
@@ -20,5 +21,5 @@ export async function readPublicResult(publicId: string): Promise<PublicResult |
     db().role.findUnique({ where: { id: r.roleId }, select: { title: true } }),
     db().skill.findMany({ where: { id: { in: ids } }, select: { id: true, name: true } }),
   ]);
-  return publicResult(tests, r.displayName, role?.title ?? "Target role", skills);
+  return publicResult(tests, r.displayName, role ? shownTitle(role.title) : "Target role", skills);
 }

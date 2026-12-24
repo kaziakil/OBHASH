@@ -116,6 +116,8 @@
 .lv4 .hero-h h1{font-size:40px !important}
 }
 @media (max-width:340px){.lv4 .hdr-act .navl{display:none}}
+/* Signed in: without the photo, the menu button fits on the narrowest screens. !important: the photo has inline styles. */
+@media (max-width:350px){.lv4 .hdr-ava{display:none !important}}
 @media (max-width:560px){
 .lv4 .dash-side{display:none !important}
 .lv4 .cv-row{grid-template-columns:1fr !important;gap:6px !important}
@@ -207,13 +209,16 @@
 
 /* Product film after the hero. Starts on the colour the hero ends on. */
 /* Title and film share one screen: the film takes the height left after the header (76px), title, gaps and margins. */
-.lv4 .film{--fh:clamp(34px,6vh,60px);--gap:clamp(14px,3vh,28px);padding-top:64px;background:linear-gradient(180deg,#f6f7f6 0%,#fff 70%)}
+.lv4 .film{--fh:clamp(34px,6vh,60px);--gap:clamp(14px,3vh,28px);--note:0px;padding-top:64px;background:linear-gradient(180deg,#f6f7f6 0%,#fff 70%)}
 .lv4 .film-title{position:relative;text-align:center}
 .lv4 .film-title h2{font-size:var(--fh);line-height:1.15}
 .lv4 .film-stick{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:var(--gap);padding:0 16px}
-.lv4 .film-frame{position:relative;width:min(100%,max(320px,calc((100vh - 76px - var(--fh) * 1.15 - var(--gap) * 3) * 16 / 9)));max-width:1600px;aspect-ratio:16/9;border-radius:20px;overflow:hidden;background:#f0fdf4;box-shadow:0 0 0 1px rgba(10,60,30,.1),0 60px 110px -50px rgba(10,60,30,.5)}
+.lv4 .film-frame{position:relative;width:min(100%,max(320px,calc((100vh - 76px - var(--fh) * 1.15 - var(--gap) * 3 - var(--note)) * 16 / 9)));max-width:1600px;aspect-ratio:16/9;border-radius:20px;overflow:hidden;background:#f0fdf4;box-shadow:0 0 0 1px rgba(10,60,30,.1),0 60px 110px -50px rgba(10,60,30,.5)}
 .lv4 .film-frame video{display:block;width:100%;height:100%;object-fit:cover}
 .lv4 .film-frame video:focus-visible{outline-offset:-3px;border-radius:20px}
+/* The line under the film. --note is its height and the gap above it, so that both still fit on one screen. */
+.lv4 .film:has(.film-note){--note:calc(21px + var(--gap))}
+.lv4 .film-note{position:relative;margin:0;font-size:15px;line-height:21px;text-align:center;color:#404040}
 .lv4 .film-glow{position:absolute;inset:4% 0;background:radial-gradient(45% 42% at 18% 30%,#fde68a 0%,rgba(253,230,138,0) 70%),radial-gradient(50% 44% at 82% 68%,#86efac 0%,rgba(134,239,172,0) 70%);opacity:.75;pointer-events:none}
 .lv4 .film-act{position:absolute;right:20px;bottom:20px;display:flex;gap:8px}
 .lv4 .film-btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:44px;padding:0 18px;border:0;border-radius:10px;background:rgba(10,10,10,.88);color:#fff;font-family:inherit;font-size:15px;font-weight:500;cursor:pointer}

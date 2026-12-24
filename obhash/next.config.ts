@@ -9,8 +9,8 @@ const csp = [
   // wasm: pdf.js decoders. unsafe-eval and the analytics debug script are for `next dev` only.
   `script-src 'self' 'unsafe-inline' 'wasm-unsafe-eval'${isDev ? " 'unsafe-eval' https://va.vercel-scripts.com" : ""}`,
   "style-src 'self' 'unsafe-inline'",
-  // Google profile photos, and the team photos on /docs
-  "img-src 'self' data: blob: https://*.googleusercontent.com https://tsqgdkytytvunvyguinh.supabase.co",
+  // Google profile photos. The team photos on /docs come through our own server (images below).
+  "img-src 'self' data: blob: https://*.googleusercontent.com",
   "font-src 'self' data:",
   `connect-src 'self'${isDev ? " ws:" : ""}`,
   "media-src 'self' blob:",
@@ -42,6 +42,8 @@ const sharedResultHeaders = [
 
 const nextConfig: NextConfig = {
   poweredByHeader: false,
+  // The team photos on /docs. Our server fetches them, so Supabase never sees the visitor.
+  images: { remotePatterns: [{ protocol: "https", hostname: "tsqgdkytytvunvyguinh.supabase.co", port: "", pathname: "/storage/v1/object/public/avatars/**", search: "" }] },
   // The approved job source, for the server and the browser. Empty keeps job matches off (lib/jobs/open.ts).
   env: { ACTIVE_JOB_SOURCE: jobSource },
   // While they are off, /jobs answers with a real 404. The learner layout streams, so notFound() in the page is too late for the status.

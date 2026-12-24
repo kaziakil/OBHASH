@@ -19,7 +19,7 @@ export function VerifyLookup() {
     <SimplePage eyebrow="Shared results" title="Open a result" intro={SHARING_OPEN ? "Did a learner send you a link? Paste the link or its ID to see their test scores." : "Learners cannot share their results by link yet. Until then, you can look at an example."}>
       <form onSubmit={(e) => { e.preventDefault(); open(value); }} style={{ display: "flex", gap: 10, flexWrap: "wrap" }}>
         <label htmlFor="vid" className="sr-only">Result link or ID</label>
-        <input id="vid" value={value} onChange={(e) => setValue(e.target.value)} required placeholder="Paste a result link or ID" style={{ flex: "1 1 320px", height: 52, padding: "0 16px", borderRadius: 12, border: 0, boxShadow: "inset 0 0 0 1px #858585", fontSize: 17, fontFamily: "inherit" }} />
+        <input id="vid" value={value} onChange={(e) => setValue(e.target.value)} required placeholder="Paste a result link or ID" style={{ flex: "1 1 320px", minWidth: 0, height: 52, padding: "0 16px", borderRadius: 12, border: 0, boxShadow: "inset 0 0 0 1px #858585", fontSize: 17, fontFamily: "inherit" }} />
         <button type="submit" className="btn" style={{ height: 52, fontSize: 16, padding: "0 22px" }}>Check result</button>
       </form>
       <p style={{ marginTop: 16, fontSize: 16, color: "#525252" }}>

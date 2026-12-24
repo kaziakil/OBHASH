@@ -2,7 +2,7 @@
 
 **Status:** 🔍 To check. A lawyer has to decide what applies. Updated 23 Dec 2026.
 
-**Why it helps us:** the Act has rules for AI used in education and hiring. AI writes our test questions, coaches learners and will help score answers. Like GDPR, it matters if we offer OBHASH in the EU.
+**Why it helps us:** the Act has rules for AI used in education and hiring. AI writes our test questions, coaches learners and checks written test answers against a fixed list (our code sets the score). Like GDPR, it matters if we offer OBHASH in the EU.
 
 **What we can say once it is finished:** nothing, until a lawyer confirms it
 
@@ -12,7 +12,7 @@
 
 | Done | Step | Who |
 |---|---|---|
-| ☐ | List every place we use AI: CV reading, the assistant and test questions. Add scoring if AI starts to do it | Build |
+| ☐ | List every place we use AI: CV reading, the assistant, lessons, the coach, mock interviews, CV summaries, test questions and checking written test answers. `/responsible-ai` has the list | Build |
 | ☐ | Check that people are told they are using AI in each of those places | Build |
 | ☐ | Write down how scoring works. A short version is on `/privacy`: 40% skill match and 60% test result | Build |
 | ☐ | Ask the lawyer whether the Act applies while we don't offer OBHASH in the EU | Expert |

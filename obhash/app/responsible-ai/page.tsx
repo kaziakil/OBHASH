@@ -61,7 +61,7 @@ export default function ResponsibleAi() {
         <li><strong>For mock interviews:</strong> the text of each answer you send, with its question.</li>
         <li><strong>For tests:</strong> the text of your written answers, with their questions, after you submit.</li>
       </ul>
-      <p>Before we send your CV, your messages or your answers, we take out your full name, email addresses, phone and ID numbers, links, and private details with a label, such as &ldquo;Religion: &hellip;&rdquo;, where we can find them. This is not perfect, so some can stay in.</p>
+      <p>Before we send your CV, your messages or your answers, we take out your full name, email addresses, phone and ID numbers, links, and private details with a label, such as &ldquo;Religion: &hellip;&rdquo;, where we can find them. This is not perfect, so some can stay in. A single word of your name stays in most texts, also if your whole name is one word. The <Link href="/privacy">privacy page</Link> explains this.</p>
       <p><strong>AI companies may keep what we send and use it to train their AI.</strong> We have no agreement that stops this. Do not put anything in your CV, a message, an interview answer or a test answer that you want to keep secret. You can use OBHASH without adding a CV, writing to the assistant or the coach, or doing a mock interview. In a test you can leave written answers empty, but they then score zero.</p>
       <p>We also save assistant chats to improve OBHASH, unless you turn this off in <Link href="/settings">Settings</Link>. The <Link href="/privacy">privacy page</Link> has the details.</p>
 

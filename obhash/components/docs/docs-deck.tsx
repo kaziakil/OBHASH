@@ -177,7 +177,7 @@ export function DocsDeck() {
               </div>
             )}
           </div>
-          <Link href="/sign-in" className="hidden rounded-lg bg-neutral-900 px-3 py-1.5 text-sm font-medium text-white sm:block">Try the demo</Link>
+          <Link href="/sign-in" className="hidden rounded-lg bg-neutral-900 px-3 py-1.5 text-sm font-medium text-white sm:block">Sign in</Link>
         </header>
         <div className="h-0.5 bg-neutral-100"><motion.div className="h-full" style={{ background: G }} animate={{ width: `${((i + 1) / total) * 100}%` }} /></div>
 
@@ -201,7 +201,7 @@ export function DocsDeck() {
                 </ul>
               </div>
             ))}
-            <p className="mt-8 flex items-center gap-2 px-2 text-xs text-neutral-500"><span className="rounded border border-neutral-200 px-1.5 py-0.5 font-mono">v1.0</span><span className="rounded bg-green-50 px-1.5 py-0.5 text-green-700">Live</span></p>
+            <p className="mt-8 flex items-center gap-2 px-2 text-xs text-neutral-500"><span className="rounded bg-green-50 px-1.5 py-0.5 text-green-700">Live</span></p>
           </nav>
 
           <div className="relative flex min-w-0 flex-1 flex-col">
@@ -219,7 +219,7 @@ export function DocsDeck() {
                 ) : (
                   <motion.section key="cover" initial={{ y: 20 }} animate={{ y: 0 }} exit={{ y: -12 }} className="grid min-h-full place-items-center px-6 py-16 text-center" style={{ background: "radial-gradient(60% 50% at 50% 40%, rgba(22,163,74,.08), transparent)" }}>
                     <div>
-                      <div className="flex justify-center gap-2 text-xs"><span className="rounded-md border border-neutral-200 px-2 py-0.5 font-mono">v1.0</span><span className="rounded-md bg-green-50 px-2 py-0.5 text-green-700">Live</span></div>
+                      <div className="flex justify-center gap-2 text-xs"><span className="rounded-md bg-green-50 px-2 py-0.5 text-green-700">Live</span></div>
                       <h1 className="mt-5 text-5xl font-semibold tracking-tight sm:text-6xl">OBHASH SkillBridge</h1>
                       <p className="mx-auto mt-4 max-w-xl text-lg text-neutral-600">From CV to proven job-readiness. <strong className="text-neutral-900">AI coaches you, the score is earned without it.</strong></p>
                       <p className="mt-4 text-xs text-neutral-600">{total} sections · scroll or use ↑ ↓ · press Ctrl K to search</p>

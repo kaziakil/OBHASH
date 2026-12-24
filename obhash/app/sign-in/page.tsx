@@ -49,7 +49,7 @@ export default function SignInPage() {
           <h2 className="font-heading text-3xl font-bold sm:text-4xl">AI coaches you. Your score is earned without it.</h2>
           <p className="mt-3 max-w-md opacity-90">Your readiness report shows what you did in a test without our AI.</p>
           <ul className="mt-6 space-y-2 text-sm">
-            {["Skills matched to international job skill lists (ESCO and O*NET)", "Free lessons for your skill gaps"].map((t) => (
+            {["Skills matched to an international job skill list (O*NET)", "Free lessons for your skill gaps"].map((t) => (
               <li key={t} className="flex items-center gap-2"><Check className="size-4" aria-hidden />{t}</li>
             ))}
           </ul>
