@@ -140,7 +140,7 @@ Code: `lib/assessment/generate.ts`. Original plan: [on-demand-questions-plan.md]
 - [x] Keep the clock on the server, show one question at a time, and mix the order of questions and options
 - [x] Save results to the learner's account
 - [x] Have AI check written answers against the scoring notes (`lib/assessment/mark.ts`). Old baselines are marked again before the re-test
-- [ ] Make marking fairer for short answers that are partly right. Seen again with the live database: "I would check if the website was broken" got 0 of 3
+- [x] Make marking fairer for short answers that are partly right: released on 24 Dec 2026. It finds 53 of 71 points on made-up answers. Comparing it with a person's marks is item 4 of [Do next](#do-next)
 - [ ] Decide what happens when someone writes a crisis phrase to drop a hard question from the score
 - [x] Limit retakes on the server: one baseline and one re-test for each role
 - [x] Ask for the baseline before the re-test on the server too
@@ -228,6 +228,8 @@ The docs were brought up to date after the second release of 24 Dec 2026. The li
 - [ ] Run C1.4 to C1.7 and F2.23 to F2.28 (privacy) and F3.4 to F3.9 (reminders)
 - [ ] Run the whole plan once on the live site, also on a phone. Pages were opened and read on 24 Dec 2026, see [the live check](qa-test-plan.md#live-check-after-the-second-release-24-dec-2026)
 - [x] Fix three small bugs from that check: `/jobs` answered 200 instead of 404, `/pivots` showed "Nothing missing" while skills load, and pages were slow because the server ran in Washington, far from the database in Singapore
-- [ ] After the next release, check those three on the live site
+- [x] After the next release, check those three on the live site: all three work since the release of 24 Dec 2026, 15:07
+- [ ] Run the edge cases in [Part X of the QA plan](qa-test-plan.md#part-x-edge-cases-for-the-dynamic-features), the ones marked H first
+- [x] Give the helpline text also when an interview answer mentions self-harm during an open test or after too many tries (`app/api/interview/[id]/answer/route.ts`). Not released yet
 
 **Done when:** no doc says "not live" about something that is live, and every step in the QA plan has a result from the live site.
