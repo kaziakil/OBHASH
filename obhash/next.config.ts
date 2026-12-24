@@ -1,5 +1,5 @@
 import type { NextConfig } from "next";
-import { knownSource } from "./lib/jobs/open";
+import { knownSource } from "./lib/jobs/open.ts"; // with .ts, so that scripts/soc2-evidence.mjs can load this file
 
 const isDev = process.env.NODE_ENV === "development";
 
