@@ -18,7 +18,7 @@ import { useLearnerStore } from "@/store/client/learner-store";
 import { useNextStep, useReadiness } from "@/lib/use-readiness";
 import { matchSkill, matchSkills } from "@/lib/skills/match";
 import type { Role } from "@/store/types";
-import { useDemoLearner, useLessonProgress, usePath, usePortfolioActions, useRole, useRoleSearch, useSkillIndex, useSkills } from "@/store/queries";
+import { useLessonProgress, usePath, usePortfolioActions, useRole, useRoleSearch, useSkillIndex, useSkills } from "@/store/queries";
 
 // Latest learner context, read when each request is sent. Updated after each render.
 const latest: { context: AssistantContext | null } = { context: null };
@@ -121,7 +121,6 @@ export function Assistant({ className, onClose, variant = "panel" }: { className
   const pathname = usePathname();
   const store = useLearnerStore();
   const targetRole = useRole(store.targetRoleId ?? "");
-  const demo = useDemoLearner();
   const skillList = useSkills();
   const skillIndex = useSkillIndex();
   const skillName = (id: string) => skillList.data?.find((s) => s.id === id)?.name ?? id;
@@ -240,7 +239,6 @@ export function Assistant({ className, onClose, variant = "panel" }: { className
       case "tool-update_profile": return `Update your profile: ${[p.input?.name && `name “${p.input.name}”`, p.input?.education, p.input?.status && STATUS_LABEL[p.input.status], p.input?.weekly_hours && `${p.input.weekly_hours} h a week`].filter(Boolean).join(", ") || "no changes"}`;
       case "tool-add_portfolio_item": return `Add to your portfolio: “${p.input?.title ?? ""}”`;
       case "tool-remove_skill": return `Remove “${matchSkill(skillIndex, p.input?.skill ?? "")?.name ?? p.input?.skill}” from your skills`;
-      case "tool-use_sample_cv": return "Fill your skills from the sample CV";
     }
   }
 
@@ -298,12 +296,6 @@ export function Assistant({ className, onClose, variant = "panel" }: { className
         if (!id || !s.confirmedSkills.some((x) => x.skillId === id)) throw new Error(`"${skill}" is not one of the learner's skills.`);
         s.removeSkill(id);
         return `Removed ${skillName(id)}.`;
-      }
-      case "use_sample_cv": {
-        const sample = demo.data?.skills;
-        if (!sample?.length) throw new Error("The sample CV isn't loaded yet. Try again in a moment.");
-        s.setConfirmedSkills(sample);
-        return `Skills from the sample CV: ${sample.map((x) => skillName(x.skillId)).join(", ")}.`;
       }
     }
   }
@@ -365,7 +357,7 @@ export function Assistant({ className, onClose, variant = "panel" }: { className
   // A local welcome (no AI call): greets the learner and offers choices that fit where they are.
   const firstName = store.profile?.name?.split(" ")[0] ?? "";
   const welcome = !store.confirmedSkills.length
-    ? { text: "Let's start by finding the skills you already have. Do you have a CV?", choices: ["I have a CV to add", "I don't have a CV", "Use a sample CV to try the app"] }
+    ? { text: "Let's start by finding the skills you already have. Do you have a CV?", choices: ["I have a CV to add", "I don't have a CV"] }
     : !store.targetRoleId || store.targetRoleId === OTHER_ROLE_ID
       ? { text: "Next, let's choose the job you're aiming for.", choices: ["Help me pick a role", "Show me the roles"] }
       : !store.baseline

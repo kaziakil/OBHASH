@@ -44,7 +44,7 @@ export function useNextStep() {
   const role = useRole(targetRoleId ?? "");
   const { path, done, left } = usePathProgress(targetRoleId ?? "");
   if (!confirmedSkills.length) return { href: "/cv", label: "Add your skills", hint: "From your CV, or pick them from a list. 3 minutes" };
-  if (!targetRoleId) return { href: "/roles", label: "Pick a target role", hint: "See what employers ask for" };
+  if (!targetRoleId) return { href: "/roles", label: "Pick a target role", hint: "See which skills it needs" };
   // "Other" has no skills, test or lessons, so the way on is always a listed role.
   if (targetRoleId === OTHER_ROLE_ID) return { href: "/roles", label: "Choose a close role", hint: "You need one for your test and lessons" };
   // A role without a test must never lead to one. Until the role has loaded, point at the role page too.

@@ -24,13 +24,10 @@ export type CvReadResult = { skills: FoundSkill[]; name: string; education: stri
 export function CvReader({
   onResult,
   footer,
-  sample,
 }: {
   onResult: (r: CvReadResult) => void;
   /** Extra controls next to "Read my CV", e.g. "I don't have a CV" */
   footer?: React.ReactNode;
-  /** Offer "Use a sample CV" as a third option */
-  sample?: () => void;
 }) {
   const [mode, setMode] = useState<"file" | "paste">("file");
   const [file, setFile] = useState<File | null>(null);
@@ -113,11 +110,6 @@ export function CvReader({
           </button>
         ))}
         </div>
-        {sample && (
-          <button type="button" onClick={sample} className="-mb-px ml-auto border-b-2 border-transparent px-3 py-2 text-muted-foreground hover:text-foreground">
-            Use a sample CV
-          </button>
-        )}
       </div>
 
       {mode === "file" ? (

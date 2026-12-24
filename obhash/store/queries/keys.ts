@@ -4,7 +4,6 @@ export const queryKeys = {
   role: (roleId: string) => ["roles", roleId] as const,
   nearRoles: (skills: string, exclude: string) => ["roles", "near", skills, exclude] as const,
   skills: ["skills"] as const,
-  demoLearner: ["learner", "demo"] as const,
   assessment: (roleId: string, form?: "A" | "B") => (form ? ["assessment", roleId, form] : ["assessment", roleId]) as readonly string[],
   openTest: ["open-test"] as const,
   path: (roleId: string, userId = "", baseline = "") => ["path", roleId, userId, baseline] as const,

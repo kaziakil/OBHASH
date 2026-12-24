@@ -7,7 +7,7 @@ import type { Tone } from "@/lib/cv/summary-check";
 import type { NameChoice } from "@/lib/uplift/shared";
 import { buildSkillIndex } from "@/lib/skills/match";
 import {
-  getAssessment, prepareAssessment, getCoach, getDemoLearner, getJobs, getOrders, getPath,
+  getAssessment, prepareAssessment, getCoach, getJobs, getOrders, getPath,
   getNearRoles, getOpenTest, getRole, getSkills, searchRoles, getUplift, reportLesson, rewriteSummary, saveLessonProgress, shareUplift, stopSharingUplift,
 } from "@/store/api";
 import { useLearnerStore } from "@/store/client/learner-store";
@@ -45,10 +45,6 @@ export function useSkills() {
 export function useSkillIndex() {
   const { data } = useSkills();
   return useMemo(() => buildSkillIndex(data ?? []), [data]);
-}
-
-export function useDemoLearner() {
-  return useQuery({ queryKey: queryKeys.demoLearner, queryFn: getDemoLearner });
 }
 
 export function useAssessment(roleId: string, form: "A" | "B" = "A") {

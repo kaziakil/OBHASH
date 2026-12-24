@@ -3,7 +3,6 @@
 // Keep the signatures (async, same return types) so query hooks and screens never change.
 
 import skillsJson from "@/store/data/skills.json";
-import demoLearnerJson from "@/store/data/demo-learner.json";
 import ordersJson from "@/store/data/orders.json";
 import type { SummaryReply } from "@/lib/cv/summary";
 import type { Tone } from "@/lib/cv/summary-check";
@@ -14,7 +13,6 @@ import type {
 } from "@/store/types";
 
 const skills = skillsJson as Skill[];
-const demoLearner = demoLearnerJson as { profile: LearnerProfile; skills: LearnerSkill[] };
 
 // Return copies so callers can't mutate the shared static data.
 const clone = <T>(value: T): T => structuredClone(value);
@@ -48,11 +46,6 @@ export async function getSkills(): Promise<Skill[]> {
   // Pages still need the names of the skills our tests cover, so those stay available without the database.
   console.warn("The skill list could not be loaded; showing tested skills only.");
   return clone(skills);
-}
-
-/** The made-up sample learner. The signed-in learner is in the learner store. */
-export async function getDemoLearner(): Promise<{ profile: LearnerProfile; skills: LearnerSkill[] }> {
-  return clone(demoLearner);
 }
 
 // Only roles with a test (lib/roles/shared.ts) get one. Every other role gets null and screens say "Your test is being prepared",

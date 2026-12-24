@@ -58,7 +58,6 @@ export const schemas = {
   add_portfolio_item: z.object({ title: z.string().min(2).max(100), summary: z.string().max(300), skills: z.array(z.string().max(60)).max(8) }),
   // The learner's own skill, by name or id. The browser checks that they really have it.
   remove_skill: z.object({ skill: z.string().min(1).max(80) }),
-  use_sample_cv: z.object({}),
 };
 export type ToolName = keyof typeof schemas;
 
@@ -77,7 +76,6 @@ export const tools = {
   update_profile: tool({ description: "Change the learner's name, education, current status or weekly study hours (2, 5, 8 or 12).", inputSchema: schemas.update_profile, outputSchema: out }),
   add_portfolio_item: tool({ description: "Add a work sample the learner describes to their portfolio.", inputSchema: schemas.add_portfolio_item, outputSchema: out }),
   remove_skill: tool({ description: "Remove one confirmed skill, by its name.", inputSchema: schemas.remove_skill, outputSchema: out }),
-  use_sample_cv: tool({ description: "Fill skills from the sample CV, for a learner with no CV who wants to try the app.", inputSchema: schemas.use_sample_cv, outputSchema: out }),
 };
 
 export type AssistantTools = InferUITools<typeof tools>;
