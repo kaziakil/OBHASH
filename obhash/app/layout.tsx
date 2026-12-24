@@ -41,13 +41,18 @@ export const metadata: Metadata = {
 
 export const viewport: Viewport = { themeColor: "#16a34a", width: "device-width", initialScale: 1 };
 
+// Runs before first paint: marks a browser that was signed in last time, so the landing header starts on the right side.
+const memberScript = `try{if(JSON.parse(localStorage.getItem("obhash-learner")).state.signedIn)document.documentElement.dataset.member=""}catch{}`;
+
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html
       lang="en"
+      suppressHydrationWarning // memberScript adds data-member
       className={cn("h-full", "antialiased", geistSans.variable, inter.variable, geistMono.variable, "font-sans", ibmPlexSans.variable, sourceSans3Heading.variable)}
     >
       <body className="min-h-full flex flex-col">
+        <script dangerouslySetInnerHTML={{ __html: memberScript }} />
         <SkipLink />
         <Providers>{children}</Providers>
         <VisitStatistics />

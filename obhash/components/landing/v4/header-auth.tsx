@@ -3,37 +3,55 @@
 import Link from "next/link";
 import { motion } from "motion/react";
 import { authClient } from "@/lib/auth/client";
+import { useHydrated, useLearnerStore } from "@/store/client/learner-store";
+
+const ava = { width: 36, height: 36, borderRadius: "50%", flexShrink: 0, background: "#e5e5e5" } as const;
+const cta = { height: 40, fontSize: 15, padding: "0 16px", whiteSpace: "nowrap" } as const;
+
+function Cta({ href, className = "", children }: { href: string; className?: string; children: string }) {
+  return (
+    <motion.span className={className} whileHover={{ y: -1 }} whileTap={{ scale: 0.96 }} tabIndex={-1} style={{ display: "inline-flex" }}>
+      <Link className="btn btn-w hdr-cta" href={href} style={cta}>{children}</Link>
+    </motion.span>
+  );
+}
 
 // Header actions: guests see Log in / Get started; signed-in users see their Google photo and a Dashboard button.
-// The guest links also show while the session loads, so the header is complete on first paint.
+// Until the session check answers, this browser's saved sign-in state picks the side, so the header does not jump.
+// The server cannot read that state: it sends both sides, and the script in app/layout.tsx lets CSS hide the wrong one before first paint.
 export function HeaderAuth() {
-  const { data: session } = authClient.useSession();
+  const { data: session, isPending } = authClient.useSession();
+  const hydrated = useHydrated();
+  const remembered = useLearnerStore((s) => s.signedIn);
+  const user = session?.user;
 
-  if (!session?.user) {
-    return (
-      <>
-        <Link className="navl" href="/sign-in" style={{ whiteSpace: "nowrap" }}>Log in</Link>
-        <motion.span whileHover={{ y: -1 }} whileTap={{ scale: 0.96 }} tabIndex={-1} style={{ display: "inline-flex" }}>
-          <Link className="btn btn-w hdr-cta" href="/sign-in" style={{ height: 40, fontSize: 15, padding: "0 16px", whiteSpace: "nowrap" }}>Get started</Link>
-        </motion.span>
-      </>
-    );
-  }
+  const both = !user && !hydrated;
+  const member = !!user || both || (isPending && remembered);
+  const guest = !user && (both || !member);
+  const name = user?.name;
 
-  const { name, image } = session.user;
-  const initial = (name || "?").trim().charAt(0).toUpperCase();
   return (
     <>
-      {image ? (
-        // Google photos are served from googleusercontent.com; no-referrer keeps them loading reliably.
-        // eslint-disable-next-line @next/next/no-img-element
-        <img className="hdr-ava" src={image} alt={name ?? "Your profile"} width={36} height={36} referrerPolicy="no-referrer" style={{ width: 36, height: 36, borderRadius: "50%", objectFit: "cover" }} />
-      ) : (
-        <span className="hdr-ava" role="img" aria-label={name ?? "Your profile"} style={{ width: 36, height: 36, borderRadius: "50%", display: "inline-flex", alignItems: "center", justifyContent: "center", background: "#e5e5e5", fontWeight: 600 }}>{initial}</span>
+      {guest && (
+        <>
+          <Link className={`navl${both ? " hdr-if-guest" : ""}`} href="/sign-in" style={{ whiteSpace: "nowrap" }}>Log in</Link>
+          <Cta className={both ? "hdr-if-guest" : ""} href="/sign-in">Get started</Cta>
+        </>
       )}
-      <motion.span whileHover={{ y: -1 }} whileTap={{ scale: 0.96 }} tabIndex={-1} style={{ display: "inline-flex" }}>
-        <Link className="btn btn-w hdr-cta" href="/dashboard" style={{ height: 40, fontSize: 15, padding: "0 16px", whiteSpace: "nowrap" }}>Dashboard</Link>
-      </motion.span>
+      {member && (
+        <>
+          {!user ? (
+            <span className={`hdr-ava${both ? " hdr-if-member" : ""}`} aria-hidden="true" style={ava} />
+          ) : user.image ? (
+            // Google photos are served from googleusercontent.com; no-referrer keeps them loading reliably.
+            // eslint-disable-next-line @next/next/no-img-element
+            <img className="hdr-ava" src={user.image} alt={name ?? "Your profile"} width={36} height={36} referrerPolicy="no-referrer" style={{ ...ava, objectFit: "cover" }} />
+          ) : (
+            <span className="hdr-ava" role="img" aria-label={name ?? "Your profile"} style={{ ...ava, display: "inline-flex", alignItems: "center", justifyContent: "center", fontWeight: 600 }}>{(name || "?").trim().charAt(0).toUpperCase()}</span>
+          )}
+          <Cta className={both ? "hdr-if-member" : ""} href="/dashboard">Dashboard</Cta>
+        </>
+      )}
     </>
   );
 }

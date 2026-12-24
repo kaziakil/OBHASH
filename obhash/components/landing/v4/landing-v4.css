@@ -116,6 +116,8 @@
 .lv4 .hero-h h1{font-size:40px !important}
 }
 @media (max-width:340px){.lv4 .hdr-act .navl{display:none}}
+/* Before React starts, the header holds both the guest and the signed-in actions. app/layout.tsx sets data-member. !important: inline styles. */
+html:not([data-member]) .lv4 .hdr-if-member,html[data-member] .lv4 .hdr-if-guest{display:none !important}
 /* Signed in: without the photo, the menu button fits on the narrowest screens. !important: the photo has inline styles. */
 @media (max-width:350px){.lv4 .hdr-ava{display:none !important}}
 @media (max-width:560px){
