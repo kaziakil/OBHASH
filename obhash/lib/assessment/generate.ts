@@ -4,7 +4,7 @@ import { db } from "@/lib/prisma";
 import { FLINT, NEMOTRON, pickModel } from "@/lib/ai/rate-limit";
 import { logAiRequest } from "@/lib/ai/request-log";
 import { IMPORTANCE_WEIGHT, OTHER_ROLE_ID } from "@/lib/roles/shared";
-import { POINTS, nextBatch, slotType, type Form, type PrepStatus } from "@/lib/assessment/plan";
+import { POINTS, isLoaded, missingInB, nextBatch, slotType, type Form, type PrepStatus, type Slot } from "@/lib/assessment/plan";
 import type { Importance } from "@/store/types";
 
 // Writes a role's test with AI, a batch at a time, and saves it for every learner aiming for that role.
@@ -152,14 +152,19 @@ async function writeBatch(roleId: string, have: Record<Form, number>): Promise<b
   const role = await roleForPrompt(roleId);
   if (!role || !role.rotation.length) throw new Error("no-skills");
 
+  const used = await db().assessmentQuestion.findMany({ where: { roleId }, select: { id: true, form: true, skillId: true, type: true, prompt: true }, orderBy: { position: "asc" } });
   // Form B uses the same rotation as A, so both forms cover the same skills in the same amounts.
+  // A form A loaded from a file has its own mix, so there form B gets what it still lacks compared with that form.
+  const on = (form: Form) => used.filter((q) => q.form === form) as (Slot & { id: string })[];
+  const missing = next.form === "B" && on("A").every((q) => isLoaded(roleId, q.id)) ? missingInB(on("A"), on("B")) : null;
   const slots = Array.from({ length: next.to - next.from }, (_, k) => {
     const position = next.from + k;
+    const want = missing?.[k];
+    if (want) return { position, skill: role.skills.find((s) => s.id === want.skillId) ?? { id: want.skillId, label: want.skillId }, type: want.type };
     const skill = role.rotation[position % role.rotation.length];
     return { position, skill, type: slotType(next.form, position) };
   });
   const settings = draw(SETTINGS, slots.length), angles = draw(ANGLES, slots.length);
-  const used = await db().assessmentQuestion.findMany({ where: { roleId }, select: { prompt: true }, orderBy: { position: "asc" } });
 
   const model = await pickModel(MODELS, SLOT_WAIT_MS);
   if (!model) { console.warn("[assessment] no free model slot"); return false; }
