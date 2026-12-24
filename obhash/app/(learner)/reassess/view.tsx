@@ -106,7 +106,7 @@ export default function ReassessPage() {
   if (!started && assessment.data.status === "generating" && assessment.data.written.B === 0) {
     return (
       <div role="status">
-        <PageHeader eyebrow={`${role.data?.title ?? "Role"} · form B`} title="Your re-assessment is being written" intro={`${assessment.data.written.B} of ${assessment.data.expected.B} questions are ready. This page updates by itself.`} />
+        <PageHeader eyebrow={role.data?.title ?? "Role"} title="Your re-assessment is being written" intro={`${assessment.data.written.B} of ${assessment.data.expected.B} questions are ready. This page updates by itself.`} />
       </div>
     );
   }
@@ -114,7 +114,7 @@ export default function ReassessPage() {
   if (started) {
     return (
       <div>
-        <PageHeader eyebrow={`${role.data?.title ?? "Role"} · form B`} title="Re-assessment" />
+        <PageHeader eyebrow={role.data?.title ?? "Role"} title="Re-assessment" />
         {test.blocked && <p role="alert" className="mb-3 border border-destructive p-3 text-sm text-destructive">{test.blocked.message}</p>}
         {test.phase === "starting" || !test.session
           ? <p className="text-sm text-muted-foreground">Loading the test…</p>
@@ -131,7 +131,7 @@ export default function ReassessPage() {
   return (
     <div>
       <PageHeader
-        eyebrow={`${role.data?.title ?? "Role"} · form B`}
+        eyebrow={role.data?.title ?? "Role"}
         title="Re-assessment"
         intro="New questions on the same skills as your baseline test. The coach is locked while you take it."
       />
@@ -145,7 +145,7 @@ export default function ReassessPage() {
         <strong>AI off.</strong> The coach and all AI help are locked until you submit. Your uplift is computed only from AI-free work.
       </div>
       <div className="mb-4 grid gap-3 sm:grid-cols-3">
-        <Stat label="Baseline score" value={`${baseline.scorePct}%`} note="Form A, AI-free" />
+        <Stat label="Baseline score" value={`${baseline.scorePct}%`} note="Your first test, AI-free" />
         <Stat label="Path progress" value={path?.modules.length ? `${done.length} of ${path.modules.length}` : "–"} note={path?.modules.length ? "lessons done" : "no lessons for this role"} />
         <Stat label="This test" value={`${assessment.data.durationMinutes} min`} note={`${assessment.data.expected.B} new questions, same skills`} />
       </div>
@@ -171,7 +171,7 @@ export default function ReassessPage() {
       <button type="button" onClick={() => setStarted(true)} className={buttonVariants({ size: "lg" })}>
         {resume ? "Continue your test" : "Start re-assessment"}
       </button>
-      <p className="mt-2 text-xs text-muted-foreground">Timer starts when you click. When {EXTEND_MINUTES} minutes are left you can add {EXTEND_MINUTES} more, as often as you need. You can take this test once. Tab switches and pastes are counted and shown on your report.</p>
+      <p className="mt-2 text-xs text-muted-foreground">{resume ? "" : "Timer starts when you click. "}When {EXTEND_MINUTES} minutes are left you can add {EXTEND_MINUTES} more, as often as you need. You can take this test once. Tab switches and pastes are counted and shown on your report.</p>
     </div>
   );
 }

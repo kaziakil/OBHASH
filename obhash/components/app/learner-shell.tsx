@@ -177,7 +177,7 @@ export function LearnerShell({ children }: { children: React.ReactNode }) {
     // With the assistant sidebar (xl), the page scrolls inside its own column, so its scrollbar sits beside the
     // content instead of next to the assistant's own scrollbar at the window edge.
     <div className={cn("flex min-h-screen", side && "xl:h-dvh xl:overflow-hidden")}>
-      <aside aria-label="Sidebar" className="sticky top-0 hidden h-screen w-60 shrink-0 flex-col border-r bg-sidebar md:flex">
+      <aside aria-label="Sidebar" className="sticky top-0 hidden h-screen w-60 shrink-0 flex-col border-r bg-sidebar md:flex print:hidden">
         <Link href="/chat" className="flex h-14 items-center border-b px-4">
           <Image src="/brand/obhash-logo-primary.svg" alt="OBHASH SkillBridge" width={140} height={28} priority />
         </Link>
@@ -187,7 +187,7 @@ export function LearnerShell({ children }: { children: React.ReactNode }) {
 
       {/* relative: keeps absolutely placed content (sr-only labels) inside this scroll area, so it can't stretch the page. */}
       <div className={cn("relative flex min-w-0 flex-1 flex-col", side && "xl:scroll-pt-8 xl:overflow-y-auto")}>
-        <header className="sticky top-0 z-30 flex h-14 items-center justify-between border-b bg-background px-4 md:hidden">
+        <header className="sticky top-0 z-30 flex h-14 items-center justify-between border-b bg-background px-4 md:hidden print:hidden">
           <Link href="/chat"><Image src="/brand/obhash-logo-primary.svg" alt="OBHASH SkillBridge" width={120} height={24} /></Link>
           <button aria-label="Open menu" aria-expanded={open} onClick={() => setOpen(true)} className="p-2"><Menu className="size-5" /></button>
         </header>
@@ -213,17 +213,17 @@ export function LearnerShell({ children }: { children: React.ReactNode }) {
           Hidden while an assessment is open: tests are taken without AI. */}
       {side && (
         <>
-          <aside className="sticky top-0 hidden h-screen w-80 shrink-0 border-l xl:flex" aria-label="Assistant sidebar">
+          <aside className="sticky top-0 hidden h-screen w-80 shrink-0 border-l xl:flex print:hidden" aria-label="Assistant sidebar">
             <Assistant className="h-full w-full border-0" />
           </aside>
           {chatOpen ? (
-            <div ref={chatPanel} className="fixed inset-x-3 bottom-3 z-40 h-[min(36rem,80dvh)] shadow-xl sm:left-auto sm:w-96 xl:hidden">
+            <div ref={chatPanel} className="fixed inset-x-3 bottom-3 z-40 h-[min(36rem,80dvh)] shadow-xl sm:left-auto sm:w-96 xl:hidden print:hidden">
               <Assistant className="h-full" onClose={() => setChatOpen(false)} />
             </div>
           ) : (
             <button
               ref={chatButton} type="button" onClick={() => setChatOpen(true)} aria-label="Open assistant"
-              className="fixed bottom-4 right-4 z-40 flex items-center gap-2 bg-primary px-4 py-3 text-sm font-medium text-primary-foreground shadow-lg hover:bg-[color-mix(in_oklab,var(--primary),black_15%)] xl:hidden"
+              className="fixed bottom-4 right-4 z-40 flex items-center gap-2 bg-primary px-4 py-3 text-sm font-medium text-primary-foreground shadow-lg hover:bg-[color-mix(in_oklab,var(--primary),black_15%)] xl:hidden print:hidden"
             >
               <Sparkles className="size-4" aria-hidden />Assistant
             </button>
