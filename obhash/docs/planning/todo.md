@@ -223,9 +223,11 @@ The docs were brought up to date after the second release of 24 Dec 2026. The li
 ### QA plan
 
 - [x] Update [qa-test-plan.md](qa-test-plan.md): the third privacy round is live, and the old results for the path, coach, interviews, portfolio and CV builder are marked as out of date
-- [ ] Add steps for the new behaviour: one re-test for each role, 2 interviews in 24 hours, reporting a lesson, and a role whose lessons AI still has to write
+- [x] Add steps for the new behaviour: one re-test for each role, 2 interviews in 24 hours, reporting a lesson, and a role whose lessons AI still has to write
 - [ ] Run D1 to E4 again on the live site: learning path, coach, interviews, re-test, uplift report, portfolio, CV builder and jobs
 - [ ] Run C1.4 to C1.7 and F2.23 to F2.28 (privacy) and F3.4 to F3.9 (reminders)
-- [ ] Run the whole plan once on the live site, also on a phone
+- [ ] Run the whole plan once on the live site, also on a phone. Pages were opened and read on 24 Dec 2026, see [the live check](qa-test-plan.md#live-check-after-the-second-release-24-dec-2026)
+- [x] Fix three small bugs from that check: `/jobs` answered 200 instead of 404, `/pivots` showed "Nothing missing" while skills load, and pages were slow because the server ran in Washington, far from the database in Singapore
+- [ ] After the next release, check those three on the live site
 
 **Done when:** no doc says "not live" about something that is live, and every step in the QA plan has a result from the live site.

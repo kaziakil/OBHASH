@@ -2,7 +2,7 @@
 
 We measure how well the role search finds the right job, then improve it one step at a time. A change stays only if the score goes up.
 
-**Status, 24 Dec 2026:** the test, spelling correction, our own word list and a better order for "teacher" are built and released. Nobody has tried "nurze" and "darji" on the live site since. A person still has to review the correct answers, so all scores are drafts.
+**Status, 24 Dec 2026:** the test, spelling correction, our own word list and a better order for "teacher" are built and released. On the live site, "nurze" now finds nurses and "darji" finds tailors. A person still has to review the correct answers, so all scores are drafts.
 
 ## Words we use
 

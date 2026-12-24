@@ -227,6 +227,8 @@ The header shows "Step X of 3" and a progress bar. Run the three paths below, ea
 | D1.4 | Un-mark it. | Allowed, progress goes back. |
 | D1.5 | Open a practice task → coach. | Opens `/coach?module=…` for that module. |
 | D1.6 | "Take the re-assessment" button. | **Flow**: only shown or enabled when it makes sense, with a note on what's needed first. |
+| D1.8 | Report a lesson. | It says the report was received. The same learner cannot report it twice. |
+| D1.9 | Choose a role whose lessons AI still has to write, then open `/path`. | The page says that lessons are being written, and they appear without a reload. A role with no path says so. |
 | D1.7 | External resource links. | Open in a new tab; the path tab keeps its place. |
 
 ### D2. Coach `/coach`
@@ -258,6 +260,7 @@ The header shows "Step X of 3" and a progress bar. Run the three paths below, ea
 | D3.5c | Video: record for 2 minutes. | It stops by itself. "15 seconds left" is read out by a screen reader. |
 | D3.5d | Video: leave the page and come back, or reload. | Recordings are gone. |
 | D3.6 | Video: deny camera, or never turn it on. | A message says to type. All 5 questions can be finished by typing. |
+| D3.8 | Start a third interview within 24 hours, in any mode. | Refused, with the time when the next one can start. An unfinished one can still be continued. |
 | D3.7 | "Back to learning path" | Goes to `/path`. |
 
 ---
@@ -271,6 +274,7 @@ The header shows "Step X of 3" and a progress bar. Run the three paths below, ea
 | E1.1 | Open with no baseline. | Points to `/assessment/check`. |
 | E1.2 | Open with a baseline. | Different questions from the baseline (spot-check 3). Same integrity rules as C4.4–C4.10. |
 | E1.3 | Submit. | Goes to `/uplift`. "Your test is saved" shows until the written answers are marked, then the report opens by itself. Sidebar ticks "Re-assessment". |
+| E1.4 | Open `/reassess` again after the re-test is scored. | A second re-test for the same role cannot be started. |
 
 ### E2. Uplift report `/uplift`
 
@@ -607,6 +611,30 @@ Phone (390 × 844) was not run, per the desktop-only instruction. Items marked "
 - The consent checkbox is required before "Read my CV" enables. Nothing on the disabled button says why (**Flow**).
 - The sign-in left panel shows "ESCO and O*NET" with no explanation (**Jargon**, Flow).
 - The first sign-in after a reset is a demo login (not a Google account), so it can't be tested as real Google sign-in.
+
+## Live check after the second release, 24 Dec 2026
+
+Chrome on a computer in a very narrow window, on https://obhash.mahmudunnabikajal.com, with the owner's account. **Only opening and reading pages.** No test, interview, message, upload, save or delete was done, so this does not replace a full run.
+
+| Check | Result | Note |
+|---|---|---|
+| Public pages (G1) and the learner pages | Pass | All 38 addresses without an ID answer. No browser console errors on the learner pages opened |
+| Private data when signed out | Pass | Profile, CV file, export, coach, interview, portfolio and reminders say "Sign in first." Job routes say "Not allowed." |
+| Role search | Pass | "nurze" finds nurses, "darji" finds tailors, "teacher" finds teachers, and a nonsense word finds nothing |
+| B3, C5 | Pass | Dashboard and readiness report open. An older baseline says that it was scored by length |
+| D1.2 | Pass | 15 lessons, biggest gap first. The page was still loading after 3 seconds once, and was there after 7. The server ran in Washington and the database is in Singapore. `vercel.json` now sets Singapore for both, check after the next release |
+| D2.5 | Pass | `/coach` without a task shows the list of practice tasks |
+| D3.1 | Pass | Text, voice and video pages open. An unfinished interview can be continued |
+| E1 | Pass | The re-test is locked until 9 of 15 lessons are done |
+| E2.1 | Pass | Says that the re-test is missing. No sample numbers |
+| E4.1, E4.2 | Opens | Adding a sample and the AI summary were not tried |
+| E4.4 | Pass, one bug | "Page not found" shows, but the server answers with status 200 instead of 404. Fixed in the code, check after the next release |
+| E4.5 | **Polish** | While skills load, `/pivots` shows "None yet" and "Nothing missing" for roles. This is wrong until the skills arrive. Fixed in the code, check after the next release |
+| F2, F3.6 | Opens | Settings and reminders open. Nothing was changed |
+| Hourly reminders job | Pass | It ran by itself at 08:13 UTC with nothing to send. No real reminder was sent |
+| Server logs, last hour | Pass | No failures. Only a warning about the `sslmode` setting in the database address |
+
+**Not checked on the live site:** taking a test and AI marking, CV reading, quick checks, coach and assistant replies, a full interview, microphone and camera, a real reminder, export, delete, sign-in from the start, and a real phone.
 
 ## Result sheet
 
