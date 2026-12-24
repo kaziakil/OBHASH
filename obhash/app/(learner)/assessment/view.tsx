@@ -20,21 +20,24 @@ const typeLabel = { mcq: "Multiple choice", short: "Short answer", practical: "P
 export default function AssessmentPage() {
   const router = useRouter();
   const hydrated = useHydrated();
-  const { targetRoleId, baseline, setBaseline, signedIn } = useLearnerStore();
+  const { targetRoleId, confirmedSkills, baseline, setBaseline, signedIn } = useLearnerStore();
+  const noSkills = !confirmedSkills.length && !baseline;
   const role = useRole(targetRoleId ?? "");
   const skills = useSkills();
   const [finished, setFinished] = useState(false);
   const [confirm, setConfirm] = useState(false);
   const t = useTestSession({
-    roleId: targetRoleId, form: "A", enabled: hydrated && signedIn && !!targetRoleId && !baseline,
-    onResult: (result) => { setFinished(true); setBaseline(result); router.push("/readiness"); },
+    roleId: targetRoleId, form: "A", enabled: hydrated && signedIn && !!targetRoleId && !baseline && !noSkills,
+    onResult: (result, timeUp) => { setFinished(true); setBaseline(result); router.push(timeUp ? "/readiness?ended=time" : "/readiness"); },
   });
 
   useEffect(() => {
-    if (hydrated && !targetRoleId) router.replace("/roles?from=test");
-  }, [hydrated, targetRoleId, router]);
+    if (!hydrated) return;
+    if (!targetRoleId) router.replace("/roles?from=test");
+    else if (signedIn && noSkills) router.replace("/cv?from=test");
+  }, [hydrated, signedIn, targetRoleId, noSkills, router]);
 
-  if (!hydrated || !targetRoleId) return null;
+  if (!hydrated || !targetRoleId || (signedIn && noSkills)) return null;
   if (!signedIn || t.blocked?.status === 401) return <SignInToTest eyebrow="Baseline test" />;
 
   if (baseline && !finished) {

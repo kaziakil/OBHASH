@@ -1,11 +1,13 @@
 "use client";
 
 import Link from "next/link";
+import { useSearchParams } from "next/navigation";
 import { Printer } from "lucide-react";
 import { Button, buttonVariants } from "@/components/ui/button";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
 import { Bar, PageHeader, ScoreRing } from "@/components/app/ui-bits";
 import { TestBeingPrepared } from "@/components/app/test-being-prepared";
+import { FORM_SIZE } from "@/lib/assessment/plan";
 import { useReadiness } from "@/lib/use-readiness";
 import { useHydrated, useLearnerStore } from "@/store/client/learner-store";
 
@@ -13,6 +15,7 @@ export default function ReadinessPage() {
   const hydrated = useHydrated();
   const baseline = useLearnerStore((s) => s.baseline);
   const r = useReadiness();
+  const timeUp = useSearchParams().get("ended") === "time";
 
   if (!hydrated) return null;
   if (!baseline && r.role && !r.role.hasTest) return <TestBeingPrepared roleId={r.role.id} roleTitle={r.role.title} eyebrow={`Readiness · ${r.role.title}`} />;
@@ -28,6 +31,8 @@ export default function ReadinessPage() {
 
   const strengths = Object.entries(baseline.bySkill).filter(([, v]) => v >= 70).map(([id, v]) => `${r.skillName(id)} (${v}%)`);
   const date = new Date(baseline.takenAt).toLocaleDateString("en-GB", { day: "numeric", month: "short" });
+  const answered = Object.values(baseline.answers).filter((a) => String(a).trim()).length;
+  const times = (n: number) => `${n} ${n === 1 ? "time" : "times"}`;
   // A plain label with a dot, so it does not read as a button.
   const Prio = ({ p }: { p: string }) => (
     <span className="inline-flex shrink-0 items-center gap-1.5 whitespace-nowrap text-xs font-medium">
@@ -48,6 +53,11 @@ export default function ReadinessPage() {
           </>
         }
       />
+      {timeUp && (
+        <p role="status" className="mb-4 border border-primary bg-primary/5 p-4 text-sm print:hidden">
+          <strong>Your time ran out, so we handed in your test for you.</strong> You had answered {answered} of {FORM_SIZE.A} questions. The rest scored zero.
+        </p>
+      )}
       <div className="grid gap-4 md:grid-cols-[220px_1fr]">
         <section className="flex flex-col items-center gap-2 border bg-card p-6 text-center" aria-label="Readiness score">
           <p className="text-xs uppercase tracking-wide text-muted-foreground">Readiness score</p>
@@ -68,6 +78,9 @@ export default function ReadinessPage() {
           </div>
           <p className="mt-4 text-sm text-muted-foreground">
             0.4 x {r.cv} + 0.6 x {r.assessment} = {r.score}. Multiple-choice answers are marked automatically; written answers are marked by length for now, not by quality.
+          </p>
+          <p className="mt-2 text-sm text-muted-foreground">
+            During the test you left the window {times(baseline.integrity.tabSwitches)} and pasted text {times(baseline.integrity.pastes)}. This does not change your score.
           </p>
         </section>
       </div>
