@@ -975,6 +975,15 @@ Role change, new baseline and lessons: **not finished**, the test was stopped ea
 
 Assistant and coach, second try: **not finished**, the test was stopped early. Repeat D2.3, D2.4, D2.7, B1.6 and B1.13. In a direct try with the real AI, a right but partial chart answer was confirmed.
 
+What the short second try of the assistant showed (Customer Support Specialist, baseline only; no coach message was sent):
+
+- Pass: "New chat" asks first. The scores it named match the report, and it made up no employer demand.
+- Problem: asked for the weakest skills, it put Conflict resolution (0%) first and left out Customer communication (17%), which is number 1 on `/readiness`.
+- Problem: it said "Take the baseline test again after 9 lessons" (it is the re-assessment), and offered to mark a module as done although the next lesson has a quick check.
+- Problem: replies of about 103 and 132 words, the limit is 80. Another reply was only "9", without the 60% rule.
+- Problem: one first message got no reply, cause unknown (code was being edited then). The next reply answered that older question instead of the new one.
+- Not tested: all coach steps, and the assistant after both tests are done. The table question needs the Junior Data Analyst role.
+
 ### Found by two code reviews afterwards, and fixed in code
 
 Checked with types, lint, the check scripts and code reading. **Not tried in Chrome yet.**
