@@ -2,7 +2,9 @@ import "server-only";
 import { randomInt } from "node:crypto";
 import { auth } from "@/lib/auth/server";
 import { continueInBackground } from "@/lib/assessment/background";
-import { fullQuestions, testInfo } from "@/lib/assessment/server";
+import { countedQuestions, readyToServe } from "@/lib/assessment/blind-check";
+import { mayStartRole, NEW_ROLES_MESSAGE } from "@/lib/assessment/limit";
+import { fullQuestions, testInfo, type StoredQuestion } from "@/lib/assessment/server";
 import { DURATION_MINUTES, EXTEND_MINUTES, NO_BASELINE, type Form, type PrepStatus } from "@/lib/assessment/plan";
 import { reassessLock, startLessons } from "@/lib/path/server";
 import { db } from "@/lib/prisma";
@@ -62,16 +64,17 @@ type Answers = Record<string, string | number>;
 const answersOf = (s: TestSession) => (s.answers ?? {}) as Answers;
 const orderOf = (s: TestSession) => (s.optionOrder ?? {}) as Record<string, number[]>;
 
-async function formQuestions(roleId: string, form: Form): Promise<Question[]> {
+async function formQuestions(roleId: string, form: Form): Promise<StoredQuestion[]> {
   return (await fullQuestions(roleId))[form];
 }
 
-/** Writing status for the role; restarts a stalled writer when a request is at hand */
-async function roleStatus(roleId: string, req?: Request): Promise<{ status: PrepStatus; total: Record<Form, number>; written: Record<Form, number> } | null> {
+/** Writing status for the role; restarts a stalled writer when a request is at hand. `starter`: the learner who may be the first to ask for this role. */
+async function roleStatus(roleId: string, req?: Request, starter?: string): Promise<{ status: PrepStatus; total: Record<Form, number>; written: Record<Form, number> } | null> {
   const info = await testInfo(roleId);
   if (!info) return null;
+  if (starter && !info.started && !(await mayStartRole(starter, roleId))) throw new HttpError(429, NEW_ROLES_MESSAGE);
   let status = info.status;
-  if (req && ((status === "generating" && info.leaseFree) || info.retryable)) {
+  if (req && (((status === "generating" || info.checkDue) && info.leaseFree) || info.retryable)) {
     continueInBackground(roleId, req);
     if (info.retryable) status = "generating";
   }
@@ -94,7 +97,7 @@ export async function stateOf(s: TestSession, req?: Request): Promise<SessionSta
 /** POST /session: resume the open sitting for role+form, or start one */
 export async function openSession(roleId: string, form: Form, req: Request): Promise<SessionState> {
   const { learnerId: learner, ageConfirmed } = await learnerId();
-  const r = await roleStatus(roleId, req);
+  const r = await roleStatus(roleId, req, learner);
   if (!r) throw new HttpError(404, "This role has no test.");
   if (r.status === "failed" && !r.written[form]) throw new HttpError(404, "This test could not be written. Try again later.");
   if (form === "B") {
@@ -128,7 +131,7 @@ function shuffle<T>(a: T[]): T[] {
   return b;
 }
 
-type Served = { n: number; question: Omit<Question, "answerIndex" | "rubric">; answer: string | number | null };
+type Served = { n: number; question: Omit<Question, "answerIndex" | "rubric"> & { reported?: boolean }; answer: string | number | null };
 
 /** The learner-facing question at position n, mcq options in this learner's order */
 function present(s: TestSession, q: Question, n: number): Served {
@@ -153,13 +156,18 @@ export async function questionAt(id: string, n: number, req: Request): Promise<{
     if (n < s.questionIds.length) {
       const q = byId.get(s.questionIds[n]);
       if (!q) throw new HttpError(404, "Question not found.");
-      return { waiting: false, served: present(s, q, n), state: await stateOf(s) };
+      const served = present(s, q, n);
+      served.question.reported = !!(await db().questionReport.findUnique({ where: { learnerId_questionId: { learnerId: learner, questionId: q.id } }, select: { learnerId: true } }));
+      return { waiting: false, served, state: await stateOf(s) };
     }
     // Positions are assigned in order; unlocked never runs ahead of questionIds by more than one.
     if (n > s.questionIds.length) throw new HttpError(403, "Answer the current question first.");
     const used = new Set(s.questionIds);
     const last = n === total - 1;
-    const pool = questions.filter((q) => !used.has(q.id) && (last || q.type !== "practical"));
+    const open = questions.filter((q) => !q.retired && !used.has(q.id));
+    // The practical task comes last. It is only not the last one left when a removed question got a replacement.
+    const practical = open.filter((q) => q.type === "practical");
+    const pool = readyToServe(last && practical.length ? practical : open.filter((q) => last || q.type !== "practical"), Date.now());
     if (!pool.length) {
       const waitingSince = s.waitingSince ?? new Date();
       if (!s.waitingSince) await db().testSession.updateMany({ where: { id: s.id, waitingSince: null }, data: { waitingSince } });
@@ -256,12 +264,13 @@ export async function submitSession(id: string, integrity: AssessmentResult["int
   const { learnerId: learner, userId } = await learnerId();
   const s = await ownSession(id, learner);
   if (s.submittedAt) throw new HttpError(409, "This test was already submitted.");
-  const byId = new Map((await formQuestions(s.roleId, s.form as Form)).map((q) => [q.id, q]));
+  const form = s.form as Form;
+  const [questions, info] = await Promise.all([formQuestions(s.roleId, form), testInfo(s.roleId)]);
   // Every question of the form counts, not only the ones served: a question never reached scores zero.
   // (Questions not yet written when the learner submits can't be counted; there is nothing to score them against.)
-  const served = s.questionIds.flatMap((qid) => byId.get(qid) ?? []);
-  const unserved = [...byId.values()].filter((q) => !s.questionIds.includes(q.id));
-  const result = scoreAssessment(s.form as Form, [...served, ...unserved], answersOf(s) as AssessmentAnswers, integrity);
+  // A question that failed a later check does not count.
+  const counted = countedQuestions(questions, s.questionIds, info?.expected[form] ?? questions.length);
+  const result = scoreAssessment(form, counted, answersOf(s) as AssessmentAnswers, integrity);
   // Together: if saving fails, the test stays open and the learner can submit it again.
   const saved = await db().$transaction(async (tx) => {
     const ok = await saveTestResult(tx, userId, s.roleId, result); // first: it locks the profile, as deleting one does

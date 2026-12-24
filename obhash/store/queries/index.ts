@@ -8,7 +8,7 @@ import type { NameChoice } from "@/lib/uplift/shared";
 import { buildSkillIndex } from "@/lib/skills/match";
 import {
   getAssessment, prepareAssessment, getCoach, getDemoLearner, getJobs, getOrders, getPath,
-  getNearRoles, getOpenTest, getRole, getSkills, searchRoles, getUplift, reportLesson, rewriteSummary, saveLessonProgress, shareUplift, stopSharingUplift,
+  getNearRoles, getOpenTest, getRole, getSkills, searchRoles, getUplift, reportLesson, reportTestQuestion, rewriteSummary, saveLessonProgress, shareUplift, stopSharingUplift,
 } from "@/store/api";
 import { useLearnerStore } from "@/store/client/learner-store";
 import { queryKeys } from "@/store/queries/keys";
@@ -109,6 +109,10 @@ export function useReportLesson() {
   const { edit } = useEditLesson();
   return useMutation({ mutationFn: reportLesson, onSuccess: (_, id) => edit(id, { reported: true }) });
 }
+/** Reports a question of a running test. Nothing else on the page waits for it. */
+export function useReportQuestion() {
+  return useMutation({ mutationFn: ({ sessionId, n }: { sessionId: string; n: number }) => reportTestQuestion(sessionId, n) });
+}
 /** A new CV summary to compare with the old one */
 export function useRewriteSummary() {
   return useMutation({ mutationFn: ({ tone, projectIds }: { tone: Tone; projectIds: string[] }) => rewriteSummary(tone, projectIds) });
@@ -151,11 +155,16 @@ const preparing = new Set<string>();
 /** Starts writing the target role's test in the background (first questions now, the rest on the server). */
 export function usePrepareAssessment(roleId: string | null | undefined, enabled: boolean) {
   const client = useQueryClient();
+  // The server counts new roles for each saved profile, so right after onboarding this waits for the save.
+  const saved = useLearnerStore((s) => s.savedVersion !== null);
   useEffect(() => {
-    if (!roleId || !enabled || preparing.has(roleId)) return;
+    if (!roleId || !enabled || !saved || preparing.has(roleId)) return;
     preparing.add(roleId);
-    prepareAssessment(roleId).then(() => client.invalidateQueries({ queryKey: queryKeys.assessment(roleId) }));
-  }, [roleId, enabled, client]);
+    prepareAssessment(roleId).then((ok) => {
+      if (!ok) preparing.delete(roleId); // the next visit asks again
+      return client.invalidateQueries({ queryKey: queryKeys.assessment(roleId) });
+    });
+  }, [roleId, enabled, saved, client]);
 }
 export { useTestSession } from "@/store/queries/test-session";
 export { useInterviewRun, useInterviews, type InterviewRun } from "@/store/queries/interview";

@@ -3,6 +3,7 @@
 //        node scripts/check-questions.mjs --blind <role id>    print the questions without answers, for a second check
 //        node scripts/check-questions.mjs --compare <role id> <file with {"question id": answer index}>
 import { readFile, readdir } from "node:fs/promises";
+import { choiceProblems, giveaways, plain } from "../lib/assessment/question-rules.ts"; // the AI writer uses the same rules
 
 const DIR = "data/questions";
 const args = process.argv.slice(2);
@@ -38,7 +39,6 @@ function check(d, role, id) {
   const qs = d.questions;
   if (d.roleId !== id) e.push("roleId does not match the file name");
   if (new Set(qs.map((q) => q.id)).size !== qs.length) e.push("question ids repeat");
-  const plain = (s) => s.toLowerCase().replace(/[^a-z0-9]+/g, " ").trim();
   if (new Set(qs.map((q) => plain(q.prompt))).size !== qs.length) e.push("a question repeats");
   const skills = new Set(role.skills.map((s) => s.id));
   for (const q of qs) {
@@ -49,9 +49,7 @@ function check(d, role, id) {
     if (![1, 2, 3].includes(q.difficulty)) no("difficulty must be 1, 2 or 3");
     if (!q.prompt?.trim()) no("no question text");
     if (q.type === "mcq") {
-      if (q.options?.length !== 4 || new Set(q.options.map(plain)).size !== 4 && new Set(q.options).size !== 4) no("needs 4 different options");
-      if (!Number.isInteger(q.answerIndex) || q.answerIndex < 0 || q.answerIndex > 3) no("answerIndex must be 0 to 3");
-      if (q.options?.some((o) => /\b(all|none|both) of the above\b/i.test(o))) no("no 'all of the above'");
+      choiceProblems({ options: q.options ?? [], answerIndex: q.answerIndex }).forEach(no);
       if (!q.explanation?.trim()) no("needs an explanation");
       if (q.points !== 1) no("multiple choice is worth 1 point");
     } else if (q.type === "short" || q.type === "practical") {
@@ -69,9 +67,6 @@ function check(d, role, id) {
     if (f.filter((q) => q.type === "short").length !== 3 || f.filter((q) => q.type === "practical").length !== 1) e.push(`test ${form}: needs 3 short answers and 1 practical task`);
   }
   // Give-aways: the answer is always in the same place, or is always the longest.
-  const m = mcqs(d);
-  for (let i = 0; i < 4; i++) if (m.filter((q) => q.answerIndex === i).length > m.length * 0.4) e.push(`option ${i + 1} is the answer too often`);
-  const longest = m.filter((q) => q.options?.every((o, i) => i === q.answerIndex || o.length < q.options[q.answerIndex].length));
-  if (longest.length > m.length * 0.4) e.push(`the answer is the longest option in ${longest.length} of ${m.length} questions`);
+  e.push(...giveaways(mcqs(d).map((q) => ({ options: q.options ?? [], answerIndex: q.answerIndex }))));
   return e;
 }

@@ -17,7 +17,7 @@ export default function ResponsibleAi() {
         <li><strong>The practice coach.</strong> AI reads your answer to a practice task and replies with a question, a hint or an explanation. Our own code decides which of these you get. When AI is busy, you get an answer that was prepared in advance, and it is marked.</li>
         <li><strong>Mock interviews.</strong> AI writes the questions for most roles, and gets nothing about you for that. When you answer, AI says which points of a fixed checklist your answer covers, and gives one tip. Our code counts a point only if the words the AI points to are really in your answer, and our code works out the score. This score is practice: it never changes your readiness score. In a voice or video interview, your browser can turn your speech into text, and AI gets only the text you send. Your video stays in your browser tab: neither AI nor our code looks at your face, eyes or expression. Our code counts your pace and filler words. They never change the score.</li>
         <li><strong>CV summaries.</strong> In the CV builder, AI can suggest a summary from your saved facts. Our code refuses a suggestion with a skill or number that is not in those facts. If AI has no usable answer, our code puts the facts into sentences and says so. Your summary changes only when you choose the new one.</li>
-        <li><strong>Writing test questions.</strong> AI writes the questions for most roles, and the right answers to the multiple-choice ones. It gets the role and its skills, and nothing about you. The test for Junior Data Analyst is a fixed set that is not written this way.</li>
+        <li><strong>Writing test questions.</strong> AI writes the questions for most roles, and the right answers to the multiple-choice ones. It gets the role and its skills, and nothing about you. AI then answers each multiple-choice question again without seeing the right answer. If it chooses another option, or finds the question unclear, we take the question out and AI writes a new one. If you report a question, AI checks that one again. The test for Junior Data Analyst starts as a fixed set that is not written this way, but a question that fails a check after a report is replaced too.</li>
       </ul>
 
       <h2>Where we do not use AI</h2>
@@ -35,7 +35,7 @@ export default function ResponsibleAi() {
         <li><strong>Multiple-choice answers</strong> are compared with the saved right answer.</li>
         <li><strong>Written answers</strong> use a simple rule for now. It counts how many words you wrote, up to a limit. It does not judge if the answer is good or correct.</li>
       </ul>
-      <p>AI can still affect your score in two ways. It may miss a skill in your CV or find a wrong one, so check your skill list. It may also write a poor question or mark the wrong option as right.</p>
+      <p>AI can still affect your score in two ways. It may miss a skill in your CV or find a wrong one, so check your skill list. It may also write a poor question or mark the wrong option as right. If a later check takes a question out while your test is still open, that question does not count.</p>
 
       <h2>What AI gets wrong</h2>
       <p>AI can sound sure and still be wrong. Please check its answers, above all before you make a decision about a job, a course or money.</p>
@@ -46,7 +46,7 @@ export default function ResponsibleAi() {
         <li>CV reading can miss skills, mix up dates or job titles, or find a skill you do not have.</li>
         <li>A CV summary can describe your work in a wrong way. Our checks look for made-up skills, numbers and some big claims, not for every mistake. Read it before you use it.</li>
         <li>Interview feedback can miss a point you covered, or count one that you only half covered. An interview question can fit your role badly.</li>
-        <li>A test question can be unclear or have a wrong answer. Our code checks the form of each question, such as four different options. No person reads every question before it is used.</li>
+        <li>A test question can be unclear or have a wrong answer. Our code checks the form of each question, such as four different options, and AI checks the answers to the multiple-choice ones. That check can be wrong too, and when AI is busy you can get a question before it is done. No person reads every question before it is used.</li>
       </ul>
       <p>We have not tested our AI features for unfair treatment of different groups of people.</p>
 
@@ -68,7 +68,7 @@ export default function ResponsibleAi() {
       <p>This check looks for certain words and can miss some messages. AI answers those. We tell it to be kind and to point you to real help, but we cannot promise that it will. OBHASH is not an emergency service.</p>
 
       <h2 id="report">Report a bad AI answer</h2>
-      <p>Tell us if an AI answer was wrong, harmful or unfair, or if a test question looks wrong. Use the <Link href="/contact">contact page</Link> and choose &ldquo;Report a problem&rdquo;. You do not need an account.</p>
+      <p>Tell us if an AI answer was wrong, harmful or unfair, or if a test question looks wrong. In a test, choose &ldquo;Report this question&rdquo; under the question: AI then checks it again, and no person reads that report. For everything else, use the <Link href="/contact">contact page</Link> and choose &ldquo;Report a problem&rdquo;. You do not need an account.</p>
       <p>Copy the answer or question into your message and say what is wrong with it. We may not be able to find the chat ourselves. Leave out private details. Your report is saved for our team to read.</p>
 
       <h2 id="score">Question a score</h2>

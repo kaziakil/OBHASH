@@ -1,7 +1,8 @@
 // Loads the handwritten test (data/tests/junior-data-analyst.json) into AssessmentQuestion, and marks the role's test
 // as ready so AI never writes questions for it. Safe to run again: it only adds missing questions. It stops, and saves
 // nothing, when a saved question differs from the file: old results point at questions by id, so a changed question
-// needs a new id. A database that is not local needs --confirm-production.
+// needs a new id. A question that the AI check took out after a report (retiredAt) and the one written in its place are
+// left as they are. A database that is not local needs --confirm-production.
 import { readFile } from "node:fs/promises";
 import { isDeepStrictEqual } from "node:util";
 import { config } from "dotenv";
@@ -32,17 +33,19 @@ try {
   // The same lock the AI writer takes (lib/assessment/generate.ts), so it can't start on this role meanwhile
   await client.query("SELECT pg_advisory_xact_lock(hashtext($1))", [`assessment:${roleId}`]);
 
+  const retired = new Set((await client.query(`SELECT "id" FROM "AssessmentQuestion" WHERE "roleId" = $1 AND "retiredAt" IS NOT NULL`, [roleId])).rows.map((r) => r.id));
   const read = async () => (await client.query(
-    `SELECT ${quoted} FROM "AssessmentQuestion" WHERE "roleId" = $1 OR "id" = ANY($2)`, [roleId, wanted.map((q) => q.id)],
+    `SELECT ${quoted} FROM "AssessmentQuestion" WHERE ("roleId" = $1 OR "id" = ANY($2)) AND "retiredAt" IS NULL`, [roleId, wanted.map((q) => q.id)],
   )).rows;
   const byId = new Map(wanted.map((q) => [q.id, q]));
   const saved = await read();
-  const extra = saved.filter((r) => !byId.has(r.id)).map((r) => r.id);
+  const replaced = (r) => wanted.some((q) => retired.has(q.id) && q.form === r.form && q.position === r.position);
+  const extra = saved.filter((r) => !byId.has(r.id) && !replaced(r)).map((r) => r.id);
   if (extra.length) throw new Error(`Stopped: ${roleId} has questions that are not in the file: ${extra.join(", ")}`);
   const changed = saved.filter((r) => !isDeepStrictEqual({ ...r }, byId.get(r.id))).map((r) => r.id);
   if (changed.length) throw new Error(`Stopped: these saved questions differ from the file: ${changed.join(", ")}. Give a changed question a new id.`);
 
-  const have = new Set(saved.map((r) => r.id));
+  const have = new Set([...retired, ...saved.map((r) => r.id)]);
   const missing = wanted.filter((q) => !have.has(q.id));
   for (const q of missing) {
     await client.query(
@@ -53,14 +56,15 @@ try {
   await client.query(
     `INSERT INTO "AssessmentPrep" ("roleId", "status", "updatedAt") VALUES ($1, 'ready', now())
      ON CONFLICT ("roleId") DO UPDATE SET "status" = 'ready', "leaseUntil" = NULL, "failures" = 0, "updatedAt" = now()
-     WHERE "AssessmentPrep"."status" <> 'ready'`,
-    [roleId],
+     WHERE "AssessmentPrep"."status" <> 'ready' AND NOT $2::boolean`,
+    [roleId, retired.size > 0],
   );
 
   const now = await read();
   const count = (form) => now.filter((r) => r.form === form).length;
   const { rows: [prep] } = await client.query(`SELECT "status" FROM "AssessmentPrep" WHERE "roleId" = $1`, [roleId]);
-  if (count("A") !== FORM_SIZE || count("B") !== FORM_SIZE || prep?.status !== "ready") {
+  // With a question taken out, the app itself fills the gap.
+  if (!retired.size && (count("A") !== FORM_SIZE || count("B") !== FORM_SIZE || prep?.status !== "ready")) {
     throw new Error(`Stopped: expected ${FORM_SIZE} + ${FORM_SIZE} questions and a ready test, found ${count("A")} + ${count("B")} and ${prep?.status}.`);
   }
   await client.query("COMMIT");
