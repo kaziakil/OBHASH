@@ -31,11 +31,11 @@ export type PhaseState = "done" | "now" | "later";
 
 /** Where the learner is in the 3 phases. The menu, the chat bar and the Progress page all use this, so they always agree. */
 export function usePhases(enabled = true): [PhaseState, PhaseState, PhaseState] {
-  const { targetRoleId, baseline } = useLearnerStore();
+  const { targetRoleId, baseline, reassessment } = useLearnerStore();
   const { path } = usePathProgress((enabled && targetRoleId) || "");
   if (!baseline) return ["now", "later", "later"];
-  // A role without a path (null) goes from the baseline to the re-assessment.
-  return path === null || path?.unlocked ? ["done", "done", "now"] : ["done", "now", "later"];
+  // A role without a path (null) goes from the baseline to the re-assessment. With both tests done there is no need to wait for the path.
+  return reassessment || path === null || path?.unlocked ? ["done", "done", "now"] : ["done", "now", "later"];
 }
 
 /** The single next action for the sidebar card and dashboard */

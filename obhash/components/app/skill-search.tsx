@@ -55,8 +55,8 @@ export function SkillSearch({ label = "Add a skill yourself", skills, loading, o
         items={skills} filteredItems={shown} filter={null} value={null} inputValue={text} disabled={loading} autoHighlight
         itemToStringLabel={(s) => s.name} isItemEqualToValue={(a, b) => a.id === b.id}
         // Picking a skill also writes its name here. Ignored, or "No skill like that" is read out right after it is added.
-        // With `own`, typed words also stay when the list closes, so they are never lost unseen.
-        onInputValueChange={(v, d) => { if (d.reason !== "item-press" && !(own && !v && d.reason !== "input-change")) setText(v); }}
+        // Typed words stay when the list closes, so they are never lost unseen.
+        onInputValueChange={(v, d) => { if (d.reason !== "item-press" && (v || d.reason === "input-change")) setText(v); }}
         onValueChange={(s) => { if (s) pick(s); }}
       >
         <Combobox.InputGroup className="flex h-11 w-full items-center border border-input bg-background focus-within:border-ring focus-within:ring-3 focus-within:ring-ring/50 has-disabled:opacity-60">

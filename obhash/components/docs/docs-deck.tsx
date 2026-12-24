@@ -4,6 +4,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { AnimatePresence, motion } from "motion/react";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { authClient } from "@/lib/auth/client";
 import { sections, type Group } from "./docs-sections";
 
 const G = "#16a34a";
@@ -46,6 +47,7 @@ function toMarkdown(root: HTMLElement) {
 }
 
 export function DocsDeck() {
+  const signedIn = !!authClient.useSession().data?.user;
   const [i, setI] = useState(-1); // -1 = cover
   const [q, setQ] = useState("");
   const [menu, setMenu] = useState(false);
@@ -177,7 +179,7 @@ export function DocsDeck() {
               </div>
             )}
           </div>
-          <Link href="/sign-in" className="hidden rounded-lg bg-neutral-900 px-3 py-1.5 text-sm font-medium text-white sm:block">Sign in</Link>
+          <Link href={signedIn ? "/dashboard" : "/sign-in"} className="hidden rounded-lg bg-neutral-900 px-3 py-1.5 text-sm font-medium text-white sm:block">{signedIn ? "Dashboard" : "Sign in"}</Link>
         </header>
         <div className="h-0.5 bg-neutral-100"><motion.div className="h-full" style={{ background: G }} animate={{ width: `${((i + 1) / total) * 100}%` }} /></div>
 

@@ -26,6 +26,8 @@ const quotes = [
   ["আমি র্যাংক দেখে সাজাই", "আমি র\u200D্যাংক দেখে", "আমি র্যাংক দেখে"],
   ["আমি প্রথমে তথ্য যাচাই করি", "আমি প্রথমে তথ্য যাচ", null], // stops inside a word
   ["আমি প্রথমে তথ্য যাচাই করি", "I check the data first", null], // translated
+  ["রসিদ দেখে সংখ্যাটা ঠিক করি এবং ম্যানেজারকে জানাই", "ম্যানেজারকে জানাই", "ম্যানেজারকে জানাই"], // two long words
+  ["রসিদ দেখে সংখ্যাটা ঠিক করি", "ঠিক করি", null], // two short ones
 ];
 const wrong = quotes.flatMap(([a, q, want]) => {
   const got = foundQuote(a, q);
@@ -52,9 +54,9 @@ check("the name quote left out", met(checkReply('{"points":[{"n":1,"met":true,"q
 check("met is not true or false", checkReply(reply([{ met: "yes" }, no, no, no]), answer, list), null);
 check("not JSON", checkReply("Great answer!", answer, list), null);
 check("own tip kept", checkReply(reply([no, no, no, no]), answer, list)?.tip, "Say what changed for the manager.");
-check("no tip", checkReply(reply([yes, no, no, no], ""), answer, list)?.tip, "Next time, cover this point too: Two");
-check("a tip that names a point's number", checkReply(reply([yes, no, no, no], "Great for point 4. To meet point 2, say more."), answer, list)?.tip, "Next time, cover this point too: Two");
-check("a tip that praises a turned down point", checkReply(reply([yes, no, { met: true, quote: "I made this up" }, no], "You told the manager, which is great."), answer, list)?.tip, "Next time, cover this point too: Two");
+check("no tip", checkReply(reply([yes, no, no, no], ""), answer, list)?.tip, "This was still missing: “Two”");
+check("a tip that names a point's number", checkReply(reply([yes, no, no, no], "Great for point 4. To meet point 2, say more."), answer, list)?.tip, "This was still missing: “Two”");
+check("a tip that praises a turned down point", checkReply(reply([yes, no, { met: true, quote: "I made this up" }, no], "You told the manager, which is great."), answer, list)?.tip, "This was still missing: “Two”");
 check("percent", percentMet([[true, true, false, false], [true, true, true, true]]), 75);
 check("percent of nothing", percentMet([]), null);
 

@@ -31,8 +31,10 @@ export function foundQuote(answer: string, quote: unknown, minWords = MIN_QUOTE_
   // Models like to add quotation marks or a full stop around the words.
   // Bangla ends a sentence with "।", and its text can hold letters joined by marks that nobody sees: models leave them out.
   const words = quote.normalize("NFC").replace(UNSEEN, "").replace(/^[\s"'“”‘’.,;:…।]+|[\s"'“”‘’.,;:!?…।]+$/g, "").split(/\s+/).filter(Boolean);
+  // Bangla can say in two words what English needs four for ("ম্যানেজারকে জানাই": I tell the manager), so two longer words are enough there.
+  const need = !/\p{Script=Latin}/u.test(quote) && (quote.match(/\p{L}/gu)?.length ?? 0) >= 8 ? Math.min(minWords, 2) : minWords;
   // At least 4 letters, so "a" or "it" never counts.
-  if (words.filter((w) => /[\p{L}\p{N}]/u.test(w)).length < minWords || (quote.match(/[\p{L}\p{N}]/gu)?.length ?? 0) < 4) return null;
+  if (words.filter((w) => /[\p{L}\p{N}]/u.test(w)).length < need || (quote.match(/[\p{L}\p{N}]/gu)?.length ?? 0) < 4) return null;
   const pattern = words.map((w) => [...w].map((c) => (/['’]/.test(c) ? "['’]" : /["“”]/.test(c) ? "[\"“”]" : escape(c))).join("[\\u200B-\\u200D]*")).join("[\\u200B-\\u200D]*\\s+[\\u200B-\\u200D]*");
   const found = new RegExp(`(?<![\\p{L}\\p{M}\\p{N}])${pattern}(?![\\p{L}\\p{M}\\p{N}])`, "iu").exec(answer.normalize("NFC"))?.[0];
   if (!found || toTheMarker(found)) return null;
@@ -90,7 +92,7 @@ function tipFrom(raw: unknown, points: CheckedPoint[]): string {
   const tip = typeof raw === "string" ? raw.replace(/\s+/g, " ").trim() : "";
   if (tip.length >= 10 && tip.length <= MAX_TIP && !/https?:|www\.|[<>{}]/i.test(tip) && !ABOUT_MARKING.test(tip)) return tip;
   const missed = points.find((p) => !p.met);
-  return missed ? `Next time, cover this point too: ${missed.text}` : "You covered every point. Now practice saying it in fewer words.";
+  return missed ? `This was still missing: “${missed.text}”` : "You covered every point. Now practice saying it in fewer words.";
 }
 
 export const pointsMet = (met: readonly boolean[]): number => met.filter(Boolean).length;
