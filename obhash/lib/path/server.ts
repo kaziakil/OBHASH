@@ -3,6 +3,8 @@ import { after } from "next/server";
 import { db } from "@/lib/prisma";
 import { mayTeach, opensPath } from "@/lib/path/allowed";
 import { HIDE_AFTER } from "@/lib/path/links";
+import { markQuiz, quizForLearner, secondsToAdd } from "@/lib/path/quiz";
+import { prepareQuizzes } from "@/lib/path/quiz-write";
 import { prepareLessons, prepStates } from "@/lib/path/write";
 import { rankGaps } from "@/lib/scoring";
 import type { Importance, LearnerSkill, LearningPath, PathModule, PathSkill } from "@/store/types";
@@ -64,11 +66,11 @@ function weekOf(startMin: number, minutes: number, weeklyHours: number): string 
 }
 
 /** The learner's path for a role, or null when the role has none. Reads only: startWriting() starts missing lessons. */
-async function readPath(learnerId: string, roleId: string): Promise<{ path: LearningPath; start: string[] } | null> {
+async function readPath(learnerId: string, roleId: string): Promise<{ path: LearningPath; start: string[]; noQuiz: string[] } | null> {
   const g = await gapsFor(learnerId, roleId);
   if (!g) return null;
   const empty = { roleId, weeklyHours: g.weeklyHours, skills: [], modules: [], noLesson: [], hidden: [], later: [], needed: 0, linksCheckedAt: null };
-  if (!g.baseline) return { path: { ...empty, hasBaseline: false, unlocked: false }, start: [] };
+  if (!g.baseline) return { path: { ...empty, hasBaseline: false, unlocked: false }, start: [], noQuiz: [] };
 
   const [states, lessons, links, taken] = await Promise.all([
     prepStates(g.skillIds),
@@ -98,7 +100,7 @@ async function readPath(learnerId: string, roleId: string): Promise<{ path: Lear
       modules.push({
         id: l.id, week: weekOf(minutes, l.minutes, g.weeklyHours), gapSkillId: id, title: l.title,
         kind: l.kind === "practice" ? "Practice task" : "Lesson", minutes: l.minutes, why: l.why, body: l.body, practice: l.practice, checklist: l.checklist,
-        reviewed: !!l.reviewedAt, doneAt: p?.doneAt?.toISOString() ?? null, reflection: p?.reflection ?? "", reported: !!p?.reportedAt,
+        reviewed: !!l.reviewedAt, quiz: quizForLearner(l.quiz), passed: !!p?.passedAt, seconds: p?.seconds ?? 0, doneAt: p?.doneAt?.toISOString() ?? null, reflection: p?.reflection ?? "", reported: !!p?.reportedAt,
       });
       minutes += l.minutes;
     }
@@ -117,6 +119,7 @@ async function readPath(learnerId: string, roleId: string): Promise<{ path: Lear
       const s = states.get(id)!;
       return !s.leased && (s.state === "writing" || s.retryable || (s.state === "none" && g.mayStart));
     }),
+    noQuiz: [...new Set(lessons.filter((l) => l.status === "published" && !l.quiz).map((l) => l.skillId))],
   };
 }
 
@@ -133,7 +136,9 @@ export async function pathFor(authUserId: string, roleId: string): Promise<Learn
   const learnerId = await learnerIdOf(authUserId);
   const found = learnerId && (await readPath(learnerId, roleId));
   if (!found) return null;
+  // One skill's quick checks at a time, and only when no lessons have to be written: those matter more.
   if (found.start.length) after(() => prepareLessons(found.start));
+  else if (found.noQuiz.length) after(() => prepareQuizzes(found.noQuiz[Math.floor(Math.random() * found.noQuiz.length)])); // any of them, so one that fails does not block the others
   return found.path;
 }
 
@@ -159,21 +164,53 @@ export async function reassessLock(learnerId: string, roleId: string): Promise<s
 
 export type Progress = { lessonId: string; done?: boolean; reflection?: string };
 
-/** Saves what the learner did with a lesson. False when there is no such lesson or no saved profile. */
-export async function saveProgress(authUserId: string, { lessonId, done, reflection }: Progress): Promise<boolean> {
+/** Saves what the learner did with a lesson. False when there is no such lesson or no saved profile. "check": its quick check comes first. */
+export async function saveProgress(authUserId: string, { lessonId, done, reflection }: Progress): Promise<boolean | "check"> {
   const learnerId = await learnerIdOf(authUserId);
   if (!learnerId) return false;
   const key = { learnerId_lessonId: { learnerId, lessonId } };
   const [lesson, was] = await Promise.all([
-    db().lesson.findUnique({ where: { id: lessonId }, select: { status: true } }),
-    db().lessonProgress.findUnique({ where: key, select: { doneAt: true } }),
+    db().lesson.findUnique({ where: { id: lessonId }, select: { status: true, quiz: true } }),
+    db().lessonProgress.findUnique({ where: key, select: { doneAt: true, passedAt: true } }),
   ]);
   if (!lesson || (lesson.status !== "published" && !was)) return false;
+  if (done && !was?.doneAt && !was?.passedAt && quizForLearner(lesson.quiz)) return "check";
   const data = {
     ...(done !== undefined && { doneAt: done ? was?.doneAt ?? new Date() : null }),
     ...(reflection !== undefined && { reflection: reflection.trim() || null }),
   };
   await db().lessonProgress.upsert({ where: key, create: { learnerId, lessonId, ...data }, update: data });
+  return true;
+}
+
+/** Marks the quick check. When every answer is right, the lesson is done. Null when the lesson has no such check. */
+export async function answerCheck(authUserId: string, lessonId: string, answers: number[]): Promise<{ right: boolean[]; passed: boolean } | null> {
+  const learnerId = await learnerIdOf(authUserId);
+  const lesson = learnerId && (await db().lesson.findUnique({ where: { id: lessonId }, select: { status: true, quiz: true } }));
+  const right = lesson && lesson.status === "published" ? markQuiz(lesson.quiz, answers) : null;
+  if (!learnerId || !right) return null;
+  const passed = right.every(Boolean);
+  if (passed) {
+    const now = new Date();
+    await db().lessonProgress.upsert({ where: { learnerId_lessonId: { learnerId, lessonId } }, create: { learnerId, lessonId, doneAt: now, passedAt: now }, update: { doneAt: now, passedAt: now } });
+  }
+  return { right, passed };
+}
+
+/** Adds time the lesson was open and in use. The server decides how much of it counts. */
+export async function addTime(authUserId: string, lessonId: string, seconds: number): Promise<boolean> {
+  const learnerId = await learnerIdOf(authUserId);
+  const lesson = learnerId && (await db().lesson.findUnique({ where: { id: lessonId }, select: { status: true, minutes: true } }));
+  if (!learnerId || !lesson) return false;
+  const key = { learnerId_lessonId: { learnerId, lessonId } };
+  const was = await db().lessonProgress.findUnique({ where: key, select: { seconds: true, timedAt: true } });
+  if (!was && lesson.status !== "published") return false;
+  const now = new Date();
+  const add = secondsToAdd(seconds, was?.timedAt ? now.getTime() - was.timedAt.getTime() : null, was?.seconds ?? 0, lesson.minutes);
+  if (!add) return true;
+  if (!was) await db().lessonProgress.upsert({ where: key, create: { learnerId, lessonId, seconds: add, timedAt: now }, update: {} });
+  // Only when nobody added time meanwhile, so two open tabs don't count twice.
+  else await db().lessonProgress.updateMany({ where: { learnerId, lessonId, timedAt: was.timedAt }, data: { seconds: { increment: add }, timedAt: now } });
   return true;
 }
 

@@ -133,6 +133,17 @@ export async function saveLessonProgress(change: { lessonId: string; done?: bool
   const res = await fetch("/api/path/progress", { method: "PUT", headers: { "content-type": "application/json" }, body: JSON.stringify(change) }).catch(() => null);
   if (!res?.ok) throw new Error(await errorIn(res));
 }
+/** Marks a lesson's quick check. When every answer is right, the lesson is done. */
+export async function answerLessonCheck({ lessonId, answers }: { lessonId: string; answers: number[] }): Promise<{ right: boolean[]; passed: boolean }> {
+  const res = await fetch("/api/path/check", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ lessonId, answers }) }).catch(() => null);
+  if (!res?.ok) throw new Error(await errorIn(res));
+  return res.json();
+}
+/** Adds study time to a lesson. Also works while the page closes. A failure is not shown: it is only a count. */
+export async function addLessonTime(lessonId: string, seconds: number): Promise<boolean> {
+  const res = await fetch("/api/path/time", { method: "POST", keepalive: true, headers: { "content-type": "application/json" }, body: JSON.stringify({ lessonId, seconds }) }).catch(() => null);
+  return !!res?.ok;
+}
 /** Tells us that something is wrong with a lesson */
 export async function reportLesson(lessonId: string): Promise<void> {
   const res = await fetch("/api/path/report", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ lessonId }) }).catch(() => null);

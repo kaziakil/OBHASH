@@ -44,11 +44,11 @@ Rules:
 // One line per page: what the learner sees there. Only the current page is sent, to keep each request small.
 const PAGE_GUIDE: Record<string, string> = {
   "/chat": "Home. The chat with you. A bar at the top shows the 3 steps and the current step, with a button for it.",
-  "/dashboard": "Progress page: next-step card, readiness, modules done, time spent, weekly hours chart, journey, roadmap.",
+  "/dashboard": "Progress page: next-step card, readiness, modules done, time spent (counted while a lesson is open and in use), weekly hours chart, journey, roadmap.",
   "/cv": "My skills (CV) page. Tabs: 'Upload a file' (PDF, Word, text) or 'Paste the text'. Tick the consent box, press 'Read my CV'; found skills are listed with the CV line they came from and can be removed. 'Add a skill yourself' dropdown. Nothing is saved until 'Save my skills'.",
   "/roles": "Target role page: a search box for about 900 jobs, plus popular roles; each role shows the skills it needs. Link: 'Explore roles near your skills'.",
   "/readiness": "Readiness report: readiness score and skill gaps after the baseline test. Buttons: 'Build my learning path', 'Print or download'.",
-  "/path": "Learning path: short lessons (modules) grouped by skill, for the learner's biggest gaps. Press a title to read it, then 'Mark done'. Practice tasks have 'Practice with coach'. Lessons are written by AI; 'Report a problem' flags a mistake.",
+  "/path": "Learning path: short lessons (modules) grouped by skill, for the learner's biggest gaps. Press a title to read it, then answer its 'Quick check' at the end: with every answer right the lesson is done, and you can try as often as you like. It does not change the test score. A lesson without a quick check has 'Mark done'. Practice tasks have 'Practice with coach'. Lessons are written by AI; 'Report a problem' flags a mistake.",
   "/coach": "Coach: choose a practice task from the learning path, write an answer and 'Send'; the coach reacts with a question. 'Give me a hint' gives one small step; 'Explain it' opens after one try. 20 AI replies a day, then prepared answers. The chat is not saved; the help used is, and never changes a score.",
   "/interview": "Text mock interview: 5 questions for the target role. AI feedback after each answer shows the points covered and one tip. 2 interviews in 24 hours. Practice only.",
   "/voice-interview": "Voice mock interview: the same 5 questions, answered out loud or typed. Practice only; it shares the limit of 2 interviews in 24 hours.",
