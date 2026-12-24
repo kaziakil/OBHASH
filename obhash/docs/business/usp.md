@@ -65,7 +65,7 @@ No single feature below is unique. The USP is the combination, owned by the lear
 | Choose from 900+ roles | **Working** | "922 roles, based on O\*NET data" |
 | Baseline test and re-test | **Working**; AI writes the questions for most roles | "A baseline and a re-test for your role" |
 | AI-free tests | **Partly.** Our assistant is off, but other AI tools are not blocked and there is no webcam check | "Taken without OBHASH's AI help" |
-| Reliable score | **Partly.** Written answers are scored by length, so a long wrong answer can get full marks | Do not call it "verified" |
+| Reliable score | **Partly.** AI marks written answers against fixed points, but only on the test branch: the live site still scores by length. The marks were not compared with a person's yet | Do not call it "verified" |
 | Free learning path | **One role:** Junior Data Analyst | "Available first for Junior Data Analyst" |
 | AI coach | **Demo.** Replies are scripted | "Coach preview" |
 | Result employers can check | **Demo.** The public page shows sample data | "Coming soon" |

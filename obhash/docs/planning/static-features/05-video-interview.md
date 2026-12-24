@@ -2,6 +2,8 @@
 
 Status: live since 24 Dec 2026, tested only locally with a stubbed camera, microphone and speech recogniser. **A real camera and microphone were not tested.** Still open: step 7, with real devices in Chrome, Edge, Safari and Firefox and on phones. "What is static today" describes the page before this work. Order, table owners and shared rules: [init.md](init.md). It needs [plan 3, text mock interview](03-text-interview.md) for questions and feedback, and [plan 4, voice mock interview](04-voice-interview.md) for the shared speech code.
 
+**Tested as a beginner on 24 Dec 2026 (local):** the typed route works. Still needs a real camera and microphone. From the code: a long silence can stop speech to text for the rest of a recording.
+
 ## What is static today
 
 The page is `/video-interview`, in `app/(learner)/video-interview/view.tsx`.

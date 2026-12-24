@@ -121,7 +121,7 @@ Each learner route has a small `page.tsx` that exports `instant = false` and ren
 
 - **Real:** Google sign-in, saved profiles, role search, assistant chat, CV reading, CV file storage, tests and saved results, data export, account closing, contact form. Study reminders are built, but not live yet. Job matches (`/jobs`) are built, but off until a job source agrees in writing.
 - **Demo or scripted:** checkout on `/plans`, agent access, the sample uplift report, and the public result page.
-- **Simplified:** written answers are scored by length, not quality. A re-test can be repeated, and the new score replaces the old one.
+- **Simplified:** AI finds which points a written answer covers and code works out the score (on the live site they are still scored by length). Each test can be taken once.
 - **One role only:** the learning path and coach exist only for Junior Data Analyst. Other roles see "being prepared".
 - **Not planned:** real payments (for now) and languages other than English.
 

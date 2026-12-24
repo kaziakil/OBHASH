@@ -2,6 +2,8 @@
 
 A step-by-step manual test of every learner screen, run in Chrome. The order follows the real user path: a brand-new learner signs in, onboards, and works through the three stages. Side screens come after.
 
+Latest results: [test-report-2026-12-24.md](test-report-2026-12-24.md). Older rounds are at the end of this page.
+
 ## Who we are testing for
 
 Learners are 16 to 22, mostly students. Many are on a phone, many have never written a CV, and most will give up after one confusing screen. Every step below has two kinds of checks:
@@ -47,8 +49,8 @@ For each failed check write: step number, screen size, what you did, what you ex
 
 | # | Do | Expect |
 |---|---|---|
-| A2.1 | Open `/sign-in`. | "Continue with Google" button visible; a "Demo sign-in" note explains no real Google account is used. |
-| A2.2 | Watch the button right after load. | It is disabled only briefly while demo data loads, then enabled. If it stays disabled, log a Blocker. |
+| A2.1 | Open `/sign-in`. | "Continue with Google" is visible. It opens the real Google sign-in. |
+| A2.2 | Watch the button right after load. | It can be used at once. If it stays disabled, log a Blocker. |
 | A2.3 | Click "Continue with Google". | Goes to `/onboarding` (new learner). Not `/chat`, not `/dashboard`. |
 | A2.4 | Signed out, type `/dashboard`, `/chat`, `/cv` in the address bar. | Each redirects to `/sign-in`. Check there is no flash of the private page first. |
 | A2.5 | **Flow**: After finishing onboarding (Part A3), go back to `/sign-in` and click the button again. | Goes straight to `/chat`, not through onboarding again. |
@@ -268,13 +270,13 @@ The header shows "Step X of 3" and a progress bar. Run the three paths below, ea
 |---|---|---|
 | E1.1 | Open with no baseline. | Points to `/assessment/check`. |
 | E1.2 | Open with a baseline. | Different questions from the baseline (spot-check 3). Same integrity rules as C4.4–C4.10. |
-| E1.3 | Submit. | Goes to `/uplift`. Sidebar ticks "Re-assessment". |
+| E1.3 | Submit. | Goes to `/uplift`. "Your test is saved" shows until the written answers are marked, then the report opens by itself. Sidebar ticks "Re-assessment". |
 
 ### E2. Uplift report `/uplift`
 
 | # | Do | Expect |
 |---|---|---|
-| E2.1 | Open before both tests exist. | Clearly labelled **sample** report. A learner must not mistake it for their own. |
+| E2.1 | Open before both tests exist. | It says what is still missing, with one button to the next step. No sample numbers. |
 | E2.2 | Open after both tests. | Before/after scores, per-skill change, integrity notes (tab switches and pastes). No webcam line is shown. |
 | E2.3 | Opt in to share. | Produces a `/verify/[id]` link. Opt-out removes it. |
 | E2.4 | "Print or save as PDF". | Clean print layout. |
@@ -294,8 +296,8 @@ The header shows "Step X of 3" and a progress bar. Run the three paths below, ea
 | # | Do | Expect |
 |---|---|---|
 | E4.1 | `/portfolio`: "Add a work sample", fill, "Add sample". | Sample listed; persists after refresh. Empty fields show errors. |
-| E4.2 | `/cv-builder`: "Rewrite summary". | New summary appears; old one recoverable or confirmed before replacing. |
-| E4.3 | `/cv-builder`: "Download PDF". | PDF downloads and opens; text is correct. |
+| E4.2 | `/cv-builder`: "Rewrite my summary". | New summary appears; old one recoverable or confirmed before replacing. |
+| E4.3 | `/cv-builder`: "Print or save as PDF". | PDF downloads and opens; text is correct. |
 | E4.4 | `/jobs` while `JOB_SOURCE` is empty. | "Page not found", and no link to it in the menu. With an approved source: adverts from it, best match first, each with its source and "View the advert". |
 | E4.5 | `/pivots`: compare roles, pick one. | **Flow**: switching role warns about progress before it goes to `/assessment/check`. |
 
@@ -308,7 +310,7 @@ The header shows "Step X of 3" and a progress bar. Run the three paths below, ea
 | # | Do | Expect |
 |---|---|---|
 | F1.1 | Values match onboarding. | Name, education, status, hours. |
-| F1.2 | Edit, "Save changes". | Saved message; persists after refresh; sidebar name updates. |
+| F1.2 | Edit a field. There is no save button. | It saves by itself, stays after a refresh, and the sidebar name updates. |
 | F1.3 | Edit, then click a sidebar link without saving. | **Flow**: warn about unsaved changes, or autosave. Silent loss is a Flow bug. |
 | F1.4 | No CV yet: "Add your CV". | Goes to `/cv`. |
 | F1.5 | With a CV: press the × next to the headline, a job, an education line, a skill, a certificate and a language. Then reload. | Each one goes away, focus moves to "From your CV", and it stays gone after the reload. The other details are unchanged. |
@@ -323,7 +325,7 @@ The header shows "Step X of 3" and a progress bar. Run the three paths below, ea
 | F2.3 | "Sign out". | Goes to `/`. |
 | F2.4 | Link to `/profile`. | Works. |
 | F2.5 | "Close my account", confirm. Use a spare Google account for F2.5 to F2.28, never a real learner's. | Signed out. Signing in again shows "Your account is closed" with Reopen, Download, Delete and Sign out. |
-| F2.6 | "Reopen" on the closed-account page. | Profile, skills and results are back. Portfolio samples and settings are not, as the dialog warned. |
+| F2.6 | "Reopen" on the closed-account page. | Profile, skills, results and portfolio samples are back. |
 | F2.7 | "Export my data (JSON)" and "Download my CV file". | The CV button needs a CV that was kept. Both files download, named like `Your-Name-OBHASH-data-2026-12-23.json` and `Your-Name-CV.pdf`. The JSON has the profile, skills, results and sign-in details. Finished tests have `answersInWords`, with question and answer text and no correct answers. Questions left blank are not listed. `storedCvFiles` lists every stored CV file, or has a sentence saying that the list could not be made. For `aiRequests`, see F2.20. |
 | F2.8 | `/profile`: "Delete CV data". | CV details and file are gone, and skills stay. The file is gone from Vercel Blob too. |
 | F2.9 | "Delete my CV and data", then sign in again. | The age question and onboarding start fresh, and no old data returns. |

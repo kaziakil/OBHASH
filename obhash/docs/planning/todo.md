@@ -1,6 +1,8 @@
 # Todo
 
-Status: updated after the release of 24 Dec 2026. A tick means the code is there. It does not mean it is tested with real learners.
+Status: updated on 24 Dec 2026 after a full local test as a beginner. A tick means the code is there. It does not mean it is tested with real learners.
+
+**Waiting for release (in `develop-static`, not live):** AI marking of written answers, AI checks of its own questions, the prepared question sets for 307 roles, and about 25 fixes. How to release: [below](#release-the-tested-branch). Results: [test-report-2026-12-24.md](test-report-2026-12-24.md).
 
 **Released on 24 Dec 2026:** the static features (plans 1 to 11), spelling correction and local words in role search, study reminders, the hidden language options, the assistant guardrails and the third privacy round. They were tested locally, and only a few pages were checked on the live site. Reminders also need the VAPID keys on Vercel, which nobody has confirmed.
 
@@ -9,10 +11,10 @@ The third privacy round removes private details before AI gets a text, checks co
 | Part | Status |
 |---|---|
 | 1. Dynamic target role | Live |
-| 2. Questions for each role and skill | Built: AI writes them when a learner chooses a role. Answers are not double-checked yet |
-| 3. Dynamic test | Mostly built. Written answers are still scored by length. No webcam check |
+| 2. Questions for each role and skill | Built: 307 roles have a prepared baseline, AI writes the rest. A second AI pass checks the answers. Not live yet |
+| 3. Dynamic test | Mostly built. AI marking of written answers is not live yet: the live site still scores by length. No webcam check |
 | 4. Path, coach and interviews for every role | Live. AI writes lessons and interview questions for other roles, and no person has checked them. Some roles have no path on purpose |
-| 5. Results employers can check | Live but switched off until written answers are marked properly (`SHARING_OPEN` in `lib/uplift/shared.ts`) |
+| 5. Results employers can check | Live but switched off (`SHARING_OPEN` in `lib/uplift/shared.ts`). Can open once AI marking is live and compared with a person's marks |
 | 6. Before real learners use it | Started. Reminders are released but not tested on real devices. No automatic tests yet |
 | 7. Update and test the compliance and QA docs | Not started. Several still say "not live" about things released on 24 Dec 2026 |
 
@@ -20,12 +22,37 @@ The third privacy round removes private details before AI gets a text, checks co
 
 In this order:
 
-1. **Score written answers properly** (step 3). A long wrong answer still gets full marks, which makes every score less reliable.
-2. **Check the AI's answer keys** (step 2). A wrong key marks a right answer as wrong.
-3. **Load the 308 finished question sets** (step 2). They are written and pass the checker, but the app does not use them.
-4. **Try the released features on the live site:** one text, one voice and one video interview with a real microphone and camera, the coach, and a phone.
-5. **Review the AI lessons** (step 4). The trial SQL and Power BI lessons from the free model had wrong facts.
-6. **Open the public result page** (step 5), after item 1.
+1. **Release the tested branch** (next section). Until then the live re-test repeats 11 of its 18 baseline questions, and no learning links show.
+2. **Decide about AI capacity.** The free model allows 5 requests a minute for the whole app. That is enough for a demo, not for a class. The second free model (Flint) is no longer used for anything a learner waits for: it gave no usable questions in 17 tries.
+3. **Try it on real devices:** a voice and a video interview with a real microphone and camera, on a computer, an Android phone and an iPhone.
+4. **Compare the AI's marks with a person's** on 30 test answers and 30 interview answers. Marking is strict: short answers that are partly right can get 0.
+5. **Check the prepared questions for guessing:** the right option is the shortest one in 45% of them (chance is 25%).
+6. **Open the public result page** (step 5), after item 4.
+
+## Release the tested branch
+
+Needs the owner's yes, because it changes the live database. In this order:
+
+- [ ] Make a Neon backup branch
+- [ ] `npm run db:deploy`: 2 migrations that only add tables and columns (`20261224033944_mark_written_answers`, `20261224040243_question_checks`)
+- [ ] Deploy the code
+- [ ] `npm run db:seed -- --confirm-production`: swaps 13 questions of the handwritten test and loads the 307 prepared sets. Used questions are taken out of use, never deleted
+- [ ] Open `/api/jobs/links` once with the cron secret, so that learning links show the same day
+- [ ] Take one test on the live site and wait for its score
+
+## Manual work: what AI does now, and what is left
+
+| Work | Who does it now |
+|---|---|
+| Writing test questions | AI, or the prepared sets. Nobody adds a question by hand |
+| Checking answer keys | A second AI pass without the key. Wrong, ambiguous or unsafe questions are taken out and written again |
+| Reported questions | "Report this question" starts an AI check |
+| Marking written answers | AI finds the points, code works out the score |
+| Writing lessons and interview questions | AI |
+| Reviewing AI lessons and reported lessons | **A person**, with `scripts/review-lessons.mjs`. An AI first pass, like the one for questions, is the next thing to build |
+| Finding learning links for a skill | **A person.** Statistics and Critical thinking have none |
+| Lessons for health, electrical and similar skills | **A person.** Held back on purpose |
+| Local job words in role search | **A person**, in `lib/roles/local-words.ts`. AI could suggest them from failed searches |
 
 ## Static features
 
@@ -77,22 +104,27 @@ Code: `lib/assessment/generate.ts`. Original plan: [on-demand-questions-plan.md]
 - [x] Carry on if the page is closed, and try again after a failure
 - [x] Limit requests to the free AI models
 - [x] Reject broken questions: repeats, missing options, no scoring notes
-- [ ] Have a second AI answer each multiple-choice question without seeing the key, and rewrite any it disagrees with
-- [ ] Use the full rules from `scripts/check-questions.mjs` in the app too
-- [ ] Limit how many new roles one learner can start in a day
-- [ ] Add a "Report this question" button
-- [ ] Try 20 roles, and write down the time, failures and wrong answers
+- [x] Have a second AI pass answer each multiple-choice question without seeing the key, and rewrite any it disagrees with
+- [x] Use the rules from `scripts/check-questions.mjs` that fit AI questions in the app too
+- [x] Limit how many new roles one learner can start in a day: 3
+- [x] Add a "Report this question" button
+- [x] Take the workplace in a question from the role's own tasks. Random ones gave nurses questions about stitching
+- [x] Keep 2 of the 5 AI requests a minute free for waiting learners while the re-test is written
+- [ ] Try 20 roles, and write down the time, failures and wrong answers. So far: the first question after 5 to 9 seconds, a full baseline after 6 to 8 minutes, and 2 of 21 checked questions taken out
+- [ ] Check that the safety rule works: it has not stopped a question in a real run yet
 
 ### Written ahead of time
 
-308 of 922 roles have a file in `data/questions/`: 6,180 questions. All pass the checker. None is marked as reviewed.
+308 of 922 roles have a file in `data/questions/`: 6,180 questions. All pass the checker. 307 are loaded with 18 questions each; Junior Data Analyst keeps its handwritten test. AI writes only their re-test.
 
 - [x] Make the role list, the question checker and the prompt for each role
 - [x] Vary the answer positions between roles
 - [x] Write the 5 main roles, and 303 more
-- [ ] Load the 308 sets into the database as form A. They have 20 questions or more and the app expects 18, so settle the size first
+- [x] Load the sets into the database as form A (`npm run db:seed:questions`)
+- [ ] Check all answer keys with AI: `npm run check:answer-keys`, about 1 to 3 hours. Done for 10 roles: 140 of 140 agree
+- [ ] Rewrite questions that can be guessed from the length of the options, above all in 58 engineering and science roles
 - [ ] Have someone who does the job check health, safety, legal and electrical questions
-- [ ] Decide: write the other 614 roles ahead of time, or leave them to the app
+- [x] The other 614 roles are left to the app
 
 **Done when:** Software Engineer and Data Scientist get different Python questions, and a second check agrees with every answer key.
 
@@ -102,12 +134,14 @@ Code: `lib/assessment/generate.ts`. Original plan: [on-demand-questions-plan.md]
 
 - [x] Give each role its own test
 - [x] Cover the role's top 8 skills, including ones missing from the CV
-- [x] Use different questions in the re-test, and open it only after the baseline
+- [x] Use different questions in the re-test, and open it only after the baseline. The handwritten re-test repeated 11 baseline questions until 24 Dec 2026
 - [x] Mark answers on the server, and never send the correct answers to the browser
 - [x] Keep the clock on the server, show one question at a time, and mix the order of questions and options
 - [x] Save results to the learner's account
-- [ ] Have AI check written answers against the scoring notes. Today `openScore` in `lib/scoring.ts` only counts words
-- [x] Limit retakes on the server: one re-test for each role, and no new baseline after it
+- [x] Have AI check written answers against the scoring notes (`lib/assessment/mark.ts`). Old baselines are marked again before the re-test
+- [ ] Make marking fairer for short answers that are partly right
+- [ ] Decide what happens when someone writes a crisis phrase to drop a hard question from the score
+- [x] Limit retakes on the server: one baseline and one re-test for each role
 - [x] Ask for the baseline before the re-test on the server too
 - [ ] Give each question a difficulty, so both tests are equally hard
 
@@ -130,7 +164,10 @@ Live since 24 Dec 2026. Junior Data Analyst has prepared lessons. For other role
 - [x] Write interview questions for each role, by AI when a learner starts
 - [x] Save path progress and portfolio to the account
 - [ ] Save settings to the account. Most still stay in one browser
-- [ ] Have a person review the AI lessons and interview questions
+- [ ] Have AI check its own lessons, as it does for questions, and a person only the ones it doubts
+- [ ] Make "Mark done" mean something: today 9 clicks open the re-test. AI could check a short practice answer first
+- [ ] After the re-test, use its results for the path and the next step. Both still use the baseline
+- [ ] Decide what learners without a path should do: 294 of 922 roles have none on purpose
 
 **Done when:** a nurse can go from baseline to path to re-test without a "being prepared" page.
 
@@ -141,13 +178,14 @@ Built, but switched off (`SHARING_OPEN`) until written answers are marked proper
 - [x] Give each real result its own public link
 - [x] Share only when the learner turns it on, and stop when they turn it off
 - [x] Show the score change, the dates and the test conditions
+- [x] Mark written answers on quality
 - [ ] Switch sharing on
 
 **Done when:** an employer can open a learner's link and see their real result.
 
 ## 6. Before real learners use it
 
-- [ ] Add automatic tests for scoring, test sessions and sharing. The project has none
+- [ ] Add automatic tests for test sessions and sharing. Scoring, marking and question rules have them (`npm run check:scoring`, `check:question-rules`)
 - [x] Release AI request logging: live since 23 Dec 2026
 - [ ] Test erasing from the real BigQuery, and check that the daily job starts by itself. See [ai-logging-plan.md](../technical/ai-logging-plan.md)
 - [x] Study reminders by browser notification: built on 23 Dec 2026
@@ -159,6 +197,7 @@ Built, but switched off (`SHARING_OPEN`) until written answers are marked proper
 - [x] Take emails, phone and ID numbers, links, full names and labelled private lines out of chat messages and CV text before the AI gets them (`npm run check:private`). Best effort: private details without a label can stay in
 - [x] Check consent on the server before reading or storing a CV, and ask separately before keeping the file
 - [x] Release the third privacy round: live on 24 Dec 2026
+- [ ] Decide: a refresh loses pasted CV text that was not read yet. Keeping it means storing it before the learner agrees
 - [ ] Record the choice to keep a CV file with a date. Decide what happens to an old file when a new CV is read without the box
 - [ ] Automatic deletion of old data: not now (decided on 23 Dec 2026)
 - [x] Local language: not planned (decided on 23 Dec 2026). The choices are hidden and the app is in English

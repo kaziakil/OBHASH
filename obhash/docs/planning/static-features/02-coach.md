@@ -2,6 +2,8 @@
 
 Status: live since 24 Dec 2026, tested locally with real AI but not yet on the live site. The 30-answer hand test is still open: only 5 real answers were tried.
 
+**Tested as a beginner on 24 Dec 2026 (local):** works. Fixed: it praised a wrong answer, and a busy AI lost the learner's text. The new prompt still needs a try with wrong answers.
+
 Different from the plan below:
 - Only Nemotron writes replies. Flint gave no text in 3 of 3 tests (it thinks first), so a busy or failed Nemotron leads to the prepared step at once.
 - Without AI, an answer gets the checklist to check against, then the question again. The prepared question alone was already on the page.

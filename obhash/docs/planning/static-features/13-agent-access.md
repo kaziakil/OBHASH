@@ -162,7 +162,7 @@ model AgentCall {
 | Some AI apps accept only OAuth, not a pasted key | Not checked yet which. Step 5 finds out. Add OAuth later if learners need those apps |
 | Text in the data gives the AI app instructions | Return our own role and skill names, numbers and dates. Return no text the learner wrote |
 | How a tool reads the key's details in version 2 of the library | Not checked yet. Confirm in its README before step 4 |
-| Written answers are scored by length today | Tell the AI app how the test is scored, until AI marking is built ([todo.md](../todo.md), step 3) |
+| AI marks written answers, and can be wrong | Tell the AI app how the test is scored |
 
 These tools use no AI model on our side, so they do not use up the free model limit.
 

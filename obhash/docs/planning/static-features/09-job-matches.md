@@ -2,6 +2,8 @@
 
 Status: the code is live since 24 Dec 2026, but **switched off** until a source agrees in writing: `/jobs` shows "not found". Tested only locally, with made-up adverts. Shared rules and build order: [init.md](init.md).
 
+**Tested on 24 Dec 2026 (local):** properly off.
+
 **In short:** hide `/jobs` now. Bring it back when one job source has agreed in writing. A daily job then saves its adverts, our own code finds the skills in them, and each learner sees them ranked.
 
 ## How to switch it on
