@@ -8,7 +8,7 @@ import { Textarea } from "@/components/ui/textarea";
 import {
   Dialog, DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogTitle,
 } from "@/components/ui/dialog";
-import { DemoBadge, PageHeader } from "@/components/app/ui-bits";
+import { PageHeader } from "@/components/app/ui-bits";
 import { QuestionBeingWritten } from "@/components/app/test-being-prepared";
 import { QuestionTitle, TimeWarning } from "@/components/app/test-a11y";
 import { cn } from "@/lib/utils";
@@ -18,9 +18,6 @@ interface Props {
   test: ReturnType<typeof useTestSession>;
   skillName: (id: string) => string;
 }
-
-const SAMPLE_TEXT =
-  "First I would check the data for duplicates and missing values, then confirm the definitions with the team, run the query or calculation step by step, compare the result with a second source, and write a short summary that states the number, the assumption behind it and what could change it.";
 
 /** Shown instead of a test to someone who is not signed in: tests are kept on the server per learner. */
 export function SignInToTest({ eyebrow }: { eyebrow?: string }) {
@@ -40,8 +37,6 @@ export function ReassessTest({ test: t, skillName }: Props) {
   const ss = String(Math.floor((remainingMs % 60000) / 1000)).padStart(2, "0");
   const scoring = t.phase === "submitting" || t.phase === "done";
   const blank = String(t.answer ?? "").trim() === "";
-
-  const fillDemo = () => { if (q) t.setAnswer(q.type === "mcq" ? 0 : SAMPLE_TEXT); };
 
   return (
     <div className="space-y-4">
@@ -141,11 +136,6 @@ export function ReassessTest({ test: t, skillName }: Props) {
             </div>
             <p className="mt-2 text-xs text-muted-foreground">A tick means answered.</p>
           </nav>
-          <div className="border border-dashed p-3 text-xs text-muted-foreground">
-            <DemoBadge />
-            <p className="mt-2">For judges: fills this question so you can move fast.</p>
-            <Button variant="outline" size="sm" className="mt-2" onClick={fillDemo} disabled={!q || waiting}>Fill demo answer</Button>
-          </div>
           <Button variant="outline" className="w-full" onClick={() => setConfirmOpen(true)} disabled={scoring}>Submit test</Button>
           {t.error && !confirmOpen && <p role="alert" className="text-xs text-destructive">{t.error}</p>}
         </aside>
