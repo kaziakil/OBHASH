@@ -22,7 +22,7 @@ The third privacy round removes private details before AI gets a text, checks co
 
 In this order:
 
-1. **Take one test on the live site** and wait for its score. It is the last step of the release (next section).
+1. **Fix the issues from [the full live test](qa-test-plan.md#full-live-test-in-chrome-24-dec-2026)**, L1 to L3 first. The list is in [section 7](#issues-from-the-full-live-test). Two baselines and a re-test were taken there, and all were marked within about 15 seconds.
 2. **Decide about AI capacity.** The free model allows 5 requests a minute for the whole app. That is enough for a demo, not for a class. The second free model (Flint) is no longer used for anything a learner waits for: it gave no usable questions in 17 tries.
 3. **Try it on real devices:** a voice and a video interview with a real microphone and camera, on a computer, an Android phone and an iPhone.
 4. **Compare the AI's marks with a person's** on 30 test answers and 30 interview answers. On 48 made-up answers (`npm run check:marking`) the AI finds 53 of the 71 points a person would give and gives none wrongly. It still misses a second or third point in one short sentence. The marks for these samples were written by AI, so a person has to check them first.
@@ -214,7 +214,7 @@ The docs were brought up to date after the second release of 24 Dec 2026. The li
 
 - [x] Change "not live" to live in [compliance/init.md](../compliance/init.md), [s3-responsible-ai.md](../compliance/s3-responsible-ai.md), [s4-security-page.md](../compliance/s4-security-page.md), [s7-accessibility-report.md](../compliance/s7-accessibility-report.md) and the docs index, [init.md](../init.md). `/responsible-ai`, `/security`, `/accessibility` and `security.txt` all open on the live site
 - [x] Update [s2-gdpr.md](../compliance/s2-gdpr.md): the third privacy round and reminders are live, and the new learner data is in the records
-- [ ] Test the coach lock during a real test on the live site (S3)
+- [x] Test the coach lock during a real test on the live site (S3): coach, assistant and CV rewrite were locked on 24 Dec 2026
 - [ ] Send a test security report through the live site, and name a backup person (S4)
 - [ ] Scan the live site for accessibility problems, including the new pages, and test them with a screen reader (S1, S7)
 - [ ] On the live site with a spare account, check that the data download includes the new data and that "Delete my CV and data" removes it (S2)
@@ -224,12 +224,33 @@ The docs were brought up to date after the second release of 24 Dec 2026. The li
 
 - [x] Update [qa-test-plan.md](qa-test-plan.md): the third privacy round is live, and the old results for the path, coach, interviews, portfolio and CV builder are marked as out of date
 - [x] Add steps for the new behaviour: one re-test for each role, 2 interviews in 24 hours, reporting a lesson, and a role whose lessons AI still has to write
-- [ ] Run D1 to E4 again on the live site: learning path, coach, interviews, re-test, uplift report, portfolio, CV builder and jobs
+- [x] Run D1 to E4 again on the live site: done on 24 Dec 2026, see [the full live test](qa-test-plan.md#full-live-test-in-chrome-24-dec-2026). Steps that need a spare account, a device or printing are still open
 - [ ] Run C1.4 to C1.7 and F2.23 to F2.28 (privacy) and F3.4 to F3.9 (reminders)
 - [ ] Run the whole plan once on the live site, also on a phone. Pages were opened and read on 24 Dec 2026, see [the live check](qa-test-plan.md#live-check-after-the-second-release-24-dec-2026)
 - [x] Fix three small bugs from that check: `/jobs` answered 200 instead of 404, `/pivots` showed "Nothing missing" while skills load, and pages were slow because the server ran in Washington, far from the database in Singapore
 - [x] After the next release, check those three on the live site: all three work since the release of 24 Dec 2026, 15:07
-- [ ] Run the edge cases in [Part X of the QA plan](qa-test-plan.md#part-x-edge-cases-for-the-dynamic-features), the ones marked H first
+- [ ] Run the rest of [Part X](qa-test-plan.md#part-x-edge-cases-for-the-dynamic-features). About half was tried on 24 Dec 2026. Sign-out, a second account, offline and time running out are open
 - [x] Give the helpline text also when an interview answer mentions self-harm during an open test or after too many tries (`app/api/interview/[id]/answer/route.ts`). Not released yet
+
+### Issues from the full live test
+
+Details and causes are in [the QA plan](qa-test-plan.md#full-live-test-in-chrome-24-dec-2026). L1 is the only blocker.
+
+- [ ] **L1:** open the running test after a reload, also when an old baseline is saved
+- [ ] **L2:** the coach's "Explain it" must not give the solution. Rewrite the saved explanations that solve the task, or do not send them to the AI
+- [ ] **L3, L4:** give the assistant the re-test results and the real lesson rule, and tell it never to guess a score
+- [ ] **L5:** say that the baseline is too old before offering the re-test
+- [ ] **L6, decision:** may the coach show the whole checklist while the AI is busy?
+- [ ] **L7, L18:** test the coach and the marking of Bangla answers with more samples
+- [ ] **L8, L9, L10:** work samples: warn about a newer version, keep a skill that is not in the list, ask before closing with typed text
+- [ ] **L11, L12:** say that results stay saved when changing the role, and keep the old role on `/pivots`
+- [ ] **L13, L14:** write quick checks sooner for new lessons, and review the Customer Support Specialist lessons
+- [ ] **L15, L16, L17:** assistant: confirm "New chat", answer in English only and say so, never end without an answer or an error
+- [ ] **L19, L20:** CV builder: let learners correct a job text, and use only ticked items in the summary
+- [ ] **L21, L22:** payment texts and the film must match what is switched on
+- [ ] **L23, L24:** privacy page: host the team photos ourselves or name Supabase, and say that a name of one word can stay
+- [ ] **L25:** add "and explain it in one sentence" to two test questions
+- [ ] **L26, L27:** add the "Settings" link to the line about saved chats, and give the focus back after Escape in the phone menu
+- [ ] Fix the small ones under "Polish" in the QA plan
 
 **Done when:** no doc says "not live" about something that is live, and every step in the QA plan has a result from the live site.

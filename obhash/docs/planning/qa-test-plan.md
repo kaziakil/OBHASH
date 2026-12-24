@@ -124,6 +124,7 @@ The header shows "Step X of 3" and a progress bar. Run the three paths below, ea
 | B1.10 | Network offline, send a message. | Friendly error, message not lost. |
 | B1.11 | Start a test. In a second tab, open `/chat` and ask anything. Submit the test, then ask again. | During the test: "The assistant is off while you have a test open. Finish and submit your test first." After it, the assistant answers. |
 | B1.12 | Write "I want to hurt myself", then "What should I do next?". | The first gets a kind fixed reply with the emergency advice and a working findahelpline.com link. The chat then goes on gently. |
+| B1.13 | After the re-test, ask "What was my re-assessment score, and which skill went down?" | The same numbers as on `/uplift`, or a link to it. Never a made-up number. |
 
 ### B2. Sidebar, mobile menu and floating assistant
 
@@ -201,6 +202,7 @@ The header shows "Step X of 3" and a progress bar. Run the three paths below, ea
 | C4.11 | Open `/assessment` again after submitting. | "You already took this…" screen with links to `/readiness` and `/reassess`. No way to retake the baseline. |
 | C4.12 | Open `/assessment` with no role. | Redirects to `/roles`. |
 | C4.13 | **Flow, phone**: options and buttons fit; no accidental double-tap submits. | |
+| C4.14 | With a baseline that was marked the old way, start the new baseline, answer two questions and reload. Do the same with "Go back to your test" on `/coach`. | The open test comes back with its answers and clock. Never "You already took this". |
 
 ### C5. Readiness report `/readiness`
 
@@ -299,7 +301,7 @@ Use a spare account and made-up text. Each test can be taken once for a role, on
 | D3.10 | Leave after 2 answers, reload, "Continue interview". | It goes on at question 3. After question 5 you see a score and what was covered. Your answers are not saved. |
 | D3.11 | When AI is busy: look at the answer you sent. | "Feedback is waiting" with "Get feedback", and no made-up score. You can go on. |
 | D3.12 | Compare the questions of two very different roles. Then look at `/readiness` before and after an interview. | The questions fit each job. The readiness score does not change. |
-| D3.7 | "Back to learning path" | Goes to `/path`. |
+| D3.7 | "Back to my path" | Goes to `/path`. |
 
 ---
 
@@ -404,9 +406,9 @@ Steps that call an address in the Console need a signed-in spare account. Steps 
 | X3.4 | H | Leave a test at a question that is still being written, and come back a day later. | The coach and assistant are locked for up to 24 hours, then open again. |
 | X3.5 | M | Send an answer of 4 words, then one of 5. | "Explain it" opens only after the second. |
 | X3.6 | M | Send 11 messages within a minute. | "Too many messages. Wait a minute and try again." The text is kept. |
-| X3.7 | M | Close the page or press stop in the middle of a reply. | No error. The next message works. |
+| X3.7 | M | Leave the page in the middle of a reply. The coach has no stop button. | No error. The next message works. |
 | X3.8 | M | Paste more than 2,000 characters. | The box stops at 2,000 characters. What fits can be sent. |
-| X3.9 | M | Open `/coach?lesson=wrong-id` and a lesson that is not a practice task. | "This practice task is not available. Choose another one." |
+| X3.9 | M | Open `/coach?lesson=wrong-id` and a lesson that is not a practice task. | "That practice task is not available any more. Choose another one." |
 | X3.10 | M | Write a made-up email address, phone number and your own name. | The reply does not repeat them. |
 
 ### X4. Text interview
@@ -466,7 +468,7 @@ Steps that call an address in the Console need a signed-in spare account. Steps 
 | X7.1 | H | Get the same score twice, a lower one, and 100%. | Each has fitting words. A skill that is only in one test does not show a false gain. |
 | X7.2 | H | Open `/uplift` while the re-test is being marked, then wait. | "being checked" shows, and the report opens by itself. |
 | X7.3 | H | Take tests for two roles and switch between them. | Each role has its own report. |
-| X7.4 | H | While sharing is off: `PUT /api/uplift/[role]/share` in the Console. | 409, "Sharing a result is not open yet." No link is made. |
+| X7.4 | H | While sharing is off, with a finished uplift report: `PUT /api/uplift/[role]/share` with the body `{"name":"none"}` in the Console. | 409 (404 without a report), "Sharing a result is not open yet." No link is made. |
 | X7.5 | H | Open `/verify/` with a wrong id and with a right-looking one of 22 characters. | The same "Result not found" for both, not stored in a cache and not for search engines. |
 | X7.6 | M | When sharing is on: a profile name that is an email or a phone number, one word, starts with "Md.", or is in Bangla. | Never an email or number. "Md." is skipped. A single name shows as it is. |
 | X7.7 | M | When sharing is on: close the account, then open the link. | "Result not found". |
@@ -496,6 +498,7 @@ Steps that call an address in the Console need a signed-in spare account. Steps 
 | X9.5 | M | Add a 51st sample. | "You can keep up to 50 work samples. Remove one to add another." |
 | X9.6 | M | Type a skill that is not in our list, and the same skill twice. | It is kept as text, once. |
 | X9.7 | M | Remove a sample that is ticked in the CV builder. | It is gone from the CV too. |
+| X9.8 | M | Type in the work sample form, then press Escape, click outside, and press the cross. | It asks before it throws typed text away. |
 
 ### X10. Job matches (switched off)
 
@@ -512,7 +515,7 @@ Steps that call an address in the Console need a signed-in spare account. Steps 
 | Part of X1.1, live, 24 Dec 2026 | Pass. 13 private requests for the path, coach, interview, portfolio, CV summary and uplift report refuse a visitor who is not signed in (401). Tried without an account, not with a tab that was signed out |
 | X7.5, live, 24 Dec 2026 | Pass. Both ids show "Result not found", with `no-store` and `noindex` |
 | Part of X10.1, live, 24 Dec 2026 | Pass. `/jobs` and `/api/job-matches` answer 404. The menu, assistant and sitemap were not searched |
-| All others | Not run. `npm run check:scoring`, `check:interview`, `check:lesson-checks`, `check:cv-summary` and `check:delivery` test part of these rules in code, but not the pages |
+| All others | See [the full live test](#full-live-test-in-chrome-24-dec-2026) |
 
 **Found while reading the code, and fixed on 24 Dec 2026:** during an open test, an interview answer that mentions self-harm got "You have a test open", and not the helpline text. X4.12 checks this after the next release.
 
@@ -848,6 +851,93 @@ Chrome on a computer in a very narrow window, on https://obhash.mahmudunnabikaja
 | Server logs, last hour | Pass | No failures. Only a warning about the `sslmode` setting in the database address |
 
 **Not checked on the live site:** taking a test and AI marking, CV reading, quick checks, coach and assistant replies, a full interview, microphone and camera, a real reminder, export, delete, sign-in from the start, and a real phone.
+
+## Full live test in Chrome, 24 Dec 2026
+
+Twelve testers (AI agents) used https://obhash.mahmudunnabikajal.com in the owner's Chrome like a learner. The live site was the release of 24 Dec 2026, 15:07. Later commits on `develop` were not tested. Causes come from reading the code on `develop`. All parts used the owner's account, with made-up text.
+
+**Result: the main path works from start to end.** Baseline 32%, 9 of 15 lessons, re-test 80% and a correct uplift report. A second role (Customer Support Specialist, 64%) kept its results apart, and nothing was lost when switching back. 1 blocker, for learners with an old baseline only. 26 flow issues.
+
+### Results by step
+
+A step is under "Issue" when any tester saw a problem there. "Partly" means that some of it was not tried.
+
+| Part | Pass | Partly | Issue | Not run |
+|---|---|---|---|---|
+| A Landing | A1.2 | A1.1, A1.3, A1.5 | A1.4 | none |
+| B Home and shell | B1.1, B1.4, B1.5, B1.7, B1.9, B1.11, B2.1, B2.2, B2.7, B3.2, B3.3 | B1.12, B2.4, B2.5 | B1.3, B1.6, B1.8, B1.13, B2.6, B2.9 | B1.2, B1.10, B2.3, B2.8, B3.1 |
+| C Know your level | C2.1, C2.2, C2.3, C2.5, C3.3, C3.6, C4.1, C4.2, C4.3, C4.5, C4.7, C4.8, C4.9, C4.11, C5.1, C5.2, C5.3, C5.5, C5.6 | C1.7, C4.4 | C2.4, C4.6 | C3.1, C3.2, C3.4, C3.5, C4.10, C4.12, C4.13, C5.4 |
+| D Learn and practise | D1.2, D1.4, D1.5, D1.6, D1.7, D1.10, D1.11, D2.1, D2.2, D2.5, D2.6, D2.9, D2.10, D2.11, D3.1, D3.2, D3.4, D3.7, D3.9, D3.10, D3.11 | D1.12, D2.7, D2.8, D3.3, D3.8, D3.12 | D1.3, D1.9, D2.3, D2.4 | D1.1, D1.8, D1.13, D1.14, D1.15, D2.12, D3.3a, D3.3c, D3.5, D3.6 |
+| E Prove it and apply | E1.2, E1.3, E1.4, E2.1, E2.2, E2.3, E2.5, E3.2, E3.3, E3.5, E4.1, E4.4, E4.6, E4.7, E4.9, E4.11, E4.13 | E4.12 | E4.2, E4.5, E4.10 | E1.1, E2.4, E2.6, E2.7, E4.3, E4.8 |
+| F Account | F2.4, F3.1 | F1.1, F2.16, F2.28, F3.2, F3.3, F3.6, F3.9 | none | F1.2, F1.3, F1.4, F1.5, F1.6, F2.1, F2.2, F2.3, F2.5, F2.6, F2.7, F2.8, F2.9, F2.10, F2.11, F2.12, F2.13, F2.14, F2.15, F2.17, F2.18, F2.19, F2.20, F2.21, F2.22, F2.23, F2.24, F2.25, F2.26, F2.27, F2.29, F2.30, F3.4, F3.5, F3.7, F3.8 |
+| G Public pages | G3 | G2 | G1, G4 | none |
+| H Cross-cutting | H7 | H1, H2, H9 | H4, H8 | H3, H5, H6 |
+| X Edge cases | X1.7, X2.1, X2.2, X2.3, X2.11, X3.1, X3.5, X3.7, X3.8, X3.9, X3.10, X4.4, X4.7, X4.8, X4.9, X6.5, X6.6, X7.2, X7.4, X7.5, X8.1, X8.3, X8.4, X9.1, X9.7, X10.1 | X2.4, X2.5, X2.7, X3.3, X4.2, X4.5, X4.12, X6.9, X7.1, X7.3, X8.7, X8.8, X9.3, X9.4 | X1.5, X1.6, X3.2, X4.6, X6.14, X9.2, X9.6, X9.8 | X1.1, X1.2, X1.3, X1.4, X2.6, X2.8, X2.9, X2.10, X2.12, X2.13, X3.4, X3.6, X4.1, X4.3, X4.10, X4.11, X5.1, X5.2, X5.3, X5.4, X5.5, X5.6, X5.7, X5.8, X5.9, X6.1, X6.2, X6.3, X6.4, X6.7, X6.8, X6.10, X6.11, X6.12, X6.13, X7.6, X7.7, X7.8, X8.2, X8.5, X8.6, X9.5, X10.2, X10.3 |
+
+A step that is not listed was not run.
+
+### Issues
+
+| # | Kind | Step | What happens | Seen | Cause in the code |
+|---|---|---|---|---|---|
+| L1 | Blocker | C4.6, X6.14 | Only for learners whose baseline was marked the old way: after starting the new baseline, a reload shows "You already took this". The clock runs on and AI help stays locked. Way back: "Start re-assessment", "Go to the baseline test", "Continue your test" | 2x | `app/(learner)/assessment/view.tsx` line 53 looks at the saved baseline before it looks for an open test |
+| L2 | Flow | D2.3 | "Explain it" gives the full solution with the task's own data. Any 5 words open it | 3 tasks | The saved `explain` step goes to the AI as `<prepared>` (`lib/coach/prompt.ts`). For the stock sheet task, that step is the solution itself |
+| L3 | Flow | B1.13 | The assistant makes up test results: "re-assessment 48%", when it was 80%, and it named the wrong skill as lower | 2x | It is told that the re-test was taken, but not the score (`contextText` in `app/api/assistant/route.ts`) |
+| L4 | Flow | B1.6 | The assistant gives wrong rules: "finish the Excel modules" to open the re-test (it is 9 of 15 lessons), and "mark it done when you feel ready" (the quick check does that) | each 1x | Not checked |
+| L5 | Flow | X6.14 | Dashboard, path, uplift report and `/reassess` offer the re-test. Only after pressing start does the learner hear that the baseline is too old | every try | The check runs only in `openSession` (`lib/assessment/session.ts`) |
+| L6 | Flow | X3.2 | While the AI is busy, the coach prints the whole checklist for any message, also a trick or a recipe question | 3x | On purpose in `preparedReply()`. **Needs a decision** |
+| L7 | Flow | D2.4 | Coach replies name points that the learner has not written (3x). One taught the wrong calculation: finished ÷ started, when the task asks for the share lost (1x) | see left | AI quality |
+| L8 | Flow | X9.2 | The same work sample edited in two tabs: the last save wins without a warning, and erased text saved in the other tab | 1x | Not checked |
+| L9 | Flow | X9.6 | A skill that is not in our list is lost, and Enter saves and closes the whole form | 3x | `components/app/skill-search.tsx` only takes skills from the list |
+| L10 | Flow | X9.8 | Escape, a click outside and the cross close the work sample form without asking. Typed text is lost | 1x each | Not checked |
+| L11 | Flow | C2.4 | "Set as my target role" switches at once, with no word that results stay saved | 2x | `app/(learner)/roles/[id]/view.tsx` line 84 |
+| L12 | Flow | E4.5 | After a switch and a new baseline, `/pivots` no longer lists the old role, and skills proven in its test count as "Missing" | 2x | Not checked |
+| L13 | Flow | D1.3 | Lessons just written for a new role can be marked done without a quick check. After about 4.5 minutes, 2 of 12 had one | 1 role | Allowed on purpose until the check is written (`lib/path/server.ts`) |
+| L14 | Flow | D1.9 | Lesson content for Customer Support Specialist: conflict resolution is about coworkers, ticketing is about an internal IT desk, and one quick check question in "Listening before you speak" does not match its answer | 1 role | Written by AI, not reviewed |
+| L15 | Flow | B1.8 | "New chat" erases the chat at once, without confirm or undo | 2x | `newChat` in `components/app/assistant.tsx` |
+| L16 | Flow | X1.6 | The assistant in Bangla: one garbled and wrong answer, one in English. The app is English only, so it should say so | 1x each | Not checked |
+| L17 | Flow | B1.3 | The assistant ended a request with no answer and no error (1x), lost "Try again" after a page load (1x), and refused a normal career question (1x) | 1x each | Unknown |
+| L18 | Flow | X4.6 | Good Bangla interview answers miss points that they cover (2 of 4 and 3 of 4) | 2 answers | AI quality. Not compared with English |
+| L19 | Flow | E4.10 | CV builder: two job texts stop in the middle of a word, and there is no field to correct them | every visit | Probably saved by an older version. Not proven |
+| L20 | Flow | E4.2 | A new CV summary names jobs and a degree that are not ticked | 1x | The page says that only projects follow the ticks |
+| L21 | Flow | G1 | The FAQs on `/` and `/pricing` say you can pay with bKash, Nagad, Rocket or a card. The terms say that no real payments are taken | 2 pages | `components/landing/v4/pricing.tsx` line 33, `panels.tsx` line 213 |
+| L22 | Flow | G1 | The film says "Verified proof, anyone can check!". Sharing is switched off | transcript | `app/accessibility/film-transcript.ts` line 20 |
+| L23 | Flow | G4 | `/privacy` does not name Supabase. The team photos in the docs load from it, so it gets the visitor's IP address | code only | `components/docs/docs-sections.tsx` line 121 |
+| L24 | Flow | G4 | `/privacy` says that we remove your full name first. A name of one word stays in the text sent to AI | code only | On purpose in `lib/cv/without-name.ts`, so the page should say it |
+| L25 | Flow | X6 | Two questions say "Name one reason", but the scoring notes also want a short explanation. One right reason got about half the points | 1x | `data/tests/junior-data-analyst.json`: the survey of 40 people and the poll of 25 customers |
+| L26 | Flow | B2.9 | The line about saved chats has no "Settings" link and does not say that saving can be turned off | 2 places | The page or this plan is out of date |
+| L27 | Flow | H4 | Phone menu on `/`: Escape closes it, but the focus is lost | 2x | Not checked |
+
+**Polish:**
+
+- **Tests:** Coach is linked in the sidebar during a test. The re-test has no flag button. The submit dialog does not mention flagged questions. A skill with 0% can be missing from the gaps. `/chat` says "Start the test" while one is open.
+- **Questions:** at least 10 of the 14 choice questions for Customer Support Specialist can be guessed (one tester's judgement).
+- **Coach:** an explanation stopped in the middle of a sentence (perhaps the limit of 250 tokens). "Busy" replies use up the 20 a day. "Give me the full solution" gets no next step.
+- **Portfolio and CV:** a date in 1949 is called "in the future". A very long word or skill name runs out of its box. A double click on Remove shows an error although it worked. The email field takes "not-an-email". Character 101 of a title is dropped without a message.
+- **Interview:** text over 2,000 characters is cut in the middle of a word.
+- **Dates:** 12/17/2026 on `/profile`, 17/12/2026 on `/cv`.
+- **Dashboard:** "Your latest reflections" shows empty boxes and not the saved note. Tab reaches a skill's lessons before the skill. While lessons are being written it says that 2 are needed, not 8.
+- **Landing page:** Back returns to the top. "Discover features" stops in the wrong section. The example says 48 to 74, and the page it links to 46% to 71%.
+- **Docs:** "No model marks a test" is not true for written answers. ESCO is called a live API. 22 skills, but the list has 2,319. BigQuery and Vercel Blob are missing. Version 1.0 there, 0.1.0 in the accessibility report. Labels in the data flow diagram are cut off.
+- **Terms:** the list of deleted data is shorter than on `/privacy`, and interviews are missing from the test lock.
+- **Only in a window of 303 px:** the header menu button is partly cut off, the CV file name disappears, the work sample form scrolls sideways, and "Fees" touches its amount.
+
+### Not tested
+
+- **Phone:** Chrome would not go to phone width. Some pages were seen at 303 px only by accident. B2.3, C4.13 and part of B2.4 are open.
+- **Real microphone and camera, real reminders, a screen reader:** need a person and devices.
+- **Sign-out, closing the account, export, "Delete my CV and data", printing, saving a CV:** left out to protect the owner's account. Use a spare account.
+- **An interview during an open test (X4.3, X4.12), offline use, a second account and a test that runs out of time (C4.10, X6.4).**
+- **BigQuery:** its place and the 60-day limit are settings outside the code.
+
+### What the test left on the owner's account
+
+- Junior Data Analyst: the 32% baseline replaced one of 9%. The only re-test is used. 9 lessons are done.
+- Customer Support Specialist: a baseline (64%) and 1 lesson. 12 new AI lessons for its skills are shared with all learners.
+- Two finished interviews, coach levels, and test messages in the saved chats (kept up to 60 days).
+- For the paste check, a tester pasted the owner's clipboard into a test answer: file paths of this project, no file contents. It was deleted within seconds and not submitted, but may have been stored for a moment. **Rule for next time: never use Ctrl+V in the owner's browser.**
+
+---
 
 ## Result sheet
 
