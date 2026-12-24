@@ -182,7 +182,8 @@ function addListedSkills(r: CvResult, text: string, list: Skill[]): CvResult {
   // Job skills whose words are in the CV but the model did not pick. Also unticked: the learner decides.
   const picked = new Set(skills.map((s) => s.id));
   const maybe = closestSkills(list.filter((s) => s.kind === "work"), text, 12, 0.5)
-    .filter((s) => !picked.has(s.id)).slice(0, 6)
+    // One line must support it: words from all over the CV made "2023 to present" proof of presenting to the public.
+    .filter((s) => !picked.has(s.id) && shareOfWords(s.name, quote(s.name)) >= 0.5).slice(0, 6)
     .map((s) => ({ id: s.id, evidence: safe(quote(s.name), 160), confidence: "low" as const }))
     .filter((s) => s.evidence);
   return { ...r, skills: [...checked, ...maybe] };

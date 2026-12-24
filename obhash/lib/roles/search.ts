@@ -95,6 +95,13 @@ function distance(a: string, b: string): number {
   return last[b.length];
 }
 
+/** How many letters two words share from the start */
+function sameStart(a: string, b: string): number {
+  let n = 0;
+  while (n < a.length && a[n] === b[n]) n++;
+  return n;
+}
+
 /** How many roles use each word */
 function wordCounts(roles: Searchable[]): Map<string, number> {
   const counts = new Map<string, number>();
@@ -114,14 +121,15 @@ function fixSpelling(roles: Searchable[], q: string): string | null {
   const fixed = q.split(" ").map((t) => {
     if (t.length < 4 || words.some((w) => w.startsWith(t))) return t;
     const allowed = t.length < 7 ? 1 : 2;
-    let best = t, bestDistance = allowed + 1;
+    let best = "", bestDistance = allowed + 1;
     for (const w of words) {
       if (Math.abs(w.length - t.length) > allowed) continue;
       const d = distance(t, w);
-      // The word more roles use wins a tie.
-      if (d < bestDistance || (d === bestDistance && d <= allowed && counts.get(w)! > (counts.get(best) ?? 0))) [best, bestDistance] = [w, d];
+      // A tie goes to the word that starts the same way ("softwer" is "software", not "sorter"), then to the one more roles use.
+      const start = sameStart(t, w) - sameStart(t, best);
+      if (d < bestDistance || (d === bestDistance && d <= allowed && (start > 0 || (start === 0 && counts.get(w)! > counts.get(best)!)))) [best, bestDistance] = [w, d];
     }
-    return best;
+    return best || t;
   }).join(" ");
   return fixed === q ? null : fixed;
 }
