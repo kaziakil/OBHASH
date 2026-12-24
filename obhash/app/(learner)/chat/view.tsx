@@ -6,10 +6,16 @@ import { Assistant } from "@/components/app/assistant";
 import { buttonVariants } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
 import { useNextStep, usePhases } from "@/lib/use-readiness";
+import { useLearnerStore } from "@/store/client/learner-store";
+import { useOpenTest } from "@/store/queries";
 
 /** Home: the chat is the main way to use OBHASH. A slim bar on top shows the 3 steps and one button for the current one. */
 export default function ChatHome() {
-  const next = useNextStep();
+  const step = useNextStep();
+  const roleId = useLearnerStore((s) => s.targetRoleId);
+  const open = useOpenTest().data;
+  const running = !!open && open.roleId === roleId;
+  const next = running ? { ...step, href: open.form === "A" ? "/assessment/check" : "/reassess" } : step;
 
   const current = usePhases().indexOf("now");
   const steps = ["Know your level", "Learn and practise", "Prove it and apply"];
@@ -42,7 +48,7 @@ export default function ChatHome() {
             ))}
           </ol>
           <Link href={next.href} className={cn(buttonVariants({ size: "sm" }), "gap-1.5")}>
-            {isTest ? "Start the test" : next.label}<ArrowRight aria-hidden />
+            {running ? "Continue your test" : isTest ? "Start the test" : next.label}<ArrowRight aria-hidden />
           </Link>
         </div>
       </div>

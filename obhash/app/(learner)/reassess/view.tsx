@@ -71,11 +71,11 @@ export default function ReassessPage() {
       </div>
     );
   }
-  if (baseline && targetRoleId && notYet === OLD_BASELINE) {
+  if (baseline && targetRoleId && (waitingTest.retake || notYet === OLD_BASELINE)) {
     return (
       <div>
-        <PageHeader eyebrow="Re-assessment" title="Take the baseline again" intro={notYet} />
-        <Link href="/assessment/check" onClick={() => setBaseline(null)} className={buttonVariants()}>Go to the baseline test</Link>
+        <PageHeader eyebrow="Re-assessment" title="Take the baseline again" intro={OLD_BASELINE} />
+        <Link href="/assessment/check" className={buttonVariants()}>Go to the baseline test</Link>
       </div>
     );
   }

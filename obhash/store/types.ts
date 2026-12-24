@@ -147,6 +147,8 @@ export type SubmitReply = { reply?: string } & ({ waiting: true } | (AssessmentR
 /** The learner's results by role, and the submitted tests that still wait for marks */
 export interface TestResults {
   waiting: { roleId: string; form: "A" | "B" }[];
+  /** Roles whose baseline has to be taken again before the re-test, because it was scored in an older way */
+  retake?: string[];
   results: Record<string, { baseline: AssessmentResult | null; reassessment: AssessmentResult | null }>;
 }
 

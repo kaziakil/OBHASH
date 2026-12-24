@@ -5,7 +5,7 @@ import { SAFE_REPLY } from "@/lib/ai/safety";
 import { auth } from "@/lib/auth/server";
 import { continueInBackground } from "@/lib/assessment/background";
 import { countedQuestions, nextUp, readyToServe } from "@/lib/assessment/blind-check";
-import { firstMarks, hasBaseline, markBaselineAgain, markSession, mayReplace, resultOf, waitingTests, type Marker } from "@/lib/assessment/mark";
+import { firstMarks, hasBaseline, markBaselineAgain, markSession, mayReplace, resultOf, staleBaselines, waitingTests, type Marker } from "@/lib/assessment/mark";
 import { mayStartRole, NEW_ROLES_MESSAGE } from "@/lib/assessment/limit";
 import { fullQuestions, testInfo, type StoredQuestion } from "@/lib/assessment/server";
 import { DURATION_MINUTES, EXTEND_MINUTES, FORM_SIZE, NO_BASELINE, OLD_BASELINE, type Form, type PrepStatus } from "@/lib/assessment/plan";
@@ -335,5 +335,6 @@ export async function testResults(): Promise<TestResults> {
   // First the waiting ones: a test marked between these two reads is then still named as waiting, and asked for again.
   const waiting = await waitingTests(who.learnerId);
   if (waiting.length) after(() => markWaiting(who));
-  return { waiting: waiting.map((t) => ({ roleId: t.roleId, form: t.form as Form })), results: await readResults(who.learnerId) };
+  const [results, retake] = await Promise.all([readResults(who.learnerId), staleBaselines(who.learnerId)]);
+  return { waiting: waiting.map((t) => ({ roleId: t.roleId, form: t.form as Form })), results, retake };
 }

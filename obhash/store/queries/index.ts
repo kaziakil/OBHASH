@@ -10,6 +10,7 @@ import {
   getAssessment, prepareAssessment, getCoach, getJobs, getOrders, getPath,
   answerLessonCheck, getNearRoles, getOpenTest, getRole, getSkills, getTestResults, searchRoles, getUplift, reportLesson, reportTestQuestion, rewriteSummary, saveLessonProgress, shareUplift, stopSharingUplift,
 } from "@/store/api";
+import { SCORING_VERSION } from "@/lib/scoring";
 import { useLearnerStore } from "@/store/client/learner-store";
 import { queryKeys } from "@/store/queries/keys";
 import type { LearningPath, PathModule, TestResults } from "@/store/types";
@@ -156,15 +157,17 @@ export function useResultSync(enabled: boolean) {
 /** Whether the baseline (A) or re-assessment (B) of this role is handed in but not marked yet */
 export function useWaitingTests(roleId: string | null) {
   const { data, isLoading } = useTestResults();
+  // The saved list can be a minute old: a baseline taken since then is never an old one.
+  const old = useLearnerStore((s) => !!s.baseline && (s.baseline.scoringVersion ?? 1) < SCORING_VERSION);
   const waiting = (data?.waiting ?? NONE).filter((t) => t.roleId === roleId);
-  return { A: waiting.some((t) => t.form === "A"), B: waiting.some((t) => t.form === "B"), loading: isLoading };
+  return { A: waiting.some((t) => t.form === "A"), B: waiting.some((t) => t.form === "B"), loading: isLoading, /** The baseline has to be taken again */ retake: old && !!roleId && !!data?.retake?.includes(roleId) };
 }
 /** Notes that a test was just handed in, so the next page knows it before it asks the server */
 export function useNoteWaiting() {
   const client = useQueryClient();
   const userId = useLearnerStore((s) => s.ownerUserId);
   return (roleId: string, form: "A" | "B") => client.setQueryData<TestResults>(queryKeys.testResults(userId), (d) => ({
-    results: d?.results ?? {}, waiting: [...(d?.waiting ?? []).filter((t) => t.roleId !== roleId || t.form !== form), { roleId, form }],
+    ...d, results: d?.results ?? {}, waiting: [...(d?.waiting ?? []).filter((t) => t.roleId !== roleId || t.form !== form), { roleId, form }],
   }));
 }
 /** A practice task for the coach; null when it is not available. Asked again on every visit, because help can be used on another device. */

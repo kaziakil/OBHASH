@@ -49,7 +49,7 @@ export default function IntegrityCheckPage() {
   if (role.data === null) return <ChooseRoleAgain />;
   if (waiting.A || waiting.B) return <BeingMarked eyebrow={role.data?.title} again={!waiting.B && !!baseline} />;
   // The menu always leads here, so show both tests once the first one is done.
-  if (baseline) {
+  if (baseline && !resume && !waiting.retake) {
     return (
       <div className="w-full">
         <PageHeader eyebrow={role.data?.title} title="Your tests" intro="You take two tests for your role: one before you learn and one after." />
@@ -75,6 +75,7 @@ export default function IntegrityCheckPage() {
         title="Integrity check"
         intro="Your score is only worth something if it is clearly your own work. Here is exactly what we check during the test. Nothing here fails you on its own; it is shown next to your score."
       />
+      {waiting.retake && !resume && <p className="mb-4 border border-primary/40 bg-primary/5 p-4 text-sm"><strong>Please take the baseline once more.</strong> Your first one ({baseline?.scorePct}%) was scored in an older way, so it can&rsquo;t be compared with your next test. Your finished lessons stay.</p>}
       <div role="status">{resume && <p className="mb-4 border border-primary bg-primary/5 p-4 text-sm">{openTest.data?.timeUp ? <><strong>The time for this test ran out while you were away.</strong> Your saved answers still count. The button below hands them in.</> : <><strong>Your test is still open and the clock may be running.</strong> Your answers so far are saved.</>}</p>}</div>
       <section aria-labelledby="rec" className="border bg-card">
         <h2 id="rec" className="border-b p-4 text-sm font-semibold">What we record</h2>

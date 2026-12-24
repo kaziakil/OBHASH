@@ -53,6 +53,8 @@ export function useNextStep() {
   if (waiting.A && !baseline) return { href: "/readiness", label: "See your readiness report", hint: "Your written answers are being checked" };
   if (waiting.B) return { href: "/uplift", label: "See your uplift report", hint: "Your written answers are being checked" };
   if (!baseline) return { href: "/assessment/check", label: "Take the baseline test", hint: "About 20 minutes, AI off" };
+  if (waiting.retake && !reassessment) return waiting.A ? { href: "/readiness", label: "See your readiness report", hint: "Your written answers are being checked" }
+    : { href: "/assessment/check", label: "Take the baseline test again", hint: "Your first one was scored in an older way" };
   if (!reassessment && path?.hasBaseline && !path.unlocked) {
     return done.length || path.modules.length
       ? { href: "/path", label: done.length ? "Continue your learning path" : "Start your learning path", hint: left ? `${done.length} of ${path.needed} lessons done before the re-assessment` : "Your last lessons are being written" }

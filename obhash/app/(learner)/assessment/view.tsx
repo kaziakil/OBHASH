@@ -14,7 +14,7 @@ import { BeingMarked, TestSafeReply } from "@/components/app/being-marked";
 import { SignInToTest } from "@/components/reassess/reassess-test";
 import { cn } from "@/lib/utils";
 import { useHydrated, useLearnerStore } from "@/store/client/learner-store";
-import { useNoteWaiting, useRole, useSkills, useTestSession, useWaitingTests } from "@/store/queries";
+import { useNoteWaiting, useOpenTest, useRole, useSkills, useTestSession, useWaitingTests } from "@/store/queries";
 
 const typeLabel = { mcq: "Multiple choice", short: "Short answer", practical: "Practical task" } as const;
 
@@ -27,11 +27,15 @@ export default function AssessmentPage() {
   const skills = useSkills();
   const waitingTest = useWaitingTests(targetRoleId);
   const noteWaiting = useNoteWaiting();
+  const openTest = useOpenTest();
+  // A saved baseline ends this page, except when it has to be taken again or that new test is already running (after a reload).
+  const running = openTest.data?.form === "A" && openTest.data.roleId === targetRoleId;
+  const mayTake = !baseline || waitingTest.retake || running;
   const [finished, setFinished] = useState(false);
   const [safeReply, setSafeReply] = useState("");
   const [confirm, setConfirm] = useState(false);
   const t = useTestSession({
-    roleId: targetRoleId, form: "A", enabled: hydrated && signedIn && !!targetRoleId && !baseline && !noSkills && !waitingTest.loading && !waitingTest.A,
+    roleId: targetRoleId, form: "A", enabled: hydrated && signedIn && !!targetRoleId && mayTake && !noSkills && !waitingTest.loading && !waitingTest.A,
     onResult: ({ reply, ...result }, timeUp) => {
       setFinished(true);
       if (result.waiting) noteWaiting(targetRoleId!, "A"); else if (result.saved) setBaseline(result); // not saved: an earlier baseline counts, and stays
@@ -50,7 +54,8 @@ export default function AssessmentPage() {
 
   if (safeReply) return <TestSafeReply text={safeReply} onContinue={() => router.push("/readiness")} />;
   if (waitingTest.A && !finished) return <BeingMarked eyebrow="Baseline test" />;
-  if (baseline && !finished) {
+  if (!mayTake && !finished && !t.session && (openTest.isPending || waitingTest.loading)) return <><PageHeader title="Baseline test" /><div role="status"><p className="text-sm text-muted-foreground">Loading the test…</p></div></>;
+  if (!mayTake && !finished && !t.session) {
     return (
       <div className="mx-auto max-w-xl border bg-card p-6">
         <h1 className="font-heading text-2xl font-semibold">You already took this</h1>
@@ -73,6 +78,7 @@ export default function AssessmentPage() {
   const skillName = (id: string) => skills.data?.find((s) => s.id === id)?.name ?? id;
   const unanswered = Array.from({ length: total }, (_, i) => i).filter((i) => !t.isAnswered(i)).length;
   const last = index >= total - 1;
+  const flagged = t.flagged.length;
   const writing = t.session.status === "generating";
   const mm = String(Math.floor(remainingMs / 60000)).padStart(2, "0");
   const ss = String(Math.floor((remainingMs % 60000) / 1000)).padStart(2, "0");
@@ -180,7 +186,7 @@ export default function AssessmentPage() {
           <DialogHeader>
             <DialogTitle>Submit your test?</DialogTitle>
             <DialogDescription>
-              {unanswered > 0 ? `You have ${unanswered} unanswered ${unanswered === 1 ? "question" : "questions"}, including any you haven't reached. They will score zero${waiting ? ", except the ones that are not written yet" : ""}.` : "All questions are answered."} You cannot change answers after submitting.
+              {unanswered > 0 ? `You have ${unanswered} unanswered ${unanswered === 1 ? "question" : "questions"}, including any you haven't reached. They will score zero${waiting ? ", except the ones that are not written yet" : ""}.` : "All questions are answered."}{flagged > 0 && ` You flagged ${flagged} ${flagged === 1 ? "question" : "questions"} for review.`} You cannot change answers after submitting.
             </DialogDescription>
           </DialogHeader>
           {t.error && <p role="alert" className="text-sm text-destructive">{t.error}</p>}

@@ -165,6 +165,14 @@ export async function hasBaseline(tx: Tx, learnerId: string, roleId: string): Pr
   return !!base && !base.stale;
 }
 
+/** Roles whose saved baseline can't be compared with a re-test any more, so it has to be taken again. Not once the re-test has started. */
+export async function staleBaselines(learnerId: string): Promise<string[]> {
+  const old = await db().testResult.findMany({ where: { learnerId, form: "A", scoringVersion: { lt: SCORING_VERSION } }, select: { roleId: true } });
+  const stale = await Promise.all(old.map(async ({ roleId }) =>
+    !(await db().testSession.count({ where: { learnerId, roleId, form: "B" } })) && !!(await savedBaseline(db(), learnerId, roleId))?.stale));
+  return old.filter((_, i) => stale[i]).map((o) => o.roleId);
+}
+
 /** Whether this sitting's result may take the place of a saved baseline: the same test marked again, or the baseline is stale */
 export async function mayReplace(s: { id: string; learnerId: string; roleId: string; form: string }): Promise<boolean> {
   const base = s.form === "A" ? await savedBaseline(db(), s.learnerId, s.roleId) : null;

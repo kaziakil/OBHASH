@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import Link from "next/link";
-import { Check } from "lucide-react";
+import { Check, Flag } from "lucide-react";
 import { Button, buttonVariants } from "@/components/ui/button";
 import { Textarea } from "@/components/ui/textarea";
 import {
@@ -105,6 +105,11 @@ export function ReassessTest({ test: t, skillName }: Props) {
           </>)}
           <div className="mt-6 flex flex-wrap justify-between gap-2">
             <Button variant="outline" onClick={() => void t.goTo(index - 1)} disabled={index === 0 || t.busy || scoring}>Previous</Button>
+            {q && !waiting && (
+              <Button variant="ghost" onClick={t.toggleFlag} aria-pressed={t.flagged.includes(index)}>
+                <Flag aria-hidden />{t.flagged.includes(index) ? "Flagged for review" : "Flag for review"}
+              </Button>
+            )}
             {index < total - 1 ? (
               <Button onClick={() => void t.next()} disabled={waiting || t.busy || scoring}>{blank ? "Skip" : "Next"}</Button>
             ) : (
@@ -122,7 +127,7 @@ export function ReassessTest({ test: t, skillName }: Props) {
                   type="button"
                   onClick={() => void t.goTo(i)}
                   disabled={i >= t.unlocked || t.busy || scoring}
-                  aria-label={`Question ${i + 1}${i >= t.unlocked ? ", not reached yet" : ""}${t.isAnswered(i) ? ", answered" : ""}`}
+                  aria-label={`Question ${i + 1}${i >= t.unlocked ? ", not reached yet" : ""}${t.isAnswered(i) ? ", answered" : ""}${t.flagged.includes(i) ? ", flagged" : ""}`}
                   aria-current={i === index ? "step" : undefined}
                   className={cn(
                     "relative h-8 border text-xs font-medium outline-none focus-visible:ring-3 focus-visible:ring-ring/50 disabled:opacity-40",
@@ -132,10 +137,11 @@ export function ReassessTest({ test: t, skillName }: Props) {
                 >
                   {i + 1}
                   {t.isAnswered(i) && <Check className="absolute bottom-0.5 right-0.5 size-2.5 text-primary" strokeWidth={3.5} aria-hidden />}
+                  {t.flagged.includes(i) && <span className="absolute right-0.5 top-0.5 size-1.5 rounded-full bg-amber-700" aria-hidden />}
                 </button>
               ))}
             </div>
-            <p className="mt-2 text-xs text-muted-foreground">A tick means answered.</p>
+            <p className="mt-2 text-xs text-muted-foreground">A tick means answered, a dot means flagged.</p>
           </nav>
           <Button variant="outline" className="w-full" onClick={() => setConfirmOpen(true)} disabled={scoring || (waiting && t.session?.status !== "failed")}>Submit test</Button>
           {t.error && !confirmOpen && <p role="alert" className="text-xs text-destructive">{t.error}</p>}
@@ -149,7 +155,7 @@ export function ReassessTest({ test: t, skillName }: Props) {
           <DialogHeader>
             <DialogTitle>Submit your re-assessment?</DialogTitle>
             <DialogDescription>
-              You answered {answeredCount} of {total} questions. Unanswered ones score zero. You cannot change answers after submitting.
+              You answered {answeredCount} of {total} questions. Unanswered ones score zero.{t.flagged.length > 0 && ` You flagged ${t.flagged.length} ${t.flagged.length === 1 ? "question" : "questions"} for review.`} You cannot change answers after submitting.
             </DialogDescription>
           </DialogHeader>
           {t.error && <p role="alert" className="text-sm text-destructive">{t.error}</p>}

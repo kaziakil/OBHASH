@@ -8,13 +8,14 @@ import { NotOnPath, weeksOf, WritingStatus } from "@/components/path/path-status
 import { Button, buttonVariants } from "@/components/ui/button";
 import { PageHeader, Stat } from "@/components/app/ui-bits";
 import { useHydrated, useLearnerStore } from "@/store/client/learner-store";
-import { usePath, useRole } from "@/store/queries";
+import { usePath, useRole, useWaitingTests } from "@/store/queries";
 
 export default function PathPage() {
   const hydrated = useHydrated();
   const router = useRouter();
   const { targetRoleId, baseline, reassessment, setBaseline, hadOldPath, dismissOldPath } = useLearnerStore();
   const role = useRole(targetRoleId ?? "");
+  const { retake } = useWaitingTests(targetRoleId);
   const query = usePath(targetRoleId ?? "", true);
 
   if (!hydrated) return null;
@@ -77,17 +78,20 @@ export default function PathPage() {
           : modules.length ? "Open a lesson, read it, then answer its quick check. Start at the top: your biggest gap comes first." : undefined}
         actions={reassessment
           ? <Link href="/uplift" className={buttonVariants()}>See my uplift report</Link>
+          : retake
+          ? <Link href="/assessment/check" className={buttonVariants()}>Take the baseline again</Link>
           : unlocked
           ? <Link href="/reassess" className={buttonVariants()}>Take the re-assessment</Link>
           : <Button disabled>Take the re-assessment</Button>}
       />
+      {retake && !reassessment && <p className="-mt-3 mb-4 text-sm text-muted-foreground">Your baseline was scored in an older way. Take it once more before the re-assessment. Your finished lessons stay.</p>}
       {!unlocked && modules.length > 0 && (
         <p className="-mt-3 mb-4 text-sm text-muted-foreground">
           {left > 0 && `Finish ${left} more ${left === 1 ? "lesson" : "lessons"} to open the re-assessment (${needed} of ${modules.length} needed).`}
           {waiting && " It opens after all your lessons are written."}
         </p>
       )}
-      {unlocked && !reassessment && done < modules.length && (
+      {unlocked && !retake && !reassessment && done < modules.length && (
         <p className="-mt-3 mb-4 text-sm text-muted-foreground">The re-assessment is open. You can take it only once, so finish your other {modules.length - done === 1 ? "lesson" : `${modules.length - done} lessons`} first if you have time.</p>
       )}
       {hadOldPath && (
