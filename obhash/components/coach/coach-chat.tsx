@@ -94,6 +94,9 @@ export function CoachChat({ task, onFailed }: { task: CoachTask; onFailed: () =>
             </ol>
             {/* Read out once, when the reply is complete */}
             <p role="status" className="sr-only">{busy ? "The coach is writing." : !error && partial ? `Coach: ${textOf(last)}` : ""}</p>
+            {!busy && !error && last?.metadata?.kind === "coach" && last.metadata.prepared && last.metadata.level === "question" && !!usage.left && (
+              <p className="mx-4 mb-4 text-sm"><button type="button" onClick={() => void regenerate()} className="text-primary underline underline-offset-2">Send my answer to the AI again</button></p>
+            )}
             {error && (
               <p role="alert" className="mx-4 mb-4 border border-destructive/40 p-3 text-sm">
                 {errorText(error.message, partial)}{" "}
