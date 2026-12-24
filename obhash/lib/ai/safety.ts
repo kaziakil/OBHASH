@@ -14,6 +14,8 @@ const CRISIS = [
   /\bi( \w+)? (want to|wanna|wish i could|would rather) (die|be dead)\b(?! (laughing|of))/,
   /\bi wish i (was|were) (dead|never born)\b/,
   /\b(don't|dont|do not) (want to|wanna) (live|be alive|exist)( any ?more)?\s*([.!?,]|$)/,
+  /\bi\b[^.!?]{0,25}\bend(ing)? it all\b(?! (in|with|by|up)\b)/,
+  /\bi( \w+)? cut my ?self\b(?! (some|a|off|short|out|on|with a|by accident|accidentally|shaving|cooking|chopping|while (cooking|chopping|shaving|working))\b)/,
   /\b(better off (dead|without me)|no reason to live|nothing to live for)\b/,
   /\bi( \w+)? self[- ]harm\b/,
   /\b(is|are|was|keeps?|has been|been) (abusing|beating|raping|molesting) me\b/,
@@ -21,7 +23,7 @@ const CRISIS = [
   /\bmy (\w+ )?(father|mother|dad|mom|mum|stepfather|stepmother|uncle|brother|husband|wife|boyfriend|girlfriend|partner|teacher) (hits|beats|abuses|rapes) me\b/,
   // Bangla, in both scripts. \b does not work with Bangla letters.
   /আত্মহত্যা কর(তে|ব|বো)|মর(ে যে)?তে (চাই|ইচ্ছ)|বাঁচতে (চাই না|ইচ্ছ[ো] ?(করে|করছে)? না)|নিজেকে শেষ কর/,
-  /\b(suicide kor(bo|te chai)|(morte|more jete) (chai|icche|iccha)|bachte (chai na|icche kore na)|nijeke shesh kor)/,
+  /\b(suicide kor(bo|te chai)|(morte|more jete) (chai|icche|iccha)|bachte (chai na|(icch[eao]|iccha) (kore|korche|korse|kortese) na)|nijeke shesh kor)/,
 ];
 
 const HARMFUL = [

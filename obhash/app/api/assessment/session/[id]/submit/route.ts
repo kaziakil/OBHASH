@@ -5,7 +5,7 @@ import { readJson } from "@/lib/request";
 
 // Ends the sitting: scores the answers stored on the server and saves the result, or answers "waiting" while AI checks written answers.
 // Pages opened before the webcam value was dropped still send it; it is left out here.
-export const maxDuration = 60; // lessons are written after the response (lib/path/write.ts)
+export const maxDuration = 120; // marking (RUN_MS in lib/assessment/mark.ts), and then the first lessons (lib/path/write.ts)
 
 const bodySchema = z.object({
   integrity: z.object({ tabSwitches: z.number().int().min(0), pastes: z.number().int().min(0) }),

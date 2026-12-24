@@ -3,7 +3,7 @@ import { errorResponse, headers, HttpError, testResults } from "@/lib/assessment
 
 // The learner's test results, and which submitted tests still wait for AI to check written answers. A page that waits asks
 // again every few seconds, and each time marking is tried again after the response, unless a run is already on it.
-export const maxDuration = 60; // RUN_MS in lib/assessment/mark.ts stays below this
+export const maxDuration = 120; // marking (RUN_MS in lib/assessment/mark.ts), and then the first lessons (lib/path/write.ts)
 
 export async function GET() {
   await connection();

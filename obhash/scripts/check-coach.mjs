@@ -133,7 +133,7 @@ test("a reply with the solution never leaves the server, and it counts", async (
 test("an explanation without the example's data is replaced by the example", async () => {
   const { text: example } = tasks["data-visualization"].example;
   const got = await run(says("A share compares a part with the whole. Bars start at zero."), { level: "explain" });
-  assert.ok(got.prepared && got.text.includes(example));
+  assert.ok(got.prepared && got.text.includes(example) && got.left === 16, "and it does not count");
   assert.ok(usesExample(example, example) && !usesExample("Only words.", example) && usesExample("Only words.", "No numbers here."));
 });
 test("sentences with numbers the model worked out are taken out", () => {
@@ -142,6 +142,7 @@ test("sentences with numbers the model worked out are taken out", () => {
   assert.equal(cut("Not quite. Writing started with 40, so 36 finished. The share is 90%. Which course has the smallest share?"), "Not quite. Writing started with 40, so 36 finished. Which course has the smallest share?"); // 36 is in the table
   assert.equal(cut("Yes, 55% is right for Design. Which course comes next?", "I got 55% for design"), "Yes, 55% is right for Design. Which course comes next?");
   assert.equal(cut("Not quite. The share is 90%."), null);
+  assert.equal(withoutResults("Next, divide by the number who started. That gives 90.", known(t), false), "Next, divide by the number who started.");
   assert.equal(cut("Check 3 things.\n\nWhat does the team ask?"), "Check 3 things.\n\nWhat does the team ask?");
 });
 test("the hint is not in the prompt that judges an answer", () => {
@@ -176,7 +177,7 @@ test("a database error while giving back does not spoil the answer", async (t) =
   assert.equal(got.left, 15);
 });
 test("a learner who left gets nothing and the message stays counted", async () => {
-  assert.deepEqual(await run(says("Good."), { signal: AbortSignal.abort() }), { text: "", prepared: undefined, left: undefined, count: 5, logs: "", error: false });
+  assert.deepEqual(await run(says("Good."), { signal: AbortSignal.abort() }), { text: "", prepared: undefined, left: undefined, count: 4, logs: "", error: false });
   const leaving = new AbortController();
   const slow = new MockLanguageModelV4({ doStream: async ({ abortSignal }) => { setTimeout(() => leaving.abort(), 10); return new Promise((_, no) => abortSignal.addEventListener("abort", () => no(abortSignal.reason))); } });
   const got = await run(slow, { signal: leaving.signal });

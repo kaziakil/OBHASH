@@ -49,7 +49,10 @@ export function coachReply(lesson: CoachLesson, turn: Turn, messages: ModelMessa
   const { level, usage, useAi, early } = turn;
   return respond(async (send, info) => {
     const model = useAi && !signal.aborted ? await pickModel(MODELS, SLOT_WAIT_MS) : null;
-    if (signal.aborted) return; // the learner left during the wait: no AI call
+    if (signal.aborted) { // the learner left during the wait: no AI call, so it does not count
+      if (useAi) await giveBack(turn);
+      return;
+    }
     const answer: { text: string } | NoReply = model ? await fromAi(model) : useAi ? "busy" : "off";
     if (signal.aborted) return;
     const prepared = typeof answer === "string";
@@ -95,12 +98,12 @@ export function coachReply(lesson: CoachLesson, turn: Turn, messages: ModelMessa
       const said = cleanReply(facts.finishReason === "length" ? fullSentences(raw) : raw.trim());
       // The learner's own words count as known: saying their right result back to them gives nothing away.
       const known = [lesson.title, lesson.practice, lesson.steps.question, lesson.steps.hint, lesson.example?.text ?? "", ...messages.flatMap((m) => (m.role === "user" && typeof m.content === "string" ? [m.content] : []))];
-      const text = level === "explain" ? said : withoutResults(said, known);
+      const text = level === "explain" ? said : withoutResults(said, known, level === "question");
       // An explanation without the example's data is only general talk: the example itself helps more.
       const general = level === "explain" && !!lesson.example && !usesExample(said, lesson.example.text);
-      const refused = !error && !!said && (!text || general || leakedSolution(text, lesson.solution, known) !== null);
-      logAiRequest({ ...call, ...facts, ...(left ? {} : { error }), status: left ? "aborted" : error ? "error" : text && !refused ? "ok" : "unusable" });
-      return refused ? "refused" : error || !text ? "busy" : { text };
+      const refused = !error && !!said && (!text || leakedSolution(text, lesson.solution, known) !== null);
+      logAiRequest({ ...call, ...facts, ...(left ? {} : { error }), status: left ? "aborted" : error ? "error" : text && !refused && !general ? "ok" : "unusable" });
+      return refused ? "refused" : error || !text || general ? "busy" : { text };
     }
   });
 }

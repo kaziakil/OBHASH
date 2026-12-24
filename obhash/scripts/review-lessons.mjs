@@ -41,6 +41,9 @@ try {
     console.log(rowCount ? `Saved: ${command}.` : "No such lesson.");
   } else if (command === "recheck" && id) {
     // Who passed the old check keeps the lesson done. Until the new one is there, others can mark the lesson done without it.
+    // A run that is writing now holds its draft in memory and would save it over this change. Its lease is about a minute, a rest is longer.
+    const busy = await client.query(`SELECT 1 FROM "LessonPrep" p JOIN "Lesson" l ON l."skillId" = p."skillId" WHERE l."id" = $1 AND p."quizAfter" > now() AND p."quizAfter" < now() + interval '70 seconds'`, [id]);
+    if (busy.rowCount) throw new Error("A quick check for this skill is being written now. Try again in a minute.");
     await client.query("BEGIN");
     const { rows } = await client.query(`UPDATE "Lesson" SET "quiz" = NULL WHERE "id" = $1 AND "status" = 'published' RETURNING "skillId"`, [id]);
     // The skill gets its tries back. A draft may hold the same bad question, so it goes too.

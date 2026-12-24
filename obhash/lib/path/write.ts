@@ -80,10 +80,12 @@ async function claim(skillId: string): Promise<boolean> {
   });
 }
 
+/** AI slots left for learners who wait for a score: every baseline starts lessons for several skills at once */
+const KEEP_FREE = 1;
 type Outcome = "saved" | "busy" | "unusable";
 
 async function writeSet(skill: { id: string; name: string; aliases: string[] }): Promise<Outcome> {
-  const model = await pickModel(MODELS, SLOT_WAIT_MS);
+  const model = await pickModel(MODELS, SLOT_WAIT_MS, KEEP_FREE);
   if (!model) return "busy";
   // The skill's name only: no learner data and no role, because every learner shares these lessons.
   const prompt = `Skill: ${skill.name}${skill.aliases.length ? `\nAlso called: ${skill.aliases.slice(0, 6).join("; ")}` : ""}

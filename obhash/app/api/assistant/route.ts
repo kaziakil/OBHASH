@@ -22,6 +22,7 @@ export const maxDuration = 30;
 // Only Nemotron: in QA the backup, Flint, mostly ran out of time or tokens, so learners waited half a minute for nothing.
 const MODELS = [NEMOTRON] as const;
 const SLOT_WAIT_MS = 3_000;
+const REPLY_MS = 24_000;
 
 // Sent with every message, so every word costs tokens. Keep it tight; the page list lives in the navigate tool's enum.
 const SYSTEM = `You are OBHASH Assistant, the learner's guide inside OBHASH SkillBridge (skill gaps for a target job, free learning path, coach, AI-free tests). Many learners are beginners: very simple words, one step at a time, under 80 words, simple Markdown.
@@ -76,7 +77,8 @@ const MAX_BODY_BYTES = 64_000;
 const MAX_MESSAGES = 12; // recent turns are enough; older ones cost tokens on every request
 const MAX_TEXT = 2_000;
 
-const clean = (max: number) => z.string().max(max).transform((s) => s.replace(/[\u0000-\u001f\u007f]/g, " ").trim());
+/** Longer text is cut, not refused: many skill names are over 60 characters, and a refused request leaves the learner without any answer */
+const clean = (max: number) => z.string().max(2_000).transform((s) => s.replace(/[\u0000-\u001f\u007f]/g, " ").trim().slice(0, max));
 
 // Pages opened before the learner's name was removed still send `name`; it is dropped here and never reaches the model.
 const contextSchema = z.object({
@@ -114,6 +116,9 @@ const messageSchema = z.object({
 }).passthrough();
 const bodySchema = z.object({ messages: z.array(messageSchema).min(1).max(200), context: contextSchema });
 
+/** Only the newest message, read before any other check: someone in danger must get the helplines whatever else is wrong with the request */
+const newestSchema = z.object({ messages: z.array(z.unknown()).min(1).transform((m) => m.at(-1)).pipe(messageSchema) });
+
 /** The learner context as short lines instead of JSON: about a third of the tokens. */
 function contextText(c: z.infer<typeof contextSchema>, allModules: boolean) {
   const on = (v: boolean) => (v ? "on" : "off");
@@ -138,7 +143,7 @@ function contextText(c: z.infer<typeof contextSchema>, allModules: boolean) {
 const tooLong = (m: z.infer<typeof messageSchema>) =>
   m.parts.some((p) => p.type === "text" && typeof p.text === "string" && p.text.length > MAX_TEXT);
 
-/* ---------- light per-client rate limit (per server instance) ---------- */
+/* ---------- light rate limit for each learner (per server instance) ---------- */
 
 const WINDOW_MS = 60_000;
 const LIMIT = 20;
@@ -230,6 +235,12 @@ function watchReply<T extends ToolSet>(stream: ReadableStream<TextStreamPart<T>>
           if (part.invalid) seen.error ??= part.error;
           else acted = true;
         } else if (part.type === "error") failedWith(part.error);
+        // Our time limit, not the learner: say so, or the reply just stops
+        else if (part.type === "abort" && !signal.aborted) {
+          const late = Object.assign(new Error("no reply in time"), { name: "Timeout" });
+          failedWith(late);
+          return ctl.enqueue({ type: "error", error: late });
+        }
         // A model can spend all its words thinking and say nothing. Without this the learner's question just sits there.
         else if (part.type === "finish" && !seen.reply.trim() && !acted && !seen.error) ctl.enqueue({ type: "error", error: new Error("empty reply") });
         else if (part.type === "finish-step") {
@@ -276,18 +287,19 @@ const textOf = (m: z.infer<typeof messageSchema> | undefined) => (m?.parts ?? []
 const fail = (error: string, status: number) => Response.json({ error }, { status });
 
 export async function POST(req: Request) {
-  if (!process.env.AI_GATEWAY_API_KEY && !process.env.VERCEL_OIDC_TOKEN) {
-    return fail("The assistant is not configured. Set AI_GATEWAY_API_KEY.", 503);
-  }
-
-  const ip = req.headers.get("x-forwarded-for")?.split(",")[0]?.trim() || req.headers.get("x-real-ip") || "local";
-  if (limited(ip)) return fail("Too many messages. Wait a minute and try again.", 429);
-
   const raw = await req.text();
   if (raw.length > MAX_BODY_BYTES) return fail("Request too large.", 413);
 
   let json: unknown;
   try { json = JSON.parse(raw); } catch { return fail("Invalid request.", 400); }
+  // First of all: this reply holds no help with a test and no data, and the message is neither sent to an AI nor saved.
+  const newest = newestSchema.safeParse(json).data?.messages;
+  const concern = newest?.role === "user" ? concernIn(textOf(newest)) : null;
+  if (concern) return say(SAFE_REPLY[concern]);
+
+  if (!process.env.AI_GATEWAY_API_KEY && !process.env.VERCEL_OIDC_TOKEN) {
+    return fail("The assistant is not configured. Set AI_GATEWAY_API_KEY.", 503);
+  }
   const parsed = bodySchema.safeParse(json);
   if (!parsed.success) {
     console.warn("[assistant] rejected request:", parsed.error.issues.map((i) => `${i.path.join(".")}: ${i.message}`).join("; "));
@@ -300,12 +312,8 @@ export async function POST(req: Request) {
 
   const who = await requireLearner(req.headers.get("x-age-confirmed") === "yes");
   if (who instanceof Response) return who;
-
-  // Before the test lock: this reply holds no help with a test, and someone in danger must always get it.
-  // The message is neither sent to an AI nor saved.
-  const newest = messages.at(-1);
-  const concern = newest?.role === "user" ? concernIn(textOf(newest)) : null;
-  if (concern) return say(SAFE_REPLY[concern]);
+  // For each learner: a whole class can share one internet address.
+  if (limited(who.userId)) return fail("Too many messages. Wait a minute and try again.", 429);
 
   // The page name comes from the browser and could be faked, so the server also looks for an open test itself.
   let testOpen = isExamRoute(context.page);
@@ -374,8 +382,8 @@ export async function POST(req: Request) {
   const startedAt = Date.now();
   const result = streamText({
     model,
-    // Stops the AI call when the learner leaves or presses Stop.
-    abortSignal: req.signal,
+    // Stops the AI call when the learner leaves or presses Stop, and before the function itself is stopped (maxDuration).
+    abortSignal: AbortSignal.any([req.signal, AbortSignal.timeout(REPLY_MS)]),
     system: `${SYSTEM}\n\n<about>${ABOUT}</about>\n<page>${PAGE_GUIDE[context.page] ?? "Another app page."}</page>\n${glossary ? `<glossary>${GLOSSARY}</glossary>\n` : ""}${roleInfo ? `<roles>${ROLES}</roles>\n` : ""}\n<test>${testText(context)}</test>\n<context>\n${contextText(context, allModules)}\n</context>\nReply in simple words, in at most 80 words.`,
     // The default handler would log the whole error, with the messages in it.
     onError: ({ error }) => logAiError("[assistant]", error),

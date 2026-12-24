@@ -29,15 +29,15 @@ const holds = (set: Set<number>, n: number) => set.has(n) || (n < 1 && set.has(r
 
 /**
  * Takes out sentences with a number that is neither in the task nor from the learner: the model worked it out for them.
- * Up to 10 is left alone, as in "check 3 things". Null when no question or advice is left.
+ * Up to 10 is left alone, as in "check 3 things". Null when too little is left, or no question where one is needed.
  */
-export function withoutResults(reply: string, known: readonly string[]): string | null {
+export function withoutResults(reply: string, known: readonly string[], needsQuestion = true): string | null {
   const seen = known.join("\n");
   const open = new Set([...numbersIn(seen), ...numbersIn(seen.replaceAll(",", " "))]);
   const mine = (s: string) => numbersIn(s).some((n) => n > 10 && !holds(open, n));
   if (!mine(reply)) return reply;
   const left = reply.split(/(?<=[.!?\u0964]["'\u201d\u2019)]*)(\s+)/).reduce((out, part, i, all) => (i % 2 || mine(part) ? out : out + (out && all[i - 1]) + part), "").trim();
-  return left.length >= 25 && left.includes("?") ? left : null;
+  return left.length >= 25 && (!needsQuestion || left.includes("?")) ? left : null;
 }
 
 /** Whether an explanation really uses the lesson's example: at least two of its numbers, or all when it has fewer */

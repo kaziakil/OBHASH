@@ -25,7 +25,7 @@ import type { AssessmentAnswers, AssessmentResult, Question } from "@/store/type
 
 /** Only this one. The other free model (Flint) mostly timed out, also as a fallback, so a test waits for a free slot instead. */
 const MODEL = NEMOTRON;
-/** One run has to end within maxDuration (60 seconds) of the routes that start it */
+/** One run. The routes that start it allow 120 seconds, because the first lessons are written after it */
 const RUN_MS = 50_000;
 const REQUEST_MS = 30_000;
 /** Requests one run may send: the free models are shared by the whole app */
