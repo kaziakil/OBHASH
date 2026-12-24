@@ -4,6 +4,7 @@ import { fullQuestions } from "@/lib/assessment/server";
 import { cvFolder } from "@/lib/cv/file-owner";
 import { storageConfigured } from "@/lib/cv/storage";
 import { db } from "@/lib/prisma";
+import type { ScoreSheet } from "@/lib/scoring";
 import type { Question } from "@/store/types";
 
 type SessionUser = { id: string; name: string; email: string; emailVerified: boolean; image?: string | null; createdAt: Date | string };
@@ -24,7 +25,7 @@ export async function exportAccount(user: SessionUser) {
       include: {
         skills: { omit: { learnerId: true }, orderBy: { position: "asc" } },
         testResults: { omit: { learnerId: true }, orderBy: { takenAt: "asc" } },
-        testSessions: { omit: { learnerId: true }, orderBy: { startedAt: "asc" } },
+        testSessions: { omit: { learnerId: true, markAfter: true, markTries: true }, orderBy: { startedAt: "asc" } },
         reminder: { omit: { learnerId: true } },
         portfolio: { omit: { learnerId: true, importKey: true }, orderBy: { doneOn: "asc" } },
         lessonProgress: { omit: { learnerId: true }, include: { lesson: { select: { title: true } } }, orderBy: { updatedAt: "asc" } },
@@ -50,6 +51,8 @@ export async function exportAccount(user: SessionUser) {
   const roles = [...new Set(testResults.map((r) => r.roleId))];
   const forms = new Map(await Promise.all(roles.map(async (id) => [id, await fullQuestions(id)] as const)));
   const results = testResults.map((r) => ({ ...r, answersInWords: inWords(forms.get(r.roleId)?.[r.form as "A" | "B"] ?? [], r.answers as Record<string, string | number>) }));
+  // The full sheet would show which multiple-choice answers were right, so only the written answers are listed.
+  const sessions = testSessions.map(({ sheet, ...s }) => ({ ...s, writtenAnswerMarks: writtenMarks(sheet as ScoreSheet | null) }));
   const saved = (row?.cvFile as { pathname: string } | null)?.pathname ?? null;
   // The file list is the only part that needs storage: when that is down, the rest can still be downloaded.
   const files = await cvFiles(user.id, saved).catch((e) => {
@@ -62,7 +65,7 @@ export async function exportAccount(user: SessionUser) {
   };
   return {
     signIn: { id: user.id, name: user.name, email: user.email, photo: user.image ?? null, createdAt: user.createdAt },
-    profile: row && profile, skills, testResults: results, testSessions, reminder, reminderDevices: pushDevices,
+    profile: row && profile, skills, testResults: results, testSessions: sessions, reminder, reminderDevices: pushDevices,
     portfolio, lessonProgress, coachUses, interviews, upliftReports, contactMessages, aiRequests, storedCvFiles: files,
   };
 }
@@ -72,6 +75,12 @@ const expired = (table: string) => {
   const [, y, m, d] = /(\d{4})(\d\d)(\d\d)$/.exec(table) ?? [];
   return Date.now() > Date.UTC(+y, +m - 1, +d + 61);
 };
+
+/** For each written answer: how many of the points it covers, or that it was left out of the score or still waits */
+type WrittenMark = { question: string; pointsCovered?: number; pointsPossible?: number; leftOutOfScore?: true; waiting?: true };
+const writtenMarks = (sheet: ScoreSheet | null) => Object.entries(sheet ?? {}).flatMap(([question, r]): WrittenMark[] =>
+  r.out ? [{ question, leftOutOfScore: true }] : r.share === null ? [{ question, waiting: true }]
+    : r.met ? [{ question, pointsCovered: r.met.filter(Boolean).length, pointsPossible: r.met.length }] : []);
 
 const inWords = (questions: Question[], answers: Record<string, string | number>) =>
   questions.filter((q) => String(answers[q.id] ?? "").trim()).map((q) => {

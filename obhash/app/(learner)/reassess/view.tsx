@@ -5,14 +5,15 @@ import { useRouter } from "next/navigation";
 import { useQueryClient } from "@tanstack/react-query";
 import { useMemo, useState } from "react";
 import { PageHeader, Stat } from "@/components/app/ui-bits";
-import { EXTEND_MINUTES, NO_BASELINE } from "@/lib/assessment/plan";
+import { EXTEND_MINUTES, NO_BASELINE, OLD_BASELINE } from "@/lib/assessment/plan";
+import { BeingMarked, TestSafeReply } from "@/components/app/being-marked";
 import { MissingContent } from "@/components/app/test-being-prepared";
 import { ReassessTest, SignInToTest } from "@/components/reassess/reassess-test";
 import { buttonVariants } from "@/components/ui/button";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
 import { bothTestsDone } from "@/lib/uplift/shared";
 import { useHydrated, useLearnerStore } from "@/store/client/learner-store";
-import { useAssessment, useOpenTest, usePathProgress, useRole, useSkills, useTestSession } from "@/store/queries";
+import { useAssessment, useNoteWaiting, useOpenTest, usePathProgress, useRole, useSkills, useTestSession, useWaitingTests } from "@/store/queries";
 import { queryKeys } from "@/store/queries/keys";
 
 export default function ReassessPage() {
@@ -27,13 +28,16 @@ export default function ReassessPage() {
   const openTest = useOpenTest();
   const [started, setStarted] = useState(false);
   const [finished, setFinished] = useState(false);
+  const [safeReply, setSafeReply] = useState("");
+  const waitingTest = useWaitingTests(targetRoleId);
+  const noteWaiting = useNoteWaiting();
   const test = useTestSession({
     roleId: targetRoleId, form: "B", enabled: started && signedIn,
-    onResult: (result) => {
+    onResult: ({ reply, ...result }) => {
       setFinished(true);
-      setReassessment(result);
+      if (result.waiting) noteWaiting(targetRoleId!, "B"); else setReassessment(result);
       void client.invalidateQueries({ queryKey: queryKeys.uplift(targetRoleId ?? "") });
-      router.push("/uplift");
+      if (reply) setSafeReply(reply); else router.push("/uplift");
     },
   });
 
@@ -44,6 +48,9 @@ export default function ReassessPage() {
 
   if (!hydrated) return null;
   if (!signedIn || test.blocked?.status === 401) return <SignInToTest eyebrow="Re-assessment" />;
+  if (safeReply) return <TestSafeReply text={safeReply} onContinue={() => router.push("/uplift")} />;
+  if (waitingTest.B && !finished) return <BeingMarked eyebrow="Re-assessment" />;
+  if (!baseline && waitingTest.A) return <BeingMarked eyebrow="Baseline test" />;
   // One re-test per role: the server answers 409 to a second one. While this page is leaving for the report, keep the test on screen.
   if ((bothTestsDone(baseline, reassessment) && !finished) || test.blocked?.status === 409) {
     return (
@@ -60,6 +67,14 @@ export default function ReassessPage() {
     return (
       <div>
         <PageHeader eyebrow="Re-assessment" title="Take the baseline again" intro="Your baseline result is only in this browser, not in your account. Take the baseline once more, then you can start the re-assessment." />
+        <Link href="/assessment/check" onClick={() => setBaseline(null)} className={buttonVariants()}>Go to the baseline test</Link>
+      </div>
+    );
+  }
+  if (baseline && targetRoleId && notYet === OLD_BASELINE) {
+    return (
+      <div>
+        <PageHeader eyebrow="Re-assessment" title="Take the baseline again" intro={notYet} />
         <Link href="/assessment/check" onClick={() => setBaseline(null)} className={buttonVariants()}>Go to the baseline test</Link>
       </div>
     );

@@ -20,6 +20,8 @@ export default function DashboardPage() {
   const r = useReadiness();
   const states = usePhases();
   // After the re-assessment the newer score counts, as on the uplift report.
+  // The older one is shown beside it only when both were scored in the same way.
+  const comparable = (baseline?.scoringVersion ?? 1) === (reassessment?.scoringVersion ?? 1);
   const retest = r.score !== null && reassessment ? readiness(r.cv, reassessment.scorePct) : null;
   const { path, loading: pathLoading, done, minutes } = usePathProgress(targetRoleId ?? "");
   const save = useLessonProgress();
@@ -69,7 +71,7 @@ export default function DashboardPage() {
               </section>
 
               <div className="grid grid-cols-2 gap-3">
-                <Stat label="Readiness" value={retest ?? r.score ?? "Not yet"} note={r.score === null ? (r.role && !r.role.hasTest ? "Test being prepared" : "Take the baseline test") : retest === null ? "From your baseline test" : `It was ${r.score} at your baseline test`} />
+                <Stat label="Readiness" value={retest ?? r.score ?? "Not yet"} note={r.score === null ? (r.role && !r.role.hasTest ? "Test being prepared" : "Take the baseline test") : retest === null ? "From your baseline test" : comparable ? `It was ${r.score} at your baseline test` : "From your re-assessment"} />
                 <Stat label="Lessons done" value={modules.length ? `${done.length} / ${modules.length}` : "–"} />
                 <Stat label="Time spent" value={`${total.toFixed(1)} h`} />
                 <Stat label="Weeks in plan" value={weeks || "–"} />

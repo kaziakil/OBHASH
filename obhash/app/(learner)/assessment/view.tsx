@@ -10,10 +10,11 @@ import { Textarea } from "@/components/ui/textarea";
 import { PageHeader } from "@/components/app/ui-bits";
 import { QuestionTitle, TimeWarning } from "@/components/app/test-a11y";
 import { MissingContent, QuestionBeingWritten } from "@/components/app/test-being-prepared";
+import { BeingMarked, TestSafeReply } from "@/components/app/being-marked";
 import { SignInToTest } from "@/components/reassess/reassess-test";
 import { cn } from "@/lib/utils";
 import { useHydrated, useLearnerStore } from "@/store/client/learner-store";
-import { useRole, useSkills, useTestSession } from "@/store/queries";
+import { useNoteWaiting, useRole, useSkills, useTestSession, useWaitingTests } from "@/store/queries";
 
 const typeLabel = { mcq: "Multiple choice", short: "Short answer", practical: "Practical task" } as const;
 
@@ -23,11 +24,18 @@ export default function AssessmentPage() {
   const { targetRoleId, baseline, setBaseline, signedIn } = useLearnerStore();
   const role = useRole(targetRoleId ?? "");
   const skills = useSkills();
+  const waitingTest = useWaitingTests(targetRoleId);
+  const noteWaiting = useNoteWaiting();
   const [finished, setFinished] = useState(false);
+  const [safeReply, setSafeReply] = useState("");
   const [confirm, setConfirm] = useState(false);
   const t = useTestSession({
-    roleId: targetRoleId, form: "A", enabled: hydrated && signedIn && !!targetRoleId && !baseline,
-    onResult: (result) => { setFinished(true); setBaseline(result); router.push("/readiness"); },
+    roleId: targetRoleId, form: "A", enabled: hydrated && signedIn && !!targetRoleId && !baseline && !waitingTest.loading && !waitingTest.A,
+    onResult: ({ reply, ...result }) => {
+      setFinished(true);
+      if (result.waiting) noteWaiting(targetRoleId!, "A"); else setBaseline(result);
+      if (reply) setSafeReply(reply); else router.push("/readiness");
+    },
   });
 
   useEffect(() => {
@@ -37,6 +45,8 @@ export default function AssessmentPage() {
   if (!hydrated || !targetRoleId) return null;
   if (!signedIn || t.blocked?.status === 401) return <SignInToTest eyebrow="Baseline test" />;
 
+  if (safeReply) return <TestSafeReply text={safeReply} onContinue={() => router.push("/readiness")} />;
+  if (waitingTest.A && !finished) return <BeingMarked eyebrow="Baseline test" />;
   if (baseline && !finished) {
     return (
       <div className="mx-auto max-w-xl border bg-card p-6">
@@ -105,7 +115,7 @@ export default function AssessmentPage() {
             <div className="mt-4">
               <label htmlFor="ans" className="sr-only">Your answer</label>
               <Textarea id="ans" aria-describedby="qtitle" key={index} rows={q.type === "practical" ? 10 : 5} value={String(t.answer ?? "")} onChange={(e) => t.setAnswer(e.target.value)} onPaste={t.onPaste} placeholder="Type your answer here" />
-              {q.type !== "mcq" && <p className="mt-2 text-xs text-muted-foreground">For now, marked by how much you write, up to a limit. The quality is not judged.</p>}
+              {q.type !== "mcq" && <p className="mt-2 text-xs text-muted-foreground">AI checks what your answer covers after you submit. Length does not count. Leave out private details.</p>}
             </div>
           )}
 

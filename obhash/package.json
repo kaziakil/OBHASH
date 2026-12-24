@@ -15,6 +15,7 @@
     "check:lessons": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON scripts/seed-lessons.mjs --check",
     "check:safety": "node scripts/check-safety.mjs",
     "check:private": "node scripts/check-private.mjs",
+    "check:scoring": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON --test scripts/check-scoring.mjs",
     "check:interview": "node scripts/check-interview.mjs",
     "check:delivery": "node scripts/check-delivery.mjs",
     "check:cv-summary": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON scripts/check-cv-summary.mjs",

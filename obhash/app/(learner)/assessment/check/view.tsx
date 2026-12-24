@@ -10,7 +10,8 @@ import { PageHeader } from "@/components/app/ui-bits";
 import { ChooseRoleAgain, TestBeingPrepared } from "@/components/app/test-being-prepared";
 import { useHydrated, useLearnerStore } from "@/store/client/learner-store";
 import { DURATION_MINUTES, EXTEND_MINUTES, FORM_SIZE } from "@/lib/assessment/plan";
-import { useOpenTest, useRole } from "@/store/queries";
+import { BeingMarked } from "@/components/app/being-marked";
+import { useOpenTest, useRole, useWaitingTests } from "@/store/queries";
 
 const signals = [
   { icon: Lock, label: "AI coach and hints", tag: "Locked" },
@@ -24,6 +25,7 @@ export default function IntegrityCheckPage() {
   const { targetRoleId, confirmedSkills, baseline, reassessment } = useLearnerStore();
   const role = useRole(targetRoleId ?? "");
   const openTest = useOpenTest();
+  const waiting = useWaitingTests(targetRoleId);
   const resume = openTest.data?.form === "A" && openTest.data.roleId === targetRoleId;
   const [starting, setStarting] = useState(false);
 
@@ -45,6 +47,7 @@ export default function IntegrityCheckPage() {
   if (role.isLoading) return <div role="status"><p className="text-sm text-muted-foreground">Loading…</p></div>;
   if (role.isError) return <p role="alert" className="text-sm">We couldn&rsquo;t load your role. <button type="button" onClick={() => role.refetch()} className="text-primary underline underline-offset-2">Try again</button></p>;
   if (role.data === null) return <ChooseRoleAgain />;
+  if (waiting.A || waiting.B) return <BeingMarked eyebrow={role.data?.title} again={!waiting.B && !!baseline} />;
   // The menu always leads here, so show both tests once the first one is done.
   if (baseline) {
     return (

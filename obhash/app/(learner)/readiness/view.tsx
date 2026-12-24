@@ -5,16 +5,20 @@ import { Printer } from "lucide-react";
 import { Button, buttonVariants } from "@/components/ui/button";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
 import { Bar, PageHeader, ScoreRing } from "@/components/app/ui-bits";
+import { BeingMarked } from "@/components/app/being-marked";
 import { TestBeingPrepared } from "@/components/app/test-being-prepared";
 import { useReadiness } from "@/lib/use-readiness";
 import { useHydrated, useLearnerStore } from "@/store/client/learner-store";
+import { useWaitingTests } from "@/store/queries";
 
 export default function ReadinessPage() {
   const hydrated = useHydrated();
   const baseline = useLearnerStore((s) => s.baseline);
   const r = useReadiness();
+  const waiting = useWaitingTests(useLearnerStore((s) => s.targetRoleId));
 
   if (!hydrated) return null;
+  if (waiting.A) return <BeingMarked eyebrow={r.role ? `Readiness · ${r.role.title}` : undefined} again={!!baseline} />;
   if (!baseline && r.role && !r.role.hasTest) return <TestBeingPrepared roleId={r.role.id} roleTitle={r.role.title} eyebrow={`Readiness · ${r.role.title}`} />;
   if (!baseline || r.score === null) {
     return (
@@ -67,7 +71,7 @@ export default function ReadinessPage() {
             </div>
           </div>
           <p className="mt-4 text-sm text-muted-foreground">
-            0.4 x {r.cv} + 0.6 x {r.assessment} = {r.score}. Multiple-choice answers are marked automatically; written answers are marked by length for now, not by quality.
+            0.4 x {r.cv} + 0.6 x {r.assessment} = {r.score}. Multiple-choice answers are compared with the right answer. {(baseline.scoringVersion ?? 1) > 1 ? "For written answers, AI finds which points of a fixed list you covered, and our code works out the score." : "In this older test, written answers were scored by length, not by quality."}
           </p>
         </section>
       </div>

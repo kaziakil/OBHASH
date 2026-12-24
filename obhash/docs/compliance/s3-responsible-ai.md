@@ -10,9 +10,9 @@
 
 | Done | What the page must say | Checked against | Who |
 |---|---|---|---|
-| ☑ | Where we use AI: CV reading, the assistant and test questions | `app/api/cv`, `app/api/assistant`, `lib/assessment/generate.ts`. No other code calls an AI model | Build |
+| ☑ | Where we use AI: CV reading, the assistant, lessons, the coach, interviews, CV summaries, test questions and checking written test answers | Every file that calls `generateText` or `streamText`. Written answers: `lib/assessment/mark.ts` | Build |
 | ☑ | Where we don't: the assistant and the coach are locked during tests that count | `hasOpenTest` in `lib/assessment/session.ts`. The coach could still be opened in another tab, so it now asks the server too (`/api/assessment/open`) | Build |
-| ☑ | How a score is worked out, and that written answers use a simple rule for now | `lib/scoring.ts` | Build |
+| ☑ | How a score is worked out, and that AI checks written answers against a fixed list while code sets the score | `lib/scoring.ts`, `lib/assessment/written.ts` | Build |
 | ☑ | What the AI gets wrong, and that people should check its answers | The page also says that no person reads every AI question first, and that we have not tested for unfair treatment | Build |
 | ☑ | What we send to AI companies, and that they may keep it or train on it | `lib/ai/clean-text.ts`, `contextText` in `app/api/assistant/route.ts`, and the test of 23 Dec 2026 in [S2](s2-gdpr.md) | Build |
 | ☑ | How to question a score, and who looks at it | The project owner is responsible, as in [S2](s2-gdpr.md), record 5. A separate reviewer and a backup are still not named | Team |

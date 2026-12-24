@@ -3,7 +3,7 @@
 import { useMemo } from "react";
 import { cvMatch, rankGaps, readiness } from "@/lib/scoring";
 import { useLearnerStore } from "@/store/client/learner-store";
-import { usePathProgress, useRole, useRoleSkills, useSkills } from "@/store/queries";
+import { usePathProgress, useRole, useRoleSkills, useSkills, useWaitingTests } from "@/store/queries";
 
 /** Readiness numbers for the signed-in learner, computed in the browser from baseline and CV */
 export function useReadiness() {
@@ -42,10 +42,13 @@ export function useNextStep() {
   const { confirmedSkills, targetRoleId, baseline, reassessment } = useLearnerStore();
   const role = useRole(targetRoleId ?? "");
   const { path, done, left } = usePathProgress(targetRoleId ?? "");
+  const waiting = useWaitingTests(targetRoleId);
   if (!confirmedSkills.length) return { href: "/cv", label: "Add your CV", hint: "3 minutes" };
   if (!targetRoleId) return { href: "/roles", label: "Pick a target role", hint: "See what employers ask for" };
   // A role without a test must never lead to one. Until the role has loaded, point at the role page too.
   if (!role.data?.hasTest) return { href: role.data === null ? "/roles" : `/roles/${targetRoleId}`, label: role.data === null ? "Choose your role again" : "See the skills for your role", hint: role.data === null ? "That role is no longer listed" : "Your test is being prepared" };
+  if (waiting.A && !baseline) return { href: "/readiness", label: "See your readiness report", hint: "Your written answers are being checked" };
+  if (waiting.B) return { href: "/uplift", label: "See your uplift report", hint: "Your written answers are being checked" };
   if (!baseline) return { href: "/assessment/check", label: "Take the baseline test", hint: "About 20 minutes, AI off" };
   if (!reassessment && path?.hasBaseline && !path.unlocked) {
     return done.length || path.modules.length

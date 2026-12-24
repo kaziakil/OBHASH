@@ -134,6 +134,18 @@ export interface AssessmentResult {
   scorePct: number;
   bySkill: Record<string, number>;
   integrity: { tabSwitches: number; pastes: number };
+  /** SCORING_VERSION when it was scored. Missing means 1. Never compare results from different versions */
+  scoringVersion?: number;
+}
+/**
+ * What handing in a test returns: the result, or `waiting` while AI still has to check written answers.
+ * `reply`: fixed help text, when an answer says that the learner may be in danger.
+ */
+export type SubmitReply = { reply?: string } & ({ waiting: true } | (AssessmentResult & { waiting?: false; saved: boolean }));
+/** The learner's results by role, and the submitted tests that still wait for marks */
+export interface TestResults {
+  waiting: { roleId: string; form: "A" | "B" }[];
+  results: Record<string, { baseline: AssessmentResult | null; reassessment: AssessmentResult | null }>;
 }
 
 /** One lesson or practice task on a learner's path. Lessons are written once per skill and shared. */

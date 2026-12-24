@@ -1,14 +1,15 @@
 import "server-only";
 import type { Prisma } from "@/lib/generated/prisma/client";
 import { db } from "@/lib/prisma";
-import { cvMatch, SCORING_VERSION } from "@/lib/scoring";
+import { cvMatch } from "@/lib/scoring";
 import { nameWithInitial } from "@/lib/uplift/name";
 import { sharingProblem } from "@/lib/uplift/share";
 import type { LearnerSkill, RoleSkill, UpliftReport, UpliftTest } from "@/store/types";
 
 // A learner's before and after for one role. It is made once, from the two saved test results, and never changes.
+// Results are saved only when they are fully marked (lib/assessment/mark.ts), so a report never holds half a score.
 
-type Saved = { takenAt: Date; scorePct: number; bySkill: unknown; integrity: unknown };
+type Saved = { takenAt: Date; scoringVersion: number; scorePct: number; bySkill: unknown; integrity: unknown };
 
 /** The numbers a report keeps from a saved test. The answers stay out. */
 function copyOf(t: Saved): UpliftTest {
@@ -22,7 +23,7 @@ function copyOf(t: Saved): UpliftTest {
 /** Both saved results, or null unless the re-test came after the baseline */
 async function testPair(tx: Prisma.TransactionClient, learnerId: string, roleId: string) {
   const rows = await tx.testResult.findMany({
-    where: { learnerId, roleId }, select: { form: true, takenAt: true, scorePct: true, bySkill: true, integrity: true },
+    where: { learnerId, roleId }, select: { form: true, takenAt: true, scoringVersion: true, scorePct: true, bySkill: true, integrity: true },
   });
   const before = rows.find((r) => r.form === "A");
   const after = rows.find((r) => r.form === "B");
@@ -38,15 +39,18 @@ export async function testsFinished(tx: Prisma.TransactionClient, learnerId: str
   return (await hasReport(tx, learnerId, roleId)) || !!(await testPair(tx, learnerId, roleId));
 }
 
-/** Makes the report from the saved results. Call it in the transaction that saves the re-test, with the profile locked. */
+/**
+ * Makes the report from the saved results, once both are there with the same way of scoring. Call it in the transaction
+ * that saves a result, with the profile locked.
+ */
 export async function createReport(tx: Prisma.TransactionClient, learnerId: string, roleId: string): Promise<void> {
   const pair = await testPair(tx, learnerId, roleId);
-  if (!pair) return;
+  if (!pair || pair.before.scoringVersion !== pair.after.scoringVersion) return;
   const roleSkills = await tx.roleSkill.findMany({ where: { roleId }, select: { skillId: true, importance: true } });
   const skills = await tx.learnerSkill.findMany({ where: { learnerId }, select: { skillId: true } });
   await tx.upliftReport.create({
     data: {
-      learnerId, roleId, scoringVersion: SCORING_VERSION,
+      learnerId, roleId, scoringVersion: pair.after.scoringVersion,
       before: copyOf(pair.before) as unknown as Prisma.InputJsonObject,
       after: copyOf(pair.after) as unknown as Prisma.InputJsonObject,
       cvMatchPct: cvMatch(roleSkills as RoleSkill[], skills as LearnerSkill[]),
