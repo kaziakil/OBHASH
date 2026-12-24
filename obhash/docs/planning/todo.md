@@ -236,6 +236,14 @@ The docs were brought up to date after the second release of 24 Dec 2026. The li
 
 Details and causes are in [the QA plan](qa-test-plan.md#full-live-test-in-chrome-24-dec-2026). L1 is the only blocker.
 
+Next session, first:
+
+- [ ] Finish the two Chrome tests that were stopped on 24 Dec 2026: role change with a new baseline and lessons, and assistant and coach
+- [ ] Try the fixes from the two code reviews in Chrome (table in the QA plan)
+- [ ] Push `develop`, move it to the live repo, then run the commands under "After the release" in the QA plan
+- [ ] Stop endless marking tries when the AI provider always fails on one answer
+- [ ] Keep two devices from overwriting each other's profile
+
 Fixed in code on `develop`, not released:
 
 - [x] **L1:** open the running test after a reload, also when an old baseline is saved

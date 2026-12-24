@@ -971,9 +971,29 @@ Five testers (AI agents) used http://localhost:3000 with the code of `develop`. 
 | Assistant | Two Flow | Made-up rule for opening the re-test (2 of 2). Old baseline scores told as the present ones (1x). Often longer than 80 words | Changed, see the second try |
 | Coach | Three Flow | Gave points away after a wrong answer (3 of 3). Called a right, partial answer wrong (1x). "Explain it" without the lesson's data (1 of 2) | Changed, see the second try |
 
-Role change, new baseline and lessons: result follows
+Role change, new baseline and lessons: **not finished**, the test was stopped early. Repeat C2.4, E4.5, the reload steps of the baseline, D1.3, D1.4 and D1.9. The test account may still have Customer Support Specialist as its target role.
 
-Assistant and coach, second try: result follows
+Assistant and coach, second try: **not finished**, the test was stopped early. Repeat D2.3, D2.4, D2.7, B1.6 and B1.13. In a direct try with the real AI, a right but partial chart answer was confirmed.
+
+### Found by two code reviews afterwards, and fixed in code
+
+Checked with types, lint, the check scripts and code reading. **Not tried in Chrome yet.**
+
+| Do | Expect |
+|---|---|
+| Write a message about self-harm to the assistant, also with a very long chat or after many messages | The helpline reply comes, never an error |
+| Assistant, with a role whose top gaps hold a skill name over 60 letters (Marketing Managers) | A normal answer, not "Invalid request" |
+| Read a CV on `/cv` and save. Delete the CV data on `/profile`, go back to `/cv` with the menu, add a skill and save | The CV and its quotes stay deleted |
+| Save on `/cv`, add a skill with "I have this" on a role page, go back to `/cv` | The new skill is in the list |
+| Two tabs: change the role in one, then the weekly hours in the other | Both changes stay |
+| `/cv-builder`: correct the text of job 2, untick job 3, remove job 1 on `/profile`, come back | Text and tick are still on the same jobs |
+| `/cv-builder`, CV without degrees: untick the education level | No education in the preview or a new summary |
+| Portfolio in two tabs: edit a sample in one, remove it in the other | It asks "Remove the newer version?" first |
+| `/pricing`: load it directly 5 times | No hydration warning in the console, and the switch still slides |
+| `/plans` | Plan, order and checkout are marked as samples, prices as planned |
+| Dashboard: write a note on an older lesson | The note stays on the page after saving |
+
+Still open: a written answer on which the AI provider always fails is tried again without an end (rare). Two devices can still overwrite each other's profile.
 
 ### Known limits
 
@@ -990,7 +1010,7 @@ Assistant and coach, second try: result follows
 
 For the owner, from `obhash/`, after the new code is live. Make a Neon backup branch first.
 
-1. `node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON scripts/seed-tests.mjs --confirm-production`: puts the two reworded questions live (L25). The old ones are retired, and saved results stay.
+1. `node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON scripts/seed-tests.mjs --confirm-production`: puts the six reworded questions live (L25, and a15, b15, a16, b16). Run it while nobody has a Junior Data Analyst test open. The old ones are retired, and saved results stay.
 2. `node scripts/review-lessons.mjs rewrite conflict-resolution --confirm-production`: has AI write these lessons again, with customers and coworkers (L14).
 3. `node scripts/review-lessons.mjs rewrite ticketing-tools --confirm-production`: the same for the ticketing lessons.
 4. `node scripts/review-lessons.mjs rewrite customer-communication --confirm-production`: the same for the lessons with "space provided" and the quick check that does not match.
