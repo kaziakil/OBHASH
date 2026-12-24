@@ -29,7 +29,7 @@ const MAX_TEXT = 20_000;
 const MAX_BODY = 150_000; // JSON can write one character as six
 
 
-const EDUCATION = ["Higher secondary", "Diploma", "Bachelor's degree", "Master's degree"] as const;
+const EDUCATION = ["Secondary school", "Higher secondary", "Diploma", "Bachelor's degree", "Master's degree"] as const;
 const STATUS = ["student", "graduate", "working", "switching"] as const;
 
 // What the model is asked for. Kept loose (plain strings) because models drift from exact values; the result is
@@ -118,6 +118,7 @@ function educationLevel(v: string): (typeof EDUCATION)[number] | null {
   if (/\b(bachelor|b\.?\s?sc|b\.?\s?a|bba|b\.?\s?s|b\.?\s?com|b\.?\s?tech|b\.?\s?e|honou?rs|undergraduate)\b/i.test(v)) return "Bachelor's degree";
   if (/\bdiploma\b/i.test(v)) return "Diploma";
   if (/\b(hsc|higher secondary|a[\s-]?levels?|intermediate)\b/i.test(v)) return "Higher secondary";
+  if (/\b(ssc|secondary|o[\s-]?levels?|dakhil|matric(ulation)?)\b/i.test(v)) return "Secondary school";
   return null;
 }
 

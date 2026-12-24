@@ -25,7 +25,7 @@ const statuses: { id: LearnerProfile["status"]; label: string }[] = [
   { id: "switching", label: "Changing careers" },
 ];
 const hours = [2, 5, 8, 12];
-const educations = ["Higher secondary", "Diploma", "Bachelor's degree", "Master's degree"];
+const educations = ["Secondary school", "Higher secondary", "Diploma", "Bachelor's degree", "Master's degree"];
 const selectCls = "h-9 w-full border border-input bg-background px-2.5 text-sm";
 
 function Choice({ checked, onClick, children }: { checked: boolean; onClick: () => void; children: React.ReactNode }) {

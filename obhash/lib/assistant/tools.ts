@@ -34,7 +34,7 @@ export type Page = keyof typeof PAGES;
 
 
 export const STATUSES = ["student", "graduate", "working", "switching"] as const;
-export const EDUCATIONS = ["Higher secondary", "Diploma", "Bachelor's degree", "Master's degree"] as const;
+export const EDUCATIONS = ["Secondary school", "Higher secondary", "Diploma", "Bachelor's degree", "Master's degree"] as const;
 
 /** Routes where an assessment is open; the assistant is off there. */
 export const EXAM_ROUTES = ["/assessment", "/reassess"];
