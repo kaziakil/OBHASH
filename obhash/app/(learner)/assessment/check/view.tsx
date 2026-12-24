@@ -11,6 +11,7 @@ import { ChooseRoleAgain, TestBeingPrepared } from "@/components/app/test-being-
 import { useHydrated, useLearnerStore } from "@/store/client/learner-store";
 import { DURATION_MINUTES, EXTEND_MINUTES, FORM_SIZE } from "@/lib/assessment/plan";
 import { BeingMarked } from "@/components/app/being-marked";
+import { TestCheckFailed } from "@/components/reassess/reassess-test";
 import { useOpenTest, useRole, useWaitingTests } from "@/store/queries";
 
 const signals = [
@@ -44,10 +45,12 @@ export default function IntegrityCheckPage() {
   }
 
   if (!hydrated || !targetRoleId || !confirmedSkills.length) return null;
-  if (role.isLoading) return <div role="status"><p className="text-sm text-muted-foreground">Loading…</p></div>;
+  // An old baseline may have to be taken again, or that new test may be running: wait, so that "Done" never shows first.
+  if (role.isLoading || waiting.loading || (waiting.old && openTest.isLoading && !openTest.errorUpdateCount)) return <div role="status"><p className="text-sm text-muted-foreground">Loading…</p></div>;
   if (role.isError) return <p role="alert" className="text-sm">We couldn&rsquo;t load your role. <button type="button" onClick={() => role.refetch()} className="text-primary underline underline-offset-2">Try again</button></p>;
   if (role.data === null) return <ChooseRoleAgain />;
-  if (waiting.A || waiting.B) return <BeingMarked eyebrow={role.data?.title} again={!waiting.B && !!baseline} />;
+  if (waiting.A || waiting.B) return <BeingMarked eyebrow={role.data?.title} again={!waiting.B && !!baseline && !waiting.retake} />;
+  if (waiting.old && !reassessment && !resume && !waiting.retake && (openTest.data === undefined || !waiting.known)) return <TestCheckFailed eyebrow={role.data?.title} />;
   // The menu always leads here, so show both tests once the first one is done.
   if (baseline && !resume && !waiting.retake) {
     return (

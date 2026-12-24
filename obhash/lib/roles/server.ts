@@ -2,7 +2,7 @@ import "server-only";
 import { cacheLife } from "next/cache";
 import { opensPath } from "@/lib/path/allowed";
 import { db } from "@/lib/prisma";
-import { hasTest, IMPORTANCE_WEIGHT, MAIN_ROLE_IDS } from "@/lib/roles/shared";
+import { hasTest, IMPORTANCE_WEIGHT, MAIN_ROLE_IDS, shownTitle } from "@/lib/roles/shared";
 import { searchRoles } from "@/lib/roles/search";
 import type { Importance, Role, RoleDetail, RoleSkill } from "@/store/types";
 
@@ -25,7 +25,7 @@ async function catalogue() {
 }
 
 const summary = (r: { id: string; title: string; description: string }, matchedTitle?: string): Role => ({
-  id: r.id, title: r.title, description: r.description, hasTest: hasTest(r.id), ...(matchedTitle && { matchedTitle }),
+  id: r.id, title: shownTitle(r.title), description: r.description, hasTest: hasTest(r.id), ...(matchedTitle && { matchedTitle }),
 });
 
 /** Up to 20 roles for the text, or the main roles when there is none */

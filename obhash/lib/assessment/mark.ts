@@ -11,6 +11,7 @@ import { fullQuestions } from "@/lib/assessment/server";
 import { forMarking, MARKING_RULES, markingPrompt, markingTokens, readMarks, rubricPoints, type ToMark } from "@/lib/assessment/written";
 import type { Prisma } from "@/lib/generated/prisma/client";
 import { startLessons } from "@/lib/path/server";
+import type { SavedResults } from "@/lib/profile/schema";
 import { db } from "@/lib/prisma";
 import { saveTestResult } from "@/lib/profile/server";
 import { addMarks, leaveOut, notMarked, SCORING_VERSION, scoreSheet, startSheet, type ScoreSheet } from "@/lib/scoring";
@@ -165,12 +166,16 @@ export async function hasBaseline(tx: Tx, learnerId: string, roleId: string): Pr
   return !!base && !base.stale;
 }
 
-/** Roles whose saved baseline can't be compared with a re-test any more, so it has to be taken again. Not once the re-test has started. */
-export async function staleBaselines(learnerId: string): Promise<string[]> {
-  const old = await db().testResult.findMany({ where: { learnerId, form: "A", scoringVersion: { lt: SCORING_VERSION } }, select: { roleId: true } });
-  const stale = await Promise.all(old.map(async ({ roleId }) =>
+/** Roles whose saved baseline can't be compared with a re-test any more, so it has to be taken again. Not once the re-test has started.
+ * Takes the results already read, so it costs nothing for the many learners without an old baseline: open pages ask often. */
+export async function staleBaselines(learnerId: string, results: SavedResults): Promise<string[]> {
+  const old = Object.keys(results).filter((id) => {
+    const { baseline, reassessment } = results[id];
+    return !!baseline && !reassessment && (baseline.scoringVersion ?? 1) < SCORING_VERSION;
+  });
+  const stale = await Promise.all(old.map(async (roleId) =>
     !(await db().testSession.count({ where: { learnerId, roleId, form: "B" } })) && !!(await savedBaseline(db(), learnerId, roleId))?.stale));
-  return old.filter((_, i) => stale[i]).map((o) => o.roleId);
+  return old.filter((_, i) => stale[i]);
 }
 
 /** Whether this sitting's result may take the place of a saved baseline: the same test marked again, or the baseline is stale */

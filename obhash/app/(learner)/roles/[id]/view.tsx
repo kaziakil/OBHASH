@@ -1,23 +1,26 @@
 "use client";
 
 import Link from "next/link";
-import { useParams, useRouter } from "next/navigation";
+import { useParams } from "next/navigation";
 import { useEffect, useState } from "react";
 import { ArrowDown, ArrowUp, Check, ChevronLeft, Minus, Plus, X } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { OnetCredit } from "@/components/app/onet-credit";
 import { ChooseCloseRole } from "@/components/app/test-being-prepared";
 import { PageHeader, Stat } from "@/components/app/ui-bits";
+import { useMySkills } from "@/components/next-v1/use-my-skills";
 import { applySkillOrder, moveSkill } from "@/lib/roles/order";
 import { OTHER_ROLE_ID } from "@/lib/roles/shared";
 import { cn } from "@/lib/utils";
 import { useLearnerStore } from "@/store/client/learner-store";
 import { useRole, useSkills } from "@/store/queries";
+import { RESULTS_STAY, useSwitchRole } from "../use-switch-role";
 
 export default function RolePage() {
   const { id } = useParams<{ id: string }>();
-  const router = useRouter();
-  const { confirmedSkills, setConfirmedSkills, targetRoleId, setTargetRole, skillOrder, setSkillOrder } = useLearnerStore();
+  const { switchTo, dialog } = useSwitchRole();
+  const { proven, resultRoles } = useMySkills();
+  const { confirmedSkills, setConfirmedSkills, targetRoleId, skillOrder, setSkillOrder } = useLearnerStore();
   const role = useRole(id);
   const skills = useSkills();
   // After a move the list re-renders; this puts the keyboard focus back on the button that was used.
@@ -51,7 +54,7 @@ export default function RolePage() {
   const reordered = rows.some((x, i) => x.skillId !== r.skills[i]?.skillId);
   const name = (sid: string, label: string) => label || skills.data?.find((s) => s.id === sid)?.name || sid;
   const mine = new Map(confirmedSkills.map((s) => [s.skillId, s]));
-  const matched = rows.filter((x) => mine.has(x.skillId)).length;
+  const matched = rows.filter((x) => mine.has(x.skillId) || proven[x.skillId] !== undefined).length;
 
   // Saves to the same skill list the CV page uses, so every role page and the test see it.
   function toggleHave(skillId: string, label: string) {
@@ -81,11 +84,15 @@ export default function RolePage() {
         title={r.title}
         intro={r.description}
         actions={
-          <Button size="lg" className="h-11 px-5" onClick={() => { setTargetRole(r.id); if (r.hasTest) router.push("/assessment/check"); }} disabled={isTarget && !r.hasTest}>
+          <Button size="lg" className="h-11 px-5" onClick={() => switchTo(r)} disabled={isTarget && !r.hasTest}>
             {isTarget ? (r.hasTest ? "Continue with this role" : "This is your target role") : "Set as my target role"}
           </Button>
         }
       />
+      {dialog}
+      {!isTarget && resultRoles.length > 0 && (
+        <p className="mb-6 border border-primary/40 bg-primary/5 p-4 text-sm">{resultRoles.includes(r.id) && <><strong>You have results here.</strong> They come back when you set this as your target role. </>}{RESULTS_STAY}</p>
+      )}
       {r.hasTest && !r.hasPath && (
         <p className="mb-6 border border-primary/40 bg-primary/5 p-4 text-sm"><strong>This role has a test and a mock interview, but no lessons.</strong> A wrong lesson on most of its skills could hurt someone, so AI does not write them. You would learn those from a qualified teacher or on a course.</p>
       )}
@@ -106,14 +113,17 @@ export default function RolePage() {
       <ul className="divide-y border bg-card">
         {rows.map((x, i) => {
           const has = mine.get(x.skillId);
+          // Proven in a test for any role, but not on the skill list. Only that list counts for the readiness score, so it can still be added.
+          const tested = has ? undefined : proven[x.skillId];
+          const ok = !!has || tested !== undefined;
           const label = name(x.skillId, x.label);
           return (
             <li key={x.skillId} className="grid grid-cols-[1fr_auto] items-center gap-x-3 gap-y-1 p-3 sm:grid-cols-[1.4fr_100px_220px_auto]">
               <span className="font-medium"><span className="mr-2 text-xs text-muted-foreground">{i + 1}</span>{label}</span>
               <span className={cn("justify-self-end text-xs font-semibold sm:justify-self-start", x.importance === "core" ? "text-primary" : "text-muted-foreground")}>{x.importance[0].toUpperCase() + x.importance.slice(1)}</span>
-              <span className={cn("col-span-2 flex items-center gap-1 text-sm sm:col-span-1", has ? "text-primary" : "text-muted-foreground")}>
-                {has ? <Check className="size-4" aria-hidden /> : <Minus className="size-4" aria-hidden />}
-                {has ? (has.evidence === "Added by you" ? "Added by you" : has.confidence === "check" ? "On your CV, check" : "On your CV") : "Missing"}
+              <span className={cn("col-span-2 flex items-center gap-1 text-sm sm:col-span-1", ok ? "text-primary" : "text-muted-foreground")}>
+                {ok ? <Check className="size-4 shrink-0" aria-hidden /> : <Minus className="size-4" aria-hidden />}
+                {has ? (has.evidence === "Added by you" ? "Added by you" : has.confidence === "check" ? "On your CV, check" : "On your CV") : tested !== undefined ? `Scored ${tested}% in a test` : "Missing"}
                 {!has && <Button variant="outline" size="sm" className="ml-2 h-7" aria-label={`I have this: ${label}`} onClick={() => toggleHave(x.skillId, label)}><Plus aria-hidden />I have this</Button>}
                 {has?.evidence === "Added by you" && <Button variant="ghost" size="icon" className="ml-1 size-7" aria-label={`Remove ${label} from your skills`} onClick={() => toggleHave(x.skillId, label)}><X aria-hidden /></Button>}
               </span>

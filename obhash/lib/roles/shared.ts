@@ -3,6 +3,9 @@
 /** Every listed role can be tested: questions come from the database, and AI writes any that are missing on first use (lib/assessment). "Other" has no skills to test. */
 export const hasTest = (roleId: string): boolean => roleId !== OTHER_ROLE_ID;
 
+/** O*NET writes "Helpers--Electricians". The stored title stays as it is, learners see "Helpers: Electricians". */
+export const shownTitle = (title: string): string => title.replace("--", ": ");
+
 /** Shown when a role has no questions yet */
 export const NO_TEST_TITLE = "Your test is being prepared";
 export const NO_TEST_TEXT = "We couldn't write the questions for this role yet. We'll try again shortly. You can still see the skills it needs and update your CV.";

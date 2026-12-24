@@ -42,7 +42,7 @@ export function usePhases(enabled = true): [PhaseState, PhaseState, PhaseState] 
 export function useNextStep() {
   const { confirmedSkills, targetRoleId, baseline, reassessment } = useLearnerStore();
   const role = useRole(targetRoleId ?? "");
-  const { path, done, left } = usePathProgress(targetRoleId ?? "");
+  const { path, done, left, writing } = usePathProgress(targetRoleId ?? "");
   const waiting = useWaitingTests(targetRoleId);
   if (!confirmedSkills.length) return { href: "/cv", label: "Add your skills", hint: "From your CV, or pick them from a list. 3 minutes" };
   if (!targetRoleId) return { href: "/roles", label: "Pick a target role", hint: "See which skills it needs" };
@@ -57,7 +57,7 @@ export function useNextStep() {
     : { href: "/assessment/check", label: "Take the baseline test again", hint: "Your first one was scored in an older way" };
   if (!reassessment && path?.hasBaseline && !path.unlocked) {
     return done.length || path.modules.length
-      ? { href: "/path", label: done.length ? "Continue your learning path" : "Start your learning path", hint: left ? `${done.length} of ${path.needed} lessons done before the re-assessment` : "Your last lessons are being written" }
+      ? { href: "/path", label: done.length ? "Continue your learning path" : "Start your learning path", hint: writing ? "More lessons are being written" : left ? `${done.length} of ${path.needed} lessons done before the re-assessment` : "Your last lessons are being written" }
       : { href: "/path", label: "Open your learning path", hint: "Your lessons are being written" };
   }
   // Still loading, or it could not be loaded: the path page says which. A role without a path (null) goes on to the re-assessment.

@@ -154,6 +154,8 @@ export interface TestResults {
 
 /** One lesson or practice task on a learner's path. Lessons are written once per skill and shared. */
 export interface PathModule {
+  /** AI is still writing its quick check */
+  checkComing?: boolean;
   id: string;
   /** "1" or "2-3": the weeks it falls in at the learner's weekly hours */
   week: string;
@@ -335,6 +337,8 @@ export interface PortfolioItem {
   summary: string;
   /** Always https */
   url: string | null;
+  /** When it was last saved. Sent back with a change, so an older tab can't erase a newer version unseen */
+  updatedAt: string;
 }
 
 /** A work sample from an older version, still kept in this browser. Skills are the words the learner typed. */

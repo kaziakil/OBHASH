@@ -15,7 +15,7 @@ export default function PathPage() {
   const router = useRouter();
   const { targetRoleId, baseline, reassessment, setBaseline, hadOldPath, dismissOldPath } = useLearnerStore();
   const role = useRole(targetRoleId ?? "");
-  const { retake } = useWaitingTests(targetRoleId);
+  const { retake, A: checking, old, loading } = useWaitingTests(targetRoleId);
   const query = usePath(targetRoleId ?? "", true);
 
   if (!hydrated) return null;
@@ -28,7 +28,8 @@ export default function PathPage() {
       </div>
     );
   }
-  if (query.isPending) return <div role="status"><p className="text-sm text-muted-foreground">Loading your path…</p></div>;
+  // With an old baseline, wait until we know if it has to be taken again, so that the re-assessment is not offered first.
+  if (query.isPending || (old && loading && !reassessment)) return <div role="status"><p className="text-sm text-muted-foreground">Loading your path…</p></div>;
   if (query.data === undefined) {
     return (
       <>
@@ -42,9 +43,9 @@ export default function PathPage() {
   if (!path) {
     return (
       <>
-        <PageHeader eyebrow={role.data?.title} title="No lessons for this role yet" intro="Most skills for this role are ones where a wrong lesson could hurt someone. AI does not write those, so there is no learning path. You can still see your gaps and take the re-assessment." />
+        <PageHeader eyebrow={role.data?.title} title="No lessons for this role yet" intro={`Most skills for this role are ones where a wrong lesson could hurt someone. AI does not write those, so there is no learning path. ${retake ? "Your baseline was scored in an older way, so take it once more before the re-assessment." : "You can still see your gaps and take the re-assessment."}`} />
         <div className="flex flex-wrap gap-3">
-          <Link href={baseline ? "/readiness" : "/assessment/check"} className={buttonVariants()}>{baseline ? "See my skill gaps" : "Take the baseline test"}</Link>
+          <Link href={baseline && !retake ? "/readiness" : "/assessment/check"} className={buttonVariants()}>{retake ? "Take the baseline again" : baseline ? "See my skill gaps" : "Take the baseline test"}</Link>
           <Link href={`/roles/${targetRoleId}`} className={buttonVariants({ variant: "outline" })}>See the skills for this role</Link>
         </div>
       </>
@@ -75,20 +76,20 @@ export default function PathPage() {
         eyebrow={role.data ? `Built from your top gaps · ${role.data.title}` : "Built from your top gaps"}
         title="Your learning path"
         intro={noGaps ? "You scored 70 or more on every skill for this role, so there are no gaps to close." + (reassessment ? "" : " The re-assessment is open when you are ready.")
-          : modules.length ? "Open a lesson, read it, then answer its quick check. Start at the top: your biggest gap comes first." : undefined}
+          : modules.length ? "Open a lesson and read it. If it has a quick check, answer it at the end. Start at the top: your biggest gap comes first." : undefined}
         actions={reassessment
           ? <Link href="/uplift" className={buttonVariants()}>See my uplift report</Link>
           : retake
-          ? <Link href="/assessment/check" className={buttonVariants()}>Take the baseline again</Link>
+          ? <Link href={checking ? "/readiness" : "/assessment/check"} className={buttonVariants()}>{checking ? "See my readiness report" : "Take the baseline again"}</Link>
           : unlocked
           ? <Link href="/reassess" className={buttonVariants()}>Take the re-assessment</Link>
           : <Button disabled>Take the re-assessment</Button>}
       />
-      {retake && !reassessment && <p className="-mt-3 mb-4 text-sm text-muted-foreground">Your baseline was scored in an older way. Take it once more before the re-assessment. Your finished lessons stay.</p>}
+      {retake && !reassessment && <p className="-mt-3 mb-4 text-sm text-muted-foreground">{checking ? "We are checking the written answers of your new baseline. The re-assessment opens after that." : "Your baseline was scored in an older way. Take it once more before the re-assessment. Your finished lessons stay."}</p>}
       {!unlocked && modules.length > 0 && (
         <p className="-mt-3 mb-4 text-sm text-muted-foreground">
-          {left > 0 && `Finish ${left} more ${left === 1 ? "lesson" : "lessons"} to open the re-assessment (${needed} of ${modules.length} needed).`}
-          {waiting && " It opens after all your lessons are written."}
+          {left > 0 && !waiting && `Finish ${left} more ${left === 1 ? "lesson" : "lessons"} to open the re-assessment (${needed} of ${modules.length} needed).`}
+          {waiting && "The re-assessment opens after all your lessons are written and you finish enough of them."}
         </p>
       )}
       {unlocked && !retake && !reassessment && done < modules.length && (

@@ -12,6 +12,7 @@ import { cn } from "@/lib/utils";
 import { useHydrated, useLearnerStore } from "@/store/client/learner-store";
 import { Roadmap } from "@/components/app/roadmap";
 import { useLessonProgress, usePathProgress, useSkills } from "@/store/queries";
+import { latestReflections } from "./reflections";
 
 export default function DashboardPage() {
   const hydrated = useHydrated();
@@ -42,7 +43,9 @@ export default function DashboardPage() {
     for (let w = a; w <= b; w++) hours[w - 1] += m.seconds / 3600 / (b - a + 1);
   }
   const maxH = Math.max(goal * 1.2, ...hours, 1);
-  const recent = [...done].sort((a, b) => b.doneAt!.localeCompare(a.doneAt!)).slice(0, 3);
+  const recent = latestReflections(modules);
+  // The number of lessons still grows, so no total is named yet.
+  const writing = !!path?.skills.some((s) => s.state === "writing" || s.state === "tomorrow");
   const total = minutes / 60;
 
   // A role without a path (null) goes from the baseline to the re-assessment.
@@ -70,9 +73,9 @@ export default function DashboardPage() {
 
               <div className="grid grid-cols-2 gap-3">
                 <Stat label="Readiness" value={retest ?? r.score ?? "Not yet"} note={r.score === null ? (r.role && !r.role.hasTest ? "Choose a close role first" : "Take the baseline test") : retest === null ? "From your baseline test" : comparable ? `It was ${r.score} at your baseline test` : "From your re-assessment"} />
-                <Stat label="Lessons done" value={modules.length ? `${done.length} / ${modules.length}` : "–"} />
+                <Stat label="Lessons done" value={writing ? done.length : modules.length ? `${done.length} / ${modules.length}` : "–"} note={writing ? "More lessons are being written" : undefined} />
                 <Stat label="Time spent" value={minutes < 60 ? `${Math.round(minutes)} min` : `${total.toFixed(1)} h`} />
-                <Stat label="Weeks in plan" value={weeks || "–"} />
+                <Stat label="Weeks in plan" value={(!writing && weeks) || "–"} />
               </div>
         </aside>
         <div className="min-w-0 space-y-6 lg:col-start-1 lg:row-start-2">

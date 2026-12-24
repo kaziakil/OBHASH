@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import Link from "next/link";
+import { useIsFetching, useQueryClient } from "@tanstack/react-query";
 import { Check, Flag } from "lucide-react";
 import { Button, buttonVariants } from "@/components/ui/button";
 import { Textarea } from "@/components/ui/textarea";
@@ -12,6 +13,7 @@ import { PageHeader } from "@/components/app/ui-bits";
 import { QuestionBeingWritten } from "@/components/app/test-being-prepared";
 import { QuestionTitle, ReportQuestion, TimeWarning } from "@/components/app/test-a11y";
 import { cn } from "@/lib/utils";
+import { queryKeys } from "@/store/queries/keys";
 import type { useTestSession } from "@/store/queries/test-session";
 
 interface Props {
@@ -26,6 +28,19 @@ export function SignInToTest({ eyebrow }: { eyebrow?: string }) {
       <PageHeader eyebrow={eyebrow} title="Sign in to take the test" intro="Your test runs on our server so your answers, clock and score are kept safe and follow you to any device. Sign in to start or continue it." />
       <Link href="/sign-in" className={buttonVariants({ size: "lg" })}>Sign in</Link>
     </div>
+  );
+}
+
+/** For a learner with an old baseline, when we could not find out if a test is open or has to be taken again. Any guess could hide a running test. */
+export function TestCheckFailed({ eyebrow }: { eyebrow?: string }) {
+  const client = useQueryClient();
+  const trying = useIsFetching({ queryKey: queryKeys.openTest }) > 0;
+  const retry = () => { for (const queryKey of [queryKeys.openTest, ["test-results"]]) void client.invalidateQueries({ queryKey }); };
+  return (
+    <>
+      <PageHeader eyebrow={eyebrow} title="Baseline test" />
+      <p role="alert" className="text-sm">We couldn&rsquo;t check if you have a test open. Check your connection. <button type="button" onClick={retry} aria-disabled={trying} className="text-primary underline underline-offset-2">{trying ? "Trying…" : "Try again"}</button></p>
+    </>
   );
 }
 

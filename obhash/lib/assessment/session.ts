@@ -335,6 +335,6 @@ export async function testResults(): Promise<TestResults> {
   // First the waiting ones: a test marked between these two reads is then still named as waiting, and asked for again.
   const waiting = await waitingTests(who.learnerId);
   if (waiting.length) after(() => markWaiting(who));
-  const [results, retake] = await Promise.all([readResults(who.learnerId), staleBaselines(who.learnerId)]);
+  const results = await readResults(who.learnerId), retake = await staleBaselines(who.learnerId, results);
   return { waiting: waiting.map((t) => ({ roleId: t.roleId, form: t.form as Form })), results, retake };
 }

@@ -10,6 +10,7 @@ type Answer = string | number;
 export type TestPhase = "starting" | "running" | "submitting" | "done" | "blocked";
 
 const POLL_MS = 3000;
+const RETRY_MS = 5_000;
 const TYPING_SAVE_MS = 1500;
 const CHOICE_SAVE_MS = 300;
 const countsKey = (id: string) => `obhash-test-integrity-${id}`;
@@ -191,9 +192,11 @@ export function useTestSession({ roleId, form, enabled, onResult }: Options) {
   const remainingMs = waiting && frozenMs !== null ? frozenMs : liveMs;
 
   useEffect(() => {
-    // eslint-disable-next-line react-hooks/set-state-in-effect -- time is up: hand the test in
-    if (phase === "running" && session && !waiting && liveMs === 0) void submit(true);
-  }, [phase, session, waiting, liveMs, submit]);
+    if (phase !== "running" || !session || waiting || liveMs > 0) return;
+    // Time is up: hand the test in. If that just failed, for example offline, try again after a pause and not in a loop.
+    const t = setTimeout(() => void submit(true), error ? RETRY_MS : 0);
+    return () => clearTimeout(t);
+  }, [phase, session, waiting, liveMs, error, submit]);
 
   // Integrity: leaving the tab or window counts once per absence
   useEffect(() => {

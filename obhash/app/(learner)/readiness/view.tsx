@@ -11,17 +11,19 @@ import { TestBeingPrepared } from "@/components/app/test-being-prepared";
 import { FORM_SIZE } from "@/lib/assessment/plan";
 import { useReadiness } from "@/lib/use-readiness";
 import { useHydrated, useLearnerStore } from "@/store/client/learner-store";
-import { useWaitingTests } from "@/store/queries";
+import { useRoleSkills, useWaitingTests } from "@/store/queries";
 
 export default function ReadinessPage() {
   const hydrated = useHydrated();
   const baseline = useLearnerStore((s) => s.baseline);
   const r = useReadiness();
   const timeUp = useSearchParams().get("ended") === "time";
-  const waiting = useWaitingTests(useLearnerStore((s) => s.targetRoleId));
+  const targetRoleId = useLearnerStore((s) => s.targetRoleId);
+  const waiting = useWaitingTests(targetRoleId);
+  const roleSkills = useRoleSkills(targetRoleId ?? "").data;
 
   if (!hydrated) return null;
-  if (waiting.A) return <BeingMarked eyebrow={r.role ? `Readiness · ${r.role.title}` : undefined} again={!!baseline} />;
+  if (waiting.A) return <BeingMarked eyebrow={r.role ? `Readiness · ${r.role.title}` : undefined} again={!!baseline && !waiting.retake} />;
   if (!baseline && r.role && !r.role.hasTest) return <TestBeingPrepared roleId={r.role.id} roleTitle={r.role.title} eyebrow={`Readiness · ${r.role.title}`} />;
   if (!baseline || r.score === null) {
     return (
@@ -34,6 +36,8 @@ export default function ReadinessPage() {
   }
 
   const strengths = Object.entries(baseline.bySkill).filter(([, v]) => v >= 70).map(([id, v]) => `${r.skillName(id)} (${v}%)`);
+  // The test can ask about a skill that the role's list does not have. It is no gap, but a low score should not be missing without a word.
+  const offList = roleSkills ? Object.entries(baseline.bySkill).filter(([id, v]) => v < 70 && !roleSkills.some((s) => s.skillId === id)).map(([id, v]) => `${r.skillName(id)} (${v}%)`) : [];
   const date = new Date(baseline.takenAt).toLocaleDateString("en-GB", { day: "numeric", month: "short" });
   const answered = Object.values(baseline.answers).filter((a) => String(a).trim()).length;
   const times = (n: number) => `${n} ${n === 1 ? "time" : "times"}`;
@@ -94,7 +98,7 @@ export default function ReadinessPage() {
         <h2 id="gaps" className="font-heading text-lg font-semibold">Your gaps, most important first</h2>
         <p className="mb-3 text-sm text-muted-foreground">Ranked by your own skill order if you set one. Otherwise by how big the gap is and how important the skill is for the role.</p>
         {r.gaps.length === 0 ? (
-          <p className="border bg-card p-4 text-sm">No gaps found. Every skill for this role scored 70 or more.</p>
+          <p className="border bg-card p-4 text-sm">No gaps found. Every skill on this role&rsquo;s list scored 70 or more.</p>
         ) : (
           <>
           <ol className="space-y-2 sm:hidden">
@@ -131,6 +135,7 @@ export default function ReadinessPage() {
           </div>
           </>
         )}
+        {offList.length > 0 && <p className="mt-2 text-sm text-muted-foreground">Also low in your test, but not on this role&rsquo;s skill list: {offList.join(", ")}. This is part of your test score.</p>}
       </section>
 
       <div className="mt-6 grid gap-4 md:grid-cols-2">

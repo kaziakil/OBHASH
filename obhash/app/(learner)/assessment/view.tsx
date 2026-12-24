@@ -1,24 +1,32 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useReducer, useRef, useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { Check, Clock, Flag, ShieldOff } from "lucide-react";
 import { Button, buttonVariants } from "@/components/ui/button";
 import { Dialog, DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogTitle } from "@/components/ui/dialog";
 import { Textarea } from "@/components/ui/textarea";
-import { PageHeader } from "@/components/app/ui-bits";
+import { PAGE_TITLE_ID, PageHeader } from "@/components/app/ui-bits";
 import { QuestionTitle, ReportQuestion, TimeWarning } from "@/components/app/test-a11y";
 import { MissingContent, QuestionBeingWritten } from "@/components/app/test-being-prepared";
 import { BeingMarked, TestSafeReply } from "@/components/app/being-marked";
-import { SignInToTest } from "@/components/reassess/reassess-test";
+import { SignInToTest, TestCheckFailed } from "@/components/reassess/reassess-test";
+import { focusSoon } from "@/lib/focus-soon";
 import { cn } from "@/lib/utils";
 import { useHydrated, useLearnerStore } from "@/store/client/learner-store";
 import { useNoteWaiting, useOpenTest, useRole, useSkills, useTestSession, useWaitingTests } from "@/store/queries";
 
 const typeLabel = { mcq: "Multiple choice", short: "Short answer", practical: "Practical task" } as const;
 
+/** The page is kept in the background after leaving it. A test that is over must not still be on it when the learner comes back. */
 export default function AssessmentPage() {
+  // Counts up only for the visit that asks, so one visit never starts over twice.
+  const [visit, startOver] = useReducer((n: number, from: number) => (n === from ? n + 1 : n), 0);
+  return <Assessment key={visit} visit={visit} startOver={startOver} />;
+}
+
+function Assessment({ visit, startOver }: { visit: number; startOver: (visit: number) => void }) {
   const router = useRouter();
   const hydrated = useHydrated();
   const { targetRoleId, confirmedSkills, baseline, setBaseline, signedIn } = useLearnerStore();
@@ -32,16 +40,22 @@ export default function AssessmentPage() {
   const running = openTest.data?.form === "A" && openTest.data.roleId === targetRoleId;
   const mayTake = !baseline || waitingTest.retake || running;
   const [finished, setFinished] = useState(false);
+  const over = useRef(false);
   const [safeReply, setSafeReply] = useState("");
   const [confirm, setConfirm] = useState(false);
   const t = useTestSession({
     roleId: targetRoleId, form: "A", enabled: hydrated && signedIn && !!targetRoleId && mayTake && !noSkills && !waitingTest.loading && !waitingTest.A,
     onResult: ({ reply, ...result }, timeUp) => {
       setFinished(true);
+      over.current = true;
       if (result.waiting) noteWaiting(targetRoleId!, "A"); else if (result.saved) setBaseline(result); // not saved: an earlier baseline counts, and stays
       if (reply) setSafeReply(reply); else router.push(timeUp ? "/readiness?ended=time" : "/readiness");
     },
   });
+
+  const refused = !!t.blocked;
+  useEffect(() => { if (refused) over.current = true; }, [refused]);
+  useEffect(() => () => { if (over.current) startOver(visit); }, [startOver, visit]);
 
   useEffect(() => {
     if (!hydrated) return;
@@ -54,7 +68,11 @@ export default function AssessmentPage() {
 
   if (safeReply) return <TestSafeReply text={safeReply} onContinue={() => router.push("/readiness")} />;
   if (waitingTest.A && !finished) return <BeingMarked eyebrow="Baseline test" />;
-  if (!mayTake && !finished && !t.session && (openTest.isPending || waitingTest.loading)) return <><PageHeader title="Baseline test" /><div role="status"><p className="text-sm text-muted-foreground">Loading the test…</p></div></>;
+  // Only an old baseline can have a new test running, so nobody else waits for these two answers.
+  if (!mayTake && !finished && !t.session && waitingTest.old) {
+    if ((openTest.isLoading && !openTest.errorUpdateCount) || waitingTest.loading) return <><PageHeader title="Baseline test" /><div role="status"><p className="text-sm text-muted-foreground">Loading the test…</p></div></>;
+    if (openTest.data === undefined || !waitingTest.known) return <TestCheckFailed />;
+  }
   if (!mayTake && !finished && !t.session) {
     return (
       <div className="mx-auto max-w-xl border bg-card p-6">
@@ -71,7 +89,7 @@ export default function AssessmentPage() {
   if (t.blocked?.status === 404) return <MissingContent roleId={targetRoleId} loading={false} what="the test" />;
   if (t.blocked?.status === 409) return <><PageHeader title="Baseline test" intro={t.blocked.message} /><Link href="/assessment/check" className={buttonVariants()}>See your tests</Link></>;
   if (t.blocked?.status === 429) return <><PageHeader title="Baseline test" intro={t.blocked.message} /><Link href="/roles" className={buttonVariants()}>Choose a role</Link></>;
-  if (t.blocked) return <><PageHeader title="Baseline test" /><p role="alert" className="text-sm text-destructive">{t.blocked.message}</p></>;
+  if (t.blocked) return <><PageHeader title="Baseline test" /><p role="alert" className="text-sm text-destructive">{t.blocked.message} {(t.blocked.status === 0 || t.blocked.status >= 500) && <button type="button" onClick={() => { startOver(visit); focusSoon(PAGE_TITLE_ID); }} className="text-primary underline underline-offset-2">Try again</button>}</p></>;
   if (t.phase === "starting" || !t.session) return <><PageHeader title="Baseline test" /><div role="status"><p className="text-sm text-muted-foreground">Loading the test…</p></div></>;
 
   const { index, total, waiting, question: q, remainingMs } = t;

@@ -3,31 +3,40 @@
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useQueryClient } from "@tanstack/react-query";
-import { useMemo, useState } from "react";
-import { PageHeader, Stat } from "@/components/app/ui-bits";
+import { useEffect, useMemo, useReducer, useRef, useState } from "react";
+import { PAGE_TITLE_ID, PageHeader, Stat } from "@/components/app/ui-bits";
 import { EXTEND_MINUTES, NO_BASELINE, OLD_BASELINE } from "@/lib/assessment/plan";
 import { BeingMarked, TestSafeReply } from "@/components/app/being-marked";
 import { MissingContent } from "@/components/app/test-being-prepared";
 import { ReassessTest, SignInToTest } from "@/components/reassess/reassess-test";
 import { buttonVariants } from "@/components/ui/button";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
+import { focusSoon } from "@/lib/focus-soon";
 import { bothTestsDone } from "@/lib/uplift/shared";
 import { useHydrated, useLearnerStore } from "@/store/client/learner-store";
 import { useAssessment, useNoteWaiting, useOpenTest, usePathProgress, useRole, useSkills, useTestSession, useWaitingTests } from "@/store/queries";
 import { queryKeys } from "@/store/queries/keys";
 
+/** The page is kept in the background after leaving it. A test that is over, or was refused, must not still be on it when the learner comes back. */
 export default function ReassessPage() {
+  // Counts up only for the visit that asks, so one visit never starts over twice.
+  const [visit, startOver] = useReducer((n: number, from: number) => (n === from ? n + 1 : n), 0);
+  return <Reassess key={visit} visit={visit} startOver={startOver} />;
+}
+
+function Reassess({ visit, startOver }: { visit: number; startOver: (visit: number) => void }) {
   const router = useRouter();
   const hydrated = useHydrated();
   const client = useQueryClient();
   const { targetRoleId, baseline, setBaseline, reassessment, setReassessment, signedIn } = useLearnerStore();
   const role = useRole(targetRoleId ?? "");
-  const { path, loading: pathLoading, done, left } = usePathProgress(targetRoleId ?? "");
+  const { path, loading: pathLoading, done, left, writing } = usePathProgress(targetRoleId ?? "");
   const assessment = useAssessment(targetRoleId ?? "", "B");
   const skills = useSkills();
   const openTest = useOpenTest();
   const [started, setStarted] = useState(false);
   const [finished, setFinished] = useState(false);
+  const over = useRef(false);
   const [safeReply, setSafeReply] = useState("");
   const waitingTest = useWaitingTests(targetRoleId);
   const noteWaiting = useNoteWaiting();
@@ -35,11 +44,16 @@ export default function ReassessPage() {
     roleId: targetRoleId, form: "B", enabled: started && signedIn,
     onResult: ({ reply, ...result }) => {
       setFinished(true);
+      over.current = true;
       if (result.waiting) noteWaiting(targetRoleId!, "B"); else if (result.saved) setReassessment(result);
       void client.invalidateQueries({ queryKey: queryKeys.uplift(targetRoleId ?? "") });
       if (reply) setSafeReply(reply); else router.push("/uplift");
     },
   });
+
+  const refused = !!test.blocked;
+  useEffect(() => { if (refused) over.current = true; }, [refused]);
+  useEffect(() => () => { if (over.current) startOver(visit); }, [startOver, visit]);
 
   const skillName = useMemo(() => {
     const m = new Map((skills.data ?? []).map((s) => [s.id, s.name]));
@@ -50,7 +64,7 @@ export default function ReassessPage() {
   if (!signedIn || test.blocked?.status === 401) return <SignInToTest eyebrow="Re-assessment" />;
   if (safeReply) return <TestSafeReply text={safeReply} onContinue={() => router.push("/uplift")} />;
   if (waitingTest.B && !finished) return <BeingMarked eyebrow="Re-assessment" />;
-  if (!baseline && waitingTest.A) return <BeingMarked eyebrow="Baseline test" />;
+  if (waitingTest.A && (!baseline || waitingTest.retake)) return <BeingMarked eyebrow="Baseline test" />;
   // One re-test per role: the server answers 409 to a second one. While this page is leaving for the report, keep the test on screen.
   if ((bothTestsDone(baseline, reassessment) && !finished) || test.blocked?.status === 409) {
     return (
@@ -60,6 +74,8 @@ export default function ReassessPage() {
       </div>
     );
   }
+  // Wait for the answer, so that the start button never shows first to someone whose baseline is too old.
+  if (waitingTest.old && !started && waitingTest.loading) return <p role="status" className="text-sm text-muted-foreground">Loading the test…</p>;
   // The server only starts form B once a baseline is saved for this role (403 otherwise).
   const notYet = assessment.isError ? assessment.error.message : test.blocked?.status === 403 ? test.blocked.message : null;
   // The baseline is only in this browser. Forget that copy when they go to retake it, or the test page says it is already done.
@@ -75,7 +91,8 @@ export default function ReassessPage() {
     return (
       <div>
         <PageHeader eyebrow="Re-assessment" title="Take the baseline again" intro={OLD_BASELINE} />
-        <Link href="/assessment/check" className={buttonVariants()}>Go to the baseline test</Link>
+        {/* Asked again: the refusal can be newer than the saved list, and the next page goes by that list. */}
+        <Link href="/assessment/check" onClick={() => void client.invalidateQueries({ queryKey: ["test-results"] })} className={buttonVariants()}>Go to the baseline test</Link>
       </div>
     );
   }
@@ -95,6 +112,7 @@ export default function ReassessPage() {
       <div>
         <PageHeader eyebrow="Re-assessment" title="The re-assessment isn't open yet" intro={
           !path.hasBaseline ? "Your baseline result is not saved to your account, so there is nothing to compare with. Take the baseline again."
+            : writing ? "Some of your lessons are still being written. The re-assessment opens after you finish enough of them."
             : left > 0 ? `Finish ${left} more ${left === 1 ? "lesson" : "lessons"} on your learning path to open it. You have done ${done.length} of ${path.needed}.`
               : "Some of your lessons are still being written. The re-assessment opens after that."
         } />
@@ -130,8 +148,8 @@ export default function ReassessPage() {
     return (
       <div>
         <PageHeader eyebrow={role.data?.title ?? "Role"} title="Re-assessment" />
-        {test.blocked && <p role="alert" className="mb-3 border border-destructive p-3 text-sm text-destructive">{test.blocked.message}</p>}
-        {test.phase === "starting" || !test.session
+        {test.blocked ? <p role="alert" className="mb-3 border border-destructive p-3 text-sm text-destructive">{test.blocked.message} <button type="button" onClick={() => { startOver(visit); focusSoon(PAGE_TITLE_ID); }} className="underline underline-offset-2">Try again</button></p>
+          : test.phase === "starting" || !test.session
           ? <p className="text-sm text-muted-foreground">Loading the test…</p>
           : <ReassessTest test={test} skillName={skillName} />}
       </div>

@@ -5,7 +5,7 @@ import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import { Dialog } from "@base-ui/react/dialog";
-import { Check, Menu, Sparkles, X } from "lucide-react";
+import { Check, Lock, Menu, Sparkles, X } from "lucide-react";
 import { Assistant } from "@/components/app/assistant";
 import { AgeCheck } from "@/components/auth/age-check";
 import { ConsentCheck } from "@/components/auth/consent-check";
@@ -19,7 +19,7 @@ import { cn } from "@/lib/utils";
 import { useHydrated, useLearnerStore } from "@/store/client/learner-store";
 import { usePrepareAssessment, useResultSync, useRole } from "@/store/queries";
 
-type Item = { href: string; label: string; done?: boolean };
+type Item = { href: string; label: string; done?: boolean; /** Uses AI, so it is no link on test pages */ ai?: boolean };
 type Group = { title: string; state?: PhaseState; items: Item[] };
 
 export function LearnerShell({ children }: { children: React.ReactNode }) {
@@ -86,8 +86,8 @@ export function LearnerShell({ children }: { children: React.ReactNode }) {
       state: learn,
       items: [
         { href: "/path", label: "Learning path" },
-        { href: "/coach", label: "Coach" },
-        { href: "/interview", label: "Mock interview" },
+        { href: "/coach", label: "Coach", ai: true },
+        { href: "/interview", label: "Mock interview", ai: true },
       ],
     },
     {
@@ -143,6 +143,14 @@ export function LearnerShell({ children }: { children: React.ReactNode }) {
             {g.items.map((it) => {
               const base = it.href === "/assessment/check" ? "/assessment" : it.href;
               const active = pathname === it.href || pathname === base || pathname.startsWith(base + "/") || (it.href === "/interview" && /^\/(voice|video)-interview/.test(pathname)) || (it.href === "/settings" && /^\/(reminders|agent-access)$/.test(pathname));
+              if (it.ai && exam) {
+                return (
+                  <li key={it.href} className="flex items-center justify-between px-2 py-1.5 text-sm text-muted-foreground">
+                    <span>{it.label}<span className="sr-only">, locked on test pages</span></span>
+                    <Lock className="size-3.5" aria-hidden />
+                  </li>
+                );
+              }
               return (
                 <li key={it.href}>
                   <Link

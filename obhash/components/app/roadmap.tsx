@@ -81,7 +81,13 @@ export function Roadmap({ modules, skillNames, hasBaseline, unlocked, hasReasses
           const left = i % 2 === 0;
           return (
             <Reveal key={g.skillId} className="relative grid grid-cols-[2rem_1fr] gap-x-3 2xl:grid-cols-[1fr_12rem_1fr] 2xl:gap-x-6">
-              <div className={cn("order-2 col-start-2 space-y-2 2xl:order-none", left ? "2xl:col-start-1 2xl:row-start-1 2xl:text-right" : "2xl:col-start-3 2xl:row-start-1")}>
+              {/* First in the code too, so Tab reaches the skill before its lessons. */}
+              <div className="relative z-10 col-start-2 2xl:row-start-1">
+                <Node state={st} href="/path" open={hasBaseline} className="justify-center">
+                  {skillNames[g.skillId] ?? g.skillId}
+                </Node>
+              </div>
+              <div className={cn("col-start-2 space-y-2", left ? "2xl:col-start-1 2xl:row-start-1 2xl:text-right" : "2xl:col-start-3 2xl:row-start-1")}>
                 {g.items.map((m) => {
                   const ms: State = !!m.doneAt ? "done" : st === "later" ? "later" : "now";
                   return (
@@ -93,11 +99,6 @@ export function Roadmap({ modules, skillNames, hasBaseline, unlocked, hasReasses
                     </Link>
                   );
                 })}
-              </div>
-              <div className="relative z-10 order-1 col-start-2 2xl:order-none 2xl:col-start-2 2xl:row-start-1">
-                <Node state={st} href="/path" open={hasBaseline} className="justify-center">
-                  {skillNames[g.skillId] ?? g.skillId}
-                </Node>
               </div>
             </Reveal>
           );

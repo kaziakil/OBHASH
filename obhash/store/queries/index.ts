@@ -3,12 +3,11 @@
 // Screens read server-side data only through these hooks, never by importing JSON or calling store/api directly.
 import { useEffect, useMemo } from "react";
 import { keepPreviousData, useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
-import type { Tone } from "@/lib/cv/summary-check";
 import type { NameChoice } from "@/lib/uplift/shared";
 import { buildSkillIndex } from "@/lib/skills/match";
 import {
   getAssessment, prepareAssessment, getCoach, getJobs, getOrders, getPath,
-  answerLessonCheck, getNearRoles, getOpenTest, getRole, getSkills, getTestResults, searchRoles, getUplift, reportLesson, reportTestQuestion, rewriteSummary, saveLessonProgress, shareUplift, stopSharingUplift,
+  answerLessonCheck, getNearRoles, getOpenTest, getRole, getSkills, getTestResults, searchRoles, getUplift, reportLesson, reportTestQuestion, saveLessonProgress, shareUplift, stopSharingUplift,
 } from "@/store/api";
 import { SCORING_VERSION } from "@/lib/scoring";
 import { useLearnerStore } from "@/store/client/learner-store";
@@ -68,7 +67,8 @@ export function usePath(roleId: string, watch = false) {
   const baseline = useLearnerStore((s) => s.baseline?.takenAt);
   return useQuery({
     queryKey: queryKeys.path(roleId, userId ?? "", baseline), queryFn: () => getPath(roleId), enabled: Boolean(roleId && userId), staleTime: 5_000,
-    refetchInterval: (q) => (watch && q.state.data?.skills.some((s) => s.state === "writing") ? 5_000 : false),
+    // Asked again while lessons, and then their quick checks, are being written
+    refetchInterval: (q) => (!watch ? false : q.state.data?.skills.some((s) => s.state === "writing") ? 5_000 : q.state.data?.modules.some((m) => m.checkComing && !m.doneAt) ? 10_000 : false),
   });
 }
 /** How far the learner is on their path */
@@ -81,6 +81,8 @@ export function usePathProgress(roleId: string) {
       path: data, loading: isPending && !isError, done,
       minutes: (data?.modules ?? []).reduce((n, m) => n + m.seconds, 0) / 60,
       left: Math.max(0, (data?.needed ?? 0) - done.length),
+      /** More lessons are on the way, so `needed` is still too low to name */
+      writing: !!data?.skills.some((s) => s.state === "writing" || s.state === "tomorrow"),
     };
   }, [data, isPending, isError]);
 }
@@ -124,10 +126,6 @@ export function useReportLesson() {
 export function useReportQuestion() {
   return useMutation({ mutationFn: ({ sessionId, n }: { sessionId: string; n: number }) => reportTestQuestion(sessionId, n) });
 }
-/** A new CV summary to compare with the old one */
-export function useRewriteSummary() {
-  return useMutation({ mutationFn: ({ tone, projectIds }: { tone: Tone; projectIds: string[] }) => rewriteSummary(tone, projectIds) });
-}
 /** Whether a test is open. Never served from an old answer: asked on every visit, on coming back to the tab, and while the page stays open. */
 export function useOpenTest() {
   return useQuery({ queryKey: queryKeys.openTest, queryFn: getOpenTest, staleTime: 0, gcTime: 0, refetchOnWindowFocus: "always", refetchInterval: 30_000 });
@@ -160,7 +158,8 @@ export function useWaitingTests(roleId: string | null) {
   // The saved list can be a minute old: a baseline taken since then is never an old one.
   const old = useLearnerStore((s) => !!s.baseline && (s.baseline.scoringVersion ?? 1) < SCORING_VERSION);
   const waiting = (data?.waiting ?? NONE).filter((t) => t.roleId === roleId);
-  return { A: waiting.some((t) => t.form === "A"), B: waiting.some((t) => t.form === "B"), loading: isLoading, /** The baseline has to be taken again */ retake: old && !!roleId && !!data?.retake?.includes(roleId) };
+  return { A: waiting.some((t) => t.form === "A"), B: waiting.some((t) => t.form === "B"), loading: isLoading, /** The baseline has to be taken again */ retake: old && !!roleId && !!data?.retake?.includes(roleId),
+    /** The baseline was scored in an older way. Without `known`, nobody can say yet if it has to be taken again */ old, known: !!data };
 }
 /** Notes that a test was just handed in, so the next page knows it before it asks the server */
 export function useNoteWaiting() {
