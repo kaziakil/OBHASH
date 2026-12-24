@@ -98,7 +98,7 @@ export default function AssessmentPage() {
       <div className="grid gap-4 lg:grid-cols-[1fr_260px]">
         <section className="border bg-card p-4 sm:p-6" aria-labelledby={q && !waiting ? "qtitle" : undefined}>
           {waiting || !q ? (
-            <QuestionBeingWritten number={index + 1} failed={t.session?.status === "failed"} />
+            <QuestionBeingWritten number={index + 1} waiting={waiting} failed={t.session?.status === "failed"} />
           ) : (<>
           <p className="text-xs uppercase tracking-wide text-muted-foreground">
             Question {index + 1} of {total} · {skillName(q.skillId)} · {typeLabel[q.type]} · {q.points} {q.points === 1 ? "point" : "points"}

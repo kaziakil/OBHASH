@@ -32,7 +32,8 @@ export function ChooseCloseRole() {
 }
 
 /** Shown in a running test in place of a question that is not written yet */
-export function QuestionBeingWritten({ number, failed }: { number: number; failed: boolean }) {
+export function QuestionBeingWritten({ number, waiting, failed }: { number: number; /** The server said it is not written yet. Otherwise it is only loading */ waiting: boolean; failed: boolean }) {
+  if (!waiting) return <div role="status"><p className="py-6 text-sm text-muted-foreground">Loading question {number}…</p></div>;
   return (
     <div role="status" className="flex items-start gap-3 py-6 text-sm">
       <Loader2 className="mt-0.5 size-4 shrink-0 animate-spin text-primary" aria-hidden />
