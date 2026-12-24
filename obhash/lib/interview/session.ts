@@ -1,7 +1,6 @@
 import "server-only";
 import { after } from "next/server";
 import { z } from "zod";
-import { concernIn, SAFE_REPLY } from "@/lib/ai/safety";
 import { hasOpenTest, HttpError, headers } from "@/lib/assessment/session";
 import type { InterviewSession as Row, Prisma } from "@/lib/generated/prisma/client";
 import { markAnswer } from "@/lib/interview/mark";
@@ -127,15 +126,12 @@ export async function listInterviews(who: Learner): Promise<InterviewList> {
   };
 }
 
+/** Marks one answer. The route runs concernIn() first. */
 export async function answerInterview(who: Learner, id: string, { n, answer, delivery }: z.infer<typeof answerSchema>): Promise<InterviewAnswerResult> {
   const s = await ownInterview(who, id);
   if (n >= s.questionIds.length) throw new HttpError(404, "Question not found.");
   if (turnsOf(s)[n]) throw new HttpError(409, "This answer is already marked.");
   await noOpenTest(who);
-
-  // Never sent to an AI company, scored or saved.
-  const concern = concernIn(answer);
-  if (concern) return { n, concern: true, reply: SAFE_REPLY[concern] };
 
   const question = await db().interviewQuestion.findUnique({ where: { id: s.questionIds[n] } });
   if (!question) throw new HttpError(404, "Question not found.");
