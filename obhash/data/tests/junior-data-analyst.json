@@ -224,11 +224,11 @@
         "points": 5
       },
       {
-        "id": "a18",
+        "id": "a18-v2",
         "skillId": "statistics",
         "type": "short",
-        "prompt": "A survey of 40 people gives an average satisfaction of 4.6 out of 5. Name one reason this number could mislead.",
-        "rubric": "Full marks: names sampling bias, small sample, outliers or non-response with a short reason.",
+        "prompt": "A survey of 40 people gives an average satisfaction of 4.6 out of 5. Name one reason this number could mislead, and explain it in one sentence.",
+        "rubric": "Names a real reason, such as a small sample, an unfair choice of who was asked, people who did not answer, or a few extreme answers; Explains briefly why that makes the number unreliable",
         "points": 3
       }
     ],
@@ -454,11 +454,11 @@
         "points": 5
       },
       {
-        "id": "b18",
+        "id": "b18-v2",
         "skillId": "statistics",
         "type": "short",
-        "prompt": "A poll of 25 customers shows 92% would recommend us. Name one reason this could mislead.",
-        "rubric": "Full marks: names sampling bias, small sample, outliers or non-response with a short reason.",
+        "prompt": "A poll of 25 customers shows 92% would recommend us. Name one reason this could mislead, and explain it in one sentence.",
+        "rubric": "Names a real reason, such as a small sample, an unfair choice of who was asked, people who did not answer, or a few extreme answers; Explains briefly why that makes the number unreliable",
         "points": 3
       }
     ]

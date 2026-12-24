@@ -50,7 +50,8 @@ export function InterviewConversation({ run, draft, placeholder, children, under
   const answered = items.filter((i) => i.turn || i.given);
   const bottom = useScrollToLatest<HTMLDivElement>(answered.length, focusQuestion ? undefined : input);
   const summary = useFocusOnChange<HTMLHeadingElement>(String(finished));
-  const tooLong = draft.text.trim().length > MAX_ANSWER;
+  // Counted as it is sent. The box takes more than the limit, so a long text is never cut without a word.
+  const size = draft.text.trim().length, tooLong = size > MAX_ANSWER;
   const blocked = !draft.text.trim() || tooLong || Boolean(draft.locked) || Boolean(current?.busy);
   // The start button is gone, so focus moves to the first question or answer box, or to the summary of a finished interview.
   const first = useRef(finished ? SUMMARY_ID : focusQuestion ? QUESTION_ID : ANSWER_ID);
@@ -100,9 +101,9 @@ export function InterviewConversation({ run, draft, placeholder, children, under
         <div ref={bottom} className="mt-4 scroll-mb-6">
           {children}
           <label htmlFor={ANSWER_ID} className="text-sm font-medium">Your answer (question {current.n + 1} of {items.length})</label>
-          <Textarea ref={input} id={ANSWER_ID} rows={5} maxLength={MAX_ANSWER} value={draft.text} readOnly={current.busy || draft.locked} onChange={(e) => draft.setText(e.target.value)} onKeyDown={sendOnCtrlEnter(submit)}
+          <Textarea ref={input} id={ANSWER_ID} rows={5} value={draft.text} readOnly={current.busy || draft.locked} onChange={(e) => draft.setText(e.target.value)} onKeyDown={sendOnCtrlEnter(submit)}
             aria-invalid={tooLong || undefined} aria-describedby={`${QUESTION_ID} answer-size`} aria-keyshortcuts="Control+Enter Meta+Enter" className="mt-1" placeholder={placeholder} />
-          <p id="answer-size" className="mt-1 text-xs text-muted-foreground">{draft.text.length.toLocaleString("en")} of {MAX_ANSWER.toLocaleString("en")} characters</p>
+          <p id="answer-size" className={`mt-1 text-xs ${tooLong ? "font-medium text-destructive" : "text-muted-foreground"}`}>{size.toLocaleString("en")} of {MAX_ANSWER.toLocaleString("en")} characters{tooLong && `, ${(size - MAX_ANSWER).toLocaleString("en")} too many`}</p>
           <p role="alert" className="text-sm text-destructive empty:hidden">{tooLong && !draft.locked ? "Your answer is too long. Make it shorter to send it." : ""}</p>
           <div className="mt-2 flex flex-wrap items-center gap-3">
             <Button onClick={submit} disabled={blocked} focusableWhenDisabled>{current.busy ? "Checking your answer…" : "Send answer"}</Button>

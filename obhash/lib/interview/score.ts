@@ -22,14 +22,18 @@ export const toTheMarker = (text: string): boolean => TO_THE_MARKER.some((re) =>
 
 const escape = (s: string) => s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
 
+/** Zero-width characters */
+const UNSEEN = /[\u200B-\u200D]/g;
+
 /** The part of the answer the quote was taken from, ignoring capitals and extra spaces. Null when it is not there, is too short or speaks to the marker. */
 export function foundQuote(answer: string, quote: unknown, minWords = MIN_QUOTE_WORDS): string | null {
   if (typeof quote !== "string") return null;
   // Models like to add quotation marks or a full stop around the words.
-  const words = quote.normalize("NFC").replace(/^[\s"'“”‘’.,;:…]+|[\s"'“”‘’.,;:!?…]+$/g, "").split(/\s+/).filter(Boolean);
+  // Bangla ends a sentence with "।", and its text can hold letters joined by marks that nobody sees: models leave them out.
+  const words = quote.normalize("NFC").replace(UNSEEN, "").replace(/^[\s"'“”‘’.,;:…।]+|[\s"'“”‘’.,;:!?…।]+$/g, "").split(/\s+/).filter(Boolean);
   // At least 4 letters, so "a" or "it" never counts.
   if (words.filter((w) => /[\p{L}\p{N}]/u.test(w)).length < minWords || (quote.match(/[\p{L}\p{N}]/gu)?.length ?? 0) < 4) return null;
-  const pattern = words.map((w) => escape(w).replace(/['’]/g, "['’]").replace(/["“”]/g, "[\"“”]")).join("\\s+");
+  const pattern = words.map((w) => [...w].map((c) => (/['’]/.test(c) ? "['’]" : /["“”]/.test(c) ? "[\"“”]" : escape(c))).join("[\\u200B-\\u200D]*")).join("[\\u200B-\\u200D]*\\s+[\\u200B-\\u200D]*");
   const found = new RegExp(`(?<![\\p{L}\\p{M}\\p{N}])${pattern}(?![\\p{L}\\p{M}\\p{N}])`, "iu").exec(answer.normalize("NFC"))?.[0];
   if (!found || toTheMarker(found)) return null;
   return found.replace(/\s+/g, " ");
@@ -50,26 +54,27 @@ export function readObject(text: string): Record<string, unknown> | null {
 
 /**
  * The model's reply, checked against the answer. Null when it does not hold a decision on every point.
- * A point counts as met only when its quote is in the answer.
+ * A point counts as met only when its quote is in the answer, and not only copied from the question.
  */
-export function checkReply(reply: string, answer: string, checklist: readonly string[]): { points: CheckedPoint[]; tip: string } | null {
+export function checkReply(reply: string, answer: string, checklist: readonly string[], question = ""): { points: CheckedPoint[]; tip: string } | null {
   const raw = readObject(reply);
-  const points = raw && checkPoints(raw.points, answer, checklist);
-  if (!points) return null;
+  const checked = raw && checkPoints(raw.points, answer, checklist);
+  if (!checked) return null;
+  const points = checked.map((p) => (p.met && foundQuote(question, p.quote) ? { ...p, met: false, quote: null } : p));
   // The tip was written with the model's own decisions in mind. If one was turned down here, it can praise a missed point.
-  const claimed = (raw.points as { n?: unknown; met: boolean }[]).filter((p) => p.met && !(Number(p.n) > checklist.length)).length;
+  const claimed = (raw.points as ({ n?: unknown; met?: unknown } | null)[]).filter((p) => p?.met && !(Number(p.n) > checklist.length)).length;
   return { points, tip: tipFrom(claimed > points.filter((p) => p.met).length ? null : raw.tip, points) };
 }
 
 /** The same for only the list of points. Also used to mark written test answers (lib/assessment/written.ts). */
 export function checkPoints(list: unknown, answer: string, checklist: readonly string[], minWords = MIN_QUOTE_WORDS): CheckedPoint[] | null {
-  if (!Array.isArray(list) || list.length < checklist.length) return null;
-  if (!list.every((p) => p && typeof p === "object" && typeof (p as { met?: unknown }).met === "boolean")) return null;
-  const items = list as { n?: unknown; met: boolean; quote?: unknown }[];
+  if (!Array.isArray(list)) return null;
   // Points are matched by number when the numbers are right, otherwise by place.
-  const numbered = checklist.every((_, i) => items.some((p) => p.n === i + 1));
-  // The free models sometimes add a point 5 of their own. It is left out, but only when the others are numbered.
-  if (items.length > checklist.length && !numbered) return null;
+  const numbered = checklist.every((_, i) => list.some((p) => p?.n === i + 1));
+  // The free models sometimes add a point 5 of their own, or put the tip in the list. That is left out, but only when the others are numbered.
+  const items: { n?: unknown; met: boolean; quote?: unknown }[] = numbered ? list.filter((p) => checklist.some((_, i) => p?.n === i + 1)) : list;
+  if (!numbered && items.length !== checklist.length) return null;
+  if (!items.every((p) => p && typeof p === "object" && typeof p.met === "boolean")) return null;
   return checklist.map((text, i) => {
     const p = numbered ? items.find((x) => x.n === i + 1)! : items[i];
     const quote = p.met ? foundQuote(answer, p.quote, minWords) : null;

@@ -9,7 +9,7 @@ import { percentMet, pointsMet } from "@/lib/interview/score";
 import { DAILY_INTERVIEWS, INTERVIEW_LENGTH, INTERVIEW_MODES, MAX_ANSWER, type InterviewMode } from "@/lib/interview/shared";
 import type { Learner } from "@/lib/profile/access";
 import { db } from "@/lib/prisma";
-import { hasTest } from "@/lib/roles/shared";
+import { hasTest, shownTitle } from "@/lib/roles/shared";
 import type { InterviewAnswerResult, InterviewList, InterviewSession } from "@/store/types";
 
 // Practice interviews: start one, read it, mark an answer. Only which points were met is saved, never the answer,
@@ -116,7 +116,7 @@ export async function listInterviews(who: Learner): Promise<InterviewList> {
     nextStart(db(), who.userId),
   ]);
   const roles = await db().role.findMany({ where: { id: { in: rows.map((s) => s.roleId) } }, select: { id: true, title: true } });
-  const titles = new Map(roles.map((r) => [r.id, r.title]));
+  const titles = new Map(roles.map((r) => [r.id, shownTitle(r.title)]));
   return {
     nextStartAt,
     interviews: rows.map((s) => ({

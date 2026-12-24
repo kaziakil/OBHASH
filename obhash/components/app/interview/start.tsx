@@ -5,7 +5,7 @@ import { ChooseRoleAgain } from "@/components/app/test-being-prepared";
 import { Button, buttonVariants } from "@/components/ui/button";
 import { DAILY_INTERVIEWS, INTERVIEW_LENGTH } from "@/lib/interview/shared";
 import { hasTest } from "@/lib/roles/shared";
-import { useInterviews, useRole, type InterviewRun } from "@/store/queries";
+import { useInterviews, usePath, useRole, type InterviewRun } from "@/store/queries";
 import type { InterviewListItem, InterviewMode } from "@/store/types";
 
 const MODE_PAGE: Record<InterviewMode, string> = { text: "/interview", voice: "/voice-interview", video: "/video-interview" };
@@ -61,7 +61,7 @@ export function InterviewStart({ run, roleId, mode, children }: {
               )}
             </div>
             {nextStartAt && (
-              <p className="mt-3 text-sm">You can start {DAILY_INTERVIEWS} interviews in 24 hours, and you have used both. You can start the next one after {when(nextStartAt, true)}. Until then, your <Link href="/path" className="underline underline-offset-4">learning path</Link> is open.</p>
+              <p className="mt-3 text-sm">You can start {DAILY_INTERVIEWS} interviews in 24 hours, and you have used both. You can start the next one after {when(nextStartAt, true)}.<PathMeanwhile roleId={roleId} /></p>
             )}
           </>
         )}
@@ -86,6 +86,15 @@ export function InterviewStart({ run, roleId, mode, children }: {
       </section>
     </div>
   );
+}
+
+/** What to do until the next interview. Nothing while it loads, or when the role has no learning path. */
+function PathMeanwhile({ roleId }: { roleId: string }) {
+  const { data: path } = usePath(roleId);
+  if (!path) return null;
+  return path.hasBaseline
+    ? <> Until then, your <Link href="/path" className="underline underline-offset-4">learning path</Link> is open.</>
+    : <> Your learning path opens after the <Link href="/assessment/check" className="underline underline-offset-4">baseline test</Link>.</>;
 }
 
 /** `elsewhere`: it is for this role, and its own page can continue it. `onOpen`: it can be opened here, to go on or to read its points */
