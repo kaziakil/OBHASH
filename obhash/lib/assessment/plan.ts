@@ -15,6 +15,9 @@ export const EXTEND_MINUTES = 5;
 /** The server's refusal of form B when no baseline is saved. The re-assessment page looks for this exact text. */
 export const NO_BASELINE = "Take the baseline test first.";
 
+/** The server's refusal of form B when the baseline can't be compared with it. The re-assessment page looks for this exact text. */
+export const OLD_BASELINE = "Your baseline was scored in an older way, and its questions have changed since. Take the baseline again, so that your two tests can be compared.";
+
 export type PrepStatus = "generating" | "ready" | "failed";
 
 /** The batch to write next, given how many questions each form already has, or null when both forms are full */

@@ -4,7 +4,7 @@
 // The browser only ever holds the questions the learner has already reached.
 import { useCallback, useEffect, useRef, useState } from "react";
 import { extendTestSession, getTestQuestion, saveTestAnswer, startTestSession, submitTestSession, TestApiError } from "@/store/api";
-import type { AssessmentResult, TestQuestion, TestQuestionResponse, TestSessionState } from "@/store/types";
+import type { SubmitReply, TestQuestion, TestQuestionResponse, TestSessionState } from "@/store/types";
 
 type Answer = string | number;
 export type TestPhase = "starting" | "running" | "submitting" | "done" | "blocked";
@@ -22,8 +22,11 @@ interface Options {
   form: "A" | "B";
   /** False until the learner is signed in and wants to start */
   enabled: boolean;
-  /** Called once with the scored result. `timeUp` when the clock handed the test in, not the learner. */
-  onResult: (result: AssessmentResult & { saved: boolean }, timeUp: boolean) => void;
+  /**
+   * Called once, with the scored result or with `waiting` while written answers are checked.
+   * `timeUp` when the clock handed the test in, not the learner.
+   */
+  onResult: (result: SubmitReply, timeUp: boolean) => void;
 }
 
 export function useTestSession({ roleId, form, enabled, onResult }: Options) {

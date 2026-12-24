@@ -10,6 +10,7 @@ import type { NameChoice } from "@/lib/uplift/shared";
 import type {
   AssessmentInfo, AssessmentResult, CoachTask, InterviewAnswerResult, InterviewDelivery, InterviewList, InterviewMode, InterviewSession, Job, LearningPath, Order,
   OpenTest, Role, RoleDetail, Skill, TestQuestionResponse, TestSessionState, UpliftReport,
+SubmitReply, TestResults,
 } from "@/store/types";
 
 const skills = skillsJson as Skill[];
@@ -105,9 +106,15 @@ export async function saveTestAnswer(id: string, n: number, answer: string | num
 export async function extendTestSession(id: string): Promise<TestSessionState> {
   return (await testRequest<TestSessionState>(`${sessionUrl(id)}/extend`, { method: "POST" })).body;
 }
-/** Ends the test; the server scores it and saves the result when it can */
-export async function submitTestSession(id: string, integrity: AssessmentResult["integrity"]): Promise<AssessmentResult & { saved: boolean }> {
-  return (await testRequest<AssessmentResult & { saved: boolean }>(`${sessionUrl(id)}/submit`, { method: "POST", body: { integrity } })).body;
+/** Ends the test. The result comes back at once, or later (getTestResults) when AI has to check written answers */
+export async function submitTestSession(id: string, integrity: AssessmentResult["integrity"]): Promise<SubmitReply> {
+  return (await testRequest<SubmitReply>(`${sessionUrl(id)}/submit`, { method: "POST", body: { integrity } })).body;
+}
+/** The learner's saved results, and the submitted tests that still wait for marks. Asking also tries to mark those again. */
+export async function getTestResults(): Promise<TestResults> {
+  const res = await fetch("/api/assessment/results", { cache: "no-store" });
+  if (!res.ok) throw new Error("We couldn't load your test results.");
+  return res.json();
 }
 /** The signed-in learner's path for a role, or null when the role has none. Asking also starts lessons that are missing. */
 export async function getPath(roleId: string): Promise<LearningPath | null> {

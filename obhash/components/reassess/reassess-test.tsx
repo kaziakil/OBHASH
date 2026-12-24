@@ -98,7 +98,7 @@ export function ReassessTest({ test: t, skillName }: Props) {
                 onPaste={t.onPaste}
                 placeholder="Type your answer here"
               />
-              <p className="mt-2 text-xs text-muted-foreground">For now, marked by how much you write, up to a limit. The quality is not judged.</p>
+              <p className="mt-2 text-xs text-muted-foreground">AI checks what your answer covers after you submit. Length does not count. Leave out private details.</p>
             </div>
           )}
           </>)}
@@ -136,7 +136,7 @@ export function ReassessTest({ test: t, skillName }: Props) {
             </div>
             <p className="mt-2 text-xs text-muted-foreground">A tick means answered.</p>
           </nav>
-          <Button variant="outline" className="w-full" onClick={() => setConfirmOpen(true)} disabled={scoring}>Submit test</Button>
+          <Button variant="outline" className="w-full" onClick={() => setConfirmOpen(true)} disabled={scoring || (waiting && t.session?.status !== "failed")}>Submit test</Button>
           {t.error && !confirmOpen && <p role="alert" className="text-xs text-destructive">{t.error}</p>}
         </aside>
       </div>

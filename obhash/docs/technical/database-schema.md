@@ -134,6 +134,7 @@ erDiagram
         Json bySkill
         Json answers
         Json integrity
+        Int scoringVersion
         DateTime createdAt
     }
     TestSession {
@@ -149,6 +150,11 @@ erDiagram
         Int unlocked
         DateTime waitingSince "optional"
         DateTime submittedAt "optional"
+        String marking "optional"
+        Json sheet "optional"
+        Json integrity "optional"
+        DateTime markAfter "optional"
+        Int markTries
     }
     ContactMessage {
         String id PK
@@ -337,6 +343,8 @@ erDiagram
 - Skill gaps are not stored.
 - `cvConsentAt` and `cvConsentVersion` come from the server's own record of the consent. During sign-up that is a signed cookie, copied at the first save. An empty version means there was no proof, so the learner is asked again.
 - `cvFile` is filled only if the learner chose to keep the file. Older profiles can have one without that choice.
+- `TestSession.marking` is `waiting` while AI still has to check written answers. The `TestResult` is made when all are checked, so a half-marked score is never saved. `sheet` holds the points of each question.
+- `TestResult.scoringVersion` says how it was scored. Results with different versions are never compared: an older baseline is marked again when the re-test starts (`lib/assessment/mark.ts`).
 - `TestResult.integrity` holds `{ tabSwitches, pastes }`. Older rows also hold an unused `webcam` value.
 - `AiRequestLog.authUserId` is empty when saving chats is switched off, without a saved profile, for question writing, and after "Delete my CV and data". They are worked out from the role's skills, the learner's skills and the latest result (`lib/scoring.ts`).
 

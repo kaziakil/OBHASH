@@ -191,20 +191,22 @@ model AssessmentPrep {
 /// A learner's latest scored test per role and form (A = baseline, B = re-assessment), so results follow them to any device.
 /// Written only by the scoring route, from the server's own scoring, never from numbers the browser sends.
 model TestResult {
-  id        String         @id @default(uuid(7))
-  learnerId String
-  learner   LearnerProfile @relation(fields: [learnerId], references: [id], onDelete: Cascade)
-  roleId    String
-  form      String
-  takenAt   DateTime
-  scorePct  Int
+  id             String         @id @default(uuid(7))
+  learnerId      String
+  learner        LearnerProfile @relation(fields: [learnerId], references: [id], onDelete: Cascade)
+  roleId         String
+  form           String
+  takenAt        DateTime
+  scorePct       Int
   /// { "skill id": percent }
-  bySkill   Json
+  bySkill        Json
   /// What the learner answered: { "question id": answer }
-  answers   Json
+  answers        Json
   /// { tabSwitches, pastes }. Older rows also hold an unused webcam value
-  integrity Json
-  createdAt DateTime       @default(now())
+  integrity      Json
+  /// SCORING_VERSION in lib/scoring.ts when it was scored
+  scoringVersion Int            @default(1)
+  createdAt      DateTime       @default(now())
 
   @@unique([learnerId, roleId, form])
 }
@@ -230,6 +232,17 @@ model TestSession {
   /// Set while the learner waits for an unwritten question; the wait is added to the deadline
   waitingSince DateTime?
   submittedAt  DateTime?
+  /// waiting: submitted, and AI still has to mark written answers (lib/assessment/mark.ts). There is no TestResult yet,
+  /// or only an older one. done: scored. Empty: still open, or scored before this existed
+  marking      String?
+  /// The points of each question (ScoreSheet in lib/scoring.ts), fixed when the test is submitted
+  sheet        Json?
+  /// { tabSwitches, pastes } from the browser, kept until the result is saved
+  integrity    Json?
+  /// Marking is not tried before this: another server is on it, or the last try failed
+  markAfter    DateTime?
+  /// AI replies that could not be used
+  markTries    Int            @default(0)
 
   @@index([learnerId, roleId, form])
 }
@@ -258,7 +271,7 @@ model AiRequestLog {
   id             String         @id @default(uuid(7))
   /// Neon Auth user id, only when they have a saved profile. Emptied when the learner deletes their data.
   authUserId     String?
-  /// assistant | cv | question_writing | lesson_writing | coach | interview | interview_writing | cv_summary
+  /// assistant | cv | question_writing | lesson_writing | coach | interview | interview_writing | cv_summary | test_marking
   feature        String
   requestedModel String
   /// The model that answered, which can be a fallback
@@ -465,7 +478,7 @@ model InterviewSession {
   @@index([learnerId, startedAt])
 }
 
-/// A learner's before and after for one role, fixed when the re-test is submitted.
+/// A learner's before and after for one role, fixed when the re-test is scored. Both tests have the same scoring version.
 /// Written only by the server, from its own scoring.
 model UpliftReport {
   id             String         @id @default(uuid(7))

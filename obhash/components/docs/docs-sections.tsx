@@ -105,7 +105,7 @@ function ArchitectureDiagram() {
   );
 }
 function FlowDiagram() {
-  const n: [string, string][] = [["Input", "CV, chosen role"], ["Processing", "skill extraction, ESCO / O*NET match"], ["Assessment", "AI-free test, rule scoring"], ["AI", "coach, interview, path"], ["Output", "readiness, gaps, uplift"]];
+  const n: [string, string][] = [["Input", "CV, chosen role"], ["Processing", "skill extraction, ESCO / O*NET match"], ["Assessment", "AI-free test, fixed checklist"], ["AI", "coach, interview, path"], ["Output", "readiness, gaps, uplift"]];
   return (
     <svg viewBox="0 0 680 210" className="mt-5 w-full rounded-xl border border-neutral-200 bg-neutral-50" role="img" aria-label="Data flow: input, processing, assessment, AI, output, with a feedback loop">
       <Defs />
@@ -292,7 +292,7 @@ export const sections: Section[] = [
     <Steps items={[
       ["Input", "CV text and the chosen role. The learner confirms every extracted skill."],
       ["Processing", "Skills are matched to ESCO and O*NET labels and grouped as core, important and useful."],
-      ["Assessment", "An AI-free test, marked by fixed rules, not by AI."],
+      ["Assessment", "A test without AI help. AI finds which checklist points a written answer covers; code sets the score."],
       ["AI + output", "The coach, interview and path use the gaps. Scores come only from tests."],
     ]} />
   </> },
@@ -336,7 +336,7 @@ export const sections: Section[] = [
     <Table head={["Score", "How it is worked out"]} rows={[
       ["Test score", "Points earned out of points possible, for each skill and for the whole test"],
       ["Multiple choice", "Full points for the right answer, none for a wrong one"],
-      ["Written answers", "Scored by length for now, so a long answer is not proof of a good one"],
+      ["Written answers", "AI finds which points of a fixed checklist are covered and quotes the answer. Code checks the quote and counts the points. Length earns nothing"],
       ["CV match", "The share of the role's skills the learner has. Core skills count 3, important 2, useful 1"],
       ["Readiness score", "40% CV match and 60% baseline test, from 0 to 100"],
       ["Mock interviews and coach", "Practice only. They never change a test or readiness score"],
@@ -344,7 +344,7 @@ export const sections: Section[] = [
   </> },
   { id: "roadmap", group: "Technical", label: "Roadmap", title: "Product roadmap", body: <>
     <div className="mt-5 grid gap-3 sm:grid-cols-3">
-      {([["Short term", "Now", ["Full learner loop on saved accounts", "Server-enforced AI lock", "Pricing and demo checkout"]], ["Mid term", "Next", ["Real payments", "Better marking of written answers", "Coach answers with citations"]], ["Long term", "Later", ["Institution cohorts and employer view", "Local-language coach and voice", "Regional demand insights"]]] as const).map(([t, s, l]) => (
+      {([["Short term", "Now", ["Full learner loop on saved accounts", "Server-enforced AI lock", "Pricing and demo checkout"]], ["Mid term", "Next", ["Real payments", "Coach answers with citations"]], ["Long term", "Later", ["Institution cohorts and employer view", "Local-language coach and voice", "Regional demand insights"]]] as const).map(([t, s, l]) => (
         <div key={t} className="rounded-xl border border-neutral-200 p-4">
           <div className="text-xs font-semibold uppercase tracking-wider text-green-700">{s}</div>
           <div className="mt-1 font-semibold text-neutral-900">{t}</div>
