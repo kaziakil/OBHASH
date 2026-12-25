@@ -12,7 +12,7 @@ Main flow:
 4. `/assessment/check`, then `/assessment`: AI-free baseline test
 5. `/readiness`: readiness score and ranked skill gaps
 6. `/path` and `/coach`: lessons with a quick check, and practice
-7. `/reassess`: second AI-free test
+7. `/reassess`: second AI-free test, open after 60% of the path's lessons
 8. `/uplift`: before and after report. Sharing at `/verify/[id]` is built but switched off
 
 A learner can choose any of 922 roles from O*NET. 308 roles have a baseline test prepared ahead of time. AI writes the baseline for the other roles when someone first chooses them, and the re-test. 628 roles have a learning path. Only `junior-data-analyst` has a handwritten test and handwritten lessons.
@@ -73,6 +73,7 @@ lib/
   ai/, bigquery/              AI rate limit, request log, daily copy to BigQuery
   reminders/                  schedule, push notifications, browser side
   cron.ts                     checks that a job was started by Vercel
+  alert-email.ts, job-alert.ts, error-alert.ts   emails to the team about contact messages, failed jobs and rising errors
   assistant/tools.ts          assistant tools, allowed pages, exam routes
   cv/extract-text.ts          reads PDF, Word and text files in the browser
   scoring.ts                  pure scoring functions
@@ -85,6 +86,8 @@ store/
   queries/                    TanStack Query hooks and keys
   client/learner-store.ts     Zustand store for the learner's own state
 prisma/                       schema and migrations
+proxy.ts                      refuses API calls from other websites
+tests/                        unit, integration and browser tests, explained in docs/technical/testing.md
 scripts/                      seeds, O*NET import, question checks, role search score
 public/sw.js                  service worker: shows reminders, caches nothing
 docs/                         requirements, database schema, QA plan, diagrams
@@ -141,9 +144,9 @@ Label demo features with `DemoBadge`. Never describe a demo feature as working.
 4. Validate all browser input on the server with zod. Never expose secrets or put them in `NEXT_PUBLIC_` variables.
 5. Write interface text in short, plain English. Keep pages usable on phones and by keyboard.
 6. Design for affordable, low-bandwidth use, but do not name a target country in public text.
-7. Run `npx tsc --noEmit`, `npm run lint` and `npm run build` before calling work finished.
+7. Run `npm run check:types`, `npm run lint`, `npm test` and `npm run build` before calling work finished.
 
-Environment variables: `NEXT_PUBLIC_SITE_URL`, `NEON_AUTH_BASE_URL` (a URL), `NEON_AUTH_COOKIE_SECRET` (a random secret), `AI_GATEWAY_API_KEY`, `BLOB_STORE_ID`, `BLOB_READ_WRITE_TOKEN`, `DATABASE_URL`, `DATABASE_URL_UNPOOLED`, `CRON_SECRET`, `VAPID_PUBLIC_KEY`, `VAPID_PRIVATE_KEY`, `AI_LOG_TEXT`, `COACH_AI` (optional; `off` leaves only the coach's prepared steps), `ASSESSMENT_JOB_SECRET` (optional; signs the calls that keep question writing going, otherwise `NEON_AUTH_COOKIE_SECRET` is used), `JOB_SOURCE` (empty keeps job matches off), and the BigQuery and Google Cloud settings listed in `.env.example`.
+Environment variables: `NEXT_PUBLIC_SITE_URL`, `NEON_AUTH_BASE_URL` (a URL), `NEON_AUTH_COOKIE_SECRET` (a random secret), `AI_GATEWAY_API_KEY`, `BLOB_STORE_ID`, `BLOB_READ_WRITE_TOKEN`, `DATABASE_URL`, `DATABASE_URL_UNPOOLED`, `CRON_SECRET`, `VAPID_PUBLIC_KEY`, `VAPID_PRIVATE_KEY`, `AI_LOG_TEXT`, `COACH_AI` (optional; `off` leaves only the coach's prepared steps), `ASSESSMENT_JOB_SECRET` (optional; signs the calls that keep question writing going, otherwise `NEON_AUTH_COOKIE_SECRET` is used), `JOB_SOURCE` (empty keeps job matches off), `RESEND_API_KEY`, `ALERT_EMAIL_TO` and `ALERT_EMAIL_FROM` (optional; alert emails to the team, off while the first two are empty), and the BigQuery and Google Cloud settings listed in `.env.example`.
 
 # How to respond
 

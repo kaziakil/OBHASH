@@ -60,7 +60,7 @@ These take no input except the session: `/skills`, `/job-matches`, `/account/*`,
 
 None of these lets a person reach someone else's data.
 
-- **Test submit:** the two counts have no upper limit. They come from the browser, so they are a hint and not proof.
+- **Test submit:** the two counts are cut at 9,999, but nothing checks that they are true. They come from the browser, so they are a hint and not proof.
 - **Portfolio id:** the length and shape are not checked. It is only compared with the learner's own samples, so a wrong id gives 404.
 - **Assistant:** extra fields in a message or a part pass through, inside the 64,000 limit. Assistant messages come from the browser and could be made up.
 - **Sign-in:** we do not check the body. Neon Auth does.

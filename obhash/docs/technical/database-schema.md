@@ -103,6 +103,12 @@ erDiagram
         Int position
         String importance
     }
+    RoleMeaning {
+        String roleId PK, FK
+        String model
+        String textHash
+        vector vector
+    }
     AiRequest {
         BigInt id PK
         String model

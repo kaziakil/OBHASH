@@ -74,7 +74,7 @@ export function Film({ paused }: { paused: boolean }) {
             )}
           </div>
           {/* The film says "Verified proof, anyone can check!" */}
-          {!SHARING_OPEN && <p className="film-note">The people and scores are examples. Sharing a result with others is not open yet.</p>}
+          {/* {!SHARING_OPEN && <p className="film-note">The people and scores are examples. Sharing a result with others is not open yet.</p>} */}
         </div>
       </div>
     </section>

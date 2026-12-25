@@ -8,27 +8,27 @@
 
 ## Checklist
 
-Tick an area only after every level 1 requirement in it has a result. "What we have" comes from our code and docs. It is not a pass.
+Tick an area only after a person has checked its results. "Results" counts the [requirements below](#result-for-each-requirement-25-dec-2026), checked by AI on 25 Dec 2026.
 
-| Done | Area | What to look at in OBHASH | What we have |
+| Done | Area | What to look at in OBHASH | Results |
 |---|---|---|---|
-| ☐ | V1 Encoding and sanitization | Assistant replies, CV text, database queries | Not reviewed |
-| ☐ | V2 Validation and business logic | Input checks on every API route, test timer, limits | Basic rate limits. A bot check on the contact form |
-| ☐ | V3 Web frontend security | Security headers, content policy, cookies | Headers and a content policy are set. The policy allows inline scripts, so review that |
-| ☐ | V4 API and web service | Every route in `app/api` | Not reviewed |
-| ☐ | V5 File handling | CV upload: type, size, storage, download | CV files are in private storage |
-| ☐ | V6 Authentication | Google sign-in through Neon Auth | Google sign-in |
-| ☐ | V7 Session management | Session length, sign-out, closed accounts | A closed account is blocked on the server |
-| ☐ | V8 Authorization | Each person can reach only their own data | CV reading and the assistant need sign-in, an open account and a confirmed age |
-| ☐ | V9 Self-contained tokens | Signed cookies and tokens | The consent cookie is signed |
-| ☐ | V10 OAuth and OIDC | Google sign-in settings | Not reviewed |
-| ☐ | V11 Cryptography | How cookies are signed, random values | Not reviewed |
-| ☐ | V12 Secure communication | HTTPS everywhere, also to the database and AI | Not reviewed |
-| ☐ | V13 Configuration | Secrets, environment settings, debug output | The app signs in to Google Cloud without a stored key |
-| ☐ | V14 Data protection | Private data in logs, caches and the browser | AI errors are logged without CV or chat text |
-| ☐ | V15 Secure coding and architecture | Outdated packages, unused code | Not reviewed |
-| ☐ | V16 Security logging and error handling | What is logged, what errors show to users | Not reviewed |
-| ☐ | V17 WebRTC | Confirm that we don't use it, then mark it not applicable | Not reviewed |
+| ☐ | V1 Encoding and sanitization | Assistant replies, CV text, database queries | 7 pass, 1 doesn't apply |
+| ☐ | V2 Validation and business logic | Input checks on every API route, test timer, limits | 4 pass |
+| ☐ | V3 Web frontend security | Security headers, content policy, cookies | 8 pass |
+| ☐ | V4 API and web service | Every route in `app/api` | 1 passes, 1 doesn't apply |
+| ☐ | V5 File handling | CV upload: type, size, storage, download | 4 pass |
+| ☐ | V6 Authentication | Google sign-in through Neon Auth | 10 don't apply, 1 with a supplier, 2 pass |
+| ☐ | V7 Session management | Session length, sign-out, closed accounts | 3 pass, 2 with a supplier, 1 fails |
+| ☐ | V8 Authorization | Each person can reach only their own data | 4 pass |
+| ☐ | V9 Self-contained tokens | Signed cookies and tokens | 4 pass |
+| ☐ | V10 OAuth and OIDC | Google sign-in settings | 5 with a supplier |
+| ☐ | V11 Cryptography | How cookies are signed, random values | 3 pass |
+| ☐ | V12 Secure communication | HTTPS everywhere, also to the database and AI | 3 pass |
+| ☐ | V13 Configuration | Secrets, environment settings, debug output | 1 passes |
+| ☐ | V14 Data protection | Private data in logs, caches and the browser | 2 pass |
+| ☐ | V15 Secure coding and architecture | Outdated packages, unused code | 3 pass |
+| ☐ | V16 Security logging and error handling | What is logged, what errors show to users | No level 1 requirement. See the first review below |
+| ☐ | V17 WebRTC | Confirm that we don't use it, then mark it not applicable | No level 1 requirement. Not used: no peer connections in the code |
 
 ## First review, 25 Dec 2026
 

@@ -14,7 +14,7 @@ Open tasks only. The link has the details. When a task is done, tick it in its m
 ## Release
 
 - [ ] Push `develop` and move it to `mahmudunnabikajal/obhash`, which the live site is built from. [QA plan](qa-test-plan.md#after-the-release)
-- [ ] Make a Neon backup, then run the commands after the release. [QA plan](qa-test-plan.md#after-the-release)
+- [ ] Make a Neon backup and run the `email_log` migration **before** the new code goes live. Run the other commands after it. [QA plan](qa-test-plan.md#after-the-release)
 - [ ] Read the rewritten Customer Support lessons, and repeat D1.9, X6.15 and the `/docs#team` photos live. [QA plan](qa-test-plan.md#after-the-release)
 - [ ] Switch on result sharing, once the AI's marks are compared with a person's. [Plan 7](static-features/07-public-result-page.md)
 - [ ] Email alert for contact messages: built, and a test email arrived. Add the three settings on Vercel, release, then send a test report. [S4](../compliance/s4-security-page.md#good-to-know)

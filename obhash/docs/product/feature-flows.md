@@ -1,6 +1,6 @@
 # Planned features: admin area and learner changes
 
-What is still planned, for learners and for a future admin. **None of this is built.** For the app as it works today, see [user-flow.md](user-flow.md). Updated 24 Dec 2026.
+What is still planned, for learners and for a future admin. **None of this is built.** For the app as it works today, see [user-flow.md](user-flow.md). Updated 26 Dec 2026.
 
 ## 1. Admin rules
 
@@ -49,7 +49,7 @@ An admin can also take down a public result page that breaks the rules, and turn
 ## 4. Planned for learners
 
 - **Full roadmap:** five stages, projects and a progress number. See [role-content-plan.md](../content/role-content-plan.md)
-- **Re-test:** opens at 65% of the roadmap with one project done. Today it opens after the baseline
+- **Re-test:** opens at 65% of the roadmap with one project done. Today it opens after the baseline and 60% of the path's lessons, or after the baseline alone when the role has no path
 - **Reports:** choose a reason, report a question from the results page too, and get a note if a score changed. Today learners can report a question during the test, and a lesson, without a reason
 - **Corrected scores:** a report shows "Corrected on (date)" when a removed question changes it
 - **Full account deletion:** see [S2](../compliance/s2-gdpr.md#deleting-an-account)

@@ -782,7 +782,7 @@ When no job title matches the typed words, AI looks for the closest jobs. No suc
 
 For the owner, from `obhash/`. Make a Neon backup branch first.
 
-**Before the new code goes live:** nothing. The three new migrations were run on production on 25 Dec 2026.
+**Before the new code goes live:** run `npm run db:deploy` with `DATABASE_URL_UNPOOLED` set to the live database. A value in `.env.local` wins over `.env`, so check which one is used. It adds the `EmailLog` table (`20261225120000_email_log`) and skips migrations that were already run. The other 19 are on production since 25 Dec 2026. Without this table, no row is saved for the alert emails, and the daily check for rising errors fails.
 
 **After it is live:**
 

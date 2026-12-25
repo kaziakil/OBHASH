@@ -1,6 +1,6 @@
 # User flow
 
-The flow every screen must support today. Updated 24 Dec 2026. What is planned is in [feature-flows.md](feature-flows.md).
+The flow every screen must support today. Updated 26 Dec 2026. What is planned is in [feature-flows.md](feature-flows.md).
 
 ## Main path (learner)
 
@@ -16,7 +16,7 @@ The flow every screen must support today. Updated 24 Dec 2026. What is planned i
 | 8 | Readiness | `/readiness` | Sees score (0.4 × CV + 0.6 × test) and ranked gaps | `/path` |
 | 9 | Learning path | `/path` | Reads lessons, ends each with a check of 2 or 3 questions, opens practice tasks. 628 of 922 roles have a path | `/coach?lesson=…`, `/reassess` |
 | 10 | Coach | `/coach` | Choose a practice task. Question → hint → explanation (after one try); the help used is saved to the account. AI replies, or prepared steps when AI is busy | back to `/path` |
-| 11 | Re-assessment (form B) | `/reassess` | Takes 18 different questions, AI off | `/uplift` |
+| 11 | Re-assessment (form B) | `/reassess` | Opens after enough lessons (see Gates). Takes 18 different questions, AI off | `/uplift` |
 | 12 | Uplift report | `/uplift` | Sees before and after. Sharing by link is built but switched off | `/verify/[id]` |
 | 13 | Verification page | `/verify/[id]` | Public page without sign-in. Shows a result its owner shared. `/verify/example` shows a labelled example | `/` |
 
@@ -24,7 +24,7 @@ The flow every screen must support today. Updated 24 Dec 2026. What is planned i
 - Any learner route redirects to `/sign-in` when signed out, and to `/onboarding` before onboarding is finished.
 - A closed account can only be reopened, downloaded or deleted.
 - `/assessment/check` needs a skills list and a target role; otherwise it sends the learner back to `/cv` or `/roles`.
-- `/reassess` needs a baseline.
+- `/reassess` needs a baseline and 60% of the path's lessons, rounded up. It stays closed while lessons are still being written. A role without a path needs only the baseline.
 - `/uplift` says what is still missing until both tests exist, with a button to the next step.
 - The coach is never linked from, and never open during, a test.
 

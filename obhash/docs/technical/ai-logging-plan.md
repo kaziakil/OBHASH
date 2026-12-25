@@ -105,7 +105,7 @@ No Google key file: Vercel signs in with a short-lived token (OIDC).
 
 - The job needs the IAM Service Account Credentials API turned on in Google Cloud. Without it, it fails with error 403.
 - Copying to or erasing from BigQuery can take a day or more. If the job stops running, text waits in Neon past 60 days, because the job also does that cleaning.
-- If a learner leaves during a reply on the live site, the full reply may still be saved, including text they never saw. If Vercel stops a call at its time limit, that call may have no log row. Question writing has no time limit on its AI calls: one took 131 seconds on a local copy, and Vercel stops a run after 60.
+- If a learner leaves during a reply on the live site, the full reply may still be saved, including text they never saw. If Vercel stops a call at its time limit, that call may have no log row. Each AI call for question writing stops after 45 seconds at most, because Vercel stops a run after 60.
 - After text is erased or expires, BigQuery keeps it recoverable for 7 days ([time travel](https://docs.cloud.google.com/bigquery/docs/time-travel), can be shortened to 2) and then 7 more through Google support (fixed).
 - The dataset is in a personal Google project. Move it to a company account later.
 - AI companies may still keep and train on what we send (G13).
