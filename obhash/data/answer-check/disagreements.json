@@ -1,5 +1,281 @@
 {
- "checked": 140,
+ "checked": 4312,
  "of": 4312,
- "questions": []
+ "questions": [
+  {
+   "id": "onet-13-1041-01-10",
+   "roleId": "onet-13-1041-01",
+   "role": "Environmental Compliance Inspectors",
+   "bothDisagree": true,
+   "prompt": "Your Microsoft PowerPoint briefing has 15 slides for a public workshop plus 3 internal slides with draft penalty figures. You need to email the deck to workshop attendees. What should you do?",
+   "ours": "Save a copy, delete the 3 internal slides, and send the copy",
+   "nvidia/nemotron-3.5-lightning-free": "Use Hide Slide on the 3 internal slides before attaching the file",
+   "recursive/flint-v1.1": "Change the text color on the 3 internal slides to match the background",
+   "verdict": "Our key is right (Claude read it, 25 Dec 2026; not a person)"
+  },
+  {
+   "id": "onet-31-1131-00-16",
+   "roleId": "onet-31-1131-00",
+   "role": "Nursing Assistants",
+   "bothDisagree": true,
+   "prompt": "You are helping a seated patient to put on a shirt. Her left arm is weak after a stroke. Which way is easiest and safest for her?",
+   "ours": "Put the weak left arm in its sleeve first, then the right",
+   "nvidia/nemotron-3.5-lightning-free": "Put the strong right arm in its sleeve first, then the left",
+   "recursive/flint-v1.1": "Put the strong right arm in its sleeve first, then the left",
+   "verdict": "Our key is right (Claude read it, 25 Dec 2026; not a person)"
+  },
+  {
+   "id": "onet-11-1011-03-03",
+   "roleId": "onet-11-1011-03",
+   "role": "Chief Sustainability Officers",
+   "bothDisagree": false,
+   "prompt": "A company adopts a new policy requiring departments to buy recycled office supplies. What is the most effective first step to put this policy into practice?",
+   "ours": "Update approved vendor lists and train staff who place orders",
+   "nvidia/nemotron-3.5-lightning-free": "Send a brief email thanking employees for supporting green goals",
+   "recursive/flint-v1.1": "Update approved vendor lists and train staff who place orders",
+   "verdict": "Our key is right (Claude read it, 25 Dec 2026; not a person)"
+  },
+  {
+   "id": "onet-11-3031-01-10",
+   "roleId": "onet-11-3031-01",
+   "role": "Treasurers and Controllers",
+   "bothDisagree": false,
+   "prompt": "You are preparing a Microsoft PowerPoint budget deck for department heads that will also be emailed afterward. You want private salary details visible to you while presenting, but never in the emailed file. What should you do?",
+   "ours": "Store private salary notes outside the PowerPoint file",
+   "nvidia/nemotron-3.5-lightning-free": "Put salary details in Speaker Notes for Presenter View",
+   "recursive/flint-v1.1": "Store private salary notes outside the PowerPoint file",
+   "verdict": "Our key is right (Claude read it, 25 Dec 2026; not a person)"
+  },
+  {
+   "id": "onet-11-9013-00-10",
+   "roleId": "onet-11-9013-00",
+   "role": "Farmers, Ranchers, and Other Agricultural Managers",
+   "bothDisagree": false,
+   "prompt": "Your main grain harvester breaks down mid-harvest, two days before expected rain. A mechanic can fix it tomorrow morning, or you can hire a nearby contractor tonight at high cost. How should you decide?",
+   "ours": "Compare the contractor cost against likely crop loss from the rain",
+   "nvidia/nemotron-3.5-lightning-free": "Wait for the mechanic every time to avoid paying high contractor fees",
+   "recursive/flint-v1.1": "Compare the contractor cost against likely crop loss from the rain",
+   "verdict": "Our key is right (Claude read it, 25 Dec 2026; not a person)"
+  },
+  {
+   "id": "onet-13-1041-00-10",
+   "roleId": "onet-13-1041-00",
+   "role": "Compliance Officers",
+   "bothDisagree": false,
+   "prompt": "Your 20-slide Microsoft PowerPoint compliance briefing includes 3 slides with confidential case details for staff. You must email the deck to outside partners. What is the safest way to exclude those 3 slides?",
+   "ours": "Save a copy and delete the 3 slides before sending",
+   "nvidia/nemotron-3.5-lightning-free": "Mark the 3 slides with Hide Slide before saving the file",
+   "recursive/flint-v1.1": "Save a copy and delete the 3 slides before sending",
+   "verdict": "Our key is right (Claude read it, 25 Dec 2026; not a person)"
+  },
+  {
+   "id": "onet-13-1121-00-01",
+   "roleId": "onet-13-1121-00",
+   "role": "Meeting, Convention, and Event Planners",
+   "bothDisagree": false,
+   "prompt": "A client emails to ask why their catering bill increased after they added 15 late guests. What should your reply do first?",
+   "ours": "Explain the late guest fee clearly using the signed agreement",
+   "nvidia/nemotron-3.5-lightning-free": "Promise to waive the extra fee before asking the catering team",
+   "recursive/flint-v1.1": "Explain the late guest fee clearly using the signed agreement",
+   "verdict": "Our key is right (Claude read it, 25 Dec 2026; not a person)"
+  },
+  {
+   "id": "onet-13-2099-01-13",
+   "roleId": "onet-13-2099-01",
+   "role": "Financial Quantitative Analysts",
+   "bothDisagree": false,
+   "prompt": "You build an equity value factor for an industry where firms carry very different debt levels. Why is Enterprise Value to EBITDA (earnings before interest, taxes, depreciation, and amortization) more comparable than Price to Earnings?",
+   "ours": "Both numerator and denominator reflect the whole capital structure before financing costs",
+   "nvidia/nemotron-3.5-lightning-free": "Enterprise Value ignores debt obligations, making highly leveraged firms look artificially cheap",
+   "recursive/flint-v1.1": "Both numerator and denominator reflect the whole capital structure before financing costs",
+   "verdict": "Our key is right (Claude read it, 25 Dec 2026; not a person)"
+  },
+  {
+   "id": "onet-15-1231-00-01",
+   "roleId": "onet-15-1231-00",
+   "role": "Computer Network Support Specialists",
+   "bothDisagree": false,
+   "prompt": "Your team runs nightly automated backups of the file server to a network storage unit. All backup logs show success, yet you want to confirm recovery works before an upgrade. What is the best check?",
+   "ours": "Restore sample files to a test folder and open them",
+   "nvidia/nemotron-3.5-lightning-free": "Compare the backup log timestamps with the server clock",
+   "recursive/flint-v1.1": "Restore sample files to a test folder and open them",
+   "verdict": "Our key is right (Claude read it, 25 Dec 2026; not a person)"
+  },
+  {
+   "id": "onet-15-1231-00-11",
+   "roleId": "onet-15-1231-00",
+   "role": "Computer Network Support Specialists",
+   "bothDisagree": false,
+   "prompt": "A new wireless access point powered through its Ethernet cable fails to turn on when plugged into an older office switch. The cable tests good. What is the likely reason?",
+   "ours": "The older switch does not supply Power over Ethernet",
+   "nvidia/nemotron-3.5-lightning-free": "The switch has no built-in wireless antenna on its chassis",
+   "recursive/flint-v1.1": "The older switch does not supply Power over Ethernet",
+   "verdict": "Our key is right (Claude read it, 25 Dec 2026; not a person)"
+  },
+  {
+   "id": "onet-15-1254-00-10",
+   "roleId": "onet-15-1254-00",
+   "role": "Web Developers",
+   "bothDisagree": false,
+   "prompt": "A booking site reads `seats_left` with a `SELECT`, checks that it is above 0, then runs an `UPDATE` to subtract 1. Two people sometimes get the same last seat. Which change fixes this best?",
+   "ours": "Put `seats_left > 0` in the `UPDATE` and check that a row was changed",
+   "nvidia/nemotron-3.5-lightning-free": "Add an index on `seats_left` so that the two statements finish faster",
+   "recursive/flint-v1.1": "Put `seats_left > 0` in the `UPDATE` and check that a row was changed",
+   "verdict": "Our key is right (Claude read it, 25 Dec 2026; not a person)"
+  },
+  {
+   "id": "onet-15-1299-05-09",
+   "roleId": "onet-15-1299-05",
+   "role": "Information Security Engineers",
+   "bothDisagree": false,
+   "prompt": "A company moves its data to a laptop that is used with Azure services. Which setting adds the most protection to its accounts?",
+   "ours": "Multi-factor sign-in for every user",
+   "nvidia/nemotron-3.5-lightning-free": "A screen saver after ten minutes of idle time",
+   "recursive/flint-v1.1": "Multi-factor sign-in for every user",
+   "verdict": "Our key is right (Claude read it, 25 Dec 2026; not a person)"
+  },
+  {
+   "id": "onet-17-3029-01-02",
+   "roleId": "onet-17-3029-01",
+   "role": "Non-Destructive Testing Specialists",
+   "bothDisagree": false,
+   "prompt": "During a radiographic weld inspection, a dark, round, sharply defined spot shows inside the weld bead. What is a common cause?",
+   "ours": "Gas porosity",
+   "nvidia/nemotron-3.5-lightning-free": "Tungsten inclusion",
+   "recursive/flint-v1.1": "Gas porosity",
+   "verdict": "Our key is right (Claude read it, 25 Dec 2026; not a person)"
+  },
+  {
+   "id": "onet-17-3031-00-01",
+   "roleId": "onet-17-3031-00",
+   "role": "Surveying and Mapping Technicians",
+   "bothDisagree": false,
+   "prompt": "When setting out wooden stakes along a proposed road line, why should you drive a witness lath beside each hub?",
+   "ours": "To make the hub easy to find",
+   "nvidia/nemotron-3.5-lightning-free": "To replace the hub if it is lost",
+   "recursive/flint-v1.1": "To make the hub easy to find",
+   "verdict": "Our key is right (Claude read it, 25 Dec 2026; not a person)"
+  },
+  {
+   "id": "onet-25-2011-00-10",
+   "roleId": "onet-25-2011-00",
+   "role": "Preschool Teachers, Except Special Education",
+   "bothDisagree": false,
+   "prompt": "A 4-year-old builds a tower with small blocks at the bottom and big ones on top. It falls three times. She is still interested and asks, \"Why does it fall?\" Which response helps her learn the most?",
+   "ours": "Ask, \"What could happen if you start with a big block?\"",
+   "nvidia/nemotron-3.5-lightning-free": "Explain that a wide base makes a tower more stable",
+   "recursive/flint-v1.1": "Ask, \"What could happen if you start with a big block?\"",
+   "verdict": "Our key is right (Claude read it, 25 Dec 2026; not a person)"
+  },
+  {
+   "id": "onet-27-1024-00-16",
+   "roleId": "onet-27-1024-00",
+   "role": "Graphic Designers",
+   "bothDisagree": false,
+   "prompt": "You make a 10-second animated web advert. It shows five long sentences, each for two seconds. Test viewers say that they could not finish reading. The length cannot change. What is the best change?",
+   "ours": "Cut the text to two short messages and show each one longer",
+   "nvidia/nemotron-3.5-lightning-free": "Make each sentence move across the screen while it is shown",
+   "recursive/flint-v1.1": "Cut the text to two short messages and show each one longer",
+   "verdict": "Our key is right (Claude read it, 25 Dec 2026; not a person)"
+  },
+  {
+   "id": "onet-27-3043-00-04",
+   "roleId": "onet-27-3043-00",
+   "role": "Writers and Authors",
+   "bothDisagree": false,
+   "prompt": "Shorten this line and keep its full meaning: \"Due to the fact that the workshop is full, we are not able to accept any more bookings at this point in time.\" Which edit is best?",
+   "ours": "The workshop is full, so we cannot take more bookings now.",
+   "nvidia/nemotron-3.5-lightning-free": "We are not able to accept any more bookings at this time.",
+   "recursive/flint-v1.1": "The workshop is full, so we cannot take more bookings now.",
+   "verdict": "Our key is right (Claude read it, 25 Dec 2026; not a person)"
+  },
+  {
+   "id": "onet-27-3091-00-16",
+   "roleId": "onet-27-3091-00",
+   "role": "Interpreters and Translators",
+   "bothDisagree": false,
+   "prompt": "You interpret for a witness at a formal hearing. She says in her language, \"I was afraid.\" What should you say in the language of the hearing?",
+   "ours": "I was afraid.",
+   "nvidia/nemotron-3.5-lightning-free": "She says that she was afraid.",
+   "recursive/flint-v1.1": "I was afraid.",
+   "verdict": "Our key is right (Claude read it, 25 Dec 2026; not a person)"
+  },
+  {
+   "id": "onet-35-3031-00-07",
+   "roleId": "onet-35-3031-00",
+   "role": "Waiters and Waitresses",
+   "bothDisagree": false,
+   "prompt": "You are carrying hot plates to a table when new guests walk in. Nobody else is free to meet them. What should you do?",
+   "ours": "Greet them, say you will be back soon, and serve the plates",
+   "nvidia/nemotron-3.5-lightning-free": "Put the plates down on a side table and seat the guests first",
+   "recursive/flint-v1.1": "Greet them, say you will be back soon, and serve the plates",
+   "verdict": "Our key is right (Claude read it, 25 Dec 2026; not a person)"
+  },
+  {
+   "id": "onet-35-3031-00-10",
+   "roleId": "onet-35-3031-00",
+   "role": "Waiters and Waitresses",
+   "bothDisagree": false,
+   "prompt": "A guest sits down alone, opens her laptop and says she has a meeting nearby in 40 minutes. She asks what is good today. What is the best service?",
+   "ours": "Suggest dishes that are ready fast, and offer to bring the bill early",
+   "nvidia/nemotron-3.5-lightning-free": "Suggest the slow-cooked special, because it is the dish guests praise most",
+   "recursive/flint-v1.1": "Suggest dishes that are ready fast, and offer to bring the bill early",
+   "verdict": "Our key is right (Claude read it, 25 Dec 2026; not a person)"
+  },
+  {
+   "id": "onet-43-3071-00-12",
+   "roleId": "onet-43-3071-00",
+   "role": "Tellers",
+   "bothDisagree": false,
+   "prompt": "A customer asks you to move 700 from her current account to her savings account. The current account holds 650 and is not allowed to go below zero. What should you do?",
+   "ours": "Tell her the balance and ask what she would like to do",
+   "nvidia/nemotron-3.5-lightning-free": "Move 650 and tell her that this was the most possible",
+   "recursive/flint-v1.1": "Tell her the balance and ask what she would like to do",
+   "verdict": "Our key is right (Claude read it, 25 Dec 2026; not a person)"
+  },
+  {
+   "id": "onet-43-4171-00-12",
+   "roleId": "onet-43-4171-00",
+   "role": "Receptionists and Information Clerks",
+   "bothDisagree": false,
+   "prompt": "You are typing a colleague's handwritten notes into the calendar. One says: \"Mr Cole, Tuesday 14th, 2 pm.\" In that month, the 14th is a Wednesday. What should you do?",
+   "ours": "Ask your colleague or Mr Cole which day is correct",
+   "nvidia/nemotron-3.5-lightning-free": "Enter it on Wednesday 14th, because the date is more exact",
+   "recursive/flint-v1.1": "Ask your colleague or Mr Cole which day is correct",
+   "verdict": "Our key is right (Claude read it, 25 Dec 2026; not a person)"
+  },
+  {
+   "id": "onet-43-6014-00-16",
+   "roleId": "onet-43-6014-00",
+   "role": "Secretaries and Administrative Assistants, Except Legal, Medical, and Executive",
+   "bothDisagree": false,
+   "prompt": "A visitor gives you a long, upset explanation. She missed the date to return a form because her son was ill, and she wants to know if she can still send it. What should you say first?",
+   "ours": "Your son was ill, and you'd like to know if it's too late. Is that right?",
+   "nvidia/nemotron-3.5-lightning-free": "I see. You need to speak to the office upstairs about late forms, please.",
+   "recursive/flint-v1.1": "Your son was ill, and you'd like to know if it's too late. Is that right?",
+   "verdict": "Our key is right (Claude read it, 25 Dec 2026; not a person)"
+  },
+  {
+   "id": "onet-43-6014-00-02",
+   "roleId": "onet-43-6014-00",
+   "role": "Secretaries and Administrative Assistants, Except Legal, Medical, and Executive",
+   "bothDisagree": false,
+   "prompt": "Your manager asked not to be disturbed in a meeting. A client phones. An offer that your manager wants to accept ends in 20 minutes, and only she can accept it. The meeting lasts another hour. What should you do?",
+   "ours": "Hand her a short note with the facts and let her decide",
+   "nvidia/nemotron-3.5-lightning-free": "Put the call through to the meeting room's loudspeaker",
+   "recursive/flint-v1.1": "Hand her a short note with the facts and let her decide",
+   "verdict": "Our key is right (Claude read it, 25 Dec 2026; not a person)"
+  },
+  {
+   "id": "onet-43-6014-00-04",
+   "roleId": "onet-43-6014-00",
+   "role": "Secretaries and Administrative Assistants, Except Legal, Medical, and Executive",
+   "bothDisagree": false,
+   "prompt": "A student asks about her course account. The course costs 600. The record shows payments of 200 and 150, and no other charges. What should you tell her?",
+   "ours": "You have paid 350, and 250 is still due.",
+   "nvidia/nemotron-3.5-lightning-free": "You have paid 200, and 400 is still due.",
+   "recursive/flint-v1.1": "You have paid 350, and 250 is still due.",
+   "verdict": "Our key is right (Claude read it, 25 Dec 2026; not a person)"
+  }
+ ]
 }

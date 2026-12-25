@@ -63,6 +63,6 @@ Input: `{ tone: "plain" \| "confident", projectIds: string[] }`, with 10 ids at 
 
 ## Still open
 
-- [ ] Try the summary on 20 made-up profiles, and write down how many replies were rejected and why. So far 9 calls for one profile: 2 passed, 6 were refused and 1 timed out
+- [x] Try the summary on 20 made-up profiles, and write down how many replies were rejected and why. 25 Dec 2026, first try only: 17 passed and 3 were refused for a skill that is not in the facts. One of the 17 was wrong: it called a care assistant a "Registered Nurse", the job they want. Code refuses that now. Small additions can still pass, such as "monitor inventory" for the skill Monitoring, so the learner has to read it
 - [ ] Make a real PDF and print in Chrome, Firefox and Safari, also for a CV with jobs and degrees
 - [ ] Edits are lost after a refresh or leaving the page

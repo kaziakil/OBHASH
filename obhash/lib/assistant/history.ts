@@ -14,10 +14,19 @@ const SCAN = 100_000;
 export const concernInLong = (text: string): Concern | null =>
   concernIn(text.length > 2 * SCAN ? `${text.slice(0, SCAN)} ${text.slice(-SCAN)}` : text);
 
+const isEmpty = (m: Message) => m.role === "assistant" && !m.parts.some((p) => p.type.startsWith("tool-") || (p.type === "text" && typeof p.text === "string" && p.text.trim()));
+
+/** Leaves out earlier questions that got no reply, and the empty replies: the model answered the old question instead of the new one.
+ *  One about self-harm stays, so that the next reply can still be kind about it. */
+export function withoutUnanswered<M extends Message>(messages: M[]): M[] {
+  const said = messages.filter((m, i) => i === messages.length - 1 || !isEmpty(m));
+  return said.filter((m, i) => m.role !== "user" || said[i + 1]?.role !== "user" || concernInLong(textOf(m)) !== null);
+}
+
 /** The recent messages, with long older ones cut short. An older message about self-harm or the like is replaced, so it never goes to an AI.
  *  A new question stays whole: the safety check must read all of it, and the server refuses one that is too long. */
 export function recentHistory<M extends Message>(messages: M[]): M[] {
-  return messages.slice(-MAX_MESSAGES).map((m, i, all) => {
+  return withoutUnanswered(messages).slice(-MAX_MESSAGES).map((m, i, all) => {
     if (m.role === "user") {
       if (i === all.length - 1) return m;
       const concern = concernInLong(textOf(m)); // before the cut, which could remove the words it looks for

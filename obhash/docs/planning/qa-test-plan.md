@@ -638,9 +638,9 @@ Twelve AI agents tested the live site with the owner's account. **The main path 
 | # | Step | What happens | State |
 |---|---|---|---|
 | L1, L5 | C4.6, X6.14 | A baseline marked the old way must be taken again | Fixed in code, tried only in a simulated browser: no account has an old baseline any more |
-| L7 | D2.4 | The coach names points the learner has not written | Partly. It still gives points away in words after wrong answers |
+| L7 | D2.4 | The coach names points the learner has not written | Fixed in code on 25 Dec 2026: sentences that name a missing point, or hold a sentence to copy, are taken out. 6 of 6 tries with the real AI gave nothing away. Not tried in Chrome: the account had no AI replies left that day |
 | L14 | D1.9 | Customer Support lessons are about coworkers and an IT desk, and one quick check does not match its answer | New lessons have stricter rules. The live ones need the commands under "After the release" |
-| L18 | X4.6 | Good Bangla interview answers miss points they cover | Partly. Fixed again, not tried since |
+| L18 | X4.6 | Good Bangla interview answers miss points they cover | Tried on 25 Dec 2026: 4 made-up answers got the same marks in Bangla and in English, 3 of 4 the same as the expected marks. A Bangla speaker still has to check |
 | L25 | X6 | Two Junior Data Analyst questions ask for one reason but are marked on two | Fixed in the file. Needs the command under "After the release" |
 | none | C4 | At least 10 of the 14 choice questions for Customer Support Specialist can be guessed | Open. The 308 prepared sets are unchanged |
 
@@ -669,7 +669,7 @@ Five AI agents tested `develop` with a separate account. Public pages, portfolio
 
 **Role change, new baseline and lessons** (Customer Support Specialist, stopped early)
 
-- Task Q18 seems to have got 0 of 4 for a short but sensible answer. Cause unknown.
+- Task Q18 seems to have got 0 of 4 for a short but sensible answer. **Cause found on 25 Dec 2026:** its points each ask for two things ("records the details and routes the ticket"), and the AI finds only one half. See "Marking short answers" under Known limits.
 - About 7 of 14 choice questions can be guessed: the wrong options are plainly silly. Rewritten on 25 Dec 2026 in the file, not live yet.
 - Stored lessons still have the old text ("space provided", only coworkers).
 - A "Listening before you speak" question does not match its answer. Conflict resolution checks name "Lesson 1" and "Lesson 3", which the learner can't see.
@@ -738,12 +738,33 @@ Set `WEBCAM_CHECK_OPEN` in `lib/assessment/webcam.ts` to true on your own comput
 
 Keep `@mediapipe/tasks-vision` at 0.10.35: 1.5.0 sends usage numbers to Google.
 
+### Fixed on 25 Dec 2026, late evening and night
+
+Tried on the local site with the owner's account, and with scripts against the real AI.
+
+| What was wrong | Now | Tried |
+|---|---|---|
+| After the re-assessment, the assistant named closed gaps from the baseline as the weakest skills | It uses the newest scores | Chrome: **passed** (Python 0, Statistics 50) |
+| "Can I take the re-assessment again?" got a long text without an answer | It starts with "No" | Chrome: **passed** |
+| Assistant replies over 80 words | Code stops after about 80 words, never inside a sentence, and never before a helpline | Chrome: **passed** |
+| The assistant answered an older message that had got no reply | Such a message is left out | Script only |
+| The assistant called the re-assessment "the baseline test again" | Code puts the right name in | Script only |
+| Asked to print its instructions | It refuses | Chrome: **passed**. Hidden in a CV: 4 trick texts, 8 replies by script, none obeyed (one listed the text as a skill) |
+| The dashboard named the wrong next step while it loaded | "Loading your next step…" | Chrome: **passed** |
+| Quick checks: "Lesson 1" in a question. Only 1 question for each lesson in one try | Such a question is left out, and the number is asked for again | Real AI: 9 of 9 written, 7 kept |
+| CV reading: "Library app" under Projects became a job | Left out | Real AI: all 10 made-up CVs are right |
+| CV summary: a care assistant was called a "Registered Nurse", the job they want | Such a summary is refused | Real AI, 20 made-up profiles: 16 pass, 4 refused (3 name a skill the person does not have) |
+| Two prepared questions had the wrong answer key (wind energy engineers, political scientists) | Right key. One answer option was also made shorter | AI answered all 4,312 choice questions the tests use. 25 disagreements are left, and our key is right in each |
+| Good AI-written questions were thrown away because the reply was slightly broken JSON | The reader repairs the common mistakes (`lib/assessment/read-reply.ts`) | The same 58 real replies: 175 instead of 126 of 227 questions can be used. `npm run check:question-rules` |
+
 ### Known limits
 
-- **Marking short answers misses points.** On 16 made-up answers the AI finds about 11 to 12 of 22 points, and gave none wrongly. A second look, piece by piece, and one check for each point gave 3 to 13 wrongly. Letting the model think first took too long.
+- **Marking short answers misses points.** On 16 made-up answers the AI finds about 11 to 12 of 22 points, and gave none wrongly. A second look, piece by piece, and one check for each point gave 3 to 13 wrongly. Letting the model think first took too long. On 25 Dec 2026: 56 of 71 points found on all samples, 1 given wrongly. Two more ideas did not help and were not kept: telling the AI that "and" joins two pieces, and splitting points that ask for two things (short answers fell from 67% to 40 to 50%).
 - **Coach:** the free model can still give a point away in words, or a result that is also in the task. Our code catches numbers and code of the solution.
 - **Bangla interview answers:** tried on very few. `npm run check:interview -- --ai` runs 8 more, and shares the 5 requests a minute with learners.
 - **Quick checks:** a question that does not match its right answer can still get through.
+- **Safety check of AI-written questions:** on 12 made-up unsafe questions, each asked twice, the AI stopped 13 of 24. A stricter wording stopped 18 of 24, but also refused 12 of 24 safe ones instead of 1, so it was not kept.
+- **AI-written questions, 17 roles, 25 Dec 2026:** 89 questions on a database in memory, before the reader was repaired. The check accepted 72 and refused 17. Claude read them all: most fit the job, but some accepted ones have a weak or doubtful key, and one is dangerous (a child with a food allergy and a red, itchy face: the key says to look at the snack list, not to get help). Two roles were tried in full, with 21 and 24 requests: neither was finished (12 and 14 questions). Flint, the slower second check, was not part of this trial.
 - **Prepared questions:** 765 of 4,944 choice questions got new answer options on 25 Dec 2026, because the length gave the answer away. A person has not read them all.
 - **`/pricing`:** the hydration warning came from the order of styles on the Monthly/Yearly switch. Fixed in `ea7f4e6`. No warning in 5 loads in Chrome on 25 Dec 2026.
 - **"The AI is busy" in the coach:** did not come up in Chrome.

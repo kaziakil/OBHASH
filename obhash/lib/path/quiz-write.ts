@@ -4,7 +4,7 @@ import { NEMOTRON, pickModel } from "@/lib/ai/rate-limit";
 import { logAiRequest } from "@/lib/ai/request-log";
 import { Prisma } from "@/lib/generated/prisma/client";
 import type { Lesson } from "@/lib/generated/prisma/client";
-import { choicesIn, objectsIn, placeRight, questionList, QUIZ_ANSWER, QUIZ_WRITE, readQuiz, worthAsking, type QuizQuestion } from "@/lib/path/quiz";
+import { choicesIn, howMany, objectsIn, placeRight, questionList, QUIZ_ANSWER, QUIZ_WRITE, readQuiz, worthAsking, type QuizQuestion } from "@/lib/path/quiz";
 import { MAX_QUIZ_FAILURES } from "@/lib/path/write";
 import { db } from "@/lib/prisma";
 
@@ -84,7 +84,7 @@ async function prepareSkill(skillId: string, end: number): Promise<boolean> {
     let sets = lessons.map((l, i) => usable(kept?.[l.id], i));
     if (!sets.some((q) => q.length)) {
       if (!(await free(CALL_MS, end))) { await done({ quizAfter: null }); return false; }
-      const written = await ask(QUIZ_WRITE, texts, 2_500, CALL_MS, objectsIn);
+      const written = await ask(QUIZ_WRITE, `${texts}\n\n${howMany(lessons.length)}`, 2_500, CALL_MS, objectsIn);
       sets = lessons.map((_, i) => usable(written.filter((q) => Number(q.lesson) === i + 1).map((q) => placeRight(q, Math.floor(Math.random() * 3))), i));
       if (!sets.some((q) => q.length >= MIN_QUESTIONS)) { await failed(); return true; }
       await done({ quizDraft: Object.fromEntries(lessons.map((l, i) => [l.id, sets[i]])) });

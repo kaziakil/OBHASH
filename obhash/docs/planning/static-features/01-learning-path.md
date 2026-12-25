@@ -123,7 +123,8 @@ Lessons are complete without links. Links come later, from a list a person makes
 
 - [ ] A person reads the 24 Junior Data Analyst lessons and their quick checks, and notes mistakes
 - [ ] A person reads the list of allowed skills
-- [ ] A person or a second AI checks the lessons of other roles
+- [ ] A person or a better AI checks the lessons of other roles. The free model (Nemotron) can't: on 25 Dec 2026 it read the 24 Junior Data Analyst lessons, and nearly all its complaints were wrong. With thinking on, 14 of 16 replies were empty
+- [ ] "Inspect a table before you change it" calls a negative quantity impossible, and later says that it may be a return. Correct it when the lessons are next changed (a changed lesson needs a new id)
 - [ ] Someone reviews reported lessons. Until then, a hidden lesson stays hidden
 - [x] Use the re-test results for the path and the next step
 - [x] Add links for more skills (47 added on 25 Dec 2026)
@@ -132,13 +133,13 @@ Lessons are complete without links. Links come later, from a list a person makes
 
 In the code, but not tried:
 
-- [ ] Two learners with the same role and different baselines see different paths
-- [ ] Two learners who need the same new skill at once cause one set of lessons, not two
+- [x] Two learners with the same role and different baselines see different paths (25 Dec 2026: `npm run check:path-db`, on a database in memory)
+- [x] Two learners who need the same new skill at once cause one set of lessons, not two (25 Dec 2026: `npm run check:path-db`, on a database in memory)
 - [ ] A Digital Marketing Associate can go from baseline to path to re-assessment
-- [ ] A lesson marked done on a phone shows as done on a computer
+- [ ] A lesson marked done on a phone shows as done on a computer (saving it to the account is tested in `npm run check:path-db`; two real devices are not)
 - [ ] Starting a re-assessment through the API before 60% returns 403
 - [ ] No lesson exists for a held-back skill in the live database
-- [ ] With the AI model busy, saved lessons still open
-- [ ] A lesson reported by 3 learners is hidden
-- [ ] A broken link disappears after two failed checks
+- [x] With the AI model busy, saved lessons still open (25 Dec 2026: `npm run check:path-db`, on a database in memory)
+- [x] A lesson reported by 3 learners is hidden (25 Dec 2026: `npm run check:path-db`, on a database in memory)
+- [x] A broken link disappears after two failed checks (25 Dec 2026: `npm run check:path-db`, on a database in memory)
 - [ ] The assistant can mark a new lesson done, when it has no quick check

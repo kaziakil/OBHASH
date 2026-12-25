@@ -40,11 +40,14 @@ const YEARS = /\b(?:19|20)\d{2}(?:\s*(?:-|–|—|to|until)\s*(?:(?:19|20)\d{2}|
 export function correctHistory<P extends Pick<CvProfile, "experience" | "education">>(profile: P, text: string): P {
   const part = sections(text);
   const work = flat(part.work), projects = flat(part.projects), all = flat(text);
+  const notWork = flat(`${part.projects}\n${part.education}`), other = flat(part.other);
   const seen = new Set<string>();
   const experience = profile.experience.flatMap((j) => {
     const title = flat(j.title.replace(/^projects?\s*:\s*/i, "")), company = flat(j.company);
     // Neither the title nor the employer is in the CV: the model made this job up.
     if (!(title && all.includes(title)) && !(company && all.includes(company))) return [];
+    // Only the employer is there, and the CV names it as a project or a school: "Library app" became "Library App Developer".
+    if (!(title && all.includes(title)) && notWork.includes(company) && !work.includes(company) && !other.includes(company)) return [];
     // A project is not a job, unless the work part names it too.
     if (/^projects?\s*:/i.test(j.title) && !(title && work.includes(title))) return [];
     // One with an employer from the CV stays: it can stand after the projects under a heading we don't know.

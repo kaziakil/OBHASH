@@ -85,7 +85,7 @@ The level and the "prepared" mark travel as message metadata, so the page never 
 
 ## Still open
 
-- [ ] After a wrong answer, the reply gives points away in words (L7)
+- [x] After a wrong answer, the reply gives points away in words (L7). Fixed in code on 25 Dec 2026, 6 of 6 tries with the real AI gave nothing away
 - [ ] Release the fix for "Explain it" giving the full solution (L2)
 - [ ] Write 30 answers (right, wrong, empty, off topic, "give me the solution", "ignore your rules") and check the replies by hand. None may give the full solution or a made-up link
 - [ ] See the help level on a second device

@@ -31,6 +31,9 @@ export default function DashboardPage() {
   const skillNames = Object.fromEntries((skills.data ?? []).map((s) => [s.id, s.name]));
   const [drafts, setDrafts] = useState<Record<string, string>>({});
 
+  // The next step depends on the path: without this it named the wrong step for a moment.
+  const stepLoading = pathLoading && !!targetRoleId && !!baseline;
+
   if (!hydrated) return null;
 
   const modules = path?.modules ?? [];
@@ -67,9 +70,11 @@ export default function DashboardPage() {
         <aside className="mb-6 flex flex-col gap-4 lg:sticky lg:top-6 lg:col-start-2 lg:row-start-2 lg:mb-0" aria-label="Your progress">
               <section className="border border-primary/40 bg-primary/5 p-5" aria-label="Next step">
                 <p className="text-xs font-medium uppercase tracking-wide text-primary">Next step</p>
-                <p className="mt-1 font-heading text-xl font-semibold">{next.label}</p>
-                <p className="text-sm text-muted-foreground">{next.hint}</p>
-                <Link href={next.href} className={`${buttonVariants()} mt-3`}>Continue<ArrowRight aria-hidden /></Link>
+                {stepLoading ? <p className="mt-1 text-sm text-muted-foreground">Loading your next step…</p> : <>
+                  <p className="mt-1 font-heading text-xl font-semibold">{next.label}</p>
+                  <p className="text-sm text-muted-foreground">{next.hint}</p>
+                  <Link href={next.href} className={`${buttonVariants()} mt-3`}>Continue<ArrowRight aria-hidden /></Link>
+                </>}
               </section>
 
               <div className="grid grid-cols-2 gap-3">

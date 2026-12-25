@@ -120,10 +120,19 @@ const DEGREES: [claim: RegExp, support: RegExp][] = [
   [/\bdiploma\b/, /\bdiploma\b/],
 ];
 
+/** Words that make the target job a wish */
+const WISH = /\b(aspir\w+|seek\w*|aim\w*|look\w* (for|to)|target\w*|goal|toward\w*|interested|hop\w+|want\w*|available|ready|keen|eager|pursu\w+|prepar\w+|becom\w+|future|appl(y|ying)|move into|start\w* (as|a career))\b/;
+/** The job they want, told as one they have: "Registered Nurse with a diploma" for a care assistant */
+function claimsTheJob(said: string, facts: CvFacts): boolean {
+  const role = facts.role?.trim().toLowerCase();
+  if (!role || [...facts.jobs.map((j) => j.title), ...facts.projects.flatMap((p) => [p.title, p.summary])].some((t) => t.toLowerCase().includes(role))) return false;
+  return said.split(/[.!?]+(?=\s|$)/).some((s) => ` ${key(wordsOf(s))} `.includes(` ${key(wordsOf(role))} `) && !WISH.test(s));
+}
+
 function falseClaim(reply: string, facts: CvFacts): boolean {
   const said = reply.toLowerCase();
   const known = values(facts).join("\n").toLowerCase();
-  if (NEVER.test(said)) return true;
+  if (NEVER.test(said) || claimsTheJob(said, facts)) return true;
   for (const [word] of said.matchAll(STRONG)) if (!known.split(/[^\p{L}]+/u).includes(word)) return true;
   const school = facts.education.join("\n").toLowerCase();
   if (DEGREES.some(([claim, support]) => claim.test(said) && !support.test(school))) return true;

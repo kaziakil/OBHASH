@@ -5,7 +5,7 @@ import { registerHooks } from "node:module";
 import { test } from "node:test";
 import { simulateReadableStream } from "ai";
 import { MockLanguageModelV4 } from "ai/test";
-import { exampleIn, fullSentences, leakedSolution, usesExample, withoutResults } from "../lib/coach/solution.ts";
+import { exampleIn, fullSentences, leakedSolution, usesExample, withoutPoints, withoutResults } from "../lib/coach/solution.ts";
 
 // The server files run as they are, only with these parts replaced.
 const fake = globalThis.coachFake = { model: null, count: 0, dbDown: false, logs: [] };
@@ -182,4 +182,16 @@ test("a learner who left gets nothing and the message stays counted", async () =
   const slow = new MockLanguageModelV4({ doStream: async ({ abortSignal }) => { setTimeout(() => leaving.abort(), 10); return new Promise((_, no) => abortSignal.addEventListener("abort", () => no(abortSignal.reason))); } });
   const got = await run(slow, { signal: leaving.signal });
   assert.deepEqual([got.text, got.count, got.logs], ["", 5, "aborted"]);
+});
+test("a point the learner has not come to is not named", () => {
+  const points = ["Compares the average with the median", "Mentions extreme salaries"];
+  const task = "Which number describes a normal salary best, and why?";
+  const tell = "Not quite. Think about how the average differs from the median. What do you see in the list?";
+  assert.equal(withoutPoints(tell, points, [task, "I take the biggest one"]), "Not quite. What do you see in the list?");
+  assert.equal(withoutPoints(tell, points, [task, "The average is higher than the median"]), tell, "their own words may be said back");
+  assert.equal(withoutPoints("Compare the average with the median?", points, [task]), null, "nothing is left");
+  assert.equal(withoutPoints("Not quite. The 90 is extreme. Which one is in the middle?", points, [task]), "Not quite. Which one is in the middle?");
+  assert.equal(withoutPoints('Not quite. Say: "It is the one in the very middle." What else could you add here?', points, [task]), "Not quite. What else could you add here?", "a sentence to copy");
+  const fine = "Not quite. Look at your first number again. Is it normal for this group?";
+  assert.equal(withoutPoints(fine, points, [task]), fine);
 });

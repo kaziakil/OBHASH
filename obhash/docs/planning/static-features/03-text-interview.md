@@ -98,6 +98,6 @@ Unverified: how well the free models follow the checklist format, and how long w
 Not tried, or only partly:
 
 - [ ] A nurse and a software engineer get different questions that fit their jobs
-- [ ] With a test open, starting and answering both return 403
-- [ ] The database holds no answer text after an interview
-- [ ] Readiness and uplift scores are the same before and after an interview
+- [x] With a test open, starting and answering both return 403 (25 Dec 2026: `npm run check:interview-db`, on a database in memory)
+- [x] The database holds no answer text after an interview (25 Dec 2026: `npm run check:interview-db`, on a database in memory)
+- [x] Readiness and uplift scores are the same before and after an interview (25 Dec 2026: `npm run check:interview-db`, on a database in memory)

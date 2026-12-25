@@ -17,6 +17,8 @@
     "check:contact-alert": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON --test scripts/check-contact-alert.mjs",
     "check:sharing": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON --test scripts/check-sharing.mjs",
     "check:test-session-db": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON --test scripts/check-test-session-db.mjs",
+    "check:interview-db": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON --test scripts/check-interview-db.mjs",
+    "check:path-db": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON --test scripts/check-path-db.mjs",
     "check:lesson-checks": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON --test scripts/check-lesson-checks.mjs",
     "check:profile-merge": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON --test scripts/check-profile-merge.mjs",
     "check:links": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON scripts/seed-links.mjs --check",

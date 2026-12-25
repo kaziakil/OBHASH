@@ -164,11 +164,11 @@
    "prompt": "During a live Microsoft PowerPoint briefing on budget trade-offs, stakeholders ask detailed questions on three options. How should you organize the deck?",
    "options": [
     "Put all calculations on one crowded slide so nothing is hidden",
-    "Hide dense tables in appendix slides and show clear comparison visuals first",
+    "Show clear comparisons first and put dense tables at the end",
     "Skip all numbers and speak only in broad slogans",
     "Use ten different chart styles on the same comparison slide"
    ],
-   "answerIndex": 2,
+   "answerIndex": 1,
    "explanation": "Leading with clear comparisons and placing heavy tables in the appendix keeps the talk focused while supporting follow-up questions. Overcrowded slides or mixed chart styles confuse viewers.",
    "points": 1
   },

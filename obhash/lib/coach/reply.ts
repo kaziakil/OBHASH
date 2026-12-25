@@ -6,7 +6,7 @@ import { NEMOTRON, pickModel } from "@/lib/ai/rate-limit";
 import { logAiRequest } from "@/lib/ai/request-log";
 import { cleanReply, coachPrompt, preparedReply, tryFirst, type NoReply } from "@/lib/coach/prompt";
 import { giveBack, type CoachLesson, type Turn } from "@/lib/coach/server";
-import { fullSentences, leakedSolution, usesExample, withoutResults } from "@/lib/coach/solution";
+import { fullSentences, leakedSolution, usesExample, withoutPoints, withoutResults } from "@/lib/coach/solution";
 import type { CoachMessage, CoachMessageInfo } from "@/lib/coach/message";
 
 // Only Nemotron. Flint thinks before it writes: in our tests it gave no text within 15 seconds, so when Nemotron is busy
@@ -98,7 +98,9 @@ export function coachReply(lesson: CoachLesson, turn: Turn, messages: ModelMessa
       const said = cleanReply(facts.finishReason === "length" ? fullSentences(raw) : raw.trim());
       // The learner's own words count as known: saying their right result back to them gives nothing away.
       const known = [lesson.title, lesson.practice, lesson.steps.question, lesson.steps.hint, lesson.example?.text ?? "", ...messages.flatMap((m) => (m.role === "user" && typeof m.content === "string" ? [m.content] : []))];
-      const text = level === "explain" ? said : withoutResults(said, known, level === "question");
+      const counted = level === "explain" ? said : withoutResults(said, known, level === "question");
+      // When the whole reply gives a point away, the opening question sends them back to the task instead.
+      const text = counted && level === "question" ? withoutPoints(counted, lesson.checklist, known) ?? `There is more to find. Read the task once more, then think about this: ${lesson.steps.question}` : counted;
       // An explanation without the example's data is only general talk: the example itself helps more.
       const general = level === "explain" && !!lesson.example && !usesExample(said, lesson.example.text);
       const refused = !error && !!said && (!text || leakedSolution(text, lesson.solution, known) !== null);

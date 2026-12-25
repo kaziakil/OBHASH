@@ -1,8 +1,9 @@
 // Checks lib/assessment/question-rules.ts (what a test question must look like) and lib/assessment/blind-check.ts
-// (the AI check of the answers and what follows from it), without AI or a database. Run: npm run check:question-rules
+// (the AI check of the answers and what follows from it), and lib/assessment/read-reply.ts, without AI or a database. Run: npm run check:question-rules
 import assert from "node:assert/strict";
 import { test } from "node:test";
 import { checkPrompt, checkSpeed, countedQuestions, HOLD_MS, MORE_REPORTS, nextUp, openPositions, placeBefore, readyToServe, removedPosition, reportStartsCheck, verdicts } from "../lib/assessment/blind-check.ts";
+import { readJson } from "../lib/assessment/read-reply.ts";
 import { answerIsLongest, choiceProblems, giveaways, nearIdentical, nearRepeat, plain, unevenOptions, withoutLabels } from "../lib/assessment/question-rules.ts";
 
 const four = ["Check the data", "Send the report", "Call the client", "Close the file"];
@@ -154,4 +155,25 @@ test("which questions count for the score", () => {
   assert.deepEqual(ids([q("a", true)], ["a"], 1), ["a"], "never an empty test");
   assert.deepEqual(ids([q("a"), q("b", true)], ["a"], 2), ["a"], "a removed one that was not shown is no zero");
   assert.deepEqual(ids([q("old", true, 1, null), q("new")], ["old"], 1), ["old"], "a swapped one counts for whoever had it");
+});
+
+test("questions are read from the AI writer's broken JSON", () => {
+  const opts = '"a","b","c","d"', head = (p) => `"skill":"S","prompt":"${p}"`, tail = '"answerIndex":2,"rubric":""';
+  const want = ["One", "Two"].map((prompt) => ({ skill: "S", prompt, options: ["a", "b", "c", "d"], answerIndex: 2, rubric: "" }));
+  const both = (q) => `{"questions":[${q("One")},${q("Two")}]}`;
+  const replies = {
+    "good JSON": both((p) => `{${head(p)},"options":[${opts}],${tail}}`),
+    "in a code fence": "```json\n" + both((p) => `{${head(p)},"options":[${opts}],${tail}}`) + "\n```",
+    "answer in brackets of its own": both((p) => `{${head(p)},"options":[${opts}]},{${tail}}`),
+    "answer behind the closed question": both((p) => `{${head(p)},"options":[${opts}]}, ${tail}}`),
+    "round brackets": both((p) => `{${head(p)},"options":[(${opts})],${tail}}`),
+    "list opened twice": both((p) => `{${head(p)},"options":[[${opts}],${tail}}`),
+    "list never opened": both((p) => `{${head(p)},"options": ${opts}],${tail}}`),
+    "a quote too many": both((p) => `{${head(p)},"options":[${opts}]",${tail}}`),
+    "questions named twice": `{"questions":[{${head("One")},"options":[${opts}],${tail}}],"questions":[{${head("Two")},"options":[${opts}],${tail}}]}`,
+  };
+  for (const [name, reply] of Object.entries(replies)) assert.deepEqual(readJson(reply)?.questions, want, name);
+  assert.deepEqual(readJson(`{"questions":[{${head("One")},"options":[],"answerIndex":-1,"rubric":["x","y"]}]}`).questions[0].rubric, "x; y");
+  assert.equal(readJson("Sorry, I can't."), null);
+  assert.equal(readJson('{"questions":[{"skill":"S","prompt":"broken"'), null);
 });

@@ -51,6 +51,9 @@ export const QUIZ_WRITE = `You write a quick check for short self-study lessons:
 - "lesson" is the n of the lesson. Never use curly brackets or double quotes inside a text.
 Reply with one JSON list only, with every question in it: [{"lesson":1,"prompt":"...","right":"...","wrong1":"...","wrong2":"..."}]`;
 
+/** Said again after the lessons: with the number only in the rules, the model once wrote one question for each lesson */
+export const howMany = (lessons: number): string => `Write ${lessons * 3} questions now: 3 for ${lessons === 1 ? "the lesson" : `each of the ${lessons} lessons`}.`;
+
 export const QUIZ_ANSWER = `You check multiple-choice questions about the lessons you are given. Some are broken: no option answers them. Use only the lessons.
 For each question, first look at the question alone and write in "asks", in 3 to 8 words, what kind of thing the answer must be, for example: a bad result of interrupting. Then choose the option that is exactly that kind of thing and is true.
 An option can be a true sentence from the lesson and still not answer the question: the question asks what interrupting leads to, and the option says what waiting leads to. Then choose "None of these answers the question". Choose it too when more than one option is right.
@@ -70,9 +73,12 @@ export function choicesIn(reply: string): Map<number, number> {
   return new Map(found);
 }
 
+/** The learner sees a question without its lesson's number, so "Lesson 2" or "the lesson" tells them nothing */
+const NAMES_LESSON = /\blessons?\s*(no\.?\s*|number\s*|#\s*)?\d|\b(the|this) lesson\b/i;
+
 /** Whether a question that was just written may go on to the AI that answers it. `lesson`: what the learner can read */
 export const worthAsking = ({ prompt, options, answerIndex }: QuizQuestion, lesson: string): boolean =>
-  ![prompt, ...options].some(pointsAtNothing) && !copied(options[answerIndex], lesson);
+  ![prompt, ...options].some((t) => pointsAtNothing(t) || NAMES_LESSON.test(t)) && !copied(options[answerIndex], lesson);
 
 /** What the browser gets: never which answer is right */
 export const quizForLearner = (raw: unknown) => { const q = readQuiz(raw); return q.length ? q.map(({ prompt, options }) => ({ prompt, options })) : null; };

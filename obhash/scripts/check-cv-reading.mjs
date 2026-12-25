@@ -25,6 +25,10 @@ assert.deepEqual(correctHistory(same, cvs.at(-1).text), same);
 assert.deepEqual(correctHistory(same, "Site supervisor at Example Builders, no headings here"), same);
 // A job that is nowhere in the CV was made up by the model.
 assert.deepEqual(correctHistory({ experience: [job("Electronics graduate", "", "2024", "")], education: [] }, cvs.find((c) => c.name === "no headings").text).experience, []);
+// A project or a school became the employer of a job with a title the CV does not have.
+const student = cvs.find((c) => c.name === "no jobs, only projects").text;
+assert.deepEqual(correctHistory({ experience: [job("Library App Developer", "Library app", "", ""), job("Student", "Example University", "2023", "")], education: [] }, student).experience, []);
+assert.equal(correctHistory({ experience: [job("Repair helper", "Example Repair Shop", "2024", "")], education: [] }, cvs.find((c) => c.name === "no headings").text).experience.length, 1, "an employer in running text still counts");
 // A real job after the projects, under a heading we don't know, is kept.
 const late = "Projects\nLibrary app\n\nWHERE I HAVE WORKED\nWaiter, Example Cafe, 2024";
 const waiter = { experience: [job("Waiter", "Example Cafe", "2024", "Served guests.")], education: [] };

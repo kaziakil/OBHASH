@@ -40,6 +40,26 @@ export function withoutResults(reply: string, known: readonly string[], needsQue
   return left.length >= 25 && (!needsQuestion || left.includes("?")) ? left : null;
 }
 
+// ---- Points in words ----
+const COMMON = new Set("about after again answer because before check could every explain first gives learner means other point right shows since their there these thing think those using value which while would write wrote".split(" ").map((w) => w.slice(0, 5)));
+/** The beginnings of the longer words, so that "matches" and "matching" are the same */
+const stems = (s: string) => new Set((s.normalize("NFKC").toLowerCase().match(/\p{L}{5,}/gu) ?? []).map((w) => w.slice(0, 5)).filter((w) => !COMMON.has(w)));
+
+/**
+ * Takes out sentences that name a point of the checklist the learner has not come to: half or more of its words that are not in
+ * `known`. Also a finished sentence in quotes that they can copy. Null when too little is left, or no question.
+ */
+export function withoutPoints(reply: string, checklist: readonly string[], known: readonly string[]): string | null {
+  const seen = stems(known.join("\n"));
+  const secrets = checklist.map((c) => [...stems(c)].filter((w) => !seen.has(w))).filter((s) => s.length);
+  const all = plain(known.join("\n"));
+  const readyMade = (s: string) => [...s.matchAll(/["\u201c]([^"\u201c\u201d]+)["\u201d]/g)].some(([, q]) => q.trim().split(/\s+/).length >= 5 && !all.includes(plain(q)));
+  const tells = (s: string) => { const said = stems(s); return readyMade(s) || secrets.some((p) => p.filter((w) => said.has(w)).length * 2 >= p.length); };
+  if (!tells(reply)) return reply;
+  const left = reply.split(/(?<=[.!?\u0964]["'\u201d\u2019)]*)\s+/).filter((s) => !tells(s)).join(" ").trim();
+  return left.length >= 25 && left.includes("?") && !tells(left) ? left : null;
+}
+
 /** Whether an explanation really uses the lesson's example: at least two of its numbers, or all when it has fewer */
 export function usesExample(reply: string, example: string): boolean {
   const theirs = new Set(numbersIn(example)), said = new Set(numbersIn(reply));

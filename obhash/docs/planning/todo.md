@@ -68,7 +68,7 @@ Open tasks only. The link has the details. When a task is done, tick it in its m
 - [ ] AI spending limit, and alerts for failed jobs. [S9](../compliance/s9-soc-2.md)
 - [ ] Send a test security report. [S4](../compliance/s4-security-page.md)
 - [ ] Calendar: renew `security.txt` by 31 Oct 2027, plus the monthly and 3-month checks. [S4](../compliance/s4-security-page.md), [S9](../compliance/s9-soc-2.md)
-- [ ] Security check against OWASP ASVS level 1. [S5](../compliance/s5-owasp-asvs.md)
+- [ ] Finish the security check against OWASP ASVS level 1. A first code review is done. [S5](../compliance/s5-owasp-asvs.md)
 - [ ] Restore test and breach practice. [S9](../compliance/s9-soc-2.md)
 - [ ] Finish the SOC 2 period on 22 Jun 2027 and write the result. [S9](../compliance/s9-soc-2.md)
 - [ ] Accessibility: scan the live site, test with a screen reader, write down the proof. [S1](../compliance/s1-wcag-2.1.md), [S7](../compliance/s7-accessibility-report.md)
@@ -103,25 +103,18 @@ Important, but the free AI allows only 5 requests a minute for the whole app. Do
 
 **Fix with AI calls**
 
-- [ ] Find out why a sensible answer to task Q18 (Customer Support) gets 0 of 4. [QA plan](qa-test-plan.md#test-of-the-fixes-in-chrome-24-dec-2026-local-site)
-- [ ] Marking: short answers miss points, about 11 of 22 found on new answers. [QA plan](qa-test-plan.md#known-limits)
-- [ ] Coach: stop giving points away after a wrong answer (L7). [QA plan](qa-test-plan.md#issues)
-- [ ] Assistant: right order of gaps, right test name, at most 80 words, answer the newest question. [QA plan](qa-test-plan.md#test-of-the-fixes-in-chrome-24-dec-2026-local-site)
-- [ ] Quick checks: no lesson numbers, and the answer must match the question. [QA plan](qa-test-plan.md#test-of-the-fixes-in-chrome-24-dec-2026-local-site)
-- [ ] Check all prepared answer keys with AI (10 roles done). [Question writing](../content/question-writing.md)
-- [ ] Try AI-written questions for 20 roles, and check that the safety rule works. [Code](../../lib/assessment/generate.ts)
-- [ ] Have AI check its own lessons. [Plan 1](static-features/01-learning-path.md)
+- [ ] Marking: short answers miss points. Two more ideas were measured on 25 Dec 2026 and did not help, so this probably needs a better model. [QA plan](qa-test-plan.md#known-limits)
+- [ ] The safety check of AI-written questions misses about half of the unsafe ones. A stricter wording refused half of the safe ones, so this probably needs a better model, or a person for risky jobs. [QA plan](qa-test-plan.md#known-limits)
+- [ ] Some AI-written questions get a weak answer key past the check, because the same free model writes and checks them. [QA plan](qa-test-plan.md#known-limits)
+- [ ] Check the lessons that AI wrote for other roles, with a person or a better model: the free model can't do it. [Plan 1](static-features/01-learning-path.md)
 
 **Test with AI calls**
 
-- [ ] The two stopped tests: role change with lessons, and assistant and coach. [QA plan](qa-test-plan.md#test-of-the-fixes-in-chrome-24-dec-2026-local-site)
+- [ ] The two stopped tests: role change with lessons, and the coach with AI replies. [QA plan](qa-test-plan.md#test-of-the-fixes-in-chrome-24-dec-2026-local-site)
 - [ ] Learning path: the open checks. [Plan 1](static-features/01-learning-path.md)
 - [ ] Text interview: the open checks, also during an open test. [Plan 3](static-features/03-text-interview.md)
-- [ ] Trick messages to the assistant, also hidden in a CV. [Code](../../app/api/assistant/route.ts)
-- [ ] CV reading with real CVs: jobs, education and quotes are right, also when written on one line. [Code](../../app/api/cv/route.ts)
-- [ ] CV summary on 20 made-up profiles. [Plan 10](static-features/10-cv-builder.md)
+- [ ] CV reading with real CVs (all 10 made-up ones are right): jobs, education and quotes, also when written on one line. [Code](../../app/api/cv/route.ts)
 - [ ] PDF and .docx upload, stored CV files, and several learners reading CVs at once. [QA plan](qa-test-plan.md#not-tested)
-- [ ] Two learners: different paths, and shared lessons for the same new skill. [Plan 1](static-features/01-learning-path.md)
 - [ ] Voice interview with a real microphone. [Plan 4](static-features/04-voice-interview.md)
 - [ ] Video interview with a real camera. [Plan 5](static-features/05-video-interview.md)
 - [ ] The whole QA plan once on the live site. [QA plan](qa-test-plan.md)
@@ -130,5 +123,5 @@ Important, but the free AI allows only 5 requests a minute for the whole app. Do
 
 - [ ] Compare the AI's marks on 30 test answers. [Plan 7](static-features/07-public-result-page.md)
 - [ ] Compare the AI's marks on 30 interview answers. [Plan 3](static-features/03-text-interview.md)
-- [ ] Check the marking of Bangla interview answers (L18). [QA plan](qa-test-plan.md#known-limits)
+- [ ] Have a Bangla speaker check the marking of Bangla interview answers (L18): 4 made-up answers got the same marks as in English. [QA plan](qa-test-plan.md#known-limits)
 - [ ] Check the coach's replies to 30 answers. [Plan 2](static-features/02-coach.md)

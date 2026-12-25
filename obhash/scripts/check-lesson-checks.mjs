@@ -92,3 +92,9 @@ test("a lesson set with a task that points at nothing is refused", () => {
   assert.equal(set("Write your reply on paper.").lessons?.length, 3);
   assert.match(set("Write your reply in the space provided.").problem, /not there/);
 });
+test("a question that names a lesson is left out", () => {
+  const q = { prompt: "What do you do first with an angry customer?", options: ["Listen to them", "Talk over them", "Hang up"], answerIndex: 0 };
+  assert.equal(worthAsking(q, ""), true);
+  for (const prompt of ["What does Lesson 3 say you do first?", "What is the main idea of the lesson?"]) assert.equal(worthAsking({ ...q, prompt }, ""), false, prompt);
+  assert.equal(worthAsking({ ...q, options: ["Listen, as in lesson 1", "Talk over them", "Hang up"] }, ""), false);
+});

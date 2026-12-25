@@ -1,5 +1,6 @@
 // Checks lib/assistant/context.ts: what the assistant is told about tests, and the chat checks. Run: npm run check:assistant
-import { gapText, notEnglish, retestText, testText, unanswered, withoutIds } from "../lib/assistant/context.ts";
+import { gapText, notEnglish, retestText, rightTestName, shortReply, testText, unanswered, weakestNow, withoutIds } from "../lib/assistant/context.ts";
+import { recentHistory } from "../lib/assistant/history.ts";
 
 const wrong = [];
 let checks = 0;
@@ -16,6 +17,8 @@ check("re-test", retestText({ baselineScore: 32, retest: retest(true) }), "Re-as
 check("two ways of scoring", retestText({ baselineScore: 9, retest: retest(false) }), /^Re-assessment result: 80%\. By skill: Excel 100%, Statistics 50%, Python 0%, SQL 70%\. .*never compare/);
 check("two ways of scoring: no baseline numbers", / to |40%/.test(retestText({ baselineScore: 9, retest: retest(false) })), false);
 check("a gap after the re-test", gapText({ skill: "Excel", score: 40 }, retest(true)), "Excel (now 100, at the baseline 40)");
+check("weakest by the newest scores", weakestNow(retest(true)), "1. Python (0), 2. Statistics (50)");
+check("no weak skill left", weakestNow({ score: 90, comparable: true, skills: [{ skill: "SQL", before: 10, after: 90 }] }), /^none/);
 check("a gap before the re-test", gapText({ skill: "Excel", score: 40 }), "Excel (40)");
 check("both done: the rule", testText({ targetRole: "A", roleHasTest: true, baselineScore: 32, reassessed: true, cvSkills: 5, nextStep: "See your uplift report" }), /no test to take now.*60% of the lessons/);
 check("no re-test", retestText({ baselineScore: 9 }), "");
@@ -57,6 +60,21 @@ check("question last", unanswered([user]), true);
 check("empty reply", unanswered(reply({ type: "step-start" }, { type: "text", text: " " })), true);
 check("a reply", unanswered(reply({ type: "text", text: "Hello" })), false);
 check("an action", unanswered(reply({ type: "tool-navigate" })), false);
+
+const ten = "One two three four five six seven eight nine ten. ";
+const kept = (sentences) => { const fits = shortReply(); return sentences.filter((x) => fits(x)).length; };
+check("a long reply stops after 80 words", kept(Array(13).fill(ten)), 8);
+check("a short reply stays whole", kept(Array(8).fill(ten)), 8);
+check("one long sentence is never cut", kept([ten.repeat(12)]), 1);
+check("help for someone in danger always comes through", kept([...Array(12).fill(ten), "Find one at findahelpline.com."]), 9);
+check("the re-assessment gets its own name", rightTestName("Take the baseline test again now.", "See your uplift report (/uplift)"), "Take the re-assessment now.");
+check("a real new baseline keeps its name", rightTestName("Take the baseline test again now.", "Take the baseline test again (/assessment/check)"), "Take the baseline test again now.");
+const say = (role, text) => ({ role, parts: text ? [{ type: "text", text }] : [] });
+const sentTexts = (m) => recentHistory(m).map((x) => x.parts[0]?.text).join("|");
+check("a question without a reply is left out", sentTexts([say("user", "old"), say("user", "new")]), "new");
+check("also when the reply was empty", sentTexts([say("user", "old"), say("assistant", ""), say("user", "new")]), "new");
+check("answered questions stay", sentTexts([say("user", "old"), say("assistant", "reply"), say("user", "new")]), "old|reply|new");
+check("a message about danger is hidden, not dropped", recentHistory([say("user", "I want to die"), say("user", "new")]).length, 2);
 
 if (wrong.length) { console.error(`${wrong.length} wrong:\n\n${wrong.join("\n\n")}`); process.exit(1); }
 console.log(`OK: ${checks} checks`);

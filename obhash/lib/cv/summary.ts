@@ -43,7 +43,7 @@ const TONE: Record<Tone, string> = {
 /** What to tell the model when its first reply was refused */
 const FIX: Record<SummaryProblem, string> = {
   shape: "Your last reply had the wrong form. Write 2 or 3 full sentences and nothing else.",
-  claim: "Your last reply used a word that claims more than the facts say, such as proficient, experienced, strong or expert. Use none of them.",
+  claim: "Your last reply used a word that claims more than the facts say, such as proficient, experienced, strong or expert, or it told the target job as one they have had. Do neither: write 'Aspiring' or 'Seeking' before the target job.",
   number: "Your last reply had a number that is not in the facts.",
   skill: "Your last reply named a skill that is not in the facts.",
 };

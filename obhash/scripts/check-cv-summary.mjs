@@ -45,6 +45,11 @@ const cases = [
   [full, "Sales Assistant with a master's degree and skills in SQL.", "claim"],
   [start, "Recent graduate with skills in Excel, aiming to be a Junior Data Analyst.", "claim"],
   [start, "Aspiring Junior Data Analyst with work experience in Excel.", "claim"],
+  // The job they want is not one they have
+  [full, "Junior Data Analyst with a BSc in Statistics and skills in SQL.", "claim"],
+  [full, "Skilled in SQL and Excel. Works as a Junior Data Analyst.", "claim"],
+  [full, "Skilled in SQL. Seeking a Junior Data Analyst role.", null],
+  [{ ...full, jobs: [{ title: "Junior Data Analyst", years: "2024" }] }, "Junior Data Analyst with a BSc in Statistics and skills in SQL.", null],
   // Shape
   [full, "", "shape"], [full, "SQL and Excel.", "shape"],
   [full, "My name is [name] and I have skills in SQL.", "shape"],

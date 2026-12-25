@@ -17,7 +17,7 @@ The app uses 18 questions a form, with its own points. A file has 20, so `script
 
 ## Second check by AI
 
-`npm run check:answer-keys` lets AI answer the multiple-choice questions without seeing our key. Where it disagrees, a second model answers too. Answers and disagreements are saved in `data/answer-check/`. A stopped run carries on where it was.
+`npm run check:answer-keys` lets AI answer the multiple-choice questions without seeing our key. Where it disagrees, a second model answers too. Answers and disagreements are saved in `data/answer-check/`. A stopped run carries on where it was. On 25 Dec 2026 it checked all 4,312 questions the tests use: 2 keys were wrong and are corrected. Claude read the other 25 disagreements and found our key right. No person has read them, and the files' extra questions that no test uses are not checked. The corrections reach learners with the next `npm run db:seed:questions`.
 
 ```
 data/onet-roles.json  ->  data/question-prompts/<role id>.md  ->  data/questions/<role id>.json  ->  checks  ->  database
