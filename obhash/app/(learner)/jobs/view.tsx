@@ -16,6 +16,9 @@ import { useJobs, useRole } from "@/store/queries";
 const PAGE = 20;
 /** Skills an advert must share with the target role to count as close to it */
 const CLOSE = 2;
+const WORLDWIDE = "Worldwide";
+/** "LATAM, Canada, USA" names three places */
+const placesOf = (location: string) => location.split(",").map((p) => p.trim()).filter(Boolean);
 const day = (iso: string) => new Date(iso).toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric" });
 
 export default function JobsPage() {
@@ -27,26 +30,28 @@ export default function JobsPage() {
   const [open, setOpen] = useState<string | null>(null);
   const [shown, setShown] = useState(PAGE);
 
-  // Best match first, then more skills shared with the target role, then the newest
+  // Jobs close to the target role first, then the best match, then more skills shared with the role, then the newest
   const ranked = useMemo(() => {
     const roleSkills = new Set(role?.skills.map((s) => s.skillId));
     return (jobs.data ?? []).map((job) => {
       const matched = job.skills.filter((s) => mine.have.has(s));
+      const shared = job.skills.filter((s) => roleSkills.has(s)).length;
       return {
-        job, matched, missing: job.skills.filter((s) => !mine.have.has(s)),
+        job, matched, shared, close: shared >= CLOSE, missing: job.skills.filter((s) => !mine.have.has(s)),
         pct: job.skills.length ? Math.round((matched.length / job.skills.length) * 100) : 0,
-        shared: job.skills.filter((s) => roleSkills.has(s)).length,
       };
-    }).sort((a, b) => b.pct - a.pct || b.shared - a.shared || b.job.postedAt.localeCompare(a.job.postedAt));
+    }).sort((a, b) => Number(b.close) - Number(a.close) || b.pct - a.pct || b.shared - a.shared || b.job.postedAt.localeCompare(a.job.postedAt));
   }, [jobs.data, mine.have, role]);
 
-  const locations = useMemo(() => [...new Set((jobs.data ?? []).map((j) => j.location))].sort((a, b) => a.localeCompare(b)), [jobs.data]);
-  const list = ranked.filter((r) => (location === "all" || r.job.location === location) && (!onlyRole || !role || r.shared >= CLOSE));
+  const locations = useMemo(() => [...new Set((jobs.data ?? []).flatMap((j) => placesOf(j.location)))].filter((l) => l !== WORLDWIDE).sort((a, b) => a.localeCompare(b)), [jobs.data]);
+  // A place also shows the jobs that are open to people everywhere
+  const inPlace = (l: string) => location === "all" || placesOf(l).some((p) => p === location || p === WORLDWIDE);
+  const list = ranked.filter((r) => inPlace(r.job.location) && (!onlyRole || !role || r.close));
   const names = (ids: string[]) => ids.map(mine.name).join(", ");
 
   return (
     <div className="w-full">
-      <PageHeader eyebrow="Jobs" title="Jobs that fit you" intro="Real adverts from another site, best match first. The match compares your skills with the skills we found in each advert." />
+      <PageHeader eyebrow="Jobs" title="Jobs that fit you" intro={`Real adverts from other sites. ${role ? "Jobs close to your target role come first, then the best match." : "The best match comes first."} The match compares your skills with the skills we found in each advert.`} />
 
       {jobs.isSuccess && ranked.length > 0 && (
         <>
@@ -61,8 +66,10 @@ export default function JobsPage() {
               <Label htmlFor="jb-loc">Location</Label>
               <select id="jb-loc" value={location} onChange={(e) => { setLocation(e.target.value); setShown(PAGE); }} className="h-9 w-full min-w-0 max-w-72 border border-input bg-background px-2 text-sm">
                 <option value="all">Any location</option>
+                <option value={WORLDWIDE}>Worldwide only</option>
                 {locations.map((l) => <option key={l}>{l}</option>)}
               </select>
+              {location !== "all" && location !== WORLDWIDE && <p className="text-xs text-muted-foreground">Includes worldwide jobs</p>}
             </div>
             {role && (
               <label className="flex min-h-9 items-center gap-2 text-sm">
@@ -96,7 +103,7 @@ export default function JobsPage() {
 
       <ul className="grid grid-cols-[minmax(0,1fr)] gap-3">
         <Presence>
-        {list.slice(0, shown).map(({ job, matched, missing, pct }, i) => (
+        {list.slice(0, shown).map(({ job, matched, missing, pct, shared, close }, i) => (
           <motion.li key={job.id} {...itemMotion} className="border bg-card p-4">
             <div className="flex items-start justify-between gap-3">
               <div className="min-w-0">
@@ -108,7 +115,7 @@ export default function JobsPage() {
                 <div className="text-xs text-muted-foreground">match</div>
               </div>
             </div>
-            <p className="mt-2 text-sm">You have {matched.length} of {job.skills.length} skills we found in the advert.</p>
+            <p className="mt-2 text-sm">You have {matched.length} of {job.skills.length} skills we found in the advert.{role && close && ` It shares ${shared} skills with ${role.title}.`}</p>
             {matched.length > 0 && <Skills label="You have" ids={matched} tone="have" name={mine.name} />}
             {missing.length > 0 && <Skills label="Missing" ids={missing} tone="missing" name={mine.name} />}
             <div className="mt-3 flex flex-wrap items-center gap-x-4 gap-y-2">

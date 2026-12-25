@@ -1,5 +1,5 @@
 import type { NextConfig } from "next";
-import { knownSource } from "./lib/jobs/open.ts"; // with .ts, so that scripts/soc2-evidence.mjs can load this file
+import { knownSources } from "./lib/jobs/open.ts"; // with .ts, so that scripts/soc2-evidence.mjs can load this file
 
 const isDev = process.env.NODE_ENV === "development";
 
@@ -32,7 +32,7 @@ const securityHeaders = [
   { key: "Permissions-Policy", value: "camera=(self), microphone=(self), geolocation=(), payment=(), usb=()" },
 ];
 
-const jobSource = knownSource(process.env.JOB_SOURCE?.trim());
+const jobSources = knownSources(process.env.JOB_SOURCE).join(",");
 // A shared result holds a real person's scores: no copy in a cache or a search engine, and its secret link goes nowhere.
 const sharedResultHeaders = [
   { key: "Cache-Control", value: "private, no-store" },
@@ -44,12 +44,12 @@ const nextConfig: NextConfig = {
   poweredByHeader: false,
   // The team photos on /docs. Our server fetches them, so Supabase never sees the visitor.
   images: { remotePatterns: [{ protocol: "https", hostname: "tsqgdkytytvunvyguinh.supabase.co", port: "", pathname: "/storage/v1/object/public/avatars/**", search: "" }] },
-  // The approved job source, for the server and the browser. Empty keeps job matches off (lib/jobs/open.ts).
-  env: { ACTIVE_JOB_SOURCE: jobSource },
+  // The approved job sources, for the server and the browser. Empty keeps job matches off (lib/jobs/open.ts).
+  env: { ACTIVE_JOB_SOURCE: jobSources },
   // While they are off, /jobs answers with a real 404. The learner layout streams, so notFound() in the page is too late for the status.
   // The destination is an address that does not exist: Vercel serves "/404" itself as a normal page, with status 200.
   async rewrites() {
-    return { beforeFiles: jobSource ? [] : [{ source: "/jobs", destination: "/jobs/closed" }], afterFiles: [], fallback: [] };
+    return { beforeFiles: jobSources ? [] : [{ source: "/jobs", destination: "/jobs/closed" }], afterFiles: [], fallback: [] };
   },
   async headers() {
     // Later entries win when both set the same header.

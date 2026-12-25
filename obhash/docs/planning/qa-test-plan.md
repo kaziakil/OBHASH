@@ -351,7 +351,7 @@ E3.1 and E3.4 can only be run once sharing is switched on.
 | E4.1 | `/portfolio`: "Add a work sample", fill it in and save. | A new account starts with no samples. The new one shows "Added by you", never "Verified", and is still there after a reload. |
 | E4.2 | `/cv-builder`: ask for a new summary. | The new text shows beside the old one, labelled "Written by AI" or "Written without AI". The summary changes only after "Use this". It has no skill, number or claim that is not in your data. Untick one job and the degree first: neither is named. |
 | E4.3 | `/cv-builder`: "Print or save as PDF". | PDF downloads and opens; text is correct. |
-| E4.4 | `/jobs` while `JOB_SOURCE` is empty. | "Page not found", and no link to it in the menu. With an approved source: adverts from it, best match first, each with its source and "View the advert". |
+| E4.4 | `/jobs` while `JOB_SOURCE` is empty. | "Page not found", and no link to it in the menu. With an approved source: adverts from it, those close to the target role first and then by best match, each with its source and "View the advert". |
 | E4.5 | `/pivots`: compare roles, pick one. Do it after tests in two roles. | While skills load, a card says only "Loading skills…". The page says that results stay saved when you switch. Roles with results are offered with "You have results here", and skills proven in any test count. Switching asks first, see C2.4. |
 | E4.6 | Save a sample without a title, and one with a link that starts with `http:`. | "Give your work sample a title." and "The link must start with https://". Nothing is saved. |
 | E4.7 | Edit a sample, then remove it. | The change is saved. Removing asks first and says that it cannot be undone. |

@@ -9,8 +9,8 @@ registerHooks({ load(url, context, next) {
   const file = { ...next(url, context) };
   const change = (from, to) => { const source = String(file.source); assert.ok(source.includes(from), `${from} was not found`); file.source = source.replace(from, to); };
   if (url.endsWith("/lib/jobs/open.ts")) {
-    change("export const jobSource =", "export let jobSource ="); change("export const jobsOpen =", "export let jobsOpen =");
-    file.source += '\nglobalThis.setJobs = (name) => { jobSource = knownSource(name); jobsOpen = jobSource !== ""; };';
+    change("export const jobSources =", "export let jobSources ="); change("export const jobsOpen =", "export let jobsOpen =");
+    file.source += '\nglobalThis.setJobs = (name) => { jobSources = knownSources(name); jobsOpen = jobSources.length > 0; };';
   }
   if (url.endsWith("/lib/bigquery/client.ts")) change("export function bigQuery()", "export const bigQuery = () => globalThis.testGoogle;\nfunction realBigQuery()");
   return file;
@@ -253,6 +253,17 @@ test("a failed, empty or unreadable list keeps the saved adverts and tells the t
     await runLater();
     assert.equal(emails.length, 1);
   }
+});
+
+test("one failing source does not stop another, and adverts that end soon are left out", async () => {
+  await openJobs();
+  globalThis.setJobs("remotive,jobicy");
+  await oldJob("kept");
+  const job = (id, days) => ({ id, url: `https://jobicy.com/jobs/${id}`, jobTitle: "Data Analyst", companyName: "Company", pubDate: ago(DAY).toISOString(), expiryDate: ago(-days * DAY).toISOString(), jobDescription: "SQL, Python and Tableau" });
+  setFetch((url) => (url.startsWith("https://jobicy.com/") ? Response.json({ jobs: [job(1, 20), job(2, 3)], nextCursor: null }) : new Response("", { status: 500 })));
+  const r = await run("import-jobs");
+  assert.deepEqual([r.status, r.body], [500, { status: "failed", added: 1, updated: 0, removed: 0, skipped: 1, problem: "remotive: fetch: Error", part: true }]);
+  assert.deepEqual((await db.job.findMany({ orderBy: { source: "asc" } })).map((j) => [j.source, j.sourceId]), [["jobicy", "1"], ["remotive", "kept"]]);
 });
 
 /* ---------- AI text ---------- */

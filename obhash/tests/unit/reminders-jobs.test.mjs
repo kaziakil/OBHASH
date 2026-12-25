@@ -5,8 +5,10 @@ import { afterEach, describe, test } from "node:test";
 const { MAX_DAYS, nextReminder, scheduleSchema, TIMES } = await load("lib/reminders/schedule.ts");
 const { deviceSchema, messageFor, publicKey } = await load("lib/reminders/server.ts");
 const { plainLine, plainText } = await load("lib/jobs/plain-text.ts");
-const { jobsOpen, jobSource, knownSource } = await load("lib/jobs/open.ts");
+const { jobsOpen, jobSources, knownSources } = await load("lib/jobs/open.ts");
 const { remotive } = await load("lib/jobs/sources/remotive.ts");
+const { himalayas } = await load("lib/jobs/sources/himalayas.ts");
+const { jobicy } = await load("lib/jobs/sources/jobicy.ts");
 
 const EVERY_DAY = [0, 1, 2, 3, 4, 5, 6];
 const next = (timeZone, days, time, after) => nextReminder({ timeZone, days, time }, new Date(after)).toISOString();
@@ -119,16 +121,16 @@ describe("advert text", () => {
 });
 
 describe("job source switch", () => {
-  test("job matches are off when no source is set", () => { assert.equal(jobSource, ""); assert.equal(jobsOpen, false); });
+  test("job matches are off when no source is set", () => { assert.deepEqual(jobSources, []); assert.equal(jobsOpen, false); });
   test("only a source we know turns them on", () => {
-    assert.equal(knownSource("remotive"), "remotive");
-    for (const name of [undefined, "", "Remotive", "linkedin", "toString", "__proto__"]) assert.equal(knownSource(name), "", String(name));
+    assert.deepEqual(knownSources(" himalayas, jobicy,linkedin,himalayas,"), ["himalayas", "jobicy"]);
+    for (const name of [undefined, "", "Remotive", "linkedin", "toString", "__proto__"]) assert.deepEqual(knownSources(name), [], String(name));
   });
   test("a set source opens job matches", async () => {
     process.env.ACTIVE_JOB_SOURCE = "remotive";
     try {
       const on = await load("lib/jobs/open.ts?on.ts"); // the query gives a fresh copy, which reads the setting again
-      assert.deepEqual([on.jobSource, on.jobsOpen], ["remotive", true]);
+      assert.deepEqual([on.jobSources, on.jobsOpen], [["remotive"], true]);
     } finally { delete process.env.ACTIVE_JOB_SOURCE; }
   });
 });
@@ -138,7 +140,7 @@ describe("Remotive adverts", () => {
   const realFetch = globalThis.fetch;
   afterEach(() => { globalThis.fetch = realFetch; });
   test("missing details get safe values", () => assert.deepEqual(remotive.read(raw), {
-    sourceId: "7", title: "Analyst", company: "Acme", location: "Remote", url: raw.url, postedAt: "2026-12-20T10:00:00Z", description: "", tags: [],
+    sourceId: "7", title: "Analyst", company: "Acme", location: "Remote", url: raw.url, postedAt: "2026-12-20T10:00:00Z", description: "",
   }));
   test("a date that has a time zone keeps it", () => {
     for (const date of ["2026-12-20T10:00:00Z", "2026-12-20T10:00:00+06:00"]) assert.equal(remotive.read({ ...raw, publication_date: date }).postedAt, date);
@@ -151,5 +153,39 @@ describe("Remotive adverts", () => {
     await assert.rejects(remotive.list());
     globalThis.fetch = async () => Response.json({ jobs: [raw] });
     assert.deepEqual(await remotive.list(), [raw]);
+  });
+});
+
+describe("Himalayas and Jobicy adverts", () => {
+  const realFetch = globalThis.fetch;
+  afterEach(() => { globalThis.fetch = realFetch; });
+  const him = { guid: "https://himalayas.app/companies/acme/jobs/analyst", title: "Analyst", companyName: "Acme", applicationLink: "https://himalayas.app/companies/acme/jobs/analyst?utm_source=api", pubDate: 1798200000, expiryDate: 1803384000, locationRestrictions: [], description: "<p>SQL</p>" };
+  const joc = { id: 9, url: "https://jobicy.com/jobs/9-analyst", jobTitle: "Analyst", companyName: "Acme", jobGeo: "Anywhere", jobDescription: "<p>SQL</p>", pubDate: "2026-12-25T12:00:00+00:00", expiryDate: "2027-01-24T23:59:59+00:00" };
+  test("Himalayas: the link stays unchanged, and no country means worldwide", () => {
+    assert.deepEqual(himalayas.read(him), { sourceId: "acme/jobs/analyst", title: "Analyst", company: "Acme", location: "Worldwide", url: him.applicationLink, postedAt: "2026-12-25T12:00:00.000Z", expiresAt: "2027-02-23T12:00:00.000Z", description: "<p>SQL</p>" });
+    assert.equal(himalayas.read({ ...him, locationRestrictions: ["Spain", "Portugal"] }).location, "Spain, Portugal");
+  });
+  test("Jobicy: Anywhere means worldwide, other places stay", () => {
+    assert.deepEqual(jobicy.read(joc), { sourceId: "9", title: "Analyst", company: "Acme", location: "Worldwide", url: joc.url, postedAt: joc.pubDate, expiresAt: joc.expiryDate, description: "<p>SQL</p>" });
+    assert.equal(jobicy.read({ ...joc, jobGeo: "Europe" }).location, "Europe");
+  });
+  test("Himalayas is read page by page until an empty one", async () => {
+    const asked = [];
+    globalThis.fetch = async (url) => { asked.push(new URL(url).searchParams.get("page")); return Response.json({ jobs: asked.length < 3 ? [him] : [] }); };
+    assert.equal((await himalayas.list()).length, 2);
+    assert.deepEqual(asked, ["1", "2", "3"]);
+  });
+  test("Jobicy is read by its cursor until there is none", async () => {
+    const asked = [];
+    globalThis.fetch = async (url) => { asked.push(new URL(url).searchParams.get("cursor")); return Response.json({ jobs: [joc], nextCursor: asked.length < 2 ? "a+b" : null }); };
+    assert.equal((await jobicy.list()).length, 2);
+    assert.deepEqual(asked, [null, "a+b"]);
+  });
+  test("a page that fails is an error, not a short list", async () => {
+    for (const source of [himalayas, jobicy]) {
+      let n = 0;
+      globalThis.fetch = async () => (n++ ? new Response("", { status: 429 }) : Response.json({ jobs: [{}], nextCursor: "x" }));
+      await assert.rejects(source.list(), /429/);
+    }
   });
 });

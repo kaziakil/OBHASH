@@ -62,7 +62,7 @@ const PAGE_GUIDE: Record<string, string> = {
   "/portfolio": "Portfolio: work samples in the learner's own words, with 'Add a work sample', 'Edit' and 'Remove'. Only the learner sees it. The samples can go into the CV.",
   "/cv-builder": "CV builder: a CV from the learner's own jobs, education, skills and portfolio. They untick what to leave out, can press 'Rewrite my summary', and then 'Print or save as PDF'.",
   "/pivots": "Explore roles: the roles closest to the learner's skills, with the shared and missing skills. Buttons: 'Set as target', 'See this role'.",
-  ...(jobsOpen && { "/jobs": "Job matches: adverts from another site, ranked by the skills you have, with the missing skills for each. 'View the advert' opens the original advert, where the learner applies." }),
+  ...(jobsOpen && { "/jobs": "Job matches: adverts from other sites, those close to your target role first and then by the skills you have, with the missing skills for each. 'View the advert' opens the original advert, where the learner applies." }),
   "/reminders": "Study reminders, sent as browser notifications: turn them on or off, choose up to 3 days and a time, press 'Save changes', or 'Send me a test reminder'. Only the learner can turn them on, because the browser asks for permission.",
   "/settings": "Settings: profile, a link to study reminders, saved assistant chats on or off, download or delete your data, close your account.",
 };

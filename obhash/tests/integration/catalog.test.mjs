@@ -8,8 +8,8 @@ import { call, db, learner, load, reset, role, route, runLater, setEmbed, setSwi
 registerHooks({ load(url, context, next) {
   const file = next(url, context);
   if (!url.endsWith("/lib/jobs/open.ts")) return file;
-  const source = String(file.source).replace("export const jobSource =", "export let jobSource =").replace("export const jobsOpen =", "export let jobsOpen =");
-  return { ...file, source: `${source}\nglobalThis.setJobs = (name) => { jobSource = knownSource(name); jobsOpen = jobSource !== ""; };` };
+  const source = String(file.source).replace("export const jobSources =", "export let jobSources =").replace("export const jobsOpen =", "export let jobsOpen =");
+  return { ...file, source: `${source}\nglobalThis.setJobs = (name) => { jobSources = knownSources(name); jobsOpen = jobSources.length > 0; };` };
 } });
 
 const { GET: ROLES } = await route("roles");
@@ -131,4 +131,10 @@ test("learners get current adverts of the approved source, newest first", async 
   assert.deepEqual([r.status, r.body.map((j) => j.title)], [200, ["Job newer", "Job older"]]);
   const { id, postedAt } = await db.job.findFirstOrThrow({ where: { sourceId: "newer" } });
   assert.deepEqual(r.body[0], { id, title: "Job newer", company: "Company", location: "Remote", url: "https://remotive.com/newer", skills: ["sql"], postedAt: postedAt.toISOString(), source: "Remotive" });
+});
+test("adverts of all approved sources come together, and a job on two sites shows once", async () => {
+  globalThis.setJobs("remotive,jobicy");
+  await learner("nadia"); signIn("nadia");
+  await db.job.createMany({ data: [job("1", 3), job("2", 4), job("1", 2, { source: "jobicy", title: "JOB 1" }), job("9", 5, { source: "jobicy" })] });
+  assert.deepEqual((await call(JOBS)).body.map((j) => [j.title, j.source]), [["JOB 1", "Jobicy"], ["Job 2", "Remotive"], ["Job 9", "Jobicy"]]);
 });

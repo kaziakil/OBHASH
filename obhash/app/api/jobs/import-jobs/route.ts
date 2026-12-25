@@ -3,7 +3,7 @@ import { alertJobFailed } from "@/lib/job-alert";
 import { importJobs } from "@/lib/jobs/import";
 import { jobsOpen } from "@/lib/jobs/open";
 
-// Daily job, started by Vercel (vercel.json): imports job adverts from the approved source.
+// Daily job, started by Vercel (vercel.json): imports job adverts from the approved sources.
 // While no source is approved (JOB_SOURCE is empty) it does nothing.
 
 export const maxDuration = 60;
@@ -19,7 +19,7 @@ export async function GET(req: Request) {
   try {
     const report = await importJobs();
     console.log("[import-jobs]", JSON.stringify(report)); // counts only
-    if (report.status === "failed") alertJobFailed("import-jobs", { type: report.problem ?? "Error" });
+    if (report.status === "failed") alertJobFailed("import-jobs", { type: report.problem?.includes(";") ? "several sources failed" : report.problem ?? "Error", part: report.part });
     return reply(report, report.status === "failed" ? 500 : 200); // 500 so that it shows as failed on Vercel
   } catch (e) {
     console.error("[import-jobs]", (e as Error).name, (e as { code?: string }).code ?? "");
