@@ -197,6 +197,8 @@ export function Assistant({ className, onClose, variant = "panel" }: { className
   const busy = status === "submitted" || status === "streaming";
   // Keep "Thinking…" up until the reply has something visible (text or an action), not only until the stream opens.
   const last = messages.at(-1);
+  // It is replying, asks for an approval or shows an error: the wide-screen sidebar then keeps its colour (learner-shell.tsx).
+  const awake = busy || !!error || !!last?.parts.some((p) => p.type.startsWith("tool-") && (p as ToolPart).state === "input-available");
   const thinking = busy && (last?.role !== "assistant" || !last.parts.some((p) => (p.type === "text" && p.text.trim()) || p.type.startsWith("tool-")));
 
   // The conversation is not a live region: a streamed reply would be read again at every word.
@@ -388,7 +390,7 @@ export function Assistant({ className, onClose, variant = "panel" }: { className
         : { text: "Here's where you are. What would you like to do?", choices: ["What should I do next?", "What are my skill gaps?", "Open my learning path"] };
 
   return (
-    <section aria-label="Assistant" className={cn("flex min-h-0 flex-col", full ? "bg-background" : "border bg-card", className)}>
+    <section aria-label="Assistant" data-awake={awake || undefined} className={cn("flex min-h-0 flex-col", full ? "bg-background" : "border bg-card", className)}>
       <header className={cn("flex items-center justify-between px-3 py-2", full ? "mx-auto w-full max-w-3xl" : "border-b")}>
         {/* The Home page has no other title, so this is its main heading. */}
         <Title className={cn("flex items-center gap-1.5 text-sm font-semibold", full && "text-muted-foreground")}><Sparkles className="size-4 text-primary" aria-hidden />{full ? "Your OBHASH guide" : "Assistant"}</Title>
