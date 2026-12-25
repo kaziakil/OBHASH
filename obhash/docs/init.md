@@ -70,6 +70,8 @@ Every markdown file in the project (`obhash/`), except the installed skills in `
 | File | Purpose | Status |
 |---|---|---|
 | [planner.md](business/planner.md) | Competition tracker: AI Builders Congress 2026, LearnSphere AI / SkillBridge brief and judging criteria | Active |
+| [pitch.md](business/pitch.md) | The 3-minute pitch, demo checklist and answers to 10 hard questions | Active, fill in the [brackets] |
+| [win-analysis.md](business/win-analysis.md) | 10 reasons we can win, 10 risks and what to do about them | Written 26 Dec 2026 |
 | [usp.md](business/usp.md) | USP, comparison with other products, and which claims are true today | Active, researched 22 Dec 2026 |
 | [competitors.md](business/competitors.md) | Competitor and data source research | Active, 3 sources unverified |
 | [business-model.md](business/business-model.md) | Revenue streams, pricing assumptions, adoption and KPIs | Active, unvalidated assumptions |
