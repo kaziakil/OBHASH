@@ -208,8 +208,11 @@ export async function answerCheck(authUserId: string, lessonId: string, answers:
   if (!learnerId || !right) return null;
   const passed = right.every(Boolean);
   if (passed) {
-    const now = new Date();
-    await db().lessonProgress.upsert({ where: { learnerId_lessonId: { learnerId, lessonId } }, create: { learnerId, lessonId, doneAt: now, passedAt: now }, update: { doneAt: now, passedAt: now } });
+    const key = { learnerId_lessonId: { learnerId, lessonId } }, now = new Date();
+    const was = await db().lessonProgress.findUnique({ where: key, select: { doneAt: true, passedAt: true } });
+    // Passing it again keeps the first dates.
+    const dates = { doneAt: was?.doneAt ?? now, passedAt: was?.passedAt ?? now };
+    await db().lessonProgress.upsert({ where: key, create: { learnerId, lessonId, ...dates }, update: dates });
   }
   return { right, passed };
 }

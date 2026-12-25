@@ -185,7 +185,9 @@ export const useLearnerStore = create<LearnerState>()(
       addOtherSkills: (names) => set((s) => {
         const base = s.cvProfile ?? { headline: "", experience: [], education: [], allSkills: [], certifications: [], languages: [], readAt: new Date().toISOString() };
         const have = new Set(base.allSkills.map((x) => x.toLowerCase()));
-        return { cvProfile: { ...base, allSkills: [...base.allSkills, ...names.filter((n) => !have.has(n.toLowerCase()))] } };
+        // Each name is remembered as it is added, so "Excel" and "excel" in one call count as one.
+        const fresh = names.filter((n) => { const key = n.toLowerCase(); return !have.has(key) && !!have.add(key); });
+        return { cvProfile: { ...base, allSkills: [...base.allSkills, ...fresh] } };
       }),
       dismissOldPath: () => set({ hadOldPath: false }),
       dropImported: (ids) => set((s) => ({ addedPortfolio: s.addedPortfolio.filter((x) => !ids.includes(x.id)) })),
