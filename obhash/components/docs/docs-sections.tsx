@@ -5,6 +5,7 @@ import Link from "next/link";
 import { useState } from "react";
 import { OnetCredit } from "@/components/app/onet-credit";
 import { ArrowRight, Check, X as XIcon, type LucideIcon } from "lucide-react";
+import { jobsOpen } from "@/lib/jobs/open";
 import { SHARING_OPEN } from "@/lib/uplift/shared";
 import uplift from "@/store/data/uplift.json";
 
@@ -175,7 +176,7 @@ export const sections: Section[] = [
       <Ok>Reads the CV, and the learner confirms each skill.</Ok>
       <Ok>Shows the skills the target role needs, for any of 900+ jobs, from the O*NET database.</Ok>
       <Ok>Runs a baseline test with our AI help switched off, then gives a 0–100 readiness score and ranked gaps.</Ok>
-      <Ok>Builds a learning path of free AI-written lessons, with a coach that asks before it tells.</Ok>
+      <Ok>For over 600 of these roles, builds a learning path of free AI-written lessons, with a coach that asks before it tells.</Ok>
       <Ok>Runs a second AI-free test on a parallel form and reports the uplift, {SHARING_OPEN ? "shared only if the learner opts in" : "visible only to the learner for now"}.</Ok>
     </List>
   </> },
@@ -224,13 +225,14 @@ export const sections: Section[] = [
       ["Eightfold AI", "Enterprise recruiting", "Partial", "✕"],
       ["Cornerstone / SkyHive", "Enterprise HR", "Partial", "✕"],
       ["Degreed", "Enterprise learning", "Partial", "✕"],
-      ["OBHASH", "Learners, then institutions and employers", "✓", "✓"],
+      ["OBHASH", "Learners, then institutions and employers", "✓", "Partial"],
     ]} />
+    <p className="mt-4 text-sm text-neutral-600">Partial: our own AI is off during a test, but we can&apos;t block other AI tools. We count tab switches and pastes.</p>
   </> },
   { id: "advantage", group: "Pitch", label: "Advantage", title: "Unique advantage", body: <>
     <List>
       <Ok><strong className="text-neutral-900">The AI lock.</strong> The server refuses the assistant, the coach and mock interviews while a test is open. It is not left to a prompt, so our AI can&apos;t help with a score.</Ok>
-      <Ok><strong className="text-neutral-900">Before and after, on parallel forms.</strong> Uplift compares two AI-free tests with different questions, but the same length and question types, so it measures learning, not memory.</Ok>
+      <Ok><strong className="text-neutral-900">Before and after, on parallel forms.</strong> Uplift compares two AI-free tests with different questions, but the same length and question types, so a learner can&apos;t raise the score by repeating remembered answers.</Ok>
       <Ok><strong className="text-neutral-900">Explainable scores.</strong> Every gap says why it matters: how important the skill is for the role and the learner&apos;s own result.</Ok>
       <Ok><strong className="text-neutral-900">Low cost to serve.</strong> Open taxonomies, and lessons that are written once per skill and shared by every learner.</Ok>
     </List>
@@ -268,7 +270,7 @@ export const sections: Section[] = [
       ["Role catalog (900+ jobs)", <Pill key="s" s="Live" />, "/roles"],
       ["Baseline AI-free assessment", <Pill key="s" s="Live" />, "/assessment"],
       ["Readiness score and ranked gaps", <Pill key="s" s="Live" />, "/readiness"],
-      ["Learning path", <Pill key="s" s="Live" />, "/path"],
+      ["Learning path (over 600 roles)", <Pill key="s" s="Live" />, "/path"],
       ["Assistant", <Pill key="s" s="Live" />, "/chat, and a button on learner pages"],
       ["Socratic coach", <Pill key="s" s="Live" />, "/coach"],
       ["Re-assessment and uplift", <Pill key="s" s="Live" />, "/reassess, /uplift"],
@@ -277,6 +279,9 @@ export const sections: Section[] = [
       ["CV builder", <Pill key="s" s="Live" />, "/cv-builder"],
       ["Portfolio", <Pill key="s" s="Live" />, "/portfolio"],
       ["Study reminders", <Pill key="s" s="Live" />, "/reminders"],
+      ["Progress dashboard", <Pill key="s" s="Live" />, "/dashboard"],
+      ["Explore roles close to your skills", <Pill key="s" s="Live" />, "/pivots"],
+      ["Job matches", <Pill key="s" s={jobsOpen ? "Live" : "Next"} />, jobsOpen ? "/jobs" : "Built, off until a job source agrees"],
       ["Plans and checkout", <Pill key="s" s="Demo" />, "/plans"],
       ["Agent access", <Pill key="s" s="Demo" />, "/agent-access"],
       ["Institution and employer dashboards", <Pill key="s" s="Next" />, "—"],
@@ -318,6 +323,7 @@ export const sections: Section[] = [
       ["O*NET 31.1 Database", "Occupations, their skills and daily tasks", "Live (our database)"],
       ["Lightcast Open Skills", "Skill taxonomy for matching", "Planned"],
       ["AI-written lessons", "Lessons and practice tasks for each skill, shared by all learners", "Live, labelled until a person reviews them"],
+      ["Test questions", "The baseline and re-test of each role, shared by all learners", "Live. Handwritten for Junior Data Analyst. AI writes the others, and no person has checked them all"],
     ]} />
     <Table head={["Learner data", "Where it is kept"]} rows={[
       ["Profile, skills, test results, progress", "Neon Postgres"],
@@ -344,7 +350,7 @@ export const sections: Section[] = [
     <Table head={["Score", "How it is worked out"]} rows={[
       ["Test score", "Points earned out of points possible, for each skill and for the whole test"],
       ["Multiple choice", "Full points for the right answer, none for a wrong one"],
-      ["Written answers", "AI finds which points of a fixed checklist are covered and quotes the answer. Code checks the quote and counts the points. Length earns nothing"],
+      ["Written answers", "AI finds which points of a fixed checklist are covered and quotes the answer. Code checks the quote and counts the points. Length earns nothing. If AI marking keeps failing, the answer is left out of the score, and the learner is told"],
       ["CV match", "The share of the role's skills the learner has. Core skills count 3, important 2, useful 1"],
       ["Readiness score", "40% CV match and 60% baseline test, from 0 to 100"],
       ["Mock interviews and coach", "Practice only. They never change a test or readiness score"],
@@ -352,7 +358,7 @@ export const sections: Section[] = [
   </> },
   { id: "roadmap", group: "Technical", label: "Roadmap", title: "Product roadmap", body: <>
     <div className="mt-5 grid gap-3 sm:grid-cols-3">
-      {([["Short term", "Now", ["Full learner loop on saved accounts", "Server-enforced AI lock", "Pricing and demo checkout"]], ["Mid term", "Next", ["Real payments", "Coach answers with citations"]], ["Long term", "Later", ["Institution cohorts and employer view", "Local-language coach and voice", "Regional demand insights"]]] as const).map(([t, s, l]) => (
+      {([["Short term", "Now", ["Full learner loop on saved accounts", "Server-enforced AI lock", "Pricing and demo checkout"]], ["Mid term", "Next", ["Coach answers with citations"]], ["Long term", "Later", ["Institution cohorts and employer view", "Regional demand insights"]]] as const).map(([t, s, l]) => (
         <div key={t} className="rounded-xl border border-neutral-200 p-4">
           <div className="text-xs font-semibold uppercase tracking-wider text-green-700">{s}</div>
           <div className="mt-1 font-semibold text-neutral-900">{t}</div>
@@ -391,7 +397,8 @@ export const sections: Section[] = [
   { id: "changelog", group: "Technical", label: "Changelog", title: "Changelog", body: <>
     <ol className="mt-5 space-y-4 border-l border-neutral-200 pl-5">
       {([
-        ["Latest", ["New landing page, public pricing, verify lookup, contact, terms and privacy", "This docs page"]],
+        ["Latest", ["AI checks written test answers against a fixed list, and code sets the score", "Learning path, coach use, portfolio and interview scores saved to the account", "A quick check at the end of lessons", "Automated unit, integration and browser tests"]],
+        ["Round 5", ["New landing page, public pricing, verify lookup, contact, terms and privacy", "This docs page"]],
         ["Round 4", ["Voice interview, CV builder, portfolio, reminders, and demo pages for agent access and plans"]],
         ["Round 3", ["Re-assessment, uplift report, sample public result page, mock interview, pivots, settings"]],
         ["Round 2", ["Baseline assessment, readiness score, learning path, coach, dashboard"]],
