@@ -26,7 +26,7 @@ beforeEach(async () => {
   await Promise.all([learner("nadia"), learner("karim")]);
 });
 
-test("an answer, its quotes and the tip are not saved, and no test score changes", async () => {
+test("an answer, its quotes and the tip are saved in the interview and nowhere else, and no test score changes", async () => {
   const s = await I.startInterview(nadia, ROLE, "text");
   assert.equal(s.questions.length, 5);
   assert.ok(!JSON.stringify(s).includes("checklist"), "the points are not shown before an answer");
@@ -35,6 +35,9 @@ test("an answer, its quotes and the tip are not saved, and no test score changes
     const got = await I.answerInterview(nadia, s.id, { n, answer: ANSWER });
     assert.deepEqual([got.score, got.scorePct], [2, n === 4 ? 50 : null]);
   }
+  const { turns } = await db.interviewSession.findUniqueOrThrow({ where: { id: s.id } });
+  assert.deepEqual(Object.values(turns).map((t) => t.answer), Array(5).fill(ANSWER));
+  await db.interviewSession.updateMany({ data: { turns: {} } });
   const saved = await everything();
   assert.ok(saved.includes(s.id), "the search looks at the right place");
   for (const text of [SECRET, "checked every row twice", "Say what you found"]) assert.ok(!saved.includes(text), text);

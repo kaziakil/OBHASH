@@ -23,7 +23,8 @@ It stays practice only and never counts towards the AI-free score.
 **Video** stays as it is: recorded with `MediaRecorder`, played from the tab's memory and removed when the learner leaves.
 
 - No upload, and no copy on our server.
-- No analysis of the face, eyes, emotion or confidence. The feedback must never comment on how someone looks.
+- Since 26 Dec 2026, while the camera is on and not recording, the browser counts the faces in view and gives a hint: "We can't see your face" or "more than one face". Nothing from it is saved or sent, and it never changes the feedback (`lib/interview/use-face-hint.ts`).
+- No analysis of identity, eyes, expression, emotion or confidence. The feedback must never comment on how someone looks.
 - "Download" saves the file from the browser. We never receive it.
 
 **Speech** uses `useSpeech` from plan 4, with the same question before audio may go to the browser's maker. If the learner says no, recording still works and they type a short version of their answer.
@@ -32,7 +33,7 @@ It stays practice only and never counts towards the AI-free score.
 
 The new text on the page, once speech asks first:
 
-> Your video stays in this tab and is never uploaded. If you turn speech into text, your browser may send the sound to its maker. OBHASH gets only the text you send. There is no face or emotion analysis.
+> Your video stays in this tab and is never uploaded. If you turn speech into text, your browser may send the sound to its maker. OBHASH gets only the text you send. While the camera is on and not recording, your browser counts the faces in view, to help you sit in view. We do not check who you are, your eyes or your emotions.
 
 ## API
 

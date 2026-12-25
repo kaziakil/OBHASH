@@ -12,8 +12,8 @@ import { db } from "@/lib/prisma";
 import { hasTest, shownTitle } from "@/lib/roles/shared";
 import type { InterviewAnswerResult, InterviewList, InterviewSession } from "@/store/types";
 
-// Practice interviews: start one, read it, mark an answer. Only which points were met is saved, never the answer,
-// the quotes or the tip. Nothing here touches a test result or a readiness score.
+// Practice interviews: start one, read it, mark an answer. The answer is saved as text with the points met, the
+// quotes and the tip. The learner can delete the text and feedback, and the points stay. Nothing here touches a test result or a readiness score.
 
 const DAY_MS = 24 * 3_600_000;
 const LIST_SIZE = 10;
@@ -32,7 +32,10 @@ export const answerSchema = z.object({
   delivery: deliverySchema.optional(),
 });
 
-type Turns = Record<string, { met: boolean[]; delivery?: z.infer<typeof deliverySchema> }>;
+/** `answer`, `quotes` and `tip` are missing in interviews from before 26 Dec 2026, and after the learner deleted them */
+type Turns = Record<string, { met: boolean[]; delivery?: z.infer<typeof deliverySchema>; answer?: string; quotes?: (string | null)[]; tip?: string }>;
+/** Without the learner's words and the AI's feedback */
+const scoresOnly = (turns: Turns): Turns => Object.fromEntries(Object.entries(turns).map(([n, { met, delivery }]) => [n, { met, ...(delivery && { delivery }) }]));
 const turnsOf = (s: Pick<Row, "turns">) => (s.turns ?? {}) as Turns;
 
 /** The learner has used up today's interviews. `nextStartAt`: when the next one can start */
@@ -111,7 +114,22 @@ export async function startInterview(who: Learner, roleId: string, mode: Intervi
 }
 
 export async function readInterview(who: Learner, id: string): Promise<InterviewSession> {
-  return present(await ownInterview(who, id));
+  const s = await ownInterview(who, id);
+  // Saved feedback is AI help, so it stays closed while a test is open.
+  return present(await hasOpenTest(who.userId) ? { ...s, turns: scoresOnly(turnsOf(s)) } : s);
+}
+
+/** Deletes the saved answers and feedback of one interview. The points and scores stay. */
+export async function deleteSavedAnswers(who: Learner, id: string): Promise<void> {
+  for (let attempt = 0; attempt < 4; attempt++) {
+    const now = await ownInterview(who, id);
+    const { count } = await db().interviewSession.updateMany({
+      where: { id, turns: { equals: now.turns as Prisma.InputJsonValue } },
+      data: { turns: scoresOnly(turnsOf(now)) as Prisma.InputJsonObject },
+    });
+    if (count) return;
+  }
+  throw new HttpError(503, "Your saved answers could not be deleted. Try again.");
 }
 
 /** The last 10 interviews, newest first */
@@ -147,7 +165,7 @@ export async function answerInterview(who: Learner, id: string, { n, answer, del
   for (let attempt = 0; attempt < 4; attempt++) {
     const now = await ownInterview(who, id);
     if (turnsOf(now)[n]) throw new HttpError(409, "This answer is already marked.");
-    const turns: Turns = { ...turnsOf(now), [n]: { met, ...(delivery && { delivery }) } };
+    const turns: Turns = { ...turnsOf(now), [n]: { met, ...(delivery && { delivery }), answer, quotes: marked.points.map((p) => p.quote), tip: marked.tip } };
     const done = Object.keys(turns).length === now.questionIds.length;
     const scorePct = done ? percentMet(Object.values(turns).map((t) => t.met)) : null;
     // Saved only if no other answer was saved meanwhile, so two tabs can't overwrite each other.

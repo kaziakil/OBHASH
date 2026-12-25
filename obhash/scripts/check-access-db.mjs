@@ -196,6 +196,7 @@ const ROUTES = [
   ["interview", "GET", {}],
   ["interview/[id]", "GET", { real: true, params: () => ({ id: A.interview }), other: 404 }],
   ["interview/[id]/answer", "POST", { real: true, params: () => ({ id: A.interview }), body: () => ({ n: 0, answer: "First I opened the file and then I checked every row twice" }), other: 404, changes: "InterviewSession" }],
+  ["interview/[id]/answer", "DELETE", { real: true, params: () => ({ id: A.interview }), other: 404 }],
   ["path/[roleId]", "GET", { params: () => ({ roleId: ROLE }), shows: true }],
   ["path/progress", "PUT", { body: () => ({ lessonId: LESSON, reflection: "Changed", learnerId: A.learnerId }), changes: "LessonProgress" }],
   ["path/check", "POST", { body: () => ({ lessonId: LESSON, answers: [0] }), changes: "LessonProgress" }],

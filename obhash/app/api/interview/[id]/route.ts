@@ -3,7 +3,7 @@ import { headers } from "@/lib/assessment/session";
 import { interviewError, readInterview } from "@/lib/interview/session";
 import { requireLearner } from "@/lib/profile/access";
 
-/** One interview of this learner, to go on with it. Quotes and tips are not saved, so they are not here. */
+/** One interview of this learner, to go on with it. Answers, quotes and tips are missing if the learner deleted them. */
 export async function GET(_req: Request, ctx: RouteContext<"/api/interview/[id]">) {
   await connection();
   const who = await requireLearner();

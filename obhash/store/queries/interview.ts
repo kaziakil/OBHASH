@@ -1,12 +1,12 @@
 "use client";
 
-// Practice interviews, shared by the text, voice and video screens. The server keeps which points were met; the
-// answers, quotes and tips live only in the open page.
+// Practice interviews, shared by the text, voice and video screens. The server keeps each marked answer with its
+// feedback. An answer that waits for feedback lives only in the open page.
 import { useEffect, useEffectEvent, useRef, useState, useSyncExternalStore } from "react";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { NEW_PLAN, nextToTry, planAfter } from "@/lib/interview/retry";
 import { percentMet } from "@/lib/interview/score";
-import { getInterviews, getInterviewSession, InterviewApiError, sendInterviewAnswer, startInterview } from "@/store/api";
+import { deleteInterviewAnswers, getInterviews, getInterviewSession, InterviewApiError, sendInterviewAnswer, startInterview } from "@/store/api";
 import { queryKeys } from "@/store/queries/keys";
 import type { InterviewDelivery, InterviewFeedback, InterviewMode, InterviewSession, InterviewTurn } from "@/store/types";
 
@@ -125,7 +125,7 @@ export function useInterviewRun(roleId: string | null, mode: InterviewMode) {
         return { status: "concern", reply: r.reply };
       }
       setGiven((g) => ({ ...g, [n]: { text, delivery, feedback: r } }));
-      const turn: InterviewTurn = { met: r.points.map((p) => p.met), points: r.points.map((p) => p.text), delivery };
+      const turn: InterviewTurn = { met: r.points.map((p) => p.met), points: r.points.map((p) => p.text), delivery, answer: text, quotes: r.points.map((p) => p.quote), tip: r.tip };
       setSession((s) => (s?.id === id ? { ...s, turns: { ...s.turns, [n]: turn }, scorePct: r.scorePct ?? s.scorePct } : s));
       note("marked"); arrived(`: ${r.score} of ${r.points.length} points covered`);
       void refreshList();
@@ -195,6 +195,15 @@ export function useInterviewRun(roleId: string | null, mode: InterviewMode) {
     retry: (n: number): Promise<SendResult> => {
       const a = given[n];
       return a ? send(n, a.text, a.delivery, "button") : Promise.resolve({ status: "failed", message: "This answer is no longer in the page." });
+    },
+    /** Deletes the saved answers of this interview. Gives a message when it failed. */
+    deleteSaved: async (): Promise<string | null> => {
+      if (!session) return null;
+      const { id } = session;
+      if (sending.current.size) return "An answer is being checked. Try again in a moment.";
+      try { await deleteInterviewAnswers(id); } catch (e) { return messageOf(e); }
+      setSession((s) => (s?.id === id ? { ...s, turns: Object.fromEntries(Object.entries(s.turns).map(([n, { met, points, delivery }]) => [n, { met, points, delivery }])) } : s));
+      return null;
     },
     /** Back to the start screen */
     leave: () => { reset(); setSession(null); setOpenError(null); void refreshList(); },

@@ -40,7 +40,9 @@ Found by searching the code for every call to a model, on 25 Dec 2026.
 | Test questions: writing and checking | `lib/assessment/generate.ts`, `check.ts` | Before both tests (added 25 Dec 2026) |
 | Written test answers | `lib/assessment/mark.ts` | Before both tests, and under each written question |
 
-Built but switched off: finding roles by meaning (`lib/roles/meaning.ts`) and the webcam check, which counts faces with a small model in the browser (`lib/assessment/face-counter.ts`). Before one is switched on, add it to `/responsible-ai` and tell people on the screen.
+Switched on in the code on 26 Dec 2026: the optional webcam check, which counts faces with a small model in the browser (`lib/assessment/face-counter.ts`). It does not identify people or read emotions. People are told before both tests and on `/responsible-ai`. The video interview uses the same model before a recording, to help the learner sit in view (`lib/interview/use-face-hint.ts`). People are told on its start screen, next to the camera button and on `/responsible-ai`.
+
+Built but switched off: finding roles by meaning (`lib/roles/meaning.ts`). Before it is switched on, add it to `/responsible-ai` and tell people on the screen.
 
 ## How scoring works
 

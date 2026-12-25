@@ -1,11 +1,10 @@
 // The rules of the optional webcam check. No server or browser code here: scripts/check-webcam.mjs tests this file.
 
 /**
- * Whether learners may turn on the webcam check in a test. It is not tried in a real browser yet, and the privacy text needs
- * the owner's approval (docs/product/requirements.md, FR-22). While it is false, nothing about it is shown, loaded or said.
- * The integrity check page, both tests and the privacy page change with it.
+ * Whether learners may turn on the webcam check in a test (docs/product/requirements.md, FR-22). While it is false, nothing
+ * about it is shown, loaded or said. The integrity check page, both tests, the privacy page and the responsible AI page change with it.
  */
-export const WEBCAM_CHECK_OPEN: boolean = false;
+export const WEBCAM_CHECK_OPEN: boolean = true;
 
 /** Time between two checks */
 export const CHECK_EVERY_MS = 2000;

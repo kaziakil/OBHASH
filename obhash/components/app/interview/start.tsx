@@ -44,7 +44,7 @@ export function InterviewStart({ run, roleId, mode, children }: {
           <li>You get {INTERVIEW_LENGTH} questions, one at a time.</li>
           <li>After each answer you see which points you covered, which you missed, and one tip.</li>
           <li>AI writes the questions for most roles and checks your answers. It can be wrong. Leave out names and private details.</li>
-          <li>We save your scores, not your answers.</li>
+          <li>We save your answers as text, with the feedback and your scores, so that you can read them again. You can delete the answers and feedback at any time.</li>
           <li>You can start {DAILY_INTERVIEWS} interviews in 24 hours. Text, voice and video count together.</li>
           <li>You can leave at any time and continue later.</li>
         </ul>

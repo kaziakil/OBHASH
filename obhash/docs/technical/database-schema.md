@@ -379,7 +379,7 @@ erDiagram
 | `QuestionReport`, `RoleStart` | Test questions a learner reported, and the roles they were the first to start a test for (daily limit) |
 | `Lesson`, `LessonPrep`, `Resource` | Lessons for each skill, how far the writing is, and links to free resources. An empty `reviewedAt` means no person has reviewed the lesson |
 | `LessonProgress`, `CoachUse` | Which lessons a learner finished or reported, whether the quick check was passed, how long the lesson was open and in use, and how much coach help they used on each lesson |
-| `InterviewQuestion`, `InterviewSession` | Interview questions for each role, and a learner's text, voice and video interviews: points covered and score, not the answers |
+| `InterviewQuestion`, `InterviewSession` | Interview questions for each role, and a learner's text, voice and video interviews: points covered, score, and the answers as text with their feedback (inside `turns`) until the learner deletes them |
 | `PortfolioItem` | Work the learner added to their portfolio |
 | `UpliftReport` | The before and after scores of a learner for one role. An empty `publicId` means it is not shared |
 | `Job` | Job adverts from an outside source. Empty while `JOB_SOURCE` is not set |

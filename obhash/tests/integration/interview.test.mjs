@@ -7,7 +7,7 @@ import { call, db, learner, load, reset, role, route, runLater, setAi, signIn } 
 
 const { GET: list, POST: start } = await route("interview");
 const { GET: read } = await route("interview/[id]");
-const { POST: answer } = await route("interview/[id]/answer");
+const { POST: answer, DELETE: forget } = await route("interview/[id]/answer");
 const { SAFE_REPLY } = await load("lib/ai/safety.ts");
 
 const ROLE = "junior-data-analyst"; // its questions are written by hand
@@ -37,7 +37,7 @@ test("every interview route refuses a visitor, a closed account and someone whos
   const id = randomUUID();
   for (const [who, status] of [[null, 401], ["closed", 403], ["young", 403]]) {
     signIn(who);
-    for (const r of [await begin(), await call(list), await call(read, { params: { id } }), await say(id)]) assert.equal(r.status, status, String(who));
+    for (const r of [await begin(), await call(list), await call(read, { params: { id } }), await say(id), await call(forget, { params: { id } })]) assert.equal(r.status, status, String(who));
   }
   assert.equal(await db.interviewSession.count(), 0);
 });
@@ -77,7 +77,7 @@ test("starting saves an interview with five questions, and shows no checklist", 
   assert.ok(!second.questionIds.some((id) => saved.questionIds.includes(id)));
 });
 
-test("a finished interview keeps the points, the score and the delivery, but never the answer, quotes or tip", async () => {
+test("a finished interview keeps the points, the score, the delivery, the answers and the feedback", async () => {
   await person("finish");
   const { id } = (await begin("voice")).body, delivery = { seconds: 12.5, words: 14, fillers: 1 };
   mark();
@@ -89,12 +89,15 @@ test("a finished interview keeps the points, the score and the delivery, but nev
   await runLater();
   const saved = await row(id);
   assert.deepEqual([saved.scorePct, !!saved.finishedAt], [50, true]);
-  assert.deepEqual(saved.turns["0"], { met: [true, true, false, false], delivery });
-  assert.deepEqual(saved.turns["1"], { met: [true, true, false, false] });
+  const kept = { met: [true, true, false, false], answer: ANSWER, quotes: [QUOTE, QUOTE, null, null], tip: TIP };
+  assert.deepEqual(saved.turns["0"], { ...kept, delivery });
+  assert.deepEqual(saved.turns["1"], kept);
 
   const { body } = await call(read, { params: { id } });
   assert.equal(body.scorePct, 50);
   assert.deepEqual([body.turns["0"].points.length, body.turns["0"].delivery], [4, delivery]);
+  // The answers are in the interview and nowhere else, such as the AI log.
+  await db.interviewSession.update({ where: { id }, data: { turns: {} } });
   const all = await everything();
   assert.ok(all.includes(id), "the search looks at the right place");
   for (const text of ["purple giraffe", QUOTE, TIP]) assert.ok(!all.includes(text), text);
@@ -198,4 +201,35 @@ test("too many starts or answers in a minute are refused, but the safe reply nev
   const { status, headers } = await say(id);
   assert.deepEqual([status, headers.get("retry-after")], [429, "60"]);
   assert.equal((await say(id, 0, { answer: "I want to kill myself" })).body.concern, true);
+});
+
+test("saved answers and feedback are the learner's own, and can be deleted while the scores stay", async () => {
+  const p = await person("saver");
+  const { id } = (await begin()).body;
+  mark();
+  await say(id, 0);
+  await say(id, 1);
+  const met = [true, true, false, false], kept = { met, answer: ANSWER, quotes: [QUOTE, QUOTE, null, null], tip: TIP };
+  assert.deepEqual((await row(id)).turns, { 0: kept, 1: kept });
+  const { points, ...shown } = (await call(read, { params: { id } })).body.turns["0"];
+  assert.deepEqual([shown, points.length], [kept, 4]);
+  assert.ok(!(await call(list)).text.includes("purple giraffe"), "the list holds no answers");
+
+  // A serious message is never saved.
+  await say(id, 3, { answer: "I want to kill myself" });
+  assert.ok(!("3" in (await row(id)).turns));
+
+  // Someone else can neither read nor delete them.
+  await person("stranger");
+  assert.deepEqual([(await call(read, { params: { id } })).status, (await call(forget, { params: { id } })).status], [404, 404]);
+  assert.deepEqual((await row(id)).turns["0"], kept);
+
+  // Saved feedback stays closed during a test. The learner can still delete it.
+  signIn("saver");
+  await openTest(p.id);
+  assert.ok(!(await call(read, { params: { id } })).text.includes(TIP));
+  assert.equal((await call(forget, { params: { id } })).status, 200);
+  assert.deepEqual((await row(id)).turns, { 0: { met }, 1: { met } });
+  await runLater();
+  assert.ok(!(await everything()).includes("purple giraffe"));
 });

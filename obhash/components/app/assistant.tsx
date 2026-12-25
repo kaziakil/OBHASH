@@ -534,9 +534,9 @@ function ChatNotice({ full, onLeave }: { full: boolean; onLeave?: () => void }) 
     <div className={cn("mt-1.5 flex flex-wrap items-center gap-x-3 text-[11px] text-muted-foreground", full ? "justify-center" : "px-1")}>
       <p>
         AI can be wrong.{" "}
-        {!failed && choice === "off" ? <>Your chats are not saved. Change this in {settings}.</>
+        {/* {!failed && choice === "off" ? <>Your chats are not saved. Change this in {settings}.</>
           : !failed && choice === "none" ? "Your chats are not saved, because you have no saved profile yet."
-          : <>Chats are saved for up to 60 days to improve OBHASH. You can turn this off in {settings}.</>}
+          : <>Chats are saved for up to 60 days to improve OBHASH. You can turn this off in {settings}.</>} */}
       </p>
       <Link href="/responsible-ai" onClick={onLeave} className={link}>How we use AI</Link>
       <Link href="/responsible-ai#report" onClick={onLeave} className={link}>Report a bad answer</Link>

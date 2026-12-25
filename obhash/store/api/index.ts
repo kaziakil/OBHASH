@@ -176,10 +176,10 @@ export async function getCoach(lessonId: string): Promise<CoachTask | null> {
 export class InterviewApiError extends Error {
   constructor(message: string, readonly status: number, readonly retryAfterSeconds?: number) { super(message); }
 }
-async function interviewRequest<T>(path: string, body?: unknown): Promise<T> {
+async function interviewRequest<T>(path: string, body?: unknown, method = body === undefined ? "GET" : "POST"): Promise<T> {
   const res = await fetch(`/api/interview${path}`, {
-    cache: "no-store",
-    ...(body !== undefined && { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify(body) }),
+    cache: "no-store", method,
+    ...(body !== undefined && { headers: { "content-type": "application/json" }, body: JSON.stringify(body) }),
   }).catch(() => null);
   if (!res) throw new InterviewApiError("You seem to be offline. Check your connection and try again.", 0);
   const data = await res.json().catch(() => null);
@@ -192,9 +192,11 @@ export const startInterview = (roleId: string, mode: InterviewMode) => interview
 export const getInterviewSession = (id: string) => interviewRequest<InterviewSession>(`/${encodeURIComponent(id)}`);
 /** The last 10 interviews, newest first */
 export const getInterviews = () => interviewRequest<InterviewList>("");
-/** Marks one answer. The server does not save the answer text. */
+/** Marks one answer. The server saves its text and feedback. */
 export const sendInterviewAnswer = (id: string, n: number, answer: string, delivery?: InterviewDelivery) =>
   interviewRequest<InterviewAnswerResult>(`/${encodeURIComponent(id)}/answer`, { n, answer, delivery });
+/** Deletes the saved answers and feedback of one interview. The scores stay. */
+export const deleteInterviewAnswers = (id: string) => interviewRequest<{ ok: true }>(`/${encodeURIComponent(id)}/answer`, undefined, "DELETE");
 /** The learner's own before-and-after report, or null when there is none for this role */
 export async function getUplift(roleId: string): Promise<UpliftReport | null> {
   const res = await fetch(`/api/uplift/${encodeURIComponent(roleId)}`, { cache: "no-store" });

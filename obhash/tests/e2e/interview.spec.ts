@@ -70,7 +70,7 @@ test("an unfinished interview goes on at the next question, without the old answ
   await expect(seen(page, /2 of 5 answers are marked\./)).toBeVisible();
   await button(page, "Continue interview").click();
   await expect(box(page, 3)).toBeVisible();
-  await expect(main(page).getByText("You answered this before. We do not save answers.")).toHaveCount(2);
+  await expect(main(page).getByText("You answered this before. The answer is not saved.")).toHaveCount(2);
   expect(api.sent(START)).toHaveLength(0);
 });
 

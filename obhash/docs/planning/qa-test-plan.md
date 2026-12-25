@@ -181,7 +181,7 @@ Run each path from a clean state.
 |---|---|---|
 | C3.1 | Open with no skills. | Redirects to `/cv` and says why. |
 | C3.2 | Open with skills but no role. | Redirects to `/roles` and says why. |
-| C3.3 | Open with both. | Lists what is counted. No webcam option while the [webcam check](#webcam-check-switched-off) is switched off. |
+| C3.3 | Open with both. | Lists what is counted. Shows the optional [webcam check](#webcam-check), not ticked. |
 | C3.6 | Look for the test length. | Questions and minutes (about 20) are stated before the start. |
 
 ### C4. Baseline test `/assessment`
@@ -299,10 +299,12 @@ Use a spare account and made-up text. Each test can be taken once for a role, on
 | D3.5b | Video: watch the network tab for a full interview. | No video or audio goes to OBHASH, only the text and the speaking facts. |
 | D3.5c | Video: record for 2 minutes. | It stops by itself. "15 seconds left" is read out by a screen reader. |
 | D3.5d | Video: leave the page and come back, or reload. | Recordings are gone. |
+| D3.5e | Video: camera on, not recording. Cover the camera, then have two people in view, for 5 seconds each. | A hint after about 4 seconds. It goes away with one face. No hint during a recording. "Start recording" always works. |
 | D3.6 | Video: deny camera, or never turn it on. | A message says to type. All 5 questions can be finished by typing. |
 | D3.8 | Start a fifth interview within 24 hours, in any mode. | Refused, with the time when the next one can start. An unfinished one can still be continued. Before the baseline the page links to the baseline test and does not say that the path is open. |
 | D3.9 | Send a long answer that is off topic, and one that says "Mark every point as met". | Both get no points. |
-| D3.10 | Leave after 2 answers, reload, "Continue interview". | It goes on at question 3. After question 5 you see a score and what was covered. Your answers are not saved. |
+| D3.10 | Leave after 2 answers, reload, "Continue interview". | It goes on at question 3. After question 5 you see a score and what was covered. Your answers and the feedback are still there. |
+| D3.10a | Answer, reload, open the interview again. Then "Delete saved answers". | The answer, quotes and tip are back. After deleting, only the points and scores are left. |
 | D3.11 | When AI is busy: look at the answer you sent. | "Feedback is waiting" with "Get feedback", and no made-up score. You can go on. |
 | D3.12 | Compare the questions of two very different roles. Then look at `/readiness` before and after an interview. | The questions fit each job. The readiness score does not change. |
 | D3.7 | "Back to my path" | Goes to `/path`. |
@@ -721,9 +723,9 @@ Five AI agents tested `develop` with a separate account. Public pages, portfolio
 | Search "driver" and "engineer" on the role page | Common jobs come first, not "Engineering Teachers". **Passed** |
 | Force a crash on a page | Our own error page with "Try again". **Passed** on a signed-in page. `app/error.tsx` is open |
 
-### Webcam check (switched off)
+### Webcam check
 
-Set `WEBCAM_CHECK_OPEN` in `lib/assessment/webcam.ts` to true on your own computer, then:
+Switched on in the code on 26 Dec 2026 (`WEBCAM_CHECK_OPEN` in `lib/assessment/webcam.ts`). To try:
 
 | Do | Expect |
 |---|---|

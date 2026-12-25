@@ -39,6 +39,7 @@ Every place where the API takes input: what is allowed, the limits, and the file
 | `POST …/session/[id]/report` | Question number | 0–999. One report for each learner and question | [route](../../app/api/assessment/session/[id]/report/route.ts) |
 | `POST /interview` | Role id, mode (text, voice or video) | Body 1,000. 6 a minute | [route](../../app/api/interview/route.ts), [session](../../lib/interview/session.ts) |
 | `GET /interview/[id]` | Interview id (UUID), the learner's own | – | [session](../../lib/interview/session.ts) |
+| `DELETE /interview/[id]/answer` | Interview id (UUID), the learner's own | – | [route](../../app/api/interview/[id]/answer/route.ts), [session](../../lib/interview/session.ts) |
 | `POST /interview/[id]/answer` | Interview id, question number, answer, speaking facts | Body 10,000. Number 0–4, answer 1–2,000, seconds 0–3,600, words and filler words 0–2,000. 10 a minute | [route](../../app/api/interview/[id]/answer/route.ts), [session](../../lib/interview/session.ts) |
 | `GET /path/[roleId]` | Role id: letters, digits, `_` and `-` | 1–120 | [route](../../app/api/path/[roleId]/route.ts) |
 | `POST /path/check` | Lesson id (UUID), answers | 1–5 answers, each 0–3 | [route](../../app/api/path/check/route.ts) |

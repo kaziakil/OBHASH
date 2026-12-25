@@ -11,7 +11,7 @@ The flow every screen must support today. Updated 26 Dec 2026. What is planned i
 | 3 | Onboarding | `/onboarding` | Confirms they are 16 or older, adds a CV or skips it (with consent, and a separate choice to keep the file), checks name, education and status, chooses a role and weekly hours | `/chat` |
 | 4 | Home | `/chat` | Sees the next step, asks the assistant | `/assessment/check` |
 | 5 | Skills and role (any time) | `/cv`, `/roles`, `/roles/[id]` | Edits skills, searches 922 roles, sets another target | `/assessment/check` |
-| 6 | Integrity notice | `/assessment/check` | Reads what is recorded: window changes and pastes. The webcam is not used | `/assessment` |
+| 6 | Integrity notice | `/assessment/check` | Reads what is recorded: window changes and pastes. The learner can turn on an optional webcam check, which records nothing | `/assessment` |
 | 7 | Baseline (form A) | `/assessment` | Answers 18 questions in 20 minutes with the assistant off, can add 5 minutes near the end, submits | `/readiness` |
 | 8 | Readiness | `/readiness` | Sees score (0.4 × CV + 0.6 × test) and ranked gaps | `/path` |
 | 9 | Learning path | `/path` | Reads lessons, ends each with a check of 2 or 3 questions, opens practice tasks. 628 of 922 roles have a path | `/coach?lesson=…`, `/reassess` |

@@ -59,7 +59,7 @@ No single feature is unique. The combination is:
 |---|---|---|
 | Choose from 900+ roles | **Working** | "922 roles, based on O\*NET data" |
 | Baseline test and re-test | **Working**; AI writes the questions for most roles, and no person has checked them | "A baseline and a re-test for your role" |
-| AI-free tests | **Partly.** Our assistant is off, but other AI tools are not blocked and there is no webcam check | "Taken without OBHASH's AI help" |
+| AI-free tests | **Partly.** Our assistant is off, but other AI tools are not blocked and the webcam check is optional and only reminds the learner | "Taken without OBHASH's AI help" |
 | Reliable score | **Partly.** AI marks written answers against fixed points, live since 24 Dec 2026. The marks were not compared with a person's yet | Do not call it "verified" |
 | Free learning path | **Partly.** 628 of 922 roles. AI writes the lessons, except for Junior Data Analyst, and no person has checked them | "A free learning path for over 600 roles" |
 | AI coach | **Working.** AI replies, or prepared steps when AI is busy | "A coach that gives hints before answers" |

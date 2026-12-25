@@ -5,6 +5,7 @@ import { useEffect, useRef, useState } from "react";
 import { sendOnCtrlEnter, ShortcutHint, useFocusOnChange, useScrollToLatest } from "@/components/app/compose";
 import { deliveryAsText, DeliveryFacts, DeliverySummary } from "@/components/app/interview/delivery";
 import { AnswerFeedback, feedbackAsText, SafeReply, SAFE_REPLY_ID } from "@/components/app/interview/feedback";
+import { DeleteSaved } from "@/components/app/interview/saved-answers";
 import { InterviewSummary } from "@/components/app/interview/summary";
 import { itemMotion, motion, Presence } from "@/components/app/motion";
 import { PAGE_TITLE_ID } from "@/components/app/ui-bits";
@@ -81,17 +82,20 @@ export function InterviewConversation({ run, draft, placeholder, children, under
       <div aria-live="polite" aria-atomic="true" className="sr-only"><p key={answered.length}>{said}</p></div>
       <ol className="space-y-4">
         <Presence>
-          {answered.map((i) => (
+          {answered.map((i) => {
+            const words = i.given?.text ?? i.turn?.answer;
+            return (
             <motion.li key={i.n} {...itemMotion} className="space-y-2">
               <Bubble who="Recruiter">{i.prompt}</Bubble>
               <Bubble who="You" align="right">
-                {i.given ? <p lang={langOf(i.given.text)} className="whitespace-pre-wrap break-words">{i.given.text}</p> : <p className="text-muted-foreground">You answered this before. We do not save answers.</p>}
+                {words ? <p lang={langOf(words)} className="whitespace-pre-wrap break-words">{words}</p> : <p className="text-muted-foreground">You answered this before. The answer is not saved.</p>}
                 <DeliveryFacts delivery={i.turn?.delivery ?? i.given?.delivery} />
                 {underAnswer?.(i.n)}
               </Bubble>
               <Bubble who="Practice feedback"><AnswerFeedback item={i} onRetry={run.retry} /></Bubble>
             </motion.li>
-          ))}
+            );
+          })}
         </Presence>
         {current && <li id={QUESTION_ID} tabIndex={-1} className="outline-none"><Bubble who="Recruiter">{current.prompt}</Bubble></li>}
       </ol>
@@ -116,6 +120,7 @@ export function InterviewConversation({ run, draft, placeholder, children, under
       ) : (
         <div ref={bottom}><InterviewSummary run={run} headingRef={summary} onAgain={() => { run.leave(); focusSoon(PAGE_TITLE_ID); }}><DeliverySummary items={items} /></InterviewSummary></div>
       )}
+      <DeleteSaved run={run} />
     </>
   );
 }

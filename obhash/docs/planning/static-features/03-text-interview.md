@@ -60,7 +60,8 @@ All routes need a signed-in learner. Another learner's session returns 404.
 |---|---|---|
 | `POST /api/interview` | `{ roleId, mode }` | `{ id, roleId, mode, questions: [{ n, prompt }], turns, scorePct }` |
 | `POST /api/interview/[id]/answer` | `{ n, answer, delivery?: { seconds, words, fillers } }` | `{ n, points: [{ text, met, quote }], tip, score, scorePct }`, or `{ n, concern: true, reply }` |
-| `GET /api/interview/[id]` | None | The same shape as the first route. Quotes and tips are not stored, so they are not returned |
+| `GET /api/interview/[id]` | None | The same shape as the first route. Answers, quotes and tips are returned unless the learner deleted them or a test is open |
+| `DELETE /api/interview/[id]/answer` | None | Deletes the saved answers and feedback. The scores stay |
 | `GET /api/interview` | None | The last 10 interviews: date, role, mode and score |
 
 - `n` starts at 0. `mode` is `text`, `voice` or `video`.
@@ -99,5 +100,5 @@ Not tried, or only partly:
 
 - [ ] A nurse and a software engineer get different questions that fit their jobs
 - [x] With a test open, starting and answering both return 403 (25 Dec 2026: `npm run check:interview-db`, on a database in memory)
-- [x] The database holds no answer text after an interview (25 Dec 2026: `npm run check:interview-db`, on a database in memory)
+- [x] Changed on 26 Dec 2026: answers are now saved as text, and the learner can delete them. Before: the database holds no answer text after an interview (25 Dec 2026: `npm run check:interview-db`, on a database in memory)
 - [x] Readiness and uplift scores are the same before and after an interview (25 Dec 2026: `npm run check:interview-db`, on a database in memory)

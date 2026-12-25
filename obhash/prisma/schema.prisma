@@ -554,7 +554,7 @@ model InterviewQuestion {
   @@unique([roleId, position])
 }
 
-/// One practice interview. Holds scores, never answer text. Not part of any test result.
+/// One practice interview. Holds the scores, and the answers as text with their feedback until the learner deletes them. Not part of any test result.
 model InterviewSession {
   id          String         @id @default(uuid(7))
   learnerId   String
@@ -563,7 +563,7 @@ model InterviewSession {
   /// text | voice | video
   mode        String
   questionIds String[]
-  /// { "0": { met: [true, false, ...], delivery?: { seconds, words, fillers } } }. No entry: not marked yet
+  /// { "0": { met: [true, false, ...], delivery?: { seconds, words, fillers }, answer?, quotes?, tip? } }. No entry: not marked yet
   turns       Json           @default("{}")
   /// Percent. Set when all 5 answers are marked
   scorePct    Int?

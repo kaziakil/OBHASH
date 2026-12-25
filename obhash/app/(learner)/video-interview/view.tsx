@@ -11,6 +11,7 @@ import { InterviewModes } from "@/components/app/interview-modes";
 import { PageHeader } from "@/components/app/ui-bits";
 import { Button } from "@/components/ui/button";
 import { focusSoon } from "@/lib/focus-soon";
+import { useFaceHint } from "@/lib/interview/use-face-hint";
 import { useMicLevel } from "@/lib/interview/use-mic-level";
 import { MAX_RECORDING_SECONDS, useRecorder, type Recorder } from "@/lib/interview/use-recorder";
 import { useSpeech, type Speech } from "@/lib/interview/use-speech";
@@ -18,6 +19,10 @@ import { useLearnerStore } from "@/store/client/learner-store";
 import { useInterviewRun, type InterviewRun } from "@/store/queries";
 
 const RECORD_ID = "record-video";
+const FACE_HINT = {
+  none: "We can't see your face. Move into view or add some light. You can record anyway.",
+  many: "We can see more than one face. Practice alone, so that nobody else is recorded.",
+};
 
 export default function VideoInterviewPage() {
   const { targetRoleId } = useLearnerStore();
@@ -36,7 +41,8 @@ export default function VideoInterviewPage() {
           <InterviewStart run={run} roleId={targetRoleId} mode="video">
             <h3 className="mt-4 text-sm font-medium">Your video, voice and words</h3>
             <ul className="mt-1 list-disc space-y-1 pl-5 text-sm">
-              <li>Your video stays in this tab and is never uploaded. There is no face or emotion analysis.</li>
+              <li>Your video stays in this tab and is never uploaded.</li>
+              <li>While the camera is on and not recording, your browser counts the faces in view, to help you sit in view. This stays in this tab and never changes your feedback. We do not check who you are, your eyes or your emotions.</li>
               <li>If you turn your speech into text, your browser may send the sound to its maker. OBHASH gets only the text you send.</li>
               <li>Recordings are gone when you reload or leave this page. You can download each one first.</li>
               <li>Practice alone, so that nobody else is recorded. You can also type every answer, with the camera off.</li>
@@ -54,6 +60,7 @@ function Conversation({ run }: { run: InterviewRun }) {
   const [typing, setTyping] = useState(false);
   const { recording, turnOff } = recorder;
   const { stop: stopSpeech, ended } = speech;
+  const face = useFaceHint(recorder.stream, !recorder.active && !run.finished);
 
   // The recording can also end by itself: after 2 minutes, or when the camera goes away.
   useEffect(() => { if (!recording) stopSpeech(); }, [recording, stopSpeech]);
@@ -71,7 +78,7 @@ function Conversation({ run }: { run: InterviewRun }) {
         placeholder={recording && !typing && speech.active ? "Your words appear here." : "Type what you said, or answer here without the camera."}
         underAnswer={(n) => recorder.takes[n] && <TakePlayer take={recorder.takes[n]} n={n} note="The feedback is about your words, not your video. This recording is gone when you reload or leave." />}
       >
-        {run.current && <CameraPanel key={run.current.n} n={run.current.n} busy={run.current.busy} recorder={recorder} speech={speech} typing={typing} onTyping={setTyping} />}
+        {run.current && <CameraPanel key={run.current.n} n={run.current.n} busy={run.current.busy} recorder={recorder} speech={speech} face={face} typing={typing} onTyping={setTyping} />}
       </InterviewConversation>
       <RetryNews news={run.news} quiet={recorder.active || speech.active} />
     </>
@@ -79,8 +86,8 @@ function Conversation({ run }: { run: InterviewRun }) {
 }
 
 /** The camera, "Start recording", and the choice about turning speech into text */
-function CameraPanel({ n, busy, recorder, speech, typing, onTyping }: {
-  n: number; busy: boolean; recorder: Recorder; speech: Speech; typing: boolean; onTyping: (typing: boolean) => void;
+function CameraPanel({ n, busy, recorder, speech, face, typing, onTyping }: {
+  n: number; busy: boolean; recorder: Recorder; speech: Speech; face: keyof typeof FACE_HINT | null; typing: boolean; onTyping: (typing: boolean) => void;
 }) {
   const { stream, opening, recording, active } = recorder;
   const take = recorder.takes[n];
@@ -101,6 +108,7 @@ function CameraPanel({ n, busy, recorder, speech, typing, onTyping }: {
       {/* Always here, so that a screen reader hears each change */}
       <p role="alert" className="text-sm text-destructive empty:hidden">{recorder.error}</p>
       {stream && <Preview stream={stream} recording={recording} />}
+      <p role="status" className="border border-primary/40 bg-primary/5 p-3 text-sm empty:hidden">{stream && !active && face ? FACE_HINT[face] : ""}</p>
 
       {stream && !active && (asking
         ? <SpeechChoice title="Turn your speech into text?" yes="Turn it into text" no="I'll type what I said" note="You can record your answer either way."
@@ -123,7 +131,7 @@ function CameraPanel({ n, busy, recorder, speech, typing, onTyping }: {
           <Button variant="ghost" disabled={busy || saving} onClick={() => { onTyping(!typing); focusSoon(RECORD_ID); }}>{typing ? "Turn my speech into text" : "Type what I said instead"}</Button>
         )}
       </div>
-      {!stream && !opening && <p className="text-sm text-muted-foreground">The camera is your choice. You can type your answer below without it.</p>}
+      {!stream && !opening && <p className="text-sm text-muted-foreground">The camera is your choice. You can type your answer below without it. Before you record, your browser checks that your face is in view. Nothing from this check is saved or sent.</p>}
 
       <p role="status" className="text-sm empty:hidden">
         {opening ? "Waiting for your camera and microphone. If your browser asks, allow them."

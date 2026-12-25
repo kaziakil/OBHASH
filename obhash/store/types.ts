@@ -245,8 +245,8 @@ export interface CoachTask {
 export type InterviewMode = "text" | "voice" | "video";
 /** How an answer was spoken, measured in the browser. It never changes the score. */
 export interface InterviewDelivery { seconds: number; words: number; fillers: number }
-/** A marked answer as it is saved: which of `points` were met, without the learner's words */
-export interface InterviewTurn { met: boolean[]; points: string[]; delivery?: InterviewDelivery }
+/** A marked answer as it is saved: which of `points` were met. `answer`, `quotes` (one for each point) and `tip` are missing in older interviews and after the learner deleted them */
+export interface InterviewTurn { met: boolean[]; points: string[]; delivery?: InterviewDelivery; answer?: string; quotes?: (string | null)[]; tip?: string }
 export interface InterviewSession {
   id: string;
   roleId: string;

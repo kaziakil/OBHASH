@@ -101,7 +101,7 @@ export default function SettingsPage() {
 
       <section className="border bg-card p-4" aria-labelledby="data-h">
         <h2 id="data-h" className="font-heading text-lg font-semibold">Your data</h2>
-        <p className="mt-1 text-sm text-muted-foreground">Your profile, CV details, skills, test results, learning progress, mock interview scores, work samples, reminders and your choice about assistant chats are saved to your account.</p>
+        <p className="mt-1 text-sm text-muted-foreground">Your profile, CV details, skills, test results, learning progress, mock interview answers, feedback and scores, work samples, reminders and your choice about assistant chats are saved to your account.</p>
         <div className="mt-3 flex flex-wrap gap-2">
           <ExportData label="Export my data (JSON)" />
           <DeleteData />

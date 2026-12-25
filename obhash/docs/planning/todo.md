@@ -51,7 +51,7 @@ No paid AI needed: people do this. Start after Claude's first read, and look fir
 - [ ] Built on 25 Dec 2026: the rows not marked "Passed". Most need a test, an interview, AI or a spare account. [QA plan](qa-test-plan.md#built-on-25-dec-2026)
 - [ ] Fixes from the two code reviews: the rows not marked "Passed". Most need AI or a spare account. [QA plan](qa-test-plan.md#found-by-two-code-reviews-afterwards-and-fixed-in-code)
 - [ ] The rest of Part X: a test and an interview offline, time running out. [QA plan](qa-test-plan.md#part-x-edge-cases-for-the-dynamic-features)
-- [ ] Webcam check: built, but switched off. Try it in Chrome, approve the privacy text, then set `WEBCAM_CHECK_OPEN` to true. [QA plan](qa-test-plan.md#webcam-check-switched-off)
+- [ ] Webcam check: switched on in the code on 26 Dec 2026. Try it in a full test in Chrome before deploying. [QA plan](qa-test-plan.md#webcam-check)
 
 **Spare or second account**
 

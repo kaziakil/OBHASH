@@ -1,6 +1,6 @@
 import { connection } from "next/server";
 import { headers } from "@/lib/assessment/session";
-import { answerInterview, answerSchema, interviewError } from "@/lib/interview/session";
+import { answerInterview, answerSchema, deleteSavedAnswers, interviewError } from "@/lib/interview/session";
 import { requireLearner } from "@/lib/profile/access";
 import { perMinute, readJson } from "@/lib/request";
 import { concernIn, SAFE_REPLY } from "@/lib/ai/safety";
@@ -10,7 +10,7 @@ export const maxDuration = 45;
 
 const tooMany = perMinute(10);
 
-/** Marks one answer. The answer itself is not saved. */
+/** Marks one answer. The answer is saved with its feedback, except a serious message. */
 export async function POST(req: Request, ctx: RouteContext<"/api/interview/[id]/answer">) {
   await connection();
   const who = await requireLearner();
@@ -23,6 +23,19 @@ export async function POST(req: Request, ctx: RouteContext<"/api/interview/[id]/
   if (tooMany(who.userId)) return Response.json({ error: "Too many tries. Wait a minute and try again." }, { status: 429, headers: { ...headers, "retry-after": "60" } });
   try {
     return Response.json(await answerInterview(who, (await ctx.params).id, body.data), { headers });
+  } catch (e) {
+    return interviewError(e);
+  }
+}
+
+/** Deletes the answers and feedback saved in this learner's interview. The scores stay. */
+export async function DELETE(_req: Request, ctx: RouteContext<"/api/interview/[id]/answer">) {
+  await connection();
+  const who = await requireLearner();
+  if (who instanceof Response) return who;
+  try {
+    await deleteSavedAnswers(who, (await ctx.params).id);
+    return Response.json({ ok: true }, { headers });
   } catch (e) {
     return interviewError(e);
   }

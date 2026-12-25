@@ -22,7 +22,7 @@ export function feedbackAsText(f: InterviewFeedback): string {
 export function AnswerFeedback({ item, onRetry }: { item: InterviewItem; onRetry: (n: number) => Promise<SendResult> }) {
   const { n, turn, given } = item;
   if (!turn) return <WaitingFeedback item={item} onRetry={onRetry} />;
-  const quotes = given?.feedback?.points;
+  const quotes = given?.feedback?.points.map((p) => p.quote) ?? turn.quotes, tip = given?.feedback?.tip ?? turn.tip;
   return (
     <div id={feedbackId(n)} tabIndex={-1} className="outline-none">
       <p className="font-medium">{pointsMet(turn.met)} of {turn.points.length} points covered</p>
@@ -32,12 +32,12 @@ export function AnswerFeedback({ item, onRetry }: { item: InterviewItem; onRetry
             {turn.met[i] ? <CheckIcon aria-hidden className="mt-0.5 size-4 shrink-0 text-primary" /> : <CircleIcon aria-hidden className="mt-0.5 size-4 shrink-0 text-muted-foreground" />}
             <span className="min-w-0">
               <span className="sr-only">{turn.met[i] ? "Covered: " : "Missing: "}</span>{text}
-              {quotes?.[i]?.quote && <span className="block text-muted-foreground">You said: “{quotes[i].quote}”</span>}
+              {quotes?.[i] && <span className="block text-muted-foreground">You said: “{quotes[i]}”</span>}
             </span>
           </li>
         ))}
       </ul>
-      {given?.feedback && <p className="mt-3"><strong className="font-medium">Tip:</strong> {given.feedback.tip}</p>}
+      {tip && <p className="mt-3"><strong className="font-medium">Tip:</strong> {tip}</p>}
     </div>
   );
 }
