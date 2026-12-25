@@ -154,7 +154,7 @@ export function DocsDeck() {
           <span className="hidden text-sm text-neutral-500 lg:inline">/ Docs and pitch</span>
           <div className="relative mx-auto w-full max-w-sm">
             <input id="docs-search" value={q} onChange={(e) => setQ(e.target.value)} onKeyDown={(e) => { if (e.key === "Enter" && hits?.[0]) { open(hits[0].n); setQ(""); } if (e.key === "Escape") setQ(""); }} placeholder="Search docs… (Ctrl K)" aria-label="Search docs" className="h-9 w-full rounded-lg border border-neutral-500 bg-neutral-50 px-3 text-sm outline-none focus:border-neutral-900 focus:ring-2 focus:ring-neutral-500" />
-            <p aria-live="polite" className="sr-only">{hits ? hits.length ? `${hits.length} ${hits.length === 1 ? "result" : "results"}` : `Nothing matches ${q}` : toast}</p>
+            <p aria-live="polite" className="sr-only">{hits ? hits.length ? `${hits.length} ${hits.length === 1 ? "result" : "results"}` : `Nothing matches ${q}` : toast || s?.title}</p>
             {hits && (
               <ul className="absolute inset-x-0 top-11 z-30 max-h-96 overflow-auto rounded-lg border border-neutral-200 bg-white p-1 shadow-lg">
                 {hits.length ? hits.map((h) => (

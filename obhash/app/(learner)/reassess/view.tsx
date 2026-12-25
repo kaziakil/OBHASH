@@ -6,6 +6,7 @@ import { useQueryClient } from "@tanstack/react-query";
 import { useEffect, useMemo, useReducer, useRef, useState } from "react";
 import { PAGE_TITLE_ID, PageHeader, Stat } from "@/components/app/ui-bits";
 import { EXTEND_MINUTES, NO_BASELINE, OLD_BASELINE } from "@/lib/assessment/plan";
+import { AiTestNote } from "@/components/app/ai-test-note";
 import { BeingMarked, TestSafeReply } from "@/components/app/being-marked";
 import { WebcamOptIn } from "@/components/app/webcam-check";
 import { MissingContent } from "@/components/app/test-being-prepared";
@@ -133,7 +134,7 @@ function Reassess({ visit, startOver }: { visit: number; startOver: (visit: numb
     );
   }
   if (!assessment.data) {
-    return <p className="text-sm text-muted-foreground">Loading the test…</p>;
+    return <p role="status" className="text-sm text-muted-foreground">Loading the test…</p>;
   }
 
   // Form B is written after form A. It is almost always done long before a learner gets here, but never start a test with nothing written.
@@ -151,7 +152,7 @@ function Reassess({ visit, startOver }: { visit: number; startOver: (visit: numb
         <PageHeader eyebrow={role.data?.title ?? "Role"} title="Re-assessment" />
         {test.blocked ? <p role="alert" className="mb-3 border border-destructive p-3 text-sm text-destructive">{test.blocked.message} <button type="button" onClick={() => { startOver(visit); focusSoon(PAGE_TITLE_ID); }} className="underline underline-offset-2">Try again</button></p>
           : test.phase === "starting" || !test.session
-          ? <p className="text-sm text-muted-foreground">Loading the test…</p>
+          ? <p role="status" className="text-sm text-muted-foreground">Loading the test…</p>
           : <ReassessTest test={test} skillName={skillName} />}
       </div>
     );
@@ -203,6 +204,7 @@ function Reassess({ visit, startOver }: { visit: number; startOver: (visit: numb
         </Table>
       </div>
       {!(resume && openTest.data?.timeUp) && <WebcamOptIn />}
+      <div className="mb-6"><AiTestNote /></div>
       <button type="button" onClick={() => setStarted(true)} className={buttonVariants({ size: "lg" })}>
         {resume ? (openTest.data?.timeUp ? "Hand in my answers" : "Continue your test") : "Start re-assessment"}
       </button>

@@ -163,11 +163,12 @@ export default function PlansPage() {
           <form onSubmit={applyCoupon} className="flex items-end gap-2">
             <div className="grid flex-1 gap-1.5">
               <Label htmlFor="pl-coupon">Coupon code</Label>
-              <Input id="pl-coupon" value={code} onChange={(e) => setCode(e.target.value)} placeholder="HACKATHON100" />
+              <Input id="pl-coupon" value={code} onChange={(e) => setCode(e.target.value)} placeholder="HACKATHON100" aria-invalid={couponError ? true : undefined} aria-describedby={couponError ? "pl-coupon-err" : undefined} />
             </div>
             <Button type="submit" variant="outline">Apply</Button>
           </form>
-          {couponError && <p role="alert" className="text-sm text-destructive">{couponError}</p>}
+          <p role="status" className="sr-only">{applied ? `Coupon ${applied} applied. The total is ${taka(total)}.` : ""}</p>
+          {couponError && <p id="pl-coupon-err" role="alert" className="text-sm text-destructive">{couponError}</p>}
           <Button onClick={pay}>{total === 0 ? "Complete with coupon" : "Pay (sandbox)"}</Button>
           <div aria-live="polite" aria-atomic="true" className="empty:absolute">{result && <p className="border border-dashed p-3 text-sm">{result}</p>}</div>
           <p className="text-xs text-muted-foreground">Cancel anytime before paying; nothing is unlocked or charged. <DemoBadge /></p>

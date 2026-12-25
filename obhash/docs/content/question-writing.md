@@ -63,7 +63,7 @@ On 25 Dec 2026 an AI rewrote the answer options of 765 questions, because the le
 
 | Question | Doubt |
 |---|---|
-| `onet-17-2171-00-02` | Gas enters a well: our answer is to control it and raise the mud weight. In practice the well is shut in first |
+| `onet-17-2171-00-02` | Gas enters a well: on 25 Dec 2026 we changed the answer to "Shut in the well, then circulate heavier mud". Is it right now? |
 | `onet-17-2131-00-04` | The question only suggests that Adhesive A gives off fewer VOCs |
 | `onet-17-2199-07-15` | Dirty fiber ends are likely, but nothing in the question points to them |
 | `onet-17-3024-00-12` | We changed the question, so that an inspection is right and the motor need not stop at once |

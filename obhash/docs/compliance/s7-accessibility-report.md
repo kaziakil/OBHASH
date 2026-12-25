@@ -1,6 +1,6 @@
 # S7: Accessibility report (VPAT)
 
-**Status:** 🟡 Live since 24 Dec 2026, self-assessed. Two kinds of proof are missing: a written screen reader record and an outside reader. Updated 24 Dec 2026.
+**Status:** 🟡 Live since 24 Dec 2026, self-assessed. Two kinds of proof are missing: a written screen reader record and an outside reader. Updated 25 Dec 2026.
 
 **Why it helps us:** universities and large buyers often ask for an Accessibility Conformance Report, which is a filled-in VPAT.
 
@@ -18,7 +18,7 @@ The report is at `/accessibility/report`. The answers are in `app/accessibility/
 | ☑ | Fill in the product name, version, date, contact and how we tested | Build | At the top of the page. The contact is the `/contact` page |
 | ☑ | Give each A and AA criterion one answer | Build | 55 rows: 31 A and 24 AA. A script compared the numbers, names and levels with the W3C text. Each is there once |
 | ☑ | Explain every answer that is not "Supports" | Build | Every row has a remark |
-| ☐ | Attach proof: who tested with NVDA and VoiceOver | Team | Open. The team confirmed the tests on 22 Dec 2026 without a written record. The report says exactly that |
+| ☐ | Attach proof: who tested with NVDA and VoiceOver | Team | Open. The team confirmed the tests on 22 Dec 2026 without a written record. The report says exactly that. The steps are in [screen-reader-test.md](screen-reader-test.md) |
 | – | Attach proof: the outside review | Team | Not planned, self-assessed |
 | – | Have someone who did not write it read it | Expert | Not planned, self-assessed |
 | ☑ | Publish it and link it from `/accessibility` | Build | Linked under "Known limits". Live since 24 Dec 2026 |
@@ -42,7 +42,7 @@ What is not good enough yet:
 | 2.4.3 | Focus was not tested after every pop-up, such as deleting data or closing an account |
 | 2.4.5 | No page links to `/agent-access` |
 | 3.1.2 | Assistant replies in languages other than English and Bangla are not marked |
-| 4.1.3 | Messages changed on 23 and 24 Dec 2026 were not heard with a screen reader |
+| 4.1.3 | Messages changed from 23 to 25 Dec 2026 were not heard with a screen reader |
 
 ## Tested for this report
 
@@ -56,9 +56,11 @@ In Chrome on Linux, on a local copy, 24 Dec 2026:
 
 Found and fixed: lost focus in the voice, video and text interviews, on the coach page and in the docs. An empty Tab stop before six home page and header buttons. Answered test questions shown only by a light tint. "Change" and "Status" missing from the uplift table on phones. Faint section dots and silent search in the docs. A tick without text in the video interview. Bangla text not marked as Bangla.
 
+On 25 Dec 2026 we also read the code of most learner and public pages and fixed what we found, listed in [s1-wcag-2.1.md](s1-wcag-2.1.md). Those fixes were not tried in a browser.
+
 ## Not tested
 
-JAWS, voice control, real phones, any screen reader on the changes of 23 and 24 Dec 2026, lesson pages on other websites, the pop-ups for deleting data and closing an account, and `/verify/[id]` with a real result.
+JAWS, voice control, real phones, any screen reader on the changes of 23 to 25 Dec 2026, lesson pages on other websites, the pop-ups for deleting data and closing an account, and `/verify/[id]` with a real result.
 
 **Check again when** a big release goes out, or when a row in the report stops being true.
 

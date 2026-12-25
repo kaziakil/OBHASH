@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { useIsFetching, useQueryClient } from "@tanstack/react-query";
 import { Check, Flag } from "lucide-react";
@@ -9,11 +9,12 @@ import { Textarea } from "@/components/ui/textarea";
 import {
   Dialog, DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogTitle,
 } from "@/components/ui/dialog";
-import { PageHeader } from "@/components/app/ui-bits";
+import { PAGE_TITLE_ID, PageHeader } from "@/components/app/ui-bits";
 import { QuestionBeingWritten } from "@/components/app/test-being-prepared";
 import { WebcamNote } from "@/components/app/webcam-check";
 import { PAUSE_NOTE_ID, PauseNote } from "@/components/reassess/pause-note";
 import { QuestionTitle, ReportQuestion, TimeWarning } from "@/components/app/test-a11y";
+import { focusSoon } from "@/lib/focus-soon";
 import { cn } from "@/lib/utils";
 import { queryKeys } from "@/store/queries/keys";
 import type { useTestSession } from "@/store/queries/test-session";
@@ -37,7 +38,10 @@ export function SignInToTest({ eyebrow }: { eyebrow?: string }) {
 export function TestCheckFailed({ eyebrow }: { eyebrow?: string }) {
   const client = useQueryClient();
   const trying = useIsFetching({ queryKey: queryKeys.openTest }) > 0;
-  const retry = () => { for (const queryKey of [queryKeys.openTest, ["test-results"]]) void client.invalidateQueries({ queryKey }); };
+  // When the check works after "Try again", this page is replaced: focus goes to the title of the new one.
+  const retried = useRef(false);
+  useEffect(() => () => { if (retried.current) focusSoon(PAGE_TITLE_ID); }, []);
+  const retry = () => { retried.current = true; for (const queryKey of [queryKeys.openTest, ["test-results"]]) void client.invalidateQueries({ queryKey }); };
   return (
     <>
       <PageHeader eyebrow={eyebrow} title="Baseline test" />
@@ -125,14 +129,14 @@ export function ReassessTest({ test: t, skillName }: Props) {
           {t.session && <ReportQuestion key={q.id} sessionId={t.session.sessionId} n={index} reported={q.reported} />}
           </>)}
           <div className="mt-6 flex flex-wrap justify-between gap-2">
-            <Button variant="outline" onClick={() => void t.goTo(index - 1)} disabled={index === 0 || t.busy || scoring}>Previous</Button>
+            <Button variant="outline" onClick={() => void t.goTo(index - 1)} disabled={index === 0 || t.busy || scoring} focusableWhenDisabled={index > 0}>Previous</Button>
             {q && !waiting && (
               <Button variant="ghost" onClick={t.toggleFlag} aria-pressed={t.flagged.includes(index)}>
                 <Flag aria-hidden />{t.flagged.includes(index) ? "Flagged for review" : "Flag for review"}
               </Button>
             )}
             {index < total - 1 ? (
-              <Button onClick={() => void t.next()} disabled={waiting || t.busy || scoring}>{blank && !paused ? "Skip" : "Next"}</Button>
+              <Button onClick={() => void t.next()} disabled={waiting || t.busy || scoring} focusableWhenDisabled>{blank && !paused ? "Skip" : "Next"}</Button>
             ) : (
               <Button onClick={() => setConfirmOpen(true)} disabled={waiting || scoring}>Review and submit</Button>
             )}
@@ -180,9 +184,10 @@ export function ReassessTest({ test: t, skillName }: Props) {
             </DialogDescription>
           </DialogHeader>
           {t.error && <p role="alert" className="text-sm text-destructive">{t.error}</p>}
+          <p role="status" className="sr-only">{scoring ? "Scoring your test" : ""}</p>
           <DialogFooter>
             <Button variant="outline" onClick={() => setConfirmOpen(false)}>Keep working</Button>
-            <Button onClick={() => void t.submit()} disabled={scoring}>{scoring ? "Scoring…" : "Submit"}</Button>
+            <Button onClick={() => void t.submit()} disabled={scoring} focusableWhenDisabled>{scoring ? "Scoring…" : "Submit"}</Button>
           </DialogFooter>
         </DialogContent>
       </Dialog>

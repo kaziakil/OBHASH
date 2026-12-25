@@ -35,7 +35,9 @@ Until then, we erase everything by hand on request, normally within one month.
 - [ ] Name a backup for privacy requests, a score reviewer and the breach roles. Switch on the email alert for contact messages (G9, G10, G17).
 - [ ] Compare the AI's marks for written answers with a person's (G9).
 - [ ] Build the hard delete and the time limits, once the owner agrees to delete data (G8, G11).
-- [ ] Finish the review of fields and the export, and fill in the facts marked "Not confirmed" (G6, G12, G15).
+- [x] Compare every table with the export (G6, G12). Done in the code on 25 Dec 2026, not tried with a real account.
+- [ ] Decide what to do with data left behind after deleting (record 1, "Left behind").
+- [ ] Fill in the facts still marked "Not confirmed". They need the Neon, Vercel and Google dashboards (G15).
 - [ ] Delete old test sessions and the webcam value in older results (G12).
 - [ ] Do an access review, a backup test and a security test (G16).
 - [ ] Compare the cookie list with a live browser (G20).
@@ -52,7 +54,7 @@ Until then, we erase everything by hand on request, normally within one month.
 | G3 | Rules for minors | 8 | 🟡 | The server refuses profile saving, tests, the assistant and CV use until the person says they are 16 or older | It is only their word. Check the rules for ages 16 and 17 | Expert |
 | G4 | Care for sensitive data | 9 | 🟡 | We ask people to leave it out, and a filter removes labelled lines before AI gets the text | Details without a label can still reach an AI company. Check the rule and filter | Expert |
 | G5 | A complete privacy notice | 13, 14 | 🟡 | Covers legal basis, rights, time limits, transfers, complaints and AI training | Add the registered name and address, name the AI companies, legal review | Team, Expert |
-| G6 | A copy of all their data | 15, 20 | 🟡 | The export has everything saved on the account, a list of CV files and chats not yet in BigQuery | Sign-in sessions and chats in BigQuery are looked up by hand | Build |
+| G6 | A copy of all their data | 15, 20 | 🟡 | The export has everything saved on the account, a list of CV files and chats not yet in BigQuery | Sign-in sessions and chats in BigQuery are looked up by hand. Every table was compared with the export on 25 Dec 2026: see record 1 | Build |
 | G7 | Correct their data | 16 | ✅ | Profile, skills and every CV detail can be changed or removed. Anything else by hand on request | – | Build |
 | G8 | Delete everything | 17 | 🟡 | Accounts can be closed. CV and data can be deleted, which also erases chats from BigQuery. That takes a day or more, and Google can recover them for up to 14 days | Sign-in account and contact messages are deleted by hand. "Delete CV data" does not erase chats. An uploaded CV that was never saved stays until the person deletes their data | Build |
 | G9 | Safeguards for automated scoring | 22 | 🟡 | A way to question a score. AI marks written answers against a fixed list | Name a reviewer, compare marks with a person's before employers see scores, legal check | Build, Team, Expert |
@@ -90,6 +92,7 @@ How to read the table, unless a row says otherwise:
 |---|---|---|---|
 | Sign-in account: name, email, photo, date created | Sign-in | Service | In Neon Auth |
 | Sign-in sessions, with fields for IP address and browser type | Stay signed in | Service | In Neon Auth. Admins only. Time limit not confirmed |
+| Link to the Google account. The installed package has fields for its ID and Google access tokens; what Neon fills in is not confirmed | Sign-in | Service | In Neon Auth. Admins only. Not in the export |
 | Profile: name, status, education, weekly hours, language, target role, skill order (`LearnerProfile`) | Gaps and learning path | Service | |
 | Details read from the CV: headline, jobs, education, skills, certifications, languages (`cvProfile`). Older ones may have a location | Fill in the profile, find skills, personalise the assistant | Consent | Until deleted or 24 months unused |
 | Original CV file, with name, size, type and date. Only if the learner ticks "Also keep my file". Before 24 Dec 2026, every readable upload was kept | Download it again | Consent, separate | Private Vercel Blob store, region not confirmed. Vercel admins can see it. Until replaced or deleted |
@@ -111,6 +114,7 @@ How to read the table, unless a row says otherwise:
 | Contact messages: name, email, topic, message, dates (`ContactMessage`) | Answer people | Interest | The export has them only if the sign-in email matches. 12 months, planned |
 | Saved assistant chats: the newest message and the reply (`AiRequestText`, then BigQuery). On by default, only with a saved profile | Find wrong answers, improve OBHASH | Interest (record 9), not consent | Neon until the daily copy, then BigQuery, both in Singapore, with a request number and no account ID. Google Cloud admins can see it. The export has it only while in Neon. 60 days, if the daily job or BigQuery's limit works. To object: the switch in Settings, which also erases saved chats |
 | Basic facts about each AI request: account ID, feature, model, size, duration, result, error type, date (`AiRequestLog`). Never the words | See failures, speed and use | Interest (record 9) | 12 months, not automatic. No account ID without a saved profile or with saved chats off. Deleting data removes the ID and keeps the rest. To object: the contact page |
+| Alert email log (contact messages and daily jobs): subject, number of addresses, result, date (`EmailLog`). No name, address or message | See if alerts are sent | Interest | Admins only. No time limit set. Not in the export, because it names nobody |
 | Date saved chats were switched off (`aiTextOptOutAt`) | Respect the choice | Interest | Cleared when switched on again. Deleted with the profile |
 | IP address | Limit frequent requests | Interest (security) | Server memory only. Lost when the server stops |
 | Hosting logs | Run and fix the site | Interest (security) | Vercel admins. Time limit not confirmed |
@@ -128,7 +132,39 @@ How to read the table, unless a row says otherwise:
 
 **Messages that clearly mention self-harm or abuse** can be health data. They are checked in memory, answered with helplines, not sent to AI and not saved. Messages the check misses are handled like other chats. Legal basis: to confirm with a lawyer.
 
-**Tables without personal data:** `Skill`, `Role`, `RoleSkill`, `AssessmentQuestion`, `AssessmentPrep`, `AiRequest`, `AiTextBatch`. AI writes questions from the role and its skills only; that text, with answer keys, is also copied to BigQuery. `AiTextErase` lists only request numbers.
+**Tables without personal data:** `Skill`, `Role`, `RoleMeaning`, `RoleSkill`, `AssessmentQuestion`, `AssessmentPrep`, `Lesson`, `LessonPrep`, `Resource`, `InterviewQuestion`, `Job`, `AiRequest`, `AiTextBatch`. AI writes questions from the role and its skills only; that text, with answer keys, is also copied to BigQuery. `AiTextErase` lists only request numbers.
+
+#### Left out of the export
+
+Checked against every table on 25 Dec 2026. All other saved fields about the learner are in the file.
+
+| Left out | Why |
+|---|---|
+| Sign-in sessions and the Google link | Neon Auth holds them, and our code does not read them. By hand, on request |
+| Chats already in BigQuery | Not in our database. By hand, on request |
+| Reminder keys (`p256dh`, `auth`) | They are secrets |
+| Which multiple-choice answers were right (`TestSession.sheet`) | It would give away the answer key. Marks for written answers are in |
+| Internal row numbers, `importKey`, `markAfter`, `markTries` | Technical. They say nothing about the person |
+| `AiTextErase` | Only request numbers of erased chats |
+| Chat, CV builder changes and sign-up answers in the open tab | Not on our servers. The person sees them in the tab |
+
+Mock interviews list the IDs of the questions, not their text.
+
+#### Left behind after deleting or closing
+
+**"Delete my CV and data" leaves:**
+- The sign-in account, its sessions and the Google link in Neon Auth.
+- Contact messages (`ContactMessage`).
+- Basic facts about AI requests, without the account ID (`AiRequestLog`).
+- Chats in BigQuery until the daily job erases them, and their request numbers in `AiTextErase` for good.
+- In this browser: the sign-in cookies, because the person stays signed in, and the reminder service worker. In the open tab: `obhash-tab-owner`, which is set again because the person stays signed in.
+- Copies on other devices, until OBHASH is reloaded there. Other open tabs in this browser keep their own two test keys until they are closed.
+
+**"Close my account" leaves** everything on our servers, on purpose. It signs the person out, so the browser also loses the sign-in cookies and `obhash-tab-owner`. The service worker stays, and so do the test keys in other open tabs.
+
+Since 25 Dec 2026 both also clear the two test keys in the open tab and `better-auth.message`. The sign-in package can write that message again while the person is signed in.
+
+The owner has to decide if any of these should also be deleted.
 
 #### Data only in the browser
 
@@ -251,18 +287,18 @@ Sensitive details: health, disability, religion, ethnic origin, political views,
 
 ### 6. Cookies and browser storage
 
-From our code and installed packages. Not yet compared with a live browser.
+From our code and installed packages, checked again on 25 Dec 2026. Not yet compared with a live browser.
 
 #### Cookies
 
 | Name | Set by | Purpose | How long |
 |---|---|---|---|
-| `__Secure-neon-auth.session_token` | Neon Auth | Keeps the person signed in | Not confirmed |
-| `__Secure-neon-auth.local.session_data` | Neon Auth, in our app | Signed copy of the session details, to ask Neon less often | 5 minutes by default, then renewed |
-| `__Secure-neon-auth.session_challenge` | Neon Auth | Completes the Google sign-in | Not confirmed |
-| `obhash-cv-consent` | Our server, before a profile is saved | Proof of CV consent: version, time and signature. Not readable by the page, sent only to `/api` | Up to 24 hours. Removed at the first profile save, "Delete CV data" or "Delete my CV and data", not by signing out |
-| `obhash-cv-keep` | Our server, when a CV file is uploaded | Proof of the choice to keep the file: version, time and signature. Not readable by the page, sent only to `/api` | Up to 24 hours. Removed at the next profile save with that file, "Delete CV data" or "Delete my CV and data" |
-| Starting with `KP_` | BotID | Its server code reads them. Whether the basic check sets them is not confirmed | Not confirmed |
+| `__Secure-neon-auth.session_token` | Neon Auth | Keeps the person signed in | Not confirmed: Neon's server sets it, not the package |
+| `__Secure-neon-auth.local.session_data` | Neon Auth, in our app | Signed copy of the session details, to ask Neon less often | 5 minutes, or less if the session ends sooner. Then renewed. We keep the default |
+| `__Secure-neon-auth.session_challenge` | Neon Auth | Completes the Google sign-in | Not confirmed: Neon's server sets it |
+| `__Secure-obhash-cv-consent` | Our server, before a profile is saved | Proof of CV consent: version, time and signature. Not readable by the page, sent only to `/api` | Up to 24 hours. Removed at the first profile save, "Delete CV data" or "Delete my CV and data", not by signing out |
+| `__Secure-obhash-cv-keep` | Our server, when a CV file is uploaded | Proof of the choice to keep the file: version, time and signature. Not readable by the page, sent only to `/api` | Up to 24 hours. Removed at the next profile save with that file, "Delete CV data" or "Delete my CV and data" |
+| Starting with `KP_` | BotID | Its server code reads them. Its scripts load only when someone sends the contact form, never on other pages or in local development. Whether the basic check sets them is not confirmed | Not confirmed |
 | None expected | Vercel Web Analytics | Vercel says it uses no third-party cookies and a hash of the request | Session dropped after 24 hours, says Vercel |
 
 Google sets its own cookies on its sign-in pages.
@@ -271,13 +307,17 @@ Google sets its own cookies on its sign-in pages.
 
 | Key | Where | What it holds | Cleared by |
 |---|---|---|---|
-| `obhash-learner` | localStorage | Copy of the profile, CV details, skills, results, progress, samples, settings and a version mark | Signing out, closing the account or deleting data |
-| `better-auth.message` | localStorage | Tells other tabs about a session change. Use in our app not confirmed | Nothing in our code |
-| `obhash-assistant` | sessionStorage | The last 40 assistant messages | A new chat, the end of the session, closing the account or deleting data |
-| `obhash-onboarding-2` | sessionStorage | Unfinished sign-up answers, with CV details | Finishing onboarding, or the end of the session |
-| `obhash-cv-draft` | sessionStorage | Unsaved CV builder changes, without contact details | The end of the session, closing the account or deleting data |
-| `obhash-tab-owner` | sessionStorage | Which account the data in this tab belongs to | The end of the session, or replaced when another account signs in |
-| `obhash-test-integrity-` and the session id | sessionStorage | Window and paste counts | Submitting the test |
+| `obhash-learner` | localStorage | Copy of the profile, CV details, skills, results, older samples not yet moved to the account, settings, account ID and a version mark | Signing out, closing the account or deleting data. The key stays, with empty values |
+| `better-auth.message` | localStorage | Tells other tabs about a session change. Signing out writes it, without details. If the session token changes while a page is open, the package writes the session and user details here, until the next message | Signing out replaces it. "Delete my CV and data" and closing the account clear it |
+| `obhash-assistant` | sessionStorage | The last 40 assistant messages | A new chat, signing out, the end of the session, closing the account or deleting data |
+| `obhash-onboarding-2` | sessionStorage | Unfinished sign-up answers, with CV details | Finishing onboarding, signing out, the end of the session, closing the account or deleting data |
+| `obhash-cv-draft` | sessionStorage | Unsaved CV builder changes, without contact details | Signing out, the end of the session, closing the account or deleting data |
+| `obhash-tab-owner` | sessionStorage | Which account the data in this tab belongs to | Signing out, the end of the session, or replaced when another account signs in |
+| `obhash-test-integrity-` and the session id | sessionStorage | Window and paste counts | Submitting the test, deleting data, closing the account, or closing the tab |
+| `obhash-test-flags-` and the session id | sessionStorage | Numbers of the questions flagged for review | Submitting the test, deleting data, closing the account, or closing the tab |
+| Service worker `/sw.js`, with a push subscription | Browser | Shows study reminders. It caches nothing | Turning reminders off, signing out or deleting data ends the subscription. The worker stays |
+
+Our code and these packages use no IndexedDB. The scripts that Vercel serves for visit statistics and the bot check are not in the packages, so only a live browser can show what they store.
 
 localStorage stays until cleared. sessionStorage normally ends with the tab. `obhash-webcam` and `obhash-webcam-ok` are no longer written; an old tab can hold them, always `0`.
 
@@ -309,7 +349,7 @@ Backups may hold deleted data for a time: up to 14 days in BigQuery, not confirm
 | Field | Needed? | Why, or what to do |
 |---|---|---|
 | Name, email | Yes | Shown in the app; sign-in and matching requests |
-| Photo from Google | No | No page shows it, as far as we found. Check whether we can leave it out |
+| Photo from Google | Optional | The header of the public pages shows it. The app works without it. Decide whether to keep it |
 | Status, education, weekly hours | Yes | Planning and advice |
 | Language | No | Always "en". Consider dropping it |
 | Target role, skill order, skills | Yes | Basis of the gaps |

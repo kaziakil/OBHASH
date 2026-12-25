@@ -151,7 +151,7 @@ export default function DashboardPage() {
                         <div key={m.id} className="border bg-card p-4">
                           <label htmlFor={`rf-${m.id}`} className="text-sm font-medium">{m.title}</label>
                           <Textarea id={`rf-${m.id}`} rows={3} maxLength={1000} className="mt-2" value={val} onChange={(e) => setDrafts((d) => ({ ...d, [m.id]: e.target.value }))} placeholder="What did you learn, in your own words?" />
-                          <Button size="sm" variant="outline" className="mt-2" disabled={val.trim() === saved || save.isPending} onClick={() => save.mutate({ lessonId: m.id, reflection: val.trim() })}>
+                          <Button size="sm" variant="outline" className="mt-2" disabled={val.trim() === saved || save.isPending} focusableWhenDisabled onClick={() => save.mutate({ lessonId: m.id, reflection: val.trim() })}>
                             {saved && val.trim() === saved ? "Saved" : "Save reflection"}
                           </Button>
                         </div>

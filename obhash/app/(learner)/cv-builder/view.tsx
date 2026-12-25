@@ -2,7 +2,8 @@
 
 import Link from "next/link";
 import { type ReactNode, useState } from "react";
-import { PageHeader } from "@/components/app/ui-bits";
+import { PAGE_TITLE_ID, PageHeader } from "@/components/app/ui-bits";
+import { focusSoon } from "@/lib/focus-soon";
 import { useMySkills } from "@/components/next-v1/use-my-skills";
 import { Button, buttonVariants } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -183,7 +184,7 @@ export default function CvBuilderPage() {
             {portfolio.isError && !portfolio.data && (
               <div role="alert" className="grid justify-items-start gap-2 text-sm">
                 <p>{portfolio.error.message}</p>
-                <Button type="button" size="sm" variant="outline" aria-disabled={portfolio.isFetching} onClick={() => void portfolio.refetch()}>{portfolio.isFetching ? "Trying again…" : "Try again"}</Button>
+                <Button type="button" size="sm" variant="outline" aria-disabled={portfolio.isFetching} onClick={() => { void portfolio.refetch(); focusSoon(PAGE_TITLE_ID); }}>{portfolio.isFetching ? "Trying again…" : "Try again"}</Button>
               </div>
             )}
           </Ticks>

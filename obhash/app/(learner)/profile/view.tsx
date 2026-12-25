@@ -11,7 +11,7 @@ import { fmtDate } from "@/components/uplift/bits";
 import { wholeWords } from "@/lib/cv/summary-check";
 import { deleteCvData } from "@/lib/profile/sync";
 import { focusSoon } from "@/lib/focus-soon";
-import { cn } from "@/lib/utils";
+import { cn, langOf } from "@/lib/utils";
 import { radioKeys } from "@/lib/radio-keys";
 import { ConfirmDialog } from "@/components/app/confirm-dialog";
 import { useMySkills } from "@/components/next-v1/use-my-skills";
@@ -197,17 +197,17 @@ export default function ProfilePage() {
             <p className="text-xs text-muted-foreground">AI read these details, so some may be wrong. Remove anything that is.</p>
             <div aria-live="polite" className="sr-only">{removed && <p>{removed}</p>}</div>
             {cvProfile.headline && (
-              <p className="flex items-center gap-1 text-sm">{cvProfile.headline}<Remove what="headline" onClick={() => drop(() => ({ headline: "" }), "Headline")} /></p>
+              <p className="flex items-center gap-1 text-sm"><span lang={langOf(cvProfile.headline)}>{cvProfile.headline}</span><Remove what="headline" onClick={() => drop(() => ({ headline: "" }), "Headline")} /></p>
             )}
             {cvProfile.location && (
-              <p className="flex items-center gap-1 text-sm">Location: {cvProfile.location}<Remove what="location" onClick={() => drop(() => ({ location: undefined }), "Location")} /></p>
+              <p className="flex items-center gap-1 text-sm">Location: <span lang={langOf(cvProfile.location)}>{cvProfile.location}</span><Remove what="location" onClick={() => drop(() => ({ location: undefined }), "Location")} /></p>
             )}
             {cvFile && (
               <div className="flex flex-wrap items-center gap-x-3 gap-y-2 rounded-[8px] border bg-muted/30 p-3 text-sm">
                 <FileText className="size-5 shrink-0 text-muted-foreground" />
                 {/* In a narrow window the links go below, so the name keeps its room. */}
                 <div className="min-w-0 flex-1 basis-32">
-                  <div className="truncate font-medium">{cvFile.name}</div>
+                  <div lang={langOf(cvFile.name)} className="truncate font-medium">{cvFile.name}</div>
                   <div className="text-xs text-muted-foreground">{(cvFile.size / 1_000_000).toFixed(1)} MB · uploaded {fmtDate(cvFile.uploadedAt, true)}</div>
                 </div>
                 <div className="flex flex-wrap items-center gap-x-3 gap-y-2">
@@ -228,9 +228,9 @@ export default function ProfilePage() {
                 <ol className="space-y-3 border-l pl-4">
                   {cvProfile.experience.map((j, i) => (
                     <li key={i} className="text-sm">
-                      <div className="flex items-start justify-between gap-2 font-medium"><span>{j.title}{j.company && <span className="font-normal text-muted-foreground"> · {j.company}</span>}</span><Remove what={j.title || j.company} onClick={() => drop((p) => ({ experience: without(p.experience, i) }), j.title || j.company)} /></div>
+                      <div className="flex items-start justify-between gap-2 font-medium"><span lang={langOf(j.title)}>{j.title}{j.company && <span lang={langOf(j.company) ?? "en"} className="font-normal text-muted-foreground"> · {j.company}</span>}</span><Remove what={j.title || j.company} onClick={() => drop((p) => ({ experience: without(p.experience, i) }), j.title || j.company)} /></div>
                       {(j.start || j.end) && <div className="text-xs text-muted-foreground">{[j.start, j.end].filter(Boolean).join(" – ")}</div>}
-                      {j.summary && <p className="mt-1 text-muted-foreground">{wholeWords(j.summary)}</p>}
+                      {j.summary && <p lang={langOf(j.summary)} className="mt-1 text-muted-foreground">{wholeWords(j.summary)}</p>}
                     </li>
                   ))}
                 </ol>
@@ -242,7 +242,7 @@ export default function ProfilePage() {
                 <h3 className="mb-2 flex items-center gap-2 text-sm font-medium"><GraduationCap className="size-4 text-muted-foreground" />Education</h3>
                 <ul className="space-y-1.5 text-sm">
                   {cvProfile.education.map((e, i) => (
-                    <li key={i} className="flex items-start justify-between gap-2"><span><span className="font-medium">{e.degree}</span>{e.school && <span className="text-muted-foreground"> · {e.school}</span>}{e.year && <span className="text-muted-foreground"> · {e.year}</span>}</span><Remove what={e.degree || e.school} onClick={() => drop((p) => ({ education: without(p.education, i) }), e.degree || e.school)} /></li>
+                    <li key={i} className="flex items-start justify-between gap-2"><span><span lang={langOf(e.degree)} className="font-medium">{e.degree}</span>{e.school && <span lang={langOf(e.school)} className="text-muted-foreground"> · {e.school}</span>}{e.year && <span className="text-muted-foreground"> · {e.year}</span>}</span><Remove what={e.degree || e.school} onClick={() => drop((p) => ({ education: without(p.education, i) }), e.degree || e.school)} /></li>
                   ))}
                 </ul>
               </div>
@@ -252,7 +252,7 @@ export default function ProfilePage() {
               <div className="space-y-3">
                 <h3 className="text-sm font-medium">Skills in your CV</h3>
                 <div className="flex flex-wrap gap-1.5">
-                  {cvSkills.filter(known).map((c) => <Chip key={c} tone="ok"><Check className="size-3" />{c}<Remove what={c} onClick={() => dropSkill(c)} /></Chip>)}
+                  {cvSkills.filter(known).map((c) => <Chip key={c} tone="ok"><Check className="size-3" /><span lang={langOf(c)}>{c}</span><Remove what={c} onClick={() => dropSkill(c)} /></Chip>)}
                 </div>
                 {toAdd > 0 && (
                   <p className="text-xs text-muted-foreground">
@@ -262,7 +262,7 @@ export default function ProfilePage() {
                 {extra.length > 0 && (
                   <>
                     <p className="text-xs text-muted-foreground">Not on our skill list yet. The assistant still takes them into account.</p>
-                    <div className="flex flex-wrap gap-1.5">{extra.map((c) => <Chip key={c}>{c}<Remove what={c} onClick={() => dropSkill(c)} /></Chip>)}</div>
+                    <div className="flex flex-wrap gap-1.5">{extra.map((c) => <Chip key={c}><span lang={langOf(c)}>{c}</span><Remove what={c} onClick={() => dropSkill(c)} /></Chip>)}</div>
                   </>
                 )}
               </div>
@@ -271,10 +271,10 @@ export default function ProfilePage() {
             {(cvProfile.certifications.length > 0 || cvProfile.languages.length > 0) && (
               <div className="grid gap-4 sm:grid-cols-2">
                 {cvProfile.certifications.length > 0 && (
-                  <div><h3 className="mb-2 text-sm font-medium">Certifications</h3><ul className="space-y-1 text-sm">{cvProfile.certifications.map((c, i) => <li key={c} className="flex items-start justify-between gap-2">{c}<Remove what={c} onClick={() => drop((p) => ({ certifications: without(p.certifications, i) }), c)} /></li>)}</ul></div>
+                  <div><h3 className="mb-2 text-sm font-medium">Certifications</h3><ul className="space-y-1 text-sm">{cvProfile.certifications.map((c, i) => <li key={c} className="flex items-start justify-between gap-2"><span lang={langOf(c)}>{c}</span><Remove what={c} onClick={() => drop((p) => ({ certifications: without(p.certifications, i) }), c)} /></li>)}</ul></div>
                 )}
                 {cvProfile.languages.length > 0 && (
-                  <div><h3 className="mb-2 text-sm font-medium">Languages</h3><div className="flex flex-wrap gap-1.5">{cvProfile.languages.map((l) => <Chip key={l}>{l}<Remove what={l} onClick={() => drop((p) => ({ languages: p.languages.filter((x) => x !== l) }), l)} /></Chip>)}</div></div>
+                  <div><h3 className="mb-2 text-sm font-medium">Languages</h3><div className="flex flex-wrap gap-1.5">{cvProfile.languages.map((l) => <Chip key={l}><span lang={langOf(l)}>{l}</span><Remove what={l} onClick={() => drop((p) => ({ languages: p.languages.filter((x) => x !== l) }), l)} /></Chip>)}</div></div>
                 )}
               </div>
             )}

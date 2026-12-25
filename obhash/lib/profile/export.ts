@@ -16,6 +16,7 @@ const AI_REQUESTS_NOTE = "Basic facts about each time AI worked for you. \"waiti
 /**
  * One person's saved data. Every query is limited to the session's user. Answers from finished tests get their question
  * and option text, so they can be read. Answer keys, rubrics and questions not answered yet must never leave the server.
+ * What is left out, and why, is listed in docs/compliance/s2-gdpr.md, record 1. A new table or field must be added here or there.
  */
 export async function exportAccount(user: SessionUser) {
   const [row, contactMessages, aiLogs] = await Promise.all([
@@ -66,7 +67,7 @@ export async function exportAccount(user: SessionUser) {
     requests: aiLogs.map(({ textTable, text, ...facts }) => ({ ...facts, textInBigQuery: !!textTable && !erased.has(facts.id) && !expired(textTable), waitingText: text })),
   };
   return {
-    signIn: { id: user.id, name: user.name, email: user.email, photo: user.image ?? null, createdAt: user.createdAt },
+    signIn: { id: user.id, name: user.name, email: user.email, emailConfirmed: user.emailVerified, photo: user.image ?? null, createdAt: user.createdAt },
     profile: row && profile, skills, testResults: results, testSessions: sessions, reminder, reminderDevices: pushDevices,
     portfolio, lessonProgress, coachUses, interviews, upliftReports, questionReports, roleStarts, contactMessages, aiRequests, storedCvFiles: files,
   };

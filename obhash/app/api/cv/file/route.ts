@@ -20,11 +20,15 @@ const MAX_FILE_BYTES = 4_500_000;
 
 const fail = (error: string, status: number) => Response.json({ error }, { status });
 
+/** Zip archives keep the names of their files as plain text. */
+const isWord = (b: Uint8Array) => ["[Content_Types].xml", "word/"].every((name) => Buffer.from(b.buffer, b.byteOffset, b.byteLength).includes(name));
+
 /** The file type from its first bytes, never from the name or the browser's claim. */
 function sniff(b: Uint8Array): { ext: string; type: string } | null {
   const starts = (...xs: number[]) => xs.every((x, i) => b[i] === x);
   if (starts(0x25, 0x50, 0x44, 0x46, 0x2d)) return { ext: "pdf", type: "application/pdf" }; // %PDF-
-  if (starts(0x50, 0x4b, 0x03, 0x04)) return { ext: "docx", type: "application/vnd.openxmlformats-officedocument.wordprocessingml.document" };
+  // A Word file is a zip with these names in it. Any other zip is refused.
+  if (starts(0x50, 0x4b, 0x03, 0x04)) return isWord(b) ? { ext: "docx", type: "application/vnd.openxmlformats-officedocument.wordprocessingml.document" } : null;
   if (!b.subarray(0, 4096).includes(0)) return { ext: "txt", type: "text/plain; charset=utf-8" };
   return null;
 }

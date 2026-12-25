@@ -34,7 +34,7 @@ export const levelA: Criterion[] = [
   { id: "3.3.1", name: "Error Identification", answer: "Supports", remarks: "Errors are shown in text and say which field is wrong. Some messages come from your browser." },
   { id: "3.3.2", name: "Labels or Instructions", answer: "Supports", remarks: "Fields have labels. Required fields are marked in the code, but not always with a visible sign." },
   { id: "3.3.7", name: "Redundant Entry", answer: "Supports", remarks: "We do not ask for the same thing twice in one task. Details from Google sign-in and your CV are filled in for you. We checked this in the code." },
-  { id: "4.1.2", name: "Name, Role, Value", answer: "Supports", remarks: "Controls have a name, a role and a state in the code. An automated scan found no problems. The changes of 23 and 24 December 2026 have not been tried with a screen reader." },
+  { id: "4.1.2", name: "Name, Role, Value", answer: "Supports", remarks: "Controls have a name, a role and a state in the code. An automated scan found no problems. The changes of 23 to 25 December 2026 have not been tried with a screen reader." },
 ];
 
 export const levelAA: Criterion[] = [
@@ -61,5 +61,5 @@ export const levelAA: Criterion[] = [
   { id: "3.3.3", name: "Error Suggestion", answer: "Supports", remarks: "Error messages say what to do next, such as choosing a role or trying again." },
   { id: "3.3.4", name: "Error Prevention (Legal, Financial, Data)", answer: "Supports", remarks: "We ask you to confirm before you hand in a test or delete saved data, and the assistant asks before it changes anything. We take no payments today. We read this in the code and did not delete real data to test it." },
   { id: "3.3.8", name: "Accessible Authentication (Minimum)", answer: "Supports", remarks: "Sign-in is one Google button, with no password or puzzle of ours. Google’s own pages were not tested." },
-  { id: "4.1.3", name: "Status Messages", answer: "Partially Supports", remarks: "Errors, progress and results are marked so that screen readers can announce them. We have not listened to the messages added or changed on 23 and 24 December 2026 with a screen reader, such as those on the coach page." },
+  { id: "4.1.3", name: "Status Messages", answer: "Partially Supports", remarks: "Errors, progress and results are marked so that screen readers can announce them. We have not listened to the messages added or changed on 23 to 25 December 2026 with a screen reader, such as those on the coach page." },
 ];

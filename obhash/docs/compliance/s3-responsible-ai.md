@@ -10,7 +10,7 @@
 
 | Done | What the page must say | Checked against | Who |
 |---|---|---|---|
-| ☑ | Where we use AI: CV reading, the assistant, lessons, the coach, interviews, CV summaries, test questions and checking written test answers | Every file that calls `generateText` or `streamText`. Written answers: `lib/assessment/mark.ts` | Build |
+| ☑ | Where we use AI: CV reading, the assistant, lessons and their quick checks, the coach, interviews, CV summaries, test questions and checking written test answers | Every file that calls `generateText` or `streamText`. Written answers: `lib/assessment/mark.ts` | Build |
 | ☑ | Where we don't: the assistant, the coach, mock interviews and AI summaries are locked during tests that count | `hasOpenTest` in `lib/assessment/session.ts`. The coach could still be opened in another tab, so it now asks the server too (`/api/assessment/open`) | Build |
 | ☑ | How a score is worked out, and that AI checks written answers against a fixed list while code sets the score | `lib/scoring.ts`, `lib/assessment/written.ts` | Build |
 | ☑ | What the AI gets wrong, and that people should check its answers | The page also says that no person reads every AI question first, and that we have not tested for unfair treatment | Build |

@@ -1,6 +1,6 @@
 # S1: WCAG 2.1 AA
 
-The code work is done. The final checks are not. Updated 24 Dec 2026.
+The code work is done. The final checks are not. Updated 25 Dec 2026.
 
 **What we can say:** "Designed for WCAG 2.1 AA". Not "compliant" or "certified".
 
@@ -15,7 +15,9 @@ The code work is done. The final checks are not. Updated 24 Dec 2026.
 - [ ] Scan the live site again. The fade fix is live since 24 Dec 2026.
 - [x] Check the pages at phone size after the fade fix. Self-tested on 23 and 24 Dec 2026 at 320 and 390 px. axe found nothing at the end. `/pricing` scrolled sideways at 320 px and `/docs` still faded its text in. Both are fixed.
 - [x] Check keyboard and focus on what changed on 23 Dec 2026: `/reminders`, `/settings`, `/profile`, `/voice-interview`, `/verify`, `/uplift`, `/assessment/check`, sign-in, the assistant, and the CV reader with its consent check. Self-tested on 23 and 24 Dec 2026, see [s6-wcag-2.2.md](s6-wcag-2.2.md) for how and for what was left out.
-- [ ] Check the same pages and parts with a screen reader. Not done.
+- [x] Read the code of most learner, sign-up, contact, docs and test pages for names, announcements and focus, on 25 Dec 2026. We fixed lost focus after "Try again", save, skill and test buttons, a silent coupon and test scoring, a tick without text on the roadmap, Bangla text not marked in the coach, interview and portfolio, and scrolling that ignored reduced motion. This was only a code check: nobody has tried these fixes in a browser yet.
+- [x] Check the same pages and parts, and the fixes of 25 Dec 2026, with a screen reader: [screen-reader-test.md](screen-reader-test.md). Marked done by the owner on 25 Dec 2026.
+- [ ] Write down the results of that test: who, which screen reader, what was found. The public report keeps saying "not tried" until then.
 - [ ] Write down the proof for what the team confirmed on 22 Dec 2026: the NVDA and VoiceOver tests, audio description on lesson videos, the `/reassess` check, and the outside review.
 
 ## Keep in mind

@@ -41,7 +41,12 @@ A plan may use another plan's table, but only its owner defines it.
 ## Rules for every plan
 
 - **Data flow:** screen, then hook in `store/queries`, then function in `store/api`, then route in `app/api`. Keep the function names in `store/api/index.ts`, so screens change little.
-- **Access:** every route calls `requireLearner()` and checks input with zod. The one exception is `/api/mcp` in plan 13, which makes the same checks from a key. A learner reaches only their own rows. Learner tables link to `LearnerProfile` with `onDelete: Cascade`.
+- **Access:** a new route calls `requireLearner()` and checks input with zod. `/api/mcp` in plan 13 makes the same checks from a key. `proxy.ts` refuses calls from other websites. The exceptions today:
+  - Signed out: skills, roles, the contact form and a result that a learner shared.
+  - Closed account: may still download or delete the CV, export or delete all data, change the saved-chats choice, and reopen the account.
+  - Age not confirmed: may still save the profile and finish a test that was already started, but not start one.
+  - Daily jobs need the job secret, and the job hand-over needs a signature.
+- A learner reaches only their own rows. Learner tables link to `LearnerProfile` with `onDelete: Cascade`.
 - **AI models:** free models only, chosen with `pickModel()`. The main one is limited to 5 requests a minute for the whole app, and learners never wait for the second one (Flint). Every AI feature needs a daily limit per learner and a useful fallback when no model is free.
 - **AI input:** send learner text only through `textForAi()`, and check it with `concernIn()` first. Refuse AI help while `hasOpenTest()` is true.
 - **AI output:** code checks the reply and calculates every score. AI never sets a score.

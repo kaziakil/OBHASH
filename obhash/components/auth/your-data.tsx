@@ -3,6 +3,7 @@
 import { useRef, useState } from "react";
 import { Button, buttonVariants } from "@/components/ui/button";
 import { Dialog, DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogTitle } from "@/components/ui/dialog";
+import { claimTab } from "@/lib/assistant/tab-data";
 import { authClient } from "@/lib/auth/client";
 import { personFileName } from "@/lib/file-name";
 import { deleteSavedProfile, setAccountClosed } from "@/lib/profile/sync";
@@ -15,15 +16,25 @@ import { useLearnerStore } from "@/store/client/learner-store";
 /** Clears what this browser keeps outside the learner store, then does a full load, so the next person starts fresh. */
 const goHome = () => {
   localStorage.removeItem("obhash-reminders"); // left by an older version
-  sessionStorage.removeItem("obhash-assistant"); // assistant chat
+  claimTab(null); // assistant chat and onboarding answers
   sessionStorage.removeItem("obhash-cv-draft"); // CV builder edits
   window.location.assign("/");
 };
 
-/** Ends the session, clears this browser's copy and goes to the home page. */
-export async function leaveAccount() {
+/** What a plain sign-out keeps: the counts and flags of an open test, which the learner can come back to, and the sign-in package's message to other tabs.
+ *  Call only after the server has deleted the data or closed the account. */
+function clearLeftovers() {
+  try {
+    for (const key of Object.keys(sessionStorage)) if (/^obhash-test-(integrity|flags)-/.test(key)) sessionStorage.removeItem(key); // set in store/queries/test-session.ts
+    localStorage.removeItem("better-auth.message");
+  } catch { /* storage is blocked, so nothing was kept */ }
+}
+
+/** Ends the session, clears this browser's copy and goes to the home page. `closed`: the account has just been closed. */
+export async function leaveAccount(closed = false) {
   await dropThisDevice(); // the next person here must not get these reminders
   await authClient.signOut().catch(() => {}); // a session left behind only leads back to the closed-account page
+  if (closed) clearLeftovers(); // after signing out, which writes the message
   useLearnerStore.getState().signOut();
   goHome();
 }
@@ -113,6 +124,7 @@ export function DeleteData() {
         if (!(await deleteSavedProfile())) return false;
         await dropThisDevice();
         useLearnerStore.getState().reset();
+        clearLeftovers();
         goHome();
         return true;
       }}
@@ -128,7 +140,7 @@ export function CloseAccount() {
       error="We couldn't close your account. Try again."
       work={async () => {
         if (!(await setAccountClosed(true))) return false;
-        await leaveAccount();
+        await leaveAccount(true);
         return true;
       }}
     />

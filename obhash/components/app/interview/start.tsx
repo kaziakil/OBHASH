@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { ChooseRoleAgain } from "@/components/app/test-being-prepared";
 import { Button, buttonVariants } from "@/components/ui/button";
+import { focusSoon } from "@/lib/focus-soon";
 import { DAILY_INTERVIEWS, INTERVIEW_LENGTH } from "@/lib/interview/shared";
 import { hasTest } from "@/lib/roles/shared";
 import { useInterviews, usePath, useRole, type InterviewRun } from "@/store/queries";
@@ -42,7 +43,7 @@ export function InterviewStart({ run, roleId, mode, children }: {
         <ul className="mt-2 list-disc space-y-1 pl-5 text-sm">
           <li>You get {INTERVIEW_LENGTH} questions, one at a time.</li>
           <li>After each answer you see which points you covered, which you missed, and one tip.</li>
-          <li>AI checks your answers and can be wrong. Leave out names and private details.</li>
+          <li>AI writes the questions for most roles and checks your answers. It can be wrong. Leave out names and private details.</li>
           <li>We save your scores, not your answers.</li>
           <li>You can start {DAILY_INTERVIEWS} interviews in 24 hours. Text, voice and video count together.</li>
           <li>You can leave at any time and continue later.</li>
@@ -72,11 +73,11 @@ export function InterviewStart({ run, roleId, mode, children }: {
       </section>
 
       <section aria-labelledby="earlier-h">
-        <h2 id="earlier-h" className="font-heading text-lg font-semibold">Earlier interviews</h2>
+        <h2 id="earlier-h" tabIndex={-1} className="outline-none font-heading text-lg font-semibold">Earlier interviews</h2>
         {list.isError ? (
           <div role="alert" className="mt-2 text-sm">
             <p>We couldn&rsquo;t load your earlier interviews.</p>
-            <Button size="sm" variant="outline" className="mt-2" onClick={() => list.refetch()}>Try again</Button>
+            <Button size="sm" variant="outline" className="mt-2" onClick={() => { void list.refetch(); focusSoon("earlier-h"); }}>Try again</Button>
           </div>
         ) : earlier.length ? (
           <ul className="mt-2 divide-y border">{earlier.map((i) => (

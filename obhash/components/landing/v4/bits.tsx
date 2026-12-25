@@ -123,6 +123,7 @@ export function Reel({ items }: { items: { label: string; text: string; link?: R
   const track = useRef<HTMLDivElement>(null);
   const [open, setOpen] = useState(0);
   const short = useShortScreen();
+  const reduce = useReducedMotion();
   const { scrollYProgress } = useScroll({ target: track, offset: ["start 20%", "end 80%"] });
   useMotionValueEvent(scrollYProgress, "change", (v) => { if (!short) setOpen(Math.min(n - 1, Math.max(0, Math.floor(v * n * 0.999)))); });
   const go = (i: number) => {
@@ -131,7 +132,7 @@ export function Reel({ items }: { items: { label: string; text: string; link?: R
     if (!el) return;
     const total = el.offsetHeight - window.innerHeight * 0.6;
     const top = el.getBoundingClientRect().top + window.scrollY - window.innerHeight * 0.2;
-    window.scrollTo({ top: top + (total * (i + 0.5)) / n, behavior: "smooth" });
+    window.scrollTo({ top: top + (total * (i + 0.5)) / n, behavior: reduce ? "auto" : "smooth" });
   };
   return (
     <div ref={track} className="reel" style={{ height: `${n * 60 + 40}vh`, position: "relative" }}>

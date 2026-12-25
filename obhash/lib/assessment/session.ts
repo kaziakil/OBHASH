@@ -179,6 +179,8 @@ export async function questionAt(id: string, n: number, req: Request): Promise<{
     }
     // Positions are assigned in order; unlocked never runs ahead of questionIds by more than one.
     if (n > s.questionIds.length) throw new HttpError(403, "Answer the current question first.");
+    // A test that was handed in keeps the questions it was scored with.
+    if (s.submittedAt) throw new HttpError(TIME_UP, "This test was already submitted.");
     const used = new Set(s.questionIds);
     const last = n === total - 1;
     const open = questions.filter((q) => !q.retired && !used.has(q.id));
@@ -186,7 +188,7 @@ export async function questionAt(id: string, n: number, req: Request): Promise<{
     const pool = readyToServe(nextUp(open, last, complete), Date.now());
     if (!pool.length) {
       const waitingSince = s.waitingSince ?? new Date();
-      if (!s.waitingSince) await db().testSession.updateMany({ where: { id: s.id, waitingSince: null }, data: { waitingSince } });
+      if (!s.waitingSince) await db().testSession.updateMany({ where: { id: s.id, submittedAt: null, waitingSince: null }, data: { waitingSince } });
       return { waiting: true, state: await stateOf({ ...s, waitingSince }, req) };
     }
     const q = pool[randomInt(pool.length)];
@@ -197,7 +199,7 @@ export async function questionAt(id: string, n: number, req: Request): Promise<{
     // Conditional on the served list and deadline being unchanged, so two requests can't both assign position n
     // and time added meanwhile (extendSession) is not overwritten.
     const { count } = await db().testSession.updateMany({
-      where: { id: s.id, questionIds: { equals: s.questionIds }, deadline: s.deadline },
+      where: { id: s.id, submittedAt: null, questionIds: { equals: s.questionIds }, deadline: s.deadline },
       data: { questionIds: [...s.questionIds, q.id], optionOrder: optionOrder as Prisma.InputJsonObject, deadline, waitingSince: null },
     });
     if (count) {

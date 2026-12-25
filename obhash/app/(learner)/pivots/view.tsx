@@ -2,7 +2,8 @@
 
 import Link from "next/link";
 import { useMemo } from "react";
-import { PageHeader } from "@/components/app/ui-bits";
+import { PAGE_TITLE_ID, PageHeader } from "@/components/app/ui-bits";
+import { focusSoon } from "@/lib/focus-soon";
 import { useMySkills } from "@/components/next-v1/use-my-skills";
 import { Button, buttonVariants } from "@/components/ui/button";
 import { useLearnerStore } from "@/store/client/learner-store";
@@ -20,7 +21,7 @@ function ResultRole({ id, onSet }: { id: string; onSet: (role: Role) => void }) 
     <li className="flex flex-wrap items-center justify-between gap-3 border bg-card p-4">
       <div>
         {role ? <h3 className="font-heading text-lg font-semibold">{role.title}</h3> : isError ? (
-          <p role="alert" className="text-sm">We couldn&rsquo;t load this role. <button type="button" onClick={() => refetch()} className="text-primary underline underline-offset-2">Try again</button></p>
+          <p role="alert" className="text-sm">We couldn&rsquo;t load this role. <button type="button" onClick={() => { void refetch(); focusSoon(PAGE_TITLE_ID); }} className="text-primary underline underline-offset-2">Try again</button></p>
         ) : <p className="text-sm text-muted-foreground">Loading…</p>}
         <HasResults />
       </div>
@@ -48,7 +49,7 @@ function RoleCard({ role, rank, isTarget, onSet }: { role: Role; rank: number; i
       <h2 className="font-heading text-lg font-semibold">{role.title}</h2>
       {resultRoles.includes(role.id) && <HasResults />}
       {roleSkills.isPending ? <p className="text-sm text-muted-foreground">Loading skills…</p> : !roleSkills.data ? (
-        <p role="alert" className="text-sm">We couldn&rsquo;t load the skills. <button type="button" onClick={() => roleSkills.refetch()} className="text-primary underline underline-offset-2">Try again</button></p>
+        <p role="alert" className="text-sm">We couldn&rsquo;t load the skills. <button type="button" onClick={() => { void roleSkills.refetch(); focusSoon(PAGE_TITLE_ID); }} className="text-primary underline underline-offset-2">Try again</button></p>
       ) : (
         <>
           <p className="text-sm text-muted-foreground">{missing.length} missing, {shared.length} shared</p>
@@ -99,7 +100,7 @@ export default function PivotsPage() {
       {!skillIds.length ? (
         <p className="text-sm">Add your skills first, and we will find the roles closest to them. <Link href="/cv" className="text-primary underline underline-offset-2">Add your CV</Link></p>
       ) : near.isError ? (
-        <p role="alert" className="text-sm">We couldn&rsquo;t load roles. <button type="button" onClick={() => near.refetch()} className="text-primary underline underline-offset-2">Try again</button></p>
+        <p role="alert" className="text-sm">We couldn&rsquo;t load roles. <button type="button" onClick={() => { void near.refetch(); focusSoon(PAGE_TITLE_ID); }} className="text-primary underline underline-offset-2">Try again</button></p>
       ) : near.isLoading ? (
         <div role="status"><p className="text-sm text-muted-foreground">Finding roles…</p></div>
       ) : near.data?.length ? (

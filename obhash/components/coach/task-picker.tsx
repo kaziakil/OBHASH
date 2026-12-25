@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import { Button, buttonVariants } from "@/components/ui/button";
+import { focusMain } from "@/components/app/compose";
 import { PageHeader } from "@/components/app/ui-bits";
 import { useHydrated, useLearnerStore } from "@/store/client/learner-store";
 import { usePath } from "@/store/queries";
@@ -22,7 +23,7 @@ export function TaskPicker({ missing }: { missing?: boolean }) {
       <>
         <PageHeader title="We can&rsquo;t load your practice tasks" />
         <p role="alert" className="mb-4 text-sm">{query.error?.message}</p>
-        <Button onClick={() => query.refetch()} disabled={query.isFetching}>Try again</Button>
+        <Button onClick={() => { void query.refetch(); focusMain(); }} disabled={query.isFetching}>Try again</Button>
       </>
     );
   }

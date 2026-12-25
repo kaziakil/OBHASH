@@ -34,7 +34,7 @@ export function CoachSide({ usage, links }: { usage: CoachUsage; links: PathLink
       <section className="border border-dashed p-3 text-xs text-muted-foreground">
         <h2 className="sr-only">Good to know</h2>
         <ul className="space-y-1.5">
-          <li>The coach can make mistakes.</li>
+          <li>The coach uses AI and can make mistakes.</li>
           <li>This chat is not saved. It is gone when you leave the page.</li>
           <li>The coach is off during every test.</li>
           <li aria-live="polite">{usage.left === null ? "AI replies are off right now. You get prepared answers." : usage.left > 0 ? `${usage.left} AI ${usage.left === 1 ? "reply" : "replies"} left today.` : "No AI replies left today. You still get prepared answers."}</li>

@@ -42,6 +42,16 @@ export function useScrollToLatest<T extends HTMLElement>(count: number, focusRef
   return ref;
 }
 
+/** For "Try again" on a page that is replaced as a whole, with its title: moves focus to the main area, which stays. */
+export function focusMain() {
+  requestAnimationFrame(() => {
+    const main = document.getElementById("main");
+    if (!main) return;
+    main.tabIndex = -1;
+    main.focus();
+  });
+}
+
 /**
  * Moves focus to the returned element when `view` changes, not on the first render.
  * For steps that replace each other: the button just pressed is gone, so keyboard focus would be lost.

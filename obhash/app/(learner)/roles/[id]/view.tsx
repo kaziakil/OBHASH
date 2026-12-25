@@ -7,10 +7,12 @@ import { ArrowDown, ArrowUp, Check, ChevronLeft, Minus, Plus, X } from "lucide-r
 import { Button } from "@/components/ui/button";
 import { OnetCredit } from "@/components/app/onet-credit";
 import { ChooseCloseRole } from "@/components/app/test-being-prepared";
+import { focusMain } from "@/components/app/compose";
 import { PageHeader, Stat } from "@/components/app/ui-bits";
 import { useMySkills } from "@/components/next-v1/use-my-skills";
 import { applySkillOrder, moveSkill } from "@/lib/roles/order";
 import { OTHER_ROLE_ID } from "@/lib/roles/shared";
+import { focusSoon } from "@/lib/focus-soon";
 import { cn } from "@/lib/utils";
 import { useLearnerStore } from "@/store/client/learner-store";
 import { useRole, useSkills } from "@/store/queries";
@@ -34,14 +36,18 @@ export default function RolePage() {
   if (role.isLoading) return <div role="status"><p className="text-sm text-muted-foreground">Loading…</p></div>;
   if (role.isError) {
     return (
+      <>
+      <PageHeader title="Role" />
       <p role="alert" className="text-sm">
-        We couldn&rsquo;t load this role. <button type="button" onClick={() => role.refetch()} className="text-primary underline underline-offset-2">Try again</button>
+        We couldn&rsquo;t load this role. <button type="button" onClick={() => { void role.refetch(); focusMain(); }} className="text-primary underline underline-offset-2">Try again</button>
       </p>
+      </>
     );
   }
   if (!role.data) {
     return (
       <div>
+        <PageHeader title="Role not found" />
         <p className="mb-3">We could not find that role.</p>
         <Link href="/roles" className="text-primary underline underline-offset-2">Back to all roles</Link>
       </div>
@@ -65,6 +71,7 @@ export default function RolePage() {
       setConfirmedSkills([...confirmedSkills, { skillId, confidence: "high", evidence: "Added by you" }]);
       setAnnounce(`${label} added to your skills`);
     }
+    focusSoon(`have-${skillId}`); // the two buttons take each other's place
   }
 
   function move(skillId: string, label: string, by: -1 | 1) {
@@ -102,8 +109,8 @@ export default function RolePage() {
       </div>
 
       <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
-        <h2 className="font-heading text-lg font-semibold">The {rows.length} skills this role needs</h2>
-        {isTarget && reordered && <Button variant="outline" size="sm" onClick={() => { setSkillOrder(r.id, null); setAnnounce("Skill order reset to the default"); }}>Reset to default order</Button>}
+        <h2 id="skills-h" tabIndex={-1} className="font-heading text-lg font-semibold outline-none">The {rows.length} skills this role needs</h2>
+        {isTarget && reordered && <Button variant="outline" size="sm" onClick={() => { setSkillOrder(r.id, null); setAnnounce("Skill order reset to the default"); setFocus(null); focusSoon("skills-h"); }}>Reset to default order</Button>}
       </div>
       <p className="mb-3 text-xs text-muted-foreground">
         Core, important and useful follow the order O*NET lists the skills for this job. It is our own grouping, not employer demand.
@@ -124,13 +131,13 @@ export default function RolePage() {
               <span className={cn("col-span-2 flex items-center gap-1 text-sm sm:col-span-1", ok ? "text-primary" : "text-muted-foreground")}>
                 {ok ? <Check className="size-4 shrink-0" aria-hidden /> : <Minus className="size-4" aria-hidden />}
                 {has ? (has.evidence === "Added by you" ? "Added by you" : has.confidence === "check" ? "On your CV, check" : "On your CV") : tested !== undefined ? `Scored ${tested}% in a test` : "Missing"}
-                {!has && <Button variant="outline" size="sm" className="ml-2 h-7" aria-label={`I have this: ${label}`} onClick={() => toggleHave(x.skillId, label)}><Plus aria-hidden />I have this</Button>}
-                {has?.evidence === "Added by you" && <Button variant="ghost" size="icon" className="ml-1 size-7" aria-label={`Remove ${label} from your skills`} onClick={() => toggleHave(x.skillId, label)}><X aria-hidden /></Button>}
+                {!has && <Button id={`have-${x.skillId}`} variant="outline" size="sm" className="ml-2 h-7" aria-label={`I have this: ${label}`} onClick={() => toggleHave(x.skillId, label)}><Plus aria-hidden />I have this</Button>}
+                {has?.evidence === "Added by you" && <Button id={`have-${x.skillId}`} variant="ghost" size="icon" className="ml-1 size-7" aria-label={`Remove ${label} from your skills`} onClick={() => toggleHave(x.skillId, label)}><X aria-hidden /></Button>}
               </span>
               {isTarget && (
                 <span className="col-span-2 flex gap-1 sm:col-span-1 sm:justify-self-end">
-                  <Button id={`move-${x.skillId}-up`} variant="outline" size="icon" aria-label={`Move ${label} up`} disabled={i === 0} onClick={() => move(x.skillId, label, -1)}><ArrowUp aria-hidden /></Button>
-                  <Button id={`move-${x.skillId}-down`} variant="outline" size="icon" aria-label={`Move ${label} down`} disabled={i === rows.length - 1} onClick={() => move(x.skillId, label, 1)}><ArrowDown aria-hidden /></Button>
+                  <Button id={`move-${x.skillId}-up`} variant="outline" size="icon" aria-label={`Move ${label} up`} disabled={i === 0} focusableWhenDisabled onClick={() => move(x.skillId, label, -1)}><ArrowUp aria-hidden /></Button>
+                  <Button id={`move-${x.skillId}-down`} variant="outline" size="icon" aria-label={`Move ${label} down`} disabled={i === rows.length - 1} focusableWhenDisabled onClick={() => move(x.skillId, label, 1)}><ArrowDown aria-hidden /></Button>
                 </span>
               )}
             </li>

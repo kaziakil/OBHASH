@@ -1,5 +1,6 @@
 import type { ReactNode } from "react";
 import { yearsText } from "@/lib/cv/summary-check";
+import { langOf } from "@/lib/utils";
 import type { CvProfile, PortfolioItem } from "@/store/types";
 
 export type Contact = { email: string; phone: string; place: string; link: string };
@@ -37,8 +38,8 @@ export function CvPreview({ cv, columns }: { cv: CvContent; columns: boolean }) 
           </ul>
         </Section>
       )}
-      {cv.certifications.length > 0 && <Section title="Certifications"><ul className="grid gap-0.5">{cv.certifications.map((c, i) => <li key={i}>{c}</li>)}</ul></Section>}
-      {cv.languages.length > 0 && <Section title="Languages"><p>{cv.languages.join(", ")}</p></Section>}
+      {cv.certifications.length > 0 && <Section title="Certifications"><ul className="grid gap-0.5">{cv.certifications.map((c, i) => <li key={i} lang={langOf(c)}>{c}</li>)}</ul></Section>}
+      {cv.languages.length > 0 && <Section title="Languages"><p lang={langOf(cv.languages.join())}>{cv.languages.join(", ")}</p></Section>}
     </>
   );
   const main = (
@@ -47,9 +48,9 @@ export function CvPreview({ cv, columns }: { cv: CvContent; columns: boolean }) 
         <Section title="Experience">
           {cv.jobs.map((j, i) => (
             <div key={i} className="break-inside-avoid">
-              <p><span className="font-medium">{j.title}</span>{j.company && `, ${j.company}`}</p>
+              <p><span lang={langOf(j.title)} className="font-medium">{j.title}</span>{j.company && <span lang={langOf(j.company)}>, {j.company}</span>}</p>
               {(j.start || j.end) && <p className="text-xs">{yearsText(j.start, j.end)}</p>}
-              {j.summary.trim() && <p className="mt-0.5 whitespace-pre-line">{j.summary}</p>}
+              {j.summary.trim() && <p lang={langOf(j.summary)} className="mt-0.5 whitespace-pre-line">{j.summary}</p>}
             </div>
           ))}
         </Section>
@@ -58,8 +59,8 @@ export function CvPreview({ cv, columns }: { cv: CvContent; columns: boolean }) 
         <Section title="Projects">
           {cv.projects.map((p) => (
             <div key={p.id} className="break-inside-avoid">
-              <p className="font-medium">{p.title}</p>
-              {p.summary && <p className="whitespace-pre-line">{p.summary}</p>}
+              <p lang={langOf(p.title)} className="font-medium">{p.title}</p>
+              {p.summary && <p lang={langOf(p.summary)} className="whitespace-pre-line">{p.summary}</p>}
               {p.url && <p className="break-all text-xs">{p.url}</p>}
             </div>
           ))}
@@ -68,7 +69,7 @@ export function CvPreview({ cv, columns }: { cv: CvContent; columns: boolean }) 
       {cv.education.length > 0 && (
         <Section title="Education">
           {cv.education.map((e, i) => (
-            <p key={i} className="break-inside-avoid"><span className="font-medium">{e.degree || e.school}</span>{e.degree && e.school && `, ${e.school}`}{e.year && ` (${e.year})`}</p>
+            <p key={i} className="break-inside-avoid"><span lang={langOf(e.degree || e.school)} className="font-medium">{e.degree || e.school}</span>{e.degree && e.school && <span lang={langOf(e.school)}>, {e.school}</span>}{e.year && ` (${e.year})`}</p>
           ))}
         </Section>
       )}
@@ -76,12 +77,12 @@ export function CvPreview({ cv, columns }: { cv: CvContent; columns: boolean }) 
   );
   return (
     <div id="cv-preview" role="region" aria-label="CV preview" className="min-w-0 wrap-anywhere border bg-white p-6 text-black print:border-0 print:p-0">
-      <h2 className="font-heading text-2xl font-semibold">{cv.name.trim() || "Your name"}</h2>
+      <h2 lang={langOf(cv.name)} className="font-heading text-2xl font-semibold">{cv.name.trim() || "Your name"}</h2>
       {cv.role && <p className="text-sm">Target role: {cv.role}</p>}
-      {contact.length > 0 && <p className="mt-1 text-sm">{contact.join(" | ")}</p>}
+      {contact.length > 0 && <p lang={langOf(contact.join())} className="mt-1 text-sm">{contact.join(" | ")}</p>}
       <hr className="my-3 border-black/30" />
       <div className="grid gap-4">
-        {cv.summary.trim() && <Section title="Summary"><p className="whitespace-pre-line">{cv.summary}</p></Section>}
+        {cv.summary.trim() && <Section title="Summary"><p lang={langOf(cv.summary)} className="whitespace-pre-line">{cv.summary}</p></Section>}
         {columns
           ? <div className="grid gap-6 sm:grid-cols-[1fr_2fr] print:grid-cols-[1fr_2fr]"><div className="grid min-w-0 content-start gap-4">{side}</div><div className="grid min-w-0 content-start gap-4">{main}</div></div>
           : <>{side}{main}</>}

@@ -232,7 +232,7 @@ export function Part2({ paused, onToggle }: { paused: boolean; onToggle: () => v
             </p>
             <div data-reveal style={{ width: "100%", maxWidth: 860, boxSizing: "border-box", background: "#0a0a0a", color: "#fafafa", borderRadius: 12, padding: "10px 10px 10px 22px", display: "flex", justifyContent: "space-between", alignItems: "center", gap: 16, flexWrap: "wrap" }}>
               <span style={{ fontSize: 15 }}>All the essentials to go from CV to a test score</span>
-              <motion.span whileHover={{ y: -2 }} whileTap={{ scale: 0.96 }} tabIndex={-1} style={{ display: "inline-flex" }}><a className="btn btn-w" href="#gap" onClick={(e) => { e.preventDefault(); document.getElementById("gap")?.scrollIntoView({ behavior: "smooth" }); }} style={{ height: 32, fontSize: 14 }}>Discover features</a></motion.span>
+              <motion.span whileHover={{ y: -2 }} whileTap={{ scale: 0.96 }} tabIndex={-1} style={{ display: "inline-flex" }}><a className="btn btn-w" href="#gap" onClick={(e) => { e.preventDefault(); document.getElementById("gap")?.scrollIntoView({ behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" }); }} style={{ height: 32, fontSize: 14 }}>Discover features</a></motion.span>
             </div>
           </div>
         </div>

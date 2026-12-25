@@ -39,7 +39,7 @@ The OBHASH web app, its database, sign-in, file storage, AI requests, daily jobs
 | CC6 Secrets | Secrets are only in the environment settings. Each run looks for them in the code | ✅ | `scripts/soc2-evidence.mjs` |
 | CC7 Input and limits | Input is checked and limited in size. Costly routes have a limit per minute | 🟡 The limit is light: each server counts for itself | `lib/request.ts` |
 | CC7 Logs | Errors are logged by type, without CV, chat or profile text | ✅ | Log review of 23 Dec 2026 |
-| CC7 Alerts | Someone is told when a job fails or errors rise | ❌ | None yet |
+| CC7 Alerts | Someone is told when a job fails or errors rise | 🟡 Both are built, but off until the email settings are on Vercel and this is released. Rising errors: once a day, one email if a fifth or more of a feature's AI requests failed (at least 10), or of our own emails (at least 3). Other server errors are only noted in the logs | `lib/job-alert.ts`, `lib/error-alert.ts`, `instrumentation.ts`, `npm run check:job-alert`, `npm run check:error-alert`. See "Alerts for failed jobs" |
 | CC7 Incidents | Written plan | 🟡 Never practised | Policy 3, S2 record 2 |
 | CC7 Weak packages | Checked on every run. Update proposals every week | 🟡 Built, but off for the same reason as CC4 | `_.github/dependabot.yml` |
 | CC8 Changes | Type check, lint and our own tests run on every change | 🟡 GitHub does not yet block a change that fails | Policy 2 |
@@ -67,7 +67,7 @@ For everyone who works on OBHASH, from 23 Dec 2026. The project owner approves e
 3. Database changes are migration files. Make a Neon backup branch first. `prisma.config.ts` stops risky commands on a database that is not local.
 4. Never test with real learner data.
 5. If a release breaks something, go back to the last good one in Vercel, then fix it.
-6. Fix critical weak packages in 7 days and high ones in 30. Accept one only with a reason and an end date in `scripts/soc2-evidence.mjs`.
+6. Fix critical weak packages in 7 days, high ones in 30 and medium ones in 90. Fix low ones, and take normal updates, at least every 3 months, with the review. Accept one only with a reason and an end date in `scripts/soc2-evidence.mjs`.
 
 ### 3. Incidents
 
@@ -138,21 +138,34 @@ Reviewed on 23 Dec 2026. Details of a weakness are not written here.
 | Test questions and answers become known, so a score proves less | High | Partly fixed. The project owner decides on the rest |
 | AI companies may keep or train on what we send | High | Known, see S2 (G13) |
 | Changes reach `main` without a check or a second reader | Medium | Checks are built. Turn on branch protection |
-| A fault or attack goes unnoticed | Medium | Open. Alerts |
+| A fault or attack goes unnoticed | Medium | Partly fixed. Emails for failed jobs and rising errors are built. Switch them on |
 | Someone uses up our AI credit or shared AI limit | Medium | Limits per person and minute. Set a spending limit at the supplier |
 | Scripts written inside pages are allowed by our content policy | Medium | Accepted for now, because the pages are built ahead of time. Review with [S5](s5-owasp-asvs.md) |
 | Weak packages in developer tools | Low | Two are accepted until 23 Mar 2027, with reasons in each record |
 
+## Alerts for failed jobs
+
+When a job in `vercel.json` fails, the team gets one short email for that run: the job's name, the time and the error type. It holds no personal data and no error message. The email is tried twice at most, 4 seconds each, after the job has answered.
+
+What it can't tell us:
+
+- **A job that never starts, or is stopped at its 60-second limit, sends nothing.** Look at the cron jobs on Vercel once a week.
+- **`questions`** hides most of its own errors. It only sends an email when it could work on no role at all. That can also happen when another server is at work.
+- **`links`** and **`import-jobs`** don't send an email for a dead link or one bad advert.
+- **`reminders`** runs every hour, so a long fault can send up to 24 emails a day.
+- The email can get lost. `EmailLog` keeps a row for each try, unless the database is down.
+
 ## Open
 
-Only a person can do these:
+Only a person can do these. [Owner steps](owner-steps.md) says where to click:
 
 - [ ] Turn on two-step sign-in for GitHub, Vercel, Neon, Google and the domain account
 - [ ] Write the access lists for those accounts, in private notes, and remove access nobody needs
-- [ ] Protect `main` and `develop` on GitHub: a pull request and a passing "checks" run. Both were off on 23 Dec 2026
+- [ ] Protect `main` and `develop` on GitHub with a pull request. The automatic checks are off by the owner's decision, so don't require them
 - [ ] Turn on GitHub's secret scanning and Dependabot alerts, or confirm that they are on
 - [ ] Confirm in Neon which ways to sign in are on. We only use Google
-- [ ] Set a spending limit for AI, and alerts for failed jobs and errors
+- [ ] Set a spending limit for AI
+- [ ] Switch on the emails for failed jobs and rising errors: set `RESEND_API_KEY`, `ALERT_EMAIL_TO` and `ALERT_EMAIL_FROM` on Vercel and release. The contact alert uses the same settings
 - [ ] Do the restore test and the breach practice
 - [ ] Collect supplier contracts and security reports (S2, G13)
 - [ ] Name a backup for the project owner and fill the roles in the breach plan

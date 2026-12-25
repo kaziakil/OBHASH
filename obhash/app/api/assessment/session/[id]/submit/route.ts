@@ -7,8 +7,10 @@ import { readJson } from "@/lib/request";
 // Pages opened before the webcam value was dropped still send it; it is left out here.
 export const maxDuration = 120; // marking (RUN_MS in lib/assessment/mark.ts), and then the first lessons (lib/path/write.ts)
 
+/** Cut instead of refused: a wrong count must never stop a learner from handing in a test. */
+const count = z.number().int().min(0).transform((n) => Math.min(n, 9_999));
 const bodySchema = z.object({
-  integrity: z.object({ tabSwitches: z.number().int().min(0), pastes: z.number().int().min(0) }),
+  integrity: z.object({ tabSwitches: count, pastes: count }),
 });
 
 export async function POST(req: Request, ctx: RouteContext<"/api/assessment/session/[id]/submit">) {

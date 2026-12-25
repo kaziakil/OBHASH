@@ -29,11 +29,11 @@
    "options": [
     "Pull the pipe out and then check the flow",
     "Keep the mud weight and increase the drilling speed",
-    "Control the influx and increase the mud weight",
+    "Shut in the well, then circulate heavier mud",
     "Stop the pumps and wait for the gas to clear itself"
    ],
    "answerIndex": 2,
-   "explanation": "Raising mud weight restores hydrostatic overbalance and keeps formation gas from entering the well.",
+   "explanation": "Shutting in the well stops the gas from coming in. Heavier mud then restores the overbalance and keeps it out.",
    "points": 1
   },
   {

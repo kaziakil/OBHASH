@@ -11,6 +11,7 @@ import { PAGE_TITLE_ID } from "@/components/app/ui-bits";
 import { Button } from "@/components/ui/button";
 import { Textarea } from "@/components/ui/textarea";
 import { focusSoon } from "@/lib/focus-soon";
+import { langOf } from "@/lib/utils";
 import { MAX_ANSWER } from "@/lib/interview/shared";
 import type { InterviewRun } from "@/store/queries";
 import type { InterviewDelivery } from "@/store/types";
@@ -84,7 +85,7 @@ export function InterviewConversation({ run, draft, placeholder, children, under
             <motion.li key={i.n} {...itemMotion} className="space-y-2">
               <Bubble who="Recruiter">{i.prompt}</Bubble>
               <Bubble who="You" align="right">
-                {i.given ? <p className="whitespace-pre-wrap break-words">{i.given.text}</p> : <p className="text-muted-foreground">You answered this before. We do not save answers.</p>}
+                {i.given ? <p lang={langOf(i.given.text)} className="whitespace-pre-wrap break-words">{i.given.text}</p> : <p className="text-muted-foreground">You answered this before. We do not save answers.</p>}
                 <DeliveryFacts delivery={i.turn?.delivery ?? i.given?.delivery} />
                 {underAnswer?.(i.n)}
               </Bubble>

@@ -6,10 +6,12 @@ import { useRouter } from "next/navigation";
 import { ClipboardPaste, EyeOff, Lock } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
 import { Button, buttonVariants } from "@/components/ui/button";
+import { focusMain } from "@/components/app/compose";
 import { PageHeader } from "@/components/app/ui-bits";
 import { ChooseRoleAgain, TestBeingPrepared } from "@/components/app/test-being-prepared";
 import { useHydrated, useLearnerStore } from "@/store/client/learner-store";
 import { DURATION_MINUTES, EXTEND_MINUTES, FORM_SIZE } from "@/lib/assessment/plan";
+import { AiTestNote } from "@/components/app/ai-test-note";
 import { BeingMarked } from "@/components/app/being-marked";
 import { WebcamOptIn } from "@/components/app/webcam-check";
 import { TestCheckFailed } from "@/components/reassess/reassess-test";
@@ -48,7 +50,7 @@ export default function IntegrityCheckPage() {
   if (!hydrated || !targetRoleId || !confirmedSkills.length) return null;
   // An old baseline may have to be taken again, or that new test may be running: wait, so that "Done" never shows first.
   if (role.isLoading || waiting.loading || (waiting.old && openTest.isLoading && !openTest.errorUpdateCount)) return <div role="status"><p className="text-sm text-muted-foreground">Loading…</p></div>;
-  if (role.isError) return <p role="alert" className="text-sm">We couldn&rsquo;t load your role. <button type="button" onClick={() => role.refetch()} className="text-primary underline underline-offset-2">Try again</button></p>;
+  if (role.isError) return <p role="alert" className="text-sm">We couldn&rsquo;t load your role. <button type="button" onClick={() => { void role.refetch(); focusMain(); }} className="text-primary underline underline-offset-2">Try again</button></p>;
   if (role.data === null) return <ChooseRoleAgain />;
   if (waiting.A || waiting.B) return <BeingMarked eyebrow={role.data?.title} again={!waiting.B && !!baseline && !waiting.retake} />;
   if (waiting.old && !reassessment && !resume && !waiting.retake && (openTest.data === undefined || !waiting.known)) return <TestCheckFailed eyebrow={role.data?.title} />;
@@ -100,6 +102,7 @@ export default function IntegrityCheckPage() {
       <p className="mt-6 text-sm">
         <strong>Time:</strong> the test has {FORM_SIZE.A} questions, takes about {DURATION_MINUTES} minutes, and the clock starts when you do. When {EXTEND_MINUTES} minutes are left you can add {EXTEND_MINUTES} more, as often as you need.
       </p>
+      <AiTestNote />
       <div className="mt-4 flex flex-wrap items-center gap-3">
         <Button size="lg" onClick={start} disabled={starting}>{resume ? (openTest.data?.timeUp ? "Hand in my answers" : "Continue your test") : "I understand, start the test"}</Button>
         <span className="text-sm text-muted-foreground">After the test you will see every signal we recorded.</span>

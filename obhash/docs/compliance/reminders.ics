@@ -1,0 +1,116 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//OBHASH//Compliance reminders//EN
+CALSCALE:GREGORIAN
+BEGIN:VEVENT
+UID:obhash-compliance-monthly
+DTSTAMP:20261225T000000Z
+DTSTART;VALUE=DATE:20270101
+DTEND;VALUE=DATE:20270102
+RRULE:FREQ=MONTHLY;BYMONTHDAY=1
+SUMMARY:Monthly security checks
+DESCRIPTION:Run "npm run evidence:soc2" and commit the file.\nRead the we
+ ek's update proposals and failed runs.\nMake a backup branch.\nCheck tha
+ t the scheduled jobs in vercel.json ran.\nSteps: docs/compliance/s9-soc-
+ 2.md
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Monthly security checks
+TRIGGER:PT9H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:obhash-compliance-review-1
+DTSTAMP:20261225T000000Z
+DTSTART;VALUE=DATE:20270323
+DTEND;VALUE=DATE:20270324
+SUMMARY:Security review: access\, risks\, controls\, packages
+DESCRIPTION:Do the access review and the risk review. Compare the control
+ s with the real system. Review accepted packages.\nWrite the date\, role
+  and result in the log in docs/compliance/s9-soc-2.md
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Security review: access\, risks\, controls\, packages
+TRIGGER:-P6DT15H
+END:VALARM
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Security review: access\, risks\, controls\, packages
+TRIGGER:PT9H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:obhash-compliance-restore-breach
+DTSTAMP:20261225T000000Z
+DTSTART;VALUE=DATE:20270323
+DTEND;VALUE=DATE:20270324
+SUMMARY:Last day: first restore test and first breach practice
+DESCRIPTION:Both must be done by today. Start two weeks before.\nWrite th
+ e results in the log in docs/compliance/s9-soc-2.md
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Last day: first restore test and first breach practice
+TRIGGER:-P13DT15H
+END:VALARM
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Last day: first restore test and first breach practice
+TRIGGER:-P6DT15H
+END:VALARM
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Last day: first restore test and first breach practice
+TRIGGER:PT9H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:obhash-compliance-period-end
+DTSTAMP:20261225T000000Z
+DTSTART;VALUE=DATE:20270622
+DTEND;VALUE=DATE:20270623
+SUMMARY:End of the SOC 2 period and second review
+DESCRIPTION:Decide what worked and what did not\, write the result\, and 
+ start the next period.\nLog: docs/compliance/s9-soc-2.md
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:End of the SOC 2 period and second review
+TRIGGER:-P6DT15H
+END:VALARM
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:End of the SOC 2 period and second review
+TRIGGER:PT9H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:obhash-compliance-security-txt
+DTSTAMP:20261225T000000Z
+DTSTART;VALUE=DATE:20271031
+DTEND;VALUE=DATE:20271101
+SUMMARY:Last day: renew security.txt
+DESCRIPTION:The file expires on 30 Nov 2027. Check that the contact form 
+ works and /security is still true. Move EXPIRES in lib/security-txt.ts t
+ o less than a year ahead\, and release.\nSteps: docs/compliance/s4-secur
+ ity-page.md
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Last day: renew security.txt
+TRIGGER:-P13DT15H
+END:VALARM
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Last day: renew security.txt
+TRIGGER:-P6DT15H
+END:VALARM
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Last day: renew security.txt
+TRIGGER:PT9H
+END:VALARM
+END:VEVENT
+END:VCALENDAR

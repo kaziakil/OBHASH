@@ -232,7 +232,7 @@ export function Assistant({ className, onClose, variant = "panel" }: { className
     requestAnimationFrame(focusTalk); // after the dialog is gone, which moves focus too
   }
 
-  useEffect(() => { list.current?.scrollTo({ top: list.current.scrollHeight, behavior: "smooth" }); }, [messages, status]);
+  useEffect(() => { list.current?.scrollTo({ top: list.current.scrollHeight, behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" }); }, [messages, status]);
 
   // Tests are taken alone: no assistant on assessment pages.
   if (isExamRoute(pathname)) return null;
@@ -471,7 +471,7 @@ export function Assistant({ className, onClose, variant = "panel" }: { className
             {errorText(error)}
             {/* Not after an action: sending the question again could offer the same action twice. */}
             {!last?.parts.some((p) => p.type.startsWith("tool-")) && <button type="button" onClick={() => { focusTalk(); void regenerate(); }} className="ml-2 underline">Try again</button>}
-            <button type="button" onClick={clearError} className="ml-2 underline">Dismiss</button>
+            <button type="button" onClick={() => { focusTalk(); clearError(); }} className="ml-2 underline">Dismiss</button>
           </div>
         )}
        </div>
@@ -503,7 +503,8 @@ export function Assistant({ className, onClose, variant = "panel" }: { className
               <Square className="size-3.5 fill-current" aria-hidden />
             </button>
           ) : (
-            <button type="submit" disabled={!length || tooLong} aria-label="Send" className={cn("flex shrink-0 items-center justify-center rounded-full bg-primary text-primary-foreground hover:bg-[color-mix(in_oklab,var(--primary),black_15%)] disabled:bg-muted disabled:text-muted-foreground", full ? "size-10" : "size-8")}>
+            /* Not `disabled`: it takes the place of "Stop", which can hold the keyboard focus. submit() ignores an empty text. */
+            <button type="submit" aria-disabled={!length || tooLong} aria-label="Send" className={cn("flex shrink-0 items-center justify-center rounded-full bg-primary text-primary-foreground hover:bg-[color-mix(in_oklab,var(--primary),black_15%)] aria-disabled:bg-muted aria-disabled:text-muted-foreground", full ? "size-10" : "size-8")}>
               <ArrowUp className="size-4" strokeWidth={2.5} aria-hidden />
             </button>
           )}
@@ -561,7 +562,7 @@ function ThinkingLine() {
   const word = i < 0 ? "Reading your message" : MOODS[i];
   return (
     <div className="flex items-center gap-1.5 text-xs text-muted-foreground" role="status">
-      <span className="size-1.5 animate-pulse rounded-full bg-primary" aria-hidden />
+      <span className="size-1.5 motion-safe:animate-pulse rounded-full bg-primary" aria-hidden />
       {/* The changing words are only for show: read out, they would interrupt every 1.6 seconds. */}
       <p className="sr-only">Working on a reply</p>
       <span key={word} aria-hidden className="animate-in slide-in-from-bottom-1 duration-300 motion-reduce:animate-none">{word}…</span>

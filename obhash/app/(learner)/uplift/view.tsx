@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { useMemo } from "react";
+import { focusMain } from "@/components/app/compose";
 import { PageHeader, Stat } from "@/components/app/ui-bits";
 import { ShareResult } from "@/components/uplift/share-result";
 import { BeingMarked } from "@/components/app/being-marked";
@@ -32,7 +33,7 @@ export default function UpliftPage() {
         <PageHeader title="Your uplift report" />
         <div role="alert" className="border border-destructive p-4 text-sm">
           <p>We couldn&apos;t load your report. Check your connection and try again.</p>
-          <Button className="mt-3" onClick={() => void report.refetch()} disabled={report.isFetching}>{report.isFetching ? "Trying…" : "Try again"}</Button>
+          <Button className="mt-3" onClick={() => { void report.refetch(); focusMain(); }} disabled={report.isFetching}>{report.isFetching ? "Trying…" : "Try again"}</Button>
         </div>
       </div>
     );

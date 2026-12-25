@@ -4,11 +4,12 @@ Open tasks only. The link has the details. When a task is done, tick it in its m
 
 ## Do next
 
-1. Release `develop`
+1. Let Claude read the [last 19 lessons](#first-read-by-claude)
 2. Try the newest fixes in Chrome, best before the release. [QA plan](qa-test-plan.md#built-on-25-dec-2026)
-3. Decide about AI capacity
-4. Try reminders on real devices
-5. Do the [AI tasks at the bottom](#needs-real-ai-calls-do-last), then switch on result sharing
+3. Release `develop`
+4. Decide about AI capacity
+5. Try reminders on real devices
+6. Do the [AI tasks at the bottom](#needs-real-ai-calls-do-last), then switch on result sharing
 
 ## Release
 
@@ -18,17 +19,30 @@ Open tasks only. The link has the details. When a task is done, tick it in its m
 - [ ] Switch on result sharing, once the AI's marks are compared with a person's. [Plan 7](static-features/07-public-result-page.md)
 - [ ] Email alert for contact messages: built, and a test email arrived. Add the three settings on Vercel, release, then send a test report. [S4](../compliance/s4-security-page.md#good-to-know)
 
+## First read by Claude
+
+Mostly done on 25 Dec 2026: the self-harm text, 5 risky roles and Customer Support. [Results](ai-content-check.md)
+
+- [ ] Read the other 19 of the 24 Junior Data Analyst lessons (about 20,000 tokens). [Lessons](../../data/lessons/junior-data-analyst.json)
+
 ## Check by a person
 
-- [ ] Read the 24 Junior Data Analyst lessons, their 48 quick-check questions and the list of allowed skills. [Plan 1](static-features/01-learning-path.md)
-- [ ] Read the 47 new learning links, found by AI, and the terms of `opentextbc.ca`. [Plan 1](static-features/01-learning-path.md#links)
-- [ ] Read the interview questions of 10 roles (2 done). [Plan 3](static-features/03-text-interview.md)
-- [ ] Read the 16 rewritten Customer Support questions, above all 10 and 11. [Questions](../../data/questions/customer-support-specialist.json)
-- [ ] Read a sample of the 765 questions with new answer options, and the doubtful ones. [Question writing](../content/question-writing.md#to-check-by-a-person)
-- [ ] Health, safety, legal and electrical questions: ask someone who does the job. [Question writing](../content/question-writing.md)
+No paid AI needed: people do this. Start after Claude's first read, and look first at what it flagged.
+
+**Before the release**
+
+- [ ] Self-harm reply and word lists: ask someone with safeguarding experience, and a Bangla speaker for the patterns added on 25 Dec 2026. [Code](../../lib/ai/safety.ts)
+- [ ] Health, safety, legal and electrical questions: ask someone who does the job. Start with nurse question `onet-29-1141-00-15` and the 12 doubtful questions. Claude read 5 roles and found no unsafe answer. [Question writing](../content/question-writing.md#to-check-by-a-person)
+- [ ] Junior Data Analyst: read 5 of the 24 lessons with their quick checks, and the list of allowed skills. Read the rest only if you find mistakes. [Plan 1](static-features/01-learning-path.md)
+- [ ] Customer Support: read questions 10 and 11. Claude read all 20 and found no mistake. [Questions](../../data/questions/customer-support-specialist.json)
+
+**Later, a little at a time**
+
+- [ ] Open the 47 new learning links, found by AI, and read the terms of `opentextbc.ca`. [Plan 1](static-features/01-learning-path.md#links)
+- [ ] Read the interview questions of the 8 roles left (2 of 10 done). [Plan 3](static-features/03-text-interview.md)
+- [ ] Read 20 of the 765 questions with new answer options. Read more only if you find mistakes. [Question writing](../content/question-writing.md#to-check-by-a-person)
 - [ ] Role search: have a Bangla speaker review the test answers and local words. [Code](../../lib/roles/local-words.ts)
-- [ ] Self-harm reply and word lists: ask someone with safeguarding experience. [Code](../../lib/ai/safety.ts)
-- [ ] Check the benchmarks against their sources before the pitch. [Business model](../business/business-model.md)
+- [ ] Check the benchmarks against their sources, before the pitch. [Business model](../business/business-model.md)
 
 ## Test in the app
 
@@ -53,26 +67,45 @@ Open tasks only. The link has the details. When a task is done, tick it in its m
 
 ## Compliance and security
 
+The build work was finished on 25 Dec 2026, but nothing is released. What is left needs the owner, a lawyer, a tester or a date. [Owner steps](../compliance/owner-steps.md) says where to click and how long it takes.
+
+**Owner, in the account settings**
+
+- [ ] **2 minutes, today:** in Vercel, Team Settings > Data Preferences, turn off sharing data for AI training
+- [ ] Two-step sign-in and access lists for all accounts. [S9](../compliance/s9-soc-2.md)
+- [ ] Neon: only Google sign-in, our own Google client, trusted domains. This also settles the 8 supplier rows of the security check. [S5](../compliance/s5-owasp-asvs.md#result-for-each-requirement-25-dec-2026)
+- [ ] GitHub: protect `main` and `develop`, turn on secret scanning and Dependabot alerts
+- [ ] AI spending limit, and the three email settings on Vercel. They switch on the alerts for contact messages, failed jobs and rising errors
+- [ ] Import [reminders.ics](../compliance/reminders.ics) into a calendar: monthly checks, 23 Mar, 22 Jun and `security.txt`
+
+**Owner, decisions and contracts**
+
 - [ ] **Biggest risk:** choose AI providers that don't train on our data. [S2](../compliance/s2-gdpr.md#still-to-do)
 - [ ] Data agreements and security reports from suppliers. [S2](../compliance/s2-gdpr.md#still-to-do), [S9](../compliance/s9-soc-2.md)
-- [ ] Erasing from the real BigQuery, and the daily job's own start. [AI logging](../technical/ai-logging-plan.md)
-- [ ] Legal review of privacy, consent and ages 16 and 17. [S2](../compliance/s2-gdpr.md#still-to-do)
-- [ ] Finish the review of collected fields, the export and the cookie list. [S2](../compliance/s2-gdpr.md#still-to-do)
-- [ ] Delete old test sessions and webcam values. [S2](../compliance/s2-gdpr.md#still-to-do)
-- [ ] Add the registered name and address. [S2](../compliance/s2-gdpr.md#still-to-do)
-- [ ] Name backups, a score reviewer and the breach roles. [S2](../compliance/s2-gdpr.md#still-to-do), [S4](../compliance/s4-security-page.md), [S9](../compliance/s9-soc-2.md)
-- [ ] Two-step sign-in and access lists for all accounts. [S9](../compliance/s9-soc-2.md)
-- [ ] Rename `_.github` back to `.github`, or say why the automatic checks are off. [S9](../compliance/s9-soc-2.md)
-- [ ] GitHub: protect `main` and `develop`, turn on secret scanning and Dependabot. [S9](../compliance/s9-soc-2.md)
-- [ ] Neon: only Google sign-in, our own Google client, trusted domains. [Google sign-in](../technical/database-schema.md#google-sign-in)
-- [ ] AI spending limit, and alerts for failed jobs. [S9](../compliance/s9-soc-2.md)
+- [ ] Registered name and address. Backup people, a score reviewer and the breach roles. [S2](../compliance/s2-gdpr.md#still-to-do)
+- [ ] What "Delete my CV and data" should also remove on the server: the sign-in account and contact messages stay today. [S2](../compliance/s2-gdpr.md)
+- [ ] Sign-out (V7.4.1): accept that a copied cookie works for 1 more minute (it was 5), or ask Neon on every call. [S5](../compliance/s5-owasp-asvs.md)
+- [ ] Delete old test sessions and webcam values from the live database. [S2](../compliance/s2-gdpr.md#still-to-do)
+
+**Lawyer**
+
+- [ ] Privacy, consent, and ages 16 and 17. [S2](../compliance/s2-gdpr.md#still-to-do)
+- [ ] What the EU AI Act asks of us. Our own checks are done. [S8](../compliance/s8-eu-ai-act.md)
+
+**Test by a person**
+
+- [ ] Before the release: Google sign-in, sign-out and one full test. `proxy.ts` is new and covers every API call. Signed-in pages, saving and CV files passed in Chrome on 25 Dec 2026. [Code](../../proxy.ts)
+- [ ] Cookies: compare their names and lifetimes with the list, in Chrome's Application tab. Local and session storage matched on 25 Dec 2026. [S2](../compliance/s2-gdpr.md)
+- [ ] Screen reader test, marked done by the owner on 25 Dec 2026: write down who did it, with which screen reader, and what was found. [Test](../compliance/screen-reader-test.md)
+- [ ] Have a person check the 70 security results. [S5](../compliance/s5-owasp-asvs.md)
+
+**After the release, or on a date**
+
+- [ ] Accessibility scan of the live site. The changed pages had no findings locally on 25 Dec 2026. [S1](../compliance/s1-wcag-2.1.md)
 - [ ] Send a test security report. [S4](../compliance/s4-security-page.md)
-- [ ] Calendar: renew `security.txt` by 31 Oct 2027, plus the monthly and 3-month checks. [S4](../compliance/s4-security-page.md), [S9](../compliance/s9-soc-2.md)
-- [ ] Finish the security check against OWASP ASVS level 1. A first code review is done. [S5](../compliance/s5-owasp-asvs.md)
-- [ ] Restore test and breach practice. [S9](../compliance/s9-soc-2.md)
-- [ ] Finish the SOC 2 period on 22 Jun 2027 and write the result. [S9](../compliance/s9-soc-2.md)
-- [ ] Accessibility: scan the live site, test with a screen reader, write down the proof. [S1](../compliance/s1-wcag-2.1.md), [S7](../compliance/s7-accessibility-report.md)
-- [ ] EU AI Act: finish our own checks, then ask a lawyer what applies. [S8](../compliance/s8-eu-ai-act.md)
+- [ ] Erasing from the real BigQuery, and the daily job's own start. [AI logging](../technical/ai-logging-plan.md)
+- [ ] By 23 Mar 2027: restore test and breach practice. [S9](../compliance/s9-soc-2.md)
+- [ ] 22 Jun 2027: finish the SOC 2 period and write the result. [S9](../compliance/s9-soc-2.md)
 - [ ] Ongoing: update `/responsible-ai` when a model or the scoring changes. [S3](../compliance/s3-responsible-ai.md)
 
 ## Decide

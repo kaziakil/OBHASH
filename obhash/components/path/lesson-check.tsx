@@ -31,7 +31,7 @@ export function LessonCheck({ lesson, beforeSend, onPassed }: { lesson: PathModu
     <section className="max-w-prose space-y-4 border bg-card p-4" aria-labelledby={`${id}-h`}>
       <div>
         <h4 id={`${id}-h`} tabIndex={-1} data-lesson-check={lesson.id} className="scroll-mt-4 text-sm font-semibold outline-none">Quick check</h4>
-        <p className="text-xs text-muted-foreground">Answer {quiz.length === 1 ? "this question" : `these ${quiz.length} questions`} to finish the {lesson.kind === "Lesson" ? "lesson" : "task"}. You can try as often as you like. It does not change your test score.</p>
+        <p className="text-xs text-muted-foreground">Answer {quiz.length === 1 ? "this question" : `these ${quiz.length} questions`} to finish the {lesson.kind === "Lesson" ? "lesson" : "task"}. You can try as often as you like. It does not change your test score. AI wrote these questions, so one can be wrong.</p>
       </div>
       {quiz.map((q, i) => (
         <fieldset key={q.prompt} className="space-y-2">
@@ -47,7 +47,7 @@ export function LessonCheck({ lesson, beforeSend, onPassed }: { lesson: PathModu
         </fieldset>
       ))}
       <div className="flex flex-wrap items-center gap-3">
-        <Button size="sm" disabled={!all || check.isPending} onClick={send}>{check.isPending ? "Checking…" : "Check my answers"}</Button>
+        <Button size="sm" disabled={!all || check.isPending} focusableWhenDisabled onClick={send}>{check.isPending ? "Checking…" : "Check my answers"}</Button>
         <p role="status" className="text-xs text-muted-foreground">{!all ? "Choose an answer for every question." : wrong > 0 ? `${wrong} ${wrong === 1 ? "answer is" : "answers are"} not right yet.` : ""}</p>
       </div>
       {check.isError && <p role="alert" className="text-sm text-destructive">{check.error.message}</p>}

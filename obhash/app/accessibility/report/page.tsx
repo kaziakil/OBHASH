@@ -33,12 +33,12 @@ function Criteria({ level, rows }: { level: string; rows: Criterion[] }) {
 // Keep this page honest: self-assessed, and no "compliant", "certified" or "conformant". Update it after each big release.
 export default function AccessibilityReport() {
   return (
-    <SimplePage eyebrow="Accessibility" title="Accessibility report" intro="How we do on each check of WCAG 2.2 at levels A and AA, including what is not good enough yet." updated="24 December 2026">
+    <SimplePage eyebrow="Accessibility" title="Accessibility report" intro="How we do on each check of WCAG 2.2 at levels A and AA, including what is not good enough yet." updated="25 December 2026">
       <h2>About this report</h2>
       <p><strong>This report is self-assessed.</strong> We tested the product and wrote the answers ourselves. Nobody outside OBHASH has checked them.</p>
       <ul>
         <li><strong>Product:</strong> OBHASH SkillBridge, version 0.1.0</li>
-        <li><strong>Report date:</strong> 24 December 2026</li>
+        <li><strong>Report date:</strong> 25 December 2026</li>
         <li><strong>Description:</strong> a website that compares your CV with a job, helps you learn the missing skills, and tests you without AI. The report covers the public pages and the signed-in pages.</li>
         <li><strong>Contact:</strong> our <Link href="/contact">contact page</Link>. You do not need an account.</li>
         <li><strong>Standard:</strong> <a href="https://www.w3.org/TR/WCAG22/">Web Content Accessibility Guidelines (WCAG) 2.2</a>, levels A and AA. We did not assess level AAA.</li>
@@ -60,7 +60,7 @@ export default function AccessibilityReport() {
       <ul>
         <li>The JAWS screen reader and voice control.</li>
         <li>Real phones. Phone widths were a narrow window on a computer.</li>
-        <li>Any screen reader on the changes we made on 23 and 24 December 2026.</li>
+        <li>Any screen reader on the changes we made on 23 to 25 December 2026.</li>
         <li>Lesson pages on other websites, beyond the captions and audio description of their videos.</li>
         <li>Pop-ups for deleting data and closing an account, and a shared result page with a real result.</li>
       </ul>

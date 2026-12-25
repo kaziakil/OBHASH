@@ -154,14 +154,14 @@ function Assessment({ visit, startOver }: { visit: number; startOver: (visit: nu
           </>)}
 
           <div className="mt-6 flex flex-wrap items-center gap-2">
-            <Button variant="outline" onClick={() => void t.goTo(index - 1)} disabled={index === 0 || t.busy || scoring}>Previous</Button>
+            <Button variant="outline" onClick={() => void t.goTo(index - 1)} disabled={index === 0 || t.busy || scoring} focusableWhenDisabled={index > 0}>Previous</Button>
             {q && !waiting && (
               <Button variant="ghost" onClick={t.toggleFlag} aria-pressed={t.flagged.includes(index)}>
                 <Flag aria-hidden />{t.flagged.includes(index) ? "Flagged for review" : "Flag for review"}
               </Button>
             )}
             {!last ? (
-              <Button className="ml-auto" onClick={() => void t.next()} disabled={waiting || t.busy || scoring}>{!paused && String(t.answer ?? "").trim() === "" ? "Skip to next question" : "Next question"}</Button>
+              <Button className="ml-auto" onClick={() => void t.next()} disabled={waiting || t.busy || scoring} focusableWhenDisabled>{!paused && String(t.answer ?? "").trim() === "" ? "Skip to next question" : "Next question"}</Button>
             ) : (
               <Button className="ml-auto" onClick={() => setConfirm(true)} disabled={waiting || scoring}>Submit test</Button>
             )}
@@ -212,9 +212,10 @@ function Assessment({ visit, startOver }: { visit: number; startOver: (visit: nu
             </DialogDescription>
           </DialogHeader>
           {t.error && <p role="alert" className="text-sm text-destructive">{t.error}</p>}
+          <p role="status" className="sr-only">{scoring ? "Scoring your test" : ""}</p>
           <DialogFooter>
             <Button variant="outline" onClick={() => setConfirm(false)}>Keep working</Button>
-            <Button onClick={() => void t.submit()} disabled={scoring}>{scoring ? "Scoring…" : "Submit now"}</Button>
+            <Button onClick={() => void t.submit()} disabled={scoring} focusableWhenDisabled>{scoring ? "Scoring…" : "Submit now"}</Button>
           </DialogFooter>
         </DialogContent>
       </Dialog>

@@ -6,7 +6,9 @@ import { ExternalLink } from "lucide-react";
 import { LessonCard } from "@/components/path/lesson-card";
 import { NotOnPath, weeksOf, WritingStatus } from "@/components/path/path-status";
 import { Button, buttonVariants } from "@/components/ui/button";
-import { PageHeader, Stat } from "@/components/app/ui-bits";
+import { focusMain } from "@/components/app/compose";
+import { PAGE_TITLE_ID, PageHeader, Stat } from "@/components/app/ui-bits";
+import { focusSoon } from "@/lib/focus-soon";
 import { planWeeks } from "@/lib/path/next-step";
 import { GAP_UNDER } from "@/lib/scoring";
 import { useHydrated, useLearnerStore } from "@/store/client/learner-store";
@@ -37,7 +39,7 @@ export default function PathPage() {
       <>
         <PageHeader title="We can't open your path right now" />
         <p role="alert" className="mb-4 text-sm">{query.error?.message}</p>
-        <Button onClick={() => query.refetch()} disabled={query.isFetching}>Try again</Button>
+        <Button onClick={() => { void query.refetch(); focusMain(); }} disabled={query.isFetching}>Try again</Button>
       </>
     );
   }
@@ -104,7 +106,7 @@ export default function PathPage() {
       {hadOldPath && (
         <div className="mb-4 flex flex-wrap items-center justify-between gap-3 border bg-card p-4 text-sm">
           <p>Your learning path is new. The old modules are gone, so this one starts from zero. Your test results are safe.</p>
-          <Button size="sm" variant="outline" onClick={dismissOldPath}>OK</Button>
+          <Button size="sm" variant="outline" onClick={() => { dismissOldPath(); focusSoon(PAGE_TITLE_ID); }}>OK</Button>
         </div>
       )}
       <WritingStatus path={path} />

@@ -16,7 +16,7 @@ import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
 import { MAX_MESSAGES, MAX_TEXT, TRY_WORDS, type Ask } from "@/lib/coach/level";
 import { textOf, type CoachMessage } from "@/lib/coach/message";
-import { cn } from "@/lib/utils";
+import { cn, langOf } from "@/lib/utils";
 import type { AssistLevel, CoachTask } from "@/store/types";
 
 const levelName: Record<AssistLevel, string> = { question: "Question", hint: "Hint", explain: "Explanation" };
@@ -82,7 +82,7 @@ export function CoachChat({ task, onFailed }: { task: CoachTask; onFailed: () =>
                 {messages.map((m) => {
                   const text = textOf(m), info = m.metadata;
                   if (!text) return null;
-                  if (m.role === "user") return <Bubble key={m.id} mine><p className="whitespace-pre-wrap break-words">{text}</p></Bubble>;
+                  if (m.role === "user") return <Bubble key={m.id} mine><p lang={langOf(text)} className="whitespace-pre-wrap break-words">{text}</p></Bubble>;
                   return (
                     <Bubble key={m.id} label={info?.kind === "coach" ? levelName[info.level] : undefined} prepared={info?.kind === "coach" && info.prepared}>
                       {info?.kind === "safe" ? <AssistantMarkdown text={text} /> : <LessonText text={text} />}
@@ -93,7 +93,7 @@ export function CoachChat({ task, onFailed }: { task: CoachTask; onFailed: () =>
               {busy && !partial && <li className="text-sm text-muted-foreground">The coach is writing…</li>}
             </ol>
             {/* Read out once, when the reply is complete */}
-            <p role="status" className="sr-only">{busy ? "The coach is writing." : !error && partial ? `Coach: ${textOf(last)}` : ""}</p>
+            <p role="status" lang={busy ? undefined : langOf(last ? textOf(last) : "")} className="sr-only">{busy ? "The coach is writing." : !error && partial ? `Coach: ${textOf(last)}` : ""}</p>
             {!busy && !error && last?.metadata?.kind === "coach" && last.metadata.prepared && last.metadata.level === "question" && !!usage.left && (
               <p className="mx-4 mb-4 text-sm"><button type="button" onClick={() => void regenerate()} className="text-primary underline underline-offset-2">Send my answer to the AI again</button></p>
             )}
@@ -108,9 +108,9 @@ export function CoachChat({ task, onFailed }: { task: CoachTask; onFailed: () =>
               <Label htmlFor="msg" className="mb-2">Your answer</Label>
               <Textarea ref={input} id="msg" rows={4} maxLength={MAX_TEXT} value={draft} onChange={(e) => setDraft(e.target.value)} onKeyDown={sendOnCtrlEnter(send)} aria-keyshortcuts="Control+Enter Meta+Enter" aria-describedby="msg-help" placeholder="Write in your own words. A first try is enough." />
               <div className="mt-2 flex flex-wrap gap-2">
-                <Button variant="outline" disabled={busy} onClick={() => ask("hint", "Give me a hint.")}>Give me a hint</Button>
-                <Button variant="outline" disabled={busy || !canExplain} aria-describedby={canExplain ? undefined : "msg-help"} onClick={() => ask("explain", "Explain it to me.")}>Explain it</Button>
-                <span className="ml-auto flex items-center gap-3"><span className="hidden sm:inline"><ShortcutHint /></span><Button onClick={send} disabled={busy || !draft.trim()}>Send</Button></span>
+                <Button variant="outline" disabled={busy} focusableWhenDisabled onClick={() => ask("hint", "Give me a hint.")}>Give me a hint</Button>
+                <Button variant="outline" disabled={busy || !canExplain} focusableWhenDisabled={busy} aria-describedby={canExplain ? undefined : "msg-help"} onClick={() => ask("explain", "Explain it to me.")}>Explain it</Button>
+                <span className="ml-auto flex items-center gap-3"><span className="hidden sm:inline"><ShortcutHint /></span><Button onClick={send} disabled={busy || !draft.trim()} focusableWhenDisabled={busy}>Send</Button></span>
               </div>
               <p id="msg-help" className="mt-2 text-xs text-muted-foreground">
                 {canExplain ? "Leave out private details, such as phone numbers." : `Try an answer first: "Explain it" opens after an answer of ${TRY_WORDS} words or more. Leave out private details.`}

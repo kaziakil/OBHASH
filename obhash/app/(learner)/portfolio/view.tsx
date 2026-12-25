@@ -10,6 +10,7 @@ import { SkillChip } from "@/components/next-v1/skill-chip";
 import { useMySkills } from "@/components/next-v1/use-my-skills";
 import { Button, buttonVariants } from "@/components/ui/button";
 import { focusSoon } from "@/lib/focus-soon";
+import { langOf } from "@/lib/utils";
 import { NewerVersionError } from "@/store/api";
 import { useLearnerStore } from "@/store/client/learner-store";
 import { usePortfolio, usePortfolioActions } from "@/store/queries";
@@ -84,7 +85,7 @@ export default function PortfolioPage() {
       {isError && !data && (
         <div role="alert" className="border bg-card p-6">
           <p className="text-sm">{error.message}</p>
-          <Button className="mt-3" variant="outline" aria-disabled={isFetching} onClick={() => void refetch()}>{isFetching ? "Trying again…" : "Try again"}</Button>
+          <Button className="mt-3" variant="outline" aria-disabled={isFetching} onClick={() => { void refetch(); focusSoon(PAGE_TITLE_ID); }}>{isFetching ? "Trying again…" : "Try again"}</Button>
         </div>
       )}
 
@@ -102,9 +103,9 @@ export default function PortfolioPage() {
         <Presence>
           {(data ?? []).map((p) => (
             <motion.li key={p.id} {...itemMotion} className="flex min-w-0 flex-col gap-2 border bg-card p-4">
-              <h2 className="wrap-anywhere font-heading font-semibold">{p.title}</h2>
+              <h2 lang={langOf(p.title)} className="wrap-anywhere font-heading font-semibold">{p.title}</h2>
               <p className="text-xs text-muted-foreground">{dayText(p.date)} · Added by you</p>
-              {p.summary && <p className="whitespace-pre-line break-words text-sm text-muted-foreground">{p.summary}</p>}
+              {p.summary && <p lang={langOf(p.summary)} className="whitespace-pre-line break-words text-sm text-muted-foreground">{p.summary}</p>}
               {p.skills.length + p.otherSkills.length > 0 && (
                 <ul aria-label="Skills" className="flex flex-wrap gap-1.5">
                   {p.skills.map((id) => <li key={id} className="min-w-0 max-w-full"><SkillChip>{mine.name(id)}</SkillChip></li>)}

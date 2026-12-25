@@ -9,6 +9,7 @@ import { Badge } from "@/components/ui/badge";
 import { Button, buttonVariants } from "@/components/ui/button";
 import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
+import { focusSoon } from "@/lib/focus-soon";
 import { useStudyTime } from "@/lib/use-study-time";
 import type { CheckComing } from "@/lib/path/quiz";
 import { cn } from "@/lib/utils";
@@ -61,7 +62,7 @@ export function LessonCard({ lesson: m, startOpen }: { lesson: PathModule & Chec
             </span>
           </button>
         </h3>
-        <Button size="sm" variant={isDone ? "secondary" : "default"} aria-pressed={needsCheck ? undefined : isDone} disabled={save.isPending} onClick={() => (needsCheck ? goToCheck() : toggleDone())}>
+        <Button size="sm" variant={isDone ? "secondary" : "default"} aria-pressed={needsCheck ? undefined : isDone} disabled={save.isPending} focusableWhenDisabled onClick={() => (needsCheck ? goToCheck() : toggleDone())}>
           {isDone ? "Done" : needsCheck ? "Quick check" : "Mark done"}<span className="sr-only">: {m.title}</span>
         </Button>
       </div>
@@ -87,18 +88,18 @@ export function LessonCard({ lesson: m, startOpen }: { lesson: PathModule & Chec
         <div className="max-w-prose space-y-2">
           <Label htmlFor={`${id}-r`}>What did you learn? (optional)</Label>
           <Textarea id={`${id}-r`} rows={2} maxLength={1000} value={text} onChange={(e) => setDraft(e.target.value)} placeholder="Two or three sentences in your own words" />
-          <Button size="sm" variant="outline" disabled={!unsaved || save.isPending} onClick={() => save.mutate({ lessonId: m.id, reflection: text.trim() }, { onSuccess: () => setDraft(null) })}>
+          <Button size="sm" variant="outline" disabled={!unsaved || save.isPending} focusableWhenDisabled onClick={() => save.mutate({ lessonId: m.id, reflection: text.trim() }, { onSuccess: () => setDraft(null) })}>
             {m.reflection && !unsaved ? "Saved" : "Save"}<span className="sr-only"> your note on {m.title}</span>
           </Button>
           {/* Again at the end, so a reader does not have to scroll back up */}
-          {!isDone && !needsCheck && <Button size="sm" className="ml-2" disabled={save.isPending} onClick={() => toggleDone(true)}>Mark done<span className="sr-only">: {m.title}</span></Button>}
+          {!isDone && !needsCheck && <Button size="sm" className="ml-2" disabled={save.isPending} focusableWhenDisabled onClick={() => toggleDone(true)}>Mark done<span className="sr-only">: {m.title}</span></Button>}
         </div>
         {!isDone && !m.quiz && m.checkComing && <p className="max-w-prose text-xs text-muted-foreground">Its quick check is being written. You don&rsquo;t have to wait: you can mark this {m.kind === "Lesson" ? "lesson" : "task"} done without it.</p>}
         {needsCheck && <LessonCheck lesson={m} beforeSend={() => { if (unsaved) save.mutate({ lessonId: m.id, reflection: text.trim() }, { onSuccess: () => setDraft(null) }); }} onPassed={() => { setChosen(null); toNext(); }} />}
         <div className="border-t pt-3 text-xs text-muted-foreground" aria-live="polite">
-          {m.reported ? <p>Thank you. You reported a problem with this lesson.</p> : (
+          {m.reported ? <p id={`${id}-sent`} tabIndex={-1} className="outline-none">Thank you. You reported a problem with this lesson.</p> : (
             <p>Is something wrong or unclear here?{" "}
-              <button type="button" disabled={report.isPending} onClick={() => report.mutate(m.id)} className="text-primary underline underline-offset-2">Report a problem<span className="sr-only"> with {m.title}</span></button>
+              <button type="button" aria-disabled={report.isPending} onClick={() => { if (!report.isPending) report.mutate(m.id, { onSuccess: () => focusSoon(`${id}-sent`) }); }} className="text-primary underline underline-offset-2">Report a problem<span className="sr-only"> with {m.title}</span></button>
             </p>
           )}
           {report.isError && <p role="alert" className="text-destructive">{report.error.message}</p>}

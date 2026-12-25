@@ -96,6 +96,7 @@ export function Roadmap({ modules, skillNames, hasBaseline, unlocked, hasReasses
                       {m.title}
                       {/* Grey on the green tint is below 4.5:1, so finished modules use a darker tone. */}
                       <span className={cn("ml-1", ms === "done" ? "text-foreground/80" : "text-muted-foreground")}>· {m.minutes} min</span>
+                      {ms === "done" && <span className="sr-only">, done</span>}
                     </Link>
                   );
                 })}

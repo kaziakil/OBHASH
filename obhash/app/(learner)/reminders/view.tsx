@@ -3,7 +3,8 @@
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import Link from "next/link";
 import { useState } from "react";
-import { PageHeader } from "@/components/app/ui-bits";
+import { PAGE_TITLE_ID, PageHeader } from "@/components/app/ui-bits";
+import { focusSoon } from "@/lib/focus-soon";
 import { Button } from "@/components/ui/button";
 import { Label } from "@/components/ui/label";
 import { Switch } from "@/components/ui/switch";
@@ -70,6 +71,7 @@ export default function RemindersPage() {
     const device = await addThisDevice(data!.publicKey!);
     if (device === "blocked") { setProblem("Your browser is blocking notifications. Allow them for this site in your browser settings, then try again."); return ""; }
     await save(device);
+    focusSoon("rm-on"); // "Add this browser" goes away
     return "Reminders are on in this browser.";
   }, "We couldn't turn on reminders in this browser. Try again.");
   const turnOff = () => act(async () => {
@@ -96,7 +98,7 @@ export default function RemindersPage() {
         isError ? (
           <div className="border bg-card p-4">
             <p role="alert" className="text-sm text-destructive">We couldn&apos;t load your reminders.</p>
-            <Button className="mt-3" variant="outline" onClick={() => void refetch()}>Try again</Button>
+            <Button className="mt-3" variant="outline" onClick={() => { void refetch(); focusSoon(PAGE_TITLE_ID); }}>Try again</Button>
           </div>
         ) : <p role="status" className="text-sm text-muted-foreground">Loading your reminders…</p>
       ) : (
@@ -142,7 +144,7 @@ export default function RemindersPage() {
               </select>
               <p id="rm-time-hint" className="text-xs text-muted-foreground">In your local time. It can arrive up to an hour and a half later.</p>
             </div>
-            {changed && <Button className="mt-4" aria-disabled={busy} disabled={!choice.days.length} onClick={() => void act(async () => { await save(); return "Saved."; }, "We couldn't save your changes. Try again.")}>Save changes</Button>}
+            {changed && <Button className="mt-4" aria-disabled={busy} disabled={!choice.days.length} onClick={() => void act(async () => { await save(); focusSoon("rm-time"); return "Saved."; }, "We couldn't save your changes. Try again.")}>Save changes</Button>}
           </fieldset>}
 
           {data.schedule && (

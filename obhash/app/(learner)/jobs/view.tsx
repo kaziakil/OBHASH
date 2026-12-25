@@ -4,7 +4,8 @@ import Link from "next/link";
 import { useMemo, useState } from "react";
 import { ExternalLink } from "lucide-react";
 import { itemMotion, motion, Presence } from "@/components/app/motion";
-import { PageHeader } from "@/components/app/ui-bits";
+import { PAGE_TITLE_ID, PageHeader } from "@/components/app/ui-bits";
+import { focusSoon } from "@/lib/focus-soon";
 import { SkillChip } from "@/components/next-v1/skill-chip";
 import { useMySkills } from "@/components/next-v1/use-my-skills";
 import { Button, buttonVariants } from "@/components/ui/button";
@@ -77,7 +78,7 @@ export default function JobsPage() {
         {jobs.isLoading ? "Loading jobs…" : jobs.isSuccess ? `${list.length || "No"} ${list.length === 1 ? "job" : "jobs"}` : ""}
       </p>
       {jobs.isError && (
-        <p role="alert" className="text-sm">We couldn&rsquo;t load jobs. <button type="button" onClick={() => jobs.refetch()} className="text-primary underline underline-offset-2">Try again</button></p>
+        <p role="alert" className="text-sm">We couldn&rsquo;t load jobs. <button type="button" onClick={() => { void jobs.refetch(); focusSoon(PAGE_TITLE_ID); }} className="text-primary underline underline-offset-2">Try again</button></p>
       )}
       {jobs.isSuccess && list.length === 0 && (
         <div className="border bg-card p-4 text-sm">
@@ -85,7 +86,7 @@ export default function JobsPage() {
           {ranked.length > 0 ? (
             <>
               <p className="mt-1 text-muted-foreground">No advert fits these filters. There are few adverts for some roles.</p>
-              <Button variant="outline" size="sm" className="mt-3" onClick={() => { setLocation("all"); setOnlyRole(false); }}>Show all jobs</Button>
+              <Button variant="outline" size="sm" className="mt-3" onClick={() => { setLocation("all"); setOnlyRole(false); focusSoon("jb-loc"); }}>Show all jobs</Button>
             </>
           ) : (
             <p className="mt-1 text-muted-foreground">We look for new adverts once a day. Until then, <Link href="/path" className="text-primary underline underline-offset-4">continue your learning path</Link>.</p>
@@ -95,11 +96,11 @@ export default function JobsPage() {
 
       <ul className="grid grid-cols-[minmax(0,1fr)] gap-3">
         <Presence>
-        {list.slice(0, shown).map(({ job, matched, missing, pct }) => (
+        {list.slice(0, shown).map(({ job, matched, missing, pct }, i) => (
           <motion.li key={job.id} {...itemMotion} className="border bg-card p-4">
             <div className="flex items-start justify-between gap-3">
               <div className="min-w-0">
-                <h2 className="font-heading font-semibold wrap-anywhere">{job.title}</h2>
+                <h2 id={`job-${i}`} tabIndex={-1} className="font-heading font-semibold wrap-anywhere outline-none">{job.title}</h2>
                 <p className="text-sm text-muted-foreground wrap-anywhere">{job.company} · {job.location} · posted <time dateTime={job.postedAt}>{day(job.postedAt)}</time></p>
               </div>
               <div className="shrink-0 text-right">
@@ -129,7 +130,7 @@ export default function JobsPage() {
         ))}
         </Presence>
       </ul>
-      {list.length > shown && <Button variant="outline" className="mt-4" onClick={() => setShown(shown + PAGE)}>Show more jobs</Button>}
+      {list.length > shown && <Button variant="outline" className="mt-4" onClick={() => { setShown(shown + PAGE); focusSoon(`job-${shown}`); }}>Show more jobs</Button>}
     </div>
   );
 }
