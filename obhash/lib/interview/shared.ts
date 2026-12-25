@@ -10,4 +10,4 @@ export const POINTS_EACH = 4;
 /** Longest answer, in characters */
 export const MAX_ANSWER = 2_000;
 /** Interviews a learner can start in 24 hours, in any mode */
-export const DAILY_INTERVIEWS = 2;
+export const DAILY_INTERVIEWS = 4;

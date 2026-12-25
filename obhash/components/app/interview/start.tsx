@@ -62,7 +62,7 @@ export function InterviewStart({ run, roleId, mode, children }: {
               )}
             </div>
             {nextStartAt && (
-              <p className="mt-3 text-sm">You can start {DAILY_INTERVIEWS} interviews in 24 hours, and you have used both. You can start the next one after {when(nextStartAt, true)}.<PathMeanwhile roleId={roleId} /></p>
+              <p className="mt-3 text-sm">You can start {DAILY_INTERVIEWS} interviews in 24 hours, and you have used all of them. You can start the next one after {when(nextStartAt, true)}.<PathMeanwhile roleId={roleId} /></p>
             )}
           </>
         )}

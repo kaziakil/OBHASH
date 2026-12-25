@@ -74,10 +74,10 @@ test("an unfinished interview goes on at the next question, without the old answ
   expect(api.sent(START)).toHaveLength(0);
 });
 
-test("after two interviews in 24 hours it says when the next one can start", async ({ page, api }) => {
+test("after the last interview in 24 hours it says when the next one can start", async ({ page, api }) => {
   api.on(LIST, { json: { interviews: [], nextStartAt: new Date(Date.now() + 3_600_000).toISOString() } });
   await open(page, "/interview");
-  await expect(seen(page, /you have used both\. You can start the next one after/)).toBeVisible();
+  await expect(seen(page, /you have used all of them\. You can start the next one after/)).toBeVisible();
   await expect(button(page, "Start interview")).toHaveCount(0);
   await expect(link(page, "learning path")).toHaveAttribute("href", "/path");
 });

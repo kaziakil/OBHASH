@@ -147,9 +147,10 @@ test("nobody can read, answer or list another learner's interview", async () => 
   assert.deepEqual((await row(id)).turns, {});
 });
 
-test("a third interview within 24 hours is refused, in any mode, with the time of the next one", async () => {
+test("a fifth interview within 24 hours is refused, in any mode, with the time of the next one", async () => {
   await person("limit");
   const first = (await begin("text")).body, second = (await begin("voice")).body;
+  for (const mode of ["video", "video"]) assert.equal((await begin(mode)).status, 200);
   const { status, body } = await begin("video");
   const next = new Date((await row(first.id)).startedAt.getTime() + DAY).toISOString();
   assert.deepEqual([status, body.nextStartAt], [429, next]);
@@ -160,7 +161,7 @@ test("a third interview within 24 hours is refused, in any mode, with the time o
   await db.interviewSession.update({ where: { id: first.id }, data: { startedAt: new Date(Date.now() - DAY - 60_000) } });
   assert.equal((await begin("video")).status, 200);
   const { interviews } = (await call(list)).body;
-  assert.deepEqual([interviews.length, interviews[1].id, interviews[2].id], [3, second.id, first.id], "newest first");
+  assert.deepEqual([interviews.length, interviews[3].id, interviews[4].id], [5, second.id, first.id], "newest first");
 });
 
 test("the list shows how far each interview is", async () => {

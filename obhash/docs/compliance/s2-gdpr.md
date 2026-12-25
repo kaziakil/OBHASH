@@ -107,7 +107,7 @@ How to read the table, unless a row says otherwise:
 | Roles the learner was first to start a test for (`RoleStart`) | Limit new tests to 3 a day | Interest | Rows older than a day go at the next new role |
 | Lesson progress: finished lessons, checks passed, time open, what they wrote, reports (`LessonProgress`) | Learning path | Service | |
 | Coach use for each task: highest help, tries, messages on the last day (`CoachUse`). Never the words | Show help used, limit messages | Service | |
-| Mock interviews: role, mode, questions, points covered, score, dates, speaking counts (`InterviewSession`). Never the answers or feedback | Show the result, limit to 2 in 24 hours | Service | |
+| Mock interviews: role, mode, questions, points covered, score, dates, speaking counts (`InterviewSession`). Never the answers or feedback | Show the result, limit to 4 in 24 hours | Service | |
 | Work samples: title, summary, skills, link, date (`PortfolioItem`) | Portfolio and CV builder | Service | |
 | Uplift report: scores, dates, window changes, pastes, skill match (`UpliftReport`). Sharing is off, so no public link exists | Show progress | Service | |
 | Study reminders: days, time, time zone, next date (`Reminder`), and each browser's push address and keys (`PushDevice`). Only if turned on | Send reminders | Service | Sent encrypted through the browser maker's push service. The export leaves out the keys. Deleted when turned off or with the profile; a browser that is gone is removed at the next send |

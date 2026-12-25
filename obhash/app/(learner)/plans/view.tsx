@@ -9,6 +9,7 @@ import { Label } from "@/components/ui/label";
 import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
 import { useOrders } from "@/store/queries";
+import { DAILY_INTERVIEWS } from "@/lib/interview/shared";
 
 // TODO move to store/data
 const PASS_PRICE = 499;
@@ -25,7 +26,7 @@ const COMPARE: [string, string, string, string][] = [
   ["Planned price", "Free", `${taka(499)} once`, `${taka(299)} / month or ${taka(1999)} / year`],
   ["Target roles", "One", "One", "Up to 3"],
   ["Coach, AI replies a day", "20", "20", "20"],
-  ["Mock interviews in 24 hours", "2", "2", "2"],
+  ["Mock interviews in 24 hours", `${DAILY_INTERVIEWS}`, `${DAILY_INTERVIEWS}`, `${DAILY_INTERVIEWS}`],
   ["Re-assessment", "—", "One AI-free re-assessment", "Included"],
   ["Uplift report", "—", "Yes", "Yes"],
 ];
@@ -89,7 +90,7 @@ export default function PlansPage() {
             <Feature>CV gap analysis for one role</Feature>
             <Feature>Baseline assessment and learning path</Feature>
             <Feature>Coach, 20 AI replies a day</Feature>
-            <Feature>2 mock interviews in 24 hours</Feature>
+            <Feature>{DAILY_INTERVIEWS} mock interviews in 24 hours</Feature>
           </ul>
           <p className="mt-auto text-sm text-muted-foreground">Included in your plan</p>
         </article>

@@ -57,9 +57,11 @@ test("nobody can read or answer another learner's interview", async () => {
   assert.equal((await I.listInterviews(karim)).interviews.length, 0);
 });
 
-test("two interviews in 24 hours, text and voice together", async () => {
+test("four interviews in 24 hours, in all modes together", async () => {
   await I.startInterview(nadia, ROLE, "text");
   await I.startInterview(nadia, ROLE, "voice");
+  await I.startInterview(nadia, ROLE, "video");
+  await I.startInterview(nadia, ROLE, "video");
   await assert.rejects(I.startInterview(nadia, ROLE, "video"), refused(429));
   await I.startInterview(karim, ROLE, "text"); // the limit is for each learner
   await db.interviewSession.updateMany({ data: { startedAt: new Date(Date.now() - 25 * 3_600_000) } });

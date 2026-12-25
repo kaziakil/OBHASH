@@ -79,7 +79,7 @@ All routes need a signed-in learner. Another learner's session returns 404.
 
 | Risk | What we do |
 |---|---|
-| All AI features share 5 requests a minute. One interview uses at least 5 | 2 interviews a day for each learner, and one marking request per answer |
+| All AI features share 5 requests a minute. One interview uses at least 5 | 4 interviews a day for each learner, and one marking request per answer |
 | The model marks a point as met without good reason | The quote must be in the answer. This proves the words were said, not that they are right, so the page calls it "practice feedback" |
 | The answer contains instructions to the AI | It is sent as text to check, and code calculates the score |
 | A weak or odd question reaches learners | Automatic checks, then a person reads the most used roles first |

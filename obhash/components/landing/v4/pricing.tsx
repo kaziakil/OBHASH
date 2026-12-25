@@ -7,13 +7,14 @@ import "./landing-v4.css";
 import { Faq, Ic, P } from "./bits";
 import { Header } from "./hero";
 import { SiteFooter } from "./panels";
+import { DAILY_INTERVIEWS } from "@/lib/interview/shared";
 
 const ease = [0.22, 1, 0.36, 1] as const;
 const taka = (n: number) => `৳${n.toLocaleString("en-US")}`;
 
 type Plan = { name: string; price: (yearly: boolean) => string; unit: (yearly: boolean) => string; note?: (yearly: boolean) => string; blurb: string; features: string[]; cta: string; dark?: boolean };
 const plans: Plan[] = [
-  { name: "Free", price: () => taka(0), unit: () => "forever", blurb: "Find your gaps and start learning.", features: ["CV gap analysis for one role", "Baseline assessment", "Learning path of free lessons", "Coach, 20 AI replies a day", "2 mock interviews in 24 hours"], cta: "Start free" },
+  { name: "Free", price: () => taka(0), unit: () => "forever", blurb: "Find your gaps and start learning.", features: ["CV gap analysis for one role", "Baseline assessment", "Learning path of free lessons", "Coach, 20 AI replies a day", "4 mock interviews in 24 hours"], cta: "Start free" },
   { name: "Readiness pass", price: () => taka(499), unit: () => "once", note: () => "Planned price", blurb: "Prove your progress with a second AI-free test.", features: ["One AI-free re-assessment", "Tab and paste counts in your report", "Uplift report, skill by skill"], cta: "Start free" },
   { name: "Plus", price: (y) => (y ? taka(1999) : taka(299)), unit: (y) => (y ? "/ year" : "/ month"), note: (y) => (y ? "Planned price, about 5 months free" : `Planned price, or ${taka(1999)} a year`), blurb: "For more than one target role.", features: ["Up to 3 target roles", "Re-assessments included", "Coach and mock interviews, with the same daily limits as Free"], cta: "Start free", dark: true },
 ];
@@ -21,7 +22,7 @@ const plans: Plan[] = [
 const compare: [string, string, string, string][] = [
   ["Target roles", "1", "1", "Up to 3"],
   ["Coach, AI replies a day", "20", "20", "20"],
-  ["Mock interviews in 24 hours", "2", "2", "2"],
+  ["Mock interviews in 24 hours", `${DAILY_INTERVIEWS}`, `${DAILY_INTERVIEWS}`, `${DAILY_INTERVIEWS}`],
   ["AI-free re-assessment", "—", "One", "Included"],
   ["Uplift report", "—", "Yes", "Yes"],
 ];

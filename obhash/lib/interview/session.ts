@@ -37,7 +37,7 @@ const turnsOf = (s: Pick<Row, "turns">) => (s.turns ?? {}) as Turns;
 
 /** The learner has used up today's interviews. `nextStartAt`: when the next one can start */
 class DailyLimitError extends HttpError {
-  constructor(readonly nextStartAt: string) { super(429, `You can start ${DAILY_INTERVIEWS} interviews in 24 hours. You have started both.`); }
+  constructor(readonly nextStartAt: string) { super(429, `You can start ${DAILY_INTERVIEWS} interviews in 24 hours. You have started all of them.`); }
 }
 
 /** No model was free, or its reply could not be used. The AI limit counts the last minute, so the page waits that long. */
