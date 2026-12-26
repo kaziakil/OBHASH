@@ -55,8 +55,13 @@ test("a learner with a CV keeps some skills, checks the details and lands in the
   await expect(page.getByText("Step 1 of 3")).toBeVisible();
   await page.getByLabel("CV file", { exact: true }).setInputFiles({ name: "cv.txt", mimeType: "text/plain", buffer: Buffer.from(CV_TEXT) });
   await expect(button(page, "Remove file")).toBeVisible();
-  await expect(button(page, "Read my CV")).toBeDisabled(); // not before consent
+  const keep = page.getByRole("checkbox", { name: "Also keep my file" });
+  await expect(page.getByRole("checkbox", { name: /^I agree/ })).toBeChecked(); // both start ticked in onboarding
+  await expect(keep).toBeChecked();
+  await page.getByRole("checkbox", { name: /^I agree/ }).uncheck();
+  await expect(button(page, "Read my CV")).toBeDisabled(); // not without consent
   await agree(page);
+  await keep.uncheck();
   await button(page, "Read my CV").click();
 
   await expect(heading(page, "We found 3 skills")).toBeFocused();

@@ -61,7 +61,7 @@ Run each path from a clean state.
 | # | Do | Expect |
 |---|---|---|
 | A3.1 | Land on step 1. | "Start with your CV", "Step 1 of 3", bar one-third full. |
-| A3.2 | Choose "Upload a file" and pick the PDF. | File name with a remove button. "Read my CV" is enabled. |
+| A3.2 | Choose "Upload a file" and pick the PDF. | File name with a remove button. "I agree" and "Also keep my file" are already ticked. "Read my CV" is enabled. |
 | A3.3 | Click "Read my CV". | "Reading your CV…", then "Finding your skills…". Nothing else moves. |
 | A3.4 | Wait. | "We found N skills", each with a confidence label. Over 20 s with no message: Flow. |
 | A3.5 | Untick two skills. | "Keep N-2 skills and continue". |

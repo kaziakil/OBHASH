@@ -50,7 +50,7 @@ Until then, we erase everything by hand on request, normally within one month.
 | # | What we need | Article | Status | What works | What is left | Who |
 |---|---|---|---|---|---|---|
 | G1 | A legal basis for each use | 6 | 🟡 | First draft in the records and on the privacy page | Legal check, above all of chats saved by default | Expert |
-| G2 | Clear consent, easy to withdraw | 7 | 🟡 | Consent is dated, versioned and checked on the server. Keeping the file is a separate box, not ticked, recorded with date and version. "Delete CV data" withdraws consent | Someone who never finishes sign-up has no lasting record. Check the text | Build, Expert |
+| G2 | Clear consent, easy to withdraw | 7 | 🟡 | Consent is dated, versioned and checked on the server. Keeping the file is a separate box, recorded with date and version. In onboarding both boxes start ticked, which GDPR does not accept as consent (recital 32); on `/cv` they start unticked. "Delete CV data" withdraws consent | Someone who never finishes sign-up has no lasting record. Check the text | Build, Expert |
 | G3 | Rules for minors | 8 | 🟡 | The server refuses profile saving, tests, the assistant and CV use until the person says they are 16 or older | It is only their word. Check the rules for ages 16 and 17 | Expert |
 | G4 | Care for sensitive data | 9 | 🟡 | We ask people to leave it out, and a filter removes labelled lines before AI gets the text | Details without a label can still reach an AI company. Check the rule and filter | Expert |
 | G5 | A complete privacy notice | 13, 14 | 🟡 | Covers legal basis, rights, time limits, transfers, complaints and AI training | Add the registered name and address, name the AI companies, legal review | Team, Expert |

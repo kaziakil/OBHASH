@@ -24,16 +24,19 @@ export type CvReadResult = { skills: FoundSkill[]; name: string; education: stri
 export function CvReader({
   onResult,
   footer,
+  ticked = false,
 }: {
   onResult: (r: CvReadResult) => void;
   /** Extra controls next to "Read my CV", e.g. "I don't have a CV" */
   footer?: React.ReactNode;
+  /** Both boxes (read my CV, keep my file) start ticked. Onboarding only. */
+  ticked?: boolean;
 }) {
   const [mode, setMode] = useState<"file" | "paste">("file");
   const [file, setFile] = useState<File | null>(null);
   const [pasted, setPasted] = useState("");
-  const [consent, setConsent] = useState(false);
-  const [keep, setKeep] = useState(false);
+  const [consent, setConsent] = useState(ticked);
+  const [keep, setKeep] = useState(ticked);
   const [busy, setBusy] = useState<"" | "reading" | "finding">("");
   const [error, setError] = useState("");
   const [drag, setDrag] = useState(false);
@@ -272,7 +275,7 @@ export function CvStep({ onDone, onSkip, result, setResult }: { onDone: (r: CvRe
         <h1 ref={heading} tabIndex={-1} className="font-heading outline-none text-2xl font-semibold sm:text-3xl">Start with your CV</h1>
         <p className="mt-1 text-sm text-muted-foreground">We read it to find the skills you already have and fill in the next step for you. No CV? You can skip this.</p>
       </div>
-      <CvReader onResult={setResult} footer={<Button type="button" variant="ghost" size="lg" className="h-11" onClick={onSkip}>I don&apos;t have a CV</Button>} />
+      <CvReader ticked onResult={setResult} footer={<Button type="button" variant="ghost" size="lg" className="h-11" onClick={onSkip}>I don&apos;t have a CV</Button>} />
     </div>
   );
 }
