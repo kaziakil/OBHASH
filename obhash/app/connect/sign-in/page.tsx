@@ -40,7 +40,7 @@ export default function ConnectSignInPage() {
     setError(null);
     const back = new URL(window.location.href);
     back.searchParams.delete("error");
-    const here = back.pathname + back.search;
+    const here = back.href; // the full address: Neon refuses a path with a "+" in it, and the scope always has one
     try {
       const { error: failed } = await authClient.signIn.social({ provider: "google", callbackURL: here, errorCallbackURL: here });
       if (!failed) return;
