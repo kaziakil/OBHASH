@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { agentAccessOpen } from "@/lib/agent/access";
 import View from "./view";
 
 export const metadata: Metadata = { title: "Settings" };
@@ -8,5 +9,5 @@ export const metadata: Metadata = { title: "Settings" };
 export const instant = false;
 
 export default function Page() {
-  return <View />;
+  return <View agentAccess={agentAccessOpen()} />;
 }

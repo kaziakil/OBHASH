@@ -67,7 +67,7 @@ function AssistantChats() {
   );
 }
 
-export default function SettingsPage() {
+export default function SettingsPage({ agentAccess }: { agentAccess: boolean }) {
   const profile = useLearnerStore((s) => s.profile);
 
   return (
@@ -96,6 +96,14 @@ export default function SettingsPage() {
         <p className="mt-1 text-sm text-muted-foreground">Get a browser notification on the days you choose.</p>
         <Link href="/reminders" className="mt-1 inline-block text-sm text-primary underline">Set up reminders</Link>
       </section>
+
+      {agentAccess && (
+        <section className="border bg-card p-4" aria-labelledby="agent-h">
+          <h2 id="agent-h" className="font-heading text-lg font-semibold">Agent access</h2>
+          <p className="mt-1 text-sm text-muted-foreground">Let your own AI app, such as Claude or ChatGPT, read the OBHASH results you choose.</p>
+          <Link href="/agent-access" className="mt-1 inline-block text-sm text-primary underline">Manage agent access</Link>
+        </section>
+      )}
 
       <AssistantChats />
 
