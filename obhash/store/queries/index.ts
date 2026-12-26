@@ -199,6 +199,7 @@ export function useJobs() {
 export function useOrders() {
   return useQuery({ queryKey: queryKeys.orders, queryFn: getOrders });
 }
+export { useAgentConnections, useSwitchAgentApp } from "@/store/queries/agent";
 export { usePortfolio, usePortfolioActions, usePortfolioImport } from "@/store/queries/portfolio";
 
 export { queryKeys };

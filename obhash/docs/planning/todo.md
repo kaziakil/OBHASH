@@ -14,6 +14,7 @@ Open tasks only. The link has the details. When a task is done, tick it in its m
 ## Release
 
 - [ ] Push `develop` and move it to `mahmudunnabikajal/obhash`, which the live site is built from. [QA plan](qa-test-plan.md#after-the-release)
+- [ ] Agent access (MCP): run its migration before the new code, also while it is switched off. Then test the real sign-in on a Neon test branch. [Plan 13](static-features/13-agent-access.md#release-order)
 - [ ] Make a Neon backup and run the `email_log` migration **before** the new code goes live. Run the other commands after it. [QA plan](qa-test-plan.md#after-the-release)
 - [ ] Read the rewritten Customer Support lessons, and repeat D1.9, X6.15 and the `/docs#team` photos live. [QA plan](qa-test-plan.md#after-the-release)
 - [ ] Switch on result sharing, once the AI's marks are compared with a person's. [Plan 7](static-features/07-public-result-page.md)
@@ -124,7 +125,6 @@ The build work was finished on 25 Dec 2026, but nothing is released. What is lef
 
 - [Job matches](static-features/09-job-matches.md): needs written permission from the source first
 - [Plans and checkout](static-features/12-plans-and-checkout.md), and [open price questions](../business/business-model.md)
-- [Agent access](static-features/13-agent-access.md)
 - [Hard delete and automatic deletion](../compliance/s2-gdpr.md#deleting-an-account)
 - AI drafts of portfolio samples from finished lessons. [Plan 11](static-features/11-portfolio.md)
 - [Partner pages and admin console](../product/requirements.md)

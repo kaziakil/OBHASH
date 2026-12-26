@@ -122,3 +122,9 @@ export function rankGaps(
   }).filter((x) => x.score < GAP_UNDER).sort((a, b) => (own ? a.mine - b.mine || a.position - b.position : b.rank - a.rank || a.position - b.position));
   return rows.map((x, i) => ({ ...x.gap, priority: i < 2 ? "Start here" : i < 5 ? "Next" : "Later" }));
 }
+
+/** The numbers of the readiness report. The screen and the tool for AI apps both use this, so they always agree. */
+export function readinessReport(roleSkills: RoleSkill[], confirmed: LearnerSkill[], baseline: { scorePct: number; bySkill: Record<string, number> }, skillName: (id: string) => string, order?: string[]) {
+  const cv = cvMatch(roleSkills, confirmed);
+  return { cv, assessment: baseline.scorePct, score: readiness(cv, baseline.scorePct), gaps: rankGaps(roleSkills, confirmed, baseline.bySkill, skillName, order) };
+}

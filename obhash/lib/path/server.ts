@@ -159,6 +159,14 @@ export async function pathFor(authUserId: string, roleId: string): Promise<Learn
   return found.path;
 }
 
+/** Lesson titles for a connected AI app. Unlike pathFor() it starts no lesson writing, so an app can't use up our AI limit. */
+export async function pathTitles(learnerId: string, roleId: string) {
+  const path = (await readPath(learnerId, roleId))?.path;
+  if (!path?.hasBaseline) return null;
+  const names = new Map(path.skills.map((s) => [s.id, s.name]));
+  return { lessonsNeededForReassessment: path.needed, lessons: path.modules.map((m) => ({ title: m.title, skill: names.get(m.gapSkillId) ?? null, done: !!m.doneAt })) };
+}
+
 /** Starts the lessons a learner needs, right after their baseline is saved. The learner never waits for it. */
 export function startLessons(learnerId: string, roleId: string): void {
   after(async () => {

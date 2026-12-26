@@ -2,6 +2,7 @@
 // Almost everything comes from the API. Only the demo learner, orders and the spare skill list are static JSON in store/data.
 // Keep the signatures (async, same return types) so query hooks and screens never change.
 
+import type { AgentConnections, Permission } from "@/lib/agent/shared";
 import skillsJson from "@/store/data/skills.json";
 import ordersJson from "@/store/data/orders.json";
 import type { SummaryReply } from "@/lib/cv/summary";
@@ -225,3 +226,17 @@ export async function getOrders(): Promise<Order[]> {
   return clone(ordersJson as Order[]);
 }
 export { addPortfolioItem, changePortfolioItem, getPortfolio, importPortfolio, NewerVersionError, removePortfolioItem } from "@/store/api/portfolio";
+
+async function agentRequest<T>(init?: { method: "PUT" | "PATCH"; body: unknown }): Promise<T> {
+  const res = await fetch("/api/agent-connections", {
+    cache: "no-store", ...(init && { method: init.method, headers: { "content-type": "application/json" }, body: JSON.stringify(init.body) }),
+  }).catch(() => null);
+  if (!res?.ok) throw new Error(await errorIn(res));
+  return res.json();
+}
+/** The learner's connected AI apps and their last calls */
+export const getAgentConnections = () => agentRequest<AgentConnections>();
+/** Saves what an AI app may read. The learner still has to be sent back to the app afterwards. */
+export const allowAgentApp = (app: { clientId: string; appName: string; permissions: Permission[] }) => agentRequest<{ ok: true }>({ method: "PUT", body: app });
+/** Removes an app, or allows it again */
+export const switchAgentApp = (change: { id: string; allowed: boolean }) => agentRequest<AgentConnections>({ method: "PATCH", body: change });

@@ -20,7 +20,9 @@ One file for each static feature. Open tasks are in [todo.md](../todo.md). This 
 | 10 | [Video mock interview](05-video-interview.md) | 8, 9 |
 | 11 | [Job matches](09-job-matches.md) | A job source with written permission |
 
-**Ignored for now** (owner, 24 Dec 2026): [Plans, checkout and purchase history](12-plans-and-checkout.md) and [Agent access](13-agent-access.md). Their plans are kept, but nothing is scheduled.
+**Ignored for now** (owner, 24 Dec 2026): [Plans, checkout and purchase history](12-plans-and-checkout.md). The plan is kept, but nothing is scheduled.
+
+**Built, switched off** (27 Dec 2026): [Agent access](13-agent-access.md), MCP for Claude, ChatGPT and Gemini.
 
 ## Which plan owns which table
 
@@ -36,12 +38,12 @@ A plan may use another plan's table, but only its owner defines it.
 | `InterviewQuestion`, `InterviewSession` | 03. Plans 04 and 05 add no tables |
 | `Job` | 09 |
 | `Order` | 12, part 2 only |
-| `AgentToken`, `AgentCall` | 13 |
+| `AgentConnection`, `AgentCall` | 13 |
 
 ## Rules for every plan
 
 - **Data flow:** screen, then hook in `store/queries`, then function in `store/api`, then route in `app/api`. Keep the function names in `store/api/index.ts`, so screens change little.
-- **Access:** a new route calls `requireLearner()` and checks input with zod. `/api/mcp` in plan 13 makes the same checks from a key. `proxy.ts` refuses calls from other websites. The exceptions today:
+- **Access:** a new route calls `requireLearner()` and checks input with zod. `/api/mcp` in plan 13 makes the same checks from an OAuth token. `proxy.ts` refuses calls from other websites. The exceptions today:
   - Signed out: skills, roles, the contact form and a result that a learner shared.
   - Closed account: may still download or delete the CV, export or delete all data, change the saved-chats choice, and reopen the account.
   - Age not confirmed: may still save the profile and finish a test that was already started, but not start one.

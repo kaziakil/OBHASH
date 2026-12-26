@@ -1,5 +1,7 @@
 import type { Metadata } from "next";
-import View from "./view";
+import { agentAccessOpen } from "@/lib/agent/access";
+import { mcpAddress } from "@/lib/agent/token";
+import { Connections, NotYet } from "./view";
 
 export const metadata: Metadata = { title: "Agent access" };
 
@@ -8,5 +10,5 @@ export const metadata: Metadata = { title: "Agent access" };
 export const instant = false;
 
 export default function Page() {
-  return <View />;
+  return agentAccessOpen() ? <Connections address={mcpAddress()} /> : <NotYet />;
 }

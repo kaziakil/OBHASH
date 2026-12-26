@@ -1,103 +1,89 @@
 "use client";
 
 import { useState } from "react";
-import { DemoBadge, PageHeader } from "@/components/app/ui-bits";
+import { PageHeader } from "@/components/app/ui-bits";
 import { Button } from "@/components/ui/button";
-import { Label } from "@/components/ui/label";
-import { Switch } from "@/components/ui/switch";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
-import { useLearnerStore } from "@/store/client/learner-store";
+import { CALLS_A_MINUTE, KEEP_CALLS_DAYS, PERMISSIONS, UNUSED_DAYS, type CallResult, type Permission } from "@/lib/agent/shared";
+import { useAgentConnections, useSwitchAgentApp } from "@/store/queries";
 
-// TODO move to store/data
-const TOOLS = [
-  { id: "read_readiness", returns: "Score 0 to 100 and the top 3 gaps for the target role" },
-  { id: "read_skills", returns: "Confirmed skill names and assessment scores per skill" },
-  { id: "read_path", returns: "Learning path modules and which are done" },
-  { id: "read_uplift", returns: "Before and after scores, dates, AI-free flag" },
-  { id: "list_roles", returns: "Public role catalog: jobs and the skills they need" },
-];
-const LOG = [
-  { time: "Today, 9:14", agent: "Career Assistant (partner)", tool: "read_readiness", result: "Allowed" },
-  { time: "10 Dec, 16:02", agent: "University job portal", tool: "read_uplift", result: "Allowed" },
-  { time: "10 Dec, 16:02", agent: "University job portal", tool: "read_skills", result: "Denied, no consent" },
-];
-const CONFIG = JSON.stringify({ mcpServers: { obhash: { url: "https://example.invalid/mcp", headers: { Authorization: "Bearer YOUR_TOKEN_HERE" } } } }, null, 2);
-
-export default function AgentAccessPage() {
-  const { settings, setSettings } = useLearnerStore();
-  const [enabled, setEnabled] = useState<Record<string, boolean>>(() => Object.fromEntries(TOOLS.map((t) => [t.id, true])));
-  const [copied, setCopied] = useState(false);
-  const [revoked, setRevoked] = useState(false);
-
-  async function copy() {
-    try { await navigator.clipboard.writeText(CONFIG); setCopied(true); setTimeout(() => setCopied(false), 2000); } catch { /* clipboard blocked */ }
-  }
-  function revokeAll() {
-    setSettings({ agentAccess: false });
-    setEnabled(Object.fromEntries(TOOLS.map((t) => [t.id, false])));
-    setRevoked(true);
-  }
-
+export function NotYet() {
   return (
     <div className="w-full">
       <PageHeader
         eyebrow="Settings"
         title="Agent access"
-        intro="Other AI assistants can read your OBHASH results through our MCP server, only with your consent. Access is read-only and you can remove it any time."
-        actions={<DemoBadge>Demo, planned for Stage 2</DemoBadge>}
+        intro="Connecting your own AI assistant to your OBHASH results is not available yet. Nothing is shared, and nothing can be switched on here."
       />
+    </div>
+  );
+}
 
+const STATE = { active: "Allowed", removed: "Removed", unused: `Paused: not used for ${UNUSED_DAYS} days` } as const;
+const RESULT: Record<CallResult, string> = { allowed: "Allowed", no_permission: "Refused: you did not allow this", test_open: "Refused: you had a test open" };
+const day = (iso: string) => new Date(iso).toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric" });
+const time = (iso: string) => new Date(iso).toLocaleString("en-GB", { day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" });
+
+export function Connections({ address }: { address: string }) {
+  const { data, isError, refetch } = useAgentConnections();
+  const change = useSwitchAgentApp();
+  const [copied, setCopied] = useState(false);
+  async function copy() {
+    try { await navigator.clipboard.writeText(address); setCopied(true); setTimeout(() => setCopied(false), 2000); } catch { /* clipboard blocked: the address can be selected */ }
+  }
+
+  return (
+    <div className="w-full">
+      <PageHeader eyebrow="Settings" title="Agent access" intro="Let your own AI app, such as Claude or ChatGPT, read the OBHASH results you choose. It can't change anything, and it only ever sees your account." />
       <div className="grid gap-6 [&>*]:min-w-0">
-        <div className="flex items-center justify-between gap-4 border bg-card p-4">
-          <div>
-            <Label htmlFor="aa-on" className="text-sm font-medium">Allow agents to read my results</Label>
-            <p className="text-xs text-muted-foreground">Agents never see your CV, coach chats or answers. Every call is logged.</p>
+        <section aria-labelledby="aa-connect" className="border bg-card p-4">
+          <h2 id="aa-connect" className="font-heading font-semibold">Connect an app</h2>
+          <ol className="mt-2 list-decimal space-y-1 pl-5 text-sm">
+            <li>In your AI app, add a custom connector or MCP server. Not every plan or country has this.</li>
+            <li>Paste this address, and choose OAuth if the app asks how to sign in.</li>
+            <li>Sign in with Google, and tick what the app may read.</li>
+          </ol>
+          <div className="mt-3 flex flex-wrap items-center gap-2">
+            <code className="border bg-muted/40 px-3 py-2 text-sm [overflow-wrap:anywhere]">{address}</code>
+            <Button variant="outline" size="sm" onClick={copy}><span aria-live="polite">{copied ? "Copied" : "Copy address"}</span></Button>
           </div>
-          <Switch id="aa-on" checked={settings.agentAccess} onCheckedChange={(v) => { setSettings({ agentAccess: v }); if (v) setRevoked(false); }} />
-        </div>
-
-        <section aria-labelledby="aa-tools">
-          <h2 id="aa-tools" className="mb-2 font-heading font-semibold">Tools agents can call (read-only)</h2>
-          <ul className="divide-y border bg-card">
-            {TOOLS.map((t) => (
-              <li key={t.id} className="flex items-center justify-between gap-4 p-3">
-                <div className="min-w-0">
-                  <code className="text-sm font-medium">{t.id}</code>
-                  <p className="text-xs text-muted-foreground">{t.returns}</p>
-                </div>
-                <Switch aria-label={`Allow ${t.id}`} checked={enabled[t.id]} disabled={!settings.agentAccess} onCheckedChange={(v) => setEnabled((e) => ({ ...e, [t.id]: v }))} />
-              </li>
-            ))}
-          </ul>
+          <p className="mt-3 text-xs text-muted-foreground">The company behind the app may keep what it reads. While you have a test open, no app can read anything. Limit: {CALLS_A_MINUTE} calls a minute.</p>
         </section>
 
-        <section aria-labelledby="aa-conn">
-          <div className="mb-2 flex items-center justify-between gap-2">
-            <h2 id="aa-conn" className="font-heading font-semibold">Connect an agent</h2>
-            <Button variant="outline" size="sm" onClick={copy}>{copied ? "Copied" : "Copy config"}</Button>
-          </div>
-          <pre className="overflow-x-auto border bg-muted/40 p-3 text-xs" tabIndex={0}>{CONFIG}</pre>
-          <p className="mt-1 text-xs text-muted-foreground">Placeholder URL and token. The real server arrives in Stage 2.</p>
-        </section>
-
-        <section aria-labelledby="aa-log">
-          <h2 id="aa-log" className="mb-2 font-heading font-semibold">Access log <DemoBadge>Sample rows</DemoBadge></h2>
-          <div className="overflow-x-auto border bg-card">
-            <Table>
-              <TableHeader><TableRow><TableHead>When</TableHead><TableHead>Agent</TableHead><TableHead>Tool</TableHead><TableHead>Result</TableHead></TableRow></TableHeader>
-              <TableBody>
-                {LOG.map((r, i) => (
-                  <TableRow key={i}><TableCell>{r.time}</TableCell><TableCell>{r.agent}</TableCell><TableCell><code>{r.tool}</code></TableCell><TableCell>{r.result}</TableCell></TableRow>
+        <section aria-labelledby="aa-apps">
+          <h2 id="aa-apps" className="mb-2 font-heading font-semibold">Your apps</h2>
+          {isError && !data ? <p role="alert" className="text-sm">We couldn&apos;t load your apps. <button type="button" className="underline underline-offset-2" onClick={() => refetch()}>Try again</button></p>
+            : !data ? <p role="status" className="text-sm text-muted-foreground">Loading…</p>
+            : !data.connections.length ? <p className="text-sm text-muted-foreground">No app can read your results.</p> : (
+              <ul className="divide-y border bg-card">
+                {data.connections.map((c) => (
+                  <li key={c.id} className="flex flex-wrap items-center justify-between gap-3 p-3">
+                    <div className="min-w-0 text-sm [overflow-wrap:anywhere]">
+                      <p className="font-medium">{c.appName} <span className="font-normal text-muted-foreground">· {STATE[c.state]}</span></p>
+                      <p className="text-xs text-muted-foreground">May read: {c.permissions.map((p) => PERMISSIONS[p as Permission]?.label ?? p).join(", ") || "only the public role list"}</p>
+                      <p className="text-xs text-muted-foreground">Allowed on {day(c.allowedAt)}. {c.lastUsedAt ? `Last used ${time(c.lastUsedAt)}` : "Not used yet"}</p>
+                    </div>
+                    <Button variant={c.state === "active" ? "destructive" : "outline"} size="sm" disabled={change.isPending} aria-label={`${c.state === "active" ? "Remove" : "Allow again"}: ${c.appName}`}
+                      onClick={() => change.mutate({ id: c.id, allowed: c.state !== "active" })}>{c.state === "active" ? "Remove" : "Allow again"}</Button>
+                  </li>
                 ))}
-              </TableBody>
-            </Table>
-          </div>
+              </ul>
+            )}
+          {change.isError && <p role="alert" className="mt-2 text-sm text-destructive">{change.error.message}</p>}
         </section>
 
-        <div className="flex flex-wrap items-center gap-3">
-          <Button variant="destructive" onClick={revokeAll}>Revoke all access</Button>
-          <div aria-live="polite" aria-atomic="true">{revoked && <p className="text-sm">All agent access removed. Switch the setting on to allow it again.</p>}</div>
-        </div>
+        {!!data?.calls.length && (
+          <section aria-labelledby="aa-calls">
+            <h2 id="aa-calls" className="mb-2 font-heading font-semibold">Last calls</h2>
+            <div className="overflow-x-auto border bg-card">
+              <Table>
+                <TableHeader><TableRow><TableHead>When</TableHead><TableHead>App</TableHead><TableHead>Tool</TableHead><TableHead>Result</TableHead></TableRow></TableHeader>
+                <TableBody>{data.calls.map((c) => <TableRow key={c.id}><TableCell>{time(c.at)}</TableCell><TableCell>{c.appName}</TableCell><TableCell><code>{c.tool}</code></TableCell><TableCell>{RESULT[c.result]}</TableCell></TableRow>)}</TableBody>
+              </Table>
+            </div>
+            <p className="mt-1 text-xs text-muted-foreground">The last 20. We delete calls after {KEEP_CALLS_DAYS} days, and never save what was read.</p>
+          </section>
+        )}
       </div>
     </div>
   );

@@ -14,4 +14,5 @@ export const queryKeys = {
   jobs: ["jobs"] as const,
   orders: ["orders"] as const,
   portfolio: ["portfolio"] as const,
+  agentConnections: ["agent-connections"] as const,
 };

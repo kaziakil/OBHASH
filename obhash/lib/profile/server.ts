@@ -129,7 +129,12 @@ export async function isClosed(authUserId: string): Promise<boolean> {
 
 /** Closes the account and keeps the first date if it is already closed. Returns false when there is no saved profile. */
 export async function closeAccount(authUserId: string): Promise<boolean> {
-  const { count } = await db().learnerProfile.updateMany({ where: { authUserId, deletionRequestedAt: null }, data: { deletionRequestedAt: new Date() } });
+  const now = new Date();
+  const [{ count }] = await db().$transaction([
+    db().learnerProfile.updateMany({ where: { authUserId, deletionRequestedAt: null }, data: { deletionRequestedAt: now } }),
+    // Connected AI apps stay removed when the account is opened again.
+    db().agentConnection.updateMany({ where: { learner: { authUserId }, removedAt: null }, data: { removedAt: now } }),
+  ]);
   return count > 0 || isClosed(authUserId);
 }
 

@@ -283,7 +283,7 @@ export const sections: Section[] = [
       ["Explore roles close to your skills", <Pill key="s" s="Live" />, "/pivots"],
       ["Job matches", <Pill key="s" s={jobsOpen ? "Live" : "Next"} />, jobsOpen ? "/jobs" : "Built, off until a job source agrees"],
       ["Plans and checkout", <Pill key="s" s="Demo" />, "/plans"],
-      ["Agent access", <Pill key="s" s="Demo" />, "/agent-access"],
+      ["Agent access", <Pill key="s" s="Next" />, "/agent-access"],
       ["Institution and employer dashboards", <Pill key="s" s="Next" />, "—"],
       ["Regional demand insights", <Pill key="s" s="Later" />, "—"],
     ]} />

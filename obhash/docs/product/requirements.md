@@ -56,7 +56,7 @@ The challenge is SkillBridge: show a real rise in job-readiness. We prove it wit
 | FR-17 | Plans and payments | Demo, see below |
 | FR-18 | Partner API and exports | Not built |
 | FR-19 | Reminders in the browser, no email | Live, no real one sent yet |
-| FR-20 | Agent access through MCP, read-only | Demo |
+| FR-20 | Agent access through MCP, read-only | Built, switched off until the real sign-in is tested |
 | FR-21 | Portfolio | Live |
 | FR-23 | Job matches | Built, switched off until a job source agrees |
 | FR-24 | CV builder from confirmed skills | Live |

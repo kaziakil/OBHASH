@@ -3,7 +3,7 @@
 import { useMemo } from "react";
 import { OTHER_ROLE_ID } from "@/lib/roles/shared";
 import { stepAfterRetest } from "@/lib/path/next-step";
-import { cvMatch, rankGaps, readiness } from "@/lib/scoring";
+import { cvMatch, readinessReport, type rankGaps } from "@/lib/scoring";
 import { useLearnerStore } from "@/store/client/learner-store";
 import { usePathProgress, useRole, useRoleSkills, useSkills, useWaitingTests } from "@/store/queries";
 
@@ -19,11 +19,9 @@ export function useReadiness() {
     if (!roleSkills.data || !baseline) {
       return { loading: roleSkills.isLoading, role: role.data ?? null, skillName, cv: roleSkills.data ? cvMatch(roleSkills.data, confirmedSkills) : 0, assessment: null as number | null, score: null as number | null, gaps: [] as ReturnType<typeof rankGaps> };
     }
-    const cv = cvMatch(roleSkills.data, confirmedSkills);
     return {
-      loading: false, role: role.data ?? null, skillName, cv, assessment: baseline.scorePct,
-      score: readiness(cv, baseline.scorePct),
-      gaps: rankGaps(roleSkills.data, confirmedSkills, baseline.bySkill, skillName, targetRoleId ? skillOrder[targetRoleId] : undefined),
+      loading: false, role: role.data ?? null, skillName,
+      ...readinessReport(roleSkills.data, confirmedSkills, baseline, skillName, targetRoleId ? skillOrder[targetRoleId] : undefined),
     };
   }, [roleSkills.data, roleSkills.isLoading, role.data, skills.data, baseline, confirmedSkills, skillOrder, targetRoleId]);
 }

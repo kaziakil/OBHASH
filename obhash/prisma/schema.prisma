@@ -54,6 +54,7 @@ model LearnerProfile {
   upliftReports        UpliftReport[]
   questionReports      QuestionReport[]
   roleStarts           RoleStart[]
+  agentConnections     AgentConnection[]
 }
 
 /// A learner's study reminders. No row means reminders are off.
@@ -619,4 +620,41 @@ model Job {
 
   @@unique([source, sourceId])
   @@index([postedAt])
+}
+
+/// An AI app the learner allowed to read some of their results (lib/agent). Checked on every call, because a token
+/// from Neon keeps working for up to an hour after "Remove".
+model AgentConnection {
+  id          String         @id @default(uuid(7))
+  learnerId   String
+  /// The app's OAuth client ID. Many learners can share one, so it never says whose data to read
+  clientId    String
+  /// As the app gave it. We have not checked it
+  appName     String
+  /// readiness | skills | uplift | path (PERMISSIONS in lib/agent/shared.ts)
+  permissions String[]
+  /// When the learner last pressed "Allow"
+  allowedAt   DateTime       @default(now())
+  lastUsedAt  DateTime?
+  /// Set by "Remove" and by closing the account
+  removedAt   DateTime?
+  createdAt   DateTime       @default(now())
+  learner     LearnerProfile @relation(fields: [learnerId], references: [id], onDelete: Cascade)
+  calls       AgentCall[]
+
+  @@unique([learnerId, clientId])
+}
+
+/// One tool call by a connected app, never what it asked or got. Deleted after 30 days.
+model AgentCall {
+  id           BigInt          @id @default(autoincrement())
+  connectionId String
+  tool         String
+  /// allowed | no_permission | test_open
+  result       String
+  at           DateTime        @default(now())
+  connection   AgentConnection @relation(fields: [connectionId], references: [id], onDelete: Cascade)
+
+  @@index([connectionId, at])
+  @@index([at])
 }

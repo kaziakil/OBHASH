@@ -24,6 +24,8 @@ erDiagram
     LearnerProfile ||--o{ UpliftReport : has
     LearnerProfile ||--o{ QuestionReport : has
     LearnerProfile ||--o{ RoleStart : has
+    LearnerProfile ||--o{ AgentConnection : allows
+    AgentConnection ||--o{ AgentCall : has
     AssessmentQuestion ||--o{ QuestionReport : has
     Lesson ||--o{ LessonProgress : has
 
@@ -384,6 +386,7 @@ erDiagram
 | `UpliftReport` | The before and after scores of a learner for one role. An empty `publicId` means it is not shared |
 | `Job` | Job adverts from an outside source. Empty while `JOB_SOURCE` is not set |
 | `ContactMessage` | Messages from the contact form |
+| `AgentConnection`, `AgentCall` | AI apps a learner allowed to read results, with their permissions, and each tool call (never what was read). Calls are deleted after 30 days |
 | `EmailLog` | Each email the app tried to send, and if it was accepted. No text or addresses. Sign-in emails are sent by Neon Auth and are not here |
 | `AiRequest` | Counts requests for the shared AI rate limit. No personal data |
 | `AiRequestLog`, `AiRequestText`, `AiTextBatch`, `AiTextErase` | AI request logging and the daily copy to BigQuery. See [ai-logging-plan.md](ai-logging-plan.md) |
@@ -403,7 +406,6 @@ erDiagram
 
 ## Not in the database
 
-- **In the browser only:** the "Agent access" switch on its demo page, which does nothing yet.
 - **Static JSON in `store/data/`:** orders, the example uplift report on `/docs`, and a short skill list.
 - **Seed files:** the Junior Data Analyst test (`data/tests/`) and lessons (`data/lessons/`). The app reads them from the database.
 - **Vercel Blob:** the original CV files.
