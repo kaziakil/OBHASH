@@ -113,7 +113,7 @@ export async function sendDueReminders(now = new Date()): Promise<SendReport> {
   for (;;) {
     const due = await db().reminder.findMany({
       where: { nextAt: { lte: now } }, orderBy: { nextAt: "asc" }, take: AT_ONCE,
-      include: { learner: { select: { targetRoleId: true, deletionRequestedAt: true, pushDevices: true, testResults: { select: { roleId: true, form: true } } } } },
+      include: { learner: { select: { targetRoleId: true, deletionRequestedAt: true, blockedAt: true, pushDevices: true, testResults: { select: { roleId: true, form: true } } } } },
     });
     if (!due.length) return report;
     if (Date.now() > stopAt) return { ...report, left: true };
@@ -121,7 +121,7 @@ export async function sendDueReminders(now = new Date()): Promise<SendReport> {
       // Moved on first, and only by one run: better to miss one than to send it twice.
       const { count } = await db().reminder.updateMany({ where: { learnerId: r.learnerId, nextAt: r.nextAt }, data: { nextAt: nextReminder(r as Schedule, now) } });
       if (!count) return;
-      if (learner.deletionRequestedAt || now.getTime() - r.nextAt.getTime() > MAX_LATE_MS) { report.skipped++; return; }
+      if (learner.deletionRequestedAt || learner.blockedAt || now.getTime() - r.nextAt.getTime() > MAX_LATE_MS) { report.skipped++; return; }
       const hasPath = !!learner.targetRoleId && (await roleHasPath(learner.targetRoleId).catch(() => false));
       const message = messageFor(learner.targetRoleId, learner.testResults.filter((t) => t.roleId === learner.targetRoleId).map((t) => t.form), hasPath);
       for (const result of await Promise.all(learner.pushDevices.map((d) => send(d, message)))) report[result]++;

@@ -27,8 +27,9 @@ export async function admit({ authUserId, clientId }: TokenOwner, tool: string, 
   const testOpen = await hasOpenTest(authUserId);
   return db().$transaction(async (tx) => {
     await lockProfile(tx, authUserId); // calls at the same moment are counted one after the other
-    const learner = await tx.learnerProfile.findUnique({ where: { authUserId }, select: { id: true, deletionRequestedAt: true, ageConfirmedAt: true } });
+    const learner = await tx.learnerProfile.findUnique({ where: { authUserId }, select: { id: true, deletionRequestedAt: true, blockedAt: true, ageConfirmedAt: true } });
     if (!learner) return "This person has no OBHASH profile yet. They need to finish setting it up on the OBHASH website.";
+    if (learner.blockedAt) return "This OBHASH account is blocked.";
     if (learner.deletionRequestedAt) return "This OBHASH account is closed.";
     if (!learner.ageConfirmedAt) return "This person needs to confirm their age on the OBHASH website first.";
     const c = await tx.agentConnection.findUnique({ where: { learnerId_clientId: { learnerId: learner.id, clientId } } });

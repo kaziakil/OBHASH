@@ -24,6 +24,8 @@ One file for each static feature. Open tasks are in [todo.md](../todo.md). This 
 
 **Built, switched off** (27 Dec 2026): [Agent access](13-agent-access.md), MCP for Claude, ChatGPT and Gemini.
 
+**Built, not released:** [Admin panel](14-admin-panel.md) for learner data. The migration has not run on the live database and no admin exists yet. The owner releases it.
+
 ## Which plan owns which table
 
 A plan may use another plan's table, but only its owner defines it.
@@ -39,6 +41,7 @@ A plan may use another plan's table, but only its owner defines it.
 | `Job` | 09 |
 | `Order` | 12, part 2 only |
 | `AgentConnection`, `AgentCall` | 13 |
+| `AdminUser`, `AdminAccount`, `AdminSession`, `AdminVerification`, `AdminLog` | 14 |
 
 ## Rules for every plan
 

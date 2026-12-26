@@ -68,6 +68,11 @@ For each route: signed out, account closed, age not confirmed, another learner's
 | `catalog.test.mjs` | `/api/roles/*`, `/api/skills`, `/api/job-matches` |
 | `cron.test.mjs` | `/api/jobs/*` |
 | `assistant.test.mjs` | `/api/assistant` |
+| `admin.test.mjs` | `/api/admin/session`, `/api/admin/me`, and the 401 check of every admin route |
+| `admin-learners.test.mjs` | `/api/admin/learners/*`, and the check that no private field reaches an admin answer |
+| `admin-actions.test.mjs` | Block, unblock and delete of a learner, with the log |
+| `admin-overview.test.mjs` | `/api/admin/overview` and `/api/admin/messages/*` |
+| `blocking.test.mjs` | A blocked learner is stopped in each place that checks an account |
 
 ## E2E
 
@@ -83,6 +88,7 @@ For each route: signed out, account closed, age not confirmed, another learner's
 | `learning.spec.ts` | Readiness, path, lesson check, reflection, coach |
 | `interview.spec.ts` | Text interview from start to feedback, limits, errors |
 | `uplift.spec.ts` | Re-assessment lock, re-test, report, sharing |
+| `admin.spec.ts` | Admin panel: sign-in, the learner list and its redirect, blocking with a reason, delete stays off until `DELETE` is typed. **Written, not run yet.** The owner runs it with their dev server |
 | `career.spec.ts` | Portfolio, CV builder, explore roles, job matches |
 | `chat.spec.ts` | Chat home, streaming reply, failed reply, stored chat |
 | `dashboard.spec.ts` | Progress for a new learner, after the baseline and after the re-test |

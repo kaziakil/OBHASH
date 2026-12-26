@@ -60,7 +60,7 @@ The challenge is SkillBridge: show a real rise in job-readiness. We prove it wit
 | FR-21 | Portfolio | Live |
 | FR-23 | Job matches | Built, switched off until a job source agrees |
 | FR-24 | CV builder from confirmed skills | Live |
-| FR-25 | [Admin area](feature-flows.md) | Not built |
+| FR-25 | [Admin area](feature-flows.md) | Built, not released: admin sign-in, learners, messages and log ([plan 14](../planning/static-features/14-admin-panel.md)). Reports, questions, skills, links and roles are not built |
 | FR-26 | Partner sign-in | Not built, see below |
 
 **Not planned:** other languages, and real payments for now.

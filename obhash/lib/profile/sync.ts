@@ -20,8 +20,8 @@ function pick(s: State): ProfileData | null {
   };
 }
 
-/** Which user's profile has been loaded, and whether loading or saving is failing right now. "stale": this page was out of date, and a change made on it was dropped. `askConsent`: the CV consent has to be asked again. `closed`: the account is closed, so nothing is loaded or saved. */
-export const useProfileSync = create<{ loadedFor: string | null; failing: "load" | "save" | "stale" | null; closed: boolean; askConsent: boolean }>(() => ({ loadedFor: null, failing: null, closed: false, askConsent: false }));
+/** Which user's profile has been loaded, and whether loading or saving is failing right now. "stale": this page was out of date, and a change made on it was dropped. `askConsent`: the CV consent has to be asked again. `closed`: the account is closed, so nothing is loaded or saved. `blocked`: an admin blocked the account, so it is closed too, and the page says so. */
+export const useProfileSync = create<{ loadedFor: string | null; failing: "load" | "save" | "stale" | null; closed: boolean; blocked: boolean; askConsent: boolean }>(() => ({ loadedFor: null, failing: null, closed: false, blocked: false, askConsent: false }));
 
 const wait = (ms: number) => new Promise((r) => setTimeout(r, ms));
 const backoff = (tries: number) => Math.min(30_000, 2_000 * 2 ** tries);
@@ -83,7 +83,7 @@ export function startProfileSync(userId: string): () => void {
     }
     const res = await fetch("/api/profile", { method: "PUT", headers: { "content-type": "application/json" }, body: JSON.stringify({ ...data, version: s.savedVersion }), signal: AbortSignal.timeout(TIMEOUT_MS) }).catch(() => null);
     if (stopped) return "done";
-    const answer = res && res.status !== 429 && res.status < 500 ? ((await res.json().catch(() => null)) as { version?: string; closed?: boolean; stale?: boolean; age?: boolean } | null) : null;
+    const answer = res && res.status !== 429 && res.status < 500 ? ((await res.json().catch(() => null)) as { version?: string; closed?: boolean; blocked?: boolean; stale?: boolean; age?: boolean } | null) : null;
     if (stopped) return "done";
     if (res?.ok) {
       lastSaved = body;
@@ -94,7 +94,7 @@ export function startProfileSync(userId: string): () => void {
     }
     // Closed on another device
     if (answer?.closed) {
-      useProfileSync.setState({ failing: null, closed: true });
+      useProfileSync.setState({ failing: null, closed: true, blocked: answer.blocked === true });
       return "done";
     }
     // The profile was changed or deleted on another device since this copy was loaded.
@@ -129,7 +129,7 @@ export function startProfileSync(userId: string): () => void {
   /** One try at loading. False when it failed. */
   async function loadOnce(): Promise<boolean> {
     const res = await fetch("/api/profile", { cache: "no-store", signal: AbortSignal.timeout(TIMEOUT_MS) }).catch(() => null);
-    const body = res?.ok ? ((await res.json().catch(() => null)) as { profile: SavedProfile | null; closed?: boolean; cvFile?: ProfileData["cvFile"] } | null) : null;
+    const body = res?.ok ? ((await res.json().catch(() => null)) as { profile: SavedProfile | null; closed?: boolean; blocked?: boolean; cvFile?: ProfileData["cvFile"] } | null) : null;
     if (stopped) return true;
     if (!body) {
       useProfileSync.setState({ failing: "load" });
@@ -140,7 +140,7 @@ export function startProfileSync(userId: string): () => void {
       // Clears another person's data left in this browser, so the closed-account page can't export it.
       useLearnerStore.getState().loadProfile(userId, null);
       useLearnerStore.setState({ cvFile: body.cvFile ?? null });
-      useProfileSync.setState({ loadedFor: userId, failing: null, closed: true });
+      useProfileSync.setState({ loadedFor: userId, failing: null, closed: true, blocked: body.blocked === true });
       return true; // `loaded` stays false, so nothing is saved
     }
     const s = useLearnerStore.getState();
@@ -209,7 +209,7 @@ export function startProfileSync(userId: string): () => void {
     if (refresh === reload) refresh = null;
     unsubscribe();
     window.removeEventListener("storage", onOtherTab);
-    useProfileSync.setState({ loadedFor: null, failing: null, closed: false, askConsent: false });
+    useProfileSync.setState({ loadedFor: null, failing: null, closed: false, blocked: false, askConsent: false });
   };
 }
 

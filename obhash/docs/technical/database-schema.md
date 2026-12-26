@@ -385,7 +385,9 @@ erDiagram
 | `PortfolioItem` | Work the learner added to their portfolio |
 | `UpliftReport` | The before and after scores of a learner for one role. An empty `publicId` means it is not shared |
 | `Job` | Job adverts from an outside source. Empty while `JOB_SOURCE` is not set |
-| `ContactMessage` | Messages from the contact form |
+| `ContactMessage` | Messages from the contact form. `handledAt` is set when an admin marks the message answered |
+| `AdminUser`, `AdminAccount`, `AdminSession`, `AdminVerification` | Team sign-in for `/admin`, separate from learners' sign-in: admin accounts, password hashes, sessions of 8 hours. `AdminVerification` stays empty. Written only by `scripts/admin-user.mjs` and the admin sign-in |
+| `AdminLog` | What an admin did: opened a learner, blocked, unblocked, deleted, marked a message. Only rows are added, never changed or deleted. No time limit yet |
 | `AgentConnection`, `AgentCall` | AI apps a learner allowed to read results, with their permissions, and each tool call (never what was read). Calls are deleted after 30 days |
 | `EmailLog` | Each email the app tried to send, and if it was accepted. No text or addresses. Sign-in emails are sent by Neon Auth and are not here |
 | `AiRequest` | Counts requests for the shared AI rate limit. No personal data |

@@ -132,7 +132,7 @@ test("the user comes from the session, never from the request", async () => {
 
 test("a closed account can't be saved, and shows only its CV file", async () => {
   await learner("me", { deletionRequestedAt: OLD, cvFile: file(LEGACY) });
-  assert.deepEqual((await call(GET)).body, { profile: null, closed: true, cvFile: file(LEGACY) });
+  assert.deepEqual((await call(GET)).body, { profile: null, closed: true, blocked: false, cvFile: file(LEGACY) });
   const r = await put({ targetRoleId: "changed" });
   assert.equal(r.status, 403);
   assert.equal(r.body.closed, true);

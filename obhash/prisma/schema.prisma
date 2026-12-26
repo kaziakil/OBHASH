@@ -29,6 +29,8 @@ model LearnerProfile {
   skillOrder           Json?
   /// Set when the learner closes their account, cleared when they reopen it. Nothing deletes closed accounts yet.
   deletionRequestedAt  DateTime?
+  /// Set when an admin blocks the account (lib/admin/learners.ts). The reason is in AdminLog, not here: the learner's export includes this row.
+  blockedAt            DateTime?
   /// When cvConsent last became true, and which wording was shown (lib/cv/consent.ts). Empty for consents given before this was recorded.
   cvConsentAt          DateTime?
   cvConsentVersion     String?
@@ -657,4 +659,89 @@ model AgentCall {
 
   @@index([connectionId, at])
   @@index([at])
+}
+
+/// A person on our team who may use /admin. Not a learner and not in Neon Auth. Fields as Better Auth wants them.
+/// Written only by scripts/admin-user.mjs.
+model AdminUser {
+  id            String         @id
+  name          String
+  /// Lower case
+  email         String         @unique
+  emailVerified Boolean        @default(false)
+  image         String?
+  /// Only "admin" may use the panel. Anything else, or nothing, opens nothing
+  role          String?
+  /// true: this admin is switched off
+  banned        Boolean?       @default(false)
+  banReason     String?
+  banExpires    DateTime?
+  createdAt     DateTime       @default(now())
+  updatedAt     DateTime       @default(now()) @updatedAt
+  sessions      AdminSession[]
+  accounts      AdminAccount[]
+}
+
+/// One admin login
+model AdminSession {
+  id             String    @id
+  token          String    @unique
+  userId         String
+  expiresAt      DateTime
+  ipAddress      String?
+  userAgent      String?
+  impersonatedBy String?
+  createdAt      DateTime  @default(now())
+  updatedAt      DateTime  @default(now()) @updatedAt
+  user           AdminUser @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId])
+}
+
+/// How an admin signs in: always providerId "credential" with a password hash. The token fields stay empty, but Better Auth expects them.
+model AdminAccount {
+  id                    String    @id
+  accountId             String
+  providerId            String
+  userId                String
+  password              String?
+  accessToken           String?
+  refreshToken          String?
+  idToken               String?
+  accessTokenExpiresAt  DateTime?
+  refreshTokenExpiresAt DateTime?
+  scope                 String?
+  createdAt             DateTime  @default(now())
+  updatedAt             DateTime  @default(now()) @updatedAt
+  user                  AdminUser @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@unique([providerId, accountId])
+  @@index([userId])
+}
+
+/// Stays empty: Better Auth refuses to start without it. It would hold email codes, which we don't use.
+model AdminVerification {
+  id         String   @id
+  identifier String
+  value      String
+  expiresAt  DateTime
+  createdAt  DateTime @default(now())
+  updatedAt  DateTime @default(now()) @updatedAt
+
+  @@index([identifier])
+}
+
+/// What an admin did, when and why. Rows are only ever added. Written only by lib/admin/log.ts.
+model AdminLog {
+  id         String   @id @default(uuid(7))
+  adminEmail String
+  /// view | block | unblock | delete_started | delete_done | message_handled | message_reopened
+  action     String
+  /// LearnerProfile.id or ContactMessage.id. No foreign key, so the row outlives what it is about
+  targetId   String?
+  reason     String?
+  createdAt  DateTime @default(now())
+
+  @@index([createdAt])
+  @@index([targetId, createdAt])
 }

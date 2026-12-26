@@ -4,7 +4,7 @@ import { dropConsentProof, dropFileProof, readConsentProof, readFileProof } from
 import { cvFolder, ownsCvPath } from "@/lib/cv/file-owner";
 import { deleteCvFiles } from "@/lib/cv/storage";
 import { profileSchema } from "@/lib/profile/schema";
-import { AgeNotConfirmed, StaleProfile, checkSavable, deleteProfile, isClosed, readProfile, savedCvFile, savedCvPath, saveProfile } from "@/lib/profile/server";
+import { AgeNotConfirmed, StaleProfile, accountState, checkSavable, deleteProfile, readProfile, savedCvFile, savedCvPath, saveProfile } from "@/lib/profile/server";
 
 // The signed-in learner's own profile. The user always comes from the session, never from the request.
 
@@ -29,9 +29,10 @@ async function handle(work: (userId: string) => Promise<Response>): Promise<Resp
 
 export async function GET() {
   return handle(async (id) => {
-    if (!(await isClosed(id))) return reply({ profile: await readProfile(id) });
+    const state = await accountState(id);
+    if (state === "open") return reply({ profile: await readProfile(id) });
     // The closed-account page only needs to know whether there is a CV file to download.
-    return reply({ profile: null, closed: true, cvFile: await savedCvFile(id) });
+    return reply({ profile: null, closed: true, blocked: state === "blocked", cvFile: await savedCvFile(id) });
   });
 }
 
@@ -43,7 +44,9 @@ export async function PUT(req: Request) {
     try { body = JSON.parse(raw); } catch { return reply({ error: "Invalid request." }, 400); }
     const parsed = profileSchema.safeParse(body);
     if (!parsed.success) return reply({ error: "Invalid request." }, 400);
-    if (await isClosed(id)) return reply({ error: "This account is closed.", closed: true }, 403);
+    const state = await accountState(id);
+    if (state === "blocked") return reply({ error: "This account is blocked. Contact us if you think this is a mistake.", closed: true, blocked: true }, 403);
+    if (state === "closed") return reply({ error: "This account is closed.", closed: true }, 403);
     await checkSavable(id, parsed.data);
     const path = parsed.data.cvFile?.pathname ?? null;
     const saved = await savedCvPath(id);

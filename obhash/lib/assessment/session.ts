@@ -42,8 +42,9 @@ export function errorResponse(e: unknown, what: string): Response {
 export async function learnerId(): Promise<Marker & { ageConfirmed: boolean }> {
   const user = (await auth.getSession()).data?.user;
   if (!user) throw new HttpError(401, "Sign in first.");
-  const p = await db().learnerProfile.findUnique({ where: { authUserId: user.id }, select: { id: true, name: true, deletionRequestedAt: true, ageConfirmedAt: true } });
+  const p = await db().learnerProfile.findUnique({ where: { authUserId: user.id }, select: { id: true, name: true, deletionRequestedAt: true, blockedAt: true, ageConfirmedAt: true } });
   if (!p) throw new HttpError(403, "Save your profile first.");
+  if (p.blockedAt) throw new HttpError(403, "This account is blocked. Contact us if you think this is a mistake.");
   if (p.deletionRequestedAt) throw new HttpError(403, "This account is closed.");
   return { userId: user.id, learnerId: p.id, names: [...new Set([user.name, p.name].filter((n) => !!n) as string[])], ageConfirmed: !!p.ageConfirmedAt };
 }

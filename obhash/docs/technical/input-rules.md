@@ -54,6 +54,15 @@ Every place where the API takes input: what is allowed, the limits, and the file
 | `GET /uplift/[roleId]` | Role id | 1–120 | [route](../../app/api/uplift/[roleId]/route.ts) |
 | `PUT`, `DELETE /uplift/[roleId]/share` | Role id. For `PUT`, how the name is shown (`initial` or `none`) | Body 1,000. `PUT` 20 a minute | [route](../../app/api/uplift/[roleId]/share/route.ts) |
 | `GET /jobs/*` (5 daily jobs) | Only the secret in the `authorization` header | At least 16 characters | [cron](../../lib/cron.ts) |
+| `PUT /admin/session` (admin sign-in) | `email` (lower case, up to 200), `password` (1 to 128). JSON only | Body 2,000. 10 tries a minute per address | [route](../../app/api/admin/session/route.ts) |
+| `DELETE /admin/session` | Nothing | None | [route](../../app/api/admin/session/route.ts) |
+| `GET /admin/me`, `GET /admin/overview` | Nothing except the admin session | 120 a minute per admin | [access](../../lib/admin/access.ts) |
+| `GET /admin/learners` | `q` (search text), `state` (`all`, `active`, `closed`, `blocked`; anything else is `all`), `page` (from 1; anything else is 1) | `q` cut at 80 characters. 25 a page | [route](../../app/api/admin/learners/route.ts) |
+| `GET /admin/learners/[id]` | Learner id | Must be a UUID, else 404 | [route](../../app/api/admin/learners/[id]/route.ts) |
+| `DELETE /admin/learners/[id]` | `reason` | Body 2,000. Reason 3 to 300 characters, trimmed | [route](../../app/api/admin/learners/[id]/route.ts), [schema](../../lib/admin/shared.ts) |
+| `PUT /admin/learners/[id]/block` | `blocked` (true or false), `reason` | Body 2,000. Reason 3 to 300 characters, trimmed | [route](../../app/api/admin/learners/[id]/block/route.ts), [schema](../../lib/admin/shared.ts) |
+| `GET /admin/messages`, `GET /admin/log` | `page` (from 1) | 25 a page for messages, 50 for the log | [messages](../../lib/admin/messages.ts), [log](../../lib/admin/log.ts) |
+| `PUT /admin/messages/[id]` | `handled` (true or false) | Body 2,000 | [route](../../app/api/admin/messages/[id]/route.ts) |
 
 These take no input except the session: `/skills`, `/job-matches`, `/account/*`, `/assessment/open`, `/assessment/results`, and the reads without an id or a query.
 

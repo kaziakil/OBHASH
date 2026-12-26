@@ -17,8 +17,9 @@ export async function requireLearner(ageStated = false): Promise<Learner | Respo
     const user = (await auth.getSession()).data?.user;
     if (!user) return no("Sign in first.", 401);
     if (process.env.DATABASE_URL) {
-      const row = await db().learnerProfile.findUnique({ where: { authUserId: user.id }, select: { name: true, deletionRequestedAt: true, ageConfirmedAt: true } });
+      const row = await db().learnerProfile.findUnique({ where: { authUserId: user.id }, select: { name: true, deletionRequestedAt: true, blockedAt: true, ageConfirmedAt: true } });
       saved = row?.name;
+      if (row?.blockedAt) return no("This account is blocked. Contact us if you think this is a mistake.", 403);
       if (row?.deletionRequestedAt) return no("This account is closed.", 403);
       if (!row?.ageConfirmedAt && !ageStated) return no("Confirm that you are 16 or older first.", 403);
     }

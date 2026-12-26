@@ -15,4 +15,11 @@ export const queryKeys = {
   orders: ["orders"] as const,
   portfolio: ["portfolio"] as const,
   agentConnections: ["agent-connections"] as const,
+  // Admin answers: every key starts with "admin", so one removal clears them all on sign-out
+  adminMe: ["admin", "me"] as const,
+  adminOverview: ["admin", "overview"] as const,
+  adminLearners: (q: string, state: string, page: number) => ["admin", "learners", q, state, page] as const,
+  adminLearner: (id: string) => ["admin", "learner", id] as const,
+  adminMessages: (page: number) => ["admin", "messages", page] as const,
+  adminLog: (page: number) => ["admin", "log", page] as const,
 };

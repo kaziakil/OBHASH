@@ -18,7 +18,7 @@ Every markdown file in the project (`obhash/`), except the installed skills in `
 | [todo.md](planning/todo.md) | All open tasks, with links to the details | Active, start here |
 | [qa-test-plan.md](planning/qa-test-plan.md) | Manual browser tests and their results | Active |
 | [ai-content-check.md](planning/ai-content-check.md) | First read of the questions, lessons and self-harm filter by AI, and what a person should check | Done 25 Dec 2026, no person has checked it |
-| [static-features/](planning/static-features/init.md) | 13 plans, one for each static feature, with the build order | 1 to 11 live, 2 of them switched off. 12 and 13 are ignored for now |
+| [static-features/](planning/static-features/init.md) | 14 plans, one for each feature, with the build order | 1 to 11 live, 2 of them switched off. 12 is ignored for now, 13 is built and switched off, 14 (admin panel) is built, not released |
 
 ## product/
 
@@ -26,7 +26,7 @@ Every markdown file in the project (`obhash/`), except the installed skills in `
 |---|---|---|
 | [requirements.md](product/requirements.md) | What the app must do, with the status of each feature | Current |
 | [user-flow.md](product/user-flow.md) | The path through the app today, screen by screen | Active |
-| [feature-flows.md](product/feature-flows.md) | Planned: admin area and learner changes | Not built |
+| [feature-flows.md](product/feature-flows.md) | Planned: admin area and learner changes | Admin learners, messages and log built, not released (plan 14). The rest not built |
 | [ai-context-prompt.md](product/ai-context-prompt.md) | Description of the app to give to an AI assistant before asking for code | Active |
 
 ## technical/

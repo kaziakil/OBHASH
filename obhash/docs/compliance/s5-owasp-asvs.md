@@ -52,6 +52,8 @@ Done by AI (Claude Code) on `develop`, by reading the code and sending signed-ou
 
 Checked by AI (Claude Code), mostly by reading the code. A person has not checked it, and little was tried signed in. **Supplier** means that only Neon or Google can show it. The fixes marked here are not released yet.
 
+**Admin sign-in (plan 14, built, not released).** The rows V6.1.1 to V6.4.1, V7.2.1 to V7.4.2 and V8.2.1 were updated on 26 Dec 2026 for the admin password. They are marked **Open** where a person must check them. The counts in the checklist above are from 25 Dec 2026, before the admin sign-in.
+
 49 pass, 12 don't apply, 8 are with a supplier, 1 fails.
 
 | ID | Result | Evidence |
@@ -82,27 +84,27 @@ Checked by AI (Claude Code), mostly by reading the code. A person has not checke
 | V5.2.2 | Pass after a fix | The server picks the type and the ending from the content, never from the name. Fixed: any zip file was kept as a Word file. Now it must hold the parts of a Word file (`app/api/cv/file/route.ts`). Tried signed in on 25 Dec 2026: a plain zip got 415, a file with Word parts was kept |
 | V5.3.1 | Pass | Files are in private storage, not in a public folder. They are sent only as a download, with `nosniff`. |
 | V5.3.2 | Pass | The path is made from a hash of the user id and a random ending. A path from the browser must match a strict pattern and belong to the account (`lib/cv/file-owner.ts`). Push addresses must be on a list of known hosts (`lib/reminders/server.ts`). |
-| V6.1.1 | Not applicable | We have no passwords to guess. Google handles sign-in attempts |
-| V6.2.1 | Not applicable | No passwords: `app/sign-in/page.tsx` offers Google only. `app/api/auth/[...path]/route.ts` now refuses sign-up, other sign-ins and password calls. The owner must confirm that email sign-in is off in Neon, because Neon's own address can be called directly |
-| V6.2.2 | Not applicable | No passwords, see V6.2.1 |
-| V6.2.3 | Not applicable | No passwords, see V6.2.1 |
-| V6.2.4 | Not applicable | No passwords, see V6.2.1 |
-| V6.2.5 | Not applicable | No passwords, see V6.2.1 |
-| V6.2.6 | Not applicable | No password field in the app |
-| V6.2.7 | Not applicable | No password field in the app |
-| V6.2.8 | Not applicable | No passwords, see V6.2.1 |
-| V6.3.1 | Supplier | Google protects its accounts, Neon limits its own sign-in calls. Neither was checked |
-| V6.3.2 | Pass | No admin role or built-in user found in `app`, `lib` or the seed scripts. The user list in Neon was not opened |
-| V6.4.1 | Not applicable | We give out no first passwords or codes |
+| V6.1.1 | Open | Learners have no passwords. Admins sign in with a password on `/admin/sign-in` (`lib/admin/auth.ts`), so the password rules for admins need a check against this requirement. Built, not released |
+| V6.2.1 | Open | Learners: no passwords. `app/sign-in/page.tsx` offers Google only. The owner must confirm that email sign-in is off in Neon, because Neon's own address can be called directly. Admins: sign-up is off, there is no other provider, and passwords are at least 8 characters (the library default; our code does not set it). Admin passwords are made by the owner's script, 24 characters. Not checked by a person |
+| V6.2.2 | Open | Gap for admins: there is no page to change a password. The owner gives a new one with `scripts/admin-user.mjs`, which ends the old sessions. Learners: no passwords |
+| V6.2.3 | Open | Learners: no passwords, see V6.2.1. Admins: no password change page, see V6.2.2 |
+| V6.2.4 | Open | Learners: no passwords, see V6.2.1. Admins: not checked whether a password on a list of known or leaked passwords is refused |
+| V6.2.5 | Open | Learners: no passwords, see V6.2.1. Admins: the script's passwords are random, so the composition rules do not apply to them. Not checked by a person |
+| V6.2.6 | Open | Learners: no password field in the app. Admins: the sign-in form has a password field. Pasting is meant to work, but it is not tested yet |
+| V6.2.7 | Open | Learners: no password field in the app. Admins: the sign-in form has one password field. Not tested yet |
+| V6.2.8 | Open | Learners: no passwords, see V6.2.1. Admins: password checks are done by Better Auth, which was not read in this review |
+| V6.3.1 | Open | Learners: Google protects its accounts, Neon limits its own sign-in calls. Neither was checked. Admins: a sign-in is refused after 10 tries a minute from one address (`app/api/admin/session/route.ts`). The address comes from `x-forwarded-for`, so check on the live site that the hosting sets it. Not tried |
+| V6.3.2 | Open | No built-in admin account is in the code. Admins are made only by `scripts/admin-user.mjs`. The live list of admins was not checked |
+| V6.4.1 | Open | Learners: we give out no first passwords or codes. Admins: the script makes a random 24-character password and shows it once. **Gap:** the password does not expire |
 | V6.4.2 | Pass | No hints or secret questions in the app |
-| V7.2.1 | Pass | Private routes ask `auth.getSession()` on the server, which checks a signature or asks Neon |
-| V7.2.2 | Pass | Neon Auth makes a session token per sign-in. No fixed key stands in for a user session |
-| V7.2.3 | Supplier | Neon makes the session token. Its length and randomness cannot be seen in our code |
-| V7.2.4 | Supplier | Neon makes a new session after Google sign-in. Whether it ends the old one was not checked |
-| V7.4.1 | **Fail, smaller** | Sign-out ends the session at Neon and removes the cookies. A cookie copied before that works for up to 1 minute (it was 5), because the app trusts a signed copy of the session for that long (`lib/auth/server.ts`). To close it fully, ask Neon on every call |
-| V7.4.2 | Pass | A closed account is refused on each request, on every device (`lib/profile/access.ts`, `app/api/profile/route.ts`). Its owner can still sign in to reopen, download or delete. Neon sessions on other devices are not ended |
+| V7.2.1 | Pass | Private routes ask `auth.getSession()` on the server, which checks a signature or asks Neon. Admin routes ask the admin database on every request (`lib/admin/access.ts`). Read in code, not tried signed in |
+| V7.2.2 | Pass | Neon Auth makes a session token per sign-in. No fixed key stands in for a user session. Admin sign-in: Better Auth makes a new token per sign-in |
+| V7.2.3 | Supplier | Neon makes the session token. Its length and randomness cannot be seen in our code. Admin tokens are made by Better Auth, not read in this review |
+| V7.2.4 | Supplier | Neon makes a new session after Google sign-in. Whether it ends the old one was not checked. Admins: not checked whether an earlier admin session ends on a new sign-in |
+| V7.4.1 | **Fail, smaller** (learners); Pass (admins) | Learners: sign-out ends the session at Neon and removes the cookies. A cookie copied before that works for up to 1 minute (it was 5), because the app trusts a signed copy of the session for that long (`lib/auth/server.ts`). To close it fully, ask Neon on every call. Admins: sign-out ends the session in the database, and each admin request asks the database, so a switched-off admin is refused at once (`lib/admin/access.ts`). Read in code, not tried |
+| V7.4.2 | Pass | A closed account is refused on each request, on every device (`lib/profile/access.ts`, `app/api/profile/route.ts`). Its owner can still sign in to reopen, download or delete. Neon sessions on other devices are not ended. Admins: a switched-off admin is refused on each request |
 | V8.1.1 | Pass after a fix | The main rule and its exceptions are now in `docs/planning/static-features/init.md` |
-| V8.2.1 | Pass | All routes in `app/api` were read. There are no server actions and no admin role. Private routes need a session. Daily jobs need a secret, and the job hand-over a signature. Public by choice: skills, roles, contact, shared results. Settings inside Neon Auth were not checked. |
+| V8.2.1 | Pass | All routes in `app/api` were read (25 Dec 2026, before the admin routes). There are no server actions. Admin routes (`app/api/admin`, built, not released) need an admin session with the role `admin`, checked in the database on each request (`lib/admin/access.ts`). Each one answers 401 without it (`tests/integration/admin.test.mjs`). Not tried on the live site. Private routes need a session. Daily jobs need a secret, and the job hand-over a signature. Public by choice: skills, roles, contact, shared results. Settings inside Neon Auth were not checked. |
 | V8.2.2 | Pass | Tests, interviews, work samples, reports, reminders and CV files are looked up with the signed-in user, and someone else's answers 404. The profile save takes only listed fields: scores and dates are set by the server. `npm run check:access-db` tries it with two made-up learners on 52 route calls (25 Dec 2026). Not tried with two real accounts. |
 | V8.3.1 | Pass | The server decides access, the test clock, question and option order, daily limits and scores. The app's responses leave out answer keys. |
 | V9.1.1 | Pass | Session copy: signature checked before use (`@neon/auth/dist/server.js`). CV cookies: HMAC checked in constant time (`lib/cv/consent-proof.ts`) |
@@ -131,6 +133,7 @@ Checked by AI (Claude Code), mostly by reading the code. A person has not checke
 
 - [x] Write down pass, fail or not applicable for each level 1 requirement.
 - [ ] Decide on V7.4.1: accept the last minute, or ask Neon on every call.
+- [ ] Check the admin sign-in rows (V6, V7, V8.2.1) on the live site, after the admin panel is released. Known gaps: no second sign-in step, no page to change a password, and admin passwords do not expire.
 - [ ] Try the fixes signed in, and have a person check the results.
 - [ ] Confirm the supplier rows in the Neon and Google settings.
 

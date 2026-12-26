@@ -127,6 +127,13 @@ export async function isClosed(authUserId: string): Promise<boolean> {
   return !!row?.deletionRequestedAt;
 }
 
+/** The account's state. Blocked wins over closed. Blocked by an admin (lib/admin/learners.ts): the learner's data is kept but not used. */
+export async function accountState(authUserId: string): Promise<"open" | "closed" | "blocked"> {
+  const row = await db().learnerProfile.findUnique({ where: { authUserId }, select: { deletionRequestedAt: true, blockedAt: true } });
+  if (row?.blockedAt) return "blocked";
+  return row?.deletionRequestedAt ? "closed" : "open";
+}
+
 /** Closes the account and keeps the first date if it is already closed. Returns false when there is no saved profile. */
 export async function closeAccount(authUserId: string): Promise<boolean> {
   const now = new Date();

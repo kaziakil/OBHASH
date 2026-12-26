@@ -84,7 +84,7 @@ Until then, we erase everything by hand on request, normally within one month.
 
 How to read the table, unless a row says otherwise:
 - **Where:** Neon Postgres, Singapore.
-- **Who can see it:** database admins, and the learner in the app or the export.
+- **Who can see it:** database admins, and the learner in the app or the export. Once plan 14 is released, the team's admins also see a learner's profile, skills, scores, counts and flags in the admin panel, but not CVs, answers, chats or reflections. Each opened learner is logged (`AdminLog`).
 - **Time limit:** 24 months unused. This is planned, not automatic.
 - **Legal basis (draft):** *Service* = needed to provide the service. *Interest* = our legitimate interest. *Consent* = the person agreed.
 
@@ -100,6 +100,7 @@ How to read the table, unless a row says otherwise:
 | Consent record: yes or no, dates, wording version. During sign-up it waits in a signed cookie for up to 24 hours. Without that proof, the person is asked again | Show what they agreed to | Interest | Deleted with the profile. How long to keep proof is not decided |
 | Age confirmation date | Show they said they are 16 or older | Interest | Same as the consent record |
 | Account closing date (`deletionRequestedAt`) | Stop using a closed account | Interest | Cleared on reopening |
+| Block date (`blockedAt`), set by an admin. The reason is not here, it is in `AdminLog` | Stop a learner's account | Interest. To confirm with a lawyer | Cleared on unblocking. In the export, as a profile field. Deleted with the profile |
 | Latest result for each role and test: score, skills, answers, date (`TestResult`) | Readiness score | Service | |
 | Test sessions: questions, answers, times (`TestSession`) | Run the test and its clock | Service | Every session is kept, not only the latest |
 | Window changes and pastes in a test (`TestResult.integrity`) | Fair scores | Interest | Older results also hold an unused webcam value |
@@ -116,6 +117,9 @@ How to read the table, unless a row says otherwise:
 | Basic facts about each AI request: account ID, feature, model, size, duration, result, error type, date (`AiRequestLog`). Never the words | See failures, speed and use | Interest (record 9) | 12 months, not automatic. No account ID without a saved profile or with saved chats off. Deleting data removes the ID and keeps the rest. To object: the contact page |
 | AI apps the learner connected, their permissions, and each call: tool, result, time (`AgentConnection`, `AgentCall`). Switched off | Let the learner share results with their own AI app, and show them what it read | The learner's choice: a lawyer should confirm the legal basis before it is switched on | Calls go after 30 days, connections with the profile |
 | Alert email log (contact messages and daily jobs): subject, number of addresses, result, date (`EmailLog`). No name, address or message | See if alerts are sent | Interest | Admins only. No time limit set. Not in the export, because it names nobody |
+| Team sign-in for the admin panel: name, email, role, switched-off flag, password hash (`AdminUser`, `AdminAccount`). Not learners' accounts | Let our team sign in to `/admin` | Interest (security). To confirm with a lawyer | Admins only. Made and switched off by the owner's script. Not in the export. No time limit set |
+| Admin sign-in sessions: token, end time, browser type where the browser sends one (`AdminSession`). IP addresses are not stored | Keep an admin signed in for up to 8 hours | Interest (security) | Admins only. Expired rows are not deleted automatically yet. Not in the export |
+| Admin log: admin's email, what they did, the learner or message id, the reason they gave, date (`AdminLog`). The reason must not hold private details, and the form says so | Show who opened or changed what, and why | Interest (security) | Admins only. Rows are never edited or deleted. **No time limit yet.** The owner's choice is 24 months, not built. Not in the export |
 | Date saved chats were switched off (`aiTextOptOutAt`) | Respect the choice | Interest | Cleared when switched on again. Deleted with the profile |
 | IP address | Limit frequent requests | Interest (security) | Server memory only. Lost when the server stops |
 | Hosting logs | Run and fix the site | Interest (security) | Vercel admins. Time limit not confirmed |
@@ -143,6 +147,7 @@ Checked against every table on 25 Dec 2026. All other saved fields about the lea
 |---|---|
 | Sign-in sessions and the Google link | Neon Auth holds them, and our code does not read them. By hand, on request |
 | Chats already in BigQuery | Not in our database. By hand, on request |
+| Admin accounts, sessions and the admin log (`AdminUser`, `AdminAccount`, `AdminSession`, `AdminLog`) | Team data, not the learner's own. The log names the team's admins |
 | Reminder keys (`p256dh`, `auth`) | They are secrets |
 | Which multiple-choice answers were right (`TestSession.sheet`) | It would give away the answer key. Marks for written answers are in |
 | Internal row numbers, `importKey`, `markAfter`, `markTries` | Technical. They say nothing about the person |
@@ -160,6 +165,8 @@ Mock interviews list the IDs of the questions, not their text.
 - Chats in BigQuery until the daily job erases them, and their request numbers in `AiTextErase` for good.
 - In this browser: the sign-in cookies, because the person stays signed in, and the reminder service worker. In the open tab: `obhash-tab-owner`, which is set again because the person stays signed in.
 - Copies on other devices, until OBHASH is reloaded there. Other open tabs in this browser keep their own two test keys until they are closed.
+
+**Deleting a learner from the admin panel** removes the same data as "Delete my CV and data", and leaves the same things. It also leaves the admin log rows about that learner (`AdminLog`), which keep the learner's id and the reason. A blocked learner who deletes their data can sign up again (a known limit in plan 14).
 
 **"Close my account" leaves** everything on our servers, on purpose. It signs the person out, so the browser also loses the sign-in cookies and `obhash-tab-owner`. The service worker stays, and so do the test keys in other open tabs.
 

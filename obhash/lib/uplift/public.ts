@@ -11,7 +11,7 @@ import type { UpliftTest } from "@/store/types";
 export async function readPublicResult(publicId: string): Promise<PublicResult | null> {
   if (!SHARING_OPEN || !/^[\w-]{22}$/.test(publicId)) return null;
   const r = await db().upliftReport.findFirst({
-    where: { publicId, learner: { deletionRequestedAt: null } },
+    where: { publicId, learner: { deletionRequestedAt: null, blockedAt: null } },
     select: { roleId: true, before: true, after: true, displayName: true },
   });
   if (!r) return null;
