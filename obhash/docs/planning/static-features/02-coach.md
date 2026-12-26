@@ -60,7 +60,7 @@ The first question on the page is the prepared one, so opening a task uses no AI
 
 The current text is in `lib/coach/prompt.ts`. Each reply is collected first and checked by `lib/coach/solution.ts`: numbers or code that are only in the saved solution mean that the prepared answer is sent instead.
 
-Settings: `temperature: 0.4`, `maxOutputTokens: 400` (a cut reply ends at its last full sentence), `reasoning: "none"`, Nemotron only. After 10 seconds without text, or 20 seconds in total, the prepared answer comes.
+Settings: `temperature: 0.4`, `maxOutputTokens: 1500` (a cut reply ends at its last full sentence), `reasoning: "none"`, Nemotron only. After 10 seconds without text, or 20 seconds in total, the prepared answer comes.
 
 ## API
 

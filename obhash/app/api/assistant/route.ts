@@ -388,7 +388,7 @@ export async function POST(req: Request) {
     ...(justDeclined || !wantsAction ? { toolChoice: "none" as const } : {}),
     // The default reasoning pass took ~20s before the first word; short dashboard replies don't need it.
     reasoning: "none",
-    maxOutputTokens: 600,
+    maxOutputTokens: 1500,
     // Release text a sentence at a time so the guard sees whole phrases, then scrub it.
     experimental_transform: [smoothStream({ delayInMs: null, chunking: /[^.!?\n]*(?:[.!?]+|\n)\s*/ }), guardIdentity(asksIdentity(userText), onTopic, context.nextStep)],
   });

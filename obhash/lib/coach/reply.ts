@@ -74,7 +74,7 @@ export function coachReply(lesson: CoachLesson, turn: Turn, messages: ModelMessa
           // An explanation from the lesson's example leaves the chat out too: it holds the task's data (see coachPrompt).
           messages: level === "explain" && lesson.example ? messages.slice(-1) : level === "question" ? messages.slice(-JUDGED) : messages,
           abortSignal: AbortSignal.any([signal, late.signal]),
-          temperature: 0.4, reasoning: "none", maxOutputTokens: 400, maxRetries: 0,
+          temperature: 0.4, reasoning: "none", maxOutputTokens: 1500, maxRetries: 0,
           // The default handler would log the whole error, with the messages in it.
           onError: () => {},
         });
