@@ -88,7 +88,7 @@ For each route: signed out, account closed, age not confirmed, another learner's
 | `learning.spec.ts` | Readiness, path, lesson check, reflection, coach |
 | `interview.spec.ts` | Text interview from start to feedback, limits, errors |
 | `uplift.spec.ts` | Re-assessment lock, re-test, report, sharing |
-| `admin.spec.ts` | Admin panel: sign-in, the learner list and its redirect, blocking with a reason, delete stays off until `DELETE` is typed. **Written, not run yet.** The owner runs it with their dev server |
+| `admin.spec.ts` | Admin panel: sign-in, the learner list and its redirect, blocking with a reason, delete stays off until `DELETE` is typed. |
 | `career.spec.ts` | Portfolio, CV builder, explore roles, job matches |
 | `chat.spec.ts` | Chat home, streaming reply, failed reply, stored chat |
 | `dashboard.spec.ts` | Progress for a new learner, after the baseline and after the re-test |

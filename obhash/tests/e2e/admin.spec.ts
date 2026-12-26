@@ -1,7 +1,7 @@
 import { expect, test } from "./fixtures";
 
 // The admin panel in the browser. Every /api/admin call is answered by the fake API, so no database is used.
-// Written for the owner to run with their dev server (npm run test:e2e). Not run by the coding agent.
+// Run it with the dev server on (npm run test:e2e).
 
 const PASSWORD = "right-password-1234567890";
 const LEARNER = "11111111-1111-4111-8111-111111111111";
@@ -43,7 +43,7 @@ test("a wrong password shows the error and keeps the email; the right one opens 
   await page.getByLabel("Email").fill("boss@example.com");
   await page.getByLabel("Password").fill("wrong-password");
   await page.getByRole("button", { name: "Sign in" }).click();
-  await expect(page.getByRole("alert")).toHaveText("Wrong email or password.");
+  await expect(page.getByRole("main").getByRole("alert")).toHaveText("Wrong email or password.");
   await expect(page.getByLabel("Email")).toHaveValue("boss@example.com");
   await expect(page.getByLabel("Password")).toHaveValue("");
   await page.getByLabel("Password").fill(PASSWORD);

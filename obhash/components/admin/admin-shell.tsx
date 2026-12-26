@@ -9,6 +9,7 @@ import { Menu, X } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { adminSignOut, AdminSignedOut } from "@/store/api/admin";
 import { useAdminMe } from "@/store/queries/admin";
+import { queryKeys } from "@/store/queries/keys";
 import { cn } from "@/lib/utils";
 
 const LINKS = [
@@ -39,11 +40,12 @@ export function AdminShell({ children }: { children: React.ReactNode }) {
 
   // A signed-out answer to any later admin request (a list, a block, a message) ends the session the same way:
   // the cached admin answers are dropped, and the sign-in page opens. On the sign-in page nothing happens, so no loop.
+  // "Who is signed in" is left to the effect above: dropping it here while the shell uses it asks again, without end.
   useEffect(() => {
     if (onSignIn) return;
     const leave = () => { client.removeQueries({ queryKey: ["admin"] }); router.replace(SIGN_IN); };
     const offQueries = client.getQueryCache().subscribe((event) => {
-      if (event.type === "updated" && event.action.type === "error" && event.action.error instanceof AdminSignedOut && event.query.queryKey[0] === "admin") leave();
+      if (event.type === "updated" && event.action.type === "error" && event.action.error instanceof AdminSignedOut && event.query.queryKey[0] === "admin" && event.query.queryKey[1] !== queryKeys.adminMe[1]) leave();
     });
     const offMutations = client.getMutationCache().subscribe((event) => {
       if (event.type === "updated" && event.action.type === "error" && event.action.error instanceof AdminSignedOut) leave();
